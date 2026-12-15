@@ -204,6 +204,67 @@ export interface CommunityPosts {
   visibility: Generated<Visibility>;
 }
 
+export interface Companies {
+  country: string;
+  created_at: Generated<Timestamp>;
+  /**
+   * pending | allowed | approved | rejected | removed. allowed = descriptive facts, which carry no licence to grant; approved = the company granted it and RIGHTS_EVIDENCE cites the answer.
+   */
+  data_rights: Generated<string>;
+  /**
+   * The catalogue slug, e.g. mercedes-benz. Not a uuid: it is the key the registry, the report matrix and the catalogue data already use.
+   */
+  id: string;
+  /**
+   * The same five values, decided apart from the other two rights. Mercedes-Benz refused this one on 2026-12-09 and kept its data.
+   */
+  image_rights: Generated<string>;
+  /**
+   * The same five values, decided apart from the other two rights.
+   */
+  model_3d_rights: Generated<string>;
+  name_ar: string;
+  name_en: string;
+  /**
+   * The registry note for this company, verbatim: what happened, when, and who answered.
+   */
+  notes: string;
+  /**
+   * pending | contacted | rejected | approved | removed. Where the conversation stands, which is not the same question as what each right is.
+   */
+  outreach_status: Generated<string>;
+  updated_at: Generated<Timestamp>;
+  website: string;
+}
+
+export interface CompanyOutreach {
+  channel: string | null;
+  company_id: string;
+  /**
+   * The address, number or office the touch reached, as the record has it. NULL on a follow-up.
+   */
+  contact: string | null;
+  created_at: Generated<Timestamp>;
+  /**
+   * outbound: we sent it. inbound: the company sent it. NULL on a follow-up.
+   */
+  direction: string | null;
+  due_on: Timestamp | null;
+  id: Generated<string>;
+  /**
+   * touch: it happened, on occurred_on. follow_up: it is due on due_on, with a reason and nothing sent.
+   */
+  kind: string;
+  notes: string | null;
+  occurred_on: Timestamp | null;
+  /**
+   * Why the next word is due on that day. NULL on a touch.
+   */
+  reason: string | null;
+  recorded_by: string | null;
+  subject: string | null;
+}
+
 export interface CompatibilityRecords {
   constraints: Json | null;
   created_at: Generated<Timestamp>;
@@ -981,6 +1042,8 @@ export interface DB {
   carts: Carts;
   comments: Comments;
   community_posts: CommunityPosts;
+  companies: Companies;
+  company_outreach: CompanyOutreach;
   compatibility_records: CompatibilityRecords;
   competition_entries: CompetitionEntries;
   competitions: Competitions;

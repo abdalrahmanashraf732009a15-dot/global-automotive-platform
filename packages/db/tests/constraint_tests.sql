@@ -2,8 +2,8 @@
 -- v1.3.1 (test content unchanged since v1.2). Seeds minimal valid data, then proves each constraint REJECTS bad data and accepts good data.
 -- Output: table test_results (name, expected, passed). All rows must show passed = true.
 -- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus one
--- inserted directly by the partial-index test below. This file has 122 such calls, so 123
--- rows: grepping for the three helpers finds 122 calls and not 123 rows.
+-- inserted directly by the partial-index test below. This file has 141 such calls, so 142
+-- rows: grepping for the three helpers finds 141 calls and not 142 rows.
 
 CREATE TABLE test_results (name text, expected text, passed boolean, reason text);
 
@@ -723,5 +723,113 @@ SELECT expect_reject_msg('0014: a second account with the same phone number is r
 SELECT expect_reject_msg('0014: an account status outside account_status is refused',
  $$INSERT INTO user_accounts (email, status) VALUES ('account-status@example.test','verified')$$,
  'account_status');
+
+-- ---------------------------------------------------------------------------
+-- 0015 - companies and company_outreach (M2 WP17).
+--
+-- The rules under test are the ones that decide whether a company row can be read
+-- as a claim, and whether a planned follow-up can be mistaken for a message that
+-- went. Every reject case names the constraint it expects.
+-- ---------------------------------------------------------------------------
+
+SELECT expect_accept('0015: a company with a slug, both names, a country, an https site and a note is accepted',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+   VALUES ('bmw','BMW','بي إم دبليو','Germany','https://www.bmw.com','Permission request sent 2026-12-08; no reply recorded.')$$);
+
+SELECT expect_reject_msg('0015: a company id that is not a catalogue slug is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+   VALUES ('BMW Group','BMW','بي إم دبليو','Germany','https://www.bmw.com','note')$$,
+ 'companies_id_slug');
+
+SELECT expect_reject_msg('0015: a company with a blank English name is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+   VALUES ('blank-name','   ','اسم','Germany','https://example.test','note')$$,
+ 'companies_name_en_not_blank');
+
+SELECT expect_reject_msg('0015: a company with an http website is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+   VALUES ('plain-http','Plain','عادي','Germany','http://example.test','note')$$,
+ 'companies_website_https');
+
+SELECT expect_reject_msg('0015: a right outside the five states is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, data_rights, notes)
+   VALUES ('bad-right','Bad','سيئ','Germany','https://example.test','granted','note')$$,
+ 'companies_data_rights_known');
+
+SELECT expect_reject_msg('0015: an outreach status outside the five states is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, outreach_status, notes)
+   VALUES ('bad-outreach','Bad','سيئ','Germany','https://example.test','answered','note')$$,
+ 'companies_outreach_status_known');
+
+SELECT expect_reject_msg('0015: a company with an empty note is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+   VALUES ('no-note','No note','بلا ملاحظة','Germany','https://example.test','   ')$$,
+ 'companies_notes_not_blank');
+
+-- A second company, inserted directly: the follow-up cases below need a company with
+-- no follow-up yet, and a reject case must fail on the rule it names, not on a
+-- foreign key.
+INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+VALUES ('audi','Audi','أودي','Germany','https://www.audi.com','Permission request sent 2026-12-08; no reply recorded.');
+
+-- A touch that went: the day, the direction, the channel and the addressee.
+SELECT expect_accept('0015: an outbound email touch with an addressee is accepted',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('bmw','touch','outbound','email', CURRENT_DATE - 7, '3d-administration@bmw.de')$$);
+
+SELECT expect_reject_msg('0015: a touch with no addressee is refused',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('bmw','touch','outbound','email', CURRENT_DATE - 7, '   ')$$,
+ 'company_outreach_touch_shape');
+
+SELECT expect_reject_msg('0015: a touch with no direction is refused',
+ $$INSERT INTO company_outreach (company_id, kind, channel, occurred_on, contact)
+   VALUES ('bmw','touch','email', CURRENT_DATE - 7, 'media@bmw.de')$$,
+ 'company_outreach_touch_shape');
+
+SELECT expect_reject_msg('0015: a touch dated after the day it was recorded is refused',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('bmw','touch','outbound','email', CURRENT_DATE + 1, 'media@bmw.de')$$,
+ 'company_outreach_touch_not_after_recording');
+
+SELECT expect_reject_msg('0015: a touch over an unknown channel is refused',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('bmw','touch','outbound','carrier-pigeon', CURRENT_DATE - 7, 'media@bmw.de')$$,
+ 'company_outreach_channel_known');
+
+SELECT expect_reject_msg('0015: the same message to the same address on the same day is refused',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('bmw','touch','outbound','email', CURRENT_DATE - 7, '3D-Administration@bmw.de')$$,
+ 'ux_company_outreach_touch');
+
+SELECT expect_reject_msg('0015: a touch for a company that is not in the table is refused',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('not-a-company','touch','outbound','email', CURRENT_DATE - 7, 'media@example.test')$$,
+ 'company_outreach_company_id_fkey');
+
+-- A follow-up is a date and a reason, and nothing went.
+SELECT expect_accept('0015: a follow-up with a due date and a reason is accepted',
+ $$INSERT INTO company_outreach (company_id, kind, due_on, reason)
+   VALUES ('bmw','follow_up', CURRENT_DATE + 14, 'No reply to the request of 2026-12-08.')$$);
+
+SELECT expect_reject_msg('0015: a follow-up with no reason is refused',
+ $$INSERT INTO company_outreach (company_id, kind, due_on, reason)
+   VALUES ('audi','follow_up', CURRENT_DATE + 14, '  ')$$,
+ 'company_outreach_follow_up_shape');
+
+SELECT expect_reject_msg('0015: a follow-up that names an addressee is refused',
+ $$INSERT INTO company_outreach (company_id, kind, due_on, contact, reason)
+   VALUES ('audi','follow_up', CURRENT_DATE + 14, 'info@audi-mediacenter.com','No reply.')$$,
+ 'company_outreach_follow_up_shape');
+
+SELECT expect_reject_msg('0015: a follow-up dated in the past is refused',
+ $$INSERT INTO company_outreach (company_id, kind, due_on, reason)
+   VALUES ('audi','follow_up', CURRENT_DATE - 1, 'No reply.')$$,
+ 'company_outreach_follow_up_not_past');
+
+SELECT expect_reject_msg('0015: a second follow-up for the same company is refused',
+ $$INSERT INTO company_outreach (company_id, kind, due_on, reason)
+   VALUES ('bmw','follow_up', CURRENT_DATE + 21, 'Still no reply.')$$,
+ 'ux_company_outreach_open_follow_up');
 
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

@@ -8,6 +8,7 @@ import {
   outreachState,
   parseTracker,
   recordTouch,
+  touchHistory,
   scheduleFollowUp,
   summarise,
   validateTracker,
@@ -255,4 +256,72 @@ test('a stored tracker is read back only when it holds up', () => {
       ),
     /in the future/,
   );
+});
+
+test('a touch that goes out is outbound, and a reply is inbound: the reply is a touch too', () => {
+  const sent = oneTouch();
+  assert.equal(
+    sent.touches[0].direction,
+    'outbound',
+    'a touch with no direction is a message we sent',
+  );
+  const answered = recordTouch(
+    sent,
+    {
+      company_id: 'bmw',
+      channel: 'email',
+      direction: 'inbound',
+      sent_on: '2026-12-12',
+      contact: 'press@example.com',
+      subject: 'AW: VISION',
+    },
+    TODAY,
+  );
+  assert.equal(answered.touches[1].direction, 'inbound');
+  assert.equal(lastTouch(answered, 'bmw')?.sent_on, '2026-12-12');
+  assert.throws(
+    () =>
+      recordTouch(
+        answered,
+        {
+          company_id: 'bmw',
+          channel: 'email',
+          direction: 'sideways' as never,
+          sent_on: '2026-12-12',
+          contact: 'press@example.com',
+        },
+        TODAY,
+      ),
+    /unknown direction/,
+  );
+});
+
+test('the history of one company reads oldest first, and leaves the others out', () => {
+  let tracker = recordTouch(
+    EMPTY_TRACKER,
+    { company_id: 'bmw', channel: 'email', sent_on: '2026-12-09', contact: 'press@example.com' },
+    TODAY,
+  );
+  tracker = recordTouch(
+    tracker,
+    { company_id: 'audi', channel: 'phone', sent_on: '2026-12-10', contact: '+4984123456' },
+    TODAY,
+  );
+  tracker = recordTouch(
+    tracker,
+    {
+      company_id: 'bmw',
+      channel: 'email',
+      direction: 'inbound',
+      sent_on: '2026-12-12',
+      contact: 'press@example.com',
+    },
+    TODAY,
+  );
+  const history = touchHistory(tracker, 'bmw');
+  assert.deepEqual(
+    history.map((t) => `${t.sent_on} ${t.direction}`),
+    ['2026-12-09 outbound', '2026-12-12 inbound'],
+  );
+  assert.deepEqual(touchHistory(tracker, 'kia'), []);
 });

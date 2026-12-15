@@ -110,17 +110,14 @@ export class SecurityRateLimitMiddleware implements NestMiddleware {
   use(req: Request, res: Response, next: NextFunction): void {
     const ip = clientIp(req);
     const decision = this.counter.hit(ip);
-    const nowSeconds = Math.ceil(Date.now() / 1000);
 
-    // Both the current RateLimit-* fields and the older X-RateLimit-* trio: clients in
-    // the wild still read the second one, and neither costs anything to send.
+    // The RateLimit-* fields describe this edge ceiling. The older X-RateLimit-* trio is
+    // left to the Nest throttler, which sets it from the per-client bucket: two layers
+    // writing one header with different numbers would only mislead a client.
     res.setHeader('RateLimit-Limit', String(decision.limit));
     res.setHeader('RateLimit-Remaining', String(decision.remaining));
     res.setHeader('RateLimit-Reset', String(decision.resetInSeconds));
     res.setHeader('RateLimit-Policy', `${decision.limit};w=${RATE_LIMIT_WINDOW_MS / 1000}`);
-    res.setHeader('X-RateLimit-Limit', String(decision.limit));
-    res.setHeader('X-RateLimit-Remaining', String(decision.remaining));
-    res.setHeader('X-RateLimit-Reset', String(nowSeconds + decision.resetInSeconds));
 
     if (decision.allowed) {
       next();

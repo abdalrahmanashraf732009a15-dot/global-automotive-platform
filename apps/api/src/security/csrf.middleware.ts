@@ -109,11 +109,11 @@ export class CsrfMiddleware implements NestMiddleware {
   }
 
   use(req: Request, res: Response, next: NextFunction): void {
-    // Always leave the client holding a valid token, on every response: the first page
-    // load or login hands one out, and an expired or tampered cookie is replaced.
-    this.issueTokenIfMissing(req, res);
-
     if (SAFE_METHODS.has(req.method)) {
+      // A read is where a client picks the token up: the page's first data request hands
+      // out the cookie, and an expired or tampered one is replaced. Writes never mint a
+      // token, so a refused write cannot hand the caller a fresh credential either.
+      this.issueTokenIfMissing(req, res);
       next();
       return;
     }

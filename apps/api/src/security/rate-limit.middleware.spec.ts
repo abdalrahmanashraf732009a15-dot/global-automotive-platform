@@ -142,9 +142,9 @@ describe('SecurityRateLimitMiddleware', () => {
     expect(r.headers['ratelimit-limit']).toBe('100');
     expect(r.headers['ratelimit-remaining']).toBe('99');
     expect(r.headers['ratelimit-policy']).toBe('100;w=60');
-    expect(r.headers['x-ratelimit-limit']).toBe('100');
     expect(Number(r.headers['ratelimit-reset'])).toBeGreaterThan(0);
-    expect(Number(r.headers['x-ratelimit-reset'])).toBeGreaterThan(Date.now() / 1000 - 1);
+    // the X-RateLimit-* family belongs to the throttler, so this layer leaves it alone
+    expect(r.headers['x-ratelimit-limit']).toBeUndefined();
   });
 
   it('refuses the request over the limit with 429, Retry-After and the platform error shape', () => {

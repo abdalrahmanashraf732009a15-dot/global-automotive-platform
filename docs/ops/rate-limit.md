@@ -20,8 +20,9 @@ The API limits requests with `@nestjs/throttler`. Public behaviour (limits, head
 `SECURITY_RATE_LIMIT_PER_MINUTE` (default **100**) is a second, coarser limit in front of
 the throttler: `apps/api/src/security/rate-limit.middleware.ts` counts requests per client
 IP in a fixed one-minute window and refuses with `429 RATE_LIMIT_EXCEEDED` plus
-`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`, `RateLimit-Policy`,
-`X-RateLimit-*` and `Retry-After`.
+`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`, `RateLimit-Policy` and
+`Retry-After`. The `X-RateLimit-*` trio stays with the throttler above, so each header
+family reports one layer and never two.
 
 It is deliberately store-free: no Redis, no I/O, so a store outage cannot take the API
 down with it. The cost is that the counter is per process - see

@@ -77,6 +77,24 @@ test('a value the API would refuse is dropped, not forwarded', () => {
   assert.deepEqual(filters, EMPTY_SEARCH);
 });
 
+test('a price band without a currency is dropped, because a band needs a money', () => {
+  // The API refuses priceMin/priceMax without currency: 40,000 EGP and 40,000 EUR
+  // are not the same number. Dropping it here keeps a hand-edited URL from
+  // sending the page to a 400.
+  const filters = parseSearchFilters({ priceMin: '400000', priceMax: '900000' });
+  assert.equal(filters.priceMin, '');
+  assert.equal(filters.priceMax, '');
+  assert.equal(hasActiveFilters(filters), false);
+
+  const withCurrency = parseSearchFilters({
+    priceMin: '400000',
+    priceMax: '900000',
+    currency: 'EGP',
+  });
+  assert.equal(withCurrency.priceMin, '400000');
+  assert.equal(withCurrency.priceMax, '900000');
+});
+
 test('an uppercase brand slug is folded to the lowercase the API takes', () => {
   assert.equal(parseSearchFilters({ make: 'Honda' }).make, 'honda');
 });
@@ -120,6 +138,7 @@ test('the API request carries numbers as numbers and a skip that matches the pag
     ...EMPTY_SEARCH,
     q: 'civic',
     year: '2024',
+    currency: 'EGP',
     priceMin: '400000',
     priceMax: '900000',
     sort: 'year-desc',
@@ -128,12 +147,18 @@ test('the API request carries numbers as numbers and a skip that matches the pag
   assert.deepEqual(apiQuery(filters), {
     q: 'civic',
     year: 2024,
+    currency: 'EGP',
     priceMin: 400000,
     priceMax: 900000,
     sort: 'year-desc',
     take: PAGE_SIZE,
     skip: PAGE_SIZE * 2,
   });
+});
+
+test('the request never carries a band without its currency', () => {
+  const filters = { ...EMPTY_SEARCH, priceMin: '400000', priceMax: '900000' };
+  assert.deepEqual(apiQuery(filters), { sort: 'make', take: PAGE_SIZE, skip: 0 });
 });
 
 test('the request leaves out what the visitor did not fill in', () => {

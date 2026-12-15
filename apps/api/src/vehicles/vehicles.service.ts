@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import { MediaService } from '../media/media.service';
 import { ArabicNormalizer } from '../search/arabic-normalizer';
@@ -309,15 +309,27 @@ export class VehiclesService {
       params.push(q.currency);
       where.push(`vc.price_currency = $${params.length}`);
     }
-    /* A null price answers neither end of a band: it is a record that states no
+    /* A band compares like with like only inside one currency (see the DTO): it is
+       refused without one rather than adding EGP to EUR, and with one it narrows
+       `vc.price_currency` as well, so the two ends and the currency are one
+       condition. A null price answers neither end: it is a record that states no
        price, not a car that costs nothing. */
-    if (q.priceMin !== undefined) {
-      params.push(q.priceMin);
-      where.push(`vc.price_amount >= $${params.length}`);
-    }
-    if (q.priceMax !== undefined) {
-      params.push(q.priceMax);
-      where.push(`vc.price_amount <= $${params.length}`);
+    if (q.priceMin !== undefined || q.priceMax !== undefined) {
+      if (!q.currency) {
+        throw new BadRequestException({
+          code: 'VALIDATION_FAILED',
+          message:
+            'currency is required when priceMin or priceMax is given: a band compares amounts inside one currency',
+        });
+      }
+      if (q.priceMin !== undefined) {
+        params.push(q.priceMin);
+        where.push(`vc.price_amount >= $${params.length}`);
+      }
+      if (q.priceMax !== undefined) {
+        params.push(q.priceMax);
+        where.push(`vc.price_amount <= $${params.length}`);
+      }
     }
     const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
     /* Two phases, one statement, one round trip.
@@ -358,10 +370,10 @@ export class VehiclesService {
             params,
           )
         )[0].n;
-    /* The price band cannot narrow anything: a configuration carries an amount in
-       its own market's currency, and a band would have to add EGP to EUR to mean
-       anything. The response says the band was not applied instead of returning an
-       empty list that would read as "nothing matches". */
+    /* The pre-0006 band is not applied, for the reason the DTO states: its bands are
+       bare thousands with no currency, and a configuration carries an amount in its
+       own market's money. The response says so instead of returning an empty list
+       that would read as "nothing matches". */
     return {
       items: rows.map(toSummary),
       total,

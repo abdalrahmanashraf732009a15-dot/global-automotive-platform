@@ -86,6 +86,12 @@ function matching(value: string | string[] | undefined, pattern: RegExp, max: nu
 export function parseSearchFilters(raw: Raw): SearchFilters {
   const sort = text(raw.sort, 16);
   const page = Number.parseInt(text(raw.page, 6), 10);
+  const currency = matching(raw.currency, CURRENCY, 3);
+  /* A price band is a band inside one currency: amounts are per market in their own
+     money, so "40,000 to 90,000" means nothing until it says which money. The API
+     refuses the band without a currency, and this drops it here for the same
+     reason, so a hand-edited URL can never send the page to a 400. */
+  const band = currency !== '';
   return {
     q: text(raw.q, MAX_QUERY),
     make: slug(raw.make),
@@ -97,9 +103,9 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
        takes them: trimmed, lowercased, at the API's own 32-character limit. */
     fuel: text(raw.fuel, 32).toLowerCase(),
     transmission: text(raw.transmission, 32).toLowerCase(),
-    currency: matching(raw.currency, CURRENCY, 3),
-    priceMin: matching(raw.priceMin, AMOUNT, 9),
-    priceMax: matching(raw.priceMax, AMOUNT, 9),
+    currency,
+    priceMin: band ? matching(raw.priceMin, AMOUNT, 9) : '',
+    priceMax: band ? matching(raw.priceMax, AMOUNT, 9) : '',
     sort: (SEARCH_SORTS as readonly string[]).includes(sort) ? (sort as SearchSort) : 'make',
     page: Number.isFinite(page) && page >= 1 ? Math.min(page, MAX_PAGE) : 1,
   };
@@ -180,8 +186,11 @@ export function apiQuery(filters: SearchFilters, take: number = PAGE_SIZE): Vehi
   if (filters.fuel) query.fuel = filters.fuel;
   if (filters.transmission) query.transmission = filters.transmission;
   if (filters.currency) query.currency = filters.currency;
-  if (filters.priceMin) query.priceMin = Number(filters.priceMin);
-  if (filters.priceMax) query.priceMax = Number(filters.priceMax);
+  /* The band travels with its currency or not at all: the API refuses it alone. */
+  if (filters.currency) {
+    if (filters.priceMin) query.priceMin = Number(filters.priceMin);
+    if (filters.priceMax) query.priceMax = Number(filters.priceMax);
+  }
   return query;
 }
 

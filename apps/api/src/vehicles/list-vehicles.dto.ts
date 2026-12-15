@@ -42,11 +42,13 @@ export class ListVehiclesDto {
   @Matches(/^[A-Z]{2}$/, { message: 'market must be a two-letter ISO country or region code' })
   market?: string;
 
-  /* No vehicle in the catalogue carries a price yet: the schema keeps prices on
-     parts listings, not on a car. The band is accepted so the search keeps its
-     shape, and the response says it was not applied rather than returning an
-     empty list that would read as "no car matches" when the truth is "no price
-     is recorded". */
+  /* The pre-0006 band, kept so an old link still answers. It is not applied: its
+     bands ("under-50", "50-100", "over-100") are bare thousands with no currency,
+     and a configuration carries an amount in its own market's money (migration
+     0006), so 40,000 EGP and 40,000 EUR would be counted as the same number. The
+     response says the band was not applied instead of returning an empty list that
+     would read as "no car matches". The band that does apply is priceMin and
+     priceMax with currency, below. */
   @ApiPropertyOptional({ enum: ['under-50', '50-100', 'over-100'] })
   @IsOptional()
   @IsIn(['under-50', '50-100', 'over-100'])
@@ -83,10 +85,11 @@ export class ListVehiclesDto {
   @MaxLength(32)
   transmission?: string;
 
-  /* A price band is only meaningful inside one currency: a configuration carries
-     an amount in its own market's money (migration 0006), so 40,000 EGP and
-     40,000 EUR are not comparable. currency narrows to one code, and the amount
-     band then compares like with like. */
+  /* A price band compares like with like only inside one currency: a configuration
+     carries an amount in its own market's money (migration 0006), so a band across
+     markets would add EGP to EUR. currency is therefore required whenever either
+     end of the band is given, and the service refuses the band without it instead
+     of answering with a list that compared two currencies. */
   @ApiPropertyOptional({
     description: 'Price currency code the band is expressed in, for example "EGP"',
     maxLength: 3,
@@ -96,7 +99,10 @@ export class ListVehiclesDto {
   @Matches(/^[A-Z]{3}$/, { message: 'currency must be a three-letter uppercase code' })
   currency?: string;
 
-  @ApiPropertyOptional({ minimum: 0, description: 'Lowest price_amount to keep, in currency' })
+  @ApiPropertyOptional({
+    minimum: 0,
+    description: 'Lowest price_amount to keep, in currency. Requires currency.',
+  })
   @IsOptional()
   @Type(() => Number)
   @IsInt()
@@ -104,7 +110,10 @@ export class ListVehiclesDto {
   @Max(1_000_000_000)
   priceMin?: number;
 
-  @ApiPropertyOptional({ minimum: 0, description: 'Highest price_amount to keep, in currency' })
+  @ApiPropertyOptional({
+    minimum: 0,
+    description: 'Highest price_amount to keep, in currency. Requires currency.',
+  })
   @IsOptional()
   @Type(() => Number)
   @IsInt()

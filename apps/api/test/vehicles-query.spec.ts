@@ -138,10 +138,16 @@ describe('GET /vehicles query contract', () => {
   });
 
   it('a price band narrows inside one currency, and a record that states no price answers neither end', async () => {
-    // The seed carries no price at all, so a band with a floor matches nothing:
-    // an unstated price is not a free car.
-    expect((await get('?priceMin=1').expect(200)).body.total).toBe(0);
-    expect((await get('?priceMax=100000000').expect(200)).body.total).toBe(0);
+    // A band without a currency is refused, not guessed: 40,000 EGP and 40,000 EUR
+    // are not the same number, so the route will not compare them.
+    const noCurrency = await get('?priceMin=1').expect(400);
+    expect(noCurrency.body.code).toBe('VALIDATION_FAILED');
+    await get('?priceMax=100000000').expect(400);
+
+    // With its currency, a floor matches nothing in this seed: it carries no price
+    // at all, and an unstated price is not a free car.
+    expect((await get('?priceMin=1&currency=EGP').expect(200)).body.total).toBe(0);
+    expect((await get('?priceMax=100000000&currency=EGP').expect(200)).body.total).toBe(0);
 
     const civic = await db.query<{ id: string }>(
       `SELECT vc.id FROM vehicle_configurations vc
@@ -161,8 +167,11 @@ describe('GET /vehicles query contract', () => {
     );
     try {
       expect((await get('?priceMin=400000&currency=EGP').expect(200)).body.total).toBe(1);
-      expect((await get('?priceMin=400000').expect(200)).body.total).toBe(1);
+      expect((await get('?priceMax=900000&currency=EGP').expect(200)).body.total).toBe(1);
       expect((await get('?priceMax=400000&currency=EGP').expect(200)).body.total).toBe(0);
+      // The band is a band inside the currency it names: the same figures in another
+      // money match nothing here.
+      expect((await get('?priceMin=400000').expect(400)).body.code).toBe('VALIDATION_FAILED');
       // The same band in another currency is not the same money, so it matches
       // nothing rather than comparing 500,000 EGP to a SAR figure.
       expect((await get('?priceMin=400000&currency=SAR').expect(200)).body.total).toBe(0);

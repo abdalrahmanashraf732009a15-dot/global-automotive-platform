@@ -270,41 +270,49 @@ export default async function Search({
             ))}
           </select>
         </label>
-        <label className="secbar-field">
-          <span>{t('priceLabel')}</span>
-          <input
-            type="number"
-            inputMode="numeric"
-            min={0}
-            name="priceMin"
-            defaultValue={filters.priceMin}
-            placeholder={t('priceMin')}
-          />
-        </label>
-        <label className="secbar-field">
-          <span>{t('priceMaxLabel')}</span>
-          <input
-            type="number"
-            inputMode="numeric"
-            min={0}
-            name="priceMax"
-            defaultValue={filters.priceMax}
-            placeholder={t('priceMax')}
-          />
-        </label>
+        {/* The band and its currency are one control group: a band is a band
+            inside one currency, so it is not offered where the catalogue records
+            no price at all, and the page says that instead of showing two inputs
+            that could never narrow anything. */}
         {(facets?.currencies.length ?? 0) > 0 ? (
-          <label className="secbar-field">
-            <span>{t('currencyLabel')}</span>
-            <select name="currency" defaultValue={filters.currency}>
-              <option value="">{t('anyCurrency')}</option>
-              {(facets?.currencies ?? []).map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
+          <>
+            <label className="secbar-field">
+              <span>{t('priceLabel')}</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                name="priceMin"
+                defaultValue={filters.priceMin}
+                placeholder={t('priceMin')}
+              />
+            </label>
+            <label className="secbar-field">
+              <span>{t('priceMaxLabel')}</span>
+              <input
+                type="number"
+                inputMode="numeric"
+                min={0}
+                name="priceMax"
+                defaultValue={filters.priceMax}
+                placeholder={t('priceMax')}
+              />
+            </label>
+            <label className="secbar-field">
+              <span>{t('currencyLabel')}</span>
+              <select name="currency" defaultValue={filters.currency}>
+                <option value="">{t('anyCurrency')}</option>
+                {(facets?.currencies ?? []).map((c) => (
+                  <option key={c} value={c}>
+                    {c}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </>
+        ) : (
+          <p className="secbar-note">{ui('priceNote')}</p>
+        )}
         {/* The order is chosen with the links below; the form keeps it across a
             filter change instead of quietly resetting it. */}
         <input type="hidden" name="sort" value={filters.sort} />

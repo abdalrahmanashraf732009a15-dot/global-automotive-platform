@@ -52,7 +52,9 @@ BEGIN
 END $$;
 
 -- ---------- seed (valid data) ----------
-INSERT INTO locales (code, name) VALUES ('en','English');
+-- 0016 declares 'en' and 'ar' so a translation can name its target locale; the fixture
+-- upserts so the suite runs on a schema where those rows already exist.
+INSERT INTO locales (code, name) VALUES ('en','English') ON CONFLICT (code) DO NOTHING;
 INSERT INTO users (id, email) VALUES ('00000000-0000-0000-0000-000000000001','a@example.test'),
                                      ('00000000-0000-0000-0000-000000000002','b@example.test');
 INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256) VALUES

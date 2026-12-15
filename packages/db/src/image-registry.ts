@@ -70,6 +70,12 @@ export function licenceTypeFor(family: LicenceFamily): string {
   return family.toLowerCase().replace(/-/g, '_');
 }
 
+/* The repository root, from this file's own location: the seed runs with its
+   working directory inside packages/db, so `process.cwd()` would resolve the
+   picture paths against packages/db and measure every file as missing (zero
+   bytes, the digest of nothing). */
+const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
+
 const REGISTRY_PATH = fileURLToPath(
   new URL('../../../apps/web/src/data/image-display.json', import.meta.url),
 );
@@ -115,7 +121,7 @@ export type AssetFacts = RegistryAsset & {
   mime_type: string;
 };
 
-export function assetFacts(root = process.cwd()): AssetFacts[] {
+export function assetFacts(root = REPO_ROOT): AssetFacts[] {
   const registry = readRegistry();
   const files = readRecordFiles();
   return registry.assets.map((asset) => {
@@ -124,7 +130,7 @@ export function assetFacts(root = process.cwd()): AssetFacts[] {
     let byteSize = 0;
     let mime: string | null = null;
     for (const path of paths) {
-      const absolute = path.startsWith('/') ? path : `${root}/${path}`;
+      const absolute = path.startsWith('/') ? path : `${root}${path}`;
       if (!existsSync(absolute)) continue;
       const bytes = readFileSync(absolute);
       byteSize += bytes.length;

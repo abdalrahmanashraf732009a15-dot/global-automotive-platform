@@ -20,6 +20,8 @@ import { assetFacts, licenceFamily, type AssetFacts } from './image-registry.js'
 
 export type RegistryRow = {
   id: string;
+  byte_size: string;
+  checksum: string;
   display_status: string;
   licence: string | null;
   licence_approved: boolean;
@@ -42,6 +44,8 @@ export type ImageRegistryComparison = {
 
 const QUERY = `
   SELECT m.storage_key AS id,
+         m.byte_size::text AS byte_size,
+         m.checksum_sha256 AS checksum,
          m.display_status,
          l.license_type AS licence,
          CASE WHEN m.license_id IS NULL THEN false
@@ -69,6 +73,15 @@ export function compareAsset(asset: AssetFacts, row: RegistryRow | undefined): s
     problems.push(
       `${asset.id}: licence is ${row.licence ?? 'none'} (${databaseFamily ?? 'no family'}) in the database and ${asset.licence ?? 'none'} (${registryFamily ?? 'no family'}) in the registry`,
     );
+
+  /* The row answers for the record's files: a file that changed, or a seed that
+     measured nothing, shows up here rather than in a screenshot. */
+  if (Number(row.byte_size) !== asset.byte_size)
+    problems.push(
+      `${asset.id}: byte_size is ${row.byte_size} in the database and ${asset.byte_size} from the files`,
+    );
+  if (row.checksum !== asset.checksum)
+    problems.push(`${asset.id}: checksum_sha256 does not match the record's files`);
 
   if (asset.display_status === 'displayed') {
     if (!row.licence_approved)

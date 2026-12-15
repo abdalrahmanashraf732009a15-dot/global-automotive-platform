@@ -12,9 +12,8 @@ import { createScratchDb } from './scratch-db.js';
  * call, plus the one row the partial-index test inserts directly: 99 calls + 1 = 100
  * rows in the SQL this number was counted from, and the CI database job prints the
  * count it actually got, so the number is checked by a run and not by hand. The job's
- * own name still says 87; the name is a required-check name and renaming it would
- * invalidate the required check, so the count lives in constraint-test-count.ts and
- * the name is left alone.
+ * own name carries the same number (order 046 renamed it from 87 to 142); a rename is
+ * the owner's call because the name is a required-check name.
  */
 const EXPECTED = CONSTRAINT_TESTS_EXPECTED;
 const db = await createScratchDb('gap_constraints');

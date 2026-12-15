@@ -1,41 +1,49 @@
 # Migration numbering
 
 Every migration number in this repository is reserved before it is written. Two branches that both
-claim `0013` cannot both merge: the second one to arrive renumbers, and renumbers before it is
-reviewed, not after.
+claim the same number cannot both merge: the second one to arrive renumbers, and renumbers before it
+is reviewed, not after.
 
-This file is the register. The owner's order 022 fixed the reservations below; order 016 fixed the
-rule that a new migration needs a written plan in its pull request description before it is run.
+This file is the register. Order 022 fixed the reservations below; order 016 fixed the rule that a
+new migration needs a written plan in its pull request description before it is run; order 046
+recorded the WP21 numbers and the state of `0017`-`0021`.
 
 ## Reserved numbers
 
-| Number | Work package | What it adds             |
-| ------ | ------------ | ------------------------ |
-| 0013   | WP14         | currencies               |
-| 0014   | WP15         | contact_users            |
-| 0015   | WP17         | outreach                 |
-| 0016   | WP22         | translations             |
-| 0017   | —            | image cleanup            |
-| 0018   | —            | CC-BY-SA enforcement     |
-| 0024   | 046 §6       | manufacturers provenance |
+| Number | Work package | What it adds                     | State                                        |
+| ------ | ------------ | -------------------------------- | -------------------------------------------- |
+| 0013   | WP14         | currencies                       | in use                                       |
+| 0014   | WP15         | contact_users                    | in use                                       |
+| 0015   | WP17         | outreach                         | in use                                       |
+| 0016   | WP22         | translations                     | in use                                       |
+| 0017   | —            | —                                | reserved (D12/D18, owner approval)           |
+| 0018   | —            | CC-BY-SA enforcement             | in use (`0018_cc_by_sa_rejected.sql`)        |
+| 0019   | —            | image cleanup                    | in use (`0019_image_cleanup.sql`)            |
+| 0020   | —            | —                                | reserved (D12/D18, owner approval)           |
+| 0021   | —            | —                                | reserved (D12/D18, owner approval)           |
+| 0022   | WP21         | parts and service centres        | approved (order 042)                         |
+| 0023   | WP21         | verification for the WP21 tables | approved (order 046)                         |
+| 0024   | 046 §6       | manufacturers provenance         | in use (`0024_manufacturers_provenance.sql`) |
 
-`0019` is the image cleanup already on `feat/vision-phase-a`. `0023` is reserved for WP21, whose
-branch holds `0022`; `0024` is the first number free after it, claimed here before it was written.
-
-In one line, as the order states it:
+In one line, as the orders state it:
 
 ```
-0013 = WP14 currencies · 0014 = WP15 contact_users · 0015 = WP17 outreach · 0016 = WP22 translations · 0017 = image cleanup · 0018 = CC-BY-SA enforcement
+0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use)
 ```
+
+`0018` and `0019` are in the list because the files exist on `feat/vision-phase-a`: the CC-BY-SA
+enforcement and the image cleanup landed there, and a number that has a file is never reused. `0017`,
+`0020` and `0021` have no file and no approved work package, so they stay reserved. `0024` is
+manufacturers provenance, claimed by order 046 §6 before it was written and now on
+`feat/vision-phase-a`.
 
 ## The rules that go with the register
 
-1. **`0013` belongs to WP14 and to nothing else.** It holds `currencies` and `exchange_rates`. Any
-   other branch that has created a `0013_*.sql` renumbers before it is reviewed, and updates its
-   own plan and its own references in the same change.
-2. **`0017` and above need the owner's explicit approval.** Orders 012, 013, 014, 015 and 016 allow
-   `0013`–`0016`; they do not allow `0017`+. `0017` and `0018` above are reserved, not approved to
-   start.
+1. **A number belongs to one work package.** `0013` is WP14's and to nothing else. Any other branch
+   that has created a `0013_*.sql` renumbers before it is reviewed, and updates its own plan and its
+   own references in the same change.
+2. **A number outside the approved range needs the owner's explicit approval.** Orders 012 to 016
+   allowed `0013`-`0016`. `0022` and `0023` were approved for WP21 by orders 042 and 046.
 3. **Every migration carries a plan in its pull request description before it runs**: What, Why,
    Dependencies, Rollback, Estimated rows, Tested on. Order 016 fixed that shape, following the way
    `0010` was done.

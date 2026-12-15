@@ -33,39 +33,39 @@ pnpm --filter @gap/web dev         # http://localhost:3000/ar, /en
 Every row was run on a clone of `feat/vision-phase-a` at `22e8f110`, 2026-12-15, on Node 22.24.0,
 pnpm 10.9.0 and PostgreSQL 16.4.
 
-| Area                   | Command                                       | Result                                                                     |
-| ---------------------- | --------------------------------------------- | -------------------------------------------------------------------------- |
-| Install                | `pnpm install --frozen-lockfile`              | 966 packages resolved, `Done in 9.4s`                                      |
-| Migrations             | `pnpm db:migrate:deploy`                      | `Migrations complete!` (17 files: 0001–0015, 0018, 0019)                   |
-| Seed                   | `pnpm db:seed`                                | `seeded vehicles: 5`, 16 pictures, 10 companies, 12 outreach touches       |
-| Constraint tests       | `pnpm test:db`                                | `constraint tests: 142/142 passed`                                         |
-| Trigger mutation tests | `pnpm --filter @gap/db test:mutations`        | every disabled guard caught; baseline and restore 142/142                  |
-| Migration rollback     | `pnpm db:rollback:test`                       | up, down to 0 tables, up again: identical schema fingerprint               |
-| Backup and restore     | `pnpm --filter @gap/db test:backup-restore`   | schema fingerprint identical, every table's content hash identical         |
-| Generated DB types     | `pnpm db:types` then `git diff --exit-code …` | regenerated file identical to the committed one                            |
-| API                    | `pnpm --filter @gap/api test`                 | 25 suites, 237 passed, 1 skipped, coverage gate 80% met                    |
+| Area                   | Command                                       | Result                                                                              |
+| ---------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Install                | `pnpm install --frozen-lockfile`              | 966 packages resolved, `Done in 9.4s`                                               |
+| Migrations             | `pnpm db:migrate:deploy`                      | `Migrations complete!` (19 files: 0001–0016, 0018, 0019, 0024)                      |
+| Seed                   | `pnpm db:seed`                                | `seeded vehicles: 5`, 16 pictures, 10 companies, 12 outreach touches                |
+| Constraint tests       | `pnpm test:db`                                | `constraint tests: 142/142 passed`                                                  |
+| Trigger mutation tests | `pnpm --filter @gap/db test:mutations`        | every disabled guard caught; baseline and restore 142/142                           |
+| Migration rollback     | `pnpm db:rollback:test`                       | up, down to 0 tables, up again: identical schema fingerprint                        |
+| Backup and restore     | `pnpm --filter @gap/db test:backup-restore`   | schema fingerprint identical, every table's content hash identical                  |
+| Generated DB types     | `pnpm db:types` then `git diff --exit-code …` | regenerated file identical to the committed one                                     |
+| API                    | `pnpm --filter @gap/api test`                 | 25 suites, 237 passed, 1 skipped, coverage gate 80% met                             |
 | API contract           | `pnpm --filter @gap/api openapi:check`        | `apps/api/openapi.json matches the code (OpenAPI 3.1.0)`; Swagger UI at `/api/docs` |
-| API up                 | `pnpm --filter @gap/api dev` + `GET /health`  | `{"status":"ok","database":"up","build":"dev",…}`                          |
-| Web up                 | `pnpm --filter @gap/web dev`                  | `/ar` 200, `/en` 200, `/ar/cars` 200                                       |
-| Ingestion tests        | `pnpm test:ingestion`                         | 22 passed                                                                  |
-| Image pipeline tests   | `pnpm test:images`                            | 35 passed                                                                  |
-| Web unit tests         | `pnpm test:unit`                              | 103 passed                                                                 |
-| The pre-push gate      | `pnpm verify`                                 | green: lint, format, types, tests, contrast (25 pairings), licences, legal |
+| API up                 | `pnpm --filter @gap/api dev` + `GET /health`  | `{"status":"ok","database":"up","build":"dev",…}`                                   |
+| Web up                 | `pnpm --filter @gap/web dev`                  | `/ar` 200, `/en` 200, `/ar/cars` 200                                                |
+| Ingestion tests        | `pnpm test:ingestion`                         | 22 passed                                                                           |
+| Image pipeline tests   | `pnpm test:images`                            | 35 passed                                                                           |
+| Web unit tests         | `pnpm test:unit`                              | 103 passed                                                                          |
+| The pre-push gate      | `pnpm verify`                                 | green: lint, format, types, tests, contrast (25 pairings), licences, legal          |
 
 The full check list, including the jobs that are red on purpose, is under
 [Checks](#checks) below.
 
 ## Stack
 
-| Layer     | What                                                                      | Where                                                        |
-| --------- | ------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Web       | Next.js 15 (App Router), React 19, next-intl 4, `@gap/ui` components      | `apps/web`                                                   |
-| API       | NestJS 11, `pg` with typed raw SQL, JWT + Argon2id, helmet, throttler     | `apps/api`                                                   |
-| Database  | PostgreSQL 16, raw-SQL migrations with Up and Down, 0001–0015, 0018, 0019 | `packages/db`                                                |
-| UI        | Design tokens, components, Storybook 8 stories in AR and EN               | `packages/ui`                                                |
-| 3D studio | three.js 0.170, GLB + KTX2 assets with an LOD policy                      | `apps/web/src/app/[locale]/studio`, `apps/web/public/models` |
-| Data      | Python dataset tools, TypeScript ingestion from NHTSA vPIC                | `data/`, `tools/dataset`, `scripts/ingestion`                |
-| Checks    | GitHub Actions: 8 jobs, one evidence trail per gate                       | `.github/workflows`                                          |
+| Layer     | What                                                                            | Where                                                        |
+| --------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Web       | Next.js 15 (App Router), React 19, next-intl 4, `@gap/ui` components            | `apps/web`                                                   |
+| API       | NestJS 11, `pg` with typed raw SQL, JWT + Argon2id, helmet, throttler           | `apps/api`                                                   |
+| Database  | PostgreSQL 16, raw-SQL migrations with Up and Down, 0001–0016, 0018, 0019, 0024 | `packages/db`                                                |
+| UI        | Design tokens, components, Storybook 8 stories in AR and EN                     | `packages/ui`                                                |
+| 3D studio | three.js 0.170, GLB + KTX2 assets with an LOD policy                            | `apps/web/src/app/[locale]/studio`, `apps/web/public/models` |
+| Data      | Python dataset tools, TypeScript ingestion from NHTSA vPIC                      | `data/`, `tools/dataset`, `scripts/ingestion`                |
+| Checks    | GitHub Actions: 8 jobs, one evidence trail per gate                             | `.github/workflows`                                          |
 
 Nothing paid is used anywhere: the database is local PostgreSQL 16, the CI is GitHub Actions on the
 free plan, the fonts and 3D models are openly licensed and recorded in `docs/licenses/`.
@@ -75,7 +75,7 @@ free plan, the fonts and 3D models are openly licensed and recorded in `docs/lic
 ```
 apps/api          NestJS API: auth, vehicles, search, media, currency, contact, admin, parts, builds
 apps/web          Next.js app: [locale] routes, AR default and RTL, messages/, e2e/, public/models
-packages/db       migrations (0001-0015, 0018, 0019), seed, constraint/mutation/rollback/backup tests, generated types
+packages/db       migrations (0001-0016, 0018, 0019, 0024), seed, constraint/mutation/rollback/backup tests, generated types
 packages/ui       design tokens and components, Storybook
 packages/config   shared tsconfig
 data/             the canonical vehicle dataset: one JSON per model, exports, coverage
@@ -86,27 +86,27 @@ docs/             decisions, ADRs, architecture, ops, evidence, reports, licence
 
 ## Documentation
 
-| Document                                                                                   | What it answers                                                      |
-| ------------------------------------------------------------------------------------------ | -------------------------------------------------------------------- |
-| [docs/ONBOARDING.md](docs/ONBOARDING.md)                                                   | Day one: prerequisites, setup, first checks, first pull request      |
-| [ARCHITECTURE.md](ARCHITECTURE.md)                                                         | The pieces, the data flow, the invariants, what fails closed         |
-| [CONTRIBUTING.md](CONTRIBUTING.md)                                                         | Branch names, commits, the pull-request shape, migrations, licences  |
-| [docs/adr/README.md](docs/adr/README.md)                                                   | Every decision record in the repo, where it lives, and its status    |
-| [docs/architecture/decisions.md](docs/architecture/decisions.md)                           | The M1 decision log, D1–D14, with the evidence behind each one       |
-| [docs/architecture/data-dictionary.md](docs/architecture/data-dictionary.md)               | Tables, columns and foreign keys, generated from the schema          |
-| [docs/migrations-numbering.md](docs/migrations-numbering.md)                               | The migration number register and the rules that go with it          |
+| Document                                                                                   | What it answers                                                     |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| [docs/ONBOARDING.md](docs/ONBOARDING.md)                                                   | Day one: prerequisites, setup, first checks, first pull request     |
+| [ARCHITECTURE.md](ARCHITECTURE.md)                                                         | The pieces, the data flow, the invariants, what fails closed        |
+| [CONTRIBUTING.md](CONTRIBUTING.md)                                                         | Branch names, commits, the pull-request shape, migrations, licences |
+| [docs/adr/README.md](docs/adr/README.md)                                                   | Every decision record in the repo, where it lives, and its status   |
+| [docs/architecture/decisions.md](docs/architecture/decisions.md)                           | The M1 decision log, D1–D14, with the evidence behind each one      |
+| [docs/architecture/data-dictionary.md](docs/architecture/data-dictionary.md)               | Tables, columns and foreign keys, generated from the schema         |
+| [docs/migrations-numbering.md](docs/migrations-numbering.md)                               | The migration number register and the rules that go with it         |
 | [apps/api/openapi.json](apps/api/openapi.json)                                             | The API contract (OpenAPI 3.1); Swagger UI at `/api/docs`           |
-| [docs/ops/local-setup.md](docs/ops/local-setup.md)                                         | Local setup as it was verified in Stage 03                           |
-| [docs/ops/database-migration-and-rollback.md](docs/ops/database-migration-and-rollback.md) | How to migrate, roll back, and restore                               |
-| [docs/ops/backup-and-restore.md](docs/ops/backup-and-restore.md)                           | The backup and restore procedure and its test                        |
-| [docs/ops/backup-policy.md](docs/ops/backup-policy.md)                                     | What is backed up, where, how often, and what is kept                |
-| [docs/ops/disaster-recovery.md](docs/ops/disaster-recovery.md)                             | What to do when the database or a host is lost                       |
-| [docs/architecture/image-licensing.md](docs/architecture/image-licensing.md)               | Which pictures a page may show, and why                              |
-| [data/README.md](data/README.md)                                                           | The dataset's rules: every value has a source, `NULL` beats a guess  |
-| [scripts/ingestion/README.md](scripts/ingestion/README.md)                                 | What the ingestion pipeline writes, and what it refuses to write     |
-| [docs/legal/README.md](docs/legal/README.md)                                               | The legal drafts, their DRAFT banner, and what blocks publication    |
-| [SECURITY.md](SECURITY.md)                                                                 | Secrets, hashing, sessions, how to report a vulnerability            |
-| [CHANGELOG.md](CHANGELOG.md)                                                               | What changed, per release, with the run that proves it               |
+| [docs/ops/local-setup.md](docs/ops/local-setup.md)                                         | Local setup as it was verified in Stage 03                          |
+| [docs/ops/database-migration-and-rollback.md](docs/ops/database-migration-and-rollback.md) | How to migrate, roll back, and restore                              |
+| [docs/ops/backup-and-restore.md](docs/ops/backup-and-restore.md)                           | The backup and restore procedure and its test                       |
+| [docs/ops/backup-policy.md](docs/ops/backup-policy.md)                                     | What is backed up, where, how often, and what is kept               |
+| [docs/ops/disaster-recovery.md](docs/ops/disaster-recovery.md)                             | What to do when the database or a host is lost                      |
+| [docs/architecture/image-licensing.md](docs/architecture/image-licensing.md)               | Which pictures a page may show, and why                             |
+| [data/README.md](data/README.md)                                                           | The dataset's rules: every value has a source, `NULL` beats a guess |
+| [scripts/ingestion/README.md](scripts/ingestion/README.md)                                 | What the ingestion pipeline writes, and what it refuses to write    |
+| [docs/legal/README.md](docs/legal/README.md)                                               | The legal drafts, their DRAFT banner, and what blocks publication   |
+| [SECURITY.md](SECURITY.md)                                                                 | Secrets, hashing, sessions, how to report a vulnerability           |
+| [CHANGELOG.md](CHANGELOG.md)                                                               | What changed, per release, with the run that proves it              |
 
 ## The API contract (OpenAPI 3.1)
 
@@ -201,7 +201,10 @@ Hosted, on every pull request (`.github/workflows/ci.yml`, 8 jobs):
 The required set is `.gate-config/merge-ready-criteria.yaml`. The job names in that file are the
 check names GitHub reports, which is why the `Database` job still says "87 constraint tests" while
 the suite itself runs 142: renaming a job changes the name of a required check, so the label moves
-only together with that file.
+only together with that file. The same file still lists `Web build + Storybook`, `axe WCAG 2.2 and
+Lighthouse CI` and `Admin console e2e` under `known_debt_jobs`, and says touching one of them in
+another work package is a scope violation: that list records what the gate does, not whether a job is
+green today.
 
 All eight jobs are green on the base commit `22e8f110` (CI run 49640596646). They were not always:
 the Storybook `axe` step and `Admin console e2e` were red for weeks and went green with #204. A red

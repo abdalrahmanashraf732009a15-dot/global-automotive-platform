@@ -28,10 +28,11 @@ that pretends otherwise.
 | [ADR-S03](ADR-S03-db-types.md)                 | Database types generated with kysely-codegen (stage-scoped number)              | PROPOSED | 2026-12-03 |
 
 An ADR file carries: the status and the date in its first lines, `Context`, `Decision`,
-`Consequences`, the evidence behind it, and how to reverse it. ADR-0018, ADR-0021 and ADR-0022 follow
-that shape; ADR-S03 states why it is removable in one commit.
+`Consequences`, the evidence behind it, and how to reverse it. ADR-0018 is the one file that carries
+all five sections; ADR-0021 and ADR-0022 carry `Context`, `Decision`, `Consequences` and a source or
+reference list, with no evidence or reversal section; ADR-S03 states why it is removable in one commit.
 
-## The M1 decision log (D1–D13)
+## The M1 decision log (D1–D14)
 
 One table in [docs/architecture/decisions.md](../architecture/decisions.md), with the enforcement
 place named for each row. Read it before changing anything about data, verification or licences.
@@ -53,7 +54,7 @@ place named for each row. Read it before changing anything about data, verificat
 | D13 | The legal documents are drafts, not published policy                                                   | recorded |
 | D14 | The company registry and its outreach record are tables, and the admin API reads the database          | accepted |
 
-All thirteen rows, with the evidence and the enforcement place, are in
+All fourteen rows, with the evidence and the enforcement place, are in
 [docs/architecture/decisions.md](../architecture/decisions.md).
 
 ## The Stage 02 decision list (D-02-01 … D-02-06)

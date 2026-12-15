@@ -10,8 +10,8 @@ A pnpm monorepo. `apps/web` is a Next.js 15 app that renders Arabic first (RTL) 
 `next-intl` messages; its server components read the catalogue from the NestJS API in `apps/api`,
 and read one thing directly from PostgreSQL: which pictures a page may show. The API is a set of
 NestJS modules over `pg` with typed raw SQL, and PostgreSQL 16 is the only source of catalogue facts.
-`packages/db` owns the schema (raw-SQL migrations with Up and Down blocks: 0001–0015, 0018, 0019;
-0016–0017 are reserved for other work packages and are not on this branch), the seed, and
+`packages/db` owns the schema (raw-SQL migrations with Up and Down blocks: 0001–0016, 0018, 0019, 0024;
+0017 was reserved and never written, and 0024 is the register's next free number), the seed, and
 the tests that keep the schema's guards honest. Data enters through two paths, both of which refuse a
 value without a citable source: the committed dataset under `data/` (Python gates) and the ingestion
 pipeline from NHTSA vPIC (TypeScript gates). Every asset carries a licence record, and the database
@@ -31,7 +31,7 @@ flowchart LR
   subgraph datawork["Data work (CI-gated)"]
     ING["scripts/ingestion<br/>ingest-nhtsa.ts"]
     DS["data/vehicles/*.json<br/>tools/dataset export + gates"]
-    MIG["packages/db/migrations<br/>0001-0015, 0018, 0019 raw SQL"]
+    MIG["packages/db/migrations<br/>0001-0016, 0018, 0019, 0024 raw SQL"]
     SEED["packages/db/seed<br/>5 vehicles + image registry"]
   end
 
@@ -92,7 +92,7 @@ identity. See decisions D3 and D4.
 
 ### 3. A page reads
 
-- **Through the API.** `apps/web/src/lib/api.ts` calls the API over HTTP (`API_URL`, 60 s timeout):
+- **Through the API.** `apps/web/src/lib/api.ts` calls the API over HTTP (`API_URL`, 5 s timeout, `API_TIMEOUT_MS = 5000`):
   vehicle list and detail, search, currency, contact, auth, builds, studio presets. The API's services
   run typed raw SQL over `pg`; there is no ORM and no second datastore.
 - **Through the database, once.** `apps/web/src/lib/image-display-db.ts` reads `media_assets`
@@ -132,27 +132,27 @@ gate refuses the build or the start with a message naming what is missing. The w
 
 ## Runtime
 
-| Process    | Port | Started by                        | Notes                                                                           |
-| ---------- | ---- | --------------------------------- | ------------------------------------------------------------------------------- |
-| Web        | 3000 | `pnpm --filter @gap/web dev`      | `/ar` (default, RTL) and `/en`                                                  |
-| API        | 4000 | `pnpm --filter @gap/api dev`      | `/health`, `/api/docs` (Swagger UI), `/api/docs-json`, `/vehicles`, …                                 |
-| PostgreSQL | 5432 | `docker compose up -d`            | PostgreSQL 16; any PG 16 server works                                           |
-| Redis      | 6379 | `docker compose up -d`            | optional locally: the rate limiter fails open and logs `rate_limit_store_error` |
-| Storybook  | 6006 | `pnpm --filter @gap/ui storybook` | AR and EN stories                                                               |
+| Process    | Port | Started by                        | Notes                                                                                    |
+| ---------- | ---- | --------------------------------- | ---------------------------------------------------------------------------------------- |
+| Web        | 3000 | `pnpm --filter @gap/web dev`      | `/ar` (default, RTL) and `/en`                                                           |
+| API        | 4000 | `pnpm --filter @gap/api dev`      | `/health`, `/api/docs` (Swagger UI), `/api/docs-json`, `/vehicles`, …                    |
+| PostgreSQL | 5432 | `docker compose up -d`            | PostgreSQL 16; any PG 16 server works                                                    |
+| Redis      | 6379 | `docker compose up -d`            | optional for browsing: store errors are open on public routes, closed (503) on `/auth/*` |
+| Storybook  | 6006 | `pnpm --filter @gap/ui storybook` | AR and EN stories                                                                        |
 
 ## What fails closed, and what does not
 
-| Behaviour                                       | Direction                                                            | Where                                                                   |
-| ----------------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| A picture without an approved licence           | refused                                                              | `trg_media_display_guard`, `license_is_approved()`                      |
-| A page whose database is unreachable            | placeholder, not the picture                                         | `image-display-db.ts`                                                   |
-| A public build without the licensed-assets flag | build/start refused                                                  | `check-phase.mjs`, `phase.ts`                                           |
-| A verified row without a reviewer               | refused                                                              | `vdv_require_approval`, `fn_approve_verified`                           |
-| A row with no source                            | refused                                                              | `data_sources.url NOT NULL`, the ingestion registry, `validate-data.ts` |
-| The rate limiter without Redis                  | **fails open**, and logs `rate_limit_store_error` with policy `open` | `apps/api/src/common/throttle`                                          |
+| Behaviour                                       | Direction                                                                       | Where                                                                   |
+| ----------------------------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| A picture without an approved licence           | refused                                                                         | `trg_media_display_guard`, `license_is_approved()`                      |
+| A page whose database is unreachable            | placeholder, not the picture                                                    | `image-display-db.ts`                                                   |
+| A public build without the licensed-assets flag | build/start refused                                                             | `check-phase.mjs`, `phase.ts`                                           |
+| A verified row without a reviewer               | refused                                                                         | `vdv_require_approval`, `fn_approve_verified`                           |
+| A row with no source                            | refused                                                                         | `data_sources.url NOT NULL`, the ingestion registry, `validate-data.ts` |
+| The rate-limit store (Redis) down               | route-aware: public routes keep serving (`open`, logged), `/auth/*` answers 503 | `store-error.ts`, `throttle.guard.ts`                                   |
 
-The last row is a deliberate trade for local development, and it is the one place where the system
-keeps serving without its dependency. Do not copy it into a new subsystem without deciding it again.
+That row is a deliberate trade: availability wins on public pages, brute-force protection wins on
+credentials. Do not copy either half into a new subsystem without deciding it again.
 
 ## Where to go next
 

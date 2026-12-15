@@ -29,8 +29,11 @@ You need:
 - **PostgreSQL 16**, one of: Docker (`docker compose up -d`, the documented path) or any PostgreSQL
   16 server you already run. PostgreSQL 14 or 15 is not supported: the schema and the migration
   chain are tested against 16, and the backup test compares against `pg_dump` 16.
-- Optional: **Redis 7** (`docker compose up -d` starts it). Without Redis the API still works: the
-  rate limiter fails open and logs `rate_limit_store_error` with policy `open`.
+- Optional: **Redis 7** (`docker compose up -d` starts it). Redis is optional for browsing and required
+  for signing in: while the rate-limit store is unreachable the API keeps serving public routes and logs
+  `rate_limit_store_error` with policy `open`, but it closes `/auth/*` with
+  `503 RATE_LIMIT_STORE_UNAVAILABLE` (`apps/api/src/common/throttle/store-error.ts`). Start Redis
+  before step 6, or leave `REDIS_URL` unset so there is no store to fail.
 - Optional: **Docker**, only for the database.
 
 ```bash
@@ -112,10 +115,10 @@ set -a; . ./.env; set +a
 pnpm db:migrate:deploy
 ```
 
-Expected: the migrations print their SQL and end with `Migrations complete!`. That applies the 17
-migration files on this branch: 0001–0015, 0018 and 0019. (0016–0017 are reserved in the register for
-other work packages and are not on this branch; a gap in the numbers is the register working, not a
-missing file.)
+Expected: the migrations print their SQL and end with `Migrations complete!`. That applies the 19
+migration files on this branch: 0001–0016, 0018, 0019 and 0024. (0017 was reserved for the image
+cleanup and never written, so it stays a gap: the register working, not a missing file. 0024 is the
+first number free after 0023, which WP21 holds.)
 
 ```bash
 pnpm db:seed
@@ -161,7 +164,8 @@ curl -s -o /dev/null -w '%{http_code}\n' localhost:4000/api/docs  # 200, Swagger
 curl -s -o /dev/null -w '%{http_code}\n' localhost:4000/vehicles  # 200
 ```
 
-Without Redis the first request logs `rate_limit_store_error` with `"policy":"open"`. That is the
+Without Redis the first public request logs `rate_limit_store_error` with `"policy":"open"` (sign-in
+is the exception, see step 6). That is the
 documented behaviour, not a failure.
 
 ```bash
@@ -182,7 +186,8 @@ localhost:4000/health`.
 
 ## 6. Create an account and sign in
 
-There is no public sign-up. Accounts are created by an admin command:
+Redis must be running for this step: sign-in is on `/auth/*`, which the rate limiter closes with a 503
+when its store is unreachable (step 4 says how). Accounts are created by an admin command:
 
 ```bash
 CREATE_USER_PASSWORD='choose-12-or-more-chars' \
@@ -217,7 +222,7 @@ set -a; . ./.env; set +a
 pnpm test:db                                   # constraint tests: 142/142 passed
 pnpm --filter @gap/db test:mutations           # every disabled guard caught
 pnpm db:rollback:test                          # up, down to 0 tables, up again: same fingerprint
-pnpm --filter @gap/db test:seed                # 21 checks passed
+pnpm --filter @gap/db test:seed                # 21 PASS lines
 pnpm --filter @gap/api test                    # 25 suites, 237 passed, 1 skipped, 80% gate met
 ```
 
@@ -274,6 +279,7 @@ on the exact head SHA, and do not change `.github/workflows/ci.yml`,
 | `pnpm run doctor` exits 1                                     | something it checks is down (often Redis, API or Web) | expected until those run; read the lines it prints                             |
 | Web renders but lists are empty                               | the web app cannot reach the API                      | `curl localhost:4000/health`; check `API_URL` and `NEXT_PUBLIC_API_URL`        |
 | `rate_limit_store_error … "policy":"open"` in the API log     | Redis is not running                                  | expected locally; start Redis if you are testing rate limits                   |
+| Sign-in answers `503 RATE_LIMIT_STORE_UNAVAILABLE`            | `REDIS_URL` is set and Redis is not running           | `docker compose up -d` (starts Redis), or unset `REDIS_URL`                    |
 | `pg_dump: error: server version: 16.x; pg_dump version: 14.x` | client and server majors differ                       | use `pg_dump` 16, or the Docker image's client                                 |
 | `Ignored build scripts: … argon2 …`                           | pnpm 10 does not run dependency scripts by default    | expected; the checks pass without it                                           |
 | Port already in use on 3000 or 4000                           | another process holds it                              | stop it, or change `API_PORT` and the web port together                        |

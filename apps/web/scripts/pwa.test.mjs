@@ -163,6 +163,17 @@ test('the offline page is a real page with no network dependency, Arabic first',
   assert.match(offline, /<meta name="robots" content="noindex"/);
 });
 
+test('the sign-in and admin pages never register the worker', () => {
+  const component = read('src', 'components', 'ServiceWorkerRegister.tsx');
+  const workerSource = read('src', 'app', 'sw.ts');
+  const fromComponent = /const SESSION_PAGE = (\/.*\/);/.exec(component)?.[1];
+  const fromWorker = /const NEVER_CACHE_NAVIGATION = (\/.*\/);/.exec(workerSource)?.[1];
+  assert.ok(fromComponent, 'the component has no session-page list');
+  assert.ok(fromWorker, 'the worker has no session-page list');
+  assert.equal(fromComponent, fromWorker, 'the two lists must be the same rule');
+  assert.match(component, /if \(SESSION_PAGE\.test\(window\.location\.pathname\)\) return;/);
+});
+
 test('registration waits for load and runs only in a production build', () => {
   const component = read('src', 'components', 'ServiceWorkerRegister.tsx');
   assert.match(component, /addEventListener\('load', register/);

@@ -14,10 +14,20 @@ import { useEffect } from 'react';
  * The component renders nothing, so the markup is identical with and without it
  * and the server HTML needs no client counterpart.
  */
+/**
+ * Pages that belong to one session. The worker does not intercept them either
+ * (src/app/sw.ts has the same list): registering it from a sign-in page is what
+ * puts a worker in front of the request that signs a user in, and Safari hands
+ * those requests to the worker rather than to the page. The two lists are
+ * checked against each other in scripts/pwa.test.mjs.
+ */
+const SESSION_PAGE = /^\/(?:en|ar)\/(?:admin|login)(?:\/|$)/;
+
 export function ServiceWorkerRegister() {
   useEffect(() => {
     if (process.env.NODE_ENV !== 'production') return;
     if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+    if (SESSION_PAGE.test(window.location.pathname)) return;
 
     const register = () => {
       navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {

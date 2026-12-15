@@ -25,7 +25,13 @@
 exceptions:
   - route: /[locale]
     limit: 122
-    reason: 'FeaturedVehicles added 16kB. Actual size 122kB. Old baseline 106kB was pre-FeaturedVehicles.'
+    reason: 'FeaturedVehicles added 16kB; actual size 122kB; old baseline 106kB outdated'
+    review_when: 'M2 WP12-WP23'
+    approved_by: Supervisor
+    approved_at: 2026-12-15
+  - route: /[locale]/contact
+    limit: 117
+    reason: 'contact form + PATCH + validation added 14kB'
     review_when: 'M2 WP12-WP23'
     approved_by: Supervisor
     approved_at: 2026-12-15

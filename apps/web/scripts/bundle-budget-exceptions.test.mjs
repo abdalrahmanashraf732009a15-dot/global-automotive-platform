@@ -136,14 +136,19 @@ test('a malformed date, an unknown field and a duplicate route fail', () => {
   assert.throws(() => parseBundleBudgetExceptions(yaml(entry(), entry())), /listed twice/);
 });
 
-test('the repository file accepts the homepage at 122 kB and nothing else', () => {
+test('the repository file accepts the homepage at 122 kB and the contact page at 117 kB', () => {
   const file = fileURLToPath(
     new URL('../../../.gate-config/bundle-budget-exceptions.yaml', import.meta.url),
   );
   const exceptions = loadBundleBudgetExceptions(file);
-  assert.deepEqual([...exceptions.keys()], ['/[locale]']);
-  const only = exceptions.get('/[locale]');
-  assert.equal(only.limit, 122);
-  assert.equal(only.approved_by, 'Supervisor');
-  assert.equal(only.review_when, 'M2 WP12-WP23');
+  assert.deepEqual([...exceptions.keys()], ['/[locale]', '/[locale]/contact']);
+  for (const [route, limit] of [
+    ['/[locale]', 122],
+    ['/[locale]/contact', 117],
+  ]) {
+    const entry = exceptions.get(route);
+    assert.equal(entry.limit, limit);
+    assert.equal(entry.approved_by, 'Supervisor');
+    assert.equal(entry.review_when, 'M2 WP12-WP23');
+  }
 });

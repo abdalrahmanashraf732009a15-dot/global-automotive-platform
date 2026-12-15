@@ -11,12 +11,12 @@
     "lint": "eslint .",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "pnpm -r --if-present typecheck && pnpm --filter @gap/db exec tsc -p ../../scripts/ingestion/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/images/tsconfig.json",
+    "typecheck": "pnpm -r --if-present typecheck && pnpm --filter @gap/db exec tsc -p ../../scripts/ingestion/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/images/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/company/tsconfig.json",
     "db:migrate:deploy": "pnpm --filter @gap/db migrate:up",
     "db:seed": "pnpm --filter @gap/db seed",
     "test:db": "pnpm --filter @gap/db test:constraints",
     "db:rollback:test": "pnpm --filter @gap/db test:rollback",
-    "test": "pnpm -r --if-present test && pnpm test:ingestion && pnpm test:images",
+    "test": "pnpm -r --if-present test && pnpm test:ingestion && pnpm test:images && pnpm test:company",
     "build": "pnpm -r --if-present build",
     "build:real-device": "node tools/real-device/build.mjs",
     "dev": "pnpm -r --parallel --if-present dev",
@@ -39,7 +39,8 @@
     "validate:licenses": "pnpm --dir packages/db exec tsx ../../scripts/validate-licenses.ts",
     "test:licenses": "node --import tsx --test tools/licenses/license-check.spec.ts",
     "test:images": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/images/tests/*.test.ts",
-    "python:deps": "python3 tools/ci/python-deps.py"
+    "python:deps": "python3 tools/ci/python-deps.py",
+    "test:company": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/company/*.test.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

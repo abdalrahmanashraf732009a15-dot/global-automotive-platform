@@ -27,3 +27,6 @@ docs/reports/evidence/wp2/ingest-manifest-*.json
 # The image inventory is written by scripts/images/audit-licenses.ts on every run,
 # in CI too, so it is kept exactly as the script writes it.
 docs/reports/image-inventory.json
+# The merge-ready rule is quoted verbatim from the reviewer's approval, so its
+# bytes are kept as written rather than reformatted by prettier.
+.gate-config/merge-ready-criteria.yaml

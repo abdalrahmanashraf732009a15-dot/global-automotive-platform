@@ -24,7 +24,7 @@
     "audit:licenses": "tsx scripts/images/audit-licenses.ts",
     "check:image-licences": "tsx scripts/check-license-compliance.ts",
     "doctor": "node tools/doctor.mjs",
-    "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm check:contrast && pnpm check:licenses",
+    "verify": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm check:contrast && pnpm check:licenses && pnpm check:legal",
     "db:types": "pnpm --filter @gap/db db:types",
     "check:bidi": "node tools/i18n/check-bidi.mjs",
     "check:phase": "node apps/web/scripts/check-phase.mjs",

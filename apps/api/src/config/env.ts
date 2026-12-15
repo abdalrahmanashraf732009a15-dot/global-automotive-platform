@@ -62,6 +62,12 @@ export interface AppConfig {
    */
   vapid: VapidConfig | null;
   /**
+   * Sentry-protocol DSN for error tracking. Null = no network: errors are
+   * written to the structured log in the same event shape. Any self-hosted
+   * Sentry or GlitchTip is free; no paid service is involved either way.
+   */
+  sentryDsn: string | null;
+  /**
    * Seconds an in-process cache may answer a cacheable public read from memory.
    * 0 turns the in-process layer off and leaves only the Cache-Control header.
    * Never larger than the route's own max-age; the smaller of the two wins.
@@ -112,6 +118,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     buildSha: env.BUILD_SHA ?? 'dev',
     logLevel: env.LOG_LEVEL ?? 'info',
     vapid: vapidFromEnv(env),
+    sentryDsn: env.SENTRY_DSN?.trim() ? env.SENTRY_DSN.trim() : null,
     cacheTtlSeconds: intRange('API_CACHE_TTL_SECONDS', env.API_CACHE_TTL_SECONDS, 10, 0, 3600),
   };
 }

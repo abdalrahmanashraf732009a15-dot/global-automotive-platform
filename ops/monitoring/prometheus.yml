@@ -1,0 +1,33 @@
+# Prometheus configuration for the local stack in docker-compose.monitoring.yml.
+#
+# One job: the API's own /metrics. The route is exempt from the API's rate
+# limiter on purpose, so a scrape can never be answered with 429.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    service: gap-api
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ['alertmanager:9093']
+
+scrape_configs:
+  # The API on the host (docker compose maps host.docker.internal to it).
+  - job_name: gap-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ['host.docker.internal:4000']
+        labels:
+          service: gap-api
+          env: local
+
+  # Prometheus itself, so a failing scrape of the API is distinguishable from a
+  # Prometheus that is not running.
+  - job_name: prometheus
+    static_configs:
+      - targets: ['localhost:9090']

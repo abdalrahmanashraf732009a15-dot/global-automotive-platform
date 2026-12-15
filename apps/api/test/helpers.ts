@@ -38,6 +38,7 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
     trustProxyHops: 1,
     buildSha: 'test-sha',
     logLevel: 'info',
+    sentryDsn: null,
     /* Off in tests: a spec that uploads media and then reads the same car back
        must see its own write, not a body cached a moment earlier. The cache
        layer is covered by its own spec, which turns it on deliberately. */

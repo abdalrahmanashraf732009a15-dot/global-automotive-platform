@@ -214,6 +214,8 @@ describe('API contract vs apps/api/openapi.json', () => {
 
     const health = await request(http).get('/health').expect(200);
     check('GET', '/health', 200, health.body);
+    const live = await request(http).get('/health/live').expect(200);
+    check('GET', '/health/live', 200, live.body);
 
     const list = await request(http).get('/vehicles').expect(200);
     check('GET', '/vehicles', 200, list.body);

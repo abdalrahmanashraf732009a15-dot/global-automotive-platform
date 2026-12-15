@@ -62,6 +62,20 @@ export interface AppConfig {
    */
   vapid: VapidConfig | null;
   /**
+   * Sentry-protocol DSN for error tracking. Null = no network: errors are
+   * written to the structured log in the same event shape. Any self-hosted
+   * Sentry or GlitchTip is free; no paid service is involved either way.
+   */
+  sentryDsn: string | null;
+  /**
+   * How many migrations this build expects to be applied. Null = count the
+   * files in packages/db/migrations, which is available in the repository and
+   * in CI; a deployment that ships only the built API sets MIGRATIONS_EXPECTED.
+   */
+  expectedMigrations: number | null;
+  /** Directory holding this build's migration files, counted when MIGRATIONS_EXPECTED is unset. */
+  migrationsDir: string;
+  /**
    * Seconds an in-process cache may answer a cacheable public read from memory.
    * 0 turns the in-process layer off and leaves only the Cache-Control header.
    * Never larger than the route's own max-age; the smaller of the two wins.
@@ -112,6 +126,12 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     buildSha: env.BUILD_SHA ?? 'dev',
     logLevel: env.LOG_LEVEL ?? 'info',
     vapid: vapidFromEnv(env),
+    sentryDsn: env.SENTRY_DSN?.trim() ? env.SENTRY_DSN.trim() : null,
+    expectedMigrations: env.MIGRATIONS_EXPECTED?.trim()
+      ? intAtLeast('MIGRATIONS_EXPECTED', env.MIGRATIONS_EXPECTED, 1, 1)
+      : null,
+    migrationsDir:
+      env.MIGRATIONS_DIR?.trim() || resolve(__dirname, '../../../../packages/db/migrations'),
     cacheTtlSeconds: intRange('API_CACHE_TTL_SECONDS', env.API_CACHE_TTL_SECONDS, 10, 0, 3600),
   };
 }

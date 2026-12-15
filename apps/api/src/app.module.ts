@@ -15,11 +15,12 @@ import { BuildsModule } from './builds/builds.module';
 import { CurrencyModule } from './currency/currency.module';
 import { StudioModule } from './studio/studio.module';
 import { ClientThrottlerGuard } from './common/throttle.guard';
+import { RATE_LIMIT_REDIS } from './common/throttle/redis-token';
 import { PublicCacheInterceptor } from './common/public-cache';
 import { RedisThrottlerStorage, createRateLimitRedis } from './common/throttle/redis-store';
 import type Redis from 'ioredis';
 
-export const RATE_LIMIT_REDIS = Symbol('RATE_LIMIT_REDIS');
+export { RATE_LIMIT_REDIS };
 
 /** Connects the rate limit Redis client during app init and closes it on shutdown. */
 @Injectable()
@@ -39,7 +40,7 @@ import { CommunityModule } from './community/community.module';
 import { ContactModule } from './contact/contact.module';
 import { APP_CONFIG, AppConfig } from './config/env';
 import { DbModule } from './db/db.module';
-import { HealthModule } from './health/health.module';
+import { MonitoringModule } from './monitoring/monitoring.module';
 import { LicensesModule } from './licenses/licenses.module';
 import { MarketplaceModule } from './marketplace/marketplace.module';
 import { MediaModule } from './media/media.module';
@@ -64,7 +65,7 @@ export class AppModule {
         { provide: RATE_LIMIT_REDIS, useValue: rateLimitRedis },
         RateLimitRedisLifecycle,
       ],
-      exports: [APP_CONFIG],
+      exports: [APP_CONFIG, RATE_LIMIT_REDIS],
       imports: [
         ThrottlerModule.forRoot({
           throttlers: [{ name: 'default', ttl: 60_000, limit: cfg.rateLimitPerMinute }],
@@ -80,7 +81,7 @@ export class AppModule {
         VdvModule,
         MediaModule,
         LicensesModule,
-        HealthModule,
+        MonitoringModule,
         PartsModule,
         MarketplaceModule,
         CommunityModule,

@@ -162,10 +162,29 @@ describe('security layer (WP24)', () => {
       .expect(200);
     const rt = cookieValue(login.headers['set-cookie'], 'gap_rt') as string;
     const csrf = await csrfToken(http());
+    // The CORS allowlist runs first, so an origin that is not on it is refused there:
+    // the request never reaches the CSRF check with a token it could satisfy.
     const refused = await request(http())
       .post('/auth/refresh')
       .set('Cookie', `gap_rt=${rt}; gap_csrf=${csrf}`)
       .set('Origin', 'https://evil.example')
+      .set('X-CSRF-Token', csrf)
+      .expect(403);
+    expect(refused.body.code).toBe('CORS_ORIGIN_DENIED');
+  });
+
+  it('refuses a write the browser marks cross-site even without an Origin header', async () => {
+    const login = await request(http())
+      .post('/auth/login')
+      .set('X-Forwarded-For', '10.40.0.10')
+      .send({ email: 'wp24@example.test', password: PW })
+      .expect(200);
+    const rt = cookieValue(login.headers['set-cookie'], 'gap_rt') as string;
+    const csrf = await csrfToken(http());
+    const refused = await request(http())
+      .post('/auth/refresh')
+      .set('Cookie', `gap_rt=${rt}; gap_csrf=${csrf}`)
+      .set('Sec-Fetch-Site', 'cross-site')
       .set('X-CSRF-Token', csrf)
       .expect(403);
     expect(refused.body.code).toBe('CSRF_ORIGIN_REJECTED');

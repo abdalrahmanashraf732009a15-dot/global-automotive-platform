@@ -81,6 +81,51 @@ try {
   const viol = await q('SELECT count(*)::int n FROM v_content_level_violations');
   checks.push(['v_content_level_violations is empty', viol[0].n === 0]);
 
+  /* WP17 (0015): the ten companies of scripts/company/company-registry.ts, and
+     every message docs/reports/contact-log.json records - the eleven that went out
+     on 2026-12-08 and the one reply - are in the database. A company with no touch
+     would be a row the outreach record does not reach, and the requirement is that
+     the ten are connected to it. No follow-up is seeded: no one has decided how
+     long to wait, so the queue is empty because it is empty. */
+  const outreach = await q(
+    `SELECT (SELECT count(*) FROM companies)::int AS companies,
+            (SELECT count(*) FROM company_outreach WHERE kind = 'touch')::int AS touches,
+            (SELECT count(*) FROM company_outreach WHERE kind = 'follow_up')::int AS follow_ups,
+            (SELECT count(*) FROM companies c
+              WHERE NOT EXISTS (SELECT 1 FROM company_outreach o WHERE o.company_id = c.id))::int
+              AS without_outreach`,
+  );
+  checks.push([
+    `ten companies are seeded (got ${outreach[0].companies})`,
+    outreach[0].companies === 10,
+  ]);
+  checks.push([
+    `every company is connected to the outreach record (${outreach[0].without_outreach} without a touch)`,
+    outreach[0].without_outreach === 0,
+  ]);
+  checks.push([
+    `twelve touches: the eleven messages and the one reply (got ${outreach[0].touches})`,
+    outreach[0].touches === 12,
+  ]);
+  checks.push([
+    `no follow-up is seeded, because no one has decided the wait (got ${outreach[0].follow_ups})`,
+    outreach[0].follow_ups === 0,
+  ]);
+  const mercedes = await q(
+    `SELECT data_rights, image_rights, model_3d_rights, outreach_status FROM companies WHERE id = 'mercedes-benz'`,
+  );
+  checks.push([
+    'Mercedes-Benz keeps its descriptive data and its refused images, as the 2026-12-09 answer decided',
+    mercedes[0]?.data_rights === 'allowed' &&
+      mercedes[0]?.image_rights === 'rejected' &&
+      mercedes[0]?.model_3d_rights === 'rejected' &&
+      mercedes[0]?.outreach_status === 'rejected',
+  ]);
+  checks.push([
+    'the seed CLI reports the companies it wrote',
+    /seeded companies: 10/.test(cliOut) && /recorded outreach touches: 12/.test(cliOut),
+  ]);
+
   // 3. provenance beyond the configuration row
   const deepSrc = await q(
     `SELECT
@@ -105,6 +150,14 @@ try {
   checks.push([
     `re-running the seed adds nothing (${again.vehicles}, ${vc2[0].n})`,
     vc2[0].n === 5,
+  ]);
+  const outreachAgain = await q(
+    `SELECT (SELECT count(*) FROM companies)::int AS companies,
+            (SELECT count(*) FROM company_outreach)::int AS rows`,
+  );
+  checks.push([
+    `re-running the seed adds no company and no touch (${outreachAgain[0].companies}, ${outreachAgain[0].rows})`,
+    outreachAgain[0].companies === 10 && outreachAgain[0].rows === 12,
   ]);
 
   // 5. documented behaviour, so it cannot change silently: the seed does not repair a gap.

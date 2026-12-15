@@ -24,6 +24,11 @@ export const OUTREACH_CHANNELS = ['email', 'phone', 'contact-form', 'in-person',
 
 export type OutreachChannel = (typeof OUTREACH_CHANNELS)[number];
 
+/** Which way the touch went. A reply is a touch too: it is the one that matters. */
+export const OUTREACH_DIRECTIONS = ['outbound', 'inbound'] as const;
+
+export type OutreachDirection = (typeof OUTREACH_DIRECTIONS)[number];
+
 export type OutreachTouch = {
   company_id: string;
   channel: OutreachChannel;
@@ -31,6 +36,12 @@ export type OutreachTouch = {
   sent_on: string;
   /** Where it went: an address, a number, or the office it was addressed to. */
   contact: string;
+  /**
+   * `outbound` for a message we sent, `inbound` for one that came back. Absent in a
+   * tracker written before 2026-12-15 means `outbound`, which is what every touch in
+   * it was; `recordTouch` fills it in so the value it returns always carries one.
+   */
+  direction?: OutreachDirection;
   subject?: string;
   notes?: string;
 };
@@ -83,6 +94,9 @@ export function recordTouch(
   if (!OUTREACH_CHANNELS.includes(touch.channel)) {
     throw new Error(`unknown channel ${String(touch.channel)}`);
   }
+  if (touch.direction !== undefined && !OUTREACH_DIRECTIONS.includes(touch.direction)) {
+    throw new Error(`unknown direction ${String(touch.direction)}`);
+  }
   if (!isIsoDate(touch.sent_on)) throw new Error(`sent_on is not a calendar day: ${touch.sent_on}`);
   if (touch.sent_on > today) {
     throw new Error(
@@ -104,7 +118,10 @@ export function recordTouch(
       `the same ${touch.channel} to ${touch.contact} on ${touch.sent_on} is already recorded`,
     );
   }
-  return { ...tracker, touches: [...tracker.touches, touch] };
+  return {
+    ...tracker,
+    touches: [...tracker.touches, { ...touch, direction: touch.direction ?? 'outbound' }],
+  };
 }
 
 /**
@@ -146,6 +163,17 @@ export function lastTouch(tracker: OutreachTracker, companyId: string): Outreach
     if (!latest || touch.sent_on >= latest.sent_on) latest = touch;
   }
   return latest;
+}
+
+/**
+ * Every touch with one company, oldest first, with the direction each one went.
+ * The order a person reads a conversation in; `lastTouch` answers the other question.
+ */
+export function touchHistory(tracker: OutreachTracker, companyId: string): OutreachTouch[] {
+  return tracker.touches
+    .filter((touch) => touch.company_id === companyId)
+    .map((touch) => ({ ...touch, direction: touch.direction ?? 'outbound' }))
+    .sort((a, b) => a.sent_on.localeCompare(b.sent_on));
 }
 
 /** The open follow-up for one company, or `undefined`. */
@@ -208,6 +236,9 @@ export function validateTracker(
       problems.push(`unknown company ${touch.company_id}`);
     if (!OUTREACH_CHANNELS.includes(touch.channel)) {
       problems.push(`unknown channel ${String(touch.channel)}`);
+    }
+    if (touch.direction !== undefined && !OUTREACH_DIRECTIONS.includes(touch.direction)) {
+      problems.push(`unknown direction ${String(touch.direction)}`);
     }
     if (!isIsoDate(touch.sent_on)) problems.push(`bad sent_on ${touch.sent_on}`);
     else if (touch.sent_on > today) problems.push(`sent_on ${touch.sent_on} is in the future`);

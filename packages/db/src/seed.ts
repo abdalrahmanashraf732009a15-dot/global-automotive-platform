@@ -221,7 +221,116 @@ async function seedPictures(c: pg.Client): Promise<{ rows: number; displayed: nu
   };
 }
 
-export async function seed(url: string): Promise<{ vehicles: number; pictures: number }> {
+/* ------------------------------------------------------------------------- */
+/* The companies and their outreach record (M2 WP17, migration 0015)          */
+/*                                                                            */
+/* Ten companies and every message docs/reports/contact-log.json records. The  */
+/* data is packages/db/seed/companies.json, generated from                       */
+/* scripts/company/company-registry.ts and the contact log;                      */
+/* scripts/company/seed-data.test.ts fails when the file and the registry        */
+/* disagree. Nothing is invented here: a company is written with the rights the  */
+/* registry records, and a touch is written only for a message the log has,      */
+/* with its own date, address and direction.                                     */
+/*                                                                            */
+/* No follow-up is seeded. The WP10 report says no one has decided how long to   */
+/* wait for the nine that never answered, and a seeded date would be a decision  */
+/* the project has not made. The queue starts empty because it is empty.         */
+/* ------------------------------------------------------------------------- */
+interface SeedCompany {
+  id: string;
+  name_en: string;
+  name_ar: string;
+  country: string;
+  website: string;
+  data_rights: string;
+  image_rights: string;
+  model_3d_rights: string;
+  outreach_status: string;
+  notes: string;
+}
+
+interface SeedTouch {
+  company_id: string;
+  direction: string;
+  channel: string;
+  occurred_on: string;
+  contact: string;
+  subject?: string;
+  notes?: string;
+}
+
+async function seedCompanies(c: pg.Client): Promise<{ companies: number; touches: number }> {
+  const data = JSON.parse(
+    readFileSync(fileURLToPath(new URL('../seed/companies.json', import.meta.url)), 'utf8'),
+  ) as { companies: SeedCompany[]; touches: SeedTouch[] };
+  await c.query('BEGIN');
+  try {
+    for (const co of data.companies) {
+      /* Upsert, not insert-and-skip: the registry is the source for the rights and
+         the notes, no API path writes these columns today, so this script is the
+         only writer and a second run has to be able to reconcile a changed
+         registry. */
+      await c.query(
+        `INSERT INTO companies
+           (id, name_en, name_ar, country, website, data_rights, image_rights,
+            model_3d_rights, outreach_status, notes)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)
+         ON CONFLICT (id) DO UPDATE
+           SET name_en = EXCLUDED.name_en,
+               name_ar = EXCLUDED.name_ar,
+               country = EXCLUDED.country,
+               website = EXCLUDED.website,
+               data_rights = EXCLUDED.data_rights,
+               image_rights = EXCLUDED.image_rights,
+               model_3d_rights = EXCLUDED.model_3d_rights,
+               outreach_status = EXCLUDED.outreach_status,
+               notes = EXCLUDED.notes,
+               updated_at = now()`,
+        [
+          co.id,
+          co.name_en,
+          co.name_ar,
+          co.country,
+          co.website,
+          co.data_rights,
+          co.image_rights,
+          co.model_3d_rights,
+          co.outreach_status,
+          co.notes,
+        ],
+      );
+    }
+    for (const t of data.touches) {
+      /* ON CONFLICT DO NOTHING with no target: ux_company_outreach_touch is a
+         partial unique index, and the same message to the same address on the same
+         day is one row however many times the seed runs. */
+      await c.query(
+        `INSERT INTO company_outreach
+           (company_id, kind, direction, channel, occurred_on, contact, subject, notes)
+         VALUES ($1,'touch',$2,$3,$4,$5,$6,$7)
+         ON CONFLICT DO NOTHING`,
+        [
+          t.company_id,
+          t.direction,
+          t.channel,
+          t.occurred_on,
+          t.contact,
+          t.subject ?? null,
+          t.notes ?? null,
+        ],
+      );
+    }
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  }
+  return { companies: data.companies.length, touches: data.touches.length };
+}
+
+export async function seed(
+  url: string,
+): Promise<{ vehicles: number; pictures: number; companies: number; touches: number }> {
   const data = JSON.parse(
     readFileSync(fileURLToPath(new URL('../seed/vehicles.json', import.meta.url)), 'utf8'),
   ) as {
@@ -235,13 +344,22 @@ export async function seed(url: string): Promise<{ vehicles: number; pictures: n
      idempotent, and a database that already holds vehicles still gets the rows
      its display decisions need. */
   const pictures = await seedPictures(c);
+  /* The companies are reconciled on their own transaction for the same reason, and
+     before the vehicle guard below: a database that already holds vehicles still
+     gets the companies and their outreach record. */
+  const outreach = await seedCompanies(c);
   try {
     await c.query('BEGIN');
     const existing = await c.query('SELECT count(*)::int AS n FROM vehicle_configurations');
     if (existing.rows[0].n > 0) {
       await c.query('ROLLBACK');
       console.log('seed skipped: vehicle_configurations is not empty');
-      return { vehicles: existing.rows[0].n, pictures: pictures.rows };
+      return {
+        vehicles: existing.rows[0].n,
+        pictures: pictures.rows,
+        companies: outreach.companies,
+        touches: outreach.touches,
+      };
     }
     const one = async <T = { id: string }>(sql: string, params: unknown[]): Promise<T> =>
       (await c.query(sql, params)).rows[0] as T;
@@ -508,7 +626,12 @@ export async function seed(url: string): Promise<{ vehicles: number; pictures: n
       );
     }
     await c.query('COMMIT');
-    return { vehicles: data.vehicles.length, pictures: pictures.rows };
+    return {
+      vehicles: data.vehicles.length,
+      pictures: pictures.rows,
+      companies: outreach.companies,
+      touches: outreach.touches,
+    };
   } catch (e) {
     await c.query('ROLLBACK');
     throw e;
@@ -521,4 +644,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const r = await seed(databaseUrl);
   console.log(`seeded vehicles: ${r.vehicles}`);
   console.log(`reconciled pictures: ${r.pictures}`);
+  console.log(`seeded companies: ${r.companies}`);
+  console.log(`recorded outreach touches: ${r.touches}`);
 }

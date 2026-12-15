@@ -53,6 +53,13 @@ function strict<T>(node: T): T {
 /** Documented (operation, status) pairs this suite cannot trigger on purpose. */
 const NOT_EXERCISED = new Set(['GET /health 503']);
 
+/** A calendar day a number of days from today, so a follow-up date is never in the past. */
+function inDays(days: number): string {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
 describe('API contract vs docs/api/openapi.json', () => {
   let app: INestApplication;
   let db: Pool;
@@ -161,6 +168,8 @@ describe('API contract vs docs/api/openapi.json', () => {
   }, 120_000);
 
   afterAll(async () => {
+    await db.query(`DELETE FROM company_outreach WHERE contact LIKE '%@j7.test'`);
+    await db.query(`DELETE FROM company_outreach WHERE kind = 'follow_up' AND company_id = 'bmw'`);
     await db.query(`DELETE FROM contact_messages WHERE email LIKE '%@j7.test'`);
     await db.query(`DELETE FROM user_accounts WHERE email LIKE '%@j7.test'`);
     await db.query('DELETE FROM build_configurations WHERE saved_build_id = ANY($1::uuid[])', [
@@ -397,6 +406,43 @@ describe('API contract vs docs/api/openapi.json', () => {
       .send({ status: 'in_progress' })
       .expect(200);
     check('PATCH', '/contact/{id}/status', 200, pickedUp.body);
+
+    // WP17 (0015): the company CRM. The seeded database holds the ten companies and
+    // the twelve touches the contact log records, so the list and the detail are read
+    // back from real rows; the touch and the follow-up written here are the contract's
+    // own and are removed in afterAll.
+    const companies = await request(http).get('/admin/companies').set(bearer(adminTok)).expect(200);
+    check('GET', '/admin/companies', 200, companies.body);
+    expect(companies.body.total).toBe(10);
+    const company = await request(http)
+      .get('/admin/companies/bmw')
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/companies/{id}', 200, company.body);
+    expect(company.body.touches.length).toBeGreaterThan(0);
+    const touch = await request(http)
+      .post('/admin/companies/bmw/touches')
+      .set(bearer(adminTok))
+      .send({
+        direction: 'outbound',
+        channel: 'email',
+        occurredOn: '2026-12-10',
+        contact: 'contract-touch@j7.test',
+        subject: 'Contract test',
+      })
+      .expect(201);
+    check('POST', '/admin/companies/{id}/touches', 201, touch.body);
+    const followUp = await request(http)
+      .post('/admin/companies/bmw/follow-up')
+      .set(bearer(adminTok))
+      .send({ dueOn: inDays(30), reason: 'Contract test follow-up.' })
+      .expect(200);
+    check('POST', '/admin/companies/{id}/follow-up', 200, followUp.body);
+    const queue = await request(http)
+      .get('/admin/companies/outreach/queue')
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/companies/outreach/queue', 200, queue.body);
   }, 120_000);
 
   it('every documented error response is produced by the real API with the documented shape', async () => {
@@ -763,6 +809,135 @@ describe('API contract vs docs/api/openapi.json', () => {
       '/contact/{id}/status',
       404,
       await request(http).patch(statusUrl(NIL)).set(bearer(adminTok)).send({ status: 'closed' }),
+    );
+
+    // WP17 (0015) company CRM: the documented refusals on every route.
+    const companyPath = (id: string) => `/admin/companies/${id}`;
+    fail(
+      'GET',
+      '/admin/companies',
+      400,
+      await request(http).get('/admin/companies?on=15-12-2026').set(bearer(adminTok)),
+    );
+    fail('GET', '/admin/companies', 401, await request(http).get('/admin/companies'));
+    fail(
+      'GET',
+      '/admin/companies',
+      403,
+      await request(http).get('/admin/companies').set(bearer(plainTok)),
+    );
+    fail(
+      'GET',
+      '/admin/companies/{id}',
+      400,
+      await request(http).get(companyPath('BMW Group')).set(bearer(adminTok)),
+    );
+    fail('GET', '/admin/companies/{id}', 401, await request(http).get(companyPath('bmw')));
+    fail(
+      'GET',
+      '/admin/companies/{id}',
+      403,
+      await request(http).get(companyPath('bmw')).set(bearer(plainTok)),
+    );
+    fail(
+      'GET',
+      '/admin/companies/{id}',
+      404,
+      await request(http).get(companyPath('not-a-company')).set(bearer(adminTok)),
+    );
+    const touchBody = {
+      direction: 'outbound',
+      channel: 'email',
+      occurredOn: inDays(3),
+      contact: 'contract-touch@j7.test',
+    };
+    fail(
+      'POST',
+      '/admin/companies/{id}/touches',
+      400,
+      await request(http)
+        .post(companyPath('bmw') + '/touches')
+        .set(bearer(adminTok))
+        .send(touchBody),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/touches',
+      401,
+      await request(http)
+        .post(companyPath('bmw') + '/touches')
+        .send({ ...touchBody, occurredOn: '2026-12-10' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/touches',
+      403,
+      await request(http)
+        .post(companyPath('bmw') + '/touches')
+        .set(bearer(plainTok))
+        .send({ ...touchBody, occurredOn: '2026-12-10' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/touches',
+      404,
+      await request(http)
+        .post(companyPath('not-a-company') + '/touches')
+        .set(bearer(adminTok))
+        .send({ ...touchBody, occurredOn: '2026-12-10' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/follow-up',
+      400,
+      await request(http)
+        .post(companyPath('bmw') + '/follow-up')
+        .set(bearer(adminTok))
+        .send({ dueOn: '2026-12-01', reason: 'Contract test follow-up.' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/follow-up',
+      401,
+      await request(http)
+        .post(companyPath('bmw') + '/follow-up')
+        .send({ dueOn: inDays(30), reason: 'Contract test follow-up.' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/follow-up',
+      403,
+      await request(http)
+        .post(companyPath('bmw') + '/follow-up')
+        .set(bearer(plainTok))
+        .send({ dueOn: inDays(30), reason: 'Contract test follow-up.' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/follow-up',
+      404,
+      await request(http)
+        .post(companyPath('not-a-company') + '/follow-up')
+        .set(bearer(adminTok))
+        .send({ dueOn: inDays(30), reason: 'Contract test follow-up.' }),
+    );
+    fail(
+      'GET',
+      '/admin/companies/outreach/queue',
+      400,
+      await request(http).get('/admin/companies/outreach/queue?on=tomorrow').set(bearer(adminTok)),
+    );
+    fail(
+      'GET',
+      '/admin/companies/outreach/queue',
+      401,
+      await request(http).get('/admin/companies/outreach/queue'),
+    );
+    fail(
+      'GET',
+      '/admin/companies/outreach/queue',
+      403,
+      await request(http).get('/admin/companies/outreach/queue').set(bearer(plainTok)),
     );
   }, 120_000);
 

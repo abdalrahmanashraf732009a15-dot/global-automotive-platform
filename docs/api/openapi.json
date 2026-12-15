@@ -557,6 +557,363 @@
         ]
       }
     },
+    "/admin/companies": {
+      "get": {
+        "operationId": "CompaniesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/companies/outreach/queue": {
+      "get": {
+        "operationId": "CompaniesController_queue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutreachQueue"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/companies/{id}": {
+      "get": {
+        "operationId": "CompaniesController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/companies/{id}/touches": {
+      "post": {
+        "operationId": "CompaniesController_recordTouch",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordTouchDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutreachTouch"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/admin/companies/{id}/follow-up": {
+      "post": {
+        "operationId": "CompaniesController_scheduleFollowUp",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScheduleFollowUpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutreachFollowUp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
     "/users/me": {
       "get": {
         "operationId": "UsersController_me",
@@ -2299,6 +2656,466 @@
           "id",
           "status",
           "reason"
+        ]
+      },
+      "CompanySummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          },
+          "dataRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "imageRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "model3dRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "outreachStatus": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "contacted",
+              "rejected",
+              "approved",
+              "removed"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "not_contacted",
+              "contacted",
+              "follow_up_due",
+              "follow_up_overdue"
+            ],
+            "description": "Computed from the outreach rows and the day asked about: not_contacted has no touch, followed by a follow-up date, due on that day, or overdue after it."
+          },
+          "touchCount": {
+            "type": "number"
+          },
+          "lastTouchOn": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-08"
+          },
+          "nextFollowUpOn": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-22"
+          }
+        },
+        "required": [
+          "id",
+          "nameEn",
+          "nameAr",
+          "country",
+          "website",
+          "dataRights",
+          "imageRights",
+          "model3dRights",
+          "outreachStatus",
+          "state",
+          "touchCount",
+          "lastTouchOn",
+          "nextFollowUpOn"
+        ]
+      },
+      "CompanyList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageSize": {
+            "type": "number"
+          },
+          "on": {
+            "type": "string",
+            "example": "2026-12-15",
+            "description": "The day the states were computed against."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanySummary"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "page",
+          "pageSize",
+          "on",
+          "items"
+        ]
+      },
+      "OutreachQueueItem": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "dueOn": {
+            "type": "string",
+            "example": "2026-12-22"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "follow_up_due",
+              "follow_up_overdue"
+            ],
+            "description": "due today, or already past the day it was set for."
+          }
+        },
+        "required": [
+          "companyId",
+          "nameEn",
+          "dueOn",
+          "reason",
+          "state"
+        ]
+      },
+      "OutreachQueue": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "string",
+            "example": "2026-12-22"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutreachQueueItem"
+            }
+          }
+        },
+        "required": [
+          "on",
+          "items"
+        ]
+      },
+      "OutreachTouch": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "outbound",
+              "inbound"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "email",
+              "phone",
+              "contact-form",
+              "in-person",
+              "postal"
+            ]
+          },
+          "occurredOn": {
+            "type": "string",
+            "example": "2026-12-08"
+          },
+          "contact": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string",
+            "nullable": true
+          },
+          "notes": {
+            "type": "string",
+            "nullable": true
+          },
+          "recordedBy": {
+            "type": "string",
+            "nullable": true,
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "direction",
+          "channel",
+          "occurredOn",
+          "contact",
+          "subject",
+          "notes",
+          "recordedBy",
+          "createdAt"
+        ]
+      },
+      "CompanyDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          },
+          "dataRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "imageRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "model3dRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "outreachStatus": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "contacted",
+              "rejected",
+              "approved",
+              "removed"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "not_contacted",
+              "contacted",
+              "follow_up_due",
+              "follow_up_overdue"
+            ],
+            "description": "Computed from the outreach rows and the day asked about: not_contacted has no touch, followed by a follow-up date, due on that day, or overdue after it."
+          },
+          "touchCount": {
+            "type": "number"
+          },
+          "lastTouchOn": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-08"
+          },
+          "nextFollowUpOn": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-22"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "touches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutreachTouch"
+            }
+          },
+          "followUp": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutreachFollowUp"
+              },
+              {
+                "type": "object",
+                "nullable": true,
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "nameEn",
+          "nameAr",
+          "country",
+          "website",
+          "dataRights",
+          "imageRights",
+          "model3dRights",
+          "outreachStatus",
+          "state",
+          "touchCount",
+          "lastTouchOn",
+          "nextFollowUpOn",
+          "notes",
+          "touches",
+          "followUp"
+        ]
+      },
+      "RecordTouchDto": {
+        "type": "object",
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": [
+              "outbound",
+              "inbound"
+            ],
+            "example": "outbound"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "email",
+              "phone",
+              "contact-form",
+              "in-person",
+              "postal"
+            ],
+            "example": "email"
+          },
+          "occurredOn": {
+            "type": "string",
+            "example": "2026-12-08",
+            "description": "The day it happened. A day after today is refused: a plan is not a message."
+          },
+          "contact": {
+            "type": "string",
+            "maxLength": 320,
+            "example": "3d-administration@bmw.de"
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "direction",
+          "channel",
+          "occurredOn",
+          "contact"
+        ]
+      },
+      "ScheduleFollowUpDto": {
+        "type": "object",
+        "properties": {
+          "dueOn": {
+            "type": "string",
+            "example": "2026-12-22",
+            "description": "The day the next word is due. A day before today is refused."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "example": "No reply to the request of 2026-12-08."
+          }
+        },
+        "required": [
+          "dueOn",
+          "reason"
+        ]
+      },
+      "OutreachFollowUp": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dueOn": {
+            "type": "string",
+            "example": "2026-12-22"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "dueOn",
+          "reason",
+          "createdAt"
         ]
       },
       "MeResponse": {

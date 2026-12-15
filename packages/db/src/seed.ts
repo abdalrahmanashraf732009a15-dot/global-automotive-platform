@@ -99,11 +99,11 @@ const SPEC_DEFS = [
 /* A row that is `displayed` needs an approved licence (0019's trigger), and   */
 /* `license_is_approved()` needs a `users.id` for the verifier. The site has no */
 /* accounts yet — registration is closed until stage 1 — so the recorded       */
-/* verification is attributed to one inert actor row: status `pending`, no     */
-/* password, and it cannot sign in. The registry entry keeps the person's own  */
-/* words in `display_note`, and the licence row repeats them.                  */
+/* verification is attributed to one inert system actor:                        */
+/* `system-bootstrap@vision.internal`, status `pending`, no password, and it    */
+/* cannot sign in. ADR-0022 records why, and that it is temporary.             */
 /* ------------------------------------------------------------------------- */
-const VERIFIER_EMAIL = 'verifier@vision.example.test';
+const SYSTEM_ACTOR_EMAIL = 'system-bootstrap@vision.internal';
 
 async function seedPictures(c: pg.Client): Promise<{ rows: number; displayed: number }> {
   const assets = assetFacts();
@@ -115,7 +115,7 @@ async function seedPictures(c: pg.Client): Promise<{ rows: number; displayed: nu
            INSERT INTO users (email) VALUES ($1)
            ON CONFLICT (email) DO NOTHING RETURNING id)
          SELECT id FROM ins UNION ALL SELECT id FROM users WHERE email = $1 LIMIT 1`,
-        [VERIFIER_EMAIL],
+        [SYSTEM_ACTOR_EMAIL],
       )
     ).rows[0].id;
 
@@ -167,7 +167,7 @@ async function seedPictures(c: pg.Client): Promise<{ rows: number; displayed: nu
                 'repo:docs/licenses/images.json',
                 sourceName,
                 row.id,
-                `${asset.licence}. ${asset.reason ?? ''} Verified by ${asset.verified_by ?? 'the owner'}. Evidence: the asset's own row and the record in docs/licenses/images.json; the licence table has no column for a citation, so the row stands for it.`,
+                `${asset.licence}. ${asset.reason ?? ''} Verified by ${asset.verified_by ?? 'the owner'}. Evidence: the asset's own row and the record in docs/licenses/images.json; the licence table has no column for a citation, so the row stands for it. system bootstrap — no real user accounts yet. Replace when user signup ships (M2).`,
               ],
             )
           ).rows[0].id;

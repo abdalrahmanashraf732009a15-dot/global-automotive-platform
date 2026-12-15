@@ -156,9 +156,10 @@ WHERE storage_key LIKE '/images/vehicles/ai/%';
 -- `license_is_approved()` needs a `users.id` for the person who verified a
 -- licence. The site has no accounts yet (registration is closed until stage 1),
 -- so the owner's recorded decisions are attributed to one inert actor: status
--- `pending`, no password, and it cannot sign in. When real accounts land a
--- licence can point at the owner's own row and this one can be deleted.
-INSERT INTO users (email) VALUES ('verifier@vision.example.test')
+-- `system-bootstrap@vision.internal`, status `pending`, no password, and it
+-- cannot sign in. ADR-0022 records why it exists and that it is temporary; when
+-- real accounts land a licence can point at the owner's own row and it can go.
+INSERT INTO users (email) VALUES ('system-bootstrap@vision.internal')
 ON CONFLICT (email) DO NOTHING;
 
 -- ---------- one row per asset record, carrying its decision ----------
@@ -184,7 +185,7 @@ DECLARE
   v_media uuid;
   v_licence uuid;
 BEGIN
-  SELECT id INTO v_verifier FROM users WHERE email = 'verifier@vision.example.test';
+  SELECT id INTO v_verifier FROM users WHERE email = 'system-bootstrap@vision.internal';
   FOR v_asset IN
     SELECT * FROM (VALUES
       ('img-home-hero-render-v3', 'image/jpeg', 597110, 'e51fc0a4f3bb6e16d2eadaf28ff23f1df6c54267937d9e0e3dadc30baebb861e', NULL, 'archived', 'not_displayed', 'superseded render, not shipped', NULL::timestamptz),
@@ -202,7 +203,7 @@ BEGIN
       ('img-home-hero-render-v5', 'image/jpeg', 597110, 'e51fc0a4f3bb6e16d2eadaf28ff23f1df6c54267937d9e0e3dadc30baebb861e', NULL, 'archived', 'not_displayed', 'superseded render, not shipped', NULL::timestamptz),
       ('img-home-hero-render-v6', 'image/jpeg', 597110, 'e51fc0a4f3bb6e16d2eadaf28ff23f1df6c54267937d9e0e3dadc30baebb861e', NULL, 'archived', 'not_displayed', 'superseded render, not shipped', NULL::timestamptz),
       ('img-home-hero-render-v7', 'image/jpeg', 597110, 'e51fc0a4f3bb6e16d2eadaf28ff23f1df6c54267937d9e0e3dadc30baebb861e', 'owner_generated', 'draft', 'displayed', 'OWNER-GENERATED: owner-authored per owner statement 2026-12-06 (the hero images are the owner''s own production; frame supplied 2026-12-10 02:46 Cairo)', '2026-12-14'::timestamptz),
-      ('map-world-ne-110m', 'image/svg+xml', 126657, 'a0ba62ea2d1488fdde3325992ed426dda2a60bdc707874c237b0c6ac7d7d3ee0', 'public-domain', 'draft', 'displayed', 'PUBLIC-DOMAIN: Natural Earth 110m, public domain (docs/licenses/images.json)', '2026-12-14'::timestamptz)
+      ('map-world-ne-110m', 'image/svg+xml', 126657, 'a0ba62ea2d1488fdde3325992ed426dda2a60bdc707874c237b0c6ac7d7d3ee0', 'public-domain', 'draft', 'not_displayed', 'PUBLIC-DOMAIN: Natural Earth 110m, public domain (docs/licenses/images.json). Withheld from the page by order 028 (2026-12-15): the three displayed records are the hero frame, the studio stage and the studio wheels.', '2026-12-14'::timestamptz)
     ) AS t(asset_id, mime, bytes, digest, licence_type, status, display_status, reason, verified_at)
   LOOP
     INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256, status, display_note)
@@ -265,6 +266,29 @@ WHERE m.display_status = 'displayed'
 
 -- Down Migration
 -- The rows, the licences and the actor this migration created go back with it.
+-- The display columns are cleared first: the guard refuses a row that is still
+-- displayed while its licence is being removed.
+UPDATE media_assets
+SET display_status = 'not_displayed',
+    display_verified_by = NULL,
+    display_verified_at = NULL
+WHERE storage_key IN (
+    'img-home-hero-render-v3',
+    'img-home-hero-render-v2-superseded',
+    'img-home-hero-render-v1',
+    'img-home-hero',
+    'img-home-section-cards',
+    'img-home-hero-generated-candidates',
+    'img-design-reference-crops',
+    'img-vehicle-ai-renders',
+    'studio-stage-hero',
+    'cars-pass-images',
+    'studio-wheel-images',
+    'img-home-hero-render-v4',
+    'img-home-hero-render-v5',
+    'img-home-hero-render-v6',
+    'img-home-hero-render-v7',
+    'map-world-ne-110m');
 UPDATE media_assets SET license_id = NULL WHERE storage_key IN (
     'img-home-hero-render-v3',
     'img-home-hero-render-v2-superseded',
@@ -301,7 +325,7 @@ DELETE FROM media_assets WHERE storage_key IN (
     'img-home-hero-render-v7',
     'map-world-ne-110m');
 DELETE FROM users
- WHERE email = 'verifier@vision.example.test'
+ WHERE email = 'system-bootstrap@vision.internal'
    AND NOT EXISTS (SELECT 1 FROM asset_licenses WHERE verified_by = users.id);
 
 UPDATE media_assets

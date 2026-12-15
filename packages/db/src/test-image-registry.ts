@@ -47,7 +47,7 @@ try {
     comparison.ok,
   ]);
 
-  // 3. the four the owner decided to show are the four the database shows
+  // 3. the records the owner decided to show are exactly the rows the database shows
   const displayed = await q(
     `SELECT storage_key FROM media_assets WHERE display_status = 'displayed' ORDER BY storage_key`,
   );

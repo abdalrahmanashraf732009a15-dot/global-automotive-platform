@@ -181,7 +181,8 @@ The split now is:
 One consequence to know about: `license_is_approved()` needs a `users.id` for the
 verifier, and the site has no accounts yet (registration is closed until stage 1).
 The recorded verifications are therefore attributed to one inert actor row —
-`verifier@vision.example.test`, status `pending`, no password, cannot sign in —
+`system-bootstrap@vision.internal`, status `pending`, no password, cannot sign in
+(ADR-0022) —
 and each licence row repeats the owner's own words in its notes. When real
 accounts land, a licence can point at the owner's own row and that actor can be
 deleted.
@@ -200,12 +201,13 @@ deleted.
 | `studio-wheel-images`                | 4                       | PROJECT-GENERATED — prompt recorded, produced 2026-12-10                                | **displayed** (2026-12-14)                                                                                                               |
 | `cars-pass-images`                   | 54                      | **none — source unknown**                                                               | `not_displayed`, reason "source unknown, pending owner confirmation"; see [the investigation](../reports/54-car-images-investigation.md) |
 | `img-vehicle-ai-renders`             | 5                       | PROJECT-GENERATED, but AI-generated                                                     | `not_displayed` — "AI-generated, pending owner decision (8 decisions)" (order 022)                                                       |
-| `map-world-ne-110m`                  | 1                       | PUBLIC-DOMAIN — Natural Earth 110m                                                      | **displayed** (2026-12-14)                                                                                                               |
+| `map-world-ne-110m`                  | 1                       | PUBLIC-DOMAIN — Natural Earth 110m                                                      | `not_displayed` — withheld from the page by order 028 (2026-12-15)                                                                       |
 
 Result: **no catalogue picture is displayed.** Every car card and every car page draws its own
-placeholder, and the 54 files wait for a source and a licence. Displayed today: the hero frame
-(OWNER-GENERATED), the studio stage and the three wheel cards (PROJECT-GENERATED), and the
-Natural Earth map (PUBLIC-DOMAIN). The five AI renders are withheld until the owner decides. The
+placeholder, and the 54 files wait for a source and a licence. Displayed today (order 028,
+2026-12-15): three records — the hero frame (OWNER-GENERATED), the studio stage and the three wheel
+cards (PROJECT-GENERATED). The five AI renders are withheld until the owner decides, and the Natural
+Earth map is withheld from the page by the same order. The
 rollback (`-- Down Migration` in 0019) drops the columns and the guard and restores each archived
 row to the status it held before, which it records in the note it wrote.
 

@@ -106,8 +106,9 @@ test('every displayed picture carries a licence, a verifier and a reason naming 
   /* Only pictures made for this project may be displayed today; every
      third-party picture is withheld until a licence of the four is recorded. */
   const expected = [
+    /* Order 028 (2026-12-15): three records, not four. The Natural Earth map is
+       withheld from the page; the AI renders wait for the owner's decisions. */
     'img-home-hero-render-v7',
-    'map-world-ne-110m',
     'studio-stage-hero',
     'studio-wheel-images',
   ].sort();

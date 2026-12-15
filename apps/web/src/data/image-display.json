@@ -141,9 +141,9 @@
     },
     {
       "id": "map-world-ne-110m",
-      "display_status": "displayed",
+      "display_status": "not_displayed",
       "licence": "PUBLIC-DOMAIN",
-      "reason": "PUBLIC-DOMAIN: Natural Earth 110m, public domain (docs/licenses/images.json)",
+      "reason": "PUBLIC-DOMAIN: Natural Earth 110m, public domain (docs/licenses/images.json). Withheld from the page by order 028 (2026-12-15): the three displayed records are the hero frame, the studio stage and the studio wheels.",
       "verified_by": "project record, Natural Earth terms",
       "verified_at": "2026-12-14"
     }

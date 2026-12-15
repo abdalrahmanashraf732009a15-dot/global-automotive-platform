@@ -36,7 +36,7 @@ self-service deletion can be offered.
 | A staff session                          | The account holder signs out, or an administrator revokes the account's sessions from the admin area.                                       |
 | A staff account                          | Only by the operator, on a written request from the account holder or on the account's own end. No route in the product deletes an account. |
 | An uploaded image and its licence record | By an administrator, who can revoke the licence (`PATCH /media/:id/licence/revoke`); the asset row and the revocation stay recorded.        |
-| A browser's cookies                      | Sign out, or delete the two cookies in the browser; the site stores nothing else in the browser.                                            |
+| A browser's cookies                      | Sign out, or delete the cookies in the browser; the site stores nothing else in the browser.                                                |
 | A directory row (dealer or workshop)     | By the operator, on a request from the business; the row's source URL and check date go with it.                                            |
 
 ## 4. Self-service deletion: planned, not yet available
@@ -101,13 +101,13 @@ This page changes when the deletion route changes, and before a new deletion fea
 
 This section is not part of the published page.
 
-| Claim                                         | Evidence in this repository                                                                     |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| No registration, so no public account         | `apps/api/src/auth/auth.controller.ts` (`login`, `refresh`, `logout` only)                      |
-| No delete route anywhere in the API           | No `@Delete(` in `apps/api/src`                                                                 |
-| No self-service profile or favourites         | `apps/api/src/community/community.module.ts` only; no favourites route                          |
-| Sessions can be revoked by an administrator   | `apps/api/src/admin/admin-users.controller.ts` (`POST :id/sessions/revoke`)                     |
-| Licence revocation exists, the record stays   | `apps/api/src/media/media.controller.ts` (`PATCH :id/licence/revoke`)                           |
-| Audit trail refuses update and delete         | `packages/db/migrations/0010_schema_hardening.sql` (`verification_audit_append_only()`)         |
-| Contact route is the public issue tracker     | `apps/web/src/app/[locale]/contact/page.tsx`                                                    |
-| Only two cookies, nothing else in the browser | `apps/web/src/lib/server-auth.ts`; no `localStorage` or `sessionStorage` call in `apps/web/src` |
+| Claim                                                       | Evidence in this repository                                                                                                   |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| No registration, so no public account                       | `apps/api/src/auth/auth.controller.ts` (`login`, `refresh`, `logout` only)                                                    |
+| No delete route anywhere in the API                         | No `@Delete(` in `apps/api/src`                                                                                               |
+| No self-service profile or favourites                       | `apps/api/src/community/community.module.ts` only; no favourites route                                                        |
+| Sessions can be revoked by an administrator                 | `apps/api/src/admin/admin-users.controller.ts` (`POST :id/sessions/revoke`)                                                   |
+| Licence revocation exists, the record stays                 | `apps/api/src/media/media.controller.ts` (`PATCH :id/licence/revoke`)                                                         |
+| Audit trail refuses update and delete                       | `packages/db/migrations/0010_schema_hardening.sql` (`verification_audit_append_only()`)                                       |
+| Contact route is the public issue tracker                   | `apps/web/src/app/[locale]/contact/page.tsx`                                                                                  |
+| Two session cookies and the language cookie (`NEXT_LOCALE`) | `apps/web/src/lib/server-auth.ts`; `apps/web/src/middleware.ts`; no `localStorage` or `sessionStorage` call in `apps/web/src` |

@@ -142,20 +142,20 @@ before it runs, not after. The version and date at the top identify the version 
 
 This section is not part of the published policy. It records the code each claim rests on.
 
-| Claim                                   | Evidence in this repository                                                                                               |
-| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| No registration or visitor form         | `apps/api/src/auth/auth.controller.ts` (login, refresh, logout only); no route in `apps/api/src` writes a visitor record  |
-| No analytics or third-party scripts     | No analytics package in `apps/web/package.json`; fonts are local (`docs/licenses/fonts.json`)                             |
-| Two session cookies only                | `apps/web/src/lib/server-auth.ts` (`gap_access`, `gap_rt`), `apps/api/src/auth/auth.controller.ts` (`gap_rt`)             |
-| Nothing in browser storage              | No `localStorage` or `sessionStorage` call in `apps/web/src`                                                              |
-| Argon2 password hash                    | `apps/api/src/auth/auth.service.ts` (`argon2.verify`)                                                                     |
-| Refresh token stored as a SHA-256 hash  | `packages/db/migrations/0002_auth_sessions_and_roles.sql` (`token_hash char(64) UNIQUE`)                                  |
-| 30-day refresh, rotated, family revoked | `apps/api/src/config/env.ts` (`refreshTtlDays: 30`); `docs/web-auth.md` §"Refresh rotation"                               |
-| User agent and IP in the audit path     | `packages/db/migrations/0002_auth_sessions_and_roles.sql` (`user_agent`); `apps/api/src/admin/*.controller.ts` (`req.ip`) |
-| IP hashed for uploads                   | `apps/api/src/media/media-upload.service.ts` (`ipHash`)                                                                   |
-| Metadata stripped from uploads          | `apps/api/src/media/image-processing.ts` (comment on EXIF/GPS stripping)                                                  |
-| Rate-limit key is account or IP         | `apps/api/src/common/throttle.guard.ts` (class comment)                                                                   |
-| Request log fields                      | `apps/api/src/common/logger.ts` (`httpLogger`)                                                                            |
-| Audit trail is append-only              | `packages/db/migrations/0010_schema_hardening.sql` (`verification_audit` triggers)                                        |
-| No mail transport                       | No mailer dependency in `apps/api/package.json`; no outbox table in `packages/db/migrations/`                             |
-| Community module has no routes          | `apps/api/src/community/community.module.ts` only                                                                         |
+| Claim                                      | Evidence in this repository                                                                                                                                        |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| No registration or visitor form            | `apps/api/src/auth/auth.controller.ts` (login, refresh, logout only); no route in `apps/api/src` writes a visitor record                                           |
+| No analytics or third-party scripts        | No analytics package in `apps/web/package.json`; fonts are local (`docs/licenses/fonts.json`)                                                                      |
+| Two session cookies, plus the language one | `apps/web/src/lib/server-auth.ts` (`gap_access`, `gap_rt`), `apps/api/src/auth/auth.controller.ts` (`gap_rt`), and `NEXT_LOCALE` from `apps/web/src/middleware.ts` |
+| Nothing in browser storage                 | No `localStorage` or `sessionStorage` call in `apps/web/src`                                                                                                       |
+| Argon2 password hash                       | `apps/api/src/auth/auth.service.ts` (`argon2.verify`)                                                                                                              |
+| Refresh token stored as a SHA-256 hash     | `packages/db/migrations/0002_auth_sessions_and_roles.sql` (`token_hash char(64) UNIQUE`)                                                                           |
+| 30-day refresh, rotated, family revoked    | `apps/api/src/config/env.ts` (`refreshTtlDays: 30`); `docs/web-auth.md` §"Refresh rotation"                                                                        |
+| User agent and IP in the audit path        | `packages/db/migrations/0002_auth_sessions_and_roles.sql` (`user_agent`); `apps/api/src/admin/*.controller.ts` (`req.ip`)                                          |
+| IP hashed for uploads                      | `apps/api/src/media/media-upload.service.ts` (`ipHash`)                                                                                                            |
+| Metadata stripped from uploads             | `apps/api/src/media/image-processing.ts` (comment on EXIF/GPS stripping)                                                                                           |
+| Rate-limit key is account or IP            | `apps/api/src/common/throttle.guard.ts` (class comment)                                                                                                            |
+| Request log fields                         | `apps/api/src/common/logger.ts` (`httpLogger`)                                                                                                                     |
+| Audit trail is append-only                 | `packages/db/migrations/0010_schema_hardening.sql` (`verification_audit` triggers)                                                                                 |
+| No mail transport                          | No mailer dependency in `apps/api/package.json`; no outbox table in `packages/db/migrations/`                                                                      |
+| Community module has no routes             | `apps/api/src/community/community.module.ts` only                                                                                                                  |

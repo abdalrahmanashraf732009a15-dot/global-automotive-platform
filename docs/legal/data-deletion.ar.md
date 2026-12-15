@@ -33,7 +33,7 @@
 | جلسة عضو من الفريق            | صاحب الحساب يسجّل الخروج، أو مشرف يلغي جلسات الحساب من المنطقة الإدارية.                         |
 | حساب عضو من الفريق            | المشغّل فقط، بطلب مكتوب من صاحب الحساب أو عند انتهاء الحساب. ولا يوجد مسار في المنتج يحذف حسابًا. |
 | صورة مرفوعة وسجل ترخيصها      | مشرف يلغي الترخيص (`PATCH /media/:id/licence/revoke`)؛ ويبقى صف الأصل والإلغاء مسجّلين.          |
-| ملفات تعريف الارتباط في متصفح | تسجيل الخروج، أو حذف الملفين من المتصفح؛ والموقع لا يخزّن في المتصفح غيرهما.                     |
+| ملفات تعريف الارتباط في متصفح | تسجيل الخروج، أو حذف الملفات من المتصفح؛ والموقع لا يخزّن في المتصفح غيرها                       |
 | صف في الدليل (وكيل أو ورشة)   | المشغّل، بطلب من المنشأة؛ ويزول معه رابط المصدر وتاريخ التحقق.                                   |
 
 ## 4. الحذف الذاتي: مخطَّط، وغير متاح بعد
@@ -91,13 +91,13 @@
 
 هذا البند ليس جزءًا من الصفحة المنشورة.
 
-| الادّعاء                                    | الدليل في هذا المستودع                                                                                |
-| ------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| لا تسجيل، فلا حساب عام                     | `apps/api/src/auth/auth.controller.ts` (login وrefresh وlogout فقط)                                   |
-| لا مسار حذف في الـAPI                      | لا `@Delete(` في `apps/api/src`                                                                       |
-| لا ملف شخصي ولا مفضّلة ذاتية                | `apps/api/src/community/community.module.ts` وحده؛ ولا مسار للمفضّلة                                   |
-| المشرف يستطيع إلغاء الجلسات                | `apps/api/src/admin/admin-users.controller.ts` (`POST :id/sessions/revoke`)                           |
-| إلغاء الترخيص موجود والسجل يبقى            | `apps/api/src/media/media.controller.ts` (`PATCH :id/licence/revoke`)                                 |
-| سجل التدقيق يرفض التحديث والحذف            | `packages/db/migrations/0010_schema_hardening.sql` (`verification_audit_append_only()`)               |
-| التواصل عبر متتبّع المشكلات العام           | `apps/web/src/app/[locale]/contact/page.tsx`                                                          |
-| ملفّا ارتباط فقط، ولا شيء غيرهما في المتصفح | `apps/web/src/lib/server-auth.ts`؛ ولا استدعاء لـ`localStorage` أو `sessionStorage` في `apps/web/src` |
+| الادّعاء                                             | الدليل في هذا المستودع                                                                                                              |
+| --------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| لا تسجيل، فلا حساب عام                              | `apps/api/src/auth/auth.controller.ts` (login وrefresh وlogout فقط)                                                                 |
+| لا مسار حذف في الـAPI                               | لا `@Delete(` في `apps/api/src`                                                                                                     |
+| لا ملف شخصي ولا مفضّلة ذاتية                         | `apps/api/src/community/community.module.ts` وحده؛ ولا مسار للمفضّلة                                                                 |
+| المشرف يستطيع إلغاء الجلسات                         | `apps/api/src/admin/admin-users.controller.ts` (`POST :id/sessions/revoke`)                                                         |
+| إلغاء الترخيص موجود والسجل يبقى                     | `apps/api/src/media/media.controller.ts` (`PATCH :id/licence/revoke`)                                                               |
+| سجل التدقيق يرفض التحديث والحذف                     | `packages/db/migrations/0010_schema_hardening.sql` (`verification_audit_append_only()`)                                             |
+| التواصل عبر متتبّع المشكلات العام                    | `apps/web/src/app/[locale]/contact/page.tsx`                                                                                        |
+| ملفّا جلسة وملف اللغة (`NEXT_LOCALE`)، ولا شيء غيرها | `apps/web/src/lib/server-auth.ts`؛ `apps/web/src/middleware.ts`؛ ولا استدعاء لـ`localStorage` أو `sessionStorage` في `apps/web/src` |

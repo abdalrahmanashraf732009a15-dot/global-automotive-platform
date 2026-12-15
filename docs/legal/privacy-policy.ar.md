@@ -136,20 +136,20 @@
 
 هذا البند ليس جزءًا من السياسة المنشورة. وهو يسجّل الكود الذي يستند إليه كل ادّعاء.
 
-| الادّعاء                             | الدليل في هذا المستودع                                                                                                    |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| لا تسجيل ولا استمارة للزائر         | `apps/api/src/auth/auth.controller.ts` (login وrefresh وlogout فقط)؛ ولا مسار في `apps/api/src` يكتب سجل زائر             |
-| لا تحليلات ولا نصوص من طرف ثالث     | لا حزمة تحليلات في `apps/web/package.json`؛ والخطوط محلية (`docs/licenses/fonts.json`)                                    |
-| ملفّا جلسة فقط                       | `apps/web/src/lib/server-auth.ts` (`gap_access` و`gap_rt`)، و`apps/api/src/auth/auth.controller.ts` (`gap_rt`)            |
-| لا شيء في تخزين المتصفح             | لا استدعاء لـ`localStorage` أو `sessionStorage` في `apps/web/src`                                                         |
-| بصمة كلمة المرور Argon2             | `apps/api/src/auth/auth.service.ts` (`argon2.verify`)                                                                     |
-| رمز التجديد يُخزَّن كبصمة SHA-256      | `packages/db/migrations/0002_auth_sessions_and_roles.sql` (`token_hash char(64) UNIQUE`)                                  |
-| تجديد 30 يومًا، ويُبدَّل، وتُلغى العائلة | `apps/api/src/config/env.ts` (`refreshTtlDays: 30`)؛ `docs/web-auth.md` §"Refresh rotation"                               |
-| سلسلة المتصفح وIP في مسار التدقيق   | `packages/db/migrations/0002_auth_sessions_and_roles.sql` (`user_agent`)؛ `apps/api/src/admin/*.controller.ts` (`req.ip`) |
-| بصمة IP عند الرفع                   | `apps/api/src/media/media-upload.service.ts` (`ipHash`)                                                                   |
-| تجريد البيانات الوصفية من المرفوعات | `apps/api/src/media/image-processing.ts` (تعليق تجريد EXIF/GPS)                                                           |
-| مفتاح تحديد المعدل هو الحساب أو IP  | `apps/api/src/common/throttle.guard.ts` (تعليق الصنف)                                                                     |
-| حقول سجل الطلبات                    | `apps/api/src/common/logger.ts` (`httpLogger`)                                                                            |
-| سجل التدقيق للإضافة فقط             | `packages/db/migrations/0010_schema_hardening.sql` (مُطلِقات `verification_audit`)                                          |
-| لا ناقل بريد                        | لا تبعية بريد في `apps/api/package.json`؛ ولا جدول outbox في `packages/db/migrations/`                                    |
-| وحدة المجتمع بلا مسارات             | `apps/api/src/community/community.module.ts` وحده                                                                         |
+| الادّعاء                             | الدليل في هذا المستودع                                                                                                                                         |
+| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| لا تسجيل ولا استمارة للزائر         | `apps/api/src/auth/auth.controller.ts` (login وrefresh وlogout فقط)؛ ولا مسار في `apps/api/src` يكتب سجل زائر                                                  |
+| لا تحليلات ولا نصوص من طرف ثالث     | لا حزمة تحليلات في `apps/web/package.json`؛ والخطوط محلية (`docs/licenses/fonts.json`)                                                                         |
+| ملفّا جلسة، وملف اللغة معهما         | `apps/web/src/lib/server-auth.ts` (`gap_access` و`gap_rt`)، و`apps/api/src/auth/auth.controller.ts` (`gap_rt`)، و`NEXT_LOCALE` من `apps/web/src/middleware.ts` |
+| لا شيء في تخزين المتصفح             | لا استدعاء لـ`localStorage` أو `sessionStorage` في `apps/web/src`                                                                                              |
+| بصمة كلمة المرور Argon2             | `apps/api/src/auth/auth.service.ts` (`argon2.verify`)                                                                                                          |
+| رمز التجديد يُخزَّن كبصمة SHA-256      | `packages/db/migrations/0002_auth_sessions_and_roles.sql` (`token_hash char(64) UNIQUE`)                                                                       |
+| تجديد 30 يومًا، ويُبدَّل، وتُلغى العائلة | `apps/api/src/config/env.ts` (`refreshTtlDays: 30`)؛ `docs/web-auth.md` §"Refresh rotation"                                                                    |
+| سلسلة المتصفح وIP في مسار التدقيق   | `packages/db/migrations/0002_auth_sessions_and_roles.sql` (`user_agent`)؛ `apps/api/src/admin/*.controller.ts` (`req.ip`)                                      |
+| بصمة IP عند الرفع                   | `apps/api/src/media/media-upload.service.ts` (`ipHash`)                                                                                                        |
+| تجريد البيانات الوصفية من المرفوعات | `apps/api/src/media/image-processing.ts` (تعليق تجريد EXIF/GPS)                                                                                                |
+| مفتاح تحديد المعدل هو الحساب أو IP  | `apps/api/src/common/throttle.guard.ts` (تعليق الصنف)                                                                                                          |
+| حقول سجل الطلبات                    | `apps/api/src/common/logger.ts` (`httpLogger`)                                                                                                                 |
+| سجل التدقيق للإضافة فقط             | `packages/db/migrations/0010_schema_hardening.sql` (مُطلِقات `verification_audit`)                                                                               |
+| لا ناقل بريد                        | لا تبعية بريد في `apps/api/package.json`؛ ولا جدول outbox في `packages/db/migrations/`                                                                         |
+| وحدة المجتمع بلا مسارات             | `apps/api/src/community/community.module.ts` وحده                                                                                                              |

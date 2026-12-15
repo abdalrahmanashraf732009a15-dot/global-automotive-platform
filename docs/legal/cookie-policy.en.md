@@ -15,14 +15,18 @@ block it. It also lists what the site deliberately does not use.
 
 ## 2. The cookies the site sets
 
-| Name         | Set by               | Purpose                                                  | Content                                 | Path        | Lifetime | Flags                                              |
-| ------------ | -------------------- | -------------------------------------------------------- | --------------------------------------- | ----------- | -------- | -------------------------------------------------- |
-| `gap_access` | The site, on sign-in | Carries the short-lived access token for a staff session | The access token (an opaque JWT)        | `/`         | 24 hours | `HttpOnly`, `SameSite=Lax`, `Secure` in production |
-| `gap_rt`     | The site, on sign-in | Carries the refresh token so a session can be renewed    | The refresh token, rotated on every use | `/api/auth` | 30 days  | `HttpOnly`, `SameSite=Lax`, `Secure` in production |
+| Name          | Set by                                            | Purpose                                                    | Content                                 | Path                                       | Lifetime                                                      | Flags                                              |
+| ------------- | ------------------------------------------------- | ---------------------------------------------------------- | --------------------------------------- | ------------------------------------------ | ------------------------------------------------------------- | -------------------------------------------------- |
+| `gap_access`  | The site, on sign-in                              | Carries the short-lived access token for a staff session   | The access token (an opaque JWT)        | `/`                                        | 24 hours                                                      | `HttpOnly`, `SameSite=Lax`, `Secure` in production |
+| `gap_rt`      | The site, on sign-in                              | Carries the refresh token so a session can be renewed      | The refresh token, rotated on every use | `/api/auth`                                | 30 days                                                       | `HttpOnly`, `SameSite=Lax`, `Secure` in production |
+| `NEXT_LOCALE` | The site's language routing, on a language switch | Remembers the language you chose for the rest of the visit | The locale code, `en` or `ar`           | The page's own directory (library default) | Session: no expiry is set, so it goes when the browser closes | `SameSite=Lax`; not `HttpOnly`                     |
 
-Both cookies belong to a staff or administrator sign-in. **A visitor who never signs in receives no
-cookie at all.** Neither cookie is used to recognise, profile or follow a visitor, and neither is
-read by advertising or analytics code, because the site runs none.
+The first two belong to a staff or administrator sign-in. **A visitor who never signs in receives
+neither of them.** The third, `NEXT_LOCALE`, is set by the site's language routing, and only when you
+switch language to one that differs from the language your browser asks for: it stores the two-letter
+code (`en` or `ar`) and nothing else, has no expiry, and goes when the browser closes. None of the
+three is used to recognise, profile or follow a visitor, and none is read by advertising or analytics
+code, because the site runs none.
 
 The API service also sets its own refresh cookie, scoped to its own `/auth` path on its own origin.
 It is exchanged server-side between the site and the API, so it does not appear in a visitor's
@@ -49,9 +53,10 @@ then switch it on. A non-essential cookie is not shipped without consent.
 
 ## 5. Managing cookies
 
-You can block or delete cookies in your browser's settings. Blocking the two cookies above does not
+You can block or delete cookies in your browser's settings. Blocking the session cookies does not
 change the catalogue, the studio or the directories, because none of them needs a session; it only
-prevents a staff sign-in from working. Deleting `gap_rt` ends the session.
+prevents a staff sign-in from working, and deleting `gap_rt` ends the session. Deleting
+`NEXT_LOCALE` only means the site asks your browser's language again on the next visit.
 
 `[[OWNER_DECISION: the browser-help links to publish, per locale]]`
 
@@ -64,12 +69,13 @@ handling ([privacy-policy.en.md](privacy-policy.en.md)).
 
 This section is not part of the published policy.
 
-| Claim                                   | Evidence in this repository                                                                                                                                                        |
-| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `gap_access` and its flags and lifetime | `apps/web/src/lib/server-auth.ts` (`setSessionCookies`: `path: '/'`, `maxAge: 60 * 60 * 24`)                                                                                       |
-| `gap_rt` and its flags and lifetime     | `apps/web/src/lib/server-auth.ts` (`path: '/api/auth'`, `maxAge: 60 * 60 * 24 * 30`); `apps/api/src/auth/auth.controller.ts` (`REFRESH_COOKIE`, `path: '/auth'`, `refreshTtlDays`) |
-| Both are `HttpOnly`, `SameSite=Lax`     | Same two files                                                                                                                                                                     |
-| `Secure` only in production             | `apps/web/src/lib/server-auth.ts` (`secure()`), `apps/api/src/config/env.ts` (`cookieSecure`)                                                                                      |
-| No analytics or third-party scripts     | No analytics dependency in `apps/web/package.json`; no external font or script host in the layout                                                                                  |
-| No `localStorage` or `sessionStorage`   | No call anywhere in `apps/web/src`                                                                                                                                                 |
-| No other cookie is set                  | Only `cookies().set(...)` calls are the two in `apps/web/src/lib/server-auth.ts` and the API's `gap_rt`                                                                            |
+| Claim                                   | Evidence in this repository                                                                                                                                                                                                                                                                          |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `gap_access` and its flags and lifetime | `apps/web/src/lib/server-auth.ts` (`setSessionCookies`: `path: '/'`, `maxAge: 60 * 60 * 24`)                                                                                                                                                                                                         |
+| `gap_rt` and its flags and lifetime     | `apps/web/src/lib/server-auth.ts` (`path: '/api/auth'`, `maxAge: 60 * 60 * 24 * 30`); `apps/api/src/auth/auth.controller.ts` (`REFRESH_COOKIE`, `path: '/auth'`, `refreshTtlDays`)                                                                                                                   |
+| `NEXT_LOCALE`, its purpose and lifetime | `apps/web/src/middleware.ts` (`createMiddleware(routing)`) and `apps/web/src/i18n/routing.ts`, which does not set `localeCookie: false`; next-intl's documented default sets a session `NEXT_LOCALE` cookie on a language switch (https://next-intl.dev/docs/routing/configuration, §`localeCookie`) |
+| Both are `HttpOnly`, `SameSite=Lax`     | Same two files                                                                                                                                                                                                                                                                                       |
+| `Secure` only in production             | `apps/web/src/lib/server-auth.ts` (`secure()`), `apps/api/src/config/env.ts` (`cookieSecure`)                                                                                                                                                                                                        |
+| No analytics or third-party scripts     | No analytics dependency in `apps/web/package.json`; no external font or script host in the layout                                                                                                                                                                                                    |
+| No `localStorage` or `sessionStorage`   | No call anywhere in `apps/web/src`                                                                                                                                                                                                                                                                   |
+| No other cookie is set                  | The only `cookies().set(...)` calls are the two in `apps/web/src/lib/server-auth.ts` and the API's `gap_rt`; `NEXT_LOCALE` comes from the routing middleware                                                                                                                                         |

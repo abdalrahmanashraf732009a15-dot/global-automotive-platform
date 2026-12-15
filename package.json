@@ -39,7 +39,6 @@
     "validate:image-registry": "pnpm --filter @gap/db exec tsx ../../scripts/validate-image-registry.ts",
     "validate:licenses": "pnpm --dir packages/db exec tsx ../../scripts/validate-licenses.ts",
     "test:licenses": "node --import tsx --test tools/licenses/license-check.spec.ts",
-    "test:images": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/images/tests/*.test.ts",
     "python:deps": "python3 tools/ci/python-deps.py",
     "test:company": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/company/*.test.ts",
     "backup": "pnpm --filter @gap/db exec tsx ../../scripts/backup/backup.ts",

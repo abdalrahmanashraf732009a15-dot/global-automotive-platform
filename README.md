@@ -1,55 +1,112 @@
-# Global Automotive Platform
+# Global Automotive Platform (VISION)
 
-Stage 02: technical foundation and proof. **Status: NOT APPROVED.** Only the owner can approve a stage.
+A bilingual automotive catalogue and modification studio: Arabic first (RTL) with an English
+mirror, specifications per model that carry their own source, comparison, a 3D studio, dealers,
+workshops, and an admin console. The product name is VISION; the repository keeps its first name,
+`global-automotive-platform`.
 
-## What exists now (checked by running it)
+**Status: private phase, not launched.** Both apps refuse public mode until an explicit flag
+asserts that licensed assets have replaced the placeholders, and they refuse a production origin
+while the phase is private (`apps/api/src/config/phase.ts`, `apps/web/scripts/check-phase.mjs`).
+There is no public sign-up: an account is created with `pnpm --filter @gap/api create-user`. Only
+the owner approves a stage, and a merge needs `merge-approved` on the exact head SHA.
 
-| Area                                 | Where                              | Check command                           | Result                                                                      |
-| ------------------------------------ | ---------------------------------- | --------------------------------------- | --------------------------------------------------------------------------- |
-| Database schema v1.3.1 as migrations | `packages/db/migrations`           | `pnpm db:rollback:test`                 | down to 0 tables and up again, same fingerprint                             |
-| 142 constraint tests                 | `packages/db/tests`                | `pnpm test:db`                          | 142/142 passed                                                              |
-| Seed: 5 vehicles with source links   | `packages/db/seed/vehicles.json`   | `pnpm --filter @gap/db test:seed`       | 7 checks passed                                                             |
-| API (NestJS)                         | `apps/api`                         | `pnpm --filter @gap/api test`           | coverage gate 80%                                                           |
-| API contract (OpenAPI 3.1)           | `apps/api/openapi.json`            | `pnpm --filter @gap/api openapi:check`  | committed document matches the code; Swagger UI at `/api/docs`              |
-| Web app (Arabic RTL + English)       | `apps/web`                         | `pnpm --filter @gap/web build`          | Home, Cars, Car detail, /studio                                             |
-| UI package + Storybook               | `packages/ui`                      | `pnpm --filter @gap/ui build-storybook` | 14 components with AR/EN stories                                            |
-| 3D studio (EMULATED numbers)         | `apps/web/src/app/[locale]/studio` | `?measure=1` on /studio                 | software WebGL only; real-device run is the owner's task                    |
-| Licence gate                         | `docs/licenses/3d-models.json`     | `pnpm check:licenses`                   | every asset file is listed and every record names an allowed licence type   |
-| CI                                   | `.github/workflows/ci.yml`         | every push/PR                           | quality, database, API, web build, axe WCAG 2.2, Lighthouse, docker compose |
+## Quick start
 
-## Requirements
-
-- Node 22 and pnpm 10.9 (`corepack enable` picks the pinned version)
-- PostgreSQL 16 (Docker: `docker compose up -d`, or any PostgreSQL 16 server)
-- Docker is optional and only used for the local database. `pnpm doctor` checks your machine.
-
-## First run
+Five minutes to a running site. The full day-one path, with the output every step prints, is
+[docs/ONBOARDING.md](docs/ONBOARDING.md).
 
 ```bash
-corepack enable
-cp .env.example .env
-# put a real secret in .env: node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
-pnpm install
-docker compose up -d            # or: point DATABASE_URL in .env at any PostgreSQL 16
+corepack enable                    # pnpm 10.9.0, pinned in package.json
+cp .env.example .env               # then set JWT_ACCESS_SECRET (32+ random characters)
+pnpm install --frozen-lockfile
+docker compose up -d               # PostgreSQL 16 + Redis 7, or point DATABASE_URL at your own PG 16
 set -a; . ./.env; set +a
-pnpm db:migrate:deploy
-pnpm db:seed
-CREATE_USER_PASSWORD='choose-12-or-more-chars' pnpm --filter @gap/api create-user -- you@example.com admin
-pnpm --filter @gap/api dev      # http://localhost:4000
-pnpm --filter @gap/web dev      # http://localhost:3000/ar and /en
+pnpm db:migrate:deploy             # expect: Migrations complete!
+pnpm db:seed                       # expect: seeded vehicles: 5
+pnpm --filter @gap/api dev         # http://localhost:4000/health
+pnpm --filter @gap/web dev         # http://localhost:3000/ar, /en
 ```
 
-## Layout
+## What runs today (measured, not claimed)
+
+Every row was run on a clone of `feat/vision-phase-a` at `22e8f110`, 2026-12-15, on Node 22.24.0,
+pnpm 10.9.0 and PostgreSQL 16.4.
+
+| Area                   | Command                                       | Result                                                                              |
+| ---------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------- |
+| Install                | `pnpm install --frozen-lockfile`              | 966 packages resolved, `Done in 9.4s`                                               |
+| Migrations             | `pnpm db:migrate:deploy`                      | `Migrations complete!` (22 files: 0001–0016, 0018, 0019, 0022–0025)                 |
+| Seed                   | `pnpm db:seed`                                | `seeded vehicles: 5`, 16 pictures, 10 companies, 12 outreach touches                |
+| Constraint tests       | `pnpm test:db`                                | `constraint tests: 153/153 passed`                                                  |
+| Trigger mutation tests | `pnpm --filter @gap/db test:mutations`        | every disabled guard caught; baseline and restore clean                             |
+| Migration rollback     | `pnpm db:rollback:test`                       | up, down to 0 tables, up again: identical schema fingerprint                        |
+| Backup and restore     | `pnpm --filter @gap/db test:backup-restore`   | schema fingerprint identical, every table's content hash identical                  |
+| Generated DB types     | `pnpm db:types` then `git diff --exit-code …` | regenerated file identical to the committed one                                     |
+| API                    | `pnpm --filter @gap/api test`                 | 29 suites, 284 passed, 1 skipped, coverage gate 80% met                             |
+| API contract           | `pnpm --filter @gap/api openapi:check`        | `apps/api/openapi.json matches the code (OpenAPI 3.1.0)`; Swagger UI at `/api/docs` |
+| API up                 | `pnpm --filter @gap/api dev` + `GET /health`  | `{"status":"ok","database":"up","build":"dev",…}`                                   |
+| Web up                 | `pnpm --filter @gap/web dev`                  | `/ar` 200, `/en` 200, `/ar/cars` 200                                                |
+| Ingestion tests        | `pnpm test:ingestion`                         | 22 passed                                                                           |
+| Image pipeline tests   | `pnpm test:images`                            | 35 passed                                                                           |
+| Web unit tests         | `pnpm test:unit`                              | 103 passed                                                                          |
+| The pre-push gate      | `pnpm verify`                                 | green: lint, format, types, tests, contrast (25 pairings), licences, legal          |
+
+The full check list, including the jobs that are red on purpose, is under
+[Checks](#checks) below.
+
+## Stack
+
+| Layer     | What                                                                                 | Where                                                        |
+| --------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Web       | Next.js 15 (App Router), React 19, next-intl 4, `@gap/ui` components                 | `apps/web`                                                   |
+| API       | NestJS 11, `pg` with typed raw SQL, JWT + Argon2id, helmet, throttler                | `apps/api`                                                   |
+| Database  | PostgreSQL 16, raw-SQL migrations with Up and Down, 0001–0016, 0018, 0019, 0022–0025 | `packages/db`                                                |
+| UI        | Design tokens, components, Storybook 8 stories in AR and EN                          | `packages/ui`                                                |
+| 3D studio | three.js 0.170, GLB + KTX2 assets with an LOD policy                                 | `apps/web/src/app/[locale]/studio`, `apps/web/public/models` |
+| Data      | Python dataset tools, TypeScript ingestion from NHTSA vPIC                           | `data/`, `tools/dataset`, `scripts/ingestion`                |
+| Checks    | GitHub Actions: 8 jobs, one evidence trail per gate                                  | `.github/workflows`                                          |
+
+Nothing paid is used anywhere: the database is local PostgreSQL 16, the CI is GitHub Actions on the
+free plan, the fonts and 3D models are openly licensed and recorded in `docs/licenses/`.
+
+## Repository layout
 
 ```
-apps/api         NestJS API
-apps/web         Next.js 15 web app (next-intl, AR/EN)
-packages/db      migrations, seed, constraint tests, rollback test
-packages/ui      design tokens + components + Storybook
-packages/config  shared tsconfig
-tools/           3D pipeline, licence check, doctor
-docs/            decisions, reports, evidence, licence table
+apps/api          NestJS API: auth, vehicles, search, media, currency, contact, admin, parts, builds
+apps/web          Next.js app: [locale] routes, AR default and RTL, messages/, e2e/, public/models
+packages/db       migrations (0001-0016, 0018, 0019, 0022-0025), seed, constraint/mutation/rollback/backup tests, generated types
+packages/ui       design tokens and components, Storybook
+packages/config   shared tsconfig
+data/             the canonical vehicle dataset: one JSON per model, exports, coverage
+scripts/          ingestion, images, 3D, company registry, search, vdv verification, CI helpers
+tools/            dataset gates (Python), licence checks, legal gate, i18n/bidi, doctor, 3D pipeline
+docs/             decisions, ADRs, architecture, ops, evidence, reports, licences, legal drafts
 ```
+
+## Documentation
+
+| Document                                                                                   | What it answers                                                     |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------- |
+| [docs/ONBOARDING.md](docs/ONBOARDING.md)                                                   | Day one: prerequisites, setup, first checks, first pull request     |
+| [ARCHITECTURE.md](ARCHITECTURE.md)                                                         | The pieces, the data flow, the invariants, what fails closed        |
+| [CONTRIBUTING.md](CONTRIBUTING.md)                                                         | Branch names, commits, the pull-request shape, migrations, licences |
+| [docs/adr/README.md](docs/adr/README.md)                                                   | Every decision record in the repo, where it lives, and its status   |
+| [docs/architecture/decisions.md](docs/architecture/decisions.md)                           | The M1 decision log, D1–D14, with the evidence behind each one      |
+| [docs/architecture/data-dictionary.md](docs/architecture/data-dictionary.md)               | Tables, columns and foreign keys, generated from the schema         |
+| [docs/migrations-numbering.md](docs/migrations-numbering.md)                               | The migration number register and the rules that go with it         |
+| [apps/api/openapi.json](apps/api/openapi.json)                                             | The API contract (OpenAPI 3.1); Swagger UI at `/api/docs`           |
+| [docs/ops/local-setup.md](docs/ops/local-setup.md)                                         | Local setup as it was verified in Stage 03                          |
+| [docs/ops/database-migration-and-rollback.md](docs/ops/database-migration-and-rollback.md) | How to migrate, roll back, and restore                              |
+| [docs/ops/backup-and-restore.md](docs/ops/backup-and-restore.md)                           | The backup and restore procedure and its test                       |
+| [docs/ops/backup-policy.md](docs/ops/backup-policy.md)                                     | What is backed up, where, how often, and what is kept               |
+| [docs/ops/disaster-recovery.md](docs/ops/disaster-recovery.md)                             | What to do when the database or a host is lost                      |
+| [docs/architecture/image-licensing.md](docs/architecture/image-licensing.md)               | Which pictures a page may show, and why                             |
+| [data/README.md](data/README.md)                                                           | The dataset's rules: every value has a source, `NULL` beats a guess |
+| [scripts/ingestion/README.md](scripts/ingestion/README.md)                                 | What the ingestion pipeline writes, and what it refuses to write    |
+| [docs/legal/README.md](docs/legal/README.md)                                               | The legal drafts, their DRAFT banner, and what blocks publication   |
+| [SECURITY.md](SECURITY.md)                                                                 | Secrets, hashing, sessions, how to report a vulnerability           |
+| [CHANGELOG.md](CHANGELOG.md)                                                               | What changed, per release, with the run that proves it              |
 
 ## The API contract (OpenAPI 3.1)
 
@@ -93,10 +150,69 @@ version in `apps/api/package.json` in the same commit; the contract suite fails 
 
 ## Rules this repo follows
 
-- Free tiers only. No paid service is used.
-- Every image, font or 3D asset has a licence record naming an allowed licence type (`pnpm check:licenses`, `pnpm validate:licenses`).
-- CC-BY-SA is refused everywhere, for images and for 3D: any change to a CC-BY-SA work is a derivative, and ShareAlike would put the whole platform under the same licence. The non-commercial and no-derivative classes are refused too. `tools/licenses/license-policy.json` is the list; migration 0018 is the database half of it.
-- A number is either MEASURED (device, date, method) or labelled EMULATED / PROPOSED / NOT MEASURED.
-- Seed values are only numbers printed in the cited manufacturer document. Unknown stays empty (NULL).
+## Rules the repository holds
 
-See `CONTRIBUTING.md` and `SECURITY.md`.
+- **PostgreSQL is the only read source for catalogue data.** No search service, no JSON file read at
+  request time for facts; search is `pg_trgm` + `unaccent` in the database (decision D1).
+- **Every value has a source.** A row without a citable source is refused; a fact the source does not
+  carry stays `NULL` instead of being guessed (D2, `data/README.md`).
+- **A record is `verified` only through `fn_approve_verified`**, with a reviewer, a date, a reason and
+  a confidence of 90–100 (D3). `verification_audit` is append-only (D4).
+- **Licences decide what may be published.** CC-BY-SA, non-commercial, no-derivative, view-only and
+  unknown licences are refused everywhere, for images and for 3D (D5, D9,
+  [ADR-0018](docs/adr/ADR-0018-cc-by-sa-refused.md)). Every asset file has a record, and the database
+  refuses a displayed picture on a licence the platform cannot honour.
+- **No paid service, no paid licence.** Free tiers and openly licensed assets only.
+- **A number is MEASURED, or it is labelled EMULATED / PROPOSED / NOT MEASURED.** No invented figure,
+  no invented data, no invented evidence.
+- **The private phase is enforced, not remembered.** A public deploy cannot happen by forgetting a
+  flag; the gate refuses it and names what is missing.
+
+## Checks
+
+Local, before pushing:
+
+```bash
+pnpm verify     # lint, format:check, typecheck, test, check:contrast, check:licenses, check:legal
+```
+
+That is the same set the hosted `Lint, format, types` job runs, plus the API and database suites,
+which need a database:
+
+```bash
+set -a; . ./.env; set +a
+pnpm test:db && pnpm --filter @gap/db test:mutations && pnpm db:rollback:test && pnpm db:seed
+pnpm --filter @gap/api test
+```
+
+Hosted, on every pull request (`.github/workflows/ci.yml`, 8 jobs):
+
+| Job                                                                                 | Required | Notes                                                          |
+| ----------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------- |
+| Lint, format, types                                                                 | yes      | the whole `quality` set, plus licence and legal gates          |
+| Dataset invariants (schema, coverage, row counts, dedupe provenance)                | yes      | Python gates over `data/`                                      |
+| API tests with coverage gate (80%)                                                  | yes      | needs PostgreSQL and Redis services                            |
+| Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container | yes      | the database steps in `.gate-config/merge-ready-criteria.yaml` |
+| docker compose (postgres 16 + redis healthy, connection test, migrations)           | yes      | proves the documented one-command database                     |
+| Web build + Storybook build (against the real API)                                  | no       | informational; green on the base commit                        |
+| axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)              | no       | informational; green on the base commit                        |
+| Admin console e2e (Playwright) with axe and screenshots                             | no       | informational; green on the base commit                        |
+
+The required set is `.gate-config/merge-ready-criteria.yaml`. The job names in that file are the
+check names GitHub reports, which is why the `Database` job still says "87 constraint tests" while
+the suite itself runs 142: renaming a job changes the name of a required check, so the label moves
+only together with that file. The same file still lists `Web build + Storybook`, `axe WCAG 2.2 and
+Lighthouse CI` and `Admin console e2e` under `known_debt_jobs`, and says touching one of them in
+another work package is a scope violation: that list records what the gate does, not whether a job is
+green today.
+
+All eight jobs are green on the base commit `22e8f110` (CI run 49640596646). They were not always:
+the Storybook `axe` step and `Admin console e2e` were red for weeks and went green with #204. A red
+job is still not automatically your change: read the base run before you debug, and never disable a
+step to make a pull request green.
+
+## Owner decisions
+
+The owner decides the stage, the merge, the spend and anything a document leaves open. An open
+question is recorded as an open question, not answered by a guess. Where a document has to state a
+fact only he can settle, it says so.

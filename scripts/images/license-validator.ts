@@ -4,7 +4,7 @@
  * CC-BY-SA is refused for images for the same reason it is refused for 3D models: any change
  * (crop, resize, compression) produces a derivative, and ShareAlike requires the derivative to
  * carry the same licence. A commercial site cannot be ShareAlike, so a CC-BY-SA image cannot be
- * used at all. Four licences are allowed and everything else is refused:
+ * used at all. Five licences are allowed and everything else is refused:
  *
  *   allowed   CC0 · CC-BY (attribution in the footer) · Pexels License · Unsplash License ·
  *             public domain (its own type, added by Order 022: a work whose copyright expired or

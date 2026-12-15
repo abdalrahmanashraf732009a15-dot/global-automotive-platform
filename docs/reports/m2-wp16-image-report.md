@@ -64,7 +64,7 @@ and the pipeline would reject almost everything it is allowed to use.
 | `validateImageLicense` accepts | 6     | The order's six accepted forms                                      |
 | `validateImageLicense` rejects | 6     | The order's six refused forms, each with a reason                   |
 | Rejected list walked           | 1     | All seven refused keys, not only the six in the test list           |
-| Allowed list pinned            | 1     | Exactly four licences are allowed                                   |
+| Allowed list pinned            | 1     | Exactly five licences are allowed                                   |
 | Refusal reason, empty licence  | 2     | ShareAlike is refused by name; an empty licence is not permissive   |
 | `requireAttribution`           | 3     | CC-BY yes; CC0 no; Pexels and Unsplash no                           |
 | `canonicalizeImageLicense`     | 4     | Versioned names, ported names, public domain, ShareAlike spellings  |

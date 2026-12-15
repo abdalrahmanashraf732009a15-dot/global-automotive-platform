@@ -51,6 +51,8 @@ interface Row {
   measured: string;
   limit: string;
   pass: boolean;
+  /** `stale` is neither a pass nor a breach: the evidence exists but is too old to count. */
+  stale?: boolean;
   note?: string;
 }
 
@@ -63,6 +65,12 @@ function option(name: string): string | null {
 }
 
 const json = args.includes('--json');
+/**
+ * A Lighthouse report older than this is not evidence of how the site performs now: the code
+ * that produced it has changed since. Such a report is reported as stale and the Core Web
+ * Vitals surface is then not measured at all, rather than passed on old numbers.
+ */
+const MAX_REPORT_AGE_DAYS = 3;
 const budgetPath = option('--budget') ?? DEFAULT_BUDGET;
 const buildLog = option('--build-log');
 const lighthouseDir = option('--lighthouse-dir') ?? join(ROOT, 'docs', 'evidence', 'lighthouse');
@@ -177,9 +185,17 @@ interface LighthouseReport {
 }
 
 /** Surface 3: Core Web Vitals from the newest report per URL. */
-function measureLighthouse(budget: Budget, dir: string): { rows: Row[]; measured: boolean } {
+function measureLighthouse(
+  budget: Budget,
+  dir: string,
+): {
+  rows: Row[];
+  measured: boolean;
+  staleUrls: number;
+} {
   const configPath = join(ROOT, budget.lighthouse.config);
-  if (!existsSync(dir) || !existsSync(configPath)) return { rows: [], measured: false };
+  if (!existsSync(dir) || !existsSync(configPath))
+    return { rows: [], measured: false, staleUrls: 0 };
   const config = JSON.parse(readFileSync(configPath, 'utf8')) as {
     thresholds?: Record<string, number>;
     metricThresholds?: Record<string, number>;
@@ -206,7 +222,7 @@ function measureLighthouse(budget: Budget, dir: string): { rows: Row[]; measured
     const path = new URL(url).pathname;
     runs.set(path, [...(runs.get(path) ?? []), report]);
   }
-  if (runs.size === 0) return { rows: [], measured: false };
+  if (runs.size === 0) return { rows: [], measured: false, staleUrls: 0 };
 
   const median = (values: number[]): number | null => {
     const sorted = values.filter((value) => Number.isFinite(value)).sort((a, b) => a - b);
@@ -216,7 +232,30 @@ function measureLighthouse(budget: Budget, dir: string): { rows: Row[]; measured
   };
 
   const rows: Row[] = [];
+  let staleUrls = 0;
+  const now = Date.now();
   for (const [path, reports] of [...runs].sort(([a], [b]) => a.localeCompare(b))) {
+    const newestFetch = reports
+      .map((report) => Date.parse(String(report.fetchTime)))
+      .filter((value) => Number.isFinite(value))
+      .reduce((max, value) => Math.max(max, value), 0);
+    const ageDays = newestFetch === 0 ? null : Math.floor((now - newestFetch) / 86_400_000);
+    if (ageDays === null || ageDays > MAX_REPORT_AGE_DAYS) {
+      staleUrls += 1;
+      rows.push({
+        surface: 'lighthouse',
+        name: `${path} evidence age`,
+        measured: ageDays === null ? 'no fetch time' : `${ageDays} day(s)`,
+        limit: `${MAX_REPORT_AGE_DAYS} day(s)`,
+        pass: false,
+        stale: true,
+        note:
+          ageDays === null
+            ? 'the report carries no fetchTime, so its age cannot be established'
+            : `Lighthouse report is ${ageDays} days old (max ${MAX_REPORT_AGE_DAYS})`,
+      });
+      continue;
+    }
     for (const [auditId, limit] of Object.entries(metricThresholds)) {
       const value = median(
         reports.map((report) => report.audits?.[auditId]?.numericValue ?? Number.NaN),
@@ -242,7 +281,8 @@ function measureLighthouse(budget: Budget, dir: string): { rows: Row[]; measured
       });
     }
   }
-  return { rows, measured: rows.length > 0 };
+  const measured = rows.some((row) => row.stale !== true);
+  return { rows, measured, staleUrls };
 }
 
 function main(): number {
@@ -252,7 +292,8 @@ function main(): number {
   const lighthouse = measureLighthouse(budget, lighthouseDir);
   const rows = [...staticRows, ...firstLoad.rows, ...lighthouse.rows];
 
-  const breaches = rows.filter((row) => !row.pass);
+  const breaches = rows.filter((row) => !row.pass && row.stale !== true);
+  const stale = rows.filter((row) => row.stale === true);
   const measuredSurfaces = [
     staticRows.length > 0 ? 'static payload' : null,
     firstLoad.measured ? 'first-load JS' : null,
@@ -269,10 +310,13 @@ function main(): number {
             firstLoad.measured ? null : 'first-load JS (no --build-log given)',
             lighthouse.measured
               ? null
-              : 'Core Web Vitals (no Lighthouse report in the evidence directory)',
+              : lighthouse.staleUrls > 0
+                ? `Core Web Vitals (stale evidence: ${stale[0]?.note ?? 'reports are too old'})`
+                : 'Core Web Vitals (no Lighthouse report in the evidence directory)',
           ].filter((entry): entry is string => entry !== null),
           rows,
           breaches: breaches.length,
+          stale: stale.map((row) => row.note ?? row.name),
         },
         null,
         2,
@@ -284,17 +328,22 @@ function main(): number {
     const width = Math.max(...rows.map((row) => `${row.surface} ${row.name}`.length));
     for (const row of rows) {
       const label = `${row.surface} ${row.name}`.padEnd(width);
-      console.log(
-        `${row.pass ? 'PASS' : 'FAIL'} ${label} ${row.measured.padStart(12)}  limit ${row.limit}`,
-      );
-      if (!row.pass && row.note) console.log(`     ${row.note}`);
+      const verdict = row.stale === true ? 'STALE' : row.pass ? 'PASS ' : 'FAIL ';
+      console.log(`${verdict} ${label} ${row.measured.padStart(12)}  limit ${row.limit}`);
+      if (row.stale === true && row.note) console.log(`     ${row.note}`);
+      else if (!row.pass && row.note) console.log(`     ${row.note}`);
     }
     console.log('');
     console.log(`measured: ${measuredSurfaces.join(', ') || 'nothing'}`);
     if (!firstLoad.measured)
       console.log('not measured: first-load JS (pass --build-log <next build output>)');
-    if (!lighthouse.measured)
-      console.log('not measured: Core Web Vitals (no report in docs/evidence/lighthouse)');
+    if (!lighthouse.measured) {
+      console.log(
+        lighthouse.staleUrls > 0
+          ? `not measured: Core Web Vitals (stale evidence: ${stale[0]?.note ?? 'reports are too old'})`
+          : 'not measured: Core Web Vitals (no report in docs/evidence/lighthouse)',
+      );
+    }
     console.log(`budget file: ${relative(ROOT, budgetPath)}`);
   }
 

@@ -15,10 +15,8 @@ import { cookieValue, createApp, createUser, pool } from './helpers';
 const PW = 'wp24-sec-A4r7Qm2Tz9Lp';
 
 /** The token a page gets from its first read; writes never mint one. */
-async function csrfToken(http: () => unknown): Promise<string> {
-  const read = await request(http() as Parameters<typeof request>[0])
-    .get('/health')
-    .expect(200);
+async function csrfToken(server: Parameters<typeof request>[0]): Promise<string> {
+  const read = await request(server).get('/health').expect(200);
   return cookieValue(read.headers['set-cookie'], 'gap_csrf') as string;
 }
 

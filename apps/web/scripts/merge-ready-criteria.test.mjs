@@ -86,7 +86,15 @@ function parseCriteria(text) {
     }
     const item = line.match(/^ {4}- (.*)$/);
     if (item && section) {
-      const raw = item[1].trim();
+      let raw = item[1].trim();
+      // The exceptions are written as "- note: \"...\"", one note per line.
+      if (section === 'exceptions') {
+        const note = raw.match(/^note:\s*(.*)$/);
+        if (!note) throw new Error(`${where}: an exception must be written as "- note: \"...\""`);
+        raw = note[1].trim();
+      } else if (raw.startsWith('note:')) {
+        throw new Error(`${where}: "note:" belongs to the exceptions section only`);
+      }
       if (!raw.startsWith('"') || !raw.endsWith('"') || raw.length < 2)
         throw new Error(`${where}: an entry must be a double-quoted string`);
       sections[section].push(raw.slice(1, -1));

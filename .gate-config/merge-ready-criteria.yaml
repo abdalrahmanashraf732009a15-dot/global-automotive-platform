@@ -23,6 +23,6 @@ merge_ready:
     - "axe WCAG 2.2 and Lighthouse CI"
     - "Admin console e2e"
   exceptions:
-    - "The 3 known_debt_jobs are M2 debt. They do not block merge-ready."
-    - "Any new red (outside known_debt_jobs) blocks merge-ready."
-    - "If a PR touches any of the 3 known_debt_jobs, it is rejected (scope violation)."
+    - note: "The 3 known_debt_jobs are M2 debt. They do not block merge-ready."
+    - note: "Any new red (outside known_debt_jobs) blocks merge-ready."
+    - note: "If a PR touches any of the 3 known_debt_jobs, it is rejected (scope violation)."

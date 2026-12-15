@@ -1456,7 +1456,7 @@
         "parameters": [],
         "responses": {
           "200": {
-            "description": "Liveness, database ping and build sha",
+            "description": "Deep check: database, migrations, rate-limit store, media storage",
             "content": {
               "application/json": {
                 "schema": {
@@ -1471,6 +1471,27 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/health/live": {
+      "get": {
+        "operationId": "HealthController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Liveness: the process answers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivenessResponse"
                 }
               }
             }
@@ -3440,19 +3461,57 @@
           "timestamp"
         ]
       },
+      "HealthCheckDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "database",
+              "migrations",
+              "redis",
+              "media_storage"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "skipped"
+            ]
+          },
+          "durationMs": {
+            "type": "number",
+            "description": "How long the probe itself took, in milliseconds"
+          },
+          "detail": {
+            "type": "string",
+            "description": "What was observed, scrubbed of anything personal"
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "durationMs"
+        ]
+      },
       "HealthResponse": {
         "type": "object",
         "properties": {
           "status": {
             "type": "string",
             "enum": [
-              "ok"
-            ]
+              "ok",
+              "degraded"
+            ],
+            "description": "degraded: a non-critical check failed"
           },
           "database": {
             "type": "string",
             "enum": [
-              "up"
+              "up",
+              "down"
             ]
           },
           "build": {
@@ -3461,13 +3520,26 @@
           },
           "uptimeSeconds": {
             "type": "number"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "checks": {
+            "description": "One entry per dependency, timed",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthCheckDto"
+            }
           }
         },
         "required": [
           "status",
           "database",
           "build",
-          "uptimeSeconds"
+          "uptimeSeconds",
+          "timestamp",
+          "checks"
         ]
       },
       "LicenceRecord": {
@@ -3559,6 +3631,25 @@
           "verified_at",
           "evidence_media_asset_id",
           "created_at"
+        ]
+      },
+      "LivenessResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ],
+            "description": "The process is up and serving requests"
+          },
+          "uptimeSeconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "status",
+          "uptimeSeconds"
         ]
       },
       "LoginDto": {

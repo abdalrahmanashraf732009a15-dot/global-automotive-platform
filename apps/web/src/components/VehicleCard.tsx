@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
+import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
 import type { CatalogueItem } from '@/lib/catalogue-item';
 
 /**
@@ -13,13 +14,25 @@ import type { CatalogueItem } from '@/lib/catalogue-item';
  * catalogue row cannot drift into two different-looking cars. It renders the
  * list item itself, so the caller owns the <ul> and this owns the <li>.
  */
-export function VehicleCard({ locale, item: v }: { locale: string; item: CatalogueItem }) {
+export function VehicleCard({
+  locale,
+  item: v,
+  display,
+}: {
+  locale: string;
+  item: CatalogueItem;
+  /** The display state the page read from the database (order 027): the card
+   *  hands the slot its decision instead of showing whatever file it was given. */
+  display: DisplayState;
+}) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
   return (
     <li className="vehcard">
       <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
         <VehiclePhoto
+          assetId={ASSET_CARS}
+          displayed={isDisplayed(display, ASSET_CARS)}
           photo={v.photo ?? null}
           alt={[v.year, v.make, v.model].filter(Boolean).join(' ')}
           make={v.make}

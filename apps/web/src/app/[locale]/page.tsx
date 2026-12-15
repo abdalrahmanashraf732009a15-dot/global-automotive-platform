@@ -4,6 +4,8 @@ import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
+import { ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
+import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
 
 /* The approved information architecture, in the approved order:
@@ -73,8 +75,8 @@ function topMarques(cars: CarRow[], slots: number): string[] {
  * then the same stem with the pipeline's hash suffix, and returns nothing when
  * the file is not there. A miss is the card's neutral placeholder, never a
  * broken image, and never another car's frame. */
-function photoOf(car: CarRow) {
-  return carPhoto(car.image);
+function photoOf(car: CarRow, display: DisplayState) {
+  return carPhoto(car.image, display);
 }
 
 /* The price is the market's own figure with its own currency beside it, exactly
@@ -166,6 +168,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const ui = await getTranslations('ui');
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
+  /* The display state comes from the database, one read per request (order 027).
+     The hero frame is the owner's own render, displayed since his decision of
+     2026-12-14; the band keeps its stage and its copy either way. */
+  const display = await displayState();
+  const heroShown = isDisplayed(display, ASSET_HOME_HERO) || isDisplayed(display, 'img-home-hero');
 
   const brands = topMarques(CARS, 8);
   const bodies = [...new Set(CARS.map((c) => c.body).filter(Boolean))];
@@ -177,7 +184,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     id: car.id,
     name: `${car.make} ${car.model}`,
     body: car.body ?? null,
-    photo: photoOf(car),
+    photo: photoOf(car, display),
     powerHp: car.power_hp ?? car.power_hp_display ?? null,
     zeroToHundred: car.acceleration_0_100_s,
     drive: car.drivetrain ?? null,
@@ -191,24 +198,26 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* 01 — hero: the dark stage from the frame, with the car on the far side */}
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-media">
-          <picture>
-            <source
-              media="(max-width: 900px)"
-              sizes="100vw"
-              srcSet={`${hero.mobile}-780.webp 780w, ${hero.mobile}-1000.webp 1000w`}
-              type="image/webp"
-            />
-            <source srcSet={`${hero.desktop}.webp`} type="image/webp" />
-            <img
-              className="hero-photo"
-              src={`${hero.desktop}.jpg`}
-              alt={t('hero.artAlt')}
-              width={1916}
-              height={766}
-              decoding="async"
-              fetchPriority="high"
-            />
-          </picture>
+          {heroShown ? (
+            <picture>
+              <source
+                media="(max-width: 900px)"
+                sizes="100vw"
+                srcSet={`${hero.mobile}-780.webp 780w, ${hero.mobile}-1000.webp 1000w`}
+                type="image/webp"
+              />
+              <source srcSet={`${hero.desktop}.webp`} type="image/webp" />
+              <img
+                className="hero-photo"
+                src={`${hero.desktop}.jpg`}
+                alt={t('hero.artAlt')}
+                width={1916}
+                height={766}
+                decoding="async"
+                fetchPriority="high"
+              />
+            </picture>
+          ) : null}
         </div>
         <div className="wrap hero-inner">
           <div className="hero-copy">
@@ -465,6 +474,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <FeaturedVehicles
           locale={locale}
           items={featured}
+          display={display}
           labels={{
             title: ui('featuredTitle'),
             viewAll: ui('featuredViewAll'),

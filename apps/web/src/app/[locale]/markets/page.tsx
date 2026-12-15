@@ -6,6 +6,8 @@ import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { Latin } from '@/components/werks/Mixed';
 import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import { carPhoto } from '@/lib/car-photos';
+import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
+import { displayState } from '@/lib/image-display-db';
 
 /* The same 54-record catalogue the grid, the compare board and the car pages read,
    so a market here holds the same cars a visitor sees on Explore Cars. */
@@ -78,6 +80,7 @@ export default async function Page({
   setRequestLocale(locale);
   const t = await getTranslations('pages.markets');
 
+  const display = await displayState();
   const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
   const cars = rows.map((c) => ({
     id: c.id,
@@ -89,7 +92,7 @@ export default async function Page({
     currency: c.price_currency,
     powerHp: c.power_hp,
     image: c.image,
-    photo: carPhoto(c.image),
+    photo: carPhoto(c.image, display),
     /* The market's own figure with its own currency, or the words the record
        carries. Never converted, never a bare number. */
     priceText:
@@ -256,7 +259,9 @@ export default async function Page({
                   equirectangular, so a pin is just its market's latitude and
                   longitude. Only the markets this catalogue documents get one. */}
               <div className="mapwrap" aria-hidden="true">
-                <img className="mapimg" src="/images/maps/world-ne-110m.svg" alt="" />
+                {isDisplayed(display, 'map-world-ne-110m') ? (
+                  <img className="mapimg" src="/images/maps/world-ne-110m.svg" alt="" />
+                ) : null}
                 {markets.map((m) => {
                   const pin = PINS[m];
                   if (!pin) return null;
@@ -358,6 +363,8 @@ export default async function Page({
                   <li key={v.id}>
                     <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
                       <VehiclePhoto
+                        assetId={ASSET_CARS}
+                        displayed={isDisplayed(display, ASSET_CARS)}
                         photo={v.photo}
                         alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
                         make={v.make}

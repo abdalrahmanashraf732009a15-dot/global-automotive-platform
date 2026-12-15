@@ -37,6 +37,7 @@ import { BrandMark } from './BrandMark';
  */
 export function VehiclePhoto({
   photo,
+  displayed = false,
   alt,
   make,
   model,
@@ -45,6 +46,13 @@ export function VehiclePhoto({
   priority = false,
 }: {
   photo?: VehiclePhotoInfo | null;
+  /** Whether the picture's record allows it on the page: the caller reads the
+   *  database's display state and passes the answer (order 027). Default false,
+   *  so a slot rendered without a decision shows nothing. */
+  displayed?: boolean;
+  /** The asset record the picture belongs to. Documentation for the caller: the
+   *  decision itself arrives as `displayed`, so this slot cannot make one. */
+  assetId?: string;
   alt: string;
   make: string;
   model: string;
@@ -54,16 +62,20 @@ export function VehiclePhoto({
   priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
+  /* The decision is the caller's: it read the display state and withheld the
+     picture when the record does not allow it. The default is false, so a slot
+     that is handed a picture without a decision shows nothing. */
+  const shown = displayed ? photo : null;
 
-  if (photo && !failed) {
+  if (shown && !failed) {
     return (
       <img
         className={`vphoto-img ${className}`.trim()}
-        src={photo.src}
-        alt={photo.alt || alt}
-        width={photo.width}
-        height={photo.height}
-        style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
+        src={shown.src}
+        alt={shown.alt || alt}
+        width={shown.width}
+        height={shown.height}
+        style={shown.objectPosition ? { objectPosition: shown.objectPosition } : undefined}
         loading={priority ? 'eager' : 'lazy'}
         fetchPriority={priority ? 'high' : 'auto'}
         decoding="async"

@@ -1,5 +1,6 @@
 import type { VehicleSummary } from '@/lib/api';
 import { carPhoto, type CarPhotoInfo } from '@/lib/car-photos';
+import type { DisplayState } from '@/lib/image-display';
 
 /** A catalogue row as the cards print it: one shape for the catalogue grid, the
  *  advanced search and anything else that draws a car from GET /vehicles.
@@ -42,7 +43,7 @@ export type CatalogueItem = {
 
 /** One row of GET /vehicles as a card. The photo is resolved here, on the server:
  *  the resolver reads the file headers, which a client component cannot do. */
-export function toCatalogueItem(v: VehicleSummary): CatalogueItem {
+export function toCatalogueItem(v: VehicleSummary, display: DisplayState): CatalogueItem {
   return {
     id: v.id,
     make: v.make,
@@ -56,7 +57,7 @@ export function toCatalogueItem(v: VehicleSummary): CatalogueItem {
     transmission: v.transmissionType ?? null,
     priceValue: v.priceAmount ?? null,
     image: v.imageKey ?? null,
-    photo: carPhoto(v.imageKey ?? null),
+    photo: carPhoto(v.imageKey ?? null, display),
     illustrative: v.imageIllustrative === true,
     powerHp: v.powerHp ?? null,
     torqueNm: v.torqueNm ?? null,

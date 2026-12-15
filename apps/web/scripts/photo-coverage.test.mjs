@@ -1,21 +1,68 @@
 /**
- * Every car in the catalogue has a photograph, and every photograph is a real file.
+ * The picture slots, under the display rule (order 018).
  *
- * This is the guard for the bug the owner found in the design PDF: cards that
- * showed an empty rectangle where a car should be. The photograph map used to be
- * keyed by the vehicle's row id, and the database mints those with
- * gen_random_uuid(), so a reseed changed every id and every lookup missed. The
- * map is keyed by make, model and model year now, and this test fails the suite
- * when a car in the seed data has no photograph, when a photograph points at a
- * file that is not on disk, when the declared size is not the file's own size, or
- * when a file sits in the folder that no car claims.
+ * The rule: a picture is shown only when its record says `displayed` and its
+ * licence is one of CC0, CC-BY, Pexels License or Unsplash License, verified by
+ * a person with a date and a reason that names the licence. Today no catalogue
+ * picture has such a record, so every card draws its own placeholder, and this
+ * test holds that state: it fails the day a picture starts showing without the
+ * record that allows it, and it fails the day a picture file quietly disappears
+ * so a later licence has nothing to re-enable.
+ *
+ * It also checks the files the map still names: they stay on disk at the size the
+ * map declares, so the record of what each car was drawn with survives.
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { vehiclePhoto, allVehiclePhotos } from '../src/lib/vehicle-photos.ts';
+import { register } from 'node:module';
+
+/* The application's modules import each other without a file extension, which
+   Next resolves and `node --experimental-strip-types` does not. The hook adds the
+   extension when the plain specifier fails, so the test exercises the real
+   modules instead of a copy. */
+register(
+  'data:text/javascript,' +
+    encodeURIComponent(`
+export async function resolve(specifier, context, next) {
+  try {
+    return await next(specifier, context);
+  } catch (error) {
+    if (specifier.startsWith('.') && !/\.[cm]?[jt]s$/.test(specifier)) {
+      return next(specifier + '.ts', context);
+    }
+    throw error;
+  }
+}`),
+);
+
+const { vehiclePhoto, allVehiclePhotos } = await import('../src/lib/vehicle-photos.ts');
+const { isDisplayed, licenceFamily } = await import('../src/lib/image-display.ts');
+const registry = JSON.parse(
+  readFileSync(
+    path.join(path.dirname(fileURLToPath(import.meta.url)), '../src/data/image-display.json'),
+    'utf8',
+  ),
+);
+
+/* The state the page would read from the database: one record per asset, the
+   same fields `image-display-db.ts` selects. The rule is exercised against a
+   state, not against the JSON module, because since order 027 the page reads the
+   database and the registry is the configuration the seed writes from. */
+const state = Object.fromEntries(
+  registry.assets.map((a) => [
+    a.id,
+    {
+      display_status: a.display_status,
+      licence: a.licence,
+      reason: a.reason,
+      verified_by: a.verified_by,
+      verified_at: a.verified_at,
+    },
+  ]),
+);
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.join(here, '..');
@@ -45,14 +92,60 @@ function jpegSize(file) {
   return null;
 }
 
-test('every car in the seed data resolves to a photograph', () => {
-  const missing = seed.vehicles
-    .filter((v) => !vehiclePhoto({ make: v.brand.name, model: v.model.name, year: v.modelYear }))
-    .map((v) => `${v.brand.name} ${v.model.name} ${v.modelYear}`);
-  assert.deepEqual(missing, [], `cars without a photograph: ${missing.join(', ')}`);
+test('every displayed picture carries a licence, a verifier and a reason naming it', () => {
+  const displayed = registry.assets.filter((a) => a.display_status === 'displayed');
+  for (const entry of displayed) {
+    assert.ok(licenceFamily(entry.licence), `${entry.id}: displayed under ${entry.licence}`);
+    assert.ok(entry.verified_by && entry.verified_at, `${entry.id}: displayed with no verifier`);
+    assert.ok(
+      entry.reason &&
+        entry.reason.toLowerCase().includes(licenceFamily(entry.licence).toLowerCase()),
+      `${entry.id}: the reason does not name the licence`,
+    );
+  }
+  /* Only pictures made for this project may be displayed today; every
+     third-party picture is withheld until a licence of the seven is recorded. */
+  const expected = [
+    /* Order 028 (2026-12-15): three records, not four. The Natural Earth map is
+       withheld from the page; the AI renders wait for the owner's decisions. */
+    'img-home-hero-render-v7',
+    'studio-stage-hero',
+    'studio-wheel-images',
+  ].sort();
+  assert.deepEqual(
+    displayed.map((a) => a.id).sort(),
+    expected,
+    'the displayed set changed: a picture was added or removed without its record',
+  );
+  assert.equal(
+    isDisplayed(state, 'cars-pass-images'),
+    false,
+    'the catalogue pictures have no recorded source',
+  );
 });
 
-test('every photograph is a file on disk at its declared size', () => {
+test('every car in the seed data draws the placeholder, not a photograph', () => {
+  /* The five illustrative renders are AI-generated and withheld until the owner
+     decides (order 022), so no car in the seed data shows a picture. */
+  const showing = seed.vehicles
+    .filter((v) =>
+      vehiclePhoto({ make: v.brand.name, model: v.model.name, year: v.modelYear }, state),
+    )
+    .map((v) => `${v.brand.name} ${v.model.name} ${v.modelYear}`);
+  assert.deepEqual(showing, [], `cars still showing a photograph: ${showing.join(', ')}`);
+  assert.equal(
+    isDisplayed(state, 'img-vehicle-ai-renders'),
+    false,
+    'AI renders wait for the owner decision',
+  );
+  assert.equal(
+    isDisplayed(state, 'cars-pass-images'),
+    false,
+    'the 54 catalogue pictures have no recorded source',
+  );
+});
+
+test('the picture files stay on disk at their declared size, ready for a licence', () => {
   for (const { key, photo } of allVehiclePhotos()) {
     const file = path.join(webRoot, 'public', photo.src);
     assert.ok(statSync(file, { throwIfNoEntry: false }), `${key}: missing file ${photo.src}`);
@@ -75,9 +168,39 @@ test('no photograph file sits in the folder unclaimed', () => {
 });
 
 test('the lookup folds case and spacing, and never guesses', () => {
-  assert.ok(vehiclePhoto({ make: 'toyota', model: 'gr86', year: 2022 }));
-  assert.ok(vehiclePhoto({ make: ' Toyota ', model: 'GR86', year: 2022 }));
-  assert.equal(vehiclePhoto({ make: 'Toyota', model: 'Supra', year: 2022 }), null);
-  assert.equal(vehiclePhoto({ make: 'Toyota', model: 'GR86', year: 1999 }), null);
-  assert.equal(vehiclePhoto(null), null);
+  assert.equal(vehiclePhoto({ make: 'toyota', model: 'gr86', year: 2022 }, state), null);
+  assert.equal(vehiclePhoto({ make: ' Toyota ', model: 'GR86', year: 2022 }, state), null);
+  assert.equal(vehiclePhoto({ make: 'Toyota', model: 'Supra', year: 2022 }, state), null);
+  assert.equal(vehiclePhoto(null, state), null);
+});
+
+test('a page with no display state shows nothing', () => {
+  /* Order 027: the page reads the database, and a build with no database fails
+     closed. The hero the owner approved is not shown by a missing read. */
+  assert.equal(isDisplayed({}, 'img-home-hero-render-v7'), false);
+  assert.equal(isDisplayed(undefined, 'studio-stage-hero'), false);
+  assert.equal(vehiclePhoto({ make: 'Toyota', model: 'Supra', year: 2022 }, {}), null);
+});
+
+test('only the seven licence families open the gate', () => {
+  assert.equal(licenceFamily('CC0'), 'CC0');
+  assert.equal(licenceFamily('CC0-1.0'), 'CC0');
+  assert.equal(licenceFamily('CC-BY'), 'CC-BY');
+  assert.equal(licenceFamily('CC-BY-4.0'), 'CC-BY');
+  assert.equal(licenceFamily('Pexels License'), 'Pexels License');
+  assert.equal(licenceFamily('Unsplash License'), 'Unsplash License');
+  assert.equal(licenceFamily('CC-BY-SA-4.0'), null);
+  assert.equal(licenceFamily('CC-BY-NC-4.0'), null);
+  assert.equal(licenceFamily('OWNER-GENERATED'), 'OWNER-GENERATED');
+  assert.equal(licenceFamily('PROJECT-GENERATED'), 'PROJECT-GENERATED');
+  /* The database writes licence types in snake_case (`project_generated`,
+     `owner_generated`), the registry writes them in capitals. Order 027 made
+     them one family, because a row that cannot be read as its own licence could
+     never be displayed from the database. */
+  assert.equal(licenceFamily('project_generated'), 'PROJECT-GENERATED');
+  assert.equal(licenceFamily('owner_generated'), 'OWNER-GENERATED');
+  assert.equal(licenceFamily('public-domain'), 'PUBLIC-DOMAIN');
+  assert.equal(licenceFamily('cc_by_sa_4_0'), null);
+  assert.equal(licenceFamily('UNKNOWN'), null);
+  assert.equal(licenceFamily(null), null);
 });

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
+import type { DisplayState } from '@/lib/image-display';
 import type { CatalogueItem } from '@/lib/catalogue-item';
 
 export type { CatalogueItem };
@@ -21,6 +22,8 @@ type Props = {
   makes: string[];
   activeMake: string | null;
   urlFilters: UrlFilters;
+  /** The display state the page read from the database (order 027). */
+  display: DisplayState;
   completeness?: CompletenessMap;
 };
 
@@ -51,7 +54,7 @@ function bodyOf(v: CatalogueItem): string {
  *  Every filter here works on the list the API returned. Nothing is invented: a car with
  *  no photograph shows its name instead of a picture, and a filter that matches nothing
  *  shows the empty state with a way back. */
-export function CarsListView({ locale, items, makes, activeMake, urlFilters }: Props) {
+export function CarsListView({ locale, items, makes, activeMake, urlFilters, display }: Props) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
   const states = useTranslations('states');
@@ -483,7 +486,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
             <>
               <ul className="vehgrid cat-grid">
                 {visible.map((v) => (
-                  <VehicleCard key={v.id} locale={locale} item={v} />
+                  <VehicleCard key={v.id} locale={locale} item={v} display={display} />
                 ))}
               </ul>
               {visible.some((v) => v.photo) ? (

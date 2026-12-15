@@ -4,6 +4,7 @@ import pg from 'pg';
 import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
 import { seed } from './seed.js';
+import { readRegistry } from './image-registry.js';
 
 const db = await createScratchDb('gap_seed');
 
@@ -59,10 +60,24 @@ try {
     'SELECT count(*)::int n FROM vehicle_configurations WHERE content_level <> 1',
   );
   checks.push(['all content levels are 1 (no licensed media exists yet)', lvl[0].n === 0]);
+  /* Order 027: the seed writes one `media_assets` row per asset record in the
+     display registry, so the pictures' state lives in the database. It still
+     writes no vehicle image, 3D model or 3D asset: the catalogue ships no
+     licensed photograph, and a seed that wrote one would publish it. */
   const media = await q(
-    `SELECT (SELECT count(*) FROM media_assets)::int + (SELECT count(*) FROM vehicle_images)::int + (SELECT count(*) FROM vehicle_3d_models)::int + (SELECT count(*) FROM assets_3d)::int AS n`,
+    `SELECT (SELECT count(*) FROM media_assets)::int AS assets,
+            (SELECT count(*) FROM vehicle_images)::int AS images,
+            (SELECT count(*) FROM vehicle_3d_models)::int AS models,
+            (SELECT count(*) FROM assets_3d)::int AS assets3d`,
   );
-  checks.push(['no media, image or 3D rows exist', media[0].n === 0]);
+  checks.push([
+    `the seed writes one picture row per asset record (${media[0].assets} = ${readRegistry().assets.length})`,
+    media[0].assets === readRegistry().assets.length,
+  ]);
+  checks.push([
+    'no vehicle image, 3D model or 3D asset rows exist',
+    media[0].images === 0 && media[0].models === 0 && media[0].assets3d === 0,
+  ]);
   const viol = await q('SELECT count(*)::int n FROM v_content_level_violations');
   checks.push(['v_content_level_violations is empty', viol[0].n === 0]);
 

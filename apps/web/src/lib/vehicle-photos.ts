@@ -22,6 +22,8 @@
  * here invents a photograph for a car it does not have one for.
  */
 
+import { ASSET_VEHICLE_RENDERS, isDisplayed, type DisplayState } from './image-display';
+
 export type VehiclePhotoInfo = {
   src: string;
   /** A plain description of what the picture shows: make, model, colour, body style. */
@@ -39,6 +41,8 @@ export type VehiclePhotoInfo = {
 export type VehicleIdentity = { make: string; model: string; year: number | null };
 
 const DIR = '/images/vehicles/ai';
+/** The licence record these renders sit under (docs/licenses/images.json). */
+export const VEHICLE_PHOTO_ASSET = ASSET_VEHICLE_RENDERS;
 const W = 1400;
 const H = 788;
 
@@ -96,9 +100,20 @@ const PHOTOS: Record<string, VehiclePhotoInfo> = {
   },
 };
 
-/** The photograph for a car, or null when it has none (never another car's). */
-export function vehiclePhoto(v: VehicleIdentity | null | undefined): VehiclePhotoInfo | null {
+/**
+ * The photograph for a car, or null when it has none (never another car's).
+ *
+ * The map still holds the file each car was drawn with, so the record stays
+ * readable, but a picture is returned only while its licence record is
+ * `displayed` (order 018). Today that is no car: the renders have no licence
+ * text, so every card draws its own placeholder.
+ */
+export function vehiclePhoto(
+  v: VehicleIdentity | null | undefined,
+  display: DisplayState | null | undefined,
+): VehiclePhotoInfo | null {
   if (!v || !v.make || !v.model || !v.year) return null;
+  if (!isDisplayed(display, VEHICLE_PHOTO_ASSET)) return null;
   return PHOTOS[keyOf(v)] ?? null;
 }
 

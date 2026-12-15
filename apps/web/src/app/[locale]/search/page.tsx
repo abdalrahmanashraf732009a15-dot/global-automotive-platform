@@ -6,6 +6,7 @@ import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
 import { ApiTimeoutError, listAllVehicles, listVehicles, type VehicleSummary } from '@/lib/api';
 import { toCatalogueItem } from '@/lib/catalogue-item';
+import { displayState } from '@/lib/image-display-db';
 import {
   PAGE_SIZE,
   apiQuery,
@@ -126,6 +127,8 @@ export default async function Search({
 
   const active = hasActiveFilters(filters);
   let facets: Facets | null = null;
+  /* The display state comes from the database, once per request (order 027). */
+  const display = await displayState();
   let items: ReturnType<typeof toCatalogueItem>[] = [];
   let total = 0;
   /* A catalogue that did not answer is not a catalogue with nothing in it, and a
@@ -137,7 +140,7 @@ export default async function Search({
     facets = buildFacets((await listAllVehicles()).items);
     if (active) {
       const answer = await listVehicles(apiQuery(filters));
-      items = answer.items.map(toCatalogueItem);
+      items = answer.items.map((v) => toCatalogueItem(v, display));
       total = answer.total;
     }
   } catch (error) {
@@ -386,7 +389,7 @@ export default async function Search({
         <>
           <ul className="vehgrid cat-grid">
             {items.map((item) => (
-              <VehicleCard key={item.id} locale={locale} item={item} />
+              <VehicleCard key={item.id} locale={locale} item={item} display={display} />
             ))}
           </ul>
           {pages > 1 ? (

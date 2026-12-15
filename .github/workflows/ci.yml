@@ -30,6 +30,10 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm check:licenses
+      # Order 018/022: the image inventory. No database in this job, so the audit
+      # reads the repository side and reports the database as not read; a displayed
+      # picture outside the allowed licences, or a file with no record, fails.
+      - run: pnpm audit:licenses
       - name: The 3D asset manifest still matches the GLBs on disk
         run: |
           node apps/web/scripts/gen-asset-manifest.mjs
@@ -175,6 +179,14 @@ jobs:
       # it reads the database, never the run manifests, which are git-ignored.
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
+      # Order 027: the database is the source of truth for a picture's display
+      # state and the registry is the configuration. The test builds its own
+      # scratch database (migrate + seed) and asserts the order's rule there:
+      # SELECT count(*) FROM media_assets = registry.assets.count, with every
+      # record's state equal to the registry's. The command checks the database
+      # this job just built.
+      - run: pnpm --filter @gap/db test:image-registry
+      - run: pnpm validate:image-registry
       - name: Data ingestion invariants (database only, no manifests)
         run: pnpm --filter @gap/db exec tsx ../../scripts/ingestion/validate-data.ts
       # The fourth enforcement place for Order 018: every licence type in the database, how many

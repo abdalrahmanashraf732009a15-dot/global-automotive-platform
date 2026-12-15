@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import type { VehiclePhotoInfo } from '@/lib/vehicle-photos';
+import { ASSET_CARS, isDisplayed, NO_DISPLAY_STATE, type DisplayState } from '@/lib/image-display';
 import { VehiclePhoto } from './VehiclePhoto';
 
 /**
@@ -99,10 +100,13 @@ export function FeaturedVehicles({
   locale,
   items,
   labels,
+  display = NO_DISPLAY_STATE,
 }: {
   locale: string;
   items: FeaturedItem[];
   labels: Record<string, string>;
+  /** The display state the page read from the database (order 027). */
+  display?: DisplayState;
 }) {
   const [tab, setTab] = useState<TabKey>('all');
   const shown = items.filter((i) => inTab(i, tab));
@@ -137,19 +141,26 @@ export function FeaturedVehicles({
           <ul className="vehgrid">
             {shown.map((v) => (
               <li className="vehcard" key={v.id}>
-                {/* The picture is a link to the car, and a link needs a name.
-                    The photograph's own alt is empty by design (car-photos.ts
-                    leaves the description to the caller), so `??` never reached
-                    the car's name and the link had none at all; `||` treats the
-                    empty string as the missing value it is. The aria-label says
-                    the link goes to this car even before the picture loads, and
-                    the link is in the tab order so a keyboard reaches it. */}
-                <Link
-                  className="vehcard-media"
-                  href={`/${locale}/cars/${v.id}`}
-                  aria-label={v.name}
-                >
+                {/* The picture is a link to the car, and what the link shows is
+                    its name. The photograph's own alt is empty by design
+                    (car-photos.ts leaves the description to the caller), so `??`
+                    never reached the car's name and the link had none at all;
+                    `||` treats the empty string as the missing value it is. With
+                    no photograph the panel prints the car's name and the line
+                    saying the picture is missing, and both are read as the link's
+                    name. The link is in the tab order so a keyboard reaches it.
+
+                    No aria-label here, deliberately. axe's
+                    label-content-name-mismatch reads the text a visitor sees,
+                    which inside the panel includes the brand word and the parts
+                    the layout separates with whitespace, joined without those
+                    separators; no label can contain that string, so the name has
+                    to come from the content. The label this replaced named only
+                    the car and the rule flagged all four cards, in ar and en. */}
+                <Link className="vehcard-media" href={`/${locale}/cars/${v.id}`}>
                   <VehiclePhoto
+                    assetId={ASSET_CARS}
+                    displayed={isDisplayed(display, ASSET_CARS)}
                     photo={v.photo}
                     alt={v.photo?.alt || v.name}
                     make={v.name.split(' ')[0]}

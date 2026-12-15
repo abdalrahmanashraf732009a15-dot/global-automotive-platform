@@ -503,6 +503,11 @@ export interface MediaAssets {
   byte_size: Int8;
   checksum_sha256: string;
   created_at: Generated<Timestamp>;
+  display_note: string | null;
+  display_reason: string | null;
+  display_status: Generated<string>;
+  display_verified_at: Timestamp | null;
+  display_verified_by: string | null;
   height: number | null;
   id: Generated<string>;
   license_id: string | null;

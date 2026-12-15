@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { databaseUrl } from './env.js';
+import { assetFacts, licenceTypeFor } from './image-registry.js';
 
 /**
  * Seed: exactly 5 vehicles, every one with cited manufacturer sources. See seed/vehicles.json.
@@ -82,7 +83,145 @@ const SPEC_DEFS = [
   { code: 'redline_rpm', name: 'Redline', unit: 'rpm', category: 'engine' },
 ];
 
-export async function seed(url: string): Promise<{ vehicles: number }> {
+/* ------------------------------------------------------------------------- */
+/* The pictures                                                              */
+/*                                                                           */
+/* Order 027 (2026-12-15): every asset record in the display registry gets a  */
+/* `media_assets` row, and the row carries the registry's decision — its      */
+/* licence, whether it is displayed, who verified it, when and why. Before    */
+/* this, migration 0019 changed the display columns on a table that held no   */
+/* row for the hero, the studio pictures or the AI renders, so its UPDATE     */
+/* statements had nothing to act on and the page's rule lived only in a JSON  */
+/* file. The database is now the source of truth for the state; the registry  */
+/* stays the configuration, and `pnpm validate:image-registry` fails when the  */
+/* two disagree.                                                             */
+/*                                                                           */
+/* A row that is `displayed` needs an approved licence (0019's trigger), and   */
+/* `license_is_approved()` needs a `users.id` for the verifier. The site has no */
+/* accounts yet — registration is closed until stage 1 — so the recorded       */
+/* verification is attributed to one inert system actor:                        */
+/* `system-bootstrap@vision.internal`, status `pending`, no password, and it    */
+/* cannot sign in. ADR-0022 records why, and that it is temporary.             */
+/* ------------------------------------------------------------------------- */
+const SYSTEM_ACTOR_EMAIL = 'system-bootstrap@vision.internal';
+
+async function seedPictures(c: pg.Client): Promise<{ rows: number; displayed: number }> {
+  const assets = assetFacts();
+  await c.query('BEGIN');
+  try {
+    const verifier = (
+      await c.query<{ id: string }>(
+        `WITH ins AS (
+           INSERT INTO users (email) VALUES ($1)
+           ON CONFLICT (email) DO NOTHING RETURNING id)
+         SELECT id FROM ins UNION ALL SELECT id FROM users WHERE email = $1 LIMIT 1`,
+        [SYSTEM_ACTOR_EMAIL],
+      )
+    ).rows[0].id;
+
+    for (const asset of assets) {
+      const row = (
+        await c.query<{ id: string }>(
+          `INSERT INTO media_assets
+             (storage_key, mime_type, byte_size, checksum_sha256, status, display_note)
+           VALUES ($1, $2, $3, $4, $5, $6)
+           ON CONFLICT (storage_key) DO UPDATE
+             SET mime_type = EXCLUDED.mime_type,
+                 byte_size = EXCLUDED.byte_size,
+                 checksum_sha256 = EXCLUDED.checksum_sha256,
+                 status = EXCLUDED.status,
+                 updated_at = now()
+           RETURNING id`,
+          [
+            asset.id,
+            asset.mime_type,
+            asset.byte_size,
+            asset.checksum,
+            asset.status === 'archived' ? 'archived' : 'draft',
+            asset.reason,
+          ],
+        )
+      ).rows[0];
+
+      let licenceId: string | null = null;
+      if (asset.licence_family) {
+        const sourceName = `image-registry:${asset.id}`;
+        /* Look before inserting: `asset_licenses` has no unique key on
+           source_name, so an ON CONFLICT insert would add a second licence on
+           every run. */
+        const found = await c.query<{ id: string }>(
+          'SELECT id FROM asset_licenses WHERE source_name = $1 LIMIT 1',
+          [sourceName],
+        );
+        licenceId =
+          found.rows[0]?.id ??
+          (
+            await c.query<{ id: string }>(
+              `INSERT INTO asset_licenses
+                 (license_type, source_url, source_name, commercial_use_allowed,
+                  modification_allowed, attribution_required, evidence_media_asset_id, notes)
+               VALUES ($1, $2, $3, true, true, false, $4, $5)
+               RETURNING id`,
+              [
+                licenceTypeFor(asset.licence_family),
+                'repo:docs/licenses/images.json',
+                sourceName,
+                row.id,
+                `${asset.licence}. ${asset.reason ?? ''} Verified by ${asset.verified_by ?? 'the owner'}. Evidence: the asset's own row and the record in docs/licenses/images.json; the licence table has no column for a citation, so the row stands for it. system bootstrap — no real user accounts yet. Replace when user signup ships (M2).`,
+              ],
+            )
+          ).rows[0].id;
+        if (!found.rows[0]) {
+          /* The approval goes through the one door the schema allows (0012): a
+             direct write of verification_status = 'verified' is refused, and the
+             approval needs a named actor and a confidence. The actor is the inert
+             verifier above; the confidence is 100 because the licence is the
+             owner's own decision about his own or the project's own picture, or a
+             public-domain fact. */
+          await c.query(`SELECT public.fn_approve_verified('asset_licenses', $1, 100, $2, $3)`, [
+            licenceId,
+            verifier,
+            asset.reason ?? null,
+          ]);
+        }
+      }
+
+      /* The display columns go last and in one statement: the trigger fires on
+         this UPDATE and refuses `displayed` without the approved licence, the
+         verifier, the date and a reason that names the licence. */
+      await c.query(
+        `UPDATE media_assets
+            SET license_id = $2,
+                display_status = $3,
+                display_reason = $4,
+                display_verified_by = CASE WHEN $3 = 'displayed' THEN $5::uuid END,
+                display_verified_at = CASE WHEN $3 = 'displayed' THEN $6::timestamptz END,
+                display_note = $7,
+                updated_at = now()
+          WHERE id = $1`,
+        [
+          row.id,
+          licenceId,
+          asset.display_status,
+          asset.reason,
+          verifier,
+          asset.verified_at ?? '2026-12-14',
+          asset.reason,
+        ],
+      );
+    }
+    await c.query('COMMIT');
+  } catch (e) {
+    await c.query('ROLLBACK');
+    throw e;
+  }
+  return {
+    rows: assets.length,
+    displayed: assets.filter((a) => a.display_status === 'displayed').length,
+  };
+}
+
+export async function seed(url: string): Promise<{ vehicles: number; pictures: number }> {
   const data = JSON.parse(
     readFileSync(fileURLToPath(new URL('../seed/vehicles.json', import.meta.url)), 'utf8'),
   ) as {
@@ -92,13 +231,17 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
   };
   const c = new pg.Client({ connectionString: url });
   await c.connect();
+  /* The pictures are reconciled first, and on their own transaction: they are
+     idempotent, and a database that already holds vehicles still gets the rows
+     its display decisions need. */
+  const pictures = await seedPictures(c);
   try {
     await c.query('BEGIN');
     const existing = await c.query('SELECT count(*)::int AS n FROM vehicle_configurations');
     if (existing.rows[0].n > 0) {
       await c.query('ROLLBACK');
       console.log('seed skipped: vehicle_configurations is not empty');
-      return { vehicles: existing.rows[0].n };
+      return { vehicles: existing.rows[0].n, pictures: pictures.rows };
     }
     const one = async <T = { id: string }>(sql: string, params: unknown[]): Promise<T> =>
       (await c.query(sql, params)).rows[0] as T;
@@ -365,7 +508,7 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
       );
     }
     await c.query('COMMIT');
-    return { vehicles: data.vehicles.length };
+    return { vehicles: data.vehicles.length, pictures: pictures.rows };
   } catch (e) {
     await c.query('ROLLBACK');
     throw e;
@@ -377,4 +520,5 @@ export async function seed(url: string): Promise<{ vehicles: number }> {
 if (import.meta.url === `file://${process.argv[1]}`) {
   const r = await seed(databaseUrl);
   console.log(`seeded vehicles: ${r.vehicles}`);
+  console.log(`reconciled pictures: ${r.pictures}`);
 }

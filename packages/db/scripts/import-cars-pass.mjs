@@ -274,6 +274,18 @@ function resolveCarFile(image) {
   return file ? { file, rel: `apps/web/public/cars/${file}` } : null;
 }
 
+/* The catalogue pictures are staged, never shown (order 018): every row is a
+   draft with display_status 'not_displayed', because nothing records where the
+   files came from. The display columns arrive in migration 0019; on an older
+   schema the import still stages the file and says so. */
+const HAS_DISPLAY =
+  (
+    await client.query(
+      `SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'media_assets' AND column_name = 'display_status'`,
+    )
+  ).rowCount > 0;
+
 async function mediaAsset(rel) {
   const key = rel.replace('apps/web/public', '');
   const existing = await client.query(
@@ -290,8 +302,11 @@ async function mediaAsset(rel) {
       ? 'image/webp'
       : 'image/jpeg';
   return id(
-    `INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256, status)
-     VALUES ($1, $2, $3, $4, 'draft') RETURNING id`,
+    HAS_DISPLAY
+      ? `INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256, status, display_status, display_note, display_reason)
+         VALUES ($1, $2, $3, $4, 'draft', 'not_displayed', 'source unknown, pending owner confirmation', 'source unknown, pending owner confirmation') RETURNING id`
+      : `INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256, status)
+         VALUES ($1, $2, $3, $4, 'draft') RETURNING id`,
     [key, mime, statSync(abs).size, sha],
   );
 }
@@ -418,6 +433,9 @@ const report = {
   imported_without_model_year: withoutYear.length,
   price_not_stored: priceDropped,
   images_linked: 0,
+  images_display_status: HAS_DISPLAY
+    ? 'not_displayed'
+    : 'no display_status column (schema before 0019)',
   images_staged_for_review: imageStaged,
   image_approval: 'Not attempted: the import has no reviewed confidence score.',
   images_placeholder: imagePlaceholder.length,

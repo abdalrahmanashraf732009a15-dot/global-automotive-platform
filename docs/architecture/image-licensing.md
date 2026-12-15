@@ -129,7 +129,89 @@ problem.
 3. **`brand_logo_rights` is never set to true** on any licence row. Until a permission is recorded
    there, the answer for a marque mark is no, which is the intended default.
 
-## 9. ShareAlike is refused everywhere (Order 018, 2026-12-14)
+## 9. The display gate and the inventory (order 018, 2026-12-14)
+
+A picture is displayed only under **CC0, CC-BY, Pexels License or Unsplash License**, or — for a
+picture made for this project — **OWNER-GENERATED** or **PROJECT-GENERATED**, or as
+**PUBLIC-DOMAIN** (owner instruction, 2026-12-14), on a licence that `license_is_approved()`
+accepts, with `display_verified_by`, `display_verified_at` and a `display_reason` that names the
+licence and the evidence behind it. AI-generated pictures are not on the list: they wait for the
+owner's decision. Everything else is `not_displayed`, and
+`not_displayed` is the column default: a row that says nothing is not shown.
+
+The rule is enforced in three places, so the page, the row and the record cannot drift apart
+without a check failing:
+
+| Where                                                                                                                              | What it does                                                                                                                                                                                                                                                                                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `media_assets.display_status` (migration 0019)                                                                                     | `ck_media_display_status`, `ck_media_display_evidence` and `trg_media_display_guard` refuse a row marked `displayed` without the licence, the approver, the date and a reason naming the licence. `image_licence_family()` maps `CC0-1.0` and `CC-BY-4.0` to their families and returns NULL for `CC-BY-SA` and the NC variants.                                       |
+| `apps/web/src/lib/image-display-db.ts` + `apps/web/src/lib/image-display.ts`                                                       | The page reads the state from `media_assets` (one query per request) and fails closed: an id with no row is not displayed, and a row needs all of the same evidence before `isDisplayed()` returns true. `VehiclePhoto`, `car-photos.ts`, `vehicle-photos.ts`, `FeaturedVehicles`, `CompareBoard`, the car pages, the studio page and the home hero all go through it. |
+| `scripts/check-license-compliance.ts` (`pnpm check:image-licences`) and `scripts/images/audit-licenses.ts` (`pnpm audit:licenses`) | The first compares the registry with the records; the second inventories the database and the repository, reports orphans in both directions, and exits 1 on any displayed picture outside the seven. Its full output is `docs/reports/image-inventory.json`.                                                                                                          |
+
+### Order 027 — the database holds the state (2026-12-15)
+
+Until order 027 the rule above was enforced on the page by a JSON file, and the
+`media_assets` table had no row for the hero, the studio pictures or the AI
+renders: migration 0019 changed the display columns on a table that held nothing
+to change, so its `UPDATE` statements ran on zero rows.
+
+The split now is:
+
+- **The database is the source of truth for the state.** `media_assets` holds one
+  row per asset record in the registry — the hero versions, the section cards, the
+  design-reference crops, the AI renders, the studio stage and wheels, the 54
+  catalogue pictures and the map — keyed by the record's id, carrying
+  `display_status`, the licence behind it, who verified it, when and why. The row's
+  `byte_size` is the total of the record's files and its `checksum_sha256` is the
+  SHA-256 of their digests in path order, so a changed file changes the row.
+- **`apps/web/src/data/image-display.json` is the configuration.** It says which
+  records exist and what the owner decided; the seed writes the rows from it and
+  re-asserts it on every run.
+- **The page reads the database, never the JSON.** `image-display-db.ts` selects
+  the rows once per request and the pages pass the state down; a build with no
+  database shows no picture rather than guessing.
+- **A check keeps them equal.** `pnpm validate:image-registry` (and
+  `packages/db/src/test-image-registry.ts`, which builds a scratch database from
+  `migrate` + `seed` first) fails when
+  `SELECT count(*) FROM media_assets` is not the registry's asset count, when a
+  record's row disagrees with it, or when a row marked `displayed` lacks its
+  approved licence, verifier, date or a reason that names the licence. A row the
+  registry does not record is named, not rounded away.
+
+One consequence to know about: `license_is_approved()` needs a `users.id` for the
+verifier, and the site has no accounts yet (registration is closed until stage 1).
+The recorded verifications are therefore attributed to one inert actor row —
+`system-bootstrap@vision.internal`, status `pending`, no password, cannot sign in
+(ADR-0022) —
+and each licence row repeats the owner's own words in its notes. When real
+accounts land, a licence can point at the owner's own row and that actor can be
+deleted.
+
+### What happened to each asset
+
+| Asset record                         | Files                   | Licence on record                                                                       | Action (0019)                                                                                                                            |
+| ------------------------------------ | ----------------------- | --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `img-home-hero-render-v1` … `-v6`    | 12 each (the hero pair) | owner statement, not a licence                                                          | `archived`, `not_displayed`                                                                                                              |
+| `img-home-hero-render-v7`            | 12                      | OWNER-GENERATED — owner-authored per owner statement 2026-12-06                         | **displayed** (2026-12-14)                                                                                                               |
+| `img-home-hero`                      | 12                      | owner statement, not a licence                                                          | `not_displayed`; same note                                                                                                               |
+| `img-home-section-cards`             | 5                       | owner statement, not a licence                                                          | `archived`, `not_displayed`                                                                                                              |
+| `img-home-hero-generated-candidates` | 0                       | rejected by the owner                                                                   | `archived`, `not_displayed`                                                                                                              |
+| `img-design-reference-crops`         | 0 (20 deleted)          | crops of the owner's reference PDF                                                      | `archived`, `not_displayed`; the files were deleted on 2026-12-14 (no consumer in `apps/` or `packages/`), the record kept               |
+| `studio-stage-hero`                  | 1                       | PROJECT-GENERATED — prompt recorded in `docs/licenses/images.json`, produced 2026-12-10 | **displayed** (2026-12-14)                                                                                                               |
+| `studio-wheel-images`                | 4                       | PROJECT-GENERATED — prompt recorded, produced 2026-12-10                                | **displayed** (2026-12-14)                                                                                                               |
+| `cars-pass-images`                   | 54                      | **none — source unknown**                                                               | `not_displayed`, reason "source unknown, pending owner confirmation"; see [the investigation](../reports/54-car-images-investigation.md) |
+| `img-vehicle-ai-renders`             | 5                       | PROJECT-GENERATED, but AI-generated                                                     | `not_displayed` — "AI-generated, pending owner decision (8 decisions)" (order 022)                                                       |
+| `map-world-ne-110m`                  | 1                       | PUBLIC-DOMAIN — Natural Earth 110m                                                      | `not_displayed` — withheld from the page by order 028 (2026-12-15)                                                                       |
+
+Result: **no catalogue picture is displayed.** Every car card and every car page draws its own
+placeholder, and the 54 files wait for a source and a licence. Displayed today (order 028,
+2026-12-15): three records — the hero frame (OWNER-GENERATED), the studio stage and the three wheel
+cards (PROJECT-GENERATED). The five AI renders are withheld until the owner decides, and the Natural
+Earth map is withheld from the page by the same order. The
+rollback (`-- Down Migration` in 0019) drops the columns and the guard and restores each archived
+row to the status it held before, which it records in the note it wrote.
+
+## 10. ShareAlike is refused everywhere (Order 018, 2026-12-14)
 
 CC-BY-SA is refused for images and for 3D models, and the refusal is not a scoring penalty: a
 CC-BY-SA work is not used at all, anywhere.
@@ -159,7 +241,7 @@ Order 018's list is about images and 3D. OFL is not share-alike for the pages th
 and a font never becomes a `media_assets` row, which is why the database allow-list below covers the
 media scope only. Widening or narrowing the fonts scope is the owner's call.
 
-### The four places it is enforced
+### The three places it is enforced
 
 1. **The upload API**: `apps/api/src/media/media-upload.service.ts`, `ALLOWED_LICENSE_TYPES`. A
    refused type is a `400 UNKNOWN_LICENSE_TYPE` before the image is decoded or stored. The API's

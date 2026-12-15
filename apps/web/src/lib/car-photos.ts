@@ -1,4 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
+import { ASSET_CARS, isDisplayed, type DisplayState } from './image-display';
 import { basename, extname, join } from 'node:path';
 
 /**
@@ -29,6 +30,8 @@ export type CarPhotoInfo = {
 };
 
 const DIR = join(process.cwd(), 'public', 'cars');
+/** The licence record these pictures sit under (docs/licenses/images.json). */
+export const CAR_PHOTO_ASSET = ASSET_CARS;
 const HASH = /-[0-9a-f]{8}$/;
 
 type Index = { exact: Map<string, string>; byStem: Map<string, string> };
@@ -106,8 +109,16 @@ function jpegSize(path: string): { width: number; height: number } | null {
   return null;
 }
 
-/** The photograph for a row, or null when the row has no picture on disk. */
-export function carPhoto(image: string | null | undefined): CarPhotoInfo | null {
+/**
+ * The photograph for a row, or null when the row has no picture on disk or the
+ * picture's licence record is not `displayed` (order 018: the 54 catalogue
+ * pictures have no recorded source, so none of them is shown).
+ */
+export function carPhoto(
+  image: string | null | undefined,
+  display: DisplayState | null | undefined,
+): CarPhotoInfo | null {
+  if (!isDisplayed(display, CAR_PHOTO_ASSET)) return null;
   const file = photoFile(image);
   if (!file) return null;
   const size = jpegSize(join(DIR, file));
@@ -120,12 +131,17 @@ export function carPhoto(image: string | null | undefined): CarPhotoInfo | null 
 }
 
 /** Which rows have a picture and which do not, for the build-time count. */
-export function photoCoverage(rows: { id: string; image?: string | null }[]): {
+export function photoCoverage(
+  rows: { id: string; image?: string | null }[],
+  display: DisplayState | null | undefined,
+): {
   resolved: string[];
   missed: string[];
 } {
   const resolved: string[] = [];
   const missed: string[] = [];
+  /* A withheld picture counts as missed: the count is what the pages show. */
+  if (!isDisplayed(display, CAR_PHOTO_ASSET)) return { resolved, missed: rows.map((r) => r.id) };
   for (const row of rows) {
     if (photoFile(row.image)) resolved.push(row.id);
     else missed.push(row.id);

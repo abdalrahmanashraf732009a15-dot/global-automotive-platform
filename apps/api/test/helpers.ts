@@ -33,6 +33,7 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
     mediaDir: '/tmp/gap-test-media',
     mediaMaxBytes: 10_485_760,
     rateLimitPerMinute: 10_000,
+    securityRateLimitPerMinute: 10_000,
     authRateLimitPerMinute: 10,
     redisUrl: null,
     rateLimitOnStoreError: null,

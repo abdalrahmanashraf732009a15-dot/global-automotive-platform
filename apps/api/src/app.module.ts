@@ -47,6 +47,7 @@ import { MediaModule } from './media/media.module';
 import { PartsModule } from './parts/parts.module';
 import { PushModule } from './push/push.module';
 import { SearchModule } from './search/search.module';
+import { SecurityModule } from './security/security.module';
 import { UsersModule } from './users/users.module';
 import { VdvModule } from './vdv/vdv.module';
 import { VehiclesModule } from './vehicles/vehicles.module';
@@ -92,6 +93,7 @@ export class AppModule {
         ContactModule,
         AccountsModule,
         PushModule,
+        SecurityModule.register(cfg),
       ],
     };
   }

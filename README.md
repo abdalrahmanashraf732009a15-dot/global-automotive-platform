@@ -36,14 +36,14 @@ pnpm 10.9.0 and PostgreSQL 16.4.
 | Area                   | Command                                       | Result                                                                              |
 | ---------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Install                | `pnpm install --frozen-lockfile`              | 966 packages resolved, `Done in 9.4s`                                               |
-| Migrations             | `pnpm db:migrate:deploy`                      | `Migrations complete!` (19 files: 0001–0016, 0018, 0019, 0024)                      |
+| Migrations             | `pnpm db:migrate:deploy`                      | `Migrations complete!` (22 files: 0001–0016, 0018, 0019, 0022–0025)                 |
 | Seed                   | `pnpm db:seed`                                | `seeded vehicles: 5`, 16 pictures, 10 companies, 12 outreach touches                |
-| Constraint tests       | `pnpm test:db`                                | `constraint tests: 142/142 passed`                                                  |
-| Trigger mutation tests | `pnpm --filter @gap/db test:mutations`        | every disabled guard caught; baseline and restore 142/142                           |
+| Constraint tests       | `pnpm test:db`                                | `constraint tests: 153/153 passed`                                                  |
+| Trigger mutation tests | `pnpm --filter @gap/db test:mutations`        | every disabled guard caught; baseline and restore clean                             |
 | Migration rollback     | `pnpm db:rollback:test`                       | up, down to 0 tables, up again: identical schema fingerprint                        |
 | Backup and restore     | `pnpm --filter @gap/db test:backup-restore`   | schema fingerprint identical, every table's content hash identical                  |
 | Generated DB types     | `pnpm db:types` then `git diff --exit-code …` | regenerated file identical to the committed one                                     |
-| API                    | `pnpm --filter @gap/api test`                 | 25 suites, 237 passed, 1 skipped, coverage gate 80% met                             |
+| API                    | `pnpm --filter @gap/api test`                 | 29 suites, 284 passed, 1 skipped, coverage gate 80% met                             |
 | API contract           | `pnpm --filter @gap/api openapi:check`        | `apps/api/openapi.json matches the code (OpenAPI 3.1.0)`; Swagger UI at `/api/docs` |
 | API up                 | `pnpm --filter @gap/api dev` + `GET /health`  | `{"status":"ok","database":"up","build":"dev",…}`                                   |
 | Web up                 | `pnpm --filter @gap/web dev`                  | `/ar` 200, `/en` 200, `/ar/cars` 200                                                |
@@ -57,15 +57,15 @@ The full check list, including the jobs that are red on purpose, is under
 
 ## Stack
 
-| Layer     | What                                                                            | Where                                                        |
-| --------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| Web       | Next.js 15 (App Router), React 19, next-intl 4, `@gap/ui` components            | `apps/web`                                                   |
-| API       | NestJS 11, `pg` with typed raw SQL, JWT + Argon2id, helmet, throttler           | `apps/api`                                                   |
-| Database  | PostgreSQL 16, raw-SQL migrations with Up and Down, 0001–0016, 0018, 0019, 0024 | `packages/db`                                                |
-| UI        | Design tokens, components, Storybook 8 stories in AR and EN                     | `packages/ui`                                                |
-| 3D studio | three.js 0.170, GLB + KTX2 assets with an LOD policy                            | `apps/web/src/app/[locale]/studio`, `apps/web/public/models` |
-| Data      | Python dataset tools, TypeScript ingestion from NHTSA vPIC                      | `data/`, `tools/dataset`, `scripts/ingestion`                |
-| Checks    | GitHub Actions: 8 jobs, one evidence trail per gate                             | `.github/workflows`                                          |
+| Layer     | What                                                                                 | Where                                                        |
+| --------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Web       | Next.js 15 (App Router), React 19, next-intl 4, `@gap/ui` components                 | `apps/web`                                                   |
+| API       | NestJS 11, `pg` with typed raw SQL, JWT + Argon2id, helmet, throttler                | `apps/api`                                                   |
+| Database  | PostgreSQL 16, raw-SQL migrations with Up and Down, 0001–0016, 0018, 0019, 0022–0025 | `packages/db`                                                |
+| UI        | Design tokens, components, Storybook 8 stories in AR and EN                          | `packages/ui`                                                |
+| 3D studio | three.js 0.170, GLB + KTX2 assets with an LOD policy                                 | `apps/web/src/app/[locale]/studio`, `apps/web/public/models` |
+| Data      | Python dataset tools, TypeScript ingestion from NHTSA vPIC                           | `data/`, `tools/dataset`, `scripts/ingestion`                |
+| Checks    | GitHub Actions: 8 jobs, one evidence trail per gate                                  | `.github/workflows`                                          |
 
 Nothing paid is used anywhere: the database is local PostgreSQL 16, the CI is GitHub Actions on the
 free plan, the fonts and 3D models are openly licensed and recorded in `docs/licenses/`.
@@ -75,7 +75,7 @@ free plan, the fonts and 3D models are openly licensed and recorded in `docs/lic
 ```
 apps/api          NestJS API: auth, vehicles, search, media, currency, contact, admin, parts, builds
 apps/web          Next.js app: [locale] routes, AR default and RTL, messages/, e2e/, public/models
-packages/db       migrations (0001-0016, 0018, 0019, 0024), seed, constraint/mutation/rollback/backup tests, generated types
+packages/db       migrations (0001-0016, 0018, 0019, 0022-0025), seed, constraint/mutation/rollback/backup tests, generated types
 packages/ui       design tokens and components, Storybook
 packages/config   shared tsconfig
 data/             the canonical vehicle dataset: one JSON per model, exports, coverage

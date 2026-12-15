@@ -10,8 +10,8 @@ A pnpm monorepo. `apps/web` is a Next.js 15 app that renders Arabic first (RTL) 
 `next-intl` messages; its server components read the catalogue from the NestJS API in `apps/api`,
 and read one thing directly from PostgreSQL: which pictures a page may show. The API is a set of
 NestJS modules over `pg` with typed raw SQL, and PostgreSQL 16 is the only source of catalogue facts.
-`packages/db` owns the schema (raw-SQL migrations with Up and Down blocks: 0001–0016, 0018, 0019, 0024;
-0017 was reserved and never written, and 0024 is the register's next free number), the seed, and
+`packages/db` owns the schema (raw-SQL migrations with Up and Down blocks: 0001–0016, 0018, 0019 and 0022–0025;
+0017, 0020 and 0021 are reserved and not written), the seed, and
 the tests that keep the schema's guards honest. Data enters through two paths, both of which refuse a
 value without a citable source: the committed dataset under `data/` (Python gates) and the ingestion
 pipeline from NHTSA vPIC (TypeScript gates). Every asset carries a licence record, and the database
@@ -31,7 +31,7 @@ flowchart LR
   subgraph datawork["Data work (CI-gated)"]
     ING["scripts/ingestion<br/>ingest-nhtsa.ts"]
     DS["data/vehicles/*.json<br/>tools/dataset export + gates"]
-    MIG["packages/db/migrations<br/>0001-0016, 0018, 0019, 0024 raw SQL"]
+    MIG["packages/db/migrations<br/>0001-0016, 0018, 0019, 0022-0025 raw SQL"]
     SEED["packages/db/seed<br/>5 vehicles + image registry"]
   end
 

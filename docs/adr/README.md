@@ -32,29 +32,32 @@ An ADR file carries: the status and the date in its first lines, `Context`, `Dec
 all five sections; ADR-0021 and ADR-0022 carry `Context`, `Decision`, `Consequences` and a source or
 reference list, with no evidence or reversal section; ADR-S03 states why it is removable in one commit.
 
-## The M1 decision log (D1–D14)
+## The M1 decision log (D1–D17)
 
 One table in [docs/architecture/decisions.md](../architecture/decisions.md), with the enforcement
 place named for each row. Read it before changing anything about data, verification or licences.
 
-| ID  | Decision in one line                                                                                   | Status   |
-| --- | ------------------------------------------------------------------------------------------------------ | -------- |
-| D1  | PostgreSQL is the only read source for catalogue data; search runs in the database                     | accepted |
-| D2  | Every value has a source; `NULL` beats a guess                                                         | accepted |
-| D3  | A record is `verified` only through `fn_approve_verified`, with reviewer and confidence 90–100         | accepted |
-| D4  | `verification_audit` is append-only                                                                    | accepted |
-| D5  | 3D licences: CC0, CC-BY and an explicit commercial licence only; ShareAlike and the rest refused       | accepted |
-| D6  | A 3D model is eligible at 70/100, scored on seven weighted criteria with hard gates                    | accepted |
-| D7  | The reduction target measures achievable savings against geometry, not textures                        | accepted |
-| D8  | Mercedes-Benz 3D is refused; its data and name stay                                                    | accepted |
-| D9  | Images: no unlicensed file, every record carries source, licence, attribution and date                 | accepted |
-| D10 | Architecture documentation is generated from the migrated schema, not from memory                      | accepted |
-| D11 | One database role for everything, per-spec multi-source provenance and stored licence text are M2 debt | deferred |
-| D12 | Migration numbers are reserved in a register before they are written                                   | accepted |
-| D13 | The legal documents are drafts, not published policy                                                   | recorded |
-| D14 | The company registry and its outreach record are tables, and the admin API reads the database          | accepted |
+| ID  | Decision in one line                                                                                                                   | Status   |
+| --- | -------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| D1  | PostgreSQL is the only read source for catalogue data; search runs in the database                                                     | accepted |
+| D2  | Every value has a source; `NULL` beats a guess                                                                                         | accepted |
+| D3  | A record is `verified` only through `fn_approve_verified`, with reviewer and confidence 90–100                                         | accepted |
+| D4  | `verification_audit` is append-only                                                                                                    | accepted |
+| D5  | 3D licences: CC0, CC-BY and an explicit commercial licence only; ShareAlike and the rest refused                                       | accepted |
+| D6  | A 3D model is eligible at 70/100, scored on seven weighted criteria with hard gates                                                    | accepted |
+| D7  | The reduction target measures achievable savings against geometry, not textures                                                        | accepted |
+| D8  | Mercedes-Benz 3D is refused; its data and name stay                                                                                    | accepted |
+| D9  | Images: no unlicensed file, every record carries source, licence, attribution and date                                                 | accepted |
+| D10 | Architecture documentation is generated from the migrated schema, not from memory                                                      | accepted |
+| D11 | One database role for everything, per-spec multi-source provenance and stored licence text are M2 debt                                 | deferred |
+| D12 | Migration numbers are reserved in a register before they are written                                                                   | accepted |
+| D13 | The legal documents are drafts, not published policy                                                                                   | recorded |
+| D14 | The company registry and its outreach record are tables, and the admin API reads the database                                          | accepted |
+| D15 | `manufacturers` carries its own provenance: `source_id` and the verification columns, backfilled from the audit log                    | accepted |
+| D16 | Every new table carries `verification_status` unless it is user-generated (push tokens and notification preferences are the exception) | accepted |
+| D17 | Push notifications are opt-in per browser and per category; the VAPID key pair lives in the environment                                | accepted |
 
-All fourteen rows, with the evidence and the enforcement place, are in
+All seventeen rows, with the evidence and the enforcement place, are in
 [docs/architecture/decisions.md](../architecture/decisions.md).
 
 ## The Stage 02 decision list (D-02-01 … D-02-06)

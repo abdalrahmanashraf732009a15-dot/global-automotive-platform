@@ -172,6 +172,7 @@ describe('API contract vs apps/api/openapi.json', () => {
     await db.query(`DELETE FROM company_outreach WHERE kind = 'follow_up' AND company_id = 'bmw'`);
     await db.query(`DELETE FROM contact_messages WHERE email LIKE '%@j7.test'`);
     await db.query(`DELETE FROM user_accounts WHERE email LIKE '%@j7.test'`);
+    await db.query(`DELETE FROM push_tokens WHERE endpoint LIKE '%/contract/%'`);
     await db.query('DELETE FROM build_configurations WHERE saved_build_id = ANY($1::uuid[])', [
       buildIds,
     ]);
@@ -938,6 +939,103 @@ describe('API contract vs apps/api/openapi.json', () => {
       '/admin/companies/outreach/queue',
       403,
       await request(http).get('/admin/companies/outreach/queue').set(bearer(plainTok)),
+    );
+
+    // WP28: the push opt-in, the subscriptions and the preferences.
+    const pushKey = await request(http).get('/push/vapid-public-key').expect(200);
+    check('GET', '/push/vapid-public-key', 200, pushKey.body);
+    const pushEndpoint = 'https://push.example.test/contract/wp28';
+    const pushKeys = { p256dh: 'B' + 'a'.repeat(86), auth: 'c'.repeat(22) };
+    const subscribe = (endpoint: string, tok?: string) => {
+      const req = request(http).post('/push/subscriptions').send({ endpoint, keys: pushKeys });
+      return tok ? req.set(bearer(tok)) : req;
+    };
+    check(
+      'POST',
+      '/push/subscriptions',
+      201,
+      (await subscribe(pushEndpoint, userTok).expect(201)).body,
+    );
+    fail(
+      'POST',
+      '/push/subscriptions',
+      400,
+      await subscribe('http://push.example.test/contract/wp28', userTok),
+    );
+    fail('POST', '/push/subscriptions', 401, await subscribe(pushEndpoint));
+    check(
+      'GET',
+      '/push/subscriptions',
+      200,
+      (await request(http).get('/push/subscriptions').set(bearer(userTok)).expect(200)).body,
+    );
+    fail('GET', '/push/subscriptions', 401, await request(http).get('/push/subscriptions'));
+    check(
+      'GET',
+      '/push/preferences',
+      200,
+      (await request(http).get('/push/preferences').set(bearer(userTok)).expect(200)).body,
+    );
+    fail('GET', '/push/preferences', 401, await request(http).get('/push/preferences'));
+    check(
+      'POST',
+      '/push/preferences',
+      200,
+      (
+        await request(http)
+          .post('/push/preferences')
+          .set(bearer(userTok))
+          .send({ productNews: true })
+          .expect(200)
+      ).body,
+    );
+    fail(
+      'POST',
+      '/push/preferences',
+      400,
+      await request(http)
+        .post('/push/preferences')
+        .set(bearer(userTok))
+        .send({ productNews: 'yes' }),
+    );
+    fail(
+      'POST',
+      '/push/preferences',
+      401,
+      await request(http).post('/push/preferences').send({ productNews: true }),
+    );
+    check(
+      'POST',
+      '/push/subscriptions/revoke',
+      204,
+      (
+        await request(http)
+          .post('/push/subscriptions/revoke')
+          .set(bearer(userTok))
+          .send({ endpoint: pushEndpoint })
+          .expect(204)
+      ).body,
+    );
+    fail(
+      'POST',
+      '/push/subscriptions/revoke',
+      400,
+      await request(http).post('/push/subscriptions/revoke').set(bearer(userTok)).send({}),
+    );
+    fail(
+      'POST',
+      '/push/subscriptions/revoke',
+      401,
+      await request(http).post('/push/subscriptions/revoke').send({ endpoint: pushEndpoint }),
+    );
+    fail(
+      'POST',
+      '/push/subscriptions/revoke',
+      404,
+      await request(http)
+        .post('/push/subscriptions/revoke')
+        .set(bearer(userTok))
+        .send({ endpoint: 'https://push.example.test/contract/never' }),
     );
   }, 120_000);
 

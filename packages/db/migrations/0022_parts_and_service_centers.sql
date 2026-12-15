@@ -22,6 +22,11 @@
 --      coordinates at all, so a placeholder cannot be mistaken for a business
 --      that exists.
 --
+-- `source_id` was nullable on the two existing tables in this migration and is
+-- made NOT NULL by `0023_extend_approve_verified.sql`, which also routes every
+-- level change through `fn_approve_verified` and audits it. Read the two
+-- together: 0022 creates the columns, 0023 closes them.
+--
 -- Why `source_id` is nullable on the two existing tables and NOT NULL on the new
 -- one. `product_categories` and `products` already hold rows written by the
 -- constraint suite and the API tests without provenance (five fixtures), and a

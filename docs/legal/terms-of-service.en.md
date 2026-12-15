@@ -1,5 +1,5 @@
 > **DRAFT — NOT LEGAL ADVICE.** Drafted 2026-12-14 from the code and data on branch
-> `feat/m2-wp18-legal` (base `d4c53ff1`). It has not been reviewed by a lawyer and must not be
+> `feat/m2-wp18-legal` (base `c85f092d`). It has not been reviewed by a lawyer and must not be
 > published as it stands. Every `[[PLACEHOLDER]]` has to be filled by the owner first; the list is
 > in [README.md](README.md). The Arabic version is
 > [terms-of-service.ar.md](terms-of-service.ar.md).

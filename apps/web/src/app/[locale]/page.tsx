@@ -4,7 +4,8 @@ import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
-import { ASSET_HOME_HERO, isDisplayed } from '@/lib/image-display';
+import { ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
+import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
 
 /* The approved information architecture, in the approved order:
@@ -74,8 +75,8 @@ function topMarques(cars: CarRow[], slots: number): string[] {
  * then the same stem with the pipeline's hash suffix, and returns nothing when
  * the file is not there. A miss is the card's neutral placeholder, never a
  * broken image, and never another car's frame. */
-function photoOf(car: CarRow) {
-  return carPhoto(car.image);
+function photoOf(car: CarRow, display: DisplayState) {
+  return carPhoto(car.image, display);
 }
 
 /* The price is the market's own figure with its own currency beside it, exactly
@@ -167,10 +168,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const ui = await getTranslations('ui');
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
-  /* The hero frame is the owner's own render, recorded as his statement and not
-     as a licence, so its record says not_displayed (order 018). The band keeps
-     its stage and its copy; the picture returns when the record does. */
-  const heroShown = isDisplayed(ASSET_HOME_HERO) || isDisplayed('img-home-hero');
+  /* The display state comes from the database, one read per request (order 027).
+     The hero frame is the owner's own render, displayed since his decision of
+     2026-12-14; the band keeps its stage and its copy either way. */
+  const display = await displayState();
+  const heroShown = isDisplayed(display, ASSET_HOME_HERO) || isDisplayed(display, 'img-home-hero');
 
   const brands = topMarques(CARS, 8);
   const bodies = [...new Set(CARS.map((c) => c.body).filter(Boolean))];
@@ -182,7 +184,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     id: car.id,
     name: `${car.make} ${car.model}`,
     body: car.body ?? null,
-    photo: photoOf(car),
+    photo: photoOf(car, display),
     powerHp: car.power_hp ?? car.power_hp_display ?? null,
     zeroToHundred: car.acceleration_0_100_s,
     drive: car.drivetrain ?? null,
@@ -472,6 +474,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <FeaturedVehicles
           locale={locale}
           items={featured}
+          display={display}
           labels={{
             title: ui('featuredTitle'),
             viewAll: ui('featuredViewAll'),

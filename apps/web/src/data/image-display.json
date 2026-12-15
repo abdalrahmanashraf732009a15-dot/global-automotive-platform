@@ -1,5 +1,5 @@
 {
-  "note": "What the site may show (order 018, extended by the owner's instruction of 2026-12-14). The default is not_displayed; an entry becomes displayed only under CC0, CC-BY, Pexels License or Unsplash License, or — for a picture made for this project — OWNER-GENERATED or PROJECT-GENERATED, and in every case with an approved licence, a verifier, a date and a reason that names the licence and the evidence. The gate reads this file at build time and fails closed: an id that is not here is not displayed.",
+  "note": "The display configuration (order 018, extended by the owner's instruction of 2026-12-14). The default is not_displayed; an entry becomes displayed only under CC0, CC-BY, Pexels License or Unsplash License, or \u2014 for a picture made for this project \u2014 OWNER-GENERATED or PROJECT-GENERATED, or as PUBLIC-DOMAIN, and in every case with an approved licence, a verifier, a date and a reason that names the licence and the evidence. Since order 027 (2026-12-15) this file is configuration, not the runtime state: the seed writes one media_assets row per asset record here, the pages read the database, and `pnpm validate:image-registry` fails when the two disagree. An id that is not here is not displayed.",
   "allowed_licences": [
     "CC0",
     "CC-BY",
@@ -16,7 +16,8 @@
       "licence": "UNKNOWN: owner statement, not a licence",
       "reason": "superseded render, not shipped",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "status": "archived"
     },
     {
       "id": "img-home-hero-render-v2-superseded",
@@ -24,7 +25,8 @@
       "licence": "UNKNOWN: owner statement, not a licence",
       "reason": "superseded render, not shipped",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "status": "archived"
     },
     {
       "id": "img-home-hero-render-v1",
@@ -32,7 +34,8 @@
       "licence": "UNKNOWN: owner statement, not a licence",
       "reason": "superseded render, not shipped",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "status": "archived"
     },
     {
       "id": "img-home-hero",
@@ -48,7 +51,8 @@
       "licence": "UNKNOWN: owner statement, not a licence",
       "reason": "owner-authored per owner statement 2026-12-06",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "status": "archived"
     },
     {
       "id": "img-design-reference-crops",
@@ -56,7 +60,8 @@
       "licence": "UNKNOWN: crops of the owner reference PDF, not a licence",
       "reason": "design reference, never shipped",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "status": "archived"
     },
     {
       "id": "img-vehicle-ai-renders",
@@ -96,7 +101,8 @@
       "licence": "UNKNOWN: owner statement, not a licence",
       "reason": "superseded render, not shipped",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "status": "archived"
     },
     {
       "id": "img-home-hero-render-v5",
@@ -104,7 +110,8 @@
       "licence": "UNKNOWN: owner statement, not a licence",
       "reason": "superseded render, not shipped",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "status": "archived"
     },
     {
       "id": "img-home-hero-render-v6",
@@ -112,14 +119,15 @@
       "licence": "UNKNOWN: owner statement, not a licence",
       "reason": "superseded render, not shipped",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "status": "archived"
     },
     {
       "id": "img-home-hero-render-v7",
       "display_status": "displayed",
       "licence": "OWNER-GENERATED",
       "reason": "OWNER-GENERATED: owner-authored per owner statement 2026-12-06 (the hero images are the owner's own production; frame supplied 2026-12-10 02:46 Cairo)",
-      "verified_by": "owner (عبدالرحمن اشرف), statement 2026-12-06 21:43 Cairo",
+      "verified_by": "owner (\u0639\u0628\u062f\u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0634\u0631\u0641), statement 2026-12-06 21:43 Cairo",
       "verified_at": "2026-12-14"
     },
     {

@@ -22,7 +22,7 @@
  * here invents a photograph for a car it does not have one for.
  */
 
-import { ASSET_VEHICLE_RENDERS, isDisplayed } from './image-display';
+import { ASSET_VEHICLE_RENDERS, isDisplayed, type DisplayState } from './image-display';
 
 export type VehiclePhotoInfo = {
   src: string;
@@ -108,9 +108,12 @@ const PHOTOS: Record<string, VehiclePhotoInfo> = {
  * `displayed` (order 018). Today that is no car: the renders have no licence
  * text, so every card draws its own placeholder.
  */
-export function vehiclePhoto(v: VehicleIdentity | null | undefined): VehiclePhotoInfo | null {
+export function vehiclePhoto(
+  v: VehicleIdentity | null | undefined,
+  display: DisplayState | null | undefined,
+): VehiclePhotoInfo | null {
   if (!v || !v.make || !v.model || !v.year) return null;
-  if (!isDisplayed(VEHICLE_PHOTO_ASSET)) return null;
+  if (!isDisplayed(display, VEHICLE_PHOTO_ASSET)) return null;
   return PHOTOS[keyOf(v)] ?? null;
 }
 

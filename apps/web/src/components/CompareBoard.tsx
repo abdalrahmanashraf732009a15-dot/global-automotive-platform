@@ -5,7 +5,12 @@ import Link from 'next/link';
 import type { CatalogueItem } from '@/components/CarsBrowser';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
-import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
+import {
+  ASSET_VEHICLE_RENDERS,
+  isDisplayed,
+  NO_DISPLAY_STATE,
+  type DisplayState,
+} from '@/lib/image-display';
 
 export type CompareKey =
   | 'year'
@@ -86,10 +91,13 @@ export function CompareBoard({
   locale,
   items,
   labels,
+  display = NO_DISPLAY_STATE,
 }: {
   locale: string;
   items: CatalogueItem[];
   labels: Labels;
+  /** The display state the page read from the database (order 027). */
+  display?: DisplayState;
 }) {
   /* Open on the cars that carry a published price: the catalogue's own order
      starts with rows that have none, and three "price unavailable" columns make
@@ -190,7 +198,8 @@ export function CompareBoard({
             <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
               <VehiclePhoto
                 assetId={ASSET_VEHICLE_RENDERS}
-                photo={isDisplayed(ASSET_VEHICLE_RENDERS) ? (c.photo ?? vehiclePhoto(c)) : null}
+                displayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
+                photo={c.photo ?? vehiclePhoto(c, display)}
                 alt={`${c.year} ${c.make} ${c.model}`}
                 make={c.make}
                 model={c.model}

@@ -34,7 +34,8 @@
     "test:unit": "pnpm --filter @gap/web test:unit",
     "check:contrast": "node apps/web/scripts/check-contrast.mjs",
     "test:ingestion": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/ingestion/*.test.ts",
-    "test:images": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/images/tests/*.test.ts"
+    "test:images": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/images/tests/*.test.ts",
+    "validate:image-registry": "pnpm --filter @gap/db exec tsx ../../scripts/validate-image-registry.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

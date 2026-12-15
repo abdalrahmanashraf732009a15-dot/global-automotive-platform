@@ -5,6 +5,7 @@ import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
 
 import { ASSET_STUDIO_STAGE, ASSET_STUDIO_WHEELS, isDisplayed } from '@/lib/image-display';
+import { displayState } from '@/lib/image-display-db';
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioShell, { StudioSwitchSlot } from '@/components/StudioShell';
 import { StageFullscreen } from '@/components/StageFullscreen';
@@ -168,16 +169,16 @@ function Icon({
   );
 }
 
-/* The stage render and the wheel thumbnails are generated pictures with no
-   licence text, so their records say not_displayed (order 018). The stage keeps
-   its room, the wheel cards keep their names and prices; only the pictures wait
-   for a licence record. */
-const stageShown = isDisplayed(ASSET_STUDIO_STAGE);
-const wheelsShown = isDisplayed(ASSET_STUDIO_WHEELS);
-
 export default async function Studio({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  /* The stage render and the wheel thumbnails are PROJECT-GENERATED pictures and
+     are displayed on the owner's decision of 2026-12-14. The state is read from
+     the database (order 027); the stage keeps its room and the wheel cards keep
+     their names and prices whether or not the pictures are shown. */
+  const display = await displayState();
+  const stageShown = isDisplayed(display, ASSET_STUDIO_STAGE);
+  const wheelsShown = isDisplayed(display, ASSET_STUDIO_WHEELS);
   const t = await getTranslations('studio');
   const demo = await getTranslations('studioDemo');
   /* The badge is data-driven: it stays on for every asset whose licence record does

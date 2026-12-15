@@ -143,6 +143,14 @@ jobs:
       # it reads the database, never the run manifests, which are git-ignored.
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
+      # Order 027: the database is the source of truth for a picture's display
+      # state and the registry is the configuration. The test builds its own
+      # scratch database (migrate + seed) and asserts the order's rule there:
+      # SELECT count(*) FROM media_assets = registry.assets.count, with every
+      # record's state equal to the registry's. The command checks the database
+      # this job just built.
+      - run: pnpm --filter @gap/db test:image-registry
+      - run: pnpm validate:image-registry
       - name: Data ingestion invariants (database only, no manifests)
         run: pnpm --filter @gap/db exec tsx ../../scripts/ingestion/validate-data.ts
       # Review item 6: dump with pg_dump 16 (same major as the server), restore into an

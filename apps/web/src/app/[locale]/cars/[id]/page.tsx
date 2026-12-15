@@ -9,7 +9,8 @@ import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { carPhoto } from '@/lib/car-photos';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
-import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
+import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
+import { displayState } from '@/lib/image-display-db';
 import { CATALOGUE as catalogue } from '@/lib/catalogue';
 
 /* A car page can be reached from the catalogue band, whose rows carry their own
@@ -164,7 +165,7 @@ function hostOf(url: string) {
   }
 }
 
-function fromRow(row: PassRow): View {
+function fromRow(row: PassRow, display: DisplayState): View {
   return {
     id: row.id,
     make: row.make,
@@ -186,7 +187,7 @@ function fromRow(row: PassRow): View {
     price: row.price,
     currency: row.price_currency,
     priceType: row.price_type,
-    photo: carPhoto(row.image),
+    photo: carPhoto(row.image, display),
     alt: `${row.make} ${row.model}`.trim(),
     /* The catalogue cites a page per field, so the same page repeats. Listing the
        distinct pages by host keeps the list readable and the URL stays the link. */
@@ -205,8 +206,9 @@ export default async function Car({ params }: P) {
   const t = await getTranslations('car');
   const ui = await getTranslations('ui');
 
+  const display = await displayState();
   const row = PASS_ROWS.find((r) => r.id === id);
-  let view: View | null = row ? fromRow(row) : null;
+  let view: View | null = row ? fromRow(row, display) : null;
   if (!view) {
     const v = await getVehicle(id);
     if (!v) notFound();
@@ -233,7 +235,7 @@ export default async function Car({ params }: P) {
       price: null,
       currency: null,
       priceType: null,
-      photo: vehiclePhoto(v),
+      photo: vehiclePhoto(v, display),
       alt: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
       sources: v.sources,
       bodyKey: v.bodyStyle,
@@ -383,7 +385,8 @@ export default async function Car({ params }: P) {
           <div className="car-gallery-main">
             <VehiclePhoto
               assetId={ASSET_CARS}
-              photo={isDisplayed(ASSET_CARS) ? car.photo : null}
+              displayed={isDisplayed(display, ASSET_CARS)}
+              photo={car.photo}
               alt={car.alt}
               make={car.make}
               model={car.model}
@@ -467,7 +470,8 @@ export default async function Car({ params }: P) {
                   <span className="car-sim-thumb">
                     <VehiclePhoto
                       assetId={ASSET_CARS}
-                      photo={carPhoto(x.image)}
+                      displayed={isDisplayed(display, ASSET_CARS)}
+                      photo={carPhoto(x.image, display)}
                       alt={`${x.make} ${x.model}`}
                       make={x.make}
                       model={x.model}

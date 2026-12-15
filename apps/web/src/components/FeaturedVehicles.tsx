@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import type { VehiclePhotoInfo } from '@/lib/vehicle-photos';
-import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
+import { ASSET_CARS, isDisplayed, NO_DISPLAY_STATE, type DisplayState } from '@/lib/image-display';
 import { VehiclePhoto } from './VehiclePhoto';
 
 /**
@@ -100,10 +100,13 @@ export function FeaturedVehicles({
   locale,
   items,
   labels,
+  display = NO_DISPLAY_STATE,
 }: {
   locale: string;
   items: FeaturedItem[];
   labels: Record<string, string>;
+  /** The display state the page read from the database (order 027). */
+  display?: DisplayState;
 }) {
   const [tab, setTab] = useState<TabKey>('all');
   const shown = items.filter((i) => inTab(i, tab));
@@ -152,7 +155,8 @@ export function FeaturedVehicles({
                 >
                   <VehiclePhoto
                     assetId={ASSET_CARS}
-                    photo={isDisplayed(ASSET_CARS) ? v.photo : null}
+                    displayed={isDisplayed(display, ASSET_CARS)}
+                    photo={v.photo}
                     alt={v.photo?.alt || v.name}
                     make={v.name.split(' ')[0]}
                     model={v.name.split(' ').slice(1).join(' ')}

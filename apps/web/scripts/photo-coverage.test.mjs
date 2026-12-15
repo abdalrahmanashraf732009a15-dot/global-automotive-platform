@@ -47,6 +47,23 @@ const registry = JSON.parse(
   ),
 );
 
+/* The state the page would read from the database: one record per asset, the
+   same fields `image-display-db.ts` selects. The rule is exercised against a
+   state, not against the JSON module, because since order 027 the page reads the
+   database and the registry is the configuration the seed writes from. */
+const state = Object.fromEntries(
+  registry.assets.map((a) => [
+    a.id,
+    {
+      display_status: a.display_status,
+      licence: a.licence,
+      reason: a.reason,
+      verified_by: a.verified_by,
+      verified_at: a.verified_at,
+    },
+  ]),
+);
+
 const here = path.dirname(fileURLToPath(import.meta.url));
 const webRoot = path.join(here, '..');
 const repoRoot = path.join(webRoot, '..', '..');
@@ -100,7 +117,7 @@ test('every displayed picture carries a licence, a verifier and a reason naming 
     'the displayed set changed: a picture was added or removed without its record',
   );
   assert.equal(
-    isDisplayed('cars-pass-images'),
+    isDisplayed(state, 'cars-pass-images'),
     false,
     'the catalogue pictures have no recorded source',
   );
@@ -110,16 +127,18 @@ test('every car in the seed data draws the placeholder, not a photograph', () =>
   /* The five illustrative renders are AI-generated and withheld until the owner
      decides (order 022), so no car in the seed data shows a picture. */
   const showing = seed.vehicles
-    .filter((v) => vehiclePhoto({ make: v.brand.name, model: v.model.name, year: v.modelYear }))
+    .filter((v) =>
+      vehiclePhoto({ make: v.brand.name, model: v.model.name, year: v.modelYear }, state),
+    )
     .map((v) => `${v.brand.name} ${v.model.name} ${v.modelYear}`);
   assert.deepEqual(showing, [], `cars still showing a photograph: ${showing.join(', ')}`);
   assert.equal(
-    isDisplayed('img-vehicle-ai-renders'),
+    isDisplayed(state, 'img-vehicle-ai-renders'),
     false,
     'AI renders wait for the owner decision',
   );
   assert.equal(
-    isDisplayed('cars-pass-images'),
+    isDisplayed(state, 'cars-pass-images'),
     false,
     'the 54 catalogue pictures have no recorded source',
   );
@@ -148,10 +167,18 @@ test('no photograph file sits in the folder unclaimed', () => {
 });
 
 test('the lookup folds case and spacing, and never guesses', () => {
-  assert.equal(vehiclePhoto({ make: 'toyota', model: 'gr86', year: 2022 }), null);
-  assert.equal(vehiclePhoto({ make: ' Toyota ', model: 'GR86', year: 2022 }), null);
-  assert.equal(vehiclePhoto({ make: 'Toyota', model: 'Supra', year: 2022 }), null);
-  assert.equal(vehiclePhoto(null), null);
+  assert.equal(vehiclePhoto({ make: 'toyota', model: 'gr86', year: 2022 }, state), null);
+  assert.equal(vehiclePhoto({ make: ' Toyota ', model: 'GR86', year: 2022 }, state), null);
+  assert.equal(vehiclePhoto({ make: 'Toyota', model: 'Supra', year: 2022 }, state), null);
+  assert.equal(vehiclePhoto(null, state), null);
+});
+
+test('a page with no display state shows nothing', () => {
+  /* Order 027: the page reads the database, and a build with no database fails
+     closed. The hero the owner approved is not shown by a missing read. */
+  assert.equal(isDisplayed({}, 'img-home-hero-render-v7'), false);
+  assert.equal(isDisplayed(undefined, 'studio-stage-hero'), false);
+  assert.equal(vehiclePhoto({ make: 'Toyota', model: 'Supra', year: 2022 }, {}), null);
 });
 
 test('only the four licence families open the gate', () => {
@@ -165,7 +192,14 @@ test('only the four licence families open the gate', () => {
   assert.equal(licenceFamily('CC-BY-NC-4.0'), null);
   assert.equal(licenceFamily('OWNER-GENERATED'), 'OWNER-GENERATED');
   assert.equal(licenceFamily('PROJECT-GENERATED'), 'PROJECT-GENERATED');
-  assert.equal(licenceFamily('project_generated'), null);
+  /* The database writes licence types in snake_case (`project_generated`,
+     `owner_generated`), the registry writes them in capitals. Order 027 made
+     them one family, because a row that cannot be read as its own licence could
+     never be displayed from the database. */
+  assert.equal(licenceFamily('project_generated'), 'PROJECT-GENERATED');
+  assert.equal(licenceFamily('owner_generated'), 'OWNER-GENERATED');
+  assert.equal(licenceFamily('public-domain'), 'PUBLIC-DOMAIN');
+  assert.equal(licenceFamily('cc_by_sa_4_0'), null);
   assert.equal(licenceFamily('UNKNOWN'), null);
   assert.equal(licenceFamily(null), null);
 });

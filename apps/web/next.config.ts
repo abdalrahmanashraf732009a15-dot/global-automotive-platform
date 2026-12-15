@@ -23,6 +23,10 @@ const sha = buildSha();
 export default withNextIntl({
   poweredByHeader: false,
   transpilePackages: ['@gap/ui'],
+  /* The display state is read from Postgres in a server component (order 027).
+     `pg` is a Node package with a native-free but dynamic require path, so Next
+     keeps it out of the bundle and loads it from node_modules at run time. */
+  serverExternalPackages: ['pg'],
   env: { NEXT_PUBLIC_GAP_BUILD_SHA: sha },
   async headers() {
     return [{ source: '/:path*', headers: [{ key: 'x-gap-build-sha', value: sha }] }];

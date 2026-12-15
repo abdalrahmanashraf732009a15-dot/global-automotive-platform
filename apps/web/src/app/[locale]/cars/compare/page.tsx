@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import { CompareBoard } from '@/components/CompareBoard';
 import { carPhoto } from '@/lib/car-photos';
+import { displayState } from '@/lib/image-display-db';
 import PageShell from '@/components/PageShell';
 
 /* The same catalogue record the grid and the car pages read, so a car carries the
@@ -66,6 +67,7 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
   const t2 = await getTranslations('car');
   const ui = await getTranslations('ui');
 
+  const display = await displayState();
   const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
   const items = rows.map((c) => ({
     id: c.id,
@@ -80,7 +82,7 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
     transmission: c.transmission,
     priceValue: c.price,
     image: c.image,
-    photo: carPhoto(c.image),
+    photo: carPhoto(c.image, display),
     powerHp: c.power_hp,
     torqueNm: c.torque_nm,
     displacementCc: c.engine?.displacement_cc ?? null,
@@ -115,6 +117,7 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
       <CompareBoard
         locale={locale}
         items={items}
+        display={display}
         labels={{
           selected: t('selectedTemplate'),
           highlight: t('highlight'),

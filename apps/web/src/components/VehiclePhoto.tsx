@@ -2,7 +2,6 @@
 
 import { useState } from 'react';
 import type { VehiclePhotoInfo } from '@/lib/vehicle-photos';
-import { isDisplayed } from '@/lib/image-display';
 import { BrandMark } from './BrandMark';
 
 /**
@@ -38,7 +37,7 @@ import { BrandMark } from './BrandMark';
  */
 export function VehiclePhoto({
   photo,
-  assetId,
+  displayed = false,
   alt,
   make,
   model,
@@ -47,8 +46,13 @@ export function VehiclePhoto({
   priority = false,
 }: {
   photo?: VehiclePhotoInfo | null;
-  /** The licence record the picture belongs to; a picture it does not cover is not shown. */
-  assetId: string;
+  /** Whether the picture's record allows it on the page: the caller reads the
+   *  database's display state and passes the answer (order 027). Default false,
+   *  so a slot rendered without a decision shows nothing. */
+  displayed?: boolean;
+  /** The asset record the picture belongs to. Documentation for the caller: the
+   *  decision itself arrives as `displayed`, so this slot cannot make one. */
+  assetId?: string;
   alt: string;
   make: string;
   model: string;
@@ -58,10 +62,10 @@ export function VehiclePhoto({
   priority?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
-  /* Belt and braces: the resolvers already withhold a picture whose record is not
-     displayed, and the slot refuses one too, so no caller can slip a picture past
-     the rule by passing it in directly. */
-  const shown = isDisplayed(assetId) ? photo : null;
+  /* The decision is the caller's: it read the display state and withheld the
+     picture when the record does not allow it. The default is false, so a slot
+     that is handed a picture without a decision shows nothing. */
+  const shown = displayed ? photo : null;
 
   if (shown && !failed) {
     return (

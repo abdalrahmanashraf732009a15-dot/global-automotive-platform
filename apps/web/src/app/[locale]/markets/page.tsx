@@ -7,6 +7,7 @@ import { Latin } from '@/components/werks/Mixed';
 import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import { carPhoto } from '@/lib/car-photos';
 import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
+import { displayState } from '@/lib/image-display-db';
 
 /* The same 54-record catalogue the grid, the compare board and the car pages read,
    so a market here holds the same cars a visitor sees on Explore Cars. */
@@ -79,6 +80,7 @@ export default async function Page({
   setRequestLocale(locale);
   const t = await getTranslations('pages.markets');
 
+  const display = await displayState();
   const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
   const cars = rows.map((c) => ({
     id: c.id,
@@ -90,7 +92,7 @@ export default async function Page({
     currency: c.price_currency,
     powerHp: c.power_hp,
     image: c.image,
-    photo: carPhoto(c.image),
+    photo: carPhoto(c.image, display),
     /* The market's own figure with its own currency, or the words the record
        carries. Never converted, never a bare number. */
     priceText:
@@ -257,7 +259,7 @@ export default async function Page({
                   equirectangular, so a pin is just its market's latitude and
                   longitude. Only the markets this catalogue documents get one. */}
               <div className="mapwrap" aria-hidden="true">
-                {isDisplayed('map-world-ne-110m') ? (
+                {isDisplayed(display, 'map-world-ne-110m') ? (
                   <img className="mapimg" src="/images/maps/world-ne-110m.svg" alt="" />
                 ) : null}
                 {markets.map((m) => {
@@ -362,7 +364,8 @@ export default async function Page({
                     <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
                       <VehiclePhoto
                         assetId={ASSET_CARS}
-                        photo={isDisplayed(ASSET_CARS) ? v.photo : null}
+                        displayed={isDisplayed(display, ASSET_CARS)}
+                        photo={v.photo}
                         alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
                         make={v.make}
                         model={v.model}

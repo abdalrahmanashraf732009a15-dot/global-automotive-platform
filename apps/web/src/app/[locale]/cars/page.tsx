@@ -4,12 +4,14 @@ import Link from 'next/link';
 import CarsBrowser from '@/components/CarsBrowser';
 import { ApiTimeoutError, listAllVehicles, type VehicleSummary } from '@/lib/api';
 import { carPhoto } from '@/lib/car-photos';
+import type { DisplayState } from '@/lib/image-display';
+import { displayState } from '@/lib/image-display-db';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 /* One card, built from one row of GET /vehicles. The page reads the API, not the
    data file: the file is the importer's input, and the database is what the site
    serves. A field the row does not carry stays null and the card prints a dash. */
-function toItem(v: VehicleSummary) {
+function toItem(v: VehicleSummary, display: DisplayState) {
   return {
     id: v.id,
     make: v.make,
@@ -25,7 +27,7 @@ function toItem(v: VehicleSummary) {
     image: v.imageKey ?? null,
     /* Resolved here, on the server: the resolver reads the file headers, which a
        client component cannot do. */
-    photo: carPhoto(v.imageKey ?? null),
+    photo: carPhoto(v.imageKey ?? null, display),
     illustrative: v.imageIllustrative === true,
     powerHp: v.powerHp ?? null,
     torqueNm: v.torqueNm ?? null,
@@ -95,10 +97,11 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   /* A request that ran out of time is not the same as a catalogue with nothing
      in it, and not the same as an API that refused: the page says which one
      happened instead of one sentence for every failure. */
+  const display = await displayState();
   let timedOut = false;
   try {
     const list = await listAllVehicles();
-    items = list.items.map(toItem);
+    items = list.items.map((v) => toItem(v, display));
   } catch (error) {
     unavailable = true;
     timedOut = error instanceof ApiTimeoutError;
@@ -126,7 +129,7 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
           }
         />
       ) : (
-        <CarsBrowser locale={locale} items={items} makes={makes} />
+        <CarsBrowser locale={locale} items={items} makes={makes} display={display} />
       )}
     </PageShell>
   );

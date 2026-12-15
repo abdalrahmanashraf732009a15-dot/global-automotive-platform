@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import type { CarPhotoInfo } from '@/lib/car-photos';
-import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
+import { ASSET_CARS, isDisplayed, NO_DISPLAY_STATE, type DisplayState } from '@/lib/image-display';
 
 export type CompletenessMap = Record<string, { filled: number; total: number }>;
 
@@ -55,6 +55,8 @@ type Props = {
   activeMake: string | null;
   urlFilters: UrlFilters;
   completeness?: CompletenessMap;
+  /** The display state the page read from the database (order 027). */
+  display?: DisplayState;
 };
 
 const PAGE_SIZE = 6;
@@ -84,7 +86,14 @@ function bodyOf(v: CatalogueItem): string {
  *  Every filter here works on the list the API returned. Nothing is invented: a car with
  *  no photograph shows its name instead of a picture, and a filter that matches nothing
  *  shows the empty state with a way back. */
-export function CarsListView({ locale, items, makes, activeMake, urlFilters }: Props) {
+export function CarsListView({
+  locale,
+  items,
+  makes,
+  activeMake,
+  urlFilters,
+  display = NO_DISPLAY_STATE,
+}: Props) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
   const states = useTranslations('states');
@@ -521,7 +530,8 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                       <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
                         <VehiclePhoto
                           assetId={ASSET_CARS}
-                          photo={isDisplayed(ASSET_CARS) ? (v.photo ?? null) : null}
+                          displayed={isDisplayed(display, ASSET_CARS)}
+                          photo={v.photo ?? null}
                           alt={[v.year, v.make, v.model].filter(Boolean).join(' ')}
                           make={v.make}
                           model={v.model}

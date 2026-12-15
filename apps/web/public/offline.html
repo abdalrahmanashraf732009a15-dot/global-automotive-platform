@@ -1,0 +1,113 @@
+<!doctype html>
+<!--
+  The offline fallback the service worker serves when a navigation cannot reach
+  the network and the page was never cached. It is a single static file with no
+  script, no font and no image request, so it renders with the network down.
+-->
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>VISION — offline</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #f0f3f8;
+        color: #0b1b33;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          Roboto,
+          Arial,
+          sans-serif;
+        padding: 24px;
+      }
+      main {
+        max-width: 40rem;
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 28px 24px;
+        box-shadow: 0 1px 2px rgb(11 27 51 / 8%);
+      }
+      .mark {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        color: #071427;
+        margin-bottom: 18px;
+      }
+      .mark svg {
+        width: 33px;
+        height: 30px;
+        color: #266ae9;
+      }
+      h1 {
+        font-size: 1.25rem;
+        margin: 0 0 8px;
+      }
+      p {
+        margin: 0 0 12px;
+        line-height: 1.6;
+      }
+      .ar {
+        direction: rtl;
+        text-align: right;
+        border-top: 1px solid #d7dee9;
+        padding-top: 14px;
+        margin-top: 18px;
+      }
+      a {
+        color: #1a5fd8;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="mark">
+        <svg viewBox="0 0 33 30" aria-hidden="true" focusable="false">
+          <path
+            d="M2.2 1.4 13.6 23.2 25 1.4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.6"
+            stroke-linejoin="miter"
+            opacity="0.55"
+          />
+          <path
+            d="M7.4 3.4 18.8 25.2 30.2 3.4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.6"
+            stroke-linejoin="miter"
+          />
+        </svg>
+        <span>VISION</span>
+      </div>
+      <h1>You are offline</h1>
+      <p>
+        This page needs a connection and it has not been saved on this device yet. Pages you already
+        visited still open from the cache.
+      </p>
+      <p><a href="/en">Try again</a></p>
+      <div class="ar" lang="ar" dir="rtl">
+        <h1>أنت غير متصل بالإنترنت</h1>
+        <p>
+          هذه الصفحة تحتاج إلى اتصال ولم تُحفظ على هذا الجهاز بعد. الصفحات التي زرتها من قبل تُفتح من
+          الذاكرة المؤقتة.
+        </p>
+        <p><a href="/ar">حاول مرة أخرى</a></p>
+      </div>
+    </main>
+  </body>
+</html>

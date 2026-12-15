@@ -1,4 +1,5 @@
 import { execSync } from 'node:child_process';
+import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
@@ -20,32 +21,78 @@ function buildSha(): string {
 
 const sha = buildSha();
 
-export default withNextIntl({
-  poweredByHeader: false,
-  transpilePackages: ['@gap/ui'],
-  /* The display state is read from Postgres in a server component (order 027).
+/**
+ * WP38: the installable-app wiring, kept in one place instead of scattered across
+ * route handlers.
+ *
+ *  - `/sw.js` must not be cached by the HTTP cache. A service worker that a CDN
+ *    or the browser keeps for hours is a worker the next deploy cannot replace,
+ *    so the file that carries the caching rules is itself never cached.
+ *  - `Service-Worker-Allowed: /` lets the worker at the origin root claim the
+ *    whole origin even if its scope is ever narrowed by its path.
+ *  - The manifest is a stable, versioned file: an hour of caching keeps it off
+ *    the critical path without leaving an installed app pointing at an old icon
+ *    set for a day.
+ *
+ * Nothing here adds bytes to a route bundle: both files are static, and the
+ * registration script loads after `load` (components/ServiceWorkerRegister.tsx).
+ */
+function withPWA(config: NextConfig): NextConfig {
+  const base = config.headers;
+  return {
+    ...config,
+    async headers() {
+      const inherited = typeof base === 'function' ? await base() : (base ?? []);
+      return [
+        ...inherited,
+        {
+          source: '/sw.js',
+          headers: [
+            { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+            { key: 'Service-Worker-Allowed', value: '/' },
+          ],
+        },
+        {
+          source: '/manifest.json',
+          headers: [{ key: 'Cache-Control', value: 'public, max-age=3600' }],
+        },
+        {
+          source: '/offline.html',
+          headers: [{ key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' }],
+        },
+      ];
+    },
+  };
+}
+
+export default withNextIntl(
+  withPWA({
+    poweredByHeader: false,
+    transpilePackages: ['@gap/ui'],
+    /* The display state is read from Postgres in a server component (order 027).
      `pg` is a Node package with a native-free but dynamic require path, so Next
      keeps it out of the bundle and loads it from node_modules at run time. */
-  serverExternalPackages: ['pg'],
-  env: { NEXT_PUBLIC_GAP_BUILD_SHA: sha },
-  /**
-   * Every user agent gets its metadata in <head>, not streamed after the shell.
-   *
-   * Next 15 streams metadata: for a user agent it does not recognise as
-   * HTML-limited, the resolved title/description tags are appended after the
-   * body, which keeps the first byte early. The default list is search crawlers
-   * and link unfurlers, so a browser gets the description late in the document.
-   * Measured on the built app: </head> ends at byte 1296 and <meta
-   * name="description"> sat at 8267, in the body, on every route.
-   *
-   * That is what Lighthouse's SEO category reads, so every URL scored 0.91-0.92
-   * with "Document does not have a meta description" while the description was
-   * in the document all along. The trade is a few milliseconds of first byte for
-   * a tag every crawler, unfurler and audit reads from the head; the metadata
-   * here is one statically imported JSON object per locale, not a request.
-   */
-  htmlLimitedBots: /.*/,
-  async headers() {
-    return [{ source: '/:path*', headers: [{ key: 'x-gap-build-sha', value: sha }] }];
-  },
-});
+    serverExternalPackages: ['pg'],
+    env: { NEXT_PUBLIC_GAP_BUILD_SHA: sha },
+    /**
+     * Every user agent gets its metadata in <head>, not streamed after the shell.
+     *
+     * Next 15 streams metadata: for a user agent it does not recognise as
+     * HTML-limited, the resolved title/description tags are appended after the
+     * body, which keeps the first byte early. The default list is search crawlers
+     * and link unfurlers, so a browser gets the description late in the document.
+     * Measured on the built app: </head> ends at byte 1296 and <meta
+     * name="description"> sat at 8267, in the body, on every route.
+     *
+     * That is what Lighthouse's SEO category reads, so every URL scored 0.91-0.92
+     * with "Document does not have a meta description" while the description was
+     * in the document all along. The trade is a few milliseconds of first byte for
+     * a tag every crawler, unfurler and audit reads from the head; the metadata
+     * here is one statically imported JSON object per locale, not a request.
+     */
+    htmlLimitedBots: /.*/,
+    async headers() {
+      return [{ source: '/:path*', headers: [{ key: 'x-gap-build-sha', value: sha }] }];
+    },
+  }),
+);

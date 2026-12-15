@@ -584,6 +584,30 @@
         "apps/web/public/models/stage-hero-840.webp"
       ],
       "licenseType": "OWNER-GENERATED"
+    },
+    {
+      "id": "img-pwa-icons-wp38",
+      "title": "PWA icon set: 192, 512, maskable 512 and the 180 apple-touch icon",
+      "kind": "image",
+      "author": "Drawn for this project: the brand mark in apps/web/src/components/BrandMark.tsx (two open chevrons, traced from the owner's reference ref-01), rasterised on the navy-900 ground at each size",
+      "sourceUrl": null,
+      "source": "The repository's own vector mark; no third-party artwork, no stock, no marque",
+      "license": "Original project artwork used by the project itself",
+      "licenseType": "PROJECT-GENERATED",
+      "commercialUseAllowed": "GENERATED IN-HOUSE: no third-party rights involved",
+      "attributionRequired": false,
+      "retrievedAt": "2026-12-15",
+      "producedAt": "2026-12-15",
+      "dimensions": "192x192, 512x512, 512x512 (maskable, art inside the 80% safe zone), 180x180",
+      "changes": "Rasterised from the vector mark with sharp: rounded ground for the two 'any' icons, full-bleed ground with the art inset to 56% for the maskable one, full-bleed for iOS which applies its own mask. No colour, path or proportion changed from BrandMark.tsx; the ground is --gap-navy-900 (#071427), the back chevron --gap-inverse-accent (#7fa9ff) at 0.55, the front one white.",
+      "logoCheck": "The mark is this project's own drawing; no third-party badge, wordmark or marque appears in it.",
+      "approvalStatus": "PROJECT ARTWORK (WP38, 2026-12-15): the mark is the one the site header already draws, not new artwork and not a placeholder",
+      "files": [
+        "apps/web/public/icons/icon-192.png",
+        "apps/web/public/icons/icon-512.png",
+        "apps/web/public/icons/maskable-512.png",
+        "apps/web/public/icons/apple-touch-icon-180.png"
+      ]
     }
   ]
 }

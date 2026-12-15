@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
@@ -11,6 +11,7 @@ import { BrandMark } from '@/components/BrandMark';
 import { MobileMenu } from '@/components/MobileMenu';
 import { NavLinks } from '@/components/NavLinks';
 import { OfflineNotice } from '@/components/OfflineNotice';
+import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
 import { SiteFooter } from '@/components/SiteFooter';
 
 export function generateStaticParams() {
@@ -38,6 +39,16 @@ export async function generateMetadata({
     title: { default: m.brand, template: `%s | ${m.brand}` },
     description: m.meta.description,
     applicationName: m.brand,
+    /* WP38: the installable app. The manifest is a static file in public/ so a
+     * reviewer reads exactly what the browser reads; the icons are the brand
+     * mark rasterised at the sizes the manifest claims. The apple-touch icon is
+     * separate because iOS ignores the manifest icons on the home screen. */
+    manifest: '/manifest.json',
+    icons: {
+      icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+      shortcut: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+      apple: [{ url: '/icons/apple-touch-icon-180.png', sizes: '180x180', type: 'image/png' }],
+    },
     alternates: {
       canonical: `/${locale}`,
       languages: { ar: '/ar', en: '/en' },
@@ -58,6 +69,14 @@ export async function generateMetadata({
     },
   };
 }
+
+/* The address bar colour an installed app draws, and the same value the
+ * manifest carries: Lighthouse's "address bar matches brand colours" reads both
+ * and they must agree, so the pair is written once here and once in
+ * public/manifest.json (scripts/pwa.test.mjs checks they still match). */
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
+};
 
 type Messages = {
   brand: string;
@@ -258,6 +277,7 @@ export default async function LocaleLayout({
           <main id="content">{children}</main>
           <SiteFooter locale={locale} />
           <OfflineNotice message={m.states.offline} />
+          <ServiceWorkerRegister />
         </NextIntlClientProvider>
       </body>
     </html>

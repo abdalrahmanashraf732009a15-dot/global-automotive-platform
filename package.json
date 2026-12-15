@@ -11,12 +11,12 @@
     "lint": "eslint .",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
-    "typecheck": "pnpm -r --if-present typecheck && pnpm --filter @gap/db exec tsc -p ../../scripts/ingestion/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/images/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/company/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/backup/tsconfig.json",
+    "typecheck": "pnpm -r --if-present typecheck && pnpm --filter @gap/db exec tsc -p ../../scripts/ingestion/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/images/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/company/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/backup/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/translation/tsconfig.json",
     "db:migrate:deploy": "pnpm --filter @gap/db migrate:up",
     "db:seed": "pnpm --filter @gap/db seed",
     "test:db": "pnpm --filter @gap/db test:constraints",
     "db:rollback:test": "pnpm --filter @gap/db test:rollback",
-    "test": "pnpm -r --if-present test && pnpm test:ingestion && pnpm test:images && pnpm test:company && pnpm test:backup",
+    "test": "pnpm -r --if-present test && pnpm test:ingestion && pnpm test:images && pnpm test:company && pnpm test:backup && pnpm test:translation",
     "build": "pnpm -r --if-present build",
     "build:real-device": "node tools/real-device/build.mjs",
     "dev": "pnpm -r --parallel --if-present dev",
@@ -44,7 +44,9 @@
     "backup": "pnpm --filter @gap/db exec tsx ../../scripts/backup/backup.ts",
     "restore:backup": "pnpm --filter @gap/db exec tsx ../../scripts/backup/restore.ts",
     "verify:backup": "pnpm --filter @gap/db exec tsx ../../scripts/backup/verify.ts",
-    "test:backup": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/backup/tests/*.test.ts"
+    "test:backup": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/backup/tests/*.test.ts",
+    "test:translation": "pnpm --filter @gap/db test:translation",
+    "translate": "pnpm --filter @gap/db exec tsx ../../scripts/translation/translator.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

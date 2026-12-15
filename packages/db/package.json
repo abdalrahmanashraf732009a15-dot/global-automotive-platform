@@ -9,13 +9,14 @@
     "seed": "tsx src/seed.ts",
     "test:constraints": "tsx src/test-constraints.ts",
     "test:mutations": "tsx src/test-mutations.ts",
-    "test:rollback": "tsx src/test-rollback.ts",
+    "test:rollback": "tsx src/test-rollback.ts && pnpm test:translation",
     "test:seed": "tsx src/test-seed.ts",
     "test:backup-restore": "tsx src/test-backup-restore.ts",
     "typecheck": "tsc --noEmit",
     "db:types": "tsx src/gen-types.ts",
     "test:image-registry": "tsx src/test-image-registry.ts",
-    "test:license-approval": "node --import tsx --test tests/license_is_approved.test.ts"
+    "test:license-approval": "node --import tsx --test tests/license_is_approved.test.ts",
+    "test:translation": "node --import tsx --test tests/translation_*.test.ts"
   },
   "dependencies": {
     "dotenv": "^16.4.7",

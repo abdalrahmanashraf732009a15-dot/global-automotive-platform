@@ -24,11 +24,11 @@
 exceptions:
   - path: /ar/studio
     reason: "The studio is experimental and stays out of the index until it passes the owner's launch conditions (apps/web/src/app/[locale]/studio/page.tsx)."
-    review_when: "The owner declares the studio launch conditions met and removes the noindex from the studio page."
+    review_when: 'The owner declares the studio launch conditions met and removes the noindex from the studio page.'
     approved_by: Supervisor
     approved_at: 2026-12-14
   - path: /en/studio
     reason: "The studio is experimental and stays out of the index until it passes the owner's launch conditions (apps/web/src/app/[locale]/studio/page.tsx)."
-    review_when: "The owner declares the studio launch conditions met and removes the noindex from the studio page."
+    review_when: 'The owner declares the studio launch conditions met and removes the noindex from the studio page.'
     approved_by: Supervisor
     approved_at: 2026-12-14

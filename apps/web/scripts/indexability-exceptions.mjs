@@ -17,11 +17,13 @@ function scalar(raw, where) {
   const value = raw.trim();
   if (value === '') throw new Error(`${where}: empty value`);
   if (value.startsWith('"')) {
-    if (!value.endsWith('"') || value.length < 2) throw new Error(`${where}: unterminated quoted value`);
+    if (!value.endsWith('"') || value.length < 2)
+      throw new Error(`${where}: unterminated quoted value`);
     return value.slice(1, -1);
   }
   if (value.startsWith("'")) {
-    if (!value.endsWith("'") || value.length < 2) throw new Error(`${where}: unterminated quoted value`);
+    if (!value.endsWith("'") || value.length < 2)
+      throw new Error(`${where}: unterminated quoted value`);
     return value.slice(1, -1);
   }
   if (value.includes(' #')) throw new Error(`${where}: comment after an unquoted value`);
@@ -70,7 +72,9 @@ export function validateIndexabilityExceptions(exceptions) {
   for (const entry of exceptions) {
     for (const field of REQUIRED_FIELDS) {
       if (typeof entry[field] !== 'string' || entry[field].trim() === '') {
-        throw new Error(`exception ${entry.path ?? '(no path)'}: missing required field "${field}"`);
+        throw new Error(
+          `exception ${entry.path ?? '(no path)'}: missing required field "${field}"`,
+        );
       }
     }
     for (const field of Object.keys(entry)) {
@@ -78,9 +82,12 @@ export function validateIndexabilityExceptions(exceptions) {
         throw new Error(`exception ${entry.path}: unknown field "${field}"`);
       }
     }
-    if (!entry.path.startsWith('/')) throw new Error(`exception ${entry.path}: path must start with "/"`);
+    if (!entry.path.startsWith('/'))
+      throw new Error(`exception ${entry.path}: path must start with "/"`);
     if (!DATE.test(entry.approved_at)) {
-      throw new Error(`exception ${entry.path}: approved_at must be YYYY-MM-DD, got ${JSON.stringify(entry.approved_at)}`);
+      throw new Error(
+        `exception ${entry.path}: approved_at must be YYYY-MM-DD, got ${JSON.stringify(entry.approved_at)}`,
+      );
     }
     if (seen.has(entry.path)) throw new Error(`exception ${entry.path}: listed twice`);
     seen.add(entry.path);
@@ -102,7 +109,11 @@ export function judgeIndexability({ path, crawlable, otherSeoFailures = [], exce
   const exception = exceptions.get(path);
   const readings = crawlable.filter((s) => s !== null && s !== undefined);
   if (readings.length === 0) {
-    return { pass: false, excepted: false, message: `${path}: no is-crawlable reading, so indexability cannot be judged` };
+    return {
+      pass: false,
+      excepted: false,
+      message: `${path}: no is-crawlable reading, so indexability cannot be judged`,
+    };
   }
   const allNoindex = readings.every((s) => s === 0);
   const allIndexable = readings.every((s) => s !== 0);
@@ -135,7 +146,11 @@ export function judgeIndexability({ path, crawlable, otherSeoFailures = [], exce
     };
   }
   if (!allIndexable) {
-    return { pass: false, excepted: false, message: `${path}: indexability changed between readings` };
+    return {
+      pass: false,
+      excepted: false,
+      message: `${path}: indexability changed between readings`,
+    };
   }
   return { pass: true, excepted: false, message: `${path}: indexable` };
 }

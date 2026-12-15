@@ -19,18 +19,24 @@ const entry = (over = {}) => ({
 const yaml = (...entries) =>
   [
     'exceptions:',
-    ...entries.flatMap((e) => [
-      e.path === undefined ? null : `  - path: ${e.path}`,
-      e.reason === undefined ? null : `    reason: ${JSON.stringify(e.reason)}`,
-      e.review_when === undefined ? null : `    review_when: ${JSON.stringify(e.review_when)}`,
-      e.approved_by === undefined ? null : `    approved_by: ${e.approved_by}`,
-      e.approved_at === undefined ? null : `    approved_at: ${e.approved_at}`,
-    ].filter((l) => l !== null)),
+    ...entries.flatMap((e) =>
+      [
+        e.path === undefined ? null : `  - path: ${e.path}`,
+        e.reason === undefined ? null : `    reason: ${JSON.stringify(e.reason)}`,
+        e.review_when === undefined ? null : `    review_when: ${JSON.stringify(e.review_when)}`,
+        e.approved_by === undefined ? null : `    approved_by: ${e.approved_by}`,
+        e.approved_at === undefined ? null : `    approved_at: ${e.approved_at}`,
+      ].filter((l) => l !== null),
+    ),
   ].join('\n');
 
 test('the three cases the gate must tell apart', () => {
   const exceptions = new Map([['/ar/studio', entry()]]);
-  const approved = judgeIndexability({ path: '/ar/studio', crawlable: [0, 0, 0, 0, 0], exceptions });
+  const approved = judgeIndexability({
+    path: '/ar/studio',
+    crawlable: [0, 0, 0, 0, 0],
+    exceptions,
+  });
   assert.equal(approved.pass, true);
   assert.equal(approved.excepted, true);
 
@@ -38,7 +44,11 @@ test('the three cases the gate must tell apart', () => {
   assert.equal(stale.pass, false);
   assert.match(stale.message, /stale exception/);
 
-  const unapproved = judgeIndexability({ path: '/en/studio', crawlable: [0, 0, 0, 0, 0], exceptions });
+  const unapproved = judgeIndexability({
+    path: '/en/studio',
+    crawlable: [0, 0, 0, 0, 0],
+    exceptions,
+  });
   assert.equal(unapproved.pass, false);
   assert.match(unapproved.message, /no approved exception/);
 
@@ -73,7 +83,11 @@ test('every entry must carry the approved fields', () => {
       field === 'path'
         ? /unrecognised line|must start with "- path:"/
         : new RegExp(`missing required field "${field}"`);
-    assert.throws(() => parseIndexabilityExceptions(yaml(broken)), expected, `expected a missing ${field} to fail`);
+    assert.throws(
+      () => parseIndexabilityExceptions(yaml(broken)),
+      expected,
+      `expected a missing ${field} to fail`,
+    );
   }
 });
 
@@ -84,17 +98,25 @@ test('an entry with an unknown field fails instead of being half-read', () => {
 
 test('a duplicate path and a malformed date fail', () => {
   assert.throws(() => parseIndexabilityExceptions(yaml(entry(), entry())), /listed twice/);
-  assert.throws(() => parseIndexabilityExceptions(yaml(entry({ approved_at: '14-12-2026' }))), /YYYY-MM-DD/);
+  assert.throws(
+    () => parseIndexabilityExceptions(yaml(entry({ approved_at: '14-12-2026' }))),
+    /YYYY-MM-DD/,
+  );
 });
 
 test('a line the reader does not understand fails the gate', () => {
-  assert.throws(() => parseIndexabilityExceptions(`${yaml(entry())}\n  - note: not allowed`), /must start with "- path:"/);
+  assert.throws(
+    () => parseIndexabilityExceptions(`${yaml(entry())}\n  - note: not allowed`),
+    /must start with "- path:"/,
+  );
   assert.throws(() => parseIndexabilityExceptions('# only a comment\n'), /no "exceptions:" key/);
   assert.throws(() => parseIndexabilityExceptions('just a comment\n'), /expected "exceptions:"/);
 });
 
 test('the repository file lists exactly the two studio paths', () => {
-  const file = fileURLToPath(new URL('../../../.gate-config/indexability-exceptions.yaml', import.meta.url));
+  const file = fileURLToPath(
+    new URL('../../../.gate-config/indexability-exceptions.yaml', import.meta.url),
+  );
   const exceptions = loadIndexabilityExceptions(file);
   assert.deepEqual([...exceptions.keys()].sort(), ['/ar/studio', '/en/studio']);
   for (const e of exceptions.values()) {

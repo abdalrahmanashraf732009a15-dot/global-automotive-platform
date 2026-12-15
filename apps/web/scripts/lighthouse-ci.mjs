@@ -203,7 +203,9 @@ try {
           (l.categories?.seo?.auditRefs ?? [])
             .filter((ref) => ref.id !== 'is-crawlable')
             .map((ref) => l.audits?.[ref.id])
-            .filter((a) => a && a.score !== null && a.scoreDisplayMode !== 'informative' && a.score < 1)
+            .filter(
+              (a) => a && a.score !== null && a.scoreDisplayMode !== 'informative' && a.score < 1,
+            )
             .map((a) => a.id),
         ),
       ),

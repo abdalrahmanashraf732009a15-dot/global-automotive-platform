@@ -11,7 +11,7 @@
         "count": 1,
         "emails": ["3d-administration@bmw.de", "mediapool@bmw.de"]
       },
-      "Mercedes": {
+      "Mercedes-Benz": {
         "count": 1,
         "emails": ["customersolutions@mercedes-benz.com"]
       },
@@ -330,7 +330,7 @@
     {
       "time_local": "2026-12-08 14:51:20 (Africa/Cairo)",
       "time": "14:51:20",
-      "company": "Chevrolet and Cadillac",
+      "company": "Chevrolet/Cadillac",
       "address": "gm-licensing@gm.com",
       "company_id": "chevrolet"
     },

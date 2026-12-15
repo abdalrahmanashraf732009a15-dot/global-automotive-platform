@@ -2616,7 +2616,7 @@
             "position": "not-applicable-descriptive-data",
             "source_url": null,
             "retrieved_at": "2026-12-04",
-            "note": "The values below are facts the manufacturer publishes; no licence applies to them. Owner decision 2026-12-09, recorded in docs/architecture/company-licensing.md. The company's own legal pages on mercedes-benz.com.eg returned not found to a text fetch, so nothing is claimed about them."
+            "note": "The values below are facts the manufacturer publishes; no licence applies to them. Owner decision 2026-12-12, recorded in docs/architecture/company-licensing.md. The company's own legal pages on mercedes-benz.com.eg returned not found to a text fetch, so nothing is claimed about them."
           }
         }
       ],

@@ -200,7 +200,7 @@ test('the contact log holds all 37 messages, with the split the order states', (
     count: 1,
     emails: ['3d-administration@bmw.de', 'mediapool@bmw.de'],
   });
-  assert.deepEqual(grouped['Mercedes'], {
+  assert.deepEqual(grouped['Mercedes-Benz'], {
     count: 1,
     emails: ['customersolutions@mercedes-benz.com'],
   });
@@ -226,8 +226,17 @@ test('the contact log holds all 37 messages, with the split the order states', (
     assert.match(row.time, /^\d{2}:\d{2}:\d{2}$/, row.company);
     assert.ok(row.address.includes('@'), `${row.company}: ${row.address}`);
   }
-  // Every company in the registry is in the grouped view.
+  // Every company in the registry is in the grouped view, spelled the same way in
+  // both views: Mercedes-Benz, never a bare Mercedes; Chevrolet/Cadillac, never "and".
   assert.equal(new Set(targetRows.map((row) => row.company_id)).size, 10);
+  for (const name of Object.keys(grouped)) {
+    assert.notEqual(name, 'Mercedes', 'the marque is Mercedes-Benz');
+    assert.equal(name.includes(' and '), false, `${name}: a company name spelled with "and"`);
+  }
+  for (const row of targetRows) {
+    assert.notEqual(row.company, 'Mercedes', `${row.company}: the marque is Mercedes-Benz`);
+    assert.equal(row.company.includes(' and '), false, `${row.company}: spelled with "and"`);
+  }
 
   // The 37-row record is kept alongside the summary.
   assert.equal(log.messages.length, 37);

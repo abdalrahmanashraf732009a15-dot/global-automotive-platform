@@ -235,14 +235,16 @@ function repoPath(path: string): string {
 /* Every page.tsx under app/[locale] is a route. The directory walk is the list, so a
    route added in a later work package is measured without touching this file. */
 function routeTemplates(dir: string, prefix: string[] = []): string[][] {
-  const routes: string[][] = [];
+  /* The home page is the page.tsx at the root of app/[locale], not a directory, so it
+     is added before the walk. Without it the audit measured every page except `/`. */
+  const routes: string[][] = existsSync(join(dir, 'page.tsx')) ? [prefix] : [];
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     /* Route groups such as (marketing) do not appear in the URL. */
     const name = entry.name.startsWith('(') && entry.name.endsWith(')') ? null : entry.name;
     const segments = name ? [...prefix, name] : prefix;
     const child = join(dir, entry.name);
-    if (existsSync(join(child, 'page.tsx'))) routes.push(segments);
+    /* The child adds itself when it holds a page.tsx, so it is not added here too. */
     routes.push(...routeTemplates(child, segments));
   }
   return routes;
@@ -250,7 +252,7 @@ function routeTemplates(dir: string, prefix: string[] = []): string[][] {
 
 async function resolveCarId(api: string): Promise<string | null> {
   try {
-    const response = await fetch(`${api}/vehicles?limit=1`);
+    const response = await fetch(`${api}/vehicles?take=1`);
     if (!response.ok) return null;
     const body = (await response.json()) as
       { items?: { id?: string }[] } | { id?: string }[] | null;
@@ -681,11 +683,15 @@ async function main(): Promise<void> {
   }
   report.staleExceptions = exceptionFile.exceptions.filter((entry) => !used.has(entry));
   const unmeasured = planned.filter((target) => !target.reason && !done.has(target.path));
+  /* A route the audit could not resolve is a page nobody measured: it fails the run
+     rather than quietly lowering the number of pages the report accounts for. */
+  const unresolved = planned.filter((target) => target.reason);
   report.verdict =
     report.uncovered.length === 0 &&
     report.staleExceptions.length === 0 &&
     report.totals.errors === 0 &&
-    unmeasured.length === 0
+    unmeasured.length === 0 &&
+    unresolved.length === 0
       ? 'pass'
       : 'fail';
   recount(report);
@@ -700,6 +706,8 @@ async function main(): Promise<void> {
   );
   if (unmeasured.length)
     process.stdout.write(`not measured: ${unmeasured.map((target) => target.path).join(', ')}\n`);
+  for (const target of unresolved)
+    process.stdout.write(`unresolved: ${target.path} (${target.reason})\n`);
   for (const violation of report.uncovered.slice(0, 40))
     process.stdout.write(
       `  ${violation.impact} ${violation.rule} on ${violation.path} at ${violation.target}\n`,

@@ -35,7 +35,9 @@ export type DbInventory = {
 /** The seven licence families a picture may be displayed under, or NULL. */
 export function licenceFamily(type: string | null | undefined): string | null {
   if (!type) return null;
-  const t = type.trim().toLowerCase();
+  /* The database writes licence types in snake_case (`owner_generated`,
+     `project_generated`); the registry writes them in capitals. One family. */
+  const t = type.trim().toLowerCase().replace(/_/g, '-');
   if (/^cc0([-. ]?\d+(\.\d+)?)?$/.test(t)) return 'CC0';
   if (/^cc-by([-. ]?\d+(\.\d+)?)?$/.test(t)) return 'CC-BY';
   if (['pexels license', 'pexels licence', 'pexels'].includes(t)) return 'Pexels License';

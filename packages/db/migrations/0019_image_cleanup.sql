@@ -123,7 +123,7 @@ CREATE TRIGGER trg_media_display_guard
 UPDATE media_assets
 SET status = 'archived',
     display_status = 'not_displayed',
-    display_note = 'order-019: archived, not displayed (no licence of the four); previous status: ' || status
+    display_note = 'order-019: archived, not displayed (no licence of the seven); previous status: ' || status
 WHERE status <> 'archived'
   AND (
     storage_key LIKE '/images/sections/%'
@@ -149,7 +149,7 @@ WHERE storage_key LIKE '/cars/%';
 
 UPDATE media_assets
 SET display_status = 'not_displayed',
-    display_note = 'illustrative render, no licence of the four'
+    display_note = 'illustrative render, no licence of the seven'
 WHERE storage_key LIKE '/images/vehicles/ai/%';
 
 -- ---------- the verifier ----------
@@ -253,7 +253,7 @@ END $$;
 -- on a licence of the seven and passes the trigger is left alone.
 UPDATE media_assets m
 SET display_status = 'not_displayed',
-    display_note = 'order-019: withheld, licence is not one of the four'
+    display_note = 'order-019: withheld, licence is not one of the seven'
 WHERE m.display_status = 'displayed'
   AND (
     m.license_id IS NULL
@@ -331,7 +331,7 @@ DELETE FROM users
 UPDATE media_assets
 SET status = split_part(display_note, 'previous status: ', 2)::publish_status,
     display_note = NULL
-WHERE display_note LIKE 'order-019: archived, not displayed (no licence of the four); previous status: %';
+WHERE display_note LIKE 'order-019: archived, not displayed (no licence of the seven); previous status: %';
 
 DROP TRIGGER IF EXISTS trg_media_display_guard ON media_assets;
 DROP FUNCTION IF EXISTS public.media_display_guard();

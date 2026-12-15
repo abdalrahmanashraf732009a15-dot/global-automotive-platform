@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T10:23:35.261Z",
+  "generated_at": "2026-12-15T10:18:30.449Z",
   "rule": {
     "allowed_licences": [
       "CC0",
@@ -11,7 +11,7 @@
       "PUBLIC-DOMAIN"
     ],
     "displayed_requires": [
-      "licence of the four",
+      "licence of the seven",
       "approved licence",
       "display_verified_by",
       "display_verified_at",
@@ -19,22 +19,221 @@
     ]
   },
   "database": {
-    "available": false,
-    "reason": "DATABASE_URL is not set",
-    "schema": "unknown",
-    "assets": 0,
-    "displayed": 0,
-    "not_displayed": 0,
-    "by_licence": {},
-    "rows": []
+    "available": true,
+    "reason": null,
+    "schema": "0019",
+    "assets": 16,
+    "displayed": 3,
+    "not_displayed": 13,
+    "by_licence": {
+      "no licence row": 12,
+      "owner_generated": 1,
+      "project_generated": 2,
+      "public-domain": 1
+    },
+    "rows": [
+      {
+        "id": "7e4d47b1-b10b-473b-a3d5-35b7b56ac7f0",
+        "storage_key": "cars-pass-images",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "source unknown, pending owner confirmation",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "628c5278-e2cd-4c98-85c9-8603ad984f0a",
+        "storage_key": "img-design-reference-crops",
+        "mime_type": "application/octet-stream",
+        "status": "archived",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "design reference, never shipped",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "8783e25f-4654-4a19-909c-3beb9a98731c",
+        "storage_key": "img-home-hero",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "owner-authored per owner statement 2026-12-06",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "49fb9bd0-0189-49ad-8126-ff99c5aec88b",
+        "storage_key": "img-home-hero-generated-candidates",
+        "mime_type": "application/octet-stream",
+        "status": "archived",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "rejected by the owner, never shipped",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "3f7f6bdc-93d0-4e34-b74b-5974d813e5d2",
+        "storage_key": "img-home-hero-render-v1",
+        "mime_type": "image/jpeg",
+        "status": "archived",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "superseded render, not shipped",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "1ec34791-bf2c-49e8-b679-182860ea7dcf",
+        "storage_key": "img-home-hero-render-v2-superseded",
+        "mime_type": "image/jpeg",
+        "status": "archived",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "superseded render, not shipped",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "0c809045-7719-467a-84bf-6207d0ba66a6",
+        "storage_key": "img-home-hero-render-v3",
+        "mime_type": "image/jpeg",
+        "status": "archived",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "superseded render, not shipped",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "b3363f03-54cd-4d05-95c1-7fe50cbba69a",
+        "storage_key": "img-home-hero-render-v4",
+        "mime_type": "image/jpeg",
+        "status": "archived",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "superseded render, not shipped",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "65b4ee2f-1ea3-4ba0-a90e-882be1991f49",
+        "storage_key": "img-home-hero-render-v5",
+        "mime_type": "image/jpeg",
+        "status": "archived",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "superseded render, not shipped",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "d608d017-6ef0-4b5c-b7fb-9f74e261b4ca",
+        "storage_key": "img-home-hero-render-v6",
+        "mime_type": "image/jpeg",
+        "status": "archived",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "superseded render, not shipped",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "5f44efb6-d786-425d-bed7-667058b9e292",
+        "storage_key": "img-home-hero-render-v7",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": "owner_generated",
+        "has_license_id": true,
+        "display_status": "displayed",
+        "display_reason": "OWNER-GENERATED: owner-authored per owner statement 2026-12-06 (the hero images are the owner's own production; frame supplied 2026-12-10 02:46 Cairo)",
+        "display_verified_by": "edc37322-9e04-443c-9bb5-8b038708f784",
+        "display_verified_at": "2026-12-14 00:00:00+02"
+      },
+      {
+        "id": "7d6622c1-9a03-4172-930b-08f196144b3e",
+        "storage_key": "img-home-section-cards",
+        "mime_type": "image/jpeg",
+        "status": "archived",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "owner-authored per owner statement 2026-12-06",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "6d366d26-076e-48f3-8829-58174fa56504",
+        "storage_key": "img-vehicle-ai-renders",
+        "mime_type": "image/jpeg",
+        "status": "draft",
+        "license_type": null,
+        "has_license_id": false,
+        "display_status": "not_displayed",
+        "display_reason": "AI-generated, pending owner decision (8 decisions)",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "4eff2359-ad23-40c3-bd4d-889a2a60775a",
+        "storage_key": "map-world-ne-110m",
+        "mime_type": "image/svg+xml",
+        "status": "draft",
+        "license_type": "public-domain",
+        "has_license_id": true,
+        "display_status": "not_displayed",
+        "display_reason": "PUBLIC-DOMAIN: Natural Earth 110m, public domain (docs/licenses/images.json). Withheld from the page by order 028 (2026-12-15): the three displayed records are the hero frame, the studio stage and the studio wheels.",
+        "display_verified_by": null,
+        "display_verified_at": null
+      },
+      {
+        "id": "4c79e9b1-b55b-4467-aeee-ea6be34201d7",
+        "storage_key": "studio-stage-hero",
+        "mime_type": "image/webp",
+        "status": "draft",
+        "license_type": "project_generated",
+        "has_license_id": true,
+        "display_status": "displayed",
+        "display_reason": "PROJECT-GENERATED: the prompt that produced it is recorded in docs/licenses/images.json (asset studio-stage-hero, producedAt 2026-12-10); no third-party image, no marque.",
+        "display_verified_by": "edc37322-9e04-443c-9bb5-8b038708f784",
+        "display_verified_at": "2026-12-14 00:00:00+02"
+      },
+      {
+        "id": "8bd14575-da13-45b5-abaa-2c78fd6b00b8",
+        "storage_key": "studio-wheel-images",
+        "mime_type": "image/webp",
+        "status": "draft",
+        "license_type": "project_generated",
+        "has_license_id": true,
+        "display_status": "displayed",
+        "display_reason": "PROJECT-GENERATED: the prompt that produced the three wheel cards and the avatar is recorded in docs/licenses/images.json (asset studio-wheel-images, producedAt 2026-12-10).",
+        "display_verified_by": "edc37322-9e04-443c-9bb5-8b038708f784",
+        "display_verified_at": "2026-12-14 00:00:00+02"
+      }
+    ]
   },
   "repository": {
-    "records": 33,
+    "records": 34,
     "record_files": 115,
     "files_on_disk": 110,
     "images_on_disk": 84,
     "orphans": {
       "records_without_files": [
+        "images.json:img-home-hero-generated-candidates",
         "images.json:img-design-reference-crops"
       ],
       "files_without_records": []

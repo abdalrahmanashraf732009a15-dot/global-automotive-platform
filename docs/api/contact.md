@@ -10,12 +10,13 @@ pull request that carries it, as order 016 requires.
 
 ## Endpoints
 
-| Method | Path          | Roles | Purpose                                         |
-| ------ | ------------- | ----- | ----------------------------------------------- |
-| POST   | /contact      | —     | Submit a message from the public form           |
-| GET    | /contact/:id  | admin | Read one message back                           |
-| POST   | /accounts     | admin | Create an account identity (email and/or phone) |
-| GET    | /accounts/:id | admin | Read one account back                           |
+| Method | Path                | Roles | Purpose                                         |
+| ------ | ------------------- | ----- | ----------------------------------------------- |
+| POST   | /contact            | —     | Submit a message from the public form           |
+| GET    | /contact/:id        | admin | Read one message back                           |
+| PATCH  | /contact/:id/status | admin | Pick a message up, close it, or reopen it       |
+| POST   | /accounts           | admin | Create an account identity (email and/or phone) |
+| GET    | /accounts/:id       | admin | Read one account back                           |
 
 `POST /contact` is the only public write route in the API, and it is rate limited:
 `CONTACT_RATE_LIMIT_PER_MINUTE`, default **5** per minute per client (the signed-in user
@@ -94,6 +95,45 @@ without `admin`, `404 CONTACT_MESSAGE_NOT_FOUND`.
 There is no route that changes `status` yet: the order lists the create and the read,
 and the handling columns are there for the admin screen that follows. A closed message
 cannot be written without a handler, which the table enforces rather than the API.
+
+## PATCH /contact/:id/status
+
+```bash
+curl -X PATCH http://localhost:4000/contact/<uuid>/status \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{ "status": "in_progress" }'
+```
+
+`status` is one of `new`, `in_progress`, `closed` — the same three the table's CHECK
+holds, so a value the API forgets to refuse is still refused at the last line of defence.
+The response is the whole message (`200`, the same body as `GET /contact/:id`).
+
+How handling is recorded:
+
+- Moving a message to `in_progress` or `closed` sets `handled_at` and `handled_by` (the
+  signed-in admin) when they are empty, and leaves them alone when they are already set.
+  The first person to pick a message up stays the handler when someone else closes it,
+  and the time it was picked up is not overwritten by the time it was closed.
+- Moving a message back to `new` clears both: an unread message has no handler.
+- `closed` with neither is refused by the table itself (`contact_messages_closed_is_handled`),
+  and `handled_at`/`handled_by` are always set or cleared together
+  (`contact_messages_handled_pair`).
+
+Errors: `400 VALIDATION_FAILED` for an unknown status or an id that is not a UUID, `401`,
+`403` for a caller who is not an admin, `404 CONTACT_MESSAGE_NOT_FOUND`.
+
+## The rate limit is per client, not per server
+
+The form posts to the web app's route handler, which runs on the server and calls this
+API. It forwards the visitor's address as a single `x-forwarded-for` value, taken from
+`x-real-ip` when the platform sets it and otherwise from the leftmost entry of the
+incoming chain, and only when it parses as an address (`apps/web/src/lib/client-ip.ts`).
+
+The API reads that header only when `TRUST_PROXY_HOPS` names the hop: **a deployment
+behind the web app needs `TRUST_PROXY_HOPS=1`**, or Express keys every request on the web
+server's address and all visitors share one bucket. The startup warning for
+`NODE_ENV=production` with `TRUST_PROXY_HOPS=0` exists for exactly this.
 
 ## POST /accounts
 

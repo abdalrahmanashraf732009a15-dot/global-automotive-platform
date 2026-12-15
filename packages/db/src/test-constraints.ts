@@ -4,7 +4,6 @@ import pg from 'pg';
 import { CONSTRAINT_TESTS_EXPECTED } from './constraint-test-count.js';
 import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
-import { CONSTRAINT_TESTS_EXPECTED } from './constraint-test-count.js';
 
 /**
  * Runs the constraint tests (packages/db/tests/constraint_tests.sql) on an empty

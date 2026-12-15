@@ -389,6 +389,14 @@ describe('API contract vs docs/api/openapi.json', () => {
       .set(bearer(adminTok))
       .expect(200);
     check('GET', '/accounts/{id}', 200, accountRead.body);
+
+    // The handling path: picking a message up is a state change the API records.
+    const pickedUp = await request(http)
+      .patch(`/contact/${contact.body.id}/status`)
+      .set(bearer(adminTok))
+      .send({ status: 'in_progress' })
+      .expect(200);
+    check('PATCH', '/contact/{id}/status', 200, pickedUp.body);
   }, 120_000);
 
   it('every documented error response is produced by the real API with the documented shape', async () => {
@@ -721,6 +729,40 @@ describe('API contract vs docs/api/openapi.json', () => {
       '/accounts/{id}',
       404,
       await request(http).get(`/accounts/${NIL}`).set(bearer(adminTok)),
+    );
+    const statusUrl = (id: string) => `/contact/${id}/status`;
+    fail(
+      'PATCH',
+      '/contact/{id}/status',
+      400,
+      await request(http).patch(statusUrl(NIL)).set(bearer(adminTok)).send({ status: 'done' }),
+    );
+    fail(
+      'PATCH',
+      '/contact/{id}/status',
+      400,
+      await request(http)
+        .patch('/contact/not-a-uuid/status')
+        .set(bearer(adminTok))
+        .send({ status: 'closed' }),
+    );
+    fail(
+      'PATCH',
+      '/contact/{id}/status',
+      401,
+      await request(http).patch(statusUrl(NIL)).send({ status: 'closed' }),
+    );
+    fail(
+      'PATCH',
+      '/contact/{id}/status',
+      403,
+      await request(http).patch(statusUrl(NIL)).set(bearer(plainTok)).send({ status: 'closed' }),
+    );
+    fail(
+      'PATCH',
+      '/contact/{id}/status',
+      404,
+      await request(http).patch(statusUrl(NIL)).set(bearer(adminTok)).send({ status: 'closed' }),
     );
   }, 120_000);
 

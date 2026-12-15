@@ -4,9 +4,8 @@ Every table in the schema this repository actually ships, read out of PostgreSQL
 out of a design document. The source of truth is the migration chain and the catalogue
 it produces:
 
-- **Migrations:** `packages/db/migrations/0001_baseline_v1.3.1.sql` … `0012_confidence_guard.sql`,
-  plus `0014_contact_users.sql` (WP15; the `0013` number belongs to WP14 and is not on this
-  branch), applied in filename order with `node-pg-migrate up --check-order false`.
+- **Migrations:** `packages/db/migrations/0001_baseline_v1.3.1.sql` … `0014_contact_users.sql`,
+  applied in filename order with `node-pg-migrate up --check-order false`.
 - **Server:** PostgreSQL 16.16 (`Ubuntu 16.16-1.pgdg22.04+1`), a fresh database, **no seed**, so
   nothing below is a seed artefact.
 - **Read from:** `information_schema` and `pg_catalog` (`pg_class`, `pg_attribute`,
@@ -2460,24 +2459,23 @@ it is still there. It holds no catalogue data.
 Two tables, measured the same way as everything above: a fresh database built by the
 migration chain, read through `information_schema` and `pg_catalog`.
 
-The chain on this branch is `0001` … `0012` plus `0014`; `0013` is reserved for WP14
-(`currencies`, `exchange_rates`) by the register in
-[`docs/migrations-numbering.md`](../migrations-numbering.md) and is not on this branch, so
-nothing here depends on it.
+This branch's chain is `0001` … `0014`, so the totals below also include `0013`
+(`currencies`, `exchange_rates`, WP14) and `0018` (the CC-BY-SA guard), which arrived from
+their own pull requests. The delta column is what `0014` alone adds, measured by running
+the same queries before and after it on the same server.
 
-Measured totals after `0014`, with `pgmigrations` excluded as the header explains:
+| Object                   | This branch (0001–0014) | Delta from 0014 |
+| ------------------------ | ----------------------: | --------------: |
+| Tables in `public`       |                  **69** |              +2 |
+| Foreign keys in `public` |                 **136** |              +1 |
+| Columns                  |                 **633** |             +14 |
+| Indexes                  |                 **180** |              +5 |
+| Non-FK constraints       |                 **155** |             +13 |
+| Triggers (non-internal)  |                  **28** |               0 |
 
-| Object                   | 0001–0012 | After 0014 | Delta |
-| ------------------------ | --------: | ---------: | ----: |
-| Tables in `public`       |        65 |     **67** |    +2 |
-| Foreign keys in `public` |       132 |    **133** |    +1 |
-| Columns                  |       608 |    **622** |   +14 |
-| Indexes                  |       171 |    **176** |    +5 |
-| Non-FK constraints       |       134 |    **147** |   +13 |
-| Triggers (non-internal)  |        28 |     **28** |     0 |
-
-The one new foreign key is `contact_messages.handled_by` → `users(id)`. The two tables
-assert nothing about a vehicle, so neither carries `source_id` or `verification_status`.
+The one foreign key `0014` adds is `contact_messages.handled_by` → `users(id)`. Neither
+table asserts anything about a vehicle, so neither carries `source_id` or
+`verification_status`.
 
 ### `contact_messages`
 

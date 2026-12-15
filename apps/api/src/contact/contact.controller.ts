@@ -5,12 +5,14 @@ import {
   NotFoundException,
   Param,
   ParseUUIDPipe,
+  Patch,
   Post,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiCreatedResponse, ApiOkResponse, ApiTags } from '@nestjs/swagger';
 import { Throttle } from '@nestjs/throttler';
-import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { AuthedRequest, JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { ApiErrors } from '../common/error-response';
 import { Roles } from '../common/roles.decorator';
 import { RolesGuard } from '../common/roles.guard';
@@ -19,6 +21,7 @@ import {
   ContactMessageCreated,
   ContactMessageDetail,
   CreateContactMessageDto,
+  UpdateContactStatusDto,
 } from './contact.dto';
 import { ContactService } from './contact.service';
 
@@ -45,6 +48,28 @@ export class ContactController {
   @ApiErrors(400, 401, 403, 404)
   async get(@Param('id', ParseUUIDPipe) id: string): Promise<ContactMessageDetail> {
     const message = await this.contact.findById(id);
+    if (!message)
+      throw new NotFoundException({
+        code: 'CONTACT_MESSAGE_NOT_FOUND',
+        message: 'Contact message not found',
+      });
+    return message;
+  }
+
+  /** Picking a message up and closing it are the same route: the state changes, the
+   *  API records who changed it and when. */
+  @Patch(':id/status')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('admin')
+  @ApiBearerAuth()
+  @ApiOkResponse({ type: ContactMessageDetail })
+  @ApiErrors(400, 401, 403, 404)
+  async setStatus(
+    @Param('id', ParseUUIDPipe) id: string,
+    @Body() dto: UpdateContactStatusDto,
+    @Req() req: AuthedRequest,
+  ): Promise<ContactMessageDetail> {
+    const message = await this.contact.setStatus(id, dto.status, req.user.sub);
     if (!message)
       throw new NotFoundException({
         code: 'CONTACT_MESSAGE_NOT_FOUND',

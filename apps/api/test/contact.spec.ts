@@ -105,6 +105,21 @@ describe('WP15 contact messages and user accounts', () => {
       expect(bad.body.code).toBe('VALIDATION_FAILED');
     });
 
+    it('counts each client separately: one client spending its allowance does not block another', async () => {
+      const busy = ip();
+      const quiet = ip();
+      const send = (from: string) =>
+        request(app.getHttpServer())
+          .post('/contact')
+          .set('X-Forwarded-For', from)
+          .send({ name: 'Bucket', email: 'bucket@wp15.test', body: 'per client counting' });
+      for (let i = 0; i < CONTACT_LIMIT; i++) await send(busy).expect(201);
+      // The busy client is now out of allowance...
+      await send(busy).expect(429);
+      // ...and a different client still has all of its own.
+      await send(quiet).expect(201);
+    }, 60_000);
+
     it(`is rate limited: the ${CONTACT_LIMIT + 1}th request from one client is a 429`, async () => {
       const from = ip();
       const send = () =>
@@ -117,6 +132,64 @@ describe('WP15 contact messages and user accounts', () => {
       expect(limited.status).toBe(429);
       expect(limited.body.code).toBe('RATE_LIMITED');
     }, 60_000);
+  });
+
+  describe('PATCH /contact/:id/status', () => {
+    const setStatus = (id: string, body: Record<string, unknown>, token = adminTok) =>
+      request(app.getHttpServer())
+        .patch(`/contact/${id}/status`)
+        .set('Authorization', `Bearer ${token}`)
+        .send(body);
+    let id: string;
+    beforeAll(async () => {
+      id = (
+        await post({ name: 'Handler', email: 'handler@wp15.test', body: 'close me' }).expect(201)
+      ).body.id;
+    });
+
+    it('records who picked the message up and when, then keeps the first handler on close', async () => {
+      const picked = await setStatus(id, { status: 'in_progress' }).expect(200);
+      expect(picked.body.status).toBe('in_progress');
+      expect(picked.body.handledBy).not.toBeNull();
+      expect(picked.body.handledAt).not.toBeNull();
+      const firstHandler = picked.body.handledBy;
+      const firstAt = picked.body.handledAt;
+
+      const closed = await setStatus(id, { status: 'closed' }).expect(200);
+      expect(closed.body.status).toBe('closed');
+      // The first handling is the record, not the latest touch.
+      expect(closed.body.handledBy).toBe(firstHandler);
+      expect(closed.body.handledAt).toBe(firstAt);
+
+      const { rows } = await db.query(
+        `SELECT status, handled_by, handled_at FROM contact_messages WHERE id = $1`,
+        [id],
+      );
+      expect(rows[0].status).toBe('closed');
+      expect(rows[0].handled_by).toBe(firstHandler);
+      expect(rows[0].handled_at.toISOString()).toBe(firstAt);
+    });
+
+    it('clears the handler when a message goes back to new, so it is unread again', async () => {
+      const reopened = await setStatus(id, { status: 'new' }).expect(200);
+      expect(reopened.body).toMatchObject({ status: 'new', handledAt: null, handledBy: null });
+      const { rows } = await db.query(
+        `SELECT handled_by, handled_at FROM contact_messages WHERE id = $1`,
+        [id],
+      );
+      expect(rows[0]).toEqual({ handled_by: null, handled_at: null });
+    });
+
+    it('refuses an unknown status, a missing message, and a caller who is not an admin', async () => {
+      const bad = await setStatus(id, { status: 'done' }).expect(400);
+      expect(bad.body.code).toBe('VALIDATION_FAILED');
+      await setStatus(randomUUID(), { status: 'closed' }).expect(404);
+      await setStatus(id, { status: 'closed' }, plainTok).expect(403);
+      await request(app.getHttpServer())
+        .patch(`/contact/${id}/status`)
+        .send({ status: 'closed' })
+        .expect(401);
+    });
   });
 
   describe('GET /contact/:id', () => {

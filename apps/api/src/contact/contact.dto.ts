@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { Transform } from 'class-transformer';
-import { IsEmail, IsOptional, IsString, Length, MaxLength } from 'class-validator';
+import { IsEmail, IsIn, IsOptional, IsString, Length, MaxLength } from 'class-validator';
 
 /** Trim before validating, so a name or a message made only of spaces fails here
  *  with a 400 instead of reaching the table's own check and becoming a 500. */
@@ -55,4 +55,14 @@ export class ContactMessageDetail {
   @ApiProperty({ type: String, nullable: true, format: 'date-time' })
   handledAt!: string | null;
   @ApiProperty({ type: String, nullable: true, format: 'uuid' }) handledBy!: string | null;
+}
+
+/** The three states a message can be in. The table has the same list in a CHECK, so a
+ *  value the API forgets to refuse is still refused at the last line of defence. */
+export const CONTACT_STATUSES = ['new', 'in_progress', 'closed'] as const;
+
+export class UpdateContactStatusDto {
+  @ApiProperty({ enum: CONTACT_STATUSES, example: 'in_progress' })
+  @IsIn(CONTACT_STATUSES)
+  status!: (typeof CONTACT_STATUSES)[number];
 }

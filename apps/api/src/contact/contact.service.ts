@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { Db } from '../db/db.module';
-import { ContactMessageCreated, ContactMessageDetail } from './contact.dto';
+import { CONTACT_STATUSES, ContactMessageCreated, ContactMessageDetail } from './contact.dto';
 
 interface ContactMessageRow {
   id: string;
@@ -39,6 +39,37 @@ export class ContactService {
     return { id: row.id, status: row.status, createdAt: row.created_at.toISOString() };
   }
 
+  /**
+   * Moves one message to another state and records who did it.
+   *
+   * `handled_at` and `handled_by` are the *first* handling, not the latest: a message
+   * someone picked up and a second person closed keeps the person who picked it up, and
+   * the time it was picked up. Moving a message back to `new` clears both, because an
+   * unread message has no handler. The table's own checks are what keep that honest:
+   * `handled_at` and `handled_by` are set together, and a closed message cannot have
+   * neither.
+   */
+  async setStatus(
+    id: string,
+    status: (typeof CONTACT_STATUSES)[number],
+    actorUserId: string,
+  ): Promise<ContactMessageDetail | null> {
+    const rows = await this.db.query<ContactMessageRow>(
+      `UPDATE contact_messages
+          SET status = $2::varchar,
+              handled_at = CASE WHEN $2::varchar = 'new' THEN NULL ELSE COALESCE(handled_at, now()) END,
+              handled_by = CASE
+                WHEN $2::varchar = 'new' THEN NULL
+                ELSE COALESCE(handled_by, $3::uuid)
+              END
+        WHERE id = $1
+        RETURNING id, name, email, subject, body, status, created_at, handled_at, handled_by`,
+      [id, status, actorUserId],
+    );
+    const row = rows[0];
+    return row ? this.toDetail(row) : null;
+  }
+
   async findById(id: string): Promise<ContactMessageDetail | null> {
     const rows = await this.db.query<ContactMessageRow>(
       `SELECT id, name, email, subject, body, status, created_at, handled_at, handled_by
@@ -46,8 +77,10 @@ export class ContactService {
         WHERE id = $1`,
       [id],
     );
-    const row = rows[0];
-    if (!row) return null;
+    return rows[0] ? this.toDetail(rows[0]) : null;
+  }
+
+  private toDetail(row: ContactMessageRow): ContactMessageDetail {
     return {
       id: row.id,
       name: row.name,

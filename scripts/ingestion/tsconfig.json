@@ -11,5 +11,5 @@
     "types": ["node"],
     "typeRoots": ["../../packages/db/node_modules/@types", "../../node_modules/@types"]
   },
-  "include": ["*.ts"]
+  "include": ["*.ts", "pdf/*.ts"]
 }

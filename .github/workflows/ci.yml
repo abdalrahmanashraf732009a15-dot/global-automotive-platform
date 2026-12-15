@@ -39,10 +39,17 @@ jobs:
         run: bash scripts/lint-demo-grade.sh
       - name: The same rule as a test, so a skipped shell lint still fails here
         run: node --test --experimental-strip-types apps/web/tests/3d-publish.test.ts
+      # openpyxl comes from the wheels committed in tools/vendor/python, unpacked offline into
+      # .py-deps and put on PYTHONPATH. It used to be `python3 -m pip install openpyxl`: that
+      # reaches the network on every run, and a newer openpyxl rewrites the same workbook into a
+      # different zip, so the version that makes the committed workbook reproduce is pinned by
+      # the wheel's sha256 instead of by luck.
       - name: The export is deterministic - same bytes twice, same content as the committed workbook (order 023 B.1)
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.py-deps
         run: |
-          python3 -m pip install --quiet openpyxl
-          python3 -c "import openpyxl; print('openpyxl', openpyxl.__version__)"
+          pnpm python:deps
+          python3 -c "import openpyxl; print('openpyxl', openpyxl.__version__, openpyxl.__file__)"
           python3 tools/dataset/test_export_deterministic.py
       - run: pnpm check:bidi
       - run: pnpm check:phase

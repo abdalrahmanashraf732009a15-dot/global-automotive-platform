@@ -77,7 +77,15 @@ export async function QualityDashboard({ locale }: { locale: string }) {
                     {t(`status.${check.status}` as never)}
                   </span>
                 </td>
-                <td>{check.measured}</td>
+                {/* The measurement line is the validation script's own output, in the
+                    repository's working language. It is marked as English and LTR so it
+                    renders as a measurement inside the Arabic page instead of being
+                    re-ordered by the bidi algorithm. */}
+                <td>
+                  <span dir="ltr" lang="en">
+                    {check.measured}
+                  </span>
+                </td>
                 <td dir="ltr">
                   {check.errors} / {check.review}
                 </td>

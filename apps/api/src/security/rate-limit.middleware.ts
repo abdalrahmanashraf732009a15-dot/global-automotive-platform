@@ -83,6 +83,25 @@ export class FixedWindowCounter {
 }
 
 /**
+ * True when the request carries no browser evidence at all: no Origin and no Sec-Fetch-*
+ * header. That is how the web tier's own server-side fetch reaches the API, and how a
+ * script or a CLI reaches it. Browsers always send at least one of the two on a
+ * cross-origin or unsafe request, and Chrome/Firefox/Safari send Sec-Fetch-Site on reads.
+ *
+ * This is not X-Forwarded-For forwarding: nothing is read from a header the caller
+ * controls, and the web tier's traffic is not relabelled as a visitor's. It is the one
+ * distinction the API can make on its own, so the site's aggregate traffic gets its own
+ * ceiling instead of spending the per-visitor budget.
+ */
+export function isServerToServer(req: Request): boolean {
+  if (req.headers.origin) return false;
+  for (const name of Object.keys(req.headers)) {
+    if (name.toLowerCase().startsWith('sec-fetch-')) return false;
+  }
+  return true;
+}
+
+/**
  * The client address as Express resolved it. `req.ip` honours the `trust proxy` setting
  * wired from TRUST_PROXY_HOPS, so behind a proxy the bucket is the real client and not
  * the proxy address that every request shares.
@@ -93,23 +112,37 @@ export function clientIp(req: Request): string {
 }
 
 /**
- * Edge rate limit: SECURITY_RATE_LIMIT_PER_MINUTE (default 100) requests per minute per
- * client IP. Per client, never global: one busy address cannot drain the API for everyone
- * else, and the headers tell a well-behaved client where it stands before it is refused.
+ * Edge rate limit, in two buckets:
+ *
+ * - browser-marked requests: SECURITY_RATE_LIMIT_PER_MINUTE (default 100) per client IP.
+ * - server-to-server requests: SECURITY_SERVER_RATE_LIMIT_PER_MINUTE (default 1000) per
+ *   source IP. The web tier reaches the API from one address for the whole site, so those
+ *   calls get their own ceiling instead of spending a single visitor's budget.
+ *
+ * Per client, never global: one busy address cannot drain the API for everyone else, and
+ * the headers tell a well-behaved client where it stands before it is refused.
  */
 @Injectable()
 export class SecurityRateLimitMiddleware implements NestMiddleware {
-  private readonly counter: FixedWindowCounter;
+  private readonly clientCounter: FixedWindowCounter;
+  private readonly serverCounter: FixedWindowCounter;
   private readonly log: ReturnType<typeof buildLogger>;
 
   constructor(@Inject(APP_CONFIG) cfg: AppConfig) {
-    this.counter = new FixedWindowCounter(cfg.securityRateLimitPerMinute);
+    this.clientCounter = new FixedWindowCounter(cfg.securityRateLimitPerMinute);
+    this.serverCounter = new FixedWindowCounter(cfg.securityServerRateLimitPerMinute);
     this.log = buildLogger(cfg.logLevel);
   }
 
   use(req: Request, res: Response, next: NextFunction): void {
     const ip = clientIp(req);
-    const decision = this.counter.hit(ip);
+    const serverToServer = isServerToServer(req);
+    // Two buckets, because one address can be a whole website or a single visitor:
+    // browser-marked requests get the per-visitor ceiling, the web tier's own calls get
+    // the aggregate one. Neither drains the other.
+    const bucket = serverToServer ? 'server' : 'client';
+    const counter = serverToServer ? this.serverCounter : this.clientCounter;
+    const decision = counter.hit(`${bucket}:${ip}`);
 
     // The RateLimit-* fields describe this edge ceiling. The older X-RateLimit-* trio is
     // left to the Nest throttler, which sets it from the per-client bucket: two layers
@@ -118,6 +151,7 @@ export class SecurityRateLimitMiddleware implements NestMiddleware {
     res.setHeader('RateLimit-Remaining', String(decision.remaining));
     res.setHeader('RateLimit-Reset', String(decision.resetInSeconds));
     res.setHeader('RateLimit-Policy', `${decision.limit};w=${RATE_LIMIT_WINDOW_MS / 1000}`);
+    res.setHeader('RateLimit-Bucket', bucket);
 
     if (decision.allowed) {
       next();
@@ -129,7 +163,13 @@ export class SecurityRateLimitMiddleware implements NestMiddleware {
     // become a log flood.
     if (decision.count === decision.limit + 1) {
       this.log.warn(
-        { event: 'security_rate_limit_exceeded', ip, path: req.path, limit: decision.limit },
+        {
+          event: 'security_rate_limit_exceeded',
+          ip,
+          bucket,
+          path: req.path,
+          limit: decision.limit,
+        },
         'client IP over the edge rate limit',
       );
     }

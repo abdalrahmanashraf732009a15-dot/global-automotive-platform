@@ -90,7 +90,7 @@ describe('rate limiting', () => {
     try {
       for (let i = 0; i < 3; i++) await request(app.getHttpServer()).get('/health').expect(200);
       const res = await request(app.getHttpServer()).get('/health').expect(429);
-      expect(res.body).toMatchObject({ statusCode: 429, code: 'RATE_LIMITED' });
+      expect(res.body).toMatchObject({ statusCode: 429, code: 'RATE_LIMIT_EXCEEDED' });
     } finally {
       await app.close();
     }

@@ -13,6 +13,7 @@ const EXPOSED_HEADERS = [
   'RateLimit-Remaining',
   'RateLimit-Reset',
   'RateLimit-Policy',
+  'RateLimit-Bucket',
   'Retry-After',
 ].join(', ');
 const PREFLIGHT_MAX_AGE_SECONDS = 600;

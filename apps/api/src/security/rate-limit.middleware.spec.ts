@@ -5,11 +5,13 @@ import {
   RATE_LIMIT_WINDOW_MS,
   SecurityRateLimitMiddleware,
   clientIp,
+  isServerToServer,
 } from './rate-limit.middleware';
 
 function cfg(over: Partial<AppConfig> = {}): AppConfig {
   return {
     securityRateLimitPerMinute: 100,
+    securityServerRateLimitPerMinute: 1000,
     webOrigins: ['http://localhost:3000'],
     jwtAccessSecret: 'x'.repeat(40),
     cookieSecure: true,
@@ -43,7 +45,8 @@ function fakeReq(over: Partial<Request> = {}): Request {
   return {
     method: 'GET',
     path: '/vehicles',
-    headers: {},
+    // A browser-marked request by default, so the per-visitor bucket is the one under test.
+    headers: { 'sec-fetch-site': 'same-origin' },
     ip: '203.0.113.7',
     socket: { remoteAddress: '203.0.113.7' },
     ...over,
@@ -121,6 +124,21 @@ describe('clientIp', () => {
   });
 });
 
+describe('isServerToServer', () => {
+  it('treats a request with neither Origin nor Sec-Fetch-* as server-to-server', () => {
+    expect(isServerToServer(fakeReq({ headers: {} }))).toBe(true);
+    expect(isServerToServer(fakeReq({ headers: { 'user-agent': 'node' } }))).toBe(true);
+  });
+
+  it('treats a request with Origin or any Sec-Fetch-* header as a browser request', () => {
+    expect(isServerToServer(fakeReq({ headers: { origin: 'http://localhost:3000' } }))).toBe(false);
+    expect(isServerToServer(fakeReq({ headers: { 'sec-fetch-site': 'same-origin' } }))).toBe(false);
+    expect(isServerToServer(fakeReq({ headers: { 'sec-fetch-mode': 'cors' } }))).toBe(false);
+    // header names are case-insensitive
+    expect(isServerToServer(fakeReq({ headers: { 'Sec-Fetch-Dest': 'empty' } }))).toBe(false);
+  });
+});
+
 describe('SecurityRateLimitMiddleware', () => {
   function run(
     mw: SecurityRateLimitMiddleware,
@@ -167,5 +185,24 @@ describe('SecurityRateLimitMiddleware', () => {
     expect(run(mw, fakeReq({ ip: '198.51.100.1' })).next).toBe(true);
     expect(run(mw, fakeReq({ ip: '198.51.100.1' })).next).toBe(false);
     expect(run(mw, fakeReq({ ip: '198.51.100.2' })).next).toBe(true);
+  });
+
+  it('gives server-to-server calls their own, higher ceiling on the same address', () => {
+    const mw = new SecurityRateLimitMiddleware(
+      cfg({ securityRateLimitPerMinute: 1, securityServerRateLimitPerMinute: 3 }),
+    );
+    const server = (): Request => fakeReq({ headers: {} });
+    expect(run(mw, server()).next).toBe(true);
+    expect(run(mw, server()).next).toBe(true);
+    expect(run(mw, server()).next).toBe(true);
+    const refused = run(mw, server());
+    expect(refused.next).toBe(false);
+    expect(refused.headers['ratelimit-limit']).toBe('3');
+    expect(refused.headers['ratelimit-bucket']).toBe('server');
+    // the visitor bucket on the same address is untouched by all of that
+    const visitor = run(mw, fakeReq());
+    expect(visitor.next).toBe(true);
+    expect(visitor.headers['ratelimit-bucket']).toBe('client');
+    expect(run(mw, fakeReq()).next).toBe(false);
   });
 });

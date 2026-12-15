@@ -5,33 +5,55 @@ The API limits requests with `@nestjs/throttler`. Public behaviour (limits, head
 
 ## Configuration
 
-| Variable                         | Default | Meaning                                                                                                                                                                                                                                                                                                       |
-| -------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RATE_LIMIT_PER_MINUTE`          | `60`    | Default bucket limit per minute (reads and everything without an override). Existing number.                                                                                                                                                                                                                  |
-| `SECURITY_RATE_LIMIT_PER_MINUTE` | `100`   | Edge ceiling per client IP, enforced by `apps/api/src/security/rate-limit.middleware.ts` (WP24). Per client, never global; in-memory per API instance, no store needed. Runs before the throttler, so the tighter of the two applies.                                                                         |
-| `AUTH_RATE_LIMIT_PER_MINUTE`     | `10`    | Limit for `/auth/*` (stricter than reads). Existing number, now sourced from config instead of a literal in the decorator (`src/config/auth-throttle.ts`).                                                                                                                                                    |
-| `REDIS_URL`                      | unset   | When set, counters live in Redis and are shared by every API instance. Unset: in-memory store (local dev and most tests).                                                                                                                                                                                     |
-| `RATE_LIMIT_ON_STORE_ERROR`      | unset   | `open` or `closed`: what to do when the store (Redis) errors. Unset = route-aware default: `open` for public routes, `closed` for `/auth/*`.                                                                                                                                                                  |
-| `CONTACT_RATE_LIMIT_PER_MINUTE`  | `5`     | Limit for `POST /contact`, the one public route that writes a row on every request (`src/config/contact-throttle.ts`).                                                                                                                                                                                        |
-| `TRUST_PROXY_HOPS`               | `0`     | Trusted reverse proxies in front of the API; validated at startup as an integer 0-5. Wired to Express `trust proxy` so rate limits key on the real client IP. At startup with `NODE_ENV=production` and `TRUST_PROXY_HOPS=0` the API logs a loud warning: all proxied traffic would share the proxy's bucket. |
+| Variable                                | Default | Meaning                                                                                                                                                                                                                                                                                                       |
+| --------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RATE_LIMIT_PER_MINUTE`                 | `60`    | Default bucket limit per minute (reads and everything without an override). Existing number.                                                                                                                                                                                                                  |
+| `SECURITY_RATE_LIMIT_PER_MINUTE`        | `100`   | Edge ceiling per client IP, enforced by `apps/api/src/security/rate-limit.middleware.ts` (WP24). Per client, never global; in-memory per API instance, no store needed. Runs before the throttler, so the tighter of the two applies.                                                                         |
+| `SECURITY_SERVER_RATE_LIMIT_PER_MINUTE` | `1000`  | Edge ceiling for server-to-server calls (no Origin, no Sec-Fetch-*), per source IP. The web tier reaches the API from one address for the whole site, so its calls get their own bucket instead of spending a visitor's 100.                                                                                  |
+| `AUTH_RATE_LIMIT_PER_MINUTE`            | `10`    | Limit for `/auth/*` (stricter than reads). Existing number, now sourced from config instead of a literal in the decorator (`src/config/auth-throttle.ts`).                                                                                                                                                    |
+| `REDIS_URL`                             | unset   | When set, counters live in Redis and are shared by every API instance. Unset: in-memory store (local dev and most tests).                                                                                                                                                                                     |
+| `RATE_LIMIT_ON_STORE_ERROR`             | unset   | `open` or `closed`: what to do when the store (Redis) errors. Unset = route-aware default: `open` for public routes, `closed` for `/auth/*`.                                                                                                                                                                  |
+| `CONTACT_RATE_LIMIT_PER_MINUTE`         | `5`     | Limit for `POST /contact`, the one public route that writes a row on every request (`src/config/contact-throttle.ts`).                                                                                                                                                                                        |
+| `TRUST_PROXY_HOPS`                      | `0`     | Trusted reverse proxies in front of the API; validated at startup as an integer 0-5. Wired to Express `trust proxy` so rate limits key on the real client IP. At startup with `NODE_ENV=production` and `TRUST_PROXY_HOPS=0` the API logs a loud warning: all proxied traffic would share the proxy's bucket. |
 
 ## Edge ceiling (WP24)
 
-`SECURITY_RATE_LIMIT_PER_MINUTE` (default **100**) is a second, coarser limit in front of
-the throttler: `apps/api/src/security/rate-limit.middleware.ts` counts requests per client
-IP in a fixed one-minute window and refuses with `429 RATE_LIMIT_EXCEEDED` plus
-`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`, `RateLimit-Policy` and
-`Retry-After`. The `X-RateLimit-*` trio stays with the throttler above, so each header
-family reports one layer and never two.
+`apps/api/src/security/rate-limit.middleware.ts` is a second, coarser limit in front of
+the throttler. It counts in a fixed one-minute window and refuses with
+`429 RATE_LIMIT_EXCEEDED` plus `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset`,
+`RateLimit-Policy`, `RateLimit-Bucket` and `Retry-After`.
+
+It has two buckets, because one address can be a whole website or a single visitor:
+
+| Bucket   | Ceiling                                                                 | Who lands in it                                                                                    |
+| -------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `client` | `SECURITY_RATE_LIMIT_PER_MINUTE`, default **100** per client IP         | A request carrying `Origin` or any `Sec-Fetch-*` header: a browser, and anything that imitates one |
+| `server` | `SECURITY_SERVER_RATE_LIMIT_PER_MINUTE`, default **1000** per source IP | A request with neither: the web tier's own server-side fetch, a script, a CLI                      |
+
+The distinction is made from the request the API received, not from a forwarded header.
+Nothing here reads or trusts `X-Forwarded-For` for this decision, and the web tier's
+traffic is not relabelled as a visitor's: its calls get their own, higher ceiling so that
+the whole site cannot spend one visitor's budget. `RateLimit-Bucket` says which bucket
+answered, so a refusal is never ambiguous in a log or in a support ticket.
 
 It is deliberately store-free: no Redis, no I/O, so a store outage cannot take the API
 down with it. The cost is that the counter is per process - see
 `docs/security/owasp-checklist.md` ("Known gaps"). The shared, cross-instance count stays
 with the throttler above.
 
-Both limits apply. A client on one IP is therefore bounded by the edge ceiling (100/min)
-and by the per-client bucket (60/min by default, 10/min on `/auth/*`, 5/min on
-`POST /contact`).
+## The two numbers, side by side
+
+| Limit                       | Number          | Scope                     | Code on refusal       |
+| --------------------------- | --------------- | ------------------------- | --------------------- |
+| Throttler, default bucket   | **60**/minute   | per route, per user or IP | `RATE_LIMIT_EXCEEDED` |
+| Throttler, `/auth/*`        | **10**/minute   | per route, per user or IP | `RATE_LIMIT_EXCEEDED` |
+| Throttler, `POST /contact`  | **5**/minute    | per route, per user or IP | `RATE_LIMIT_EXCEEDED` |
+| Edge limiter, client bucket | **100**/minute  | per client IP             | `RATE_LIMIT_EXCEEDED` |
+| Edge limiter, server bucket | **1000**/minute | per source IP             | `RATE_LIMIT_EXCEEDED` |
+
+Every refusal carries the same code and the same body shape, whichever layer produced it
+(`common/error.filter.ts` maps 429 to `RATE_LIMIT_EXCEEDED`): a client that only wants to
+back off should never have to tell the layers apart.
 
 ## Where the client address comes from
 

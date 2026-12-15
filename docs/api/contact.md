@@ -21,7 +21,7 @@ pull request that carries it, as order 016 requires.
 `POST /contact` is the only public write route in the API, and it is rate limited:
 `CONTACT_RATE_LIMIT_PER_MINUTE`, default **5** per minute per client (the signed-in user
 when a bearer token verifies, otherwise the client address — the same tracker every
-route uses). Exceeding it answers `429 RATE_LIMITED`.
+route uses). Exceeding it answers `429 RATE_LIMIT_EXCEEDED`.
 
 The two account routes are staff-only on purpose. The owner's stage-1 scope keeps
 registration closed, so no route here lets a visitor create an account for themselves.

@@ -46,6 +46,7 @@ describe('security layer (WP24)', () => {
     const res = await request(limitedHttp())
       .get('/health')
       .set('X-Forwarded-For', '10.40.0.1')
+      .set('Sec-Fetch-Site', 'same-origin')
       .expect(200);
     expect(res.headers['ratelimit-limit']).toBe('3');
     expect(res.headers['ratelimit-remaining']).toBe('2');
@@ -56,11 +57,16 @@ describe('security layer (WP24)', () => {
   it('refuses the request over the limit with 429, Retry-After and clear headers', async () => {
     const ip = '10.40.0.2';
     for (let i = 0; i < 3; i++) {
-      await request(limitedHttp()).get('/health').set('X-Forwarded-For', ip).expect(200);
+      await request(limitedHttp())
+        .get('/health')
+        .set('X-Forwarded-For', ip)
+        .set('Sec-Fetch-Site', 'same-origin')
+        .expect(200);
     }
     const refused = await request(limitedHttp())
       .get('/health')
       .set('X-Forwarded-For', ip)
+      .set('Sec-Fetch-Site', 'same-origin')
       .expect(429);
     expect(refused.body.code).toBe('RATE_LIMIT_EXCEEDED');
     expect(refused.body.statusCode).toBe(429);
@@ -74,11 +80,53 @@ describe('security layer (WP24)', () => {
   it('limits per client, never globally: a second IP still gets through', async () => {
     const drained = '10.40.0.3';
     for (let i = 0; i < 3; i++) {
-      await request(limitedHttp()).get('/health').set('X-Forwarded-For', drained).expect(200);
+      await request(limitedHttp())
+        .get('/health')
+        .set('X-Forwarded-For', drained)
+        .set('Sec-Fetch-Site', 'same-origin')
+        .expect(200);
     }
-    await request(limitedHttp()).get('/health').set('X-Forwarded-For', drained).expect(429);
-    await request(limitedHttp()).get('/health').set('X-Forwarded-For', '10.40.0.4').expect(200);
+    await request(limitedHttp())
+      .get('/health')
+      .set('X-Forwarded-For', drained)
+      .set('Sec-Fetch-Site', 'same-origin')
+      .expect(429);
+    await request(limitedHttp())
+      .get('/health')
+      .set('X-Forwarded-For', '10.40.0.4')
+      .set('Sec-Fetch-Site', 'same-origin')
+      .expect(200);
   });
+
+  it('gives server-to-server calls their own ceiling, so the site does not drain one visitor', async () => {
+    const split = await createApp({
+      securityRateLimitPerMinute: 1,
+      securityServerRateLimitPerMinute: 3,
+    });
+    const splitHttp = split.getHttpServer();
+    try {
+      // the web tier: no Origin, no Sec-Fetch-* -> its own bucket at 3/minute
+      for (let i = 0; i < 3; i++) {
+        await request(splitHttp).get('/health').set('X-Forwarded-For', '10.41.0.1').expect(200);
+      }
+      const refused = await request(splitHttp)
+        .get('/health')
+        .set('X-Forwarded-For', '10.41.0.1')
+        .expect(429);
+      expect(refused.headers['ratelimit-limit']).toBe('3');
+      expect(refused.headers['ratelimit-bucket']).toBe('server');
+      // a visitor on the same address still has its own, untouched 1/minute bucket
+      const visitor = await request(splitHttp)
+        .get('/health')
+        .set('X-Forwarded-For', '10.41.0.1')
+        .set('Sec-Fetch-Site', 'same-origin')
+        .expect(200);
+      expect(visitor.headers['ratelimit-bucket']).toBe('client');
+      expect(visitor.headers['ratelimit-limit']).toBe('1');
+    } finally {
+      await split.close();
+    }
+  }, 60_000);
 
   it('answers an allowed origin and refuses one that is not on the allowlist', async () => {
     const ok = await request(http())

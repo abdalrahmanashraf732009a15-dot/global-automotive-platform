@@ -37,13 +37,18 @@ Evidence column names a file in this repository, not a claim about a deployment.
 
 Three limits exist, and they are not duplicates:
 
-1. **Edge ceiling, per client IP** - `SECURITY_RATE_LIMIT_PER_MINUTE`, default 100/minute.
-   `security/rate-limit.middleware.ts`. In-memory per API instance, no I/O.
+1. **Edge ceiling, per client IP** - `SECURITY_RATE_LIMIT_PER_MINUTE`, default 100/minute
+   for browser-marked requests, and `SECURITY_SERVER_RATE_LIMIT_PER_MINUTE`, default
+   1000/minute for server-to-server calls (no Origin, no Sec-Fetch-*), which is what the
+   web tier sends. `security/rate-limit.middleware.ts`. In-memory per API instance, no I/O.
 2. **Per-client bucket, per user or IP** - `RATE_LIMIT_PER_MINUTE`, default 60/minute.
    `@nestjs/throttler` through `common/throttle.guard.ts`, Redis-backed when `REDIS_URL`
    is set so two instances count together.
 3. **Per-route overrides** - `/auth/*` at 10/minute (`AUTH_RATE_LIMIT_PER_MINUTE`),
    `POST /contact` at 5/minute (`CONTACT_RATE_LIMIT_PER_MINUTE`).
+
+Every layer answers `429 RATE_LIMIT_EXCEEDED` with the same body shape
+(`common/error.filter.ts`), so a client never has to tell them apart.
 
 The tighter of the layers applies, which is the intent: the edge ceiling bounds a flood
 per address, the per-client bucket bounds one client's usage across instances, and the

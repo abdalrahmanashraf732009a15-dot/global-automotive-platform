@@ -151,6 +151,6 @@ describeWithRedis('shared Redis store across two app instances', () => {
     // the 6th request would be allowed by either in-memory store; the shared store blocks it
     const sixth = await request(a.getHttpServer()).get('/health').set(fwd);
     expect(sixth.status).toBe(429);
-    expect(sixth.body).toMatchObject({ statusCode: 429, code: 'RATE_LIMITED' });
+    expect(sixth.body).toMatchObject({ statusCode: 429, code: 'RATE_LIMIT_EXCEEDED' });
   });
 });

@@ -23,7 +23,8 @@ Order 042/044, M2 Foundation. Branch `feat/m2-wp38-pwa` off `feat/vision-phase-a
   `--gap-navy-900` ground at each size the manifest claims. Not a placeholder: the same paths the
   header draws, the maskable one inset to the 80% safe zone.
 - `apps/web/src/app/sw.ts` — the worker, in TypeScript like the rest of the app. Cache version,
-  precache list, network-first navigations, cache-first static files, activate-time cleanup.
+  precache list, network-first navigations, cache-first only for the hashed build files,
+  stale-while-revalidate for every other asset, activate-time cleanup.
 - `apps/web/public/sw.js` — the compiled worker, committed. It is the file the browser downloads, so
   it is the file a reviewer reads; `scripts/pwa.test.mjs` recompiles the source and fails if the two
   drift apart.
@@ -52,14 +53,27 @@ R9. The measure page keeps its offline behaviour; `TECHNICAL_RISKS.md` R9 record
 
 ## Caching rules, in one place
 
+Order 052 revised these after review; the rules below are the ones in `src/app/sw.ts` now.
+
 1. Only `GET`, only this origin, never a path under `/api/`.
-2. A navigation is network first. On success the copy is kept; on failure the cached copy of that
-   URL answers, and if there is none, `/offline.html` does.
-3. Files under `/_next/static/`, `/icons/`, `/fonts/`, `/images/`, `/models/`, `/hdri/`, `/cars/`,
-   `/studio/` are cache first, and a fetched copy is stored only when it is a complete 200 from this
-   origin (`status === 200 && ok && type === 'basic' && !redirected`).
-4. `activate` deletes every cache whose name is not the current pair, so a deploy that renames the
-   chunks drops the old store instead of growing it.
+2. A navigation to `/{en,ar}/admin` or `/{en,ar}/login` is not intercepted at all: no read, no
+   write. A signed-in page in a cache is a page the next person at this device can open.
+3. Any other navigation is network first. On success the copy is kept if it may be kept; on failure
+   the cached copy of that URL answers, and if there is none, `/offline.html` does.
+4. `/_next/static/` is cache first. Those names carry their content hash, so the bytes behind a URL
+   never change and a revalidation is a wasted round trip.
+5. Everything else the site serves as an asset, `/_next/image` included, is stale-while-revalidate:
+   the cached copy answers at once and a fresh one replaces it in the background, so a picture that
+   changed upstream is picked up on the next visit without blocking this one.
+6. A copy is stored only when it is a complete 200 from this origin
+   (`status === 200 && ok && type === 'basic' && !redirected`) **and** its `Cache-Control` says
+   neither `no-store` nor `private`. Next sends `private, no-cache, no-store` on every page it
+   renders per user, so this is what keeps an account page, a search result or an admin list off the
+   device; the path list in rule 2 is the second line of defence, not the only one.
+7. The runtime cache holds at most **50** entries. A hit re-inserts the entry, the Cache API keeps
+   insertion order, and the trim drops from the front, so the least recently used entry goes first.
+8. `activate` deletes only the caches whose name it does not recognise. It does not clear its own:
+   the vision runtime entries persist across deploys and are bounded by rule 7 alone.
 
 ## Measured
 
@@ -80,13 +94,45 @@ against thresholds 0.9 / 1 / 0.95 / 1 in `apps/web/lighthouse.config.json`.
 The registration is a client component that renders nothing and waits for `load`, so nothing moved
 on the critical path; the two files the worker needs are static and never enter a route bundle.
 
-**Offline, with the server actually stopped** (puppeteer, after one controlled visit): the visited
-page was answered from the cache (title `VISION`), and a URL this profile had never opened was
-answered with `/offline.html` ("You are offline"). The worker reported controlling the page, and the
-two caches `vision-precache-v1` and `vision-runtime-v1` were present.
+**Offline, with the server actually stopped** (puppeteer, order-052 worker, fresh profile): the
+home page was answered from the cache (title `VISION`), a URL this profile had never opened was
+answered with `/offline.html` (Arabic first), and `/{en,ar}/login` gave a network error instead of
+anything from a cache. One controlled visit left 19 runtime entries, 14 of them `/_next/static/`
+chunks; an image fetched through the worker (`/images/hero/hero-ltr-desktop.webp`) was stored by the
+stale-while-revalidate path. Neither cache held an `/admin`, `/login` or `/search` path.
+
+**The cache is bounded.** With 60 dummy entries written straight into the runtime cache (79 entries
+in total), one more navigation left exactly 50: the cap holds and the oldest entries go first.
 
 **Old caches are cleaned.** With `studio-measure-v1` and `vision-precache-v0` planted by hand,
-re-registering the worker left only `vision-precache-v1`.
+re-registering the worker left only its own current caches.
+
+## Order 052 (review fixes)
+
+Two defects were found in the first head and are fixed here.
+
+- **A — private responses were storable.** `storable()` looked at status, type and redirect only, so
+  the Cache API accepted `/admin`, `/login` and `/search`, which Next sends with
+  `private, no-cache, no-store`: a user's email and session state stayed on the device after logout
+  and could be served offline. `storable()` now refuses any `Cache-Control` carrying `no-store` or
+  `private`, and `/{en,ar}/admin` and `/{en,ar}/login` are not intercepted at all.
+- **B — cache-first reached too far.** It covered every listed prefix, including images, models and
+  HDRIs, so a file that changed upstream was never revalidated. Cache-first is now `/_next/static/`
+  only; everything else, `/_next/image` included, is stale-while-revalidate.
+- The report said activate clears all caches. It does not, and never did: activate clears
+  unknown-named caches only, and the vision runtime entries persist across deploys. Corrected above.
+- `offline.html` is Arabic first, with the English block below it.
+- The runtime cache is capped at 50 entries with least-recently-used eviction.
+
+One more defect surfaced while verifying A and B end to end, and it is fixed here too: the store
+path did not land. `cache.put` was handed a clone of a response whose other branch was still being
+streamed to the page, and the write waited on a branch the renderer had to drain. Measured on the
+built app with a fresh profile: the page answered, the runtime cache held only the 4 kB icon, and
+neither the document nor any build chunk was ever stored, while every unit test passed. The body is
+now read in full (`complete()`) before a response is returned to the page and before it is stored;
+the same measurement then shows 19 runtime entries, 14 of them build chunks, and the home page
+opening from the cache with the server stopped. The check is in `scripts/pwa.test.mjs` (the five
+buffered store sites), and the functional run is recorded below.
 
 ## Local gates before pushing
 

@@ -76,7 +76,7 @@ Baseline: `8e9e408f36b44fb85272e7cbce841f0ea1c48034`. CI on this head: run 47629
 
 **What closes it.** Cache only `res.ok` responses (and skip caching opaque or error responses), and check `response.ok` before parsing. Both are small, testable changes; neither was made in this task.
 
-**Closed by WP38 (2026-12-15).** `public/sw-measure.js` is gone. The origin now has one worker, `public/sw.js` (source `apps/web/src/app/sw.ts`), whose only write path is `storable()`: `status === 200 && ok && type === 'basic' && !redirected`, and which never caches `/api/` or a non-GET. The rule is asserted in `apps/web/scripts/pwa.test.mjs`, and the offline behaviour was reproduced with the server stopped: a visited page came from the cache, an unvisited one from `/offline.html`. The measure runner's own `response.ok` check before parsing is still the runner's to make; it is unchanged here.
+**Closed by WP38 (2026-12-15).** `public/sw-measure.js` is gone. The origin now has one worker, `public/sw.js` (source `apps/web/src/app/sw.ts`), whose only write path is `storable()`: `status === 200 && ok && type === 'basic' && !redirected` and a `Cache-Control` carrying neither `no-store` nor `private` (order 052), and which never caches `/api/`, a non-GET, or a navigation to `/admin` or `/login`. The rule is asserted in `apps/web/scripts/pwa.test.mjs`, and the offline behaviour was reproduced with the server stopped: a visited page came from the cache, an unvisited one from `/offline.html`. The measure runner's own `response.ok` check before parsing is still the runner's to make; it is unchanged here.
 
 ## R10 — Dataset provenance depends on a hold-back rule that is enforced only by tooling
 

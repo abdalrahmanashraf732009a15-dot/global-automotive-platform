@@ -3,13 +3,16 @@
   The offline fallback the service worker serves when a navigation cannot reach
   the network and the page was never cached. It is a single static file with no
   script, no font and no image request, so it renders with the network down.
+
+  Arabic comes first: the site's readers are in Egypt and the Gulf, and this is
+  the one page a reader meets without choosing a language.
 -->
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>VISION — offline</title>
+    <title>VISION — لا يوجد اتصال بالإنترنت</title>
     <style>
       :root {
         color-scheme: light;
@@ -59,9 +62,9 @@
         margin: 0 0 12px;
         line-height: 1.6;
       }
-      .ar {
-        direction: rtl;
-        text-align: right;
+      .en {
+        direction: ltr;
+        text-align: left;
         border-top: 1px solid #d7dee9;
         padding-top: 14px;
         margin-top: 18px;
@@ -94,19 +97,19 @@
         </svg>
         <span>VISION</span>
       </div>
-      <h1>You are offline</h1>
+      <h1>أنت غير متصل بالإنترنت</h1>
       <p>
-        This page needs a connection and it has not been saved on this device yet. Pages you already
-        visited still open from the cache.
+        هذه الصفحة تحتاج إلى اتصال ولم تُحفظ على هذا الجهاز بعد. الصفحات التي زرتها من قبل تُفتح من
+        الذاكرة المؤقتة.
       </p>
-      <p><a href="/en">Try again</a></p>
-      <div class="ar" lang="ar" dir="rtl">
-        <h1>أنت غير متصل بالإنترنت</h1>
+      <p><a href="/ar">حاول مرة أخرى</a></p>
+      <div class="en" lang="en" dir="ltr">
+        <h1>You are offline</h1>
         <p>
-          هذه الصفحة تحتاج إلى اتصال ولم تُحفظ على هذا الجهاز بعد. الصفحات التي زرتها من قبل تُفتح من
-          الذاكرة المؤقتة.
+          This page needs a connection and it has not been saved on this device yet. Pages you
+          already visited still open from the cache.
         </p>
-        <p><a href="/ar">حاول مرة أخرى</a></p>
+        <p><a href="/en">Try again</a></p>
       </div>
     </main>
   </body>

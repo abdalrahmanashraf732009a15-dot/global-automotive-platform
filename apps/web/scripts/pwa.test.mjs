@@ -70,17 +70,94 @@ test('the worker versions its caches and deletes the ones it does not know', () 
 });
 
 test('the worker stores only a complete 200 and never an API response', () => {
-  assert.match(worker, /response\.status === 200/);
+  assert.match(worker, /response\.status !== 200/);
   assert.match(worker, /response\.ok/);
   assert.match(worker, /response\.redirected/);
   assert.match(worker, /url\.pathname\.startsWith\('\/api\/'\)/);
   assert.match(worker, /request\.method !== 'GET'/);
 });
 
-test('the offline page is a real page with no network dependency', () => {
+test('a response that says no-store or private is never stored (order 052 A)', () => {
+  // The header check sits inside storable(), the only path to a cache write.
+  assert.match(
+    worker,
+    /const cacheControl = \(response\.headers\.get\('Cache-Control'\) \?\? ''\)/,
+  );
+  assert.match(worker, /!cacheControl\.includes\('no-store'\)/);
+  assert.match(worker, /!cacheControl\.includes\('private'\)/);
+  // Every write goes through put(), and put() is only reached through storable().
+  const putCalls = worker.match(/\.put\(|put\(/g) ?? [];
+  assert.ok(putCalls.length > 0);
+  assert.doesNotMatch(worker, /cache\.put\([^)]*\)(?![\s\S]*storable)/);
+});
+
+test('the admin and login pages are never intercepted (order 052 A)', () => {
+  assert.ok(
+    worker.includes('const NEVER_CACHE_NAVIGATION = /^\\/(?:en|ar)\\/(?:admin|login)(?:\\/|$)/;'),
+    'the admin and login path list is the compiled one',
+  );
+  assert.match(worker, /if \(NEVER_CACHE_NAVIGATION\.test\(url\.pathname\)\)/);
+  // The exclusion runs before any respondWith on a navigation.
+  const guard = worker.indexOf('NEVER_CACHE_NAVIGATION.test');
+  const navHandler = worker.indexOf('navigationFromNetwork(request, event)');
+  assert.ok(guard > 0 && guard < navHandler);
+});
+
+test('cache-first is only for the hashed build files, the rest revalidates (order 052 B)', () => {
+  assert.match(worker, /const IMMUTABLE_PREFIXES = \['\/_next\/static\/'\]/);
+  const revalidate = /const REVALIDATE_PREFIXES = \[([\s\S]*?)\];/.exec(worker)?.[1] ?? '';
+  for (const prefix of [
+    '/_next/image',
+    '/icons/',
+    '/fonts/',
+    '/images/',
+    '/models/',
+    '/hdri/',
+    '/cars/',
+    '/studio/',
+  ]) {
+    assert.ok(revalidate.includes(`'${prefix}'`), `missing ${prefix}`);
+  }
+  assert.ok(!revalidate.includes('/_next/static/'));
+  assert.match(worker, /staleWhileRevalidate\(request, event\)/);
+  assert.match(worker, /immutableFromCache\(request, event\)/);
+});
+
+test('the runtime cache is capped and evicts the least recently used entry', () => {
+  assert.match(worker, /const MAX_ENTRIES = 50;/);
+  // A hit re-inserts the entry, and the Cache API keeps insertion order.
+  assert.match(worker, /const body = await response\.clone\(\)\.arrayBuffer\(\);/);
+  assert.match(worker, /await cache\.delete\(request\);\s+await cache\.put\(request, response\);/);
+  assert.match(worker, /for \(let i = 0; i < keys\.length - MAX_ENTRIES; i \+= 1\)/);
+  assert.match(worker, /async function touch\(request\)/);
+});
+
+test('a body is read in full before it is stored', () => {
+  assert.match(worker, /async function complete\(response\)/);
+  assert.match(worker, /const body = await response\.clone\(\)\.arrayBuffer\(\);/);
+  const sites = worker.match(/await complete\(response\)/g) ?? [];
+  assert.equal(sites.length, 5, `expected 5 buffered store sites, found ${sites.length}`);
+});
+
+test('a page is stored under its URL, matched without Next router Vary', () => {
+  assert.match(worker, /const key = new Request\(request\.url\);/);
+  assert.match(worker, /keep\(event, RUNTIME, key, await complete\(response\)\)/);
+  assert.match(worker, /caches\.match\(key, \{ ignoreVary: true \}\)/);
+});
+
+test('activate clears unknown-named caches only, not its own', () => {
+  assert.match(worker, /names\.filter\(\(name\) => !CURRENT_CACHES\.has\(name\)\)/);
+  assert.match(worker, /const CURRENT_CACHES = new Set\(\[PRECACHE, RUNTIME\]\)/);
+});
+
+test('the offline page is a real page with no network dependency, Arabic first', () => {
   const offline = read('public', 'offline.html');
-  assert.match(offline, /<html lang="en"/);
-  assert.match(offline, /lang="ar"/);
+  assert.match(offline, /<html lang="ar" dir="rtl"/);
+  assert.match(offline, /lang="en"/);
+  const arabic = offline.indexOf('أنت غير متصل بالإنترنت');
+  const english = offline.indexOf('You are offline');
+  assert.ok(arabic > 0 && english > 0, 'both languages are present');
+  assert.ok(arabic < english, 'Arabic comes first');
   assert.doesNotMatch(offline, /<script/i);
   assert.doesNotMatch(offline, /https?:\/\//, 'the offline page must not fetch anything');
   assert.match(offline, /<meta name="robots" content="noindex"/);

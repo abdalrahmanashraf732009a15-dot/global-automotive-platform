@@ -1,25 +1,46 @@
 /* GENERATED FILE - do not edit. Source: apps/web/src/app/sw.ts. Rebuild with: pnpm --filter @gap/web build:sw */
 "use strict";
 /**
- * The site's service worker (WP38).
+ * The site's service worker (WP38, revised by order 052).
  *
- * It does three things and nothing else:
+ * What it does, in the order the fetch handler decides it:
  *
- *  - keeps the static shell (build chunks, icons, fonts, catalogue images, 3D
- *    models and HDRIs) so a second visit and an offline visit do not re-download
- *    them;
- *  - answers a navigation from the network first, so a page is never served
- *    stale while the network is up, and falls back to the cached copy of that
- *    URL, then to /offline.html, when it is down;
- *  - names its caches with a version and deletes every cache it does not
- *    recognise on activate, so a deploy that changes the assets also drops the
- *    old ones instead of growing the store forever.
+ *  - `/api/`, a non-GET, another origin: untouched. Live data and writes are
+ *    never answered from a cache.
+ *  - A navigation to `/{en,ar}/admin` or `/{en,ar}/login`: untouched, no read
+ *    and no write. A signed-in page in a cache is a page the next person at this
+ *    device can open after the session ended.
+ *  - Any other navigation: network first, so a page is never stale while the
+ *    network answers. The copy is kept only if it may be kept; on failure the
+ *    cached copy of that URL answers, then `/offline.html`.
+ *  - `/_next/static/`: cache first. Those file names carry their content hash,
+ *    so the bytes behind a URL never change and a revalidation is a wasted
+ *    round trip.
+ *  - Everything else the site serves as an asset (`/_next/image`, icons, fonts,
+ *    images, cars, models, HDRIs, studio files): stale-while-revalidate. The
+ *    cached copy answers at once and a fresh one replaces it in the background,
+ *    so a picture or a model that changed upstream is picked up on the next
+ *    visit without ever blocking this one.
  *
- * What it refuses to do, on purpose: it never stores an API response, never
- * stores a response that is not a complete 200 from this origin, and never
- * stores a redirect. `public/sw-measure.js` cached whatever came back, error
- * pages included (docs/management/TECHNICAL_RISKS.md R9); this worker replaces
- * it and closes that hole.
+ * What it refuses to store, on purpose:
+ *
+ *  - anything that is not a complete 200 from this origin (`status === 200`,
+ *    `ok`, `type === 'basic'`, not redirected);
+ *  - anything whose `Cache-Control` says `no-store` or `private`. Next sends
+ *    `private, no-cache, no-store` on the pages it renders per user, so this is
+ *    the rule that keeps a search result, an account page or an admin list off
+ *    the device; the path list above is the second line of defence, not the
+ *    only one.
+ *
+ * Storage is bounded: the runtime cache holds at most MAX_ENTRIES entries and
+ * the least recently used one is dropped first. "Recently used" is real: a hit
+ * re-inserts the entry, and the Cache API keeps insertion order, so the first
+ * key `keys()` returns is the oldest one.
+ *
+ * On activate the worker deletes every cache whose name it does not recognise.
+ * It does not clear its own: the vision runtime entries persist across deploys
+ * and are only bounded by the cap above, which is why a second visit and an
+ * offline visit do not re-download the site.
  *
  * This file is TypeScript because the rest of the app is, and it is compiled to
  * public/sw.js by scripts/build-sw.mjs (the app's tsconfig has no WebWorker
@@ -27,10 +48,12 @@
  * is the served bytes; scripts/pwa.test.mjs fails if the two drift apart.
  */
 /** Bump this when the caching rules change; it is what invalidates old caches. */
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const PRECACHE = `vision-precache-${CACHE_VERSION}`;
 const RUNTIME = `vision-runtime-${CACHE_VERSION}`;
 const CURRENT_CACHES = new Set([PRECACHE, RUNTIME]);
+/** The most entries the runtime cache keeps before it drops the least recently used. */
+const MAX_ENTRIES = 50;
 const OFFLINE_URL = '/offline.html';
 /** What the worker holds before it has seen a single page. */
 const PRECACHE_URLS = [
@@ -41,9 +64,11 @@ const PRECACHE_URLS = [
     '/icons/maskable-512.png',
     '/icons/apple-touch-icon-180.png',
 ];
-/** Paths whose files never change without changing their name. */
-const STATIC_PREFIXES = [
-    '/_next/static/',
+/** Hashed by the build: the bytes behind one of these URLs never change. */
+const IMMUTABLE_PREFIXES = ['/_next/static/'];
+/** Everything else the site serves as an asset: serve, then refresh in the background. */
+const REVALIDATE_PREFIXES = [
+    '/_next/image',
     '/icons/',
     '/fonts/',
     '/images/',
@@ -52,18 +77,29 @@ const STATIC_PREFIXES = [
     '/cars/',
     '/studio/',
 ];
+/**
+ * Pages that belong to one session. They are not intercepted at all, so nothing
+ * about them reaches a cache even if a response ever forgot its Cache-Control.
+ */
+const NEVER_CACHE_NAVIGATION = /^\/(?:en|ar)\/(?:admin|login)(?:\/|$)/;
 const worker = self;
 worker.addEventListener('install', (event) => {
     event.waitUntil((async () => {
-        const cache = await caches.open(PRECACHE);
-        // One missing file must not fail the install: the offline page and the
-        // manifest are what the worker cannot do without, the icons are a bonus.
-        await Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(new Request(url, { cache: 'reload' }))));
+        // One missing file must not fail the install, and a file that says it may
+        // not be stored is not stored here either.
+        await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
+            const request = new Request(url, { cache: 'reload' });
+            const response = await fetch(request);
+            if (storable(response))
+                await put(PRECACHE, request, await complete(response));
+        }));
         await worker.skipWaiting();
     })());
 });
 worker.addEventListener('activate', (event) => {
     event.waitUntil((async () => {
+        // Only caches this worker does not know by name go: the current pair is
+        // kept, so a deploy does not throw away what a visitor already downloaded.
         const names = await caches.keys();
         await Promise.all(names.filter((name) => !CURRENT_CACHES.has(name)).map((name) => caches.delete(name)));
         await worker.clients.claim();
@@ -82,23 +118,66 @@ worker.addEventListener('fetch', (event) => {
         return;
     const isNavigation = request.mode === 'navigate' || (request.headers.get('accept') ?? '').includes('text/html');
     if (isNavigation) {
+        if (NEVER_CACHE_NAVIGATION.test(url.pathname))
+            return;
         event.respondWith(navigationFromNetwork(request, event));
         return;
     }
-    if (STATIC_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) {
-        event.respondWith(staticFromCache(request, event));
+    if (IMMUTABLE_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) {
+        event.respondWith(immutableFromCache(request, event));
+        return;
+    }
+    if (REVALIDATE_PREFIXES.some((prefix) => url.pathname.startsWith(prefix))) {
+        event.respondWith(staleWhileRevalidate(request, event));
     }
 });
-/** A complete, cacheable answer from this origin, or null. */
+/**
+ * A complete answer from this origin that is allowed to be stored. `no-store`
+ * and `private` are the browser's own instruction and are obeyed here; they are
+ * what Next sends on every page it renders per user.
+ */
 function storable(response) {
-    return (response.status === 200 && response.ok && response.type === 'basic' && !response.redirected);
+    if (response.status !== 200 || !response.ok || response.type !== 'basic' || response.redirected) {
+        return false;
+    }
+    const cacheControl = (response.headers.get('Cache-Control') ?? '').toLowerCase();
+    return !cacheControl.includes('no-store') && !cacheControl.includes('private');
+}
+/**
+ * The same response with its body already read into memory.
+ *
+ * A response handed to the page and a clone handed to `cache.put` share one
+ * stream, and the write waits on a branch the renderer has to drain: measured on
+ * the built app, the page answered and the cache stayed empty, for the document
+ * and for every build chunk, while the 4 kB icon landed. Reading the body before
+ * the response is returned is what makes the write land every time.
+ */
+async function complete(response) {
+    const body = await response.clone().arrayBuffer();
+    return new Response(body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: response.headers,
+    });
+}
+/** Write one entry, re-inserting it so it counts as the most recently used, then trim. */
+async function put(cacheName, request, response) {
+    const cache = await caches.open(cacheName);
+    await cache.delete(request);
+    await cache.put(request, response);
+    const keys = await cache.keys();
+    for (let i = 0; i < keys.length - MAX_ENTRIES; i += 1) {
+        await cache.delete(keys[i]);
+    }
 }
 function keep(event, cacheName, request, response) {
-    const copy = response.clone();
-    event.waitUntil(caches
-        .open(cacheName)
-        .then((cache) => cache.put(request, copy))
-        .catch(() => undefined));
+    event.waitUntil(put(cacheName, request, response).catch(() => undefined));
+}
+/** Mark a copy the worker already holds as the most recently used one. */
+async function touch(request) {
+    const held = await caches.match(request, { cacheName: RUNTIME });
+    if (held)
+        await put(RUNTIME, request, held);
 }
 /**
  * Network first: a page is never stale while the network answers. The cached
@@ -106,14 +185,19 @@ function keep(event, cacheName, request, response) {
  * navigation that fails still lands on a page of this site.
  */
 async function navigationFromNetwork(request, event) {
+    // The document is stored under its URL, not under the navigation request: a
+    // navigation Request cannot be re-issued as a cache key, and Next varies the
+    // document on its own router headers, which change between two visits to the
+    // same page. Matching ignores that Vary, so the second visit still finds it.
+    const key = new Request(request.url);
     try {
         const response = await fetch(request);
         if (storable(response))
-            keep(event, RUNTIME, request, response);
+            keep(event, RUNTIME, key, await complete(response));
         return response;
     }
     catch {
-        const cached = await caches.match(request);
+        const cached = await caches.match(key, { ignoreVary: true });
         if (cached)
             return cached;
         const offline = await caches.match(OFFLINE_URL);
@@ -125,13 +209,43 @@ async function navigationFromNetwork(request, event) {
         });
     }
 }
-/** Cache first for content-addressed files, with a validated copy on the way back. */
-async function staticFromCache(request, event) {
+/** Cache first, for the files the build hashed. */
+async function immutableFromCache(request, event) {
     const cached = await caches.match(request);
     if (cached)
         return cached;
     const response = await fetch(request);
     if (storable(response))
-        keep(event, RUNTIME, request, response);
+        keep(event, RUNTIME, request, await complete(response));
     return response;
+}
+/**
+ * Serve what is held, then replace it in the background. A first visit has
+ * nothing to serve, so it waits for the network and stores the answer; a later
+ * visit is answered from the cache and the refresh never blocks it.
+ */
+async function staleWhileRevalidate(request, event) {
+    const cached = await caches.match(request);
+    if (cached) {
+        event.waitUntil((async () => {
+            const response = await fetch(request).catch(() => null);
+            if (response && storable(response))
+                await put(RUNTIME, request, await complete(response));
+            else
+                await touch(request);
+        })().catch(() => undefined));
+        return cached;
+    }
+    try {
+        const response = await fetch(request);
+        if (storable(response))
+            keep(event, RUNTIME, request, await complete(response));
+        return response;
+    }
+    catch {
+        return new Response('Offline', {
+            status: 504,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+        });
+    }
 }

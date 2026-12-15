@@ -581,6 +581,29 @@ describe('API contract vs docs/api/openapi.json', () => {
       fail(method, route, 403, await call(NIL).set(bearer(plainTok)));
       fail(method, route, 404, await call(NIL).set(bearer(adminTok)));
     }
+
+    // M2 WP14 (migration 0013): the currency routes. `convert` documents 400 for a
+    // bad amount and 404 for a currency the table does not hold, and both are
+    // reachable from a client, so both are exercised rather than excused.
+    check('GET', '/currencies', 200, (await request(http).get('/currencies').expect(200)).body);
+    check(
+      'GET',
+      '/currencies/convert',
+      200,
+      (await request(http).get('/currencies/convert?amount=100&from=EGP&to=SAR').expect(200)).body,
+    );
+    fail(
+      'GET',
+      '/currencies/convert',
+      400,
+      await request(http).get('/currencies/convert?amount=abc&from=EGP&to=SAR'),
+    );
+    fail(
+      'GET',
+      '/currencies/convert',
+      404,
+      await request(http).get('/currencies/convert?amount=100&from=EGP&to=GBP'),
+    );
   }, 120_000);
 
   it('no documented response is left unexercised', () => {

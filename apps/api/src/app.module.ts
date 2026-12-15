@@ -11,6 +11,7 @@ import { ThrottlerModule } from '@nestjs/throttler';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { BuildsModule } from './builds/builds.module';
+import { CurrencyModule } from './currency/currency.module';
 import { StudioModule } from './studio/studio.module';
 import { ClientThrottlerGuard } from './common/throttle.guard';
 import { PublicCacheInterceptor } from './common/public-cache';
@@ -83,6 +84,7 @@ export class AppModule {
         BuildsModule,
         StudioModule,
         SearchModule,
+        CurrencyModule,
       ],
     };
   }

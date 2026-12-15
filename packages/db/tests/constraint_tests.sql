@@ -2,8 +2,8 @@
 -- v1.3.1 (test content unchanged since v1.2). Seeds minimal valid data, then proves each constraint REJECTS bad data and accepts good data.
 -- Output: table test_results (name, expected, passed). All rows must show passed = true.
 -- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus one
--- inserted directly by the partial-index test below. This file has 86 such calls, so 87
--- rows: grepping for the three helpers finds 86 calls and not 87 rows.
+-- inserted directly by the partial-index test below. This file has 99 such calls, so 100
+-- rows: grepping for the three helpers finds 99 calls and not 100 rows.
 
 CREATE TABLE test_results (name text, expected text, passed boolean, reason text);
 
@@ -573,5 +573,55 @@ SELECT expect_reject_msg('standard 4: revoking the record behind an offered fitm
 SELECT expect_accept('standard 4: revoking a record for a product that is not offered is allowed',
  $$UPDATE compatibility_records SET verification_status='unverified'
    WHERE product_id='80000000-0000-0000-0000-000000000022' AND generation_id='30000000-0000-0000-0000-000000000004'$$);
+
+-- ---------- migration 0013: currencies and exchange_rates ----------
+-- The five currencies and ten rates the migration seeds are the valid baseline: every
+-- statement below is an insert or an update that the schema has to refuse, plus three
+-- it has to allow so that a refusal cannot be a blanket refusal.
+SELECT expect_accept('0013: a currency with a three-letter uppercase code is accepted',
+ $$INSERT INTO currencies (code, name_en, name_ar, symbol) VALUES ('JOD','Jordanian Dinar','دينار أردني','د.أ')$$);
+SELECT expect_reject_msg('0013: a lowercase currency code is refused',
+ $$INSERT INTO currencies (code, name_en, name_ar, symbol) VALUES ('jod','Jordanian Dinar','دينار أردني','د.أ')$$,
+ 'currencies_code_check');
+SELECT expect_reject_msg('0013: a currency code that is not three uppercase letters is refused',
+ $$INSERT INTO currencies (code, name_en, name_ar, symbol) VALUES ('J0D','Jordanian Dinar','دينار أردني','د.أ')$$,
+ 'currencies_code_check');
+SELECT expect_reject_msg('0013: decimal_places above 4 is refused',
+ $$INSERT INTO currencies (code, name_en, name_ar, symbol, decimal_places) VALUES ('JOS','Jordanian Dinar','دينار أردني','د.أ',5)$$,
+ 'currencies_decimal_places_check');
+SELECT expect_reject_msg('0013: a currency with no English name is refused',
+ $$INSERT INTO currencies (code, name_en, name_ar, symbol) VALUES ('JOT',NULL,'دينار أردني','د.أ')$$,
+ 'name_en');
+
+SELECT expect_reject_msg('0013: a rate of zero is refused',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate) VALUES ('EGP','SAR',0)$$,
+ 'exchange_rates_rate_check');
+SELECT expect_reject_msg('0013: a negative rate is refused',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate) VALUES ('EGP','SAR',-1)$$,
+ 'exchange_rates_rate_check');
+SELECT expect_reject_msg('0013: a rate quoting a currency the table does not hold is refused',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate) VALUES ('EGP','GBP',0.02)$$,
+ 'exchange_rates_quote_code_fkey');
+SELECT expect_reject_msg('0013: a rate from a currency to itself is refused',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate) VALUES ('EGP','EGP',1)$$,
+ 'exchange_rates_pair_differs');
+SELECT expect_reject_msg('0013: the same quote recorded twice at one instant is refused',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate, fetched_at) VALUES ('EGP','SAR',0.07,'2026-12-14T00:02:31Z')$$,
+ 'exchange_rates_base_code_quote_code_fetched_at_key');
+SELECT expect_accept('0013: a newer quote for a pair already quoted is accepted',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate, source) VALUES ('EGP','SAR',0.0699,'constraint-test')$$);
+
+-- The price column becomes a foreign key, so a price has to name a currency the table
+-- holds. The row is given a complete price first: 0006's completeness check refuses half
+-- a price on its own, and the point of this pair is the foreign key, not that check.
+SELECT expect_reject_msg('0013: a configuration priced in a currency the table does not hold is refused',
+ $$UPDATE vehicle_configurations
+   SET price_type='list_price', price_amount=1000, price_currency='GBP'
+   WHERE id='30000000-0000-0000-0000-00000000000c'$$,
+ 'fk_vc_currency');
+SELECT expect_accept('0013: a configuration priced in a currency the table holds is accepted',
+ $$UPDATE vehicle_configurations
+   SET price_type='list_price', price_amount=1000, price_currency='EGP'
+   WHERE id='30000000-0000-0000-0000-00000000000c'$$);
 
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

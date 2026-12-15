@@ -1,0 +1,174 @@
+// Unit tests for the advanced search's URL state: parsing, the query string it
+// builds, the request it sends and the pager window it prints.
+// Run with: node --test --experimental-strip-types
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {
+  EMPTY_SEARCH,
+  PAGE_SIZE,
+  apiQuery,
+  hasActiveFilters,
+  pageHref,
+  pageWindow,
+  parseSearchFilters,
+  searchHref,
+  toSearchParams,
+} from '../src/lib/search-filters.ts';
+
+test('an empty URL is the empty search', () => {
+  assert.deepEqual(parseSearchFilters({}), EMPTY_SEARCH);
+});
+
+test('every filter is read from its own parameter', () => {
+  const filters = parseSearchFilters({
+    q: '  civic  ',
+    make: 'honda',
+    model: 'honda-civic-type-r',
+    year: '2024',
+    body: 'coupe',
+    fuel: 'Petrol',
+    transmission: 'CVT',
+    currency: 'EGP',
+    priceMin: '400000',
+    priceMax: '900000',
+    sort: 'price-asc',
+    page: '3',
+  });
+  assert.deepEqual(filters, {
+    q: 'civic',
+    make: 'honda',
+    model: 'honda-civic-type-r',
+    year: '2024',
+    body: 'coupe',
+    fuel: 'petrol',
+    transmission: 'cvt',
+    currency: 'EGP',
+    priceMin: '400000',
+    priceMax: '900000',
+    sort: 'price-asc',
+    page: 3,
+  });
+});
+
+test('an Arabic query survives parsing exactly as it was typed', () => {
+  // Folding is the API's job (ArabicNormalizer + search_normalize); the URL keeps
+  // the visitor's own spelling so the field reads back what they wrote.
+  const filters = parseSearchFilters({ q: 'تويوتا' });
+  assert.equal(filters.q, 'تويوتا');
+});
+
+test('a query longer than the API accepts is cut to its limit', () => {
+  const filters = parseSearchFilters({ q: 'x'.repeat(200) });
+  assert.equal(filters.q.length, 64);
+});
+
+test('a value the API would refuse is dropped, not forwarded', () => {
+  const filters = parseSearchFilters({
+    make: 'Honda Civic', // the API takes one lowercase slug, not two words
+    model: 'not a slug',
+    year: '24',
+    body: 'pickup truck', // a space is not a slug either
+    currency: 'egp',
+    priceMin: '-5',
+    priceMax: '12.5',
+    sort: 'cheapest', // not an order the API knows
+    page: '0',
+  });
+  assert.deepEqual(filters, EMPTY_SEARCH);
+});
+
+test('a price band without a currency is dropped, because a band needs a money', () => {
+  // The API refuses priceMin/priceMax without currency: 40,000 EGP and 40,000 EUR
+  // are not the same number. Dropping it here keeps a hand-edited URL from
+  // sending the page to a 400.
+  const filters = parseSearchFilters({ priceMin: '400000', priceMax: '900000' });
+  assert.equal(filters.priceMin, '');
+  assert.equal(filters.priceMax, '');
+  assert.equal(hasActiveFilters(filters), false);
+
+  const withCurrency = parseSearchFilters({
+    priceMin: '400000',
+    priceMax: '900000',
+    currency: 'EGP',
+  });
+  assert.equal(withCurrency.priceMin, '400000');
+  assert.equal(withCurrency.priceMax, '900000');
+});
+
+test('an uppercase brand slug is folded to the lowercase the API takes', () => {
+  assert.equal(parseSearchFilters({ make: 'Honda' }).make, 'honda');
+});
+
+test('a page below one is page one, and a repeated parameter keeps its first value', () => {
+  assert.equal(parseSearchFilters({ page: '-3' }).page, 1);
+  assert.equal(parseSearchFilters({ page: 'not a number' }).page, 1);
+  assert.equal(parseSearchFilters({ q: ['civic', 'mustang'] }).q, 'civic');
+});
+
+test('the query string leaves the defaults out and keeps the order', () => {
+  const filters = { ...EMPTY_SEARCH, q: 'civic', make: 'honda', sort: 'price-asc', page: 2 };
+  assert.equal(toSearchParams(filters).toString(), 'q=civic&make=honda&sort=price-asc&page=2');
+  assert.equal(toSearchParams(EMPTY_SEARCH).toString(), '');
+});
+
+test('an Arabic query is percent-encoded once, and reads back the same', () => {
+  const filters = { ...EMPTY_SEARCH, q: 'تويوتا' };
+  const qs = toSearchParams(filters).toString();
+  assert.equal(qs.startsWith('q=%D8'), true);
+  assert.equal(new URLSearchParams(qs).get('q'), 'تويوتا');
+});
+
+test('a link keeps every filter and changes only the page', () => {
+  const filters = { ...EMPTY_SEARCH, q: 'civic', fuel: 'petrol', page: 1 };
+  assert.equal(searchHref('ar', filters), '/ar/search?q=civic&fuel=petrol');
+  assert.equal(pageHref('ar', filters, 4), '/ar/search?q=civic&fuel=petrol&page=4');
+  assert.equal(pageHref('en', { ...EMPTY_SEARCH }, 1), '/en/search');
+});
+
+test('an empty search is not an active one', () => {
+  assert.equal(hasActiveFilters(EMPTY_SEARCH), false);
+  assert.equal(hasActiveFilters({ ...EMPTY_SEARCH, sort: 'power-desc' }), false);
+  assert.equal(hasActiveFilters({ ...EMPTY_SEARCH, q: 'civic' }), true);
+  assert.equal(hasActiveFilters({ ...EMPTY_SEARCH, make: 'honda' }), true);
+  assert.equal(hasActiveFilters({ ...EMPTY_SEARCH, priceMin: '0' }), true);
+});
+
+test('the API request carries numbers as numbers and a skip that matches the page', () => {
+  const filters = {
+    ...EMPTY_SEARCH,
+    q: 'civic',
+    year: '2024',
+    currency: 'EGP',
+    priceMin: '400000',
+    priceMax: '900000',
+    sort: 'year-desc',
+    page: 3,
+  };
+  assert.deepEqual(apiQuery(filters), {
+    q: 'civic',
+    year: 2024,
+    currency: 'EGP',
+    priceMin: 400000,
+    priceMax: 900000,
+    sort: 'year-desc',
+    take: PAGE_SIZE,
+    skip: PAGE_SIZE * 2,
+  });
+});
+
+test('the request never carries a band without its currency', () => {
+  const filters = { ...EMPTY_SEARCH, priceMin: '400000', priceMax: '900000' };
+  assert.deepEqual(apiQuery(filters), { sort: 'make', take: PAGE_SIZE, skip: 0 });
+});
+
+test('the request leaves out what the visitor did not fill in', () => {
+  assert.deepEqual(apiQuery(EMPTY_SEARCH), { sort: 'make', take: PAGE_SIZE, skip: 0 });
+});
+
+test('the pager window shows every page until there are more than seven', () => {
+  assert.deepEqual(pageWindow(1, 1), [1]);
+  assert.deepEqual(pageWindow(3, 7), [1, 2, 3, 4, 5, 6, 7]);
+  assert.deepEqual(pageWindow(1, 12), [1, 2, 0, 12]);
+  assert.deepEqual(pageWindow(6, 12), [1, 0, 5, 6, 7, 0, 12]);
+  assert.deepEqual(pageWindow(12, 12), [1, 0, 11, 12]);
+});

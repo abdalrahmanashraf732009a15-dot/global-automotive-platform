@@ -1,6 +1,7 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import { MediaService } from '../media/media.service';
+import { ArabicNormalizer } from '../search/arabic-normalizer';
 import { ListVehiclesDto } from './list-vehicles.dto';
 import { VehicleDetail, VehicleList, VehicleSummary } from './vehicle.types';
 
@@ -96,6 +97,46 @@ JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
 JOIN engines e ON e.id = ec.engine_id
 JOIN transmissions tr ON tr.id = vc.transmission_id
 JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
+
+/* The joins a filter or an order can read, without the summary projection's
+   picture work. They are the same NOT NULL references SUMMARY_JOINS follows, so
+   they narrow nothing: a configuration always has its engine, transmission and
+   drivetrain row. Phase one of the list needs them because the free-text, fuel,
+   transmission and power-order clauses all read those tables. */
+const FILTER_JOINS = `
+JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+JOIN engines e ON e.id = ec.engine_id
+JOIN transmissions tr ON tr.id = vc.transmission_id`;
+
+/**
+ * How many matching ids the catalogue search may hand back for one free-text
+ * query. It is the search function's own page limit (search_catalog, migration
+ * 0011); the catalogue's target is 2,000 trims, so this is the whole match set
+ * with room to spare, and the list's own filters decide what survives it.
+ */
+const SEARCH_ID_CAP = 5000;
+
+/**
+ * The most terms one query may carry, the same cap the search route applies: a
+ * query is a handful of words, and the cap stops a pasted paragraph turning into
+ * a hundred-way match.
+ */
+const MAX_TERMS = 12;
+
+/**
+ * The orders this route accepts, as SQL. "make" is the catalogue order the list
+ * has always used, so an absent sort changes nothing. Every other order puts the
+ * rows that carry the figure first (NULLS LAST): a record that states no price
+ * is not a car that costs zero, and sorting it to the top would say it was.
+ */
+const ORDER_BY: Record<string, string> = {
+  make: 'b.name, vm.name, py.model_year DESC, t.name',
+  'price-asc': 'vc.price_amount ASC NULLS LAST, b.name, vm.name, py.model_year DESC, t.name',
+  'price-desc': 'vc.price_amount DESC NULLS LAST, b.name, vm.name, py.model_year DESC, t.name',
+  'year-desc': 'py.model_year DESC NULLS LAST, b.name, vm.name, t.name',
+  'year-asc': 'py.model_year ASC NULLS LAST, b.name, vm.name, t.name',
+  'power-desc': 'ec.power_hp DESC NULLS LAST, b.name, vm.name, py.model_year DESC, t.name',
+};
 
 /* One image, or none: the primary published image for the production year (a
    trim-specific row wins over a generation-wide one) whose licence is approved
@@ -207,6 +248,10 @@ export class VehiclesService {
       params.push(q.make);
       where.push(`b.slug = $${params.length}`);
     }
+    if (q.model) {
+      params.push(q.model);
+      where.push(`vm.slug = $${params.length}`);
+    }
     if (q.year) {
       params.push(q.year);
       where.push(`py.model_year = $${params.length}`);
@@ -215,21 +260,76 @@ export class VehiclesService {
       params.push(q.minLevel);
       where.push(`${EFFECTIVE_LEVEL_SQL} >= $${params.length}`);
     }
-    /* Free text over the three names a visitor types: the marque, the model and
-       the trim. ILIKE keeps "civic" finding "Civic Type R" without a search index. */
+    /* Free text goes through the catalogue search this project already has
+       (search_catalog, migration 0011) instead of a plain ILIKE. The query is
+       folded and its Arabic synonyms expanded by the same ArabicNormalizer the
+       search route uses, and the database matches it with pg_trgm and unaccent
+       against the ix_search_* indexes, so "تويوتا", "toyota" and a misspelled
+       "toiota" reach the same rows, and the Arabic names in `translations` are
+       read as well as the Latin ones. The ids it returns are intersected with the
+       filters below, so the page, the total and the order all stay this list's
+       own. A query that folds away to nothing ("؟؟", a lone diacritic) matches
+       nothing rather than everything. */
     if (q.q && q.q.trim()) {
-      params.push(`%${q.q.trim()}%`);
-      where.push(
-        `(b.name ILIKE $${params.length} OR vm.name ILIKE $${params.length} OR t.name ILIKE $${params.length})`,
-      );
+      const expansion = ArabicNormalizer.expandSynonyms(ArabicNormalizer.normalize(q.q));
+      const terms = expansion.terms
+        .map((term) => term.replace(/[%_\\]/g, '').trim())
+        .filter((term) => term.length > 0)
+        .slice(0, MAX_TERMS);
+      if (terms.length === 0 && expansion.concepts.length === 0) {
+        where.push('false');
+      } else {
+        params.push(terms);
+        const termsAt = params.length;
+        params.push(expansion.concepts);
+        const conceptsAt = params.length;
+        params.push(SEARCH_ID_CAP);
+        where.push(
+          `vc.id IN (SELECT entity_id FROM search_catalog($${termsAt}::text[], $${conceptsAt}::text[], 'vehicles', $${params.length}))`,
+        );
+      }
     }
     if (q.body) {
       params.push(q.body);
       where.push(`lower(vm.body_style) = $${params.length}`);
     }
+    if (q.fuel) {
+      params.push(q.fuel.trim().toLowerCase());
+      where.push(`lower(e.fuel_type) = $${params.length}`);
+    }
+    if (q.transmission) {
+      params.push(q.transmission.trim().toLowerCase());
+      where.push(`lower(tr.type) = $${params.length}`);
+    }
     if (q.market) {
       params.push(q.market);
       where.push(`mk.code = $${params.length}`);
+    }
+    if (q.currency) {
+      params.push(q.currency);
+      where.push(`vc.price_currency = $${params.length}`);
+    }
+    /* A band compares like with like only inside one currency (see the DTO): it is
+       refused without one rather than adding EGP to EUR, and with one it narrows
+       `vc.price_currency` as well, so the two ends and the currency are one
+       condition. A null price answers neither end: it is a record that states no
+       price, not a car that costs nothing. */
+    if (q.priceMin !== undefined || q.priceMax !== undefined) {
+      if (!q.currency) {
+        throw new BadRequestException({
+          code: 'VALIDATION_FAILED',
+          message:
+            'currency is required when priceMin or priceMax is given: a band compares amounts inside one currency',
+        });
+      }
+      if (q.priceMin !== undefined) {
+        params.push(q.priceMin);
+        where.push(`vc.price_amount >= $${params.length}`);
+      }
+      if (q.priceMax !== undefined) {
+        params.push(q.priceMax);
+        where.push(`vc.price_amount <= $${params.length}`);
+      }
     }
     const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
     /* Two phases, one statement, one round trip.
@@ -248,11 +348,11 @@ export class VehiclesService {
        free to inline the CTE and run the lateral join over the whole table
        again. A page past the end returns no rows at all, and then the total is
        read on its own rather than reported as zero. */
-    const order = 'b.name, vm.name, py.model_year DESC, t.name';
+    const order = ORDER_BY[q.sort] ?? ORDER_BY.make;
     const rows = await this.db.query<SummaryRow & { total_count: string }>(
       `WITH page AS MATERIALIZED (
          SELECT vc.id, row_number() OVER (ORDER BY ${order}) AS rn, count(*) OVER () AS total_count
-         ${BASE_FROM} ${clause}
+         ${BASE_FROM} ${FILTER_JOINS} ${clause}
          ORDER BY ${order}
          LIMIT $${params.length + 1} OFFSET $${params.length + 2}
        )
@@ -266,14 +366,14 @@ export class VehiclesService {
       ? Number(rows[0].total_count)
       : (
           await this.db.query<{ n: number }>(
-            `SELECT count(*)::int AS n ${BASE_FROM} ${clause}`,
+            `SELECT count(*)::int AS n ${BASE_FROM} ${FILTER_JOINS} ${clause}`,
             params,
           )
         )[0].n;
-    /* The price band cannot narrow anything: a configuration carries an amount in
-       its own market's currency, and a band would have to add EGP to EUR to mean
-       anything. The response says the band was not applied instead of returning an
-       empty list that would read as "nothing matches". */
+    /* The pre-0006 band is not applied, for the reason the DTO states: its bands are
+       bare thousands with no currency, and a configuration carries an amount in its
+       own market's money. The response says so instead of returning an empty list
+       that would read as "nothing matches". */
     return {
       items: rows.map(toSummary),
       total,

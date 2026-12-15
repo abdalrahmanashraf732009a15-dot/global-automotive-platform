@@ -24,7 +24,7 @@ const REQUIRED_CHECKS = [
   'Lint, format, types',
   'Dataset invariants',
   'API tests with coverage gate (80%)',
-  'Database (migrations, 145 constraint tests, rollback, seed) in postgres:16 container',
+  'Database (migrations, 142 constraint tests, rollback, seed) in postgres:16 container',
   'docker compose',
 ];
 

@@ -1,0 +1,11 @@
+image: bef0e132aebb4a1998c728a4e6e9a09a
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'es =\n\n>\n\nid\n\n—)\n\n_——'
+attempt region=full scale=1.00 psm=6 -> ': SSN %\nbor -\n=... —_—'
+attempt region=bottom-band scale=1.00 psm=11 -> ')\n\n0 —_—'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '~SS |'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '“Se ~ ~S —'
+joined ocr text: 'es =\n\n>\n\nid\n\n—)\n\n_—— : SSN %\nbor -\n=... —_— )\n\n0 —_— ~SS | “Se ~ ~S —'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

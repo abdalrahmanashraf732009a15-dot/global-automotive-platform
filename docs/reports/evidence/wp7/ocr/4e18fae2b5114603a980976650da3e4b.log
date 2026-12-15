@@ -1,0 +1,11 @@
+image: 4e18fae2b5114603a980976650da3e4b
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'some\n\ncen\n\na)\n\nrs\n\nvs\n\n~_\n\ni\n\nP\n\nLI\n\n>\n\nN\n\n4h\n\nIv\n\noh\n\ny\n\nI\n\nli\n\nA\n\nwe,\n\nif\n\nHi\n\n‘ wnt\n\nf\n\ni\n\nBI\n\n60046\n\ni\n\ni\n\n|\n\nEn\n\n=\n\n\\ae\n\na\n\n‘\n\nA'
+attempt region=full scale=1.00 psm=6 -> '=a ss\nke ea [ena\n| 1 a\n/ | i) "\n4 } = 2\n(fe = : A\n7 (a eee mere NUR) a\nLL. SS —\na ee € eS. - |\n——— . ape oS E\nial a POLICE = I\ngs = 2 SSD Live\n: : —_ i sa eee te i\n3 ei Ze iD us p77 ae\nae | a a\n—— oy 4 a a Will . el j E \' —\neS So i 5 Wf Seis Wy) Hl) iP yi age 4 Vs: ;\n—. an. fa 3 (| Ye eg a A a —\nSo : XH Ht) pe ek oe —_ YN y _\nSx. | —— —_ C= OO —\n“= od nee 0 5 ey ee a — Lr\n— | 708386 00 46 Zag SX A eI Se eres Soe\n— =. i lear en - isc: oO\n: : rr\n.'
+attempt region=bottom-band scale=1.00 psm=11 -> 'es\n\nA)\n\nie\n\na\n\ner ie\n\n00048\n\nyj\n\nZ-\n\n=\n\n“a\n\na\n\ni\n\ni\n\nib\n\no\n\nM\n\nlt\n\nas\n\n4\n\n:\n\ni\n\n7\n\nssa'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'LC ine: ewer Fe BAM) eset Cera Rice © oe\nen\n\\ eg ~S\n@\n7 ff\n\nee \\ oe\n\n: ea tia\nEEE IS. a ig Rea aa PM i) é'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'some\n\ncen\n\na)\n\nrs\n\nvs\n\n~_\n\ni\n\nP\n\nLI\n\n>\n\nN\n\n4h\n\nIv\n\noh\n\ny\n\nI\n\nli\n\nA\n\nwe,\n\nif\n\nHi\n\n‘ wnt\n\nf\n\ni\n\nBI\n\n60046\n\ni\n\ni\n\n|\n\nEn\n\n=\n\n\\ae\n\na\n\n‘\n\nA =a ss\nke ea [ena\n| 1 a\n/ | i) "\n4 } = 2\n(fe = : A\n7 (a eee mere NUR) a\nLL. SS —\na ee € eS. - |\n——— . ape oS E\nial a POLICE = I\ngs = 2 SSD Live\n: : —_ i sa eee te i\n3 ei Ze iD us p77 ae\nae | a a\n—— oy 4 a a Will . el j E \' —\neS So i 5 Wf Seis Wy) Hl) iP yi age 4 Vs: ;\n—. an. fa 3 (| Ye eg a A a —\nSo : XH Ht) pe ek oe —_ YN y _\nSx. | —— —_ C= OO —\n“= od nee 0 5 ey ee a — Lr\n— | 708386 00 46 Zag SX A eI Se eres Soe\n— =. i lear en - isc: oO\n: : rr\n. es\n\nA)\n\nie\n\na\n\ner ie\n\n00048\n\nyj\n\nZ-\n\n=\n\n“a\n\na\n\ni\n\ni\n\nib\n\no\n\nM\n\nlt\n\nas\n\n4\n\n:\n\ni\n\n7\n\nssa LC ine: ewer Fe BAM) eset Cera Rice © oe\nen\n\\ eg ~S\n@\n7 ff\n\nee \\ oe\n\n: ea tia\nEEE IS. a ig Rea aa PM i) é'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

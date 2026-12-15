@@ -1,0 +1,237 @@
+{
+  "brand": "audi",
+  "model": "a6",
+  "scoredAt": "2026-12-14T12:16:00.418Z",
+  "rejected": [
+    {
+      "uid": "04925f2cea0c4090a58d13d88e3f16d9",
+      "title": "Audi A6 55 TFSI Quattro (C8)",
+      "author": "Mona x Supercars",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 24.52 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/04925f2cea0c4090a58d13d88e3f16d9.jpg"
+    },
+    {
+      "uid": "5b3898052ca64641ab1857a638551039",
+      "title": "Dodge Ram 1500",
+      "author": "David_Holiday",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 10.2)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/5b3898052ca64641ab1857a638551039.jpg"
+    },
+    {
+      "uid": "34fff93ddf704f5b98751561b245fc8d",
+      "title": "2021 Audi A6 40 TFSI Quattro (C8)",
+      "author": "DisneyCars",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 14.67 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/34fff93ddf704f5b98751561b245fc8d.jpg"
+    },
+    {
+      "uid": "43c266f6ea494ec59a1306084c30226c",
+      "title": "2021 Audi A6 40 TFSI Quattro (C8)",
+      "author": "DisneyCars",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 15.76 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/43c266f6ea494ec59a1306084c30226c.jpg"
+    },
+    {
+      "uid": "0c543362fef5438bbbf7b3d9c1743e73",
+      "title": "Audi A6 Avant",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: strict clay rule: saturation 1.01 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/0c543362fef5438bbbf7b3d9c1743e73.jpg"
+    },
+    {
+      "uid": "83be21e3c816418bb4f21be68f61c70c",
+      "title": "2011 Audi A6",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 1.97 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/83be21e3c816418bb4f21be68f61c70c.jpg"
+    },
+    {
+      "uid": "e33a82193aec408cb65c61a027b71150",
+      "title": "Audi A6",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: strict clay rule: saturation 1.01 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/e33a82193aec408cb65c61a027b71150.jpg"
+    },
+    {
+      "uid": "5cfeba8d3fac4831af17c326bf7acedf",
+      "title": "AUDI RS6 BODY KIT",
+      "author": "klebermanto2016",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 1.29 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/5cfeba8d3fac4831af17c326bf7acedf.jpg"
+    },
+    {
+      "uid": "45903ad838ec4566be29320df1516ef3",
+      "title": "Audi A6 2019",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: strict clay rule: saturation 0.99 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/45903ad838ec4566be29320df1516ef3.jpg"
+    },
+    {
+      "uid": "5203b45dbdb642d7a7e8e184cda5cb43",
+      "title": "Audi A6 C6 2004-2012",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 0.26 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/5203b45dbdb642d7a7e8e184cda5cb43.jpg"
+    },
+    {
+      "uid": "4fd525cfce5e4b25b84be6776475d24c",
+      "title": "Audi A6 Avant (C5) 1997-2006",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 3.21)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/4fd525cfce5e4b25b84be6776475d24c.jpg"
+    },
+    {
+      "uid": "65cf7ff4d6ae4750aa4707a4fcc11e8b",
+      "title": "Audi A6 C6 UK 2004-2008",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 0.34 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/65cf7ff4d6ae4750aa4707a4fcc11e8b.jpg"
+    },
+    {
+      "uid": "87bf5664cfb24ae19291cc649d1c1e8c",
+      "title": "Audi A6 C6 (UK-Spec) 2004-2012",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 0.68 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/87bf5664cfb24ae19291cc649d1c1e8c.jpg"
+    },
+    {
+      "uid": "4f9673a399984da4ba00a9c47d91f32a",
+      "title": "2006 Audi A6",
+      "author": "Res1n",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "20 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/4f9673a399984da4ba00a9c47d91f32a.jpg"
+    },
+    {
+      "uid": "537653e5a14c4af0b4845a9156f25bfd",
+      "title": "2000 Audi A6",
+      "author": "zairiq-zairiq-123-pixar-cars-bfdi",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "26 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/537653e5a14c4af0b4845a9156f25bfd.jpg"
+    },
+    {
+      "uid": "3a2aac9ac08d4064887b6debbdb62a91",
+      "title": "Low Poly Audi A6 Avant",
+      "author": "giosassets",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 1.18 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/3a2aac9ac08d4064887b6debbdb62a91.jpg"
+    },
+    {
+      "uid": "acd23af5d41d4096833643aaa20cb6fe",
+      "title": "Audi A6 C7 MK4 2010-2018",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/acd23af5d41d4096833643aaa20cb6fe.jpg"
+    },
+    {
+      "uid": "e13bb6af88664646a03bde5e854361a2",
+      "title": "Audi A6 MK2 (C5) 1997-2006",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: strict clay rule: saturation 0.67 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/e13bb6af88664646a03bde5e854361a2.jpg"
+    },
+    {
+      "uid": "a5d7e3eab7fb472998b4b87c3a4da144",
+      "title": "Audi A6 Allroad MK2 (C6) 2008-2011",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 12.4)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/a5d7e3eab7fb472998b4b87c3a4da144.jpg"
+    },
+    {
+      "uid": "0835e70a467a40bd812e58c8ee96cc81",
+      "title": "Audi A6",
+      "author": "Marcy_BeamNG_Lover",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/0835e70a467a40bd812e58c8ee96cc81.jpg"
+    },
+    {
+      "uid": "a05084a31eae41c8acd62234f4b4d07a",
+      "title": "Audi A6 Mk1 Avant for 3D-printing",
+      "author": "fishermans garage",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/a05084a31eae41c8acd62234f4b4d07a.jpg"
+    },
+    {
+      "uid": "2d6d7cfef08446a28161fbbd22f71344",
+      "title": "2009 Audi A6",
+      "author": "danyildizhs",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 1.09 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/2d6d7cfef08446a28161fbbd22f71344.jpg"
+    }
+  ],
+  "below70": [
+    {
+      "uid": "0d1cbc66748c4cff9ccc848e2a672bb2",
+      "title": "Audi A6 C5 Engine Bay Scan",
+      "author": "glebokator",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/0d1cbc66748c4cff9ccc848e2a672bb2.jpg"
+    },
+    {
+      "uid": "b0a2cfd08cc94383bf09708ef35de086",
+      "title": "Audi A6 C6",
+      "author": "シRuletăシ",
+      "license": "CC-BY",
+      "score": 46,
+      "reasons": [
+        "+14.0 medium poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/b0a2cfd08cc94383bf09708ef35de086.jpg"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+image: fb43aac0ac9c415bbb31a098f90a6538
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '(=z\n\ndasha -\n\nAN'
+attempt region=full scale=1.00 psm=6 -> '|\n{ .\nTT -\ne = >'
+attempt region=bottom-band scale=1.00 psm=11 -> 'ia'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '(=z\n\ndasha -\n\nAN |\n{ .\nTT -\ne = > ia'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

@@ -6,6 +6,8 @@ packages/db/tests/*.sql
 **/coverage
 **/storybook-static
 **/node_modules
+# unpacked by tools/ci/python-deps.py from the committed wheels
+.py-deps/
 public/models
 public/hdri
 docs/api/openapi.json

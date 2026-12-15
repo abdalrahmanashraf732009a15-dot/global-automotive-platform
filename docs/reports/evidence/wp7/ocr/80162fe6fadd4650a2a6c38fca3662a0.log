@@ -1,0 +1,11 @@
+image: 80162fe6fadd4650a2a6c38fca3662a0
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '\\\n\n=\n\niS\n\n}\n\n\\\n\n———\n\n——\n\n==\n\nf\n\nfi\n\n/'
+attempt region=full scale=1.00 psm=6 -> 'Ee : | ba. AS\n> >\n4 Nee'
+attempt region=bottom-band scale=1.00 psm=11 -> 'i'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '| ss'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'Way,'
+joined ocr text: '\\\n\n=\n\niS\n\n}\n\n\\\n\n———\n\n——\n\n==\n\nf\n\nfi\n\n/ Ee : | ba. AS\n> >\n4 Nee i | ss Way,'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 44.51 of 255

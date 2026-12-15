@@ -1,0 +1,11 @@
+image: 3ab991e2ff594036aac203e1dd96cc1c
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '\\ eae |\n\ni.\n\n=\n\nalll\n\na\n\nF\n\ni\n\n<=, =\n\n%e.\n\n~,*.\n\n)\n\n-*\n\n| aa\n\nf\n\n«'
+attempt region=full scale=1.00 psm=6 -> "_ ea pd ee\n; a)\nPY “ie ate Ne .\n2 < <6 ea ee...\n- —_ ec F é Ss Pi\n‘ tal . in a ‘ /\n\\ TS\n>< V4 a r A o* Th\n' ie , P “» ~ ill\nlag Gar? ~\n0\n‘ @ om %s F i WN"
+attempt region=bottom-band scale=1.00 psm=11 -> 'F la»'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'ie ae st'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: "\\ eae |\n\ni.\n\n=\n\nalll\n\na\n\nF\n\ni\n\n<=, =\n\n%e.\n\n~,*.\n\n)\n\n-*\n\n| aa\n\nf\n\n« _ ea pd ee\n; a)\nPY “ie ate Ne .\n2 < <6 ea ee...\n- —_ ec F é Ss Pi\n‘ tal . in a ‘ /\n\\ TS\n>< V4 a r A o* Th\n' ie , P “» ~ ill\nlag Gar? ~\n0\n‘ @ om %s F i WN F la» ie ae st"
+plate rule: None
+verdict: valid:clean
+notes: no watermark detected; real image, mixed background

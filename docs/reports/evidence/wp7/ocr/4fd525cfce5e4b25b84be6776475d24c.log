@@ -1,0 +1,11 @@
+image: 4fd525cfce5e4b25b84be6776475d24c
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'VL\n\ns\n\ny\n\n‘!\n\n—<—<———\n\nNy\n\nso KF tN\n\ny ee'
+attempt region=full scale=1.00 psm=6 -> 'if, 4\nsf y\n4\nVW =\n‘ 7 Va N\nt 7 ; ow\nS'
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'VL\n\ns\n\ny\n\n‘!\n\n—<—<———\n\nNy\n\nso KF tN\n\ny ee if, 4\nsf y\n4\nVW =\n‘ 7 Va N\nt 7 ; ow\nS'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 3.21)

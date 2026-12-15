@@ -1,0 +1,11 @@
+image: 7311ddf49f79406686a60b569bfbf710
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '\\\n\nay\n\na\n\nre™\n\n='
+attempt region=full scale=1.00 psm=6 -> '7 \\\n/ xz\na\n{=e\neee — * _ ='
+attempt region=bottom-band scale=1.00 psm=11 -> 'I~\n\nay\n\nes\n\nre™\n\nSs'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '&\nk'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '.'
+joined ocr text: '\\\n\nay\n\na\n\nre™\n\n= 7 \\\n/ xz\na\n{=e\neee — * _ = I~\n\nay\n\nes\n\nre™\n\nSs &\nk .'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 0.49)

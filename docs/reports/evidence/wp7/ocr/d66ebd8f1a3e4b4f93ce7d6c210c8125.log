@@ -1,0 +1,11 @@
+image: d66ebd8f1a3e4b4f93ce7d6c210c8125
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'y_ _/on\n\nGQ<_—\n\nA'
+attempt region=full scale=1.00 psm=6 -> 'o'
+attempt region=bottom-band scale=1.00 psm=11 -> '=< fy'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '“UM3D'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'nUN3D -_'
+joined ocr text: 'y_ _/on\n\nGQ<_—\n\nA o =< fy “UM3D nUN3D -_'
+plate rule: 'HUM3D'
+verdict: rejected:watermark
+notes: watermark 'HUM3D' detected

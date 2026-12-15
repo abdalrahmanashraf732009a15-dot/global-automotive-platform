@@ -1,0 +1,11 @@
+image: 83be21e3c816418bb4f21be68f61c70c
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'Verma'
+attempt region=full scale=1.00 psm=6 -> ''
+attempt region=bottom-band scale=1.00 psm=11 -> 'nd'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ': hs'
+joined ocr text: 'Verma nd : hs'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 1.97)

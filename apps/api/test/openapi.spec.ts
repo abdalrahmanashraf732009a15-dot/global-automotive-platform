@@ -25,6 +25,20 @@ const pkg = JSON.parse(readFileSync(resolve(__dirname, '../package.json'), 'utf8
 type Operations = Record<string, unknown>;
 type Document = { openapi: string; info: { version: string }; paths: Record<string, Operations> };
 
+/**
+ * Routes the API serves that are deliberately outside the published contract.
+ *
+ * A controller marked `@ApiExcludeController` is served but documented nowhere, on purpose.
+ * Naming each one here keeps the census exact: the list is a decision someone made, not a
+ * category the test learned to ignore.
+ */
+const SERVED_BUT_NOT_IN_THE_CONTRACT = new Map<string, string>([
+  [
+    'GET /metrics',
+    'MetricsController is @ApiExcludeController: the body is Prometheus text, not a JSON operation',
+  ],
+]);
+
 /** The routes the running app serves, in the same `METHOD /path/{param}` shape the document uses. */
 function servedRoutes(app: INestApplication): Set<string> {
   const instance = app.getHttpAdapter().getInstance() as {
@@ -43,9 +57,15 @@ function servedRoutes(app: INestApplication): Set<string> {
   for (const layer of router.stack) {
     if (!layer.route) continue;
     if (isDocsRoute(layer.route.path)) continue;
+    // Nest mounts module middleware as an all-methods route on the wildcard (`/*splat`).
+    // That layer filters requests in front of the API; it serves nothing, has no operation
+    // and no schema, so it is not part of the contract.
+    if (layer.route.path.includes('*splat')) continue;
     const path = layer.route.path.replace(/:([A-Za-z0-9_]+)/g, '{$1}');
     for (const method of Object.keys(layer.route.methods)) {
-      routes.add(`${method.toUpperCase()} ${path}`);
+      const route = `${method.toUpperCase()} ${path}`;
+      if (SERVED_BUT_NOT_IN_THE_CONTRACT.has(route)) continue;
+      routes.add(route);
     }
   }
   return routes;

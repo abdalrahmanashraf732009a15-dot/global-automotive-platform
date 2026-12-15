@@ -7,17 +7,23 @@
  *   tsx scripts/ingestion/validate-all.ts --offline        # + every run manifest in data/ingestion-manifests
  *   tsx scripts/ingestion/validate-all.ts --live           # + a fresh GetAllMakes call, to prove no make was invented
  *
- * What "complete provenance" means here, and why it is not a column:
+ * What "complete provenance" means here, now that it is a column:
  *
- * `manufacturers` carries no `source_id` and no `verification_status` — 0010 added those to the
- * tables that hold facts, and this table holds a name and a slug. So a row's source is recorded in
- * `audit_logs`, one row per created manufacturer, and "complete" is defined as all of:
+ * Migration 0024 puts `source_id` and `verification_status` on `manufacturers` itself, so the source
+ * is read from the row, not from whichever `audit_logs` row happened to record it. The column and
+ * the provenance row are kept in step: a writer records both, and a check below fails when they
+ * disagree. "Complete" is defined as all of:
  *
- *   - a provenance row exists for the manufacturer, with a non-empty `source_url`;
- *   - its `source_id` resolves to a `data_sources` row that has a url and a licence record
- *     (`license_id`, and that id resolves to `asset_licenses`);
- *   - it does not claim a status other than `unverified` — an absent status counts as unverified,
- *     because nothing claims otherwise, and a row written by this pipeline has to state it.
+ *   - `manufacturers.source_id` is set, and it resolves to a `data_sources` row that has a url and
+ *     a licence record (`license_id`, and that id resolves to `asset_licenses`);
+ *   - `manufacturers.verification_status` is `unverified` — nothing may claim a level for this
+ *     table until an approval route exists for it, and 0024 records why `fn_approve_verified`
+ *     does not cover it;
+ *   - the provenance row in `audit_logs` names the same source and still states `unverified`,
+ *     which catches a writer that updates one side and not the other.
+ *
+ * The vPIC make id and the vPIC spelling have nowhere else to live, so those checks still read the
+ * provenance row. That is identity, not source.
  *
  * It exits non-zero on the first failed check, prints every check it ran, and prints `ALL PASSED`
  * only when all of them hold. It writes nothing: the verification_audit probe only reads.
@@ -27,7 +33,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DEFAULT_MANIFESTS_DIR, SOURCE_KEY } from './ingest-all-makes.js';
 import { NhtsaClient } from './nhtsa-client.js';
-import { openDb, type DbClient } from './source-registry.js';
+import { getSource, openDb, type DbClient } from './source-registry.js';
 
 /** The order asked for every make vPIC publishes: more than a thousand, not the ten-brand sample. */
 export const MIN_VPIC_MANUFACTURERS = 1000;
@@ -92,22 +98,12 @@ function result(name: string, bad: number, detail: string): CheckResult {
 }
 
 async function checkProvenanceExists(db: DbClient): Promise<CheckResult> {
-  const bad = await scalar(
-    db,
-    `SELECT count(*)::int FROM manufacturers m
-     WHERE NOT EXISTS (
-       SELECT 1 FROM audit_logs p
-       WHERE p.entity_type = 'manufacturers'
-         AND p.entity_id = m.id
-         AND p.changes ->> 'source_url' IS NOT NULL
-         AND btrim(p.changes ->> 'source_url') <> ''
-     )`,
-  );
+  const bad = await scalar(db, 'SELECT count(*)::int FROM manufacturers WHERE source_id IS NULL');
   const total = await scalar(db, 'SELECT count(*)::int FROM manufacturers');
   return result(
-    'every manufacturer row has a provenance row in audit_logs with a non-empty source_url',
+    'every manufacturer row carries its source in manufacturers.source_id',
     bad,
-    `${total} manufacturer(s), ${bad} without provenance`,
+    `${total} manufacturer(s), ${bad} without a source_id`,
   );
 }
 
@@ -116,29 +112,23 @@ async function checkProvenanceSourceUsable(db: DbClient): Promise<CheckResult> {
     (
       await db.query(
         `SELECT
-           count(*) FILTER (
-             WHERE p.changes ->> 'source_id' IS NULL OR btrim(p.changes ->> 'source_id') = ''
-           )::int AS no_source_id,
-           count(*) FILTER (
-             WHERE p.changes ->> 'source_id' IS NOT NULL AND s.id IS NULL
-           )::int AS unknown_source,
+           count(*) FILTER (WHERE s.id IS NULL)::int AS unknown_source,
            count(*) FILTER (
              WHERE s.id IS NOT NULL
                AND (btrim(coalesce(s.url, '')) = '' OR s.license_id IS NULL OR al.id IS NULL)
            )::int AS unusable_source
-         FROM audit_logs p
-         LEFT JOIN data_sources s ON s.id::text = p.changes ->> 'source_id'
+         FROM manufacturers m
+         LEFT JOIN data_sources s ON s.id = m.source_id
          LEFT JOIN asset_licenses al ON al.id = s.license_id
-         WHERE p.entity_type = 'manufacturers'`,
+         WHERE m.source_id IS NOT NULL`,
       )
     ).rows[0] ?? {};
-  const noSourceId = Number(row.no_source_id ?? 0);
   const unknownSource = Number(row.unknown_source ?? 0);
   const unusableSource = Number(row.unusable_source ?? 0);
   return result(
-    'every manufacturer provenance row names a source with a url and a licence record',
-    noSourceId + unknownSource + unusableSource,
-    `${noSourceId} without a source_id, ${unknownSource} pointing at no data_sources row, ` +
+    'every manufacturer source resolves to a data_sources row with a url and a licence record',
+    unknownSource + unusableSource,
+    `${unknownSource} pointing at no data_sources row, ` +
       `${unusableSource} whose source has no url or no licence record`,
   );
 }
@@ -146,15 +136,33 @@ async function checkProvenanceSourceUsable(db: DbClient): Promise<CheckResult> {
 async function checkNoVerifiedClaim(db: DbClient): Promise<CheckResult> {
   const bad = await scalar(
     db,
-    `SELECT count(*)::int FROM audit_logs
-     WHERE entity_type = 'manufacturers'
-       AND changes ? 'verification_status'
-       AND changes ->> 'verification_status' <> 'unverified'`,
+    `SELECT count(*)::int FROM manufacturers WHERE verification_status <> 'unverified'`,
   );
   return result(
-    'no manufacturer provenance row claims a status other than unverified',
+    'no manufacturer claims a status other than unverified',
     bad,
     `${bad} row(s) claiming something else`,
+  );
+}
+
+/**
+ * The column is the record; the provenance row is where the value came from. A backfill that
+ * invented a source, or a writer that updates one side and not the other, shows up here.
+ */
+async function checkColumnMatchesProvenance(db: DbClient): Promise<CheckResult> {
+  const bad = await scalar(
+    db,
+    `SELECT count(*)::int FROM manufacturers m
+     JOIN audit_logs a ON a.entity_type = 'manufacturers'
+                      AND a.entity_id = m.id
+                      AND a.changes ->> 'source_id' ~*
+                          '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+     WHERE m.source_id IS DISTINCT FROM (a.changes ->> 'source_id')::uuid`,
+  );
+  return result(
+    'every manufacturer source_id is the source its own provenance row names',
+    bad,
+    `${bad} row(s) whose column and provenance row disagree`,
   );
 }
 
@@ -231,12 +239,9 @@ async function checkVolume(db: DbClient): Promise<CheckResult> {
   const vpicRows = await scalar(
     db,
     `SELECT count(*)::int FROM manufacturers m
-     WHERE EXISTS (
-       SELECT 1 FROM audit_logs p
-       WHERE p.entity_type = 'manufacturers' AND p.entity_id = m.id
-         AND p.changes ->> 'source_key' = $1
-     )`,
-    [SOURCE_KEY],
+     JOIN data_sources s ON s.id = m.source_id
+     WHERE s.url = $1`,
+    [getSource(SOURCE_KEY).url],
   );
   return {
     name: `at least ${MIN_VPIC_MANUFACTURERS} manufacturers are sourced from vPIC`,
@@ -361,6 +366,7 @@ export async function validateAll(
   results.push(await checkProvenanceSourceUsable(db));
   results.push(await checkNoVerifiedClaim(db));
   results.push(await checkUnverifiedStated(db));
+  results.push(await checkColumnMatchesProvenance(db));
   results.push(await checkVpicIdentity(db));
   results.push(await checkSlugMatchesName(db));
   results.push(await checkNoDuplicates(db));

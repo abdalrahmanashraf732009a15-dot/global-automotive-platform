@@ -447,8 +447,8 @@ export async function seed(
         async () =>
           (
             await one(
-              `INSERT INTO manufacturers (name, slug, country_code) VALUES ($1,$2,$3) RETURNING id`,
-              [v.manufacturer.name, v.manufacturer.slug, v.manufacturer.country],
+              `INSERT INTO manufacturers (name, slug, country_code, source_id) VALUES ($1,$2,$3,$4) RETURNING id`,
+              [v.manufacturer.name, v.manufacturer.slug, v.manufacturer.country, primarySource],
             )
           ).id,
         { entityType: 'manufacturers', sourceKey: v.sourceKeys[0] },

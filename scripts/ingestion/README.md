@@ -64,12 +64,13 @@ pnpm --filter @gap/db exec tsx ../../scripts/ingestion/validate-all.ts --live   
 | `--offline` | `validate-all.ts` only: also read the all-makes run manifests on disk |
 | `--live`    | `validate-all.ts` only: re-ask vPIC and prove no make was invented    |
 
-`manufacturers` has neither a `source_id` nor a `verification_status` column, so both live in the
-row's `audit_logs` provenance instead: `source_id`, `source_url`, `endpoint`, `fetched_at`,
-`vpic_make_id`, `vpic_make_name` and `verification_status: 'unverified'`. `validate-all.ts` fails on
-a row with no provenance, a provenance row whose source has no url or no licence record, any
-provenance row claiming a status other than `unverified`, a row whose name stopped matching the
-name vPIC publishes for its id, and a table with fewer than 1000 vPIC-sourced manufacturers.
+`manufacturers` carries `source_id` and `verification_status` since 0024, so the row states its own
+source and level; the `audit_logs` provenance row records what a column cannot — the `endpoint`, the
+`fetched_at`, `vpic_make_id` and `vpic_make_name` — and states `verification_status: 'unverified'`
+too. `validate-all.ts` fails on a row with no `source_id`, a source with no url or no licence
+record, any row claiming a status other than `unverified`, a row whose column and provenance row
+disagree, a row whose name stopped matching the name vPIC publishes for its id, and a table with
+fewer than 1000 vPIC-sourced manufacturers.
 
 `GetAllMakes` is every vehicle type vPIC knows (cars, trucks, trailers, motorcycles, buses,
 incomplete vehicles), not the passenger-car list, and the response has no type field: the row's type
@@ -110,16 +111,16 @@ pnpm test:ingestion   # node --test on scripts/ingestion/*.test.ts, no database 
 
 ## Files
 
-| file                  | what it does                                                                   |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `source-registry.ts`  | The allow-list of sources, the `data_sources` upsert, and the database opener. |
-| `nhtsa-client.ts`     | vPIC makes and models, with an on-disk cache and spaced calls.                 |
-| `wikimedia-client.ts` | Commons search and licence metadata. Metadata only, never a file.              |
-| `pdf-parser.ts`       | Dependency-free text extraction from a cited PDF, with its limits stated.      |
-| `ingest-nhtsa.ts`     | The ingestion itself: ten brands, their models, provenance, run manifest.      |
-| `ingest-all-makes.ts` | WP19: every make `GetAllMakes` returns, one unverified manufacturer per make.  |
-| `validate-data.ts`    | The invariants, checked against the live database.                             |
-| `validate-all.ts`     | WP19: complete provenance and no verified claim on every manufacturer row.     |
+| file                  | what it does                                                                    |
+| --------------------- | ------------------------------------------------------------------------------- |
+| `source-registry.ts`  | The allow-list of sources, the `data_sources` upsert, and the database opener.  |
+| `nhtsa-client.ts`     | vPIC makes and models, with an on-disk cache and spaced calls.                  |
+| `wikimedia-client.ts` | Commons search and licence metadata. Metadata only, never a file.               |
+| `pdf-parser.ts`       | Dependency-free text extraction from a cited PDF, with its limits stated.       |
+| `ingest-nhtsa.ts`     | The ingestion itself: ten brands, their models, provenance, run manifest.       |
+| `ingest-all-makes.ts` | WP19: every make `GetAllMakes` returns, one unverified manufacturer per make.   |
+| `validate-data.ts`    | The invariants, checked against the live database.                              |
+| `validate-all.ts`     | Complete provenance (0024's columns) and no verified claim, every manufacturer. |
 
 ## Licences, and where they are recorded
 
@@ -142,16 +143,15 @@ For Toyota and Honda the seed had already created a manufacturer (`Toyota Motor 
 `Honda Motor Co., Ltd.`) and the brand, so the brand is resolved by slug and its existing
 manufacturer is kept: no second Toyota is created.
 
-**Provenance for `manufacturers`, `brands` and `vehicle_models` lives in `audit_logs`, because the
-schema has no `source_id` on those three tables.** 0010 added `verified_by` and `verified_at` to
-four tables, and `source_id` exists only on `engine_configurations`, `vehicle_configurations`,
-`dimensions`, `vehicle_specifications` and `compatibility_records`. Rather than add a column in an
-ingestion PR, every row this pipeline creates gets an `audit_logs` row
+**`manufacturers` carries its source on the row since 0024; `brands` and `vehicle_models` still
+record it in `audit_logs`.** The migration adds `source_id`, `verification_status`, `verified_by`
+and `verified_at` to `manufacturers` and copies `source_id` out of the provenance rows WP19 wrote,
+so a new row states its own source. Every row this pipeline creates also gets an `audit_logs` row
 (`action = 'ingestion.nhtsa.upsert'`, `entity_type`, `entity_id`, `changes` holding `run_id`,
-`source_id` and the vPIC identifiers), and each run writes one manifest row
-(`action = 'ingestion.nhtsa.run'`) listing exactly what it created and what it adopted.
-`validate-data.ts` then proves, from the manifest, that every created row exists, has provenance,
-and points at a source with a non-null url.
+`source_id` and the vPIC identifiers), which is where the make id and the vPIC spelling live, and
+each run writes one manifest row (`action = 'ingestion.nhtsa.run'`) listing exactly what it created
+and what it adopted. `validate-data.ts` then proves, from the manifest, that every created row
+exists, has provenance, and points at a source with a non-null url.
 
 **Model names are stored exactly as vPIC spells them, in upper case.** Prettifying `X5 SDRIVE40I`
 into `X5 sDrive40i` would be a cosmetic edit to a sourced value, so the pipeline does not do it. A
@@ -166,12 +166,13 @@ a hard-coded `DE`/`JP`/`US` per brand would be an unsourced claim in a table tha
 cite it. The four manufacturers the seed created keep the country codes their own cited sources
 gave them.
 
-**Provenance is required, not optional.** `manufacturers`, `brands` and `vehicle_models` have no
-`source_id` column, so the only place a row's source can live is `audit_logs`. Both writers record
-it: the ingestion writes one row per created entity (`action = 'ingestion.nhtsa.upsert'`), and
-`seed.ts` now writes one per entity it creates too (`action = 'seed.upsert'`), each with
-`source_id`, `source_url` and the source key. The validator fails on any row in those three tables
-that has no such provenance row.
+**Provenance is required, not optional.** A `manufacturers` row states its source in `source_id`;
+`brands` and `vehicle_models` still have no such column, so for those two the only place a row's
+source can live is `audit_logs`. Both writers record both: the ingestion writes the column and one
+provenance row per created entity (`action = 'ingestion.nhtsa.upsert'`), and `seed.ts` writes the
+column and one provenance row per entity it creates (`action = 'seed.upsert'`), each with
+`source_id`, `source_url` and the source key. The validators fail on a manufacturer with no
+`source_id`, and on any row in the other two tables with no provenance row.
 
 **Each run writes a manifest to `data/ingestion-manifests/<run_id>.json`** (git-ignored), and the same document
 goes into `audit_logs` as the `ingestion.nhtsa.run` row. The manifest is the run's own record of

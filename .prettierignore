@@ -23,3 +23,7 @@ apps/web/src/data/cars-pass.json
 # The ingestion run manifests are raw artifacts copied out of runs: they are kept
 # byte-identical to what the script wrote, so they are not reformatted by prettier.
 docs/reports/evidence/wp2/ingest-manifest-*.json
+
+# The merge-ready rule is quoted verbatim from the reviewer's approval, so its
+# bytes are kept as written rather than reformatted by prettier.
+.gate-config/merge-ready-criteria.yaml

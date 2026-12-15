@@ -6,18 +6,18 @@ import { resolve } from 'node:path';
 import { Pool } from 'pg';
 import request from 'supertest';
 import sharp from 'sharp';
-import { buildOpenApi } from '../src/app.setup';
+import { buildOpenApi } from '../src/openapi/spec';
 import { cookieValue, createApp, createUser, pool } from './helpers';
 
 /**
- * Stage 03 (J7): contract tests. Every documented route in
- * docs/api/openapi.json is exercised and its response validated against the
- * documented schema, and the committed OpenAPI file must match the code
- * exactly (regenerate with: pnpm --filter @gap/api openapi).
+ * Stage 03 (J7) contract tests, moved onto the WP39 contract file. Every documented route in
+ * apps/api/openapi.json is exercised and its response validated against the documented schema,
+ * and the committed OpenAPI file must match the code exactly (regenerate with:
+ * pnpm --filter @gap/api openapi).
  */
 
 const PW = 'contract-s5sA8T6tr6YEoK7n';
-const DOC_PATH = resolve(__dirname, '../../../docs/api/openapi.json');
+const DOC_PATH = resolve(__dirname, '../openapi.json');
 
 function png(): Promise<Buffer> {
   return sharp({
@@ -60,7 +60,7 @@ function inDays(days: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-describe('API contract vs docs/api/openapi.json', () => {
+describe('API contract vs apps/api/openapi.json', () => {
   let app: INestApplication;
   let db: Pool;
   let adminTok: string;

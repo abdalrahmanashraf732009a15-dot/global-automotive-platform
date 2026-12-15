@@ -666,9 +666,16 @@ export interface ProductCategories {
   customization_category_id: string | null;
   id: Generated<string>;
   name: string;
+  name_ar: string | null;
   parent_id: string | null;
   sort_order: Generated<number | null>;
+  source_fetched_at: Timestamp | null;
+  source_id: string | null;
+  source_note: string | null;
+  source_url: string | null;
+  source_url_ar: string | null;
   updated_at: Generated<Timestamp>;
+  verification_status: Generated<VerificationStatus>;
 }
 
 export interface ProductImages {
@@ -722,8 +729,12 @@ export interface Products {
   product_brand_id: string;
   sku: string;
   slug: string;
+  source_fetched_at: Timestamp | null;
+  source_id: string | null;
+  source_url: string | null;
   status: Generated<PublishStatus>;
   updated_at: Generated<Timestamp>;
+  verification_status: Generated<VerificationStatus>;
 }
 
 export interface ProductSpecifications {
@@ -767,6 +778,36 @@ export interface Sellers {
   status: Generated<string>;
   updated_at: Generated<Timestamp>;
   user_id: string;
+}
+
+export interface ServiceCenters {
+  address: string | null;
+  brand_id: string | null;
+  city: string | null;
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  is_placeholder: Generated<boolean>;
+  latitude: Numeric | null;
+  longitude: Numeric | null;
+  market_code: string;
+  name: string;
+  name_ar: string | null;
+  phone: string | null;
+  source_fetched_at: Timestamp | null;
+  source_id: string;
+  source_note: string | null;
+  /**
+   * The exact page this row was read from. Required, because a centre nobody can check is not a centre.
+   */
+  source_url: string;
+  updated_at: Generated<Timestamp>;
+  /**
+   * verified means the cited page was read and states this centre; the note says what was read and when.
+   */
+  verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_note: string | null;
+  website: string | null;
 }
 
 export interface SpecificationDefinitions {
@@ -1131,6 +1172,7 @@ export interface DB {
   roles: Roles;
   saved_builds: SavedBuilds;
   sellers: Sellers;
+  service_centers: ServiceCenters;
   specification_definitions: SpecificationDefinitions;
   translation_cache: TranslationCache;
   translations: Translations;

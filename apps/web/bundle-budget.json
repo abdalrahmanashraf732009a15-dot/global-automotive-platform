@@ -1,9 +1,9 @@
 {
-  "$comment": "First-load JS baselines in kB, taken from the `next build` route table. The original set came from run 47725235638 on fcd0432c. The 13 routes added below were measured the same way from `next build` on e569339 (feat/vision-phase-a, 2026-12-12) because they did not exist when this gate was written. A route may grow by allowanceKb before the gate fails; a route listed in .gate-config/bundle-budget-exceptions.yaml is held to that entry's limit instead. A route that is not listed here fails until its baseline is added on purpose, which is how /[locale]/login, the /api handlers and /icon.svg were caught the first time this gate ran.",
+  "$comment": "First-load JS baselines in kB, taken from the `next build` route table. The original set came from run 47725235638 on fcd0432c. The 14 routes below that did not exist when this gate was written (/[locale]/about, /[locale]/account, /[locale]/cars/compare, /[locale]/community, /[locale]/contact, /[locale]/dealers, /[locale]/garage, /[locale]/markets, /[locale]/privacy, /[locale]/search, /[locale]/services, /[locale]/sign-in, /[locale]/terms, /[locale]/workshops) were missing on the base: they were measured the same way from `next build` on e569339 (feat/vision-phase-a, 2026-12-12) and are recorded at their measured size as baselines, not as a raised ceiling. A route may grow by allowanceKb before the gate fails; a route listed in .gate-config/bundle-budget-exceptions.yaml is held to that entry's limit instead and keeps the baseline it actually had. A route that is not listed here fails until its baseline is added on purpose, which is how /[locale]/login, the /api handlers and /icon.svg were caught the first time this gate ran.",
   "allowanceKb": 8,
   "sharedKb": 111,
   "routes": {
-    "/[locale]": 122,
+    "/[locale]": 106,
     "/[locale]/[...rest]": 103,
     "/[locale]/about": 103,
     "/[locale]/account": 106,
@@ -34,6 +34,7 @@
     "/api/auth/login": 103,
     "/api/auth/logout": 103,
     "/api/builds/[...path]": 103,
+    "/api/contact": 103,
     "/api/studio/[...path]": 103,
     "/icon.svg": 0,
     "/robots.txt": 103

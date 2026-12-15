@@ -192,7 +192,7 @@ with its own plan.
   the null subject, each validation failure, the rate limit, the admin-only read, the
   duplicate email and duplicate phone, and the E.164 rule.
 - `apps/api/test/contract.spec.ts` exercises every documented status of all four routes
-  against `docs/api/openapi.json`, and fails if any documented response is left
+  against `apps/api/openapi.json`, and fails if any documented response is left
   unexercised.
 - `packages/db/tests/constraint_tests.sql` gains 23 cases (110 rows in total, the count in
   `packages/db/src/constraint-test-count.ts`): each table rule is proved to reject the

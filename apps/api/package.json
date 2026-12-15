@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit",
     "test": "jest --runInBand --coverage",
     "create-user": "ts-node scripts/create-user.ts",
-    "openapi": "ts-node scripts/export-openapi.ts"
+    "openapi": "ts-node scripts/export-openapi.ts",
+    "openapi:check": "ts-node scripts/export-openapi.ts --check",
+    "openapi:breaking": "ts-node scripts/check-openapi-breaking.ts"
   },
   "dependencies": {
     "@gap/db": "workspace:*",

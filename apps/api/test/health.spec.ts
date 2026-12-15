@@ -1,5 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
+import { OPENAPI_VERSION } from '../src/openapi/spec';
+import { SWAGGER_JSON_PATH } from '../src/openapi/swagger';
 import { createApp } from './helpers';
 
 describe('health and platform wiring', () => {
@@ -64,7 +66,9 @@ describe('health and platform wiring', () => {
   });
 
   it('serves the generated OpenAPI document', async () => {
-    const res = await request(app.getHttpServer()).get('/docs-json').expect(200);
+    // WP39 moved the document under the API's own path, next to Swagger UI at /api/docs.
+    const res = await request(app.getHttpServer()).get(`/${SWAGGER_JSON_PATH}`).expect(200);
+    expect(res.body.openapi).toBe(OPENAPI_VERSION);
     const paths = Object.keys(res.body.paths);
     for (const p of [
       '/health',

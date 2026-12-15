@@ -1,5 +1,4 @@
 import { INestApplication, ValidationPipe } from '@nestjs/common';
-import { DocumentBuilder, OpenAPIObject, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { DestinationStream } from 'pino';
@@ -7,19 +6,7 @@ import { AppConfig } from './config/env';
 import { ErrorFilter } from './common/error.filter';
 import { buildLogger, httpLogger } from './common/logger';
 import { requestIdMiddleware } from './common/request-id';
-
-export function buildOpenApi(app: INestApplication): OpenAPIObject {
-  const doc = new DocumentBuilder()
-    .setTitle('Global Automotive Platform API')
-    .setDescription(
-      'Stage 02 skeleton. Generated from the controllers and DTOs, not written by hand.',
-    )
-    .setVersion('0.2.0')
-    .addBearerAuth()
-    .addCookieAuth('gap_rt')
-    .build();
-  return SwaggerModule.createDocument(app, doc);
-}
+import { mountSwagger } from './openapi/swagger';
 
 /** Shared by main.ts and the integration tests so both run the same pipeline. */
 export function configureApp(
@@ -48,5 +35,6 @@ export function configureApp(
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
   );
   app.useGlobalFilters(new ErrorFilter());
-  SwaggerModule.setup('docs', app, () => buildOpenApi(app), { jsonDocumentUrl: 'docs-json' });
+  // WP39: Swagger UI at /api/docs, the same document at /api/docs-json (./openapi/swagger.ts).
+  mountSwagger(app);
 }

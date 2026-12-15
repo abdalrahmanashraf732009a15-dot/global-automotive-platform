@@ -10,7 +10,7 @@ packages/db/tests/*.sql
 .py-deps/
 public/models
 public/hdri
-docs/api/openapi.json
+apps/api/openapi.json
 docs/evidence/
 apps/web/test-results/
 apps/web/public/real-device/app.js

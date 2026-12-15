@@ -1,0 +1,162 @@
+/**
+ * The PostgreSQL client tools, wrapped. The scripts shell out instead of opening a connection so
+ * that the same code runs on a host with `postgresql-client` and nothing else, and so that the
+ * backup itself is the thing `pg_dump` produces, not a re-implementation of it.
+ *
+ * Binaries come from `PG_DUMP`, `PG_RESTORE` and `PSQL` when set (the CI job that runs this
+ * installs `postgresql-client-16` next to a `postgres:16` service).
+ */
+import { spawn, spawnSync } from 'node:child_process';
+import { createInterface } from 'node:readline';
+
+import { CopyBlockScanner, type CopyBlock, redactUrl } from './lib.js';
+
+export const pgDumpBin = (): string => process.env.PG_DUMP?.trim() || 'pg_dump';
+export const pgRestoreBin = (): string => process.env.PG_RESTORE?.trim() || 'pg_restore';
+export const psqlBin = (): string => process.env.PSQL?.trim() || 'psql';
+
+/** Run a command to completion and return stdout. A non-zero exit is an error, with stderr. */
+export function run(command: string, args: readonly string[], what: string): string {
+  const result = spawnSync(command, [...args], {
+    encoding: 'utf8',
+    maxBuffer: 256 * 1024 * 1024,
+  });
+  if (result.error !== undefined) {
+    throw new Error(`${what}: cannot run ${command}: ${result.error.message}`);
+  }
+  if (result.status !== 0) {
+    const stderr = (result.stderr ?? '').trim();
+    throw new Error(
+      `${what}: ${command} exited ${String(result.status)}${stderr ? `: ${stderr}` : ''}`,
+    );
+  }
+  return result.stdout ?? '';
+}
+
+/** One statement, tab-separated, no header, no psql noise. */
+export function psql(url: string, sql: string, what = 'query'): string {
+  return run(
+    psqlBin(),
+    ['-X', '-q', '-v', 'ON_ERROR_STOP=1', '-t', '-A', '-F', '\t', '-d', url, '-c', sql],
+    `${what} on ${redactUrl(url)}`,
+  );
+}
+
+/** The server's version string, e.g. `16.16 (Ubuntu 16.16-1.pgdg22.04+1)`. */
+export function serverVersion(url: string): string {
+  return psql(url, 'SHOW server_version;', 'server version').trim();
+}
+
+/** `pg_dump (PostgreSQL) 16.16` -> `16`. */
+export function majorOf(version: string): string {
+  return (
+    /(\d+)/.exec(
+      version.replace(/^pg_dump \(PostgreSQL\) /, '').replace(/^PostgreSQL /, ''),
+    )?.[1] ?? '?'
+  );
+}
+
+export function toolVersion(bin: string): string {
+  return run(bin, ['--version'], `version of ${bin}`).trim();
+}
+
+/**
+ * pg_dump refuses to dump a server newer than itself, and a restore from a newer archive into an
+ * older client fails too. Checked up front so the message names the fix instead of the symptom.
+ */
+export function requireMatchingMajor(url: string): { server: string; dump: string } {
+  const server = serverVersion(url);
+  const dump = toolVersion(pgDumpBin());
+  const serverMajor = majorOf(server);
+  const dumpMajor = majorOf(dump);
+  if (serverMajor !== dumpMajor) {
+    throw new Error(
+      `pg_dump ${dumpMajor} cannot dump a PostgreSQL ${serverMajor} server. Install the matching client (Debian/Ubuntu: postgresql-client-${serverMajor}) and set PG_DUMP if it is not on PATH.`,
+    );
+  }
+  return { server, dump };
+}
+
+/** Per-table digests read out of the dump's own COPY blocks. No server involved. */
+export async function scanDump(dumpPath: string): Promise<Map<string, CopyBlock>> {
+  const child = spawn(pgRestoreBin(), ['--data-only', '--file', '-', dumpPath], {
+    stdio: ['ignore', 'pipe', 'pipe'],
+  });
+  const scanner = new CopyBlockScanner();
+  const lines = createInterface({ input: child.stdout });
+  let stderr = '';
+  child.stderr.setEncoding('utf8');
+  child.stderr.on('data', (chunk: string) => {
+    stderr += chunk;
+  });
+  try {
+    for await (const line of lines) scanner.push(line);
+  } finally {
+    lines.close();
+  }
+  const code = await new Promise<number>((resolve) => {
+    child.on('close', (status) => resolve(status ?? 1));
+  });
+  if (code !== 0) {
+    throw new Error(`pg_restore --data-only exited ${code}: ${stderr.trim()}`);
+  }
+  return scanner.finish();
+}
+
+/** `pg_restore --list`: the table of contents, without touching a server. */
+export function dumpTableOfContents(dumpPath: string): string {
+  return run(pgRestoreBin(), ['--list', dumpPath], `table of contents of ${dumpPath}`);
+}
+
+export function tableNames(url: string): string[] {
+  const output = psql(
+    url,
+    `SELECT n.nspname || '.' || c.relname FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind = 'r' AND n.nspname NOT IN ('pg_catalog', 'information_schema') ORDER BY 1;`,
+    'table list',
+  );
+  return output
+    .split('\n')
+    .map((line) => line.trim())
+    .filter((line) => line !== '');
+}
+
+export function migrationHead(url: string): string | null {
+  const exists = psql(
+    url,
+    `SELECT to_regclass('public.pgmigrations') IS NOT NULL;`,
+    'migration table probe',
+  ).trim();
+  if (exists !== 't') return null;
+  const name = psql(
+    url,
+    `SELECT name FROM pgmigrations ORDER BY id DESC LIMIT 1;`,
+    'migration head',
+  ).trim();
+  return name === '' ? null : name;
+}
+
+/** Creates a database on the same server as `url` and returns the name. */
+export function createDatabase(url: string, name: string): void {
+  const maintenance = new URL(url);
+  maintenance.pathname = '/postgres';
+  psql(
+    maintenance.toString(),
+    `CREATE DATABASE "${name.replace(/"/g, '""')}";`,
+    `create database ${name}`,
+  );
+}
+
+export function dropDatabase(url: string, name: string): void {
+  const maintenance = new URL(url);
+  maintenance.pathname = '/postgres';
+  psql(
+    maintenance.toString(),
+    `DROP DATABASE IF EXISTS "${name.replace(/"/g, '""')}" WITH (FORCE);`,
+    `drop database ${name}`,
+  );
+}
+
+/** True when the database holds at least one table in `public`. */
+export function hasTables(url: string): boolean {
+  return tableNames(url).length > 0;
+}

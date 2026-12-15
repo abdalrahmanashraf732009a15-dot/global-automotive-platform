@@ -148,21 +148,31 @@ async function checkNoVerifiedClaim(db: DbClient): Promise<CheckResult> {
 /**
  * The column is the record; the provenance row is where the value came from. A backfill that
  * invented a source, or a writer that updates one side and not the other, shows up here.
+ *
+ * The comparison is against the **newest** provenance row that names a source, not against every
+ * row the manufacturer has ever had: re-sourcing a row legitimately appends a new provenance row,
+ * and comparing with the whole history would fail for ever after the first such change.
  */
 async function checkColumnMatchesProvenance(db: DbClient): Promise<CheckResult> {
   const bad = await scalar(
     db,
     `SELECT count(*)::int FROM manufacturers m
-     JOIN audit_logs a ON a.entity_type = 'manufacturers'
-                      AND a.entity_id = m.id
-                      AND a.changes ->> 'source_id' ~*
-                          '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
-     WHERE m.source_id IS DISTINCT FROM (a.changes ->> 'source_id')::uuid`,
+     WHERE m.source_id IS NOT NULL
+       AND m.source_id IS DISTINCT FROM (
+         SELECT (a.changes ->> 'source_id')::uuid
+         FROM audit_logs a
+         WHERE a.entity_type = 'manufacturers'
+           AND a.entity_id = m.id
+           AND a.changes ->> 'source_id' ~*
+               '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+         ORDER BY a.created_at DESC, a.id DESC
+         LIMIT 1
+       )`,
   );
   return result(
-    'every manufacturer source_id is the source its own provenance row names',
+    'every manufacturer source_id is the source its newest provenance row names',
     bad,
-    `${bad} row(s) whose column and provenance row disagree`,
+    `${bad} row(s) whose column and newest provenance row disagree`,
   );
 }
 

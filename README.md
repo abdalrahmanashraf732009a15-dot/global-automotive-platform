@@ -38,7 +38,7 @@ pnpm 10.9.0 and PostgreSQL 16.4.
 | Install                | `pnpm install --frozen-lockfile`              | 966 packages resolved, `Done in 9.4s`                                               |
 | Migrations             | `pnpm db:migrate:deploy`                      | `Migrations complete!` (22 files: 0001–0016, 0018, 0019, 0022–0025)                 |
 | Seed                   | `pnpm db:seed`                                | `seeded vehicles: 5`, 16 pictures, 10 companies, 12 outreach touches                |
-| Constraint tests       | `pnpm test:db`                                | `constraint tests: 153/153 passed`                                                  |
+| Constraint tests       | `pnpm test:db`                                | `constraint tests: 156/156 passed`                                                  |
 | Trigger mutation tests | `pnpm --filter @gap/db test:mutations`        | every disabled guard caught; baseline and restore clean                             |
 | Migration rollback     | `pnpm db:rollback:test`                       | up, down to 0 tables, up again: identical schema fingerprint                        |
 | Backup and restore     | `pnpm --filter @gap/db test:backup-restore`   | schema fingerprint identical, every table's content hash identical                  |
@@ -75,7 +75,7 @@ free plan, the fonts and 3D models are openly licensed and recorded in `docs/lic
 ```
 apps/api          NestJS API: auth, vehicles, search, media, currency, contact, admin, parts, builds
 apps/web          Next.js app: [locale] routes, AR default and RTL, messages/, e2e/, public/models
-packages/db       migrations (0001-0016, 0018, 0019, 0022-0025), seed, constraint/mutation/rollback/backup tests, generated types
+packages/db       migrations (0001-0016, 0018, 0019, 0022-0026), seed, constraint/mutation/rollback/backup tests, generated types
 packages/ui       design tokens and components, Storybook
 packages/config   shared tsconfig
 data/             the canonical vehicle dataset: one JSON per model, exports, coverage

@@ -1,9 +1,9 @@
 -- constraint_tests.sql | run AFTER DATABASE_SCHEMA_postgres.sql on an EMPTY database.
 -- v1.3.1 (test content unchanged since v1.2). Seeds minimal valid data, then proves each constraint REJECTS bad data and accepts good data.
 -- Output: table test_results (name, expected, passed). All rows must show passed = true.
--- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus one
--- inserted directly by the partial-index test below. This file has 152 such calls, so 153
--- rows: grepping for the three helpers finds 152 calls and not 153 rows.
+-- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus the rows two
+-- tests insert directly (the partial-index test and the 0026 status-trail test). This file has 154
+-- such calls, so 156 rows: grepping for the three helpers finds 154 calls and not 156 rows.
 
 CREATE TABLE test_results (name text, expected text, passed boolean, reason text);
 
@@ -888,5 +888,35 @@ SELECT expect_reject_msg('0025: a subscription for a user that is not in the tab
 SELECT expect_accept('0025: a preference row takes the defaults, with product news off',
  $$INSERT INTO notification_preferences (user_id)
    VALUES ('00000000-0000-0000-0000-000000000002')$$);
+
+-- ---------- 0026: provenance columns on manufacturers ----------
+-- A level above unverified is a claim about where the row came from, so it has to name a source.
+INSERT INTO data_sources (id, name, url)
+ VALUES ('40000000-0000-0000-0000-000000000001','Constraint test source','https://example.test/source');
+INSERT INTO manufacturers (id, name, slug, source_id)
+ VALUES ('30000000-0000-0000-0000-000000000011','SourcedMaker','sourcedmaker',
+         '40000000-0000-0000-0000-000000000001');
+
+SELECT expect_reject_msg('0026: a manufacturer above unverified with no source_id is refused',
+ $$UPDATE manufacturers SET verification_status = 'in_review'
+   WHERE id = '30000000-0000-0000-0000-000000000001'$$,
+ 'ck_manufacturers_source_required');
+
+SELECT expect_reject_msg('0026: a manufacturer marked verified with no reviewer or date is refused',
+ $$UPDATE manufacturers SET verification_status = 'verified'
+   WHERE id = '30000000-0000-0000-0000-000000000011'$$,
+ 'ck_manufacturers_verified_fields');
+
+-- The status trail: one row per change, appended, carrying the level it replaced and the new one.
+UPDATE manufacturers SET verification_status = 'in_review'
+ WHERE id = '30000000-0000-0000-0000-000000000011';
+INSERT INTO test_results
+SELECT '0026: a status change on a manufacturer appends one row to verification_audit',
+       'one row', count(*) = 1,
+       coalesce(string_agg(coalesce(old_status::text, '-') || '->' || new_status::text, ', '),
+                'no row')
+FROM verification_audit
+WHERE table_name = 'manufacturers'
+  AND record_id = '30000000-0000-0000-0000-000000000011';
 
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

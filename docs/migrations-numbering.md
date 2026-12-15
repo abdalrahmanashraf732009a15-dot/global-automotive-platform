@@ -25,11 +25,12 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0023   | WP21         | verification for the WP21 tables      | approved (order 046)                         |
 | 0024   | 046 §6       | manufacturers provenance              | in use (`0024_manufacturers_provenance.sql`) |
 | 0025   | WP28         | push_tokens, notification_preferences | in use (`0025_push_notifications.sql`)       |
+| 0026   | 048          | manufacturers source required         | approved (order 048)                         |
 
 In one line, as the orders state it:
 
 ```
-0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use)
+0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use) · 0026 = manufacturers source required (order 048)
 ```
 
 `0018` and `0019` are in the list because the files exist on `feat/vision-phase-a`: the CC-BY-SA

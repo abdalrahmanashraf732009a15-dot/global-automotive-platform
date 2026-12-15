@@ -178,10 +178,11 @@ async function seedPictures(c: pg.Client): Promise<{ rows: number; displayed: nu
              verifier above; the confidence is 100 because the licence is the
              owner's own decision about his own or the project's own picture, or a
              public-domain fact. */
-          await c.query(
-            `SELECT public.fn_approve_verified('asset_licenses', $1, 100, $2, $3)`,
-            [licenceId, verifier, asset.reason ?? null],
-          );
+          await c.query(`SELECT public.fn_approve_verified('asset_licenses', $1, 100, $2, $3)`, [
+            licenceId,
+            verifier,
+            asset.reason ?? null,
+          ]);
         }
       }
 

@@ -55,6 +55,15 @@
       "status": "archived"
     },
     {
+      "id": "img-home-hero-generated-candidates",
+      "display_status": "not_displayed",
+      "licence": "UNKNOWN: machine-generated candidates; no licence text exists",
+      "reason": "rejected by the owner, never shipped",
+      "verified_by": null,
+      "verified_at": null,
+      "status": "archived"
+    },
+    {
       "id": "img-design-reference-crops",
       "display_status": "not_displayed",
       "licence": "UNKNOWN: crops of the owner reference PDF, not a licence",

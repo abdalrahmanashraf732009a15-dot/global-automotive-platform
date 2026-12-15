@@ -175,6 +175,34 @@ against geometry that excludes textures. It is not named after an order number; 
 technical definition, and a definition named after the message that carried it is unusable a month
 later.
 
+## 9. Where the CC-BY-SA refusal is enforced
+
+Section 1 says CC-BY-SA is refused because the LOD reduction is a derivative and the whole platform
+would inherit the licence. That refusal is not only a note in a document: Order 018 (2026-12-14)
+made it the rule for every asset, and four places apply it.
+
+1. `apps/api/src/media/media-upload.service.ts` (`ALLOWED_LICENSE_TYPES`): the upload API.
+2. `tools/licenses/check-licenses.mjs` (`pnpm check:licenses`): the asset-file gate, which now
+   checks the licence type a record names, not only that the file is listed. The 3D records in
+   `docs/licenses/3d-models.json` carry `licenseType`, and a `self-made` model is recorded as
+   `PROJECT-GENERATED`.
+3. Migration `0018_cc_by_sa_rejected.sql`: `license_is_approved()` requires a type the platform can
+   honour, and `ck_license_type_refused` refuses a ShareAlike, NC or ND class on `asset_licenses`,
+   which is the table `vehicle_3d_models.license_id` and `assets_3d.license_id` point at. A refused
+   model therefore cannot be published, whatever its `verification_status` says.
+4. `scripts/validate-licenses.ts` (`pnpm validate:licenses`): the sweep over every licence row and
+   over what published content sits on.
+
+The one policy file is `tools/licenses/license-policy.json`. The reasoning, the allow-lists and the
+fonts exception are written once in [image-licensing.md](image-licensing.md#9-sharealike-is-refused-everywhere-order-018-2026-12-14)
+and in [ADR-0018](../adr/ADR-0018-cc-by-sa-refused.md).
+
+`scripts/3d/licenses-check.ts` on the WP7 branch keeps its own allow-list for candidates, and it
+already refuses CC-BY-SA (section 1). When that branch merges it should read the policy file instead
+of keeping a second copy. Until then the two lists agree on the refused class, and
+`tools/licenses/license-check.spec.ts` asserts the same for the image pipeline's validator (WP16), so
+neither branch can merge with a policy that contradicts this one.
+
 ## Evidence
 
 - `docs/reports/m1-wp7-3d-selection-report.md` — every candidate, its score and its refusal reason,

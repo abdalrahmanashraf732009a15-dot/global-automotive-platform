@@ -192,6 +192,7 @@ BEGIN
       ('img-home-hero-render-v1', 'image/jpeg', 597110, 'e51fc0a4f3bb6e16d2eadaf28ff23f1df6c54267937d9e0e3dadc30baebb861e', NULL, 'archived', 'not_displayed', 'superseded render, not shipped', NULL::timestamptz),
       ('img-home-hero', 'image/jpeg', 597110, 'e51fc0a4f3bb6e16d2eadaf28ff23f1df6c54267937d9e0e3dadc30baebb861e', NULL, 'draft', 'not_displayed', 'owner-authored per owner statement 2026-12-06', NULL::timestamptz),
       ('img-home-section-cards', 'image/jpeg', 89584, '98d82482c3d14d3e5d6569c817ed1ea12b22ed76c45427ea4d51e0e0ef8ee9cf', NULL, 'archived', 'not_displayed', 'owner-authored per owner statement 2026-12-06', NULL::timestamptz),
+      ('img-home-hero-generated-candidates', 'application/octet-stream', 0, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', NULL, 'archived', 'not_displayed', 'rejected by the owner, never shipped', NULL::timestamptz),
       ('img-design-reference-crops', 'application/octet-stream', 0, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855', NULL, 'archived', 'not_displayed', 'design reference, never shipped', NULL::timestamptz),
       ('img-vehicle-ai-renders', 'image/jpeg', 585871, 'f3c0afd3a68cd348ab75a1dd7ae56499cd5f56589f52343781bdfc2a109e2827', NULL, 'draft', 'not_displayed', 'AI-generated, pending owner decision (8 decisions)', NULL::timestamptz),
       ('studio-stage-hero', 'image/webp', 196270, '5394ae4af2a68019a28802259909a3d25f111f522cc8c91d23e4fbcc2ffffc69', 'project_generated', 'draft', 'displayed', 'PROJECT-GENERATED: the prompt that produced it is recorded in docs/licenses/images.json (asset studio-stage-hero, producedAt 2026-12-10); no third-party image, no marque.', '2026-12-14'::timestamptz),
@@ -227,8 +228,8 @@ BEGIN
         -- refused, and the approval needs a named actor and a confidence. The
         -- actor is the inert verifier above; the confidence is 100 because the
         -- licence is the owner's own decision about his own or the project's own
-        -- picture, or a public-domain fact, not a judgement about someone
-        -- else's terms.
+        -- picture, or a public-domain fact, not a judgement about someone else's
+        -- terms.
         PERFORM public.fn_approve_verified('asset_licenses', v_licence, 100, v_verifier, v_asset.reason);
       END IF;
     END IF;
@@ -264,34 +265,13 @@ WHERE m.display_status = 'displayed'
 
 -- Down Migration
 -- The rows, the licences and the actor this migration created go back with it.
--- The display columns are cleared first: the guard refuses a row that is still
--- `displayed` while its licence is being removed.
-UPDATE media_assets
-SET display_status = 'not_displayed',
-    display_verified_by = NULL,
-    display_verified_at = NULL
-WHERE storage_key IN (
-    'img-home-hero-render-v3',
-    'img-home-hero-render-v2-superseded',
-    'img-home-hero-render-v1',
-    'img-home-hero',
-    'img-home-section-cards',
-    'img-design-reference-crops',
-    'img-vehicle-ai-renders',
-    'studio-stage-hero',
-    'cars-pass-images',
-    'studio-wheel-images',
-    'img-home-hero-render-v4',
-    'img-home-hero-render-v5',
-    'img-home-hero-render-v6',
-    'img-home-hero-render-v7',
-    'map-world-ne-110m');
 UPDATE media_assets SET license_id = NULL WHERE storage_key IN (
     'img-home-hero-render-v3',
     'img-home-hero-render-v2-superseded',
     'img-home-hero-render-v1',
     'img-home-hero',
     'img-home-section-cards',
+    'img-home-hero-generated-candidates',
     'img-design-reference-crops',
     'img-vehicle-ai-renders',
     'studio-stage-hero',
@@ -309,6 +289,7 @@ DELETE FROM media_assets WHERE storage_key IN (
     'img-home-hero-render-v1',
     'img-home-hero',
     'img-home-section-cards',
+    'img-home-hero-generated-candidates',
     'img-design-reference-crops',
     'img-vehicle-ai-renders',
     'studio-stage-hero',

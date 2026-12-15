@@ -209,6 +209,64 @@ Natural Earth map (PUBLIC-DOMAIN). The five AI renders are withheld until the ow
 rollback (`-- Down Migration` in 0019) drops the columns and the guard and restores each archived
 row to the status it held before, which it records in the note it wrote.
 
+## 10. ShareAlike is refused everywhere (Order 018, 2026-12-14)
+
+CC-BY-SA is refused for images and for 3D models, and the refusal is not a scoring penalty: a
+CC-BY-SA work is not used at all, anywhere.
+
+The reason is the derivative, not the attribution. Every step this project takes on an asset makes
+one: the upload pipeline re-encodes to WebP at three widths, the studio crops and recolours, the 3D
+optimiser decimates to half the triangles and re-imports the result to check it. ShareAlike requires
+the derivative to be licensed under the same terms, so one CC-BY-SA image would put the whole
+platform under ShareAlike, and a commercial platform cannot be. Attribution is what CC-BY asks for
+and it is honoured (section 4); CC-BY-SA asks for more than a credit line, and the answer is no.
+The non-commercial (NC) and no-derivative (ND) classes, and their combinations, are refused for the
+same reason: the platform is commercial, and the studio and the pipeline modify the work.
+
+### The policy, in one file
+
+`tools/licenses/license-policy.json` holds the two allow-lists and the refused classes.
+`tools/licenses/license-policy.mjs` normalizes a type (`project_generated` and `PROJECT-GENERATED`
+are one type) and returns the verdict with the reason.
+
+| Scope   | Allowed                                                                                               | Refused                                                      |
+| ------- | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `media` | `CC0-1.0`, `CC-BY-4.0`, `Pexels`, `Unsplash`, `PROJECT-GENERATED`, `OWNER-GENERATED`, `PUBLIC-DOMAIN` | ShareAlike, non-commercial, no-derivative, and anything else |
+| `fonts` | `OFL-1.1`                                                                                             | the same three classes                                       |
+
+The `fonts` scope exists because the repo self-hosts OFL fonts (`docs/licenses/fonts.json`) and
+Order 018's list is about images and 3D. OFL is not share-alike for the pages that render the font,
+and a font never becomes a `media_assets` row, which is why the database allow-list below covers the
+media scope only. Widening or narrowing the fonts scope is the owner's call.
+
+### The four places it is enforced
+
+1. **The upload API**: `apps/api/src/media/media-upload.service.ts`, `ALLOWED_LICENSE_TYPES`. A
+   refused type is a `400 UNKNOWN_LICENSE_TYPE` before the image is decoded or stored. The API's
+   `LicensesService.isApproved()` asks the same question when it decides what to serve, so a legacy
+   row cannot slip through on its status columns alone.
+2. **The asset-file gate**: `tools/licenses/check-licenses.mjs` (`pnpm check:licenses`). It used to
+   ask only "is this file listed in a table". It now also asks "does the record name a type its
+   scope allows", and fails the build when a record is missing its type, carries a refused class or
+   names something unknown.
+3. **The database**: migration `0018_cc_by_sa_rejected.sql`. `license_is_approved()` now requires a
+   type on the allow-list, so a refused licence can never be approved and its content can never be
+   published; `ck_license_type_refused` refuses a refused class at INSERT and UPDATE. The
+   constraint is a refusal and not a closed list because `asset_licenses` also carries licences that
+   are not media licences (`proprietary-source` for the seed's manufacturer documents, `per-file`
+   for the Wikimedia API, `project_generated` for the 54 catalogue images). See
+   [ADR-0018](../adr/ADR-0018-cc-by-sa-refused.md).
+4. **The sweep**: `scripts/validate-licenses.ts` (`pnpm validate:licenses`). Without a database it
+   checks every record in `docs/licenses/*.json`; with `--database` it reports every
+   `asset_licenses` type in use, how many rows are approved, and what published content sits on a
+   licence the platform cannot honour. It runs in the `quality` and `database` CI jobs.
+
+The image sourcing pipeline (WP16, `scripts/images/license-validator.ts` on
+`feat/m2-wp16-image-pipeline`, now on `feat/vision-phase-a`) allows CC0, CC-BY, Pexels, Unsplash and
+public domain, and refuses CC-BY-SA for the same reason. `tools/licenses/license-check.spec.ts`
+asserts the two lists cannot disagree, about a refused class or about public domain, so the two
+policies stay one policy.
+
 ## Evidence
 
 - `tools/licenses/check-licenses.mjs` — the gate, and its output format.
@@ -216,6 +274,14 @@ row to the status it held before, which it records in the note it wrote.
 - `docs/reports/ASSET-RIGHTS-AUDIT.md` — the read-only audit that found gaps 1–3 and the logo-check
   limitation (textures inspected, geometry not).
 - `apps/api/src/licenses/licenses.service.ts` — the API read of licence state.
+- `tools/licenses/license-policy.json`, `tools/licenses/license-policy.mjs` — the allow-lists, the
+  refused classes, and the verdict function the gate and the sweep share.
+- `packages/db/migrations/0018_cc_by_sa_rejected.sql` — `license_is_approved()`,
+  `ck_license_type_refused`, and the down migration.
+- `packages/db/tests/license_is_approved.test.ts` — the database half, including the case where the
+  CHECK constraint is taken away and the function still refuses.
+- [ADR-0018](../adr/ADR-0018-cc-by-sa-refused.md) — the decision and why the constraint is a
+  refusal rather than a closed list.
 
 ## Order 016 — the licence allow-list for sourced images
 
@@ -232,6 +298,11 @@ code is `scripts/images/license-validator.ts`; its tests are
 | CC-BY            | ✅         | ✅           | ✅ (footer)      |
 | Pexels License   | ✅         | ✅           | ❌ (recommended) |
 | Unsplash License | ✅         | ✅           | ❌ (recommended) |
+| Public domain    | ✅         | ✅           | ❌               |
+
+Public domain is its own row, not a spelling of CC0 (Order 022): a work whose copyright expired or
+never existed is a different fact from a work that carries a CC0 waiver, so the pipeline records
+which one it is and never folds one into the other.
 
 ### Rejected Licenses (Images)
 

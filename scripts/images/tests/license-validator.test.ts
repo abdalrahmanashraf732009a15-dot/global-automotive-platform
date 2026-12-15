@@ -11,7 +11,17 @@ import {
 } from '../license-validator.js';
 
 // Order 016: six accepted forms, six refused forms, three attribution answers.
-const ACCEPTED = ['CC0', 'cc0', 'CC-BY', 'cc-by', 'Pexels License', 'Unsplash License'];
+// Order 022 adds public domain as a seventh accepted form, kept apart from CC0.
+const ACCEPTED = [
+  'CC0',
+  'cc0',
+  'CC-BY',
+  'cc-by',
+  'Pexels License',
+  'Unsplash License',
+  'Public domain',
+  'PD-USGov',
+];
 const REFUSED = ['CC-BY-SA', 'CC-BY-NC', 'CC-BY-ND', 'unknown', 'copyright', 'CC-BY-NC-ND'];
 
 describe('validateImageLicense', () => {
@@ -37,16 +47,25 @@ describe('validateImageLicense', () => {
     }
   });
 
-  it('allows exactly the four licences on the allowed list', () => {
+  it('allows exactly the five licences on the allowed list', () => {
     assert.deepEqual([...ALLOWED_LICENSES].sort(), [
       'cc-by',
       'cc0',
       'pexels license',
+      'public domain',
       'unsplash license',
     ]);
     for (const license of ALLOWED_LICENSES) {
       assert.equal(validateImageLicense(license).ok, true, license);
     }
+  });
+
+  it('keeps public domain apart from CC0 (Order 022)', () => {
+    assert.equal(canonicalizeImageLicense('Public domain'), 'public domain');
+    assert.equal(canonicalizeImageLicense('PD-USGov'), 'public domain');
+    assert.equal(canonicalizeImageLicense('PDM'), 'public domain');
+    assert.notEqual(canonicalizeImageLicense('Public domain'), canonicalizeImageLicense('CC0'));
+    assert.equal(requireAttribution('Public domain'), false);
   });
 
   it('names ShareAlike in the reason, so the refusal is not read as an accident', () => {
@@ -91,9 +110,12 @@ describe('canonicalizeImageLicense', () => {
     assert.equal(canonicalizeImageLicense('CC BY 2.0 de'), 'cc-by');
   });
 
-  it('leaves public domain unknown: it is not on the allow-list', () => {
-    assert.equal(canonicalizeImageLicense('Public domain'), 'unknown');
-    assert.equal(validateImageLicense('Public domain').ok, false);
+  it('accepts public domain as its own type (Order 022 widened the list)', () => {
+    // Order 016 refused it as "not on the allow-list". Order 022 adds it, as its own key: a work
+    // whose copyright expired or never existed is not a CC0 waiver and must not be recorded as one.
+    assert.equal(canonicalizeImageLicense('Public domain'), 'public domain');
+    assert.deepEqual(validateImageLicense('Public domain'), { ok: true });
+    assert.notEqual(canonicalizeImageLicense('Public domain'), canonicalizeImageLicense('CC0'));
   });
 
   it('refuses ShareAlike however the source spells it', () => {

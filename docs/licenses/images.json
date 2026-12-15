@@ -7,6 +7,7 @@
       "author": "Supplied by the project owner in chat on 2026-12-10 at 02:46 Cairo, 1916x821",
       "sourceUrl": null,
       "license": "Generated render supplied for this project; no third-party image, no stock photograph, no marque mark",
+      "licenseType": "PROJECT-GENERATED",
       "commercialUseAllowed": "GENERATED IN-HOUSE: no third-party rights involved",
       "attributionRequired": false,
       "retrievedAt": "2026-12-10",
@@ -37,6 +38,7 @@
       "author": "Supplied by the project owner in chat on 2026-12-10 at 02:36 Cairo, native 1672x941",
       "sourceUrl": null,
       "license": "Generated render supplied for this project; no third-party image, no stock photograph, no marque mark",
+      "licenseType": "PROJECT-GENERATED",
       "commercialUseAllowed": "GENERATED IN-HOUSE: no third-party rights involved",
       "attributionRequired": false,
       "retrievedAt": "2026-12-10",
@@ -66,6 +68,7 @@
       "author": "Generated with the image tool for this project",
       "sourceUrl": null,
       "license": "Machine-generated for this project; no third-party image, no stock photograph, no marque mark",
+      "licenseType": "PROJECT-GENERATED",
       "commercialUseAllowed": "GENERATED IN-HOUSE: no third-party rights involved",
       "attributionRequired": false,
       "retrievedAt": "2026-12-10",
@@ -95,6 +98,7 @@
       "author": "Project owner (his own original production; statement received 2026-12-06 at 21:43 Cairo, not legally verified)",
       "sourceUrl": null,
       "license": "UNKNOWN: owner-authored by his statement; no licence text exists",
+      "licenseType": "OWNER-GENERATED",
       "commercialUseAllowed": "UNKNOWN",
       "attributionRequired": false,
       "retrievedAt": "2026-12-06",
@@ -147,6 +151,7 @@
       "author": "Project owner (his own original production; statement received 2026-12-06, not legally verified)",
       "sourceUrl": null,
       "license": "UNKNOWN: owner-authored by his statement; no licence text exists",
+      "licenseType": "OWNER-GENERATED",
       "commercialUseAllowed": "UNKNOWN",
       "attributionRequired": false,
       "retrievedAt": "2026-12-06",
@@ -170,6 +175,7 @@
       "author": "Generated with an image model at the assistant's request; not the owner's work",
       "sourceUrl": null,
       "license": "UNKNOWN: machine-generated candidates; no licence text exists",
+      "licenseType": "PROJECT-GENERATED",
       "commercialUseAllowed": "UNKNOWN",
       "attributionRequired": false,
       "retrievedAt": "2026-12-06",
@@ -187,6 +193,7 @@
       "author": "Project owner (the reference design PDF he supplied; crops made in this repo)",
       "sourceUrl": null,
       "license": "UNKNOWN: owner-supplied reference design; no licence text exists",
+      "licenseType": "OWNER-GENERATED",
       "commercialUseAllowed": "UNKNOWN",
       "attributionRequired": false,
       "retrievedAt": "2026-12-09",
@@ -224,6 +231,7 @@
       "author": "Machine-generated in this project with the image tool; prompt per file recorded in apps/web/public/images/vehicles/ai/manifest.json",
       "sourceUrl": null,
       "license": "UNKNOWN: generated output, no licence text exists",
+      "licenseType": "PROJECT-GENERATED",
       "commercialUseAllowed": "UNKNOWN",
       "attributionRequired": false,
       "retrievedAt": "2026-12-09",
@@ -242,6 +250,7 @@
     },
     {
       "id": "studio-stage-hero",
+      "licenseType": "PROJECT-GENERATED",
       "files": ["apps/web/public/models/stage-hero.webp"],
       "kind": "generated-image",
       "producedAt": "2026-12-10",
@@ -250,6 +259,7 @@
     },
     {
       "id": "cars-pass-images",
+      "licenseType": "PROJECT-GENERATED",
       "files": [
         "apps/web/public/cars/car-audi-a3-sedan-35-tfsi-2025-de-4b61d47a.jpg",
         "apps/web/public/cars/car-audi-a5-sedan-2026-de-cc793134.jpg",
@@ -312,6 +322,7 @@
     },
     {
       "id": "studio-wheel-images",
+      "licenseType": "PROJECT-GENERATED",
       "files": [
         "apps/web/public/studio/wheel-vspec.webp",
         "apps/web/public/studio/wheel-aeroblade.webp",
@@ -344,6 +355,7 @@
       ],
       "source": "Supplied by the owner (عبدالرحمن اشرف) on 2026-12-10 03:11 as hero-car-dark-v2.png",
       "licence": "Owner-supplied asset for this project; not a stock image and not for redistribution.",
+      "licenseType": "OWNER-GENERATED",
       "note": "Illustrative render of the hero car on a near-black studio floor, supplied by the owner as the home hero. Placed as one full-bleed layer at its own 1916x766 aspect: no crop, no stretch, no mask, no wash. The RTL files are the same picture mirrored for the Arabic locale; the mobile files are the same picture scaled.",
       "dimensions": {
         "width": 1916,
@@ -371,6 +383,7 @@
       ],
       "source": "Supplied by the owner on 2026-12-10 10:42 as hero-car-lit-v2.png",
       "licence": "Owner-supplied asset for this project; not a stock image and not for redistribution.",
+      "licenseType": "OWNER-GENERATED",
       "note": "Illustrative render of the hero car on a lit studio stage: a blue light pool behind the car, an overhead key, a rim light on the shoulder and roof line, a soft floor reflection and a faint turntable ring, with the left side near-black so the copy and the stat labels sit on it. Placed as one full-bleed layer at its own 1916x766 aspect: no crop, no stretch, no mask, no wash. The RTL files are the same picture mirrored for the Arabic locale; the mobile files are the same picture scaled, not cropped.",
       "dimensions": {
         "width": 1916,
@@ -399,6 +412,7 @@
       ],
       "source": "Supplied by the owner on 2026-12-10 10:52 as hero-car-lit-v3.png",
       "licence": "Owner-supplied asset for this project; not a stock image and not for redistribution.",
+      "licenseType": "OWNER-GENERATED",
       "note": "Same framing as v5 with the lighting brought down: the pool behind the car at 76 mean instead of 88 and the floor reflection at 35 instead of 75, the car left at 113 so it stays the brightest thing in the frame, and the left side unchanged at 1 so the copy and stat labels sit on near-black. One full-bleed layer at its own 1916x766 aspect: no crop, no stretch, no mask, no wash. RTL mirrored, mobile scaled.",
       "dimensions": {
         "width": 1916,
@@ -415,6 +429,7 @@
       "title": "Home hero render, feathered pool, car scaled to the reference (1916x766, 5:2)",
       "source": "Owner-supplied render hero-car-lit-v3.png (2026-12-10 10:52), retouched in-house on 2026-12-10 10:55 at the owner's instruction",
       "licence": "Owner-supplied asset for this project; not a stock image and not for redistribution.",
+      "licenseType": "OWNER-GENERATED",
       "note": "Three measured changes against the owner's ref-01 crop: the light pool behind the car is flattened outside the car (Gaussian 52 behind a feathered car mask) so the top-right of the band carries no visible edge; the whole frame is scaled to 92 percent anchored on the right edge, which moves the nose from x 636 to x 700 at 1440 while the tail holds near x 1321; and the floor streak is multiplied down by up to 40 percent toward the bottom-right corner. One full-bleed layer at its own 1916x766 aspect: no crop, no stretch, no CSS mask, no wash. RTL mirrored, mobile scaled.",
       "dimensions": {
         "width": 1916,
@@ -443,6 +458,7 @@
       "title": "World outline, Natural Earth 1:110m countries, equirectangular",
       "source": "Natural Earth, ne_110m_admin_0_countries (geojson), retrieved 2026-12-10",
       "licence": "Public domain. Natural Earth data is free to use with no permission, no attribution and no fee required.",
+      "licenseType": "PUBLIC-DOMAIN",
       "note": "Converted to a single SVG path in an equirectangular projection over a 1000x500 viewBox, so a market pin is simply its longitude and latitude as percentages. The page draws pins only for the markets the catalogue documents.",
       "dimensions": {
         "width": 1000,

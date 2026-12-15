@@ -59,9 +59,10 @@ INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256
  ('10000000-0000-0000-0000-000000000001','k/evidence.pdf','application/pdf',1,repeat('a',64)),
  ('10000000-0000-0000-0000-000000000002','k/model.glb','model/gltf-binary',1,repeat('b',64)),
  ('10000000-0000-0000-0000-000000000003','k/photo.jpg','image/jpeg',1,repeat('c',64));
--- approved licence
+-- approved licence. The type is a real one from the allow-list in migration 0018:
+-- since then license_is_approved() refuses a type the platform cannot honour.
 INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, evidence_media_asset_id)
- VALUES ('20000000-0000-0000-0000-000000000001','TEST-LICENSE','https://example.test/l','Test source',true,'10000000-0000-0000-0000-000000000001');
+ VALUES ('20000000-0000-0000-0000-000000000001','CC-BY-4.0','https://example.test/l','Test source',true,'10000000-0000-0000-0000-000000000001');
 SELECT fn_approve_verified('asset_licenses','20000000-0000-0000-0000-000000000001',90,
  '00000000-0000-0000-0000-000000000001','constraint-test fixture');
 -- unverified licence

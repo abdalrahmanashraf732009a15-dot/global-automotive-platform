@@ -6,7 +6,9 @@
  * carry the same licence. A commercial site cannot be ShareAlike, so a CC-BY-SA image cannot be
  * used at all. Four licences are allowed and everything else is refused:
  *
- *   allowed   CC0 · CC-BY (attribution in the footer) · Pexels License · Unsplash License
+ *   allowed   CC0 · CC-BY (attribution in the footer) · Pexels License · Unsplash License ·
+ *             public domain (its own type, added by Order 022: a work whose copyright expired or
+ *             never existed is not a CC0 waiver, so the two are never merged)
  *   refused   CC-BY-SA · CC-BY-NC · CC-BY-ND · CC-BY-NC-SA · CC-BY-NC-ND · unknown · copyright
  *
  * `canonicalizeImageLicense` exists because the sources report a licence as a display name
@@ -25,6 +27,7 @@ export type ImageLicense =
   | 'cc-by-nc-nd'
   | 'pexels license'
   | 'unsplash license'
+  | 'public domain'
   | 'copyright'
   | 'unknown';
 
@@ -34,6 +37,7 @@ export const ALLOWED_LICENSES: ReadonlySet<string> = new Set([
   'cc-by',
   'pexels license',
   'unsplash license',
+  'public domain',
 ]);
 
 /** Order 016: refused, with the reason recorded in docs/architecture/image-licensing.md. */
@@ -51,8 +55,10 @@ export const REJECTED_LICENSES: ReadonlySet<string> = new Set([
  * Resolve a licence display name to its canonical key. Anything the gate does not recognise is
  * `unknown`, which is refused: an unrecognised licence is not a permissive one.
  *
- * Public domain is deliberately not mapped to CC0. It is a copyright status rather than a
- * licence, it is not on Order 016's allow-list, and widening the allow-list is the owner's call.
+ * Public domain is its own key, never CC0 (Order 022). A work whose copyright expired or never
+ * existed is a different fact from a work that carries a CC0 waiver, and a record has to say which
+ * one it is; folding the first into the second would lose that. Order 016's list did not carry it,
+ * Order 022 widened the list to include it.
  */
 export function canonicalizeImageLicense(raw: string): ImageLicense {
   const value = (raw ?? '')
@@ -72,6 +78,17 @@ export function canonicalizeImageLicense(raw: string): ImageLicense {
   }
   if (value.includes('all rights reserved') || value.includes('copyright')) {
     return 'copyright';
+  }
+  // Public domain, kept apart from CC0 on purpose (Order 022).
+  if (
+    value.includes('public domain') ||
+    value.includes('public-domain') ||
+    value === 'pd' ||
+    value.startsWith('pd-') ||
+    value.startsWith('pd ') ||
+    value === 'pdm'
+  ) {
+    return 'public domain';
   }
   if (/^cc[- ]?0\b/.test(value) || /^cc[- ]?zero\b/.test(value)) {
     return 'cc0';
@@ -102,14 +119,14 @@ export function validateImageLicense(license: string): LicenseVerdict {
   if (REJECTED_LICENSES.has(canonical)) {
     return {
       ok: false,
-      reason: `license '${license}' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash)`,
+      reason: `license '${license}' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)`,
     };
   }
 
   if (!ALLOWED_LICENSES.has(canonical)) {
     return {
       ok: false,
-      reason: `license '${license}' unknown (must be CC0/CC-BY/Pexels/Unsplash)`,
+      reason: `license '${license}' unknown (must be CC0/CC-BY/Pexels/Unsplash/public domain)`,
     };
   }
 

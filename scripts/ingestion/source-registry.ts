@@ -65,10 +65,12 @@ export const SOURCES: readonly SourceDefinition[] = [
     key: 'wikimedia-commons',
     name: 'Wikimedia Commons API',
     url: 'https://commons.wikimedia.org/w/api.php',
-    license: 'Per file, read from the file itself: CC0, public domain, CC BY or CC BY-SA',
+    license: 'Per file, read from the file itself: CC0, public domain or CC BY',
     terms:
-      'MediaWiki action API. Attribution is required for CC BY and CC BY-SA, so the client returns ' +
-      'the licence and the artist with every hit and refuses anything outside the allow-list.',
+      'MediaWiki action API. Attribution is required for CC BY, so the client returns the licence ' +
+      'and the artist with every hit and refuses anything outside the allow-list. CC BY-SA is ' +
+      'refused too (Order 018, 2026-12-14): a reused file is a derivative, and ShareAlike would ' +
+      'spread to the platform.',
     notes:
       'Metadata only. This pipeline never copies an image into the database: an image needs an ' +
       'asset_licenses row that a person verified, and that is not ingestion work.',

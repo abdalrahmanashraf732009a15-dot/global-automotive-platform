@@ -1,0 +1,11 @@
+image: 0f42c5bac0d841598faeb818e856771f
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a\n\n— seer\n\neS _.\n\n> ww,\n\n4\n\nzs\n\nAbY\n\n[ ||\n\nhi\n\nyt) a\n\nA\n\n~~\n\n=\n\nPane\n\nHh\n\n)\n\nee\n\nad |'
+attempt region=full scale=1.00 psm=6 -> 'at A ae\nf N\nf\n/\n| :\n——— — |\nhee\ni\n: i\nhi\n— /)\n\\ yg =<. y\n~ I “se ce iF IN,\n= Mm\ns “=~ Ss , f | )'
+attempt region=bottom-band scale=1.00 psm=11 -> 'A\n\n~\n\nee\n\n)'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'a: &: _—-——lC Cri\nyd ;\n\na yd\n\na\n~S\n<—\nes, =\n>\n~~'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '- yy : _— a us = ,'
+joined ocr text: 'a\n\n— seer\n\neS _.\n\n> ww,\n\n4\n\nzs\n\nAbY\n\n[ ||\n\nhi\n\nyt) a\n\nA\n\n~~\n\n=\n\nPane\n\nHh\n\n)\n\nee\n\nad | at A ae\nf N\nf\n/\n| :\n——— — |\nhee\ni\n: i\nhi\n— /)\n\\ yg =<. y\n~ I “se ce iF IN,\n= Mm\ns “=~ Ss , f | ) A\n\n~\n\nee\n\n) a: &: _—-——lC Cri\nyd ;\n\na yd\n\na\n~S\n<—\nes, =\n>\n~~ - yy : _— a us = ,'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

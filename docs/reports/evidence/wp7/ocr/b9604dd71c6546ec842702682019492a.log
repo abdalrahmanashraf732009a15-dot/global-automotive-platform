@@ -1,0 +1,11 @@
+image: b9604dd71c6546ec842702682019492a
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '> is\n\n“)\n\nny es\n\n\\\n\n—\n\nV7 N\n\n\\\n\n\\.\n\nf\\'
+attempt region=full scale=1.00 psm=6 -> 'oT\n[iad \\\n‘ > a SS ge b\n: Se a Zi “i 4\nKA ‘ Gin. a\nan . ¥ 4\n\\ a i og 5 | vis'
+attempt region=bottom-band scale=1.00 psm=11 -> 'a'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '™ i ir Ani eta nth =\n= Sag, ae, tats ete.\nwaa Mite, dls Seu .\niy _ 5 eed }\n= cea, ‘ J\nwag = as K gr ‘\n~~\nz ¢\n\\ :'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '> is\n\n“)\n\nny es\n\n\\\n\n—\n\nV7 N\n\n\\\n\n\\.\n\nf\\ oT\n[iad \\\n‘ > a SS ge b\n: Se a Zi “i 4\nKA ‘ Gin. a\nan . ¥ 4\n\\ a i og 5 | vis a ™ i ir Ani eta nth =\n= Sag, ae, tats ete.\nwaa Mite, dls Seu .\niy _ 5 eed }\n= cea, ‘ J\nwag = as K gr ‘\n~~\nz ¢\n\\ :'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

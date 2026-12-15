@@ -1,0 +1,11 @@
+image: de6ed136c13b441993b2e7017f4f61bb
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'i \\e\n\nyy'
+attempt region=full scale=1.00 psm=6 -> 'ro =?\n| 4'
+attempt region=bottom-band scale=1.00 psm=11 -> 'J-'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'i\nF\n| a'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'a'
+joined ocr text: 'i \\e\n\nyy ro =?\n| 4 J- i\nF\n| a a'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

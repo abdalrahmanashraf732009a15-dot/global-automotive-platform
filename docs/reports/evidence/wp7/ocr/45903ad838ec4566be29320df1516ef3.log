@@ -1,0 +1,11 @@
+image: 45903ad838ec4566be29320df1516ef3
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '—_——.\n\neae\n\n:'
+attempt region=full scale=1.00 psm=6 -> 'fl i\ni ae. x\nf \\\n(\n: \\ ,\naU'
+attempt region=bottom-band scale=1.00 psm=11 -> '—\n\n—\n\n——\n\noe'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'k'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'k'
+joined ocr text: '—_——.\n\neae\n\n: fl i\ni ae. x\nf \\\n(\n: \\ ,\naU —\n\n—\n\n——\n\noe k k'
+plate rule: None
+verdict: rejected:placeholder
+notes: flat image (std 8.24, edge 1.52)

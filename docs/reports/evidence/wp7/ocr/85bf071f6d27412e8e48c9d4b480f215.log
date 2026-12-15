@@ -1,0 +1,11 @@
+image: 85bf071f6d27412e8e48c9d4b480f215
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '>,\n\nre\n\noN\n\n_\n\n= =\n\n\\ EE'
+attempt region=full scale=1.00 psm=6 -> 'ms 7 \\\nArn N\n= al =\n‘ @ hw a < ai }\n=Ii_ 4 J'
+attempt region=bottom-band scale=1.00 psm=11 -> 'ay\n\n>\n\n6)\n\nioe'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'a'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'a'
+joined ocr text: '>,\n\nre\n\noN\n\n_\n\n= =\n\n\\ EE ms 7 \\\nArn N\n= al =\n‘ @ hw a < ai }\n=Ii_ 4 J ay\n\n>\n\n6)\n\nioe a a'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

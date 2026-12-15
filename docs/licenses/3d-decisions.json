@@ -1,0 +1,41 @@
+{
+  "note": "The supervisor's grade decision for every 3D model WP7 selected (orders 014 and 023). A catalog-grade model may be published; a demo-grade model may only appear in an internal demo. scripts/lint-demo-grade.sh and apps/web/tests/3d-publish.test.ts refuse a published model that has no matching record here, so this file is the licence-to-publish register, not a comment.",
+  "decidedBy": "المسؤول",
+  "decidedAt": "2026-12-14",
+  "orders": ["014", "023"],
+  "decisions": [
+    {
+      "uid": "84a92c8e57344dfc8ac175438267f51c",
+      "brand": "honda",
+      "model": "civic",
+      "title": "2023 Honda civic type r",
+      "grade": "catalog-grade",
+      "use": "published",
+      "license": "CC-BY",
+      "attributionRequired": true,
+      "reason": "a real studio render of the car, an interior in the GLB, a stated 2023 model year, CC-BY, free, mesh clean"
+    },
+    {
+      "uid": "8a3267c9972e4b638a3d5cc7e049211b",
+      "brand": "lexus",
+      "model": "rx",
+      "title": "2023 Lexus RX500h F Sport",
+      "grade": "demo-grade",
+      "use": "internal-demo",
+      "license": "CC-BY",
+      "attributionRequired": true,
+      "reason": "a real render with an interior in the GLB and a stated 2023 model year; the shading is flat enough that it is demo only"
+    },
+    {
+      "uid": "d36a29d57bba4eb1a09077030e7dafa3",
+      "brand": "nissan",
+      "model": "patrol",
+      "title": "Nissan Patrol VTC 2019",
+      "grade": "demo-grade",
+      "use": "internal-demo",
+      "license": "CC-BY",
+      "attributionRequired": true,
+      "reason": "a real render with an interior in the GLB and a stated 2019 model year; flat shading and no reflections, so demo only"
+    }
+  ]
+}

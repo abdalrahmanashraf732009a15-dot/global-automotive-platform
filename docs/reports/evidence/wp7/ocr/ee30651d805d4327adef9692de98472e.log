@@ -1,0 +1,11 @@
+image: ee30651d805d4327adef9692de98472e
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'YL LL aa\n\na}\n\n0\n\ny!\n\n———\n\n—\n\n——\n\n—<—S\n\n<=\n\ner a\n\n)\n\n|\n\n\\\n\nSSN\n\n\\\\\n\ni\n\n\\)\n\n—'
+attempt region=full scale=1.00 psm=6 -> 'ea ZA ee eee oa a ———— ee | sau :\ny 5a a e $$ Cw ec Ge So\neh 5 ace rd se ‘oy fei ue aa i'
+attempt region=bottom-band scale=1.00 psm=11 -> 'iD\n\n\\\n\n\\\n\nDN\n\na\n\n}))\n\n—\n\n_—\n\nar'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'ime NK\new | (Ow\nbin.® ee eer as cE sion\n5 iY . iy) / ial ail a 2\noe a: ee Sn aed ae tes ~'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'YL LL aa\n\na}\n\n0\n\ny!\n\n———\n\n—\n\n——\n\n—<—S\n\n<=\n\ner a\n\n)\n\n|\n\n\\\n\nSSN\n\n\\\\\n\ni\n\n\\)\n\n— ea ZA ee eee oa a ———— ee | sau :\ny 5a a e $$ Cw ec Ge So\neh 5 ace rd se ‘oy fei ue aa i iD\n\n\\\n\n\\\n\nDN\n\na\n\n}))\n\n—\n\n_—\n\nar ime NK\new | (Ow\nbin.® ee eer as cE sion\n5 iY . iy) / ial ail a 2\noe a: ee Sn aed ae tes ~'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 39.67 of 255

@@ -1,0 +1,11 @@
+image: a57419775930479492b058b4bcfe8549
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> "\\'\n\nCer\n\n-\n\neS"
+attempt region=full scale=1.00 psm=6 -> 'YS\n4 2\n,. a?\n| REE = :\ni =? Sz Ly i\n- Lal .\n=a ea es SS har'
+attempt region=bottom-band scale=1.00 psm=11 -> 'at'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'ee "Rn ~ ‘ — - — =\n> a ae ee b = Br ='
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '\\\'\n\nCer\n\n-\n\neS YS\n4 2\n,. a?\n| REE = :\ni =? Sz Ly i\n- Lal .\n=a ea es SS har at ee "Rn ~ ‘ — - — =\n> a ae ee b = Br ='
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

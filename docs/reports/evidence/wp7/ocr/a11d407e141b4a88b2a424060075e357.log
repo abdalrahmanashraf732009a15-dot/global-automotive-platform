@@ -1,0 +1,11 @@
+image: a11d407e141b4a88b2a424060075e357
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'ie\n\noe\n\nTet\n\no\n\no\n\nq\n\noe\n\na\n\nA\n\nc\n\n-\n\na\n\n:\n\nve\n\ni\n\n7\n\n-\n\n_\n\neS\n\nc\n\nS\n\n.\n\ni\n\neS\n\n-\n\na\n\na\n\n-\n\na\n\ne\n\n:\n\no\n\noo\n\n-\n\na\n\noe\n\n2\n\na\n\n|\n\ne\n\n-\n\na\n\n-\n\n-\n\n-\n\n.\n\no\n\ni\n\na\n\nSe\n\nce\n\na\n\nat\n\n7\n\ni\n\ny\n\nan\n\n= *\n\nSn\n\navenot\n\n7\n\ny\n\n2\n\n2\n\n2\n\n:\n\n:\n\na\n\na\n\n|\n\nLo\n\nce\n\nZ\n\n2\n\na\n\nS\n\na\n\nae\n\n5\n\na\n\n-\n\n-\n\nLe\n\na\n\n2\n\nio\n\n|\n\n-\n\nco\n\n]\n\nA\n\n.\n\nae\n\na\n\na\n\na\n\n:\n\nae\n\na\n\nS\n\n:\n\na\n\n;\n\nG\n\nZ\n\na\n\na\n\na\n\noe\n\n-\n\nS\n\na\n\nsata Hae\n\noS\n\ne'
+attempt region=full scale=1.00 psm=6 -> '— le\nLU FF\n4 ees —\ni fi .\nOrt am), D2\n—_—\ni _—\n_—— 7”\n,\nI\n\\\n~\nPay\n_ = 8\n_ a\nCk  -'
+attempt region=bottom-band scale=1.00 psm=11 -> 'f\n\nmy\n\nm\n\n=\n\n5\n\na\n\n('
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'ie\n\noe\n\nTet\n\no\n\no\n\nq\n\noe\n\na\n\nA\n\nc\n\n-\n\na\n\n:\n\nve\n\ni\n\n7\n\n-\n\n_\n\neS\n\nc\n\nS\n\n.\n\ni\n\neS\n\n-\n\na\n\na\n\n-\n\na\n\ne\n\n:\n\no\n\noo\n\n-\n\na\n\noe\n\n2\n\na\n\n|\n\ne\n\n-\n\na\n\n-\n\n-\n\n-\n\n.\n\no\n\ni\n\na\n\nSe\n\nce\n\na\n\nat\n\n7\n\ni\n\ny\n\nan\n\n= *\n\nSn\n\navenot\n\n7\n\ny\n\n2\n\n2\n\n2\n\n:\n\n:\n\na\n\na\n\n|\n\nLo\n\nce\n\nZ\n\n2\n\na\n\nS\n\na\n\nae\n\n5\n\na\n\n-\n\n-\n\nLe\n\na\n\n2\n\nio\n\n|\n\n-\n\nco\n\n]\n\nA\n\n.\n\nae\n\na\n\na\n\na\n\n:\n\nae\n\na\n\nS\n\n:\n\na\n\n;\n\nG\n\nZ\n\na\n\na\n\na\n\noe\n\n-\n\nS\n\na\n\nsata Hae\n\noS\n\ne — le\nLU FF\n4 ees —\ni fi .\nOrt am), D2\n—_—\ni _—\n_—— 7”\n,\nI\n\\\n~\nPay\n_ = 8\n_ a\nCk  - f\n\nmy\n\nm\n\n=\n\n5\n\na\n\n('
+plate rule: None
+verdict: valid:clean
+notes: no watermark detected; real image, mixed background

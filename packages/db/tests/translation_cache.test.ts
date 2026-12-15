@@ -114,7 +114,42 @@ test('the table exists with the unit key and the refusal constraints', async () 
 });
 
 test('the 200 sample rows go in, and a re-run is an upsert rather than a duplicate', async () => {
-  for (const row of artifact.rows) await insertRow(row);
+  /* Inserted one at a time, exactly as the pipeline writes them, and each row points at the
+     row that already carried its sentence. This is the property the order asked for: reuse
+     inside one run, not only between runs. */
+  for (const row of artifact.rows) {
+    const shared = await client.query<{ id: string }>(
+      `SELECT id FROM translation_cache WHERE source_hash = $1 AND target_locale = $2
+        ORDER BY created_at ASC LIMIT 1`,
+      [row.sourceHash, row.targetLocale],
+    );
+    const result = await client.query(
+      `INSERT INTO translation_cache (
+         entity_type, entity_key, field, source_locale, target_locale, source_text, source_hash,
+         translated_text, provider, glossary_version, glossary_hits, untranslated_tokens,
+         reused_from, source_id, source_url, source_retrieved_at
+       ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)`,
+      [
+        row.entityType,
+        row.entityKey,
+        row.field,
+        row.sourceLocale,
+        row.targetLocale,
+        row.sourceText,
+        row.sourceHash,
+        row.translatedText,
+        row.provider,
+        row.glossaryVersion,
+        row.glossaryHits,
+        row.untranslatedTokens,
+        shared.rows[0]?.id ?? null,
+        sourceId,
+        row.sourceUrl,
+        row.sourceRetrievedAt,
+      ],
+    );
+    assert.equal(result.rowCount, 1);
+  }
   const first = await client.query<{ n: string }>(
     'SELECT count(*)::text AS n FROM translation_cache',
   );
@@ -146,6 +181,27 @@ test('the 200 sample rows go in, and a re-run is an upsert rather than a duplica
     'SELECT count(*)::text AS n FROM translation_cache',
   );
   assert.equal(second.rows[0].n, '200', 'a re-run duplicated the sample');
+});
+
+test('the sample shares one row per sentence instead of one per configuration', async () => {
+  const shared = await client.query<{ n: string }>(
+    'SELECT count(*)::text AS n FROM translation_cache WHERE reused_from IS NOT NULL',
+  );
+  assert.ok(Number(shared.rows[0].n) > 0, 'no row points at the row it was copied from');
+  const sentences = await client.query<{ n: string }>(
+    'SELECT count(DISTINCT source_hash)::text AS n FROM translation_cache',
+  );
+  assert.ok(
+    Number(sentences.rows[0].n) < 200,
+    'every unit has its own sentence, so the sample never exercised reuse',
+  );
+  const split = await client.query<{ n: string }>(
+    `SELECT count(*)::text AS n FROM (
+       SELECT source_hash FROM translation_cache
+        GROUP BY source_hash HAVING count(DISTINCT translated_text) > 1
+     ) split`,
+  );
+  assert.equal(split.rows[0].n, '0', 'one sentence has more than one Arabic rendering');
 });
 
 test('it refuses a duplicate unit, a blank sentence, a same-locale pair, a bad hash and an invented provider', async () => {

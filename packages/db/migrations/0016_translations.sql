@@ -21,7 +21,10 @@
 --   configurations, and forty slightly different Arabic renderings of it is a
 --   catalogue that reads as machine output. `source_hash` is the shared key: a
 --   new unit whose text is already translated reuses that translation and records
---   `reused_from` instead of calling a provider again. `uq_translation_cache_unit`
+--   `reused_from` instead of calling a provider again. That only holds if the writer
+--   inserts as it goes: the sample upserts one row per unit, so the second configuration
+--   carrying "Petrol" sees the first one's row. A writer that batches the whole run and
+--   upserts at the end sees an empty table every time and reuses nothing. `uq_translation_cache_unit`
 --   makes a re-run of the sample an upsert, not a duplicate.
 --
 --   Why a cache and not `translations` (0001): `translations` stores a value per
@@ -98,13 +101,12 @@ CREATE TABLE "translation_cache" (
   CONSTRAINT "ck_translation_cache_locales_differ" CHECK ("source_locale" <> "target_locale"),
   CONSTRAINT "ck_translation_cache_source_hash" CHECK ("source_hash" ~ '^[0-9a-f]{64}$'),
   CONSTRAINT "ck_translation_cache_glossary_hits" CHECK ("glossary_hits" >= 0),
-  CONSTRAINT "ck_translation_cache_provider" CHECK ("provider" IN ('manual', 'glossary', 'google-translate')),
+  CONSTRAINT "ck_translation_cache_provider" CHECK (
+    "provider" IN ('agent-generated', 'manual', 'glossary', 'google-translate')
+  ),
   -- D3: 'verified' is reachable only through fn_approve_verified, which does not
   -- cover this table yet. Refusing it here keeps the one door the one door.
-  CONSTRAINT "ck_translation_cache_verified_needs_the_door" CHECK ("verification_status" <> 'verified'),
-  CONSTRAINT "ck_translation_cache_verified_fields" CHECK (
-    "verification_status" <> 'verified' OR ("verified_by" IS NOT NULL AND "verified_at" IS NOT NULL)
-  )
+  CONSTRAINT "ck_translation_cache_verified_needs_the_door" CHECK ("verification_status" <> 'verified')
 );
 
 COMMENT ON TABLE "translation_cache" IS
@@ -114,7 +116,7 @@ COMMENT ON COLUMN "translation_cache"."entity_key" IS
 COMMENT ON COLUMN "translation_cache"."source_hash" IS
   'sha256 of the trimmed, whitespace-collapsed source_text. Two units with the same sentence share one translation through this column; ix_translation_cache_source_hash serves the lookup.';
 COMMENT ON COLUMN "translation_cache"."provider" IS
-  'manual = a person wrote the sentence (or an exact-match memory entry did, reviewed as text); glossary = composed from glossary.json, which is mechanical and often partial; google-translate = the paid Cloud Translation API, which the owner''s no-paid-services rule keeps off unless a key is supplied and explicitly allowed.';
+  'agent-generated = an AI agent wrote the Arabic into the translation memory (memory/en-ar.json), which is what every row of the 200-unit sample is; manual = a person wrote it, which nothing in this repository can claim yet; glossary = composed mechanically from glossary.json, often partial, and it reports the tokens it could not translate; google-translate = the paid Cloud Translation API, which the owner''s no-paid-services rule keeps off unless a key is supplied and explicitly allowed.';
 COMMENT ON COLUMN "translation_cache"."untranslated_tokens" IS
   'Tokens the glossary could not translate and that were left in Latin script on purpose rather than invented. Empty means full coverage of the words the pipeline knows; it is not a quality claim about the Arabic.';
 COMMENT ON COLUMN "translation_cache"."reused_from" IS

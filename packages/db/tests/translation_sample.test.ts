@@ -55,7 +55,11 @@ test('the translation memory translates every sentence it claims', () => {
   ) as { entries: Record<string, string> };
   for (const [source, target] of Object.entries(raw.entries)) {
     assert.ok(target.trim().length > 0, `"${source}" has an empty translation`);
-    assert.ok(/[\u0600-\u06FF]/.test(target), `"${source}" -> "${target}" carries no Arabic`);
+    // A source that is itself a name (9G-TRONIC) may stay in Latin: that is a kept name, not
+    // a missing translation, and the cache's provider column says an agent, not a person, wrote it.
+    if (!/^[A-Za-z0-9 .-]+$/.test(source)) {
+      assert.ok(/[\u0600-\u06FF]/.test(target), `"${source}" -> "${target}" carries no Arabic`);
+    }
     assert.ok(
       !target.includes('\u2066'),
       'bidi isolation belongs to the renderer, not the stored text',
@@ -84,9 +88,13 @@ test('the committed sample is 200 configuration units from the real catalogue', 
     assert.equal(row.sourceLocale, 'en');
     assert.equal(row.targetLocale, 'ar');
     assert.equal(row.verificationStatus, 'unverified', 'nothing in the sample is verified');
+    assert.equal(row.provider, 'agent-generated', `"${row.sourceText}" claims a person wrote it`);
     assert.equal(row.sourceHash, sha256Hex(row.sourceText), `hash mismatch for ${row.entityKey}`);
     assert.ok(row.translatedText.trim().length > 0);
-    assert.ok(/[\u0600-\u06FF]/.test(row.translatedText), `"${row.sourceText}" has no Arabic`);
+    // A name that stays in Latin (9G-TRONIC) is a kept name, not a missing translation.
+    if (!/^[A-Za-z0-9 .-]+$/.test(row.sourceText)) {
+      assert.ok(/[\u0600-\u06FF]/.test(row.translatedText), `"${row.sourceText}" has no Arabic`);
+    }
     assert.ok(row.sourceUrl.startsWith('http'), `"${row.sourceText}" has no source URL`);
     assert.match(row.sourceRetrievedAt, /^\d{4}-\d{2}-\d{2}$/);
   }

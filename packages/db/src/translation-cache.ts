@@ -9,7 +9,7 @@
  */
 import pg from 'pg';
 
-export type Provider = 'manual' | 'glossary' | 'google-translate';
+export type Provider = 'agent-generated' | 'manual' | 'glossary' | 'google-translate';
 
 export interface TranslationUnit {
   entityType: string;
@@ -232,9 +232,19 @@ export interface SourceCitation {
 }
 
 /**
- * A `data_sources` row per source URL the sample cites, with the proprietary-source
- * licence reading the seed uses (order 010 §0.6: a source with neither a licence nor a
- * recorded reading is refused). Looked up first, so a re-run adds nothing.
+ * A `data_sources` row per source URL the sample cites, with the licence reading that source
+ * actually supports.
+ *
+ * A manufacturer's or importer's specification page is a proprietary document: the platform
+ * reads numbers and option names from it and may not redistribute it. So the row records
+ * `commercial_use_allowed: false`, `modification_allowed: false`, `redistribution_allowed:
+ * false` and `attribution_required: true`, with the publisher named in `attribution_text` —
+ * order 010 §0.6 refuses a source with neither a licence nor a recorded reading, and a reading
+ * that claims rights the document does not grant is worse than no reading at all. (WP21's
+ * `scripts/parts/provenance.ts` is the same shape; it is not on this base yet, so the insert
+ * lives here rather than importing a file this branch does not have.)
+ *
+ * The source is looked up first, so a re-run adds nothing.
  */
 export async function ensureDataSources(citations: SourceCitation[]): Promise<Map<string, string>> {
   const client = new pg.Client({ connectionString: connectionStringOrThrow() });
@@ -255,16 +265,18 @@ export async function ensureDataSources(citations: SourceCitation[]): Promise<Ma
       }
       const retrievedAt =
         citations.find((citation) => citation.sourceUrl === url)?.sourceRetrievedAt ?? null;
+      const publisher = new URL(url).hostname;
       const licence = await client.query<{ id: string }>(
         `INSERT INTO asset_licenses
            (license_type, source_url, source_name, commercial_use_allowed, modification_allowed,
-            attribution_required, redistribution_allowed, notes)
-         VALUES ('proprietary-source', $1, $2, true, true, false, false, $3)
+            attribution_required, attribution_text, redistribution_allowed, notes)
+         VALUES ('proprietary-source', $1, $2, false, false, true, $3, false, $4)
          RETURNING id`,
         [
           url,
           `Catalogue source ${url}`,
-          'Manufacturer or importer specification page. Only factual numbers and option names are read; no text, images or logos are reused. Recorded by the WP22 translation sample.',
+          `${publisher} — ${url}`,
+          'Manufacturer or importer specification page: a proprietary document. Only factual numbers and option names are read; no text, images or logos are reused, and nothing is redistributed. Recorded by the WP22 translation sample as a reading, not as a grant.',
         ],
       );
       const source = await client.query<{ id: string }>(
@@ -272,10 +284,10 @@ export async function ensureDataSources(citations: SourceCitation[]): Promise<Ma
          VALUES ($1, $2, $3, $4, $5)
          RETURNING id`,
         [
-          `Catalogue source ${new URL(url).hostname}`,
+          `Catalogue source ${publisher}`,
           url,
           retrievedAt,
-          'proprietary-source: manufacturer document. Only factual numbers and option names are copied.',
+          'proprietary-source: manufacturer document, commercial use not granted. Only factual numbers and option names are copied.',
           licence.rows[0].id,
         ],
       );

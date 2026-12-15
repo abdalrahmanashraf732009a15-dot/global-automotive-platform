@@ -790,7 +790,7 @@ export interface TranslationCache {
   glossary_version: string | null;
   id: Generated<string>;
   /**
-   * manual = a person wrote the sentence (or an exact-match memory entry did, reviewed as text); glossary = composed from glossary.json, which is mechanical and often partial; google-translate = the paid Cloud Translation API, which the owner's no-paid-services rule keeps off unless a key is supplied and explicitly allowed.
+   * agent-generated = an AI agent wrote the Arabic into the translation memory (memory/en-ar.json), which is what every row of the 200-unit sample is; manual = a person wrote it, which nothing in this repository can claim yet; glossary = composed mechanically from glossary.json, often partial, and it reports the tokens it could not translate; google-translate = the paid Cloud Translation API, which the owner's no-paid-services rule keeps off unless a key is supplied and explicitly allowed.
    */
   provider: string;
   /**

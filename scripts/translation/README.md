@@ -24,8 +24,12 @@ Nothing here is paid, and nothing calls a network service unless someone turns i
 
 The order forbids paid services, and no Google Translate key is stored for this project, so
 the Google path is **off**: the provider exists, refuses with a message that names both
-variables, and the pipeline runs on `manual` then `glossary`. That is the manual path the
-order allows for exactly this case.
+variables, and the pipeline runs on `agent-generated` then `glossary`. That is the manual path
+the order allows for exactly this case.
+
+`agent-generated` is the honest label: an AI agent wrote every sentence in the memory, and no
+person has read or signed one off. `manual` stays in the column's allowed values for the day a
+person writes an entry; nothing in this repository can claim it yet.
 
 `glossary` is mechanical on purpose. It rewrites known phrases and number-with-unit patterns
 (`8-Speed` → `8 سرعات`, because Arabic puts the number after the noun) and leaves every token
@@ -44,7 +48,9 @@ provider:
    reuse that translation and record `reused_from`.
 
 The second is the one that matters. "Petrol" arrives from forty configurations; without it the
-catalogue gets forty renderings. The sample shows it working: 200 units, 104 distinct sentences.
+catalogue gets forty renderings. It only works if the writer inserts as it goes: the sample
+upserts one row per unit, so a unit sees the rows written before it. The sample shows it
+working: 200 units, 104 distinct sentences, **96 rows carrying `reused_from`**.
 
 Every row carries `source_id` and `verification_status` (order 012). `verification_status` is
 `unverified`: a machine-composed or agent-written sentence is not a checked one. `'verified'`
@@ -72,9 +78,8 @@ The order asks for 200 configurations. The committed catalogue
 (`data/vehicles/<make>/<model>.json`) holds **82 vehicle configurations**, and inventing 118
 more to reach a round number is the fake data order 012 forbids. So the sample translates
 **200 configuration strings from all 82 real configurations**: a unit is (configuration,
-field), round-robin so every configuration that publishes prose contributes. 71 of the 82
-publish at least one translatable string; the other 11 publish numbers only, and no prose is
-invented for them.
+field), round-robin so every configuration contributes. All 82 publish at least one
+translatable string, so all 82 are in the sample, and no prose is invented for anyone.
 
 Only fields a reader reads are translated: `engine_description`, `transmission`, `drivetrain`,
 `fuel_type`, `body_style`, `electrification`, `power_basis`, `torque_basis`. Machine codes
@@ -84,7 +89,11 @@ model names stay in Latin script inside Arabic UI.
 
 Every row carries the source URL and retrieval date of the English it translates, copied from
 the dataset field's own citation, so a reviewer can walk from an Arabic sentence back to the
-page it came from.
+page it came from. The `data_sources` and `asset_licenses` rows behind those citations are
+written as a _reading_, not a grant: `proprietary-source`, commercial use **not** allowed,
+modification not allowed, redistribution not allowed, attribution required and named. A
+manufacturer's specification page grants none of those rights, and a row that said otherwise
+would be an invented licence.
 
 ## Where the tests run
 

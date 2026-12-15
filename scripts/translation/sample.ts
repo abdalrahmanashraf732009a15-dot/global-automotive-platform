@@ -21,13 +21,12 @@ import { fileURLToPath } from 'node:url';
 import { Glossary, normaliseSource } from './glossary.js';
 import { ensureDataSources } from '../../packages/db/src/translation-cache.js';
 import {
+  AgentProvider,
   GlossaryProvider,
-  ManualProvider,
   PgTranslationCache,
   TranslationMemory,
   sha256Hex,
   translateUnit,
-  type CacheRow,
   type TranslationUnit,
 } from './translator.js';
 
@@ -172,11 +171,11 @@ export async function buildSampleRows(
   glossary: Glossary,
   memory: TranslationMemory,
 ): Promise<SampleRow[]> {
-  const manual = new ManualProvider(memory, glossary);
+  const agent = new AgentProvider(memory, glossary);
   const fallback = new GlossaryProvider(glossary);
   const rows: SampleRow[] = [];
   for (const unit of units) {
-    const outcome = manual.translate(unit.sourceText) ?? fallback.translate(unit.sourceText);
+    const outcome = agent.translate(unit.sourceText) ?? fallback.translate(unit.sourceText);
     rows.push({
       entityType: unit.entityType,
       entityKey: unit.entityKey,
@@ -207,8 +206,9 @@ export function buildArtifact(
   return {
     about:
       'WP22 sample: 200 configuration strings from the committed catalogue, translated to Arabic and cached. ' +
-      'Every row carries the source URL and retrieval date of the English it translates. Nothing here is verified: ' +
-      'the Arabic was written by the build agent from the dataset, and no person has signed it off.',
+      'Every row carries the source URL and retrieval date of the English it translates. Nothing here is verified, ' +
+      'and the provider says why: agent-generated means an AI agent wrote the Arabic into memory/en-ar.json, and no ' +
+      'person has read or signed it off.',
     generated_from: 'data/vehicles/*/*.json',
     glossary_version: glossary.version,
     memory_version: memory.version,
@@ -261,19 +261,27 @@ export async function runSample(
     const sourceIds = await ensureDataSources(
       rows.map((row) => ({ sourceUrl: row.sourceUrl, sourceRetrievedAt: row.sourceRetrievedAt })),
     );
-    const cacheRows: CacheRow[] = [];
-    const manual = new ManualProvider(memory, glossary);
+    /* One row at a time, on purpose. The cache's second lookup is "has this sentence been
+       translated already", and that question can only be answered by a row that is already
+       in the table: batching the run and upserting at the end meant every unit of one run
+       saw an empty cache, and 200 units produced 104 sentences with zero `reused_from`.
+       Writing as we go is what makes the reuse visible and keeps the forty renderings of
+       "Petrol" down to one. */
+    const agent = new AgentProvider(memory, glossary);
     const fallback = new GlossaryProvider(glossary);
+    let written = 0;
+    let reused = 0;
     for (const [index, unit] of units.entries()) {
       const row = rows[index];
-      cacheRows.push(
-        await translateUnit({ ...unit, sourceId: sourceIds.get(row.sourceUrl) ?? '' }, cache, {
-          manual,
-          glossaryProvider: fallback,
-        }),
+      const cacheRow = await translateUnit(
+        { ...unit, sourceId: sourceIds.get(row.sourceUrl) ?? '' },
+        cache,
+        { agent, glossaryProvider: fallback },
       );
+      if (cacheRow.reusedFrom) reused += 1;
+      written += await cache.upsert([cacheRow]);
     }
-    const written = await cache.upsert(cacheRows);
+    process.stdout.write(`  reused from an earlier row: ${reused} of ${units.length}\n`);
     const stats = await cache.stats();
     process.stdout.write(
       `  written: ${written} changed row(s); cache now holds ${stats.rows} row(s) ` +

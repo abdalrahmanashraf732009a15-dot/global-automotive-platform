@@ -3,10 +3,12 @@
  *
  * Three providers, in the order they are tried for a sentence nobody has translated:
  *
- *   manual           the translation memory (memory/en-ar.json): a person wrote this
+ *   agent-generated  the translation memory (memory/en-ar.json): an AI agent wrote this
  *                    Arabic once, and every configuration carrying the same sentence
  *                    reuses it. This is the path the owner's order runs on, because no
- *                    paid translation service is in use.
+ *                    paid translation service is in use. It is not 'manual': no person
+ *                    has written or signed off a sentence in that file, and the cache
+ *                    says so in the provider column.
  *   glossary         composed from glossary.json: mechanical, useful for a sentence the
  *                    memory has not seen, and it reports every token it could not
  *                    translate instead of inventing one.
@@ -93,8 +95,8 @@ export class TranslationMemory {
   }
 }
 
-export class ManualProvider {
-  readonly name: Provider = 'manual';
+export class AgentProvider {
+  readonly name: Provider = 'agent-generated';
 
   constructor(
     private readonly memory: TranslationMemory,
@@ -106,7 +108,7 @@ export class ManualProvider {
     if (hit === undefined) return undefined;
     return {
       text: hit,
-      provider: 'manual',
+      provider: 'agent-generated',
       glossaryHits: this.glossary.match(text).hits,
       untranslated: [],
       glossaryVersion: this.glossary.version,
@@ -197,7 +199,7 @@ export class GoogleTranslateProvider {
 /* -------------------------------------------------------------------------- */
 
 export interface TranslateOptions {
-  manual: ManualProvider;
+  agent: AgentProvider;
   glossaryProvider: GlossaryProvider;
   google?: GoogleTranslateProvider;
 }
@@ -242,8 +244,8 @@ export async function translateUnit(
     }
   }
 
-  const manual = options.manual.translate(unit.sourceText);
-  if (manual) return { ...base, ...toColumns(manual) };
+  const fromMemory = options.agent.translate(unit.sourceText);
+  if (fromMemory) return { ...base, ...toColumns(fromMemory) };
 
   if (options.google) {
     const google = await options.google.translate(
@@ -278,7 +280,7 @@ const usage = `translate - WP22 translation pipeline
 
   --text <sentence>        translate one sentence (no database needed)
   --locale <code>          target locale (default: ar)
-  --provider <name>        manual | glossary | google-translate (default: manual, then glossary)
+  --provider <name>        agent | glossary | google-translate (default: agent, then glossary)
   --check                  validate glossary.json and memory/en-ar.json
   --stats                  cache counts, by provider, status and locale (needs DATABASE_URL)
   --sample [n]             build the configuration sample (default 200); add --write to cache it
@@ -294,7 +296,7 @@ function argValue(argv: string[], name: string): string | undefined {
 export async function main(argv = process.argv.slice(2)): Promise<number> {
   const glossary = Glossary.load();
   const memory = TranslationMemory.load();
-  const manual = new ManualProvider(memory, glossary);
+  const agent = new AgentProvider(memory, glossary);
   const glossaryProvider = new GlossaryProvider(glossary);
 
   if (argv.includes('--help') || argv.length === 0) {
@@ -327,7 +329,7 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
   const text = argValue(argv, '--text');
   if (text !== undefined) {
     const locale = argValue(argv, '--locale') ?? 'ar';
-    const provider = argValue(argv, '--provider') ?? 'manual';
+    const provider = argValue(argv, '--provider') ?? 'agent';
     if (locale !== 'ar')
       throw new Error(`only ar is supported by the committed glossary; got ${locale}`);
     if (provider === 'glossary') {
@@ -346,7 +348,7 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
       );
       return 0;
     }
-    const outcome = manual.translate(text) ?? glossaryProvider.translate(text);
+    const outcome = agent.translate(text) ?? glossaryProvider.translate(text);
     process.stdout.write(JSON.stringify(outcome, null, 2) + '\n');
     return 0;
   }

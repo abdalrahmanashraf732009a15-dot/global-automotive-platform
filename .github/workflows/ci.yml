@@ -81,6 +81,10 @@ jobs:
         run: pnpm test:licenses
       - name: Every licence record names an allowed type (tables, no database needed)
         run: pnpm validate:licenses
+      # The company registry refuses an approval with nothing behind it, and the outreach
+      # tracker refuses a touch that has not happened. Both are pure, no database needed.
+      - name: The company registry and outreach tracker's own tests
+        run: pnpm test:company
       # Advisory on purpose: an advisory does not fail the build, and this step is the
       # one place a dependency advisory is visible at all. It used to carry both
       # `continue-on-error: true` and `|| true`, so the step was green even when the

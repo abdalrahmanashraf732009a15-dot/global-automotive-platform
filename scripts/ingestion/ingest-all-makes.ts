@@ -11,14 +11,14 @@
  * - **No invented make.** Every row is one row of a live `GetAllMakes` response. The vPIC make id
  *   and the vPIC spelling go into the row's provenance, and `validate-all.ts` fails if a row's name
  *   stops matching the name vPIC published for that id. Nothing here is typed by hand.
- * - **No row without a source.** `manufacturers` has no `source_id` column — 0010 added one only to
- *   the tables that carry facts, and this one carries none — so the source is recorded where the
- *   schema allows it: one `audit_logs` row per created manufacturer, holding `source_id`,
- *   `source_url`, the endpoint and the fetch date. `validate-all.ts` proves every row has one and
- *   that the source behind it has a url and a licence record.
- * - **`verification_status` starts `unverified`, always.** This table has no such column either, so
- *   the provenance row records `verification_status: 'unverified'`, and the validator fails on any
- *   provenance row that claims another status. Nothing in this file can mark a row verified.
+ * - **No row without a source.** The row carries the run's `source_id` (0024 put the column on
+ *   `manufacturers`), and one `audit_logs` row per created manufacturer records what a column
+ *   cannot: `source_url`, the endpoint, the fetch date and the vPIC identity. `validate-all.ts`
+ *   proves every row has a source, that the source has a url and a licence record, and that the
+ *   column and the provenance row name the same source.
+ * - **`verification_status` starts `unverified`, always.** The column defaults to it and nothing
+ *   here writes another value; the provenance row states it too, and the validator fails on any row
+ *   or provenance row that claims another status. Nothing in this file can mark a row verified.
  * - **A NULL beats a guess.** `GetAllMakes` carries a make id and a name and nothing else: no
  *   country, no founded year, no website, no vehicle type. Those columns stay NULL rather than
  *   being inferred from a name.
@@ -185,16 +185,20 @@ interface ChunkResult {
  * NOTHING` is what makes a re-run harmless: an existing manufacturer keeps its name, its country
  * code and its own provenance, and this run only records that it adopted it.
  */
-async function writeChunk(db: DbClient, chunk: AcceptedMake[]): Promise<ChunkResult> {
+async function writeChunk(
+  db: DbClient,
+  chunk: AcceptedMake[],
+  sourceId: string,
+): Promise<ChunkResult> {
   const names = chunk.map((make) => make.makeName);
   const slugs = chunk.map((make) => make.slug);
 
   const inserted = await db.query(
-    `INSERT INTO manufacturers (name, slug)
-     SELECT t.name, t.slug FROM unnest($1::text[], $2::text[]) AS t(name, slug)
+    `INSERT INTO manufacturers (name, slug, source_id)
+     SELECT t.name, t.slug, $3::uuid FROM unnest($1::text[], $2::text[]) AS t(name, slug)
      ON CONFLICT (slug) DO NOTHING
      RETURNING id, slug`,
-    [names, slugs],
+    [names, slugs, sourceId],
   );
 
   const planned = new Map(chunk.map((make) => [make.slug, make]));
@@ -326,7 +330,7 @@ export async function main(argv: string[]): Promise<number> {
 
     for (let start = 0; start < planned.length; start += CHUNK_SIZE) {
       const chunk = planned.slice(start, start + CHUNK_SIZE);
-      const { created, adopted } = await writeChunk(db, chunk);
+      const { created, adopted } = await writeChunk(db, chunk, manifest.source.id);
       if (created.length > 0) {
         await recordProvenance(
           db,

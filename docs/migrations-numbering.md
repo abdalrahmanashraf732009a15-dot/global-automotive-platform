@@ -9,14 +9,18 @@ rule that a new migration needs a written plan in its pull request description b
 
 ## Reserved numbers
 
-| Number | Work package | What it adds         |
-| ------ | ------------ | -------------------- |
-| 0013   | WP14         | currencies           |
-| 0014   | WP15         | contact_users        |
-| 0015   | WP17         | outreach             |
-| 0016   | WP22         | translations         |
-| 0017   | —            | image cleanup        |
-| 0018   | —            | CC-BY-SA enforcement |
+| Number | Work package | What it adds             |
+| ------ | ------------ | ------------------------ |
+| 0013   | WP14         | currencies               |
+| 0014   | WP15         | contact_users            |
+| 0015   | WP17         | outreach                 |
+| 0016   | WP22         | translations             |
+| 0017   | —            | image cleanup            |
+| 0018   | —            | CC-BY-SA enforcement     |
+| 0024   | 046 §6       | manufacturers provenance |
+
+`0019` is the image cleanup already on `feat/vision-phase-a`. `0023` is reserved for WP21, whose
+branch holds `0022`; `0024` is the first number free after it, claimed here before it was written.
 
 In one line, as the order states it:
 

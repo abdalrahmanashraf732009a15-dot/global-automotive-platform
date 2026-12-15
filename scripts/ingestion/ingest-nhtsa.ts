@@ -127,13 +127,19 @@ function bump(counts: ManifestCounts, table: string, kind: keyof TableCounts): v
   counts.total_failed += kind === 'failed' ? 1 : 0;
 }
 
-async function upsertManufacturer(db: DbClient, brand: TargetBrand): Promise<[string, boolean]> {
+async function upsertManufacturer(
+  db: DbClient,
+  brand: TargetBrand,
+  sourceId: string,
+): Promise<[string, boolean]> {
   // country_code is left NULL: vPIC does not publish a manufacturer country, and a hard-coded
   // "DE"/"JP"/"US" per brand would be an unsourced claim in a table that has no column to cite it.
+  // source_id is the run's registered source (0024 put the column on this table): the row states
+  // its own source, and the provenance row below keeps the identity vPIC published.
   const inserted = await db.query(
-    `INSERT INTO manufacturers (name, slug) VALUES ($1, $2)
+    `INSERT INTO manufacturers (name, slug, source_id) VALUES ($1, $2, $3)
      ON CONFLICT (slug) DO NOTHING RETURNING id`,
-    [brand.name, brand.slug],
+    [brand.name, brand.slug, sourceId],
   );
   if (inserted.rows[0]) {
     return [inserted.rows[0].id as string, true];
@@ -281,7 +287,7 @@ async function ingest(
       continue;
     }
 
-    const [manufacturerId, manufacturerCreated] = await upsertManufacturer(db, brand);
+    const [manufacturerId, manufacturerCreated] = await upsertManufacturer(db, brand, sourceId);
     if (manufacturerCreated) {
       bump(manifest.counts, 'manufacturers', 'created');
       manifest.created.manufacturers.push(manufacturerId);

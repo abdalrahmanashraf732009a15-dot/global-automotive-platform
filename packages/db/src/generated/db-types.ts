@@ -534,7 +534,11 @@ export interface Manufacturers {
   logo_asset_id: string | null;
   name: string;
   slug: string;
+  source_id: string | null;
   updated_at: Generated<Timestamp>;
+  verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
   website: string | null;
 }
 

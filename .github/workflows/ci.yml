@@ -89,6 +89,12 @@ jobs:
       # tracker refuses a touch that has not happened. Both are pure, no database needed.
       - name: The company registry and outreach tracker's own tests
         run: pnpm test:company
+      # WP21: the 100 part types and their articles, the import rules, the fitment claims, and
+      # the service-centre rules (10 sourced, 90 labelled placeholders). Pure, no database needed.
+      - name: The parts pipeline's own tests
+        run: pnpm test:parts
+      - name: The service-centre rules
+        run: pnpm test:centers
 
       # WP18: the legal drafts. A draft that loses its banner can be mistaken for published policy,
       # so the banner and the en/ar pair are gated. No dependencies beyond Node's standard library.
@@ -145,7 +151,7 @@ jobs:
           fi
 
   database:
-    name: Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container
+    name: Database (migrations, 142 constraint tests, rollback, seed) in postgres:16 container
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     services:

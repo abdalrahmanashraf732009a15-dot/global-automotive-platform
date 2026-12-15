@@ -65,16 +65,21 @@ describe('search', () => {
       [ids.cheryBrand],
     );
     await db.query(
+      `INSERT INTO data_sources (id, name, url)
+       VALUES ('40000000-0000-0000-0000-0000000000aa','WP4 fixture source','https://example.test/wp4-fixture')`,
+    );
+    await db.query(
       `INSERT INTO product_brands (id, name, slug) VALUES ($1,'WP4 Parts','wp4-parts')`,
       [ids.productBrand],
     );
     await db.query(
-      `INSERT INTO product_categories (id, code, name) VALUES ($1,'wp4-oil','Oil and filters')`,
+      `INSERT INTO product_categories (id, code, name, source_id)
+       VALUES ($1,'wp4-oil','Oil and filters','40000000-0000-0000-0000-0000000000aa')`,
       [ids.productCategory],
     );
     await db.query(
-      `INSERT INTO products (id, product_brand_id, category_id, sku, name, slug, status)
-       VALUES ($1,$2,$3,'WP4-SKU-1','Oil filter','wp4-oil-filter','published')`,
+      `INSERT INTO products (id, product_brand_id, category_id, sku, name, slug, status, source_id)
+       VALUES ($1,$2,$3,'WP4-SKU-1','Oil filter','wp4-oil-filter','published','40000000-0000-0000-0000-0000000000aa')`,
       [ids.product, ids.productBrand, ids.productCategory],
     );
     await db.query(

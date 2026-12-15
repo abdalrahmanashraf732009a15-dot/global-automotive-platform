@@ -670,12 +670,14 @@ export interface ProductCategories {
   parent_id: string | null;
   sort_order: Generated<number | null>;
   source_fetched_at: Timestamp | null;
-  source_id: string | null;
+  source_id: string;
   source_note: string | null;
   source_url: string | null;
   source_url_ar: string | null;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface ProductImages {
@@ -730,11 +732,13 @@ export interface Products {
   sku: string;
   slug: string;
   source_fetched_at: Timestamp | null;
-  source_id: string | null;
+  source_id: string;
   source_url: string | null;
   status: Generated<PublishStatus>;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface ProductSpecifications {
@@ -806,6 +810,7 @@ export interface ServiceCenters {
    */
   verification_status: Generated<VerificationStatus>;
   verified_at: Timestamp | null;
+  verified_by: string | null;
   verified_note: string | null;
   website: string | null;
 }

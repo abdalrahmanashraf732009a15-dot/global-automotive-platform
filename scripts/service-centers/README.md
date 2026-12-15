@@ -21,9 +21,23 @@ What those pages do not publish, the rows leave `NULL`: Toyota and BMW do not gi
 
 A **placeholder** is not a business. It carries a market, a city, and nothing else: no address, no phone, no coordinates. `is_placeholder` is true and the table's check makes that a promise, not a label: a placeholder can never be `verified` and can never hold contact data. The 90 exist so the map and the list have something to lay out before the outreach work in a later package fills them.
 
+## How a row becomes verified
+
+The seeder never writes `verified`. 0023 attaches `vdv_require_approval` to `service_centers`, so a
+plain insert that claims that level is refused. The seeder writes `in_review`, and promotion is a
+separate call to `fn_approve_verified` with a reviewer, a reason and a confidence of 90-100, which
+also leaves a row in `verification_audit`:
+
+```bash
+# write the 100 rows (the 10 sourced ones land in_review)
+pnpm --filter @gap/db exec tsx ../../scripts/service-centers/seeder.ts
+
+# promote the 10 through fn_approve_verified, as a reviewer
+pnpm --filter @gap/db exec tsx ../../scripts/service-centers/seeder.ts --approve --actor <reviewer user id>
+```
+
 ## Running it
 
 ```bash
 pnpm --filter @gap/db exec tsx ../../scripts/service-centers/seeder.ts --dry-run
-pnpm --filter @gap/db exec tsx ../../scripts/service-centers/seeder.ts
 ```

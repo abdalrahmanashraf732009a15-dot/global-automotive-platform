@@ -74,6 +74,18 @@ describe('the rows that come back out of the table', () => {
     assert.deepEqual(validateDatabaseRows(rows()).errors, []);
   });
 
+  it('accepts the state the seeder writes before a reviewer approves', () => {
+    const before = rows().map((row) =>
+      row.is_placeholder ? row : { ...row, verification_status: 'in_review', verified_at: null },
+    );
+    assert.deepEqual(validateDatabaseRows(before, 0).errors, []);
+    assert.ok(
+      validateDatabaseRows(before, 10).errors.some((error) =>
+        error.includes('expected 10 verified'),
+      ),
+    );
+  });
+
   it('refuses a row with no source, and a verified row with no note', () => {
     const missingSource = rows();
     missingSource[0] = { ...missingSource[0]!, source_id: null };

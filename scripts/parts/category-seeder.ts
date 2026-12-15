@@ -100,17 +100,19 @@ export async function seedCategories(
     for (const parent of PARENTS) {
       await client.query(
         `INSERT INTO product_categories
-           (code, name, name_ar, source_id, source_note, source_fetched_at, verification_status)
-         VALUES ($1, $2, $3, $4, $5, $6, 'in_review')
+           (code, name, name_ar, source_id, source_url, source_note, source_fetched_at, verification_status)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, 'in_review')
          ON CONFLICT (code) DO UPDATE SET
            name = EXCLUDED.name, name_ar = EXCLUDED.name_ar, source_id = EXCLUDED.source_id,
-           source_note = EXCLUDED.source_note, source_fetched_at = EXCLUDED.source_fetched_at,
+           source_url = EXCLUDED.source_url, source_note = EXCLUDED.source_note,
+           source_fetched_at = EXCLUDED.source_fetched_at,
            verification_status = EXCLUDED.verification_status, updated_at = now()`,
         [
           parent.code,
           parent.name,
           parent.nameAr,
           taxonomy,
+          'https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/blob/feat/vision-phase-a/scripts/parts/categories.ts',
           `A grouping decision of this repository, not a fact read from an outside page: ${parent.description}.`,
           SOURCE_FETCHED_AT,
         ],

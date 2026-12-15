@@ -91,7 +91,10 @@ const isDay = (value: Date | string | null): boolean => {
 };
 
 /** The table's own rules, read back off its rows. */
-export function validateDatabaseRows(rows: readonly DatabaseCenterRow[]): {
+export function validateDatabaseRows(
+  rows: readonly DatabaseCenterRow[],
+  expectedVerified = EXPECTED_VERIFIED,
+): {
   ok: boolean;
   errors: string[];
 } {
@@ -100,8 +103,8 @@ export function validateDatabaseRows(rows: readonly DatabaseCenterRow[]): {
     errors.push(`expected ${EXPECTED_CENTERS} rows, got ${rows.length}`);
   const verified = rows.filter((row) => row.verification_status === 'verified');
   const placeholders = rows.filter((row) => row.is_placeholder);
-  if (verified.length !== EXPECTED_VERIFIED) {
-    errors.push(`expected ${EXPECTED_VERIFIED} verified rows, got ${verified.length}`);
+  if (verified.length !== expectedVerified) {
+    errors.push(`expected ${expectedVerified} verified rows, got ${verified.length}`);
   }
   if (placeholders.length !== EXPECTED_CENTERS - EXPECTED_VERIFIED) {
     errors.push(

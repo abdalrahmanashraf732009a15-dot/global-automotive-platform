@@ -778,6 +778,49 @@ export interface SpecificationDefinitions {
   updated_at: Generated<Timestamp>;
 }
 
+export interface TranslationCache {
+  created_at: Generated<Timestamp>;
+  /**
+   * Stable identifier inside entity_type. For a vehicle configuration it is <make>/<model>#<position>:<variant name> from the committed dataset, not a database uuid, so re-importing the catalogue does not orphan the row. The position is there because the dataset publishes a few models with two spec blocks under one name.
+   */
+  entity_key: string;
+  entity_type: string;
+  field: string;
+  glossary_hits: Generated<number>;
+  glossary_version: string | null;
+  id: Generated<string>;
+  /**
+   * manual = a person wrote the sentence (or an exact-match memory entry did, reviewed as text); glossary = composed from glossary.json, which is mechanical and often partial; google-translate = the paid Cloud Translation API, which the owner's no-paid-services rule keeps off unless a key is supplied and explicitly allowed.
+   */
+  provider: string;
+  /**
+   * The row whose translated_text this one copied because the source_hash matched. Kept so a reviewer can see that forty configurations share one sentence, and can correct all of them from one place.
+   */
+  reused_from: string | null;
+  /**
+   * sha256 of the trimmed, whitespace-collapsed source_text. Two units with the same sentence share one translation through this column; ix_translation_cache_source_hash serves the lookup.
+   */
+  source_hash: string;
+  source_id: string;
+  source_locale: Generated<string>;
+  source_retrieved_at: Timestamp | null;
+  source_text: string;
+  source_url: string | null;
+  target_locale: string;
+  translated_text: string;
+  /**
+   * Tokens the glossary could not translate and that were left in Latin script on purpose rather than invented. Empty means full coverage of the words the pipeline knows; it is not a quality claim about the Arabic.
+   */
+  untranslated_tokens: Generated<string[]>;
+  updated_at: Generated<Timestamp>;
+  /**
+   * unverified until a person reads the Arabic. verified is refused by ck_translation_cache_verified_needs_the_door: fn_approve_verified (0012) does not list this table, and this migration does not edit a shipped migration to add it.
+   */
+  verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
+}
+
 export interface Translations {
   created_at: Generated<Timestamp>;
   entity_id: string;
@@ -1085,6 +1128,7 @@ export interface DB {
   saved_builds: SavedBuilds;
   sellers: Sellers;
   specification_definitions: SpecificationDefinitions;
+  translation_cache: TranslationCache;
   translations: Translations;
   transmissions: Transmissions;
   trims: Trims;

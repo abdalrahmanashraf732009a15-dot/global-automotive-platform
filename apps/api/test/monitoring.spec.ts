@@ -38,6 +38,16 @@ describe('monitoring endpoints', () => {
       'redis',
     ]);
     expect(checks.find((c) => c.name === 'database')?.status).toBe('up');
+    // The scratch database is migrated by the test setup, so the count this
+    // build ships and the count the database reports have to agree.
+    const migrations = (
+      res.body.checks as Array<{ name: string; status: string; detail: string }>
+    ).find((c) => c.name === 'migrations')!;
+    expect(migrations.status).toBe('up');
+    const [, applied, expected] = /^migrations: (\d+) applied, (\d+) expected$/.exec(
+      migrations.detail,
+    ) as RegExpExecArray;
+    expect(Number(applied)).toBe(Number(expected));
     // No REDIS_URL in the test config: reported, not failed.
     expect(checks.find((c) => c.name === 'redis')?.status).toBe('skipped');
     for (const check of checks) expect(typeof check.durationMs).toBe('number');

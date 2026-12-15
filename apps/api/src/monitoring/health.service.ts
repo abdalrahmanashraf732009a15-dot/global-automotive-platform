@@ -17,7 +17,7 @@
  * deployment does not have.
  */
 import { Inject, Injectable, Optional } from '@nestjs/common';
-import { constants } from 'node:fs';
+import { constants, readdirSync } from 'node:fs';
 import { access } from 'node:fs/promises';
 import type Redis from 'ioredis';
 import { RATE_LIMIT_REDIS } from '../common/throttle/redis-token';
@@ -50,6 +50,8 @@ class SkippedCheck extends Error {}
 
 const CHECK_TIMEOUT_MS = 2000;
 const DETAIL_MAX = 160;
+
+const MIGRATION_FILE = /^\d{4}_.+\.sql$/;
 
 @Injectable()
 export class HealthService {
@@ -123,12 +125,39 @@ export class HealthService {
     return `pool ${pool.totalCount}/${pool.options.max} connections, ${pool.waitingCount} waiting`;
   }
 
-  /** Whether the schema this build expects is actually applied. */
+  /**
+   * Whether the schema this build expects is actually applied.
+   *
+   * A count on its own proves nothing: a database missing three migrations
+   * still answers `SELECT 1` and still has rows in pgmigrations. So the number
+   * applied is compared with the number this build ships, and a difference is
+   * a failed check rather than a number nobody looks at.
+   */
   private async migrationsDetail(): Promise<string> {
     const rows = await this.db.query<{ applied: number }>(
       'SELECT count(*)::int AS applied FROM pgmigrations',
     );
-    return `${rows[0].applied} applied`;
+    const applied = rows[0].applied;
+    const expected = this.expectedMigrations();
+    if (expected === null)
+      throw new SkippedCheck(
+        `migrations: ${applied} applied, no expected count (set MIGRATIONS_EXPECTED)`,
+      );
+    if (applied !== expected)
+      throw new Error(`migrations: ${applied} applied, ${expected} expected`);
+    return `migrations: ${applied} applied, ${expected} expected`;
+  }
+
+  /** MIGRATIONS_EXPECTED when set, otherwise the migration files this build has. */
+  private expectedMigrations(): number | null {
+    const configured = this.cfg.expectedMigrations;
+    if (typeof configured === 'number' && configured > 0) return configured;
+    try {
+      const files = readdirSync(this.cfg.migrationsDir).filter((name) => MIGRATION_FILE.test(name));
+      return files.length > 0 ? files.length : null;
+    } catch {
+      return null;
+    }
   }
 
   /** The rate-limit store, only when the deployment has one. */

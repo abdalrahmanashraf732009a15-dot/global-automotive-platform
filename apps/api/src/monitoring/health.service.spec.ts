@@ -1,4 +1,4 @@
-import { mkdtempSync } from 'node:fs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type Redis from 'ioredis';
@@ -7,8 +7,22 @@ import type { Db } from '../db/db.module';
 import { HealthService } from './health.service';
 import { MetricsRegistry } from './metrics.registry';
 
-function cfg(mediaDir: string): AppConfig {
-  return { mediaDir, buildSha: 'sha-test' } as unknown as AppConfig;
+/** A migrations directory with `count` files, shaped like packages/db/migrations. */
+function migrationsDirWith(count: number): string {
+  const dir = mkdtempSync(join(tmpdir(), 'gap-migrations-'));
+  for (let i = 1; i <= count; i++)
+    writeFileSync(join(dir, `${String(i).padStart(4, '0')}_migration.sql`), '-- up\n');
+  return dir;
+}
+
+function cfg(mediaDir: string, over: Partial<AppConfig> = {}): AppConfig {
+  return {
+    mediaDir,
+    buildSha: 'sha-test',
+    expectedMigrations: null,
+    migrationsDir: migrationsDirWith(2),
+    ...over,
+  } as unknown as AppConfig;
 }
 
 interface FakeDb {
@@ -17,14 +31,14 @@ interface FakeDb {
   queries: string[];
 }
 
-function fakeDb(): FakeDb {
+function fakeDb(applied = 2): FakeDb {
   let failure: Error | null = null;
   const queries: string[] = [];
   const db = {
     query: async (sql: string) => {
       queries.push(sql);
       if (failure) throw failure;
-      if (sql.includes('pgmigrations')) return [{ applied: 87 }];
+      if (sql.includes('pgmigrations')) return [{ applied }];
       return [{ '?column?': 1 }];
     },
     pool: { totalCount: 2, idleCount: 1, waitingCount: 0, options: { max: 10 } },
@@ -32,9 +46,9 @@ function fakeDb(): FakeDb {
   return { db, failWith: (e) => (failure = e), queries };
 }
 
-function service(options: { redis?: Redis | null; mediaDir?: string } = {}) {
+function service(options: { redis?: Redis | null; mediaDir?: string; applied?: number } = {}) {
   const mediaDir = options.mediaDir ?? mkdtempSync(join(tmpdir(), 'gap-health-'));
-  const fake = fakeDb();
+  const fake = fakeDb(options.applied ?? 2);
   const metrics = new MetricsRegistry();
   return {
     fake,
@@ -57,7 +71,10 @@ describe('HealthService', () => {
     const byName = Object.fromEntries(report.checks.map((c) => [c.name, c]));
     expect(byName.database).toMatchObject({ status: 'up' });
     expect(byName.database.detail).toContain('pool 2/10');
-    expect(byName.migrations).toMatchObject({ status: 'up', detail: '87 applied' });
+    expect(byName.migrations).toMatchObject({
+      status: 'up',
+      detail: 'migrations: 2 applied, 2 expected',
+    });
     expect(byName.redis).toMatchObject({ status: 'skipped' });
     expect(byName.media_storage.status).toBe('up');
     for (const check of report.checks) expect(check.durationMs).toBeGreaterThanOrEqual(0);
@@ -69,6 +86,62 @@ describe('HealthService', () => {
     // alert on it cannot fire.
     expect(scrape).not.toContain('health_check_status{check="redis"}');
     expect(scrape).toContain('health_checks_total{check="redis",status="skipped"} 1');
+  });
+
+  it('fails the migrations check when the database has fewer than this build ships', async () => {
+    const { health, metrics } = service({ applied: 1 });
+    const report = await health.run();
+    expect(report.status).toBe('degraded');
+    expect(report.database).toBe('up');
+    expect(report.checks.find((c) => c.name === 'migrations')).toMatchObject({
+      status: 'down',
+      detail: 'migrations: 1 applied, 2 expected',
+    });
+    expect(metrics.render()).toContain('health_check_status{check="migrations"} 0');
+  });
+
+  it('counts the migration files this build ships', async () => {
+    const mediaDir = mkdtempSync(join(tmpdir(), 'gap-health-'));
+    const fake = fakeDb(3);
+    const health = new HealthService(
+      fake.db,
+      cfg(mediaDir, { migrationsDir: migrationsDirWith(3) }),
+      new MetricsRegistry(),
+      null,
+    );
+    const migrations = (await health.run()).checks.find((c) => c.name === 'migrations');
+    expect(migrations).toMatchObject({ status: 'up', detail: 'migrations: 3 applied, 3 expected' });
+  });
+
+  it('takes MIGRATIONS_EXPECTED over the files on disk when it is set', async () => {
+    const mediaDir = mkdtempSync(join(tmpdir(), 'gap-health-'));
+    const fake = fakeDb(5);
+    const health = new HealthService(
+      fake.db,
+      cfg(mediaDir, { migrationsDir: migrationsDirWith(2), expectedMigrations: 5 }),
+      new MetricsRegistry(),
+      null,
+    );
+    const migrations = (await health.run()).checks.find((c) => c.name === 'migrations');
+    expect(migrations).toMatchObject({ status: 'up', detail: 'migrations: 5 applied, 5 expected' });
+  });
+
+  it('skips the migrations check when there is nothing to compare against', async () => {
+    const mediaDir = mkdtempSync(join(tmpdir(), 'gap-health-'));
+    const fake = fakeDb(4);
+    const health = new HealthService(
+      fake.db,
+      cfg(mediaDir, { migrationsDir: join(tmpdir(), 'gap-no-such-migrations-dir') }),
+      new MetricsRegistry(),
+      null,
+    );
+    const report = await health.run();
+    expect(report.checks.find((c) => c.name === 'migrations')).toMatchObject({
+      status: 'skipped',
+      detail: 'migrations: 4 applied, no expected count (set MIGRATIONS_EXPECTED)',
+    });
+    // Skipped is not degraded: the API can still answer everything it promises.
+    expect(report.status).toBe('ok');
   });
 
   it('marks the database down and nothing else as the failure', async () => {

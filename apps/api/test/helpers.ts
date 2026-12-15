@@ -2,6 +2,7 @@ import 'reflect-metadata';
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import * as argon2 from 'argon2';
+import { resolve } from 'node:path';
 import { Writable } from 'node:stream';
 import { Pool } from 'pg';
 import { AppModule } from '../src/app.module';
@@ -39,6 +40,8 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
     buildSha: 'test-sha',
     logLevel: 'info',
     sentryDsn: null,
+    expectedMigrations: null,
+    migrationsDir: resolve(__dirname, '../../../packages/db/migrations'),
     /* Off in tests: a spec that uploads media and then reads the same car back
        must see its own write, not a body cached a moment earlier. The cache
        layer is covered by its own spec, which turns it on deliberately. */

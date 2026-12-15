@@ -29,6 +29,20 @@ reported as `degraded` with HTTP 200 and is visible in
 A check that the deployment does not configure (no `REDIS_URL`) reports
 `skipped` and exports **no** status series, so an alert on it cannot fire.
 
+The migrations check is a comparison, not a count: the rows in `pgmigrations`
+must equal the number of migration files this build ships
+(`packages/db/migrations`), and a difference fails the check with
+`migrations: N applied, M expected`. A database three migrations behind answers
+`SELECT 1` happily, so the count on its own proved nothing. A deployment that
+ships only the built API sets `MIGRATIONS_EXPECTED`; when neither the files nor
+the variable is available the check is `skipped`, not a false `up`.
+
+| Variable              | Default                  | Meaning                                                      |
+| --------------------- | ------------------------ | ------------------------------------------------------------ |
+| `SENTRY_DSN`          | unset                    | Sentry-protocol endpoint for error reports; unset = log only |
+| `MIGRATIONS_EXPECTED` | unset                    | How many migrations this build expects applied               |
+| `MIGRATIONS_DIR`      | `packages/db/migrations` | Where to count them when `MIGRATIONS_EXPECTED` is unset      |
+
 `/metrics` is exempt from the rate limiter (`@SkipThrottle`): a scrape answered
 with 429 would make Prometheus mark a healthy API as down. It is deliberately
 absent from `docs/api/openapi.json` (`@ApiExcludeController`): the body is the

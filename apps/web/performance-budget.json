@@ -1,24 +1,15 @@
 {
-  "$comment": "The measurable performance budget for the served site, enforced by scripts/ci/performance-budget.ts. Every number is a ceiling in kB over what was measured on feat/vision-phase-a at 3e913b01 (2026-12-15), not a guess: staticKb is the sum of the files a visitor can be served from that directory, perFileKb the largest single file in it. The per-file ceilings differ per directory on purpose: a 2k HDRI is one file of about 6 MB and a 3D model LOD is one of about 2 MB, so one number for both would either fail the HDRI or say nothing about the model. A route's first-load JavaScript is not repeated here; apps/web/bundle-budget.json owns it and this gate runs that gate rather than keeping a second copy of the same numbers.",
+  "$comment": "The measurable performance budget for the served site, enforced by scripts/ci/performance-budget.ts. Every number is a ceiling over what was measured on feat/vision-phase-a at 22e8f110 (2026-12-15), not a guess. The catalogue directories are held to a per-file ceiling and an average per file, not to a total: the catalogue is meant to grow (35 models became 162 car photos on this branch), so a total would have to be raised every time a model is added, which teaches everyone to raise it. A total is kept only where the payload is fixed and small: fonts and the real-device bundle. A route's first-load JavaScript is not repeated here; apps/web/bundle-budget.json owns it and this gate runs that gate rather than keeping a second copy of the same numbers.",
   "measuredAt": "2026-12-15",
-  "measuredOn": "3e913b01",
-  "staticKb": {
-    "models": 5120,
-    "images": 1536,
-    "fonts": 512,
-    "hdri": 15872,
-    "cars": 14336,
-    "real-device": 640,
-    "studio": 128
-  },
-  "perFileKb": {
-    "models": 2200,
-    "images": 192,
-    "fonts": 192,
-    "hdri": 7168,
-    "cars": 384,
-    "real-device": 640,
-    "studio": 64
+  "measuredOn": "22e8f110",
+  "directories": {
+    "models": { "perFileKb": 2200, "averageKb": 384 },
+    "images": { "perFileKb": 192, "averageKb": 96 },
+    "fonts": { "perFileKb": 192, "averageKb": 48, "totalKb": 512 },
+    "hdri": { "perFileKb": 7168, "averageKb": 4608 },
+    "cars": { "perFileKb": 384, "averageKb": 192 },
+    "real-device": { "perFileKb": 640, "averageKb": 320, "totalKb": 640 },
+    "studio": { "perFileKb": 64, "averageKb": 32 }
   },
   "lighthouse": {
     "config": "apps/web/lighthouse.config.json"

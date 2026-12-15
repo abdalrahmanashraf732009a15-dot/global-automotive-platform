@@ -30,10 +30,17 @@ import { join, relative } from 'node:path';
 const ROOT = join(__dirname, '..', '..');
 const DEFAULT_BUDGET = join(ROOT, 'apps', 'web', 'performance-budget.json');
 
+interface DirectoryBudget {
+  /** The largest single file the directory may hold, in kB. */
+  perFileKb: number;
+  /** The mean file size in the directory, in kB: a total would have to be raised as the catalogue grows. */
+  averageKb: number;
+  /** A total ceiling, for a directory whose payload is fixed rather than catalogue data. */
+  totalKb?: number;
+}
+
 interface Budget {
-  staticKb: Record<string, number>;
-  /** The largest single file each directory may hold, in kB. */
-  perFileKb: Record<string, number>;
+  directories: Record<string, DirectoryBudget>;
   lighthouse: { config: string };
   bundleBudget: { gate: string; budget: string };
 }
@@ -76,52 +83,56 @@ function walk(dir: string, out: string[] = []): string[] {
 /** Surface 1: the bytes a visitor can be served, measured from disk. */
 function measureStatic(budget: Budget): Row[] {
   const rows: Row[] = [];
-  for (const [group, limit] of Object.entries(budget.staticKb)) {
+  for (const [group, limits] of Object.entries(budget.directories)) {
     const dir = join(ROOT, 'apps', 'web', 'public', group);
     if (!existsSync(dir)) {
       rows.push({
         surface: 'static',
         name: group,
         measured: 'missing',
-        limit: `${limit} kB`,
+        limit: 'present',
         pass: false,
         note: `apps/web/public/${group} does not exist`,
       });
       continue;
     }
     const files = walk(dir);
-    const total = files.reduce((sum, file) => sum + statSync(file).size, 0);
-    const totalKb = kb(total);
-    rows.push({
-      surface: 'static',
-      name: `${group} (${files.length} file(s))`,
-      measured: `${totalKb} kB`,
-      limit: `${limit} kB`,
-      pass: totalKb <= limit,
-    });
-    const perFile = budget.perFileKb[group];
-    if (typeof perFile !== 'number') {
+    if (files.length === 0) {
       rows.push({
         surface: 'static',
-        name: `${group} per-file ceiling`,
-        measured: 'not set',
-        limit: 'missing',
+        name: group,
+        measured: 'empty',
+        limit: 'at least one file',
         pass: false,
-        note: `performance-budget.json has no perFileKb for ${group}, so its largest file is unchecked`,
       });
       continue;
     }
-    for (const file of files) {
-      const size = kb(statSync(file).size);
-      if (size > perFile) {
-        rows.push({
-          surface: 'static',
-          name: `largest: ${relative(ROOT, file)}`,
-          measured: `${size} kB`,
-          limit: `${perFile} kB`,
-          pass: false,
-        });
-      }
+    const sizes = files.map((file) => statSync(file).size);
+    const totalKb = kb(sizes.reduce((sum, size) => sum + size, 0));
+    const averageKb = kb((totalKb * 1024) / files.length);
+    const largest = sizes.reduce((max, size) => Math.max(max, size), 0);
+    rows.push({
+      surface: 'static',
+      name: `${group} average of ${files.length} file(s)`,
+      measured: `${averageKb} kB`,
+      limit: `${limits.averageKb} kB`,
+      pass: averageKb <= limits.averageKb,
+    });
+    rows.push({
+      surface: 'static',
+      name: `${group} largest file`,
+      measured: `${kb(largest)} kB`,
+      limit: `${limits.perFileKb} kB`,
+      pass: kb(largest) <= limits.perFileKb,
+    });
+    if (typeof limits.totalKb === 'number') {
+      rows.push({
+        surface: 'static',
+        name: `${group} total`,
+        measured: `${totalKb} kB`,
+        limit: `${limits.totalKb} kB`,
+        pass: totalKb <= limits.totalKb,
+      });
     }
   }
   return rows;

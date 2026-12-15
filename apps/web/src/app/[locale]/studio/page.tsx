@@ -8,6 +8,7 @@ import { ASSET_STUDIO_STAGE, ASSET_STUDIO_WHEELS, isDisplayed } from '@/lib/imag
 import { displayState } from '@/lib/image-display-db';
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioShell, { StudioSwitchSlot } from '@/components/StudioShell';
+import StudioStage from '@/components/StudioStage';
 import { StageFullscreen } from '@/components/StageFullscreen';
 import Link from 'next/link';
 
@@ -21,7 +22,18 @@ export async function generateMetadata({
   /* The studio is experimental and stays out of the index until it passes the
      owner's launch conditions (licensed 3D assets, fitment rules, E2E in both
      locales, visual review, owner sign-off). */
-  return { description: t('description'), robots: { index: false, follow: false } };
+  return {
+    description: t('description'),
+    robots: { index: false, follow: false },
+    /* A subpage answers for itself: without this the page inherited the locale
+       root's canonical (`/ar`), so every studio URL declared itself a duplicate
+       of the home page. The hreflang pair travels with the canonical for the
+       same reason. */
+    alternates: {
+      canonical: `/${locale}/studio`,
+      languages: { ar: '/ar/studio', en: '/en/studio' },
+    },
+  };
 }
 
 /* Every mark on the studio screen is drawn here from one 24x24 grid: the
@@ -337,14 +349,77 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   the build's matte blue paint on the lit platform, so the car, the
                   ring and the floor are one image and nothing can drift apart. */}
               <div className="studio-hero">
-                {stageShown ? (
-                  <img
-                    src="/models/stage-hero.webp"
-                    alt={t('launch.posterAlt')}
-                    width={2000}
-                    height={1500}
-                  />
-                ) : null}
+                {/* This is the largest thing in the first paint on this page: the
+                    LCP element Lighthouse measures on /ar/studio and /en/studio.
+                    It carried no priority hint at all, so the browser discovered
+                    it late in a document whose head is still resolving
+                    stylesheets. Eager and high, the same as every other picture
+                    the visitor sees first.
+                    StudioStage draws this still, and swaps in the live viewer only
+                    when the URL asks for it (?viewer=1): the leak test drives the
+                    viewer there, and the design's stage is what every visitor gets. */}
+                <StudioStage
+                  labels={{
+                    model: t('model'),
+                    lod: t('lod'),
+                    coupe: t('coupe'),
+                    suv: t('suv'),
+                    testSport: t('testSport'),
+                    testSuv: t('testSuv'),
+                    loading: t('loading'),
+                    loadFailed: t('loadFailed'),
+                    envFailed: t('envFailed'),
+                    noInterior: t('presets.noInterior'),
+                    stats: t('stats'),
+                    paint: t('paint'),
+                    paints: {
+                      red: t('paints.red'),
+                      blue: t('paints.blue'),
+                      yellow: t('paints.yellow'),
+                      green: t('paints.green'),
+                      silver: t('paints.silver'),
+                      matte: t('paints.matte'),
+                    },
+                    wheels: t('wheels'),
+                    wheelOriginal: t('wheelOriginal'),
+                    wheelAero: t('wheelAero'),
+                    wheelSpoke: t('wheelSpoke'),
+                    env: t('env'),
+                    envStudio: t('envStudio'),
+                    envOutdoor: t('envOutdoor'),
+                    quality: t('quality'),
+                    qAuto: t('qAuto'),
+                    qLow: t('qLow'),
+                    qMedium: t('qMedium'),
+                    qHigh: t('qHigh'),
+                    lodAuto: t('lodAuto'),
+                    active: t('active'),
+                    measureTitle: t('measureTitle'),
+                    copyJson: t('copyJson'),
+                    copyRow: t('copyRow'),
+                    copied: t('copied'),
+                    measuring: t('measuring'),
+                    canvasHint: t('canvasHint'),
+                    webglUnavailable: t('webglUnavailable'),
+                    contextLost: t('contextLost'),
+                    presetCodes: t.raw('presets.codes') as Record<string, string>,
+                    storedPresets: false,
+                    viewerLabel: t('launch.viewerLabel'),
+                  }}
+                  still={
+                    stageShown ? (
+                      <img
+                        src="/models/stage-hero-840.webp"
+                        alt={t('launch.posterAlt')}
+                        width={840}
+                        height={630}
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                      />
+                    ) : null
+                  }
+                />
               </div>
               <div className="studio-stage-foot">
                 <p className="studio-stage-note">{demo('stageNote')}</p>

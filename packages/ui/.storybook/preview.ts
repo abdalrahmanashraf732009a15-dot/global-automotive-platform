@@ -2,29 +2,31 @@ import '../src/tokens.css';
 import type { Preview } from '@storybook/react';
 
 /**
- * WERKS is a dark-only palette.
+ * The canvas follows the palette; it does not pin a surface of its own.
  *
- * Every colour token in `src/tokens.css` is measured against the #0B0C0D page
- * surface, and the application never renders these components on a light
- * surface. Storybook's own default canvas is white, which measures the palette
- * out of its context: the design's light foreground (#f3f3f1) and its dimmed
- * grey (#8c9299) are built for #0B0C0D and cannot reach 4.5:1 on #ffffff.
+ * Every colour in `src/tokens.css` is measured against the tokens it is drawn on
+ * (`--gap-bg` for the page, `--gap-surface` for a card), and every component
+ * takes its colours from those tokens. A canvas fixed to a literal surface
+ * measures the components against a colour the palette does not own: it was
+ * #0B0C0D here, left from the earlier dark identity, and against today's light
+ * palette that turned every label into a 1.13:1 pair and every dimmed line into
+ * 3.27:1. axe reported those as the components' failures, which is what a canvas
+ * out of step with the palette always looks like.
  *
- * So the canvas here is the real page surface. This is not a way of hiding a
- * contrast failure: no colour in a component is overridden, and if any of these
- * components ever has to render on a light surface, that is a real defect to
- * fix rather than something this background can cover. See the "Palette /
- * DarkSurfaceOnly" story for the measured pairs.
+ * So the canvas reads the page surface and the page foreground from the tokens.
+ * This is not a way of hiding a contrast failure: no colour in a component is
+ * overridden, and a component that does not clear its contrast on the real page
+ * still fails here. The "Palette" stories measure the tokens themselves.
  */
-const WERKS_SURFACE = '#0B0C0D';
-const WERKS_FOREGROUND = '#f3f3f1';
+const CANVAS_BG = 'var(--gap-bg)';
+const CANVAS_FG = 'var(--gap-fg)';
 
 /**
- * The application's base element rule (apps/web/src/app/globals.css:112) is not
- * part of the token sheet, so a Storybook canvas without it measures anchors in
- * the browser's default link blue (#0000ee, 2.08:1 on #0B0C0D) rather than in
- * the app's inherited foreground. Mirroring that one rule keeps the canvas
- * honest; no component style is overridden here.
+ * The application's base element rule (apps/web/src/app/globals.css) is not part
+ * of the token sheet, so a Storybook canvas without it measures anchors in the
+ * browser's default link blue rather than in the app's inherited foreground.
+ * Mirroring that one rule keeps the canvas honest; no component style is
+ * overridden here.
  */
 const BASE_CSS = 'a { color: inherit; text-decoration: none; }';
 
@@ -36,9 +38,9 @@ const preview: Preview = {
   decorators: [
     (Story, ctx) => {
       document.documentElement.dir = ctx.globals.dir;
-      document.documentElement.style.background = WERKS_SURFACE;
-      document.body.style.background = WERKS_SURFACE;
-      document.body.style.color = WERKS_FOREGROUND;
+      document.documentElement.style.background = CANVAS_BG;
+      document.body.style.background = CANVAS_BG;
+      document.body.style.color = CANVAS_FG;
       document.body.style.margin = '0';
       document.body.style.padding = '1rem';
       if (!document.getElementById('gap-base-css')) {

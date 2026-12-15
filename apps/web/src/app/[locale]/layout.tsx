@@ -128,7 +128,21 @@ export default async function LocaleLayout({
             into the document head, so it is in place before the first paint. */}
         {locale === 'ar' ? (
           <style precedence="font-arabic">
-            {`@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/NotoKufiArabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;}`}
+            {`@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/NotoKufiArabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;}
+/* The face that stands in for Noto Kufi Arabic while the 140 kB file loads, with
+   the same box. Noto Kufi's own vertical metrics are ascent 1282, descent -615
+   and line gap 0 at unitsPerEm 1000, so one line of it is 1.897 em tall; the
+   system sans it used to fall back to is about 1.15 em, and the swap grew every
+   line box on the Arabic car page at once (Lighthouse: one shift of 0.191 on
+   div.car-body, 5 of 5 readings). The substitute is a real file, not a local()
+   name: Chrome on Linux does not resolve those names, so a local()-only face
+   never applied and the text was drawn in the browser's own sans-serif. Cairo is
+   already self-hosted and licensed here, and its average Arabic advance (0.6734
+   em) is within 2.3% of Noto Kufi's (0.6891 em), so size-adjust carries the
+   difference; the overrides make it occupy exactly the box the real face will
+   occupy. It is listed right after Noto Kufi in the Arabic stacks in tokens.css
+   and globals.css, and it is never shown once the real font has arrived. */}
+@font-face{font-family:'Noto Kufi Arabic Fallback';src:url('/fonts/Cairo.woff2') format('woff2');font-weight:400 700;font-style:normal;size-adjust:102.3%;ascent-override:128.2%;descent-override:61.5%;line-gap-override:0%;font-display:swap;}`}
           </style>
         ) : null}
         <NextIntlClientProvider messages={clientMessages}>

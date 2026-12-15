@@ -419,11 +419,11 @@ jobs:
           done
           echo "web did not start"; tail -50 /tmp/web.log; exit 1
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
-      - name: e2e Chromium (admin console + studio fallback/leak/LOD policy, axe AR+EN)
+      - name: e2e Chromium (admin console, public pages, studio fallback/launch gate/leak, LOD policy, axe AR+EN)
         run: pnpm --filter @gap/web exec playwright test --project=chromium
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.
-      - name: e2e WebKit (same specs, Safari engine)
+      - name: e2e WebKit (the same specs, Safari engine)
         if: always()
         run: pnpm --filter @gap/web exec playwright test --project=webkit
       # The studio mounts its viewer only after its launch control is pressed, so the

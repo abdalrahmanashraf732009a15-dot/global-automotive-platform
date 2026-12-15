@@ -121,8 +121,10 @@
 
   /* ---- Type ---- */
   --gap-font-ui: 'Inter', system-ui, sans-serif;
-  --gap-font-display: 'Barlow Condensed', 'Noto Kufi Arabic', sans-serif;
-  --gap-font-ar: 'Noto Kufi Arabic', 'Inter', sans-serif;
+  --gap-font-display:
+    'Barlow Condensed', 'Barlow Condensed Fallback', 'Noto Kufi Arabic',
+    'Noto Kufi Arabic Fallback', sans-serif;
+  --gap-font-ar: 'Noto Kufi Arabic', 'Noto Kufi Arabic Fallback', 'Inter', sans-serif;
   --gap-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
   --gap-text-xs: 12px;
@@ -302,7 +304,25 @@
   border-color: #bfe3d3;
   color: var(--gap-success);
 }
+/* WCAG 2.2 target size (2.5.8): a navbar link is a pointer target, and an inline
+   anchor is only as tall as its line box (17px at this type size), so the 24px
+   minimum is stated here instead of being left to the text. The width is the
+   label's own, which already clears 24px. */
+.gap-navbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+}
+
+/* The link style is used on anchors and on buttons (a control that loads more
+   rather than navigating). A <button> keeps the user agent's own background, so
+   WebKit paints the default button face (#c0c0c0) behind a
+   <button class="gap-link"> and the accent text measures 3.14:1 on that grey
+   instead of 5.14:1 on the page. Both properties are stated here so the pair
+   that gets measured is the pair the palette declares. */
 .gap-link {
+  background: transparent;
+  border: 0;
   color: var(--gap-accent-text);
   text-decoration: underline;
   text-underline-offset: 3px;

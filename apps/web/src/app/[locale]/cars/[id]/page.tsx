@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
+import { preload } from 'react-dom';
 import { getVehicle, listVehicles } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
@@ -272,22 +273,28 @@ export default async function Car({ params }: P) {
     car.weightKg != null && { value: String(car.weightKg), unit: 'kg', label: t('weight') },
   ].filter(Boolean) as { value: string; unit: string; label: string }[];
 
-  const facts = (
-    [
-      ['body', t('body'), car.body],
-      ['seats', t('seats'), car.seats == null ? null : String(car.seats)],
-      ['doors', t('doors'), car.doors == null ? null : String(car.doors)],
-      ['fuel', t('fuel'), car.fuel],
-      ['drive', t('drivetrain'), car.drivetrain],
-      ['gearbox', t('transmission'), car.transmission],
-      /* The year and the trim are two facts the page asks for, and a record that
-         states neither still answers: the row prints the site's dash in both
-         languages. Hiding the row instead would read as a page that lost the
-         field, and inventing a year is the one thing the catalogue forbids. */
-      ['year', t('year'), car.year == null ? '—' : String(car.year)],
-      ['trim', t('trim'), car.trim ?? '—'],
-    ] as [string, string, string | null][]
-  ).filter(([, , value]) => value);
+  /* Every category the page knows about is listed, and a category the record
+     does not hold says so in the manufacturer's own words — "Not published by
+     the manufacturer" (car.unknown, both locales) — instead of the row
+     disappearing. Dropping the row left a visitor unable to tell a car whose
+     fuel type the maker never published from a page that lost the field, and
+     the empty row is the reading the catalogue's own rule forbids: a missing
+     value is stated, never filled in and never hidden. */
+  const stated = (value: string | null | undefined) =>
+    value == null || value === '' ? t('unknown') : value;
+  /* The year and the trim are two facts the page asks for, and a record that
+     states neither still answers: the row prints the site's dash in both
+     languages. Inventing a year is the one thing the catalogue forbids. */
+  const facts = [
+    ['body', t('body'), stated(car.body)],
+    ['seats', t('seats'), car.seats == null ? t('unknown') : String(car.seats)],
+    ['doors', t('doors'), car.doors == null ? t('unknown') : String(car.doors)],
+    ['fuel', t('fuel'), stated(car.fuel)],
+    ['drive', t('drivetrain'), stated(car.drivetrain)],
+    ['gearbox', t('transmission'), stated(car.transmission)],
+    ['year', t('year'), car.year == null ? '—' : String(car.year)],
+    ['trim', t('trim'), car.trim ?? '—'],
+  ] as [string, string, string][];
 
   const perf = (
     [
@@ -346,6 +353,24 @@ export default async function Car({ params }: P) {
     </dl>
   );
 
+  // This page is the one the layout shift was measured on: its heading and body
+  // copy are the largest text on it, so both faces have to be in hand before the
+  // first layout or the swap moves the whole body down. The preload lives here
+  // and not in the locale layout because a preload on every page made WebKit
+  // stop firing the load event on /ar/admin/moderation.
+  preload('/fonts/BarlowCondensed-700.woff2', {
+    as: 'font',
+    type: 'font/woff2',
+    crossOrigin: 'anonymous',
+  });
+  if (locale === 'ar') {
+    preload('/fonts/NotoKufiArabic.woff2', {
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous',
+    });
+  }
+
   return (
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
@@ -392,6 +417,10 @@ export default async function Car({ params }: P) {
               model={car.model}
               missingLabel={t('galleryMissing')}
               priority
+              /* The banner is 1fr of the page container beside a 401 px rail: about
+                 880 px at the widest layout, the full width on a phone. Stated so the
+                 browser picks the 840 or the 1680 file for the box it is drawn in. */
+              sizes="(min-width: 1200px) 880px, 100vw"
             />
           </div>
           {car.photo ? (

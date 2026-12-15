@@ -4,19 +4,21 @@ import { expect, test } from '@playwright/test';
  * Stage 03 (J6): 3D viewer robustness.
  * 1. WebGL unavailable -> localized static poster fallback, no crash.
  * 2. Model switches leave GPU memory at baseline (renderer.info.memory).
+ *
+ * The second test is the reason this file exists: it is the only place that proves a
+ * model switch frees what the previous model held. Since design page 07 the studio's
+ * stage is a still and no shipping page mounts the viewer, so the test asks the studio
+ * for the live viewer with ?viewer=1 (StudioStage). Nothing about the assertions changed
+ * when the surface moved: same 20 switches, same baseline, same memory counters.
  */
 
 test.describe('memory leaks', () => {
   test('20 model switches return renderer.info.memory to baseline', async ({ page }) => {
     test.setTimeout(180_000);
-    await page.goto('/en/studio');
-    // The studio now opens on a poster with a launch control, and the viewer is mounted only
-    // after the control is pressed. Without this the viewer never mounts, window.__studio
-    // never appears and the wait below times out on a page that is working correctly. The
-    // leak assertions themselves are unchanged.
-    const launch = page.locator('section').getByRole('button').first();
-    await expect(launch).toBeVisible({ timeout: 30_000 });
-    await launch.click();
+    // ?viewer=1 mounts the real viewer on the studio stage; without it the stage is the
+    // design's still, window.__studio never appears, and the wait below would time out
+    // on a page that is working correctly.
+    await page.goto('/en/studio?viewer=1');
     await page.waitForFunction(() => window.__studio?.ready === 1, null, { timeout: 60_000 });
     // let the HDRI environment finish loading so texture counts settle
     await page.waitForTimeout(5000);

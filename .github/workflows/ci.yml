@@ -151,7 +151,7 @@ jobs:
           fi
 
   database:
-    name: Database (migrations, 142 constraint tests, rollback, seed) in postgres:16 container
+    name: Database (migrations, 145 constraint tests, rollback, seed) in postgres:16 container
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     services:

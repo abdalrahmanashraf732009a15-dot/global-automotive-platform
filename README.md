@@ -7,7 +7,7 @@ Stage 02: technical foundation and proof. **Status: NOT APPROVED.** Only the own
 | Area                                 | Where                              | Check command                           | Result                                                                      |
 | ------------------------------------ | ---------------------------------- | --------------------------------------- | --------------------------------------------------------------------------- |
 | Database schema v1.3.1 as migrations | `packages/db/migrations`           | `pnpm db:rollback:test`                 | down to 0 tables and up again, same fingerprint                             |
-| 142 constraint tests                 | `packages/db/tests`                | `pnpm test:db`                          | 142/142 passed                                                              |
+| 145 constraint tests                 | `packages/db/tests`                | `pnpm test:db`                          | 145/145 passed                                                              |
 | Seed: 5 vehicles with source links   | `packages/db/seed/vehicles.json`   | `pnpm --filter @gap/db test:seed`       | 7 checks passed                                                             |
 | API (NestJS)                         | `apps/api`                         | `pnpm --filter @gap/api test`           | coverage gate 80%                                                           |
 | API contract (OpenAPI 3.1)           | `apps/api/openapi.json`            | `pnpm --filter @gap/api openapi:check`  | committed document matches the code; Swagger UI at `/api/docs`              |

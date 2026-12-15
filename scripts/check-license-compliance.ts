@@ -1,9 +1,10 @@
 /**
  * The display gate, checked in the repository (order 018, 2026-12-14).
  *
- * A picture may be displayed only under CC0, CC-BY, Pexels License or Unsplash
- * License, on an approved licence, with a verifier, a date and a reason that
- * names the licence. That rule lives in three places:
+ * A picture may be displayed only under one of seven licences — CC0, CC-BY,
+ * Pexels License, Unsplash License, OWNER-GENERATED, PROJECT-GENERATED or
+ * PUBLIC-DOMAIN — on an approved licence, with a verifier, a date and a reason
+ * that names the licence. That rule lives in three places:
  *
  *   - the database: `trg_media_display_guard` (migration 0019) refuses the row;
  *   - the page: `apps/web/src/lib/image-display.ts` fails closed at build time;
@@ -11,9 +12,9 @@
  *     are compared, so neither can be edited into disagreement.
  *
  * Fails (exit 1) when:
- *   - a registry entry says displayed and is not backed by one of the four;
+ *   - a registry entry says displayed and is not backed by one of the seven;
  *   - the registry and docs/licenses/images.json do not name the same assets;
- *   - the registry's allowed list is not exactly the four.
+ *   - the registry's allowed list is not exactly the seven.
  *
  *   pnpm check:image-licences
  *   pnpm check:image-licences --json
@@ -22,7 +23,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const ROOT = new URL('../', import.meta.url).pathname;
-const FOUR = [
+const SEVEN = [
   'CC0',
   'CC-BY',
   'Pexels License',
@@ -68,9 +69,9 @@ const records = JSON.parse(readFileSync(join(ROOT, 'docs/licenses/images.json'),
 const violations: string[] = [];
 
 const allowed = [...registry.allowed_licences].sort();
-if (JSON.stringify(allowed) !== JSON.stringify([...FOUR].sort())) {
+if (JSON.stringify(allowed) !== JSON.stringify([...SEVEN].sort())) {
   violations.push(
-    `allowed_licences is ${JSON.stringify(registry.allowed_licences)}, expected exactly ${JSON.stringify(FOUR)}`,
+    `allowed_licences is ${JSON.stringify(registry.allowed_licences)}, expected exactly ${JSON.stringify(SEVEN)}`,
   );
 }
 
@@ -89,7 +90,7 @@ for (const entry of displayed) {
   const lic = family(entry.licence);
   if (!lic)
     violations.push(
-      `${entry.id} is displayed under ${entry.licence ?? 'no licence'}, which is not one of the four`,
+      `${entry.id} is displayed under ${entry.licence ?? 'no licence'}, which is not one of the seven`,
     );
   if (!entry.verified_by || !entry.verified_at)
     violations.push(`${entry.id} is displayed with no verifier or date`);
@@ -129,5 +130,5 @@ if (violations.length) {
   process.exit(1);
 }
 console.log(
-  'IMAGE LICENCE COMPLIANCE: PASS — every displayed picture is one of the four, and registry and records agree',
+  'IMAGE LICENCE COMPLIANCE: PASS — every displayed picture is one of the seven, and registry and records agree',
 );

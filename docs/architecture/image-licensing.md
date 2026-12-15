@@ -146,7 +146,7 @@ without a check failing:
 | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `media_assets.display_status` (migration 0019)                                                                                     | `ck_media_display_status`, `ck_media_display_evidence` and `trg_media_display_guard` refuse a row marked `displayed` without the licence, the approver, the date and a reason naming the licence. `image_licence_family()` maps `CC0-1.0` and `CC-BY-4.0` to their families and returns NULL for `CC-BY-SA` and the NC variants.                                       |
 | `apps/web/src/lib/image-display-db.ts` + `apps/web/src/lib/image-display.ts`                                                       | The page reads the state from `media_assets` (one query per request) and fails closed: an id with no row is not displayed, and a row needs all of the same evidence before `isDisplayed()` returns true. `VehiclePhoto`, `car-photos.ts`, `vehicle-photos.ts`, `FeaturedVehicles`, `CompareBoard`, the car pages, the studio page and the home hero all go through it. |
-| `scripts/check-license-compliance.ts` (`pnpm check:image-licences`) and `scripts/images/audit-licenses.ts` (`pnpm audit:licenses`) | The first compares the registry with the records; the second inventories the database and the repository, reports orphans in both directions, and exits 1 on any displayed picture outside the four. Its full output is `docs/reports/image-inventory.json`.                                                                                                           |
+| `scripts/check-license-compliance.ts` (`pnpm check:image-licences`) and `scripts/images/audit-licenses.ts` (`pnpm audit:licenses`) | The first compares the registry with the records; the second inventories the database and the repository, reports orphans in both directions, and exits 1 on any displayed picture outside the seven. Its full output is `docs/reports/image-inventory.json`.                                                                                                          |
 
 ### Order 027 — the database holds the state (2026-12-15)
 
@@ -241,7 +241,7 @@ Order 018's list is about images and 3D. OFL is not share-alike for the pages th
 and a font never becomes a `media_assets` row, which is why the database allow-list below covers the
 media scope only. Widening or narrowing the fonts scope is the owner's call.
 
-### The four places it is enforced
+### The three places it is enforced
 
 1. **The upload API**: `apps/api/src/media/media-upload.service.ts`, `ALLOWED_LICENSE_TYPES`. A
    refused type is a `400 UNKNOWN_LICENSE_TYPE` before the image is decoded or stored. The API's

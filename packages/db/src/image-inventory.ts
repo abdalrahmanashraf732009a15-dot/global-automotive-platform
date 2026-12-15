@@ -32,7 +32,7 @@ export type DbInventory = {
   assets: DbAsset[];
 };
 
-/** The four licence families a picture may be displayed under, or NULL. */
+/** The seven licence families a picture may be displayed under, or NULL. */
 export function licenceFamily(type: string | null | undefined): string | null {
   if (!type) return null;
   const t = type.trim().toLowerCase();

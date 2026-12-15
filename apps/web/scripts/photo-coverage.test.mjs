@@ -104,7 +104,7 @@ test('every displayed picture carries a licence, a verifier and a reason naming 
     );
   }
   /* Only pictures made for this project may be displayed today; every
-     third-party picture is withheld until a licence of the four is recorded. */
+     third-party picture is withheld until a licence of the seven is recorded. */
   const expected = [
     /* Order 028 (2026-12-15): three records, not four. The Natural Earth map is
        withheld from the page; the AI renders wait for the owner's decisions. */
@@ -182,7 +182,7 @@ test('a page with no display state shows nothing', () => {
   assert.equal(vehiclePhoto({ make: 'Toyota', model: 'Supra', year: 2022 }, {}), null);
 });
 
-test('only the four licence families open the gate', () => {
+test('only the seven licence families open the gate', () => {
   assert.equal(licenceFamily('CC0'), 'CC0');
   assert.equal(licenceFamily('CC0-1.0'), 'CC0');
   assert.equal(licenceFamily('CC-BY'), 'CC-BY');

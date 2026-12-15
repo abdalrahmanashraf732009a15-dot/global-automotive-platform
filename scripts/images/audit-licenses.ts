@@ -123,14 +123,14 @@ async function main(): Promise<void> {
   const disk = diskInventory();
   const findings: Finding[] = [];
 
-  /* 1. Nothing displayed without one of the four, with evidence that names it. */
+  /* 1. Nothing displayed without one of the seven, with evidence that names it. */
   for (const asset of db.assets as DbAsset[]) {
     if (asset.display_status !== 'displayed') continue;
     const family = licenceFamily(asset.license_type);
     if (!family) {
       findings.push({
         asset: asset.storage_key,
-        rule: 'displayed without a licence of the four',
+        rule: 'displayed without a licence of the seven',
         detail: `licence type ${asset.license_type ?? 'none'}`,
       });
       continue;
@@ -195,7 +195,7 @@ async function main(): Promise<void> {
     rule: {
       allowed_licences: ALLOWED,
       displayed_requires: [
-        'licence of the four',
+        'licence of the seven',
         'approved licence',
         'display_verified_by',
         'display_verified_at',
@@ -279,7 +279,7 @@ async function main(): Promise<void> {
     process.exitCode = 1;
     return;
   }
-  console.log('AUDIT: PASS — nothing displayed outside the four licences, no unrecorded file');
+  console.log('AUDIT: PASS — nothing displayed outside the seven licences, no unrecorded file');
 }
 
 void main();

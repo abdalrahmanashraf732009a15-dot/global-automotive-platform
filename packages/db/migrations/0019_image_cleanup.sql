@@ -2,9 +2,9 @@
 -- 0019 — image inventory cleanup (order 018, 2026-12-14)
 --
 -- The rule this migration writes into the schema: a picture is displayed only
--- when its licence is one of four — CC0, CC-BY, Pexels License, Unsplash
--- License — and a person has recorded who verified it, when, and a reason that
--- names the licence. Everything else is 'not_displayed'. The default is
+-- when its licence is one of seven — CC0, CC-BY, Pexels License, Unsplash
+-- License, OWNER-GENERATED, PROJECT-GENERATED, PUBLIC-DOMAIN — and a person has
+-- recorded who verified it, when, and a reason that names the licence. Everything else is 'not_displayed'. The default is
 -- 'not_displayed', so a row that says nothing about display is not shown.
 --
 -- The data half of the migration takes every picture the site shipped off the
@@ -35,7 +35,7 @@ LANGUAGE sql IMMUTABLE AS $$
 $$;
 
 COMMENT ON FUNCTION public.image_licence_family(text) IS
-  'The four licence families a picture may be displayed under (order 018), or NULL. CC-BY-SA and the non-commercial variants do not match: share-alike and NC are not on the list.';
+  'The seven licence families a picture may be displayed under (order 018, extended 2026-12-14 and by order 022), or NULL. CC-BY-SA and the non-commercial variants do not match: share-alike and NC are not on the list.';
 
 -- ---------- the display columns ----------
 ALTER TABLE media_assets
@@ -248,9 +248,9 @@ BEGIN
 END $$;
 
 -- ---------- the safety net ----------
--- Anything still marked displayed whose licence is not one of the four comes
+-- Anything still marked displayed whose licence is not one of the seven comes
 -- off the page here, not left for a reviewer to find. A row that is displayed
--- on a licence of the four and passes the trigger is left alone.
+-- on a licence of the seven and passes the trigger is left alone.
 UPDATE media_assets m
 SET display_status = 'not_displayed',
     display_note = 'order-019: withheld, licence is not one of the four'

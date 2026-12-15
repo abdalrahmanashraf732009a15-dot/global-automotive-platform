@@ -151,6 +151,344 @@
         "price_max",
         "price_currency",
         "ground_clearance_mm"
+      ],
+      "equipment": [
+        {
+          "value": "ESP",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "4 وسائد هوائية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مثبت سرعة تكيفي ACC",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "فرملة طوارئ تلقائية AEB",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تحكم ذكي في الإضاءة العالية IHC",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "نظام مساعدة السرعة SAS",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مساعد الزحام TJA",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تحذير القيادة غير المستقرة UDW",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تحذير مغادرة المسار LDW",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مساعد الحفاظ على المسار LKA",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مراقبة النقطة العمياء BSM",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تنبيه المرور الخلفي RCTA",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تحذير التصادم الخلفي RCW",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تحذير التصادم الأمامي FCW",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تحذير فتح الأبواب DOW",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مراقبة ضغط الإطارات TPMS",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Auto Hold",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مانع تشغيل المحرك",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "إضاءة نهارية LED",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مصابيح LED",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مصابيح خلفية LED",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تشغيل آلي للمصابيح",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مصباح ضباب خلفي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "إشارات خلفية LED",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "أبواب كهربائية مقصية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "إضاءة منفذ الشحن",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "نظام فتح وإغلاق الشبكة الأمامية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مرايا خارجية مدفأة وقابلة للطي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "سقف كهربائي قابل للفتح",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "حساسات ركن أمامية وخلفية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "كاميرا محيطية 360",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "سبويلر خلفي مدمج",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "جنوط 19 بوصة سبائك",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "إطارات أمامية 245/45 R19 وخلفية 275/50 R19",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تكييف أوتوماتيكي مزدوج المناطق",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "مقاعد جلد رياضي",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تعديل كهربائي 6 اتجاهات للسائق والراكب مع ذاكرة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "إضاءة محيطة ذكية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تدفئة المقاعد",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "حاجز رياح بين المقاعد",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "ناقل حركة إلكتروني",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "عجلة قيادة جلد فاخر",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "دخول بدون مفتاح",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "بدالات معدنية",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "تشغيل وإيقاف بزر",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "عجلة قيادة تلسكوبية متعددة الوظائف",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "عجلة قيادة مدفأة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "زر Super Sport",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "4 منافذ USB",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "شاشة لمس 10.25 بوصة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "Apple CarPlay وAndroid Auto",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "نظام صوت Bose بـ8 سماعات",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "لوحة عدادات ثلاثية 30 بوصة",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        },
+        {
+          "value": "ضمان 7 سنوات أو 150,000 كم",
+          "source_url": "https://www.mgmotor.com.eg/wp-content/uploads/2026/08/MG-Cybester-Brochure-Final.pdf",
+          "retrieved_at": "2026-12-15",
+          "evidence": "MG Egypt brochure specifications table, this grade column"
+        }
       ]
     }
   ],

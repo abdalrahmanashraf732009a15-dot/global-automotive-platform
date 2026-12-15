@@ -584,6 +584,28 @@ export interface MediaAssets {
   width: number | null;
 }
 
+export interface NotificationPreferences {
+  /**
+   * A saved build finished, failed, or was compared. Default on: it is part of the feature the user used.
+   */
+  build_updates: Generated<boolean>;
+  /**
+   * A comment, reply, like or follow on the user's own content. Default on.
+   */
+  community_activity: Generated<boolean>;
+  created_at: Generated<Timestamp>;
+  /**
+   * A parts listing the user follows changed. Default on.
+   */
+  marketplace_updates: Generated<boolean>;
+  /**
+   * Platform news and announcements. Default OFF: it is marketing, and an opt-in that is already on is not an opt-in.
+   */
+  product_news: Generated<boolean>;
+  updated_at: Generated<Timestamp>;
+  user_id: string;
+}
+
 export interface Notifications {
   created_at: Generated<Timestamp>;
   id: Generated<string>;
@@ -749,6 +771,39 @@ export interface ProductSpecifications {
   updated_at: Generated<Timestamp>;
   value_number: Numeric | null;
   value_text: string | null;
+}
+
+export interface PushTokens {
+  /**
+   * The subscription auth secret from PushSubscription.getKey('auth'), base64url. Never returned by the API.
+   */
+  auth: string;
+  created_at: Generated<Timestamp>;
+  /**
+   * When the row stopped being used. NULL means it is live. A row is never deleted: a 410 from the push service is evidence, not noise.
+   */
+  disabled_at: Timestamp | null;
+  /**
+   * gone: the push service said 404/410. failed: 5 consecutive failures. user: the user turned it off.
+   */
+  disabled_reason: string | null;
+  endpoint: string;
+  /**
+   * Consecutive failed deliveries. Reset by a successful one; at 5 the row is disabled with reason failed.
+   */
+  failure_count: Generated<number>;
+  id: Generated<string>;
+  last_success_at: Timestamp | null;
+  /**
+   * The subscription public key from PushSubscription.getKey('p256dh'), base64url. Never returned by the API; needed to encrypt a payload.
+   */
+  p256dh: string;
+  updated_at: Generated<Timestamp>;
+  user_agent: string | null;
+  /**
+   * The account that owns the subscription right now. Re-registering an existing endpoint moves it, because the browser belongs to whoever is signed in on it.
+   */
+  user_id: string;
 }
 
 export interface Roles {
@@ -1161,6 +1216,7 @@ export interface DB {
   markets: Markets;
   materials: Materials;
   media_assets: MediaAssets;
+  notification_preferences: NotificationPreferences;
   notifications: Notifications;
   oauth_accounts: OauthAccounts;
   order_items: OrderItems;
@@ -1174,6 +1230,7 @@ export interface DB {
   product_specifications: ProductSpecifications;
   production_years: ProductionYears;
   products: Products;
+  push_tokens: PushTokens;
   roles: Roles;
   saved_builds: SavedBuilds;
   sellers: Sellers;

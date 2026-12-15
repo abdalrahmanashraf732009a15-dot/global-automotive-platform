@@ -8,8 +8,17 @@ import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/app.setup';
 import { AppConfig } from '../src/config/env';
 import { ARGON } from '../src/auth/auth.service';
+import * as webPush from 'web-push';
 
 export const TEST_SECRET = 'test-secret-test-secret-test-secret-0123456789';
+
+/**
+ * One VAPID key pair for the whole test run, generated in memory by web-push's own
+ * generator (WP28). Generated rather than committed: a committed key pair would be
+ * a real one, and this repository is public. No push is ever sent with it - the
+ * push suite injects a transport that records instead of sending.
+ */
+export const TEST_VAPID = webPush.generateVAPIDKeys();
 
 export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
   return {
@@ -33,6 +42,14 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
        must see its own write, not a body cached a moment earlier. The cache
        layer is covered by its own spec, which turns it on deliberately. */
     cacheTtlSeconds: 0,
+    /* Push is on by default here so the contract suite can exercise the routes that
+       need a key pair; a spec that wants the unconfigured deployment passes
+       `vapid: null` and gets the disabled behaviour. */
+    vapid: {
+      publicKey: TEST_VAPID.publicKey,
+      privateKey: TEST_VAPID.privateKey,
+      subject: 'mailto:push-tests@example.test',
+    },
     ...over,
   };
 }

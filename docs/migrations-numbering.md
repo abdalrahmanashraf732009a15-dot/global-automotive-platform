@@ -10,32 +10,35 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 
 ## Reserved numbers
 
-| Number | Work package | What it adds                     | State                                        |
-| ------ | ------------ | -------------------------------- | -------------------------------------------- |
-| 0013   | WP14         | currencies                       | in use                                       |
-| 0014   | WP15         | contact_users                    | in use                                       |
-| 0015   | WP17         | outreach                         | in use                                       |
-| 0016   | WP22         | translations                     | in use                                       |
-| 0017   | —            | —                                | reserved (D12/D18, owner approval)           |
-| 0018   | —            | CC-BY-SA enforcement             | in use (`0018_cc_by_sa_rejected.sql`)        |
-| 0019   | —            | image cleanup                    | in use (`0019_image_cleanup.sql`)            |
-| 0020   | —            | —                                | reserved (D12/D18, owner approval)           |
-| 0021   | —            | —                                | reserved (D12/D18, owner approval)           |
-| 0022   | WP21         | parts and service centres        | approved (order 042)                         |
-| 0023   | WP21         | verification for the WP21 tables | approved (order 046)                         |
-| 0024   | 046 §6       | manufacturers provenance         | in use (`0024_manufacturers_provenance.sql`) |
+| Number | Work package | What it adds                          | State                                        |
+| ------ | ------------ | ------------------------------------- | -------------------------------------------- |
+| 0013   | WP14         | currencies                            | in use                                       |
+| 0014   | WP15         | contact_users                         | in use                                       |
+| 0015   | WP17         | outreach                              | in use                                       |
+| 0016   | WP22         | translations                          | in use                                       |
+| 0017   | —            | —                                     | reserved (D12/D18, owner approval)           |
+| 0018   | —            | CC-BY-SA enforcement                  | in use (`0018_cc_by_sa_rejected.sql`)        |
+| 0019   | —            | image cleanup                         | in use (`0019_image_cleanup.sql`)            |
+| 0020   | —            | —                                     | reserved (D12/D18, owner approval)           |
+| 0021   | —            | —                                     | reserved (D12/D18, owner approval)           |
+| 0022   | WP21         | parts and service centres             | approved (order 042)                         |
+| 0023   | WP21         | verification for the WP21 tables      | approved (order 046)                         |
+| 0024   | 046 §6       | manufacturers provenance              | in use (`0024_manufacturers_provenance.sql`) |
+| 0025   | WP28         | push_tokens, notification_preferences | in use (`0025_push_notifications.sql`)       |
 
 In one line, as the orders state it:
 
 ```
-0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use)
+0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use)
 ```
 
 `0018` and `0019` are in the list because the files exist on `feat/vision-phase-a`: the CC-BY-SA
 enforcement and the image cleanup landed there, and a number that has a file is never reused. `0017`,
 `0020` and `0021` have no file and no approved work package, so they stay reserved. `0024` is
 manufacturers provenance, claimed by order 046 §6 before it was written and now on
-`feat/vision-phase-a`.
+`feat/vision-phase-a`. `0025` is WP28's push notifications, claimed in the
+order that asked for the work (042/044) and written as `0025_push_notifications.sql`; `0020` is also
+held by `feat/password-reset`, which will renumber to a reserved-and-approved number when it merges.
 
 ## The rules that go with the register
 

@@ -8,7 +8,8 @@
  * the triggers). When each file held its own copy, adding tests to the SQL left
  * the mutation runner failing on a stale number while the constraint runner passed.
  *
- * WP15 (0014) added 23 calls to the 99 the file already had, and WP17 (0015) added
- * 19 to those, so the file declares 141 and produces 142 rows.
+ * WP15 (0014) added 23 calls to the 99 the file already had, WP17 (0015) added 19
+ * to those, and WP28 (0025) added 11 to those, so the file declares 152 and
+ * produces 153 rows.
  */
-export const CONSTRAINT_TESTS_EXPECTED = 142;
+export const CONSTRAINT_TESTS_EXPECTED = 153;

@@ -2,8 +2,8 @@
 -- v1.3.1 (test content unchanged since v1.2). Seeds minimal valid data, then proves each constraint REJECTS bad data and accepts good data.
 -- Output: table test_results (name, expected, passed). All rows must show passed = true.
 -- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus one
--- inserted directly by the partial-index test below. This file has 141 such calls, so 142
--- rows: grepping for the three helpers finds 141 calls and not 142 rows.
+-- inserted directly by the partial-index test below. This file has 152 such calls, so 153
+-- rows: grepping for the three helpers finds 152 calls and not 153 rows.
 
 CREATE TABLE test_results (name text, expected text, passed boolean, reason text);
 
@@ -834,5 +834,59 @@ SELECT expect_reject_msg('0015: a second follow-up for the same company is refus
  $$INSERT INTO company_outreach (company_id, kind, due_on, reason)
    VALUES ('bmw','follow_up', CURRENT_DATE + 21, 'Still no reply.')$$,
  'ux_company_outreach_open_follow_up');
+
+-- ---------- 0025: push subscriptions and notification preferences (WP28) ----------
+SELECT expect_accept('0025: an https subscription with base64url keys is accepted',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/a', repeat('B',87), repeat('c',22))$$);
+
+SELECT expect_reject_msg('0025: an http endpoint is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'http://push.example.test/b', repeat('B',87), repeat('c',22))$$,
+ 'push_tokens_endpoint_https');
+
+SELECT expect_reject_msg('0025: the same endpoint twice is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000002', 'https://push.example.test/a', repeat('D',87), repeat('e',22))$$,
+ 'ux_push_tokens_endpoint');
+
+SELECT expect_reject_msg('0025: a p256dh that is not base64url is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/c', 'not base64url!', repeat('c',22))$$,
+ 'push_tokens_p256dh_shape');
+
+SELECT expect_reject_msg('0025: an auth that is not base64url is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/d', repeat('B',87), 'x')$$,
+ 'push_tokens_auth_shape');
+
+SELECT expect_reject_msg('0025: a negative failure count is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth, failure_count)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/e', repeat('B',87), repeat('c',22), -1)$$,
+ 'push_tokens_failure_count_non_negative');
+
+SELECT expect_reject_msg('0025: a disabled subscription with no reason is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth, disabled_at)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/f', repeat('B',87), repeat('c',22), now())$$,
+ 'push_tokens_disabled_shape');
+
+SELECT expect_reject_msg('0025: a disabled subscription with no date is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth, disabled_reason)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/g', repeat('B',87), repeat('c',22), 'gone')$$,
+ 'push_tokens_disabled_shape');
+
+SELECT expect_reject_msg('0025: an unknown disabled reason is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth, disabled_at, disabled_reason)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/h', repeat('B',87), repeat('c',22), now(), 'bored')$$,
+ 'push_tokens_disabled_reason_known');
+
+SELECT expect_reject_msg('0025: a subscription for a user that is not in the table is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000009', 'https://push.example.test/i', repeat('B',87), repeat('c',22))$$,
+ 'push_tokens_user_id_fkey');
+
+SELECT expect_accept('0025: a preference row takes the defaults, with product news off',
+ $$INSERT INTO notification_preferences (user_id)
+   VALUES ('00000000-0000-0000-0000-000000000002')$$);
 
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

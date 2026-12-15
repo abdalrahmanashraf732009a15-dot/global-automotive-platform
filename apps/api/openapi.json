@@ -1708,6 +1708,266 @@
         ]
       }
     },
+    "/push/preferences": {
+      "get": {
+        "operationId": "PushController_preferences",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPreferences"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "push"
+        ]
+      },
+      "post": {
+        "operationId": "PushController_updatePreferences",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateNotificationPreferencesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPreferences"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "push"
+        ]
+      }
+    },
+    "/push/subscriptions": {
+      "get": {
+        "operationId": "PushController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushSubscriptionList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "push"
+        ]
+      },
+      "post": {
+        "operationId": "PushController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterPushSubscriptionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushSubscriptionRecord"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "push"
+        ]
+      }
+    },
+    "/push/subscriptions/revoke": {
+      "post": {
+        "operationId": "PushController_revoke",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokePushSubscriptionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "The subscription is off. No body."
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "push"
+        ]
+      }
+    },
+    "/push/vapid-public-key": {
+      "get": {
+        "operationId": "PushController_getVapidPublicKey",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VapidPublicKey"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "push"
+        ]
+      }
+    },
     "/search": {
       "get": {
         "operationId": "SearchController_run",
@@ -3493,6 +3753,38 @@
           "items"
         ]
       },
+      "NotificationPreferences": {
+        "type": "object",
+        "properties": {
+          "buildUpdates": {
+            "type": "boolean",
+            "description": "A saved build finished, failed or was compared."
+          },
+          "communityActivity": {
+            "type": "boolean",
+            "description": "A comment, reply, like or follow on the user’s own content."
+          },
+          "marketplaceUpdates": {
+            "type": "boolean",
+            "description": "A parts listing the user follows changed."
+          },
+          "productNews": {
+            "type": "boolean",
+            "description": "Platform news. Off unless the user turns it on."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "buildUpdates",
+          "communityActivity",
+          "marketplaceUpdates",
+          "productNews",
+          "updatedAt"
+        ]
+      },
       "OutreachFollowUp": {
         "type": "object",
         "properties": {
@@ -3638,6 +3930,81 @@
           "createdAt"
         ]
       },
+      "PushSubscriptionKeysDto": {
+        "type": "object",
+        "properties": {
+          "p256dh": {
+            "type": "string",
+            "description": "PushSubscription.getKey(\"p256dh\"), base64url. Stored to encrypt the payload; never returned.",
+            "example": "BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM"
+          },
+          "auth": {
+            "type": "string",
+            "description": "PushSubscription.getKey(\"auth\"), base64url. Stored to encrypt the payload; never returned.",
+            "example": "tBHItJI5svbpez7KI4CCXg"
+          }
+        },
+        "required": [
+          "p256dh",
+          "auth"
+        ]
+      },
+      "PushSubscriptionList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PushSubscriptionRecord"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "PushSubscriptionRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "endpoint": {
+            "type": "string",
+            "description": "The push service endpoint. Not a secret: it is this browser’s own."
+          },
+          "userAgent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastSuccessAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "failureCount": {
+            "type": "number",
+            "description": "Consecutive failed deliveries; reset by a successful one."
+          }
+        },
+        "required": [
+          "id",
+          "endpoint",
+          "userAgent",
+          "createdAt",
+          "lastSuccessAt",
+          "failureCount"
+        ]
+      },
       "RecordTouchDto": {
         "type": "object",
         "properties": {
@@ -3686,6 +4053,30 @@
           "contact"
         ]
       },
+      "RegisterPushSubscriptionDto": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "description": "The push service endpoint from PushSubscription.endpoint. https only.",
+            "maxLength": 2048,
+            "example": "https://fcm.googleapis.com/fcm/send/dQw4w9WgXcQ:APA91bH..."
+          },
+          "keys": {
+            "$ref": "#/components/schemas/PushSubscriptionKeysDto"
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "The browser string, shown back to the user so they can recognise the device.",
+            "maxLength": 300,
+            "example": "Mozilla/5.0 (Linux; Android 14) Chrome/121"
+          }
+        },
+        "required": [
+          "endpoint",
+          "keys"
+        ]
+      },
       "RevokeLicenceResponse": {
         "type": "object",
         "properties": {
@@ -3701,6 +4092,19 @@
         "required": [
           "licenseId",
           "revoked"
+        ]
+      },
+      "RevokePushSubscriptionDto": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The endpoint to stop sending to."
+          }
+        },
+        "required": [
+          "endpoint"
         ]
       },
       "RevokeSessionsResponse": {
@@ -3913,6 +4317,43 @@
         },
         "required": [
           "status"
+        ]
+      },
+      "UpdateNotificationPreferencesDto": {
+        "type": "object",
+        "properties": {
+          "buildUpdates": {
+            "type": "boolean"
+          },
+          "communityActivity": {
+            "type": "boolean"
+          },
+          "marketplaceUpdates": {
+            "type": "boolean"
+          },
+          "productNews": {
+            "type": "boolean"
+          }
+        }
+      },
+      "VapidPublicKey": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "False when this deployment has no VAPID keys. The client then hides the opt-in instead of subscribing to nothing."
+          },
+          "publicKey": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The applicationServerKey for pushManager.subscribe(), base64url. Null when disabled."
+          }
+        },
+        "required": [
+          "enabled",
+          "publicKey"
         ]
       },
       "VehicleDetail": {

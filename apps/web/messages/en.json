@@ -330,7 +330,8 @@
       "dashboard": "Dashboard",
       "parts": "Parts catalogue",
       "users": "Users",
-      "moderation": "Moderation"
+      "moderation": "Moderation",
+      "quality": "Data quality"
     },
     "forbidden": "Your account does not have access to the admin area.",
     "dashboard": {
@@ -402,6 +403,56 @@
         "transition": "That status change is not allowed from the current state.",
         "forbidden": "Your account does not have access to moderation."
       }
+    },
+    "tabs": {
+      "label": "Admin tabs"
+    },
+    "quality": {
+      "title": "Data quality",
+      "lede": "Fifteen checks over the vehicle catalogue and the files exported from it. The numbers come from the report committed with this branch, not from a live database read.",
+      "checksTitle": "Checks",
+      "columns": {
+        "check": "Check",
+        "status": "Status",
+        "measured": "Measured",
+        "findings": "Errors / review"
+      },
+      "totals": {
+        "checks": "Checks",
+        "errors": "Errors",
+        "review": "Review items",
+        "models": "Models",
+        "variants": "Variants",
+        "values": "Values"
+      },
+      "coverage": {
+        "byMarket": "Coverage by market",
+        "byMake": "Coverage by make"
+      },
+      "status": {
+        "pass": "Pass",
+        "review": "Review",
+        "fail": "Fail"
+      },
+      "checks": {
+        "files-parse": "Every vehicle file parses as an object",
+        "envelope": "The required keys exist and agree with the path",
+        "ids-unique": "No two files claim one id or one make and model",
+        "variants": "Every model has at least one named variant",
+        "provenance-complete": "Every value carries a source, a date and its evidence",
+        "provenance-resolves": "Every cited source is declared in the same file",
+        "sources-attributed": "Every source has a URL, a publisher, a date and its terms",
+        "field-vocabulary": "Every field name is one the schema declares",
+        "field-shape": "A value has the type its field expects",
+        "units": "A unit is one the field allows",
+        "ranges": "Every measured value is inside a plausible bound",
+        "dates": "Every retrieval date is real and inside the project window",
+        "formatting": "Slugs are slugs and no invisible characters hide in text",
+        "coverage": "Makes and markets carry enough behind them",
+        "export-consistency": "The committed export still matches the source files"
+      },
+      "fingerprint": "Dataset fingerprint",
+      "regenerate": "To refresh the numbers, run the validation script on this branch and redeploy. The page reads the committed report and computes nothing itself."
     }
   },
   "studioMeasure": {

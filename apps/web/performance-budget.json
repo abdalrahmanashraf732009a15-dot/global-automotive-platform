@@ -1,0 +1,30 @@
+{
+  "$comment": "The measurable performance budget for the served site, enforced by scripts/ci/performance-budget.ts. Every number is a ceiling in kB over what was measured on feat/vision-phase-a at 3e913b01 (2026-12-15), not a guess: staticKb is the sum of the files a visitor can be served from that directory, perFileKb the largest single file in it. The per-file ceilings differ per directory on purpose: a 2k HDRI is one file of about 6 MB and a 3D model LOD is one of about 2 MB, so one number for both would either fail the HDRI or say nothing about the model. A route's first-load JavaScript is not repeated here; apps/web/bundle-budget.json owns it and this gate runs that gate rather than keeping a second copy of the same numbers.",
+  "measuredAt": "2026-12-15",
+  "measuredOn": "3e913b01",
+  "staticKb": {
+    "models": 5120,
+    "images": 1536,
+    "fonts": 512,
+    "hdri": 15872,
+    "cars": 14336,
+    "real-device": 640,
+    "studio": 128
+  },
+  "perFileKb": {
+    "models": 2200,
+    "images": 192,
+    "fonts": 192,
+    "hdri": 7168,
+    "cars": 384,
+    "real-device": 640,
+    "studio": 64
+  },
+  "lighthouse": {
+    "config": "apps/web/lighthouse.config.json"
+  },
+  "bundleBudget": {
+    "gate": "apps/web/scripts/check-bundle-budget.mjs",
+    "budget": "apps/web/bundle-budget.json"
+  }
+}

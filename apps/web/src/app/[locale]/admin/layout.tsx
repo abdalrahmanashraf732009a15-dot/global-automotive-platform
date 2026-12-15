@@ -28,6 +28,8 @@ export default async function AdminLayout({
     { href: `/${locale}/admin/parts`, label: t('nav.parts' as never) },
     { href: `/${locale}/admin/users`, label: t('nav.users' as never) },
     { href: `/${locale}/admin/moderation`, label: t('nav.moderation' as never) },
+    // The quality view is a tab of the dashboard route, not a route of its own (order 044, WP23).
+    { href: `/${locale}/admin?tab=quality`, label: t('nav.quality' as never) },
   ];
 
   return (

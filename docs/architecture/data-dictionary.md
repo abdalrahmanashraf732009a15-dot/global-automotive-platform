@@ -4,7 +4,7 @@ Every table in the schema this repository actually ships, read out of PostgreSQL
 out of a design document. The source of truth is the migration chain and the catalogue
 it produces:
 
-- **Migrations:** `packages/db/migrations/0001_baseline_v1.3.1.sql` … `0012_confidence_guard.sql`,
+- **Migrations:** `packages/db/migrations/0001_baseline_v1.3.1.sql` … `0014_contact_users.sql`,
   applied in filename order with `node-pg-migrate up --check-order false`.
 - **Server:** PostgreSQL 16.16 (`Ubuntu 16.16-1.pgdg22.04+1`), a fresh database, **no seed**, so
   nothing below is a seed artefact.
@@ -2453,6 +2453,101 @@ it is still there. It holds no catalogue data.
 | `confidence`  | integer | NOT NULL | CHECK (confidence BETWEEN 90 AND 100) |
 
 `backend_pid` is the primary key, so one backend can hold at most one approval at a time.
+
+## Added by `0014_contact_users.sql` (WP15)
+
+Two tables, measured the same way as everything above: a fresh database built by the
+migration chain, read through `information_schema` and `pg_catalog`.
+
+This branch's chain is `0001` … `0014`, so the totals below also include `0013`
+(`currencies`, `exchange_rates`, WP14) and `0018` (the CC-BY-SA guard), which arrived from
+their own pull requests. The delta column is what `0014` alone adds, measured by running
+the same queries before and after it on the same server.
+
+| Object                   | This branch (0001–0014) | Delta from 0014 |
+| ------------------------ | ----------------------: | --------------: |
+| Tables in `public`       |                  **69** |              +2 |
+| Foreign keys in `public` |                 **136** |              +1 |
+| Columns                  |                 **633** |             +14 |
+| Indexes                  |                 **180** |              +5 |
+| Non-FK constraints       |                 **155** |             +13 |
+| Triggers (non-internal)  |                  **28** |               0 |
+
+The one foreign key `0014` adds is `contact_messages.handled_by` → `users(id)`. Neither
+table asserts anything about a vehicle, so neither carries `source_id` or
+`verification_status`.
+
+### `contact_messages`
+
+A message submitted from the public /contact form. `status` says whether anyone has picked it up; `handled_by` and `handled_at` record who closed it and when, and the table refuses a closed row with neither.
+
+|   # | Column       | Type                     | Null     | Default                    |
+| --: | ------------ | ------------------------ | -------- | -------------------------- |
+|   1 | `id`         | uuid                     | NOT NULL | `gen_random_uuid()`        |
+|   2 | `name`       | character varying(120)   | NOT NULL |                            |
+|   3 | `email`      | character varying(320)   | NOT NULL |                            |
+|   4 | `subject`    | character varying(160)   | NULL     |                            |
+|   5 | `body`       | text                     | NOT NULL |                            |
+|   6 | `status`     | character varying(16)    | NOT NULL | `'new'::character varying` |
+|   7 | `created_at` | timestamp with time zone | NOT NULL | `now()`                    |
+|   8 | `handled_at` | timestamp with time zone | NULL     |                            |
+|   9 | `handled_by` | uuid                     | NULL     |                            |
+
+Constraints:
+
+- `contact_messages_body_not_blank` (CHECK) — `CHECK ((length(btrim(body)) > 0))`
+- `contact_messages_closed_is_handled` (CHECK) — `CHECK ((((status)::text <> 'closed'::text) OR (handled_at IS NOT NULL)))`
+- `contact_messages_email_lower` (CHECK) — `CHECK (((email)::text = lower((email)::text)))`
+- `contact_messages_email_shape` (CHECK) — `CHECK (((email)::text ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'::text))`
+- `contact_messages_handled_pair` (CHECK) — `CHECK (((handled_at IS NULL) = (handled_by IS NULL)))`
+- `contact_messages_name_not_blank` (CHECK) — `CHECK ((length(btrim((name)::text)) > 0))`
+- `contact_messages_pkey` (PRIMARY KEY) — `PRIMARY KEY (id)`
+- `contact_messages_status_known` (CHECK) — `CHECK (((status)::text = ANY ((ARRAY['new'::character varying, 'in_progress'::character varying, 'closed'::character varying])::text[])))`
+
+Foreign keys:
+
+| Constraint                         | Definition                                      |
+| ---------------------------------- | ----------------------------------------------- |
+| `contact_messages_handled_by_fkey` | `FOREIGN KEY (handled_by) REFERENCES users(id)` |
+
+Indexes:
+
+| Index                        | Definition                                                                                                 |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `contact_messages_pkey`      | `CREATE UNIQUE INDEX contact_messages_pkey ON public.contact_messages USING btree (id)`                    |
+| `idx_contact_messages_queue` | `CREATE INDEX idx_contact_messages_queue ON public.contact_messages USING btree (status, created_at DESC)` |
+
+### `user_accounts`
+
+A person's account identity: an email address, a phone number, or both. It holds no credential and no role, so a row here grants no access to anything; `users` (0001) remains the login identity.
+
+|   # | Column       | Type                     | Null     | Default                     |
+| --: | ------------ | ------------------------ | -------- | --------------------------- |
+|   1 | `id`         | uuid                     | NOT NULL | `gen_random_uuid()`         |
+|   2 | `email`      | character varying(320)   | NULL     |                             |
+|   3 | `phone`      | character varying(16)    | NULL     |                             |
+|   4 | `status`     | account_status           | NOT NULL | `'pending'::account_status` |
+|   5 | `created_at` | timestamp with time zone | NOT NULL | `now()`                     |
+
+Constraints:
+
+- `user_accounts_email_lower` (CHECK) — `CHECK (((email IS NULL) OR ((email)::text = lower((email)::text))))`
+- `user_accounts_email_shape` (CHECK) — `CHECK (((email IS NULL) OR ((email)::text ~ '^[^[:space:]@]+@[^[:space:]@]+\.[^[:space:]@]+$'::text)))`
+- `user_accounts_identity_present` (CHECK) — `CHECK (((email IS NOT NULL) OR (phone IS NOT NULL)))`
+- `user_accounts_phone_e164` (CHECK) — `CHECK (((phone IS NULL) OR ((phone)::text ~ '^\+[1-9][0-9]{7,14}$'::text)))`
+- `user_accounts_pkey` (PRIMARY KEY) — `PRIMARY KEY (id)`
+
+Foreign keys:
+
+None.
+
+Indexes:
+
+| Index                    | Definition                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `user_accounts_pkey`     | `CREATE UNIQUE INDEX user_accounts_pkey ON public.user_accounts USING btree (id)`                                  |
+| `ux_user_accounts_email` | `CREATE UNIQUE INDEX ux_user_accounts_email ON public.user_accounts USING btree (email) WHERE (email IS NOT NULL)` |
+| `ux_user_accounts_phone` | `CREATE UNIQUE INDEX ux_user_accounts_phone ON public.user_accounts USING btree (phone) WHERE (phone IS NOT NULL)` |
 
 ## What this document does not claim
 

@@ -8,6 +8,7 @@ import {
 } from '@nestjs/common';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
+import { AccountsModule } from './accounts/accounts.module';
 import { AdminModule } from './admin/admin.module';
 import { AuthModule } from './auth/auth.module';
 import { BuildsModule } from './builds/builds.module';
@@ -35,6 +36,7 @@ class RateLimitRedisLifecycle implements OnModuleInit, OnApplicationShutdown {
   }
 }
 import { CommunityModule } from './community/community.module';
+import { ContactModule } from './contact/contact.module';
 import { APP_CONFIG, AppConfig } from './config/env';
 import { DbModule } from './db/db.module';
 import { HealthModule } from './health/health.module';
@@ -85,6 +87,8 @@ export class AppModule {
         StudioModule,
         SearchModule,
         CurrencyModule,
+        ContactModule,
+        AccountsModule,
       ],
     };
   }

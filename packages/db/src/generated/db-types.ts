@@ -242,6 +242,27 @@ export interface Competitions {
   updated_at: Generated<Timestamp>;
 }
 
+export interface ContactMessages {
+  body: string;
+  created_at: Generated<Timestamp>;
+  /**
+   * Lower-case, as the sender typed it otherwise. The reply address; not a key, because one person may write twice.
+   */
+  email: string;
+  handled_at: Timestamp | null;
+  /**
+   * The staff account that closed or picked up the message. NULL while it is new.
+   */
+  handled_by: string | null;
+  id: Generated<string>;
+  name: string;
+  /**
+   * new: nobody has opened it. in_progress: someone is answering. closed: answered or dropped, and handled_at says when.
+   */
+  status: Generated<string>;
+  subject: string | null;
+}
+
 export interface ContentLevels {
   code: string;
   created_at: Generated<Timestamp>;
@@ -726,6 +747,20 @@ export interface Trims {
   updated_at: Generated<Timestamp>;
 }
 
+export interface UserAccounts {
+  created_at: Generated<Timestamp>;
+  email: string | null;
+  id: Generated<string>;
+  /**
+   * E.164 with the leading plus, e.g. +201117968765. The identifier the launch markets sign up with.
+   */
+  phone: string | null;
+  /**
+   * The same account_status enum users.status uses, so the two cannot drift in meaning.
+   */
+  status: Generated<AccountStatus>;
+}
+
 export interface UserProfiles {
   avatar_asset_id: string | null;
   bio: string | null;
@@ -944,6 +979,7 @@ export interface DB {
   compatibility_records: CompatibilityRecords;
   competition_entries: CompetitionEntries;
   competitions: Competitions;
+  contact_messages: ContactMessages;
   content_levels: ContentLevels;
   currencies: Currencies;
   customization_categories: CustomizationCategories;
@@ -984,6 +1020,7 @@ export interface DB {
   translations: Translations;
   transmissions: Transmissions;
   trims: Trims;
+  user_accounts: UserAccounts;
   user_profiles: UserProfiles;
   user_roles: UserRoles;
   user_vehicles: UserVehicles;

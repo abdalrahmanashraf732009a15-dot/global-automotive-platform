@@ -5,13 +5,31 @@ The API limits requests with `@nestjs/throttler`. Public behaviour (limits, head
 
 ## Configuration
 
-| Variable                     | Default | Meaning                                                                                                                                                                                                                                                                                                       |
-| ---------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `RATE_LIMIT_PER_MINUTE`      | `60`    | Default bucket limit per minute (reads and everything without an override). Existing number.                                                                                                                                                                                                                  |
-| `AUTH_RATE_LIMIT_PER_MINUTE` | `10`    | Limit for `/auth/*` (stricter than reads). Existing number, now sourced from config instead of a literal in the decorator (`src/config/auth-throttle.ts`).                                                                                                                                                    |
-| `REDIS_URL`                  | unset   | When set, counters live in Redis and are shared by every API instance. Unset: in-memory store (local dev and most tests).                                                                                                                                                                                     |
-| `RATE_LIMIT_ON_STORE_ERROR`  | unset   | `open` or `closed`: what to do when the store (Redis) errors. Unset = route-aware default: `open` for public routes, `closed` for `/auth/*`.                                                                                                                                                                  |
-| `TRUST_PROXY_HOPS`           | `0`     | Trusted reverse proxies in front of the API; validated at startup as an integer 0-5. Wired to Express `trust proxy` so rate limits key on the real client IP. At startup with `NODE_ENV=production` and `TRUST_PROXY_HOPS=0` the API logs a loud warning: all proxied traffic would share the proxy's bucket. |
+| Variable                        | Default | Meaning                                                                                                                                                                                                                                                                                                       |
+| ------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `RATE_LIMIT_PER_MINUTE`         | `60`    | Default bucket limit per minute (reads and everything without an override). Existing number.                                                                                                                                                                                                                  |
+| `AUTH_RATE_LIMIT_PER_MINUTE`    | `10`    | Limit for `/auth/*` (stricter than reads). Existing number, now sourced from config instead of a literal in the decorator (`src/config/auth-throttle.ts`).                                                                                                                                                    |
+| `REDIS_URL`                     | unset   | When set, counters live in Redis and are shared by every API instance. Unset: in-memory store (local dev and most tests).                                                                                                                                                                                     |
+| `RATE_LIMIT_ON_STORE_ERROR`     | unset   | `open` or `closed`: what to do when the store (Redis) errors. Unset = route-aware default: `open` for public routes, `closed` for `/auth/*`.                                                                                                                                                                  |
+| `CONTACT_RATE_LIMIT_PER_MINUTE` | `5`     | Limit for `POST /contact`, the one public route that writes a row on every request (`src/config/contact-throttle.ts`).                                                                                                                                                                                        |
+| `TRUST_PROXY_HOPS`              | `0`     | Trusted reverse proxies in front of the API; validated at startup as an integer 0-5. Wired to Express `trust proxy` so rate limits key on the real client IP. At startup with `NODE_ENV=production` and `TRUST_PROXY_HOPS=0` the API logs a loud warning: all proxied traffic would share the proxy's bucket. |
+
+## Where the client address comes from
+
+Every route keys on `user:<id>` when a bearer token verifies, otherwise on
+`ip:<client ip>`. For the public contact form there is no token, so the address is the
+whole limit.
+
+`POST /contact` is called by the web app's own route handler (`apps/web/src/app/api/contact/route.ts`),
+which runs on the server. It forwards the visitor's address as a single `x-forwarded-for`
+value (`apps/web/src/lib/client-ip.ts`: `x-real-ip` when the platform sets it, else the
+leftmost entry of the incoming chain, and only when it parses as an address). Two
+settings have to agree for the limit to be per visitor rather than per web server:
+
+1. the proxy sends the header — it does, since WP15 (order 028);
+2. the API trusts exactly one hop, i.e. `TRUST_PROXY_HOPS=1`. With the default `0`,
+   Express ignores the header, `req.ip` is the web server's address, and every visitor
+   shares one bucket. The startup warning described below is what makes that visible.
 
 ## Storage
 

@@ -7,5 +7,8 @@
  * (the count it got) and test-mutations.ts (the count it got back after restoring
  * the triggers). When each file held its own copy, adding tests to the SQL left
  * the mutation runner failing on a stale number while the constraint runner passed.
+ *
+ * WP15 (0014) added 23 calls to the 99 the file already had, so the file declares
+ * 122 and produces 123 rows.
  */
-export const CONSTRAINT_TESTS_EXPECTED = 100;
+export const CONSTRAINT_TESTS_EXPECTED = 123;

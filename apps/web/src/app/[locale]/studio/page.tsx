@@ -8,6 +8,7 @@ import { ASSET_STUDIO_STAGE, ASSET_STUDIO_WHEELS, isDisplayed } from '@/lib/imag
 import { displayState } from '@/lib/image-display-db';
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioShell, { StudioSwitchSlot } from '@/components/StudioShell';
+import StudioStage from '@/components/StudioStage';
 import { StageFullscreen } from '@/components/StageFullscreen';
 import Link from 'next/link';
 
@@ -353,18 +354,72 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     It carried no priority hint at all, so the browser discovered
                     it late in a document whose head is still resolving
                     stylesheets. Eager and high, the same as every other picture
-                    the visitor sees first. */}
-                {stageShown ? (
-                  <img
-                    src="/models/stage-hero-840.webp"
-                    alt={t('launch.posterAlt')}
-                    width={840}
-                    height={630}
-                    loading="eager"
-                    fetchPriority="high"
-                    decoding="async"
-                  />
-                ) : null}
+                    the visitor sees first.
+                    StudioStage draws this still, and swaps in the live viewer only
+                    when the URL asks for it (?viewer=1): the leak test drives the
+                    viewer there, and the design's stage is what every visitor gets. */}
+                <StudioStage
+                  labels={{
+                    model: t('model'),
+                    lod: t('lod'),
+                    coupe: t('coupe'),
+                    suv: t('suv'),
+                    testSport: t('testSport'),
+                    testSuv: t('testSuv'),
+                    loading: t('loading'),
+                    loadFailed: t('loadFailed'),
+                    envFailed: t('envFailed'),
+                    noInterior: t('presets.noInterior'),
+                    stats: t('stats'),
+                    paint: t('paint'),
+                    paints: {
+                      red: t('paints.red'),
+                      blue: t('paints.blue'),
+                      yellow: t('paints.yellow'),
+                      green: t('paints.green'),
+                      silver: t('paints.silver'),
+                      matte: t('paints.matte'),
+                    },
+                    wheels: t('wheels'),
+                    wheelOriginal: t('wheelOriginal'),
+                    wheelAero: t('wheelAero'),
+                    wheelSpoke: t('wheelSpoke'),
+                    env: t('env'),
+                    envStudio: t('envStudio'),
+                    envOutdoor: t('envOutdoor'),
+                    quality: t('quality'),
+                    qAuto: t('qAuto'),
+                    qLow: t('qLow'),
+                    qMedium: t('qMedium'),
+                    qHigh: t('qHigh'),
+                    lodAuto: t('lodAuto'),
+                    active: t('active'),
+                    measureTitle: t('measureTitle'),
+                    copyJson: t('copyJson'),
+                    copyRow: t('copyRow'),
+                    copied: t('copied'),
+                    measuring: t('measuring'),
+                    canvasHint: t('canvasHint'),
+                    webglUnavailable: t('webglUnavailable'),
+                    contextLost: t('contextLost'),
+                    presetCodes: t.raw('presets.codes') as Record<string, string>,
+                    storedPresets: false,
+                    viewerLabel: t('launch.viewerLabel'),
+                  }}
+                  still={
+                    stageShown ? (
+                      <img
+                        src="/models/stage-hero-840.webp"
+                        alt={t('launch.posterAlt')}
+                        width={840}
+                        height={630}
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                      />
+                    ) : null
+                  }
+                />
               </div>
               <div className="studio-stage-foot">
                 <p className="studio-stage-note">{demo('stageNote')}</p>

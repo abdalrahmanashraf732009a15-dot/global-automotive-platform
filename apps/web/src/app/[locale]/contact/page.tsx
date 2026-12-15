@@ -36,7 +36,7 @@ export default async function Contact({ params }: { params: Promise<{ locale: st
         <ContactForm />
         <p>
           <a className="btn primary" href={ISSUES_URL} rel="noreferrer noopener" target="_blank">
-            GitHub Issues
+            {t('issues' as never)}
           </a>
         </p>
       </section>

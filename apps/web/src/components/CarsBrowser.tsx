@@ -29,6 +29,10 @@ type Props = {
 
 const PAGE_SIZE = 6;
 
+/** The power slider's ceiling. The label under the rail reads the same number, so a
+ *  slider that moves cannot disagree with the text beside it. */
+const MAX_POWER = 700;
+
 /* 1 2 3 4 … 12, the way the reference paginates a 12-page catalogue. */
 function pageWindow(current: number, pages: number): number[] {
   if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
@@ -385,15 +389,17 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
               className="cat-range"
               type="range"
               min={0}
-              max={700}
+              max={MAX_POWER}
               step={10}
               value={minPower}
               onChange={(e) => setMinPower(Number(e.target.value))}
               aria-label={t('powerTitle')}
             />
             <p className="cat-range-ends" dir="ltr">
-              <span>{minPower === 0 ? '0 HP' : `${minPower}+ HP`}</span>
-              <span>700 HP</span>
+              <span>{minPower === 0 ? `0 ${ui('unitHp')}` : `${minPower}+ ${ui('unitHp')}`}</span>
+              <span>
+                {MAX_POWER} {ui('unitHp')}
+              </span>
             </p>
           </div>
 

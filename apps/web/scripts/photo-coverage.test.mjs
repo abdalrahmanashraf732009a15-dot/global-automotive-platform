@@ -156,7 +156,11 @@ test('the picture files stay on disk at their declared size, ready for a licence
       { width: size.width, height: size.height },
       `${key}: declared size does not match the file`,
     );
-    assert.ok(photo.alt.trim().length > 0, `${key}: photograph has no description`);
+    /* The description is the caller's: VehiclePhoto requires an `alt` prop and every
+       page builds it from the record's own year, make and model in the visitor's
+       language, so a picture cannot be drawn without one. The record itself carries
+       none, which is what keeps an Arabic sentence out of an English page. */
+    assert.equal(photo.alt, '', `${key}: the record carries no fixed-language alt`);
   }
 });
 

@@ -178,12 +178,16 @@ export function Modal({
 export function Navbar({
   brand,
   links,
+  navLabel,
 }: {
   brand: string;
   links: { href: string; label: string }[];
+  /** The landmark's own name ("Main", "التنقل الرئيسي"): a component kit cannot
+   *  know the page's language, so the caller passes the message it translated. */
+  navLabel: string;
 }) {
   return (
-    <nav aria-label="Main" className="gap-navbar">
+    <nav aria-label={navLabel} className="gap-navbar">
       <strong>{brand}</strong>
       <ul>
         {links.map((l) => (
@@ -216,9 +220,9 @@ export function Toast({
     </div>
   );
 }
-export function Skeleton({ lines = 3, label }: { lines?: number; label?: string }) {
+export function Skeleton({ lines = 3, label }: { lines?: number; label: string }) {
   return (
-    <div className="gap-skeleton" role="status" aria-busy="true" aria-label={label ?? 'Loading'}>
+    <div className="gap-skeleton" role="status" aria-busy="true" aria-label={label}>
       {Array.from({ length: lines }, (_, i) => (
         <span key={i} className="gap-skeleton-line" />
       ))}

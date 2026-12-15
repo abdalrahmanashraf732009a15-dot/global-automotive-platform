@@ -7,11 +7,18 @@
 //
 // Usage: node apps/web/scripts/check-bundle-budget.mjs [build-log] [budget-json]
 import { readFileSync } from 'node:fs';
+import { judgeRoute, loadBundleBudgetExceptions } from './bundle-budget-exceptions.mjs';
 
 const logPath = process.argv[2] ?? '/tmp/web-build.log';
 const budgetPath = process.argv[3] ?? new URL('../bundle-budget.json', import.meta.url).pathname;
 
 const budget = JSON.parse(readFileSync(budgetPath, 'utf8'));
+// Routes whose growth has been approved, with the number the approval accepts.
+// Read here, never hardcoded: the file is the record, and a route that grows
+// without an entry still fails.
+const exceptions = loadBundleBudgetExceptions(
+  new URL('../../../.gate-config/bundle-budget-exceptions.yaml', import.meta.url),
+);
 const allowance = budget.allowanceKb ?? 0;
 const log = readFileSync(logPath, 'utf8');
 
@@ -61,18 +68,9 @@ rows.push(['(shared by all routes)', shared, sharedLimit ?? '-', failures.length
 
 const known = budget.routes ?? {};
 for (const [route, kb] of [...routes].sort(([a], [b]) => a.localeCompare(b))) {
-  const baseline = known[route];
-  if (typeof baseline !== 'number') {
-    failures.push(
-      `${route} (${kb} kB) has no baseline in bundle-budget.json; add one deliberately`,
-    );
-    rows.push([route, kb, 'none', false]);
-    continue;
-  }
-  const limit = baseline + allowance;
-  const ok = kb <= limit;
-  if (!ok) failures.push(`${route} ${kb} kB > ${limit} kB (baseline ${baseline} + ${allowance})`);
-  rows.push([route, kb, limit, ok]);
+  const verdict = judgeRoute({ route, kb, baseline: known[route], allowance, exceptions });
+  if (!verdict.pass) failures.push(verdict.message);
+  rows.push([route, kb, verdict.limit ?? 'none', verdict.pass]);
 }
 
 const width = Math.max(...rows.map((r) => r[0].length));

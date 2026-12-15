@@ -68,6 +68,20 @@ export class NhtsaClient {
       .filter((make) => Number.isFinite(make.makeId) && make.makeName.length > 0);
   }
 
+  /**
+   * Every make vPIC publishes, across all vehicle types (`GetAllMakes`): around twelve thousand
+   * rows, each carrying a make id and a name and nothing else. `ingest-all-makes.ts` writes them.
+   */
+  async allMakes(): Promise<Make[]> {
+    const results = await this.get<Record<string, unknown>>('GetAllMakes');
+    return results
+      .map((row) => ({
+        makeId: Number(row.Make_ID ?? row.MakeId),
+        makeName: String(row.Make_Name ?? row.MakeName ?? '').trim(),
+      }))
+      .filter((make) => Number.isFinite(make.makeId) && make.makeName.length > 0);
+  }
+
   async modelsForMakeYear(make: string, modelYear: number): Promise<Model[]> {
     const results = await this.get<Record<string, unknown>>(
       `GetModelsForMakeYear/make/${encodeURIComponent(make)}/modelyear/${modelYear}`,

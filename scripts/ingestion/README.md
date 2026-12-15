@@ -42,6 +42,41 @@ Flags for `ingest-nhtsa.ts`:
 | `--dry-run`         | fetch and report, write nothing                                 |
 | `--verify-clients`  | exercise the NHTSA, Commons and PDF clients; no database access |
 
+### Every make vPIC publishes (WP19)
+
+`ingest-all-makes.ts` writes every make `GetAllMakes` returns — around 12,500 rows, all vehicle
+types — as an `unverified` manufacturer, and `validate-all.ts` proves the rules held:
+
+```bash
+pnpm --filter @gap/db exec tsx ../../scripts/ingestion/ingest-all-makes.ts             # ~12,500 makes
+pnpm --filter @gap/db exec tsx ../../scripts/ingestion/ingest-all-makes.ts --dry-run   # fetch, write nothing
+pnpm --filter @gap/db exec tsx ../../scripts/ingestion/ingest-all-makes.ts --limit 50  # a smoke run
+
+pnpm --filter @gap/db exec tsx ../../scripts/ingestion/validate-all.ts            # the database
+pnpm --filter @gap/db exec tsx ../../scripts/ingestion/validate-all.ts --offline  # + every run manifest
+pnpm --filter @gap/db exec tsx ../../scripts/ingestion/validate-all.ts --live     # + a fresh GetAllMakes call
+```
+
+| flag        | meaning                                                               |
+| ----------- | --------------------------------------------------------------------- |
+| `--dry-run` | fetch and report how many makes would be written; no database access  |
+| `--limit N` | write only the first `N` makes, lowest make id first, for a smoke run |
+| `--offline` | `validate-all.ts` only: also read the all-makes run manifests on disk |
+| `--live`    | `validate-all.ts` only: re-ask vPIC and prove no make was invented    |
+
+`manufacturers` has neither a `source_id` nor a `verification_status` column, so both live in the
+row's `audit_logs` provenance instead: `source_id`, `source_url`, `endpoint`, `fetched_at`,
+`vpic_make_id`, `vpic_make_name` and `verification_status: 'unverified'`. `validate-all.ts` fails on
+a row with no provenance, a provenance row whose source has no url or no licence record, any
+provenance row claiming a status other than `unverified`, a row whose name stopped matching the
+name vPIC publishes for its id, and a table with fewer than 1000 vPIC-sourced manufacturers.
+
+`GetAllMakes` is every vehicle type vPIC knows (cars, trucks, trailers, motorcycles, buses,
+incomplete vehicles), not the passenger-car list, and the response has no type field: the row's type
+stays `NULL` rather than being guessed. Twenty makes share a slug with another make (`BUILT RITE`
+and `BUILT-RITE`); the lower make id is written and the other is recorded in the manifest as a
+`slug collision`.
+
 `validate-data.ts` has two modes:
 
 - **Default, database only: 13 checks, no files read.** Every `data_sources` row has a url; every
@@ -82,7 +117,9 @@ pnpm test:ingestion   # node --test on scripts/ingestion/*.test.ts, no database 
 | `wikimedia-client.ts` | Commons search and licence metadata. Metadata only, never a file.              |
 | `pdf-parser.ts`       | Dependency-free text extraction from a cited PDF, with its limits stated.      |
 | `ingest-nhtsa.ts`     | The ingestion itself: ten brands, their models, provenance, run manifest.      |
+| `ingest-all-makes.ts` | WP19: every make `GetAllMakes` returns, one unverified manufacturer per make.  |
 | `validate-data.ts`    | The invariants, checked against the live database.                             |
+| `validate-all.ts`     | WP19: complete provenance and no verified claim on every manufacturer row.     |
 
 ## Licences, and where they are recorded
 

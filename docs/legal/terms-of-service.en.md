@@ -1,5 +1,5 @@
 > **DRAFT — NOT LEGAL ADVICE.** Drafted 2026-12-14 from the code and data on branch
-> `feat/m2-wp18-legal` (base `0d4b7e1`). It has not been reviewed by a lawyer and must not be
+> `feat/m2-wp18-legal` (base `d4c53ff1`). It has not been reviewed by a lawyer and must not be
 > published as it stands. Every `[[PLACEHOLDER]]` has to be filled by the owner first; the list is
 > in [README.md](README.md). The Arabic version is
 > [terms-of-service.ar.md](terms-of-service.ar.md).
@@ -49,10 +49,12 @@ before the feature runs, not after.
 - **A fact the source does not state is left empty and shown as unavailable.** We do not fill a gap
   from another market, another model year or an estimate, and a missing figure is not replaced by a
   guess.
-- **Prices are the source's own figure in the source's own currency.** They are not converted
-  between currencies on the site today. A price may be a starting price or a list price, and the
-  page says which; a dealer price is labelled as a dealer price with the dealer's name and date,
-  and is never mixed with an official price.
+- **Prices are the source's own figure in the source's own currency.** A catalogue price is printed
+  in that currency and is never replaced by a converted figure. A conversion uses a stored rate and
+  prints the rate and where it came from next to the result; where no rate is stored for a pair, the
+  site does not convert it rather than estimate one. A price may be a starting price or a list
+  price, and the page says which; a dealer price is labelled as a dealer price with the dealer's
+  name and date, and is never mixed with an official price.
 - Specifications, equipment, availability and prices change without notice, and a market's
   published figure can differ from the figure on the site between two retrievals. **For a decision
   that matters, check the manufacturer's current published document.** The catalogue is not a
@@ -62,8 +64,11 @@ before the feature runs, not after.
 
 The catalogue documents records per market. A market appears on `/markets` only when the catalogue
 holds records for it, and the site states which markets are available today instead of listing
-planned ones. Currency conversion, duty, delivery and local pricing rules are not calculated by the
-site; where the data does not carry a figure, the page says so.
+planned ones. The catalogue prints each record's own figure in that record's own currency; a
+conversion between currencies is a service that uses a stored rate carrying its source and the date
+it was read, and it refuses a pair it holds no rate for instead of estimating one. Duty, delivery and
+local pricing rules are not calculated by the site; where the data does not carry a figure, the page
+says so.
 
 ## 6. The 3D studio and its models
 
@@ -159,17 +164,17 @@ you have under the mandatory law of the country where you live.
 This section is not part of the published terms. It records the code and data each factual claim
 rests on, so a reviewer can check the draft against the product.
 
-| Claim                                        | Evidence in this repository                                                                                           |
-| -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| No registration, login only                  | `apps/api/src/auth/auth.controller.ts` has `login`, `refresh`, `logout` and no `register`                             |
-| Two locales, English default                 | `apps/web/src/i18n/routing.ts` (`locales: ['en','ar']`, `defaultLocale: 'en'`)                                        |
-| No checkout, cart or payment route           | No route in `apps/api/src` outside `auth`, `vehicles`, `search`, `vdv`, `studio`, `media`, `admin`, `users`, `builds` |
-| Prices in the record's own currency          | `apps/web/src/app/[locale]/markets/page.tsx` formats `price` + `price_currency`; no conversion code                   |
-| Markets listed from the records              | Same file: `markets` is built from `cars.map(v => v.market)`                                                          |
-| Every value cites a source                   | `scripts/ingestion/README.md`; `0010` makes `data_sources.url NOT NULL UNIQUE`                                        |
-| Missing values stay empty                    | `scripts/ingestion/README.md` ("A `NULL` beats a guess")                                                              |
-| Studio models are placeholders               | `apps/web/src/components/StudioViewer.tsx` (`ModelId` = `coupe`, `suv`, `test_sport_001`, `test_suv_001`)             |
-| Studio is out of the index                   | `apps/web/src/app/[locale]/studio/page.tsx` (`robots: { index: false }`)                                              |
-| Catalogue images are generated illustrations | `docs/licenses/images.json`, `docs/architecture/image-licensing.md` §"the 54 catalogue images"                        |
-| Dealer/workshop rows carry their source      | `apps/web/src/lib/dealers.ts`, `apps/web/src/lib/workshops.ts`, `apps/web/src/data/dealers.json`                      |
-| Contact route is the issue tracker           | `apps/web/src/app/[locale]/contact/page.tsx` (`NEXT_PUBLIC_ISSUES_URL`)                                               |
+| Claim                                        | Evidence in this repository                                                                                                                                                                                                                 |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No registration, login only                  | `apps/api/src/auth/auth.controller.ts` has `login`, `refresh`, `logout` and no `register`                                                                                                                                                   |
+| Two locales, English default                 | `apps/web/src/i18n/routing.ts` (`locales: ['en','ar']`, `defaultLocale: 'en'`)                                                                                                                                                              |
+| No checkout, cart or payment route           | No route in `apps/api/src` outside `auth`, `vehicles`, `search`, `vdv`, `studio`, `media`, `admin`, `users`, `builds`                                                                                                                       |
+| Prices in the record's own currency          | `apps/web/src/app/[locale]/markets/page.tsx` formats `price` + `price_currency` and never restates a stored price; conversion is `apps/api/src/currency/currency.service.ts` (stored rate, no fallback) with `apps/web/src/lib/currency.ts` |
+| Markets listed from the records              | Same file: `markets` is built from `cars.map(v => v.market)`                                                                                                                                                                                |
+| Every value cites a source                   | `scripts/ingestion/README.md`; `0010` makes `data_sources.url NOT NULL UNIQUE`                                                                                                                                                              |
+| Missing values stay empty                    | `scripts/ingestion/README.md` ("A `NULL` beats a guess")                                                                                                                                                                                    |
+| Studio models are placeholders               | `apps/web/src/components/StudioViewer.tsx` (`ModelId` = `coupe`, `suv`, `test_sport_001`, `test_suv_001`)                                                                                                                                   |
+| Studio is out of the index                   | `apps/web/src/app/[locale]/studio/page.tsx` (`robots: { index: false }`)                                                                                                                                                                    |
+| Catalogue images are generated illustrations | `docs/licenses/images.json`, `docs/architecture/image-licensing.md` §"the 54 catalogue images"                                                                                                                                              |
+| Dealer/workshop rows carry their source      | `apps/web/src/lib/dealers.ts`, `apps/web/src/lib/workshops.ts`, `apps/web/src/data/dealers.json`                                                                                                                                            |
+| Contact route is the issue tracker           | `apps/web/src/app/[locale]/contact/page.tsx` (`NEXT_PUBLIC_ISSUES_URL`)                                                                                                                                                                     |

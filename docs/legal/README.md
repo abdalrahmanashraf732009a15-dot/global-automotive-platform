@@ -17,7 +17,7 @@ files. A markdown file in this folder changes nothing a visitor sees.
 | Cookie Policy    | [cookie-policy.en.md](cookie-policy.en.md)       | [cookie-policy.ar.md](cookie-policy.ar.md)       | DRAFT  | a new `/cookies` page, linked from `/privacy`       |
 | Data Deletion    | [data-deletion.en.md](data-deletion.en.md)       | [data-deletion.ar.md](data-deletion.ar.md)       | DRAFT  | a new `/data-deletion` page, linked from `/privacy` |
 
-Written on 2026-12-14 against branch `feat/m2-wp18-legal`, base `0d4b7e1`. When the code changes what
+Written on 2026-12-14 against branch `feat/m2-wp18-legal`, base `d4c53ff1`. When the code changes what
 a document says, the document changes in the same pull request that changes the code.
 
 ## The banner rule

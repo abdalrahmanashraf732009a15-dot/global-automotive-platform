@@ -296,6 +296,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
                         )
                       }
                     />
+                    <span className="cat-box" aria-hidden="true" />
                     <span>{ui(`body_${key}` as 'body_coupe')}</span>
                   </label>
                 </li>
@@ -348,6 +349,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
                         )
                       }
                     />
+                    <span className="cat-box" aria-hidden="true" />
                     <span>{f}</span>
                   </label>
                 </li>
@@ -372,6 +374,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
                           )
                         }
                       />
+                      <span className="cat-box" aria-hidden="true" />
                       <span dir="ltr">{g}</span>
                     </label>
                   </li>

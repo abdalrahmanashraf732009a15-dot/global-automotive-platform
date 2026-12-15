@@ -6145,10 +6145,15 @@ body:has(.cat) .wrap.page {
   padding: 0;
   list-style: none;
 }
+/* WCAG 2.2 AA 2.5.8 (Target Size): every filter row is at least 24px tall. At the
+   11.5px label size the row measured 18.4px, and axe flagged each make link as a
+   target-size violation (order 042, WP36). The height is the row's, not a bigger
+   type size, so the density the reference design asks for is unchanged. */
 .cat-check2 a {
   display: flex;
   align-items: center;
   gap: 7px;
+  min-height: 24px;
   font-size: 11.5px;
   color: var(--gap-fg-dim);
 }
@@ -6180,18 +6185,43 @@ body:has(.cat) .wrap.page {
 }
 
 .cat-check2 label {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 7px;
+  min-height: 24px;
   font-size: 11.5px;
   color: var(--gap-fg-dim);
   cursor: pointer;
 }
+/* The same 2.5.8 rule for the checkbox rows. The design's 12px box stays exactly
+   where it was; the native control is transparent and stretched to a 24x24 area
+   centred on that box, so the hit area is 24px while the drawing is not. Focus
+   still lands on the input, which is why the ring is drawn on the box beside it. */
 .cat-check2 input[type='checkbox'] {
-  width: 12px;
-  height: 12px;
+  position: absolute;
+  inset-inline-start: -6px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
   margin: 0;
-  accent-color: var(--gap-accent);
+  translate: 0 -50%;
+  opacity: 0;
+  cursor: pointer;
+}
+/* The box is the control's own boundary, so it takes the control-border token
+   (3.41:1 on white, WCAG 1.4.11) rather than the decorative hairline the make
+   links draw their tick box with. */
+.cat-check2 label .cat-box {
+  border-color: var(--gap-line-strong);
+}
+.cat-check2 input[type='checkbox']:checked + .cat-box {
+  border-color: var(--gap-accent);
+  background: var(--gap-accent);
+}
+.cat-check2 input[type='checkbox']:focus-visible + .cat-box {
+  outline: 2px solid var(--gap-focus);
+  outline-offset: 2px;
 }
 .cat-range {
   width: 100%;

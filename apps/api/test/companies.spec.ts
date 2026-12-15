@@ -4,10 +4,26 @@ import { createApp, createUser, pool } from './helpers';
 
 const PW = 'test-password-fake-000';
 
-/** A calendar day `days` from today, as the API computes today in Africa/Cairo. */
+/** A calendar day `days` from UTC's today. Safe away from the UTC/Cairo day boundary. */
 function inDays(days: number): string {
   const d = new Date();
   d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * The calendar day after a `YYYY-MM-DD` the API returned, counted in the API's own
+ * calendar rather than UTC's.
+ *
+ * `inDays(1)` is UTC's tomorrow. The API's "today" is Africa/Cairo's, and between
+ * 22:00 and 24:00 UTC those are the same day - so a follow-up dated today was read
+ * as due rather than overdue and this suite failed for two hours every night. The
+ * day after "today" only means anything when it is counted from the same calendar
+ * the API answered with.
+ */
+function dayAfter(day: string): string {
+  const d = new Date(`${day}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + 1);
   return d.toISOString().slice(0, 10);
 }
 
@@ -95,7 +111,7 @@ describe('company outreach CRM', () => {
     expect(due.body.total).toBe(1);
     expect(due.body.items[0].nextFollowUpOn).toBe(today);
 
-    const tomorrow = inDays(1);
+    const tomorrow = dayAfter(today);
     const overdue = await request(http())
       .get(`/admin/companies?search=Audi&view=follow_up_overdue&on=${tomorrow}`)
       .set(as())

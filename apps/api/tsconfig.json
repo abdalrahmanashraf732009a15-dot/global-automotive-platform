@@ -11,7 +11,10 @@
     "strictPropertyInitialization": false,
     "noEmit": true,
     "outDir": "dist",
-    "rootDir": "."
+    "rootDir": ".",
+    "jsx": "react",
+    "jsxFactory": "h",
+    "jsxFragmentFactory": "Fragment"
   },
   "include": ["src", "test", "scripts"]
 }

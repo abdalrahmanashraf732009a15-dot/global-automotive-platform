@@ -50,4 +50,16 @@ export default tseslint.config(
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
     },
   },
+  {
+    // The API's templates are JSX compiled by the API's own factory (`jsxFactory: "h"`
+    // in apps/api/tsconfig.json). typescript-eslint does not count the factory
+    // identifier as a use, so it is exempted here and nowhere else.
+    files: ['apps/api/src/email/templates/**/*.tsx'],
+    rules: {
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^h$' },
+      ],
+    },
+  },
 );

@@ -7,7 +7,7 @@ import { Writable } from 'node:stream';
 import { Pool } from 'pg';
 import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/app.setup';
-import { AppConfig } from '../src/config/env';
+import { AppConfig, loadEmailConfig } from '../src/config/env';
 import { ARGON } from '../src/auth/auth.service';
 import * as webPush from 'web-push';
 
@@ -56,6 +56,9 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
       privateKey: TEST_VAPID.privateKey,
       subject: 'mailto:push-tests@example.test',
     },
+    /* No provider, so nothing in a test can leave the process: every send reports
+       `skipped`. A spec that needs a message asserts on the transport it injected. */
+    email: loadEmailConfig({}, ['http://localhost:3000'], TEST_SECRET),
     ...over,
   };
 }

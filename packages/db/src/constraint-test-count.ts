@@ -9,7 +9,7 @@
  * the mutation runner failing on a stale number while the constraint runner passed.
  *
  * WP15 (0014) added 23 calls to the 99 the file already had, WP17 (0015) added 19
- * to those, and WP28 (0025) added 11 to those, so the file declares 152 and
- * produces 153 rows.
+ * to those, WP28 (0025) added 11 to those, and order 048 (0026) added two calls
+ * and one direct row, so the file declares 154 and produces 156 rows.
  */
-export const CONSTRAINT_TESTS_EXPECTED = 153;
+export const CONSTRAINT_TESTS_EXPECTED = 156;

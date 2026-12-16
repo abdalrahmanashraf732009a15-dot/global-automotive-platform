@@ -36,9 +36,9 @@ pnpm 10.9.0 and PostgreSQL 16.4.
 | Area                   | Command                                       | Result                                                                              |
 | ---------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Install                | `pnpm install --frozen-lockfile`              | 966 packages resolved, `Done in 9.4s`                                               |
-| Migrations             | `pnpm db:migrate:deploy`                      | `Migrations complete!` (22 files: 0001–0016, 0018, 0019, 0022–0025)                 |
+| Migrations             | `pnpm db:migrate:deploy`                      | `Migrations complete!` (23 files: 0001–0016, 0018, 0019, 0022–0026)                 |
 | Seed                   | `pnpm db:seed`                                | `seeded vehicles: 5`, 16 pictures, 10 companies, 12 outreach touches                |
-| Constraint tests       | `pnpm test:db`                                | `constraint tests: 153/153 passed`                                                  |
+| Constraint tests       | `pnpm test:db`                                | `constraint tests: 156/156 passed`                                                  |
 | Trigger mutation tests | `pnpm --filter @gap/db test:mutations`        | every disabled guard caught; baseline and restore clean                             |
 | Migration rollback     | `pnpm db:rollback:test`                       | up, down to 0 tables, up again: identical schema fingerprint                        |
 | Backup and restore     | `pnpm --filter @gap/db test:backup-restore`   | schema fingerprint identical, every table's content hash identical                  |
@@ -61,7 +61,7 @@ The full check list, including the jobs that are red on purpose, is under
 | --------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
 | Web       | Next.js 15 (App Router), React 19, next-intl 4, `@gap/ui` components                 | `apps/web`                                                   |
 | API       | NestJS 11, `pg` with typed raw SQL, JWT + Argon2id, helmet, throttler                | `apps/api`                                                   |
-| Database  | PostgreSQL 16, raw-SQL migrations with Up and Down, 0001–0016, 0018, 0019, 0022–0025 | `packages/db`                                                |
+| Database  | PostgreSQL 16, raw-SQL migrations with Up and Down, 0001–0016, 0018, 0019, 0022–0026 | `packages/db`                                                |
 | UI        | Design tokens, components, Storybook 8 stories in AR and EN                          | `packages/ui`                                                |
 | 3D studio | three.js 0.170, GLB + KTX2 assets with an LOD policy                                 | `apps/web/src/app/[locale]/studio`, `apps/web/public/models` |
 | Data      | Python dataset tools, TypeScript ingestion from NHTSA vPIC                           | `data/`, `tools/dataset`, `scripts/ingestion`                |
@@ -75,7 +75,7 @@ free plan, the fonts and 3D models are openly licensed and recorded in `docs/lic
 ```
 apps/api          NestJS API: auth, vehicles, search, media, currency, contact, admin, parts, builds
 apps/web          Next.js app: [locale] routes, AR default and RTL, messages/, e2e/, public/models
-packages/db       migrations (0001-0016, 0018, 0019, 0022-0025), seed, constraint/mutation/rollback/backup tests, generated types
+packages/db       migrations (0001-0016, 0018, 0019, 0022-0026), seed, constraint/mutation/rollback/backup tests, generated types
 packages/ui       design tokens and components, Storybook
 packages/config   shared tsconfig
 data/             the canonical vehicle dataset: one JSON per model, exports, coverage
@@ -187,24 +187,31 @@ pnpm --filter @gap/api test
 
 Hosted, on every pull request (`.github/workflows/ci.yml`, 8 jobs):
 
-| Job                                                                                 | Required | Notes                                                          |
-| ----------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| Lint, format, types                                                                 | yes      | the whole `quality` set, plus licence and legal gates          |
-| Dataset invariants (schema, coverage, row counts, dedupe provenance)                | yes      | Python gates over `data/`                                      |
-| API tests with coverage gate (80%)                                                  | yes      | needs PostgreSQL and Redis services                            |
-| Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container | yes      | the database steps in `.gate-config/merge-ready-criteria.yaml` |
-| docker compose (postgres 16 + redis healthy, connection test, migrations)           | yes      | proves the documented one-command database                     |
-| Web build + Storybook build (against the real API)                                  | no       | informational; green on the base commit                        |
-| axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)              | no       | informational; green on the base commit                        |
-| Admin console e2e (Playwright) with axe and screenshots                             | no       | informational; green on the base commit                        |
+| Job                                                                                 | Required | Notes                                                                                                |
+| ----------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
+| Lint, format, types                                                                 | yes      | the whole `quality` set, plus licence and legal gates                                                |
+| Dataset invariants (schema, coverage, row counts, dedupe provenance)                | yes      | Python gates over `data/`                                                                            |
+| API tests with coverage gate (80%)                                                  | yes      | needs PostgreSQL and Redis services                                                                  |
+| Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container | yes      | the database steps in `.gate-config/merge-ready-criteria.yaml`; its name says 87, the suite runs 156 |
+| docker compose (postgres 16 + redis healthy, connection test, migrations)           | yes      | proves the documented one-command database                                                           |
+| Web build + Storybook build (against the real API)                                  | no       | informational; green on the base commit                                                              |
+| axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)              | no       | informational; green on the base commit                                                              |
+| Admin console e2e (Playwright) with axe and screenshots                             | no       | informational; green on the base commit                                                              |
 
 The required set is `.gate-config/merge-ready-criteria.yaml`. The job names in that file are the
 check names GitHub reports, which is why the `Database` job still says "87 constraint tests" while
-the suite itself runs 142: renaming a job changes the name of a required check, so the label moves
+the suite itself runs 156: renaming a job changes the name of a required check, so the label moves
 only together with that file. The same file still lists `Web build + Storybook`, `axe WCAG 2.2 and
 Lighthouse CI` and `Admin console e2e` under `known_debt_jobs`, and says touching one of them in
 another work package is a scope violation: that list records what the gate does, not whether a job is
 green today.
+
+The `Validate ingestion provenance` step in the `Database` job runs
+`pnpm tsx scripts/ingestion/validate-all.ts --min-vpic 0` (schema-only on seed DB): the database that
+job builds comes from the migrations and the seed and has never been through the ingestion, so the
+vPIC volume floor is reported as not asserted there rather than failing on rows that were never run,
+while every other provenance rule still applies. The full ingestion check uses the default
+`--min-vpic 1000` after an ingestion run.
 
 All eight jobs are green on the base commit `22e8f110` (CI run 49640596646). They were not always:
 the Storybook `axe` step and `Admin console e2e` were red for weeks and went green with #204. A red

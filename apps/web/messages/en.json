@@ -490,7 +490,8 @@
       "reasonHint": "A reason is required and is recorded in the audit trail.",
       "saved": "Saved.",
       "total": "Total",
-      "apply": "Apply"
+      "apply": "Apply",
+      "pager": "Pagination"
     },
     "review": {
       "title": "Review",

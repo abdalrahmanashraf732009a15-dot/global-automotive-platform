@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { apiWithAuth } from '@/lib/server-auth';
+import type { Tab } from './tabs';
 import {
   bulkApproveAction,
   companyStatusAction,
@@ -60,11 +61,21 @@ function LicenceCell({ licence }: { licence: Licence | null }) {
   );
 }
 
-function Pager({ page, total, tab }: { page: number; total: number; tab: string }) {
+function Pager({
+  page,
+  total,
+  tab,
+  label,
+}: {
+  page: number;
+  total: number;
+  tab: Tab;
+  label: string;
+}) {
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   if (pages <= 1) return null;
   return (
-    <nav className="admin-pager" aria-label={`${tab} pages`}>
+    <nav className="admin-pager" aria-label={label}>
       {page > 1 ? (
         <a className="gap-link" href={`?tab=${tab}&page=${page - 1}`} rel="prev">
           ‹
@@ -242,7 +253,12 @@ export async function ReviewSection({ locale, search }: { locale: string; search
           </tbody>
         </table>
       )}
-      <Pager page={page} total={queue?.total ?? 0} tab="review" />
+      <Pager
+        label={t('common.pager' as never)}
+        page={page}
+        total={queue?.total ?? 0}
+        tab="review"
+      />
     </>
   );
 }
@@ -482,7 +498,12 @@ export async function AuditSection({ locale, search }: { locale: string; search:
           </tbody>
         </table>
       )}
-      <Pager page={page} total={trail?.total ?? actions?.total ?? 0} tab="audit" />
+      <Pager
+        label={t('common.pager' as never)}
+        page={page}
+        total={trail?.total ?? actions?.total ?? 0}
+        tab="audit"
+      />
     </>
   );
 }
@@ -589,7 +610,12 @@ export async function ManufacturersSection({ locale, search }: { locale: string;
           </tbody>
         </table>
       )}
-      <Pager page={page} total={data?.total ?? 0} tab="companies" />
+      <Pager
+        label={t('common.pager' as never)}
+        page={page}
+        total={data?.total ?? 0}
+        tab="manufacturers"
+      />
     </>
   );
 }
@@ -711,7 +737,7 @@ export async function ImagesSection({ locale, search }: { locale: string; search
           </tbody>
         </table>
       )}
-      <Pager page={page} total={data?.total ?? 0} tab="images" />
+      <Pager label={t('common.pager' as never)} page={page} total={data?.total ?? 0} tab="images" />
     </>
   );
 }
@@ -825,7 +851,7 @@ export async function Models3dSection({ locale, search }: { locale: string; sear
           </tbody>
         </table>
       )}
-      <Pager page={page} total={data?.total ?? 0} tab="3d" />
+      <Pager label={t('common.pager' as never)} page={page} total={data?.total ?? 0} tab="3d" />
     </>
   );
 }

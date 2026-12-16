@@ -10,6 +10,7 @@ import {
   ReviewSection,
 } from './sections';
 import { QualityDashboard } from './QualityDashboard';
+import { TABS, type Tab } from './tabs';
 
 // Session-gated: never prerender this route at build time.
 export const dynamic = 'force-dynamic';
@@ -28,17 +29,6 @@ export const dynamic = 'force-dynamic';
  * actions are server actions that redirect back to the same tab with `?ok=` or
  * `?error=`. The console therefore adds no first-load JavaScript at all.
  */
-const TABS = [
-  'dashboard',
-  'quality',
-  'review',
-  'bulk',
-  'audit',
-  'manufacturers',
-  'images',
-  '3d',
-] as const;
-type Tab = (typeof TABS)[number];
 
 const ERROR_KEYS: Record<string, string> = {
   ALREADY_VERIFIED: 'alreadyVerified',

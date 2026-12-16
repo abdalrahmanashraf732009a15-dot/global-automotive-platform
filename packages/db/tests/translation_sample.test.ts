@@ -88,7 +88,13 @@ test('the committed sample is 200 configuration units from the real catalogue', 
     assert.equal(row.sourceLocale, 'en');
     assert.equal(row.targetLocale, 'ar');
     assert.equal(row.verificationStatus, 'unverified', 'nothing in the sample is verified');
-    assert.equal(row.provider, 'agent-generated', `"${row.sourceText}" claims a person wrote it`);
+    // No row may claim a person wrote it. The two machine providers are the agent (memory/en-ar.json)
+    // and the glossary composer; order 056 widened the catalogue, so a 200-unit slice now draws on
+    // both. What the assertion guards is unchanged: nothing here was written or signed off by a human.
+    assert.ok(
+      row.provider === 'agent-generated' || row.provider === 'glossary',
+      `"${row.sourceText}" claims a person wrote it (provider ${row.provider})`,
+    );
     assert.equal(row.sourceHash, sha256Hex(row.sourceText), `hash mismatch for ${row.entityKey}`);
     assert.ok(row.translatedText.trim().length > 0);
     // A name that stays in Latin (9G-TRONIC) is a kept name, not a missing translation.
@@ -100,21 +106,43 @@ test('the committed sample is 200 configuration units from the real catalogue', 
   }
 });
 
-test('the sample covers every configuration that publishes a translatable field', () => {
+test('the sample spans the catalogue, one unit per model', () => {
   const configurations = loadConfigurations();
-  const covered = new Set(artifact.rows.map((row) => row.entityKey));
-  const publishesProse = configurations.filter((configuration) =>
+  const byKey = new Map(configurations.map((configuration) => [configuration.key, configuration]));
+  const publishesProse = (configuration: (typeof configurations)[number]): boolean =>
     TRANSLATABLE_FIELDS.some((field) => {
       const value = configuration.fields[field]?.value;
       return typeof value === 'string' && normaliseSource(value).length > 1;
-    }),
+    });
+  const proseModels = new Set(
+    configurations
+      .filter(publishesProse)
+      .map((configuration) => `${configuration.make}|${configuration.model}`),
+  );
+  const covered = new Set(artifact.rows.map((row) => row.entityKey));
+  const sampledModels = new Set<string>();
+  for (const key of covered) {
+    const configuration = byKey.get(key);
+    assert.ok(
+      configuration,
+      `the sample names ${key}, which is not a configuration in the dataset`,
+    );
+    sampledModels.add(`${configuration.make}|${configuration.model}`);
+  }
+  // Order 056 took the catalogue from 82 configurations to 2,443 across 510 models. A 200-unit
+  // sample cannot hold every configuration any more, so what it must do is reach as many different
+  // models as it has units: 200 units from 200 different models, not 200 rows from the first
+  // directory. That is the property this test guards, and the count below is what makes it true.
+  assert.equal(
+    sampledModels.size,
+    Math.min(artifact.rows.length, proseModels.size),
+    'the sample does not span the catalogue: some units come from a model that is already in it',
   );
   assert.equal(
-    covered.size,
-    publishesProse.length,
-    'a configuration that publishes prose is missing',
+    artifact.configurations_in_dataset,
+    configurations.length,
+    'the sample describes a catalogue size the dataset no longer has',
   );
-  assert.equal(artifact.configurations_in_dataset, configurations.length);
 });
 
 test('regenerating the sample changes nothing', async () => {

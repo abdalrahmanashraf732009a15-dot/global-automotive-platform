@@ -128,31 +128,66 @@ export function loadConfigurations(root = repoRoot): Configuration[] {
   return configurations;
 }
 
-/** Round-robin across configurations, so every one is represented before any gets a third. */
+/**
+ * Round-robin across models, so the sample spans the catalogue instead of its first files.
+ *
+ * Order 056 raised the catalogue from 82 configurations to 2,443 across 510 models. Round-robin
+ * across configurations then filled all 200 units from the first 200 rows in key order, which
+ * described one corner of the data. Grouping by model first means each of the 200 units comes from
+ * a different model where the catalogue has that many, so the sample still answers the question it
+ * was built to answer: what does this catalogue look like, not what does its first directory look
+ * like. Within a model, a configuration's fields keep their own order and each unit still names the
+ * configuration it came from.
+ */
 export function selectUnits(
   configurations: Configuration[],
   limit = DEFAULT_LIMIT,
 ): TranslationUnit[] {
-  const queues = configurations.map((configuration) => ({
-    configuration,
-    fields: TRANSLATABLE_FIELDS.filter((field) => {
+  // One queue per model. Inside a model its configurations alternate, so a model with six trims
+  // does not fill the sample before its neighbour with one.
+  const perModel = new Map<string, { configuration: Configuration; field: string }[][]>();
+  for (const configuration of configurations) {
+    const fields = TRANSLATABLE_FIELDS.filter((field) => {
       const value = configuration.fields[field]?.value;
       return typeof value === 'string' && normaliseSource(value).length > 1;
-    }),
-  }));
+    });
+    if (fields.length === 0) continue;
+    const key = `${configuration.make}\u0000${configuration.model}`;
+    const blocks = perModel.get(key) ?? [];
+    blocks.push(fields.map((field) => ({ configuration, field })));
+    perModel.set(key, blocks);
+  }
+
+  const queues = [...perModel.entries()]
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([, blocks]) => {
+      const ordered: { configuration: Configuration; field: string }[] = [];
+      for (let round = 0; ordered.length < blocks.length * 0 + 1_000; round += 1) {
+        let placed = false;
+        for (const block of blocks) {
+          const item = block[round];
+          if (!item) continue;
+          placed = true;
+          ordered.push(item);
+        }
+        if (!placed) break;
+      }
+      return ordered;
+    });
+
   const units: TranslationUnit[] = [];
   for (let round = 0; units.length < limit; round += 1) {
     let placed = false;
     for (const queue of queues) {
       if (units.length >= limit) break;
-      const field = queue.fields[round];
-      if (!field) continue;
+      const item = queue[round];
+      if (!item) continue;
       placed = true;
-      const datasetField = queue.configuration.fields[field];
+      const datasetField = item.configuration.fields[item.field];
       units.push({
         entityType: ENTITY_TYPE,
-        entityKey: queue.configuration.key,
-        field,
+        entityKey: item.configuration.key,
+        field: item.field,
         sourceLocale: 'en',
         targetLocale: TARGET_LOCALE,
         sourceText: normaliseSource(String(datasetField.value)),

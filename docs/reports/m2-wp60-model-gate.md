@@ -115,3 +115,76 @@ on the models already inspected.
 The search parameters, the inspection (`inspectGlb`) and the render harness are all in
 the repo; the review is keyed by the file's sha256 in `data/models/reviews.json`, so a
 re-download cannot inherit an old approval.
+
+## The LOD pipeline, and the measured numbers (17 Dec 2026)
+
+The main agent's decision: do not choose between quality and weight, do both. Every car
+ships as two files - a decimated LOD for the catalogue grid, and the full mesh loaded only
+when a visitor opens that car in the studio. The 250k triangle ceiling stays on the
+first-load payload, not on the model a person is actively working on.
+
+### The pipeline
+
+`@gltf-transform/cli` 4.5.1, five passes, no custom code:
+
+```
+gltf-transform weld        in.glb  a.glb
+gltf-transform simplify    a.glb   b.glb  --ratio R --error E
+gltf-transform resize      b.glb   c.glb  --width N --height N
+gltf-transform webp        c.glb   d.glb
+gltf-transform quantize    d.glb   out.glb
+```
+
+Both extensions the output needs - `KHR_mesh_quantization` and `EXT_texture_webp` - are
+read natively by three.js and by every current browser, so a LOD needs no extra decoder
+and no extra JS on the route.
+
+### Measured, six models that pass the four criteria
+
+| Model | Full mesh | Studio LOD (512px) | gzip | Card LOD (256px) | Card thumbnail |
+|---|---|---|---|---|---|
+| Porsche 911 (930) Turbo | 241,260 tris / 22.0 MB | 126,687 / 3.46 MB | 2.41 MB | 65,483 / 1.86 MB | 0.30 MB |
+| BMW M3 (E30) | 117,261 / 14.0 MB | 79,865 / 2.93 MB | 1.75 MB | 43,875 / 1.77 MB | 0.40 MB |
+| BMW M4 (F82) | 506,866 / 23.5 MB | 296,664 / 7.76 MB | 3.46 MB | 220,242 / 6.37 MB | 0.43 MB |
+| Honda S800 | 184,570 / 16.6 MB | 119,720 / 3.19 MB | 2.41 MB | 43,067 / 1.33 MB | 0.44 MB |
+| Toyota Corolla Levin AE92 | 253,556 / 20.4 MB | 137,534 / 4.55 MB | 2.64 MB | 85,263 / 3.11 MB | 0.47 MB |
+| Toyota Hilux 2022 | 982,533 / 41.6 MB | 279,746 / 7.99 MB | 4.61 MB | 198,764 / 6.16 MB | 0.38 MB |
+| **Total** | **138.1 MB** | **29.9 MB** | **17.3 MB** | **20.6 MB** | **2.4 MB** |
+
+### What the numbers say
+
+The textures are not the problem. After the 256px pass every texture in the Hilux card LOD
+is between 178 bytes and 32 KB; the largest single texture is 32 KB. The size is geometry
+and draw calls, and these Sketchfab cars are built from hundreds of separate parts - 84
+nodes for the M3 E30, 555 for the Hilux, 1178 for the Honda E that was rejected.
+
+That part structure caps decimation. A ratio of 0.04 on the Hilux (983k triangles) lands at
+198,764 triangles, not the 40k the ratio asks for, because meshoptimizer cannot collapse a
+mesh that is 555 disconnected pieces without wrecking each piece. `join` followed by
+`palette` was measured as well and did not help: 6.79 MB against 6.16 MB. Getting a card
+tier under a megabyte needs the parts welded into one mesh per material, which changes the
+model and has to be judged by eye again, not just by a ratio.
+
+### The card tier as decided
+
+The grid does not need a GLB at all. The card image is a rendered PNG at 0.30-0.47 MB, which
+is the smallest honest payload of the three tiers, and it is what the grid shows by default.
+The card LOD (1.3-6.4 MB) is fetched only when a visitor opens or hovers a card, and the
+full mesh (14-42 MB) only when the studio opens that car, behind the studio's loading state.
+
+### First-load impact
+
+A GLB is a static asset fetched by the route, not JavaScript, so adding these models does
+not move the bundle-budget line: the studio route's first-load JS is unchanged and the
+250k triangle ceiling it enforces is untouched. What a visitor downloads is bounded by what
+they open - a PNG per card they see, a LOD per car they inspect, the full mesh per car they
+enter. The one number worth putting in front of the owner is the full-mesh figure: 14-42 MB
+per car in the studio is a real wait on a phone, and the loading state has to be honest
+about it.
+
+### Visual check at card size
+
+The three most aggressively decimated card LODs (Porsche 930, BMW M4, Hilux) were rendered
+at 480x300 and compared against their full-size renders. All three hold up: panel gaps stay
+clean, the silhouette is intact, and the faceting is only visible on the Porsche's rear
+haunch. The check was done on pixels, not on a triangle count.

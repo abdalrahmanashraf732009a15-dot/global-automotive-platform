@@ -48,15 +48,33 @@ export interface ValidateAllOptions {
   offline?: boolean;
   live?: boolean;
   manifestsDir?: string;
+  /**
+   * How many vPIC-sourced manufacturers the database must hold. The default is the order's own
+   * floor. A database that has not been through the ingestion — the one the CI Database job builds
+   * from migrations and the seed — passes `--min-vpic 0`: the provenance rules still apply, and the
+   * volume is stated as not applicable instead of being asserted against rows that were never run.
+   */
+  minVpic?: number;
 }
 
 export function parseArgs(argv: string[]): Required<ValidateAllOptions> {
   const dirIndex = argv.indexOf('--manifests-dir');
+  const minIndex = argv.indexOf('--min-vpic');
+  let minVpic = MIN_VPIC_MANUFACTURERS;
+  if (minIndex >= 0) {
+    const raw = argv[minIndex + 1];
+    const value = Number.parseInt(raw ?? '', 10);
+    if (!Number.isInteger(value) || value < 0) {
+      throw new Error(`--min-vpic needs a whole number of 0 or more, got "${raw ?? ''}"`);
+    }
+    minVpic = value;
+  }
   return {
     offline: argv.includes('--offline'),
     live: argv.includes('--live'),
     manifestsDir:
       dirIndex >= 0 && argv[dirIndex + 1] ? String(argv[dirIndex + 1]) : DEFAULT_MANIFESTS_DIR,
+    minVpic,
   };
 }
 
@@ -245,7 +263,7 @@ async function checkNoDuplicates(db: DbClient): Promise<CheckResult> {
   return result('no manufacturer shares a name or a slug with another', bad, `${bad} duplicate(s)`);
 }
 
-async function checkVolume(db: DbClient): Promise<CheckResult> {
+async function checkVolume(db: DbClient, minimum: number): Promise<CheckResult> {
   const vpicRows = await scalar(
     db,
     `SELECT count(*)::int FROM manufacturers m
@@ -254,9 +272,12 @@ async function checkVolume(db: DbClient): Promise<CheckResult> {
     [getSource(SOURCE_KEY).url],
   );
   return {
-    name: `at least ${MIN_VPIC_MANUFACTURERS} manufacturers are sourced from vPIC`,
-    passed: vpicRows >= MIN_VPIC_MANUFACTURERS,
-    detail: `${vpicRows} (needs >= ${MIN_VPIC_MANUFACTURERS})`,
+    name:
+      minimum === 0
+        ? 'the vPIC volume floor is not asserted on this database (--min-vpic 0)'
+        : `at least ${minimum} manufacturers are sourced from vPIC`,
+    passed: vpicRows >= minimum,
+    detail: `${vpicRows} (needs >= ${minimum})`,
   };
 }
 
@@ -369,7 +390,12 @@ export async function validateAll(
   db: DbClient,
   options: ValidateAllOptions = {},
 ): Promise<CheckResult[]> {
-  const { offline = false, live = false, manifestsDir = DEFAULT_MANIFESTS_DIR } = options;
+  const {
+    offline = false,
+    live = false,
+    manifestsDir = DEFAULT_MANIFESTS_DIR,
+    minVpic = MIN_VPIC_MANUFACTURERS,
+  } = options;
   const results: CheckResult[] = [];
 
   results.push(await checkProvenanceExists(db));
@@ -380,7 +406,7 @@ export async function validateAll(
   results.push(await checkVpicIdentity(db));
   results.push(await checkSlugMatchesName(db));
   results.push(await checkNoDuplicates(db));
-  results.push(await checkVolume(db));
+  results.push(await checkVolume(db, minVpic));
   results.push(await checkAuditTrail(db));
 
   if (offline) {
@@ -395,7 +421,7 @@ export async function validateAll(
 
 export async function main(argv: string[] = process.argv.slice(2)): Promise<number> {
   const options = parseArgs(argv);
-  const modes = ['database only'];
+  const modes = [`database only, vPIC floor ${options.minVpic}`];
   if (options.offline) {
     modes.push(`manifests in ${options.manifestsDir}`);
   }

@@ -36,7 +36,7 @@ pnpm 10.9.0 and PostgreSQL 16.4.
 | Area                   | Command                                       | Result                                                                              |
 | ---------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------- |
 | Install                | `pnpm install --frozen-lockfile`              | 966 packages resolved, `Done in 9.4s`                                               |
-| Migrations             | `pnpm db:migrate:deploy`                      | `Migrations complete!` (22 files: 0001–0016, 0018, 0019, 0022–0025)                 |
+| Migrations             | `pnpm db:migrate:deploy`                      | `Migrations complete!` (23 files: 0001–0016, 0018, 0019, 0022–0026)                 |
 | Seed                   | `pnpm db:seed`                                | `seeded vehicles: 5`, 16 pictures, 10 companies, 12 outreach touches                |
 | Constraint tests       | `pnpm test:db`                                | `constraint tests: 156/156 passed`                                                  |
 | Trigger mutation tests | `pnpm --filter @gap/db test:mutations`        | every disabled guard caught; baseline and restore clean                             |
@@ -187,20 +187,20 @@ pnpm --filter @gap/api test
 
 Hosted, on every pull request (`.github/workflows/ci.yml`, 8 jobs):
 
-| Job                                                                                 | Required | Notes                                                          |
-| ----------------------------------------------------------------------------------- | -------- | -------------------------------------------------------------- |
-| Lint, format, types                                                                 | yes      | the whole `quality` set, plus licence and legal gates          |
-| Dataset invariants (schema, coverage, row counts, dedupe provenance)                | yes      | Python gates over `data/`                                      |
-| API tests with coverage gate (80%)                                                  | yes      | needs PostgreSQL and Redis services                            |
-| Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container | yes      | the database steps in `.gate-config/merge-ready-criteria.yaml` |
-| docker compose (postgres 16 + redis healthy, connection test, migrations)           | yes      | proves the documented one-command database                     |
-| Web build + Storybook build (against the real API)                                  | no       | informational; green on the base commit                        |
-| axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)              | no       | informational; green on the base commit                        |
-| Admin console e2e (Playwright) with axe and screenshots                             | no       | informational; green on the base commit                        |
+| Job                                                                                 | Required | Notes                                                                                                |
+| ----------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------- |
+| Lint, format, types                                                                 | yes      | the whole `quality` set, plus licence and legal gates                                                |
+| Dataset invariants (schema, coverage, row counts, dedupe provenance)                | yes      | Python gates over `data/`                                                                            |
+| API tests with coverage gate (80%)                                                  | yes      | needs PostgreSQL and Redis services                                                                  |
+| Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container | yes      | the database steps in `.gate-config/merge-ready-criteria.yaml`; its name says 87, the suite runs 156 |
+| docker compose (postgres 16 + redis healthy, connection test, migrations)           | yes      | proves the documented one-command database                                                           |
+| Web build + Storybook build (against the real API)                                  | no       | informational; green on the base commit                                                              |
+| axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)              | no       | informational; green on the base commit                                                              |
+| Admin console e2e (Playwright) with axe and screenshots                             | no       | informational; green on the base commit                                                              |
 
 The required set is `.gate-config/merge-ready-criteria.yaml`. The job names in that file are the
 check names GitHub reports, which is why the `Database` job still says "87 constraint tests" while
-the suite itself runs 142: renaming a job changes the name of a required check, so the label moves
+the suite itself runs 156: renaming a job changes the name of a required check, so the label moves
 only together with that file. The same file still lists `Web build + Storybook`, `axe WCAG 2.2 and
 Lighthouse CI` and `Admin console e2e` under `known_debt_jobs`, and says touching one of them in
 another work package is a scope violation: that list records what the gate does, not whether a job is

@@ -115,10 +115,10 @@ set -a; . ./.env; set +a
 pnpm db:migrate:deploy
 ```
 
-Expected: the migrations print their SQL and end with `Migrations complete!`. That applies the 22
-migration files on this branch: 0001–0016, 0018, 0019 and 0022–0025. (0017, 0020 and 0021 are
+Expected: the migrations print their SQL and end with `Migrations complete!`. That applies the 23
+migration files on this branch: 0001–0016, 0018, 0019 and 0022–0026. (0017, 0020 and 0021 are
 reserved and not written, so they stay gaps: the register working, not missing files. 0022 and 0023
-came with WP21, 0024 with order 046 §6, 0025 with WP28 push notifications.)
+came with WP21, 0024 with order 046 §6, 0025 with WP28 push notifications, 0026 with order 048.)
 
 ```bash
 pnpm db:seed
@@ -219,7 +219,7 @@ The database and API suites need the database from step 4:
 
 ```bash
 set -a; . ./.env; set +a
-pnpm test:db                                   # constraint tests: 153/153 passed
+pnpm test:db                                   # constraint tests: 156/156 passed
 pnpm --filter @gap/db test:mutations           # every disabled guard caught
 pnpm db:rollback:test                          # up, down to 0 tables, up again: same fingerprint
 pnpm --filter @gap/db test:seed                # 21 PASS lines

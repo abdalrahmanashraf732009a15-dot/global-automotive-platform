@@ -1,0 +1,322 @@
+{
+  "id": "x-trail-e-power",
+  "make": "nissan",
+  "model": "X-Trail e-POWER",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+      "retrieved_at": "2026-12-11",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "النسخة المصرية e-POWER: محرك بنزين 3 أسطوانات يشحن البطارية والدفع كهربائي. Acenta أمامي 5 مقاعد وTekna رباعي 7 مقاعد بقوة مجمّعة 211 حصانًا. الأرقام من كتيّب نيسان مصر الرسمي (PDF). الكتيّب لا يذكر وزنًا فارغًا ولا استهلاكًا بوحدة لتر/100كم قابلة للتحويل إلى كم/لتر بشكل مباشر، ولم يذكر سعرًا.",
+  "variants": [
+    {
+      "name": "Acenta e-POWER 2WD",
+      "fields": {
+        "engine_description": {
+          "value": "3 أسطوانات تيربو 1,477–1,497 سم³ مع نظام e-POWER الكهربائي",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine displacement cc 1477-1497 / Number of cylinders 3"
+        },
+        "cylinders": {
+          "value": 3,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of cylinders 3"
+        },
+        "transmission": {
+          "value": "e-POWER، نقل بتقليل ثابت",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission REDUCE"
+        },
+        "length_mm": {
+          "value": 4690,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall length mm 4690",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall width mm 1840",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1725,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall height mm 1725",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2705,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase mm 2705",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel tank capacity l 55",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "235/60 R18",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel dimensions 235 / 60 R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel Size 18\"",
+          "unit": "in"
+        },
+        "power_hp": {
+          "value": 201,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum power hp 201",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum power hp 201"
+        },
+        "torque_nm": {
+          "value": 330,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum torque Nm 330",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum torque Nm 330"
+        },
+        "drivetrain": {
+          "value": "2WD",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drive Wheels 2WD"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Seating capacity 5"
+        },
+        "ground_clearance_mm": {
+          "value": 204,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Ground clearance mm 204",
+          "unit": "mm"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 8,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Acceleration 0-100km sec 8",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 170,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Top speed km/h 170",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "Tekna e-POWER AWD",
+      "fields": {
+        "engine_description": {
+          "value": "3 أسطوانات تيربو 1,477–1,497 سم³ مع نظام e-POWER الكهربائي",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Engine displacement cc 1477-1497 / Number of cylinders 3"
+        },
+        "cylinders": {
+          "value": 3,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Number of cylinders 3"
+        },
+        "transmission": {
+          "value": "e-POWER، نقل بتقليل ثابت",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Transmission REDUCE"
+        },
+        "length_mm": {
+          "value": 4690,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall length mm 4690",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1840,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall width mm 1840",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1725,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Overall height mm 1725",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2705,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheelbase mm 2705",
+          "unit": "mm"
+        },
+        "fuel_tank_l": {
+          "value": 55,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Fuel tank capacity l 55",
+          "unit": "L"
+        },
+        "tyre_size": {
+          "value": "235/60 R18",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel dimensions 235 / 60 R18"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Wheel Size 18\"",
+          "unit": "in"
+        },
+        "power_hp": {
+          "value": 211,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum power hp 211 Combined",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum power hp 201 (FR) / 134 (RR) 211 Combined"
+        },
+        "torque_nm": {
+          "value": 525,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum torque Nm 330 / 195 525 Combined",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "combined",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Maximum torque Nm 330 / 195 525 Combined"
+        },
+        "drivetrain": {
+          "value": "AWD",
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Drive Wheels AWD"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Seating capacity 7"
+        },
+        "ground_clearance_mm": {
+          "value": 193,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Ground clearance mm 204 193",
+          "unit": "mm"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.2,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Acceleration 0-100km sec 7.2",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 180,
+          "source_url": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+          "retrieved_at": "2026-12-11",
+          "evidence": "Top speed km/h 180",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

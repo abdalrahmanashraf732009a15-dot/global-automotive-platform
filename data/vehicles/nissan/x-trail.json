@@ -183,7 +183,15 @@
       "unavailable_reason": {
         "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
       },
-      "trim_list": ["Acenta Premium"]
+      "trim_list": [
+        "Acenta Premium"
+      ],
+      "not_recorded": [
+        "battery_kwh",
+        "ground_clearance_mm",
+        "tyre_size",
+        "wheel_size_in"
+      ]
     }
   ],
   "field_status": {

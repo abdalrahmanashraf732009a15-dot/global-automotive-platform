@@ -1,0 +1,154 @@
+{
+  "id": "tiggo-8",
+  "make": "chery",
+  "model": "Tiggo 8",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.chery-eg.com/en/car/tiggo-8",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "Luxury",
+      "fields": {
+        "power_hp": {
+          "value": 145,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The 1.5L turbo engine has a maximum power of 145 HP and a maximum torque of 210Nm.",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The 1.5L turbo engine has a maximum power of 145 HP and a maximum torque of 210Nm."
+        },
+        "torque_nm": {
+          "value": 210,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The 1.5L turbo engine has a maximum power of 145 HP and a maximum torque of 210Nm.",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "The 1.5L turbo engine has a maximum power of 145 HP and a maximum torque of 210Nm."
+        },
+        "transmission": {
+          "value": "مزدوج القابض الرطب، 6 سرعات",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Engine Capacity (L) 1.5L Turbo Power (HP/ RPM) 145/5500 Torque (NM/ RPM) 210/ 1750 - 4,000 Transmission 6 Speed Wet (DCT)"
+        },
+        "length_mm": {
+          "value": 4700,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4,700 Width (mm) 1,860 Height (Roof Rack) (mm) 1,746 Wheelbase (mm) 2,710 Curb Weight (kg.) 1,541 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1860,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4,700 Width (mm) 1,860 Height (Roof Rack) (mm) 1,746 Wheelbase (mm) 2,710 Curb Weight (kg.) 1,541 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1746,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4,700 Width (mm) 1,860 Height (Roof Rack) (mm) 1,746 Wheelbase (mm) 2,710 Curb Weight (kg.) 1,541 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2710,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4,700 Width (mm) 1,860 Height (Roof Rack) (mm) 1,746 Wheelbase (mm) 2,710 Curb Weight (kg.) 1,541 Fuel Tank Capacity (L) 51",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1541,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4,700 Width (mm) 1,860 Height (Roof Rack) (mm) 1,746 Wheelbase (mm) 2,710 Curb Weight (kg.) 1,541 Fuel Tank Capacity (L) 51",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 51,
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Option Value Length (mm) 4,700 Width (mm) 1,860 Height (Roof Rack) (mm) 1,746 Wheelbase (mm) 2,710 Curb Weight (kg.) 1,541 Fuel Tank Capacity (L) 51",
+          "unit": "L"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": [
+        {
+          "value": "كاميرا 360°",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Parking is always hassle free with Tiggo 8 360 SVM, rear parking sensors, rear view camera, and front parking sensors."
+        },
+        {
+          "value": "TPMS",
+          "source_url": "https://www.chery-eg.com/en/car/tiggo-8",
+          "retrieved_at": "2026-12-10",
+          "evidence": "TPMS (Tire Pressure Monitoring System) S"
+        }
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/chery/tiggo-8.json",
+      "superseded_sources": [
+        "https://www.chery-eg.com/en/car/tiggo-8"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

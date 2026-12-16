@@ -14,7 +14,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'node:module';
@@ -70,7 +70,7 @@ const repoRoot = path.join(webRoot, '..', '..');
 const seed = JSON.parse(
   readFileSync(path.join(repoRoot, 'packages/db/seed/vehicles.json'), 'utf8'),
 );
-const photoDir = path.join(webRoot, 'public/images/vehicles/ai');
+const photoDir = path.join(webRoot, 'public/images/vehicles/real');
 
 /** Width and height straight out of a JPEG's start-of-frame marker. */
 function jpegSize(file) {
@@ -125,8 +125,9 @@ test('every displayed picture carries a licence, a verifier and a reason naming 
 });
 
 test('every car in the seed data draws the placeholder, not a photograph', () => {
-  /* The five illustrative renders are AI-generated and withheld until the owner
-     decides (order 022), so no car in the seed data shows a picture. */
+  /* Order 058 WP59 (2026-12-16): the AI renders are gone and every real
+     photograph waits for the owner's approval, so no car in the seed data shows a
+     picture. The day one does, its record has to be `displayed` with a verifier. */
   const showing = seed.vehicles
     .filter((v) =>
       vehiclePhoto({ make: v.brand.name, model: v.model.name, year: v.modelYear }, state),
@@ -136,7 +137,7 @@ test('every car in the seed data draws the placeholder, not a photograph', () =>
   assert.equal(
     isDisplayed(state, 'img-vehicle-ai-renders'),
     false,
-    'AI renders wait for the owner decision',
+    'the AI renders are quarantined and may never be displayed again (order 058 WP59)',
   );
   assert.equal(
     isDisplayed(state, 'cars-pass-images'),
@@ -166,7 +167,7 @@ test('the picture files stay on disk at their declared size, ready for a licence
 
 test('no photograph file sits in the folder unclaimed', () => {
   const claimed = new Set(allVehiclePhotos().map(({ photo }) => path.basename(photo.src)));
-  const onDisk = readdirSync(photoDir).filter((f) => f.endsWith('.jpg'));
+  const onDisk = existsSync(photoDir) ? readdirSync(photoDir).filter((f) => f.endsWith('.jpg')) : [];
   const orphans = onDisk.filter((f) => !claimed.has(f));
   assert.deepEqual(orphans, [], `files no car claims: ${orphans.join(', ')}`);
 });
@@ -184,6 +185,18 @@ test('a page with no display state shows nothing', () => {
   assert.equal(isDisplayed({}, 'img-home-hero-render-v7'), false);
   assert.equal(isDisplayed(undefined, 'studio-stage-hero'), false);
   assert.equal(vehiclePhoto({ make: 'Toyota', model: 'Supra', year: 2022 }, {}), null);
+});
+
+test('no AI-generated picture is left in the repository', () => {
+  /* Order 058 WP59, owner decision 2026-12-16. The files were deleted, not just
+     withheld: a generated picture of a real car may not be stored at all. The
+     record stays, archived and not displayed, so the decision is auditable. */
+  const aiDir = path.join(webRoot, 'public/images/vehicles/ai');
+  assert.equal(existsSync(aiDir), false, 'the AI render directory is back');
+  const record = registry.assets.find((a) => a.id === 'img-vehicle-ai-renders');
+  assert.ok(record, 'the AI render record stays in the registry');
+  assert.equal(record.display_status, 'not_displayed');
+  assert.equal(record.status, 'archived');
 });
 
 test('only the seven licence families open the gate', () => {

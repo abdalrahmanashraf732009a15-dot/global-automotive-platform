@@ -22,6 +22,9 @@ import { basename, extname, join } from 'node:path';
  */
 
 export type CarPhotoInfo = {
+  /** The asset record this picture belongs to, so a slot can ask the display
+   *  state about the picture it was handed rather than about a constant. */
+  assetId: typeof CAR_PHOTO_ASSET;
   src: string;
   /** The same picture at 840 and 1680 px, for the browser to choose from. */
   srcSet: string;
@@ -125,6 +128,7 @@ export function carPhoto(
   if (!file) return null;
   const size = jpegSize(join(DIR, file));
   return {
+    assetId: CAR_PHOTO_ASSET,
     /* The 840 px derivative, not the source: the gallery draws this picture about
        420 px wide on a phone and 880 px on the widest layout, and the sources are
        1,400-1,700 px and 200 kB. The derivative is written by

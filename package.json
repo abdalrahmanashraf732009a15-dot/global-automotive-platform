@@ -42,6 +42,7 @@
     "check:contrast": "node apps/web/scripts/check-contrast.mjs",
     "test:ingestion": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/ingestion/*.test.ts ../../scripts/ingestion/pdf/*.test.ts",
     "test:images": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/images/tests/*.test.ts",
+    "images:real": "pnpm --filter @gap/db exec tsx ../../scripts/images/real-image-pipeline.ts",
     "validate:image-registry": "pnpm --filter @gap/db exec tsx ../../scripts/validate-image-registry.ts",
     "validate:parts": "pnpm --filter @gap/db exec tsx ../../scripts/parts/validate-parts.ts",
     "validate:licenses": "pnpm --dir packages/db exec tsx ../../scripts/validate-licenses.ts",

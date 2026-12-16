@@ -196,9 +196,6 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   /* The one licensed picture, as the storage key the media table holds, or null. */
   image_key: MediaAssets['storage_key'] | null;
   image_alt: MediaAssets['alt_text'] | null;
-  /* 'project_generated' means an illustration made for this project, which the
-     card has to say out loud; a photograph carries its own licence type. */
-  image_license_type: string | null;
 };
 
 function toSummary(r: SummaryRow): VehicleSummary {
@@ -230,7 +227,6 @@ function toSummary(r: SummaryRow): VehicleSummary {
     acceleration0To100: num(r.acceleration_0_100_s),
     imageKey: r.image_key,
     imageAlt: r.image_alt,
-    imageIllustrative: r.image_license_type === 'project_generated',
   };
 }
 

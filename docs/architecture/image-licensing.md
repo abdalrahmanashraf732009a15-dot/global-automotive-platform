@@ -200,7 +200,7 @@ deleted.
 | `studio-stage-hero`                  | 1                       | PROJECT-GENERATED — prompt recorded in `docs/licenses/images.json`, produced 2026-12-10 | **displayed** (2026-12-14)                                                                                                               |
 | `studio-wheel-images`                | 4                       | PROJECT-GENERATED — prompt recorded, produced 2026-12-10                                | **displayed** (2026-12-14)                                                                                                               |
 | `cars-pass-images`                   | 54                      | **none — source unknown**                                                               | `not_displayed`, reason "source unknown, pending owner confirmation"; see [the investigation](../reports/54-car-images-investigation.md) |
-| `img-vehicle-ai-renders`             | 5                       | PROJECT-GENERATED, but AI-generated                                                     | `not_displayed` — "AI-generated, pending owner decision (8 decisions)" (order 022)                                                       |
+| `img-vehicle-ai-renders`             | 0 (5 deleted 2026-12-16) | AI-generated — **forbidden** (owner decision 2026-12-16, order 058 WP59)                | `archived`, `not_displayed`; the files are deleted and migration 0029 refuses the display of an AI key |
 | `map-world-ne-110m`                  | 1                       | PUBLIC-DOMAIN — Natural Earth 110m                                                      | `not_displayed` — withheld from the page by order 028 (2026-12-15)                                                                       |
 
 Result: **no catalogue picture is displayed.** Every car card and every car page draws its own
@@ -210,6 +210,25 @@ cards (PROJECT-GENERATED). The five AI renders are withheld until the owner deci
 Earth map is withheld from the page by the same order. The
 rollback (`-- Down Migration` in 0019) drops the columns and the guard and restores each archived
 row to the status it held before, which it records in the note it wrote.
+
+## 9b. Real photographs only (order 058 WP59, 2026-12-16)
+
+The owner's decision on 2026-12-16 closes the AI question: a picture is a photograph from a source
+the order names — an official dealer with written permission, Wikimedia Commons under CC0 or CC-BY,
+or manufacturer press material — with its licence URL and, for CC-BY, its author credit on record.
+A generated picture is not a photograph of the car and is never displayed.
+
+- `scripts/images/real-image-pipeline.ts` sources and records them. It refuses AI markers, Google
+  Images and Pinterest, CC BY-SA/NC/ND, any candidate with no licence URL, a CC-BY picture with no
+  author, a dealer photograph with no recorded permission, and any picture that is not the
+  catalogue's own model year or generation.
+- Migration `0029` takes every AI asset off the page, archives it, and refuses `displayed` on an AI
+  storage key in `trg_media_display_guard`. `media_asset_is_ai_generated(key)` is the one definition
+  of that key set.
+- A new photograph lands `not_displayed`: the licence is recorded, and the display decision needs a
+  verifier, a date and a reason naming the licence, which a script may not claim.
+- A CC-BY credit is rendered under the picture — as text inside a card (the slot sits in the card's
+  own link) and as a link on the car page.
 
 ## 10. ShareAlike is refused everywhere (Order 018, 2026-12-14)
 

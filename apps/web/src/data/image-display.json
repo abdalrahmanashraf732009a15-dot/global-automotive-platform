@@ -76,9 +76,10 @@
       "id": "img-vehicle-ai-renders",
       "display_status": "not_displayed",
       "licence": "UNKNOWN: generated output, no licence text exists",
-      "reason": "AI-generated, pending owner decision (8 decisions)",
+      "reason": "AI-GENERATED: forbidden by the owner's decision of 2026-12-16 (order 058 WP59). The five renders and their derivatives were deleted from the repository on 2026-12-16; the record stays so the decision is auditable and so migration 0029 has a row to quarantine in a database that already imported them.",
       "verified_by": null,
-      "verified_at": null
+      "verified_at": null,
+      "status": "archived"
     },
     {
       "id": "studio-stage-hero",
@@ -146,6 +147,14 @@
       "reason": "PUBLIC-DOMAIN: Natural Earth 110m, public domain (docs/licenses/images.json). Withheld from the page by order 028 (2026-12-15): the three displayed records are the hero frame, the studio stage and the studio wheels.",
       "verified_by": "project record, Natural Earth terms",
       "verified_at": "2026-12-14"
+    },
+    {
+      "id": "img-real-ford-mustang",
+      "display_status": "not_displayed",
+      "licence": "CC-BY-4.0",
+      "reason": "CC-BY: wikimedia File:Ford Mustang Convertible (S650) Washington DC Metro Area, USA.jpg by OWS Photography, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0), retrieved 2026-12-16; the photograph is the catalogue's generation (S650), photographed in an unstated year. Not displayed: the licence is recorded, and the marque on the car and the picture itself are the owner's decision.",
+      "verified_by": null,
+      "verified_at": null
     }
   ]
 }

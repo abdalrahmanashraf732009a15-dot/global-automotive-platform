@@ -498,9 +498,6 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
                   <VehicleCard key={v.id} locale={locale} item={v} display={display} />
                 ))}
               </ul>
-              {visible.some((v) => v.photo) ? (
-                <p className="grid-note">{ui('illustrative')}</p>
-              ) : null}
             </>
           )}
 

@@ -26,8 +26,6 @@ export type CatalogueItem = {
   priceValue?: number | null;
   image?: string | null;
   photo?: CarPhotoInfo | null;
-  /** True when the picture is an illustration made for this project, not a photograph. */
-  illustrative?: boolean;
   powerHp: number | null;
   torqueNm: number | null;
   displacementCc: number | null;
@@ -58,7 +56,6 @@ export function toCatalogueItem(v: VehicleSummary, display: DisplayState): Catal
     priceValue: v.priceAmount ?? null,
     image: v.imageKey ?? null,
     photo: carPhoto(v.imageKey ?? null, display),
-    illustrative: v.imageIllustrative === true,
     powerHp: v.powerHp ?? null,
     torqueNm: v.torqueNm ?? null,
     displacementCc: v.displacementCc ?? null,

@@ -103,7 +103,6 @@
     "year": "Year",
     "body": "Body style",
     "trim": "Trim",
-    "illustrative": "Images are illustrative renders, not official manufacturer photography.",
     "crumbLabel": "Breadcrumb",
     "crumbHome": "Home",
     "crumbCars": "Explore Cars",
@@ -140,7 +139,7 @@
     "terms": "Terms",
     "language": "Language",
     "rights": "© 2026 VISION. All rights reserved.",
-    "demo": "Figures shown in this preview are presentation copy, and every car picture is an illustrative render, not a photograph."
+    "demo": "Figures shown in this preview are presentation copy. A car with no licensed photograph draws a placeholder, and no generated picture stands in for a real car."
   },
   "studio": {
     "title": "Studio (3D spike)",
@@ -1378,7 +1377,6 @@
     "nextPage": "Next",
     "clearFilters": "Reset",
     "valueUnavailable": "Not available",
-    "illustrative": "Images are illustrative renders, not official manufacturer photography.",
     "heroEyebrow": "The future of automotive ecosystem",
     "heroTitle": "The world of automotive, reimagined.",
     "searchCategory": "Category",
@@ -1413,7 +1411,7 @@
     "statBrandsValue": "45+",
     "statWorkshopsValue": "250+",
     "statWorkshops": "Workshops",
-    "demoNote": "The figures in the band under the search are presentation copy for this preview, and the car images are illustrative renders, not photographs.",
+    "demoNote": "The figures in the band under the search are presentation copy for this preview. Cars without a licensed photograph draw a placeholder.",
     "priceOnRequest": "Price on request",
     "showMore": "+ Show More",
     "showLess": "- Show Less",

@@ -40,7 +40,6 @@ export function VehicleCard({
           missingLabel={ui('noImage')}
         />
       </Link>
-      {v.illustrative ? <p className="vc-illustrative">{ui('illustrative')}</p> : null}
       {v.bodyStyle ? (
         <p className="vc-strip">
           <svg

@@ -2134,6 +2134,21 @@ svg {
   object-fit: cover;
 }
 
+/* The author credit a CC-BY photograph obliges the page to show (order 058 WP59).
+   Small, quiet, and under the picture: it is a licence condition, not a caption. */
+.vphoto-credit {
+  display: block;
+  margin-top: 6px;
+  color: var(--vision-muted, #8a93a6);
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.vphoto-credit a {
+  color: inherit;
+  text-decoration: underline;
+}
+
 /* ---- Section pages that have no data yet ----
  * The design's structure (numbers row, filter rail, results area) with an honest
  * empty state inside it. The rail is text, not inputs: nothing here pretends to

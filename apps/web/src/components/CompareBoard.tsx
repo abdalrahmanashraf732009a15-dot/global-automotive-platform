@@ -5,12 +5,7 @@ import Link from 'next/link';
 import type { CatalogueItem } from '@/components/CarsBrowser';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
-import {
-  ASSET_VEHICLE_RENDERS,
-  isDisplayed,
-  NO_DISPLAY_STATE,
-  type DisplayState,
-} from '@/lib/image-display';
+import { isDisplayed, NO_DISPLAY_STATE, type DisplayState } from '@/lib/image-display';
 
 export type CompareKey =
   | 'year'
@@ -193,13 +188,15 @@ export function CompareBoard({
       </div>
 
       <ul className="cmp-cards">
-        {cars.map((c) => (
+        {cars.map((c) => {
+          const cmpPhoto = c.photo ?? vehiclePhoto(c, display);
+          return (
           <li className="cmp-card" key={c.id}>
             <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
               <VehiclePhoto
-                assetId={ASSET_VEHICLE_RENDERS}
-                displayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
-                photo={c.photo ?? vehiclePhoto(c, display)}
+                assetId={cmpPhoto?.assetId}
+                displayed={cmpPhoto ? isDisplayed(display, cmpPhoto.assetId) : false}
+                photo={cmpPhoto}
                 alt={`${c.year} ${c.make} ${c.model}`}
                 make={c.make}
                 model={c.model}
@@ -265,7 +262,8 @@ export function CompareBoard({
               </button>
             </div>
           </li>
-        ))}
+          );
+        })}
 
         {cars.length < MAX_CARS ? (
           <li className="cmp-add">

@@ -152,7 +152,10 @@ type View = {
   price: number | null;
   currency: string | null;
   priceType: string | null;
-  photo: ReturnType<typeof carPhoto>;
+  /* Either a catalogue picture (the 54 files, asset `cars-pass-images`) or a
+     licensed photograph of the car itself (asset `img-real-...`): the slot is the
+     same, the record behind it differs. */
+  photo: ReturnType<typeof carPhoto> | ReturnType<typeof vehiclePhoto>;
   alt: string;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
   bodyKey: string | null;
@@ -409,23 +412,23 @@ export default async function Car({ params }: P) {
         <figure className="car-gallery">
           <div className="car-gallery-main">
             <VehiclePhoto
-              assetId={ASSET_CARS}
-              displayed={isDisplayed(display, ASSET_CARS)}
+              assetId={car.photo?.assetId}
+              displayed={car.photo ? isDisplayed(display, car.photo.assetId) : false}
               photo={car.photo}
               alt={car.alt}
               make={car.make}
               model={car.model}
               missingLabel={t('galleryMissing')}
               priority
+              /* The figure is not inside a link, so a CC-BY credit can link to the
+                 file's own page, which is what the licence asks for. */
+              creditLink
               /* The banner is 1fr of the page container beside a 401 px rail: about
                  880 px at the widest layout, the full width on a phone. Stated so the
                  browser picks the 840 or the 1680 file for the box it is drawn in. */
               sizes="(min-width: 1200px) 880px, 100vw"
             />
           </div>
-          {car.photo ? (
-            <figcaption className="car-gallery-note">{t('illustrative')}</figcaption>
-          ) : null}
         </figure>
 
         <aside className="car-rail" aria-label={t('railLabel')}>

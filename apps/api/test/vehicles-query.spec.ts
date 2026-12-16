@@ -94,7 +94,6 @@ describe('GET /vehicles query contract', () => {
     const res = await request(app.getHttpServer()).get(`/vehicles/${empty.rows[0].id}`).expect(200);
     expect(res.body.imageKey).toBeNull();
     expect(res.body.imageAlt).toBeNull();
-    expect(res.body.imageIllustrative).toBe(false);
     expect(res.body.media).toEqual([]);
   });
 

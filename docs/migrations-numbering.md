@@ -26,11 +26,12 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0024   | 046 §6       | manufacturers provenance              | in use (`0024_manufacturers_provenance.sql`) |
 | 0025   | WP28         | push_tokens, notification_preferences | in use (`0025_push_notifications.sql`)       |
 | 0026   | 048          | manufacturers source required         | approved (order 048)                         |
+| 0027   | 056 §WP42    | legacy seed rows back to unverified   | in use (`0027_seed_backfill.sql`)            |
 
 In one line, as the orders state it:
 
 ```
-0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use) · 0026 = manufacturers source required (order 048)
+0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use) · 0026 = manufacturers source required (order 048) · 0027 = M1-debt backfill (in use)
 ```
 
 `0018` and `0019` are in the list because the files exist on `feat/vision-phase-a`: the CC-BY-SA
@@ -40,6 +41,10 @@ manufacturers provenance, claimed by order 046 §6 before it was written and now
 `feat/vision-phase-a`. `0025` is WP28's push notifications, claimed in the
 order that asked for the work (042/044) and written as `0025_push_notifications.sql`; `0020` is also
 held by `feat/password-reset`, which will renumber to a reserved-and-approved number when it merges.
+
+`0027` is the next free number after `0026`: order 056 (WP42) took it for the M1-debt backfill
+rather than reusing a number another open branch holds. A branch that later wants a number above
+`0027` reserves it here first, in the same change that creates the file.
 
 ## The rules that go with the register
 

@@ -1039,6 +1039,449 @@ describe('API contract vs apps/api/openapi.json', () => {
         .set(bearer(userTok))
         .send({ endpoint: 'https://push.example.test/contract/never' }),
     );
+    // ---- WP12: the admin review console ----
+    // Fixtures: an approved licence with evidence, a picture on it, a picture on a
+    // licence nobody approved, a 3D model, and three engine configurations to review.
+    const lic = randomUUID();
+    const evidence = randomUUID();
+    const pendingLic = randomUUID();
+    const picture = randomUUID();
+    const picturePending = randomUUID();
+    const model = randomUUID();
+    const rows = [randomUUID(), randomUUID(), randomUUID()];
+    const engine = (await db.query<{ id: string }>('SELECT id FROM engines LIMIT 1')).rows[0].id;
+    const generation = (await db.query<{ id: string }>('SELECT id FROM generations LIMIT 1'))
+      .rows[0].id;
+    await db.query(
+      `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256)
+       VALUES ($1,'contract/evidence.pdf','application/pdf',1,repeat('f',64))`,
+      [evidence],
+    );
+    await db.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed,
+                                   attribution_required, evidence_media_asset_id)
+       VALUES ($1,'Unsplash','https://example.test/unsplash','contract fixture',true,false,$2)`,
+      [lic, evidence],
+    );
+    await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'contract fixture')`, [
+      lic,
+      (await db.query<{ id: string }>(`SELECT id FROM users WHERE email = 'j7-admin@example.test'`))
+        .rows[0].id,
+    ]);
+    await db.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed)
+       VALUES ($1,'Unsplash','https://example.test/pending','contract pending',true)`,
+      [pendingLic],
+    );
+    await db.query(
+      `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256, alt_text, license_id)
+       VALUES ($1,'contract/photo.jpg','image/jpeg',1024,repeat('1',64),'contract photo',$2),
+              ($3,'contract/photo-2.jpg','image/jpeg',2048,repeat('2',64),'contract pending',$4)`,
+      [picture, lic, picturePending, pendingLic],
+    );
+    await db.query(
+      `INSERT INTO vehicle_3d_models (id, generation_id, name, poly_count)
+       VALUES ($1,$2,'contract review model',90000)`,
+      [model, generation],
+    );
+    for (const id of rows)
+      await db.query(
+        `INSERT INTO engine_configurations (id, engine_id, name) VALUES ($1,$2,'contract review row')`,
+        [id, engine],
+      );
+
+    const summary = await request(http).get('/admin/summary').set(bearer(adminTok)).expect(200);
+    check('GET', '/admin/summary', 200, summary.body);
+    fail('GET', '/admin/summary', 401, await request(http).get('/admin/summary'));
+    fail(
+      'GET',
+      '/admin/summary',
+      403,
+      await request(http).get('/admin/summary').set(bearer(plainTok)),
+    );
+
+    const reviewSummary = await request(http)
+      .get('/admin/review/summary')
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/review/summary', 200, reviewSummary.body);
+    fail('GET', '/admin/review/summary', 401, await request(http).get('/admin/review/summary'));
+    fail(
+      'GET',
+      '/admin/review/summary',
+      403,
+      await request(http).get('/admin/review/summary').set(bearer(plainTok)),
+    );
+
+    const queue = await request(http)
+      .get('/admin/review/asset_licenses')
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/review/{table}', 200, queue.body);
+    fail(
+      'GET',
+      '/admin/review/{table}',
+      400,
+      await request(http).get('/admin/review/users').set(bearer(adminTok)),
+    );
+    fail(
+      'GET',
+      '/admin/review/{table}',
+      401,
+      await request(http).get('/admin/review/asset_licenses'),
+    );
+    fail(
+      'GET',
+      '/admin/review/{table}',
+      403,
+      await request(http).get('/admin/review/asset_licenses').set(bearer(plainTok)),
+    );
+
+    const bulkOk = await request(http)
+      .post('/admin/review/engine_configurations/bulk-approve')
+      .set(bearer(adminTok))
+      .send({ ids: [rows[2]], reason: 'contract bulk approval' })
+      .expect(200);
+    check('POST', '/admin/review/{table}/bulk-approve', 200, bulkOk.body);
+    fail(
+      'POST',
+      '/admin/review/{table}/bulk-approve',
+      400,
+      await request(http)
+        .post('/admin/review/engine_configurations/bulk-approve')
+        .set(bearer(adminTok))
+        .send({ ids: [], reason: 'no ids at all' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/bulk-approve',
+      401,
+      await request(http)
+        .post('/admin/review/engine_configurations/bulk-approve')
+        .send({ ids: [rows[2]], reason: 'no token here' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/bulk-approve',
+      403,
+      await request(http)
+        .post('/admin/review/engine_configurations/bulk-approve')
+        .set(bearer(plainTok))
+        .send({ ids: [rows[2]], reason: 'plain user' }),
+    );
+
+    const approved = await request(http)
+      .post(`/admin/review/engine_configurations/${rows[0]}/approve`)
+      .set(bearer(adminTok))
+      .send({ reason: 'contract approval' })
+      .expect(200);
+    check('POST', '/admin/review/{table}/{id}/approve', 200, approved.body);
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/approve',
+      400,
+      await request(http)
+        .post(`/admin/review/engine_configurations/${rows[0]}/approve`)
+        .set(bearer(adminTok))
+        .send({ reason: 'x' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/approve',
+      401,
+      await request(http)
+        .post(`/admin/review/engine_configurations/${rows[0]}/approve`)
+        .send({ reason: 'no token here' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/approve',
+      403,
+      await request(http)
+        .post(`/admin/review/engine_configurations/${rows[0]}/approve`)
+        .set(bearer(plainTok))
+        .send({ reason: 'plain user' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/approve',
+      404,
+      await request(http)
+        .post(`/admin/review/engine_configurations/${NIL}/approve`)
+        .set(bearer(adminTok))
+        .send({ reason: 'no such row' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/approve',
+      409,
+      await request(http)
+        .post(`/admin/review/engine_configurations/${rows[0]}/approve`)
+        .set(bearer(adminTok))
+        .send({ reason: 'already approved once' }),
+    );
+
+    const rejected = await request(http)
+      .post(`/admin/review/engine_configurations/${rows[1]}/reject`)
+      .set(bearer(adminTok))
+      .send({ reason: 'contract rejection' })
+      .expect(200);
+    check('POST', '/admin/review/{table}/{id}/reject', 200, rejected.body);
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/reject',
+      400,
+      await request(http)
+        .post(`/admin/review/engine_configurations/${rows[1]}/reject`)
+        .set(bearer(adminTok))
+        .send({ reason: 'x' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/reject',
+      401,
+      await request(http)
+        .post(`/admin/review/engine_configurations/${rows[1]}/reject`)
+        .send({ reason: 'no token here' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/reject',
+      403,
+      await request(http)
+        .post(`/admin/review/engine_configurations/${rows[1]}/reject`)
+        .set(bearer(plainTok))
+        .send({ reason: 'plain user' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/reject',
+      404,
+      await request(http)
+        .post(`/admin/review/engine_configurations/${NIL}/reject`)
+        .set(bearer(adminTok))
+        .send({ reason: 'no such row' }),
+    );
+
+    const trail = await request(http).get('/admin/audit').set(bearer(adminTok)).expect(200);
+    check('GET', '/admin/audit', 200, trail.body);
+    fail(
+      'GET',
+      '/admin/audit',
+      400,
+      await request(http).get('/admin/audit?table=users').set(bearer(adminTok)),
+    );
+    fail('GET', '/admin/audit', 401, await request(http).get('/admin/audit'));
+    fail('GET', '/admin/audit', 403, await request(http).get('/admin/audit').set(bearer(plainTok)));
+
+    const actions = await request(http)
+      .get('/admin/audit/actions')
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/audit/actions', 200, actions.body);
+    fail('GET', '/admin/audit/actions', 401, await request(http).get('/admin/audit/actions'));
+    fail(
+      'GET',
+      '/admin/audit/actions',
+      403,
+      await request(http).get('/admin/audit/actions').set(bearer(plainTok)),
+    );
+
+    const companies = await request(http)
+      .get('/admin/manufacturers')
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/manufacturers', 200, companies.body);
+    fail('GET', '/admin/manufacturers', 401, await request(http).get('/admin/manufacturers'));
+    fail(
+      'GET',
+      '/admin/manufacturers',
+      403,
+      await request(http).get('/admin/manufacturers').set(bearer(plainTok)),
+    );
+
+    const companyId = companies.body.items[0].id as string;
+    const companyOff = await request(http)
+      .patch(`/admin/manufacturers/${companyId}`)
+      .set(bearer(adminTok))
+      .send({ is_active: false })
+      .expect(200);
+    check('PATCH', '/admin/manufacturers/{id}', 200, companyOff.body);
+    await request(http)
+      .patch(`/admin/manufacturers/${companyId}`)
+      .set(bearer(adminTok))
+      .send({ is_active: true })
+      .expect(200);
+    fail(
+      'PATCH',
+      '/admin/manufacturers/{id}',
+      400,
+      await request(http)
+        .patch(`/admin/manufacturers/${companyId}`)
+        .set(bearer(adminTok))
+        .send({ is_active: 'not a boolean' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/manufacturers/{id}',
+      401,
+      await request(http).patch(`/admin/manufacturers/${companyId}`).send({ is_active: false }),
+    );
+    fail(
+      'PATCH',
+      '/admin/manufacturers/{id}',
+      403,
+      await request(http)
+        .patch(`/admin/manufacturers/${companyId}`)
+        .set(bearer(plainTok))
+        .send({ is_active: false }),
+    );
+    fail(
+      'PATCH',
+      '/admin/manufacturers/{id}',
+      404,
+      await request(http)
+        .patch(`/admin/manufacturers/${NIL}`)
+        .set(bearer(adminTok))
+        .send({ is_active: false }),
+    );
+
+    const pictures = await request(http).get('/admin/images').set(bearer(adminTok)).expect(200);
+    check('GET', '/admin/images', 200, pictures.body);
+    fail('GET', '/admin/images', 401, await request(http).get('/admin/images'));
+    fail(
+      'GET',
+      '/admin/images',
+      403,
+      await request(http).get('/admin/images').set(bearer(plainTok)),
+    );
+
+    const shown = await request(http)
+      .patch(`/admin/images/${picture}/display`)
+      .set(bearer(adminTok))
+      .send({ display_status: 'displayed', reason: 'Unsplash License, recorded in the row' })
+      .expect(200);
+    check('PATCH', '/admin/images/{id}/display', 200, shown.body);
+    fail(
+      'PATCH',
+      '/admin/images/{id}/display',
+      400,
+      await request(http)
+        .patch(`/admin/images/${picture}/display`)
+        .set(bearer(adminTok))
+        .send({ display_status: 'displayed' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/images/{id}/display',
+      401,
+      await request(http)
+        .patch(`/admin/images/${picture}/display`)
+        .send({ display_status: 'not_displayed' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/images/{id}/display',
+      403,
+      await request(http)
+        .patch(`/admin/images/${picture}/display`)
+        .set(bearer(plainTok))
+        .send({ display_status: 'not_displayed' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/images/{id}/display',
+      404,
+      await request(http)
+        .patch(`/admin/images/${NIL}/display`)
+        .set(bearer(adminTok))
+        .send({ display_status: 'not_displayed' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/images/{id}/display',
+      409,
+      await request(http)
+        .patch(`/admin/images/${picturePending}/display`)
+        .set(bearer(adminTok))
+        .send({ display_status: 'displayed', reason: 'Unsplash License, but not approved yet' }),
+    );
+
+    const models = await request(http).get('/admin/3d').set(bearer(adminTok)).expect(200);
+    check('GET', '/admin/3d', 200, models.body);
+    fail('GET', '/admin/3d', 401, await request(http).get('/admin/3d'));
+    fail('GET', '/admin/3d', 403, await request(http).get('/admin/3d').set(bearer(plainTok)));
+
+    const archived = await request(http)
+      .patch(`/admin/3d/${model}`)
+      .set(bearer(adminTok))
+      .send({ status: 'archived' })
+      .expect(200);
+    check('PATCH', '/admin/3d/{id}', 200, archived.body);
+    fail(
+      'PATCH',
+      '/admin/3d/{id}',
+      400,
+      await request(http)
+        .patch(`/admin/3d/${model}`)
+        .set(bearer(adminTok))
+        .send({ status: 'published' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/3d/{id}',
+      401,
+      await request(http).patch(`/admin/3d/${model}`).send({ status: 'archived' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/3d/{id}',
+      403,
+      await request(http)
+        .patch(`/admin/3d/${model}`)
+        .set(bearer(plainTok))
+        .send({ status: 'archived' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/3d/{id}',
+      404,
+      await request(http)
+        .patch(`/admin/3d/${NIL}`)
+        .set(bearer(adminTok))
+        .send({ status: 'archived' }),
+    );
+    // A draft model with no licence is refused with 409, not with a constraint error.
+    const draftModel = randomUUID();
+    await db.query(
+      `INSERT INTO vehicle_3d_models (id, generation_id, name) VALUES ($1,$2,'contract draft model')`,
+      [draftModel, generation],
+    );
+    fail(
+      'PATCH',
+      '/admin/3d/{id}',
+      409,
+      await request(http)
+        .patch(`/admin/3d/${draftModel}`)
+        .set(bearer(adminTok))
+        .send({ status: 'published' }),
+    );
+
+    // The fixtures go again: a licence and a picture reference each other, so both
+    // references are cleared first.
+    await db.query('DELETE FROM engine_configurations WHERE id = ANY($1::uuid[])', [rows]);
+    await db.query('DELETE FROM vehicle_3d_models WHERE id = ANY($1::uuid[])', [
+      [model, draftModel],
+    ]);
+    await db.query(
+      `UPDATE media_assets SET license_id = NULL, display_status = 'not_displayed'
+        WHERE id = ANY($1::uuid[])`,
+      [[picture, picturePending]],
+    );
+    await db.query('DELETE FROM asset_licenses WHERE id = ANY($1::uuid[])', [[lic, pendingLic]]);
+    await db.query('DELETE FROM media_assets WHERE id = ANY($1::uuid[])', [
+      [picture, picturePending, evidence],
+    ]);
   }, 120_000);
 
   it('no documented response is left unexercised', () => {

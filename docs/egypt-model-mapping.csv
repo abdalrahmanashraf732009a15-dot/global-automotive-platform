@@ -1,0 +1,174 @@
+my_id,my_make,my_model,their_brand,their_name,bucket
+audi-a3-eg,Audi,A3 Sedan,Audi,A3,matched
+audi-a5-eg,Audi,A5,Audi,A5,matched
+audi-q3-eg,Audi,Q3,Audi,Q3,matched
+audi-q7-eg,Audi,Q7,Audi,Q7,matched
+audi-q8-eg,Audi,Q8,Audi,Q8,matched
+chery-arrizo-5-eg,Chery,Arrizo 5,Chery,Arrizo 5,matched
+chery-arrizo-6-eg,Chery,Arrizo 6 GT,Chery,Arrizo 6 GT,matched
+chery-arrizo-8-eg,Chery,Arrizo 8,Chery,Arrizo 8,matched
+chery-tiggo-7-pro-max-eg,Chery,Tiggo 7 Pro Max,Chery,Tiggo 7 Pro Max,matched
+chery-tiggo-8-eg,Chery,Tiggo 8,Chery,Tiggo 8,matched
+captiva,Chevrolet,Captiva,Chevrolet,CAPTIVA,matched
+chevrolet-optra-eg,Chevrolet,Optra,Chevrolet,OPTRA,matched
+mg-zs-all-new-eg,MG,ZS (All-New),MG,All-New MG ZS,matched
+mg-g50-plus-eg,MG,G50 Plus,MG,G50 Plus,matched
+mg-hs-new-eg,MG,HS (New),MG,HS,matched
+mg-cyberster-eg,MG,Cyberster,MG,MG Cyberster,matched
+mg-gt-eg,MG,GT,MG,MG GT,matched
+mg-one-eg,MG,One,MG,MG One,matched
+mg-rx9-eg,MG,RX9,MG,MG RX9,matched
+mg-7-eg,MG,7,MG,MG7,matched
+mg5-new-eg,MG,MG5 (New),MG,New MG5,matched
+mg-rx5-plus-eg,MG,RX5 Plus,MG,RX5 Plus,matched
+mitsubishi-destinator-eg,Mitsubishi,Destinator,Mitsubishi,DESTINATOR,matched
+mitsubishi-eclipse-cross-eg,Mitsubishi,Eclipse Cross,Mitsubishi,ECLIPSE CROSS,matched
+xpander,Mitsubishi,Xpander,Mitsubishi,XPANDER,matched
+nissan-patrol-eg,Nissan,Patrol,Nissan,ALL-NEW PATROL,matched
+nissan-navara-double-cab-eg,Nissan,Navara Double Cab,Nissan,NAVARA DOUBLE CAB,matched
+nissan-navara-single-cab-eg,Nissan,Navara Single Cab,Nissan,NAVARA SINGLE CAB,matched
+nissan-juke-eg,Nissan,Juke,Nissan,NEW JUKE,matched
+nissan-qashqai-eg,Nissan,Qashqai,Nissan,NEW QASHQAI,matched
+nissan-sentra-eg,Nissan,Sentra,Nissan,SENTRA,matched
+nissan-sunny-eg,Nissan,Sunny,Nissan,SUNNY,matched
+nissan-xtrail-eg,Nissan,X-Trail e-POWER,Nissan,X-TRAIL e-POWER,matched
+audi-q3-sportback-eg,Audi,Q3 Sportback,,,mine_only
+bmw-1-eg,BMW,1 Series,,,mine_only
+bmw-2-eg,BMW,2 Series Gran Coupe,,,mine_only
+bmw-3-eg,BMW,3 Series Sedan,,,mine_only
+bmw-4-eg,BMW,4 Series Convertible,,,mine_only
+bmw-5-eg,BMW,5 Series,,,mine_only
+bmw-7-eg,BMW,7 Series,,,mine_only
+bmw-m135-eg,BMW,M135,,,mine_only
+bmw-m235-eg,BMW,M235 xDrive Gran Coupe,,,mine_only
+bmw-m3-eg,BMW,M3,,,mine_only
+bmw-m4-eg,BMW,M4,,,mine_only
+bmw-x1-eg,BMW,X1 (U11),,,mine_only
+bmw-x2-eg,BMW,X2,,,mine_only
+bmw-x3-eg,BMW,X3 (G45),,,mine_only
+bmw-x5-eg,BMW,X5,,,mine_only
+bmw-x5m-eg,BMW,X5 M60i,,,mine_only
+bmw-x6-eg,BMW,X6,,,mine_only
+bmw-x7-eg,BMW,X7 M60i xDrive,,,mine_only
+bmw-i4-eg,BMW,i4,,,mine_only
+bmw-i5-eg,BMW,i5,,,mine_only
+bmw-ix1-eg,BMW,iX1,,,mine_only
+bmw-ix2-eg,BMW,iX2,,,mine_only
+bmw-ix3-eg,BMW,iX3,,,mine_only
+chery-tiggo-4-pro-eg,Chery,Tiggo 4 Pro,,,mine_only
+chery-tiggo-8-pro-max-eg,Chery,Tiggo 8 Pro Max,,,mine_only
+chery-tiggo-9-eg,Chery,Tiggo 9,,,mine_only
+mg-4-eg,MG,4,,,mine_only
+mg5,MG,5,,,mine_only
+zs,MG,ZS,,,mine_only
+mercedes-c180-eg,Mercedes-Benz,C-Class Saloon,,,mine_only
+mercedes-cla-eg,Mercedes-Benz,CLA,,,mine_only
+mercedes-cla-electric-eg,Mercedes-Benz,CLA Electric,,,mine_only
+mercedes-clec-eg,Mercedes-Benz,CLE Cabriolet,,,mine_only
+mercedes-cle-eg,Mercedes-Benz,CLE Coupe,,,mine_only
+mercedes-e200-eg,Mercedes-Benz,E-Class Saloon,,,mine_only
+mercedes-g-eg,Mercedes-Benz,G-Class,,,mine_only
+mercedes-g-electric-eg,Mercedes-Benz,G-Class Electric,,,mine_only
+mercedes-gla-eg,Mercedes-Benz,GLA,,,mine_only
+mercedes-glb-eg,Mercedes-Benz,GLB,,,mine_only
+mercedes-glb-electric-eg,Mercedes-Benz,GLB Electric,,,mine_only
+mercedes-glc-eg,Mercedes-Benz,GLC,,,mine_only
+mercedes-glc-coupe-eg,Mercedes-Benz,GLC Coupe,,,mine_only
+mercedes-glc-electric-eg,Mercedes-Benz,GLC Electric,,,mine_only
+mercedes-gle-eg,Mercedes-Benz,GLE,,,mine_only
+mercedes-gls-eg,Mercedes-Benz,GLS,,,mine_only
+mercedes-sclass-eg,Mercedes-Benz,S-Class,,,mine_only
+mercedes-sl-eg,Mercedes-Benz,SL,,,mine_only
+mercedes-v-eg,Mercedes-Benz,V-Class,,,mine_only
+mitsubishi-attrage-eg,Mitsubishi,Attrage,,,mine_only
+toyota-belta-eg,Toyota,Belta,,,mine_only
+,,,Audi,A6,theirs_only
+,,,BYD,ATTO 2,theirs_only
+,,,BYD,ATTO 3,theirs_only
+,,,BYD,ATTO 8,theirs_only
+,,,BYD,DOLPHIN,theirs_only
+,,,BYD,DOLPHIN SURF,theirs_only
+,,,BYD,SEALION 6,theirs_only
+,,,BYD,SEALION 6 EV,theirs_only
+,,,Changan,CS35 Plus,theirs_only
+,,,Changan,CS55 Plus,theirs_only
+,,,Changan,CS75 PLUS,theirs_only
+,,,Changan,EADO,theirs_only
+,,,Changan,EADO Plus,theirs_only
+,,,Changan,UNI-T,theirs_only
+,,,Changan,UNI-V,theirs_only
+,,,Chevrolet,Captiva EV,theirs_only
+,,,Chevrolet,SPARK EUV,theirs_only
+,,,Chevrolet,T-SERIES,theirs_only
+,,,Fiat,500x,theirs_only
+,,,Fiat,E-Ulysse,theirs_only
+,,,Fiat,Tipo,theirs_only
+,,,Fiat,Topolino,theirs_only
+,,,Haval,H6 HEV,theirs_only
+,,,Haval,H7 HEV,theirs_only
+,,,Haval,Jolion Facelift,theirs_only
+,,,Haval,New H6,theirs_only
+,,,Haval,V7,theirs_only
+,,,Honda,Accord,theirs_only
+,,,Honda,CRV,theirs_only
+,,,Honda,ZR-V,theirs_only
+,,,Hyundai,ELANTRA AD,theirs_only
+,,,Hyundai,I30 FB,theirs_only
+,,,Hyundai,I30 Station Wagon,theirs_only
+,,,Hyundai,IONIQ 5 FL,theirs_only
+,,,Hyundai,IONIQ 5 N,theirs_only
+,,,Hyundai,IONIQ 6,theirs_only
+,,,Hyundai,IONIQ 9,theirs_only
+,,,Hyundai,Santa Fe,theirs_only
+,,,Hyundai,Staria,theirs_only
+,,,Hyundai,TUCSON,theirs_only
+,,,Hyundai,Venue,theirs_only
+,,,Hyundai,i30 HB,theirs_only
+,,,KGM,Tivoli,theirs_only
+,,,KGM,Torres,theirs_only
+,,,Kia,EV3,theirs_only
+,,,Kia,EV5,theirs_only
+,,,Kia,EV6,theirs_only
+,,,Kia,EV9,theirs_only
+,,,Kia,PV5 Cargo,theirs_only
+,,,Kia,PV5 Passenger,theirs_only
+,,,Kia,The Carnival,theirs_only
+,,,Kia,The K4,theirs_only
+,,,Kia,The Seltos,theirs_only
+,,,Kia,The Sorento,theirs_only
+,,,Kia,The Sportage,theirs_only
+,,,Mitsubishi,OUTLANDER SPORT,theirs_only
+,,,Nissan,MAGNITE,theirs_only
+,,,Peugeot,408,theirs_only
+,,,Peugeot,All-New 3008,theirs_only
+,,,Peugeot,All-New 5008,theirs_only
+,,,Peugeot,New 2008 SUV,theirs_only
+,,,Renault,Austral,theirs_only
+,,,Renault,Boreal,theirs_only
+,,,Renault,Duster,theirs_only
+,,,Renault,Kardian,theirs_only
+,,,Renault,Megane,theirs_only
+,,,Renault,Taliant,theirs_only
+,,,Suzuki,Alto,theirs_only
+,,,Suzuki,Baleno,theirs_only
+,,,Suzuki,Dzire,theirs_only
+,,,Suzuki,Ertiga,theirs_only
+,,,Suzuki,Fronx,theirs_only
+,,,Suzuki,Grand Vitara,theirs_only
+,,,Suzuki,Jimny,theirs_only
+,,,Suzuki,S-Presso,theirs_only
+,,,Suzuki,Swift,theirs_only
+,,,Toyota,ACE,theirs_only
+,,,Toyota,Coaster,theirs_only
+,,,Toyota,Corolla,theirs_only
+,,,Toyota,Fortuner,theirs_only
+,,,Toyota,Hilux,theirs_only
+,,,Toyota,Land Cruiser Prado,theirs_only
+,,,Toyota,RAV4,theirs_only
+,,,Volkswagen,Caddy Life,theirs_only
+,,,Volkswagen,Caddy Van,theirs_only
+,,,Volkswagen,Golf,theirs_only
+,,,Volkswagen,T-Roc,theirs_only
+,,,Volkswagen,Tayron,theirs_only
+,,,Volkswagen,Tiguan,theirs_only
+,,,Volkswagen,Touareg,theirs_only

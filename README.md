@@ -148,6 +148,25 @@ A new path, a new operation, a new optional field or a new response status is ad
 bump. When a change is breaking, bump `API_VERSION` in `apps/api/src/openapi/spec.ts` and the
 version in `apps/api/package.json` in the same commit; the contract suite fails if the two differ.
 
+## Rate limits
+
+Two edge buckets sit in front of the per-route throttler, and each request is counted in
+exactly one of them:
+
+| Bucket   | Who                                                                | Ceiling                                                                 | Code on 429           |
+| -------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------- | --------------------- |
+| `client` | A request carrying `Origin` or any `Sec-Fetch-*` header: a browser | `SECURITY_RATE_LIMIT_PER_MINUTE`, default **100** per client IP         | `RATE_LIMIT_EXCEEDED` |
+| `server` | A request with neither: the web tier's own server-side fetch       | `SECURITY_SERVER_RATE_LIMIT_PER_MINUTE`, default **1000** per source IP | `SERVER_LIMIT`        |
+
+The split exists because the web server calls the API from one address for the whole site.
+Without it every visitor would share the web server's 100/minute and one busy page would
+refuse the site. `RateLimit-Bucket` says which bucket answered; a refusal also carries
+`RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset` and `Retry-After`.
+
+The throttler adds the per-route limits on top: 60/minute by default, 10/minute on
+`/auth/*` (`AUTH_RATE_LIMIT_PER_MINUTE`, unchanged by the split) and 5/minute on
+`POST /contact`. Details, the failure modes and the tests: `docs/ops/rate-limit.md`.
+
 ## Rules this repo follows
 
 ## Rules the repository holds

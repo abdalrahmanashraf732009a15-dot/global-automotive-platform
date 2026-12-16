@@ -165,6 +165,14 @@ jobs:
         run: pnpm validate:all-data:check
       - name: Validate performance budget
         run: pnpm check:performance-budget
+      # Order 056 / WP41. The scale wave writes 510 model files from two public-domain U.S.
+      # Government datasets. This rebuilds every one of them from the committed raw extract and
+      # compares it with the committed file, then checks the order's rules over the result: a
+      # source_id and `unverified` on every row, a source url and an evidence line on every value,
+      # no field outside the schema. Offline: data/scale/raw is committed, so the job needs no
+      # network and no database.
+      - name: The scale wave still matches its sources and its rules
+        run: pnpm validate:scale
 
   database:
     name: Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container

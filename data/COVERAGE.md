@@ -6,90 +6,600 @@ The field list below is the schema itself (`FIELDS` in `tools/dataset/common.py`
 are computed from the model files on every run, so this report cannot drift from the schema.
 The same numbers are written to `data/export/coverage.json` for machine use.
 
-- Models (one file each): **35**
-- Variants (trims / engine versions as listed on the source page): **82**
-- Field values present: **1318** of 2788 possible (47.3%)
-- Field values present that carry a source URL, retrieval date and page evidence: **1318 of 1318** (100.0%)
+- Models (one file each): **545**
+- Variants (trims / engine versions as listed on the source page): **2443**
+- Field values present: **19829** of 83062 possible (23.9%)
+- Field values present that carry a source URL, retrieval date and page evidence: **19829 of 19829** (100.0%)
 - A field the source page does not publish is left empty and listed under `unavailable` in the model file. Nothing is estimated.
 
 ## Coverage per field (variants that have it)
 
-| Field                     | Variants |   % |
-| ------------------------- | -------: | --: |
-| body_style                |  17 / 82 | 21% |
-| fuel_type                 |  43 / 82 | 52% |
-| electrification           |   4 / 82 |  5% |
-| displacement_l            |  71 / 82 | 87% |
-| displacement_cc           |   9 / 82 | 11% |
-| cylinders                 |  58 / 82 | 71% |
-| engine_description        |  78 / 82 | 95% |
-| power_hp                  |  78 / 82 | 95% |
-| power_basis               |  55 / 82 | 67% |
-| power_ps                  |   3 / 82 |  4% |
-| torque_nm                 |  76 / 82 | 93% |
-| torque_basis              |  52 / 82 | 63% |
-| torque_front_nm           |   1 / 82 |  1% |
-| torque_rear_nm            |   1 / 82 |  1% |
-| transmission              |  78 / 82 | 95% |
-| transmission_code         |  74 / 82 | 90% |
-| drivetrain                |  53 / 82 | 65% |
-| drivetrain_code           |  48 / 82 | 59% |
-| length_mm                 |  62 / 82 | 76% |
-| width_body_mm             |  55 / 82 | 67% |
-| width_with_mirrors_mm     |  10 / 82 | 12% |
-| height_mm                 |  60 / 82 | 73% |
-| wheelbase_mm              |  21 / 82 | 26% |
-| fuel_tank_l               |  66 / 82 | 80% |
-| seats                     |  49 / 82 | 60% |
-| fuel_consumption_km_per_l |  45 / 82 | 55% |
-| kerb_weight_kg            |  24 / 82 | 29% |
-| boot_capacity_l           |  20 / 82 | 24% |
-| acceleration_0_100_kph_s  |   6 / 82 |  7% |
-| top_speed_kph             |  14 / 82 | 17% |
-| model_year                |  63 / 82 | 77% |
-| price_min                 |   8 / 82 | 10% |
-| price_max                 |   8 / 82 | 10% |
-| price_currency            |   8 / 82 | 10% |
+| Field                     |    Variants |    % |
+| ------------------------- | ----------: | ---: |
+| body_style                | 2378 / 2443 |  97% |
+| fuel_type                 | 2404 / 2443 |  98% |
+| electrification           |  965 / 2443 |  40% |
+| displacement_l            | 1886 / 2443 |  77% |
+| displacement_cc           |    9 / 2443 |   0% |
+| cylinders                 | 1873 / 2443 |  77% |
+| engine_description        |   78 / 2443 |   3% |
+| power_hp                  |   78 / 2443 |   3% |
+| power_basis               |   55 / 2443 |   2% |
+| power_ps                  |    3 / 2443 |   0% |
+| torque_nm                 |   76 / 2443 |   3% |
+| torque_basis              |   52 / 2443 |   2% |
+| torque_front_nm           |    1 / 2443 |   0% |
+| torque_rear_nm            |    1 / 2443 |   0% |
+| transmission              | 2439 / 2443 | 100% |
+| transmission_code         |   74 / 2443 |   3% |
+| drivetrain                | 2414 / 2443 |  99% |
+| drivetrain_code           | 2163 / 2443 |  89% |
+| length_mm                 |   62 / 2443 |   3% |
+| width_body_mm             |   55 / 2443 |   2% |
+| width_with_mirrors_mm     |   10 / 2443 |   0% |
+| height_mm                 |   60 / 2443 |   2% |
+| wheelbase_mm              |   21 / 2443 |   1% |
+| fuel_tank_l               |   66 / 2443 |   3% |
+| seats                     |   49 / 2443 |   2% |
+| fuel_consumption_km_per_l |   45 / 2443 |   2% |
+| kerb_weight_kg            |   24 / 2443 |   1% |
+| boot_capacity_l           |   20 / 2443 |   1% |
+| acceleration_0_100_kph_s  |    6 / 2443 |   0% |
+| top_speed_kph             |   14 / 2443 |   1% |
+| model_year                | 2424 / 2443 |  99% |
+| price_min                 |    8 / 2443 |   0% |
+| price_max                 |    8 / 2443 |   0% |
+| price_currency            |    8 / 2443 |   0% |
 
 ## Coverage per model
 
-| Make          | Model                  | Market               | Variants | Fields present | % of possible |
-| ------------- | ---------------------- | -------------------- | -------: | -------------: | ------------: |
-| audi          | A6 Sedan               | Germany              |        1 |             17 |           50% |
-| audi          | Q5                     | Middle East          |        1 |             13 |           38% |
-| bmw           | 3 Series               | Saudi Arabia         |        1 |             10 |           29% |
-| bmw           | X6                     | Saudi Arabia         |        1 |             11 |           32% |
-| chery         | Tiggo 7 Pro            | Egypt                |        1 |             11 |           32% |
-| chevrolet     | Tahoe                  | Middle East (Arabia) |        1 |              4 |           12% |
-| lexus         | ES                     | Saudi Arabia         |        2 |             38 |           56% |
-| lexus         | LX                     | Saudi Arabia         |        3 |             53 |           52% |
-| lexus         | RX                     | Saudi Arabia         |        3 |             55 |           54% |
-| mercedes-benz | C-Class                | Egypt                |        1 |             22 |           65% |
-| mercedes-benz | GLE                    | Egypt                |        1 |             22 |           65% |
-| mg            | HS                     | Egypt                |        2 |             14 |           21% |
-| mg            | MG5                    | Egypt                |        1 |              9 |           26% |
-| mg            | ZS                     | Egypt                |        2 |             16 |           24% |
-| mitsubishi    | L200                   | Saudi Arabia         |        2 |             30 |           44% |
-| mitsubishi    | Montero Sport          | Saudi Arabia         |        3 |             38 |           37% |
-| mitsubishi    | Outlander              | Saudi Arabia         |        1 |             13 |           38% |
-| mitsubishi    | Xpander                | Saudi Arabia         |        1 |             10 |           29% |
-| nissan        | Kicks                  | Saudi Arabia         |        1 |             20 |           59% |
-| nissan        | Patrol                 | Saudi Arabia         |        5 |            110 |           65% |
-| nissan        | Sentra                 | Egypt                |        1 |             22 |           65% |
-| nissan        | Sunny                  | Egypt                |        2 |             41 |           60% |
-| nissan        | X-Trail                | Egypt                |        1 |             20 |           59% |
-| toyota        | Camry                  | Saudi Arabia         |        2 |             28 |           41% |
-| toyota        | Corolla                | Saudi Arabia         |        3 |             27 |           26% |
-| toyota        | Corolla Cross          | Saudi Arabia         |        1 |              8 |           24% |
-| toyota        | Fortuner               | Saudi Arabia         |        4 |             64 |           47% |
-| toyota        | Hilux                  | Saudi Arabia         |        9 |            180 |           59% |
-| toyota        | Innova                 | Saudi Arabia         |        3 |             42 |           41% |
-| toyota        | Land Cruiser 300       | Saudi Arabia         |        3 |             51 |           50% |
-| toyota        | Land Cruiser 70 Pickup | Saudi Arabia         |        7 |            132 |           55% |
-| toyota        | Land Cruiser Prado     | Saudi Arabia         |        6 |            108 |           53% |
-| toyota        | RAV4                   | Saudi Arabia         |        3 |             43 |           42% |
-| toyota        | Raize                  | Saudi Arabia         |        2 |             22 |           32% |
-| toyota        | Yaris                  | Saudi Arabia         |        1 |             14 |           41% |
+| Make               | Model                        | Market               | Variants | Fields present | % of possible |
+| ------------------ | ---------------------------- | -------------------- | -------: | -------------: | ------------: |
+| acura              | ADX                          | United States        |        4 |             32 |           24% |
+| acura              | ILX                          | United States        |        2 |             16 |           24% |
+| acura              | Integra                      | United States        |        8 |             64 |           24% |
+| acura              | MDX                          | United States        |        6 |             48 |           24% |
+| acura              | NSX                          | United States        |        2 |             18 |           26% |
+| acura              | RDX                          | United States        |        4 |             32 |           24% |
+| acura              | RLX                          | United States        |        4 |             34 |           25% |
+| acura              | TLX                          | United States        |        6 |             48 |           24% |
+| acura              | ZDX                          | United States        |        6 |             42 |           21% |
+| alfa-romeo         | 4C                           | United States        |        2 |             16 |           24% |
+| alfa-romeo         | Giulia                       | United States        |        4 |             32 |           24% |
+| alfa-romeo         | Stelvio                      | United States        |        2 |             16 |           24% |
+| alfa-romeo         | Tonale                       | United States        |        2 |             16 |           24% |
+| alfa-romeo         | Tonale eAWD                  | United States        |        2 |             18 |           26% |
+| aston-martin       | DB11                         | United States        |        4 |             32 |           24% |
+| aston-martin       | DB12 S                       | United States        |        2 |             16 |           24% |
+| aston-martin       | DB12 V8                      | United States        |        2 |             16 |           24% |
+| aston-martin       | DBS                          | United States        |        2 |             16 |           24% |
+| aston-martin       | DBX                          | United States        |        1 |              7 |           21% |
+| aston-martin       | DBX 707                      | United States        |        2 |             14 |           21% |
+| aston-martin       | DBX 727                      | United States        |        1 |              7 |           21% |
+| aston-martin       | DBX V8                       | United States        |        2 |             14 |           21% |
+| aston-martin       | Rapide                       | United States        |        1 |              8 |           24% |
+| aston-martin       | Valhalla                     | United States        |        2 |             18 |           26% |
+| aston-martin       | Valour                       | United States        |        1 |              8 |           24% |
+| aston-martin       | Vanquish                     | United States        |        4 |             32 |           24% |
+| aston-martin       | Vantage                      | United States        |        2 |             16 |           24% |
+| aston-martin       | Vantage Manual               | United States        |        1 |              8 |           24% |
+| audi               | A3                           | United States        |        2 |             16 |           24% |
+| audi               | A4                           | United States        |        6 |             54 |           26% |
+| audi               | A5                           | United States        |        2 |             16 |           24% |
+| audi               | A6                           | United States        |        3 |             25 |           25% |
+| audi               | A6 Sedan                     | Germany              |        1 |             17 |           50% |
+| audi               | A6 e-tron                    | United States        |        4 |             28 |           21% |
+| audi               | A7                           | United States        |        2 |             18 |           26% |
+| audi               | A8                           | United States        |        2 |             18 |           26% |
+| audi               | Q3                           | United States        |        2 |             16 |           24% |
+| audi               | Q4 e-tron                    | United States        |        6 |             42 |           21% |
+| audi               | Q5                           | Middle East          |        1 |             13 |           38% |
+| audi               | Q6 e-tron                    | United States        |        8 |             56 |           21% |
+| audi               | Q7                           | United States        |        3 |             25 |           25% |
+| audi               | Q8                           | United States        |        2 |             18 |           26% |
+| audi               | Q8 e-tron                    | United States        |        7 |             49 |           21% |
+| audi               | Q9                           | United States        |        1 |              8 |           24% |
+| audi               | R8                           | United States        |        8 |             64 |           24% |
+| audi               | RS                           | United States        |        4 |             34 |           25% |
+| audi               | RS Q8                        | United States        |        2 |             18 |           26% |
+| audi               | RS e-tron                    | United States        |        2 |             14 |           21% |
+| audi               | RS e-tron GT                 | United States        |        2 |             14 |           21% |
+| audi               | S e-tron                     | United States        |        4 |             28 |           21% |
+| audi               | S3                           | United States        |        2 |             16 |           24% |
+| audi               | S4                           | United States        |        2 |             16 |           24% |
+| audi               | S5                           | United States        |        2 |             16 |           24% |
+| audi               | S6                           | United States        |        2 |             18 |           26% |
+| audi               | S6 e-tron                    | United States        |        2 |             14 |           21% |
+| audi               | S7                           | United States        |        2 |             18 |           26% |
+| audi               | S8                           | United States        |        2 |             18 |           26% |
+| audi               | SQ5                          | United States        |        4 |             32 |           24% |
+| audi               | SQ6 e-tron                   | United States        |        6 |             42 |           21% |
+| audi               | SQ7                          | United States        |        2 |             16 |           24% |
+| audi               | SQ8                          | United States        |        2 |             16 |           24% |
+| audi               | SQ8 e-tron                   | United States        |        8 |             56 |           21% |
+| audi               | SQ9                          | United States        |        1 |              8 |           24% |
+| audi               | TT                           | United States        |        4 |             32 |           24% |
+| audi               | TT RS                        | United States        |        2 |             16 |           24% |
+| audi               | TTS                          | United States        |        2 |             16 |           24% |
+| audi               | TTS Coupe                    | United States        |        2 |             16 |           24% |
+| audi               | e-tron                       | United States        |        4 |             28 |           21% |
+| audi               | e-tron GT                    | United States        |        2 |             14 |           21% |
+| audi               | e-tron S                     | United States        |        8 |             56 |           21% |
+| bentley            | Bentayga                     | United States        |        6 |             50 |           25% |
+| bentley            | Continental                  | United States        |        4 |             36 |           26% |
+| bentley            | Continental GT Convertible   | United States        |        1 |              8 |           24% |
+| bentley            | Flying Spur                  | United States        |        2 |             18 |           26% |
+| bentley            | Mulsanne                     | United States        |        2 |             16 |           24% |
+| bentley            | Supersports                  | United States        |        1 |              8 |           24% |
+| bmw                | 2 Series                     | United States        |        8 |             66 |           24% |
+| bmw                | 3 Series                     | Saudi Arabia         |        1 |             10 |           29% |
+| bmw                | 4 Series                     | United States        |        8 |             72 |           26% |
+| bmw                | 5 Series                     | United States        |        8 |             72 |           26% |
+| bmw                | 6 Series                     | United States        |        6 |             48 |           24% |
+| bmw                | 7 Series                     | United States        |        6 |             54 |           26% |
+| bmw                | 8 Series                     | United States        |        8 |             64 |           24% |
+| bmw                | M                            | United States        |        8 |             64 |           24% |
+| bmw                | X1                           | United States        |        4 |             32 |           24% |
+| bmw                | X2                           | United States        |        4 |             32 |           24% |
+| bmw                | X3                           | United States        |        4 |             36 |           26% |
+| bmw                | X4                           | United States        |        8 |             66 |           24% |
+| bmw                | X5                           | United States        |        7 |             63 |           26% |
+| bmw                | X6                           | Saudi Arabia         |        1 |             11 |           32% |
+| bmw                | X7                           | United States        |        5 |             45 |           26% |
+| bmw                | XM                           | United States        |        2 |             18 |           26% |
+| bmw                | Z4                           | United States        |        6 |             48 |           24% |
+| bmw                | i3                           | United States        |        8 |             60 |           22% |
+| bmw                | i4                           | United States        |        8 |             56 |           21% |
+| bmw                | i5                           | United States        |        8 |             56 |           21% |
+| bmw                | i7                           | United States        |        8 |             56 |           21% |
+| bmw                | i8                           | United States        |        4 |             36 |           26% |
+| bmw                | iX                           | United States        |        8 |             56 |           21% |
+| bmw                | iX3                          | United States        |        5 |             35 |           21% |
+| bmw                | iX4                          | United States        |        5 |             35 |           21% |
+| bmw                | iX5                          | United States        |        4 |             28 |           21% |
+| bugatti            | Chiron                       | United States        |        4 |             32 |           24% |
+| bugatti            | Divo                         | United States        |        1 |              8 |           24% |
+| bugatti            | Mistral                      | United States        |        1 |              8 |           24% |
+| bugatti-rimac      | Nevera                       | United States        |        3 |             18 |           18% |
+| buick              | Cascada                      | United States        |        1 |              8 |           24% |
+| buick              | Enclave                      | United States        |        4 |             32 |           24% |
+| buick              | Encore                       | United States        |        5 |             40 |           24% |
+| buick              | Envision                     | United States        |        2 |             16 |           24% |
+| buick              | Envista                      | United States        |        4 |             32 |           24% |
+| buick              | LaCrosse                     | United States        |        3 |             25 |           25% |
+| buick              | Regal                        | United States        |        8 |             64 |           24% |
+| byd                | e6                           | United States        |        1 |              7 |           21% |
+| cadillac           | ATS                          | United States        |        6 |             48 |           24% |
+| cadillac           | CELESTIQ                     | United States        |        2 |             14 |           21% |
+| cadillac           | CT4                          | United States        |        8 |             64 |           24% |
+| cadillac           | CT5                          | United States        |        8 |             64 |           24% |
+| cadillac           | CT6                          | United States        |        6 |             48 |           24% |
+| cadillac           | CTS                          | United States        |        6 |             48 |           24% |
+| cadillac           | Escalade                     | United States        |        6 |             44 |           22% |
+| cadillac           | LYRIQ                        | United States        |        8 |             56 |           21% |
+| cadillac           | OPTIQ                        | United States        |        8 |             56 |           21% |
+| cadillac           | VISTIQ                       | United States        |        4 |             28 |           21% |
+| cadillac           | XT4                          | United States        |        4 |             32 |           24% |
+| cadillac           | XT5                          | United States        |        8 |             64 |           24% |
+| cadillac           | XT6                          | United States        |        8 |             64 |           24% |
+| cadillac           | XTS                          | United States        |        3 |             24 |           24% |
+| cadillac           | XTS Hearse                   | United States        |        1 |              8 |           24% |
+| cadillac           | XTS Limo                     | United States        |        1 |              8 |           24% |
+| chery              | Tiggo 7 Pro                  | Egypt                |        1 |             11 |           32% |
+| chevrolet          | BOLT                         | United States        |        1 |              7 |           21% |
+| chevrolet          | Blazer                       | United States        |        8 |             56 |           21% |
+| chevrolet          | Bolt EUV                     | United States        |        2 |             14 |           21% |
+| chevrolet          | Bolt EV                      | United States        |        2 |             14 |           21% |
+| chevrolet          | Camaro                       | United States        |        8 |             64 |           24% |
+| chevrolet          | Colorado                     | United States        |        8 |             58 |           21% |
+| chevrolet          | Corvette                     | United States        |        8 |             66 |           24% |
+| chevrolet          | Cruze                        | United States        |        7 |             56 |           24% |
+| chevrolet          | Equinox                      | United States        |        8 |             60 |           22% |
+| chevrolet          | Impala                       | United States        |        5 |             40 |           24% |
+| chevrolet          | Malibu                       | United States        |        2 |             16 |           24% |
+| chevrolet          | Silverado                    | United States        |        8 |             58 |           21% |
+| chevrolet          | Sonic                        | United States        |        6 |             48 |           24% |
+| chevrolet          | Spark                        | United States        |        8 |             64 |           24% |
+| chevrolet          | Suburban                     | United States        |        8 |             61 |           22% |
+| chevrolet          | Tahoe                        | Middle East (Arabia) |        1 |              4 |           12% |
+| chevrolet          | Trailblazer                  | United States        |        6 |             48 |           24% |
+| chevrolet          | Traverse                     | United States        |        4 |             32 |           24% |
+| chevrolet          | Trax                         | United States        |        4 |             32 |           24% |
+| chevrolet          | Volt                         | United States        |        1 |              9 |           26% |
+| chrysler           | 300                          | United States        |        7 |             56 |           24% |
+| chrysler           | Pacifica                     | United States        |        5 |             41 |           24% |
+| chrysler           | Voyager                      | United States        |        2 |             16 |           24% |
+| dodge              | Challenger                   | United States        |        8 |             64 |           24% |
+| dodge              | Charger                      | United States        |        8 |             56 |           21% |
+| dodge              | Durango                      | United States        |        8 |             64 |           24% |
+| dodge              | Grand Caravan                | United States        |        3 |             24 |           24% |
+| dodge              | Hornet                       | United States        |        4 |             34 |           25% |
+| dodge              | Journey                      | United States        |        4 |             32 |           24% |
+| ferrari            | 12Cilindri                   | United States        |        5 |             40 |           24% |
+| ferrari            | 296 GTB                      | United States        |        2 |             18 |           26% |
+| ferrari            | 296 GTB Spider               | United States        |        1 |              9 |           26% |
+| ferrari            | 296 GTS                      | United States        |        2 |             18 |           26% |
+| ferrari            | 296 Speciale                 | United States        |        1 |              9 |           26% |
+| ferrari            | 296 Speciale A               | United States        |        1 |              9 |           26% |
+| ferrari            | 488 GTB                      | United States        |        2 |             16 |           24% |
+| ferrari            | 488 Pista                    | United States        |        2 |             16 |           24% |
+| ferrari            | 488 Pista Spider             | United States        |        2 |             16 |           24% |
+| ferrari            | 488 Spider                   | United States        |        2 |             16 |           24% |
+| ferrari            | 812 Competizione             | United States        |        4 |             32 |           24% |
+| ferrari            | 812 GTS                      | United States        |        2 |             16 |           24% |
+| ferrari            | 812 Superfast                | United States        |        2 |             16 |           24% |
+| ferrari            | Amalfi                       | United States        |        1 |              8 |           24% |
+| ferrari            | Daytona SP3                  | United States        |        2 |             16 |           24% |
+| ferrari            | F167 ABA                     | United States        |        1 |              8 |           24% |
+| ferrari            | F175 AHA                     | United States        |        1 |              8 |           24% |
+| ferrari            | F8 Spider                    | United States        |        2 |             16 |           24% |
+| ferrari            | F8 Tributo                   | United States        |        2 |             16 |           24% |
+| ferrari            | F80                          | United States        |        2 |             18 |           26% |
+| ferrari            | GTC4Lusso                    | United States        |        4 |             30 |           22% |
+| ferrari            | Monza SP1                    | United States        |        1 |              8 |           24% |
+| ferrari            | Monza SP2                    | United States        |        1 |              8 |           24% |
+| ferrari            | Portofino                    | United States        |        2 |             16 |           24% |
+| ferrari            | Purosangue                   | United States        |        2 |             16 |           24% |
+| ferrari            | Roma                         | United States        |        2 |             16 |           24% |
+| ferrari            | SF90                         | United States        |        3 |             27 |           26% |
+| ferrari            | SF90 Spider                  | United States        |        2 |             18 |           26% |
+| ferrari            | SF90 Stradale                | United States        |        2 |             18 |           26% |
+| ferrari            | SF90 Stradale Coupe          | United States        |        1 |              9 |           26% |
+| fiat               | 124 Spider                   | United States        |        4 |             32 |           24% |
+| fiat               | 500                          | United States        |        2 |             16 |           24% |
+| fiat               | 500e                         | United States        |        4 |             28 |           21% |
+| fisker             | Ocean                        | United States        |        3 |             20 |           20% |
+| ford               | Bronco                       | United States        |        8 |             56 |           21% |
+| ford               | Bronco Sport                 | United States        |        5 |             35 |           21% |
+| ford               | EcoSport                     | United States        |        3 |             24 |           24% |
+| ford               | Edge                         | United States        |        6 |             48 |           24% |
+| ford               | Escape                       | United States        |        8 |             66 |           24% |
+| ford               | Expedition                   | United States        |        4 |             30 |           22% |
+| ford               | Explorer                     | United States        |        8 |             59 |           22% |
+| ford               | F-150 Lightning              | United States        |        8 |             55 |           20% |
+| ford               | F150                         | United States        |        8 |             60 |           22% |
+| ford               | Fiesta                       | United States        |        3 |             24 |           24% |
+| ford               | Flex                         | United States        |        3 |             24 |           24% |
+| ford               | Fusion                       | United States        |        8 |             68 |           25% |
+| ford               | GT                           | United States        |        2 |             16 |           24% |
+| ford               | Maverick                     | United States        |        8 |             63 |           23% |
+| ford               | Mustang                      | United States        |        8 |             64 |           24% |
+| ford               | Mustang Mach-E               | United States        |        8 |             56 |           21% |
+| ford               | Ranger                       | United States        |        8 |             58 |           21% |
+| ford               | Taurus                       | United States        |        5 |             40 |           24% |
+| ford               | Transit Connect              | United States        |        8 |             64 |           24% |
+| ford               | Transit T150 Wagon           | United States        |        4 |             32 |           24% |
+| genesis            | G70                          | United States        |        6 |             48 |           24% |
+| genesis            | G80                          | United States        |        5 |             39 |           23% |
+| genesis            | G90                          | United States        |        4 |             34 |           25% |
+| genesis            | GV60                         | United States        |        8 |             56 |           21% |
+| genesis            | GV70                         | United States        |        8 |             61 |           22% |
+| genesis            | GV80                         | United States        |        8 |             66 |           24% |
+| gmc                | Acadia                       | United States        |        4 |             32 |           24% |
+| gmc                | Canyon                       | United States        |        8 |             58 |           21% |
+| gmc                | Hummer EV                    | United States        |        8 |             56 |           21% |
+| gmc                | Sierra                       | United States        |        8 |             58 |           21% |
+| gmc                | Terrain                      | United States        |        6 |             48 |           24% |
+| gmc                | Yukon                        | United States        |        8 |             62 |           23% |
+| honda              | Accord                       | United States        |        7 |             60 |           25% |
+| honda              | CR-V                         | United States        |        8 |             68 |           25% |
+| honda              | Civic                        | United States        |        8 |             66 |           24% |
+| honda              | Clarity                      | United States        |        4 |             32 |           24% |
+| honda              | Fit                          | United States        |        6 |             48 |           24% |
+| honda              | HR-V                         | United States        |        4 |             32 |           24% |
+| honda              | Insight                      | United States        |        4 |             36 |           26% |
+| honda              | Odyssey                      | United States        |        2 |             16 |           24% |
+| honda              | Passport                     | United States        |        4 |             32 |           24% |
+| honda              | Pilot                        | United States        |        8 |             64 |           24% |
+| honda              | Prelude                      | United States        |        2 |             18 |           26% |
+| honda              | Prologue                     | United States        |        6 |             42 |           21% |
+| honda              | Ridgeline                    | United States        |        4 |             32 |           24% |
+| hyundai            | Accent                       | United States        |        3 |             24 |           24% |
+| hyundai            | Elantra                      | United States        |        8 |             66 |           24% |
+| hyundai            | Ioniq                        | United States        |        7 |             61 |           26% |
+| hyundai            | Ioniq 5                      | United States        |        8 |             56 |           21% |
+| hyundai            | Ioniq 6                      | United States        |        6 |             42 |           21% |
+| hyundai            | Ioniq 9                      | United States        |        6 |             42 |           21% |
+| hyundai            | Kona                         | United States        |        8 |             64 |           24% |
+| hyundai            | Nexo                         | United States        |        3 |             21 |           21% |
+| hyundai            | Palisade                     | United States        |        8 |             68 |           25% |
+| hyundai            | Santa Cruz                   | United States        |        7 |             56 |           24% |
+| hyundai            | Santa Fe                     | United States        |        8 |             68 |           25% |
+| hyundai            | Sonata                       | United States        |        8 |             66 |           24% |
+| hyundai            | Tucson                       | United States        |        8 |             68 |           25% |
+| hyundai            | Veloster                     | United States        |        8 |             64 |           24% |
+| hyundai            | Venue                        | United States        |        2 |             16 |           24% |
+| ineos-automotive   | Grenadier                    | United States        |        4 |             28 |           21% |
+| infiniti           | Q50                          | United States        |        8 |             64 |           24% |
+| infiniti           | Q60                          | United States        |        8 |             64 |           24% |
+| infiniti           | Q70                          | United States        |        4 |             32 |           24% |
+| infiniti           | QX30                         | United States        |        2 |             16 |           24% |
+| infiniti           | QX50                         | United States        |        4 |             32 |           24% |
+| infiniti           | QX55                         | United States        |        2 |             16 |           24% |
+| infiniti           | QX60                         | United States        |        4 |             32 |           24% |
+| infiniti           | QX65                         | United States        |        1 |              8 |           24% |
+| infiniti           | QX80                         | United States        |        4 |             30 |           22% |
+| jaguar             | E-Pace                       | United States        |        2 |             16 |           24% |
+| jaguar             | F-Pace                       | United States        |        6 |             48 |           24% |
+| jaguar             | F-Type                       | United States        |        8 |             64 |           24% |
+| jaguar             | I-Pace                       | United States        |        4 |             24 |           18% |
+| jaguar             | XE                           | United States        |        7 |             56 |           24% |
+| jaguar             | XF                           | United States        |        5 |             40 |           24% |
+| jaguar             | XJ                           | United States        |        6 |             48 |           24% |
+| jeep               | Cherokee                     | United States        |        3 |             25 |           25% |
+| jeep               | Compass                      | United States        |        2 |             16 |           24% |
+| jeep               | Gladiator                    | United States        |        3 |             21 |           21% |
+| jeep               | Gladiator Pickup             | United States        |        2 |             14 |           21% |
+| jeep               | Grand Cherokee               | United States        |        8 |             64 |           24% |
+| jeep               | Grand Wagoneer               | United States        |        8 |             64 |           24% |
+| jeep               | Recon                        | United States        |        1 |              7 |           21% |
+| jeep               | Renegade                     | United States        |        5 |             40 |           24% |
+| jeep               | Wagoneer                     | United States        |        8 |             60 |           22% |
+| jeep               | Wrangler                     | United States        |        8 |             56 |           21% |
+| kandi              | K27                          | United States        |        1 |              7 |           21% |
+| karma              | GS-6                         | United States        |        2 |             18 |           26% |
+| karma              | Revero                       | United States        |        2 |             18 |           26% |
+| kia                | Cadenza                      | United States        |        2 |             16 |           24% |
+| kia                | Carnival                     | United States        |        4 |             34 |           25% |
+| kia                | EV3                          | United States        |        4 |             28 |           21% |
+| kia                | EV6                          | United States        |        8 |             56 |           21% |
+| kia                | EV9                          | United States        |        8 |             56 |           21% |
+| kia                | Forte                        | United States        |        8 |             64 |           24% |
+| kia                | K4                           | United States        |        8 |             64 |           24% |
+| kia                | K5                           | United States        |        8 |             64 |           24% |
+| kia                | K900                         | United States        |        2 |             16 |           24% |
+| kia                | Niro                         | United States        |        5 |             43 |           25% |
+| kia                | Optima                       | United States        |        8 |             66 |           24% |
+| kia                | Rio                          | United States        |        2 |             16 |           24% |
+| kia                | Sedona                       | United States        |        2 |             16 |           24% |
+| kia                | Seltos                       | United States        |        7 |             58 |           24% |
+| kia                | Sorento                      | United States        |        8 |             67 |           25% |
+| kia                | Soul                         | United States        |        4 |             32 |           24% |
+| kia                | Sportage                     | United States        |        8 |             68 |           25% |
+| kia                | Stinger                      | United States        |        8 |             64 |           24% |
+| kia                | Telluride                    | United States        |        8 |             67 |           25% |
+| koenigsegg         | Regera                       | United States        |        2 |             18 |           26% |
+| lamborghini        | Aventador                    | United States        |        7 |             56 |           24% |
+| lamborghini        | Huracan                      | United States        |        7 |             56 |           24% |
+| lamborghini        | Revuelto                     | United States        |        2 |             17 |           25% |
+| lamborghini        | Temerario                    | United States        |        2 |             18 |           26% |
+| lamborghini        | Urus                         | United States        |        2 |             17 |           25% |
+| land-rover         | Defender                     | United States        |        8 |             63 |           23% |
+| land-rover         | Discovery                    | United States        |        4 |             31 |           23% |
+| land-rover         | Discovery Sport              | United States        |        1 |              8 |           24% |
+| land-rover         | Evoque                       | United States        |        3 |             25 |           25% |
+| land-rover         | Range Rover                  | United States        |        8 |             64 |           24% |
+| lexus              | ES                           | Saudi Arabia         |        2 |             38 |           56% |
+| lexus              | GS                           | United States        |        8 |             64 |           24% |
+| lexus              | GX                           | United States        |        2 |             14 |           21% |
+| lexus              | IS                           | United States        |        4 |             32 |           24% |
+| lexus              | LC                           | United States        |        5 |             41 |           24% |
+| lexus              | LS                           | United States        |        5 |             42 |           25% |
+| lexus              | LX                           | Saudi Arabia         |        3 |             53 |           52% |
+| lexus              | NX                           | United States        |        8 |             67 |           25% |
+| lexus              | RC                           | United States        |        8 |             64 |           24% |
+| lexus              | RX                           | Saudi Arabia         |        3 |             55 |           54% |
+| lexus              | RZ                           | United States        |        8 |             56 |           21% |
+| lexus              | TX                           | United States        |        6 |             50 |           25% |
+| lexus              | TZ                           | United States        |        2 |             14 |           21% |
+| lexus              | UX                           | United States        |        8 |             72 |           26% |
+| lincoln            | Aviator                      | United States        |        4 |             30 |           22% |
+| lincoln            | Continental                  | United States        |        8 |             64 |           24% |
+| lincoln            | Corsair                      | United States        |        4 |             32 |           24% |
+| lincoln            | MKC                          | United States        |        4 |             32 |           24% |
+| lincoln            | MKT                          | United States        |        5 |             40 |           24% |
+| lincoln            | MKZ                          | United States        |        8 |             65 |           24% |
+| lincoln            | Nautilus                     | United States        |        4 |             32 |           24% |
+| lincoln            | Navigator                    | United States        |        3 |             22 |           22% |
+| lordstown          | Endurance                    | United States        |        1 |              6 |           18% |
+| lotus              | Emira                        | United States        |        2 |             16 |           24% |
+| lotus              | Evora                        | United States        |        6 |             48 |           24% |
+| lucid              | Air                          | United States        |        8 |             56 |           21% |
+| lucid              | Gravity                      | United States        |        8 |             56 |           21% |
+| maserati           | GT2 Stradale                 | United States        |        2 |             16 |           24% |
+| maserati           | Ghibli                       | United States        |        8 |             64 |           24% |
+| maserati           | GranTurismo                  | United States        |        6 |             46 |           23% |
+| maserati           | Grancabrio                   | United States        |        6 |             46 |           23% |
+| maserati           | Grecale                      | United States        |        8 |             61 |           22% |
+| maserati           | Levante                      | United States        |        8 |             64 |           24% |
+| maserati           | MC20                         | United States        |        4 |             32 |           24% |
+| maserati           | MCPURA                       | United States        |        4 |             32 |           24% |
+| maserati           | Quattroporte                 | United States        |        8 |             64 |           24% |
+| mazda              | 2                            | United States        |        4 |             32 |           24% |
+| mazda              | 3                            | United States        |        8 |             60 |           22% |
+| mazda              | 6                            | United States        |        4 |             32 |           24% |
+| mazda              | CX-3                         | United States        |        4 |             30 |           22% |
+| mazda              | CX-30                        | United States        |        4 |             28 |           21% |
+| mazda              | CX-5                         | United States        |        2 |             14 |           21% |
+| mazda              | CX-50                        | United States        |        6 |             44 |           22% |
+| mazda              | CX-70                        | United States        |        6 |             48 |           24% |
+| mazda              | CX-9                         | United States        |        2 |             14 |           21% |
+| mazda              | CX-90                        | United States        |        5 |             40 |           24% |
+| mazda              | MX-30                        | United States        |        2 |             14 |           21% |
+| mazda              | MX-5                         | United States        |        4 |             32 |           24% |
+| mclaren-automotive | 570GT                        | United States        |        1 |              8 |           24% |
+| mclaren-automotive | 570S Coupe                   | United States        |        2 |             16 |           24% |
+| mclaren-automotive | 570S Spider                  | United States        |        2 |             16 |           24% |
+| mclaren-automotive | 600LT Coupe                  | United States        |        1 |              8 |           24% |
+| mclaren-automotive | 600LT Spider                 | United States        |        1 |              8 |           24% |
+| mclaren-automotive | 620R Coupe                   | United States        |        1 |              8 |           24% |
+| mclaren-automotive | 720S Coupe                   | United States        |        3 |             24 |           24% |
+| mclaren-automotive | 720S Spider                  | United States        |        2 |             16 |           24% |
+| mclaren-automotive | 765LT Coupe                  | United States        |        1 |              8 |           24% |
+| mclaren-automotive | 765LT Spider                 | United States        |        1 |              8 |           24% |
+| mclaren-automotive | Artura                       | United States        |        1 |              9 |           26% |
+| mclaren-automotive | Elva                         | United States        |        1 |              8 |           24% |
+| mclaren-automotive | GT                           | United States        |        2 |             16 |           24% |
+| mclaren-automotive | Sabre                        | United States        |        1 |              8 |           24% |
+| mclaren-automotive | Senna                        | United States        |        1 |              8 |           24% |
+| mclaren-automotive | Speedtail                    | United States        |        1 |              9 |           26% |
+| mercedes-benz      | A-Class                      | United States        |        6 |             46 |           23% |
+| mercedes-benz      | AMG GT                       | United States        |        8 |             63 |           23% |
+| mercedes-benz      | C-Class                      | Egypt                |        1 |             22 |           65% |
+| mercedes-benz      | CLA-Class                    | United States        |        8 |             65 |           24% |
+| mercedes-benz      | CLE-Class                    | United States        |        8 |             72 |           26% |
+| mercedes-benz      | CLS-Class                    | United States        |        2 |             17 |           25% |
+| mercedes-benz      | E-Class                      | United States        |        8 |             72 |           26% |
+| mercedes-benz      | EQB                          | United States        |        6 |             42 |           21% |
+| mercedes-benz      | EQE                          | United States        |        8 |             56 |           21% |
+| mercedes-benz      | EQS                          | United States        |        8 |             56 |           21% |
+| mercedes-benz      | G-Class                      | United States        |        6 |             44 |           22% |
+| mercedes-benz      | GLA-Class                    | United States        |        6 |             54 |           26% |
+| mercedes-benz      | GLB-Class                    | United States        |        6 |             48 |           24% |
+| mercedes-benz      | GLC-Class                    | United States        |        8 |             68 |           25% |
+| mercedes-benz      | GLE                          | Egypt                |        1 |             22 |           65% |
+| mercedes-benz      | GLE-Class                    | United States        |        8 |             72 |           26% |
+| mercedes-benz      | GLS-Class                    | United States        |        7 |             63 |           26% |
+| mercedes-benz      | Metris Cargo                 | United States        |        8 |             64 |           24% |
+| mercedes-benz      | Metris Passenger             | United States        |        2 |             16 |           24% |
+| mercedes-benz      | S-Class                      | United States        |        8 |             70 |           26% |
+| mercedes-benz      | SL-Class                     | United States        |        8 |             66 |           24% |
+| mercedes-benz      | SLC-Class                    | United States        |        4 |             32 |           24% |
+| mg                 | HS                           | Egypt                |        2 |             14 |           21% |
+| mg                 | MG5                          | Egypt                |        1 |              9 |           26% |
+| mg                 | ZS                           | Egypt                |        2 |             16 |           24% |
+| mini               | Clubman                      | United States        |        6 |             48 |           24% |
+| mini               | Cooper                       | United States        |        8 |             64 |           24% |
+| mini               | Countryman                   | United States        |        8 |             60 |           22% |
+| mini               | John Cooper Works            | United States        |        4 |             32 |           24% |
+| mitsubishi         | Eclipse Cross                | United States        |        5 |             36 |           21% |
+| mitsubishi         | Eclipse Sportback            | United States        |        1 |              7 |           21% |
+| mitsubishi         | L200                         | Saudi Arabia         |        2 |             30 |           44% |
+| mitsubishi         | Mirage                       | United States        |        6 |             48 |           24% |
+| mitsubishi         | Montero Sport                | Saudi Arabia         |        3 |             38 |           37% |
+| mitsubishi         | Outlander                    | Saudi Arabia         |        1 |             13 |           38% |
+| mitsubishi         | Xpander                      | Saudi Arabia         |        1 |             10 |           29% |
+| nissan             | 370Z                         | United States        |        4 |             32 |           24% |
+| nissan             | ARIYA                        | United States        |        8 |             56 |           21% |
+| nissan             | Altima                       | United States        |        4 |             32 |           24% |
+| nissan             | Armada                       | United States        |        6 |             44 |           22% |
+| nissan             | Frontier                     | United States        |        6 |             44 |           22% |
+| nissan             | GT-R                         | United States        |        2 |             16 |           24% |
+| nissan             | Kicks                        | Saudi Arabia         |        1 |             20 |           59% |
+| nissan             | Leaf                         | United States        |        5 |             35 |           21% |
+| nissan             | Maxima                       | United States        |        2 |             16 |           24% |
+| nissan             | Murano                       | United States        |        2 |             16 |           24% |
+| nissan             | NV200 Cargo Van              | United States        |        2 |             16 |           24% |
+| nissan             | NV200 NYC Taxi               | United States        |        1 |              8 |           24% |
+| nissan             | Pathfinder                   | United States        |        8 |             58 |           21% |
+| nissan             | Patrol                       | Saudi Arabia         |        5 |            110 |           65% |
+| nissan             | Rogue                        | United States        |        6 |             48 |           24% |
+| nissan             | Rogue Sport                  | United States        |        4 |             32 |           24% |
+| nissan             | Sentra                       | Egypt                |        1 |             22 |           65% |
+| nissan             | Sunny                        | Egypt                |        2 |             41 |           60% |
+| nissan             | Titan                        | United States        |        6 |             44 |           22% |
+| nissan             | Versa                        | United States        |        4 |             32 |           24% |
+| nissan             | X-Trail                      | Egypt                |        1 |             20 |           59% |
+| nissan             | Z                            | United States        |        7 |             56 |           24% |
+| pagani             | Huayra                       | United States        |        2 |             16 |           24% |
+| pagani             | Utopia Roadster              | United States        |        1 |              8 |           24% |
+| polestar           | 1                            | United States        |        2 |             18 |           26% |
+| polestar           | 2                            | United States        |        8 |             56 |           21% |
+| polestar           | 3                            | United States        |        8 |             56 |           21% |
+| polestar           | 4                            | United States        |        5 |             35 |           21% |
+| porsche            | 718                          | United States        |        8 |             64 |           24% |
+| porsche            | 911                          | United States        |        8 |             64 |           24% |
+| porsche            | Boxster                      | United States        |        8 |             64 |           24% |
+| porsche            | Cayenne                      | United States        |        8 |             65 |           24% |
+| porsche            | Cayman                       | United States        |        8 |             64 |           24% |
+| porsche            | Macan                        | United States        |        8 |             57 |           21% |
+| porsche            | Panamera                     | United States        |        8 |             68 |           25% |
+| porsche            | Taycan                       | United States        |        8 |             56 |           21% |
+| ram                | 1500                         | United States        |        8 |             63 |           23% |
+| ram                | Promaster City               | United States        |        2 |             16 |           24% |
+| rivian             | R1S                          | United States        |        8 |             48 |           18% |
+| rivian             | R1T                          | United States        |        8 |             48 |           18% |
+| rivian             | R2                           | United States        |        2 |             12 |           18% |
+| rolls-royce        | Cullinan                     | United States        |        4 |             32 |           24% |
+| rolls-royce        | Dawn                         | United States        |        4 |             32 |           24% |
+| rolls-royce        | Ghost                        | United States        |        6 |             48 |           24% |
+| rolls-royce        | Phantom                      | United States        |        4 |             32 |           24% |
+| rolls-royce        | Spectre                      | United States        |        8 |             56 |           21% |
+| rolls-royce        | Wraith                       | United States        |        4 |             32 |           24% |
+| ruf-automobile     | RUFTURBO12/CTR3/CTR2017      | United States        |        1 |              8 |           24% |
+| ruf-automobile     | T12/CTR3/CTR Anniversary     | United States        |        1 |              8 |           24% |
+| ruf-automobile     | TURBO12/CTR3/CTR ANNIVERSARY | United States        |        1 |              8 |           24% |
+| smart              | fortwo                       | United States        |        2 |             14 |           21% |
+| sti                | S209                         | United States        |        1 |              8 |           24% |
+| subaru             | Ascent                       | United States        |        4 |             32 |           24% |
+| subaru             | BRZ                          | United States        |        4 |             32 |           24% |
+| subaru             | Crosstrek                    | United States        |        6 |             50 |           25% |
+| subaru             | Forester                     | United States        |        8 |             67 |           25% |
+| subaru             | Impreza                      | United States        |        3 |             24 |           24% |
+| subaru             | Legacy                       | United States        |        4 |             32 |           24% |
+| subaru             | Outback                      | United States        |        6 |             48 |           24% |
+| subaru             | Solterra                     | United States        |        4 |             28 |           21% |
+| subaru             | Trailseeker                  | United States        |        4 |             28 |           21% |
+| subaru             | Uncharted                    | United States        |        6 |             42 |           21% |
+| subaru             | WRX                          | United States        |        4 |             32 |           24% |
+| tesla              | Cybertruck                   | United States        |        4 |             28 |           21% |
+| tesla              | Model 3                      | United States        |        8 |             56 |           21% |
+| tesla              | Model S                      | United States        |        6 |             42 |           21% |
+| tesla              | Model X                      | United States        |        5 |             35 |           21% |
+| tesla              | Model Y                      | United States        |        8 |             56 |           21% |
+| toyota             | 4Runner                      | United States        |        8 |             62 |           23% |
+| toyota             | 86                           | United States        |        4 |             32 |           24% |
+| toyota             | Avalon                       | United States        |        8 |             68 |           25% |
+| toyota             | C-HR                         | United States        |        3 |             21 |           21% |
+| toyota             | Camry                        | Saudi Arabia         |        2 |             28 |           41% |
+| toyota             | Corolla                      | Saudi Arabia         |        3 |             27 |           26% |
+| toyota             | Corolla Cross                | Saudi Arabia         |        1 |              8 |           24% |
+| toyota             | Crown                        | United States        |        4 |             36 |           26% |
+| toyota             | Crown Signia                 | United States        |        2 |             18 |           26% |
+| toyota             | Fortuner                     | Saudi Arabia         |        4 |             64 |           47% |
+| toyota             | GR 86                        | United States        |        4 |             32 |           24% |
+| toyota             | GR Supra                     | United States        |        6 |             48 |           24% |
+| toyota             | Grand Highlander             | United States        |        8 |             68 |           25% |
+| toyota             | Highlander                   | United States        |        8 |             68 |           25% |
+| toyota             | Hilux                        | Saudi Arabia         |        9 |            180 |           59% |
+| toyota             | Innova                       | Saudi Arabia         |        3 |             42 |           41% |
+| toyota             | Land Cruiser                 | United States        |        2 |             16 |           24% |
+| toyota             | Land Cruiser 300             | Saudi Arabia         |        3 |             51 |           50% |
+| toyota             | Land Cruiser 70 Pickup       | Saudi Arabia         |        7 |            132 |           55% |
+| toyota             | Land Cruiser Prado           | Saudi Arabia         |        6 |            108 |           53% |
+| toyota             | Mirai                        | United States        |        2 |             14 |           21% |
+| toyota             | Prius                        | United States        |        8 |             72 |           26% |
+| toyota             | Prius Prime                  | United States        |        4 |             36 |           26% |
+| toyota             | Prius c                      | United States        |        1 |              9 |           26% |
+| toyota             | RAV4                         | Saudi Arabia         |        3 |             43 |           42% |
+| toyota             | RAV4 Prime                   | United States        |        2 |             18 |           26% |
+| toyota             | Raize                        | Saudi Arabia         |        2 |             22 |           32% |
+| toyota             | Sequoia                      | United States        |        6 |             50 |           25% |
+| toyota             | Sienna                       | United States        |        4 |             36 |           26% |
+| toyota             | Tacoma                       | United States        |        8 |             59 |           22% |
+| toyota             | Tundra                       | United States        |        8 |             61 |           22% |
+| toyota             | Venza                        | United States        |        2 |             18 |           26% |
+| toyota             | Yaris                        | Saudi Arabia         |        1 |             14 |           41% |
+| toyota             | bZ                           | United States        |        8 |             56 |           21% |
+| toyota             | bZ4X                         | United States        |        8 |             56 |           21% |
+| vinfast            | VF 6                         | United States        |        1 |              7 |           21% |
+| vinfast            | VF 7                         | United States        |        2 |             14 |           21% |
+| vinfast            | VF 8                         | United States        |        4 |             28 |           21% |
+| vinfast            | VF 9                         | United States        |        2 |             14 |           21% |
+| volkswagen         | Arteon                       | United States        |        3 |             24 |           24% |
+| volkswagen         | Atlas                        | United States        |        8 |             64 |           24% |
+| volkswagen         | Beetle                       | United States        |        2 |             16 |           24% |
+| volkswagen         | GLI                          | United States        |        3 |             24 |           24% |
+| volkswagen         | Golf/GTI                     | United States        |        4 |             32 |           24% |
+| volkswagen         | ID. Buzz                     | United States        |        2 |             14 |           21% |
+| volkswagen         | ID.4                         | United States        |        8 |             56 |           21% |
+| volkswagen         | Jetta                        | United States        |        4 |             32 |           24% |
+| volkswagen         | Passat                       | United States        |        2 |             16 |           24% |
+| volkswagen         | Taos                         | United States        |        4 |             30 |           22% |
+| volkswagen         | Tiguan                       | United States        |        8 |             64 |           24% |
+| volvo              | C40                          | United States        |        3 |             21 |           21% |
+| volvo              | EC40                         | United States        |        4 |             28 |           21% |
+| volvo              | EX30                         | United States        |        8 |             56 |           21% |
+| volvo              | EX40                         | United States        |        4 |             28 |           21% |
+| volvo              | EX60                         | United States        |        4 |             28 |           21% |
+| volvo              | EX90                         | United States        |        8 |             56 |           21% |
+| volvo              | S60                          | United States        |        6 |             54 |           26% |
+| volvo              | S90                          | United States        |        3 |             27 |           26% |
+| volvo              | V60                          | United States        |        3 |             27 |           26% |
+| volvo              | V90                          | United States        |        2 |             18 |           26% |
+| volvo              | XC40                         | United States        |        3 |             27 |           26% |
+| volvo              | XC60                         | United States        |        3 |             27 |           26% |
+| volvo              | XC90                         | United States        |        5 |             45 |           26% |
 
 ## Records that are partial specifications
 
@@ -97,87 +607,2448 @@ A record that does not publish every schema field is a partial specification. Th
 renders it as one: the published field count, the unavailable list, and no empty spec table.
 It is never presented as a full spec sheet.
 
-| Make          | Model                  | Variant                                         | Published |  Of | Level   |
-| ------------- | ---------------------- | ----------------------------------------------- | --------: | --: | ------- |
-| audi          | A6 Sedan               | A6 Sedan TFSI quattro 200 kW S tronic           |        17 |  34 | partial |
-| audi          | Q5                     | Q5                                              |        13 |  34 | partial |
-| bmw           | 3 Series               | 320i                                            |        10 |  34 | partial |
-| bmw           | X6                     | M50i                                            |        11 |  34 | partial |
-| chery         | Tiggo 7 Pro            | MODEL-LEVEL                                     |        11 |  34 | partial |
-| chevrolet     | Tahoe                  | model-level (page lists no per-trim spec table) |         4 |  34 | partial |
-| lexus         | ES                     | ES 350 Premium                                  |        19 |  34 | partial |
-| lexus         | ES                     | ES 350 Luxury AWD                               |        19 |  34 | partial |
-| lexus         | LX                     | LX 600 BB                                       |        19 |  34 | partial |
-| lexus         | LX                     | LX 600 FF                                       |        17 |  34 | partial |
-| lexus         | LX                     | LX 700h OH                                      |        17 |  34 | partial |
-| lexus         | RX                     | RX 350 BB                                       |        19 |  34 | partial |
-| lexus         | RX                     | RX 350h BH                                      |        19 |  34 | partial |
-| lexus         | RX                     | RX 500h FH                                      |        17 |  34 | partial |
-| mercedes-benz | C-Class                | C 180 - MY26                                    |        22 |  34 | partial |
-| mercedes-benz | GLE                    | GLE 450 4MATIC - MY26                           |        22 |  34 | partial |
-| mg            | HS                     | Hybrid                                          |         7 |  34 | partial |
-| mg            | HS                     | Luxury                                          |         7 |  34 | partial |
-| mg            | MG5                    | MODEL-LEVEL                                     |         9 |  34 | partial |
-| mg            | ZS                     | MODEL-LEVEL                                     |         8 |  34 | partial |
-| mg            | ZS                     | Luxury Turbo                                    |         8 |  34 | partial |
-| mitsubishi    | L200                   | MODEL-LEVEL                                     |        16 |  34 | partial |
-| mitsubishi    | L200                   | MODEL-LEVEL                                     |        14 |  34 | partial |
-| mitsubishi    | Montero Sport          | MODEL-LEVEL                                     |        13 |  34 | partial |
-| mitsubishi    | Montero Sport          | MODEL-LEVEL                                     |        13 |  34 | partial |
-| mitsubishi    | Montero Sport          | MODEL-LEVEL                                     |        12 |  34 | partial |
-| mitsubishi    | Outlander              | MODEL-LEVEL                                     |        13 |  34 | partial |
-| mitsubishi    | Xpander                | MODEL-LEVEL                                     |        10 |  34 | partial |
-| nissan        | Kicks                  | S                                               |        20 |  34 | partial |
-| nissan        | Patrol                 | SE T2                                           |        22 |  34 | partial |
-| nissan        | Patrol                 | SE PLATINUM CITY                                |        22 |  34 | partial |
-| nissan        | Patrol                 | LE T1                                           |        22 |  34 | partial |
-| nissan        | Patrol                 | LE TITANIUM+                                    |        22 |  34 | partial |
-| nissan        | Patrol                 | NISMO                                           |        22 |  34 | partial |
-| nissan        | Sentra                 | Premium                                         |        22 |  34 | partial |
-| nissan        | Sunny                  | SUNNY Base MT                                   |        19 |  34 | partial |
-| nissan        | Sunny                  | SUNNY Base AT                                   |        22 |  34 | partial |
-| nissan        | X-Trail                | Acenta Premium                                  |        20 |  34 | partial |
-| toyota        | Camry                  | Grande                                          |        14 |  34 | partial |
-| toyota        | Camry                  | MODEL-LEVEL                                     |        14 |  34 | partial |
-| toyota        | Corolla Cross          | MODEL-LEVEL                                     |         8 |  34 | partial |
-| toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
-| toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
-| toyota        | Corolla                | MODEL-LEVEL                                     |         9 |  34 | partial |
-| toyota        | Fortuner               | MODEL-LEVEL                                     |        16 |  34 | partial |
-| toyota        | Fortuner               | GX2 4X4 DSL                                     |        16 |  34 | partial |
-| toyota        | Fortuner               | MODEL-LEVEL                                     |        16 |  34 | partial |
-| toyota        | Fortuner               | VX2-S DSL                                       |        16 |  34 | partial |
-| toyota        | Hilux                  | SC-GL-2.7L-4X4 MT                               |        20 |  34 | partial |
-| toyota        | Hilux                  | SC-GL-DSL 2.8L-4X4 MT                           |        20 |  34 | partial |
-| toyota        | Hilux                  | SC-GL- DSL 2.8L-4X4 AT                          |        20 |  34 | partial |
-| toyota        | Hilux                  | DC-GL 2.7L- 4X4 MT                              |        20 |  34 | partial |
-| toyota        | Hilux                  | DC- SGLX -2.7L- 4X4 AT                          |        20 |  34 | partial |
-| toyota        | Hilux                  | DC- Premium - 4.0L - 4X4 AT                     |        20 |  34 | partial |
-| toyota        | Hilux                  | DC-GL-DSL 2.8L-4X4 MT                           |        20 |  34 | partial |
-| toyota        | Hilux                  | DC-GL-DSL 2.8L-4X4 AT                           |        20 |  34 | partial |
-| toyota        | Hilux                  | DC-SGLX-DSL 2.8L-4X4 AT                         |        20 |  34 | partial |
-| toyota        | Innova                 | MODEL-LEVEL                                     |        14 |  34 | partial |
-| toyota        | Innova                 | GL HEV                                          |        14 |  34 | partial |
-| toyota        | Innova                 | VIP7 HEV                                        |        14 |  34 | partial |
-| toyota        | Land Cruiser 300       | MODEL-LEVEL                                     |        17 |  34 | partial |
-| toyota        | Land Cruiser 300       | MODEL-LEVEL                                     |        17 |  34 | partial |
-| toyota        | Land Cruiser 300       | GXR-S HEV MAX                                   |        17 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | MODEL-LEVEL                                     |        20 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | S-DLX - SC 4x4 AT                               |        20 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | S-DLX - DC 4x4 AT                               |        20 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | DX DSL - SC 4x4 MT                              |        18 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | MODEL-LEVEL                                     |        18 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | DLX3 DSL - SC 4x4 MT                            |        18 |  34 | partial |
-| toyota        | Land Cruiser 70 Pickup | S-DLX DSL - SC 4x4 AT                           |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | MODEL-LEVEL                                     |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | TXL-1                                           |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | MODEL-LEVEL                                     |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | VXL-3                                           |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | TX-2 DSL                                        |        18 |  34 | partial |
-| toyota        | Land Cruiser Prado     | MODEL-LEVEL                                     |        18 |  34 | partial |
-| toyota        | Raize                  | MODEL-LEVEL                                     |        11 |  34 | partial |
-| toyota        | Raize                  | Limited                                         |        11 |  34 | partial |
-| toyota        | RAV4                   | MODEL-LEVEL                                     |        14 |  34 | partial |
-| toyota        | RAV4                   | LE 4X2 HEV                                      |        14 |  34 | partial |
-| toyota        | RAV4                   | MODEL-LEVEL                                     |        15 |  34 | partial |
-| toyota        | Yaris                  | MODEL-LEVEL                                     |        14 |  34 | partial |
+| Make               | Model                        | Variant                                                   | Published |  Of | Level   |
+| ------------------ | ---------------------------- | --------------------------------------------------------- | --------: | --: | ------- |
+| acura              | ADX                          | ADX AWD 2026                                              |         8 |  34 | partial |
+| acura              | ADX                          | ADX FWD 2026                                              |         8 |  34 | partial |
+| acura              | ADX                          | ADX AWD 2025                                              |         8 |  34 | partial |
+| acura              | ADX                          | ADX FWD 2025                                              |         8 |  34 | partial |
+| acura              | ILX                          | ILX 2022                                                  |         8 |  34 | partial |
+| acura              | ILX                          | ILX 2021                                                  |         8 |  34 | partial |
+| acura              | Integra                      | Integra 2026                                              |         8 |  34 | partial |
+| acura              | Integra                      | Integra A-Spec 2026                                       |         8 |  34 | partial |
+| acura              | Integra                      | Integra A-Spec 2026 1.5L                                  |         8 |  34 | partial |
+| acura              | Integra                      | Integra 2026 2.0L                                         |         8 |  34 | partial |
+| acura              | Integra                      | Integra 2025                                              |         8 |  34 | partial |
+| acura              | Integra                      | Integra A-Spec 2025                                       |         8 |  34 | partial |
+| acura              | Integra                      | Integra A-Spec 2025 1.5L                                  |         8 |  34 | partial |
+| acura              | Integra                      | Integra 2025 2.0L                                         |         8 |  34 | partial |
+| acura              | MDX                          | MDX FWD 2026                                              |         8 |  34 | partial |
+| acura              | MDX                          | MDX AWD 2026                                              |         8 |  34 | partial |
+| acura              | MDX                          | MDX AWD Type-S 2026                                       |         8 |  34 | partial |
+| acura              | MDX                          | MDX FWD 2025                                              |         8 |  34 | partial |
+| acura              | MDX                          | MDX AWD 2025                                              |         8 |  34 | partial |
+| acura              | MDX                          | MDX AWD Type-S 2025                                       |         8 |  34 | partial |
+| acura              | NSX                          | NSX Hybrid 2022                                           |         9 |  34 | partial |
+| acura              | NSX                          | NSX Hybrid 2021                                           |         9 |  34 | partial |
+| acura              | RDX                          | RDX AWD 2026                                              |         8 |  34 | partial |
+| acura              | RDX                          | RDX AWD A-SPEC 2026                                       |         8 |  34 | partial |
+| acura              | RDX                          | RDX AWD 2025                                              |         8 |  34 | partial |
+| acura              | RDX                          | RDX AWD A-SPEC 2025                                       |         8 |  34 | partial |
+| acura              | RLX                          | RLX 2020                                                  |         8 |  34 | partial |
+| acura              | RLX                          | RLX Hybrid 2020                                           |         9 |  34 | partial |
+| acura              | RLX                          | RLX 2019                                                  |         8 |  34 | partial |
+| acura              | RLX                          | RLX Hybrid 2019                                           |         9 |  34 | partial |
+| acura              | TLX                          | TLX FWD 2025                                              |         8 |  34 | partial |
+| acura              | TLX                          | TLX AWD A-SPEC 2025                                       |         8 |  34 | partial |
+| acura              | TLX                          | TLX Type-S 2025                                           |         8 |  34 | partial |
+| acura              | TLX                          | TLX FWD 2024                                              |         8 |  34 | partial |
+| acura              | TLX                          | TLX AWD A-SPEC 2024                                       |         8 |  34 | partial |
+| acura              | TLX                          | TLX Type-S 2024                                           |         8 |  34 | partial |
+| acura              | ZDX                          | ZDX RWD 2026                                              |         7 |  34 | partial |
+| acura              | ZDX                          | ZDX AWD 2026                                              |         7 |  34 | partial |
+| acura              | ZDX                          | ZDX AWD Type S 2026                                       |         7 |  34 | partial |
+| acura              | ZDX                          | ZDX AWD 2024                                              |         7 |  34 | partial |
+| acura              | ZDX                          | ZDX RWD 2024                                              |         7 |  34 | partial |
+| acura              | ZDX                          | ZDX AWD Type S 2024                                       |         7 |  34 | partial |
+| alfa-romeo         | 4C                           | 4C 2020                                                   |         8 |  34 | partial |
+| alfa-romeo         | 4C                           | 4C 2019                                                   |         8 |  34 | partial |
+| alfa-romeo         | Giulia                       | Giulia AWD 2026                                           |         8 |  34 | partial |
+| alfa-romeo         | Giulia                       | Giulia 2026                                               |         8 |  34 | partial |
+| alfa-romeo         | Giulia                       | Giulia 2025                                               |         8 |  34 | partial |
+| alfa-romeo         | Giulia                       | Giulia AWD 2025                                           |         8 |  34 | partial |
+| alfa-romeo         | Stelvio                      | Stelvio AWD 2026                                          |         8 |  34 | partial |
+| alfa-romeo         | Stelvio                      | Stelvio AWD 2025                                          |         8 |  34 | partial |
+| alfa-romeo         | Tonale eAWD                  | Tonale eAWD 2025                                          |         9 |  34 | partial |
+| alfa-romeo         | Tonale eAWD                  | Tonale eAWD 2024                                          |         9 |  34 | partial |
+| alfa-romeo         | Tonale                       | Tonale AWD 2026                                           |         8 |  34 | partial |
+| alfa-romeo         | Tonale                       | Tonale AWD 2025                                           |         8 |  34 | partial |
+| aston-martin       | DB11                         | DB11 V8 2023                                              |         8 |  34 | partial |
+| aston-martin       | DB11                         | DB11 V12 2023                                             |         8 |  34 | partial |
+| aston-martin       | DB11                         | DB11 V8 2022                                              |         8 |  34 | partial |
+| aston-martin       | DB11                         | DB11 V12 2022                                             |         8 |  34 | partial |
+| aston-martin       | DB12 S                       | DB12 S 2027                                               |         8 |  34 | partial |
+| aston-martin       | DB12 S                       | DB12 S 2026                                               |         8 |  34 | partial |
+| aston-martin       | DB12 V8                      | DB12 V8 2027                                              |         8 |  34 | partial |
+| aston-martin       | DB12 V8                      | DB12 V8 2026                                              |         8 |  34 | partial |
+| aston-martin       | DBS                          | DBS 2023                                                  |         8 |  34 | partial |
+| aston-martin       | DBS                          | DBS 2022                                                  |         8 |  34 | partial |
+| aston-martin       | DBX 707                      | DBX 707 2026                                              |         7 |  34 | partial |
+| aston-martin       | DBX 707                      | DBX 707 2025                                              |         7 |  34 | partial |
+| aston-martin       | DBX 727                      | DBX 727                                                   |         7 |  34 | partial |
+| aston-martin       | DBX V8                       | DBX V8 2024                                               |         7 |  34 | partial |
+| aston-martin       | DBX V8                       | DBX V8 2023                                               |         7 |  34 | partial |
+| aston-martin       | DBX                          | DBX                                                       |         7 |  34 | partial |
+| aston-martin       | Rapide                       | Rapide S                                                  |         8 |  34 | partial |
+| aston-martin       | Valhalla                     | Valhalla 2027                                             |         9 |  34 | partial |
+| aston-martin       | Valhalla                     | Valhalla 2026                                             |         9 |  34 | partial |
+| aston-martin       | Valour                       | Valour                                                    |         8 |  34 | partial |
+| aston-martin       | Vanquish                     | Vanquish 2027                                             |         8 |  34 | partial |
+| aston-martin       | Vanquish                     | Vanquish Volante 2027                                     |         8 |  34 | partial |
+| aston-martin       | Vanquish                     | Vanquish 2026                                             |         8 |  34 | partial |
+| aston-martin       | Vanquish                     | Vanquish Volante 2026                                     |         8 |  34 | partial |
+| aston-martin       | Vantage Manual               | Vantage Manual                                            |         8 |  34 | partial |
+| aston-martin       | Vantage                      | Vantage 2027                                              |         8 |  34 | partial |
+| aston-martin       | Vantage                      | Vantage 2026                                              |         8 |  34 | partial |
+| audi               | A3                           | A3 quattro 2027                                           |         8 |  34 | partial |
+| audi               | A3                           | A3 quattro 2026                                           |         8 |  34 | partial |
+| audi               | A4                           | A4 S line quattro 2025                                    |         9 |  34 | partial |
+| audi               | A4                           | A4 quattro 2025                                           |         9 |  34 | partial |
+| audi               | A4                           | A4 allroad quattro 2025                                   |         9 |  34 | partial |
+| audi               | A4                           | A4 quattro 2024                                           |         9 |  34 | partial |
+| audi               | A4                           | A4 S line quattro 2024                                    |         9 |  34 | partial |
+| audi               | A4                           | A4 allroad quattro 2024                                   |         9 |  34 | partial |
+| audi               | A5                           | A5 quattro 2027                                           |         8 |  34 | partial |
+| audi               | A5                           | A5 quattro 2026                                           |         8 |  34 | partial |
+| audi               | A6 e-tron                    | A6 e-tron                                                 |         7 |  34 | partial |
+| audi               | A6 e-tron                    | A6 e-tron quattro                                         |         7 |  34 | partial |
+| audi               | A6 e-tron                    | A6 e-tron quattro ultra                                   |         7 |  34 | partial |
+| audi               | A6 e-tron                    | A6 e-tron ultra                                           |         7 |  34 | partial |
+| audi               | A6 Sedan                     | A6 Sedan TFSI quattro 200 kW S tronic                     |        17 |  34 | partial |
+| audi               | A7                           | A7 quattro 2025                                           |         9 |  34 | partial |
+| audi               | A7                           | A7 quattro 2024                                           |         9 |  34 | partial |
+| audi               | A8                           | A8 quattro 2027                                           |         9 |  34 | partial |
+| audi               | A8                           | A8 quattro 2026                                           |         9 |  34 | partial |
+| audi               | A6                           | A6 Sedan 2027                                             |         8 |  34 | partial |
+| audi               | A6                           | A6 Allroad quattro 2026                                   |         9 |  34 | partial |
+| audi               | A6                           | A6 Sedan 2026                                             |         8 |  34 | partial |
+| audi               | e-tron GT                    | e-tron GT 2024                                            |         7 |  34 | partial |
+| audi               | e-tron GT                    | e-tron GT 2023                                            |         7 |  34 | partial |
+| audi               | e-tron S                     | e-tron S (20 inch wheels) 2023                            |         7 |  34 | partial |
+| audi               | e-tron S                     | e-tron S Sportback (20 inch wheels) 2023                  |         7 |  34 | partial |
+| audi               | e-tron S                     | e-tron S (21/22 inch wheels) 2023                         |         7 |  34 | partial |
+| audi               | e-tron S                     | e-tron S Sportback (21/22 inch wheels) 2023               |         7 |  34 | partial |
+| audi               | e-tron S                     | e-tron S (20in wheels) 2022                               |         7 |  34 | partial |
+| audi               | e-tron S                     | e-tron S (21/22 inch wheels) 2022                         |         7 |  34 | partial |
+| audi               | e-tron S                     | e-tron S Sportback (20 inch wheels) 2022                  |         7 |  34 | partial |
+| audi               | e-tron S                     | e-tron S Sportback (21/22 inch wheels) 2022               |         7 |  34 | partial |
+| audi               | e-tron                       | e-tron quattro 2023                                       |         7 |  34 | partial |
+| audi               | e-tron                       | e-tron Sportback quattro 2023                             |         7 |  34 | partial |
+| audi               | e-tron                       | e-tron quattro 2022                                       |         7 |  34 | partial |
+| audi               | e-tron                       | e-tron Sportback quattro 2022                             |         7 |  34 | partial |
+| audi               | Q3                           | Q3 2027                                                   |         8 |  34 | partial |
+| audi               | Q3                           | Q3 2026                                                   |         8 |  34 | partial |
+| audi               | Q4 e-tron                    | Q4 45 e-tron 2026                                         |         7 |  34 | partial |
+| audi               | Q4 e-tron                    | Q4 55 e-tron quattro 2026                                 |         7 |  34 | partial |
+| audi               | Q4 e-tron                    | Q4 Sportback 55 e-tron quattro 2026                       |         7 |  34 | partial |
+| audi               | Q4 e-tron                    | Q4 45 e-tron 2025                                         |         7 |  34 | partial |
+| audi               | Q4 e-tron                    | Q4 55 e-tron quattro 2025                                 |         7 |  34 | partial |
+| audi               | Q4 e-tron                    | Q4 Sportback 55 e-tron quattro 2025                       |         7 |  34 | partial |
+| audi               | Q5                           | Q5                                                        |        13 |  34 | partial |
+| audi               | Q6 e-tron                    | Q6 e-tron quattro (19 inch Tires) 2027                    |         7 |  34 | partial |
+| audi               | Q6 e-tron                    | Q6 e-tron quattro (20 inch Tires) 2027                    |         7 |  34 | partial |
+| audi               | Q6 e-tron                    | Q6 e-tron SB quattro (20 inch Tires) 2027                 |         7 |  34 | partial |
+| audi               | Q6 e-tron                    | Q6 Sportback e-tron quattro 2027                          |         7 |  34 | partial |
+| audi               | Q6 e-tron                    | Q6 e-tron quattro (19 inch wheels) 2025                   |         7 |  34 | partial |
+| audi               | Q6 e-tron                    | Q6 e-tron quattro (20 inch wheels) 2025                   |         7 |  34 | partial |
+| audi               | Q6 e-tron                    | Q6 e-tron (19 inch wheels) 2025                           |         7 |  34 | partial |
+| audi               | Q6 e-tron                    | Q6 e-tron (20 inch wheels) 2025                           |         7 |  34 | partial |
+| audi               | Q7                           | Q7 quattro 2027                                           |         8 |  34 | partial |
+| audi               | Q7                           | Q7 2026                                                   |         8 |  34 | partial |
+| audi               | Q7                           | Q7 quattro 2026                                           |         9 |  34 | partial |
+| audi               | Q8 e-tron                    | Q8 e-tron quattro (20 inch wheels) 2025                   |         7 |  34 | partial |
+| audi               | Q8 e-tron                    | Q8 e-tron quattro (21 inch wheels) 2025                   |         7 |  34 | partial |
+| audi               | Q8 e-tron                    | Q8 Sportback e-tron quattro (20 inch wheels) 2025         |         7 |  34 | partial |
+| audi               | Q8 e-tron                    | Q8 Sportback e-tron quattro (21 inch wheels) 2025         |         7 |  34 | partial |
+| audi               | Q8 e-tron                    | Q8 e-tron quattro 2024                                    |         7 |  34 | partial |
+| audi               | Q8 e-tron                    | Q8 Sportback e-tron ultra quattro 2024                    |         7 |  34 | partial |
+| audi               | Q8 e-tron                    | Q8 Sportback e-tron quattro 2024                          |         7 |  34 | partial |
+| audi               | Q8                           | Q8 quattro 2027                                           |         9 |  34 | partial |
+| audi               | Q8                           | Q8 quattro 2026                                           |         9 |  34 | partial |
+| audi               | Q9                           | Q9 quattro                                                |         8 |  34 | partial |
+| audi               | R8                           | R8 Coupe quattro 2023                                     |         8 |  34 | partial |
+| audi               | R8                           | R8 Spyder quattro 2023                                    |         8 |  34 | partial |
+| audi               | R8                           | R8 Coupe RWD 2023                                         |         8 |  34 | partial |
+| audi               | R8                           | R8 Spyder RWD 2023                                        |         8 |  34 | partial |
+| audi               | R8                           | R8 GT RWD 2023                                            |         8 |  34 | partial |
+| audi               | R8                           | R8 Coupe 2022                                             |         8 |  34 | partial |
+| audi               | R8                           | R8 Spyder 2022                                            |         8 |  34 | partial |
+| audi               | R8                           | R8 Coupe RWD 2022                                         |         8 |  34 | partial |
+| audi               | RS e-tron GT                 | RS e-tron GT 2024                                         |         7 |  34 | partial |
+| audi               | RS e-tron GT                 | RS e-tron GT 2023                                         |         7 |  34 | partial |
+| audi               | RS e-tron                    | RS e-tron GT Performance 2027                             |         7 |  34 | partial |
+| audi               | RS e-tron                    | RS e-tron GT Performance 2026                             |         7 |  34 | partial |
+| audi               | RS Q8                        | RS Q8 Performance 2027                                    |         9 |  34 | partial |
+| audi               | RS Q8                        | RS Q8 Performance 2026                                    |         9 |  34 | partial |
+| audi               | RS                           | RS 3 2027                                                 |         8 |  34 | partial |
+| audi               | RS                           | RS 7 2026                                                 |         9 |  34 | partial |
+| audi               | RS                           | RS 6 Avant 2026                                           |         9 |  34 | partial |
+| audi               | RS                           | RS 3 2026                                                 |         8 |  34 | partial |
+| audi               | S e-tron                     | S e-tron GT (20 inch wheels) 2027                         |         7 |  34 | partial |
+| audi               | S e-tron                     | S e-tron GT (21 inch wheels) 2027                         |         7 |  34 | partial |
+| audi               | S e-tron                     | S e-tron GT (20 inch wheels) 2026                         |         7 |  34 | partial |
+| audi               | S e-tron                     | S e-tron GT (21 inch wheels) 2026                         |         7 |  34 | partial |
+| audi               | S3                           | S3 2027                                                   |         8 |  34 | partial |
+| audi               | S3                           | S3 2026                                                   |         8 |  34 | partial |
+| audi               | S4                           | S4 2025                                                   |         8 |  34 | partial |
+| audi               | S4                           | S4 2024                                                   |         8 |  34 | partial |
+| audi               | S5                           | S5 Sport Sedan 2027                                       |         8 |  34 | partial |
+| audi               | S5                           | S5 Sport Sedan 2026                                       |         8 |  34 | partial |
+| audi               | S6 e-tron                    | S6 e-tron (20 inch wheels)                                |         7 |  34 | partial |
+| audi               | S6 e-tron                    | S6 e-tron (21 inch wheels)                                |         7 |  34 | partial |
+| audi               | S6                           | S6 2025                                                   |         9 |  34 | partial |
+| audi               | S6                           | S6 2024                                                   |         9 |  34 | partial |
+| audi               | S7                           | S7 2025                                                   |         9 |  34 | partial |
+| audi               | S7                           | S7 2024                                                   |         9 |  34 | partial |
+| audi               | S8                           | S8 2027                                                   |         9 |  34 | partial |
+| audi               | S8                           | S8 2026                                                   |         9 |  34 | partial |
+| audi               | SQ5                          | SQ5 2027                                                  |         8 |  34 | partial |
+| audi               | SQ5                          | SQ5 Sportback 2027                                        |         8 |  34 | partial |
+| audi               | SQ5                          | SQ5 2026                                                  |         8 |  34 | partial |
+| audi               | SQ5                          | SQ5 Sportback 2026                                        |         8 |  34 | partial |
+| audi               | SQ6 e-tron                   | SQ6 e-tron (20 inch Tires) 2027                           |         7 |  34 | partial |
+| audi               | SQ6 e-tron                   | SQ6 e-tron (21 inch Tires) 2027                           |         7 |  34 | partial |
+| audi               | SQ6 e-tron                   | SQ6 Sportback e-tron (20 inch Tires) 2027                 |         7 |  34 | partial |
+| audi               | SQ6 e-tron                   | SQ6 Sportback e-tron (21 inch Tires) 2027                 |         7 |  34 | partial |
+| audi               | SQ6 e-tron                   | SQ6 e-tron 2025                                           |         7 |  34 | partial |
+| audi               | SQ6 e-tron                   | SQ6 Sportback e-tron 2025                                 |         7 |  34 | partial |
+| audi               | SQ7                          | SQ7 2027                                                  |         8 |  34 | partial |
+| audi               | SQ7                          | SQ7 2026                                                  |         8 |  34 | partial |
+| audi               | SQ8 e-tron                   | SQ8 e-tron (20 inch wheels) 2025                          |         7 |  34 | partial |
+| audi               | SQ8 e-tron                   | SQ8 e-tron (21/22 inch wheels) 2025                       |         7 |  34 | partial |
+| audi               | SQ8 e-tron                   | SQ8 Sportback e-tron (20 inch wheels) 2025                |         7 |  34 | partial |
+| audi               | SQ8 e-tron                   | SQ8 Sportback e-tron (21/22 inch wheels) 2025             |         7 |  34 | partial |
+| audi               | SQ8 e-tron                   | SQ8 e-tron (20 inch wheels) 2024                          |         7 |  34 | partial |
+| audi               | SQ8 e-tron                   | SQ8 e-tron (21/22 inch wheels) 2024                       |         7 |  34 | partial |
+| audi               | SQ8 e-tron                   | SQ8 Sportback e-tron (20 inch wheels) 2024                |         7 |  34 | partial |
+| audi               | SQ8 e-tron                   | SQ8 Sportback e-tron (21/22 inch wheels) 2024             |         7 |  34 | partial |
+| audi               | SQ8                          | SQ8 2027                                                  |         8 |  34 | partial |
+| audi               | SQ8                          | SQ8 2026                                                  |         8 |  34 | partial |
+| audi               | SQ9                          | SQ9                                                       |         8 |  34 | partial |
+| audi               | TT RS                        | TT RS Coupe 2022                                          |         8 |  34 | partial |
+| audi               | TT RS                        | TT RS 2019                                                |         8 |  34 | partial |
+| audi               | TT                           | TT Roadster 2023                                          |         8 |  34 | partial |
+| audi               | TT                           | TT Coupe 2023                                             |         8 |  34 | partial |
+| audi               | TT                           | TT Roadster quattro 2022                                  |         8 |  34 | partial |
+| audi               | TT                           | TT Coupe quattro 2022                                     |         8 |  34 | partial |
+| audi               | TTS Coupe                    | TTS Coupe 2023                                            |         8 |  34 | partial |
+| audi               | TTS Coupe                    | TTS Coupe quattro 2022                                    |         8 |  34 | partial |
+| audi               | TTS                          | TTS Coupe 2021                                            |         8 |  34 | partial |
+| audi               | TTS                          | TTS Coupe 2020                                            |         8 |  34 | partial |
+| bentley            | Bentayga                     | Bentayga 2027                                             |         8 |  34 | partial |
+| bentley            | Bentayga                     | Bentayga EWB 2027                                         |         8 |  34 | partial |
+| bentley            | Bentayga                     | Bentayga Hybrid 2027                                      |         9 |  34 | partial |
+| bentley            | Bentayga                     | Bentayga 2026                                             |         8 |  34 | partial |
+| bentley            | Bentayga                     | Bentayga EWB 2026                                         |         8 |  34 | partial |
+| bentley            | Bentayga                     | Bentayga Hybrid 2026                                      |         9 |  34 | partial |
+| bentley            | Continental GT Convertible   | Continental GT Convertible                                |         8 |  34 | partial |
+| bentley            | Continental                  | Continental GTC 2027                                      |         9 |  34 | partial |
+| bentley            | Continental                  | Continental GT 2027                                       |         9 |  34 | partial |
+| bentley            | Continental                  | Continental GT 2026                                       |         9 |  34 | partial |
+| bentley            | Continental                  | Continental GTC 2026                                      |         9 |  34 | partial |
+| bentley            | Flying Spur                  | Flying Spur 2027                                          |         9 |  34 | partial |
+| bentley            | Flying Spur                  | Flying Spur 2026                                          |         9 |  34 | partial |
+| bentley            | Mulsanne                     | Mulsanne 2020                                             |         8 |  34 | partial |
+| bentley            | Mulsanne                     | Mulsanne 2019                                             |         8 |  34 | partial |
+| bentley            | Supersports                  | Supersports                                               |         8 |  34 | partial |
+| bmw                | 2 Series                     | M240i Coupe 2027                                          |         9 |  34 | partial |
+| bmw                | 2 Series                     | M240i xDrive Coupe 2027                                   |         9 |  34 | partial |
+| bmw                | 2 Series                     | 228 xDrive Gran Coupe 2027                                |         8 |  34 | partial |
+| bmw                | 2 Series                     | 228 Gran Coupe 2027                                       |         8 |  34 | partial |
+| bmw                | 2 Series                     | M235 xDrive Gran Coupe 2027                               |         8 |  34 | partial |
+| bmw                | 2 Series                     | 230i Coupe 2026                                           |         8 |  34 | partial |
+| bmw                | 2 Series                     | 230i xDrive Coupe 2026                                    |         8 |  34 | partial |
+| bmw                | 2 Series                     | M240i Coupe 2026                                          |         8 |  34 | partial |
+| bmw                | 3 Series                     | 320i                                                      |        10 |  34 | partial |
+| bmw                | 4 Series                     | 430i Coupe 2027                                           |         9 |  34 | partial |
+| bmw                | 4 Series                     | 430i xDrive Coupe 2027                                    |         9 |  34 | partial |
+| bmw                | 4 Series                     | 430i Convertible 2027                                     |         9 |  34 | partial |
+| bmw                | 4 Series                     | 430i xDrive Convertible 2027                              |         9 |  34 | partial |
+| bmw                | 4 Series                     | M440i Coupe 2027                                          |         9 |  34 | partial |
+| bmw                | 4 Series                     | M440i xDrive Coupe 2027                                   |         9 |  34 | partial |
+| bmw                | 4 Series                     | M440i xDrive Convertible 2027                             |         9 |  34 | partial |
+| bmw                | 4 Series                     | M440i Convertible 2027                                    |         9 |  34 | partial |
+| bmw                | 5 Series                     | 530i Sedan 2027                                           |         9 |  34 | partial |
+| bmw                | 5 Series                     | 530i xDrive Sedan 2027                                    |         9 |  34 | partial |
+| bmw                | 5 Series                     | 540i xDrive Sedan 2027                                    |         9 |  34 | partial |
+| bmw                | 5 Series                     | 550e xDrive Sedan 2027                                    |         9 |  34 | partial |
+| bmw                | 5 Series                     | 530i Sedan 2026                                           |         9 |  34 | partial |
+| bmw                | 5 Series                     | 530i xDrive Sedan 2026                                    |         9 |  34 | partial |
+| bmw                | 5 Series                     | 540i xDrive Sedan 2026                                    |         9 |  34 | partial |
+| bmw                | 5 Series                     | 550e xDrive Sedan 2026                                    |         9 |  34 | partial |
+| bmw                | 6 Series                     | 640i Gran Coupe                                           |         8 |  34 | partial |
+| bmw                | 6 Series                     | 640i xDrive Gran Coupe                                    |         8 |  34 | partial |
+| bmw                | 6 Series                     | 650i Gran Coupe                                           |         8 |  34 | partial |
+| bmw                | 6 Series                     | 650i xDrive Gran Coupe                                    |         8 |  34 | partial |
+| bmw                | 6 Series                     | Alpina B6 xDrive Gran Coupe                               |         8 |  34 | partial |
+| bmw                | 6 Series                     | 640i xDrive Gran Turismo                                  |         8 |  34 | partial |
+| bmw                | 7 Series                     | 740 Sedan 2027                                            |         9 |  34 | partial |
+| bmw                | 7 Series                     | 740 xDrive Sedan 2027                                     |         9 |  34 | partial |
+| bmw                | 7 Series                     | 740i Sedan 2026                                           |         9 |  34 | partial |
+| bmw                | 7 Series                     | 740i xDrive Sedan 2026                                    |         9 |  34 | partial |
+| bmw                | 7 Series                     | 760i xDrive Sedan 2026                                    |         9 |  34 | partial |
+| bmw                | 7 Series                     | 750e xDrive Sedan 2026                                    |         9 |  34 | partial |
+| bmw                | 8 Series                     | 840i Coupe 2026                                           |         8 |  34 | partial |
+| bmw                | 8 Series                     | 840i xDrive Coupe 2026                                    |         8 |  34 | partial |
+| bmw                | 8 Series                     | 840i Convertible 2026                                     |         8 |  34 | partial |
+| bmw                | 8 Series                     | 840i xDrive Convertible 2026                              |         8 |  34 | partial |
+| bmw                | 8 Series                     | M850i xDrive Coupe 2026                                   |         8 |  34 | partial |
+| bmw                | 8 Series                     | M850i xDrive Convertible 2026                             |         8 |  34 | partial |
+| bmw                | 8 Series                     | 840i Gran Coupe 2026                                      |         8 |  34 | partial |
+| bmw                | 8 Series                     | 840i xDrive Gran Coupe 2026                               |         8 |  34 | partial |
+| bmw                | i3                           | i3 50 xDrive Sedan (19 inch All-Season Tires) 2027        |         7 |  34 | partial |
+| bmw                | i3                           | i3 50 xDrive Sedan (20 inch All-Season Tires) 2027        |         7 |  34 | partial |
+| bmw                | i3                           | i3 50 xDrive Sedan (20 inch Summer Tires) 2027            |         7 |  34 | partial |
+| bmw                | i3                           | i3 50 xDrive Sedan (21 inch Summer Tires) 2027            |         7 |  34 | partial |
+| bmw                | i3                           | i3s 2021                                                  |         7 |  34 | partial |
+| bmw                | i3                           | i3 with Range Extender 2021                               |         9 |  34 | partial |
+| bmw                | i3                           | i3s with Range Extender 2021                              |         9 |  34 | partial |
+| bmw                | i3                           | i3 2021                                                   |         7 |  34 | partial |
+| bmw                | i4                           | i4 eDrive35 Gran Coupe (19 inch Wheels) 2026              |         7 |  34 | partial |
+| bmw                | i4                           | i4 eDrive40 Gran Coupe (18 inch wheels) 2026              |         7 |  34 | partial |
+| bmw                | i4                           | i4 eDrive40 Gran Coupe (19 inch Wheels) 2026              |         7 |  34 | partial |
+| bmw                | i4                           | i4 M60 xDrive Gran Coupe (19 inch Wheels) 2026            |         7 |  34 | partial |
+| bmw                | i4                           | i4 M60 xDrive Gran Coupe (20 inch Wheels) 2026            |         7 |  34 | partial |
+| bmw                | i4                           | i4 xDrive40 Gran Coupe (18 inch Wheels) 2026              |         7 |  34 | partial |
+| bmw                | i4                           | i4 xDrive40 Gran Coupe (19 inch Wheels) 2026              |         7 |  34 | partial |
+| bmw                | i4                           | i4 eDrive35 Gran Coupe (18 inch Wheels) 2025              |         7 |  34 | partial |
+| bmw                | i5                           | i5 eDrive40 Sedan (19 inch Wheels) 2027                   |         7 |  34 | partial |
+| bmw                | i5                           | i5 eDrive40 Sedan (20 inch Wheels) 2027                   |         7 |  34 | partial |
+| bmw                | i5                           | i5 eDrive40 Sedan (21 inch Wheels) 2027                   |         7 |  34 | partial |
+| bmw                | i5                           | i5 xDrive40 Sedan (20 inch Wheels) 2027                   |         7 |  34 | partial |
+| bmw                | i5                           | i5 xDrive40 Sedan (21 inch Wheels) 2027                   |         7 |  34 | partial |
+| bmw                | i5                           | i5 xDrive40 Sedan (19 inch Wheels) 2027                   |         7 |  34 | partial |
+| bmw                | i5                           | i5 M60 xDrive Sedan (19 inch Wheels) 2027                 |         7 |  34 | partial |
+| bmw                | i5                           | i5 M60 xDrive Sedan (20 inch Wheels) 2027                 |         7 |  34 | partial |
+| bmw                | i7                           | i7 xDrive50 Sedan (20 inch All-Season Tires) 2027         |         7 |  34 | partial |
+| bmw                | i7                           | i7 xDrive50 Sedan (21 inch All-Season Tires) 2027         |         7 |  34 | partial |
+| bmw                | i7                           | i7 xDrive50 Sedan (21 inch Summer Tires) 2027             |         7 |  34 | partial |
+| bmw                | i7                           | i7 xDrive60 Sedan (20 inch All-Season Tires) 2027         |         7 |  34 | partial |
+| bmw                | i7                           | i7 xDrive60 Sedan (20 inch Summer Tires) 2027             |         7 |  34 | partial |
+| bmw                | i7                           | i7 xDrive60 Sedan (21 inch All-Season Tires) 2027         |         7 |  34 | partial |
+| bmw                | i7                           | i7 xDrive60 Sedan (21 inch Summer Tires) 2027             |         7 |  34 | partial |
+| bmw                | i7                           | i7 xDrive50 Sedan (20 inch Summer Tires) 2027             |         7 |  34 | partial |
+| bmw                | i8                           | I8 Coupe 2020                                             |         9 |  34 | partial |
+| bmw                | i8                           | I8 Roadster 2020                                          |         9 |  34 | partial |
+| bmw                | i8                           | I8 Coupe 2019                                             |         9 |  34 | partial |
+| bmw                | i8                           | I8 Roadster 2019                                          |         9 |  34 | partial |
+| bmw                | iX                           | iX xDrive45 (20 inch Wheels) 2026                         |         7 |  34 | partial |
+| bmw                | iX                           | iX xDrive45 (21 inch Wheels) 2026                         |         7 |  34 | partial |
+| bmw                | iX                           | iX xDrive45 (22 inch Wheels) 2026                         |         7 |  34 | partial |
+| bmw                | iX                           | iX xDrive45 (23 inch Wheels) 2026                         |         7 |  34 | partial |
+| bmw                | iX                           | iX xDrive60 (20 inch Wheels) 2026                         |         7 |  34 | partial |
+| bmw                | iX                           | iX xDrive60 (21 inch Wheels) 2026                         |         7 |  34 | partial |
+| bmw                | iX                           | iX xDrive60 (22 inch Wheels) 2026                         |         7 |  34 | partial |
+| bmw                | iX                           | iX xDrive60 (23 inch Wheels) 2026                         |         7 |  34 | partial |
+| bmw                | iX3                          | iX3 50 xDrive (20 inch All-Season Tires)                  |         7 |  34 | partial |
+| bmw                | iX3                          | iX3 50 xDrive (20 inch Summer Tires)                      |         7 |  34 | partial |
+| bmw                | iX3                          | iX3 50 xDrive (21 inch All-Season Tires)                  |         7 |  34 | partial |
+| bmw                | iX3                          | iX3 50 xDrive (22 inch Summer Tires)                      |         7 |  34 | partial |
+| bmw                | iX3                          | iX3 50 xDrive (21 inch Summer Tires)                      |         7 |  34 | partial |
+| bmw                | iX4                          | iX4 50 xDrive (20 inch All-Season Tires)                  |         7 |  34 | partial |
+| bmw                | iX4                          | iX4 50 xDrive (20 inch Summer Tires)                      |         7 |  34 | partial |
+| bmw                | iX4                          | iX4 50 xDrive (21 inch All-Season Tires)                  |         7 |  34 | partial |
+| bmw                | iX4                          | iX4 50 xDrive (21 inch Summer Tires)                      |         7 |  34 | partial |
+| bmw                | iX4                          | iX4 50 xDrive (22 inch Summer Tires)                      |         7 |  34 | partial |
+| bmw                | iX5                          | iX5 60 xDrive (21 inch Summer Tires)                      |         7 |  34 | partial |
+| bmw                | iX5                          | iX5 60 xDrive (22 inch All-Season Tires)                  |         7 |  34 | partial |
+| bmw                | iX5                          | iX5 60 xDrive (22 inch Summer Tires)                      |         7 |  34 | partial |
+| bmw                | iX5                          | iX5 60 xDrive (21 inch All-Season Tires)                  |         7 |  34 | partial |
+| bmw                | M                            | M4 Coupe 2027                                             |         8 |  34 | partial |
+| bmw                | M                            | M4 Competition Coupe 2027                                 |         8 |  34 | partial |
+| bmw                | M                            | M4 Competition M xDrive Coupe 2027                        |         8 |  34 | partial |
+| bmw                | M                            | M4 Competition M xDrive Convertible 2027                  |         8 |  34 | partial |
+| bmw                | M                            | M3 Sedan 2027                                             |         8 |  34 | partial |
+| bmw                | M                            | M3 Competition Sedan 2027                                 |         8 |  34 | partial |
+| bmw                | M                            | M3 Competition M xDrive Sedan 2027                        |         8 |  34 | partial |
+| bmw                | M                            | M2 Coupe 2027                                             |         8 |  34 | partial |
+| bmw                | X1                           | X1 xDrive28i 2027                                         |         8 |  34 | partial |
+| bmw                | X1                           | X1 M35i 2027                                              |         8 |  34 | partial |
+| bmw                | X1                           | X1 xDrive28i 2026                                         |         8 |  34 | partial |
+| bmw                | X1                           | X1 M35i 2026                                              |         8 |  34 | partial |
+| bmw                | X2                           | X2 xDrive28i 2027                                         |         8 |  34 | partial |
+| bmw                | X2                           | X2 M35i 2027                                              |         8 |  34 | partial |
+| bmw                | X2                           | X2 xDrive28i 2026                                         |         8 |  34 | partial |
+| bmw                | X2                           | X2 M35i 2026                                              |         8 |  34 | partial |
+| bmw                | X3                           | X3 30 xDrive 2027                                         |         9 |  34 | partial |
+| bmw                | X3                           | X3 M50 xDrive 2027                                        |         9 |  34 | partial |
+| bmw                | X3                           | X3 xDrive30 2026                                          |         9 |  34 | partial |
+| bmw                | X3                           | X3 M50 2026                                               |         9 |  34 | partial |
+| bmw                | X4                           | X4 xDrive30i 2025                                         |         8 |  34 | partial |
+| bmw                | X4                           | X4 M40i 2025                                              |         9 |  34 | partial |
+| bmw                | X4                           | X4 M 2025                                                 |         8 |  34 | partial |
+| bmw                | X4                           | X4 M Competition 2025                                     |         8 |  34 | partial |
+| bmw                | X4                           | X4 xDrive30i 2024                                         |         8 |  34 | partial |
+| bmw                | X4                           | X4 M40i 2024                                              |         9 |  34 | partial |
+| bmw                | X4                           | X4 M 2024                                                 |         8 |  34 | partial |
+| bmw                | X4                           | X4 M Competition 2024                                     |         8 |  34 | partial |
+| bmw                | X5                           | X5 40 xDrive 2027                                         |         9 |  34 | partial |
+| bmw                | X5                           | X5 40 2027                                                |         9 |  34 | partial |
+| bmw                | X5                           | X5 sDrive40i 2026                                         |         9 |  34 | partial |
+| bmw                | X5                           | X5 xDrive40i 2026                                         |         9 |  34 | partial |
+| bmw                | X5                           | X5 M60i xDrive 2026                                       |         9 |  34 | partial |
+| bmw                | X5                           | X5 M Competition 2026                                     |         9 |  34 | partial |
+| bmw                | X5                           | X5 xDrive50e 2026                                         |         9 |  34 | partial |
+| bmw                | X6                           | M50i                                                      |        11 |  34 | partial |
+| bmw                | X7                           | X7 xDrive40i 2027                                         |         9 |  34 | partial |
+| bmw                | X7                           | X7 M60i xDrive 2027                                       |         9 |  34 | partial |
+| bmw                | X7                           | X7 xDrive40i 2026                                         |         9 |  34 | partial |
+| bmw                | X7                           | X7 M60i xDrive 2026                                       |         9 |  34 | partial |
+| bmw                | X7                           | Alpina XB7 2026                                           |         9 |  34 | partial |
+| bmw                | XM                           | XM Label 2027                                             |         9 |  34 | partial |
+| bmw                | XM                           | XM Label 2026                                             |         9 |  34 | partial |
+| bmw                | Z4                           | Z4 sDrive30i 2026                                         |         8 |  34 | partial |
+| bmw                | Z4                           | Z4 M40i 2026                                              |         8 |  34 | partial |
+| bmw                | Z4                           | Z4 M40i 2026 3.0L                                         |         8 |  34 | partial |
+| bmw                | Z4                           | Z4 sDrive30i 2025                                         |         8 |  34 | partial |
+| bmw                | Z4                           | Z4 M40i 2025                                              |         8 |  34 | partial |
+| bmw                | Z4                           | Z4 M40i 2025 3.0L                                         |         8 |  34 | partial |
+| bugatti            | Chiron                       | Chiron Super Sport 2024                                   |         8 |  34 | partial |
+| bugatti            | Chiron                       | Chiron Pur Sport 2023                                     |         8 |  34 | partial |
+| bugatti            | Chiron                       | Chiron Super Sport 2023                                   |         8 |  34 | partial |
+| bugatti            | Chiron                       | Chiron 2023                                               |         8 |  34 | partial |
+| bugatti            | Divo                         | Divo                                                      |         8 |  34 | partial |
+| bugatti            | Mistral                      | Mistral                                                   |         8 |  34 | partial |
+| bugatti-rimac      | Nevera                       | Nevera R 2026                                             |         6 |  34 | partial |
+| bugatti-rimac      | Nevera                       | Nevera 2025                                               |         6 |  34 | partial |
+| bugatti-rimac      | Nevera                       | Nevera R 2025                                             |         6 |  34 | partial |
+| buick              | Cascada                      | Cascada                                                   |         8 |  34 | partial |
+| buick              | Enclave                      | Enclave FWD 2027                                          |         8 |  34 | partial |
+| buick              | Enclave                      | Enclave AWD 2027                                          |         8 |  34 | partial |
+| buick              | Enclave                      | Enclave FWD 2026                                          |         8 |  34 | partial |
+| buick              | Enclave                      | Enclave AWD 2026                                          |         8 |  34 | partial |
+| buick              | Encore                       | Encore GX FWD 2027                                        |         8 |  34 | partial |
+| buick              | Encore                       | Encore GX AWD 2027                                        |         8 |  34 | partial |
+| buick              | Encore                       | Encore GX FWD FFV 2026                                    |         8 |  34 | partial |
+| buick              | Encore                       | Encore GX FWD 2026                                        |         8 |  34 | partial |
+| buick              | Encore                       | Encore GX AWD 2026                                        |         8 |  34 | partial |
+| buick              | Envision                     | Envision AWD 2027                                         |         8 |  34 | partial |
+| buick              | Envision                     | Envision AWD 2026                                         |         8 |  34 | partial |
+| buick              | Envista                      | Envista FFV 2026                                          |         8 |  34 | partial |
+| buick              | Envista                      | Envista 2026                                              |         8 |  34 | partial |
+| buick              | Envista                      | Envista 2025                                              |         8 |  34 | partial |
+| buick              | Envista                      | Envista 2025 1.2L                                         |         8 |  34 | partial |
+| buick              | LaCrosse                     | LaCrosse eAssist                                          |         9 |  34 | partial |
+| buick              | LaCrosse                     | LaCrosse                                                  |         8 |  34 | partial |
+| buick              | LaCrosse                     | LaCrosse AWD                                              |         8 |  34 | partial |
+| buick              | Regal                        | Regal 2020                                                |         8 |  34 | partial |
+| buick              | Regal                        | Regal AWD 2020                                            |         8 |  34 | partial |
+| buick              | Regal                        | Regal TourX AWD 2020                                      |         8 |  34 | partial |
+| buick              | Regal                        | Regal AWD 2020 3.6L                                       |         8 |  34 | partial |
+| buick              | Regal                        | Regal AWD 2019                                            |         8 |  34 | partial |
+| buick              | Regal                        | Regal AWD 2019 2.0L                                       |         8 |  34 | partial |
+| buick              | Regal                        | Regal TourX AWD 2019                                      |         8 |  34 | partial |
+| buick              | Regal                        | Regal 2019                                                |         8 |  34 | partial |
+| byd                | e6                           | e6                                                        |         7 |  34 | partial |
+| cadillac           | ATS                          | ATS-V                                                     |         8 |  34 | partial |
+| cadillac           | ATS                          | ATS-V 2019 3.6L                                           |         8 |  34 | partial |
+| cadillac           | ATS                          | ATS                                                       |         8 |  34 | partial |
+| cadillac           | ATS                          | ATS AWD                                                   |         8 |  34 | partial |
+| cadillac           | ATS                          | ATS 2019 2.0L                                             |         8 |  34 | partial |
+| cadillac           | ATS                          | ATS AWD 2019 3.6L                                         |         8 |  34 | partial |
+| cadillac           | CELESTIQ                     | CELESTIQ 2026                                             |         7 |  34 | partial |
+| cadillac           | CELESTIQ                     | CELESTIQ 2025                                             |         7 |  34 | partial |
+| cadillac           | CT4                          | CT4 2026                                                  |         8 |  34 | partial |
+| cadillac           | CT4                          | CT4 V 2026                                                |         8 |  34 | partial |
+| cadillac           | CT4                          | CT4 AWD 2026                                              |         8 |  34 | partial |
+| cadillac           | CT4                          | CT4 V AWD 2026                                            |         8 |  34 | partial |
+| cadillac           | CT4                          | CT4 V 2026 3.6L                                           |         8 |  34 | partial |
+| cadillac           | CT4                          | CT4 V 2026 3.6L Rear-Wheel Drive                          |         8 |  34 | partial |
+| cadillac           | CT4                          | CT4 2026 2.0L                                             |         8 |  34 | partial |
+| cadillac           | CT4                          | CT4 AWD 2026 2.0L                                         |         8 |  34 | partial |
+| cadillac           | CT5                          | CT5 2026                                                  |         8 |  34 | partial |
+| cadillac           | CT5                          | CT5 V 2026                                                |         8 |  34 | partial |
+| cadillac           | CT5                          | CT5 AWD 2026                                              |         8 |  34 | partial |
+| cadillac           | CT5                          | CT5 V AWD 2026                                            |         8 |  34 | partial |
+| cadillac           | CT5                          | CT5 V 2026 6.2L                                           |         8 |  34 | partial |
+| cadillac           | CT5                          | CT5 V 2026 6.2L Rear-Wheel Drive                          |         8 |  34 | partial |
+| cadillac           | CT5                          | CT5 2026 2.0L                                             |         8 |  34 | partial |
+| cadillac           | CT5                          | CT5 AWD 2026 2.0L                                         |         8 |  34 | partial |
+| cadillac           | CT6                          | CT6 AWD 2020                                              |         8 |  34 | partial |
+| cadillac           | CT6                          | CT6 AWD 2020 4.2L                                         |         8 |  34 | partial |
+| cadillac           | CT6                          | CT6 AWD 2019                                              |         8 |  34 | partial |
+| cadillac           | CT6                          | CT6 AWD 2019 3.0L                                         |         8 |  34 | partial |
+| cadillac           | CT6                          | CT6 2019                                                  |         8 |  34 | partial |
+| cadillac           | CT6                          | CT6 AWD 2019 4.2L                                         |         8 |  34 | partial |
+| cadillac           | CTS                          | CTS                                                       |         8 |  34 | partial |
+| cadillac           | CTS                          | CTS-V                                                     |         8 |  34 | partial |
+| cadillac           | CTS                          | CTS 2019 3.6L                                             |         8 |  34 | partial |
+| cadillac           | CTS                          | CTS AWD                                                   |         8 |  34 | partial |
+| cadillac           | CTS                          | CTS 2019 2.0L                                             |         8 |  34 | partial |
+| cadillac           | CTS                          | CTS AWD 2019 3.6L                                         |         8 |  34 | partial |
+| cadillac           | Escalade                     | Escalade 2WD 2027                                         |         8 |  34 | partial |
+| cadillac           | Escalade                     | Escalade 4WD 2027                                         |         7 |  34 | partial |
+| cadillac           | Escalade                     | Escalade V AWD 2027                                       |         7 |  34 | partial |
+| cadillac           | Escalade                     | Escalade V AWD 2026                                       |         7 |  34 | partial |
+| cadillac           | Escalade                     | Escalade 4WD 2026                                         |         7 |  34 | partial |
+| cadillac           | Escalade                     | Escalade 2WD 2026                                         |         8 |  34 | partial |
+| cadillac           | LYRIQ                        | LYRIQ 11kW Charger 2027                                   |         7 |  34 | partial |
+| cadillac           | LYRIQ                        | LYRIQ 19kW Charger 2027                                   |         7 |  34 | partial |
+| cadillac           | LYRIQ                        | LYRIQ AWD 11kW Charger 2027                               |         7 |  34 | partial |
+| cadillac           | LYRIQ                        | LYRIQ AWD 19kW Charger 2027                               |         7 |  34 | partial |
+| cadillac           | LYRIQ                        | LYRIQ AWD V SERIES 11kW Charger 2027                      |         7 |  34 | partial |
+| cadillac           | LYRIQ                        | LYRIQ AWD V SERIES 19kW Charger 2027                      |         7 |  34 | partial |
+| cadillac           | LYRIQ                        | LYRIQ Hearse 2027                                         |         7 |  34 | partial |
+| cadillac           | LYRIQ                        | LYRIQ (11 kW Charger) 2026                                |         7 |  34 | partial |
+| cadillac           | OPTIQ                        | OPTIQ AWD 11kW Charger 2027                               |         7 |  34 | partial |
+| cadillac           | OPTIQ                        | OPTIQ AWD 19kW Charger 2027                               |         7 |  34 | partial |
+| cadillac           | OPTIQ                        | OPTIQ AWD V SERIES 11kW Charger 2027                      |         7 |  34 | partial |
+| cadillac           | OPTIQ                        | OPTIQ AWD V SERIES 19kW Charger 2027                      |         7 |  34 | partial |
+| cadillac           | OPTIQ                        | OPTIQ RWD 11kW Charger 2027                               |         7 |  34 | partial |
+| cadillac           | OPTIQ                        | OPTIQ RWD 19kW Charger 2027                               |         7 |  34 | partial |
+| cadillac           | OPTIQ                        | OPTIQ RWD (11 kW Charger) 2026                            |         7 |  34 | partial |
+| cadillac           | OPTIQ                        | OPTIQ RWD (19 kW Charger) 2026                            |         7 |  34 | partial |
+| cadillac           | VISTIQ                       | VISTIQ 11kW Charger 2027                                  |         7 |  34 | partial |
+| cadillac           | VISTIQ                       | VISTIQ 19kW Charger 2027                                  |         7 |  34 | partial |
+| cadillac           | VISTIQ                       | VISTIQ (11 kW Charger) 2026                               |         7 |  34 | partial |
+| cadillac           | VISTIQ                       | VISTIQ (19 kW Charger) 2026                               |         7 |  34 | partial |
+| cadillac           | XT4                          | XT4 FWD 2025                                              |         8 |  34 | partial |
+| cadillac           | XT4                          | XT4 AWD 2025                                              |         8 |  34 | partial |
+| cadillac           | XT4                          | XT4 FWD 2024                                              |         8 |  34 | partial |
+| cadillac           | XT4                          | XT4 AWD 2024                                              |         8 |  34 | partial |
+| cadillac           | XT5                          | XT5 FWD 2026                                              |         8 |  34 | partial |
+| cadillac           | XT5                          | XT5 FWD 2026 2.0L                                         |         8 |  34 | partial |
+| cadillac           | XT5                          | XT5 AWD 2026                                              |         8 |  34 | partial |
+| cadillac           | XT5                          | XT5 AWD 2026 2.0L                                         |         8 |  34 | partial |
+| cadillac           | XT5                          | XT5 FWD 2025                                              |         8 |  34 | partial |
+| cadillac           | XT5                          | XT5 FWD 2025 3.6L                                         |         8 |  34 | partial |
+| cadillac           | XT5                          | XT5 AWD 2025                                              |         8 |  34 | partial |
+| cadillac           | XT5                          | XT5 AWD 2025 3.6L                                         |         8 |  34 | partial |
+| cadillac           | XT6                          | XT6 FWD 2025                                              |         8 |  34 | partial |
+| cadillac           | XT6                          | XT6 FWD 2025 3.6L                                         |         8 |  34 | partial |
+| cadillac           | XT6                          | XT6 AWD 2025                                              |         8 |  34 | partial |
+| cadillac           | XT6                          | XT6 AWD 2025 3.6L                                         |         8 |  34 | partial |
+| cadillac           | XT6                          | XT6 FWD 2024                                              |         8 |  34 | partial |
+| cadillac           | XT6                          | XT6 FWD 2024 3.6L                                         |         8 |  34 | partial |
+| cadillac           | XT6                          | XT6 AWD 2024                                              |         8 |  34 | partial |
+| cadillac           | XT6                          | XT6 AWD 2024 3.6L                                         |         8 |  34 | partial |
+| cadillac           | XTS Hearse                   | XTS Hearse                                                |         8 |  34 | partial |
+| cadillac           | XTS Limo                     | XTS Limo                                                  |         8 |  34 | partial |
+| cadillac           | XTS                          | XTS                                                       |         8 |  34 | partial |
+| cadillac           | XTS                          | XTS AWD                                                   |         8 |  34 | partial |
+| cadillac           | XTS                          | XTS AWD 2019 3.6L                                         |         8 |  34 | partial |
+| chery              | Tiggo 7 Pro                  | MODEL-LEVEL                                               |        11 |  34 | partial |
+| chevrolet          | Blazer                       | Blazer EV AWD 2027                                        |         7 |  34 | partial |
+| chevrolet          | Blazer                       | Blazer EV AWD SS 2027                                     |         7 |  34 | partial |
+| chevrolet          | Blazer                       | Blazer EV FWD 2027                                        |         7 |  34 | partial |
+| chevrolet          | Blazer                       | Blazer EV FWD 22 inch tire 2027                           |         7 |  34 | partial |
+| chevrolet          | Blazer                       | Blazer EV FWD 2026                                        |         7 |  34 | partial |
+| chevrolet          | Blazer                       | Blazer EV FWD 22 inch tire 2026                           |         7 |  34 | partial |
+| chevrolet          | Blazer                       | Blazer EV AWD 2026                                        |         7 |  34 | partial |
+| chevrolet          | Blazer                       | Blazer EV AWD SS 2026                                     |         7 |  34 | partial |
+| chevrolet          | Bolt EUV                     | Bolt EUV 2023                                             |         7 |  34 | partial |
+| chevrolet          | Bolt EUV                     | Bolt EUV 2022                                             |         7 |  34 | partial |
+| chevrolet          | Bolt EV                      | Bolt EV 2023                                              |         7 |  34 | partial |
+| chevrolet          | Bolt EV                      | Bolt EV 2022                                              |         7 |  34 | partial |
+| chevrolet          | BOLT                         | BOLT                                                      |         7 |  34 | partial |
+| chevrolet          | Camaro                       | Camaro 2024                                               |         8 |  34 | partial |
+| chevrolet          | Camaro                       | Camaro 2024 6.2L                                          |         8 |  34 | partial |
+| chevrolet          | Camaro                       | Camaro 2024 6.2L Rear-Wheel Drive                         |         8 |  34 | partial |
+| chevrolet          | Camaro                       | Camaro 2024 6.2L 8-cyl Rear-Wheel Drive                   |         8 |  34 | partial |
+| chevrolet          | Camaro                       | Camaro 2024 EPA 47046                                     |         8 |  34 | partial |
+| chevrolet          | Camaro                       | Camaro 2024 3.6L                                          |         8 |  34 | partial |
+| chevrolet          | Camaro                       | Camaro 2023                                               |         8 |  34 | partial |
+| chevrolet          | Camaro                       | Camaro 2023 2.0L                                          |         8 |  34 | partial |
+| chevrolet          | Colorado                     | Colorado 2WD 2027                                         |         8 |  34 | partial |
+| chevrolet          | Colorado                     | Colorado 4WD 2027                                         |         7 |  34 | partial |
+| chevrolet          | Colorado                     | Colorado ZR2 4WD 2027                                     |         7 |  34 | partial |
+| chevrolet          | Colorado                     | Colorado ZR2 Bison 4WD 2027                               |         7 |  34 | partial |
+| chevrolet          | Colorado                     | Colorado 2WD 2026                                         |         8 |  34 | partial |
+| chevrolet          | Colorado                     | Colorado ZR2 Bison 4WD 2026                               |         7 |  34 | partial |
+| chevrolet          | Colorado                     | Colorado ZR2 4WD 2026                                     |         7 |  34 | partial |
+| chevrolet          | Colorado                     | Colorado Mud Terrain Tires 4WD 2026                       |         7 |  34 | partial |
+| chevrolet          | Corvette                     | Corvette 2027                                             |         8 |  34 | partial |
+| chevrolet          | Corvette                     | Corvette ZR1 2027                                         |         8 |  34 | partial |
+| chevrolet          | Corvette                     | Corvette ZR1X Hybrid 2027                                 |         9 |  34 | partial |
+| chevrolet          | Corvette                     | Corvette Z06 2027                                         |         8 |  34 | partial |
+| chevrolet          | Corvette                     | Corvette Z06 Carbon Aero 2027                             |         8 |  34 | partial |
+| chevrolet          | Corvette                     | Corvette Grand Sport 2027                                 |         8 |  34 | partial |
+| chevrolet          | Corvette                     | Corvette Grand Sport X Hybrid 2027                        |         9 |  34 | partial |
+| chevrolet          | Corvette                     | Corvette 2026                                             |         8 |  34 | partial |
+| chevrolet          | Cruze                        | Cruze Hatchback                                           |         8 |  34 | partial |
+| chevrolet          | Cruze                        | Cruze                                                     |         8 |  34 | partial |
+| chevrolet          | Cruze                        | Cruze 2019 1.4L                                           |         8 |  34 | partial |
+| chevrolet          | Cruze                        | Cruze 2019 1.4L Front-Wheel Drive                         |         8 |  34 | partial |
+| chevrolet          | Cruze                        | Cruze Hatchback 2019 1.4L                                 |         8 |  34 | partial |
+| chevrolet          | Cruze                        | Cruze Premier Hatchback                                   |         8 |  34 | partial |
+| chevrolet          | Cruze                        | Cruze Premier                                             |         8 |  34 | partial |
+| chevrolet          | Equinox                      | Equinox FWD 2027                                          |         8 |  34 | partial |
+| chevrolet          | Equinox                      | Equinox AWD 2027                                          |         8 |  34 | partial |
+| chevrolet          | Equinox                      | Equinox EV AWD 2027                                       |         7 |  34 | partial |
+| chevrolet          | Equinox                      | Equinox EV FWD 2027                                       |         7 |  34 | partial |
+| chevrolet          | Equinox                      | Equinox FWD 2026                                          |         8 |  34 | partial |
+| chevrolet          | Equinox                      | Equinox AWD 2026                                          |         8 |  34 | partial |
+| chevrolet          | Equinox                      | Equinox EV FWD 2026                                       |         7 |  34 | partial |
+| chevrolet          | Equinox                      | Equinox EV AWD (11 kW Charger) 2026                       |         7 |  34 | partial |
+| chevrolet          | Impala                       | Impala 2020                                               |         8 |  34 | partial |
+| chevrolet          | Impala                       | Impala 2020 3.6L                                          |         8 |  34 | partial |
+| chevrolet          | Impala                       | Impala 2019                                               |         8 |  34 | partial |
+| chevrolet          | Impala                       | Impala 2019 3.6L                                          |         8 |  34 | partial |
+| chevrolet          | Impala                       | Impala 2019 2.5L                                          |         8 |  34 | partial |
+| chevrolet          | Malibu                       | Malibu 2025                                               |         8 |  34 | partial |
+| chevrolet          | Malibu                       | Malibu 2024                                               |         8 |  34 | partial |
+| chevrolet          | Silverado                    | Silverado 2WD 2027                                        |         8 |  34 | partial |
+| chevrolet          | Silverado                    | Silverado 2WD 2027 3.0L                                   |         8 |  34 | partial |
+| chevrolet          | Silverado                    | Silverado 4WD 2027                                        |         7 |  34 | partial |
+| chevrolet          | Silverado                    | Silverado Mud Terrain Tires 4WD 2027                      |         7 |  34 | partial |
+| chevrolet          | Silverado                    | Silverado 4WD 2027 6.6L                                   |         7 |  34 | partial |
+| chevrolet          | Silverado                    | Silverado 4WD ZR2 2027                                    |         7 |  34 | partial |
+| chevrolet          | Silverado                    | Silverado 4WD 2027 3.0L                                   |         7 |  34 | partial |
+| chevrolet          | Silverado                    | Silverado Mud Terrain Tires 4WD 2027 3.0L                 |         7 |  34 | partial |
+| chevrolet          | Sonic                        | Sonic 2020                                                |         8 |  34 | partial |
+| chevrolet          | Sonic                        | Sonic 5 2020                                              |         8 |  34 | partial |
+| chevrolet          | Sonic                        | Sonic 2019                                                |         8 |  34 | partial |
+| chevrolet          | Sonic                        | Sonic 2019 1.4L                                           |         8 |  34 | partial |
+| chevrolet          | Sonic                        | Sonic 5 2019                                              |         8 |  34 | partial |
+| chevrolet          | Sonic                        | Sonic 5 2019 1.4L                                         |         8 |  34 | partial |
+| chevrolet          | Spark                        | Spark 2022                                                |         8 |  34 | partial |
+| chevrolet          | Spark                        | Spark ACTIV 2022                                          |         8 |  34 | partial |
+| chevrolet          | Spark                        | Spark 2022 1.4L                                           |         8 |  34 | partial |
+| chevrolet          | Spark                        | Spark ACTIV 2022 1.4L                                     |         8 |  34 | partial |
+| chevrolet          | Spark                        | Spark 2021                                                |         8 |  34 | partial |
+| chevrolet          | Spark                        | Spark ACTIV 2021                                          |         8 |  34 | partial |
+| chevrolet          | Spark                        | Spark ACTIV 2021 1.4L                                     |         8 |  34 | partial |
+| chevrolet          | Spark                        | Spark 2021 1.4L                                           |         8 |  34 | partial |
+| chevrolet          | Suburban                     | Suburban 2WD 2027                                         |         8 |  34 | partial |
+| chevrolet          | Suburban                     | Suburban 2WD 2027 5.3L                                    |         8 |  34 | partial |
+| chevrolet          | Suburban                     | Suburban 2WD 2027 3.0L                                    |         8 |  34 | partial |
+| chevrolet          | Suburban                     | Suburban 4WD 2027                                         |         7 |  34 | partial |
+| chevrolet          | Suburban                     | Suburban 4WD 2027 5.3L                                    |         7 |  34 | partial |
+| chevrolet          | Suburban                     | Suburban 4WD 2027 3.0L                                    |         7 |  34 | partial |
+| chevrolet          | Suburban                     | Suburban 2WD 2026                                         |         8 |  34 | partial |
+| chevrolet          | Suburban                     | Suburban 2WD 2026 5.3L                                    |         8 |  34 | partial |
+| chevrolet          | Tahoe                        | model-level (page lists no per-trim spec table)           |         4 |  34 | partial |
+| chevrolet          | Trailblazer                  | Trailblazer FWD 2027                                      |         8 |  34 | partial |
+| chevrolet          | Trailblazer                  | Trailblazer AWD 2027                                      |         8 |  34 | partial |
+| chevrolet          | Trailblazer                  | Trailblazer FWD FFV 2027                                  |         8 |  34 | partial |
+| chevrolet          | Trailblazer                  | Trailblazer FWD FFV 2026                                  |         8 |  34 | partial |
+| chevrolet          | Trailblazer                  | Trailblazer FWD 2026                                      |         8 |  34 | partial |
+| chevrolet          | Trailblazer                  | Trailblazer AWD 2026                                      |         8 |  34 | partial |
+| chevrolet          | Traverse                     | Traverse FWD 2027                                         |         8 |  34 | partial |
+| chevrolet          | Traverse                     | Traverse AWD 2027                                         |         8 |  34 | partial |
+| chevrolet          | Traverse                     | Traverse FWD 2026                                         |         8 |  34 | partial |
+| chevrolet          | Traverse                     | Traverse AWD 2026                                         |         8 |  34 | partial |
+| chevrolet          | Trax                         | Trax FFV 2026                                             |         8 |  34 | partial |
+| chevrolet          | Trax                         | Trax 2026                                                 |         8 |  34 | partial |
+| chevrolet          | Trax                         | Trax 2025                                                 |         8 |  34 | partial |
+| chevrolet          | Trax                         | Trax 2025 1.2L                                            |         8 |  34 | partial |
+| chevrolet          | Volt                         | Volt                                                      |         9 |  34 | partial |
+| chrysler           | 300                          | 300 AWD 2023                                              |         8 |  34 | partial |
+| chrysler           | 300                          | 300 2023                                                  |         8 |  34 | partial |
+| chrysler           | 300                          | 300 2023 5.7L                                             |         8 |  34 | partial |
+| chrysler           | 300                          | 300 2023 6.4L                                             |         8 |  34 | partial |
+| chrysler           | 300                          | 300 2022                                                  |         8 |  34 | partial |
+| chrysler           | 300                          | 300 2022 5.7L                                             |         8 |  34 | partial |
+| chrysler           | 300                          | 300 AWD 2022                                              |         8 |  34 | partial |
+| chrysler           | Pacifica                     | Pacifica 2027                                             |         8 |  34 | partial |
+| chrysler           | Pacifica                     | Pacifica AWD 2027                                         |         8 |  34 | partial |
+| chrysler           | Pacifica                     | Pacifica 2026                                             |         8 |  34 | partial |
+| chrysler           | Pacifica                     | Pacifica Hybrid 2026                                      |         9 |  34 | partial |
+| chrysler           | Pacifica                     | Pacifica AWD 2026                                         |         8 |  34 | partial |
+| chrysler           | Voyager                      | Voyager 2026                                              |         8 |  34 | partial |
+| chrysler           | Voyager                      | Voyager 2025                                              |         8 |  34 | partial |
+| dodge              | Challenger                   | Challenger 2023                                           |         8 |  34 | partial |
+| dodge              | Challenger                   | Challenger 2023 5.7L                                      |         8 |  34 | partial |
+| dodge              | Challenger                   | Challenger 2023 5.7L Rear-Wheel Drive                     |         8 |  34 | partial |
+| dodge              | Challenger                   | Challenger 2023 6.4L                                      |         8 |  34 | partial |
+| dodge              | Challenger                   | Challenger 2023 6.4L Rear-Wheel Drive                     |         8 |  34 | partial |
+| dodge              | Challenger                   | Challenger SRT 2023                                       |         8 |  34 | partial |
+| dodge              | Challenger                   | Challenger Widebody 2023                                  |         8 |  34 | partial |
+| dodge              | Challenger                   | Challenger Widebody 2023 6.4L                             |         8 |  34 | partial |
+| dodge              | Charger                      | Charger Daytona Scat Pack AWD 305/35ZR20 2027             |         7 |  34 | partial |
+| dodge              | Charger                      | Charger Daytona Scat Pack AWD 325/35ZR20 Rear 2027        |         7 |  34 | partial |
+| dodge              | Charger                      | Charger Daytona Scat Pack AWD 325/35ZR20 Rear A/S 2027    |         7 |  34 | partial |
+| dodge              | Charger                      | Charger Daytona R/T AWD 305/35ZR20 2026                   |         7 |  34 | partial |
+| dodge              | Charger                      | Charger Daytona Scat Pack AWD 305/35ZR20 2026             |         7 |  34 | partial |
+| dodge              | Charger                      | Charger Daytona Scat Pack AWD 325/35ZR20 Rear 2026        |         7 |  34 | partial |
+| dodge              | Charger                      | Charger Daytona Scat Pack AWD 325/35ZR20 Rear A/S 2026    |         7 |  34 | partial |
+| dodge              | Charger                      | Charger Daytona R/T AWD 245/55ZR18 2026                   |         7 |  34 | partial |
+| dodge              | Durango                      | Durango RWD 2027                                          |         8 |  34 | partial |
+| dodge              | Durango                      | Durango AWD 2027                                          |         8 |  34 | partial |
+| dodge              | Durango                      | Durango AWD 2027 5.7L                                     |         8 |  34 | partial |
+| dodge              | Durango                      | Durango AWD 2027 6.2L                                     |         8 |  34 | partial |
+| dodge              | Durango                      | Durango AWD 2027 6.4L                                     |         8 |  34 | partial |
+| dodge              | Durango                      | Durango RWD 2026                                          |         8 |  34 | partial |
+| dodge              | Durango                      | Durango AWD 2026                                          |         8 |  34 | partial |
+| dodge              | Durango                      | Durango AWD 2026 5.7L                                     |         8 |  34 | partial |
+| dodge              | Grand Caravan                | Grand Caravan 2020                                        |         8 |  34 | partial |
+| dodge              | Grand Caravan                | Grand Caravan 2019                                        |         8 |  34 | partial |
+| dodge              | Grand Caravan                | Grand Caravan 2019 3.6L                                   |         8 |  34 | partial |
+| dodge              | Hornet                       | Hornet AWD 2025                                           |         8 |  34 | partial |
+| dodge              | Hornet                       | Hornet PHEV AWD 2025                                      |         9 |  34 | partial |
+| dodge              | Hornet                       | Hornet AWD 2024                                           |         8 |  34 | partial |
+| dodge              | Hornet                       | Hornet PHEV AWD 2024                                      |         9 |  34 | partial |
+| dodge              | Journey                      | Journey 2020                                              |         8 |  34 | partial |
+| dodge              | Journey                      | Journey 2019                                              |         8 |  34 | partial |
+| dodge              | Journey                      | Journey 2019 3.6L                                         |         8 |  34 | partial |
+| dodge              | Journey                      | Journey AWD 2019                                          |         8 |  34 | partial |
+| ferrari            | 12Cilindri                   | 12Cilindri 2027                                           |         8 |  34 | partial |
+| ferrari            | 12Cilindri                   | 12Cilindri Spider 2027                                    |         8 |  34 | partial |
+| ferrari            | 12Cilindri                   | 12Cilindri OPT 2027                                       |         8 |  34 | partial |
+| ferrari            | 12Cilindri                   | 12Cilindri 2026                                           |         8 |  34 | partial |
+| ferrari            | 12Cilindri                   | 12Cilindri Spider 2026                                    |         8 |  34 | partial |
+| ferrari            | 296 GTB Spider               | 296 GTB Spider                                            |         9 |  34 | partial |
+| ferrari            | 296 GTB                      | 296 GTB 2026                                              |         9 |  34 | partial |
+| ferrari            | 296 GTB                      | 296 GTB 2025                                              |         9 |  34 | partial |
+| ferrari            | 296 GTS                      | 296 GTS 2026                                              |         9 |  34 | partial |
+| ferrari            | 296 GTS                      | 296 GTS 2025                                              |         9 |  34 | partial |
+| ferrari            | 296 Speciale A               | 296 Speciale A                                            |         9 |  34 | partial |
+| ferrari            | 296 Speciale                 | 296 Speciale                                              |         9 |  34 | partial |
+| ferrari            | 488 GTB                      | 488 GTB                                                   |         8 |  34 | partial |
+| ferrari            | 488 GTB                      | 488 GTB 2019 3.9L                                         |         8 |  34 | partial |
+| ferrari            | 488 Pista Spider             | 488 Pista Spider 2020                                     |         8 |  34 | partial |
+| ferrari            | 488 Pista Spider             | 488 Pista Spider 2019                                     |         8 |  34 | partial |
+| ferrari            | 488 Pista                    | 488 Pista 2020                                            |         8 |  34 | partial |
+| ferrari            | 488 Pista                    | 488 Pista 2019                                            |         8 |  34 | partial |
+| ferrari            | 488 Spider                   | 488 Spider                                                |         8 |  34 | partial |
+| ferrari            | 488 Spider                   | 488 Spider 2019 3.9L                                      |         8 |  34 | partial |
+| ferrari            | 812 Competizione             | 812 Competizione 2024                                     |         8 |  34 | partial |
+| ferrari            | 812 Competizione             | 812 Competizione A 2024                                   |         8 |  34 | partial |
+| ferrari            | 812 Competizione             | 812 Competizione 2023                                     |         8 |  34 | partial |
+| ferrari            | 812 Competizione             | 812 Competizione A 2023                                   |         8 |  34 | partial |
+| ferrari            | 812 GTS                      | 812 GTS 2023                                              |         8 |  34 | partial |
+| ferrari            | 812 GTS                      | 812 GTS 2022                                              |         8 |  34 | partial |
+| ferrari            | 812 Superfast                | 812 Superfast 2021                                        |         8 |  34 | partial |
+| ferrari            | 812 Superfast                | 812 Superfast 2020                                        |         8 |  34 | partial |
+| ferrari            | Amalfi                       | Amalfi                                                    |         8 |  34 | partial |
+| ferrari            | Daytona SP3                  | Daytona SP3 2025                                          |         8 |  34 | partial |
+| ferrari            | Daytona SP3                  | Daytona SP3 2024                                          |         8 |  34 | partial |
+| ferrari            | F167 ABA                     | F167 ABA                                                  |         8 |  34 | partial |
+| ferrari            | F175 AHA                     | F175 AHA                                                  |         8 |  34 | partial |
+| ferrari            | F8 Spider                    | F8 Spider 2023                                            |         8 |  34 | partial |
+| ferrari            | F8 Spider                    | F8 Spider 2022                                            |         8 |  34 | partial |
+| ferrari            | F8 Tributo                   | F8 Tributo 2023                                           |         8 |  34 | partial |
+| ferrari            | F8 Tributo                   | F8 Tributo 2022                                           |         8 |  34 | partial |
+| ferrari            | F80                          | F80 2027                                                  |         9 |  34 | partial |
+| ferrari            | F80                          | F80 2026                                                  |         9 |  34 | partial |
+| ferrari            | GTC4Lusso                    | GTC4Lusso 2020                                            |         7 |  34 | partial |
+| ferrari            | GTC4Lusso                    | GTC4Lusso T 2020                                          |         8 |  34 | partial |
+| ferrari            | GTC4Lusso                    | GTC4Lusso 2019                                            |         7 |  34 | partial |
+| ferrari            | GTC4Lusso                    | GTC4Lusso T 2019                                          |         8 |  34 | partial |
+| ferrari            | Monza SP1                    | Monza SP1                                                 |         8 |  34 | partial |
+| ferrari            | Monza SP2                    | Monza SP2                                                 |         8 |  34 | partial |
+| ferrari            | Portofino                    | Portofino M 2023                                          |         8 |  34 | partial |
+| ferrari            | Portofino                    | Portofino M 2022                                          |         8 |  34 | partial |
+| ferrari            | Purosangue                   | Purosangue 2027                                           |         8 |  34 | partial |
+| ferrari            | Purosangue                   | Purosangue 2026                                           |         8 |  34 | partial |
+| ferrari            | Roma                         | Roma Spider 2026                                          |         8 |  34 | partial |
+| ferrari            | Roma                         | Roma Spider 2025                                          |         8 |  34 | partial |
+| ferrari            | SF90 Spider                  | SF90 Spider 2024                                          |         9 |  34 | partial |
+| ferrari            | SF90 Spider                  | SF90 Spider 2023                                          |         9 |  34 | partial |
+| ferrari            | SF90 Stradale Coupe          | SF90 Stradale Coupe                                       |         9 |  34 | partial |
+| ferrari            | SF90 Stradale                | SF90 Stradale 2024                                        |         9 |  34 | partial |
+| ferrari            | SF90 Stradale                | SF90 Stradale 2023                                        |         9 |  34 | partial |
+| ferrari            | SF90                         | SF90 Spider                                               |         9 |  34 | partial |
+| ferrari            | SF90                         | SF90 XX Spider                                            |         9 |  34 | partial |
+| ferrari            | SF90                         | SF90 XX Stradale                                          |         9 |  34 | partial |
+| fiat               | 124 Spider                   | 124 Spider 2020                                           |         8 |  34 | partial |
+| fiat               | 124 Spider                   | 124 Spider 2020 1.4L                                      |         8 |  34 | partial |
+| fiat               | 124 Spider                   | 124 Spider 2019                                           |         8 |  34 | partial |
+| fiat               | 124 Spider                   | 124 Spider 2019 1.4L                                      |         8 |  34 | partial |
+| fiat               | 500                          | 500X AWD 2023                                             |         8 |  34 | partial |
+| fiat               | 500                          | 500X AWD 2022                                             |         8 |  34 | partial |
+| fiat               | 500e                         | 500e 2026                                                 |         7 |  34 | partial |
+| fiat               | 500e                         | 500e All Season 2026                                      |         7 |  34 | partial |
+| fiat               | 500e                         | 500e 2025                                                 |         7 |  34 | partial |
+| fiat               | 500e                         | 500e All Season 2025                                      |         7 |  34 | partial |
+| fisker             | Ocean                        | Ocean Sport 20in 2024                                     |         7 |  34 | partial |
+| fisker             | Ocean                        | Ocean Sport 22in 2024                                     |         7 |  34 | partial |
+| fisker             | Ocean                        | Ocean Extreme One 2023                                    |         6 |  34 | partial |
+| ford               | Bronco Sport                 | Bronco Sport 4WD 2027                                     |         7 |  34 | partial |
+| ford               | Bronco Sport                 | Bronco Sport 4WD 2027 1.5L                                |         7 |  34 | partial |
+| ford               | Bronco Sport                 | Bronco Sport 4WD 2026                                     |         7 |  34 | partial |
+| ford               | Bronco Sport                 | Bronco Sport 4WD 2026 1.5L                                |         7 |  34 | partial |
+| ford               | Bronco Sport                 | Bronco Sport Sasquatch 4WD 2026                           |         7 |  34 | partial |
+| ford               | Bronco                       | Bronco Sport Sasquatch 4WD 2027                           |         7 |  34 | partial |
+| ford               | Bronco                       | Bronco 4WD 2026                                           |         7 |  34 | partial |
+| ford               | Bronco                       | Bronco 4WD 2026 2.7L                                      |         7 |  34 | partial |
+| ford               | Bronco                       | Bronco 4WD 2026 2.3L                                      |         7 |  34 | partial |
+| ford               | Bronco                       | Bronco Sasquatch 4WD 2026                                 |         7 |  34 | partial |
+| ford               | Bronco                       | Bronco Sasquatch 4WD 2026 2.3L                            |         7 |  34 | partial |
+| ford               | Bronco                       | Bronco Badlands 4WD 2026                                  |         7 |  34 | partial |
+| ford               | Bronco                       | Bronco Badlands 4WD 2026 2.3L                             |         7 |  34 | partial |
+| ford               | EcoSport                     | EcoSport AWD 2022                                         |         8 |  34 | partial |
+| ford               | EcoSport                     | EcoSport FWD 2021                                         |         8 |  34 | partial |
+| ford               | EcoSport                     | EcoSport AWD 2021                                         |         8 |  34 | partial |
+| ford               | Edge                         | Edge AWD 2024                                             |         8 |  34 | partial |
+| ford               | Edge                         | Edge AWD 2024 2.0L                                        |         8 |  34 | partial |
+| ford               | Edge                         | Edge AWD 2024 2.0L All-Wheel Drive                        |         8 |  34 | partial |
+| ford               | Edge                         | Edge AWD 2023                                             |         8 |  34 | partial |
+| ford               | Edge                         | Edge AWD 2023 2.0L                                        |         8 |  34 | partial |
+| ford               | Edge                         | Edge AWD 2023 2.7L                                        |         8 |  34 | partial |
+| ford               | Escape                       | Escape FWD PHEV 2026                                      |         9 |  34 | partial |
+| ford               | Escape                       | Escape FWD 2026                                           |         8 |  34 | partial |
+| ford               | Escape                       | Escape AWD 2026                                           |         8 |  34 | partial |
+| ford               | Escape                       | Escape AWD 2026 1.5L                                      |         8 |  34 | partial |
+| ford               | Escape                       | Escape AWD HEV 2026                                       |         8 |  34 | partial |
+| ford               | Escape                       | Escape FWD HEV 2025                                       |         9 |  34 | partial |
+| ford               | Escape                       | Escape FWD 2025                                           |         8 |  34 | partial |
+| ford               | Escape                       | Escape AWD 2025                                           |         8 |  34 | partial |
+| ford               | Expedition                   | Expedition 2WD 2027                                       |         8 |  34 | partial |
+| ford               | Expedition                   | Expedition 4WD 2027                                       |         7 |  34 | partial |
+| ford               | Expedition                   | Expedition 2WD 2026                                       |         8 |  34 | partial |
+| ford               | Expedition                   | Expedition 4WD 2026                                       |         7 |  34 | partial |
+| ford               | Explorer                     | Explorer RWD 2027                                         |         8 |  34 | partial |
+| ford               | Explorer                     | Explorer RWD 2027 2.3L                                    |         8 |  34 | partial |
+| ford               | Explorer                     | Explorer RWD 2027 3.0L                                    |         8 |  34 | partial |
+| ford               | Explorer                     | Explorer AWD 2027                                         |         7 |  34 | partial |
+| ford               | Explorer                     | Explorer AWD 2027 3.0L                                    |         7 |  34 | partial |
+| ford               | Explorer                     | Explorer AWD 2027 3.0L Part-time 4-Wheel Drive            |         7 |  34 | partial |
+| ford               | Explorer                     | Explorer Tremor AWD 2027                                  |         7 |  34 | partial |
+| ford               | Explorer                     | Explorer Tremor AWD 2027 3.0L                             |         7 |  34 | partial |
+| ford               | F-150 Lightning              | F-150 Lightning 4WD ER1 2025                              |         7 |  34 | partial |
+| ford               | F-150 Lightning              | F-150 Lightning 4WD PRO ER1 2025                          |         7 |  34 | partial |
+| ford               | F-150 Lightning              | F-150 Lightning 4WD SR 2025                               |         7 |  34 | partial |
+| ford               | F-150 Lightning              | F-150 Lightning Platinum 4WD 2025                         |         7 |  34 | partial |
+| ford               | F-150 Lightning              | F-150 Lightning 4WD ER2 2025                              |         6 |  34 | partial |
+| ford               | F-150 Lightning              | F-150 Lightning 4WD Extended Range 2024                   |         7 |  34 | partial |
+| ford               | F-150 Lightning              | F-150 Lightning Platinum 4WD 2024                         |         7 |  34 | partial |
+| ford               | F-150 Lightning              | F-150 Lightning PRO 4WD Extended Range 2024               |         7 |  34 | partial |
+| ford               | F150                         | F150 Pickup 2WD 2027                                      |         8 |  34 | partial |
+| ford               | F150                         | F150 Pickup 2WD 2027 5.0L                                 |         8 |  34 | partial |
+| ford               | F150                         | F150 Pickup 2WD HEV 2027                                  |         9 |  34 | partial |
+| ford               | F150                         | F150 Pickup 4WD 2027                                      |         7 |  34 | partial |
+| ford               | F150                         | F150 Pickup 4WD 2027 5.0L                                 |         7 |  34 | partial |
+| ford               | F150                         | F150 Pickup Tremor 4WD 2027                               |         7 |  34 | partial |
+| ford               | F150                         | F150 Pickup Tremor 4WD 2027 5.0L                          |         7 |  34 | partial |
+| ford               | F150                         | F150 RAPTOR 4WD 2027                                      |         7 |  34 | partial |
+| ford               | Fiesta                       | Fiesta FWD                                                |         8 |  34 | partial |
+| ford               | Fiesta                       | Fiesta FWD 2019 1.6L                                      |         8 |  34 | partial |
+| ford               | Fiesta                       | Fiesta ST FWD                                             |         8 |  34 | partial |
+| ford               | Flex                         | Flex FWD                                                  |         8 |  34 | partial |
+| ford               | Flex                         | Flex AWD                                                  |         8 |  34 | partial |
+| ford               | Flex                         | Flex AWD 2019 3.5L                                        |         8 |  34 | partial |
+| ford               | Fusion                       | Fusion FWD 2020                                           |         8 |  34 | partial |
+| ford               | Fusion                       | Fusion AWD 2020                                           |         8 |  34 | partial |
+| ford               | Fusion                       | Fusion FWD 2020 2.0L                                      |         8 |  34 | partial |
+| ford               | Fusion                       | Fusion FWD 2020 2.5L                                      |         8 |  34 | partial |
+| ford               | Fusion                       | Fusion Hybrid FWD 2020                                    |         9 |  34 | partial |
+| ford               | Fusion                       | Fusion Hybrid Taxi 2020                                   |         9 |  34 | partial |
+| ford               | Fusion                       | Fusion Energi Plug-in Hybrid 2020                         |         9 |  34 | partial |
+| ford               | Fusion                       | Fusion Special Service PHEV 2020                          |         9 |  34 | partial |
+| ford               | GT                           | GT 2022                                                   |         8 |  34 | partial |
+| ford               | GT                           | GT 2021                                                   |         8 |  34 | partial |
+| ford               | Maverick                     | Maverick HEV FWD 2027                                     |         9 |  34 | partial |
+| ford               | Maverick                     | Maverick AWD FX4 2027                                     |         7 |  34 | partial |
+| ford               | Maverick                     | Maverick HEV AWD 2027                                     |         8 |  34 | partial |
+| ford               | Maverick                     | Maverick Lobo AWD 2027                                    |         7 |  34 | partial |
+| ford               | Maverick                     | Maverick Tremor AWD 2027                                  |         7 |  34 | partial |
+| ford               | Maverick                     | Maverick Lariat HEV AWD 2027                              |         8 |  34 | partial |
+| ford               | Maverick                     | Maverick FWD 2026                                         |         8 |  34 | partial |
+| ford               | Maverick                     | Maverick HEV FWD 2026                                     |         9 |  34 | partial |
+| ford               | Mustang Mach-E               | Mustang Mach-E AWD 2026                                   |         7 |  34 | partial |
+| ford               | Mustang Mach-E               | Mustang Mach-E AWD Extended 2026                          |         7 |  34 | partial |
+| ford               | Mustang Mach-E               | Mustang Mach-E GT 2026                                    |         7 |  34 | partial |
+| ford               | Mustang Mach-E               | Mustang Mach-E Rally 2026                                 |         7 |  34 | partial |
+| ford               | Mustang Mach-E               | Mustang Mach-E RWD 2026                                   |         7 |  34 | partial |
+| ford               | Mustang Mach-E               | Mustang Mach-E RWD Extended 2026                          |         7 |  34 | partial |
+| ford               | Mustang Mach-E               | Mustang Mach-E AWD 2025                                   |         7 |  34 | partial |
+| ford               | Mustang Mach-E               | Mustang Mach-E AWD Extended 2025                          |         7 |  34 | partial |
+| ford               | Mustang                      | Mustang GTD 2027                                          |         8 |  34 | partial |
+| ford               | Mustang                      | Mustang 2026                                              |         8 |  34 | partial |
+| ford               | Mustang                      | Mustang 2026 5.0L                                         |         8 |  34 | partial |
+| ford               | Mustang                      | Mustang 2026 2.3L                                         |         8 |  34 | partial |
+| ford               | Mustang                      | Mustang Dark Horse 2026                                   |         8 |  34 | partial |
+| ford               | Mustang                      | Mustang Dark Horse 2026 5.0L                              |         8 |  34 | partial |
+| ford               | Mustang                      | Mustang GTD 2026                                          |         8 |  34 | partial |
+| ford               | Mustang                      | Mustang Dark Horse SC 2026                                |         8 |  34 | partial |
+| ford               | Ranger                       | Ranger 2WD 2026                                           |         8 |  34 | partial |
+| ford               | Ranger                       | Ranger RAPTOR 4WD 2026                                    |         7 |  34 | partial |
+| ford               | Ranger                       | Ranger 4WD 2026                                           |         7 |  34 | partial |
+| ford               | Ranger                       | Ranger 4WD 2026 2.7L                                      |         7 |  34 | partial |
+| ford               | Ranger                       | Ranger 2WD 2025                                           |         8 |  34 | partial |
+| ford               | Ranger                       | Ranger RAPTOR 4WD 2025                                    |         7 |  34 | partial |
+| ford               | Ranger                       | Ranger 4WD 2025                                           |         7 |  34 | partial |
+| ford               | Ranger                       | Ranger 4WD 2025 2.7L                                      |         7 |  34 | partial |
+| ford               | Taurus                       | Taurus AWD                                                |         8 |  34 | partial |
+| ford               | Taurus                       | Taurus AWD 2019 3.5L                                      |         8 |  34 | partial |
+| ford               | Taurus                       | Taurus FWD                                                |         8 |  34 | partial |
+| ford               | Taurus                       | Taurus AWD FFV                                            |         8 |  34 | partial |
+| ford               | Taurus                       | Taurus FWD FFV                                            |         8 |  34 | partial |
+| ford               | Transit Connect              | Transit Connect Van FWD 2023                              |         8 |  34 | partial |
+| ford               | Transit Connect              | Transit Connect Wagon LWB FWD 2023                        |         8 |  34 | partial |
+| ford               | Transit Connect              | Transit Connect Van FWD 2022                              |         8 |  34 | partial |
+| ford               | Transit Connect              | Transit Connect Wagon LWB FWD 2022                        |         8 |  34 | partial |
+| ford               | Transit Connect              | Transit Connect USPS 2022                                 |         8 |  34 | partial |
+| ford               | Transit Connect              | Transit Connect Van FWD 2022 2.0L                         |         8 |  34 | partial |
+| ford               | Transit Connect              | Transit Connect Van FFV 2022                              |         8 |  34 | partial |
+| ford               | Transit Connect              | Transit Connect Wagon LWB FWD 2022 2.0L                   |         8 |  34 | partial |
+| ford               | Transit T150 Wagon           | Transit T150 Wagon 4WD FFV 2022                           |         8 |  34 | partial |
+| ford               | Transit T150 Wagon           | Transit T150 Wagon 2WD FFV 2022                           |         8 |  34 | partial |
+| ford               | Transit T150 Wagon           | Transit T150 Wagon 2WD FFV 2021                           |         8 |  34 | partial |
+| ford               | Transit T150 Wagon           | Transit T150 Wagon 4WD FFV 2021                           |         8 |  34 | partial |
+| genesis            | G70                          | G70 AWD 2027                                              |         8 |  34 | partial |
+| genesis            | G70                          | G70 RWD 2027                                              |         8 |  34 | partial |
+| genesis            | G70                          | G70 AWD 2026                                              |         8 |  34 | partial |
+| genesis            | G70                          | G70 RWD 2026                                              |         8 |  34 | partial |
+| genesis            | G70                          | G70 AWD 2026 2.5L                                         |         8 |  34 | partial |
+| genesis            | G70                          | G70 RWD 2026 2.5L                                         |         8 |  34 | partial |
+| genesis            | G80                          | G80 AWD 2027                                              |         8 |  34 | partial |
+| genesis            | G80                          | G80 AWD 2027 3.5L                                         |         8 |  34 | partial |
+| genesis            | G80                          | G80 AWD 2026                                              |         8 |  34 | partial |
+| genesis            | G80                          | G80 AWD 2026 3.5L                                         |         8 |  34 | partial |
+| genesis            | G80                          | Electrified G80 2026                                      |         7 |  34 | partial |
+| genesis            | G90                          | G90 AWD 2026                                              |         8 |  34 | partial |
+| genesis            | G90                          | G90 MHEV 2026                                             |         9 |  34 | partial |
+| genesis            | G90                          | G90 AWD 2025                                              |         8 |  34 | partial |
+| genesis            | G90                          | G90 MHEV 2025                                             |         9 |  34 | partial |
+| genesis            | GV60                         | GV60 AWD Prestige (20 inch Wheels) 2027                   |         7 |  34 | partial |
+| genesis            | GV60                         | GV60 AWD (19 inch Wheels) 2027                            |         7 |  34 | partial |
+| genesis            | GV60                         | GV60 Magma 2027                                           |         7 |  34 | partial |
+| genesis            | GV60                         | GV60 RWD 2027                                             |         7 |  34 | partial |
+| genesis            | GV60                         | GV60 RWD 2026                                             |         7 |  34 | partial |
+| genesis            | GV60                         | GV60 AWD (19 inch Wheels) 2026                            |         7 |  34 | partial |
+| genesis            | GV60                         | GV60 AWD Advanced (20 inch Wheels) 2026                   |         7 |  34 | partial |
+| genesis            | GV60                         | GV60 AWD Performance 2026                                 |         7 |  34 | partial |
+| genesis            | GV70                         | GV70 AWD 2027                                             |         8 |  34 | partial |
+| genesis            | GV70                         | GV70 AWD 2027 3.5L                                        |         8 |  34 | partial |
+| genesis            | GV70                         | Electrified GV70 AWD 2027                                 |         7 |  34 | partial |
+| genesis            | GV70                         | GV70 AWD (5 Mode) 2026                                    |         8 |  34 | partial |
+| genesis            | GV70                         | GV70 AWD (4 Mode) 2026                                    |         8 |  34 | partial |
+| genesis            | GV70                         | GV70 AWD 2026                                             |         8 |  34 | partial |
+| genesis            | GV70                         | Electrified GV70 AWD (19 inch Wheels) 2026                |         7 |  34 | partial |
+| genesis            | GV70                         | Electrified GV70 AWD (20 inch Wheels) 2026                |         7 |  34 | partial |
+| genesis            | GV80                         | GV80 RWD 2027                                             |         8 |  34 | partial |
+| genesis            | GV80                         | GV80 AWD 2027                                             |         8 |  34 | partial |
+| genesis            | GV80                         | GV80 AWD 2027 3.5L                                        |         8 |  34 | partial |
+| genesis            | GV80                         | GV80 MHEV 2027                                            |         9 |  34 | partial |
+| genesis            | GV80                         | GV80 RWD 2026                                             |         8 |  34 | partial |
+| genesis            | GV80                         | GV80 AWD 2026                                             |         8 |  34 | partial |
+| genesis            | GV80                         | GV80 AWD 2026 3.5L                                        |         8 |  34 | partial |
+| genesis            | GV80                         | GV80 MHEV 2026                                            |         9 |  34 | partial |
+| gmc                | Acadia                       | Acadia FWD 2027                                           |         8 |  34 | partial |
+| gmc                | Acadia                       | Acadia AWD 2027                                           |         8 |  34 | partial |
+| gmc                | Acadia                       | Acadia FWD 2026                                           |         8 |  34 | partial |
+| gmc                | Acadia                       | Acadia AWD 2026                                           |         8 |  34 | partial |
+| gmc                | Canyon                       | Canyon 2WD 2027                                           |         8 |  34 | partial |
+| gmc                | Canyon                       | Canyon 4WD 2027                                           |         7 |  34 | partial |
+| gmc                | Canyon                       | Canyon AT4X 4WD 2027                                      |         7 |  34 | partial |
+| gmc                | Canyon                       | Canyon AT4X AEV 4WD 2027                                  |         7 |  34 | partial |
+| gmc                | Canyon                       | Canyon AT4X AEV 4WD 2026                                  |         7 |  34 | partial |
+| gmc                | Canyon                       | Canyon AT4X 4WD 2026                                      |         7 |  34 | partial |
+| gmc                | Canyon                       | Canyon 4WD 2026                                           |         7 |  34 | partial |
+| gmc                | Canyon                       | Canyon 2WD 2026                                           |         8 |  34 | partial |
+| gmc                | Hummer EV                    | Hummer EV Pickup 2X 2025                                  |         7 |  34 | partial |
+| gmc                | Hummer EV                    | Hummer EV Pickup 3X 2025                                  |         7 |  34 | partial |
+| gmc                | Hummer EV                    | Hummer EV Pickup MT Tires 2X 2025                         |         7 |  34 | partial |
+| gmc                | Hummer EV                    | Hummer EV Pickup MT Tires 3X 2025                         |         7 |  34 | partial |
+| gmc                | Hummer EV                    | Hummer EV SUV 2X 2025                                     |         7 |  34 | partial |
+| gmc                | Hummer EV                    | Hummer EV SUV 3X 2025                                     |         7 |  34 | partial |
+| gmc                | Hummer EV                    | Hummer EV SUV MT Tires 2X 2025                            |         7 |  34 | partial |
+| gmc                | Hummer EV                    | Hummer EV SUV MT Tires 3X 2025                            |         7 |  34 | partial |
+| gmc                | Sierra                       | Sierra 2WD 2027                                           |         8 |  34 | partial |
+| gmc                | Sierra                       | Sierra 2WD 2027 3.0L                                      |         8 |  34 | partial |
+| gmc                | Sierra                       | Sierra 4WD 2027                                           |         7 |  34 | partial |
+| gmc                | Sierra                       | Sierra Mud Terrain Tires 4WD 2027                         |         7 |  34 | partial |
+| gmc                | Sierra                       | Sierra 4WD 2027 6.6L                                      |         7 |  34 | partial |
+| gmc                | Sierra                       | Sierra 4WD AT4X 2027                                      |         7 |  34 | partial |
+| gmc                | Sierra                       | Sierra 4WD 2027 3.0L                                      |         7 |  34 | partial |
+| gmc                | Sierra                       | Sierra Mud Terrain Tires 4WD 2027 3.0L                    |         7 |  34 | partial |
+| gmc                | Terrain                      | Terrain FWD 2027                                          |         8 |  34 | partial |
+| gmc                | Terrain                      | Terrain AWD 2027                                          |         8 |  34 | partial |
+| gmc                | Terrain                      | Terrain AWD Denali/AT4 2027                               |         8 |  34 | partial |
+| gmc                | Terrain                      | Terrain FWD 2026                                          |         8 |  34 | partial |
+| gmc                | Terrain                      | Terrain AWD 2026                                          |         8 |  34 | partial |
+| gmc                | Terrain                      | Terrain AWD Denali/AT4 2026                               |         8 |  34 | partial |
+| gmc                | Yukon                        | Yukon 2WD 2027                                            |         8 |  34 | partial |
+| gmc                | Yukon                        | Yukon XL 2WD 2027                                         |         8 |  34 | partial |
+| gmc                | Yukon                        | Yukon 2WD 2027 5.3L                                       |         8 |  34 | partial |
+| gmc                | Yukon                        | Yukon XL 2WD 2027 5.3L                                    |         8 |  34 | partial |
+| gmc                | Yukon                        | Yukon XL 2WD 2027 3.0L                                    |         8 |  34 | partial |
+| gmc                | Yukon                        | Yukon 2WD 2027 3.0L                                       |         8 |  34 | partial |
+| gmc                | Yukon                        | Yukon 4WD 2027                                            |         7 |  34 | partial |
+| gmc                | Yukon                        | Yukon XL 4WD 2027                                         |         7 |  34 | partial |
+| honda              | Accord                       | Accord SE 2026                                            |         8 |  34 | partial |
+| honda              | Accord                       | Accord Hybrid Sport/Touring 2026                          |         9 |  34 | partial |
+| honda              | Accord                       | Accord 2026                                               |         8 |  34 | partial |
+| honda              | Accord                       | Accord Hybrid 2026                                        |         9 |  34 | partial |
+| honda              | Accord                       | Accord Hybrid Sport/Touring 2025                          |         9 |  34 | partial |
+| honda              | Accord                       | Accord 2025                                               |         8 |  34 | partial |
+| honda              | Accord                       | Accord Hybrid 2025                                        |         9 |  34 | partial |
+| honda              | Civic                        | Civic 4Dr 2027                                            |         8 |  34 | partial |
+| honda              | Civic                        | Civic 4Dr 2027 2.0L                                       |         9 |  34 | partial |
+| honda              | Civic                        | Civic 5Dr 2027                                            |         8 |  34 | partial |
+| honda              | Civic                        | Civic 5Dr 2027 2.0L                                       |         9 |  34 | partial |
+| honda              | Civic                        | Civic 5Dr 2027 2.0L Front-Wheel Drive                     |         8 |  34 | partial |
+| honda              | Civic                        | Civic 4Dr 2026                                            |         8 |  34 | partial |
+| honda              | Civic                        | Civic 4Dr 2026 2.0L                                       |         8 |  34 | partial |
+| honda              | Civic                        | Civic 4Dr 2026 2.0L Front-Wheel Drive                     |         8 |  34 | partial |
+| honda              | Clarity                      | Clarity Plug-in Hybrid 2021                               |         9 |  34 | partial |
+| honda              | Clarity                      | Clarity FCV 2021                                          |         7 |  34 | partial |
+| honda              | Clarity                      | Clarity Plug-in Hybrid 2020                               |         9 |  34 | partial |
+| honda              | Clarity                      | Clarity FCV 2020                                          |         7 |  34 | partial |
+| honda              | CR-V                         | CR-V FWD 2027                                             |         8 |  34 | partial |
+| honda              | CR-V                         | CR-V FWD 2027 2.0L                                        |         9 |  34 | partial |
+| honda              | CR-V                         | CR-V AWD 2027                                             |         8 |  34 | partial |
+| honda              | CR-V                         | CR-V AWD 2027 2.0L                                        |         9 |  34 | partial |
+| honda              | CR-V                         | CR-V AWD TrailSport 2027                                  |         9 |  34 | partial |
+| honda              | CR-V                         | CR-V FWD 2026                                             |         8 |  34 | partial |
+| honda              | CR-V                         | CR-V FWD 2026 2.0L                                        |         9 |  34 | partial |
+| honda              | CR-V                         | CR-V AWD 2026                                             |         8 |  34 | partial |
+| honda              | Fit                          | Fit 2020                                                  |         8 |  34 | partial |
+| honda              | Fit                          | Fit 2020 1.5L                                             |         8 |  34 | partial |
+| honda              | Fit                          | Fit 2020 1.5L Front-Wheel Drive                           |         8 |  34 | partial |
+| honda              | Fit                          | Fit 2019                                                  |         8 |  34 | partial |
+| honda              | Fit                          | Fit 2019 1.5L                                             |         8 |  34 | partial |
+| honda              | Fit                          | Fit 2019 1.5L Front-Wheel Drive                           |         8 |  34 | partial |
+| honda              | HR-V                         | HR-V AWD 2027                                             |         8 |  34 | partial |
+| honda              | HR-V                         | HR-V FWD 2027                                             |         8 |  34 | partial |
+| honda              | HR-V                         | HR-V AWD 2026                                             |         8 |  34 | partial |
+| honda              | HR-V                         | HR-V FWD 2026                                             |         8 |  34 | partial |
+| honda              | Insight                      | Insight Touring 2022                                      |         9 |  34 | partial |
+| honda              | Insight                      | Insight 2022                                              |         9 |  34 | partial |
+| honda              | Insight                      | Insight Touring 2021                                      |         9 |  34 | partial |
+| honda              | Insight                      | Insight 2021                                              |         9 |  34 | partial |
+| honda              | Odyssey                      | Odyssey 2027                                              |         8 |  34 | partial |
+| honda              | Odyssey                      | Odyssey 2026                                              |         8 |  34 | partial |
+| honda              | Passport                     | Passport AWD 2027                                         |         8 |  34 | partial |
+| honda              | Passport                     | Passport AWD Trailsport 2027                              |         8 |  34 | partial |
+| honda              | Passport                     | Passport AWD 2026                                         |         8 |  34 | partial |
+| honda              | Passport                     | Passport AWD Trailsport 2026                              |         8 |  34 | partial |
+| honda              | Pilot                        | Pilot FWD 2026                                            |         8 |  34 | partial |
+| honda              | Pilot                        | Pilot AWD 2026                                            |         8 |  34 | partial |
+| honda              | Pilot                        | Pilot AWD Touring/Elite/Black 2026                        |         8 |  34 | partial |
+| honda              | Pilot                        | Pilot AWD TrailSport 2026                                 |         8 |  34 | partial |
+| honda              | Pilot                        | Pilot FWD 2025                                            |         8 |  34 | partial |
+| honda              | Pilot                        | Pilot AWD 2025                                            |         8 |  34 | partial |
+| honda              | Pilot                        | Pilot AWD Touring/Elite/Black 2025                        |         8 |  34 | partial |
+| honda              | Pilot                        | Pilot AWD TrailSport 2025                                 |         8 |  34 | partial |
+| honda              | Prelude                      | Prelude 2027                                              |         9 |  34 | partial |
+| honda              | Prelude                      | Prelude 2026                                              |         9 |  34 | partial |
+| honda              | Prologue                     | Prologue AWD Touring 2026                                 |         7 |  34 | partial |
+| honda              | Prologue                     | Prologue AWD Elite 2026                                   |         7 |  34 | partial |
+| honda              | Prologue                     | Prologue FWD 2026                                         |         7 |  34 | partial |
+| honda              | Prologue                     | Prologue AWD Touring 2025                                 |         7 |  34 | partial |
+| honda              | Prologue                     | Prologue AWD Elite 2025                                   |         7 |  34 | partial |
+| honda              | Prologue                     | Prologue FWD 2025                                         |         7 |  34 | partial |
+| honda              | Ridgeline                    | Ridgeline AWD 2026                                        |         8 |  34 | partial |
+| honda              | Ridgeline                    | Ridgeline AWD TrailSport 2026                             |         8 |  34 | partial |
+| honda              | Ridgeline                    | Ridgeline AWD 2025                                        |         8 |  34 | partial |
+| honda              | Ridgeline                    | Ridgeline AWD TrailSport 2025                             |         8 |  34 | partial |
+| hyundai            | Accent                       | Accent 2022                                               |         8 |  34 | partial |
+| hyundai            | Accent                       | Accent 2021                                               |         8 |  34 | partial |
+| hyundai            | Accent                       | Accent 2021 1.6L                                          |         8 |  34 | partial |
+| hyundai            | Elantra                      | Elantra non-ISG 2026                                      |         8 |  34 | partial |
+| hyundai            | Elantra                      | Elantra w/Stop-Start 2026                                 |         8 |  34 | partial |
+| hyundai            | Elantra                      | Elantra 2026                                              |         8 |  34 | partial |
+| hyundai            | Elantra                      | Elantra Hybrid 2026                                       |         9 |  34 | partial |
+| hyundai            | Elantra                      | Elantra Hybrid Blue 2026                                  |         9 |  34 | partial |
+| hyundai            | Elantra                      | Elantra N 2026                                            |         8 |  34 | partial |
+| hyundai            | Elantra                      | Elantra N 2026 2.0L                                       |         8 |  34 | partial |
+| hyundai            | Elantra                      | Elantra 2025                                              |         8 |  34 | partial |
+| hyundai            | Ioniq 5                      | Ioniq 5 AWD (19inch Wheels) 2027                          |         7 |  34 | partial |
+| hyundai            | Ioniq 5                      | Ioniq 5 AWD (20inch Wheels) 2027                          |         7 |  34 | partial |
+| hyundai            | Ioniq 5                      | Ioniq 5 AWD XRT 2027                                      |         7 |  34 | partial |
+| hyundai            | Ioniq 5                      | Ioniq 5 RWD 2027                                          |         7 |  34 | partial |
+| hyundai            | Ioniq 5                      | Ioniq 5 Standard range 2027                               |         7 |  34 | partial |
+| hyundai            | Ioniq 5                      | Ioniq 5 Robo taxi 2027                                    |         7 |  34 | partial |
+| hyundai            | Ioniq 5                      | Ioniq 5 RWD 2026                                          |         7 |  34 | partial |
+| hyundai            | Ioniq 5                      | Ioniq 5 Standard range 2026                               |         7 |  34 | partial |
+| hyundai            | Ioniq 6                      | Ioniq 6 N 2027                                            |         7 |  34 | partial |
+| hyundai            | Ioniq 6                      | Ioniq 6 AWD (18 inch Wheels) 2025                         |         7 |  34 | partial |
+| hyundai            | Ioniq 6                      | Ioniq 6 RWD (18 inch Wheels) 2025                         |         7 |  34 | partial |
+| hyundai            | Ioniq 6                      | Ioniq 6 RWD (20 inch Wheels) 2025                         |         7 |  34 | partial |
+| hyundai            | Ioniq 6                      | Ioniq 6 Standard Range 2025                               |         7 |  34 | partial |
+| hyundai            | Ioniq 6                      | Ioniq 6 AWD (20 inch Wheels) 2025                         |         7 |  34 | partial |
+| hyundai            | Ioniq 9                      | Ioniq 9 RWD 2027                                          |         7 |  34 | partial |
+| hyundai            | Ioniq 9                      | Ioniq 9 AWD 2027                                          |         7 |  34 | partial |
+| hyundai            | Ioniq 9                      | Ioniq 9 AWD Performance 2027                              |         7 |  34 | partial |
+| hyundai            | Ioniq 9                      | Ioniq 9 RWD 2026                                          |         7 |  34 | partial |
+| hyundai            | Ioniq 9                      | Ioniq 9 AWD 2026                                          |         7 |  34 | partial |
+| hyundai            | Ioniq 9                      | Ioniq 9 AWD Performance 2026                              |         7 |  34 | partial |
+| hyundai            | Ioniq                        | Ioniq 2022                                                |         9 |  34 | partial |
+| hyundai            | Ioniq                        | Ioniq Blue 2022                                           |         9 |  34 | partial |
+| hyundai            | Ioniq                        | Ioniq Plug-in Hybrid 2022                                 |         9 |  34 | partial |
+| hyundai            | Ioniq                        | Ioniq 2021                                                |         9 |  34 | partial |
+| hyundai            | Ioniq                        | Ioniq Blue 2021                                           |         9 |  34 | partial |
+| hyundai            | Ioniq                        | Ioniq Plug-in Hybrid 2021                                 |         9 |  34 | partial |
+| hyundai            | Ioniq                        | Ioniq Electric 2021                                       |         7 |  34 | partial |
+| hyundai            | Kona                         | Kona FWD 2027                                             |         8 |  34 | partial |
+| hyundai            | Kona                         | Kona FWD 2027 2.0L                                        |         8 |  34 | partial |
+| hyundai            | Kona                         | Kona AWD 2027                                             |         8 |  34 | partial |
+| hyundai            | Kona                         | Kona AWD 2027 2.0L                                        |         8 |  34 | partial |
+| hyundai            | Kona                         | Kona FWD SX2 1.6T 8AT FWD 2026                            |         8 |  34 | partial |
+| hyundai            | Kona                         | Kona FWD 2026                                             |         8 |  34 | partial |
+| hyundai            | Kona                         | Kona FWD w/Stop-Start 2026                                |         8 |  34 | partial |
+| hyundai            | Kona                         | Kona AWD SX2 1.6T 8AT AWD 2026                            |         8 |  34 | partial |
+| hyundai            | Nexo                         | Nexo Blue 2027                                            |         7 |  34 | partial |
+| hyundai            | Nexo                         | Nexo 2026                                                 |         7 |  34 | partial |
+| hyundai            | Nexo                         | Nexo Blue 2026                                            |         7 |  34 | partial |
+| hyundai            | Palisade                     | Palisade Hybrid FWD 2027                                  |         9 |  34 | partial |
+| hyundai            | Palisade                     | Palisade Hybrid FWD Blue 2027                             |         9 |  34 | partial |
+| hyundai            | Palisade                     | Palisade Hybrid AWD 2027                                  |         9 |  34 | partial |
+| hyundai            | Palisade                     | Palisade FWD 2027                                         |         8 |  34 | partial |
+| hyundai            | Palisade                     | Palisade AWD 2027                                         |         8 |  34 | partial |
+| hyundai            | Palisade                     | Palisade XRT Pro 2027                                     |         8 |  34 | partial |
+| hyundai            | Palisade                     | Palisade FWD 2026                                         |         8 |  34 | partial |
+| hyundai            | Palisade                     | Palisade Hybrid FWD Blue 2026                             |         9 |  34 | partial |
+| hyundai            | Santa Cruz                   | Santa Cruz FWD 2027                                       |         8 |  34 | partial |
+| hyundai            | Santa Cruz                   | Santa Cruz AWD 2027                                       |         8 |  34 | partial |
+| hyundai            | Santa Cruz                   | Santa Cruz XRT AWD 2027                                   |         8 |  34 | partial |
+| hyundai            | Santa Cruz                   | Santa Cruz FWD 2026                                       |         8 |  34 | partial |
+| hyundai            | Santa Cruz                   | Santa Cruz AWD NX4 OB 2.5 AWD 8AT 2026                    |         8 |  34 | partial |
+| hyundai            | Santa Cruz                   | Santa Cruz AWD NX4 OB 2.5T AWD 8AT 2026                   |         8 |  34 | partial |
+| hyundai            | Santa Cruz                   | Santa Cruz XRT AWD 2026                                   |         8 |  34 | partial |
+| hyundai            | Santa Fe                     | Santa Fe Hybrid FWD 2027                                  |         9 |  34 | partial |
+| hyundai            | Santa Fe                     | Santa Fe FWD 2027                                         |         8 |  34 | partial |
+| hyundai            | Santa Fe                     | Santa Fe Hybrid AWD 2027                                  |         9 |  34 | partial |
+| hyundai            | Santa Fe                     | Santa Fe AWD XRT 2027                                     |         8 |  34 | partial |
+| hyundai            | Santa Fe                     | Santa Fe AWD 2027                                         |         8 |  34 | partial |
+| hyundai            | Santa Fe                     | Santa Fe Hybrid FWD 2026                                  |         9 |  34 | partial |
+| hyundai            | Santa Fe                     | Santa Fe FWD 2026                                         |         8 |  34 | partial |
+| hyundai            | Santa Fe                     | Santa Fe Hybrid AWD 2026                                  |         9 |  34 | partial |
+| hyundai            | Sonata                       | Sonata AWD 2027                                           |         8 |  34 | partial |
+| hyundai            | Sonata                       | Sonata FWD 2027                                           |         8 |  34 | partial |
+| hyundai            | Sonata                       | Sonata FWD w/Stop-Start 2027                              |         8 |  34 | partial |
+| hyundai            | Sonata                       | Sonata FWD 2027 2.5L                                      |         8 |  34 | partial |
+| hyundai            | Sonata                       | Sonata Hybrid 2027                                        |         9 |  34 | partial |
+| hyundai            | Sonata                       | Sonata Hybrid Blue 2027                                   |         9 |  34 | partial |
+| hyundai            | Sonata                       | Sonata AWD 2026                                           |         8 |  34 | partial |
+| hyundai            | Sonata                       | Sonata FWD 2026                                           |         8 |  34 | partial |
+| hyundai            | Tucson                       | Tucson FWD 2026                                           |         8 |  34 | partial |
+| hyundai            | Tucson                       | Tucson Hybrid 2026                                        |         9 |  34 | partial |
+| hyundai            | Tucson                       | Tucson Hybrid Blue 2026                                   |         9 |  34 | partial |
+| hyundai            | Tucson                       | Tucson AWD 2026                                           |         8 |  34 | partial |
+| hyundai            | Tucson                       | Tucson Plug-in Hybrid 2026                                |         9 |  34 | partial |
+| hyundai            | Tucson                       | Tucson Hybrid 2026 1.6L                                   |         9 |  34 | partial |
+| hyundai            | Tucson                       | Tucson FWD 2025                                           |         8 |  34 | partial |
+| hyundai            | Tucson                       | Tucson AWD 2025                                           |         8 |  34 | partial |
+| hyundai            | Veloster                     | Veloster N 2022                                           |         8 |  34 | partial |
+| hyundai            | Veloster                     | Veloster N 2022 2.0L                                      |         8 |  34 | partial |
+| hyundai            | Veloster                     | Veloster 2021                                             |         8 |  34 | partial |
+| hyundai            | Veloster                     | Veloster 2021 2.0L                                        |         8 |  34 | partial |
+| hyundai            | Veloster                     | Veloster 2021 1.6L                                        |         8 |  34 | partial |
+| hyundai            | Veloster                     | Veloster 2021 1.6L Front-Wheel Drive                      |         8 |  34 | partial |
+| hyundai            | Veloster                     | Veloster N 2021                                           |         8 |  34 | partial |
+| hyundai            | Veloster                     | Veloster N 2021 2.0L                                      |         8 |  34 | partial |
+| hyundai            | Venue                        | Venue 2027                                                |         8 |  34 | partial |
+| hyundai            | Venue                        | Venue 2026                                                |         8 |  34 | partial |
+| ineos-automotive   | Grenadier                    | Grenadier 2026                                            |         7 |  34 | partial |
+| ineos-automotive   | Grenadier                    | Grenadier Trialmaster Edition 2026                        |         7 |  34 | partial |
+| ineos-automotive   | Grenadier                    | Grenadier 2025                                            |         7 |  34 | partial |
+| ineos-automotive   | Grenadier                    | Grenadier Trialmaster Edition 2025                        |         7 |  34 | partial |
+| infiniti           | Q50                          | Q50 2024                                                  |         8 |  34 | partial |
+| infiniti           | Q50                          | Q50 AWD 2024                                              |         8 |  34 | partial |
+| infiniti           | Q50                          | Q50 Red Sport 2024                                        |         8 |  34 | partial |
+| infiniti           | Q50                          | Q50 Red Sport AWD 2024                                    |         8 |  34 | partial |
+| infiniti           | Q50                          | Q50 2023                                                  |         8 |  34 | partial |
+| infiniti           | Q50                          | Q50 AWD 2023                                              |         8 |  34 | partial |
+| infiniti           | Q50                          | Q50 Red Sport 2023                                        |         8 |  34 | partial |
+| infiniti           | Q50                          | Q50 Red Sport AWD 2023                                    |         8 |  34 | partial |
+| infiniti           | Q60                          | Q60 2022                                                  |         8 |  34 | partial |
+| infiniti           | Q60                          | Q60 Red Sport 2022                                        |         8 |  34 | partial |
+| infiniti           | Q60                          | Q60 Red Sport AWD 2022                                    |         8 |  34 | partial |
+| infiniti           | Q60                          | Q60 AWD 2022                                              |         8 |  34 | partial |
+| infiniti           | Q60                          | Q60 2021                                                  |         8 |  34 | partial |
+| infiniti           | Q60                          | Q60 Red Sport 2021                                        |         8 |  34 | partial |
+| infiniti           | Q60                          | Q60 Red Sport AWD 2021                                    |         8 |  34 | partial |
+| infiniti           | Q60                          | Q60 AWD 2021                                              |         8 |  34 | partial |
+| infiniti           | Q70                          | Q70                                                       |         8 |  34 | partial |
+| infiniti           | Q70                          | Q70 AWD                                                   |         8 |  34 | partial |
+| infiniti           | Q70                          | Q70 2019 3.7L                                             |         8 |  34 | partial |
+| infiniti           | Q70                          | Q70 AWD 2019 3.7L                                         |         8 |  34 | partial |
+| infiniti           | QX30                         | QX30                                                      |         8 |  34 | partial |
+| infiniti           | QX30                         | QX30 AWD                                                  |         8 |  34 | partial |
+| infiniti           | QX50                         | QX50 2025                                                 |         8 |  34 | partial |
+| infiniti           | QX50                         | QX50 AWD 2025                                             |         8 |  34 | partial |
+| infiniti           | QX50                         | QX50 2024                                                 |         8 |  34 | partial |
+| infiniti           | QX50                         | QX50 AWD 2024                                             |         8 |  34 | partial |
+| infiniti           | QX55                         | QX55 AWD 2025                                             |         8 |  34 | partial |
+| infiniti           | QX55                         | QX55 AWD 2024                                             |         8 |  34 | partial |
+| infiniti           | QX60                         | QX60 FWD 2027                                             |         8 |  34 | partial |
+| infiniti           | QX60                         | QX60 AWD 2027                                             |         8 |  34 | partial |
+| infiniti           | QX60                         | QX60 FWD 2026                                             |         8 |  34 | partial |
+| infiniti           | QX60                         | QX60 AWD 2026                                             |         8 |  34 | partial |
+| infiniti           | QX65                         | QX65 AWD                                                  |         8 |  34 | partial |
+| infiniti           | QX80                         | QX80 2WD 2027                                             |         8 |  34 | partial |
+| infiniti           | QX80                         | QX80 4WD 2027                                             |         7 |  34 | partial |
+| infiniti           | QX80                         | QX80 2WD 2026                                             |         8 |  34 | partial |
+| infiniti           | QX80                         | QX80 4WD 2026                                             |         7 |  34 | partial |
+| jaguar             | E-Pace                       | E-Pace 2024                                               |         8 |  34 | partial |
+| jaguar             | E-Pace                       | E-Pace 2023                                               |         8 |  34 | partial |
+| jaguar             | F-Pace                       | F-Pace 2026                                               |         8 |  34 | partial |
+| jaguar             | F-Pace                       | F-Pace MHEV 2026                                          |         8 |  34 | partial |
+| jaguar             | F-Pace                       | F-Pace SVR 2026                                           |         8 |  34 | partial |
+| jaguar             | F-Pace                       | F-Pace 2025                                               |         8 |  34 | partial |
+| jaguar             | F-Pace                       | F-Pace SVR 2025                                           |         8 |  34 | partial |
+| jaguar             | F-Pace                       | F-Pace MHEV 2025                                          |         8 |  34 | partial |
+| jaguar             | F-Type                       | F-Type R AWD Coupe 2024                                   |         8 |  34 | partial |
+| jaguar             | F-Type                       | F-Type R AWD Convertible 2024                             |         8 |  34 | partial |
+| jaguar             | F-Type                       | F-Type P450 RWD Coupe 2024                                |         8 |  34 | partial |
+| jaguar             | F-Type                       | F-Type P450 RWD Convertible 2024                          |         8 |  34 | partial |
+| jaguar             | F-Type                       | F-Type P450 AWD R-Dynamic Coupe 2024                      |         8 |  34 | partial |
+| jaguar             | F-Type                       | F-Type P450 AWD R-Dynamic Convertible 2024                |         8 |  34 | partial |
+| jaguar             | F-Type                       | F-Type R AWD Coupe 2023                                   |         8 |  34 | partial |
+| jaguar             | F-Type                       | F-Type R AWD Convertible 2023                             |         8 |  34 | partial |
+| jaguar             | I-Pace                       | I-Pace EV400 (20 inch tires) 2024                         |         6 |  34 | partial |
+| jaguar             | I-Pace                       | I-Pace EV400 (22 inch tires) 2024                         |         6 |  34 | partial |
+| jaguar             | I-Pace                       | I-Pace EV400 (20 inch tires) 2023                         |         6 |  34 | partial |
+| jaguar             | I-Pace                       | I-Pace EV400 (22 inch tires) 2023                         |         6 |  34 | partial |
+| jaguar             | XE                           | XE P250 2021                                              |         8 |  34 | partial |
+| jaguar             | XE                           | XE P250 AWD 2021                                          |         8 |  34 | partial |
+| jaguar             | XE                           | XE P300 AWD 2021                                          |         8 |  34 | partial |
+| jaguar             | XE                           | XE 2020                                                   |         8 |  34 | partial |
+| jaguar             | XE                           | XE 30t 2020                                               |         8 |  34 | partial |
+| jaguar             | XE                           | XE AWD 2020                                               |         8 |  34 | partial |
+| jaguar             | XE                           | XE AWD 30t 2020                                           |         8 |  34 | partial |
+| jaguar             | XF                           | XF P250 2024                                              |         8 |  34 | partial |
+| jaguar             | XF                           | XF P300 AWD 2024                                          |         8 |  34 | partial |
+| jaguar             | XF                           | XF P250 2023                                              |         8 |  34 | partial |
+| jaguar             | XF                           | XF P250 AWD 2023                                          |         8 |  34 | partial |
+| jaguar             | XF                           | XF P300 AWD 2023                                          |         8 |  34 | partial |
+| jaguar             | XJ                           | XJ                                                        |         8 |  34 | partial |
+| jaguar             | XJ                           | XJ AWD                                                    |         8 |  34 | partial |
+| jaguar             | XJ                           | XJL AWD                                                   |         8 |  34 | partial |
+| jaguar             | XJ                           | XJL                                                       |         8 |  34 | partial |
+| jaguar             | XJ                           | XJ 2019 5.0L                                              |         8 |  34 | partial |
+| jaguar             | XJ                           | XJL 2019 5.0L                                             |         8 |  34 | partial |
+| jeep               | Cherokee                     | Cherokee AWD 2026                                         |         9 |  34 | partial |
+| jeep               | Cherokee                     | Cherokee 4WD 2023                                         |         8 |  34 | partial |
+| jeep               | Cherokee                     | Cherokee Trailhawk 4WD 2023                               |         8 |  34 | partial |
+| jeep               | Compass                      | Compass 4WD 2027                                          |         8 |  34 | partial |
+| jeep               | Compass                      | Compass 4WD 2026                                          |         8 |  34 | partial |
+| jeep               | Gladiator Pickup             | Gladiator Pickup 4WD                                      |         7 |  34 | partial |
+| jeep               | Gladiator Pickup             | Gladiator Pickup 4WD 2020 3.6L                            |         7 |  34 | partial |
+| jeep               | Gladiator                    | Gladiator 4WD 2027                                        |         7 |  34 | partial |
+| jeep               | Gladiator                    | Gladiator 4WD 2027 3.6L                                   |         7 |  34 | partial |
+| jeep               | Gladiator                    | Gladiator 4WD 2026                                        |         7 |  34 | partial |
+| jeep               | Grand Cherokee               | Grand Cherokee L 2WD 2027                                 |         8 |  34 | partial |
+| jeep               | Grand Cherokee               | Grand Cherokee L 2WD 2027 3.6L                            |         8 |  34 | partial |
+| jeep               | Grand Cherokee               | Grand Cherokee 2WD 2027                                   |         8 |  34 | partial |
+| jeep               | Grand Cherokee               | Grand Cherokee 2WD 2027 3.6L                              |         8 |  34 | partial |
+| jeep               | Grand Cherokee               | Grand Cherokee L 4WD 2027                                 |         8 |  34 | partial |
+| jeep               | Grand Cherokee               | Grand Cherokee 4WD 2027                                   |         8 |  34 | partial |
+| jeep               | Grand Cherokee               | Grand Cherokee L 4WD 2027 3.6L                            |         8 |  34 | partial |
+| jeep               | Grand Cherokee               | Grand Cherokee 4WD 2027 3.6L                              |         8 |  34 | partial |
+| jeep               | Grand Wagoneer               | Grand Wagoneer 2WD 2027                                   |         8 |  34 | partial |
+| jeep               | Grand Wagoneer               | Grand Wagoneer L 2WD 2027                                 |         8 |  34 | partial |
+| jeep               | Grand Wagoneer               | Grand Wagoneer 4WD 2027                                   |         8 |  34 | partial |
+| jeep               | Grand Wagoneer               | Grand Wagoneer L 4WD 2027                                 |         8 |  34 | partial |
+| jeep               | Grand Wagoneer               | Grand Wagoneer 2WD 2026                                   |         8 |  34 | partial |
+| jeep               | Grand Wagoneer               | Grand Wagoneer L 2WD 2026                                 |         8 |  34 | partial |
+| jeep               | Grand Wagoneer               | Grand Wagoneer 4WD 2026                                   |         8 |  34 | partial |
+| jeep               | Grand Wagoneer               | Grand Wagoneer L 4WD 2026                                 |         8 |  34 | partial |
+| jeep               | Recon                        | Recon MOAB 4WD                                            |         7 |  34 | partial |
+| jeep               | Renegade                     | Renegade 4WD 2023                                         |         8 |  34 | partial |
+| jeep               | Renegade                     | Renegade Trailhawk 4WD 2023                               |         8 |  34 | partial |
+| jeep               | Renegade                     | Renegade 4WD 2022                                         |         8 |  34 | partial |
+| jeep               | Renegade                     | Renegade 2WD 2022                                         |         8 |  34 | partial |
+| jeep               | Renegade                     | Renegade Trailhawk 4WD 2022                               |         8 |  34 | partial |
+| jeep               | Wagoneer                     | Wagoneer S AWD (Falken tire) 2026                         |         7 |  34 | partial |
+| jeep               | Wagoneer                     | Wagoneer S AWD (Pirelli tire) 2026                        |         7 |  34 | partial |
+| jeep               | Wagoneer                     | Wagoneer 2WD 2025                                         |         8 |  34 | partial |
+| jeep               | Wagoneer                     | Wagoneer L 2WD 2025                                       |         8 |  34 | partial |
+| jeep               | Wagoneer                     | Wagoneer 4WD 2025                                         |         8 |  34 | partial |
+| jeep               | Wagoneer                     | Wagoneer L 4WD 2025                                       |         8 |  34 | partial |
+| jeep               | Wagoneer                     | Wagoneer S AWD (Falken tire) 2025                         |         7 |  34 | partial |
+| jeep               | Wagoneer                     | Wagoneer S AWD (Pirelli tire) 2025                        |         7 |  34 | partial |
+| jeep               | Wrangler                     | Wrangler 4dr 4WD 2027                                     |         7 |  34 | partial |
+| jeep               | Wrangler                     | Wrangler 4dr 4WD 2027 3.6L                                |         7 |  34 | partial |
+| jeep               | Wrangler                     | Wrangler 4dr 4WD 2027 3.6L 4-Wheel Drive                  |         7 |  34 | partial |
+| jeep               | Wrangler                     | Wrangler 4dr 4WD 2027 6.4L                                |         7 |  34 | partial |
+| jeep               | Wrangler                     | Wrangler 2dr 4WD 2027                                     |         7 |  34 | partial |
+| jeep               | Wrangler                     | Wrangler 2dr 4WD 2027 3.6L                                |         7 |  34 | partial |
+| jeep               | Wrangler                     | Wrangler 4dr 4WD 2027 3.6L 6-cyl 4-Wheel Drive            |         7 |  34 | partial |
+| jeep               | Wrangler                     | Wrangler 4dr 4WD 2027 EPA 51173                           |         7 |  34 | partial |
+| kandi              | K27                          | K27                                                       |         7 |  34 | partial |
+| karma              | GS-6                         | GS-6 (21-inch wheels)                                     |         9 |  34 | partial |
+| karma              | GS-6                         | GS-6 (22-inch wheels)                                     |         9 |  34 | partial |
+| karma              | Revero                       | Revero GT (21-inch wheels) 2020                           |         9 |  34 | partial |
+| karma              | Revero                       | Revero 2019                                               |         9 |  34 | partial |
+| kia                | Cadenza                      | Cadenza 2020                                              |         8 |  34 | partial |
+| kia                | Cadenza                      | Cadenza 2019                                              |         8 |  34 | partial |
+| kia                | Carnival                     | Carnival 2027                                             |         8 |  34 | partial |
+| kia                | Carnival                     | Carnival Hybrid 2027                                      |         9 |  34 | partial |
+| kia                | Carnival                     | Carnival 2026                                             |         8 |  34 | partial |
+| kia                | Carnival                     | Carnival Hybrid 2026                                      |         9 |  34 | partial |
+| kia                | EV3                          | EV3 Long Range AWD                                        |         7 |  34 | partial |
+| kia                | EV3                          | EV3 Long Range FWD                                        |         7 |  34 | partial |
+| kia                | EV3                          | EV3 Long Range GT AWD                                     |         7 |  34 | partial |
+| kia                | EV3                          | EV3 Standard Range FWD                                    |         7 |  34 | partial |
+| kia                | EV6                          | EV6 Long Range AWD (19 inch Wheels) 2027                  |         7 |  34 | partial |
+| kia                | EV6                          | EV6 Long Range AWD (20 inch Wheels) 2027                  |         7 |  34 | partial |
+| kia                | EV6                          | EV6 Long Range RWD 2027                                   |         7 |  34 | partial |
+| kia                | EV6                          | EV6 Standard Range RWD 2027                               |         7 |  34 | partial |
+| kia                | EV6                          | EV6 AWD GT 2026                                           |         7 |  34 | partial |
+| kia                | EV6                          | EV6 Long Range AWD (19 inch Wheels) 2026                  |         7 |  34 | partial |
+| kia                | EV6                          | EV6 Long Range AWD (20 inch Wheels) 2026                  |         7 |  34 | partial |
+| kia                | EV6                          | EV6 Long Range RWD 2026                                   |         7 |  34 | partial |
+| kia                | EV9                          | EV9 Long Range AWD 2027                                   |         7 |  34 | partial |
+| kia                | EV9                          | EV9 Long Range AWD GT-Line 2027                           |         7 |  34 | partial |
+| kia                | EV9                          | EV9 Long Range RWD 2027                                   |         7 |  34 | partial |
+| kia                | EV9                          | EV9 Standard Range RWD 2027                               |         7 |  34 | partial |
+| kia                | EV9                          | EV9 Standard Range RWD 2026                               |         7 |  34 | partial |
+| kia                | EV9                          | EV9 Long Range RWD 2026                                   |         7 |  34 | partial |
+| kia                | EV9                          | EV9 Long Range AWD 2026                                   |         7 |  34 | partial |
+| kia                | EV9                          | EV9 Long Range AWD GT-Line 2026                           |         7 |  34 | partial |
+| kia                | Forte                        | Forte 2024                                                |         8 |  34 | partial |
+| kia                | Forte                        | Forte 2024 1.6L                                           |         8 |  34 | partial |
+| kia                | Forte                        | Forte FE 2024                                             |         8 |  34 | partial |
+| kia                | Forte                        | Forte 2024 2.0L                                           |         8 |  34 | partial |
+| kia                | Forte                        | Forte 2023                                                |         8 |  34 | partial |
+| kia                | Forte                        | Forte 2023 1.6L                                           |         8 |  34 | partial |
+| kia                | Forte                        | Forte FE 2023                                             |         8 |  34 | partial |
+| kia                | Forte                        | Forte 2023 2.0L                                           |         8 |  34 | partial |
+| kia                | K4                           | K4 4DR with DMS 2027                                      |         8 |  34 | partial |
+| kia                | K4                           | K4 without DMS 2027                                       |         8 |  34 | partial |
+| kia                | K4                           | K4 2027                                                   |         8 |  34 | partial |
+| kia                | K4                           | K4 Hatchback 2027                                         |         8 |  34 | partial |
+| kia                | K4                           | K4 Hatchback 2027 1.6L                                    |         8 |  34 | partial |
+| kia                | K4                           | K4 4DR w/ DMS 2026                                        |         8 |  34 | partial |
+| kia                | K4                           | K4 without DMS 2026                                       |         8 |  34 | partial |
+| kia                | K4                           | K4 2026                                                   |         8 |  34 | partial |
+| kia                | K5                           | K5 2027                                                   |         8 |  34 | partial |
+| kia                | K5                           | K5 2027 2.5L                                              |         8 |  34 | partial |
+| kia                | K5                           | K5 w/Stop-Start 2027                                      |         8 |  34 | partial |
+| kia                | K5                           | K5 AWD 2027                                               |         8 |  34 | partial |
+| kia                | K5                           | K5 AWD 2026                                               |         8 |  34 | partial |
+| kia                | K5                           | K5 2026                                                   |         8 |  34 | partial |
+| kia                | K5                           | K5 w/Stop-Start 2026                                      |         8 |  34 | partial |
+| kia                | K5                           | K5 2026 2.5L                                              |         8 |  34 | partial |
+| kia                | K900                         | K900 2020                                                 |         8 |  34 | partial |
+| kia                | K900                         | K900 2019                                                 |         8 |  34 | partial |
+| kia                | Niro                         | Niro 2027                                                 |         9 |  34 | partial |
+| kia                | Niro                         | Niro 2026                                                 |         9 |  34 | partial |
+| kia                | Niro                         | Niro FE 2026                                              |         9 |  34 | partial |
+| kia                | Niro                         | Niro Electric 2026                                        |         7 |  34 | partial |
+| kia                | Niro                         | Niro Plug-in Hybrid 2026                                  |         9 |  34 | partial |
+| kia                | Optima                       | Optima Hybrid 2020                                        |         9 |  34 | partial |
+| kia                | Optima                       | Optima 2020                                               |         8 |  34 | partial |
+| kia                | Optima                       | Optima 2020 2.0L                                          |         8 |  34 | partial |
+| kia                | Optima                       | Optima 2020 2.4L                                          |         8 |  34 | partial |
+| kia                | Optima                       | Optima FE 2020                                            |         8 |  34 | partial |
+| kia                | Optima                       | Optima Plug-in Hybrid 2020                                |         9 |  34 | partial |
+| kia                | Optima                       | Optima 2019                                               |         8 |  34 | partial |
+| kia                | Optima                       | Optima 2019 2.0L                                          |         8 |  34 | partial |
+| kia                | Rio                          | Rio 2023                                                  |         8 |  34 | partial |
+| kia                | Rio                          | Rio 2022                                                  |         8 |  34 | partial |
+| kia                | Sedona                       | Sedona 2021                                               |         8 |  34 | partial |
+| kia                | Sedona                       | Sedona 2020                                               |         8 |  34 | partial |
+| kia                | Seltos                       | Seltos FWD 2027                                           |         8 |  34 | partial |
+| kia                | Seltos                       | Seltos AWD 2027                                           |         8 |  34 | partial |
+| kia                | Seltos                       | Seltos AWD 2027 2.0L                                      |         8 |  34 | partial |
+| kia                | Seltos                       | Seltos Hybrid FWD 2027                                    |         9 |  34 | partial |
+| kia                | Seltos                       | Seltos Hybrid AWD 2027                                    |         9 |  34 | partial |
+| kia                | Seltos                       | Seltos AWD 2026                                           |         8 |  34 | partial |
+| kia                | Seltos                       | Seltos AWD 2026 2.0L                                      |         8 |  34 | partial |
+| kia                | Sorento                      | Sorento Hybrid FWD 2027                                   |         9 |  34 | partial |
+| kia                | Sorento                      | Sorento FWD 2027                                          |         8 |  34 | partial |
+| kia                | Sorento                      | Sorento FWD 2027 2.5L                                     |         8 |  34 | partial |
+| kia                | Sorento                      | Sorento Hybrid AWD 2027                                   |         9 |  34 | partial |
+| kia                | Sorento                      | Sorento AWD 2027                                          |         8 |  34 | partial |
+| kia                | Sorento                      | Sorento AWD 2027 2.5L                                     |         8 |  34 | partial |
+| kia                | Sorento                      | Sorento Hybrid FWD 2026                                   |         9 |  34 | partial |
+| kia                | Sorento                      | Sorento FWD 2026                                          |         8 |  34 | partial |
+| kia                | Soul                         | Soul 2025                                                 |         8 |  34 | partial |
+| kia                | Soul                         | Soul Eco dynamics 2025                                    |         8 |  34 | partial |
+| kia                | Soul                         | Soul 2024                                                 |         8 |  34 | partial |
+| kia                | Soul                         | Soul Eco dynamics 2024                                    |         8 |  34 | partial |
+| kia                | Sportage                     | Sportage Hybrid FWD 2027                                  |         9 |  34 | partial |
+| kia                | Sportage                     | Sportage Hybrid AWD 2027                                  |         9 |  34 | partial |
+| kia                | Sportage                     | Sportage FWD 2027                                         |         8 |  34 | partial |
+| kia                | Sportage                     | Sportage AWD 2027                                         |         8 |  34 | partial |
+| kia                | Sportage                     | Sportage X-pro 2027                                       |         8 |  34 | partial |
+| kia                | Sportage                     | Sportage Plug-in Hybrid 2027                              |         9 |  34 | partial |
+| kia                | Sportage                     | Sportage FWD 2026                                         |         8 |  34 | partial |
+| kia                | Sportage                     | Sportage Hybrid FWD 2026                                  |         9 |  34 | partial |
+| kia                | Stinger                      | Stinger AWD 2023                                          |         8 |  34 | partial |
+| kia                | Stinger                      | Stinger RWD 2023                                          |         8 |  34 | partial |
+| kia                | Stinger                      | Stinger AWD 2023 3.3L                                     |         8 |  34 | partial |
+| kia                | Stinger                      | Stinger RWD 2023 3.3L                                     |         8 |  34 | partial |
+| kia                | Stinger                      | Stinger AWD 2022                                          |         8 |  34 | partial |
+| kia                | Stinger                      | Stinger RWD 2022                                          |         8 |  34 | partial |
+| kia                | Stinger                      | Stinger AWD 2022 3.3L                                     |         8 |  34 | partial |
+| kia                | Stinger                      | Stinger RWD 2022 3.3L                                     |         8 |  34 | partial |
+| kia                | Telluride                    | Telluride FWD 2027                                        |         8 |  34 | partial |
+| kia                | Telluride                    | Telluride Hybrid FWD 2027                                 |         9 |  34 | partial |
+| kia                | Telluride                    | Telluride FE Hybrid 2027                                  |         9 |  34 | partial |
+| kia                | Telluride                    | Telluride AWD 2027                                        |         8 |  34 | partial |
+| kia                | Telluride                    | Telluride Hybrid AWD 2027                                 |         9 |  34 | partial |
+| kia                | Telluride                    | Telluride X-Pro 2027                                      |         8 |  34 | partial |
+| kia                | Telluride                    | Telluride FWD 2025                                        |         8 |  34 | partial |
+| kia                | Telluride                    | Telluride AWD 2025                                        |         8 |  34 | partial |
+| koenigsegg         | Regera                       | Regera 2020                                               |         9 |  34 | partial |
+| koenigsegg         | Regera                       | Regera 2019                                               |         9 |  34 | partial |
+| lamborghini        | Aventador                    | Aventador Coupe 2022                                      |         8 |  34 | partial |
+| lamborghini        | Aventador                    | Aventador Roadster 2022                                   |         8 |  34 | partial |
+| lamborghini        | Aventador                    | Aventador Countach 2022                                   |         8 |  34 | partial |
+| lamborghini        | Aventador                    | Aventador Coupe 2021                                      |         8 |  34 | partial |
+| lamborghini        | Aventador                    | Aventador Roadster 2021                                   |         8 |  34 | partial |
+| lamborghini        | Aventador                    | Aventador Sian Coupe 2021                                 |         8 |  34 | partial |
+| lamborghini        | Aventador                    | Aventador Sian Roadster 2021                              |         8 |  34 | partial |
+| lamborghini        | Huracan                      | Huracan Spyder 2024                                       |         8 |  34 | partial |
+| lamborghini        | Huracan                      | Huracan Sterrato 2024                                     |         8 |  34 | partial |
+| lamborghini        | Huracan                      | Huracan Coupe 2WD 2024                                    |         8 |  34 | partial |
+| lamborghini        | Huracan                      | Huracan Coupe 2023                                        |         8 |  34 | partial |
+| lamborghini        | Huracan                      | Huracan Coupe 2WD 2023                                    |         8 |  34 | partial |
+| lamborghini        | Huracan                      | Huracan Spyder 2023                                       |         8 |  34 | partial |
+| lamborghini        | Huracan                      | Huracan Spyder 2WD 2023                                   |         8 |  34 | partial |
+| lamborghini        | Revuelto                     | Revuelto 2026                                             |         9 |  34 | partial |
+| lamborghini        | Revuelto                     | Revuelto 2025                                             |         8 |  34 | partial |
+| lamborghini        | Temerario                    | Temerario Coupe 2027                                      |         9 |  34 | partial |
+| lamborghini        | Temerario                    | Temerario 2026                                            |         9 |  34 | partial |
+| lamborghini        | Urus                         | Urus SE 2027                                              |         9 |  34 | partial |
+| lamborghini        | Urus                         | Urus SE 2026                                              |         8 |  34 | partial |
+| land-rover         | Defender                     | Defender 130 Outbound 2027                                |         8 |  34 | partial |
+| land-rover         | Defender                     | Defender 110 MHEV 2027                                    |         8 |  34 | partial |
+| land-rover         | Defender                     | Defender 110 Trophy MHEV 2027                             |         8 |  34 | partial |
+| land-rover         | Defender                     | Defender 90 P400 MHEV 2027                                |         8 |  34 | partial |
+| land-rover         | Defender                     | Defender 130 P400 MHEV 2027                               |         8 |  34 | partial |
+| land-rover         | Defender                     | Defender 90 P300 MHEV 2027                                |         8 |  34 | partial |
+| land-rover         | Defender                     | Defender 110 P300 MHEV 2027                               |         8 |  34 | partial |
+| land-rover         | Defender                     | Defender 110 2026                                         |         7 |  34 | partial |
+| land-rover         | Discovery Sport              | Discovery Sport                                           |         8 |  34 | partial |
+| land-rover         | Discovery                    | Discovery MHEV 2027                                       |         8 |  34 | partial |
+| land-rover         | Discovery                    | Discovery Sport 2026                                      |         8 |  34 | partial |
+| land-rover         | Discovery                    | Discovery MHEV 2026                                       |         8 |  34 | partial |
+| land-rover         | Discovery                    | Discovery 2026                                            |         7 |  34 | partial |
+| land-rover         | Evoque                       | Evoque 2021                                               |         8 |  34 | partial |
+| land-rover         | Evoque                       | Evoque 2020                                               |         8 |  34 | partial |
+| land-rover         | Evoque                       | Evoque MHEV 2020                                          |         9 |  34 | partial |
+| land-rover         | Range Rover                  | Range Rover P400 MHEV 2027                                |         8 |  34 | partial |
+| land-rover         | Range Rover                  | Range Rover P400 LWB MHEV 2027                            |         8 |  34 | partial |
+| land-rover         | Range Rover                  | Range Rover SV LWB MHEV 2027                              |         8 |  34 | partial |
+| land-rover         | Range Rover                  | Range Rover Sport P360 MHEV 2027                          |         8 |  34 | partial |
+| land-rover         | Range Rover                  | Range Rover MHEV 2027                                     |         8 |  34 | partial |
+| land-rover         | Range Rover                  | Range Rover LWB MHEV 2027                                 |         8 |  34 | partial |
+| land-rover         | Range Rover                  | Range Rover Sport MHEV 2027                               |         8 |  34 | partial |
+| land-rover         | Range Rover                  | Range Rover Sport SVR MHEV 2027                           |         8 |  34 | partial |
+| lexus              | ES                           | ES 350 Premium                                            |        19 |  34 | partial |
+| lexus              | ES                           | ES 350 Luxury AWD                                         |        19 |  34 | partial |
+| lexus              | GS                           | GS F 2020                                                 |         8 |  34 | partial |
+| lexus              | GS                           | GS 350 2020                                               |         8 |  34 | partial |
+| lexus              | GS                           | GS 350 AWD 2020                                           |         8 |  34 | partial |
+| lexus              | GS                           | GS 350 F Sport 2020                                       |         8 |  34 | partial |
+| lexus              | GS                           | GS F 2019                                                 |         8 |  34 | partial |
+| lexus              | GS                           | GS 350 2019                                               |         8 |  34 | partial |
+| lexus              | GS                           | GS 350 AWD 2019                                           |         8 |  34 | partial |
+| lexus              | GS                           | GS 350 F Sport 2019                                       |         8 |  34 | partial |
+| lexus              | GX                           | GX 550 2027                                               |         7 |  34 | partial |
+| lexus              | GX                           | GX 550 2026                                               |         7 |  34 | partial |
+| lexus              | IS                           | IS 350 2027                                               |         8 |  34 | partial |
+| lexus              | IS                           | IS 350 AWD 2027                                           |         8 |  34 | partial |
+| lexus              | IS                           | IS 350 2026                                               |         8 |  34 | partial |
+| lexus              | IS                           | IS 350 AWD 2026                                           |         8 |  34 | partial |
+| lexus              | LC                           | LC 500 Convertible 2026                                   |         8 |  34 | partial |
+| lexus              | LC                           | LC 500 2026                                               |         8 |  34 | partial |
+| lexus              | LC                           | LC 500 Convertible 2025                                   |         8 |  34 | partial |
+| lexus              | LC                           | LC 500 2025                                               |         8 |  34 | partial |
+| lexus              | LC                           | LC 500h 2025                                              |         9 |  34 | partial |
+| lexus              | LS                           | LS 500 AWD 2026                                           |         8 |  34 | partial |
+| lexus              | LS                           | LS 500h AWD 2025                                          |         9 |  34 | partial |
+| lexus              | LS                           | LS 500 2025                                               |         8 |  34 | partial |
+| lexus              | LS                           | LS 500 AWD 2025                                           |         8 |  34 | partial |
+| lexus              | LS                           | LS 500h AWD 2025 3.5L                                     |         9 |  34 | partial |
+| lexus              | LX                           | LX 600 BB                                                 |        19 |  34 | partial |
+| lexus              | LX                           | LX 600 FF                                                 |        17 |  34 | partial |
+| lexus              | LX                           | LX 700h OH                                                |        17 |  34 | partial |
+| lexus              | NX                           | NX 350h 2026                                              |         9 |  34 | partial |
+| lexus              | NX                           | NX 350h AWD 2026                                          |         9 |  34 | partial |
+| lexus              | NX                           | NX 350 AWD 2026                                           |         8 |  34 | partial |
+| lexus              | NX                           | NX 350 AWD F Sport 2026                                   |         8 |  34 | partial |
+| lexus              | NX                           | NX 250 2025                                               |         8 |  34 | partial |
+| lexus              | NX                           | NX 250 AWD 2025                                           |         8 |  34 | partial |
+| lexus              | NX                           | NX 350h AWD 2025                                          |         9 |  34 | partial |
+| lexus              | NX                           | NX 350 AWD 2025                                           |         8 |  34 | partial |
+| lexus              | RC                           | RC 300 AWD 2025                                           |         8 |  34 | partial |
+| lexus              | RC                           | RC 350 2025                                               |         8 |  34 | partial |
+| lexus              | RC                           | RC 350 AWD 2025                                           |         8 |  34 | partial |
+| lexus              | RC                           | RC 300 2025                                               |         8 |  34 | partial |
+| lexus              | RC                           | RC F 2025                                                 |         8 |  34 | partial |
+| lexus              | RC                           | RC 300 AWD 2024                                           |         8 |  34 | partial |
+| lexus              | RC                           | RC 350 2024                                               |         8 |  34 | partial |
+| lexus              | RC                           | RC 350 AWD 2024                                           |         8 |  34 | partial |
+| lexus              | RX                           | RX 350 BB                                                 |        19 |  34 | partial |
+| lexus              | RX                           | RX 350h BH                                                |        19 |  34 | partial |
+| lexus              | RX                           | RX 500h FH                                                |        17 |  34 | partial |
+| lexus              | RZ                           | RZ 350e FWD (20 inch wheels) 2026                         |         7 |  34 | partial |
+| lexus              | RZ                           | RZ 450e AWD (18 inch wheels) 2026                         |         7 |  34 | partial |
+| lexus              | RZ                           | RZ 450e AWD (20 inch wheels - 235/50R20) 2026             |         7 |  34 | partial |
+| lexus              | RZ                           | RZ 450e AWD (20 inch wheels - 235/50R20,255/45R20) 2026   |         7 |  34 | partial |
+| lexus              | RZ                           | RZ 550e AWD 2026                                          |         7 |  34 | partial |
+| lexus              | RZ                           | RZ 350e FWD (18 inch wheels) 2026                         |         7 |  34 | partial |
+| lexus              | RZ                           | RZ 300e (18 inch wheels) 2025                             |         7 |  34 | partial |
+| lexus              | RZ                           | RZ 300e (20 inch wheels) 2025                             |         7 |  34 | partial |
+| lexus              | TX                           | TX 350 2027                                               |         8 |  34 | partial |
+| lexus              | TX                           | TX 500h AWD 2027                                          |         9 |  34 | partial |
+| lexus              | TX                           | TX 350 AWD 2027                                           |         8 |  34 | partial |
+| lexus              | TX                           | TX 350 2026                                               |         8 |  34 | partial |
+| lexus              | TX                           | TX 500h AWD 2026                                          |         9 |  34 | partial |
+| lexus              | TX                           | TX 350 AWD 2026                                           |         8 |  34 | partial |
+| lexus              | TZ                           | TZ 450e 11kW (20 inch Wheels)                             |         7 |  34 | partial |
+| lexus              | TZ                           | TZ 450e 19kW (20 inch Wheels)                             |         7 |  34 | partial |
+| lexus              | UX                           | UX 300h 2026                                              |         9 |  34 | partial |
+| lexus              | UX                           | UX 300h 2026 2.0L                                         |         9 |  34 | partial |
+| lexus              | UX                           | UX 300h AWD 2026                                          |         9 |  34 | partial |
+| lexus              | UX                           | UX 300h AWD 2026 2.0L                                     |         9 |  34 | partial |
+| lexus              | UX                           | UX 300h 2025                                              |         9 |  34 | partial |
+| lexus              | UX                           | UX 300h AWD 2025                                          |         9 |  34 | partial |
+| lexus              | UX                           | UX 300h 2025 2.0L                                         |         9 |  34 | partial |
+| lexus              | UX                           | UX 300h AWD 2025 2.0L                                     |         9 |  34 | partial |
+| lincoln            | Aviator                      | Aviator RWD 2027                                          |         8 |  34 | partial |
+| lincoln            | Aviator                      | Aviator AWD 2027                                          |         7 |  34 | partial |
+| lincoln            | Aviator                      | Aviator RWD 2026                                          |         8 |  34 | partial |
+| lincoln            | Aviator                      | Aviator AWD 2026                                          |         7 |  34 | partial |
+| lincoln            | Corsair                      | Corsair HEV AWD 2027                                      |         8 |  34 | partial |
+| lincoln            | Corsair                      | Corsair AWD PHEV 2026                                     |         8 |  34 | partial |
+| lincoln            | Corsair                      | Corsair FWD 2026                                          |         8 |  34 | partial |
+| lincoln            | Corsair                      | Corsair AWD 2026                                          |         8 |  34 | partial |
+| lincoln            | Continental                  | Continental AWD 2020                                      |         8 |  34 | partial |
+| lincoln            | Continental                  | Continental FWD 2020                                      |         8 |  34 | partial |
+| lincoln            | Continental                  | Continental AWD 2020 3.0L                                 |         8 |  34 | partial |
+| lincoln            | Continental                  | Continental AWD 2020 3.7L                                 |         8 |  34 | partial |
+| lincoln            | Continental                  | Continental FWD 2020 3.7L                                 |         8 |  34 | partial |
+| lincoln            | Continental                  | Continental Coach 2020                                    |         8 |  34 | partial |
+| lincoln            | Continental                  | Continental AWD 2019                                      |         8 |  34 | partial |
+| lincoln            | Continental                  | Continental FWD 2019                                      |         8 |  34 | partial |
+| lincoln            | MKC                          | MKC FWD                                                   |         8 |  34 | partial |
+| lincoln            | MKC                          | MKC AWD                                                   |         8 |  34 | partial |
+| lincoln            | MKC                          | MKC AWD 2019 2.3L                                         |         8 |  34 | partial |
+| lincoln            | MKC                          | MKC AWD 2019 2.0L                                         |         8 |  34 | partial |
+| lincoln            | MKT                          | MKT Livery AWD                                            |         8 |  34 | partial |
+| lincoln            | MKT                          | MKT Hearse AWD                                            |         8 |  34 | partial |
+| lincoln            | MKT                          | MKT Limo AWD                                              |         8 |  34 | partial |
+| lincoln            | MKT                          | MKT FWD                                                   |         8 |  34 | partial |
+| lincoln            | MKT                          | MKT AWD                                                   |         8 |  34 | partial |
+| lincoln            | MKZ                          | MKZ AWD 2020                                              |         8 |  34 | partial |
+| lincoln            | MKZ                          | MKZ FWD 2020                                              |         8 |  34 | partial |
+| lincoln            | MKZ                          | MKZ AWD 2020 3.0L                                         |         8 |  34 | partial |
+| lincoln            | MKZ                          | MKZ FWD 2020 3.0L                                         |         8 |  34 | partial |
+| lincoln            | MKZ                          | MKZ Hybrid FWD 2020                                       |         9 |  34 | partial |
+| lincoln            | MKZ                          | MKZ AWD 2019                                              |         8 |  34 | partial |
+| lincoln            | MKZ                          | MKZ FWD 2019                                              |         8 |  34 | partial |
+| lincoln            | MKZ                          | MKZ FWD 2019 3.0L                                         |         8 |  34 | partial |
+| lincoln            | Nautilus                     | Nautilus AWD 2026                                         |         8 |  34 | partial |
+| lincoln            | Nautilus                     | Nautilus HEV AWD 2026                                     |         8 |  34 | partial |
+| lincoln            | Nautilus                     | Nautilus HEV AWD 2025                                     |         8 |  34 | partial |
+| lincoln            | Nautilus                     | Nautilus AWD 2025                                         |         8 |  34 | partial |
+| lincoln            | Navigator                    | Navigator 2WD 2027                                        |         8 |  34 | partial |
+| lincoln            | Navigator                    | Navigator 4WD 2027                                        |         7 |  34 | partial |
+| lincoln            | Navigator                    | Navigator 4WD 2026                                        |         7 |  34 | partial |
+| lordstown          | Endurance                    | Endurance                                                 |         6 |  34 | partial |
+| lotus              | Emira                        | Emira 2027                                                |         8 |  34 | partial |
+| lotus              | Emira                        | Emira 2026                                                |         8 |  34 | partial |
+| lotus              | Evora                        | Evora GT 2021                                             |         8 |  34 | partial |
+| lotus              | Evora                        | Evora GT 2021 3.5L                                        |         8 |  34 | partial |
+| lotus              | Evora                        | Evora 2020                                                |         8 |  34 | partial |
+| lotus              | Evora                        | Evora 2020 3.5L                                           |         8 |  34 | partial |
+| lotus              | Evora                        | Evora GT 2020                                             |         8 |  34 | partial |
+| lotus              | Evora                        | Evora GT 2020 3.5L                                        |         8 |  34 | partial |
+| lucid              | Air                          | Air G Touring XR AWD with19 inch wheels 2027              |         7 |  34 | partial |
+| lucid              | Air                          | Air G Touring XR AWD with 20 inch wheels 2027             |         7 |  34 | partial |
+| lucid              | Air                          | Air G Touring XR AWD with 21 inch wheels 2027             |         7 |  34 | partial |
+| lucid              | Air                          | Air Pure RWD with 19 inch wheels 2027                     |         7 |  34 | partial |
+| lucid              | Air                          | Air Pure RWD with 20 inch wheels 2027                     |         7 |  34 | partial |
+| lucid              | Air                          | Air Sapphire AWD 2027                                     |         7 |  34 | partial |
+| lucid              | Air                          | Air Touring AWD with 19 inch wheels 2027                  |         7 |  34 | partial |
+| lucid              | Air                          | Air Touring AWD with 20 inch wheels 2027                  |         7 |  34 | partial |
+| lucid              | Gravity                      | Gravity GT w/20F21R wheels (2R) 2027                      |         7 |  34 | partial |
+| lucid              | Gravity                      | Gravity GT w/20F21R wheels (3R) 2027                      |         7 |  34 | partial |
+| lucid              | Gravity                      | Gravity GT w/21F22R wheels (2R) 2027                      |         7 |  34 | partial |
+| lucid              | Gravity                      | Gravity GT w/21F22R wheels (3R) 2027                      |         7 |  34 | partial |
+| lucid              | Gravity                      | Gravity GT w/22F23R wheels (2R) 2027                      |         7 |  34 | partial |
+| lucid              | Gravity                      | Gravity GT w/22F23R wheels (3R) 2027                      |         7 |  34 | partial |
+| lucid              | Gravity                      | Gravity Touring w/20F21R wheels 2027                      |         7 |  34 | partial |
+| lucid              | Gravity                      | Gravity GT w/20F21R wheels (2R) 2026                      |         7 |  34 | partial |
+| maserati           | Ghibli                       | Ghibli Trofeo 2024                                        |         8 |  34 | partial |
+| maserati           | Ghibli                       | Ghibli GT 2024                                            |         8 |  34 | partial |
+| maserati           | Ghibli                       | Ghibli Modena RWD 2024                                    |         8 |  34 | partial |
+| maserati           | Ghibli                       | Ghibli Modena AWD 2024                                    |         8 |  34 | partial |
+| maserati           | Ghibli                       | Ghibli Trofeo 2023                                        |         8 |  34 | partial |
+| maserati           | Ghibli                       | Ghibli GT 2023                                            |         8 |  34 | partial |
+| maserati           | Ghibli                       | Ghibli Modena RWD 2023                                    |         8 |  34 | partial |
+| maserati           | Ghibli                       | Ghibli Modena AWD 2023                                    |         8 |  34 | partial |
+| maserati           | Grancabrio                   | Grancabrio Trofeo 2027                                    |         8 |  34 | partial |
+| maserati           | Grancabrio                   | Grancabrio 2027                                           |         8 |  34 | partial |
+| maserati           | Grancabrio                   | Grancabrio Folgore 2027                                   |         7 |  34 | partial |
+| maserati           | Grancabrio                   | Grancabrio Trofeo 2026                                    |         8 |  34 | partial |
+| maserati           | Grancabrio                   | Grancabrio 2026                                           |         8 |  34 | partial |
+| maserati           | Grancabrio                   | Grancabrio Folgore 2026                                   |         7 |  34 | partial |
+| maserati           | GranTurismo                  | Granturismo Trofeo 2027                                   |         8 |  34 | partial |
+| maserati           | GranTurismo                  | Granturismo 2027                                          |         8 |  34 | partial |
+| maserati           | GranTurismo                  | Granturismo Folgore 2027                                  |         7 |  34 | partial |
+| maserati           | GranTurismo                  | Granturismo Trofeo 2026                                   |         8 |  34 | partial |
+| maserati           | GranTurismo                  | Granturismo 2026                                          |         8 |  34 | partial |
+| maserati           | GranTurismo                  | Granturismo Folgore 2026                                  |         7 |  34 | partial |
+| maserati           | Grecale                      | Grecale Trofeo 2027                                       |         8 |  34 | partial |
+| maserati           | Grecale                      | Grecale Modena V6 2027                                    |         8 |  34 | partial |
+| maserati           | Grecale                      | Grecale V6 2027                                           |         8 |  34 | partial |
+| maserati           | Grecale                      | Grecale Folgore (19 inch wheels) 2027                     |         7 |  34 | partial |
+| maserati           | Grecale                      | Grecale Folgore (20 inch Wheels) 2027                     |         7 |  34 | partial |
+| maserati           | Grecale                      | Grecale Folgore (21 inch wheels) 2027                     |         7 |  34 | partial |
+| maserati           | Grecale                      | Grecale Trofeo 2026                                       |         8 |  34 | partial |
+| maserati           | Grecale                      | Grecale Modena V6 2026                                    |         8 |  34 | partial |
+| maserati           | GT2 Stradale                 | GT2 Stradale 2027                                         |         8 |  34 | partial |
+| maserati           | GT2 Stradale                 | GT2 Stradale 2026                                         |         8 |  34 | partial |
+| maserati           | Levante                      | Levante Modena 2024                                       |         8 |  34 | partial |
+| maserati           | Levante                      | Levante GT 2024                                           |         8 |  34 | partial |
+| maserati           | Levante                      | Levante Modena V8 2024                                    |         8 |  34 | partial |
+| maserati           | Levante                      | Levante Trofeo 2024                                       |         8 |  34 | partial |
+| maserati           | Levante                      | Levante Modena 2023                                       |         8 |  34 | partial |
+| maserati           | Levante                      | Levante GT 2023                                           |         8 |  34 | partial |
+| maserati           | Levante                      | Levante Modena V8 2023                                    |         8 |  34 | partial |
+| maserati           | Levante                      | Levante Trofeo 2023                                       |         8 |  34 | partial |
+| maserati           | MC20                         | MC20 2025                                                 |         8 |  34 | partial |
+| maserati           | MC20                         | MC20 Spyder 2025                                          |         8 |  34 | partial |
+| maserati           | MC20                         | MC20 2024                                                 |         8 |  34 | partial |
+| maserati           | MC20                         | MC20 Spyder 2024                                          |         8 |  34 | partial |
+| maserati           | MCPURA                       | MCPURA 2027                                               |         8 |  34 | partial |
+| maserati           | MCPURA                       | MCPURA Spyder 2027                                        |         8 |  34 | partial |
+| maserati           | MCPURA                       | MCPURA 2026                                               |         8 |  34 | partial |
+| maserati           | MCPURA                       | MCPURA Spyder 2026                                        |         8 |  34 | partial |
+| maserati           | Quattroporte                 | Quattroporte Trofeo 2024                                  |         8 |  34 | partial |
+| maserati           | Quattroporte                 | Quattroporte Modena AWD 2024                              |         8 |  34 | partial |
+| maserati           | Quattroporte                 | Quattroporte Modena RWD 2024                              |         8 |  34 | partial |
+| maserati           | Quattroporte                 | Quattroporte GT 2024                                      |         8 |  34 | partial |
+| maserati           | Quattroporte                 | Quattroporte Trofeo 2023                                  |         8 |  34 | partial |
+| maserati           | Quattroporte                 | Quattroporte Modena RWD 2023                              |         8 |  34 | partial |
+| maserati           | Quattroporte                 | Quattroporte GT 2023                                      |         8 |  34 | partial |
+| maserati           | Quattroporte                 | Quattroporte Modena AWD 2023                              |         8 |  34 | partial |
+| mazda              | 2                            | 2 2021                                                    |         8 |  34 | partial |
+| mazda              | 2                            | 2 2021 1.5L                                               |         8 |  34 | partial |
+| mazda              | 2                            | 2 2020                                                    |         8 |  34 | partial |
+| mazda              | 2                            | 2 2020 1.5L                                               |         8 |  34 | partial |
+| mazda              | 3                            | 3 4-Door 2WD 2027                                         |         8 |  34 | partial |
+| mazda              | 3                            | 3 4-Door 4WD 2027                                         |         7 |  34 | partial |
+| mazda              | 3                            | 3 4-Door 4WD 2027 2.5L                                    |         7 |  34 | partial |
+| mazda              | 3                            | 3 5-Door 2WD 2027                                         |         8 |  34 | partial |
+| mazda              | 3                            | 3 5-Door 2WD 2027 2.5L                                    |         8 |  34 | partial |
+| mazda              | 3                            | 3 5-Door 4WD 2027                                         |         7 |  34 | partial |
+| mazda              | 3                            | 3 5-Door 4WD 2027 2.5L                                    |         7 |  34 | partial |
+| mazda              | 3                            | 3 4-Door 2WD 2026                                         |         8 |  34 | partial |
+| mazda              | 6                            | 6 2021                                                    |         8 |  34 | partial |
+| mazda              | 6                            | 6 2021 2.5L                                               |         8 |  34 | partial |
+| mazda              | 6                            | 6 2020                                                    |         8 |  34 | partial |
+| mazda              | 6                            | 6 2020 2.5L                                               |         8 |  34 | partial |
+| mazda              | CX-3                         | CX-3 2WD 2021                                             |         8 |  34 | partial |
+| mazda              | CX-3                         | CX-3 4WD 2021                                             |         7 |  34 | partial |
+| mazda              | CX-3                         | CX-3 2WD 2020                                             |         8 |  34 | partial |
+| mazda              | CX-3                         | CX-3 4WD 2020                                             |         7 |  34 | partial |
+| mazda              | CX-30                        | CX-30 4WD 2026                                            |         7 |  34 | partial |
+| mazda              | CX-30                        | CX-30 4WD 2026 2.5L                                       |         7 |  34 | partial |
+| mazda              | CX-30                        | CX-30 4WD 2025                                            |         7 |  34 | partial |
+| mazda              | CX-30                        | CX-30 4WD 2025 2.5L                                       |         7 |  34 | partial |
+| mazda              | CX-5                         | CX-5 4WD 2027                                             |         7 |  34 | partial |
+| mazda              | CX-5                         | CX-5 4WD 2026                                             |         7 |  34 | partial |
+| mazda              | CX-50                        | CX-50 4WD 2026                                            |         7 |  34 | partial |
+| mazda              | CX-50                        | CX-50 4WD 2026 2.5L                                       |         8 |  34 | partial |
+| mazda              | CX-50                        | CX-50 4WD 2026 2.5L 4-Wheel Drive                         |         7 |  34 | partial |
+| mazda              | CX-50                        | CX-50 4WD 2025                                            |         7 |  34 | partial |
+| mazda              | CX-50                        | CX-50 4WD 2025 2.5L                                       |         7 |  34 | partial |
+| mazda              | CX-50                        | CX-50 4WD 2025 2.5L 4-Wheel Drive                         |         8 |  34 | partial |
+| mazda              | CX-70                        | CX-70 Hybrid Boost Low Power 4WD 2026                     |         8 |  34 | partial |
+| mazda              | CX-70                        | CX-70 Hybrid Boost High Power 4WD 2026                    |         8 |  34 | partial |
+| mazda              | CX-70                        | CX-70 SC 4WD 2026                                         |         8 |  34 | partial |
+| mazda              | CX-70                        | CX-70 4WD 2025                                            |         8 |  34 | partial |
+| mazda              | CX-70                        | CX-70 4WD 2025 3.3L                                       |         8 |  34 | partial |
+| mazda              | CX-70                        | CX-70 4WD PHEV 2025                                       |         8 |  34 | partial |
+| mazda              | CX-9                         | CX-9 4WD 2023                                             |         7 |  34 | partial |
+| mazda              | CX-9                         | CX-9 4WD 2022                                             |         7 |  34 | partial |
+| mazda              | CX-90                        | CX-90 4WD 2027                                            |         8 |  34 | partial |
+| mazda              | CX-90                        | CX-90 4WD 2027 3.3L                                       |         8 |  34 | partial |
+| mazda              | CX-90                        | CX-90 4WD 2026                                            |         8 |  34 | partial |
+| mazda              | CX-90                        | CX-90 4WD 2026 3.3L                                       |         8 |  34 | partial |
+| mazda              | CX-90                        | CX-90 4WD 2026 2.5L                                       |         8 |  34 | partial |
+| mazda              | MX-30                        | MX-30 2023                                                |         7 |  34 | partial |
+| mazda              | MX-30                        | MX-30 2022                                                |         7 |  34 | partial |
+| mazda              | MX-5                         | MX-5 2026                                                 |         8 |  34 | partial |
+| mazda              | MX-5                         | MX-5 2026 2.0L                                            |         8 |  34 | partial |
+| mazda              | MX-5                         | MX-5 2025                                                 |         8 |  34 | partial |
+| mazda              | MX-5                         | MX-5 2025 2.0L                                            |         8 |  34 | partial |
+| mclaren-automotive | 570GT                        | 570GT                                                     |         8 |  34 | partial |
+| mclaren-automotive | 570S Coupe                   | 570S Coupe 2020                                           |         8 |  34 | partial |
+| mclaren-automotive | 570S Coupe                   | 570S Coupe 2019                                           |         8 |  34 | partial |
+| mclaren-automotive | 570S Spider                  | 570S Spider 2020                                          |         8 |  34 | partial |
+| mclaren-automotive | 570S Spider                  | 570S Spider 2019                                          |         8 |  34 | partial |
+| mclaren-automotive | 600LT Coupe                  | 600LT Coupe                                               |         8 |  34 | partial |
+| mclaren-automotive | 600LT Spider                 | 600LT Spider                                              |         8 |  34 | partial |
+| mclaren-automotive | 620R Coupe                   | 620R Coupe                                                |         8 |  34 | partial |
+| mclaren-automotive | 720S Coupe                   | 720S Coupe 2022                                           |         8 |  34 | partial |
+| mclaren-automotive | 720S Coupe                   | 720S Coupe 2021                                           |         8 |  34 | partial |
+| mclaren-automotive | 720S Coupe                   | 720S Coupe LM 2021                                        |         8 |  34 | partial |
+| mclaren-automotive | 720S Spider                  | 720S Spider 2022                                          |         8 |  34 | partial |
+| mclaren-automotive | 720S Spider                  | 720S Spider 2021                                          |         8 |  34 | partial |
+| mclaren-automotive | 765LT Coupe                  | 765LT Coupe                                               |         8 |  34 | partial |
+| mclaren-automotive | 765LT Spider                 | 765LT Spider                                              |         8 |  34 | partial |
+| mclaren-automotive | Artura                       | Artura                                                    |         9 |  34 | partial |
+| mclaren-automotive | Elva                         | Elva                                                      |         8 |  34 | partial |
+| mclaren-automotive | GT                           | GT 2022                                                   |         8 |  34 | partial |
+| mclaren-automotive | GT                           | GT 2021                                                   |         8 |  34 | partial |
+| mclaren-automotive | Sabre                        | Sabre                                                     |         8 |  34 | partial |
+| mclaren-automotive | Senna                        | Senna                                                     |         8 |  34 | partial |
+| mclaren-automotive | Speedtail                    | Speedtail                                                 |         9 |  34 | partial |
+| mercedes-benz      | A-Class                      | A220 4matic 2022                                          |         8 |  34 | partial |
+| mercedes-benz      | A-Class                      | A220 2022                                                 |         8 |  34 | partial |
+| mercedes-benz      | A-Class                      | AMG A35 4matic 2022                                       |         8 |  34 | partial |
+| mercedes-benz      | A-Class                      | A220 4matic 2021                                          |         7 |  34 | partial |
+| mercedes-benz      | A-Class                      | A220 2021                                                 |         8 |  34 | partial |
+| mercedes-benz      | A-Class                      | AMG A35 4matic 2021                                       |         7 |  34 | partial |
+| mercedes-benz      | AMG GT                       | AMG GT 55 4matic Plus (coupe) 2027                        |         8 |  34 | partial |
+| mercedes-benz      | AMG GT                       | AMG GT 63 PRO 4matic Plus (coupe) 2027                    |         8 |  34 | partial |
+| mercedes-benz      | AMG GT                       | AMG GT 43 (coupe) 2027                                    |         9 |  34 | partial |
+| mercedes-benz      | AMG GT                       | AMG GT 63 4matic Plus (coupe) 2027                        |         8 |  34 | partial |
+| mercedes-benz      | AMG GT                       | AMG GT 55 4dr Coupe 2027                                  |         7 |  34 | partial |
+| mercedes-benz      | AMG GT                       | AMG GT 63 4dr Coupe 2027                                  |         7 |  34 | partial |
+| mercedes-benz      | AMG GT                       | AMG GT 55 4matic Plus (coupe) 2026                        |         8 |  34 | partial |
+| mercedes-benz      | AMG GT                       | AMG GT 63 4matic Plus (coupe) 2026                        |         8 |  34 | partial |
+| mercedes-benz      | C-Class                      | C 180 - MY26                                              |        22 |  34 | partial |
+| mercedes-benz      | CLA-Class                    | CLA250 Plus with EQ Tech (R22) 2027                       |         7 |  34 | partial |
+| mercedes-benz      | CLA-Class                    | CLA 220 2027                                              |         9 |  34 | partial |
+| mercedes-benz      | CLA-Class                    | CLA250 Plus with EQ Tech 2027                             |         7 |  34 | partial |
+| mercedes-benz      | CLA-Class                    | CLA350 4matic with EQ Tech 2027                           |         7 |  34 | partial |
+| mercedes-benz      | CLA-Class                    | AMG CLA45 S 4matic 2026                                   |         8 |  34 | partial |
+| mercedes-benz      | CLA-Class                    | CLA250 4matic 2026                                        |         9 |  34 | partial |
+| mercedes-benz      | CLA-Class                    | CLA250 2026                                               |         9 |  34 | partial |
+| mercedes-benz      | CLA-Class                    | AMG CLA35 4matic 2026                                     |         9 |  34 | partial |
+| mercedes-benz      | CLE-Class                    | CLE300 4matic (Convertible) 2027                          |         9 |  34 | partial |
+| mercedes-benz      | CLE-Class                    | CLE300 4matic (Coupe) 2027                                |         9 |  34 | partial |
+| mercedes-benz      | CLE-Class                    | CLE450 4matic (Convertible) 2027                          |         9 |  34 | partial |
+| mercedes-benz      | CLE-Class                    | CLE450 4matic (Coupe) 2027                                |         9 |  34 | partial |
+| mercedes-benz      | CLE-Class                    | AMG CLE53 4matic Plus (convertible) 2027                  |         9 |  34 | partial |
+| mercedes-benz      | CLE-Class                    | AMG CLE53 4matic Plus (coupe) 2027                        |         9 |  34 | partial |
+| mercedes-benz      | CLE-Class                    | CLE300 4matic (Convertible) 2026                          |         9 |  34 | partial |
+| mercedes-benz      | CLE-Class                    | CLE300 4matic (Coupe) 2026                                |         9 |  34 | partial |
+| mercedes-benz      | CLS-Class                    | CLS450 4matic 2023                                        |         9 |  34 | partial |
+| mercedes-benz      | CLS-Class                    | CLS450 4matic 2022                                        |         8 |  34 | partial |
+| mercedes-benz      | E-Class                      | E350 2027                                                 |         9 |  34 | partial |
+| mercedes-benz      | E-Class                      | E450 4matic 2027                                          |         9 |  34 | partial |
+| mercedes-benz      | E-Class                      | E350 4matic 2027                                          |         9 |  34 | partial |
+| mercedes-benz      | E-Class                      | E450 4matic All-Terrain (wagon) 2027                      |         9 |  34 | partial |
+| mercedes-benz      | E-Class                      | E350 2026                                                 |         9 |  34 | partial |
+| mercedes-benz      | E-Class                      | E450 4matic 2026                                          |         9 |  34 | partial |
+| mercedes-benz      | E-Class                      | E350 4matic 2026                                          |         9 |  34 | partial |
+| mercedes-benz      | E-Class                      | E450 4matic All-Terrain (wagon) 2026                      |         9 |  34 | partial |
+| mercedes-benz      | EQB                          | EQB 250 Plus 2025                                         |         7 |  34 | partial |
+| mercedes-benz      | EQB                          | EQB 300 4matic 2025                                       |         7 |  34 | partial |
+| mercedes-benz      | EQB                          | EQB 350 4matic 2025                                       |         7 |  34 | partial |
+| mercedes-benz      | EQB                          | EQB 250 Plus 2024                                         |         7 |  34 | partial |
+| mercedes-benz      | EQB                          | EQB 350 4matic 2024                                       |         7 |  34 | partial |
+| mercedes-benz      | EQB                          | EQB 300 4matic 2024                                       |         7 |  34 | partial |
+| mercedes-benz      | EQE                          | EQE 320 Plus (SUV) 2027                                   |         7 |  34 | partial |
+| mercedes-benz      | EQE                          | EQE 320 4matic (SUV) 2027                                 |         7 |  34 | partial |
+| mercedes-benz      | EQE                          | AMG EQE 4matic Plus 2026                                  |         7 |  34 | partial |
+| mercedes-benz      | EQE                          | EQE 320 Plus 2026                                         |         7 |  34 | partial |
+| mercedes-benz      | EQE                          | EQE 320 4matic 2026                                       |         7 |  34 | partial |
+| mercedes-benz      | EQE                          | EQE 320 Plus (SUV) 2026                                   |         7 |  34 | partial |
+| mercedes-benz      | EQE                          | EQE 320 4matic (SUV) 2026                                 |         7 |  34 | partial |
+| mercedes-benz      | EQE                          | AMG EQE 4matic Plus (SUV) 2026                            |         7 |  34 | partial |
+| mercedes-benz      | EQS                          | EQS 400 4matic (SUV) 2027                                 |         7 |  34 | partial |
+| mercedes-benz      | EQS                          | EQS 550 4matic (SUV) 2027                                 |         7 |  34 | partial |
+| mercedes-benz      | EQS                          | EQS 500 4matic 2027                                       |         7 |  34 | partial |
+| mercedes-benz      | EQS                          | EQS 580 4matic 2027                                       |         7 |  34 | partial |
+| mercedes-benz      | EQS                          | EQS 450 Plus 2026                                         |         7 |  34 | partial |
+| mercedes-benz      | EQS                          | EQS 580 4matic 2026                                       |         7 |  34 | partial |
+| mercedes-benz      | EQS                          | EQS 450 4matic 2026                                       |         7 |  34 | partial |
+| mercedes-benz      | EQS                          | EQS 400 4matic (SUV) 2026                                 |         7 |  34 | partial |
+| mercedes-benz      | G-Class                      | AMG G63 2027                                              |         8 |  34 | partial |
+| mercedes-benz      | G-Class                      | G 580 with EQ Technology 2027                             |         6 |  34 | partial |
+| mercedes-benz      | G-Class                      | G550 2027                                                 |         8 |  34 | partial |
+| mercedes-benz      | G-Class                      | G 580 with EQ Technology 2026                             |         6 |  34 | partial |
+| mercedes-benz      | G-Class                      | G550 2026                                                 |         8 |  34 | partial |
+| mercedes-benz      | G-Class                      | AMG G63 2026                                              |         8 |  34 | partial |
+| mercedes-benz      | GLA-Class                    | AMG GLA35 4matic 2027                                     |         9 |  34 | partial |
+| mercedes-benz      | GLA-Class                    | GLA250 2027                                               |         9 |  34 | partial |
+| mercedes-benz      | GLA-Class                    | GLA250 4matic 2027                                        |         9 |  34 | partial |
+| mercedes-benz      | GLA-Class                    | AMG GLA35 4matic 2026                                     |         9 |  34 | partial |
+| mercedes-benz      | GLA-Class                    | GLA250 2026                                               |         9 |  34 | partial |
+| mercedes-benz      | GLA-Class                    | GLA250 4matic 2026                                        |         9 |  34 | partial |
+| mercedes-benz      | GLB-Class                    | GLB 250 Plus electric 2027                                |         7 |  34 | partial |
+| mercedes-benz      | GLB-Class                    | GLB 250 Plus electric (83R) 2027                          |         7 |  34 | partial |
+| mercedes-benz      | GLB-Class                    | GLB 350 4matic electric 2027                              |         7 |  34 | partial |
+| mercedes-benz      | GLB-Class                    | AMG GLB35 4matic 2026                                     |         9 |  34 | partial |
+| mercedes-benz      | GLB-Class                    | GLB250 4matic 2026                                        |         9 |  34 | partial |
+| mercedes-benz      | GLB-Class                    | GLB250 2026                                               |         9 |  34 | partial |
+| mercedes-benz      | GLC-Class                    | GLC300 2027                                               |         9 |  34 | partial |
+| mercedes-benz      | GLC-Class                    | GLC300 4matic 2027                                        |         9 |  34 | partial |
+| mercedes-benz      | GLC-Class                    | GLC300 4matic (coupe) 2027                                |         9 |  34 | partial |
+| mercedes-benz      | GLC-Class                    | AMG GLC53 4matic Plus 2027                                |         9 |  34 | partial |
+| mercedes-benz      | GLC-Class                    | AMG GLC53 4matic Plus (coupe) 2027                        |         9 |  34 | partial |
+| mercedes-benz      | GLC-Class                    | GLC400 4matic electric 2027                               |         7 |  34 | partial |
+| mercedes-benz      | GLC-Class                    | GLC400 4matic electric (ST) 2027                          |         7 |  34 | partial |
+| mercedes-benz      | GLC-Class                    | AMG GLC43 4matic 2026                                     |         9 |  34 | partial |
+| mercedes-benz      | GLE-Class                    | GLE350 4matic 2027                                        |         9 |  34 | partial |
+| mercedes-benz      | GLE-Class                    | GLE450 4matic 2027                                        |         9 |  34 | partial |
+| mercedes-benz      | GLE-Class                    | GLE450 4matic (coupe) 2027                                |         9 |  34 | partial |
+| mercedes-benz      | GLE-Class                    | AMG GLE63 S 4matic Plus Coupe 2027                        |         9 |  34 | partial |
+| mercedes-benz      | GLE-Class                    | AMG GLE63 S 4matic Plus 2027                              |         9 |  34 | partial |
+| mercedes-benz      | GLE-Class                    | GLE580 4matic 2027                                        |         9 |  34 | partial |
+| mercedes-benz      | GLE-Class                    | GLE350 2026                                               |         9 |  34 | partial |
+| mercedes-benz      | GLE-Class                    | GLE350 4matic 2026                                        |         9 |  34 | partial |
+| mercedes-benz      | GLE                          | GLE 450 4MATIC - MY26                                     |        22 |  34 | partial |
+| mercedes-benz      | GLS-Class                    | GLS450 4matic 2027                                        |         9 |  34 | partial |
+| mercedes-benz      | GLS-Class                    | AMG GLS63 4matic Plus 2027                                |         9 |  34 | partial |
+| mercedes-benz      | GLS-Class                    | GLS580 4matic 2027                                        |         9 |  34 | partial |
+| mercedes-benz      | GLS-Class                    | AMG GLS63 4matic Plus 2026                                |         9 |  34 | partial |
+| mercedes-benz      | GLS-Class                    | GLS600 4matic Maybach 2026                                |         9 |  34 | partial |
+| mercedes-benz      | GLS-Class                    | GLS580 4matic 2026                                        |         9 |  34 | partial |
+| mercedes-benz      | GLS-Class                    | GLS450 4matic 2026                                        |         9 |  34 | partial |
+| mercedes-benz      | Metris Cargo                 | Metris (US Postal Long) 2023                              |         8 |  34 | partial |
+| mercedes-benz      | Metris Cargo                 | Metris (US Postal) 2023                                   |         8 |  34 | partial |
+| mercedes-benz      | Metris Cargo                 | Metris (Cargo Van) 2023                                   |         8 |  34 | partial |
+| mercedes-benz      | Metris Cargo                 | Metris (Cargo Van, LWB) 2023                              |         8 |  34 | partial |
+| mercedes-benz      | Metris Cargo                 | Metris (Cargo Van) 2022                                   |         8 |  34 | partial |
+| mercedes-benz      | Metris Cargo                 | Metris (Cargo Van, LWB) 2022                              |         8 |  34 | partial |
+| mercedes-benz      | Metris Cargo                 | Metris (US Postal Long) 2022                              |         8 |  34 | partial |
+| mercedes-benz      | Metris Cargo                 | Metris (US Postal) 2022                                   |         8 |  34 | partial |
+| mercedes-benz      | Metris Passenger             | Metris (Passenger Van) 2023                               |         8 |  34 | partial |
+| mercedes-benz      | Metris Passenger             | Metris (Passenger Van) 2022                               |         8 |  34 | partial |
+| mercedes-benz      | S-Class                      | Maybach S680 4matic 2027                                  |         8 |  34 | partial |
+| mercedes-benz      | S-Class                      | S500 4matic 2027                                          |         9 |  34 | partial |
+| mercedes-benz      | S-Class                      | S580 4matic Maybach 2027                                  |         9 |  34 | partial |
+| mercedes-benz      | S-Class                      | S580 4matic 2027                                          |         9 |  34 | partial |
+| mercedes-benz      | S-Class                      | S500 4matic 2026                                          |         9 |  34 | partial |
+| mercedes-benz      | S-Class                      | S580 4matic Maybach 2026                                  |         9 |  34 | partial |
+| mercedes-benz      | S-Class                      | S580 4matic 2026                                          |         9 |  34 | partial |
+| mercedes-benz      | S-Class                      | Maybach S680 4matic 2026                                  |         8 |  34 | partial |
+| mercedes-benz      | SL-Class                     | SL680 Maybach 2027                                        |         8 |  34 | partial |
+| mercedes-benz      | SL-Class                     | AMG SL63 4matic Plus 2027                                 |         8 |  34 | partial |
+| mercedes-benz      | SL-Class                     | AMG SL55 4matic Plus 2027                                 |         8 |  34 | partial |
+| mercedes-benz      | SL-Class                     | AMG SL43 2027                                             |         9 |  34 | partial |
+| mercedes-benz      | SL-Class                     | AMG SL43 2026                                             |         9 |  34 | partial |
+| mercedes-benz      | SL-Class                     | SL680 Maybach 2026                                        |         8 |  34 | partial |
+| mercedes-benz      | SL-Class                     | AMG SL63 4matic Plus 2026                                 |         8 |  34 | partial |
+| mercedes-benz      | SL-Class                     | AMG SL55 4matic Plus 2026                                 |         8 |  34 | partial |
+| mercedes-benz      | SLC-Class                    | AMG SLC43 2020                                            |         8 |  34 | partial |
+| mercedes-benz      | SLC-Class                    | SLC300 2020                                               |         8 |  34 | partial |
+| mercedes-benz      | SLC-Class                    | SLC300 2019                                               |         8 |  34 | partial |
+| mercedes-benz      | SLC-Class                    | AMG SLC43 2019                                            |         8 |  34 | partial |
+| mg                 | HS                           | Hybrid                                                    |         7 |  34 | partial |
+| mg                 | HS                           | Luxury                                                    |         7 |  34 | partial |
+| mg                 | MG5                          | MODEL-LEVEL                                               |         9 |  34 | partial |
+| mg                 | ZS                           | MODEL-LEVEL                                               |         8 |  34 | partial |
+| mg                 | ZS                           | Luxury Turbo                                              |         8 |  34 | partial |
+| mini               | Clubman                      | Cooper S Clubman 2024                                     |         8 |  34 | partial |
+| mini               | Clubman                      | Cooper S Clubman 2024 2.0L                                |         8 |  34 | partial |
+| mini               | Clubman                      | Cooper S Clubman All4 2024                                |         8 |  34 | partial |
+| mini               | Clubman                      | Cooper S Clubman 2023                                     |         8 |  34 | partial |
+| mini               | Clubman                      | Cooper S Clubman 2023 2.0L                                |         8 |  34 | partial |
+| mini               | Clubman                      | Cooper S Clubman All4 2023                                |         8 |  34 | partial |
+| mini               | Cooper                       | Cooper C Convertible 2027                                 |         8 |  34 | partial |
+| mini               | Cooper                       | Cooper S Convertible 2027                                 |         8 |  34 | partial |
+| mini               | Cooper                       | Cooper C 2 Door 2027                                      |         8 |  34 | partial |
+| mini               | Cooper                       | Cooper C 4 Door 2027                                      |         8 |  34 | partial |
+| mini               | Cooper                       | Cooper S 4 Door 2027                                      |         8 |  34 | partial |
+| mini               | Cooper                       | Cooper C Convertible 2026                                 |         8 |  34 | partial |
+| mini               | Cooper                       | Cooper S Convertible 2026                                 |         8 |  34 | partial |
+| mini               | Cooper                       | Cooper C 2 Door 2026                                      |         8 |  34 | partial |
+| mini               | Countryman                   | Countryman S All4 2027                                    |         8 |  34 | partial |
+| mini               | Countryman                   | Countryman SE ALL4 (18 inch Wheels) 2027                  |         7 |  34 | partial |
+| mini               | Countryman                   | Countryman SE ALL4 (19 inch Wheels) 2027                  |         7 |  34 | partial |
+| mini               | Countryman                   | Countryman S ALL4 Untamed 2027                            |         8 |  34 | partial |
+| mini               | Countryman                   | Countryman S All4 2026                                    |         8 |  34 | partial |
+| mini               | Countryman                   | JCW Countryman ALL4 2026                                  |         8 |  34 | partial |
+| mini               | Countryman                   | Countryman SE ALL4 (18 inch Wheels) 2026                  |         7 |  34 | partial |
+| mini               | Countryman                   | Countryman SE ALL4 (19 inch Wheels) 2026                  |         7 |  34 | partial |
+| mini               | John Cooper Works            | JCW Convertible 2027                                      |         8 |  34 | partial |
+| mini               | John Cooper Works            | JCW 2 Door 2027                                           |         8 |  34 | partial |
+| mini               | John Cooper Works            | JCW Convertible 2026                                      |         8 |  34 | partial |
+| mini               | John Cooper Works            | JCW 2 Door 2026                                           |         8 |  34 | partial |
+| mitsubishi         | Eclipse Cross                | Eclipse Cross 4WD 2026                                    |         7 |  34 | partial |
+| mitsubishi         | Eclipse Cross                | Eclipse Cross ES 4WD 2026                                 |         7 |  34 | partial |
+| mitsubishi         | Eclipse Cross                | Eclipse Cross 2WD 2025                                    |         8 |  34 | partial |
+| mitsubishi         | Eclipse Cross                | Eclipse Cross 4WD 2025                                    |         7 |  34 | partial |
+| mitsubishi         | Eclipse Cross                | Eclipse Cross ES 4WD 2025                                 |         7 |  34 | partial |
+| mitsubishi         | Eclipse Sportback            | Eclipse Sportback                                         |         7 |  34 | partial |
+| mitsubishi         | L200                         | MODEL-LEVEL                                               |        16 |  34 | partial |
+| mitsubishi         | L200                         | MODEL-LEVEL                                               |        14 |  34 | partial |
+| mitsubishi         | Mirage                       | Mirage 2024                                               |         8 |  34 | partial |
+| mitsubishi         | Mirage                       | Mirage G4 2024                                            |         8 |  34 | partial |
+| mitsubishi         | Mirage                       | Mirage 2023                                               |         8 |  34 | partial |
+| mitsubishi         | Mirage                       | Mirage 2023 1.2L                                          |         8 |  34 | partial |
+| mitsubishi         | Mirage                       | Mirage G4 2023                                            |         8 |  34 | partial |
+| mitsubishi         | Mirage                       | Mirage G4 2023 1.2L                                       |         8 |  34 | partial |
+| mitsubishi         | Montero Sport                | MODEL-LEVEL                                               |        13 |  34 | partial |
+| mitsubishi         | Montero Sport                | MODEL-LEVEL                                               |        13 |  34 | partial |
+| mitsubishi         | Montero Sport                | MODEL-LEVEL                                               |        12 |  34 | partial |
+| mitsubishi         | Outlander                    | MODEL-LEVEL                                               |        13 |  34 | partial |
+| mitsubishi         | Xpander                      | MODEL-LEVEL                                               |        10 |  34 | partial |
+| nissan             | 370Z                         | 370Z 2021                                                 |         8 |  34 | partial |
+| nissan             | 370Z                         | 370Z 2020                                                 |         8 |  34 | partial |
+| nissan             | 370Z                         | 370Z 2020 3.7L                                            |         8 |  34 | partial |
+| nissan             | 370Z                         | 370Z Roadster 2020                                        |         8 |  34 | partial |
+| nissan             | Altima                       | Altima 2027                                               |         8 |  34 | partial |
+| nissan             | Altima                       | Altima AWD 2027                                           |         8 |  34 | partial |
+| nissan             | Altima                       | Altima 2026                                               |         8 |  34 | partial |
+| nissan             | Altima                       | Altima AWD 2026                                           |         8 |  34 | partial |
+| nissan             | ARIYA                        | ARIYA e-4ORCE 63kWh 2026                                  |         7 |  34 | partial |
+| nissan             | ARIYA                        | ARIYA e-4ORCE 87kWh 2026                                  |         7 |  34 | partial |
+| nissan             | ARIYA                        | ARIYA FWD 63kWh 2026                                      |         7 |  34 | partial |
+| nissan             | ARIYA                        | ARIYA FWD 87kWh 2026                                      |         7 |  34 | partial |
+| nissan             | ARIYA                        | ARIYA PLATINUM+ e-4ORCE 87kWh 19in. Wheels 2026           |         7 |  34 | partial |
+| nissan             | ARIYA                        | ARIYA e-4ORCE 63kWh 2025                                  |         7 |  34 | partial |
+| nissan             | ARIYA                        | ARIYA ENGAGE+/EVOLVE+ e-4ORCE 87kWh 2025                  |         7 |  34 | partial |
+| nissan             | ARIYA                        | ARIYA EVOLVE+ FWD 87kWh 2025                              |         7 |  34 | partial |
+| nissan             | Armada                       | Armada 2WD 2027                                           |         8 |  34 | partial |
+| nissan             | Armada                       | Armada 4WD 2027                                           |         7 |  34 | partial |
+| nissan             | Armada                       | Armada 4WD PRO-4X 2027                                    |         7 |  34 | partial |
+| nissan             | Armada                       | Armada 2WD 2026                                           |         8 |  34 | partial |
+| nissan             | Armada                       | Armada 4WD 2026                                           |         7 |  34 | partial |
+| nissan             | Armada                       | Armada 4WD PRO-4X 2026                                    |         7 |  34 | partial |
+| nissan             | Frontier                     | Frontier 2WD 2027                                         |         8 |  34 | partial |
+| nissan             | Frontier                     | Frontier 4WD 2027                                         |         7 |  34 | partial |
+| nissan             | Frontier                     | Frontier 4WD PRO4X 2027                                   |         7 |  34 | partial |
+| nissan             | Frontier                     | Frontier 2WD 2026                                         |         8 |  34 | partial |
+| nissan             | Frontier                     | Frontier 4WD 2026                                         |         7 |  34 | partial |
+| nissan             | Frontier                     | Frontier 4WD PRO4X 2026                                   |         7 |  34 | partial |
+| nissan             | GT-R                         | GT-R 2024                                                 |         8 |  34 | partial |
+| nissan             | GT-R                         | GT-R 2023                                                 |         8 |  34 | partial |
+| nissan             | Kicks                        | S                                                         |        20 |  34 | partial |
+| nissan             | Leaf                         | LEAF 75kWh (18 inch alloy Wheels) 2026                    |         7 |  34 | partial |
+| nissan             | Leaf                         | LEAF 75kWh (18 inch steel Wheels) 2026                    |         7 |  34 | partial |
+| nissan             | Leaf                         | LEAF 75kWh (19 inch Wheels) 2026                          |         7 |  34 | partial |
+| nissan             | Leaf                         | LEAF 2025                                                 |         7 |  34 | partial |
+| nissan             | Leaf                         | LEAF SV 2025                                              |         7 |  34 | partial |
+| nissan             | Maxima                       | Maxima 2023                                               |         8 |  34 | partial |
+| nissan             | Maxima                       | Maxima 2022                                               |         8 |  34 | partial |
+| nissan             | Murano                       | Murano AWD 2027                                           |         8 |  34 | partial |
+| nissan             | Murano                       | Murano AWD 2026                                           |         8 |  34 | partial |
+| nissan             | NV200 Cargo Van              | NV200 Cargo Van 2021                                      |         8 |  34 | partial |
+| nissan             | NV200 Cargo Van              | NV200 Cargo Van 2020                                      |         8 |  34 | partial |
+| nissan             | NV200 NYC Taxi               | NV200 NYC Taxi                                            |         8 |  34 | partial |
+| nissan             | Pathfinder                   | Pathfinder 2WD 2027                                       |         8 |  34 | partial |
+| nissan             | Pathfinder                   | Pathfinder 4WD 2027                                       |         7 |  34 | partial |
+| nissan             | Pathfinder                   | Pathfinder 4WD Platinum 2027                              |         7 |  34 | partial |
+| nissan             | Pathfinder                   | Pathfinder 4WD Rock Creek 2027                            |         7 |  34 | partial |
+| nissan             | Pathfinder                   | Pathfinder 2WD 2026                                       |         8 |  34 | partial |
+| nissan             | Pathfinder                   | Pathfinder 4WD 2026                                       |         7 |  34 | partial |
+| nissan             | Pathfinder                   | Pathfinder 4WD Platinum 2026                              |         7 |  34 | partial |
+| nissan             | Pathfinder                   | Pathfinder 4WD Rock Creek 2026                            |         7 |  34 | partial |
+| nissan             | Patrol                       | SE T2                                                     |        22 |  34 | partial |
+| nissan             | Patrol                       | SE PLATINUM CITY                                          |        22 |  34 | partial |
+| nissan             | Patrol                       | LE T1                                                     |        22 |  34 | partial |
+| nissan             | Patrol                       | LE TITANIUM+                                              |        22 |  34 | partial |
+| nissan             | Patrol                       | NISMO                                                     |        22 |  34 | partial |
+| nissan             | Rogue Sport                  | Rogue Sport AWD 2022                                      |         8 |  34 | partial |
+| nissan             | Rogue Sport                  | Rogue Sport 2022                                          |         8 |  34 | partial |
+| nissan             | Rogue Sport                  | Rogue Sport AWD 2021                                      |         8 |  34 | partial |
+| nissan             | Rogue Sport                  | Rogue Sport 2021                                          |         8 |  34 | partial |
+| nissan             | Rogue                        | Rogue FWD 2027                                            |         8 |  34 | partial |
+| nissan             | Rogue                        | Rogue AWD 2027                                            |         8 |  34 | partial |
+| nissan             | Rogue                        | Rogue AWD Rock Creek 2027                                 |         8 |  34 | partial |
+| nissan             | Rogue                        | Rogue FWD 2026                                            |         8 |  34 | partial |
+| nissan             | Rogue                        | Rogue AWD 2026                                            |         8 |  34 | partial |
+| nissan             | Rogue                        | Rogue AWD Rock Creek 2026                                 |         8 |  34 | partial |
+| nissan             | Sentra                       | Premium                                                   |        22 |  34 | partial |
+| nissan             | Sunny                        | SUNNY Base MT                                             |        19 |  34 | partial |
+| nissan             | Sunny                        | SUNNY Base AT                                             |        22 |  34 | partial |
+| nissan             | Titan                        | Titan 2WD 2024                                            |         8 |  34 | partial |
+| nissan             | Titan                        | Titan 4WD 2024                                            |         7 |  34 | partial |
+| nissan             | Titan                        | Titan 4WD PRO4X 2024                                      |         7 |  34 | partial |
+| nissan             | Titan                        | Titan 2WD 2023                                            |         8 |  34 | partial |
+| nissan             | Titan                        | Titan 4WD 2023                                            |         7 |  34 | partial |
+| nissan             | Titan                        | Titan 4WD PRO4X 2023                                      |         7 |  34 | partial |
+| nissan             | Versa                        | Versa 2025                                                |         8 |  34 | partial |
+| nissan             | Versa                        | Versa 2025 1.6L                                           |         8 |  34 | partial |
+| nissan             | Versa                        | Versa 2024                                                |         8 |  34 | partial |
+| nissan             | Versa                        | Versa 2024 1.6L                                           |         8 |  34 | partial |
+| nissan             | X-Trail                      | Acenta Premium                                            |        20 |  34 | partial |
+| nissan             | Z                            | Z 2027                                                    |         8 |  34 | partial |
+| nissan             | Z                            | Z 2027 3.0L                                               |         8 |  34 | partial |
+| nissan             | Z                            | Z NISMO 2027                                              |         8 |  34 | partial |
+| nissan             | Z                            | Z NISMO 2027 3.0L                                         |         8 |  34 | partial |
+| nissan             | Z                            | Z 2026                                                    |         8 |  34 | partial |
+| nissan             | Z                            | Z 2026 3.0L                                               |         8 |  34 | partial |
+| nissan             | Z                            | Z NISMO 2026                                              |         8 |  34 | partial |
+| pagani             | Huayra                       | Huayra 2023                                               |         8 |  34 | partial |
+| pagani             | Huayra                       | Huayra Roadster BC 2020                                   |         8 |  34 | partial |
+| pagani             | Utopia Roadster              | Utopia Roadster                                           |         8 |  34 | partial |
+| polestar           | 1                            | 1 2021                                                    |         9 |  34 | partial |
+| polestar           | 1                            | 1 2020                                                    |         9 |  34 | partial |
+| polestar           | 4                            | 4 Long Range Single Motor 2026                            |         7 |  34 | partial |
+| polestar           | 4                            | 4 Long Range Dual Motor 2026                              |         7 |  34 | partial |
+| polestar           | 4                            | 4 Long Range Dual Motor Performance 2026                  |         7 |  34 | partial |
+| polestar           | 4                            | 4 Long Range Single Motor 2025                            |         7 |  34 | partial |
+| polestar           | 4                            | 4 Long Range Dual Motor 2025                              |         7 |  34 | partial |
+| polestar           | 2                            | 2 Dual Motor (19 Inch Wheels) 2025                        |         7 |  34 | partial |
+| polestar           | 2                            | 2 Dual Motor (20 Inch Wheels) 2025                        |         7 |  34 | partial |
+| polestar           | 2                            | 2 Dual Motor Performance Pack 2025                        |         7 |  34 | partial |
+| polestar           | 2                            | 2 Single Motor (19 Inch Wheels) 2025                      |         7 |  34 | partial |
+| polestar           | 2                            | 2 Single Motor (20 Inch Wheels) 2025                      |         7 |  34 | partial |
+| polestar           | 2                            | 2 Dual Motor (19 Inch Wheels) 2024                        |         7 |  34 | partial |
+| polestar           | 2                            | 2 Dual Motor (20 Inch Wheels) 2024                        |         7 |  34 | partial |
+| polestar           | 2                            | 2 Dual Motor Performance Pack 2024                        |         7 |  34 | partial |
+| polestar           | 3                            | 3 Long Range Dual Motor (21 Inch Wheels) 2026             |         7 |  34 | partial |
+| polestar           | 3                            | 3 Long Range Dual Motor (22 Inch Wheels) 2026             |         7 |  34 | partial |
+| polestar           | 3                            | 3 Long Range Dual Motor Performance Pack 2026             |         7 |  34 | partial |
+| polestar           | 3                            | 3 Long Range Single Motor (20 Inch Wheels) 2026           |         7 |  34 | partial |
+| polestar           | 3                            | 3 Long Range Single Motor (21 Inch Wheels) 2026           |         7 |  34 | partial |
+| polestar           | 3                            | 3 Long Range Dual Motor (20 Inch Wheels) 2025             |         7 |  34 | partial |
+| polestar           | 3                            | 3 Long Range Dual Motor (21 Inch Wheels) 2025             |         7 |  34 | partial |
+| polestar           | 3                            | 3 Long Range Dual Motor (22 Inch Wheels) 2025             |         7 |  34 | partial |
+| porsche            | 718                          | 718 Boxster GTS 2025                                      |         8 |  34 | partial |
+| porsche            | 718                          | 718 Boxster GTS 2025 4.0L                                 |         8 |  34 | partial |
+| porsche            | 718                          | 718 Cayman GTS 2025                                       |         8 |  34 | partial |
+| porsche            | 718                          | 718 Cayman GTS 2025 4.0L                                  |         8 |  34 | partial |
+| porsche            | 718                          | 718 Boxster 2025                                          |         8 |  34 | partial |
+| porsche            | 718                          | 718 Boxster 2025 2.0L                                     |         8 |  34 | partial |
+| porsche            | 718                          | 718 Cayman 2025                                           |         8 |  34 | partial |
+| porsche            | 718                          | 718 Cayman 2025 2.0L                                      |         8 |  34 | partial |
+| porsche            | 911                          | 911 GT3 2027                                              |         8 |  34 | partial |
+| porsche            | 911                          | 911 GT3 2027 4.0L                                         |         8 |  34 | partial |
+| porsche            | 911                          | 911 GT3 Touring 2027                                      |         8 |  34 | partial |
+| porsche            | 911                          | 911 GT3 S/C 2027                                          |         8 |  34 | partial |
+| porsche            | 911                          | 911 Carrera 2027                                          |         8 |  34 | partial |
+| porsche            | 911                          | 911 Carrera Cabriolet 2027                                |         8 |  34 | partial |
+| porsche            | 911                          | 911 Carrera T 2027                                        |         8 |  34 | partial |
+| porsche            | 911                          | 911 Carrera T Cabriolet 2027                              |         8 |  34 | partial |
+| porsche            | Boxster                      | Boxster 2020                                              |         8 |  34 | partial |
+| porsche            | Boxster                      | Boxster 2020 2.0L                                         |         8 |  34 | partial |
+| porsche            | Boxster                      | Boxster S 2020                                            |         8 |  34 | partial |
+| porsche            | Boxster                      | Boxster S 2020 2.5L                                       |         8 |  34 | partial |
+| porsche            | Boxster                      | Boxster T 2020                                            |         8 |  34 | partial |
+| porsche            | Boxster                      | Boxster T 2020 2.0L                                       |         8 |  34 | partial |
+| porsche            | Boxster                      | Boxster 2019                                              |         8 |  34 | partial |
+| porsche            | Boxster                      | Boxster 2019 2.0L                                         |         8 |  34 | partial |
+| porsche            | Cayenne                      | Cayenne 2027                                              |         8 |  34 | partial |
+| porsche            | Cayenne                      | Cayenne Coupe 2027                                        |         8 |  34 | partial |
+| porsche            | Cayenne                      | Cayenne S 2027                                            |         8 |  34 | partial |
+| porsche            | Cayenne                      | Cayenne S Coupe 2027                                      |         8 |  34 | partial |
+| porsche            | Cayenne                      | Cayenne GTS 2027                                          |         8 |  34 | partial |
+| porsche            | Cayenne                      | Cayenne GTS Coupe 2027                                    |         8 |  34 | partial |
+| porsche            | Cayenne                      | Cayenne Turbo GT 2027                                     |         8 |  34 | partial |
+| porsche            | Cayenne                      | Cayenne e-Hybrid 2027                                     |         9 |  34 | partial |
+| porsche            | Cayman                       | Cayman 2020                                               |         8 |  34 | partial |
+| porsche            | Cayman                       | Cayman 2020 2.0L                                          |         8 |  34 | partial |
+| porsche            | Cayman                       | Cayman S 2020                                             |         8 |  34 | partial |
+| porsche            | Cayman                       | Cayman S 2020 2.5L                                        |         8 |  34 | partial |
+| porsche            | Cayman                       | Cayman T 2020                                             |         8 |  34 | partial |
+| porsche            | Cayman                       | Cayman T 2020 2.0L                                        |         8 |  34 | partial |
+| porsche            | Cayman                       | Cayman 2019                                               |         8 |  34 | partial |
+| porsche            | Cayman                       | Cayman 2019 2.0L                                          |         8 |  34 | partial |
+| porsche            | Macan                        | Macan 4 Electric 2027                                     |         7 |  34 | partial |
+| porsche            | Macan                        | Macan 4 Electric 20in Wheels 2027                         |         7 |  34 | partial |
+| porsche            | Macan                        | Macan 4S Electric 2027                                    |         7 |  34 | partial |
+| porsche            | Macan                        | Macan Electric 2027                                       |         7 |  34 | partial |
+| porsche            | Macan                        | Macan Electric 20in Wheels 2027                           |         7 |  34 | partial |
+| porsche            | Macan                        | Macan GTS Electric 2027                                   |         7 |  34 | partial |
+| porsche            | Macan                        | Macan Turbo Electric 2027                                 |         7 |  34 | partial |
+| porsche            | Macan                        | Macan 2026                                                |         8 |  34 | partial |
+| porsche            | Panamera                     | Panamera 2027                                             |         8 |  34 | partial |
+| porsche            | Panamera                     | Panamera 4 2027                                           |         8 |  34 | partial |
+| porsche            | Panamera                     | Panamera 4 e-Hybrid 2027                                  |         9 |  34 | partial |
+| porsche            | Panamera                     | Panamera 4S E-Hybrid 2027                                 |         9 |  34 | partial |
+| porsche            | Panamera                     | Panamera Turbo E-Hybrid 2027                              |         9 |  34 | partial |
+| porsche            | Panamera                     | Panamera Turbo S E-Hybrid 2027                            |         9 |  34 | partial |
+| porsche            | Panamera                     | Panamera 2026                                             |         8 |  34 | partial |
+| porsche            | Panamera                     | Panamera 4 2026                                           |         8 |  34 | partial |
+| porsche            | Taycan                       | Taycan 4 Perf Battery Plus 2027                           |         7 |  34 | partial |
+| porsche            | Taycan                       | Taycan 4 Perf Battery Plus 19in All Season 2027           |         7 |  34 | partial |
+| porsche            | Taycan                       | Taycan 4S Cross Turismo 2027                              |         7 |  34 | partial |
+| porsche            | Taycan                       | Taycan 4S Perf Battery Plus 2027                          |         7 |  34 | partial |
+| porsche            | Taycan                       | Taycan 4S Perf Battery Plus 19in All Season 2027          |         7 |  34 | partial |
+| porsche            | Taycan                       | Taycan GTS 2027                                           |         7 |  34 | partial |
+| porsche            | Taycan                       | Taycan Turbo 2027                                         |         7 |  34 | partial |
+| porsche            | Taycan                       | Taycan Turbo GT 2027                                      |         7 |  34 | partial |
+| ram                | 1500                         | 1500 4WD 2027                                             |         8 |  34 | partial |
+| ram                | 1500                         | 1500 2WD 2027                                             |         8 |  34 | partial |
+| ram                | 1500                         | 1500 2WD 2027 3.6L                                        |         9 |  34 | partial |
+| ram                | 1500                         | 1500 2WD 2027 5.7L                                        |         8 |  34 | partial |
+| ram                | 1500                         | 1500 4WD 2027 3.0L                                        |         7 |  34 | partial |
+| ram                | 1500                         | 1500 4WD 2027 3.6L                                        |         8 |  34 | partial |
+| ram                | 1500                         | 1500 4WD 2027 5.7L                                        |         8 |  34 | partial |
+| ram                | 1500                         | 1500 4WD 2027 5.7L 4-Wheel Drive                          |         7 |  34 | partial |
+| ram                | Promaster City               | Promaster City 2022                                       |         8 |  34 | partial |
+| ram                | Promaster City               | Promaster City 2021                                       |         8 |  34 | partial |
+| rivian             | R1S                          | R1S Performance (20in AT) 2027                            |         6 |  34 | partial |
+| rivian             | R1S                          | R1S Performance (20in) 2027                               |         6 |  34 | partial |
+| rivian             | R1S                          | R1S Performance (22in) 2027                               |         6 |  34 | partial |
+| rivian             | R1S                          | R1S Premium (20in AT) 2027                                |         6 |  34 | partial |
+| rivian             | R1S                          | R1S Premium (20in) 2027                                   |         6 |  34 | partial |
+| rivian             | R1S                          | R1S Premium (22in) 2027                                   |         6 |  34 | partial |
+| rivian             | R1S                          | R1S Premium Long Range (20in AT) 2027                     |         6 |  34 | partial |
+| rivian             | R1S                          | R1S Premium Long Range (20in) 2027                        |         6 |  34 | partial |
+| rivian             | R1T                          | R1T Performance (20in AT) 2027                            |         6 |  34 | partial |
+| rivian             | R1T                          | R1T Performance (20in) 2027                               |         6 |  34 | partial |
+| rivian             | R1T                          | R1T Performance (22in) 2027                               |         6 |  34 | partial |
+| rivian             | R1T                          | R1T Premium (20in AT) 2027                                |         6 |  34 | partial |
+| rivian             | R1T                          | R1T Premium (20in) 2027                                   |         6 |  34 | partial |
+| rivian             | R1T                          | R1T Premium (22in) 2027                                   |         6 |  34 | partial |
+| rivian             | R1T                          | R1T Premium Long Range (20in AT) 2027                     |         6 |  34 | partial |
+| rivian             | R1T                          | R1T Premium Long Range (20in) 2027                        |         6 |  34 | partial |
+| rivian             | R2                           | R2 Performance AWD (20in AT)                              |         6 |  34 | partial |
+| rivian             | R2                           | R2 Performance AWD (21in)                                 |         6 |  34 | partial |
+| rolls-royce        | Cullinan                     | Cullinan 2027                                             |         8 |  34 | partial |
+| rolls-royce        | Cullinan                     | Cullinan Black Badge 2027                                 |         8 |  34 | partial |
+| rolls-royce        | Cullinan                     | Cullinan 2026                                             |         8 |  34 | partial |
+| rolls-royce        | Cullinan                     | Cullinan Black Badge 2026                                 |         8 |  34 | partial |
+| rolls-royce        | Dawn                         | Dawn 2021                                                 |         8 |  34 | partial |
+| rolls-royce        | Dawn                         | Dawn Black Badge 2021                                     |         8 |  34 | partial |
+| rolls-royce        | Dawn                         | Dawn 2020                                                 |         8 |  34 | partial |
+| rolls-royce        | Dawn                         | Dawn Black Badge 2020                                     |         8 |  34 | partial |
+| rolls-royce        | Ghost                        | Ghost 2027                                                |         8 |  34 | partial |
+| rolls-royce        | Ghost                        | Ghost Extended 2027                                       |         8 |  34 | partial |
+| rolls-royce        | Ghost                        | Ghost Black Badge 2027                                    |         8 |  34 | partial |
+| rolls-royce        | Ghost                        | Ghost 2026                                                |         8 |  34 | partial |
+| rolls-royce        | Ghost                        | Ghost Extended 2026                                       |         8 |  34 | partial |
+| rolls-royce        | Ghost                        | Ghost Black Badge 2026                                    |         8 |  34 | partial |
+| rolls-royce        | Phantom                      | Phantom 2027                                              |         8 |  34 | partial |
+| rolls-royce        | Phantom                      | Phantom Extended 2027                                     |         8 |  34 | partial |
+| rolls-royce        | Phantom                      | Phantom 2026                                              |         8 |  34 | partial |
+| rolls-royce        | Phantom                      | Phantom Extended 2026                                     |         8 |  34 | partial |
+| rolls-royce        | Spectre                      | Spectre Black Badge (22 inch wheels) 2027                 |         7 |  34 | partial |
+| rolls-royce        | Spectre                      | Spectre Black Badge (23 inch wheels) 2027                 |         7 |  34 | partial |
+| rolls-royce        | Spectre                      | Spectre (22 inch wheels) 2027                             |         7 |  34 | partial |
+| rolls-royce        | Spectre                      | Spectre (23 inch Wheels) 2027                             |         7 |  34 | partial |
+| rolls-royce        | Spectre                      | Spectre Black Badge (22 inch Wheels) 2026                 |         7 |  34 | partial |
+| rolls-royce        | Spectre                      | Spectre Black Badge (23 inch Wheels) 2026                 |         7 |  34 | partial |
+| rolls-royce        | Spectre                      | Spectre (22 inch Wheels) 2026                             |         7 |  34 | partial |
+| rolls-royce        | Spectre                      | Spectre (23 inch Wheels) 2026                             |         7 |  34 | partial |
+| rolls-royce        | Wraith                       | Wraith 2021                                               |         8 |  34 | partial |
+| rolls-royce        | Wraith                       | Wraith Black Badge 2021                                   |         8 |  34 | partial |
+| rolls-royce        | Wraith                       | Wraith 2020                                               |         8 |  34 | partial |
+| rolls-royce        | Wraith                       | Wraith Black Badge 2020                                   |         8 |  34 | partial |
+| ruf-automobile     | RUFTURBO12/CTR3/CTR2017      | RUFTURBO12/CTR3/CTR2017                                   |         8 |  34 | partial |
+| ruf-automobile     | T12/CTR3/CTR Anniversary     | T12/CTR3/CTR Anniversary                                  |         8 |  34 | partial |
+| ruf-automobile     | TURBO12/CTR3/CTR ANNIVERSARY | TURBO12/CTR3/CTR ANNIVERSARY                              |         8 |  34 | partial |
+| smart              | fortwo                       | EQ fortwo (coupe)                                         |         7 |  34 | partial |
+| smart              | fortwo                       | EQ fortwo (convertible)                                   |         7 |  34 | partial |
+| sti                | S209                         | S209                                                      |         8 |  34 | partial |
+| subaru             | Ascent                       | Ascent 2027                                               |         8 |  34 | partial |
+| subaru             | Ascent                       | Ascent Limited/Touring/Onyx AWD 2027                      |         8 |  34 | partial |
+| subaru             | Ascent                       | Ascent 2026                                               |         8 |  34 | partial |
+| subaru             | Ascent                       | Ascent Limited/Touring/Onyx AWD 2026                      |         8 |  34 | partial |
+| subaru             | BRZ                          | BRZ 2027                                                  |         8 |  34 | partial |
+| subaru             | BRZ                          | BRZ 2027 2.4L                                             |         8 |  34 | partial |
+| subaru             | BRZ                          | BRZ 2026                                                  |         8 |  34 | partial |
+| subaru             | BRZ                          | BRZ 2026 2.4L                                             |         8 |  34 | partial |
+| subaru             | Crosstrek                    | Crosstrek AWD 2027                                        |         8 |  34 | partial |
+| subaru             | Crosstrek                    | Crosstrek Wilderness AWD 2027                             |         8 |  34 | partial |
+| subaru             | Crosstrek                    | Crosstrek Hybrid AWD 2027                                 |         9 |  34 | partial |
+| subaru             | Crosstrek                    | Crosstrek AWD 2026                                        |         8 |  34 | partial |
+| subaru             | Crosstrek                    | Crosstrek Wilderness AWD 2026                             |         8 |  34 | partial |
+| subaru             | Crosstrek                    | Crosstrek Hybrid AWD 2026                                 |         9 |  34 | partial |
+| subaru             | Forester                     | Forester AWD 2027                                         |         8 |  34 | partial |
+| subaru             | Forester                     | Forester Wilderness AWD 2027                              |         8 |  34 | partial |
+| subaru             | Forester                     | Forester Hybrid AWD 2027                                  |         9 |  34 | partial |
+| subaru             | Forester                     | Forester Wilderness Hybrid AWD 2027                       |         9 |  34 | partial |
+| subaru             | Forester                     | Forester AWD 2026                                         |         8 |  34 | partial |
+| subaru             | Forester                     | Forester Sport/Touring AWD 2026                           |         8 |  34 | partial |
+| subaru             | Forester                     | Forester Wilderness AWD 2026                              |         8 |  34 | partial |
+| subaru             | Forester                     | Forester Hybrid AWD 2026                                  |         9 |  34 | partial |
+| subaru             | Impreza                      | Impreza 2027                                              |         8 |  34 | partial |
+| subaru             | Impreza                      | Impreza 2026                                              |         8 |  34 | partial |
+| subaru             | Impreza                      | Impreza 2026 2.5L                                         |         8 |  34 | partial |
+| subaru             | Legacy                       | Legacy AWD 2025                                           |         8 |  34 | partial |
+| subaru             | Legacy                       | Legacy AWD 2025 2.4L                                      |         8 |  34 | partial |
+| subaru             | Legacy                       | Legacy AWD 2024                                           |         8 |  34 | partial |
+| subaru             | Legacy                       | Legacy AWD 2024 2.4L                                      |         8 |  34 | partial |
+| subaru             | Outback                      | Outback AWD 2027                                          |         8 |  34 | partial |
+| subaru             | Outback                      | Outback AWD 2027 2.4L                                     |         8 |  34 | partial |
+| subaru             | Outback                      | Outback Wilderness AWD 2027                               |         8 |  34 | partial |
+| subaru             | Outback                      | Outback AWD 2026                                          |         8 |  34 | partial |
+| subaru             | Outback                      | Outback AWD 2026 2.4L                                     |         8 |  34 | partial |
+| subaru             | Outback                      | Outback Wilderness AWD 2026                               |         8 |  34 | partial |
+| subaru             | Solterra                     | Solterra 20 AWD 2027                                      |         7 |  34 | partial |
+| subaru             | Solterra                     | Solterra AWD 2027                                         |         7 |  34 | partial |
+| subaru             | Solterra                     | Solterra 20 AWD 2026                                      |         7 |  34 | partial |
+| subaru             | Solterra                     | Solterra AWD 2026                                         |         7 |  34 | partial |
+| subaru             | Trailseeker                  | Trailseeker 20 inch AWD 2027                              |         7 |  34 | partial |
+| subaru             | Trailseeker                  | Trailseeker AWD 2027                                      |         7 |  34 | partial |
+| subaru             | Trailseeker                  | Trailseeker 20 inch AWD 2026                              |         7 |  34 | partial |
+| subaru             | Trailseeker                  | Trailseeker AWD 2026                                      |         7 |  34 | partial |
+| subaru             | Uncharted                    | Uncharted 2027                                            |         7 |  34 | partial |
+| subaru             | Uncharted                    | Uncharted 20 inch AWD 2027                                |         7 |  34 | partial |
+| subaru             | Uncharted                    | Uncharted AWD 2027                                        |         7 |  34 | partial |
+| subaru             | Uncharted                    | Uncharted 2026                                            |         7 |  34 | partial |
+| subaru             | Uncharted                    | Uncharted 20 inch AWD 2026                                |         7 |  34 | partial |
+| subaru             | Uncharted                    | Uncharted AWD 2026                                        |         7 |  34 | partial |
+| subaru             | WRX                          | WRX 2026                                                  |         8 |  34 | partial |
+| subaru             | WRX                          | WRX 2026 2.4L                                             |         8 |  34 | partial |
+| subaru             | WRX                          | WRX 2025                                                  |         8 |  34 | partial |
+| subaru             | WRX                          | WRX 2025 2.4L                                             |         8 |  34 | partial |
+| tesla              | Cybertruck                   | Cybertruck Dual Motor AWD 2027                            |         7 |  34 | partial |
+| tesla              | Cybertruck                   | Cybertruck AWD 2026                                       |         7 |  34 | partial |
+| tesla              | Cybertruck                   | Cybertruck Long Range (20in Cyber wheels) 2026            |         7 |  34 | partial |
+| tesla              | Cybertruck                   | Cybertruck Dual Motor AWD 2026                            |         7 |  34 | partial |
+| tesla              | Model 3                      | Model 3 Performance AWD 2027                              |         7 |  34 | partial |
+| tesla              | Model 3                      | Model 3 Premium AWD 2027                                  |         7 |  34 | partial |
+| tesla              | Model 3                      | Model 3 Premium RWD 2027                                  |         7 |  34 | partial |
+| tesla              | Model 3                      | Model 3 RWD 2027                                          |         7 |  34 | partial |
+| tesla              | Model 3                      | Model 3 Performance 2026                                  |         7 |  34 | partial |
+| tesla              | Model 3                      | Model 3 Premium AWD 2026                                  |         7 |  34 | partial |
+| tesla              | Model 3                      | Model 3 Premium RWD 2026                                  |         7 |  34 | partial |
+| tesla              | Model 3                      | Model 3 Performance AWD 2026                              |         7 |  34 | partial |
+| tesla              | Model S                      | Model S 2026                                              |         7 |  34 | partial |
+| tesla              | Model S                      | Model S Plaid 2026                                        |         7 |  34 | partial |
+| tesla              | Model S                      | Model S Plaid (21in wheels) 2026                          |         7 |  34 | partial |
+| tesla              | Model S                      | Model S Plaid (19in wheels) 2025                          |         7 |  34 | partial |
+| tesla              | Model S                      | Model S Plaid (21in wheels) 2025                          |         7 |  34 | partial |
+| tesla              | Model S                      | Model S 2025                                              |         7 |  34 | partial |
+| tesla              | Model X                      | Model X 2026                                              |         7 |  34 | partial |
+| tesla              | Model X                      | Model X Plaid 2026                                        |         7 |  34 | partial |
+| tesla              | Model X                      | Model X Plaid (20in wheels) 2025                          |         7 |  34 | partial |
+| tesla              | Model X                      | Model X Plaid (22in wheels) 2025                          |         7 |  34 | partial |
+| tesla              | Model X                      | Model X 2025                                              |         7 |  34 | partial |
+| tesla              | Model Y                      | Model Y L (20in Wheels) 2027                              |         7 |  34 | partial |
+| tesla              | Model Y                      | Model Y AWD 2027                                          |         7 |  34 | partial |
+| tesla              | Model Y                      | Model Y Performance AWD 2027                              |         7 |  34 | partial |
+| tesla              | Model Y                      | Model Y Premium AWD 2027                                  |         7 |  34 | partial |
+| tesla              | Model Y                      | Model Y Premium RWD 2027                                  |         7 |  34 | partial |
+| tesla              | Model Y                      | Model Y RWD 2027                                          |         7 |  34 | partial |
+| tesla              | Model Y                      | Model Y RWD 2027 Electricity                              |         7 |  34 | partial |
+| tesla              | Model Y                      | Model Y Long Range RWD 2026                               |         7 |  34 | partial |
+| toyota             | 4Runner                      | 4Runner 2WD 2026                                          |         8 |  34 | partial |
+| toyota             | 4Runner                      | 4Runner 2WD 2026 2.4L                                     |         8 |  34 | partial |
+| toyota             | 4Runner                      | 4Runner 4WD 2026                                          |         7 |  34 | partial |
+| toyota             | 4Runner                      | 4Runner 4WD 2026 2.4L                                     |         7 |  34 | partial |
+| toyota             | 4Runner                      | 4Runner Hybrid 4WD 2026                                   |         8 |  34 | partial |
+| toyota             | 4Runner                      | 4Runner Hybrid 4WD 2026 2.4L                              |         8 |  34 | partial |
+| toyota             | 4Runner                      | 4Runner 2WD 2025                                          |         8 |  34 | partial |
+| toyota             | 4Runner                      | 4Runner 2WD 2025 2.4L                                     |         8 |  34 | partial |
+| toyota             | 86                           | 86 2020                                                   |         8 |  34 | partial |
+| toyota             | 86                           | 86 2020 2.0L                                              |         8 |  34 | partial |
+| toyota             | 86                           | 86 2019                                                   |         8 |  34 | partial |
+| toyota             | 86                           | 86 2019 2.0L                                              |         8 |  34 | partial |
+| toyota             | Avalon                       | Avalon XLE 2022                                           |         8 |  34 | partial |
+| toyota             | Avalon                       | Avalon 2022                                               |         8 |  34 | partial |
+| toyota             | Avalon                       | Avalon Hybrid 2022                                        |         9 |  34 | partial |
+| toyota             | Avalon                       | Avalon Hybrid XLE 2022                                    |         9 |  34 | partial |
+| toyota             | Avalon                       | Avalon XLE 2021                                           |         8 |  34 | partial |
+| toyota             | Avalon                       | Avalon 2021                                               |         8 |  34 | partial |
+| toyota             | Avalon                       | Avalon Hybrid 2021                                        |         9 |  34 | partial |
+| toyota             | Avalon                       | Avalon Hybrid XLE 2021                                    |         9 |  34 | partial |
+| toyota             | bZ                           | bZ (energy capacity 200 Ah) 2027                          |         7 |  34 | partial |
+| toyota             | bZ                           | bZ (energy capacity 191 Ah) 2027                          |         7 |  34 | partial |
+| toyota             | bZ                           | bZ AWD 2027                                               |         7 |  34 | partial |
+| toyota             | bZ                           | bZ AWD LIMITED 2027                                       |         7 |  34 | partial |
+| toyota             | bZ                           | bZ LIMITED 2027                                           |         7 |  34 | partial |
+| toyota             | bZ                           | bZ Woodland AWD 235/60R18 2027                            |         7 |  34 | partial |
+| toyota             | bZ                           | bZ Woodland AWD 235/65R18 2027                            |         7 |  34 | partial |
+| toyota             | bZ                           | bZ (energy capacity 200 Ah) 2026                          |         7 |  34 | partial |
+| toyota             | bZ4X                         | bZ4X LIMITED 2025                                         |         7 |  34 | partial |
+| toyota             | bZ4X                         | bZ4X 2025                                                 |         7 |  34 | partial |
+| toyota             | bZ4X                         | bZ4X AWD (18inch Wheels) 2025                             |         7 |  34 | partial |
+| toyota             | bZ4X                         | bZ4X AWD (20inch Wheels) 2025                             |         7 |  34 | partial |
+| toyota             | bZ4X                         | bZ4X LIMITED AWD 2025                                     |         7 |  34 | partial |
+| toyota             | bZ4X                         | bZ4X 2024                                                 |         7 |  34 | partial |
+| toyota             | bZ4X                         | bZ4X Limited 2024                                         |         7 |  34 | partial |
+| toyota             | bZ4X                         | bZ4X AWD 2024                                             |         7 |  34 | partial |
+| toyota             | C-HR                         | C-HR AWD 18inch 2027                                      |         7 |  34 | partial |
+| toyota             | C-HR                         | C-HR AWD 18inch 2026                                      |         7 |  34 | partial |
+| toyota             | C-HR                         | C-HR AWD 20inch 2026                                      |         7 |  34 | partial |
+| toyota             | Camry                        | Grande                                                    |        14 |  34 | partial |
+| toyota             | Camry                        | MODEL-LEVEL                                               |        14 |  34 | partial |
+| toyota             | Corolla Cross                | MODEL-LEVEL                                               |         8 |  34 | partial |
+| toyota             | Corolla                      | MODEL-LEVEL                                               |         9 |  34 | partial |
+| toyota             | Corolla                      | MODEL-LEVEL                                               |         9 |  34 | partial |
+| toyota             | Corolla                      | MODEL-LEVEL                                               |         9 |  34 | partial |
+| toyota             | Crown Signia                 | Crown Signia AWD 2026                                     |         9 |  34 | partial |
+| toyota             | Crown Signia                 | Crown Signia AWD 2025                                     |         9 |  34 | partial |
+| toyota             | Crown                        | Crown AWD 2027                                            |         9 |  34 | partial |
+| toyota             | Crown                        | Crown AWD 2027 2.4L                                       |         9 |  34 | partial |
+| toyota             | Crown                        | Crown Hybrid AWD 2026                                     |         9 |  34 | partial |
+| toyota             | Crown                        | Crown AWD 2026                                            |         9 |  34 | partial |
+| toyota             | Fortuner                     | MODEL-LEVEL                                               |        16 |  34 | partial |
+| toyota             | Fortuner                     | GX2 4X4 DSL                                               |        16 |  34 | partial |
+| toyota             | Fortuner                     | MODEL-LEVEL                                               |        16 |  34 | partial |
+| toyota             | Fortuner                     | VX2-S DSL                                                 |        16 |  34 | partial |
+| toyota             | GR 86                        | GR 86 2027                                                |         8 |  34 | partial |
+| toyota             | GR 86                        | GR 86 2027 2.4L                                           |         8 |  34 | partial |
+| toyota             | GR 86                        | GR 86 2025                                                |         8 |  34 | partial |
+| toyota             | GR 86                        | GR 86 2025 2.4L                                           |         8 |  34 | partial |
+| toyota             | GR Supra                     | GR Supra 2026                                             |         8 |  34 | partial |
+| toyota             | GR Supra                     | GR Supra 2026 3.0L                                        |         8 |  34 | partial |
+| toyota             | GR Supra                     | GR Supra 2026 3.0L Rear-Wheel Drive                       |         8 |  34 | partial |
+| toyota             | GR Supra                     | GR Supra 2025                                             |         8 |  34 | partial |
+| toyota             | GR Supra                     | GR Supra 2025 3.0L                                        |         8 |  34 | partial |
+| toyota             | GR Supra                     | GR Supra 2025 3.0L Rear-Wheel Drive                       |         8 |  34 | partial |
+| toyota             | Grand Highlander             | Grand Highlander Hybrid 2027                              |         9 |  34 | partial |
+| toyota             | Grand Highlander             | Grand Highlander LE/XLE 2027                              |         8 |  34 | partial |
+| toyota             | Grand Highlander             | Grand Highlander Limited 2027                             |         8 |  34 | partial |
+| toyota             | Grand Highlander             | Grand Highlander Hybrid AWD 2027                          |         9 |  34 | partial |
+| toyota             | Grand Highlander             | Grand Highlander Hybrid AWD 2027 2.4L                     |         9 |  34 | partial |
+| toyota             | Grand Highlander             | Grand Highlander AWD LE/XLE 2027                          |         8 |  34 | partial |
+| toyota             | Grand Highlander             | Grand Highlander Hybrid 2026                              |         9 |  34 | partial |
+| toyota             | Grand Highlander             | Grand Highlander LE/XLE 2026                              |         8 |  34 | partial |
+| toyota             | Highlander                   | Highlander AWD 2026                                       |         8 |  34 | partial |
+| toyota             | Highlander                   | Highlander Hybrid AWD LTD/PLAT 2026                       |         9 |  34 | partial |
+| toyota             | Highlander                   | Highlander Hybrid AWD 2026                                |         9 |  34 | partial |
+| toyota             | Highlander                   | Highlander 2025                                           |         8 |  34 | partial |
+| toyota             | Highlander                   | Highlander 2025 2.4L                                      |         8 |  34 | partial |
+| toyota             | Highlander                   | Highlander AWD 2025                                       |         8 |  34 | partial |
+| toyota             | Highlander                   | Highlander Hybrid AWD LTD/PLAT 2025                       |         9 |  34 | partial |
+| toyota             | Highlander                   | Highlander Hybrid AWD 2025                                |         9 |  34 | partial |
+| toyota             | Hilux                        | SC-GL-2.7L-4X4 MT                                         |        20 |  34 | partial |
+| toyota             | Hilux                        | SC-GL-DSL 2.8L-4X4 MT                                     |        20 |  34 | partial |
+| toyota             | Hilux                        | SC-GL- DSL 2.8L-4X4 AT                                    |        20 |  34 | partial |
+| toyota             | Hilux                        | DC-GL 2.7L- 4X4 MT                                        |        20 |  34 | partial |
+| toyota             | Hilux                        | DC- SGLX -2.7L- 4X4 AT                                    |        20 |  34 | partial |
+| toyota             | Hilux                        | DC- Premium - 4.0L - 4X4 AT                               |        20 |  34 | partial |
+| toyota             | Hilux                        | DC-GL-DSL 2.8L-4X4 MT                                     |        20 |  34 | partial |
+| toyota             | Hilux                        | DC-GL-DSL 2.8L-4X4 AT                                     |        20 |  34 | partial |
+| toyota             | Hilux                        | DC-SGLX-DSL 2.8L-4X4 AT                                   |        20 |  34 | partial |
+| toyota             | Innova                       | MODEL-LEVEL                                               |        14 |  34 | partial |
+| toyota             | Innova                       | GL HEV                                                    |        14 |  34 | partial |
+| toyota             | Innova                       | VIP7 HEV                                                  |        14 |  34 | partial |
+| toyota             | Land Cruiser 300             | MODEL-LEVEL                                               |        17 |  34 | partial |
+| toyota             | Land Cruiser 300             | MODEL-LEVEL                                               |        17 |  34 | partial |
+| toyota             | Land Cruiser 300             | GXR-S HEV MAX                                             |        17 |  34 | partial |
+| toyota             | Land Cruiser 70 Pickup       | MODEL-LEVEL                                               |        20 |  34 | partial |
+| toyota             | Land Cruiser 70 Pickup       | S-DLX - SC 4x4 AT                                         |        20 |  34 | partial |
+| toyota             | Land Cruiser 70 Pickup       | S-DLX - DC 4x4 AT                                         |        20 |  34 | partial |
+| toyota             | Land Cruiser 70 Pickup       | DX DSL - SC 4x4 MT                                        |        18 |  34 | partial |
+| toyota             | Land Cruiser 70 Pickup       | MODEL-LEVEL                                               |        18 |  34 | partial |
+| toyota             | Land Cruiser 70 Pickup       | DLX3 DSL - SC 4x4 MT                                      |        18 |  34 | partial |
+| toyota             | Land Cruiser 70 Pickup       | S-DLX DSL - SC 4x4 AT                                     |        18 |  34 | partial |
+| toyota             | Land Cruiser Prado           | MODEL-LEVEL                                               |        18 |  34 | partial |
+| toyota             | Land Cruiser Prado           | TXL-1                                                     |        18 |  34 | partial |
+| toyota             | Land Cruiser Prado           | MODEL-LEVEL                                               |        18 |  34 | partial |
+| toyota             | Land Cruiser Prado           | VXL-3                                                     |        18 |  34 | partial |
+| toyota             | Land Cruiser Prado           | TX-2 DSL                                                  |        18 |  34 | partial |
+| toyota             | Land Cruiser Prado           | MODEL-LEVEL                                               |        18 |  34 | partial |
+| toyota             | Land Cruiser                 | Land Cruiser 2027                                         |         8 |  34 | partial |
+| toyota             | Land Cruiser                 | Land Cruiser 2026                                         |         8 |  34 | partial |
+| toyota             | Mirai                        | Mirai 2026                                                |         7 |  34 | partial |
+| toyota             | Mirai                        | Mirai XLE 2025                                            |         7 |  34 | partial |
+| toyota             | Prius c                      | Prius c                                                   |         9 |  34 | partial |
+| toyota             | Prius Prime                  | Prius Prime 2024                                          |         9 |  34 | partial |
+| toyota             | Prius Prime                  | Prius Prime SE 2024                                       |         9 |  34 | partial |
+| toyota             | Prius Prime                  | Prius Prime 2023                                          |         9 |  34 | partial |
+| toyota             | Prius Prime                  | Prius Prime SE 2023                                       |         9 |  34 | partial |
+| toyota             | Prius                        | Prius AWD 2027                                            |         9 |  34 | partial |
+| toyota             | Prius                        | Prius AWD XLE/LTD 2027                                    |         9 |  34 | partial |
+| toyota             | Prius                        | Prius XLE/LTD 2027                                        |         9 |  34 | partial |
+| toyota             | Prius                        | Prius 2027                                                |         9 |  34 | partial |
+| toyota             | Prius                        | Prius AWD 2026                                            |         9 |  34 | partial |
+| toyota             | Prius                        | Prius AWD XLE/LTD 2026                                    |         9 |  34 | partial |
+| toyota             | Prius                        | Prius XLE/LTD 2026                                        |         9 |  34 | partial |
+| toyota             | Prius                        | Prius 2026                                                |         9 |  34 | partial |
+| toyota             | Raize                        | MODEL-LEVEL                                               |        11 |  34 | partial |
+| toyota             | Raize                        | Limited                                                   |        11 |  34 | partial |
+| toyota             | RAV4 Prime                   | RAV4 Prime 4WD 2024                                       |         9 |  34 | partial |
+| toyota             | RAV4 Prime                   | RAV4 Prime 4WD 2023                                       |         9 |  34 | partial |
+| toyota             | RAV4                         | MODEL-LEVEL                                               |        14 |  34 | partial |
+| toyota             | RAV4                         | LE 4X2 HEV                                                |        14 |  34 | partial |
+| toyota             | RAV4                         | MODEL-LEVEL                                               |        15 |  34 | partial |
+| toyota             | Sequoia                      | Sequoia 4WD 2027                                          |         8 |  34 | partial |
+| toyota             | Sequoia                      | Sequoia 4WD 2027 3.4L                                     |         8 |  34 | partial |
+| toyota             | Sequoia                      | Sequoia 2WD 2026                                          |         9 |  34 | partial |
+| toyota             | Sequoia                      | Sequoia 2WD 2026 3.4L                                     |         9 |  34 | partial |
+| toyota             | Sequoia                      | Sequoia 4WD 2026                                          |         8 |  34 | partial |
+| toyota             | Sequoia                      | Sequoia 4WD 2026 3.4L                                     |         8 |  34 | partial |
+| toyota             | Sienna                       | Sienna 2WD 2026                                           |         9 |  34 | partial |
+| toyota             | Sienna                       | Sienna AWD 2026                                           |         9 |  34 | partial |
+| toyota             | Sienna                       | Sienna 2WD 2025                                           |         9 |  34 | partial |
+| toyota             | Sienna                       | Sienna AWD 2025                                           |         9 |  34 | partial |
+| toyota             | Tacoma                       | Tacoma 2WD 3-mode(Sport/Normal/Eco) w/SS 2027             |         8 |  34 | partial |
+| toyota             | Tacoma                       | Tacoma 2WD 2-mode(Power/Normal) w/SS 2027                 |         8 |  34 | partial |
+| toyota             | Tacoma                       | Tacoma 2WD 2027                                           |         8 |  34 | partial |
+| toyota             | Tacoma                       | Tacoma 4WD MT 2027                                        |         7 |  34 | partial |
+| toyota             | Tacoma                       | Tacoma 4WD 3-mode (Sport/Normal/Eco) 2027                 |         7 |  34 | partial |
+| toyota             | Tacoma                       | Tacoma 4WD 3-mode (Sport/Normal/Eco) w/SS 2027            |         7 |  34 | partial |
+| toyota             | Tacoma                       | Tacoma 4WD 2-mode (Power/Normal) 2027                     |         7 |  34 | partial |
+| toyota             | Tacoma                       | Tacoma 4WD 2027                                           |         7 |  34 | partial |
+| toyota             | Tundra                       | Tundra 2WD (1 drive mode) 2027                            |         8 |  34 | partial |
+| toyota             | Tundra                       | Tundra 2WD (3 drive mode) 2027                            |         8 |  34 | partial |
+| toyota             | Tundra                       | Tundra 2WD 2027                                           |         8 |  34 | partial |
+| toyota             | Tundra                       | Tundra 4WD (1 drive mode) 2027                            |         7 |  34 | partial |
+| toyota             | Tundra                       | Tundra 4WD (3 drive mode) 2027                            |         7 |  34 | partial |
+| toyota             | Tundra                       | Tundra 4WD 2027                                           |         8 |  34 | partial |
+| toyota             | Tundra                       | Tundra 4WD PRO 2027                                       |         8 |  34 | partial |
+| toyota             | Tundra                       | Tundra 4WD 2027 3.4L                                      |         7 |  34 | partial |
+| toyota             | Venza                        | Venza AWD 2024                                            |         9 |  34 | partial |
+| toyota             | Venza                        | Venza AWD 2023                                            |         9 |  34 | partial |
+| toyota             | Yaris                        | MODEL-LEVEL                                               |        14 |  34 | partial |
+| vinfast            | VF 6                         | VF 6 Plus                                                 |         7 |  34 | partial |
+| vinfast            | VF 7                         | VF 7 Plus 2027                                            |         7 |  34 | partial |
+| vinfast            | VF 7                         | VF 7 Plus 2025                                            |         7 |  34 | partial |
+| vinfast            | VF 8                         | VF 8 Eco 2027                                             |         7 |  34 | partial |
+| vinfast            | VF 8                         | VF 8 Plus 2027                                            |         7 |  34 | partial |
+| vinfast            | VF 8                         | VF 8 Eco 2025                                             |         7 |  34 | partial |
+| vinfast            | VF 8                         | VF 8 Plus 2025                                            |         7 |  34 | partial |
+| vinfast            | VF 9                         | VF 9 Plus 2027                                            |         7 |  34 | partial |
+| vinfast            | VF 9                         | VF 9 Plus 2025                                            |         7 |  34 | partial |
+| volkswagen         | Arteon                       | Arteon 4motion 2024                                       |         8 |  34 | partial |
+| volkswagen         | Arteon                       | Arteon 2023                                               |         8 |  34 | partial |
+| volkswagen         | Arteon                       | Arteon 4motion 2023                                       |         8 |  34 | partial |
+| volkswagen         | Atlas                        | Atlas 2027                                                |         8 |  34 | partial |
+| volkswagen         | Atlas                        | Atlas 4motion 2027                                        |         8 |  34 | partial |
+| volkswagen         | Atlas                        | Atlas Cross Sport 2027                                    |         8 |  34 | partial |
+| volkswagen         | Atlas                        | Atlas Cross Sport 4motion 2027                            |         8 |  34 | partial |
+| volkswagen         | Atlas                        | Atlas 2026                                                |         8 |  34 | partial |
+| volkswagen         | Atlas                        | Atlas Cross Sport 2026                                    |         8 |  34 | partial |
+| volkswagen         | Atlas                        | Atlas SEL 4motion 2026                                    |         8 |  34 | partial |
+| volkswagen         | Atlas                        | Atlas SE 4motion 2026                                     |         8 |  34 | partial |
+| volkswagen         | Beetle                       | Beetle Convertible                                        |         8 |  34 | partial |
+| volkswagen         | Beetle                       | Beetle                                                    |         8 |  34 | partial |
+| volkswagen         | GLI                          | GLI 2027                                                  |         8 |  34 | partial |
+| volkswagen         | GLI                          | GLI 2026                                                  |         8 |  34 | partial |
+| volkswagen         | GLI                          | GLI 2026 2.0L                                             |         8 |  34 | partial |
+| volkswagen         | Golf/GTI                     | Golf GTI 2027                                             |         8 |  34 | partial |
+| volkswagen         | Golf/GTI                     | Golf R 2027                                               |         8 |  34 | partial |
+| volkswagen         | Golf/GTI                     | Golf R 2026                                               |         8 |  34 | partial |
+| volkswagen         | Golf/GTI                     | GTI 2026                                                  |         8 |  34 | partial |
+| volkswagen         | ID.4                         | ID.4 2026                                                 |         7 |  34 | partial |
+| volkswagen         | ID.4                         | ID.4 AWD 2026                                             |         7 |  34 | partial |
+| volkswagen         | ID.4                         | ID.4 AWD Pro 2025                                         |         7 |  34 | partial |
+| volkswagen         | ID.4                         | ID.4 AWD Pro S 2025                                       |         7 |  34 | partial |
+| volkswagen         | ID.4                         | ID.4 2025                                                 |         7 |  34 | partial |
+| volkswagen         | ID.4                         | ID.4 Pro 2025                                             |         7 |  34 | partial |
+| volkswagen         | ID.4                         | ID.4 Pro S 2025                                           |         7 |  34 | partial |
+| volkswagen         | ID.4                         | ID.4 S 2025                                               |         7 |  34 | partial |
+| volkswagen         | ID. Buzz                     | ID. Buzz                                                  |         7 |  34 | partial |
+| volkswagen         | ID. Buzz                     | ID. Buzz 4motion                                          |         7 |  34 | partial |
+| volkswagen         | Jetta                        | Jetta 2027                                                |         8 |  34 | partial |
+| volkswagen         | Jetta                        | Jetta Sport/SE/SEL 2027                                   |         8 |  34 | partial |
+| volkswagen         | Jetta                        | Jetta 2026                                                |         8 |  34 | partial |
+| volkswagen         | Jetta                        | Jetta Sport/SE/SEL 2026                                   |         8 |  34 | partial |
+| volkswagen         | Passat                       | Passat 2022                                               |         8 |  34 | partial |
+| volkswagen         | Passat                       | Passat 2021                                               |         8 |  34 | partial |
+| volkswagen         | Taos                         | Taos 2027                                                 |         8 |  34 | partial |
+| volkswagen         | Taos                         | Taos 4motion 2027                                         |         7 |  34 | partial |
+| volkswagen         | Taos                         | Taos 2026                                                 |         8 |  34 | partial |
+| volkswagen         | Taos                         | Taos 4motion 2026                                         |         7 |  34 | partial |
+| volkswagen         | Tiguan                       | Tiguan 4motion 2027                                       |         8 |  34 | partial |
+| volkswagen         | Tiguan                       | Tiguan 2027                                               |         8 |  34 | partial |
+| volkswagen         | Tiguan                       | Tiguan S 2027                                             |         8 |  34 | partial |
+| volkswagen         | Tiguan                       | Tiguan SEL 4Motion 2027                                   |         8 |  34 | partial |
+| volkswagen         | Tiguan                       | Tiguan 2026                                               |         8 |  34 | partial |
+| volkswagen         | Tiguan                       | Tiguan S 2026                                             |         8 |  34 | partial |
+| volkswagen         | Tiguan                       | Tiguan 4motion 2026                                       |         8 |  34 | partial |
+| volkswagen         | Tiguan                       | Tiguan SEL 4Motion 2026                                   |         8 |  34 | partial |
+| volvo              | C40                          | C40 Recharge 2024                                         |         7 |  34 | partial |
+| volvo              | C40                          | C40 Recharge twin 2024                                    |         7 |  34 | partial |
+| volvo              | C40                          | C40 Recharge twin 2023                                    |         7 |  34 | partial |
+| volvo              | EC40                         | EC40 2026                                                 |         7 |  34 | partial |
+| volvo              | EC40                         | EC40 Twin 2026                                            |         7 |  34 | partial |
+| volvo              | EC40                         | EC40 Twin 2025                                            |         7 |  34 | partial |
+| volvo              | EC40                         | EC40 2025                                                 |         7 |  34 | partial |
+| volvo              | EX30                         | EX30 Single motor extended range 2026                     |         7 |  34 | partial |
+| volvo              | EX30                         | EX30 Cross Country (18 Inch Wheels) 2026                  |         7 |  34 | partial |
+| volvo              | EX30                         | EX30 Cross Country (19 Inch Wheels) 2026                  |         7 |  34 | partial |
+| volvo              | EX30                         | EX30 Twin Performance 2026                                |         7 |  34 | partial |
+| volvo              | EX30                         | EX30 Single Motor extended range (18 Inch Wheels) 2025    |         7 |  34 | partial |
+| volvo              | EX30                         | EX30 Single Motor extended range (19/20 Inch Wheels) 2025 |         7 |  34 | partial |
+| volvo              | EX30                         | EX30 Twin Performance (19 Inch Wheels) 2025               |         7 |  34 | partial |
+| volvo              | EX30                         | EX30 Twin Performance (20 Inch Wheels) 2025               |         7 |  34 | partial |
+| volvo              | EX40                         | EX40 2026                                                 |         7 |  34 | partial |
+| volvo              | EX40                         | EX40 Twin 2026                                            |         7 |  34 | partial |
+| volvo              | EX40                         | EX40 Twin 2025                                            |         7 |  34 | partial |
+| volvo              | EX40                         | EX40 2025                                                 |         7 |  34 | partial |
+| volvo              | EX60                         | EX60 P10 AWD electric                                     |         7 |  34 | partial |
+| volvo              | EX60                         | EX60 P6 electric (22 Inch Wheels)                         |         7 |  34 | partial |
+| volvo              | EX60                         | EX60 P10 AWD electric (22 Inch Wheels)                    |         7 |  34 | partial |
+| volvo              | EX60                         | EX60 P6 electric                                          |         7 |  34 | partial |
+| volvo              | EX90                         | EX90 2027                                                 |         7 |  34 | partial |
+| volvo              | EX90                         | EX90 Twin Motor 2027                                      |         7 |  34 | partial |
+| volvo              | EX90                         | EX90 Twin Motor (21 Inch Wheels) 2027                     |         7 |  34 | partial |
+| volvo              | EX90                         | EX90 Twin Motor Performance 2027                          |         7 |  34 | partial |
+| volvo              | EX90                         | EX90 Twin Motor Performance (21 Inch Wheels) 2027         |         7 |  34 | partial |
+| volvo              | EX90                         | EX90 (21 Inch Wheels) 2027                                |         7 |  34 | partial |
+| volvo              | EX90                         | EX90 2026                                                 |         7 |  34 | partial |
+| volvo              | EX90                         | EX90 (21 Inch Wheels) 2026                                |         7 |  34 | partial |
+| volvo              | S60                          | S60 B5 2025                                               |         9 |  34 | partial |
+| volvo              | S60                          | S60 B5 AWD 2025                                           |         9 |  34 | partial |
+| volvo              | S60                          | S60 T8 AWD 2025                                           |         9 |  34 | partial |
+| volvo              | S60                          | S60 B5 2024                                               |         9 |  34 | partial |
+| volvo              | S60                          | S60 B5 AWD 2024                                           |         9 |  34 | partial |
+| volvo              | S60                          | S60 T8 AWD Recharge 2024                                  |         9 |  34 | partial |
+| volvo              | S90                          | S90 B5 2026                                               |         9 |  34 | partial |
+| volvo              | S90                          | S90 B6 AWD 2025                                           |         9 |  34 | partial |
+| volvo              | S90                          | S90 T8 AWD 2025                                           |         9 |  34 | partial |
+| volvo              | V60                          | V60CC B5 AWD 2026                                         |         9 |  34 | partial |
+| volvo              | V60                          | V60CC B5 AWD 2025                                         |         9 |  34 | partial |
+| volvo              | V60                          | V60 T8 AWD 2025                                           |         9 |  34 | partial |
+| volvo              | V90                          | V90CC B6 AWD 2026                                         |         9 |  34 | partial |
+| volvo              | V90                          | V90CC B6 AWD 2025                                         |         9 |  34 | partial |
+| volvo              | XC40                         | XC40 B4 2026                                              |         9 |  34 | partial |
+| volvo              | XC40                         | XC40 B5 AWD 2026                                          |         9 |  34 | partial |
+| volvo              | XC40                         | XC40 B5 AWD 2025                                          |         9 |  34 | partial |
+| volvo              | XC60                         | XC60 B5 AWD 2027                                          |         9 |  34 | partial |
+| volvo              | XC60                         | XC60 B5 AWD 2026                                          |         9 |  34 | partial |
+| volvo              | XC60                         | XC60 T8 AWD 2026                                          |         9 |  34 | partial |
+| volvo              | XC90                         | XC90 B6 AWD 2027                                          |         9 |  34 | partial |
+| volvo              | XC90                         | XC90 B5 AWD 2027                                          |         9 |  34 | partial |
+| volvo              | XC90                         | XC90 B6 AWD 2026                                          |         9 |  34 | partial |
+| volvo              | XC90                         | XC90 B5 AWD 2026                                          |         9 |  34 | partial |
+| volvo              | XC90                         | XC90 T8 AWD 2026                                          |         9 |  34 | partial |

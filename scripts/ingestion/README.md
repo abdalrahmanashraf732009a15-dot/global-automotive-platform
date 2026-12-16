@@ -109,6 +109,31 @@ pnpm typecheck        # includes: tsc -p scripts/ingestion/tsconfig.json
 pnpm test:ingestion   # node --test on scripts/ingestion/*.test.ts, no database needed
 ```
 
+## The scale wave (order 056, WP41)
+
+`scale-fetch.ts`, `scale-brands.ts`, `scale-configs.ts`, `scale-models.ts`, `validate-scale.ts` and
+`run-scale.ts` take the catalogue from 35 models to 510 models and 2,361 configurations using two
+public-domain U.S. Government datasets, and nothing else:
+
+| file                | what it does                                                                        |
+| ------------------- | ----------------------------------------------------------------------------------- |
+| `scale-fetch.ts`    | downloads both sources into `data/scale/raw/` (vPIC makes and models, EPA rows)     |
+| `scale-brands.ts`   | picks every make both sources carry; writes `data/scale/brands.json`                |
+| `scale-configs.ts`  | one configuration per EPA row, with a source url and an evidence line per value     |
+| `scale-models.ts`   | writes `data/vehicles/<brand>/<model>.json`; never overwrites a hand-collected file |
+| `validate-scale.ts` | the order's rules over the result: source_id, `unverified`, no invented field       |
+| `run-scale.ts`      | the whole wave in order; `--check` is what CI runs (`pnpm validate:scale`)          |
+
+```bash
+node --import tsx scripts/ingestion/scale-fetch.ts   # once; the raw extract is committed
+pnpm --filter @gap/db exec tsx ../../scripts/ingestion/run-scale.ts
+pnpm validate:scale                                  # regenerate, compare, check the rules
+```
+
+The rule the wave holds: a field the source does not publish is left out and named in that row's
+`unavailable`, never estimated. There is no `power_hp`, no torque, no price and no converted mpg,
+because neither source publishes one.
+
 ## Files
 
 | file                  | what it does                                                                    |

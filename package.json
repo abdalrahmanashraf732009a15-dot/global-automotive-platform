@@ -42,6 +42,7 @@
     "validate:all-data": "pnpm --filter @gap/db exec tsx ../../scripts/ci/validate-all-data.ts",
     "validate:all-data:check": "pnpm --filter @gap/db exec tsx ../../scripts/ci/validate-all-data.ts --check",
     "check:performance-budget": "pnpm --filter @gap/db exec tsx ../../scripts/ci/performance-budget.ts",
+    "validate:scale": "pnpm --filter @gap/db exec tsx ../../scripts/ingestion/run-scale.ts --check",
     "test:licenses": "node --import tsx --test tools/licenses/license-check.spec.ts",
     "python:deps": "python3 tools/ci/python-deps.py",
     "test:company": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/company/*.test.ts",

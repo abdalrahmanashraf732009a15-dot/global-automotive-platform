@@ -10,8 +10,26 @@ data/export/dataset.json            the whole dataset in one file (nested)
 data/export/dataset-fields.csv      one row per field value, with its own source URL, date and page evidence
 data/export/dataset-variants.csv    one row per variant, one column per field; blank = not published on the source page
 data/COVERAGE.md                    counts and coverage per field and per model (generated)
+data/scale/brands.json              WP41: the brands and models this wave selected, and why (generated)
+data/scale/raw/                     WP41: the committed source extract every generator reads (see below)
 tools/dataset/                      collector, parsers, export and integrity check
 ```
+
+## Two waves share this tree (order 056, WP41)
+
+The 35 models collected by hand from manufacturer pages for Egypt and the Gulf are unchanged. WP41
+adds 510 models and 2,361 configurations from two public-domain U.S. Government datasets: NHTSA vPIC
+for the makes, and the U.S. Department of Energy / EPA fuel-economy file (`vehicles.csv`) for the
+configurations. The two are told apart by their provenance:
+
+- a WP41 file carries `provenance.source_id` (`epa-fueleconomy-vehicles`) and
+  `provenance.verification_status` (`unverified`), and so does every configuration row in it;
+- a WP41 file is `market: "United States"` — the market the source certifies. It is not Egyptian or
+  Gulf specification, and `provenance.note` says so in the file itself.
+
+`scripts/ingestion/run-scale.ts` regenerates the WP41 files from `data/scale/raw/` and
+`pnpm validate:scale` proves the committed files still match. It never rewrites a file it did not
+write: the hand-collected models are adopted, not replaced.
 
 Each model file has `variants[]` (the trims or engine versions the source page lists). Each variant has:
 

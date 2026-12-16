@@ -323,43 +323,5113 @@
       "after_identical_collapse": 1,
       "post_d3": true
     },
-    "3-series": {
-      "id": "3-series",
-      "make": "bmw",
-      "model": "3 Series",
+    "adx": {
+      "id": "adx",
+      "make": "acura",
+      "model": "ADX",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "ilx": {
+      "id": "ilx",
+      "make": "acura",
+      "model": "ILX",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "integra": {
+      "id": "integra",
+      "make": "acura",
+      "model": "Integra",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "mdx": {
+      "id": "mdx",
+      "make": "acura",
+      "model": "MDX",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "nsx": {
+      "id": "nsx",
+      "make": "acura",
+      "model": "NSX",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "rdx": {
+      "id": "rdx",
+      "make": "acura",
+      "model": "RDX",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "rlx": {
+      "id": "rlx",
+      "make": "acura",
+      "model": "RLX",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "tlx": {
+      "id": "tlx",
+      "make": "acura",
+      "model": "TLX",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "zdx": {
+      "id": "zdx",
+      "make": "acura",
+      "model": "ZDX",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "4c": {
+      "id": "4c",
+      "make": "alfa-romeo",
+      "model": "4C",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "giulia": {
+      "id": "giulia",
+      "make": "alfa-romeo",
+      "model": "Giulia",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "stelvio": {
+      "id": "stelvio",
+      "make": "alfa-romeo",
+      "model": "Stelvio",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "tonale-eawd": {
+      "id": "tonale-eawd",
+      "make": "alfa-romeo",
+      "model": "Tonale eAWD",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "tonale": {
+      "id": "tonale",
+      "make": "alfa-romeo",
+      "model": "Tonale",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "db11": {
+      "id": "db11",
+      "make": "aston-martin",
+      "model": "DB11",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "db12-s": {
+      "id": "db12-s",
+      "make": "aston-martin",
+      "model": "DB12 S",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "db12-v8": {
+      "id": "db12-v8",
+      "make": "aston-martin",
+      "model": "DB12 V8",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "dbs": {
+      "id": "dbs",
+      "make": "aston-martin",
+      "model": "DBS",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "dbx-707": {
+      "id": "dbx-707",
+      "make": "aston-martin",
+      "model": "DBX 707",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "dbx-727": {
+      "id": "dbx-727",
+      "make": "aston-martin",
+      "model": "DBX 727",
       "parsed": 1,
       "after_name_dedupe": 1,
       "spec_blocks": 1,
       "after_identical_collapse": 1,
       "post_d3": true
     },
-    "gle": {
-      "id": "gle",
-      "make": "mercedes-benz",
-      "model": "GLE",
+    "dbx-v8": {
+      "id": "dbx-v8",
+      "make": "aston-martin",
+      "model": "DBX V8",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "dbx": {
+      "id": "dbx",
+      "make": "aston-martin",
+      "model": "DBX",
       "parsed": 1,
       "after_name_dedupe": 1,
       "spec_blocks": 1,
       "after_identical_collapse": 1,
       "post_d3": true
     },
-    "q5": {
-      "id": "q5",
+    "rapide": {
+      "id": "rapide",
+      "make": "aston-martin",
+      "model": "Rapide",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "valhalla": {
+      "id": "valhalla",
+      "make": "aston-martin",
+      "model": "Valhalla",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "valour": {
+      "id": "valour",
+      "make": "aston-martin",
+      "model": "Valour",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "vanquish": {
+      "id": "vanquish",
+      "make": "aston-martin",
+      "model": "Vanquish",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "vantage-manual": {
+      "id": "vantage-manual",
+      "make": "aston-martin",
+      "model": "Vantage Manual",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "vantage": {
+      "id": "vantage",
+      "make": "aston-martin",
+      "model": "Vantage",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "a3": {
+      "id": "a3",
       "make": "audi",
-      "model": "Q5",
+      "model": "A3",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "a4": {
+      "id": "a4",
+      "make": "audi",
+      "model": "A4",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "a5": {
+      "id": "a5",
+      "make": "audi",
+      "model": "A5",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "a6-e-tron": {
+      "id": "a6-e-tron",
+      "make": "audi",
+      "model": "A6 e-tron",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "a7": {
+      "id": "a7",
+      "make": "audi",
+      "model": "A7",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "a8": {
+      "id": "a8",
+      "make": "audi",
+      "model": "A8",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "audi-a6": {
+      "id": "audi-a6",
+      "make": "audi",
+      "model": "A6",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "e-tron-gt": {
+      "id": "e-tron-gt",
+      "make": "audi",
+      "model": "e-tron GT",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "e-tron-s": {
+      "id": "e-tron-s",
+      "make": "audi",
+      "model": "e-tron S",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "e-tron": {
+      "id": "e-tron",
+      "make": "audi",
+      "model": "e-tron",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "q3": {
+      "id": "q3",
+      "make": "audi",
+      "model": "Q3",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "q4-e-tron": {
+      "id": "q4-e-tron",
+      "make": "audi",
+      "model": "Q4 e-tron",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "q6-e-tron": {
+      "id": "q6-e-tron",
+      "make": "audi",
+      "model": "Q6 e-tron",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "q7": {
+      "id": "q7",
+      "make": "audi",
+      "model": "Q7",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "q8-e-tron": {
+      "id": "q8-e-tron",
+      "make": "audi",
+      "model": "Q8 e-tron",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "q8": {
+      "id": "q8",
+      "make": "audi",
+      "model": "Q8",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "q9": {
+      "id": "q9",
+      "make": "audi",
+      "model": "Q9",
       "parsed": 1,
       "after_name_dedupe": 1,
       "spec_blocks": 1,
       "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "r8": {
+      "id": "r8",
+      "make": "audi",
+      "model": "R8",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "rs-e-tron-gt": {
+      "id": "rs-e-tron-gt",
+      "make": "audi",
+      "model": "RS e-tron GT",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "rs-e-tron": {
+      "id": "rs-e-tron",
+      "make": "audi",
+      "model": "RS e-tron",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "rs-q8": {
+      "id": "rs-q8",
+      "make": "audi",
+      "model": "RS Q8",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "rs": {
+      "id": "rs",
+      "make": "audi",
+      "model": "RS",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "s-e-tron": {
+      "id": "s-e-tron",
+      "make": "audi",
+      "model": "S e-tron",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "s3": {
+      "id": "s3",
+      "make": "audi",
+      "model": "S3",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "s4": {
+      "id": "s4",
+      "make": "audi",
+      "model": "S4",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "s5": {
+      "id": "s5",
+      "make": "audi",
+      "model": "S5",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "s6-e-tron": {
+      "id": "s6-e-tron",
+      "make": "audi",
+      "model": "S6 e-tron",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "s6": {
+      "id": "s6",
+      "make": "audi",
+      "model": "S6",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "s7": {
+      "id": "s7",
+      "make": "audi",
+      "model": "S7",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "s8": {
+      "id": "s8",
+      "make": "audi",
+      "model": "S8",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "sq5": {
+      "id": "sq5",
+      "make": "audi",
+      "model": "SQ5",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "sq6-e-tron": {
+      "id": "sq6-e-tron",
+      "make": "audi",
+      "model": "SQ6 e-tron",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "sq7": {
+      "id": "sq7",
+      "make": "audi",
+      "model": "SQ7",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "sq8-e-tron": {
+      "id": "sq8-e-tron",
+      "make": "audi",
+      "model": "SQ8 e-tron",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "sq8": {
+      "id": "sq8",
+      "make": "audi",
+      "model": "SQ8",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "sq9": {
+      "id": "sq9",
+      "make": "audi",
+      "model": "SQ9",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "tt-rs": {
+      "id": "tt-rs",
+      "make": "audi",
+      "model": "TT RS",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "tt": {
+      "id": "tt",
+      "make": "audi",
+      "model": "TT",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "tts-coupe": {
+      "id": "tts-coupe",
+      "make": "audi",
+      "model": "TTS Coupe",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "tts": {
+      "id": "tts",
+      "make": "audi",
+      "model": "TTS",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "bentayga": {
+      "id": "bentayga",
+      "make": "bentley",
+      "model": "Bentayga",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "continental-gt-convertible": {
+      "id": "continental-gt-convertible",
+      "make": "bentley",
+      "model": "Continental GT Convertible",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "continental": {
+      "id": "continental",
+      "make": "bentley",
+      "model": "Continental",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "flying-spur": {
+      "id": "flying-spur",
+      "make": "bentley",
+      "model": "Flying Spur",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "mulsanne": {
+      "id": "mulsanne",
+      "make": "bentley",
+      "model": "Mulsanne",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "supersports": {
+      "id": "supersports",
+      "make": "bentley",
+      "model": "Supersports",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "2-series": {
+      "id": "2-series",
+      "make": "bmw",
+      "model": "2 Series",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "4-series": {
+      "id": "4-series",
+      "make": "bmw",
+      "model": "4 Series",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "5-series": {
+      "id": "5-series",
+      "make": "bmw",
+      "model": "5 Series",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "6-series": {
+      "id": "6-series",
+      "make": "bmw",
+      "model": "6 Series",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "7-series": {
+      "id": "7-series",
+      "make": "bmw",
+      "model": "7 Series",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "8-series": {
+      "id": "8-series",
+      "make": "bmw",
+      "model": "8 Series",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "i3": {
+      "id": "i3",
+      "make": "bmw",
+      "model": "i3",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "i4": {
+      "id": "i4",
+      "make": "bmw",
+      "model": "i4",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "i5": {
+      "id": "i5",
+      "make": "bmw",
+      "model": "i5",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "i7": {
+      "id": "i7",
+      "make": "bmw",
+      "model": "i7",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "i8": {
+      "id": "i8",
+      "make": "bmw",
+      "model": "i8",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "ix": {
+      "id": "ix",
+      "make": "bmw",
+      "model": "iX",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "ix3": {
+      "id": "ix3",
+      "make": "bmw",
+      "model": "iX3",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "ix4": {
+      "id": "ix4",
+      "make": "bmw",
+      "model": "iX4",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "ix5": {
+      "id": "ix5",
+      "make": "bmw",
+      "model": "iX5",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "m": {
+      "id": "m",
+      "make": "bmw",
+      "model": "M",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "x1": {
+      "id": "x1",
+      "make": "bmw",
+      "model": "X1",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "x2": {
+      "id": "x2",
+      "make": "bmw",
+      "model": "X2",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "x3": {
+      "id": "x3",
+      "make": "bmw",
+      "model": "X3",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "x4": {
+      "id": "x4",
+      "make": "bmw",
+      "model": "X4",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "x5": {
+      "id": "x5",
+      "make": "bmw",
+      "model": "X5",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "x7": {
+      "id": "x7",
+      "make": "bmw",
+      "model": "X7",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "xm": {
+      "id": "xm",
+      "make": "bmw",
+      "model": "XM",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "z4": {
+      "id": "z4",
+      "make": "bmw",
+      "model": "Z4",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "chiron": {
+      "id": "chiron",
+      "make": "bugatti",
+      "model": "Chiron",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "divo": {
+      "id": "divo",
+      "make": "bugatti",
+      "model": "Divo",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "mistral": {
+      "id": "mistral",
+      "make": "bugatti",
+      "model": "Mistral",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "nevera": {
+      "id": "nevera",
+      "make": "bugatti-rimac",
+      "model": "Nevera",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "cascada": {
+      "id": "cascada",
+      "make": "buick",
+      "model": "Cascada",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "enclave": {
+      "id": "enclave",
+      "make": "buick",
+      "model": "Enclave",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "encore": {
+      "id": "encore",
+      "make": "buick",
+      "model": "Encore",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "envision": {
+      "id": "envision",
+      "make": "buick",
+      "model": "Envision",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "envista": {
+      "id": "envista",
+      "make": "buick",
+      "model": "Envista",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "lacrosse": {
+      "id": "lacrosse",
+      "make": "buick",
+      "model": "LaCrosse",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "regal": {
+      "id": "regal",
+      "make": "buick",
+      "model": "Regal",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "e6": {
+      "id": "e6",
+      "make": "byd",
+      "model": "e6",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "ats": {
+      "id": "ats",
+      "make": "cadillac",
+      "model": "ATS",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "celestiq": {
+      "id": "celestiq",
+      "make": "cadillac",
+      "model": "CELESTIQ",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "ct4": {
+      "id": "ct4",
+      "make": "cadillac",
+      "model": "CT4",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "ct5": {
+      "id": "ct5",
+      "make": "cadillac",
+      "model": "CT5",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "ct6": {
+      "id": "ct6",
+      "make": "cadillac",
+      "model": "CT6",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "cts": {
+      "id": "cts",
+      "make": "cadillac",
+      "model": "CTS",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "escalade": {
+      "id": "escalade",
+      "make": "cadillac",
+      "model": "Escalade",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "lyriq": {
+      "id": "lyriq",
+      "make": "cadillac",
+      "model": "LYRIQ",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "optiq": {
+      "id": "optiq",
+      "make": "cadillac",
+      "model": "OPTIQ",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "vistiq": {
+      "id": "vistiq",
+      "make": "cadillac",
+      "model": "VISTIQ",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "xt4": {
+      "id": "xt4",
+      "make": "cadillac",
+      "model": "XT4",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "xt5": {
+      "id": "xt5",
+      "make": "cadillac",
+      "model": "XT5",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "xt6": {
+      "id": "xt6",
+      "make": "cadillac",
+      "model": "XT6",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "xts-hearse": {
+      "id": "xts-hearse",
+      "make": "cadillac",
+      "model": "XTS Hearse",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "xts-limo": {
+      "id": "xts-limo",
+      "make": "cadillac",
+      "model": "XTS Limo",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "xts": {
+      "id": "xts",
+      "make": "cadillac",
+      "model": "XTS",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "blazer": {
+      "id": "blazer",
+      "make": "chevrolet",
+      "model": "Blazer",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "bolt-euv": {
+      "id": "bolt-euv",
+      "make": "chevrolet",
+      "model": "Bolt EUV",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "bolt-ev": {
+      "id": "bolt-ev",
+      "make": "chevrolet",
+      "model": "Bolt EV",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "bolt": {
+      "id": "bolt",
+      "make": "chevrolet",
+      "model": "BOLT",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "camaro": {
+      "id": "camaro",
+      "make": "chevrolet",
+      "model": "Camaro",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "colorado": {
+      "id": "colorado",
+      "make": "chevrolet",
+      "model": "Colorado",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "corvette": {
+      "id": "corvette",
+      "make": "chevrolet",
+      "model": "Corvette",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "cruze": {
+      "id": "cruze",
+      "make": "chevrolet",
+      "model": "Cruze",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "equinox": {
+      "id": "equinox",
+      "make": "chevrolet",
+      "model": "Equinox",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "impala": {
+      "id": "impala",
+      "make": "chevrolet",
+      "model": "Impala",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "malibu": {
+      "id": "malibu",
+      "make": "chevrolet",
+      "model": "Malibu",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "silverado": {
+      "id": "silverado",
+      "make": "chevrolet",
+      "model": "Silverado",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "sonic": {
+      "id": "sonic",
+      "make": "chevrolet",
+      "model": "Sonic",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "spark": {
+      "id": "spark",
+      "make": "chevrolet",
+      "model": "Spark",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "suburban": {
+      "id": "suburban",
+      "make": "chevrolet",
+      "model": "Suburban",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "trailblazer": {
+      "id": "trailblazer",
+      "make": "chevrolet",
+      "model": "Trailblazer",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "traverse": {
+      "id": "traverse",
+      "make": "chevrolet",
+      "model": "Traverse",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "trax": {
+      "id": "trax",
+      "make": "chevrolet",
+      "model": "Trax",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "volt": {
+      "id": "volt",
+      "make": "chevrolet",
+      "model": "Volt",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "300": {
+      "id": "300",
+      "make": "chrysler",
+      "model": "300",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "pacifica": {
+      "id": "pacifica",
+      "make": "chrysler",
+      "model": "Pacifica",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "voyager": {
+      "id": "voyager",
+      "make": "chrysler",
+      "model": "Voyager",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "challenger": {
+      "id": "challenger",
+      "make": "dodge",
+      "model": "Challenger",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "charger": {
+      "id": "charger",
+      "make": "dodge",
+      "model": "Charger",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "durango": {
+      "id": "durango",
+      "make": "dodge",
+      "model": "Durango",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "grand-caravan": {
+      "id": "grand-caravan",
+      "make": "dodge",
+      "model": "Grand Caravan",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "hornet": {
+      "id": "hornet",
+      "make": "dodge",
+      "model": "Hornet",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "journey": {
+      "id": "journey",
+      "make": "dodge",
+      "model": "Journey",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "12cilindri": {
+      "id": "12cilindri",
+      "make": "ferrari",
+      "model": "12Cilindri",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "296-gtb-spider": {
+      "id": "296-gtb-spider",
+      "make": "ferrari",
+      "model": "296 GTB Spider",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "296-gtb": {
+      "id": "296-gtb",
+      "make": "ferrari",
+      "model": "296 GTB",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "296-gts": {
+      "id": "296-gts",
+      "make": "ferrari",
+      "model": "296 GTS",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "296-speciale-a": {
+      "id": "296-speciale-a",
+      "make": "ferrari",
+      "model": "296 Speciale A",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "296-speciale": {
+      "id": "296-speciale",
+      "make": "ferrari",
+      "model": "296 Speciale",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "488-gtb": {
+      "id": "488-gtb",
+      "make": "ferrari",
+      "model": "488 GTB",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "488-pista-spider": {
+      "id": "488-pista-spider",
+      "make": "ferrari",
+      "model": "488 Pista Spider",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "488-pista": {
+      "id": "488-pista",
+      "make": "ferrari",
+      "model": "488 Pista",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "488-spider": {
+      "id": "488-spider",
+      "make": "ferrari",
+      "model": "488 Spider",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "812-competizione": {
+      "id": "812-competizione",
+      "make": "ferrari",
+      "model": "812 Competizione",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "812-gts": {
+      "id": "812-gts",
+      "make": "ferrari",
+      "model": "812 GTS",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "812-superfast": {
+      "id": "812-superfast",
+      "make": "ferrari",
+      "model": "812 Superfast",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "amalfi": {
+      "id": "amalfi",
+      "make": "ferrari",
+      "model": "Amalfi",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "daytona-sp3": {
+      "id": "daytona-sp3",
+      "make": "ferrari",
+      "model": "Daytona SP3",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "f167-aba": {
+      "id": "f167-aba",
+      "make": "ferrari",
+      "model": "F167 ABA",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "f175-aha": {
+      "id": "f175-aha",
+      "make": "ferrari",
+      "model": "F175 AHA",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "f8-spider": {
+      "id": "f8-spider",
+      "make": "ferrari",
+      "model": "F8 Spider",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "f8-tributo": {
+      "id": "f8-tributo",
+      "make": "ferrari",
+      "model": "F8 Tributo",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "f80": {
+      "id": "f80",
+      "make": "ferrari",
+      "model": "F80",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "gtc4lusso": {
+      "id": "gtc4lusso",
+      "make": "ferrari",
+      "model": "GTC4Lusso",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "monza-sp1": {
+      "id": "monza-sp1",
+      "make": "ferrari",
+      "model": "Monza SP1",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "monza-sp2": {
+      "id": "monza-sp2",
+      "make": "ferrari",
+      "model": "Monza SP2",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "portofino": {
+      "id": "portofino",
+      "make": "ferrari",
+      "model": "Portofino",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "purosangue": {
+      "id": "purosangue",
+      "make": "ferrari",
+      "model": "Purosangue",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "roma": {
+      "id": "roma",
+      "make": "ferrari",
+      "model": "Roma",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "sf90-spider": {
+      "id": "sf90-spider",
+      "make": "ferrari",
+      "model": "SF90 Spider",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "sf90-stradale-coupe": {
+      "id": "sf90-stradale-coupe",
+      "make": "ferrari",
+      "model": "SF90 Stradale Coupe",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "sf90-stradale": {
+      "id": "sf90-stradale",
+      "make": "ferrari",
+      "model": "SF90 Stradale",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "sf90": {
+      "id": "sf90",
+      "make": "ferrari",
+      "model": "SF90",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "124-spider": {
+      "id": "124-spider",
+      "make": "fiat",
+      "model": "124 Spider",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "500": {
+      "id": "500",
+      "make": "fiat",
+      "model": "500",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "500e": {
+      "id": "500e",
+      "make": "fiat",
+      "model": "500e",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "ocean": {
+      "id": "ocean",
+      "make": "fisker",
+      "model": "Ocean",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "bronco-sport": {
+      "id": "bronco-sport",
+      "make": "ford",
+      "model": "Bronco Sport",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "bronco": {
+      "id": "bronco",
+      "make": "ford",
+      "model": "Bronco",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "ecosport": {
+      "id": "ecosport",
+      "make": "ford",
+      "model": "EcoSport",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "edge": {
+      "id": "edge",
+      "make": "ford",
+      "model": "Edge",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "escape": {
+      "id": "escape",
+      "make": "ford",
+      "model": "Escape",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "expedition": {
+      "id": "expedition",
+      "make": "ford",
+      "model": "Expedition",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "explorer": {
+      "id": "explorer",
+      "make": "ford",
+      "model": "Explorer",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "f-150-lightning": {
+      "id": "f-150-lightning",
+      "make": "ford",
+      "model": "F-150 Lightning",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "f150": {
+      "id": "f150",
+      "make": "ford",
+      "model": "F150",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "fiesta": {
+      "id": "fiesta",
+      "make": "ford",
+      "model": "Fiesta",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "flex": {
+      "id": "flex",
+      "make": "ford",
+      "model": "Flex",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "fusion": {
+      "id": "fusion",
+      "make": "ford",
+      "model": "Fusion",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "gt": {
+      "id": "gt",
+      "make": "ford",
+      "model": "GT",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "maverick": {
+      "id": "maverick",
+      "make": "ford",
+      "model": "Maverick",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "mustang-mach-e": {
+      "id": "mustang-mach-e",
+      "make": "ford",
+      "model": "Mustang Mach-E",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "mustang": {
+      "id": "mustang",
+      "make": "ford",
+      "model": "Mustang",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "ranger": {
+      "id": "ranger",
+      "make": "ford",
+      "model": "Ranger",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "taurus": {
+      "id": "taurus",
+      "make": "ford",
+      "model": "Taurus",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "transit-connect": {
+      "id": "transit-connect",
+      "make": "ford",
+      "model": "Transit Connect",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "transit-t150-wagon": {
+      "id": "transit-t150-wagon",
+      "make": "ford",
+      "model": "Transit T150 Wagon",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "g70": {
+      "id": "g70",
+      "make": "genesis",
+      "model": "G70",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "g80": {
+      "id": "g80",
+      "make": "genesis",
+      "model": "G80",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "g90": {
+      "id": "g90",
+      "make": "genesis",
+      "model": "G90",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "gv60": {
+      "id": "gv60",
+      "make": "genesis",
+      "model": "GV60",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "gv70": {
+      "id": "gv70",
+      "make": "genesis",
+      "model": "GV70",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "gv80": {
+      "id": "gv80",
+      "make": "genesis",
+      "model": "GV80",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "acadia": {
+      "id": "acadia",
+      "make": "gmc",
+      "model": "Acadia",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "canyon": {
+      "id": "canyon",
+      "make": "gmc",
+      "model": "Canyon",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "hummer-ev": {
+      "id": "hummer-ev",
+      "make": "gmc",
+      "model": "Hummer EV",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "sierra": {
+      "id": "sierra",
+      "make": "gmc",
+      "model": "Sierra",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "terrain": {
+      "id": "terrain",
+      "make": "gmc",
+      "model": "Terrain",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "yukon": {
+      "id": "yukon",
+      "make": "gmc",
+      "model": "Yukon",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "accord": {
+      "id": "accord",
+      "make": "honda",
+      "model": "Accord",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "civic": {
+      "id": "civic",
+      "make": "honda",
+      "model": "Civic",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "clarity": {
+      "id": "clarity",
+      "make": "honda",
+      "model": "Clarity",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "cr-v": {
+      "id": "cr-v",
+      "make": "honda",
+      "model": "CR-V",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "fit": {
+      "id": "fit",
+      "make": "honda",
+      "model": "Fit",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "hr-v": {
+      "id": "hr-v",
+      "make": "honda",
+      "model": "HR-V",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "insight": {
+      "id": "insight",
+      "make": "honda",
+      "model": "Insight",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "odyssey": {
+      "id": "odyssey",
+      "make": "honda",
+      "model": "Odyssey",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "passport": {
+      "id": "passport",
+      "make": "honda",
+      "model": "Passport",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "pilot": {
+      "id": "pilot",
+      "make": "honda",
+      "model": "Pilot",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "prelude": {
+      "id": "prelude",
+      "make": "honda",
+      "model": "Prelude",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "prologue": {
+      "id": "prologue",
+      "make": "honda",
+      "model": "Prologue",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "ridgeline": {
+      "id": "ridgeline",
+      "make": "honda",
+      "model": "Ridgeline",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "accent": {
+      "id": "accent",
+      "make": "hyundai",
+      "model": "Accent",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "elantra": {
+      "id": "elantra",
+      "make": "hyundai",
+      "model": "Elantra",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "ioniq-5": {
+      "id": "ioniq-5",
+      "make": "hyundai",
+      "model": "Ioniq 5",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "ioniq-6": {
+      "id": "ioniq-6",
+      "make": "hyundai",
+      "model": "Ioniq 6",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "ioniq-9": {
+      "id": "ioniq-9",
+      "make": "hyundai",
+      "model": "Ioniq 9",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "ioniq": {
+      "id": "ioniq",
+      "make": "hyundai",
+      "model": "Ioniq",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "kona": {
+      "id": "kona",
+      "make": "hyundai",
+      "model": "Kona",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "nexo": {
+      "id": "nexo",
+      "make": "hyundai",
+      "model": "Nexo",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "palisade": {
+      "id": "palisade",
+      "make": "hyundai",
+      "model": "Palisade",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "santa-cruz": {
+      "id": "santa-cruz",
+      "make": "hyundai",
+      "model": "Santa Cruz",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "santa-fe": {
+      "id": "santa-fe",
+      "make": "hyundai",
+      "model": "Santa Fe",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "sonata": {
+      "id": "sonata",
+      "make": "hyundai",
+      "model": "Sonata",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "tucson": {
+      "id": "tucson",
+      "make": "hyundai",
+      "model": "Tucson",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "veloster": {
+      "id": "veloster",
+      "make": "hyundai",
+      "model": "Veloster",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "venue": {
+      "id": "venue",
+      "make": "hyundai",
+      "model": "Venue",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "grenadier": {
+      "id": "grenadier",
+      "make": "ineos-automotive",
+      "model": "Grenadier",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "q50": {
+      "id": "q50",
+      "make": "infiniti",
+      "model": "Q50",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "q60": {
+      "id": "q60",
+      "make": "infiniti",
+      "model": "Q60",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "q70": {
+      "id": "q70",
+      "make": "infiniti",
+      "model": "Q70",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "qx30": {
+      "id": "qx30",
+      "make": "infiniti",
+      "model": "QX30",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "qx50": {
+      "id": "qx50",
+      "make": "infiniti",
+      "model": "QX50",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "qx55": {
+      "id": "qx55",
+      "make": "infiniti",
+      "model": "QX55",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "qx60": {
+      "id": "qx60",
+      "make": "infiniti",
+      "model": "QX60",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "qx65": {
+      "id": "qx65",
+      "make": "infiniti",
+      "model": "QX65",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "qx80": {
+      "id": "qx80",
+      "make": "infiniti",
+      "model": "QX80",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "e-pace": {
+      "id": "e-pace",
+      "make": "jaguar",
+      "model": "E-Pace",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "f-pace": {
+      "id": "f-pace",
+      "make": "jaguar",
+      "model": "F-Pace",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "f-type": {
+      "id": "f-type",
+      "make": "jaguar",
+      "model": "F-Type",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "i-pace": {
+      "id": "i-pace",
+      "make": "jaguar",
+      "model": "I-Pace",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "xe": {
+      "id": "xe",
+      "make": "jaguar",
+      "model": "XE",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "xf": {
+      "id": "xf",
+      "make": "jaguar",
+      "model": "XF",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "xj": {
+      "id": "xj",
+      "make": "jaguar",
+      "model": "XJ",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "cherokee": {
+      "id": "cherokee",
+      "make": "jeep",
+      "model": "Cherokee",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "compass": {
+      "id": "compass",
+      "make": "jeep",
+      "model": "Compass",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "gladiator-pickup": {
+      "id": "gladiator-pickup",
+      "make": "jeep",
+      "model": "Gladiator Pickup",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "gladiator": {
+      "id": "gladiator",
+      "make": "jeep",
+      "model": "Gladiator",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "grand-cherokee": {
+      "id": "grand-cherokee",
+      "make": "jeep",
+      "model": "Grand Cherokee",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "grand-wagoneer": {
+      "id": "grand-wagoneer",
+      "make": "jeep",
+      "model": "Grand Wagoneer",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "recon": {
+      "id": "recon",
+      "make": "jeep",
+      "model": "Recon",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "renegade": {
+      "id": "renegade",
+      "make": "jeep",
+      "model": "Renegade",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "wagoneer": {
+      "id": "wagoneer",
+      "make": "jeep",
+      "model": "Wagoneer",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "wrangler": {
+      "id": "wrangler",
+      "make": "jeep",
+      "model": "Wrangler",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "k27": {
+      "id": "k27",
+      "make": "kandi",
+      "model": "K27",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "gs-6": {
+      "id": "gs-6",
+      "make": "karma",
+      "model": "GS-6",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "revero": {
+      "id": "revero",
+      "make": "karma",
+      "model": "Revero",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "cadenza": {
+      "id": "cadenza",
+      "make": "kia",
+      "model": "Cadenza",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "carnival": {
+      "id": "carnival",
+      "make": "kia",
+      "model": "Carnival",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "ev3": {
+      "id": "ev3",
+      "make": "kia",
+      "model": "EV3",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "ev6": {
+      "id": "ev6",
+      "make": "kia",
+      "model": "EV6",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "ev9": {
+      "id": "ev9",
+      "make": "kia",
+      "model": "EV9",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "forte": {
+      "id": "forte",
+      "make": "kia",
+      "model": "Forte",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "k4": {
+      "id": "k4",
+      "make": "kia",
+      "model": "K4",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "k5": {
+      "id": "k5",
+      "make": "kia",
+      "model": "K5",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "k900": {
+      "id": "k900",
+      "make": "kia",
+      "model": "K900",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "niro": {
+      "id": "niro",
+      "make": "kia",
+      "model": "Niro",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "optima": {
+      "id": "optima",
+      "make": "kia",
+      "model": "Optima",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "rio": {
+      "id": "rio",
+      "make": "kia",
+      "model": "Rio",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "sedona": {
+      "id": "sedona",
+      "make": "kia",
+      "model": "Sedona",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "seltos": {
+      "id": "seltos",
+      "make": "kia",
+      "model": "Seltos",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "sorento": {
+      "id": "sorento",
+      "make": "kia",
+      "model": "Sorento",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "soul": {
+      "id": "soul",
+      "make": "kia",
+      "model": "Soul",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "sportage": {
+      "id": "sportage",
+      "make": "kia",
+      "model": "Sportage",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "stinger": {
+      "id": "stinger",
+      "make": "kia",
+      "model": "Stinger",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "telluride": {
+      "id": "telluride",
+      "make": "kia",
+      "model": "Telluride",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "regera": {
+      "id": "regera",
+      "make": "koenigsegg",
+      "model": "Regera",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "aventador": {
+      "id": "aventador",
+      "make": "lamborghini",
+      "model": "Aventador",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "huracan": {
+      "id": "huracan",
+      "make": "lamborghini",
+      "model": "Huracan",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "revuelto": {
+      "id": "revuelto",
+      "make": "lamborghini",
+      "model": "Revuelto",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "temerario": {
+      "id": "temerario",
+      "make": "lamborghini",
+      "model": "Temerario",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "urus": {
+      "id": "urus",
+      "make": "lamborghini",
+      "model": "Urus",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "defender": {
+      "id": "defender",
+      "make": "land-rover",
+      "model": "Defender",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "discovery-sport": {
+      "id": "discovery-sport",
+      "make": "land-rover",
+      "model": "Discovery Sport",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "discovery": {
+      "id": "discovery",
+      "make": "land-rover",
+      "model": "Discovery",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "evoque": {
+      "id": "evoque",
+      "make": "land-rover",
+      "model": "Evoque",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "range-rover": {
+      "id": "range-rover",
+      "make": "land-rover",
+      "model": "Range Rover",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "gs": {
+      "id": "gs",
+      "make": "lexus",
+      "model": "GS",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "gx": {
+      "id": "gx",
+      "make": "lexus",
+      "model": "GX",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "is": {
+      "id": "is",
+      "make": "lexus",
+      "model": "IS",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "lc": {
+      "id": "lc",
+      "make": "lexus",
+      "model": "LC",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "ls": {
+      "id": "ls",
+      "make": "lexus",
+      "model": "LS",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "nx": {
+      "id": "nx",
+      "make": "lexus",
+      "model": "NX",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "rc": {
+      "id": "rc",
+      "make": "lexus",
+      "model": "RC",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "rz": {
+      "id": "rz",
+      "make": "lexus",
+      "model": "RZ",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "tx": {
+      "id": "tx",
+      "make": "lexus",
+      "model": "TX",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "tz": {
+      "id": "tz",
+      "make": "lexus",
+      "model": "TZ",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "ux": {
+      "id": "ux",
+      "make": "lexus",
+      "model": "UX",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "aviator": {
+      "id": "aviator",
+      "make": "lincoln",
+      "model": "Aviator",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "corsair": {
+      "id": "corsair",
+      "make": "lincoln",
+      "model": "Corsair",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "lincoln-continental": {
+      "id": "lincoln-continental",
+      "make": "lincoln",
+      "model": "Continental",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "mkc": {
+      "id": "mkc",
+      "make": "lincoln",
+      "model": "MKC",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "mkt": {
+      "id": "mkt",
+      "make": "lincoln",
+      "model": "MKT",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "mkz": {
+      "id": "mkz",
+      "make": "lincoln",
+      "model": "MKZ",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "nautilus": {
+      "id": "nautilus",
+      "make": "lincoln",
+      "model": "Nautilus",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "navigator": {
+      "id": "navigator",
+      "make": "lincoln",
+      "model": "Navigator",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "endurance": {
+      "id": "endurance",
+      "make": "lordstown",
+      "model": "Endurance",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "emira": {
+      "id": "emira",
+      "make": "lotus",
+      "model": "Emira",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "evora": {
+      "id": "evora",
+      "make": "lotus",
+      "model": "Evora",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "air": {
+      "id": "air",
+      "make": "lucid",
+      "model": "Air",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "gravity": {
+      "id": "gravity",
+      "make": "lucid",
+      "model": "Gravity",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "ghibli": {
+      "id": "ghibli",
+      "make": "maserati",
+      "model": "Ghibli",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "grancabrio": {
+      "id": "grancabrio",
+      "make": "maserati",
+      "model": "Grancabrio",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "granturismo": {
+      "id": "granturismo",
+      "make": "maserati",
+      "model": "GranTurismo",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "grecale": {
+      "id": "grecale",
+      "make": "maserati",
+      "model": "Grecale",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "gt2-stradale": {
+      "id": "gt2-stradale",
+      "make": "maserati",
+      "model": "GT2 Stradale",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "levante": {
+      "id": "levante",
+      "make": "maserati",
+      "model": "Levante",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "mc20": {
+      "id": "mc20",
+      "make": "maserati",
+      "model": "MC20",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "mcpura": {
+      "id": "mcpura",
+      "make": "maserati",
+      "model": "MCPURA",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "quattroporte": {
+      "id": "quattroporte",
+      "make": "maserati",
+      "model": "Quattroporte",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "2": {
+      "id": "2",
+      "make": "mazda",
+      "model": "2",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "3": {
+      "id": "3",
+      "make": "mazda",
+      "model": "3",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "6": {
+      "id": "6",
+      "make": "mazda",
+      "model": "6",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "cx-3": {
+      "id": "cx-3",
+      "make": "mazda",
+      "model": "CX-3",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "cx-30": {
+      "id": "cx-30",
+      "make": "mazda",
+      "model": "CX-30",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "cx-5": {
+      "id": "cx-5",
+      "make": "mazda",
+      "model": "CX-5",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "cx-50": {
+      "id": "cx-50",
+      "make": "mazda",
+      "model": "CX-50",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "cx-70": {
+      "id": "cx-70",
+      "make": "mazda",
+      "model": "CX-70",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "cx-9": {
+      "id": "cx-9",
+      "make": "mazda",
+      "model": "CX-9",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "cx-90": {
+      "id": "cx-90",
+      "make": "mazda",
+      "model": "CX-90",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "mx-30": {
+      "id": "mx-30",
+      "make": "mazda",
+      "model": "MX-30",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "mx-5": {
+      "id": "mx-5",
+      "make": "mazda",
+      "model": "MX-5",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "570gt": {
+      "id": "570gt",
+      "make": "mclaren-automotive",
+      "model": "570GT",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "570s-coupe": {
+      "id": "570s-coupe",
+      "make": "mclaren-automotive",
+      "model": "570S Coupe",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "570s-spider": {
+      "id": "570s-spider",
+      "make": "mclaren-automotive",
+      "model": "570S Spider",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "600lt-coupe": {
+      "id": "600lt-coupe",
+      "make": "mclaren-automotive",
+      "model": "600LT Coupe",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "600lt-spider": {
+      "id": "600lt-spider",
+      "make": "mclaren-automotive",
+      "model": "600LT Spider",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "620r-coupe": {
+      "id": "620r-coupe",
+      "make": "mclaren-automotive",
+      "model": "620R Coupe",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "720s-coupe": {
+      "id": "720s-coupe",
+      "make": "mclaren-automotive",
+      "model": "720S Coupe",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "720s-spider": {
+      "id": "720s-spider",
+      "make": "mclaren-automotive",
+      "model": "720S Spider",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "765lt-coupe": {
+      "id": "765lt-coupe",
+      "make": "mclaren-automotive",
+      "model": "765LT Coupe",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "765lt-spider": {
+      "id": "765lt-spider",
+      "make": "mclaren-automotive",
+      "model": "765LT Spider",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "artura": {
+      "id": "artura",
+      "make": "mclaren-automotive",
+      "model": "Artura",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "elva": {
+      "id": "elva",
+      "make": "mclaren-automotive",
+      "model": "Elva",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "mclaren-automotive-gt": {
+      "id": "mclaren-automotive-gt",
+      "make": "mclaren-automotive",
+      "model": "GT",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "sabre": {
+      "id": "sabre",
+      "make": "mclaren-automotive",
+      "model": "Sabre",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "senna": {
+      "id": "senna",
+      "make": "mclaren-automotive",
+      "model": "Senna",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "speedtail": {
+      "id": "speedtail",
+      "make": "mclaren-automotive",
+      "model": "Speedtail",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "a-class": {
+      "id": "a-class",
+      "make": "mercedes-benz",
+      "model": "A-Class",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "amg-gt": {
+      "id": "amg-gt",
+      "make": "mercedes-benz",
+      "model": "AMG GT",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "cla-class": {
+      "id": "cla-class",
+      "make": "mercedes-benz",
+      "model": "CLA-Class",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "cle-class": {
+      "id": "cle-class",
+      "make": "mercedes-benz",
+      "model": "CLE-Class",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "cls-class": {
+      "id": "cls-class",
+      "make": "mercedes-benz",
+      "model": "CLS-Class",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "e-class": {
+      "id": "e-class",
+      "make": "mercedes-benz",
+      "model": "E-Class",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "eqb": {
+      "id": "eqb",
+      "make": "mercedes-benz",
+      "model": "EQB",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "eqe": {
+      "id": "eqe",
+      "make": "mercedes-benz",
+      "model": "EQE",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "eqs": {
+      "id": "eqs",
+      "make": "mercedes-benz",
+      "model": "EQS",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "g-class": {
+      "id": "g-class",
+      "make": "mercedes-benz",
+      "model": "G-Class",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "gla-class": {
+      "id": "gla-class",
+      "make": "mercedes-benz",
+      "model": "GLA-Class",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "glb-class": {
+      "id": "glb-class",
+      "make": "mercedes-benz",
+      "model": "GLB-Class",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "glc-class": {
+      "id": "glc-class",
+      "make": "mercedes-benz",
+      "model": "GLC-Class",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "gle-class": {
+      "id": "gle-class",
+      "make": "mercedes-benz",
+      "model": "GLE-Class",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "gls-class": {
+      "id": "gls-class",
+      "make": "mercedes-benz",
+      "model": "GLS-Class",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "metris-cargo": {
+      "id": "metris-cargo",
+      "make": "mercedes-benz",
+      "model": "Metris Cargo",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "metris-passenger": {
+      "id": "metris-passenger",
+      "make": "mercedes-benz",
+      "model": "Metris Passenger",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "s-class": {
+      "id": "s-class",
+      "make": "mercedes-benz",
+      "model": "S-Class",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "sl-class": {
+      "id": "sl-class",
+      "make": "mercedes-benz",
+      "model": "SL-Class",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "slc-class": {
+      "id": "slc-class",
+      "make": "mercedes-benz",
+      "model": "SLC-Class",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "clubman": {
+      "id": "clubman",
+      "make": "mini",
+      "model": "Clubman",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "cooper": {
+      "id": "cooper",
+      "make": "mini",
+      "model": "Cooper",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "countryman": {
+      "id": "countryman",
+      "make": "mini",
+      "model": "Countryman",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "john-cooper-works": {
+      "id": "john-cooper-works",
+      "make": "mini",
+      "model": "John Cooper Works",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "eclipse-cross": {
+      "id": "eclipse-cross",
+      "make": "mitsubishi",
+      "model": "Eclipse Cross",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "eclipse-sportback": {
+      "id": "eclipse-sportback",
+      "make": "mitsubishi",
+      "model": "Eclipse Sportback",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "mirage": {
+      "id": "mirage",
+      "make": "mitsubishi",
+      "model": "Mirage",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "370z": {
+      "id": "370z",
+      "make": "nissan",
+      "model": "370Z",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "altima": {
+      "id": "altima",
+      "make": "nissan",
+      "model": "Altima",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "ariya": {
+      "id": "ariya",
+      "make": "nissan",
+      "model": "ARIYA",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "armada": {
+      "id": "armada",
+      "make": "nissan",
+      "model": "Armada",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "frontier": {
+      "id": "frontier",
+      "make": "nissan",
+      "model": "Frontier",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "gt-r": {
+      "id": "gt-r",
+      "make": "nissan",
+      "model": "GT-R",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "leaf": {
+      "id": "leaf",
+      "make": "nissan",
+      "model": "Leaf",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "maxima": {
+      "id": "maxima",
+      "make": "nissan",
+      "model": "Maxima",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "murano": {
+      "id": "murano",
+      "make": "nissan",
+      "model": "Murano",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "nv200-cargo-van": {
+      "id": "nv200-cargo-van",
+      "make": "nissan",
+      "model": "NV200 Cargo Van",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "nv200-nyc-taxi": {
+      "id": "nv200-nyc-taxi",
+      "make": "nissan",
+      "model": "NV200 NYC Taxi",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "pathfinder": {
+      "id": "pathfinder",
+      "make": "nissan",
+      "model": "Pathfinder",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "rogue-sport": {
+      "id": "rogue-sport",
+      "make": "nissan",
+      "model": "Rogue Sport",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "rogue": {
+      "id": "rogue",
+      "make": "nissan",
+      "model": "Rogue",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "titan": {
+      "id": "titan",
+      "make": "nissan",
+      "model": "Titan",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "versa": {
+      "id": "versa",
+      "make": "nissan",
+      "model": "Versa",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "z": {
+      "id": "z",
+      "make": "nissan",
+      "model": "Z",
+      "parsed": 7,
+      "after_name_dedupe": 7,
+      "spec_blocks": 7,
+      "after_identical_collapse": 7,
+      "post_d3": true
+    },
+    "huayra": {
+      "id": "huayra",
+      "make": "pagani",
+      "model": "Huayra",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "utopia-roadster": {
+      "id": "utopia-roadster",
+      "make": "pagani",
+      "model": "Utopia Roadster",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "1": {
+      "id": "1",
+      "make": "polestar",
+      "model": "1",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "4": {
+      "id": "4",
+      "make": "polestar",
+      "model": "4",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "polestar-2": {
+      "id": "polestar-2",
+      "make": "polestar",
+      "model": "2",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "polestar-3": {
+      "id": "polestar-3",
+      "make": "polestar",
+      "model": "3",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "718": {
+      "id": "718",
+      "make": "porsche",
+      "model": "718",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "911": {
+      "id": "911",
+      "make": "porsche",
+      "model": "911",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "boxster": {
+      "id": "boxster",
+      "make": "porsche",
+      "model": "Boxster",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "cayenne": {
+      "id": "cayenne",
+      "make": "porsche",
+      "model": "Cayenne",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "cayman": {
+      "id": "cayman",
+      "make": "porsche",
+      "model": "Cayman",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "macan": {
+      "id": "macan",
+      "make": "porsche",
+      "model": "Macan",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "panamera": {
+      "id": "panamera",
+      "make": "porsche",
+      "model": "Panamera",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "taycan": {
+      "id": "taycan",
+      "make": "porsche",
+      "model": "Taycan",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "1500": {
+      "id": "1500",
+      "make": "ram",
+      "model": "1500",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "promaster-city": {
+      "id": "promaster-city",
+      "make": "ram",
+      "model": "Promaster City",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "r1s": {
+      "id": "r1s",
+      "make": "rivian",
+      "model": "R1S",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "r1t": {
+      "id": "r1t",
+      "make": "rivian",
+      "model": "R1T",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "r2": {
+      "id": "r2",
+      "make": "rivian",
+      "model": "R2",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "cullinan": {
+      "id": "cullinan",
+      "make": "rolls-royce",
+      "model": "Cullinan",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "dawn": {
+      "id": "dawn",
+      "make": "rolls-royce",
+      "model": "Dawn",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "ghost": {
+      "id": "ghost",
+      "make": "rolls-royce",
+      "model": "Ghost",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "phantom": {
+      "id": "phantom",
+      "make": "rolls-royce",
+      "model": "Phantom",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "spectre": {
+      "id": "spectre",
+      "make": "rolls-royce",
+      "model": "Spectre",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "wraith": {
+      "id": "wraith",
+      "make": "rolls-royce",
+      "model": "Wraith",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "rufturbo12-ctr3-ctr2017": {
+      "id": "rufturbo12-ctr3-ctr2017",
+      "make": "ruf-automobile",
+      "model": "RUFTURBO12/CTR3/CTR2017",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "t12-ctr3-ctr-anniversary": {
+      "id": "t12-ctr3-ctr-anniversary",
+      "make": "ruf-automobile",
+      "model": "T12/CTR3/CTR Anniversary",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "turbo12-ctr3-ctr-anniversary": {
+      "id": "turbo12-ctr3-ctr-anniversary",
+      "make": "ruf-automobile",
+      "model": "TURBO12/CTR3/CTR ANNIVERSARY",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "fortwo": {
+      "id": "fortwo",
+      "make": "smart",
+      "model": "fortwo",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "s209": {
+      "id": "s209",
+      "make": "sti",
+      "model": "S209",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "ascent": {
+      "id": "ascent",
+      "make": "subaru",
+      "model": "Ascent",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "brz": {
+      "id": "brz",
+      "make": "subaru",
+      "model": "BRZ",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "crosstrek": {
+      "id": "crosstrek",
+      "make": "subaru",
+      "model": "Crosstrek",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "forester": {
+      "id": "forester",
+      "make": "subaru",
+      "model": "Forester",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "impreza": {
+      "id": "impreza",
+      "make": "subaru",
+      "model": "Impreza",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "legacy": {
+      "id": "legacy",
+      "make": "subaru",
+      "model": "Legacy",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "outback": {
+      "id": "outback",
+      "make": "subaru",
+      "model": "Outback",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "solterra": {
+      "id": "solterra",
+      "make": "subaru",
+      "model": "Solterra",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "trailseeker": {
+      "id": "trailseeker",
+      "make": "subaru",
+      "model": "Trailseeker",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "uncharted": {
+      "id": "uncharted",
+      "make": "subaru",
+      "model": "Uncharted",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "wrx": {
+      "id": "wrx",
+      "make": "subaru",
+      "model": "WRX",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "cybertruck": {
+      "id": "cybertruck",
+      "make": "tesla",
+      "model": "Cybertruck",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "model-3": {
+      "id": "model-3",
+      "make": "tesla",
+      "model": "Model 3",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "model-s": {
+      "id": "model-s",
+      "make": "tesla",
+      "model": "Model S",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "model-x": {
+      "id": "model-x",
+      "make": "tesla",
+      "model": "Model X",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
+      "post_d3": true
+    },
+    "model-y": {
+      "id": "model-y",
+      "make": "tesla",
+      "model": "Model Y",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "4runner": {
+      "id": "4runner",
+      "make": "toyota",
+      "model": "4Runner",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "86": {
+      "id": "86",
+      "make": "toyota",
+      "model": "86",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "avalon": {
+      "id": "avalon",
+      "make": "toyota",
+      "model": "Avalon",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "bz": {
+      "id": "bz",
+      "make": "toyota",
+      "model": "bZ",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "bz4x": {
+      "id": "bz4x",
+      "make": "toyota",
+      "model": "bZ4X",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "c-hr": {
+      "id": "c-hr",
+      "make": "toyota",
+      "model": "C-HR",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "crown-signia": {
+      "id": "crown-signia",
+      "make": "toyota",
+      "model": "Crown Signia",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "crown": {
+      "id": "crown",
+      "make": "toyota",
+      "model": "Crown",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "gr-86": {
+      "id": "gr-86",
+      "make": "toyota",
+      "model": "GR 86",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "gr-supra": {
+      "id": "gr-supra",
+      "make": "toyota",
+      "model": "GR Supra",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "grand-highlander": {
+      "id": "grand-highlander",
+      "make": "toyota",
+      "model": "Grand Highlander",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "highlander": {
+      "id": "highlander",
+      "make": "toyota",
+      "model": "Highlander",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "land-cruiser": {
+      "id": "land-cruiser",
+      "make": "toyota",
+      "model": "Land Cruiser",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "mirai": {
+      "id": "mirai",
+      "make": "toyota",
+      "model": "Mirai",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "prius-c": {
+      "id": "prius-c",
+      "make": "toyota",
+      "model": "Prius c",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "prius-prime": {
+      "id": "prius-prime",
+      "make": "toyota",
+      "model": "Prius Prime",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "prius": {
+      "id": "prius",
+      "make": "toyota",
+      "model": "Prius",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "rav4-prime": {
+      "id": "rav4-prime",
+      "make": "toyota",
+      "model": "RAV4 Prime",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "sequoia": {
+      "id": "sequoia",
+      "make": "toyota",
+      "model": "Sequoia",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "sienna": {
+      "id": "sienna",
+      "make": "toyota",
+      "model": "Sienna",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "tacoma": {
+      "id": "tacoma",
+      "make": "toyota",
+      "model": "Tacoma",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "tundra": {
+      "id": "tundra",
+      "make": "toyota",
+      "model": "Tundra",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "venza": {
+      "id": "venza",
+      "make": "toyota",
+      "model": "Venza",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "vf-6": {
+      "id": "vf-6",
+      "make": "vinfast",
+      "model": "VF 6",
+      "parsed": 1,
+      "after_name_dedupe": 1,
+      "spec_blocks": 1,
+      "after_identical_collapse": 1,
+      "post_d3": true
+    },
+    "vf-7": {
+      "id": "vf-7",
+      "make": "vinfast",
+      "model": "VF 7",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "vf-8": {
+      "id": "vf-8",
+      "make": "vinfast",
+      "model": "VF 8",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "vf-9": {
+      "id": "vf-9",
+      "make": "vinfast",
+      "model": "VF 9",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "arteon": {
+      "id": "arteon",
+      "make": "volkswagen",
+      "model": "Arteon",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "atlas": {
+      "id": "atlas",
+      "make": "volkswagen",
+      "model": "Atlas",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "beetle": {
+      "id": "beetle",
+      "make": "volkswagen",
+      "model": "Beetle",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "gli": {
+      "id": "gli",
+      "make": "volkswagen",
+      "model": "GLI",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "golf-gti": {
+      "id": "golf-gti",
+      "make": "volkswagen",
+      "model": "Golf/GTI",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "id-4": {
+      "id": "id-4",
+      "make": "volkswagen",
+      "model": "ID.4",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "id-buzz": {
+      "id": "id-buzz",
+      "make": "volkswagen",
+      "model": "ID. Buzz",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "jetta": {
+      "id": "jetta",
+      "make": "volkswagen",
+      "model": "Jetta",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "passat": {
+      "id": "passat",
+      "make": "volkswagen",
+      "model": "Passat",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "taos": {
+      "id": "taos",
+      "make": "volkswagen",
+      "model": "Taos",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "tiguan": {
+      "id": "tiguan",
+      "make": "volkswagen",
+      "model": "Tiguan",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "c40": {
+      "id": "c40",
+      "make": "volvo",
+      "model": "C40",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "ec40": {
+      "id": "ec40",
+      "make": "volvo",
+      "model": "EC40",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "ex30": {
+      "id": "ex30",
+      "make": "volvo",
+      "model": "EX30",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "ex40": {
+      "id": "ex40",
+      "make": "volvo",
+      "model": "EX40",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "ex60": {
+      "id": "ex60",
+      "make": "volvo",
+      "model": "EX60",
+      "parsed": 4,
+      "after_name_dedupe": 4,
+      "spec_blocks": 4,
+      "after_identical_collapse": 4,
+      "post_d3": true
+    },
+    "ex90": {
+      "id": "ex90",
+      "make": "volvo",
+      "model": "EX90",
+      "parsed": 8,
+      "after_name_dedupe": 8,
+      "spec_blocks": 8,
+      "after_identical_collapse": 8,
+      "post_d3": true
+    },
+    "s60": {
+      "id": "s60",
+      "make": "volvo",
+      "model": "S60",
+      "parsed": 6,
+      "after_name_dedupe": 6,
+      "spec_blocks": 6,
+      "after_identical_collapse": 6,
+      "post_d3": true
+    },
+    "s90": {
+      "id": "s90",
+      "make": "volvo",
+      "model": "S90",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "v60": {
+      "id": "v60",
+      "make": "volvo",
+      "model": "V60",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "v90": {
+      "id": "v90",
+      "make": "volvo",
+      "model": "V90",
+      "parsed": 2,
+      "after_name_dedupe": 2,
+      "spec_blocks": 2,
+      "after_identical_collapse": 2,
+      "post_d3": true
+    },
+    "xc40": {
+      "id": "xc40",
+      "make": "volvo",
+      "model": "XC40",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "xc60": {
+      "id": "xc60",
+      "make": "volvo",
+      "model": "XC60",
+      "parsed": 3,
+      "after_name_dedupe": 3,
+      "spec_blocks": 3,
+      "after_identical_collapse": 3,
+      "post_d3": true
+    },
+    "xc90": {
+      "id": "xc90",
+      "make": "volvo",
+      "model": "XC90",
+      "parsed": 5,
+      "after_name_dedupe": 5,
+      "spec_blocks": 5,
+      "after_identical_collapse": 5,
       "post_d3": true
     }
   },
   "totals": {
-    "parsed": 148,
-    "named": 139,
-    "spec_blocks": 91,
-    "collapsed": 99,
-    "pre_d3": 99,
-    "final": 82
+    "parsed": 2509,
+    "named": 2500,
+    "spec_blocks": 2452,
+    "collapsed": 2460,
+    "pre_d3": 2460,
+    "final": 2443
   }
 }

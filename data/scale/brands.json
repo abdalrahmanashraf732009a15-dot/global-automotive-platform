@@ -1,0 +1,4584 @@
+{
+  "generated_by": "scripts/ingestion/scale-brands.ts",
+  "retrieved_at": "2026-12-16",
+  "sources": [
+    {
+      "key": "epa-fueleconomy-vehicles",
+      "url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+      "publisher": "U.S. Department of Energy and U.S. Environmental Protection Agency (fueleconomy.gov)",
+      "publisher_type": "U.S. federal government dataset",
+      "retrieved_at": "2026-12-16",
+      "terms_of_use": {
+        "position": "public domain: a U.S. Government work, published for reuse without permission or attribution",
+        "url": "https://www.fueleconomy.gov/feg/download.shtml"
+      },
+      "note": "vehicles.csv from fueleconomy.gov (file dated 2026-11-20). fueleconomy.gov answered this network with a maintenance page on 2026-12-16, so the bytes were read from the Internet Archive snapshot https://web.archive.org/web/20261129155802/https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip of the same file; the committed extract is data/scale/raw/epa-vehicles.jsonl."
+    },
+    {
+      "key": "nhtsa-vpic-makes",
+      "url": "https://vpic.nhtsa.dot.gov/api/vehicles/GetAllMakes?format=json",
+      "publisher": "National Highway Traffic Safety Administration (NHTSA), vPIC",
+      "publisher_type": "U.S. federal government API",
+      "retrieved_at": "2026-12-16",
+      "terms_of_use": {
+        "position": "public domain: U.S. Government data, no licence required, no attribution required",
+        "url": "https://vpic.nhtsa.dot.gov/api/"
+      }
+    }
+  ],
+  "raw": {
+    "epa_rows": "data/scale/raw/epa-vehicles.jsonl",
+    "vpic_makes": "data/scale/raw/vpic-makes.json",
+    "vpic_models": "data/scale/raw/vpic-models.json"
+  },
+  "counts": {
+    "manufacturers": 59,
+    "brands": 59,
+    "models": 510
+  },
+  "skipped_makes": [
+    {
+      "make": "Mini",
+      "reason": "another make already uses the slug \"mini\""
+    }
+  ],
+  "adopted_models": [
+    {
+      "make": "audi",
+      "model": "Q5",
+      "id": "q5"
+    },
+    {
+      "make": "bmw",
+      "model": "3 Series",
+      "id": "3-series"
+    },
+    {
+      "make": "bmw",
+      "model": "X6",
+      "id": "x6"
+    },
+    {
+      "make": "chevrolet",
+      "model": "Tahoe",
+      "id": "tahoe"
+    },
+    {
+      "make": "lexus",
+      "model": "ES",
+      "id": "es"
+    },
+    {
+      "make": "lexus",
+      "model": "LX",
+      "id": "lx"
+    },
+    {
+      "make": "lexus",
+      "model": "RX",
+      "id": "rx"
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "C-Class",
+      "id": "c-class"
+    },
+    {
+      "make": "mitsubishi",
+      "model": "Outlander",
+      "id": "outlander"
+    },
+    {
+      "make": "nissan",
+      "model": "Kicks",
+      "id": "kicks"
+    },
+    {
+      "make": "nissan",
+      "model": "Sentra",
+      "id": "sentra"
+    },
+    {
+      "make": "toyota",
+      "model": "Camry",
+      "id": "camry"
+    },
+    {
+      "make": "toyota",
+      "model": "Corolla",
+      "id": "corolla"
+    },
+    {
+      "make": "toyota",
+      "model": "Corolla Cross",
+      "id": "corolla-cross"
+    },
+    {
+      "make": "toyota",
+      "model": "RAV4",
+      "id": "rav4"
+    },
+    {
+      "make": "toyota",
+      "model": "Yaris",
+      "id": "yaris"
+    }
+  ],
+  "brands": [
+    {
+      "name": "Acura",
+      "slug": "acura",
+      "manufacturer": {
+        "name": "Acura",
+        "slug": "acura",
+        "vpic_make_id": 475,
+        "vpic_make_name": "ACURA",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "ADX",
+          "id": "adx",
+          "model_years": [2026, 2025],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "ILX",
+          "id": "ilx",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Integra",
+          "id": "integra",
+          "model_years": [2026, 2025, 2024, 2023],
+          "epa_rows": 15,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "MDX",
+          "id": "mdx",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2020, 2019],
+          "epa_rows": 23,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "NSX",
+          "id": "nsx",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "RDX",
+          "id": "rdx",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 26,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "RLX",
+          "id": "rlx",
+          "model_years": [2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "TLX",
+          "id": "tlx",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 36,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "ZDX",
+          "id": "zdx",
+          "model_years": [2026, 2024],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Alfa Romeo",
+      "slug": "alfa-romeo",
+      "manufacturer": {
+        "name": "Alfa Romeo",
+        "slug": "alfa-romeo",
+        "vpic_make_id": 493,
+        "vpic_make_name": "ALFA ROMEO",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "4C",
+          "id": "4c",
+          "model_years": [2020, 2019],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Giulia",
+          "id": "giulia",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 22,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Stelvio",
+          "id": "stelvio",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 20,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Tonale",
+          "id": "tonale",
+          "model_years": [2026, 2025],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Tonale eAWD",
+          "id": "tonale-eawd",
+          "model_years": [2025, 2024],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Aston Martin",
+      "slug": "aston-martin",
+      "manufacturer": {
+        "name": "Aston Martin",
+        "slug": "aston-martin",
+        "vpic_make_id": 440,
+        "vpic_make_name": "ASTON MARTIN",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "DB11",
+          "id": "db11",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 10,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "DB12 S",
+          "id": "db12-s",
+          "model_years": [2027, 2026],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "DB12 V8",
+          "id": "db12-v8",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 4,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "DBS",
+          "id": "dbs",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "DBX",
+          "id": "dbx",
+          "model_years": [2027],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "DBX 707",
+          "id": "dbx-707",
+          "model_years": [2026, 2025, 2024, 2023],
+          "epa_rows": 4,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "DBX 727",
+          "id": "dbx-727",
+          "model_years": [2026],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "DBX V8",
+          "id": "dbx-v8",
+          "model_years": [2024, 2023, 2022, 2021],
+          "epa_rows": 4,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Rapide",
+          "id": "rapide",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Valhalla",
+          "id": "valhalla",
+          "model_years": [2027, 2026],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Valour",
+          "id": "valour",
+          "model_years": [2024],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Vanquish",
+          "id": "vanquish",
+          "model_years": [2027, 2026, 2025, 2019],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Vantage",
+          "id": "vantage",
+          "model_years": [2027, 2026, 2025, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 10,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Vantage Manual",
+          "id": "vantage-manual",
+          "model_years": [2021],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Audi",
+      "slug": "audi",
+      "manufacturer": {
+        "name": "Audi",
+        "slug": "audi",
+        "vpic_make_id": 582,
+        "vpic_make_name": "AUDI",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "A3",
+          "id": "a3",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2020, 2019],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "A4",
+          "id": "a4",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 21,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "A5",
+          "id": "a5",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 27,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "A6",
+          "id": "audi-a6",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 23,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "A6 e-tron",
+          "id": "a6-e-tron",
+          "model_years": [2027],
+          "epa_rows": 4,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "A7",
+          "id": "a7",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 9,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "A8",
+          "id": "a8",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 14,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "e-tron",
+          "id": "e-tron",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "e-tron GT",
+          "id": "e-tron-gt",
+          "model_years": [2024, 2023, 2022],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "e-tron S",
+          "id": "e-tron-s",
+          "model_years": [2023, 2022],
+          "epa_rows": 8,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Q3",
+          "id": "q3",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 14,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Q4 e-tron",
+          "id": "q4-e-tron",
+          "model_years": [2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 16,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Q6 e-tron",
+          "id": "q6-e-tron",
+          "model_years": [2027, 2025],
+          "epa_rows": 11,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Q7",
+          "id": "q7",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 17,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Q8",
+          "id": "q8",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 9,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Q8 e-tron",
+          "id": "q8-e-tron",
+          "model_years": [2025, 2024],
+          "epa_rows": 7,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Q9",
+          "id": "q9",
+          "model_years": [2027],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "R8",
+          "id": "r8",
+          "model_years": [2023, 2022, 2021, 2020],
+          "epa_rows": 15,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "RS",
+          "id": "rs",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 31,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "RS e-tron",
+          "id": "rs-e-tron",
+          "model_years": [2027, 2026, 2025],
+          "epa_rows": 3,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "RS e-tron GT",
+          "id": "rs-e-tron-gt",
+          "model_years": [2024, 2023, 2022],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "RS Q8",
+          "id": "rs-q8",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "S3",
+          "id": "s3",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2020, 2019],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "S4",
+          "id": "s4",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "S5",
+          "id": "s5",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 22,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "S6",
+          "id": "s6",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "S6 e-tron",
+          "id": "s6-e-tron",
+          "model_years": [2027],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "S7",
+          "id": "s7",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "S8",
+          "id": "s8",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "S e-tron",
+          "id": "s-e-tron",
+          "model_years": [2027, 2026, 2025],
+          "epa_rows": 6,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "SQ5",
+          "id": "sq5",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "SQ6 e-tron",
+          "id": "sq6-e-tron",
+          "model_years": [2027, 2025],
+          "epa_rows": 6,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "SQ7",
+          "id": "sq7",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "SQ8",
+          "id": "sq8",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "SQ8 e-tron",
+          "id": "sq8-e-tron",
+          "model_years": [2025, 2024],
+          "epa_rows": 8,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "SQ9",
+          "id": "sq9",
+          "model_years": [2027],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "TT",
+          "id": "tt",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 12,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "TT RS",
+          "id": "tt-rs",
+          "model_years": [2022, 2019],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "TTS",
+          "id": "tts",
+          "model_years": [2021, 2020],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "TTS Coupe",
+          "id": "tts-coupe",
+          "model_years": [2023, 2022, 2019],
+          "epa_rows": 3,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "BMW",
+      "slug": "bmw",
+      "manufacturer": {
+        "name": "BMW",
+        "slug": "bmw",
+        "vpic_make_id": 452,
+        "vpic_make_name": "BMW",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "2 Series",
+          "id": "2-series",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 56,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "4 Series",
+          "id": "4-series",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 104,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "5 Series",
+          "id": "5-series",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 47,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "6 Series",
+          "id": "6-series",
+          "model_years": [2019],
+          "epa_rows": 6,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "7 Series",
+          "id": "7-series",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 38,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "8 Series",
+          "id": "8-series",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 64,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "i3",
+          "id": "i3",
+          "model_years": [2027, 2021, 2020, 2019],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "i4",
+          "id": "i4",
+          "model_years": [2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 33,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "i5",
+          "id": "i5",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 33,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "i7",
+          "id": "i7",
+          "model_years": [2027, 2026, 2025, 2024, 2023],
+          "epa_rows": 35,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "i8",
+          "id": "i8",
+          "model_years": [2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "iX",
+          "id": "ix",
+          "model_years": [2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 35,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "iX3",
+          "id": "ix3",
+          "model_years": [2027],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "iX4",
+          "id": "ix4",
+          "model_years": [2027],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "iX5",
+          "id": "ix5",
+          "model_years": [2027],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "M",
+          "id": "m",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 168,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "X1",
+          "id": "x1",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 17,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "X2",
+          "id": "x2",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 23,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "X3",
+          "id": "x3",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 36,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "X4",
+          "id": "x4",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 26,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "X5",
+          "id": "x5",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 42,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "X7",
+          "id": "x7",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 25,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XM",
+          "id": "xm",
+          "model_years": [2027, 2026, 2025, 2024, 2023],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Z4",
+          "id": "z4",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 17,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "BYD",
+      "slug": "byd",
+      "manufacturer": {
+        "name": "BYD",
+        "slug": "byd",
+        "vpic_make_id": 1991,
+        "vpic_make_name": "BYD",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "e6",
+          "id": "e6",
+          "model_years": [2020],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Bentley",
+      "slug": "bentley",
+      "manufacturer": {
+        "name": "Bentley",
+        "slug": "bentley",
+        "vpic_make_id": 583,
+        "vpic_make_name": "BENTLEY",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Bentayga",
+          "id": "bentayga",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 24,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Continental",
+          "id": "continental",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 27,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Continental GT Convertible",
+          "id": "continental-gt-convertible",
+          "model_years": [2020],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Flying Spur",
+          "id": "flying-spur",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Mulsanne",
+          "id": "mulsanne",
+          "model_years": [2020, 2019],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Supersports",
+          "id": "supersports",
+          "model_years": [2027],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Bugatti",
+      "slug": "bugatti",
+      "manufacturer": {
+        "name": "Bugatti",
+        "slug": "bugatti",
+        "vpic_make_id": 454,
+        "vpic_make_name": "BUGATTI",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Chiron",
+          "id": "chiron",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 11,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Divo",
+          "id": "divo",
+          "model_years": [2020],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Mistral",
+          "id": "mistral",
+          "model_years": [2025],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Bugatti Rimac",
+      "slug": "bugatti-rimac",
+      "manufacturer": {
+        "name": "Bugatti Rimac",
+        "slug": "bugatti-rimac",
+        "vpic_make_id": 454,
+        "vpic_make_name": "BUGATTI",
+        "match": "alias"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Nevera",
+          "id": "nevera",
+          "model_years": [2026, 2025, 2024],
+          "epa_rows": 4,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Buick",
+      "slug": "buick",
+      "manufacturer": {
+        "name": "Buick",
+        "slug": "buick",
+        "vpic_make_id": 468,
+        "vpic_make_name": "BUICK",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Cascada",
+          "id": "cascada",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Enclave",
+          "id": "enclave",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Encore",
+          "id": "encore",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 35,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Envision",
+          "id": "envision",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Envista",
+          "id": "envista",
+          "model_years": [2026, 2025, 2024],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "LaCrosse",
+          "id": "lacrosse",
+          "model_years": [2019],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Regal",
+          "id": "regal",
+          "model_years": [2020, 2019],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Cadillac",
+      "slug": "cadillac",
+      "manufacturer": {
+        "name": "Cadillac",
+        "slug": "cadillac",
+        "vpic_make_id": 469,
+        "vpic_make_name": "CADILLAC",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "ATS",
+          "id": "ats",
+          "model_years": [2019],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CELESTIQ",
+          "id": "celestiq",
+          "model_years": [2026, 2025],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CT4",
+          "id": "ct4",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 52,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CT5",
+          "id": "ct5",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 52,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CT6",
+          "id": "ct6",
+          "model_years": [2020, 2019],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CTS",
+          "id": "cts",
+          "model_years": [2019],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Escalade",
+          "id": "escalade",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 35,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "LYRIQ",
+          "id": "lyriq",
+          "model_years": [2027, 2026, 2025, 2024, 2023],
+          "epa_rows": 20,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "OPTIQ",
+          "id": "optiq",
+          "model_years": [2027, 2026],
+          "epa_rows": 12,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "VISTIQ",
+          "id": "vistiq",
+          "model_years": [2027, 2026],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XT4",
+          "id": "xt4",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 14,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XT5",
+          "id": "xt5",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 46,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XT6",
+          "id": "xt6",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 22,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XTS",
+          "id": "xts",
+          "model_years": [2019],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XTS Hearse",
+          "id": "xts-hearse",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "XTS Limo",
+          "id": "xts-limo",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Chevrolet",
+      "slug": "chevrolet",
+      "manufacturer": {
+        "name": "Chevrolet",
+        "slug": "chevrolet",
+        "vpic_make_id": 467,
+        "vpic_make_name": "CHEVROLET",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Blazer",
+          "id": "blazer",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 48,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "BOLT",
+          "id": "bolt",
+          "model_years": [2027],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Bolt EUV",
+          "id": "bolt-euv",
+          "model_years": [2023, 2022],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Bolt EV",
+          "id": "bolt-ev",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Camaro",
+          "id": "camaro",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 46,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Colorado",
+          "id": "colorado",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 61,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Corvette",
+          "id": "corvette",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 34,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Cruze",
+          "id": "cruze",
+          "model_years": [2019],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Equinox",
+          "id": "equinox",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 34,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Impala",
+          "id": "impala",
+          "model_years": [2020, 2019],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Malibu",
+          "id": "malibu",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 12,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Silverado",
+          "id": "silverado",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 257,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Sonic",
+          "id": "sonic",
+          "model_years": [2020, 2019],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Spark",
+          "id": "spark",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Suburban",
+          "id": "suburban",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 62,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Trailblazer",
+          "id": "trailblazer",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021],
+          "epa_rows": 20,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Traverse",
+          "id": "traverse",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 21,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Trax",
+          "id": "trax",
+          "model_years": [2026, 2025, 2024, 2022, 2021, 2020, 2019],
+          "epa_rows": 15,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Volt",
+          "id": "volt",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Chrysler",
+      "slug": "chrysler",
+      "manufacturer": {
+        "name": "Chrysler",
+        "slug": "chrysler",
+        "vpic_make_id": 477,
+        "vpic_make_name": "CHRYSLER",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "300",
+          "id": "300",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Pacifica",
+          "id": "pacifica",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 26,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Voyager",
+          "id": "voyager",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Dodge",
+      "slug": "dodge",
+      "manufacturer": {
+        "name": "Dodge",
+        "slug": "dodge",
+        "vpic_make_id": 476,
+        "vpic_make_name": "DODGE",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Challenger",
+          "id": "challenger",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 57,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Charger",
+          "id": "charger",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 54,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Durango",
+          "id": "durango",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 48,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Grand Caravan",
+          "id": "grand-caravan",
+          "model_years": [2020, 2019],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Hornet",
+          "id": "hornet",
+          "model_years": [2025, 2024, 2023],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Journey",
+          "id": "journey",
+          "model_years": [2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Ferrari",
+      "slug": "ferrari",
+      "manufacturer": {
+        "name": "Ferrari",
+        "slug": "ferrari",
+        "vpic_make_id": 603,
+        "vpic_make_name": "FERRARI",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "12Cilindri",
+          "id": "12cilindri",
+          "model_years": [2027, 2026],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "296 GTB",
+          "id": "296-gtb",
+          "model_years": [2026, 2025, 2022],
+          "epa_rows": 3,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "296 GTB Spider",
+          "id": "296-gtb-spider",
+          "model_years": [2023],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "296 GTS",
+          "id": "296-gts",
+          "model_years": [2026, 2025],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "296 Speciale",
+          "id": "296-speciale",
+          "model_years": [2026],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "296 Speciale A",
+          "id": "296-speciale-a",
+          "model_years": [2026],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "488 GTB",
+          "id": "488-gtb",
+          "model_years": [2019],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "488 Pista",
+          "id": "488-pista",
+          "model_years": [2020, 2019],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "488 Pista Spider",
+          "id": "488-pista-spider",
+          "model_years": [2020, 2019],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "488 Spider",
+          "id": "488-spider",
+          "model_years": [2019],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "812 Competizione",
+          "id": "812-competizione",
+          "model_years": [2024, 2023, 2022],
+          "epa_rows": 5,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "812 GTS",
+          "id": "812-gts",
+          "model_years": [2023, 2022, 2021],
+          "epa_rows": 3,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "812 Superfast",
+          "id": "812-superfast",
+          "model_years": [2021, 2020, 2019],
+          "epa_rows": 3,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Amalfi",
+          "id": "amalfi",
+          "model_years": [2027],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Daytona SP3",
+          "id": "daytona-sp3",
+          "model_years": [2025, 2024, 2023],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "F167 ABA",
+          "id": "f167-aba",
+          "model_years": [2025],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "F175 AHA",
+          "id": "f175-aha",
+          "model_years": [2023],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "F80",
+          "id": "f80",
+          "model_years": [2027, 2026],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "F8 Spider",
+          "id": "f8-spider",
+          "model_years": [2023, 2022, 2021],
+          "epa_rows": 3,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "F8 Tributo",
+          "id": "f8-tributo",
+          "model_years": [2023, 2022, 2021, 2020],
+          "epa_rows": 4,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "GTC4Lusso",
+          "id": "gtc4lusso",
+          "model_years": [2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Monza SP1",
+          "id": "monza-sp1",
+          "model_years": [2023],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Monza SP2",
+          "id": "monza-sp2",
+          "model_years": [2023],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Portofino",
+          "id": "portofino",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Purosangue",
+          "id": "purosangue",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Roma",
+          "id": "roma",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "SF90",
+          "id": "sf90",
+          "model_years": [2025],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "SF90 Spider",
+          "id": "sf90-spider",
+          "model_years": [2024, 2023, 2022],
+          "epa_rows": 3,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "SF90 Stradale",
+          "id": "sf90-stradale",
+          "model_years": [2024, 2023, 2022],
+          "epa_rows": 3,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "SF90 Stradale Coupe",
+          "id": "sf90-stradale-coupe",
+          "model_years": [2021],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Fiat",
+      "slug": "fiat",
+      "manufacturer": {
+        "name": "Fiat",
+        "slug": "fiat",
+        "vpic_make_id": 492,
+        "vpic_make_name": "FIAT",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "124 Spider",
+          "id": "124-spider",
+          "model_years": [2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "500",
+          "id": "500",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 11,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "500e",
+          "id": "500e",
+          "model_years": [2026, 2025, 2024, 2019],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Fisker",
+      "slug": "fisker",
+      "manufacturer": {
+        "name": "Fisker",
+        "slug": "fisker",
+        "vpic_make_id": 11856,
+        "vpic_make_name": "FISKER",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Ocean",
+          "id": "ocean",
+          "model_years": [2024, 2023],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Ford",
+      "slug": "ford",
+      "manufacturer": {
+        "name": "Ford",
+        "slug": "ford",
+        "vpic_make_id": 460,
+        "vpic_make_name": "FORD",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Bronco",
+          "id": "bronco",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021],
+          "epa_rows": 67,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Bronco Sport",
+          "id": "bronco-sport",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "EcoSport",
+          "id": "ecosport",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Edge",
+          "id": "edge",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 20,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Escape",
+          "id": "escape",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 46,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Expedition",
+          "id": "expedition",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 33,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Explorer",
+          "id": "explorer",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 83,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "F150",
+          "id": "f150",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 159,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "F-150 Lightning",
+          "id": "f-150-lightning",
+          "model_years": [2025, 2024, 2023, 2022],
+          "epa_rows": 15,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Fiesta",
+          "id": "fiesta",
+          "model_years": [2019],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Flex",
+          "id": "flex",
+          "model_years": [2019],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Fusion",
+          "id": "fusion",
+          "model_years": [2020, 2019],
+          "epa_rows": 17,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GT",
+          "id": "gt",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Maverick",
+          "id": "maverick",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 29,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Mustang",
+          "id": "mustang",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 95,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Mustang Mach-E",
+          "id": "mustang-mach-e",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021],
+          "epa_rows": 41,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Ranger",
+          "id": "ranger",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 32,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Taurus",
+          "id": "taurus",
+          "model_years": [2019],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Transit Connect",
+          "id": "transit-connect",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 30,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Transit T150 Wagon",
+          "id": "transit-t150-wagon",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 9,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "GMC",
+      "slug": "gmc",
+      "manufacturer": {
+        "name": "GMC",
+        "slug": "gmc",
+        "vpic_make_id": 472,
+        "vpic_make_name": "GMC",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Acadia",
+          "id": "acadia",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 30,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Canyon",
+          "id": "canyon",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 48,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Hummer EV",
+          "id": "hummer-ev",
+          "model_years": [2025, 2024],
+          "epa_rows": 16,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Sierra",
+          "id": "sierra",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 230,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Terrain",
+          "id": "terrain",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 26,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Yukon",
+          "id": "yukon",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 124,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Genesis",
+      "slug": "genesis",
+      "manufacturer": {
+        "name": "Genesis",
+        "slug": "genesis",
+        "vpic_make_id": 5083,
+        "vpic_make_name": "GENESIS",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "G70",
+          "id": "g70",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 35,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "G80",
+          "id": "g80",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 34,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "G90",
+          "id": "g90",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 24,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GV60",
+          "id": "gv60",
+          "model_years": [2027, 2026, 2025, 2024, 2023],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GV70",
+          "id": "gv70",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 22,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GV80",
+          "id": "gv80",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021],
+          "epa_rows": 21,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Honda",
+      "slug": "honda",
+      "manufacturer": {
+        "name": "Honda",
+        "slug": "honda",
+        "vpic_make_id": 474,
+        "vpic_make_name": "HONDA",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Accord",
+          "id": "accord",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 37,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Civic",
+          "id": "civic",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 94,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Clarity",
+          "id": "clarity",
+          "model_years": [2021, 2020, 2019],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CR-V",
+          "id": "cr-v",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 37,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Fit",
+          "id": "fit",
+          "model_years": [2020, 2019],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "HR-V",
+          "id": "hr-v",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 26,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Insight",
+          "id": "insight",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Odyssey",
+          "id": "odyssey",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 10,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Passport",
+          "id": "passport",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 15,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Pilot",
+          "id": "pilot",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 29,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Prelude",
+          "id": "prelude",
+          "model_years": [2027, 2026],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Prologue",
+          "id": "prologue",
+          "model_years": [2026, 2025, 2024],
+          "epa_rows": 9,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Ridgeline",
+          "id": "ridgeline",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 13,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Hyundai",
+      "slug": "hyundai",
+      "manufacturer": {
+        "name": "Hyundai",
+        "slug": "hyundai",
+        "vpic_make_id": 498,
+        "vpic_make_name": "HYUNDAI",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Accent",
+          "id": "accent",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Elantra",
+          "id": "elantra",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 59,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Ioniq",
+          "id": "ioniq",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 15,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Ioniq 5",
+          "id": "ioniq-5",
+          "model_years": [2027, 2026, 2025, 2024, 2022],
+          "epa_rows": 26,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Ioniq 6",
+          "id": "ioniq-6",
+          "model_years": [2027, 2025, 2024, 2023],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Ioniq 9",
+          "id": "ioniq-9",
+          "model_years": [2027, 2026],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Kona",
+          "id": "kona",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 54,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Nexo",
+          "id": "nexo",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 17,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Palisade",
+          "id": "palisade",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 24,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Santa Cruz",
+          "id": "santa-cruz",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 20,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Santa Fe",
+          "id": "santa-fe",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 52,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Sonata",
+          "id": "sonata",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 51,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Tucson",
+          "id": "tucson",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 38,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Veloster",
+          "id": "veloster",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Venue",
+          "id": "venue",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 9,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "INEOS Automotive",
+      "slug": "ineos-automotive",
+      "manufacturer": {
+        "name": "INEOS Automotive",
+        "slug": "ineos-automotive",
+        "vpic_make_id": 12360,
+        "vpic_make_name": "INEOS",
+        "match": "alias"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Grenadier",
+          "id": "grenadier",
+          "model_years": [2026, 2025, 2024, 2023],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Infiniti",
+      "slug": "infiniti",
+      "manufacturer": {
+        "name": "Infiniti",
+        "slug": "infiniti",
+        "vpic_make_id": 480,
+        "vpic_make_name": "INFINITI",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Q50",
+          "id": "q50",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 26,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Q60",
+          "id": "q60",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Q70",
+          "id": "q70",
+          "model_years": [2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "QX30",
+          "id": "qx30",
+          "model_years": [2019],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "QX50",
+          "id": "qx50",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 14,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "QX55",
+          "id": "qx55",
+          "model_years": [2025, 2024, 2023, 2022],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "QX60",
+          "id": "qx60",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2020, 2019],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "QX65",
+          "id": "qx65",
+          "model_years": [2027],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "QX80",
+          "id": "qx80",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 21,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Jaguar",
+      "slug": "jaguar",
+      "manufacturer": {
+        "name": "Jaguar",
+        "slug": "jaguar",
+        "vpic_make_id": 442,
+        "vpic_make_name": "JAGUAR",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "E-Pace",
+          "id": "e-pace",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 10,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "F-Pace",
+          "id": "f-pace",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 29,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "F-Type",
+          "id": "f-type",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 54,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "I-Pace",
+          "id": "i-pace",
+          "model_years": [2024, 2023, 2021, 2020, 2019],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XE",
+          "id": "xe",
+          "model_years": [2021, 2020, 2019],
+          "epa_rows": 14,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XF",
+          "id": "xf",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 25,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XJ",
+          "id": "xj",
+          "model_years": [2019],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Jeep",
+      "slug": "jeep",
+      "manufacturer": {
+        "name": "Jeep",
+        "slug": "jeep",
+        "vpic_make_id": 483,
+        "vpic_make_name": "JEEP",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Cherokee",
+          "id": "cherokee",
+          "model_years": [2026, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 39,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Compass",
+          "id": "compass",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 17,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Gladiator",
+          "id": "gladiator",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Gladiator Pickup",
+          "id": "gladiator-pickup",
+          "model_years": [2020],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Grand Cherokee",
+          "id": "grand-cherokee",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 63,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Grand Wagoneer",
+          "id": "grand-wagoneer",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 20,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Recon",
+          "id": "recon",
+          "model_years": [2026],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Renegade",
+          "id": "renegade",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 20,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Wagoneer",
+          "id": "wagoneer",
+          "model_years": [2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 22,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Wrangler",
+          "id": "wrangler",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 85,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Kandi",
+      "slug": "kandi",
+      "manufacturer": {
+        "name": "Kandi",
+        "slug": "kandi",
+        "vpic_make_id": 2018,
+        "vpic_make_name": "KANDI",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "K27",
+          "id": "k27",
+          "model_years": [2021],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Karma",
+      "slug": "karma",
+      "manufacturer": {
+        "name": "Karma",
+        "slug": "karma",
+        "vpic_make_id": 5122,
+        "vpic_make_name": "KARMA",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "GS-6",
+          "id": "gs-6",
+          "model_years": [2021],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Revero",
+          "id": "revero",
+          "model_years": [2020, 2019],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Kia",
+      "slug": "kia",
+      "manufacturer": {
+        "name": "Kia",
+        "slug": "kia",
+        "vpic_make_id": 499,
+        "vpic_make_name": "KIA",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Cadenza",
+          "id": "cadenza",
+          "model_years": [2020, 2019],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Carnival",
+          "id": "carnival",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 9,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "EV3",
+          "id": "ev3",
+          "model_years": [2027],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "EV6",
+          "id": "ev6",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 27,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "EV9",
+          "id": "ev9",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 17,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Forte",
+          "id": "forte",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 25,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "K4",
+          "id": "k4",
+          "model_years": [2027, 2026, 2025],
+          "epa_rows": 13,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "K5",
+          "id": "k5",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021],
+          "epa_rows": 26,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "K900",
+          "id": "k900",
+          "model_years": [2020, 2019],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Niro",
+          "id": "niro",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 36,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Optima",
+          "id": "optima",
+          "model_years": [2020, 2019],
+          "epa_rows": 12,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Rio",
+          "id": "rio",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Sedona",
+          "id": "sedona",
+          "model_years": [2021, 2020, 2019],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Seltos",
+          "id": "seltos",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021],
+          "epa_rows": 22,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Sorento",
+          "id": "sorento",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 54,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Soul",
+          "id": "soul",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 23,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Sportage",
+          "id": "sportage",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 47,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Stinger",
+          "id": "stinger",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 20,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Telluride",
+          "id": "telluride",
+          "model_years": [2027, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Koenigsegg",
+      "slug": "koenigsegg",
+      "manufacturer": {
+        "name": "Koenigsegg",
+        "slug": "koenigsegg",
+        "vpic_make_id": 1896,
+        "vpic_make_name": "KOENIGSEGG",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Regera",
+          "id": "regera",
+          "model_years": [2020, 2019],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Lamborghini",
+      "slug": "lamborghini",
+      "manufacturer": {
+        "name": "Lamborghini",
+        "slug": "lamborghini",
+        "vpic_make_id": 502,
+        "vpic_make_name": "LAMBORGHINI",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Aventador",
+          "id": "aventador",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 13,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Huracan",
+          "id": "huracan",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 23,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Revuelto",
+          "id": "revuelto",
+          "model_years": [2026, 2025, 2024],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Temerario",
+          "id": "temerario",
+          "model_years": [2027, 2026],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Urus",
+          "id": "urus",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 11,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Land Rover",
+      "slug": "land-rover",
+      "manufacturer": {
+        "name": "Land Rover",
+        "slug": "land-rover",
+        "vpic_make_id": 444,
+        "vpic_make_name": "LAND ROVER",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Defender",
+          "id": "defender",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 61,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Discovery",
+          "id": "discovery",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 26,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Discovery Sport",
+          "id": "discovery-sport",
+          "model_years": [2021],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Evoque",
+          "id": "evoque",
+          "model_years": [2021, 2020],
+          "epa_rows": 3,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Range Rover",
+          "id": "range-rover",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 148,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Lexus",
+      "slug": "lexus",
+      "manufacturer": {
+        "name": "Lexus",
+        "slug": "lexus",
+        "vpic_make_id": 515,
+        "vpic_make_name": "LEXUS",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "GS",
+          "id": "gs",
+          "model_years": [2020, 2019],
+          "epa_rows": 10,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GX",
+          "id": "gx",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 9,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "IS",
+          "id": "is",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 36,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "LC",
+          "id": "lc",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 21,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "LS",
+          "id": "ls",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 29,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "NX",
+          "id": "nx",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 40,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "RC",
+          "id": "rc",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 35,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "RZ",
+          "id": "rz",
+          "model_years": [2026, 2025, 2024, 2023],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "TX",
+          "id": "tx",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 13,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "TZ",
+          "id": "tz",
+          "model_years": [2027],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "UX",
+          "id": "ux",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 24,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Lincoln",
+      "slug": "lincoln",
+      "manufacturer": {
+        "name": "Lincoln",
+        "slug": "lincoln",
+        "vpic_make_id": 464,
+        "vpic_make_name": "LINCOLN",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Aviator",
+          "id": "aviator",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 21,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Continental",
+          "id": "lincoln-continental",
+          "model_years": [2020, 2019],
+          "epa_rows": 12,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Corsair",
+          "id": "corsair",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 23,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "MKC",
+          "id": "mkc",
+          "model_years": [2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "MKT",
+          "id": "mkt",
+          "model_years": [2019],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "MKZ",
+          "id": "mkz",
+          "model_years": [2020, 2019],
+          "epa_rows": 10,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Nautilus",
+          "id": "nautilus",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 28,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Navigator",
+          "id": "navigator",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 20,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Lordstown",
+      "slug": "lordstown",
+      "manufacturer": {
+        "name": "Lordstown",
+        "slug": "lordstown",
+        "vpic_make_id": 10768,
+        "vpic_make_name": "LORDSTOWN",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Endurance",
+          "id": "endurance",
+          "model_years": [2023],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Lotus",
+      "slug": "lotus",
+      "manufacturer": {
+        "name": "Lotus",
+        "slug": "lotus",
+        "vpic_make_id": 466,
+        "vpic_make_name": "LOTUS",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Emira",
+          "id": "emira",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Evora",
+          "id": "evora",
+          "model_years": [2021, 2020],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Lucid",
+      "slug": "lucid",
+      "manufacturer": {
+        "name": "Lucid",
+        "slug": "lucid",
+        "vpic_make_id": 10919,
+        "vpic_make_name": "LUCID",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Air",
+          "id": "air",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 49,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Gravity",
+          "id": "gravity",
+          "model_years": [2027, 2026, 2025],
+          "epa_rows": 23,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "MINI",
+      "slug": "mini",
+      "manufacturer": {
+        "name": "MINI",
+        "slug": "mini",
+        "vpic_make_id": 456,
+        "vpic_make_name": "MINI",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Clubman",
+          "id": "clubman",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 22,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Cooper",
+          "id": "cooper",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 87,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Countryman",
+          "id": "countryman",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 43,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "John Cooper Works",
+          "id": "john-cooper-works",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 40,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Maserati",
+      "slug": "maserati",
+      "manufacturer": {
+        "name": "Maserati",
+        "slug": "maserati",
+        "vpic_make_id": 443,
+        "vpic_make_name": "MASERATI",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Ghibli",
+          "id": "ghibli",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 22,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Grancabrio",
+          "id": "grancabrio",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 12,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GranTurismo",
+          "id": "granturismo",
+          "model_years": [2027, 2026, 2025, 2024, 2019],
+          "epa_rows": 14,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Grecale",
+          "id": "grecale",
+          "model_years": [2027, 2026, 2025, 2024, 2023],
+          "epa_rows": 23,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GT2 Stradale",
+          "id": "gt2-stradale",
+          "model_years": [2027, 2026, 2025],
+          "epa_rows": 3,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Levante",
+          "id": "levante",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 24,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "MC20",
+          "id": "mc20",
+          "model_years": [2025, 2024, 2023, 2022],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "MCPURA",
+          "id": "mcpura",
+          "model_years": [2027, 2026],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Quattroporte",
+          "id": "quattroporte",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 21,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Mazda",
+      "slug": "mazda",
+      "manufacturer": {
+        "name": "Mazda",
+        "slug": "mazda",
+        "vpic_make_id": 473,
+        "vpic_make_name": "MAZDA",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "2",
+          "id": "2",
+          "model_years": [2021, 2020, 2019],
+          "epa_rows": 6,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "3",
+          "id": "3",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 66,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "6",
+          "id": "6",
+          "model_years": [2021, 2020, 2019],
+          "epa_rows": 7,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "CX-3",
+          "id": "cx-3",
+          "model_years": [2021, 2020, 2019],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CX-30",
+          "id": "cx-30",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 19,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CX-5",
+          "id": "cx-5",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 25,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CX-50",
+          "id": "cx-50",
+          "model_years": [2026, 2025, 2024, 2023],
+          "epa_rows": 10,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CX-70",
+          "id": "cx-70",
+          "model_years": [2026, 2025],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CX-9",
+          "id": "cx-9",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CX-90",
+          "id": "cx-90",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 11,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "MX-30",
+          "id": "mx-30",
+          "model_years": [2023, 2022],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "MX-5",
+          "id": "mx-5",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "McLaren Automotive",
+      "slug": "mclaren-automotive",
+      "manufacturer": {
+        "name": "McLaren Automotive",
+        "slug": "mclaren-automotive",
+        "vpic_make_id": 2236,
+        "vpic_make_name": "MCLAREN",
+        "match": "alias"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "570GT",
+          "id": "570gt",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "570S Coupe",
+          "id": "570s-coupe",
+          "model_years": [2020, 2019],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "570S Spider",
+          "id": "570s-spider",
+          "model_years": [2020, 2019],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "600LT Coupe",
+          "id": "600lt-coupe",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "600LT Spider",
+          "id": "600lt-spider",
+          "model_years": [2020],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "620R Coupe",
+          "id": "620r-coupe",
+          "model_years": [2020],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "720S Coupe",
+          "id": "720s-coupe",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 5,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "720S Spider",
+          "id": "720s-spider",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "765LT Coupe",
+          "id": "765lt-coupe",
+          "model_years": [2021],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "765LT Spider",
+          "id": "765lt-spider",
+          "model_years": [2022],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Artura",
+          "id": "artura",
+          "model_years": [2023],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Elva",
+          "id": "elva",
+          "model_years": [2021],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GT",
+          "id": "mclaren-automotive-gt",
+          "model_years": [2022, 2021, 2020],
+          "epa_rows": 3,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Sabre",
+          "id": "sabre",
+          "model_years": [2020],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Senna",
+          "id": "senna",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Speedtail",
+          "id": "speedtail",
+          "model_years": [2020],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Mercedes-Benz",
+      "slug": "mercedes-benz",
+      "manufacturer": {
+        "name": "Mercedes-Benz",
+        "slug": "mercedes-benz",
+        "vpic_make_id": 449,
+        "vpic_make_name": "MERCEDES-BENZ",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "A-Class",
+          "id": "a-class",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 11,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "AMG GT",
+          "id": "amg-gt",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 61,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CLA-Class",
+          "id": "cla-class",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 39,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "CLE-Class",
+          "id": "cle-class",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 23,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "CLS-Class",
+          "id": "cls-class",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 11,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "E-Class",
+          "id": "e-class",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 81,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "EQB",
+          "id": "eqb",
+          "model_years": [2025, 2024, 2022],
+          "epa_rows": 8,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "EQE",
+          "id": "eqe",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 24,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "EQS",
+          "id": "eqs",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 34,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "G-Class",
+          "id": "g-class",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 23,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GLA-Class",
+          "id": "gla-class",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 30,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GLB-Class",
+          "id": "glb-class",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 23,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GLC-Class",
+          "id": "glc-class",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 60,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GLE-Class",
+          "id": "gle-class",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 68,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GLS-Class",
+          "id": "gls-class",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 32,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Metris Cargo",
+          "id": "metris-cargo",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 17,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Metris Passenger",
+          "id": "metris-passenger",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 5,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "S-Class",
+          "id": "s-class",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 62,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "SLC-Class",
+          "id": "slc-class",
+          "model_years": [2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "SL-Class",
+          "id": "sl-class",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2020, 2019],
+          "epa_rows": 25,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Mitsubishi",
+      "slug": "mitsubishi",
+      "manufacturer": {
+        "name": "Mitsubishi",
+        "slug": "mitsubishi",
+        "vpic_make_id": 481,
+        "vpic_make_name": "MITSUBISHI",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Eclipse Cross",
+          "id": "eclipse-cross",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2020, 2019],
+          "epa_rows": 24,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Eclipse Sportback",
+          "id": "eclipse-sportback",
+          "model_years": [2027],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Mirage",
+          "id": "mirage",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 22,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Nissan",
+      "slug": "nissan",
+      "manufacturer": {
+        "name": "Nissan",
+        "slug": "nissan",
+        "vpic_make_id": 478,
+        "vpic_make_name": "NISSAN",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "370Z",
+          "id": "370z",
+          "model_years": [2021, 2020, 2019],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Altima",
+          "id": "altima",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 37,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "ARIYA",
+          "id": "ariya",
+          "model_years": [2026, 2025, 2024, 2023],
+          "epa_rows": 25,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Armada",
+          "id": "armada",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 24,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Frontier",
+          "id": "frontier",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 32,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GT-R",
+          "id": "gt-r",
+          "model_years": [2024, 2023, 2021, 2020, 2019],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Leaf",
+          "id": "leaf",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 21,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Maxima",
+          "id": "maxima",
+          "model_years": [2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Murano",
+          "id": "murano",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "NV200 Cargo Van",
+          "id": "nv200-cargo-van",
+          "model_years": [2021, 2020, 2019],
+          "epa_rows": 3,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "NV200 NYC Taxi",
+          "id": "nv200-nyc-taxi",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Pathfinder",
+          "id": "pathfinder",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2020, 2019],
+          "epa_rows": 29,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Rogue",
+          "id": "rogue",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 41,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Rogue Sport",
+          "id": "rogue-sport",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Titan",
+          "id": "titan",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Versa",
+          "id": "versa",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 14,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Z",
+          "id": "z",
+          "model_years": [2027, 2026, 2025, 2024, 2023],
+          "epa_rows": 15,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Pagani",
+      "slug": "pagani",
+      "manufacturer": {
+        "name": "Pagani",
+        "slug": "pagani",
+        "vpic_make_id": 4767,
+        "vpic_make_name": "PAGANI",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Huayra",
+          "id": "huayra",
+          "model_years": [2023, 2020],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Utopia Roadster",
+          "id": "utopia-roadster",
+          "model_years": [2027],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Polestar",
+      "slug": "polestar",
+      "manufacturer": {
+        "name": "Polestar",
+        "slug": "polestar",
+        "vpic_make_id": 10224,
+        "vpic_make_name": "POLESTAR",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "1",
+          "id": "1",
+          "model_years": [2021, 2020],
+          "epa_rows": 2,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "2",
+          "id": "polestar-2",
+          "model_years": [2025, 2024, 2023, 2022, 2021],
+          "epa_rows": 17,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "3",
+          "id": "polestar-3",
+          "model_years": [2026, 2025],
+          "epa_rows": 12,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "4",
+          "id": "4",
+          "model_years": [2026, 2025],
+          "epa_rows": 5,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Porsche",
+      "slug": "porsche",
+      "manufacturer": {
+        "name": "Porsche",
+        "slug": "porsche",
+        "vpic_make_id": 584,
+        "vpic_make_name": "PORSCHE",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "718",
+          "id": "718",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 91,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "911",
+          "id": "911",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 238,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Boxster",
+          "id": "boxster",
+          "model_years": [2020, 2019],
+          "epa_rows": 12,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Cayenne",
+          "id": "cayenne",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 97,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Cayman",
+          "id": "cayman",
+          "model_years": [2020, 2019],
+          "epa_rows": 12,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Macan",
+          "id": "macan",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 49,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Panamera",
+          "id": "panamera",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 100,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Taycan",
+          "id": "taycan",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 94,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "RUF Automobile",
+      "slug": "ruf-automobile",
+      "manufacturer": {
+        "name": "RUF Automobile",
+        "slug": "ruf-automobile",
+        "vpic_make_id": 12550,
+        "vpic_make_name": "RUF",
+        "match": "alias"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "RUFTURBO12/CTR3/CTR2017",
+          "id": "rufturbo12-ctr3-ctr2017",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "T12/CTR3/CTR Anniversary",
+          "id": "t12-ctr3-ctr-anniversary",
+          "model_years": [2023],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "TURBO12/CTR3/CTR ANNIVERSARY",
+          "id": "turbo12-ctr3-ctr-anniversary",
+          "model_years": [2020],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Ram",
+      "slug": "ram",
+      "manufacturer": {
+        "name": "Ram",
+        "slug": "ram",
+        "vpic_make_id": 496,
+        "vpic_make_name": "RAM",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "1500",
+          "id": "1500",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 110,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Promaster City",
+          "id": "promaster-city",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Rivian",
+      "slug": "rivian",
+      "manufacturer": {
+        "name": "Rivian",
+        "slug": "rivian",
+        "vpic_make_id": 10887,
+        "vpic_make_name": "RIVIAN",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "R1S",
+          "id": "r1s",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 94,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "R1T",
+          "id": "r1t",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 91,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "R2",
+          "id": "r2",
+          "model_years": [2027],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Rolls-Royce",
+      "slug": "rolls-royce",
+      "manufacturer": {
+        "name": "Rolls-Royce",
+        "slug": "rolls-royce",
+        "vpic_make_id": 445,
+        "vpic_make_name": "ROLLS-ROYCE",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Cullinan",
+          "id": "cullinan",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 17,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Dawn",
+          "id": "dawn",
+          "model_years": [2021, 2020, 2019],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Ghost",
+          "id": "ghost",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 25,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Phantom",
+          "id": "phantom",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Spectre",
+          "id": "spectre",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Wraith",
+          "id": "wraith",
+          "model_years": [2021, 2020, 2019],
+          "epa_rows": 5,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "STI",
+      "slug": "sti",
+      "manufacturer": {
+        "name": "STI",
+        "slug": "sti",
+        "vpic_make_id": 9610,
+        "vpic_make_name": "S.T.I",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "S209",
+          "id": "s209",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": false
+        }
+      ]
+    },
+    {
+      "name": "Subaru",
+      "slug": "subaru",
+      "manufacturer": {
+        "name": "Subaru",
+        "slug": "subaru",
+        "vpic_make_id": 523,
+        "vpic_make_name": "SUBARU",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Ascent",
+          "id": "ascent",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "BRZ",
+          "id": "brz",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2020, 2019],
+          "epa_rows": 17,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Crosstrek",
+          "id": "crosstrek",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 29,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Forester",
+          "id": "forester",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 21,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Impreza",
+          "id": "impreza",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 44,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Legacy",
+          "id": "legacy",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 14,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Outback",
+          "id": "outback",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 24,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Solterra",
+          "id": "solterra",
+          "model_years": [2027, 2026, 2025, 2024, 2023],
+          "epa_rows": 10,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Trailseeker",
+          "id": "trailseeker",
+          "model_years": [2027, 2026],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Uncharted",
+          "id": "uncharted",
+          "model_years": [2027, 2026],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "WRX",
+          "id": "wrx",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 19,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Tesla",
+      "slug": "tesla",
+      "manufacturer": {
+        "name": "Tesla",
+        "slug": "tesla",
+        "vpic_make_id": 441,
+        "vpic_make_name": "TESLA",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Cybertruck",
+          "id": "cybertruck",
+          "model_years": [2027, 2026, 2025],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Model 3",
+          "id": "model-3",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 41,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Model S",
+          "id": "model-s",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 29,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Model X",
+          "id": "model-x",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 27,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Model Y",
+          "id": "model-y",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 34,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Toyota",
+      "slug": "toyota",
+      "manufacturer": {
+        "name": "Toyota",
+        "slug": "toyota",
+        "vpic_make_id": 448,
+        "vpic_make_name": "TOYOTA",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "4Runner",
+          "id": "4runner",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 30,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "86",
+          "id": "86",
+          "model_years": [2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Avalon",
+          "id": "avalon",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "bZ",
+          "id": "bz",
+          "model_years": [2027, 2026],
+          "epa_rows": 15,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "bZ4X",
+          "id": "bz4x",
+          "model_years": [2025, 2024, 2023],
+          "epa_rows": 13,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "C-HR",
+          "id": "c-hr",
+          "model_years": [2027, 2026, 2022, 2021, 2020, 2019],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Crown",
+          "id": "crown",
+          "model_years": [2027, 2026, 2025, 2024, 2023],
+          "epa_rows": 10,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Crown Signia",
+          "id": "crown-signia",
+          "model_years": [2026, 2025],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GR 86",
+          "id": "gr-86",
+          "model_years": [2027, 2025, 2024, 2023, 2022],
+          "epa_rows": 10,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Grand Highlander",
+          "id": "grand-highlander",
+          "model_years": [2027, 2026, 2025, 2024],
+          "epa_rows": 28,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GR Supra",
+          "id": "gr-supra",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020],
+          "epa_rows": 17,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Highlander",
+          "id": "highlander",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 46,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Land Cruiser",
+          "id": "land-cruiser",
+          "model_years": [2027, 2026, 2025, 2024, 2021, 2020, 2019],
+          "epa_rows": 7,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Mirai",
+          "id": "mirai",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 14,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Prius",
+          "id": "prius",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 35,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Prius c",
+          "id": "prius-c",
+          "model_years": [2019],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Prius Prime",
+          "id": "prius-prime",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 8,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "RAV4 Prime",
+          "id": "rav4-prime",
+          "model_years": [2024, 2023, 2022, 2021],
+          "epa_rows": 4,
+          "vpic_confirmed": false
+        },
+        {
+          "name": "Sequoia",
+          "id": "sequoia",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 20,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Sienna",
+          "id": "sienna",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Tacoma",
+          "id": "tacoma",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 70,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Tundra",
+          "id": "tundra",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 65,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Venza",
+          "id": "venza",
+          "model_years": [2024, 2023, 2022, 2021],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Vinfast",
+      "slug": "vinfast",
+      "manufacturer": {
+        "name": "Vinfast",
+        "slug": "vinfast",
+        "vpic_make_id": 11366,
+        "vpic_make_name": "VINFAST",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "VF 6",
+          "id": "vf-6",
+          "model_years": [2025],
+          "epa_rows": 1,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "VF 7",
+          "id": "vf-7",
+          "model_years": [2027, 2025],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "VF 8",
+          "id": "vf-8",
+          "model_years": [2027, 2025, 2023],
+          "epa_rows": 6,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "VF 9",
+          "id": "vf-9",
+          "model_years": [2027, 2025, 2024],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Volkswagen",
+      "slug": "volkswagen",
+      "manufacturer": {
+        "name": "Volkswagen",
+        "slug": "volkswagen",
+        "vpic_make_id": 482,
+        "vpic_make_name": "VOLKSWAGEN",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "Arteon",
+          "id": "arteon",
+          "model_years": [2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 11,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Atlas",
+          "id": "atlas",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 56,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Beetle",
+          "id": "beetle",
+          "model_years": [2019],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "GLI",
+          "id": "gli",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 11,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Golf/GTI",
+          "id": "golf-gti",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 39,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "ID.4",
+          "id": "id-4",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021],
+          "epa_rows": 29,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "ID. Buzz",
+          "id": "id-buzz",
+          "model_years": [2025],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Jetta",
+          "id": "jetta",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 27,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Passat",
+          "id": "passat",
+          "model_years": [2022, 2021, 2020, 2019],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Taos",
+          "id": "taos",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022],
+          "epa_rows": 12,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "Tiguan",
+          "id": "tiguan",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 28,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "Volvo",
+      "slug": "volvo",
+      "manufacturer": {
+        "name": "Volvo",
+        "slug": "volvo",
+        "vpic_make_id": 485,
+        "vpic_make_name": "VOLVO",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "C40",
+          "id": "c40",
+          "model_years": [2024, 2023, 2022],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "EC40",
+          "id": "ec40",
+          "model_years": [2026, 2025],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "EX30",
+          "id": "ex30",
+          "model_years": [2026, 2025],
+          "epa_rows": 8,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "EX40",
+          "id": "ex40",
+          "model_years": [2026, 2025],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "EX60",
+          "id": "ex60",
+          "model_years": [2027],
+          "epa_rows": 4,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "EX90",
+          "id": "ex90",
+          "model_years": [2027, 2026, 2025],
+          "epa_rows": 16,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "S60",
+          "id": "s60",
+          "model_years": [2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 23,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "S90",
+          "id": "s90",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 17,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "V60",
+          "id": "v60",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 18,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "V90",
+          "id": "v90",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 15,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XC40",
+          "id": "xc40",
+          "model_years": [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 19,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XC60",
+          "id": "xc60",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 28,
+          "vpic_confirmed": true
+        },
+        {
+          "name": "XC90",
+          "id": "xc90",
+          "model_years": [2027, 2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019],
+          "epa_rows": 31,
+          "vpic_confirmed": true
+        }
+      ]
+    },
+    {
+      "name": "smart",
+      "slug": "smart",
+      "manufacturer": {
+        "name": "smart",
+        "slug": "smart",
+        "vpic_make_id": 504,
+        "vpic_make_name": "SMART",
+        "match": "exact"
+      },
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "models": [
+        {
+          "name": "fortwo",
+          "id": "fortwo",
+          "model_years": [2019],
+          "epa_rows": 2,
+          "vpic_confirmed": true
+        }
+      ]
+    }
+  ]
+}

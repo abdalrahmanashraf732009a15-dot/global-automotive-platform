@@ -2,38 +2,90 @@
   "schemaVersion": 1,
   "generatedBy": "scripts/ci/validate-all-data.ts",
   "dataset": {
-    "files": 35,
-    "models": 35,
-    "variants": 82,
-    "values": 1318,
-    "fingerprint": "21376bedb72c166064ad6dfbc4d1891b69fbcc12a4c21cc89ab57c452c17c198"
+    "files": 545,
+    "models": 545,
+    "variants": 2443,
+    "values": 19829,
+    "fingerprint": "e800a10b6fbcfb852e34deb73603d78e0be43964305825f7cb4c9554f4ffe300"
   },
   "coverage": {
     "byMake": {
-      "audi": 2,
-      "bmw": 2,
+      "acura": 9,
+      "alfa-romeo": 5,
+      "aston-martin": 14,
+      "audi": 42,
+      "bentley": 6,
+      "bmw": 26,
+      "bugatti": 3,
+      "bugatti-rimac": 1,
+      "buick": 7,
+      "byd": 1,
+      "cadillac": 16,
       "chery": 1,
-      "chevrolet": 1,
-      "lexus": 3,
-      "mercedes-benz": 2,
+      "chevrolet": 20,
+      "chrysler": 3,
+      "dodge": 6,
+      "ferrari": 30,
+      "fiat": 3,
+      "fisker": 1,
+      "ford": 20,
+      "genesis": 6,
+      "gmc": 6,
+      "honda": 13,
+      "hyundai": 15,
+      "ineos-automotive": 1,
+      "infiniti": 9,
+      "jaguar": 7,
+      "jeep": 10,
+      "kandi": 1,
+      "karma": 2,
+      "kia": 19,
+      "koenigsegg": 1,
+      "lamborghini": 5,
+      "land-rover": 5,
+      "lexus": 14,
+      "lincoln": 8,
+      "lordstown": 1,
+      "lotus": 2,
+      "lucid": 2,
+      "maserati": 9,
+      "mazda": 12,
+      "mclaren-automotive": 16,
+      "mercedes-benz": 22,
       "mg": 3,
-      "mitsubishi": 4,
-      "nissan": 5,
-      "toyota": 12
+      "mini": 4,
+      "mitsubishi": 7,
+      "nissan": 22,
+      "pagani": 2,
+      "polestar": 4,
+      "porsche": 8,
+      "ram": 2,
+      "rivian": 3,
+      "rolls-royce": 6,
+      "ruf-automobile": 3,
+      "smart": 1,
+      "sti": 1,
+      "subaru": 11,
+      "tesla": 5,
+      "toyota": 35,
+      "vinfast": 4,
+      "volkswagen": 11,
+      "volvo": 13
     },
     "byMarket": {
       "Egypt": 9,
       "Germany": 1,
       "Middle East": 1,
       "Middle East (Arabia)": 1,
-      "Saudi Arabia": 23
+      "Saudi Arabia": 23,
+      "United States": 510
     }
   },
   "checks": [
     {
       "id": "files-parse",
       "status": "pass",
-      "measured": "35 file(s) read under data/vehicles",
+      "measured": "545 file(s) read under data/vehicles",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -41,7 +93,7 @@
     {
       "id": "envelope",
       "status": "pass",
-      "measured": "35 model file(s) checked against the required envelope",
+      "measured": "545 model file(s) checked against the required envelope",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -49,7 +101,7 @@
     {
       "id": "ids-unique",
       "status": "pass",
-      "measured": "35 distinct id(s), 35 distinct make/model pair(s)",
+      "measured": "545 distinct id(s), 545 distinct make/model pair(s)",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -57,7 +109,7 @@
     {
       "id": "variants",
       "status": "pass",
-      "measured": "82 variant(s) across 35 model file(s)",
+      "measured": "2443 variant(s) across 545 model file(s)",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -65,7 +117,7 @@
     {
       "id": "provenance-complete",
       "status": "pass",
-      "measured": "1318 field value(s) checked",
+      "measured": "19829 field value(s) checked",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -73,7 +125,7 @@
     {
       "id": "provenance-resolves",
       "status": "pass",
-      "measured": "1318 citation(s) resolved against 35 sources list(s)",
+      "measured": "19829 citation(s) resolved against 545 sources list(s)",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -81,7 +133,7 @@
     {
       "id": "sources-attributed",
       "status": "review",
-      "measured": "35 source record(s) checked; unused sources are reported, not failed",
+      "measured": "545 source record(s) checked; unused sources are reported, not failed",
       "errors": 0,
       "review": 29,
       "samples": [
@@ -101,7 +153,7 @@
     {
       "id": "field-shape",
       "status": "pass",
-      "measured": "1318 field value(s) checked against the field type",
+      "measured": "19829 field value(s) checked against the field type",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -109,7 +161,7 @@
     {
       "id": "units",
       "status": "pass",
-      "measured": "615 value(s) carry a unit, of 1318 field value(s)",
+      "measured": "2430 value(s) carry a unit, of 19829 field value(s)",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -117,7 +169,7 @@
     {
       "id": "ranges",
       "status": "pass",
-      "measured": "808 measured value(s) compared with 23 bounds",
+      "measured": "6799 measured value(s) compared with 23 bounds",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -125,7 +177,7 @@
     {
       "id": "dates",
       "status": "pass",
-      "measured": "1353 retrieval date(s), spanning 2026-12-04..2026-12-05",
+      "measured": "20374 retrieval date(s), spanning 2026-12-04..2026-12-16",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -133,7 +185,7 @@
     {
       "id": "formatting",
       "status": "pass",
-      "measured": "35 model file(s) and their variant names checked",
+      "measured": "545 model file(s) and their variant names checked",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -141,19 +193,19 @@
     {
       "id": "coverage",
       "status": "review",
-      "measured": "10 make(s): audi, bmw, chery, chevrolet, lexus, mercedes-benz, mg, mitsubishi, nissan, toyota; 5 market string(s): Germany 1, Middle East 1, Saudi Arabia 23, Egypt 9, Middle East (Arabia) 1",
+      "measured": "61 make(s): acura, alfa-romeo, aston-martin, audi, bentley, bmw, bugatti, bugatti-rimac, buick, byd, cadillac, chery, chevrolet, chrysler, dodge, ferrari, fiat, fisker, ford, genesis, gmc, honda, hyundai, ineos-automotive, infiniti, jaguar, jeep, kandi, karma, kia, koenigsegg, lamborghini, land-rover, lexus, lincoln, lordstown, lotus, lucid, maserati, mazda, mclaren-automotive, mercedes-benz, mg, mini, mitsubishi, nissan, pagani, polestar, porsche, ram, rivian, rolls-royce, ruf-automobile, smart, sti, subaru, tesla, toyota, vinfast, volkswagen, volvo; 6 market string(s): United States 510, Germany 1, Middle East 1, Saudi Arabia 23, Egypt 9, Middle East (Arabia) 1",
       "errors": 0,
-      "review": 5,
+      "review": 14,
       "samples": [
-        "make \"chery\" carries 1 model; a brand page with one model is a thin page",
-        "make \"chevrolet\" carries 1 model; a brand page with one model is a thin page",
-        "market \"Germany\" (1 model(s)) is outside the launch vocabulary Egypt / United Arab Emirates / Saudi Arabia / Kuwait / Qatar"
+        "make \"bugatti-rimac\" carries 1 model; a brand page with one model is a thin page",
+        "make \"byd\" carries 1 model; a brand page with one model is a thin page",
+        "make \"chery\" carries 1 model; a brand page with one model is a thin page"
       ]
     },
     {
       "id": "export-consistency",
       "status": "pass",
-      "measured": "35 model(s) / 82 variant(s) / 1318 value(s) compared with data/export",
+      "measured": "545 model(s) / 2443 variant(s) / 19829 value(s) compared with data/export",
       "errors": 0,
       "review": 0,
       "samples": []
@@ -163,6 +215,6 @@
     "checks": 15,
     "failed": 0,
     "errors": 0,
-    "review": 34
+    "review": 43
   }
 }

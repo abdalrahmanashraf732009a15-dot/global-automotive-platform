@@ -24,14 +24,15 @@ sys.path.insert(0, str(ROOT / "tools" / "dataset"))
 
 from common import FIELDS  # noqa: E402
 
-# Counts of the dataset as it stands. Landing #41 adds the three Wave 1 cars (BMW X6,
-# Mercedes C-Class, Audi A6 Sedan), one variant each: 32 -> 35 models and 79 -> 82 variants.
+# Counts of the dataset as it stands. Order 056 (WP41) adds 510 models and 2,361 configurations
+# from the U.S. DOE/EPA fuel-economy file, alongside the 35 hand-collected models: 35 -> 545 models
+# and 82 -> 2,443 variants. Every one of the new values carries its EPA record in `evidence`.
 # This is a fixture, not a threshold: it moves with the data, and the checks that matter
 # (every value has a source, every field is in the schema, every model has variants) are
 # unchanged.
 EXPECTED = {
-    "models": 35,
-    "variants": 82,
+    "models": 545,
+    "variants": 2443,
     "values_without_source": 0,
 }
 

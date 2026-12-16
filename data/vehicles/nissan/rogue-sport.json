@@ -1,0 +1,371 @@
+{
+  "id": "rogue-sport",
+  "make": "nissan",
+  "model": "Rogue Sport",
+  "market": "United States",
+  "sources": [
+    {
+      "url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+      "retrieved_at": "2026-12-16",
+      "publisher": "U.S. Department of Energy and U.S. Environmental Protection Agency (fueleconomy.gov)",
+      "publisher_type": "U.S. federal government dataset",
+      "terms_of_use": {
+        "position": "public domain: a U.S. Government work, published for reuse without permission or attribution",
+        "url": "https://www.fueleconomy.gov/feg/download.shtml"
+      },
+      "note": "vehicles.csv from fueleconomy.gov (file dated 2026-11-20). fueleconomy.gov answered this network with a maintenance page on 2026-12-16, so the bytes were read from the Internet Archive snapshot https://web.archive.org/web/20261129155802/https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip of the same file; the committed extract is data/scale/raw/epa-vehicles.jsonl."
+    }
+  ],
+  "provenance": {
+    "source_id": "epa-fueleconomy-vehicles",
+    "source_ids": ["epa-fueleconomy-vehicles", "nhtsa-vpic-models"],
+    "verification_status": "unverified",
+    "retrieved_at": "2026-12-16",
+    "model_name_confirmed_by": {
+      "source_id": "nhtsa-vpic-models",
+      "vpic_make_id": 478,
+      "vpic_make_name": "NISSAN",
+      "vpic_model_name": "Rogue Sport"
+    },
+    "note": "U.S. federal data: every value in this file was read from the U.S. Department of Energy / EPA fuel-economy file for the market the source certifies, which is the United States. It is not Egyptian or Gulf specification, and no value here was estimated to fill a gap."
+  },
+  "variants": [
+    {
+      "name": "Rogue Sport AWD 2022",
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "fields": {
+        "model_year": {
+          "value": 2022,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45061 (2022 Rogue Sport): year=2022"
+        },
+        "body_style": {
+          "value": "Small Station Wagons",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45061 (2022 Rogue Sport): VClass=Small Station Wagons"
+        },
+        "fuel_type": {
+          "value": "Regular Gasoline",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45061 (2022 Rogue Sport): fuelType1=Regular Gasoline"
+        },
+        "displacement_l": {
+          "value": 2,
+          "unit": "L",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45061 (2022 Rogue Sport): displ=2.0 L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45061 (2022 Rogue Sport): cylinders=4"
+        },
+        "transmission": {
+          "value": "Automatic (AV-S8)",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45061 (2022 Rogue Sport): trany=Automatic (AV-S8)"
+        },
+        "drivetrain": {
+          "value": "All-Wheel Drive",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45061 (2022 Rogue Sport): drive=All-Wheel Drive"
+        },
+        "drivetrain_code": {
+          "value": "AWD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45061 (2022 Rogue Sport): drive=All-Wheel Drive, read as AWD"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Rogue Sport 2022",
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "fields": {
+        "model_year": {
+          "value": 2022,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45062 (2022 Rogue Sport): year=2022"
+        },
+        "body_style": {
+          "value": "Small Station Wagons",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45062 (2022 Rogue Sport): VClass=Small Station Wagons"
+        },
+        "fuel_type": {
+          "value": "Regular Gasoline",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45062 (2022 Rogue Sport): fuelType1=Regular Gasoline"
+        },
+        "displacement_l": {
+          "value": 2,
+          "unit": "L",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45062 (2022 Rogue Sport): displ=2.0 L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45062 (2022 Rogue Sport): cylinders=4"
+        },
+        "transmission": {
+          "value": "Automatic (AV-S8)",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45062 (2022 Rogue Sport): trany=Automatic (AV-S8)"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45062 (2022 Rogue Sport): drive=Front-Wheel Drive"
+        },
+        "drivetrain_code": {
+          "value": "FWD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 45062 (2022 Rogue Sport): drive=Front-Wheel Drive, read as FWD"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Rogue Sport AWD 2021",
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "fields": {
+        "model_year": {
+          "value": 2021,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43736 (2021 Rogue Sport): year=2021"
+        },
+        "body_style": {
+          "value": "Small Station Wagons",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43736 (2021 Rogue Sport): VClass=Small Station Wagons"
+        },
+        "fuel_type": {
+          "value": "Regular Gasoline",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43736 (2021 Rogue Sport): fuelType1=Regular Gasoline"
+        },
+        "displacement_l": {
+          "value": 2,
+          "unit": "L",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43736 (2021 Rogue Sport): displ=2.0 L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43736 (2021 Rogue Sport): cylinders=4"
+        },
+        "transmission": {
+          "value": "Automatic (AV-S8)",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43736 (2021 Rogue Sport): trany=Automatic (AV-S8)"
+        },
+        "drivetrain": {
+          "value": "All-Wheel Drive",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43736 (2021 Rogue Sport): drive=All-Wheel Drive"
+        },
+        "drivetrain_code": {
+          "value": "AWD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43736 (2021 Rogue Sport): drive=All-Wheel Drive, read as AWD"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Rogue Sport 2021",
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "fields": {
+        "model_year": {
+          "value": 2021,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43737 (2021 Rogue Sport): year=2021"
+        },
+        "body_style": {
+          "value": "Small Station Wagons",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43737 (2021 Rogue Sport): VClass=Small Station Wagons"
+        },
+        "fuel_type": {
+          "value": "Regular Gasoline",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43737 (2021 Rogue Sport): fuelType1=Regular Gasoline"
+        },
+        "displacement_l": {
+          "value": 2,
+          "unit": "L",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43737 (2021 Rogue Sport): displ=2.0 L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43737 (2021 Rogue Sport): cylinders=4"
+        },
+        "transmission": {
+          "value": "Automatic (AV-S8)",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43737 (2021 Rogue Sport): trany=Automatic (AV-S8)"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43737 (2021 Rogue Sport): drive=Front-Wheel Drive"
+        },
+        "drivetrain_code": {
+          "value": "FWD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 43737 (2021 Rogue Sport): drive=Front-Wheel Drive, read as FWD"
+        }
+      },
+      "unavailable": [
+        "electrification",
+        "displacement_cc",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ],
+  "needs_second_source": []
+}

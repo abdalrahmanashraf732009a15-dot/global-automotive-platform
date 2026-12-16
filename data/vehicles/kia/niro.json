@@ -1,0 +1,469 @@
+{
+  "id": "niro",
+  "make": "kia",
+  "model": "Niro",
+  "market": "United States",
+  "sources": [
+    {
+      "url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+      "retrieved_at": "2026-12-16",
+      "publisher": "U.S. Department of Energy and U.S. Environmental Protection Agency (fueleconomy.gov)",
+      "publisher_type": "U.S. federal government dataset",
+      "terms_of_use": {
+        "position": "public domain: a U.S. Government work, published for reuse without permission or attribution",
+        "url": "https://www.fueleconomy.gov/feg/download.shtml"
+      },
+      "note": "vehicles.csv from fueleconomy.gov (file dated 2026-11-20). fueleconomy.gov answered this network with a maintenance page on 2026-12-16, so the bytes were read from the Internet Archive snapshot https://web.archive.org/web/20261129155802/https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip of the same file; the committed extract is data/scale/raw/epa-vehicles.jsonl."
+    }
+  ],
+  "provenance": {
+    "source_id": "epa-fueleconomy-vehicles",
+    "source_ids": ["epa-fueleconomy-vehicles", "nhtsa-vpic-models"],
+    "verification_status": "unverified",
+    "retrieved_at": "2026-12-16",
+    "model_name_confirmed_by": {
+      "source_id": "nhtsa-vpic-models",
+      "vpic_make_id": 499,
+      "vpic_make_name": "KIA",
+      "vpic_model_name": "Niro"
+    },
+    "note": "U.S. federal data: every value in this file was read from the U.S. Department of Energy / EPA fuel-economy file for the market the source certifies, which is the United States. It is not Egyptian or Gulf specification, and no value here was estimated to fill a gap."
+  },
+  "variants": [
+    {
+      "name": "Niro 2027",
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "fields": {
+        "model_year": {
+          "value": 2027,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 50534 (2027 Niro): year=2027"
+        },
+        "body_style": {
+          "value": "Small Sport Utility Vehicle 2WD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 50534 (2027 Niro): VClass=Small Sport Utility Vehicle 2WD"
+        },
+        "fuel_type": {
+          "value": "Regular Gasoline",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 50534 (2027 Niro): fuelType1=Regular Gasoline"
+        },
+        "electrification": {
+          "value": "Hybrid",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 50534 (2027 Niro): atvType=Hybrid"
+        },
+        "displacement_l": {
+          "value": 1.6,
+          "unit": "L",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 50534 (2027 Niro): displ=1.6 L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 50534 (2027 Niro): cylinders=4"
+        },
+        "transmission": {
+          "value": "Automatic (AM-S6)",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 50534 (2027 Niro): trany=Automatic (AM-S6)"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 50534 (2027 Niro): drive=Front-Wheel Drive"
+        },
+        "drivetrain_code": {
+          "value": "FWD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 50534 (2027 Niro): drive=Front-Wheel Drive, read as FWD"
+        }
+      },
+      "unavailable": [
+        "displacement_cc",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Niro 2026",
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "fields": {
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49458 (2026 Niro): year=2026"
+        },
+        "body_style": {
+          "value": "Small Sport Utility Vehicle 2WD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49458 (2026 Niro): VClass=Small Sport Utility Vehicle 2WD"
+        },
+        "fuel_type": {
+          "value": "Regular Gasoline",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49458 (2026 Niro): fuelType1=Regular Gasoline"
+        },
+        "electrification": {
+          "value": "Hybrid",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49458 (2026 Niro): atvType=Hybrid"
+        },
+        "displacement_l": {
+          "value": 1.6,
+          "unit": "L",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49458 (2026 Niro): displ=1.6 L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49458 (2026 Niro): cylinders=4"
+        },
+        "transmission": {
+          "value": "Automatic (AM-S6)",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49458 (2026 Niro): trany=Automatic (AM-S6)"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49458 (2026 Niro): drive=Front-Wheel Drive"
+        },
+        "drivetrain_code": {
+          "value": "FWD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49458 (2026 Niro): drive=Front-Wheel Drive, read as FWD"
+        }
+      },
+      "unavailable": [
+        "displacement_cc",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Niro FE 2026",
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "fields": {
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49459 (2026 Niro): year=2026"
+        },
+        "body_style": {
+          "value": "Small Sport Utility Vehicle 2WD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49459 (2026 Niro): VClass=Small Sport Utility Vehicle 2WD"
+        },
+        "fuel_type": {
+          "value": "Regular Gasoline",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49459 (2026 Niro): fuelType1=Regular Gasoline"
+        },
+        "electrification": {
+          "value": "Hybrid",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49459 (2026 Niro): atvType=Hybrid"
+        },
+        "displacement_l": {
+          "value": 1.6,
+          "unit": "L",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49459 (2026 Niro): displ=1.6 L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49459 (2026 Niro): cylinders=4"
+        },
+        "transmission": {
+          "value": "Automatic (AM-S6)",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49459 (2026 Niro): trany=Automatic (AM-S6)"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49459 (2026 Niro): drive=Front-Wheel Drive"
+        },
+        "drivetrain_code": {
+          "value": "FWD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49459 (2026 Niro): drive=Front-Wheel Drive, read as FWD"
+        }
+      },
+      "unavailable": [
+        "displacement_cc",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Niro Electric 2026",
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "fields": {
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49664 (2026 Niro): year=2026"
+        },
+        "body_style": {
+          "value": "Small Sport Utility Vehicle 2WD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49664 (2026 Niro): VClass=Small Sport Utility Vehicle 2WD"
+        },
+        "fuel_type": {
+          "value": "Electricity",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49664 (2026 Niro): fuelType1=Electricity"
+        },
+        "electrification": {
+          "value": "EV",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49664 (2026 Niro): atvType=EV"
+        },
+        "transmission": {
+          "value": "Automatic (A1)",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49664 (2026 Niro): trany=Automatic (A1)"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49664 (2026 Niro): drive=Front-Wheel Drive"
+        },
+        "drivetrain_code": {
+          "value": "FWD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49664 (2026 Niro): drive=Front-Wheel Drive, read as FWD"
+        }
+      },
+      "unavailable": [
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    },
+    {
+      "name": "Niro Plug-in Hybrid 2026",
+      "source_id": "epa-fueleconomy-vehicles",
+      "verification_status": "unverified",
+      "fields": {
+        "model_year": {
+          "value": 2026,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49765 (2026 Niro): year=2026"
+        },
+        "body_style": {
+          "value": "Small Sport Utility Vehicle 2WD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49765 (2026 Niro): VClass=Small Sport Utility Vehicle 2WD"
+        },
+        "fuel_type": {
+          "value": "Regular Gasoline",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49765 (2026 Niro): fuelType1=Regular Gasoline"
+        },
+        "electrification": {
+          "value": "Plug-in Hybrid",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49765 (2026 Niro): atvType=Plug-in Hybrid"
+        },
+        "displacement_l": {
+          "value": 1.6,
+          "unit": "L",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49765 (2026 Niro): displ=1.6 L"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49765 (2026 Niro): cylinders=4"
+        },
+        "transmission": {
+          "value": "Automatic (AM-S6)",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49765 (2026 Niro): trany=Automatic (AM-S6)"
+        },
+        "drivetrain": {
+          "value": "Front-Wheel Drive",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49765 (2026 Niro): drive=Front-Wheel Drive"
+        },
+        "drivetrain_code": {
+          "value": "FWD",
+          "source_url": "https://www.fueleconomy.gov/feg/epadata/vehicles.csv.zip",
+          "retrieved_at": "2026-12-16",
+          "evidence": "EPA record 49765 (2026 Niro): drive=Front-Wheel Drive, read as FWD"
+        }
+      },
+      "unavailable": [
+        "displacement_cc",
+        "engine_description",
+        "power_hp",
+        "power_basis",
+        "power_ps",
+        "torque_nm",
+        "torque_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "price_min",
+        "price_max",
+        "price_currency"
+      ]
+    }
+  ],
+  "needs_second_source": []
+}

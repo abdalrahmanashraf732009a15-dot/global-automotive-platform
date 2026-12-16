@@ -30,6 +30,10 @@ function pageWindow(current: number, pages: number): number[] {
 
 export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
   const t = useTranslations('pages.workshops');
+  /* A country's name is a message, not a column: the rows carry the ISO code the
+     source states, and the label beside it is written in the visitor's language. */
+  const countryNames = useTranslations('country');
+  const countryName = (code: string) => (countryNames.has(code) ? countryNames(code) : code);
   const [country, setCountry] = useState('');
   const [city, setCity] = useState('');
   const [brand, setBrand] = useState('');
@@ -44,7 +48,7 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return workshops.filter((w) => {
-      if (country && w.country !== country) return false;
+      if (country && w.countryCode !== country) return false;
       if (city && w.city !== city) return false;
       if (brand && w.brand !== brand) return false;
       if (services.length && !services.every((s) => w.services.includes(s))) return false;
@@ -100,7 +104,7 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
             <option value="">{t('anyCountry')}</option>
             {countries.map((c) => (
               <option key={c} value={c}>
-                {c}
+                {countryName(c)}
               </option>
             ))}
           </select>
@@ -209,7 +213,9 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
                       </p>
                       <h3 dir="auto">{w.name}</h3>
                       <p className="ws-card-place" dir="auto">
-                        {[w.district, w.city, w.country].filter(Boolean).join(', ')}
+                        {[w.district, w.city, w.countryCode ? countryName(w.countryCode) : '']
+                          .filter(Boolean)
+                          .join(', ')}
                       </p>
                       {w.street ? (
                         <p className="ws-card-place" dir="auto">

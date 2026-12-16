@@ -20,6 +20,12 @@
  *   jsx-text        a text node between tags: <h1>Get started</h1>
  *   jsx-attribute   a text-bearing attribute with a literal value: alt="A car"
  *   jsx-expression  a string or template literal rendered as a child: {'Get started'}
+ *   string-arabic   Arabic in a plain string literal anywhere: text in one language
+ *                   only, wherever it sits
+ *   display-table   a table keyed by an ISO code whose values are capitalised words,
+ *                   { EG: 'Egypt' }: the names a visitor reads belong in the message
+ *                   files under the same code (country.EG), so an Arabic page is not
+ *                   handed the English name
  *
  * A template literal is judged on its fixed parts: `{`${make} ${model}`}` carries no
  * prose and passes, `{`Photo of ${make}`}` carries "Photo of" and fails. Strings
@@ -388,6 +394,26 @@ function scanSource(file, text) {
       for (const hit of inner) {
         found.push({ rule: 'jsx-expression', line: lineOf(node), text: hit.text });
       }
+    } else if (ts.isObjectLiteralExpression(node)) {
+      /* { EG: 'Egypt' } — a lookup table of display names. The values are what a
+         visitor reads, so they belong in the message files under the same code
+         (country.EG). A table that maps a code to a machine token ({ DE: 'europe' })
+         is not text, which is why the value has to start with a capital letter to
+         count. */
+      for (const prop of node.properties) {
+        if (!ts.isPropertyAssignment(prop)) continue;
+        const name =
+          ts.isIdentifier(prop.name) || ts.isStringLiteral(prop.name) ? prop.name.text : '';
+        if (!/^[A-Z]{2,3}$/.test(name)) continue;
+        const init = prop.initializer;
+        if (ts.isStringLiteral(init) && /^[A-Z]/.test(init.text)) {
+          found.push({
+            rule: 'display-table',
+            line: lineOf(prop),
+            text: `${name}: "${init.text}"`,
+          });
+        }
+      }
     } else if (
       (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) &&
       ARABIC.test(node.text) &&
@@ -606,6 +632,20 @@ function selfTest() {
     ].join('\n'),
   );
   expect(good.length === 0, `a translated file has no violations (found ${JSON.stringify(good)})`);
+
+  // A table of display names keyed by a country code is text; a code-to-token
+  // mapping is not.
+  const table = scanSource(
+    'table.ts',
+    [
+      "const COUNTRY_NAMES: Record<string, string> = { EG: 'Egypt' };",
+      "const ZONE_OF: Record<string, string> = { DE: 'europe', AE: 'gulf' };",
+    ].join('\n'),
+  );
+  expect(
+    table.length === 1 && table[0].rule === 'display-table' && table[0].text === 'EG: "Egypt"',
+    `a country-name table is reported and a code-to-token table is not (found ${JSON.stringify(table)})`,
+  );
 
   // The allowlist exempts exactly what it names and reports what it no longer matches.
   const files = new Map([['a.tsx', 'export const A = () => <h1>VISION</h1>;']]);

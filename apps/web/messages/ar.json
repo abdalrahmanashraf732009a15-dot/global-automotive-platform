@@ -1,5 +1,8 @@
 {
   "brand": "VISION",
+  "country": {
+    "EG": "مصر"
+  },
   "nav": {
     "home": "الرئيسية",
     "cars": "السيارات",

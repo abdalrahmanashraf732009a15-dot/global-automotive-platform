@@ -1,5 +1,8 @@
 {
   "brand": "VISION",
+  "country": {
+    "EG": "Egypt"
+  },
   "nav": {
     "home": "Home",
     "cars": "Cars",

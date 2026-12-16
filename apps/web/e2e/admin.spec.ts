@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
+import { TABS } from '../src/app/[locale]/admin/tabs';
 
 const ADMIN_EMAIL = process.env.SEED_ADMIN_EMAIL ?? 'admin@example.test';
 const ADMIN_PASSWORD = process.env.SEED_TEST_PASSWORD ?? '';
@@ -188,9 +189,10 @@ test('admin review console: every section renders in AR and EN and passes axe', 
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   await page.goto('/en/admin?tab=review');
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
-  // The tab strip is a list of links, so it works with JavaScript off.
+  // The tab strip is a list of links, so it works with JavaScript off, and it
+  // carries every tab the console routes — read from the same list the page uses.
   await page.goto('/en/admin?tab=bulk');
-  await expect(page.locator('.admin-tabs a')).toHaveCount(7);
+  await expect(page.locator('.admin-tabs a')).toHaveCount(TABS.length);
 });
 
 test('unauthenticated visitors are redirected and the proxy refuses them', async ({ page }) => {

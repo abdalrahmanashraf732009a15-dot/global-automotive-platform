@@ -97,6 +97,13 @@ jobs:
         run: pnpm test:company
       # WP21: the 100 part types and their articles, the import rules, the fitment claims, and
       # the service-centre rules (10 sourced, 90 labelled placeholders). Pure, no database needed.
+      # WP46: the 3D model gate — licence classes, brand exclusion, the five-year
+      # generation window, mesh defects, the score and the review-hash binding.
+      - name: The 3D model gate refuses what it must (its own tests)
+        run: pnpm test:models
+      - name: Every committed 3D model row carries its licence, its source and its score
+        run: pnpm validate:models
+
       - name: The parts pipeline's own tests
         run: pnpm test:parts
       - name: The service-centre rules

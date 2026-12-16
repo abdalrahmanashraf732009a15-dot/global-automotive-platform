@@ -129,7 +129,13 @@ const savedCount = await page.evaluate(
   () => document.querySelector('[data-save-count]')?.getAttribute('data-save-count') ?? null,
 );
 
-console.log(JSON.stringify({ counts, results, dir, compareRows, renderError, renderImg, savedCount }, null, 2));
+console.log(
+  JSON.stringify(
+    { counts, results, dir, compareRows, renderError, renderImg, savedCount },
+    null,
+    2,
+  ),
+);
 console.log('console tail:', logs.slice(-12).join('\n'));
 
 await browser.close();

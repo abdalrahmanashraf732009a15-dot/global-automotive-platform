@@ -1,9 +1,7 @@
 # WP46 — the studio (order 056), part 1: the 20 features
 
-Branch `feat/m2-wp46-3d`, base `feat/vision-phase-a`. This report covers the feature work.
-The second half of the order — the 500-model sourcing pipeline and its licence gate — is
-**not in this branch yet**; see "Not done" at the end, which says so plainly rather than
-implying a catalogue.
+Branch `feat/m2-wp46-3d`, base `feat/vision-phase-a`. This report covers the feature work;
+the sourcing pipeline and the first licensed batch are in `m2-wp46-models.md`, next to it.
 
 ## What is live
 
@@ -14,28 +12,28 @@ The viewer is the renderer; the panels are a separate client tree that drives it
 window events, the pattern `PresetButtons` already uses. That keeps three.js out of the
 panel chunk and keeps one source of truth for what is on screen.
 
-| Feature | State | What it does |
-| --- | --- | --- |
-| 3D view | live | WebGL stage, LOD policy, WebGL fallback and context-loss handling, unchanged |
-| 360 orbit | live | OrbitControls drag, keyboard arrows, auto-fit on resize |
-| Camera angles | live | Seven named presets, interior presets gated on interior geometry |
-| Inside and outside | live | One toggle between the exterior preset and the driver preset |
-| Model switch | live | coupe, suv and the two test vehicles |
-| Body colours | live | Six finishes, applied to the body material |
-| Wheels | live | Original, aero disc and five-spoke GLBs |
-| Lighting | live | Studio and outdoor HDRI, plus a tone-mapping exposure slider (0.60–1.60) |
-| Interior view | live | Driver, dashboard and rear-seat cameras |
-| Interior colours | live | Six tints on the interior material the model ships with |
-| Realistic render | live | One frame at 2x pixel ratio, read back as a PNG and offered as a download |
-| Save design | live | The design token is stored in this browser; the count is shown |
-| Share design | live | The whole design is the link (`?d=…`), copied to the clipboard |
-| Compare with the original | live | Switches the stage to the factory car and lists every changed field |
-| Tyres | blocked | No licensed tyre geometry |
-| Bumpers | blocked | No licensed part geometry with fitment data |
-| Grille | blocked | No licensed part geometry with fitment data |
-| Spoiler | blocked | No licensed part geometry with fitment data |
-| Body kits | blocked | No licensed part geometry with fitment data |
-| Seats and trim | blocked | No separate seat or trim geometry |
+| Feature                   | State   | What it does                                                                 |
+| ------------------------- | ------- | ---------------------------------------------------------------------------- |
+| 3D view                   | live    | WebGL stage, LOD policy, WebGL fallback and context-loss handling, unchanged |
+| 360 orbit                 | live    | OrbitControls drag, keyboard arrows, auto-fit on resize                      |
+| Camera angles             | live    | Seven named presets, interior presets gated on interior geometry             |
+| Inside and outside        | live    | One toggle between the exterior preset and the driver preset                 |
+| Model switch              | live    | coupe, suv and the two test vehicles                                         |
+| Body colours              | live    | Six finishes, applied to the body material                                   |
+| Wheels                    | live    | Original, aero disc and five-spoke GLBs                                      |
+| Lighting                  | live    | Studio and outdoor HDRI, plus a tone-mapping exposure slider (0.60–1.60)     |
+| Interior view             | live    | Driver, dashboard and rear-seat cameras                                      |
+| Interior colours          | live    | Six tints on the interior material the model ships with                      |
+| Realistic render          | live    | One frame at 2x pixel ratio, read back as a PNG and offered as a download    |
+| Save design               | live    | The design token is stored in this browser; the count is shown               |
+| Share design              | live    | The whole design is the link (`?d=…`), copied to the clipboard               |
+| Compare with the original | live    | Switches the stage to the factory car and lists every changed field          |
+| Tyres                     | blocked | No licensed tyre geometry                                                    |
+| Bumpers                   | blocked | No licensed part geometry with fitment data                                  |
+| Grille                    | blocked | No licensed part geometry with fitment data                                  |
+| Spoiler                   | blocked | No licensed part geometry with fitment data                                  |
+| Body kits                 | blocked | No licensed part geometry with fitment data                                  |
+| Seats and trim            | blocked | No separate seat or trim geometry                                            |
 
 14 live, 6 blocked. A blocked feature is not a disabled control: its panel row names the
 asset that would make it live, because a disabled dropdown still implies the choice
@@ -93,11 +91,9 @@ and the hosted CI run — that is the authoritative result once the PR is up.
 4. **`chrome={false}` is a new optional prop on the viewer.** Default true, so the studio
    replica and every existing spec see exactly what they saw before.
 
-## Not done in this branch
+## The second half of the order
 
-The order's second half — a sourcing pipeline for 500 catalogue-grade 3D models, a licence
-gate (CC0 or CC-BY only; CC-BY-SA, NC and ND refused; no Mercedes; no watermark; no mesh
-defects; interior verified; generation within five years; score ≥ 70; `license_type` and
-`license_url` on every row) and a first verified batch with its rejection log — is not
-built here. Nothing in this branch touches model sourcing, so there is no partial pipeline
-to mistake for one.
+The sourcing pipeline, the licence gate and the first batch are in
+`docs/reports/m2-wp46-models.md`: 3 accepted models out of 171 candidates, with the
+rejection log and the estimate for 500. The 500 themselves are the supervisor's decision
+and are not started.

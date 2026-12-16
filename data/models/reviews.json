@@ -1,5 +1,5 @@
 {
-  "note": "Visual reviews, keyed by the sha256 of the file that was looked at. The gate refuses a review whose hash does not match the file it is judging, so a re-download cannot inherit an old approval.",
+  "note": "Visual reviews, keyed by the sha256 of the file that was looked at. The gate refuses a review whose hash does not match the file it is judging, so a re-download cannot inherit an old approval. Under the owner's rule of 17 Dec 2026 a model is acceptable only if it is stock, realistic, has an interior, and carries a free licence that permits commercial use; a review that passes every older check but fails any of these four is a rejection.",
   "reviews": {
     "7422d25be3456006ae7b9f172a8e17abf4ba20e5a127364f944a2c3786ef0128": {
       "uid": "04355f610a4f4d01a0c85773c6018ab4",
@@ -9,18 +9,22 @@
       "interior": "present",
       "reviewed_at": "2026-12-16T14:52:00+02:00",
       "reviewer": "WP46 task agent (visual inspection of the rendered model)",
-      "evidence": ["/downloads/model-renault5-front.png"],
+      "evidence": [
+        "/downloads/model-renault5-front.png"
+      ],
       "note": "Rendered in the review harness (scripts/models/review.html) from the exact file whose sha256 is the key: exterior three-quarter, side and interior views inspected at 1200x800. No overlay, stamp or provider mark on the body, glass or textures; no inverted faces, holes or floating geometry visible; the interior is modelled (seats, dashboard, wheel, door cards), not a dark shell. Trademark note: the model carries the marque badge and, on the Renault 5, a period plate reading the model name. That is a trademark question a licence does not settle and the supervisor has to rule on it."
     },
     "756cd23fbcff4ebcdf189401a027d8f3fbe748d3bb74c77d29f1cb8c6cf5eda5": {
       "uid": "b659e65f80bb4cf38c6756b7cc9ee244",
-      "title": "Tofa\u015f \u015eahin (Fiat 131) 1:24 \u2014 3D Printable",
+      "title": "Tofaş Şahin (Fiat 131) 1:24 — 3D Printable",
       "watermark": "clear",
       "mesh": "clean",
       "interior": "present",
       "reviewed_at": "2026-12-16T14:52:00+02:00",
       "reviewer": "WP46 task agent (visual inspection of the rendered model)",
-      "evidence": ["/downloads/model-tofas-front.png"],
+      "evidence": [
+        "/downloads/model-tofas-front.png"
+      ],
       "note": "Rendered in the review harness (scripts/models/review.html) from the exact file whose sha256 is the key: exterior three-quarter, side and interior views inspected at 1200x800. No overlay, stamp or provider mark on the body, glass or textures; no inverted faces, holes or floating geometry visible; the interior is modelled (seats, dashboard, wheel, door cards), not a dark shell. Trademark note: the model carries the marque badge and, on the Renault 5, a period plate reading the model name. That is a trademark question a licence does not settle and the supervisor has to rule on it."
     },
     "414f0ffe66600a9e4eb26c43e7939f6d1fed0a244a8daea1b36014789d2e474f": {
@@ -31,7 +35,9 @@
       "interior": "present",
       "reviewed_at": "2026-12-16T14:52:00+02:00",
       "reviewer": "WP46 task agent (visual inspection of the rendered model)",
-      "evidence": ["/downloads/model-renault12-front.png"],
+      "evidence": [
+        "/downloads/model-renault12-front.png"
+      ],
       "note": "Rendered in the review harness (scripts/models/review.html) from the exact file whose sha256 is the key: exterior three-quarter, side and interior views inspected at 1200x800. No overlay, stamp or provider mark on the body, glass or textures; no inverted faces, holes or floating geometry visible; the interior is modelled (seats, dashboard, wheel, door cards), not a dark shell. Trademark note: the model carries the marque badge and, on the Renault 5, a period plate reading the model name. That is a trademark question a licence does not settle and the supervisor has to rule on it."
     }
   }

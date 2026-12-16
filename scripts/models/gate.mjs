@@ -8,6 +8,8 @@
  *   no watermark                             the GLB's own names + a recorded visual review
  *   no mesh defects                          glb.mjs facts, judged here
  *   interior verified                        glb.mjs facts, judged here
+ *   stock, not a race or tuned car            a recorded visual review (owner's rule, 17 Dec 2026)
+ *   realistic, not a hobby or print mesh      a recorded visual review (owner's rule, 17 Dec 2026)
  *   generation within five years             generationWindow() below
  *   score 70 or above                        score.mjs
  *   license_type + license_url on every row  required by evaluate() before anything else
@@ -16,6 +18,11 @@
  *
  *   accepted        every check passed, including a visual review recorded against the
  *                   file's hash. This is the only status that may be attached to a car.
+ *
+ * Stock and realism are the owner's two additions of 17 Dec 2026: no race livery, body
+ * kit, aftermarket wheels, sponsor marks or tuned variant, and nothing that reads as a
+ * hobby or 3D-print mesh. No script decides them - the recorded visual review does - and
+ * a model that fails either is a rejection however well it scores.
  *   pending-review  every check that can be automated passed, and the model is waiting
  *                   for the eyes that no script replaces (watermark and realism).
  *   rejected        something failed, and the reasons say what.

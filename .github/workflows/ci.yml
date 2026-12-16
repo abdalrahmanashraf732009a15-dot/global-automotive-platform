@@ -155,6 +155,16 @@ jobs:
             echo "$drift"
             exit 1
           fi
+      # Order 048: the two gates this branch adds run here, in the job that already has the
+      # repository and Node. `validate:all-data:check` runs the fifteen data-quality checks and
+      # refuses a committed report that no longer describes the dataset. `check:performance-budget`
+      # measures the static payload on disk and refuses to pass on Lighthouse evidence older than
+      # three days: a stale report is reported as stale and the Core Web Vitals surface is then
+      # not measured at all, rather than passed on numbers from code that has since changed.
+      - name: Validate all data
+        run: pnpm validate:all-data:check
+      - name: Validate performance budget
+        run: pnpm check:performance-budget
 
   database:
     name: Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container

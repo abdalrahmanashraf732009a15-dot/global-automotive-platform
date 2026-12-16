@@ -24,8 +24,18 @@
  *   tsx scripts/ci/performance-budget.ts --lighthouse-dir docs/evidence/lighthouse --json
  */
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
+import { isAbsolute, join, relative } from 'node:path';
 
 const ROOT = join(__dirname, '..', '..');
 const DEFAULT_BUDGET = join(ROOT, 'apps', 'web', 'performance-budget.json');
@@ -193,7 +203,10 @@ function measureLighthouse(
   measured: boolean;
   staleUrls: number;
 } {
-  const configPath = join(ROOT, budget.lighthouse.config);
+  // Absolute so the self-test can point at a configuration of its own.
+  const configPath = isAbsolute(budget.lighthouse.config)
+    ? budget.lighthouse.config
+    : join(ROOT, budget.lighthouse.config);
   if (!existsSync(dir) || !existsSync(configPath))
     return { rows: [], measured: false, staleUrls: 0 };
   const config = JSON.parse(readFileSync(configPath, 'utf8')) as {
@@ -281,19 +294,143 @@ function measureLighthouse(
       });
     }
   }
-  const measured = rows.some((row) => row.stale !== true);
+  /* One stale URL is enough to make the surface not measured: a set of readings that mixes a
+   * ten-day-old report with a fresh one is not evidence about the site either. The early return
+   * above guarantees `rows` is non-empty here, so `every` cannot pass on nothing. */
+  const measured = rows.every((row) => row.stale !== true);
   return { rows, measured, staleUrls };
 }
 
+/**
+ * The verdict for a set of rows. A stale row is neither a breach nor a pass: the evidence exists
+ * but is too old to count, so it is kept out of the breaches and reported on its own line.
+ */
+function judge(rows: Row[]): { breaches: Row[]; stale: Row[] } {
+  return {
+    breaches: rows.filter((row) => !row.pass && row.stale !== true),
+    stale: rows.filter((row) => row.stale === true),
+  };
+}
+
+/* ---- Self-test: the staleness rule has to hold for the cases it exists for ----
+ * A Lighthouse report that nobody refreshed must never be read as a pass, and one stale URL in
+ * a directory is enough to leave the whole surface unmeasured. The cases below build their own
+ * report files in a temporary directory, so the rule is proven on every run rather than asserted
+ * in a comment.
+ */
+function writeReport(dir: string, path: string, fetchTime: string, tbt: number): void {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(
+    join(dir, `${path.replace(/\W/g, '_')}.json`),
+    JSON.stringify({
+      finalDisplayedUrl: `http://localhost:3000${path}`,
+      fetchTime,
+      audits: {
+        'largest-contentful-paint': { numericValue: 1200 },
+        'cumulative-layout-shift': { numericValue: 0.02 },
+        'total-blocking-time': { numericValue: tbt },
+      },
+      categories: {
+        performance: { score: 0.95 },
+        accessibility: { score: 1 },
+        'best-practices': { score: 1 },
+        seo: { score: 1 },
+      },
+    }),
+  );
+}
+
+function daysAgo(days: number): string {
+  return new Date(Date.now() - days * 86_400_000).toISOString();
+}
+
+function selfTest(): boolean {
+  const root = mkdtempSync(join(tmpdir(), 'performance-budget-selftest-'));
+  const cases: { name: string; ok: boolean }[] = [];
+  try {
+    const config = join(root, 'lighthouse.config.json');
+    writeFileSync(
+      config,
+      JSON.stringify({
+        thresholds: { performance: 0.9, accessibility: 1, 'best-practices': 0.95, seo: 1 },
+        metricThresholds: {
+          'largest-contentful-paint': 2500,
+          'cumulative-layout-shift': 0.1,
+          'total-blocking-time': 300,
+        },
+      }),
+    );
+    const budget = {
+      directories: {},
+      lighthouse: { config },
+      bundleBudget: { gate: '', budget: '' },
+    } as Budget;
+
+    const fresh = join(root, 'fresh');
+    writeReport(fresh, '/ar', new Date().toISOString(), 120);
+    const freshResult = measureLighthouse(budget, fresh);
+    cases.push({
+      name: 'a fresh report is measured',
+      ok: freshResult.measured === true && freshResult.staleUrls === 0,
+    });
+
+    const stale = join(root, 'stale');
+    writeReport(stale, '/ar', daysAgo(10), 120);
+    const staleResult = measureLighthouse(budget, stale);
+    cases.push({
+      name: 'all rows stale means the surface is not measured',
+      ok: staleResult.measured === false && staleResult.staleUrls === 1,
+    });
+    cases.push({
+      name: 'a stale row is neither a pass nor a breach',
+      ok:
+        staleResult.rows.filter((row) => row.stale === true && row.pass === false).length ===
+          staleResult.rows.length && judge(staleResult.rows).breaches.length === 0,
+    });
+    cases.push({
+      name: 'a stale row names its age',
+      ok:
+        staleResult.rows.filter(
+          (row) => (row.note ?? '') === 'Lighthouse report is 10 days old (max 3)',
+        ).length > 0,
+    });
+
+    const mixed = join(root, 'mixed');
+    writeReport(mixed, '/ar', new Date().toISOString(), 120);
+    writeReport(mixed, '/en', daysAgo(10), 120);
+    const mixedResult = measureLighthouse(budget, mixed);
+    cases.push({
+      name: 'one stale URL among fresh ones still leaves the surface unmeasured',
+      ok: mixedResult.measured === false && mixedResult.staleUrls === 1,
+    });
+
+    cases.push({
+      name: 'no report at all is not measured',
+      ok: measureLighthouse(budget, join(root, 'empty')).measured === false,
+    });
+
+    const failing = cases.filter((testCase) => !testCase.ok);
+    for (const testCase of failing) console.error(`SELF-TEST FAILED ${testCase.name}`);
+    console.log(
+      `self-test: ${cases.length - failing.length}/${cases.length} case(s) behaved as specified`,
+    );
+    return failing.length === 0;
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+
 function main(): number {
+  if (args.includes('--self-test')) return selfTest() ? 0 : 1;
+  if (!selfTest()) return 1;
+
   const budget = JSON.parse(readFileSync(budgetPath, 'utf8')) as Budget;
   const staticRows = measureStatic(budget);
   const firstLoad = measureFirstLoadJs(budget, buildLog);
   const lighthouse = measureLighthouse(budget, lighthouseDir);
   const rows = [...staticRows, ...firstLoad.rows, ...lighthouse.rows];
 
-  const breaches = rows.filter((row) => !row.pass && row.stale !== true);
-  const stale = rows.filter((row) => row.stale === true);
+  const { breaches, stale } = judge(rows);
   const measuredSurfaces = [
     staticRows.length > 0 ? 'static payload' : null,
     firstLoad.measured ? 'first-load JS' : null,

@@ -14,7 +14,15 @@ import { expect, test } from '@playwright/test';
 
 test.describe('memory leaks', () => {
   test('20 model switches return renderer.info.memory to baseline', async ({ page }) => {
-    test.setTimeout(180_000);
+    /* This is a memory test, not a performance one, and the budget below is the cost of
+       the work, not a claim about speed: twenty full GLB loads in a software renderer.
+       Measured on 2026-12-16 while investigating a CI timeout — 3.6 s a switch on this
+       branch and 4.4 s on the base commit, on the same machine, so the twenty switches
+       are 72-90 s of loading before the page's own setup (first load, HDRI settle, LOD
+       stability watch). The CI Chromium run reached 180 s and was killed mid-loop, which
+       reports nothing about memory. The cap is raised to cover the work; every assertion
+       below is unchanged. */
+    test.setTimeout(300_000);
     // ?viewer=1 mounts the real viewer on the studio stage; without it the stage is the
     // design's still, window.__studio never appears, and the wait below would time out
     // on a page that is working correctly.

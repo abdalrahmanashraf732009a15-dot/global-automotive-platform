@@ -765,18 +765,34 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
   }, [paint, busy]);
 
   // ---------- interior colour (WP46) ----------
-  /* The model ships one interior material. Tinting it is a real change to the render,
-     and it is the only interior customisation the project can show: there is no seat
-     or trim geometry to swap, which is why "seats and trim" is a blocked feature. */
+  /* The model ships one interior material. Tinting it is a real change to the render, and
+     it is the only interior customisation the project can show: there is no seat or trim
+     geometry to swap, which is why "seats and trim" is a blocked feature.
+
+     The effect also runs on every load, so it only touches a material whose colour is
+     actually different from the one asked for. `needsUpdate` makes three recompile the
+     shader, and writing it unconditionally cost two recompiles per model switch — most of
+     the time the 20-switch leak test spends, which timed out in CI at 180 s. */
   useEffect(() => {
     const colour = interiorColourAt(interiorColour);
+    const wantedKey = colour?.key ?? null;
     for (const m of R.current.interiorMats) {
       const mat = m as import('three').MeshStandardMaterial;
       if (!mat.color) continue;
-      const ud = mat.userData as { studioBaseColor?: string };
-      if (!ud.studioBaseColor) ud.studioBaseColor = `#${mat.color.getHexString()}`;
-      mat.color.set(colour ? colour.color : ud.studioBaseColor);
+      const ud = mat.userData as { studioBaseColor?: string; studioTint?: string | null };
+      const current = `#${mat.color.getHexString()}`.toLowerCase();
+      if (!ud.studioBaseColor) {
+        ud.studioBaseColor = current;
+        ud.studioTint = null;
+      }
+      const wanted = (colour ? colour.color : ud.studioBaseColor).toLowerCase();
+      if (current === wanted) {
+        ud.studioTint = wantedKey;
+        continue;
+      }
+      mat.color.set(wanted);
       mat.needsUpdate = true;
+      ud.studioTint = wantedKey;
     }
   }, [interiorColour, busy]);
 

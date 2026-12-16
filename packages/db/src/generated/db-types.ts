@@ -1122,8 +1122,12 @@ export interface VehicleModels {
   name: string;
   segment: string | null;
   slug: string;
+  source_id: string | null;
   status: Generated<PublishStatus>;
   updated_at: Generated<Timestamp>;
+  verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface VehicleSlotOptions {

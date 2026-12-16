@@ -65,6 +65,12 @@ jobs:
         run: pnpm test:phase
       - name: The Arabic messages render, with the number isolated (its own test)
         run: pnpm test:i18n-render
+      # WP37: one message file in two languages, and no literal text in a component.
+      # The gate proves its own rules on fixtures first, then fails on a key that one
+      # language has and the other does not, on an ICU argument only one carries, on a
+      # duplicate key, and on any string a component renders from its own file.
+      - name: The message files carry the same keys in both languages and no component carries literal text
+        run: pnpm i18n:check
       # `pnpm verify` runs this locally and CI did not: a contrast regression in the
       # tokens passed every hosted job. Same command the local gate uses.
       - name: The design tokens still clear their measured contrast pairs (25 pairings)

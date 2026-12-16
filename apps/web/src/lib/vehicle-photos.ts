@@ -28,7 +28,10 @@ export type VehiclePhotoInfo = {
   src: string;
   /** The same picture at 840 and 1680 px, for the browser to choose from. */
   srcSet: string;
-  /** A plain description of what the picture shows: make, model, colour, body style. */
+  /** Empty on purpose, the way car-photos.ts leaves it: the slot's description is
+   *  written in the visitor's language by the page that renders it (year, make and
+   *  model come from the record itself), so no Arabic sentence is fixed here for an
+   *  English page to inherit. */
   alt: string;
   /** Set when the crop needs to favour one side of the frame. */
   objectPosition?: string;
@@ -69,7 +72,7 @@ const PHOTOS: Record<string, PhotoSource> = {
   // Toyota GR86 2022 — blue two-door coupe.
   'toyota/gr86/2022': {
     src: `${DIR}/toyota-gr86-2022-060ed78d.jpg`,
-    alt: 'صورة توضيحية لسيارة تويوتا GR86 موديل 2022 زرقاء ببابين، بزاوية أمامية جانبية',
+    alt: '',
     objectPosition: 'center 58%',
     width: W,
     height: H,
@@ -77,7 +80,7 @@ const PHOTOS: Record<string, PhotoSource> = {
   // Honda Civic Type R 2023 — white five-door hatchback.
   'honda/civic-type-r/2023': {
     src: `${DIR}/honda-civic-type-r-2023-15292564.jpg`,
-    alt: 'صورة توضيحية لسيارة هوندا سيفيك Type R موديل 2023 بيضاء بخمسة أبواب، بزاوية أمامية جانبية',
+    alt: '',
     objectPosition: 'center 56%',
     width: W,
     height: H,
@@ -85,7 +88,7 @@ const PHOTOS: Record<string, PhotoSource> = {
   // Mazda MX-5 Miata 2024 — red two-seat roadster with the soft top closed.
   'mazda/mx-5-miata/2024': {
     src: `${DIR}/mazda-mx5-2024-7d606552.jpg`,
-    alt: 'صورة توضيحية لسيارة مازدا MX-5 موديل 2024 حمراء بمقعدين وسقف قماشي مغلق، بزاوية أمامية جانبية',
+    alt: '',
     objectPosition: 'center 55%',
     width: W,
     height: H,
@@ -93,7 +96,7 @@ const PHOTOS: Record<string, PhotoSource> = {
   // Ford Mustang GT 2024 — red fastback coupe.
   'ford/mustang/2024': {
     src: `${DIR}/ford-mustang-gt-2024-173c0245.jpg`,
-    alt: 'صورة توضيحية لسيارة فورد موستنج GT موديل 2024 حمراء ببابين، بزاوية أمامية جانبية',
+    alt: '',
     objectPosition: 'center 58%',
     width: W,
     height: H,
@@ -101,7 +104,7 @@ const PHOTOS: Record<string, PhotoSource> = {
   // Honda CR-V 2024 — white compact SUV.
   'honda/cr-v/2024': {
     src: `${DIR}/honda-crv-2024-764c1267.jpg`,
-    alt: 'صورة توضيحية لسيارة هوندا CR-V موديل 2024 بيضاء بخمسة أبواب، بزاوية أمامية جانبية',
+    alt: '',
     objectPosition: 'center 55%',
     width: W,
     height: H,

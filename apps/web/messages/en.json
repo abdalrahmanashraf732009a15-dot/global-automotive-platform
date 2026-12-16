@@ -1,5 +1,8 @@
 {
   "brand": "VISION",
+  "country": {
+    "EG": "Egypt"
+  },
   "nav": {
     "home": "Home",
     "cars": "Cars",
@@ -456,6 +459,7 @@
     }
   },
   "studioMeasure": {
+    "buildUnknown": "unknown",
     "title": "Measure performance on this device",
     "intro": "This page runs a scripted 30 second scene for each detail level and records the numbers locally. Nothing is sent anywhere; copy the result and share it yourself.",
     "running": "Measuring: {lod}… (30 seconds per level)",
@@ -691,6 +695,7 @@
     },
     "contact": {
       "title": "Contact",
+      "issues": "Report an issue on GitHub",
       "lead": "The form below is the channel today: it records your message so it can be answered. No support mailbox is published yet, and an invented one will not be.",
       "sections": [
         {
@@ -1172,6 +1177,8 @@
     "ratingLabel": "Example rating",
     "unitSeconds": "s",
     "unitKm": "km",
+    "unitCc": "cc",
+    "zeroToHundred": "0-100",
     "heroLine1": "The world of",
     "heroLine2": "automotive,",
     "heroLine3": "reimagined.",

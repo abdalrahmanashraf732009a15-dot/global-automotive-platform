@@ -82,13 +82,19 @@ export function VehicleCard({
             the page's own direction. */}
         <ul className="vc-chips">
           <li>
-            <bdi dir="ltr">{v.powerHp == null ? '—' : `${v.powerHp} HP`}</bdi>
+            <bdi dir="ltr">{v.powerHp == null ? '—' : `${v.powerHp} ${ui('unitHp')}`}</bdi>
           </li>
           <li>
-            <bdi dir="ltr">{v.zeroToHundred == null ? '—' : `${v.zeroToHundred} s 0-100`}</bdi>
+            <bdi dir="ltr">
+              {v.zeroToHundred == null
+                ? '—'
+                : `${v.zeroToHundred} ${ui('unitSeconds')} ${ui('zeroToHundred')}`}
+            </bdi>
           </li>
           <li>
-            <bdi dir="ltr">{v.displacementCc == null ? '—' : `${v.displacementCc} cc`}</bdi>
+            <bdi dir="ltr">
+              {v.displacementCc == null ? '—' : `${v.displacementCc} ${ui('unitCc')}`}
+            </bdi>
           </li>
         </ul>
         <div className="vc-buy">

@@ -14,7 +14,7 @@ export default async function StudioMeasure({ params }: { params: Promise<{ loca
       <p style={{ margin: '0 0 12px', fontSize: 14 }}>
         {t('buildLabel')}:{' '}
         <code dir="ltr" data-build-sha>
-          {process.env.NEXT_PUBLIC_GAP_BUILD_SHA ?? 'unknown'}
+          {process.env.NEXT_PUBLIC_GAP_BUILD_SHA ?? t('buildUnknown')}
         </code>
       </p>
       <MeasureRunner

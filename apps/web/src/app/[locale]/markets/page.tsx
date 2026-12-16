@@ -79,6 +79,7 @@ export default async function Page({
   const { region, zone, currency, category, q } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations('pages.markets');
+  const ui = await getTranslations('ui');
 
   const display = await displayState();
   const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
@@ -376,7 +377,11 @@ export default async function Page({
                           {v.make} {v.model}
                         </b>
                         {v.year ? <small dir="ltr">{v.year}</small> : null}
-                        {v.powerHp != null ? <small dir="ltr">{v.powerHp} HP</small> : null}
+                        {v.powerHp != null ? (
+                          <small dir="ltr">
+                            {v.powerHp} {ui('unitHp')}
+                          </small>
+                        ) : null}
                         <em dir="ltr">{v.priceText}</em>
                         {v.priceText !== t('priceUnavailable') ? (
                           <span className="mrow-cta">{t('localOffer')}</span>

@@ -130,7 +130,7 @@ describe('WP15 contact messages and user accounts', () => {
       for (let i = 0; i < CONTACT_LIMIT; i++) await send().expect(201);
       const limited = await send();
       expect(limited.status).toBe(429);
-      expect(limited.body.code).toBe('RATE_LIMITED');
+      expect(limited.body.code).toBe('RATE_LIMIT_EXCEEDED');
     }, 60_000);
   });
 

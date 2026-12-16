@@ -27,7 +27,9 @@ const DEFAULT_CODES: Record<number, string> = {
   403: 'FORBIDDEN',
   404: 'NOT_FOUND',
   409: 'CONFLICT',
-  429: 'RATE_LIMITED',
+  /* One code for every refusal, whichever layer produced it: the edge limiter and the
+     per-client throttler must not be told apart by a client that only wants to back off. */
+  429: 'RATE_LIMIT_EXCEEDED',
 };
 
 /**

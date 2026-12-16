@@ -39,13 +39,9 @@ export function configureApp(
   app.use(httpLogger(logger));
   app.use(helmet());
   app.use(cookieParser());
-  app.enableCors({
-    origin: cfg.webOrigins,
-    credentials: true,
-    methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id'],
-    exposedHeaders: ['X-Request-Id'],
-  });
+  /* CORS is not configured here: SecurityModule's CorsAllowlistMiddleware owns it, so
+     the allowlist that answers a request and the allowlist that refuses one are the
+     same list (docs/security/owasp-checklist.md, A05). */
   app.useGlobalPipes(
     new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true }),
   );

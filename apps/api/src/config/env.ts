@@ -35,6 +35,19 @@ export interface AppConfig {
   accessTtlSeconds: number;
   refreshTtlDays: number;
   rateLimitPerMinute: number;
+  /**
+   * Edge flood ceiling per client IP, enforced by the security middleware in
+   * src/security/rate-limit.middleware.ts. Sourced from SECURITY_RATE_LIMIT_PER_MINUTE,
+   * default 100. Per client, never global; the per-route throttler limits below still apply.
+   */
+  securityRateLimitPerMinute: number;
+  /**
+   * Edge ceiling for server-to-server calls - a request with neither Origin nor any
+   * Sec-Fetch-* header, which is how the web tier calls the API. It comes from one
+   * address for the whole site, so it must not share the per-visitor budget.
+   * Sourced from SECURITY_SERVER_RATE_LIMIT_PER_MINUTE, default 1000.
+   */
+  securityServerRateLimitPerMinute: number;
   /** Auth-route limit per minute (stricter than reads). Sourced from AUTH_RATE_LIMIT_PER_MINUTE, default 10. */
   authRateLimitPerMinute: number;
   /** Local media storage root (LocalDiskDriver). S3-compatible driver is a later owner decision. */
@@ -107,6 +120,18 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     accessTtlSeconds: 15 * 60,
     refreshTtlDays: 30,
     rateLimitPerMinute: Number(env.RATE_LIMIT_PER_MINUTE ?? 60),
+    securityRateLimitPerMinute: intAtLeast(
+      'SECURITY_RATE_LIMIT_PER_MINUTE',
+      env.SECURITY_RATE_LIMIT_PER_MINUTE,
+      100,
+      1,
+    ),
+    securityServerRateLimitPerMinute: intAtLeast(
+      'SECURITY_SERVER_RATE_LIMIT_PER_MINUTE',
+      env.SECURITY_SERVER_RATE_LIMIT_PER_MINUTE,
+      1000,
+      1,
+    ),
     authRateLimitPerMinute: intAtLeast(
       'AUTH_RATE_LIMIT_PER_MINUTE',
       env.AUTH_RATE_LIMIT_PER_MINUTE,

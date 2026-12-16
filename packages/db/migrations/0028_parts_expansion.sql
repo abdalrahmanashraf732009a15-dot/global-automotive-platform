@@ -8,7 +8,7 @@
 -- Why:  a fitment is a claim about a car, and until now a row could make it
 --   without saying which page it was read from. `source_id` alone names the
 --   document; the page and the day are what a reviewer checks. WP44 imports
---   8,910 sourced application rows from one manufacturer catalogue and cannot
+--   7,260 sourced application rows from one manufacturer catalogue and cannot
 --   write a single one of them honestly without this.
 -- Dependencies: 0001 (`compatibility_records`, `ck_compat_exactly_one_scope`),
 --   0005 (a record behind an offered fitment cannot be revoked), 0010
@@ -16,8 +16,8 @@
 --   (`fn_approve_verified`), 0022 and 0023 (the same provenance rule on
 --   `products` and `product_categories`, which this mirrors).
 --
--- Number: 0027 is WP42's on `feat/m2-wp42-backfill` and 0028 is this branch's,
--- per order 056 (rule 15: no 0027 outside WP42; rule 16: no 0028 outside WP44).
+-- Number: 0027 is WP42's, landed as `0027_seed_backfill.sql`, and 0028 is this
+-- branch's, per order 056 (rule 15: no 0027 outside WP42; rule 16: no 0028 outside WP44).
 -- See D18 in docs/architecture/decisions.md for the policy.
 --
 -- Why the provenance check is NOT VALID. A database that already holds a

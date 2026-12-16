@@ -17,8 +17,8 @@
  *   - a price, when present, is a positive amount and a three-letter currency;
  *   - two rows with the same sku in one feed are refused rather than silently
  *     last-one-wins;
- *   - `verification_status` is `in_review`: a supplier page being read is not a
- *     reviewer approving it.
+ *   - `verification_status` is `unverified`: reading a supplier page is not a review.
+ *     `in_review` is an admin reviewer's state and is set by the review console, not here.
  *
  * Usage:
  *   tsx scripts/parts/parts-importer.ts --feed feed.json --dry-run
@@ -178,7 +178,7 @@ export async function importParts(
         `INSERT INTO products
            (product_brand_id, category_id, sku, mpn, name, slug, description, status,
             source_id, source_url, source_fetched_at, verification_status)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, 'draft', $8, $9, $10, 'in_review')
+         VALUES ($1, $2, $3, $4, $5, $6, $7, 'draft', $8, $9, $10, 'unverified')
          ON CONFLICT (sku) DO UPDATE SET
            product_brand_id = EXCLUDED.product_brand_id, category_id = EXCLUDED.category_id,
            mpn = EXCLUDED.mpn, name = EXCLUDED.name, description = EXCLUDED.description,

@@ -7,10 +7,11 @@
  * claim whose brand, model or generation is not in the catalogue is reported back
  * as unresolved, with the reason, and nothing is written for it.
  *
- * It also never writes `verified`. Marking a fitment verified is a reviewer's act
- * and the database refuses it from anywhere but `fn_approve_verified` (0012), so
- * the builder writes `in_review` and `approveFitment` is the separate call a
- * reviewer's tool makes.
+ * It also never writes `verified`, and it never writes `in_review` either: a fitment
+ * read from a catalogue is `unverified` until a reviewer opens it, and `in_review` is
+ * the review console's state. Marking a fitment verified is a reviewer's act, and the
+ * database refuses it from anywhere but `fn_approve_verified` (0012); `approveFitment`
+ * is that call.
  *
  * Usage:
  *   tsx scripts/parts/compatibility-builder.ts --claims claims.json --dry-run
@@ -200,7 +201,7 @@ export async function buildCompatibility(
         `INSERT INTO compatibility_records
            (product_id, generation_id, fitment_notes, verification_status, source_id,
             source_url, source_fetched_at)
-         VALUES ($1, $2, $3, 'in_review', $4, $5, $6)
+         VALUES ($1, $2, $3, 'unverified', $4, $5, $6)
          ON CONFLICT (product_id, generation_id) WHERE generation_id IS NOT NULL DO NOTHING
          RETURNING id`,
         [

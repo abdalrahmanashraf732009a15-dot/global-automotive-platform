@@ -20,7 +20,7 @@ real feed it imports.
 1. **No row without a source.** `provenance.requireProvenance` refuses a row with no registered source key, no page and no fetch day. The database refuses a claim above `unverified` with no `source_id`.
 2. **No invented taxonomy.** A feed can only use one of the 100 seeded category codes.
 3. **No invented fitment.** The compatibility builder resolves brand, model and generation in the catalogue; anything it cannot resolve comes back as `unresolved` with the reason.
-4. **Nothing is verified by a pipeline.** Every row the pipeline writes is `in_review`, and 0023 attaches `vdv_require_approval` to `product_categories` and `products`, so a plain insert that writes `verified` is refused. A row becomes `verified` only through `fn_approve_verified` (extended to the WP21 tables by 0023), with a reviewer, a reason and a confidence of 90-100; `approveFitment` is that call for a fitment.
+4. **Nothing is reviewed or verified by a pipeline.** Every row the pipeline writes is `unverified`: reading a page is not a review, and `in_review` is the admin console's state. 0023 attaches `vdv_require_approval` to `product_categories` and `products`, so a plain insert that writes `verified` is refused. A row becomes `verified` only through `fn_approve_verified` (extended to the WP21 tables by 0023), with a reviewer, a reason and a confidence of 90-100; `approveFitment` is that call for a fitment.
 
 ## Running it
 

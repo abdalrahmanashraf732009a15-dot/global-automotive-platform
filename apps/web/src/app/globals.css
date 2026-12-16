@@ -2800,6 +2800,257 @@ svg {
   padding: 0 1rem;
 }
 
+/* ---- Admin console (WP12) ----
+ * The console's shell and tables. Every value comes from a token: the pages were
+ * shipping .admin-shell / .admin-table class names with no rule behind them, so
+ * the tables ran edge to edge and the sidebar sat above the content on every
+ * width. The grid below is the sidebar on the reading side, which the document's
+ * dir attribute flips for Arabic without a second rule.
+ */
+.admin-shell {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  gap: var(--gap-space-6);
+  max-width: var(--w-maxw);
+  margin: 0 auto;
+  padding: var(--gap-space-6) var(--w-gutter) var(--gap-space-8);
+  align-items: start;
+}
+.admin-sidebar {
+  position: sticky;
+  top: var(--gap-space-4);
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  padding: var(--gap-space-3);
+}
+.admin-sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.admin-sidebar a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--gap-space-3);
+  border-radius: var(--gap-radius-sm);
+  color: var(--gap-fg);
+  text-decoration: none;
+  font-size: var(--gap-text-sm);
+}
+.admin-sidebar a:hover {
+  background: var(--gap-surface-2);
+  color: var(--gap-accent-text);
+}
+.admin-sidebar a:focus-visible {
+  outline: 2px solid var(--gap-focus);
+  outline-offset: 2px;
+}
+.admin-main {
+  min-width: 0;
+}
+.admin-main h1 {
+  margin-top: 0;
+}
+/* The tab strip: links, not a widget, so it works with JavaScript off and every
+   tab is one Tab press away. aria-current is the only state it carries. */
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-2);
+  margin: 0 0 var(--gap-space-4);
+  padding-bottom: var(--gap-space-2);
+  border-bottom: 1px solid var(--gap-line);
+}
+.gap-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--gap-space-3);
+  border-radius: var(--gap-radius-sm);
+  color: var(--gap-fg-dim);
+  text-decoration: none;
+  font-size: var(--gap-text-sm);
+  font-weight: 600;
+}
+.gap-tab:hover {
+  background: var(--gap-surface-2);
+  color: var(--gap-fg);
+}
+.gap-tab[aria-current='page'] {
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+}
+.gap-tab:focus-visible {
+  outline: 2px solid var(--gap-focus);
+  outline-offset: 2px;
+}
+.admin-lede {
+  color: var(--gap-fg-dim);
+  max-width: 70ch;
+  line-height: var(--gap-leading-loose);
+}
+.admin-hint {
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-sm);
+  margin: 4px 0;
+}
+.admin-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--gap-space-4);
+  margin: var(--gap-space-4) 0 var(--gap-space-6);
+}
+.admin-cards .gap-card p {
+  margin: 4px 0;
+}
+.admin-stat {
+  font-family: var(--gap-font-mono);
+  font-size: var(--gap-text-2xl);
+  font-weight: 600;
+  color: var(--gap-fg);
+}
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-4);
+  align-items: end;
+  margin: var(--gap-space-4) 0;
+}
+.admin-toolbar label {
+  display: grid;
+  gap: 4px;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.admin-toolbar select,
+.admin-block select {
+  min-height: 40px;
+  padding: 0 var(--gap-space-2);
+  border: 1px solid var(--gap-line-2);
+  border-radius: var(--gap-radius-sm);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font-family: inherit;
+  font-size: var(--gap-text-sm);
+}
+.admin-block {
+  display: grid;
+  gap: 6px;
+  margin: var(--gap-space-4) 0;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.admin-textarea {
+  width: 100%;
+  padding: var(--gap-space-2);
+  font-family: var(--gap-font-mono);
+  font-size: var(--gap-text-sm);
+  border: 1px solid var(--gap-line-2);
+  border-radius: var(--gap-radius-sm);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  resize: vertical;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--gap-space-4) 0;
+  font-size: var(--gap-text-sm);
+}
+.admin-table th,
+.admin-table td {
+  padding: 10px var(--gap-space-2);
+  border-bottom: 1px solid var(--gap-line);
+  text-align: start;
+  vertical-align: top;
+}
+.admin-table th {
+  font-size: var(--gap-text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gap-fg-dim);
+  border-bottom-color: var(--gap-line-2);
+}
+.admin-cell-wrap {
+  max-width: 34ch;
+  overflow-wrap: anywhere;
+}
+/* The table scrolls sideways on a phone, so it takes focus: a scroll region a
+   keyboard cannot reach is a dead end (axe scrollable-region-focusable). */
+.admin-table:focus-visible {
+  outline: 2px solid var(--gap-focus);
+  outline-offset: 2px;
+}
+.admin-cell-id {
+  font-family: var(--gap-font-mono);
+  font-size: var(--gap-text-xs);
+}
+/* A row's own form: a reason field beside the two buttons it can press. The
+   console has no client JavaScript, so the row's action is a form post. */
+.admin-row-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-2);
+  align-items: center;
+}
+.admin-row-form .gap-input {
+  min-width: 12ch;
+  max-width: 26ch;
+}
+.admin-input-narrow {
+  max-width: 7ch;
+}
+.admin-form {
+  display: grid;
+  gap: var(--gap-space-2);
+  max-width: 46ch;
+  margin: var(--gap-space-4) 0;
+}
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-2);
+  align-items: center;
+}
+.admin-pager {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-space-3);
+  margin: var(--gap-space-3) 0 var(--gap-space-6);
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+/* A table on a phone: the console is used on one, and a six-column table at 390
+   either scrolls the page sideways or clips the action buttons. */
+@media (max-width: 760px) {
+  .admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--gap-space-4);
+  }
+  .admin-sidebar {
+    position: static;
+  }
+  .admin-sidebar ul {
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    overflow-x: auto;
+    gap: var(--gap-space-2);
+  }
+  .admin-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .admin-cell-wrap {
+    max-width: none;
+    white-space: normal;
+  }
+}
+
 /* ---- Footer ---- */
 .site-foot {
   margin-top: var(--gap-space-9);

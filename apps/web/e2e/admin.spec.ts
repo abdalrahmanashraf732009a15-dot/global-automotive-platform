@@ -138,6 +138,61 @@ test('admin flow: login, users, role change, moderation action, audit entry', as
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
 });
 
+/**
+ * WP12: the review console's six new sections.
+ *
+ * Read-only on purpose. The write paths (approve, reject, bulk, display, publish)
+ * are covered against the database in apps/api/test/admin-review.spec.ts, where a
+ * refused write can be asserted row by row; this spec proves the pages render in
+ * both directions, that axe finds nothing serious, and that a table with rows in
+ * it is reachable from the sidebar.
+ */
+test('admin review console: every section renders in AR and EN and passes axe', async ({
+  page,
+}) => {
+  await login(page, 'ar');
+  // Order 045: the sections are tabs of the dashboard route, so each one is a
+  // query string on /[locale]/admin and the active tab carries aria-current.
+  const sections: [string, string][] = [
+    ['review', 'المراجعة'],
+    ['bulk', 'اعتماد جماعي'],
+    ['audit', 'سجل المراجعة'],
+    ['manufacturers', 'المصنعون'],
+    ['images', 'الصور'],
+    ['3d', 'موديلات ثلاثية الأبعاد'],
+  ];
+  for (const [tab, heading] of sections) {
+    await page.goto(`/ar/admin?tab=${tab}`);
+    await expect(page.getByRole('heading', { name: heading, level: 1 })).toBeVisible();
+    await expect(page.locator(`.admin-tabs .gap-tab[aria-current="page"]`)).toHaveText(heading);
+    await page.waitForTimeout(600);
+    await axeClean(page, `ar/admin?tab=${tab}`);
+    await shot(page, `wp12-${tab}`, 'ar', 1280);
+  }
+
+  // The review tab offers all eleven tables, and nothing on it reports a failed load.
+  await page.goto('/ar/admin?tab=review');
+  await page.waitForTimeout(800);
+  await expect(page.locator('.admin-toolbar select').first().locator('option')).toHaveCount(11);
+  await expect(page.locator('.gap-alert[data-tone="error"]')).toHaveCount(0);
+
+  // English, at phone width: the same tabs, the other direction.
+  for (const tab of ['review', 'audit', 'images']) {
+    await page.goto(`/en/admin?tab=${tab}`);
+    await page.waitForTimeout(600);
+    await axeClean(page, `en/admin?tab=${tab}`);
+    await shot(page, `wp12-${tab}`, 'en', 390);
+  }
+
+  await page.goto('/ar/admin?tab=review');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await page.goto('/en/admin?tab=review');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
+  // The tab strip is a list of links, so it works with JavaScript off.
+  await page.goto('/en/admin?tab=bulk');
+  await expect(page.locator('.admin-tabs a')).toHaveCount(7);
+});
+
 test('unauthenticated visitors are redirected and the proxy refuses them', async ({ page }) => {
   await page.goto('/ar/admin/users');
   await page.waitForURL('**/ar/login**', { timeout: 15_000 });

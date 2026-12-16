@@ -196,7 +196,7 @@ jobs:
       # this job just built; it needs no manifests. --min-vpic 0 because this database has not
       # been through the ingestion: the volume floor belongs to a run that read vPIC, and every
       # other check in that script still applies here.
-      - name: Validate ingestion provenance
+      - name: Validate ingestion provenance (schema-only, --min-vpic 0)
         run: pnpm tsx scripts/ingestion/validate-all.ts --min-vpic 0
       # Order 027: the database is the source of truth for a picture's display
       # state and the registry is the configuration. The test builds its own

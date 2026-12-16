@@ -61,7 +61,7 @@ The full check list, including the jobs that are red on purpose, is under
 | --------- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
 | Web       | Next.js 15 (App Router), React 19, next-intl 4, `@gap/ui` components                 | `apps/web`                                                   |
 | API       | NestJS 11, `pg` with typed raw SQL, JWT + Argon2id, helmet, throttler                | `apps/api`                                                   |
-| Database  | PostgreSQL 16, raw-SQL migrations with Up and Down, 0001–0016, 0018, 0019, 0022–0025 | `packages/db`                                                |
+| Database  | PostgreSQL 16, raw-SQL migrations with Up and Down, 0001–0016, 0018, 0019, 0022–0026 | `packages/db`                                                |
 | UI        | Design tokens, components, Storybook 8 stories in AR and EN                          | `packages/ui`                                                |
 | 3D studio | three.js 0.170, GLB + KTX2 assets with an LOD policy                                 | `apps/web/src/app/[locale]/studio`, `apps/web/public/models` |
 | Data      | Python dataset tools, TypeScript ingestion from NHTSA vPIC                           | `data/`, `tools/dataset`, `scripts/ingestion`                |
@@ -205,6 +205,13 @@ only together with that file. The same file still lists `Web build + Storybook`,
 Lighthouse CI` and `Admin console e2e` under `known_debt_jobs`, and says touching one of them in
 another work package is a scope violation: that list records what the gate does, not whether a job is
 green today.
+
+The `Validate ingestion provenance` step in the `Database` job runs
+`pnpm tsx scripts/ingestion/validate-all.ts --min-vpic 0` (schema-only on seed DB): the database that
+job builds comes from the migrations and the seed and has never been through the ingestion, so the
+vPIC volume floor is reported as not asserted there rather than failing on rows that were never run,
+while every other provenance rule still applies. The full ingestion check uses the default
+`--min-vpic 1000` after an ingestion run.
 
 All eight jobs are green on the base commit `22e8f110` (CI run 49640596646). They were not always:
 the Storybook `axe` step and `Admin console e2e` were red for weeks and went green with #204. A red

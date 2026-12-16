@@ -3,7 +3,7 @@ merge_ready:
     - "Lint, format, types"
     - "Dataset invariants"
     - "API tests with coverage gate (80%)"
-    - "Database (migrations, 156 constraint tests, rollback, seed) in postgres:16 container"
+    - "Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container"
     - "docker compose"
   required_database_steps:
     - "test:db"

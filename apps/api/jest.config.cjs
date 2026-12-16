@@ -6,7 +6,11 @@ module.exports = {
   // that need no database (the Arabic folding rules, the VDV engine). One pattern
   // for both branches' specs.
   testRegex: '(test|src)/.*\\.spec\\.ts$',
-  transform: { '^.+\\.ts$': ['ts-jest', { tsconfig: 'tsconfig.json', diagnostics: true }] },
+  // tsx as well as ts: the email templates are JSX compiled by the API's own factory
+  // (jsxFactory "h" in tsconfig.json), so a spec that renders a message transforms one.
+  transform: {
+    '^.+\\.tsx?$': ['ts-jest', { tsconfig: 'tsconfig.json', diagnostics: true }],
+  },
   globalSetup: '<rootDir>/test/global-setup.ts',
   globalTeardown: '<rootDir>/test/global-teardown.ts',
   // A spec file under src is a test, not code under test: the folding spec sits

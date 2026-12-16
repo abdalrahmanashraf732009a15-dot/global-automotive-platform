@@ -1,5 +1,10 @@
 import { config as loadDotenv } from 'dotenv';
 import { resolve } from 'node:path';
+import { EmailConfig, loadEmailConfig } from './email';
+
+export { loadEmailConfig } from './email';
+export { DEFAULT_EMAIL_FROM, RESEND_TEST_SENDER } from './email';
+export type { EmailConfig, EmailProvider } from './email';
 
 loadDotenv({ path: resolve(__dirname, '../../../../.env') });
 
@@ -94,6 +99,8 @@ export interface AppConfig {
    * Never larger than the route's own max-age; the smaller of the two wins.
    */
   cacheTtlSeconds: number;
+  /** The mailer: provider, sender, link signing and the two link lifetimes. */
+  email: EmailConfig;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -108,13 +115,14 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
   if (env.NODE_ENV === 'production' && !databaseUrl) {
     throw new Error('DATABASE_URL must be set explicitly in production');
   }
+  const webOrigins = (env.WEB_ORIGIN ?? 'http://localhost:3000')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
   return {
     port: Number(env.API_PORT ?? 4000),
     databaseUrl: databaseUrl || 'postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev',
-    webOrigins: (env.WEB_ORIGIN ?? 'http://localhost:3000')
-      .split(',')
-      .map((s) => s.trim())
-      .filter(Boolean),
+    webOrigins,
     jwtAccessSecret: secret,
     cookieSecure: env.COOKIE_SECURE !== 'false',
     accessTtlSeconds: 15 * 60,
@@ -158,6 +166,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     migrationsDir:
       env.MIGRATIONS_DIR?.trim() || resolve(__dirname, '../../../../packages/db/migrations'),
     cacheTtlSeconds: intRange('API_CACHE_TTL_SECONDS', env.API_CACHE_TTL_SECONDS, 10, 0, 3600),
+    email: loadEmailConfig(env, webOrigins, secret),
   };
 }
 

@@ -40,6 +40,7 @@ import { CommunityModule } from './community/community.module';
 import { ContactModule } from './contact/contact.module';
 import { APP_CONFIG, AppConfig } from './config/env';
 import { DbModule } from './db/db.module';
+import { EmailModule } from './email/email.module';
 import { MonitoringModule } from './monitoring/monitoring.module';
 import { LicensesModule } from './licenses/licenses.module';
 import { MarketplaceModule } from './marketplace/marketplace.module';
@@ -94,6 +95,7 @@ export class AppModule {
         AccountsModule,
         PushModule,
         SecurityModule.register(cfg),
+        EmailModule.register(cfg),
       ],
     };
   }

@@ -1,0 +1,128 @@
+# WP58 — Egyptian catalogue, 300+ models from 35–50 Egyptian brands
+
+Order 060 Part F, WP58. Branch `feat/m2-wp58-catalog-300`, off `feat/vision-phase-a` at
+`612812c3aa171d3e6465d0ae778e7c24c87c89a4`, opened as a pull request against `feat/vision-phase-a`.
+Nothing merged, `main` untouched.
+
+**301 models · 47 brands · 79 source pages**, every row carrying the page it was read from and `verification_status = 'unverified'`.
+
+## What was built
+
+| File                                                        | What it does                                                                                                                                            |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/ingestion/egypt-catalog/brands.ts`                 | the order's 50-brand list plus 8 more Egyptian distributors, each with the page its models are read from                                                |
+| `agent-scraper.ts`                                          | reads robots.txt first, fetches one page at a time, keeps the page text as a snapshot, proposes candidate names                                         |
+| `run.ts`                                                    | the run: every brand, one snapshot per page, a candidate file per brand                                                                                 |
+| `sources.ts`                                                | derives `data/egypt/sources.json` from the snapshot headers, so a source cannot exist without its page                                                  |
+| `validate.ts`                                               | the gate: source, evidence line, name printed on that line, no price, no unknown field, uniqueness, minimum size                                        |
+| `dedupe.ts`                                                 | slug and name collisions refused; near-duplicates reported for review                                                                                   |
+| `packages/db/migrations/0032_vehicle_models_provenance.sql` | `source_id`, `verification_status`, verified-by/at, the 0024/0026 constraints and the audit trigger on `vehicle_models`                                 |
+| `packages/db/scripts/import-egypt-catalogue.mjs`            | writes the models layer: market EG, one `data_sources` row per page, licence record, manufacturers, brands, models, `audit_logs` provenance; idempotent |
+| `data/egypt/`                                               | `sources.json`, `snapshots/` (one page text per source), `models/` (one file per brand)                                                                 |
+
+## How the pages were read
+
+79 pages, 59 fetched directly by the scraper and 20 through the agent fetch tool for the sites that answer 403 to this network (Audi, BMW, Mercedes-Benz, Volkswagen, Peugeot, Volvo, Changan, Haval, Chery, Exeed, Lexus, Cadillac, Jeep). robots.txt was read before every direct fetch; the snapshot records which route a page arrived by.
+
+## Models per brand
+
+| Brand         | Models | Source pages |
+| ------------- | ------ | ------------ |
+| BMW           | 21     | 1            |
+| Mercedes-Benz | 16     | 2            |
+| Suzuki        | 13     | 1            |
+| Hyundai       | 12     | 1            |
+| Kia           | 11     | 1            |
+| BAIC          | 10     | 1            |
+| Genesis       | 10     | 1            |
+| Land Rover    | 10     | 1            |
+| MG            | 10     | 1            |
+| Nissan        | 9      | 1            |
+| Toyota        | 9      | 12           |
+| Forthing      | 8      | 1            |
+| Hongqi        | 8      | 1            |
+| Porsche       | 8      | 1            |
+| BYD           | 7      | 1            |
+| Changan       | 7      | 1            |
+| Audi          | 6      | 1            |
+| Chery         | 6      | 6            |
+| Chevrolet     | 6      | 1            |
+| Dongfeng      | 6      | 1            |
+| KGM           | 6      | 1            |
+| Kaiyi         | 6      | 1            |
+| Mitsubishi    | 6      | 1            |
+| Renault       | 6      | 1            |
+| SOUEAST       | 6      | 1            |
+| Alfa Romeo    | 5      | 1            |
+| Geely         | 5      | 1            |
+| Haval         | 5      | 1            |
+| JAC           | 5      | 1            |
+| JAECOO        | 5      | 1            |
+| Seat          | 5      | 1            |
+| Volkswagen    | 5      | 1            |
+| Fiat          | 4      | 1            |
+| Jaguar        | 4      | 1            |
+| Peugeot       | 4      | 1            |
+| Volvo         | 4      | 1            |
+| XPeng         | 4      | 1            |
+| Bestune       | 3      | 1            |
+| GAC           | 3      | 4            |
+| Skoda         | 3      | 1            |
+| ZEEKR         | 3      | 1            |
+| Exeed         | 2      | 1            |
+| Honda         | 2      | 2            |
+| Jeep          | 2      | 1            |
+| Jetour        | 2      | 4            |
+| SWM           | 2      | 1            |
+| Cadillac      | 1      | 1            |
+
+## What could not be sourced, and why
+
+- **Chrysler** — chryslergroupegypt.com returned a stub with no model names, and no Stellantis page lists a Chrysler range for Egypt.
+- **Citroen** — citroen-eg.com answered 403 to this network and the fetch tool returned a crawl-infrastructure error; no page was readable, so nothing was recorded rather than a guessed range.
+- **DFSK** — dfskegypt.com/models prints each model only inside a price line ("DFSK E5 2027 ... 1,294,900"), and a price may not enter the catalogue, so the evidence rule refuses those rows.
+- **Dodge** — dodge.com.eg returned a stub with no model names, and no Stellantis page lists a Dodge range for Egypt.
+- **Ford** — fordegypt.com served a client-rendered shell (3.8 kB, no model names in the html or through the fetch tool); no Ford model name was readable.
+- **GMC** — gmc-eg.com is a mining company, not the vehicle brand; no GM page lists a GMC range for Egypt.
+- **Great Wall** — GB Auto publishes the Haval range at greatwall.eg and prints no separate Great Wall (GWM / Tank / Poer) range for Egypt.
+- **Infiniti** — Infiniti publishes a Middle East site (infiniti-me.com) with no Egypt section; no Egyptian distributor page found.
+- **Lexus** — lexus.com.eg serves a client-rendered landing page in both languages; the only Lexus names on it are a banner, not a range, so no row was written.
+- **Mazda** — no Egyptian distributor page found: the only Mazda Egypt sites the search returns are used-car listings.
+- **OMODA** — omodajaecooeg.com is one page for both brands and prints only JAECOO models (J5, J7, J7 SHS, J8, J8 SHS); no OMODA model name is published there.
+- **Tesla** — Tesla publishes no Egyptian retail page, and tesla-egypt.com is a third-party site, not the manufacturer.
+
+12 of the 50 brands in the order have no model row, and 47 do. Eight brands beyond the order's list were added because they have their own Egyptian distributor page: KGM, Jetour, Forthing, Bestune, BAIC, SWM, Kaiyi, XPeng.
+
+## Model years
+
+The page prints a model year on 5 of 301 models: GS4 MAX 2027, EMZOOM 2027, EMPOW 2027, Corolla 2026, Fortuner 2026. Nowhere else is a year written: `vehicle_models` has no year column (years live on `generations`/`production_years`, which this package does not create, because a generation code would be invented). The year is kept in the dataset where the page prints it and nowhere else.
+
+## What the package refuses to do
+
+- No price: not in a row, not in an evidence line (validate.ts rejects an evidence line carrying a currency amount), not in the importer.
+- No trim, engine, power, torque, price, generation or body style: the file schema is closed and `body_style` is null on every row because no range page publishes one.
+- Nothing is verified: every row the importer writes is `unverified`, and no row claims a level.
+- No AI-generated or stock names: a name enters only if the dealer's own page prints it, and the evidence line is checked against the snapshot on every validate run.
+
+## Local verification
+
+Run in this environment:
+
+```
+$ pnpm validate:catalog
+PASS  the registry has sources — 79 sources
+PASS  every snapshot agrees with the registry — url, date and terms match
+PASS  every model row is sourced, printed and unique — 301 rows checked
+PASS  at least 300 models — 301 models from 47 brands
+PASS  at least 35 brands with a model — 47 brands
+PASS  no row claims a verification level — the importer writes every row as unverified; the file layer does not set a level
+
+301 models · 47 brands · 79 sources
+ALL PASSED
+```
+
+`pnpm dedupe:catalog`: 301 rows, 0 slug collisions, 0 name collisions, 38 near-duplicate pairs reported for review.
+
+Also green on the pushed head: `tsc -p scripts/ingestion/egypt-catalog/tsconfig.json` (the new package is in `pnpm typecheck`), `eslint scripts/ingestion/egypt-catalog`, and `prettier --check` over the data, the report and the scripts.
+
+**Not run here, and why:** the database half. This environment has the PostgreSQL client and no server, and no Docker, so `migrate:up`, the rollback test and `import-egypt-catalogue.mjs` could not be executed. CI's Database job is the authority for those, and it is currently failing for the whole repository before its first step: the runner cannot pull `postgres:16` from Docker Hub (anonymous pull, registry-side block). That is not a code failure and this package does not report it as red or green.

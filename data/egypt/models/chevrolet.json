@@ -1,0 +1,55 @@
+{
+  "brand": "Chevrolet",
+  "manufacturer": "General Motors",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "CAPTIVA",
+      "slug": "chevrolet-captiva",
+      "body_style": null,
+      "source_id": "chevrolet-eg",
+      "evidence_kind": "page_line",
+      "evidence": "CAPTIVA"
+    },
+    {
+      "name": "OPTRA",
+      "slug": "chevrolet-optra",
+      "body_style": null,
+      "source_id": "chevrolet-eg",
+      "evidence_kind": "page_line",
+      "evidence": "OPTRA"
+    },
+    {
+      "name": "SPARK EUV",
+      "slug": "chevrolet-spark-euv",
+      "body_style": null,
+      "source_id": "chevrolet-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SPARK EUV"
+    },
+    {
+      "name": "GROOVE",
+      "slug": "chevrolet-groove",
+      "body_style": null,
+      "source_id": "chevrolet-eg",
+      "evidence_kind": "page_line",
+      "evidence": "GROOVE"
+    },
+    {
+      "name": "T-Series",
+      "slug": "chevrolet-t-series",
+      "body_style": null,
+      "source_id": "chevrolet-eg",
+      "evidence_kind": "page_line",
+      "evidence": "T-SERIES"
+    },
+    {
+      "name": "N-Series",
+      "slug": "chevrolet-n-series",
+      "body_style": null,
+      "source_id": "chevrolet-eg",
+      "evidence_kind": "page_line",
+      "evidence": "The ideal truck for you The ideal truck for you Chevrolet N-Series (Jumbo) offers a wide range of trucks that suit your business needs Chevrolet N-Series (Jumbo) offers a wide range of trucks that suit your business needs"
+    }
+  ]
+}

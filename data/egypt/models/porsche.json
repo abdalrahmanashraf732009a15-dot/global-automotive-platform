@@ -1,0 +1,71 @@
+{
+  "brand": "Porsche",
+  "manufacturer": "Volkswagen Group",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "911",
+      "slug": "porsche-911",
+      "body_style": null,
+      "source_id": "porsche-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## 911 Carrera Model variants"
+    },
+    {
+      "name": "Taycan",
+      "slug": "porsche-taycan",
+      "body_style": null,
+      "source_id": "porsche-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## Taycan Model variants"
+    },
+    {
+      "name": "Panamera",
+      "slug": "porsche-panamera",
+      "body_style": null,
+      "source_id": "porsche-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## Panamera Model variants"
+    },
+    {
+      "name": "Macan",
+      "slug": "porsche-macan",
+      "body_style": null,
+      "source_id": "porsche-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## Macan Model variants"
+    },
+    {
+      "name": "Cayenne",
+      "slug": "porsche-cayenne",
+      "body_style": null,
+      "source_id": "porsche-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## Cayenne Electric Model variants"
+    },
+    {
+      "name": "718",
+      "slug": "porsche-718",
+      "body_style": null,
+      "source_id": "porsche-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## 718 Cayman Model variants"
+    },
+    {
+      "name": "718 Cayman",
+      "slug": "porsche-718-cayman",
+      "body_style": null,
+      "source_id": "porsche-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## 718 Cayman Model variants"
+    },
+    {
+      "name": "718 Boxster",
+      "slug": "porsche-718-boxster",
+      "body_style": null,
+      "source_id": "porsche-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## 718 Boxster Model variants"
+    }
+  ]
+}

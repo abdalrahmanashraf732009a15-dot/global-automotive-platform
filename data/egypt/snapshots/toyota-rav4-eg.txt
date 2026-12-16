@@ -1,0 +1,30 @@
+# url: https://toyota.com.eg/en/models/toyota-rav4
+# retrieved_at: 2026-12-16
+# page_title: Toyota RAV4 | Toyota Egypt
+# transport: direct-http
+--- page text ---
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+Toyota RAV4 | Toyota Egypt
+‪
+‬

@@ -1,0 +1,39 @@
+{
+  "brand": "Peugeot",
+  "manufacturer": "Stellantis",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "2008 SUV",
+      "slug": "peugeot-2008-suv",
+      "body_style": null,
+      "source_id": "peugeot-eg",
+      "evidence_kind": "page_line",
+      "evidence": "![](/content/dam/peugeot/egypt/models-thumbnails/all-new-2008-thumb.png \"New 2008 SUV\")"
+    },
+    {
+      "name": "408",
+      "slug": "peugeot-408",
+      "body_style": null,
+      "source_id": "peugeot-eg",
+      "evidence_kind": "page_line",
+      "evidence": "![408](/content/dam/peugeot/egypt/models-thumbnails/all-new-408-thumb.png \"408\")"
+    },
+    {
+      "name": "3008",
+      "slug": "peugeot-3008",
+      "body_style": null,
+      "source_id": "peugeot-eg",
+      "evidence_kind": "page_line",
+      "evidence": "![](/content/dam/peugeot/egypt/all-new-3008/all-new-3008-bbc.png \"All-New 3008\")"
+    },
+    {
+      "name": "5008",
+      "slug": "peugeot-5008",
+      "body_style": null,
+      "source_id": "peugeot-eg",
+      "evidence_kind": "page_line",
+      "evidence": "![](/content/dam/peugeot/egypt/models-thumbnails/all-new-5008-thumb.png \"All-New 5008\")"
+    }
+  ]
+}

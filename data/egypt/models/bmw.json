@@ -1,0 +1,175 @@
+{
+  "brand": "BMW",
+  "manufacturer": "BMW",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "iX3",
+      "slug": "bmw-ix3",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SAV New iX3 Models"
+    },
+    {
+      "name": "iX2",
+      "slug": "bmw-ix2",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SAC iX2 Models"
+    },
+    {
+      "name": "iX1",
+      "slug": "bmw-ix1",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SAV iX1 Models"
+    },
+    {
+      "name": "i5",
+      "slug": "bmw-i5",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Sedan i5 Models"
+    },
+    {
+      "name": "i4",
+      "slug": "bmw-i4",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Gran Coupé i4 Models"
+    },
+    {
+      "name": "X7",
+      "slug": "bmw-x7",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SAV X7 M Model"
+    },
+    {
+      "name": "X6",
+      "slug": "bmw-x6",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SAC X6 Models"
+    },
+    {
+      "name": "X5",
+      "slug": "bmw-x5",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SAV X5 Models"
+    },
+    {
+      "name": "X5 M",
+      "slug": "bmw-x5-m",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SAV X5 M Model"
+    },
+    {
+      "name": "X7 M",
+      "slug": "bmw-x7-m",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SAV X7 M Model"
+    },
+    {
+      "name": "X3",
+      "slug": "bmw-x3",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SAV New X3 Models"
+    },
+    {
+      "name": "X2",
+      "slug": "bmw-x2",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SAC X2 Models"
+    },
+    {
+      "name": "X1",
+      "slug": "bmw-x1",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "SAV X1 Models"
+    },
+    {
+      "name": "7 Series",
+      "slug": "bmw-7-series",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Sedan New 7 Series Models"
+    },
+    {
+      "name": "5 Series",
+      "slug": "bmw-5-series",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Sedan 5 Series Models"
+    },
+    {
+      "name": "4 Series",
+      "slug": "bmw-4-series",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Coupé 4 Series M Models"
+    },
+    {
+      "name": "M4",
+      "slug": "bmw-m4",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Coupé M4 Models"
+    },
+    {
+      "name": "3 Series",
+      "slug": "bmw-3-series",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Sedan 3 Series Models"
+    },
+    {
+      "name": "M3",
+      "slug": "bmw-m3",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Sedan M3 Models"
+    },
+    {
+      "name": "2 Series",
+      "slug": "bmw-2-series",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Gran Coupé New 2 Series Models"
+    },
+    {
+      "name": "1 Series",
+      "slug": "bmw-1-series",
+      "body_style": null,
+      "source_id": "bmw-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Hatchback New 1 Series Models"
+    }
+  ]
+}

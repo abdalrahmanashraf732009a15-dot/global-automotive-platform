@@ -1,0 +1,79 @@
+# url: https://www.skoda-egypt.com/
+# retrieved_at: 2026-12-16
+# page_title: Homepage
+# transport: direct-http
+--- page text ---
+Homepage
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+Skip to main content .k-two-ng-ltr-1gwu46y{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;width:1em;height:1em;display:inline-block;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;-webkit-transition:fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;fill:currentColor;font-size:1.25rem;overflow:visible;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;font-size:20px;}
+.k-two-ng-ltr-15at9bd{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;width:1em;height:1em;display:inline-block;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;-webkit-transition:fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;fill:currentColor;font-size:1.5rem;overflow:visible;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;font-size:24px;width:120px;height:unset;font-size:unset;}.k-two-ng-ltr-15at9bd,.k-two-ng-ltr-15at9bd+span{color:#0e3a2fFF;}
+- MODELS MODELS
+- FLEET FLEET
+- ABOUT US ABOUT US
+- BROCHURES BROCHURES
+- SKODA SERVICES SKODA SERVICES
+EN
+# The Škoda Octavia
+There is still plenty to explore
+WARRANTY We devote maximum care to ensuring quality and long life.
+ACCESSORIES All accessory are distinguished by their high quality
+LOGO EVOLUTION A STORY UNLIKE ANY OTHER
+ŠKODA VISION E ŠKODA offers a glimpse into the company’s future
+ŠKODA PARTS Our service partners will regularly service your ŠKODA
+WARRANTY We devote maximum care to ensuring quality and long life. ACCESSORIES All accessory are distinguished by their high quality
+LOGO EVOLUTION A STORY UNLIKE ANY OTHER
+ŠKODA VISION E ŠKODA offers a glimpse into the company’s future ŠKODA PARTS Our service partners will regularly service your ŠKODA
+## Latest news
+2021-04-12T08:00:19.434+00:00 2020-12-16T09:00:16.338+00:00 0001-01-01T00:00:00+00:00
+2021-04-12T08:00:19.434+00:00
+THE NEW ŠKODA KODIAQ
+Read more .k-two-ng-ltr-1xeq5ya{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;width:1em;height:1em;display:inline-block;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;-webkit-transition:fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;fill:currentColor;font-size:1.5rem;overflow:visible;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;font-size:24px;}
+2020-12-16T09:00:16.338+00:00
+ŠKODA CONNECT
+Read more
+0001-01-01T00:00:00+00:00
+Skoda Egypt secures COVID-19 vaccination
+Read more
+0001-01-01T00:00:00+00:00
+Skoda Egypt unveils 2021 models updated pricelist
+Read more
+0001-01-01T00:00:00+00:00
+Automotive and the German-Arab Chamber sign a Protocol
+Read more
+0001-01-01T00:00:00+00:00
+Ministry of Education signs a Protocol
+Read more
+All news
+.k-two-ng-ltr-1xeq5ya{-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;user-select:none;width:1em;height:1em;display:inline-block;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;-webkit-transition:fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;transition:fill 200ms cubic-bezier(0.4, 0, 0.2, 1) 0ms;fill:currentColor;font-size:1.5rem;overflow:visible;-webkit-flex-shrink:0;-ms-flex-negative:0;flex-shrink:0;font-size:24px;} Contact form
+See also
+Test Drive
+MODELS
+OCTAVIA
+All-New Kodiaq
+Superb
+FLEET
+FLEET
+ABOUT US
+ABOUT US
+HERITAGE
+BROCHURES
+BROCHURES
+SKODA SERVICES
+After Sales Service & Recall
+Skoda Parts
+Disclaimers
+© Kayan Egypt for Trading and Investment
+EN
+AR

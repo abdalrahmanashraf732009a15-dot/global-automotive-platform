@@ -1,0 +1,55 @@
+{
+  "brand": "Kaiyi",
+  "manufacturer": "Kaiyi",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "X3 PRO",
+      "slug": "kaiyi-x3-pro",
+      "body_style": null,
+      "source_id": "kaiyi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### X3 PRO"
+    },
+    {
+      "name": "X7",
+      "slug": "kaiyi-x7",
+      "body_style": null,
+      "source_id": "kaiyi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### X7"
+    },
+    {
+      "name": "X7 phev",
+      "slug": "kaiyi-x7-phev",
+      "body_style": null,
+      "source_id": "kaiyi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### X7 phev"
+    },
+    {
+      "name": "E5",
+      "slug": "kaiyi-e5",
+      "body_style": null,
+      "source_id": "kaiyi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### E5"
+    },
+    {
+      "name": "E-QUTE 04",
+      "slug": "kaiyi-e-qute-04",
+      "body_style": null,
+      "source_id": "kaiyi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### E-QUTE 04"
+    },
+    {
+      "name": "E04",
+      "slug": "kaiyi-e04",
+      "body_style": null,
+      "source_id": "kaiyi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### E04"
+    }
+  ]
+}

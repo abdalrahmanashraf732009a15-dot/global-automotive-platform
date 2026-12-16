@@ -1,0 +1,599 @@
+# url: https://www.baic-egypt.com/
+# retrieved_at: 2026-12-16
+# page_title: BAIC EGYPT
+# transport: direct-http
+--- page text ---
+BAIC EGYPT
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+About us
+-
+Models
+-
+Newsroom
+-
+Our Locations
+-
+Connect
+-
+Contact us
+-
+Overview
+-
+Vision
+-
+History
+-
+CSR
+-
+After-sales services
+- ALL
+- Off-road
+- SUV
+- Sedan
+- EV
+### Off-road
+-
+BJ30
+-
+BJ60
+-
+BJ80
+-
+BJ40 PLUS
+### SUV
+-
+ALL NEW X7
+-
+X55 II
+-
+X55e
+### Sedan
+-
+U5 PLUS
+### EV
+-
+EU5
+### Off-road
+-
+BJ60
+-
+BJ80
+-
+BJ40 PLUS
+### SUV
+-
+ALL NEW X7
+-
+X55 II
+-
+X55e
+-
+X35
+### Sedan
+-
+U5 PLUS
+### EV
+-
+EU5
+EXPLORE MORE
+-
+POWER
+206
+KW
+-
+TORQUE
+420
+N.M
+-
+WHEELBASE
+2800
+S
+EXPLORE MORE
+-
+POWER
+196
+KW
+-
+TORQUE
+406
+N.M
+-
+WHEELBASE
+2820
+S
+EXPLORE MORE
+-
+POWER
+184
+KW
+-
+TORQUE
+350
+N.M
+-
+WHEELBASE
+2745
+S
+EXPLORE MORE
+-
+POWER
+165
+KW
+-
+TORQUE
+380
+N.M
+-
+WHEELBASE
+2465
+S
+EXPLORE MORE
+-
+POWER
+165
+KW
+-
+TORQUE
+380
+N.M
+-
+WHEELBASE
+2465
+S
+EXPLORE MORE
+-
+POWER
+165
+KW
+-
+TORQUE
+380
+N.M
+-
+WHEELBASE
+2465
+S
+EXPLORE MORE
+-
+POWER
+138
+KW
+-
+TORQUE
+275
+N.M
+-
+WHEELBASE
+2735
+S
+EXPLORE MORE
+-
+POWER
+110
+KW
+-
+TORQUE
+210
+N.M
+-
+WHEELBASE
+2570
+S
+EXPLORE MORE
+-
+POWER
+83
+KW
+-
+TORQUE
+142
+N.M
+-
+WHEELBASE
+2670
+S
+EXPLORE MORE
+-
+POWER
+110
+KW
+-
+TORQUE
+240
+N.M
+-
+WHEELBASE
+2670
+S
+-
+News Release
+-
+Test Drive
+-
+Request a Quote
+Models
+### Off-road
+-
+BJ60
+-
+BJ80
+-
+BJ40PLUS
+### SUV
+-
+ALLNEWX7
+-
+X55II
+### Sedan
+-
+U5PLUS
+### EV
+-
+EU5
+About
+-
+Over view
+-
+Vision
+-
+History
+-
+CSR
+-
+After-sales Service
+Connect
+-
+Contact Us
+-
+Distributor Center
+-
+Download Center
+### EXPLORE YOUR BAIC
+-
+Off-road
+-
+SUV
+-
+Sedan
+-
+EV
+-
+BJ30
+-
+BJ80
+-
+BJ60
+-
+BJ40 Plus
+-
+ALL NEW X7
+-
+X55 II
+-
+U5 PLUS
+-
+EU5
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+view vr
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+view vr
+-
+-
+-
+-
+-
+view vr
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+CAPITAL BEAUTY REDEFINED CREATING A JOYFUL LIFESTYLE FOR USERS IT IS WEI PAI'S PERSISTENT PURSUIT
+RESEARCH & DEVELOPMENT
+BAIC IN X
+LEARN EVERYTHING ABOUT BAIC HERE VIEW MORE
+OFF-ROAD VEHICLE
+BAIC HISTORY
+### BAIC IN THE WORLD
+Find Your BAIC In Your Country
+MEXICO
+Mexico
+facebook
+.st0 { fill: #606060; }
+CostaRica
+CostaRica
+facebook
+.st0 { fill: #606060; }
+Ecuador
+Ecuador
+facebook
+.st0 { fill: #606060; }
+Peru
+Peru
+facebook
+.st0 { fill: #606060; }
+Bolivia
+Bolivia
+.st0 { fill: #606060; }
+Chile
+Chile
+facebook
+.st0 { fill: #606060; }
+Paraguay
+Paraguay
+facebook
+.st0 { fill: #606060; }
+Argentina
+Argentina
+facebook
+.st0 { fill: #606060; }
+French-Polynesia
+French-Polynesia
+facebook
+Vanuatu
+Vanuatu
+New Caledonia
+New Caledonia
+Mongolia
+Mongolia
+facebook
+Philippines
+Philippines
+facebook
+.st0 { fill: #606060; }
+Indonesia
+Indonesia
+facebook
+.st0 { fill: #606060; }
+Brunei
+Brunei
+facebook
+.st0 { fill: #606060; }
+Cambodia
+Cambodia
+facebook
+Laos
+Laos
+facebook
+Vietnam
+Vietnam
+facebook
+.st0 { fill: #606060; }
+Myanmar
+Myanmar
+facebook
+.st0 { fill: #606060; }
+Bangladesh
+Bangladesh
+facebook
+.st0 { fill: #606060; }
+Pakistan
+Pakistan
+facebook
+.st0 { fill: #606060; }
+United-Arab-Emirates
+United-Arab-Emirates
+facebook
+.st0 { fill: #606060; }
+Azerbaijan
+Azerbaijan
+facebook
+.st0 { fill: #606060; }
+Kuwait
+Kuwait
+facebook
+.st0 { fill: #606060; }
+Iraq
+Iraq
+facebook
+.st0 { fill: #606060; }
+Somalia
+Somalia
+Turkey
+Turkey
+Saudi Arabia
+Saudi Arabia
+facebook
+.st0 { fill: #606060; }
+Jordan
+Jordan
+facebook
+.st0 { fill: #606060; }
+Lebanon
+Lebanon
+facebook
+.st0 { fill: #606060; }
+Egypt
+Egypt
+facebook
+.st0 { fill: #606060; }
+Albania
+Albania
+Italy
+Italy
+Moldova
+Moldova
+Poland
+Poland
+Czech
+Czech
+Germany
+Germany
+Libya
+Libya
+Nigeria
+Nigeria
+facebook
+Ivory Coast
+Ivory Coast
+facebook
+Senegal
+Senegal
+facebook
+Cape Verde
+Cape Verde
+facebook
+Angola
+Angola
+facebook
+Madagascar
+Madagascar
+facebook
+South Africa
+South Africa
+facebook
+.st0 { fill: #606060; }
+### NEWS FEEDS
+BAIC's Technological Prowess: Intelligent BAIC's Technological Prowess: Intelligent Vehicles Driven by Innovation -->
+Capital Beauty Design Concept --> 2024 Beijing Auto Show | BAIC Group Showcases 19 Self-Developed Products, Kicking Off Its “Home Game” in Technology
+Capital Beauty Design Concept 2024 Beijing Auto Show | BAIC Group Showcases 19 Self-Developed Products, Kicking Off Its “Home Game” in Technology
+BAIC JoyTech: First in China! Magic Core Power has obtained the “Excellent Silent Engine” (3A) certification
+The Balance of Wisdom in Exterior Design
+Show More
+### NEWS FEEDS
+Expanding into the South African Market! South African Minister of Trade and Industry Visits BAIC
+BAIC's Technological Prowess: Intelligent Vehicles Driven by Innovation
+2024 Beijing Auto Show | BAIC Group Showcases 19 Self-Developed Products, Kicking Off Its “Home Game” in Technology
+BAIC Philippines Launches Exciting Lineup of Hardcore SUVs at MIAS 2024
+BAIC JoyTech: First in China! Magic Core Power has obtained the “Excellent Silent Engine” (3A) certification
+The Balance of Wisdom in Exterior Design
+-
+### Models
+-
+BJ30
+-
+BJ40 PLUS
+-
+BJ60
+-
+BJ80
+-
+X55 II
+-
+X55e
+-
+ALL NEW X7
+-
+U5 PLUS
+-
+EU5
+### About
+-
+Overview
+-
+Vision
+-
+History
+-
+CSR
+-
+After-sales Service
+### Shopping Tools
+- Our Locations
+### Connect
+- Test Drive
+- Request a Quote
+-
+Contact Us
+Design & developed by Icon Creations
+Models
+-
+BJ40 PLUS
+-
+BJ40 SE
+-
+BJ60
+-
+BJ80
+-
+F40
+-
+X35
+-
+X55 II
+-
+X55e
+-
+ALL NEW X7
+-
+U5 PLUS
+-
+EU5
+About
+-
+Overview
+-
+Vision
+-
+History
+-
+CSR
+-
+After-sales Service
+Connect
+-
+Contact Us
+- Distributor Center

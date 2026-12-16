@@ -1,0 +1,39 @@
+{
+  "brand": "Jaguar",
+  "manufacturer": "JLR",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "E‑PACE",
+      "slug": "jaguar-epace",
+      "body_style": null,
+      "source_id": "jaguar-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## JAGUAR E‑PACE"
+    },
+    {
+      "name": "F‑PACE",
+      "slug": "jaguar-fpace",
+      "body_style": null,
+      "source_id": "jaguar-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## JAGUAR F‑PACE"
+    },
+    {
+      "name": "I‑PACE",
+      "slug": "jaguar-ipace",
+      "body_style": null,
+      "source_id": "jaguar-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## JAGUAR I‑PACE"
+    },
+    {
+      "name": "F-TYPE",
+      "slug": "jaguar-f-type",
+      "body_style": null,
+      "source_id": "jaguar-eg",
+      "evidence_kind": "page_line",
+      "evidence": "- F-TYPE ZP EDITION"
+    }
+  ]
+}

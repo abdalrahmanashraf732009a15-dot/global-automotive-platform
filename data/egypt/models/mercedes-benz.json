@@ -1,0 +1,135 @@
+{
+  "brand": "Mercedes-Benz",
+  "manufacturer": "Mercedes-Benz",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "GLA",
+      "slug": "mercedes-benz-gla",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### GLA"
+    },
+    {
+      "name": "GLB",
+      "slug": "mercedes-benz-glb",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### GLB"
+    },
+    {
+      "name": "GLC",
+      "slug": "mercedes-benz-glc",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### GLC"
+    },
+    {
+      "name": "GLC Coupe",
+      "slug": "mercedes-benz-glc-coupe",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### GLC Coupe"
+    },
+    {
+      "name": "GLE",
+      "slug": "mercedes-benz-gle",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### GLE"
+    },
+    {
+      "name": "GLS",
+      "slug": "mercedes-benz-gls",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### GLS"
+    },
+    {
+      "name": "G-Class",
+      "slug": "mercedes-benz-g-class",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### G-Class"
+    },
+    {
+      "name": "CLA Saloon",
+      "slug": "mercedes-benz-cla-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### CLA Saloon"
+    },
+    {
+      "name": "C-Class Saloon",
+      "slug": "mercedes-benz-c-class-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### C-Class Saloon"
+    },
+    {
+      "name": "E-Class Saloon",
+      "slug": "mercedes-benz-e-class-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### E-Class Saloon"
+    },
+    {
+      "name": "S-Class",
+      "slug": "mercedes-benz-s-class",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### S-Class"
+    },
+    {
+      "name": "GT Coupe",
+      "slug": "mercedes-benz-gt-coupe",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### GT Coupe"
+    },
+    {
+      "name": "A-Class Saloon",
+      "slug": "mercedes-benz-a-class-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_line",
+      "evidence": "A \"saloon\" is traditionally defined as a conventional passenger car with a stepped rear end and four doors, i.e. the conventional \"3-box design\". Deviating from this, Mercedes-Benz also offers the A-Class Saloon in what is known as a \"compact saloon\" with four doors and an inclined rear end."
+    },
+    {
+      "name": "EQE Saloon",
+      "slug": "mercedes-benz-eqe-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Saloons from Mercedes-Benz range from the compact class to the luxury class with different performance and comfort levels. The A-Class Saloon is sporty and compact and the C-Class Saloon is a popular mid-range model, while the E-Class and the S-Class Saloon represent sophisticated top-range vehicles. The Mercedes-Maybach S-Class is our most luxurious and elegant saloon. As fully electric alternatives to the E-Class and S-Class saloons, the EQE Saloon and the EQS Saloon also feature two high-quality vehicles with state-of-the-art technologies."
+    },
+    {
+      "name": "EQS Saloon",
+      "slug": "mercedes-benz-eqs-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Saloons from Mercedes-Benz range from the compact class to the luxury class with different performance and comfort levels. The A-Class Saloon is sporty and compact and the C-Class Saloon is a popular mid-range model, while the E-Class and the S-Class Saloon represent sophisticated top-range vehicles. The Mercedes-Maybach S-Class is our most luxurious and elegant saloon. As fully electric alternatives to the E-Class and S-Class saloons, the EQE Saloon and the EQS Saloon also feature two high-quality vehicles with state-of-the-art technologies."
+    },
+    {
+      "name": "Mercedes-Maybach S-Class",
+      "slug": "mercedes-benz-mercedes-maybach-s-class",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Saloons from Mercedes-Benz range from the compact class to the luxury class with different performance and comfort levels. The A-Class Saloon is sporty and compact and the C-Class Saloon is a popular mid-range model, while the E-Class and the S-Class Saloon represent sophisticated top-range vehicles. The Mercedes-Maybach S-Class is our most luxurious and elegant saloon. As fully electric alternatives to the E-Class and S-Class saloons, the EQE Saloon and the EQS Saloon also feature two high-quality vehicles with state-of-the-art technologies."
+    }
+  ]
+}

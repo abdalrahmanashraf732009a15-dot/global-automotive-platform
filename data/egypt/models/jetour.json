@@ -1,0 +1,23 @@
+{
+  "brand": "Jetour",
+  "manufacturer": "Chery",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "DASHING",
+      "slug": "jetour-dashing",
+      "body_style": null,
+      "source_id": "jetour-dashing-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## DASHING"
+    },
+    {
+      "name": "X70",
+      "slug": "jetour-x70",
+      "body_style": null,
+      "source_id": "jetour-x70-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## X70"
+    }
+  ]
+}

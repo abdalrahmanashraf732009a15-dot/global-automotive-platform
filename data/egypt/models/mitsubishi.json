@@ -1,0 +1,55 @@
+{
+  "brand": "Mitsubishi",
+  "manufacturer": "Mitsubishi",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "DESTINATOR",
+      "slug": "mitsubishi-destinator",
+      "body_style": null,
+      "source_id": "mitsubishi-eg",
+      "evidence_kind": "page_line",
+      "evidence": "- DESTINATOR Price upon enquiry"
+    },
+    {
+      "name": "XPANDER",
+      "slug": "mitsubishi-xpander",
+      "body_style": null,
+      "source_id": "mitsubishi-eg",
+      "evidence_kind": "page_line",
+      "evidence": "- XPANDER Price upon enquiry"
+    },
+    {
+      "name": "ECLIPSE CROSS",
+      "slug": "mitsubishi-eclipse-cross",
+      "body_style": null,
+      "source_id": "mitsubishi-eg",
+      "evidence_kind": "page_line",
+      "evidence": "- ECLIPSE CROSS Price upon enquiry"
+    },
+    {
+      "name": "OUTLANDER SPORT",
+      "slug": "mitsubishi-outlander-sport",
+      "body_style": null,
+      "source_id": "mitsubishi-eg",
+      "evidence_kind": "page_line",
+      "evidence": "- OUTLANDER SPORT Price upon enquiry"
+    },
+    {
+      "name": "Attrage",
+      "slug": "mitsubishi-attrage",
+      "body_style": null,
+      "source_id": "mitsubishi-eg",
+      "evidence_kind": "page_line",
+      "evidence": "- Attrage"
+    },
+    {
+      "name": "Mirage",
+      "slug": "mitsubishi-mirage",
+      "body_style": null,
+      "source_id": "mitsubishi-eg",
+      "evidence_kind": "page_line",
+      "evidence": "- Mirage"
+    }
+  ]
+}

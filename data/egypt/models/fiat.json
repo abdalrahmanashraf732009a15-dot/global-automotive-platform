@@ -1,0 +1,39 @@
+{
+  "brand": "Fiat",
+  "manufacturer": "Stellantis",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Tipo",
+      "slug": "fiat-tipo",
+      "body_style": null,
+      "source_id": "fiat-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Tipo"
+    },
+    {
+      "name": "500x",
+      "slug": "fiat-500x",
+      "body_style": null,
+      "source_id": "fiat-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# 500x"
+    },
+    {
+      "name": "Topolino",
+      "slug": "fiat-topolino",
+      "body_style": null,
+      "source_id": "fiat-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Topolino"
+    },
+    {
+      "name": "E-Ulysse",
+      "slug": "fiat-e-ulysse",
+      "body_style": null,
+      "source_id": "fiat-eg",
+      "evidence_kind": "page_line",
+      "evidence": "E-Ulysse"
+    }
+  ]
+}

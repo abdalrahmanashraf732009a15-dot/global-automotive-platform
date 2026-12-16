@@ -1,0 +1,61 @@
+# url: https://www.xpeng.com/region/eg
+# retrieved_at: 2026-12-16
+# page_title: XPENG - Official Website | XPENG Motors – XPENG
+# transport: direct-http
+--- page text ---
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+- XPENG - Official Website | XPENG Motors – XPENG
+-
+-
+-
+-
+-
+-
+## WHERE NEXT
+Explore More
+Disclaimer: This site is independently operated by Raya Advanced Manufacturing. Certain marketing activities and legal terms may vary in accordance with local regulations; please read them carefully
+## P7
+Ultra Smart Sport Sedan
+## G6
+Ultra Smart Coupé SUV
+## G9
+Ultra Smart Premium SUV
+## X9
+Ultra Smart Large Seven-seater
+XPILOT ASSIST
+XOS Cockpit
+OTA
+Vehicle Safety
+Ultra-fast charging Plaform
+## Explorer of Future Mobility
+We are unique as we strive to improve mobility by embracing in-house full-stack innovative engineering. We are distinctive as we relentlessly explore the full potential of mobility, from road EVs to ones that fly. We are relevant to users as our mobility solutions are designed to make life easier
+## XPENG APP
+Explore the world intelligently
+Privacy Policy |
+Cookie Policy |
+EU Data Act
+COPYRIGHT@XPENG INC. Global

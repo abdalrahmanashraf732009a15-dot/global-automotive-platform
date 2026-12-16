@@ -1,0 +1,55 @@
+{
+  "brand": "KGM",
+  "manufacturer": "KG Mobility",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Torres",
+      "slug": "kgm-torres",
+      "body_style": null,
+      "source_id": "kgm-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## Torres"
+    },
+    {
+      "name": "Tivoli",
+      "slug": "kgm-tivoli",
+      "body_style": null,
+      "source_id": "kgm-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## Tivoli"
+    },
+    {
+      "name": "Tivoli XLV",
+      "slug": "kgm-tivoli-xlv",
+      "body_style": null,
+      "source_id": "kgm-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Tivoli XLV"
+    },
+    {
+      "name": "Rexton",
+      "slug": "kgm-rexton",
+      "body_style": null,
+      "source_id": "kgm-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Rexton W"
+    },
+    {
+      "name": "Rodius",
+      "slug": "kgm-rodius",
+      "body_style": null,
+      "source_id": "kgm-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Rodius"
+    },
+    {
+      "name": "Actyon Sports",
+      "slug": "kgm-actyon-sports",
+      "body_style": null,
+      "source_id": "kgm-eg",
+      "evidence_kind": "page_line",
+      "evidence": "- Actyon Sports"
+    }
+  ]
+}

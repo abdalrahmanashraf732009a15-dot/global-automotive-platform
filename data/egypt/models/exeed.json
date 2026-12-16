@@ -1,0 +1,23 @@
+{
+  "brand": "Exeed",
+  "manufacturer": "Chery",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "RX",
+      "slug": "exeed-rx",
+      "body_style": null,
+      "source_id": "exeed-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### RX"
+    },
+    {
+      "name": "VX",
+      "slug": "exeed-vx",
+      "body_style": null,
+      "source_id": "exeed-eg",
+      "evidence_kind": "page_line",
+      "evidence": "![hero-3](https://exeedegypt.com/assets/images/global/New%20folder/VX-main.webp)"
+    }
+  ]
+}

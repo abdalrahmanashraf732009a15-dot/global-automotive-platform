@@ -1,0 +1,83 @@
+# url: https://gmc-eg.com/en/
+# retrieved_at: 2026-12-16
+# page_title: Global Mining Company | GMC
+# transport: direct-http
+--- page text ---
+Global Mining Company | GMC
+-
+-
+-
+-
+-
+Global Mining Company | GMC
+-
+Home Products About Us Contact Us AR function changeLanguage() { const currentUrl = window.location.href; const baseUrl = window.location.origin; let newUrl; if ( currentUrl.includes('/en/') || currentUrl === baseUrl || currentUrl === baseUrl + '/' ) { newUrl = currentUrl.replace(/\/en\/|^\/?$/, '/ar/'); } else if (currentUrl.includes('/ar/')) { newUrl = currentUrl.replace('/ar/', '/en/'); } else { newUrl = `${baseUrl}/en/`; } const queryAndHash = window.location.search + window.location.hash; newUrl = newUrl.split('?')[0].split('#')[0] + queryAndHash; window.location.href = newUrl; } document.addEventListener('DOMContentLoaded', function () { const navToggle = document.getElementById('nav-toggle'); const navMenu = document.getElementById('nav-menu'); const navIcon = document.getElementById('nav-icon'); navToggle?.addEventListener('click', function () { navMenu.classList.toggle('hidden'); navIcon.classList.toggle('fa-bars'); navIcon.classList.toggle('fa-times'); }); }); Welcome to Global Mining Company Your Trusted Partner. With over 10 years of experience in manufacturing and supplying raw materials, Global Mining ensures your sense of security when it comes to the quality and value embedded in each of its products. We guarantee sustainable high quality, thanks to our global performance indicators system. This system, coupled with the grace of God, ensures that your products remain the best and most enduring in quality. View Our Products
+Contact Us
+Watch Now
+Corporation Video
+About Us
+We are the leading Global Mining Company in the field of mining. We have high and distinguished
+expertise in
+manufacturing raw materials. Through our partnerships with many local and international factories.
+We have achieved many great successes with numerous clients, both locally and internationally. Our
+products are
+characterized by high quality and reasonable prices. We have earned the trust of customers by
+maintaining
+quality and adhering to all contracts and commitments.
+Amazing Products
+Product names might be similar, but the essence varies from one company to another. Our products uphold
+global standards of quality, ensuring excellent and sustainable quality for your product.
+-
+Calcium Carbonate Natural
+Produced by processing natural finest microcrystalline Calcium Carbonate. In process ...
+More Details
+-
+kaolin
+Kaolin is an aluminosilicate soft white mineral named after the hill in China (Kao-li...
+More Details
+-
+Gypsum
+Gypsum is a soft sulfate mineral composed of calcium sulfate dihydrate, with the chem...
+More Details
+-
+Bentonite
+Bentonite is an absorbent aluminum phyllosilicate clay mainly consisting of montmoril...
+More Details
+All Products
+## Why You Choose Us?
+We are keen to keep pace with all the latest developments, ensuring the quality of the materials, which enables us to keep pace with global technology and provide unprecedented levels of service to satisfy our esteemed customers' requirements.
+### Quality
+We are keen to keep pace with all the latest developments, ensuring the quality of the materials, which enables us to keep pace with global technology and provide unprecedented levels of service to satisfy our esteemed customers' requirements.
+### Experience
+Our journey in mining began in the 1980s with trading in calcium carbonate, saffron stones, Sinai stones, alabaster marble, and Asyuti stones. The commercial journey with these mining materials continued until the early years of the current century when we started preparing the necessary production lines to produce some mining materials.
+### Customer Service
+We strive to keep up with all the latest developments, ensuring the quality of the materials, which enables us to keep pace with global technology and provide unprecedented levels of service to satisfy our esteemed customers' requirements.
+Our Partners
+Contact Us
+Email info@gmc-eg.com gmc.sadat@gmail.com
+Sales +201017070928
+Head Office +201000679760
+Export +201026229900
+Address Sadat City - Extension of the Fifth Industrial Zone - Al Ersal street
+Name
+*
+Email
+*
+Message *
+Send
+Global Mining Company | GMC
+Get in touch
+Sadat City - Extension of the Fifth Industrial Zone - Al Ersal street
++201017070928
++201000679760
++201026229900
+info@gmc-eg.com
+gmc.sadat@gmail.com
+Languages
+English
+Arabic
+- Home
+- Products
+- About Us
+- Contact Us
+Copyright 2023 . Global Mining Company | GMC

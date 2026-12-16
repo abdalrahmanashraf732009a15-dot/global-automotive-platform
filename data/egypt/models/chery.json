@@ -1,0 +1,55 @@
+{
+  "brand": "Chery",
+  "manufacturer": "Chery",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Arrizo 5",
+      "slug": "chery-arrizo-5",
+      "body_style": null,
+      "source_id": "chery-arrizo-5-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### ARRIZO 5 Specs"
+    },
+    {
+      "name": "Arrizo 6 GT",
+      "slug": "chery-arrizo-6-gt",
+      "body_style": null,
+      "source_id": "chery-arrizo-6-gt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### ARRIZO 6 GT Specs"
+    },
+    {
+      "name": "Arrizo 8",
+      "slug": "chery-arrizo-8",
+      "body_style": null,
+      "source_id": "chery-arrizo-8-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### ARRIZO 8 Specs"
+    },
+    {
+      "name": "Tiggo 4 Pro",
+      "slug": "chery-tiggo-4-pro",
+      "body_style": null,
+      "source_id": "chery-tiggo-4-pro-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### TIGGO 4 PRO Specs"
+    },
+    {
+      "name": "Tiggo 7 Pro Max",
+      "slug": "chery-tiggo-7-pro-max",
+      "body_style": null,
+      "source_id": "chery-tiggo-7-pro-max-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### TIGGO 7 PRO MAX Specs"
+    },
+    {
+      "name": "Tiggo 8",
+      "slug": "chery-tiggo-8",
+      "body_style": null,
+      "source_id": "chery-tiggo-8-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### TIGGO 8 Specs"
+    }
+  ]
+}

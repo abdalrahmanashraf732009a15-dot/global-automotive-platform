@@ -1,0 +1,27 @@
+# url: https://www.citroen-eg.com/
+# retrieved_at: 2026-12-16
+# page_title: index
+# transport: direct-http
+--- page text ---
+index
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+Arabic
+-
+English

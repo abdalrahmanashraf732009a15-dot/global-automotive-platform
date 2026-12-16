@@ -1,0 +1,12 @@
+# url: https://www.cadillacarabia.com/eg-en/
+# retrieved_at: 2026-12-16
+# page_title: Luxury Cadillac Sedans, SUVs, & Electric Cars | Cadillac Egypt
+# transport: agent-fetch
+--- page text ---
+Luxury Cadillac Sedans, SUVs, & Electric Cars | Cadillac Egypt
+
+Luxury Cadillac Sedans, SUVs, & Electric Cars | Cadillac Egypt
+
+# INTRODUCING A NEW ERA OF LUXURY IN EGYPT 
+
+![LYRIQ masthead](https://www.cadillacarabia.com/content/dam/cadillac/middle-east/egypt/english/index/01-images/Lyriq%20-%20Desktop.jpg?imwidth=960)

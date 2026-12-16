@@ -1,0 +1,31 @@
+{
+  "brand": "Bestune",
+  "manufacturer": "FAW",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "b70",
+      "slug": "bestune-b70",
+      "body_style": null,
+      "source_id": "bestune-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# b70"
+    },
+    {
+      "name": "t33",
+      "slug": "bestune-t33",
+      "body_style": null,
+      "source_id": "bestune-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# t33"
+    },
+    {
+      "name": "t55",
+      "slug": "bestune-t55",
+      "body_style": null,
+      "source_id": "bestune-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# t55"
+    }
+  ]
+}

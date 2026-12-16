@@ -1,0 +1,47 @@
+{
+  "brand": "Seat",
+  "manufacturer": "Volkswagen Group",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Ibiza",
+      "slug": "seat-ibiza",
+      "body_style": null,
+      "source_id": "seat-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## SEAT Ibiza city car"
+    },
+    {
+      "name": "Leon",
+      "slug": "seat-leon",
+      "body_style": null,
+      "source_id": "seat-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## SEAT Leon hatchback: Timeless design, impressive performance"
+    },
+    {
+      "name": "Ateca",
+      "slug": "seat-ateca",
+      "body_style": null,
+      "source_id": "seat-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## SEAT Ateca SUV – Urban SUV perfection"
+    },
+    {
+      "name": "Arona",
+      "slug": "seat-arona",
+      "body_style": null,
+      "source_id": "seat-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## Endless possibilities with SEAT Arona crossover SUV"
+    },
+    {
+      "name": "Tarraco",
+      "slug": "seat-tarraco",
+      "body_style": null,
+      "source_id": "seat-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## SEAT Tarraco – the SUV larger than life"
+    }
+  ]
+}

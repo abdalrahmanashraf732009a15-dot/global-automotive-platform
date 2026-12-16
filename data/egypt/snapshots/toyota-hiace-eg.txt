@@ -1,0 +1,30 @@
+# url: https://toyota.com.eg/en/models/toyota-hiace
+# retrieved_at: 2026-12-16
+# page_title: Toyota HiACE | Toyota Egypt
+# transport: direct-http
+--- page text ---
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+Toyota HiACE | Toyota Egypt
+‪
+‬

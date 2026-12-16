@@ -1,0 +1,103 @@
+{
+  "brand": "Hyundai",
+  "manufacturer": "Hyundai",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Venue",
+      "slug": "hyundai-venue",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Venue Explore Car"
+    },
+    {
+      "name": "I30 Station Wagon",
+      "slug": "hyundai-i30-station-wagon",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "I30 Station Wagon Explore Car"
+    },
+    {
+      "name": "IONIQ 9",
+      "slug": "hyundai-ioniq-9",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "IONIQ 9 Explore Car"
+    },
+    {
+      "name": "I30 FB",
+      "slug": "hyundai-i30-fb",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "I30 FB Explore Car"
+    },
+    {
+      "name": "i30 HB",
+      "slug": "hyundai-i30-hb",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "i30 HB Explore Car"
+    },
+    {
+      "name": "IONIQ 5 N",
+      "slug": "hyundai-ioniq-5-n",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "IONIQ 5 N Explore Car"
+    },
+    {
+      "name": "Staria",
+      "slug": "hyundai-staria",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Staria Explore Car"
+    },
+    {
+      "name": "IONIQ 6",
+      "slug": "hyundai-ioniq-6",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "IONIQ 6 Explore Car"
+    },
+    {
+      "name": "Santa Fe",
+      "slug": "hyundai-santa-fe",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Santa Fe Explore Car"
+    },
+    {
+      "name": "IONIQ 5 FL",
+      "slug": "hyundai-ioniq-5-fl",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "IONIQ 5 FL Explore Car"
+    },
+    {
+      "name": "TUCSON",
+      "slug": "hyundai-tucson",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "TUCSON Explore Car"
+    },
+    {
+      "name": "ELANTRA AD",
+      "slug": "hyundai-elantra-ad",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence": "ELANTRA AD Explore Car"
+    }
+  ]
+}

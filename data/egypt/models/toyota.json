@@ -1,0 +1,81 @@
+{
+  "brand": "Toyota",
+  "manufacturer": "Toyota",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Corolla",
+      "slug": "toyota-corolla",
+      "body_style": null,
+      "source_id": "toyota-corolla-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Toyota Corolla 2026",
+      "model_year": 2026
+    },
+    {
+      "name": "Corolla Hybrid",
+      "slug": "toyota-corolla-hybrid",
+      "body_style": null,
+      "source_id": "toyota-corolla-hybrid-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Toyota Corolla Hybrid | Toyota Egypt"
+    },
+    {
+      "name": "Camry",
+      "slug": "toyota-camry",
+      "body_style": null,
+      "source_id": "toyota-camry-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Toyota Camry"
+    },
+    {
+      "name": "RAV4",
+      "slug": "toyota-rav4",
+      "body_style": null,
+      "source_id": "toyota-rav4-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Toyota RAV4 | Toyota Egypt"
+    },
+    {
+      "name": "Land Cruiser Prado",
+      "slug": "toyota-land-cruiser-prado",
+      "body_style": null,
+      "source_id": "toyota-landcruiser-prado-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Land Cruiser Prado - Reach the unreachable | Toyota Egypt"
+    },
+    {
+      "name": "Fortuner",
+      "slug": "toyota-fortuner",
+      "body_style": null,
+      "source_id": "toyota-fortuner-eg",
+      "evidence_kind": "page_line",
+      "evidence": "2026Toyota Fortuner | Toyota Egypt",
+      "model_year": 2026
+    },
+    {
+      "name": "Hilux",
+      "slug": "toyota-hilux",
+      "body_style": null,
+      "source_id": "toyota-hilux-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Toyota Hilux | Toyota Egypt"
+    },
+    {
+      "name": "HiAce",
+      "slug": "toyota-hiace",
+      "body_style": null,
+      "source_id": "toyota-hiace-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Toyota HiACE | Toyota Egypt"
+    },
+    {
+      "name": "Coaster",
+      "slug": "toyota-coaster",
+      "body_style": null,
+      "source_id": "toyota-coaster-eg",
+      "evidence_kind": "page_line",
+      "evidence": "Toyota Coaster | Toyota Egypt"
+    }
+  ]
+}

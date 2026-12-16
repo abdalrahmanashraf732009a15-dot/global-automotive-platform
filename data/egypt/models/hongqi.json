@@ -1,0 +1,71 @@
+{
+  "brand": "Hongqi",
+  "manufacturer": "FAW",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "H5",
+      "slug": "hongqi-h5",
+      "body_style": null,
+      "source_id": "hongqi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### H5"
+    },
+    {
+      "name": "New H9",
+      "slug": "hongqi-new-h9",
+      "body_style": null,
+      "source_id": "hongqi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### New H9"
+    },
+    {
+      "name": "OUSADO",
+      "slug": "hongqi-ousado",
+      "body_style": null,
+      "source_id": "hongqi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### OUSADO"
+    },
+    {
+      "name": "New HS5 2025",
+      "slug": "hongqi-new-hs5-2025",
+      "body_style": null,
+      "source_id": "hongqi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### New HS5 2025"
+    },
+    {
+      "name": "HS3",
+      "slug": "hongqi-hs3",
+      "body_style": null,
+      "source_id": "hongqi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### HS3"
+    },
+    {
+      "name": "HS5",
+      "slug": "hongqi-hs5",
+      "body_style": null,
+      "source_id": "hongqi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### New HS5 2025"
+    },
+    {
+      "name": "E-HS9",
+      "slug": "hongqi-e-hs9",
+      "body_style": null,
+      "source_id": "hongqi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### E-HS9"
+    },
+    {
+      "name": "E-QM5",
+      "slug": "hongqi-e-qm5",
+      "body_style": null,
+      "source_id": "hongqi-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### E-QM5"
+    }
+  ]
+}

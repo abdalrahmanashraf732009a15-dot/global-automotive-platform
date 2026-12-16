@@ -1,0 +1,15 @@
+{
+  "brand": "Cadillac",
+  "manufacturer": "General Motors",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "LYRIQ",
+      "slug": "cadillac-lyriq",
+      "body_style": null,
+      "source_id": "cadillac-eg",
+      "evidence_kind": "page_line",
+      "evidence": "![LYRIQ masthead](https://www.cadillacarabia.com/content/dam/cadillac/middle-east/egypt/english/index/01-images/Lyriq%20-%20Desktop.jpg?imwidth=960)"
+    }
+  ]
+}

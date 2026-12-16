@@ -1,0 +1,192 @@
+# url: https://en.nissan.com.eg/vehicles/new.html
+# retrieved_at: 2026-12-16
+# page_title: New Vehicles & Latest Models prices | Nissan Egypt
+# transport: direct-http
+--- page text ---
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+-
+New Vehicles & Latest Models prices | Nissan Egypt
+{"new-juke":{"default":{"priceDisclaimer":"","modelPrice":"1189999","bestPriceVersionKey":"VEC001","bestPriceGradeKey":"LVL001"},"Updated_On":"2026.12.01.13.59.41","modelCode":"F16MC"},"navara-single-cab":{"default":{"priceDisclaimer":"","modelPrice":"1360000","bestPriceVersionKey":"VEC002","bestPriceGradeKey":"LVL002"},"Updated_On":"2026.10.23.09.48.32","modelCode":"29370"},"x-trail-epower":{"Retail":{"priceDisclaimer":"","modelPrice":"1999990","bestPriceVersionKey":"H61GHEEC1","bestPriceGradeKey":"30006-ACENTA_PREMIUM"},"Updated_On":"2026.10.23.09.48.31","modelCode":"30006"},"sentra":{"default":{"priceDisclaimer":"","modelPrice":"1050000","bestPriceVersionKey":"VEC002","bestPriceGradeKey":"LVL002"},"Updated_On":"2026.10.23.09.48.31","modelCode":"B17"},"new-patrol":{"default":{"priceDisclaimer":"","modelPrice":"8990000","bestPriceVersionKey":"VEC001","bestPriceGradeKey":"LVL101"},"Updated_On":"2026.11.04.06.58.06","modelCode":"Y63"},"2026-magnite":{"default":{"priceDisclaimer":"","modelPrice":"860000","bestPriceVersionKey":"VEC001","bestPriceGradeKey":"LVL001"},"Updated_On":"2026.11.04.03.43.20","modelCode":"DD0"},"new-qashqai":{"default":{"priceDisclaimer":"","modelPrice":"1650000","bestPriceVersionKey":"VEC001","bestPriceGradeKey":"LVL001"},"Updated_On":"2026.11.04.08.14.10","modelCode":"J12"},"navara-double-cab":{"default":{"priceDisclaimer":"","modelPrice":"4325000","bestPriceVersionKey":"VEC002","bestPriceGradeKey":"LVL002"},"Updated_On":"2026.10.23.09.48.32","modelCode":"29352"},"sunny":{"default":{"priceDisclaimer":"","modelPrice":"820000","bestPriceVersionKey":"VEC002","bestPriceGradeKey":"LVL002"},"Updated_On":"2026.11.04.06.43.21","modelCode":"N17"}}
+- Skip to main content
+-
+New Vehicles
+-
+-
+Open Menu
+Search
+Submit
+- Vehicles
+- SHOP@HOME
+- Get Started
+- Home Test Drive
+- Schedule Your Dealer Visit
+- Speak with Nissan
+- Home Service Maintenance
+- Nissan Peace of Mind
+- SPECIAL OFFERS
+- business fleet
+- owners
+- Owners Home
+- Maintenance & Repair
+- MyNissan App
+- Parts & Others
+- Book a Service
+- Home Service Maintenance
+- Recall Lookup
+- Nissan Peace of Mind
+- Quick Reference Guide
+- E-POWER
+- E-4ORCE
+- Why Nissan?
+- What’s new
+- Formula E
+- Nissan Intelligent Mobility
+- e-POWER
+- Nismo Performance
+- Newsroom
+- Latest News
+-
+- CONTACT US
+- FIND A NISSAN CENTER
+- DOWNLOAD BROCHURES
+- BOOK A TEST DRIVE
+- SPEAK WITH NISSAN
+- SCHEDULE YOUR DEALER VISIT
+- FLEET & CORPORATE SALES
+- English
+- عربي
+- Passenger cars
+- SUVs & Crossovers
+- Commercial Vehicles
+SUNNY
+SENTRA
+all vehicles...
+X-TRAIL e-POWER
+MAGNITE
+NEW JUKE
+NEW QASHQAI
+ALL-NEW PATROL
+all vehicles...
+NAVARA SINGLE CAB
+NAVARA DOUBLE CAB
+all vehicles...
+DISCOVER OUR EXCITING & EXTENSIVE RANGE
+FIND YOUR PERFECT NISSAN
+CHOOSE VEHICLE TYPE
+### VEHICLE TYPES
+-
+ALL VEHICLES
+### PRICE
+3500000
+Popular type
+Price ascending
+Price descending
+Popular type
+-
+SUNNY
+-
+Starting from
+-
+SENTRA
+-
+Starting from
+-
+X-TRAIL e-POWER
+-
+Starting from
+-
+MAGNITE
+-
+Starting from
+-
+NEW JUKE
+-
+Starting from
+-
+NEW QASHQAI
+-
+Starting from
+-
+ALL-NEW PATROL
+-
+Starting from
+-
+NAVARA SINGLE CAB
+-
+Starting from
+-
+NAVARA DOUBLE CAB
+-
+Starting from
+-
+Nissan Motor Egypt
+-
+New Vehicles
+English
+-
+عربي
+Toggle Contact Us menu
+Contact Us
+-
+Customer Service
+-
+Fleet & Corporate Sales
+-
+Recall Information
+-
+Complaints
+Toggle Vehicles menu
+Vehicles
+-
+New Vehicles
+-
+Download Brochures
+Toggle Shopping Tools menu
+Shopping Tools
+-
+Shop@Home
+-
+Schedule Your Dealer Visit
+-
+Speak with Nissan
+-
+Door To Door Service
+-
+Find A Nissan Center
+Toggle Nissan Social menu
+Nissan Social
+-
+facebook
+-
+twitter
+-
+youtube
+-
+instagram
+- Global site
+- Newsroom
+- Legal and Privacy
+&copy; Nissan 2026

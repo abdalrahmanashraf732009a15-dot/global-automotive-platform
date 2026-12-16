@@ -1,0 +1,21 @@
+# url: http://www.dodge.com.eg/
+# retrieved_at: 2026-12-16
+# page_title: Official Chrysler Egypt site - Autos, Cars, Minivans, SUVs, Convertibles, Sedans, Crossovers
+# transport: direct-http
+--- page text ---
+Official Chrysler Egypt site - Autos, Cars, Minivans, SUVs, Convertibles, Sedans, Crossovers
+-
+-
+-
+### عربى
+- Select Vehicle
+- Charger
+- Durango
+- Journey
+- Ram
+- Dealers
+- Dodge Experience
+Privacy | International | Contact Us
+Brands of Chrysler LLC
+Chrysler, Jeep, Dodge, and Mopar are registered trademarks of Chrysler LLC.
+© Copyright 2009 Chrysler LLC. All Rights Reserved.

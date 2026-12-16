@@ -1,0 +1,47 @@
+{
+  "brand": "JAC",
+  "manufacturer": "JAC",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "JS8pro",
+      "slug": "jac-js8pro",
+      "body_style": null,
+      "source_id": "jac-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### JAC JS8pro"
+    },
+    {
+      "name": "JS6",
+      "slug": "jac-js6",
+      "body_style": null,
+      "source_id": "jac-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### JAC JS6"
+    },
+    {
+      "name": "JS2",
+      "slug": "jac-js2",
+      "body_style": null,
+      "source_id": "jac-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### JAC JS2"
+    },
+    {
+      "name": "JS4",
+      "slug": "jac-js4",
+      "body_style": null,
+      "source_id": "jac-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### JAC JS4"
+    },
+    {
+      "name": "J7",
+      "slug": "jac-j7",
+      "body_style": null,
+      "source_id": "jac-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### JAC J7"
+    }
+  ]
+}

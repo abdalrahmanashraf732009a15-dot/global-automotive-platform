@@ -104,6 +104,26 @@ The page prints a model year on 5 of 301 models: GS4 MAX 2027, EMZOOM 2027, EMPO
 - Nothing is verified: every row the importer writes is `unverified`, and no row claims a level.
 - No AI-generated or stock names: a name enters only if the dealer's own page prints it, and the evidence line is checked against the snapshot on every validate run.
 
+## Proposal: one step in the Database job (for the reviewer to authorise, not written here)
+
+The files are validated. The one thing nothing has yet proved is that the importer's 301 rows
+actually land in a live database: this package's environment has the PostgreSQL client and no
+server, and a package agent does not edit the shared workflow to prove its own import. If the
+reviewer wants that proved in CI, this step goes in the **Database** job right after
+`pnpm db:seed`, where `DATABASE_URL` already points at the migrated database:
+
+```yaml
+- name: The Egyptian catalogue imports 301 models, and a second run adds nothing
+  run: |
+    node packages/db/scripts/import-egypt-catalogue.mjs
+    node packages/db/scripts/import-egypt-catalogue.mjs --json > /tmp/egypt-second-run.json
+    node -e "const r=require('/tmp/egypt-second-run.json'); if (r.inserted.models !== 0 || r.verified_levels.unverified < 301) process.exit(1)"
+```
+
+What it would prove: the importer writes every one of the 301 models with a `source_id` and at
+`unverified`, and that a second run inserts nothing — the idempotence the script promises and
+that only a real database can show.
+
 ## Local verification
 
 Run in this environment:

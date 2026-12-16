@@ -5,23 +5,27 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { Latin } from '@/components/werks/Mixed';
-import { CATALOGUE as catalogue } from '@/lib/catalogue';
+import { filterVehicles, getAllVehicles } from '@/lib/catalog';
 import { carPhoto } from '@/lib/car-photos';
 import { FEATURES } from '@/lib/features';
 import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 
-/* The same 54-record catalogue the grid, the compare board and the car pages read,
-   so a market here holds the same cars a visitor sees on Explore Cars. */
+/* The rows this page prints, built from the API's own records: the same cars the
+   grid and the car pages read, so a market here holds the same cars a visitor sees
+   on Explore Cars. */
 type CarRow = {
   id: string;
   make: string;
   model: string;
   year: number | null;
   market: string;
+  /* The record's own classification, read from the API since order 062: the
+     category control had nothing to offer while this was hardcoded null. */
   segment: string | null;
-  power_hp: number | null;
+  powerHp: number | null;
   image: string | null;
+  photo: ReturnType<typeof carPhoto>;
 };
 
 /* Equirectangular percentages for the markets in the catalogue: longitude maps to
@@ -85,17 +89,17 @@ export default async function Page({
   const ui = await getTranslations('ui');
 
   const display = await displayState();
-  const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
-  const cars = rows.map((c) => ({
+  const vehicles = await getAllVehicles();
+  const cars: CarRow[] = vehicles.map((c) => ({
     id: c.id,
     make: c.make,
     model: c.model,
     year: c.year,
     market: c.market,
-    segment: c.segment,
-    powerHp: c.power_hp,
-    image: c.image,
-    photo: carPhoto(c.image, display),
+    segment: c.segment ?? null,
+    powerHp: c.powerHp ?? null,
+    image: c.imageKey ?? null,
+    photo: carPhoto(c.imageKey ?? null, display),
   }));
 
   const markets = [...new Set(cars.map((v) => v.market))];
@@ -123,10 +127,18 @@ export default async function Page({
   const inMarket = active ? cars.filter((v) => v.market === active) : [];
   const makes = [...new Set(inMarket.map((v) => v.make))];
   const categories = [...new Set(cars.map((v) => v.segment).filter(Boolean) as string[])];
-  const matches = (v: (typeof cars)[number]) =>
-    (!category || v.segment === category) &&
-    (!q || `${v.make} ${v.model}`.toLowerCase().includes(q.toLowerCase()));
-  const featured = [...inMarket].filter(matches);
+  /* The country and text controls narrow the list the page already holds, through
+     the catalogue client's own filter, so that rule is written once. A category is
+     applied on top because the client's filter does not carry one. */
+  const narrowed = new Set(
+    filterVehicles(vehicles, {
+      market: active || undefined,
+      q: q || undefined,
+    }).map((v) => v.id),
+  );
+  const featured = inMarket.filter(
+    (v) => narrowed.has(v.id) && (!category || v.segment === category),
+  );
 
   return (
     <PageShell>
@@ -331,31 +343,31 @@ export default async function Page({
             </div>
             <ul className="mrow">
               {[...featured].slice(0, 4).map((v) => (
-                <li key={v.id}>
-                  <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
-                    <VehiclePhoto
-                      assetId={ASSET_CARS}
-                      displayed={isDisplayed(display, ASSET_CARS)}
-                      photo={v.photo}
-                      alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
-                      make={v.make}
-                      model={v.model}
-                      missingLabel={t('missingPhoto')}
-                    />
-                    <span className="mrow-body">
-                      <b>
-                        {v.make} {v.model}
-                      </b>
-                      {v.year ? <small dir="ltr">{v.year}</small> : null}
-                      {v.powerHp != null ? (
-                        <small dir="ltr">
-                          {v.powerHp} {ui('unitHp')}
-                        </small>
-                      ) : null}
-                    </span>
-                  </Link>
-                </li>
-              ))}
+                  <li key={v.id}>
+                    <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
+                      <VehiclePhoto
+                        assetId={ASSET_CARS}
+                        displayed={isDisplayed(display, ASSET_CARS)}
+                        photo={v.photo}
+                        alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
+                        make={v.make}
+                        model={v.model}
+                        missingLabel={t('missingPhoto')}
+                      />
+                      <span className="mrow-body">
+                        <b>
+                          {v.make} {v.model}
+                        </b>
+                        {v.year ? <small dir="ltr">{v.year}</small> : null}
+                        {v.powerHp != null ? (
+                          <small dir="ltr">
+                            {v.powerHp} {ui('unitHp')}
+                          </small>
+                        ) : null}
+                      </span>
+                    </Link>
+                  </li>
+                ))}
             </ul>
             {featured.length === 0 ? <p className="note">{t('noMatches')}</p> : null}
           </section>

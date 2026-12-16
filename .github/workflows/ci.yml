@@ -312,6 +312,8 @@ jobs:
             sleep 2
           done
           echo "API did not become healthy"; cat /tmp/api.log; exit 1
+      - name: The catalogue client reads the API, never a data file (its own tests)
+        run: node --import tsx --test apps/web/tests/catalog.test.ts
       - name: Web build (route sizes captured for the summary)
         run: pnpm --filter @gap/web build 2>&1 | tee /tmp/web-build.log
       - name: Bundle budget (first-load JS per route)

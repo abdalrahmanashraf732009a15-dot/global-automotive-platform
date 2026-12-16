@@ -56,7 +56,6 @@ names the licence (migration 0019, `apps/web/src/data/image-display.json`, and
 - `docs/reports/image-inventory.json` is the machine-readable inventory: every media asset, its
   licence, its display status, and the orphans in both directions.
 
-
 ## Order 058 WP59 — the AI renders removed (2026-12-16)
 
 The owner decided on 2026-12-16 that pictures are real photographs from a named source or there is

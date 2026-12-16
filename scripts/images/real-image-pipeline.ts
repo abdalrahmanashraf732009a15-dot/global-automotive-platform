@@ -182,7 +182,10 @@ export type Verdict = { ok: true; match: MatchKind } | { ok: false; reason: stri
  * rather than pushed through the CC gate as if it were a CC licence.
  */
 export function licenceOf(candidate: Candidate): string {
-  const raw = candidate.licenseRaw.trim().toLowerCase().replace(/[\s_]+/g, '-');
+  const raw = candidate.licenseRaw
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, '-');
   if (raw === 'proprietary-source' || raw === 'proprietary') return 'proprietary-source';
   return canonicalizeImageLicense(candidate.licenseRaw);
 }
@@ -194,10 +197,14 @@ export function licenceOf(candidate: Candidate): string {
  */
 export function assessCandidate(candidate: Candidate, car: CarIdentity): Verdict {
   if (!ALLOWED_SOURCES.includes(candidate.source)) {
-    return { ok: false, reason: `source '${candidate.source}' is not one of the four the order allows` };
+    return {
+      ok: false,
+      reason: `source '${candidate.source}' is not one of the four the order allows`,
+    };
   }
 
-  const haystack = `${candidate.title} ${candidate.description ?? ''} ${candidate.attribution}`.toLowerCase();
+  const haystack =
+    `${candidate.title} ${candidate.description ?? ''} ${candidate.attribution}`.toLowerCase();
   const marker = AI_MARKERS.find((m) => haystack.includes(m));
   if (marker) {
     return { ok: false, reason: `AI-generated picture (matched '${marker}'): never a real car` };
@@ -229,7 +236,10 @@ export function assessCandidate(candidate: Candidate, car: CarIdentity): Verdict
   /* The order's rule, in the same words: no source without a licence URL. A
      licence named in a title, with no page to read it on, is a claim. */
   if (!isHttpUrl(candidate.licenseUrl)) {
-    return { ok: false, reason: 'licence_url is null or not a URL: a licence with no page cannot be checked' };
+    return {
+      ok: false,
+      reason: 'licence_url is null or not a URL: a licence with no page cannot be checked',
+    };
   }
 
   if (requireAttribution(candidate.licenseRaw) && candidate.attribution.trim() === '') {
@@ -238,16 +248,25 @@ export function assessCandidate(candidate: Candidate, car: CarIdentity): Verdict
 
   if (candidate.source === 'dealer') {
     const permission = candidate.permission;
-    if (!permission || !permission.recordedBy || !permission.recordedAt || !permission.documentUrl) {
+    if (
+      !permission ||
+      !permission.recordedBy ||
+      !permission.recordedAt ||
+      !permission.documentUrl
+    ) {
       return {
         ok: false,
-        reason: 'dealer photograph with no written permission recorded (recordedBy, recordedAt, documentUrl)',
+        reason:
+          'dealer photograph with no written permission recorded (recordedBy, recordedAt, documentUrl)',
       };
     }
   }
 
   if (candidate.width < 1_200 || candidate.height < 800) {
-    return { ok: false, reason: `${candidate.width}x${candidate.height} is below the 1200x800 minimum` };
+    return {
+      ok: false,
+      reason: `${candidate.width}x${candidate.height} is below the 1200x800 minimum`,
+    };
   }
 
   const match = matchOf(candidate, car);
@@ -278,7 +297,11 @@ export function matchOf(candidate: Candidate, car: CarIdentity): MatchKind | nul
   if (candidate.statedYear !== null) {
     const start = car.startYear ?? car.modelYear ?? null;
     const end = car.endYear ?? null;
-    if (start !== null && candidate.statedYear >= start && (end === null || candidate.statedYear <= end)) {
+    if (
+      start !== null &&
+      candidate.statedYear >= start &&
+      (end === null || candidate.statedYear <= end)
+    ) {
       return 'generation';
     }
   }
@@ -395,7 +418,8 @@ export function rankCandidates(
   return [...accepted].sort((a, b) => {
     const byMatch = matchRank(a.match) - matchRank(b.match);
     if (byMatch !== 0) return byMatch;
-    const byLicence = (LICENCE_RANK[licenceOf(a.candidate)] ?? 9) - (LICENCE_RANK[licenceOf(b.candidate)] ?? 9);
+    const byLicence =
+      (LICENCE_RANK[licenceOf(a.candidate)] ?? 9) - (LICENCE_RANK[licenceOf(b.candidate)] ?? 9);
     if (byLicence !== 0) return byLicence;
     const byShape = Number(isLandscape(b.candidate)) - Number(isLandscape(a.candidate));
     if (byShape !== 0) return byShape;
@@ -426,9 +450,10 @@ export async function searchWikimedia(
   const accepted: { candidate: Candidate; match: MatchKind }[] = [];
   const refused: { title: string; reason: string }[] = [];
 
-  const queries = [`${car.make} ${car.model}`, car.generationCode ? `${car.make} ${car.model} ${car.generationCode}` : null].filter(
-    (q): q is string => q !== null,
-  );
+  const queries = [
+    `${car.make} ${car.model}`,
+    car.generationCode ? `${car.make} ${car.model} ${car.generationCode}` : null,
+  ].filter((q): q is string => q !== null);
 
   for (const query of queries) {
     const result = await client.search(query, { limit: options.limit ?? 20 });
@@ -480,16 +505,25 @@ export async function searchWikimedia(
 export function stockCandidates(car: CarIdentity): CarSearch {
   const skipped: { source: SourceId; reason: string }[] = [];
   if (!process.env.PEXELS_API_KEY) {
-    skipped.push({ source: 'pexels', reason: 'PEXELS_API_KEY is not set: the source was not searched' });
+    skipped.push({
+      source: 'pexels',
+      reason: 'PEXELS_API_KEY is not set: the source was not searched',
+    });
   }
   if (!process.env.UNSPLASH_ACCESS_KEY) {
-    skipped.push({ source: 'unsplash', reason: 'UNSPLASH_ACCESS_KEY is not set: the source was not searched' });
+    skipped.push({
+      source: 'unsplash',
+      reason: 'UNSPLASH_ACCESS_KEY is not set: the source was not searched',
+    });
   }
   return { car, chosen: null, accepted: [], refused: [], skipped };
 }
 
 /** A dealer photograph, only where a written permission is on record. */
-export function dealerCandidate(car: CarIdentity, permissions: DealerPhotoPermission[]): Candidate | null {
+export function dealerCandidate(
+  car: CarIdentity,
+  permissions: DealerPhotoPermission[],
+): Candidate | null {
   const entry = permissions.find((p) => p.slug === car.slug);
   if (!entry) return null;
   return {
@@ -531,13 +565,6 @@ export function readDealerPermissions(path: string): DealerPhotoPermission[] {
 /* The registry entries a picture needs                                      */
 /* ------------------------------------------------------------------------- */
 
-const LICENCE_FAMILY: Record<string, string> = {
-  cc0: 'CC0',
-  'cc-by': 'CC-BY',
-  'public domain': 'PUBLIC-DOMAIN',
-  'pexels license': 'Pexels License',
-  'unsplash license': 'Unsplash License',
-};
 
 /** The asset id a catalogue model's photograph is recorded under. */
 export function assetIdFor(car: CarIdentity): string {
@@ -559,8 +586,12 @@ export type RegistryEntry = {
  * licence family (the database guard requires that) and the evidence, and it
  * says why the picture is still off the page.
  */
-export function registryEntry(car: CarIdentity, candidate: Candidate, match: MatchKind, retrievedAt: string): RegistryEntry {
-  const family = LICENCE_FAMILY[licenceOf(candidate)] ?? 'UNKNOWN';
+export function registryEntry(
+  car: CarIdentity,
+  candidate: Candidate,
+  match: MatchKind,
+  retrievedAt: string,
+): RegistryEntry {
   /* The registry writes licence families in the form its own reader accepts:
      `CC-BY-4.0`, not `CC BY 4.0` (a space is not the hyphen the family regex
      expects, so the spaced form reads as no licence at all and the record would
@@ -575,9 +606,9 @@ export function registryEntry(car: CarIdentity, candidate: Candidate, match: Mat
     display_status: 'not_displayed',
     licence: label,
     reason:
-      `${family}: ${candidate.source} ${candidate.title} by ${candidate.attribution || 'an unstated author'}, ` +
+      `${label}: ${candidate.source} ${candidate.title} by ${candidate.attribution || 'an unstated author'}, ` +
       `licence ${candidate.licenseRaw} (${candidate.licenseUrl}), retrieved ${retrievedAt}; ${yearNote}. ` +
-      'Not displayed: the licence is recorded, and the marque on the car and the picture itself are the owner\'s decision.',
+      "Not displayed: the licence is recorded, and the marque on the car and the picture itself are the owner's decision.",
     verified_by: null,
     verified_at: null,
   };
@@ -596,12 +627,20 @@ export function registryLicenceLabel(licenseRaw: string): string {
   if (canonical === 'public domain') return 'PUBLIC-DOMAIN';
   if (canonical === 'pexels license') return 'Pexels License';
   if (canonical === 'unsplash license') return 'Unsplash License';
-  return licenseRaw.trim().toLowerCase().replace(/[\s_]+/g, '-');
+  return licenseRaw
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_]+/g, '-');
 }
 
 /** The `docs/licenses/images.json` record for the same picture. */
-export function licenceRecord(car: CarIdentity, candidate: Candidate, match: MatchKind, retrievedAt: string, files: string[]) {
-  const family = LICENCE_FAMILY[licenceOf(candidate)] ?? 'UNKNOWN';
+export function licenceRecord(
+  car: CarIdentity,
+  candidate: Candidate,
+  match: MatchKind,
+  retrievedAt: string,
+  files: string[],
+) {
   return {
     id: assetIdFor(car),
     title: `${car.make} ${car.model}${car.modelYear ? ` ${car.modelYear}` : ''} — photograph from ${candidate.source}`,
@@ -618,7 +657,8 @@ export function licenceRecord(car: CarIdentity, candidate: Candidate, match: Mat
       : null,
     retrievedAt,
     match,
-    changes: 'None: the stored file is the downloaded bytes. The 840 and 1680 derivatives are pixel-resampled copies of the same file, written by this pipeline.',
+    changes:
+      'None: the stored file is the downloaded bytes. The 840 and 1680 derivatives are pixel-resampled copies of the same file, written by this pipeline.',
     logoCheck:
       'NOT REVIEWED: the photograph shows the car as its manufacturer built it, including any marque. Display waits on the owner.',
     approvalStatus: 'LICENCE RECORDED, NOT DISPLAYED (order 058 WP59, 2026-12-16)',
@@ -734,7 +774,10 @@ async function applyPhoto(
   let image;
   let usedFallback = false;
   if (preferRendering) {
-    image = await downloadImage(candidate.thumbnailUrl as string, { minWidth: 1_000, minHeight: 600 });
+    image = await downloadImage(candidate.thumbnailUrl as string, {
+      minWidth: 1_000,
+      minHeight: 600,
+    });
     usedFallback = true;
   } else {
     try {
@@ -761,7 +804,10 @@ async function applyPhoto(
   const widths = image.width >= 1_680 ? [840, 1_680] : [840];
   for (const width of widths) {
     const out = join(PUBLIC_DIR, String(width), name);
-    await sharp(image.bytes).resize({ width, withoutEnlargement: true }).jpeg({ quality: 82 }).toFile(out);
+    await sharp(image.bytes)
+      .resize({ width, withoutEnlargement: true })
+      .jpeg({ quality: 82 })
+      .toFile(out);
   }
 
   /* The stored size is read back from the file that was just written, not
@@ -814,7 +860,13 @@ async function main(): Promise<number> {
     if (dealer) {
       const verdict = assessCandidate(dealer, car);
       if (verdict.ok) {
-        searches.push({ car, chosen: { candidate: dealer, match: verdict.match }, accepted: [{ candidate: dealer, match: verdict.match }], refused: [], skipped: [] });
+        searches.push({
+          car,
+          chosen: { candidate: dealer, match: verdict.match },
+          accepted: [{ candidate: dealer, match: verdict.match }],
+          refused: [],
+          skipped: [],
+        });
         continue;
       }
       searches.push({
@@ -858,7 +910,11 @@ async function main(): Promise<number> {
             sourceUrl: search.chosen.candidate.sourceUrl,
           }
         : null,
-      accepted: search.accepted.map((a) => ({ title: a.candidate.title, match: a.match, licence: a.candidate.licenseRaw })),
+      accepted: search.accepted.map((a) => ({
+        title: a.candidate.title,
+        match: a.match,
+        licence: a.candidate.licenseRaw,
+      })),
       refused: search.refused,
       skipped: search.skipped,
     })),
@@ -884,7 +940,13 @@ async function main(): Promise<number> {
       writeFileSync(PHOTOS_PATH, photoModule(photos));
     };
 
-    const applied: { car: string; title: string; sha256: string; files: string[]; fallback: boolean }[] = [];
+    const applied: {
+      car: string;
+      title: string;
+      sha256: string;
+      files: string[];
+      fallback: boolean;
+    }[] = [];
     const failures: { car: string; reason: string }[] = [];
 
     for (const search of withPhoto) {
@@ -897,8 +959,19 @@ async function main(): Promise<number> {
           search.chosen.match,
           retrievedAt,
         );
-        const registryEntryValue = registryEntry(search.car, search.chosen.candidate, search.chosen.match, retrievedAt);
-        const record = licenceRecord(search.car, search.chosen.candidate, search.chosen.match, retrievedAt, files);
+        const registryEntryValue = registryEntry(
+          search.car,
+          search.chosen.candidate,
+          search.chosen.match,
+          retrievedAt,
+        );
+        const record = licenceRecord(
+          search.car,
+          search.chosen.candidate,
+          search.chosen.match,
+          retrievedAt,
+          files,
+        );
 
         const registryIndex = registry.assets.findIndex((a) => a.id === registryEntryValue.id);
         if (registryIndex > -1) registry.assets[registryIndex] = registryEntryValue;
@@ -912,14 +985,27 @@ async function main(): Promise<number> {
         if (photoIndex > -1) photos.photos[photoIndex] = entry;
         else photos.photos.push(entry);
 
-        applied.push({ car: label, title: search.chosen.candidate.title, sha256, files, fallback: usedFallback });
+        applied.push({
+          car: label,
+          title: search.chosen.candidate.title,
+          sha256,
+          files,
+          fallback: usedFallback,
+        });
         persist();
-        console.log(`applied: ${label} <- ${search.chosen.candidate.title}${usedFallback ? " (the source's own smaller rendering)" : ''}`);
+        console.log(
+          `applied: ${label} <- ${search.chosen.candidate.title}${usedFallback ? " (the source's own smaller rendering)" : ''}`,
+        );
       } catch (error) {
         /* One source refusing a file does not abandon the other cars: the
            failure is recorded with its reason and the car keeps its placeholder. */
-        failures.push({ car: label, reason: error instanceof Error ? error.message : String(error) });
-        console.log(`failed:  ${label} — ${error instanceof Error ? error.message : String(error)}`);
+        failures.push({
+          car: label,
+          reason: error instanceof Error ? error.message : String(error),
+        });
+        console.log(
+          `failed:  ${label} — ${error instanceof Error ? error.message : String(error)}`,
+        );
       }
       /* Wikimedia throttles a burst: a short pause between files is cheaper than
          a 429 and a retry. */
@@ -947,15 +1033,20 @@ async function main(): Promise<number> {
       console.log(
         `  ${chosen ? 'OK  ' : 'none'} ${car.car.make} ${car.car.model} ${car.car.modelYear ?? ''}`.trimEnd() +
           (chosen ? ` | ${chosen.licence} | ${chosen.match} | ${chosen.title}` : '') +
-          (car.skipped.length > 0 ? ` | skipped: ${car.skipped.map((s) => s.source).join(', ')}` : ''),
+          (car.skipped.length > 0
+            ? ` | skipped: ${car.skipped.map((s) => s.source).join(', ')}`
+            : ''),
       );
     }
-    console.log(`manifest: docs/reports/wp59-real-images.json${apply ? '; registries updated' : ' (plan only: pass --apply to download and register)'}`);
+    console.log(
+      `manifest: docs/reports/wp59-real-images.json${apply ? '; registries updated' : ' (plan only: pass --apply to download and register)'}`,
+    );
   }
   return 0;
 }
 
-const invokedDirectly = process.argv[1] !== undefined && /real-image-pipeline\.(ts|js)$/.test(process.argv[1]);
+const invokedDirectly =
+  process.argv[1] !== undefined && /real-image-pipeline\.(ts|js)$/.test(process.argv[1]);
 if (invokedDirectly) {
   main().then(
     (code) => process.exit(code),

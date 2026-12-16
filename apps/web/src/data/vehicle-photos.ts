@@ -12,19 +12,21 @@ export type StoredVehiclePhoto = {
   sourceUrl: string;
 };
 
-export const VEHICLE_PHOTO_NOTE = "Written by scripts/images/real-image-pipeline.ts (order 058 WP59). One entry per catalogue car that has a licensed photograph; a car with no entry draws the neutral placeholder. The page shows a picture only when the database marks its asset displayed, so an entry here is a record, not a decision.";
+export const VEHICLE_PHOTO_NOTE =
+  'Written by scripts/images/real-image-pipeline.ts (order 058 WP59). One entry per catalogue car that has a licensed photograph; a car with no entry draws the neutral placeholder. The page shows a picture only when the database marks its asset displayed, so an entry here is a record, not a decision.';
 
 export const VEHICLE_PHOTOS: StoredVehiclePhoto[] = [
   {
-    "key": "ford/mustang/2024",
-    "assetId": "img-real-ford-mustang",
-    "src": "/images/vehicles/real/840/ford-mustang-efecbdea.jpg",
-    "srcSet": "/images/vehicles/real/840/ford-mustang-efecbdea.jpg 840w",
-    "width": 840,
-    "height": 560,
-    "licence": "CC BY 4.0",
-    "attribution": "OWS Photography",
-    "attributionRequired": true,
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_Mustang_Convertible_(S650)_Washington_DC_Metro_Area,_USA.jpg"
-  }
+    key: 'ford/mustang/2024',
+    assetId: 'img-real-ford-mustang',
+    src: '/images/vehicles/real/840/ford-mustang-efecbdea.jpg',
+    srcSet: '/images/vehicles/real/840/ford-mustang-efecbdea.jpg 840w',
+    width: 840,
+    height: 560,
+    licence: 'CC BY 4.0',
+    attribution: 'OWS Photography',
+    attributionRequired: true,
+    sourceUrl:
+      'https://commons.wikimedia.org/wiki/File:Ford_Mustang_Convertible_(S650)_Washington_DC_Metro_Area,_USA.jpg',
+  },
 ];

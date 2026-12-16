@@ -56,19 +56,28 @@ describe('assessCandidate', () => {
   });
 
   it('refuses an AI-generated picture, whatever its licence says', () => {
-    const verdict = assessCandidate(goodCandidate({ title: 'AI-generated Toyota GR86 render.jpg' }), GR86);
+    const verdict = assessCandidate(
+      goodCandidate({ title: 'AI-generated Toyota GR86 render.jpg' }),
+      GR86,
+    );
     assert.equal(verdict.ok, false);
     assert.match(verdict.ok === false ? verdict.reason : '', /AI-generated/);
   });
 
   it('refuses a picture described as machine-generated even when the title looks clean', () => {
-    const verdict = assessCandidate(goodCandidate({ description: 'made with midjourney, no camera' }), GR86);
+    const verdict = assessCandidate(
+      goodCandidate({ description: 'made with midjourney, no camera' }),
+      GR86,
+    );
     assert.equal(verdict.ok, false);
     assert.match(verdict.ok === false ? verdict.reason : '', /AI-generated/);
   });
 
   it('refuses a Google Images or Pinterest result by host', () => {
-    for (const host of ['https://www.google.com/imgres?q=gr86', 'https://i.pinimg.com/originals/x.jpg']) {
+    for (const host of [
+      'https://www.google.com/imgres?q=gr86',
+      'https://i.pinimg.com/originals/x.jpg',
+    ]) {
       const verdict = assessCandidate(goodCandidate({ sourceUrl: host }), GR86);
       assert.equal(verdict.ok, false, host);
     }
@@ -93,13 +102,19 @@ describe('assessCandidate', () => {
   });
 
   it('refuses CC-BY with no author credit, because the licence requires one', () => {
-    const verdict = assessCandidate(goodCandidate({ licenseRaw: 'CC BY 4.0', attribution: '' }), GR86);
+    const verdict = assessCandidate(
+      goodCandidate({ licenseRaw: 'CC BY 4.0', attribution: '' }),
+      GR86,
+    );
     assert.equal(verdict.ok, false);
     assert.match(verdict.ok === false ? verdict.reason : '', /author credit/);
   });
 
   it('accepts CC-BY when the author is recorded', () => {
-    const verdict = assessCandidate(goodCandidate({ licenseRaw: 'CC BY 4.0', attribution: 'OWS Photography' }), GR86);
+    const verdict = assessCandidate(
+      goodCandidate({ licenseRaw: 'CC BY 4.0', attribution: 'OWS Photography' }),
+      GR86,
+    );
     assert.equal(verdict.ok, true);
   });
 
@@ -129,7 +144,10 @@ describe('assessCandidate', () => {
   });
 
   it('refuses a licence the source may not serve', () => {
-    const verdict = assessCandidate(goodCandidate({ source: 'wikimedia', licenseRaw: 'Pexels License' }), GR86);
+    const verdict = assessCandidate(
+      goodCandidate({ source: 'wikimedia', licenseRaw: 'Pexels License' }),
+      GR86,
+    );
     assert.equal(verdict.ok, false);
     assert.match(verdict.ok === false ? verdict.reason : '', /may serve/);
   });
@@ -140,7 +158,10 @@ describe('assessCandidate', () => {
   });
 
   it('refuses a photograph of a different car', () => {
-    const verdict = assessCandidate(goodCandidate({ title: '2022 Toyota Corolla front.jpg' }), GR86);
+    const verdict = assessCandidate(
+      goodCandidate({ title: '2022 Toyota Corolla front.jpg' }),
+      GR86,
+    );
     assert.equal(verdict.ok, false);
     assert.match(verdict.ok === false ? verdict.reason : '', /not an exact match/);
   });
@@ -170,7 +191,10 @@ describe('matchOf', () => {
   });
 
   it('does not accept a generation code that belongs to another car', () => {
-    assert.equal(matchOf(goodCandidate({ statedYear: null }), { ...GR86, generationCode: 'FL5' }), null);
+    assert.equal(
+      matchOf(goodCandidate({ statedYear: null }), { ...GR86, generationCode: 'FL5' }),
+      null,
+    );
   });
 });
 
@@ -191,8 +215,14 @@ describe('statedYears', () => {
 
 describe('rankCandidates', () => {
   it('prefers the exact match over the generation match', () => {
-    const exact = { candidate: goodCandidate({ title: '2022 Toyota GR86 a.jpg' }), match: 'exact' as const };
-    const generation = { candidate: goodCandidate({ title: '2025 Toyota GR86 b.jpg' }), match: 'generation' as const };
+    const exact = {
+      candidate: goodCandidate({ title: '2022 Toyota GR86 a.jpg' }),
+      match: 'exact' as const,
+    };
+    const generation = {
+      candidate: goodCandidate({ title: '2025 Toyota GR86 b.jpg' }),
+      match: 'generation' as const,
+    };
     assert.equal(rankCandidates([generation, exact])[0], exact);
   });
 
@@ -244,7 +274,12 @@ describe('the registry entries', () => {
   });
 
   it('names CC-BY for a CC-BY picture', () => {
-    const entry = registryEntry(GR86, goodCandidate({ licenseRaw: 'CC BY 4.0' }), 'exact', '2026-12-16');
+    const entry = registryEntry(
+      GR86,
+      goodCandidate({ licenseRaw: 'CC BY 4.0' }),
+      'exact',
+      '2026-12-16',
+    );
     assert.match(entry.reason, /CC-BY/);
   });
 });

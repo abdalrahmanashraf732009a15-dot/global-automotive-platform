@@ -13,12 +13,12 @@ files deleted, records kept and quarantined.
 
 ## Sources, and what each one may serve
 
-| Source              | Licence it may serve                             | Condition recorded in the pipeline                                  |
-| ------------------- | ------------------------------------------------ | ------------------------------------------------------------------- |
-| Official dealer     | `proprietary-source`                             | a written permission per car: who, when, and the document's URL     |
-| Wikimedia Commons   | CC0, CC-BY, public domain                        | the licence gate runs before any download                           |
-| Pexels              | Pexels License                                   | exact match only; `PEXELS_API_KEY` (not configured in this repository) |
-| Unsplash            | Unsplash License                                 | exact match only; `UNSPLASH_ACCESS_KEY` (not configured)            |
+| Source            | Licence it may serve      | Condition recorded in the pipeline                                     |
+| ----------------- | ------------------------- | ---------------------------------------------------------------------- |
+| Official dealer   | `proprietary-source`      | a written permission per car: who, when, and the document's URL        |
+| Wikimedia Commons | CC0, CC-BY, public domain | the licence gate runs before any download                              |
+| Pexels            | Pexels License            | exact match only; `PEXELS_API_KEY` (not configured in this repository) |
+| Unsplash          | Unsplash License          | exact match only; `UNSPLASH_ACCESS_KEY` (not configured)               |
 
 Refused by name and by rule: AI-generated pictures (title, description or credit carrying an AI
 marker), Google Images, Pinterest, the other search-result hosts, CC BY-SA, the non-commercial and
@@ -37,13 +37,13 @@ larger file.
 
 ## What ran
 
-| Car                | Result            | Licence     | Photograph                                                   |
-| ------------------ | ----------------- | ----------- | ------------------------------------------------------------ |
-| Ford Mustang 2024  | applied           | CC BY 4.0   | `File:Ford Mustang Convertible (S650) Washington DC Metro Area, USA.jpg`, OWS Photography |
-| Honda CR-V 2024    | sourced, pending  | CC BY 4.0   | Commons, 6th generation (`RS` is the catalogue's code)        |
-| Honda Civic Type R 2023 | sourced, pending | CC BY 4.0 | `File:Honda Civic Type R (FL5) …`                          |
-| Toyota GR86 2022   | sourced, pending  | CC0         | `File:2025 Toyota GR86 RZ.jpg` (ZN8 generation, 2025 build)   |
-| Mazda MX-5 Miata 2024 | **no match**   | —           | Commons serves only CC BY-SA for this model, which is refused |
+| Car                     | Result           | Licence   | Photograph                                                                                |
+| ----------------------- | ---------------- | --------- | ----------------------------------------------------------------------------------------- |
+| Ford Mustang 2024       | applied          | CC BY 4.0 | `File:Ford Mustang Convertible (S650) Washington DC Metro Area, USA.jpg`, OWS Photography |
+| Honda CR-V 2024         | sourced, pending | CC BY 4.0 | Commons, 6th generation (`RS` is the catalogue's code)                                    |
+| Honda Civic Type R 2023 | sourced, pending | CC BY 4.0 | `File:Honda Civic Type R (FL5) …`                                                         |
+| Toyota GR86 2022        | sourced, pending | CC0       | `File:2025 Toyota GR86 RZ.jpg` (ZN8 generation, 2025 build)                               |
+| Mazda MX-5 Miata 2024   | **no match**     | —         | Commons serves only CC BY-SA for this model, which is refused                             |
 
 The run applies one picture per pass and stops on a Wikimedia rate limit (HTTP 429) rather than
 retrying into it; the pipeline is resumable per car and writes its registries after every picture,
@@ -57,13 +57,13 @@ three hundred, and it would be dishonest to write a bigger number.
 
 ## The AI pictures
 
-| What                              | Before                          | After                                                    |
-| --------------------------------- | ------------------------------- | -------------------------------------------------------- |
+| What                                  | Before                         | After                                                    |
+| ------------------------------------- | ------------------------------ | -------------------------------------------------------- |
 | `apps/web/public/images/vehicles/ai/` | 5 renders × 3 sizes + manifest | deleted (15 files, one manifest)                         |
-| `img-vehicle-ai-renders` record   | `not_displayed`, 5 files        | `archived`, `not_displayed`, `files: []`, deletion note  |
-| `media_assets` row                | `draft`, `not_displayed`        | `archived`, `not_displayed`, reason = owner decision     |
-| Display guard                     | allowed PROJECT-GENERATED       | refuses an AI storage key outright (migration 0029)      |
-| UI                                | "illustrative render" labels    | removed (both locales), `imageIllustrative` flag removed  |
+| `img-vehicle-ai-renders` record       | `not_displayed`, 5 files       | `archived`, `not_displayed`, `files: []`, deletion note  |
+| `media_assets` row                    | `draft`, `not_displayed`       | `archived`, `not_displayed`, reason = owner decision     |
+| Display guard                         | allowed PROJECT-GENERATED      | refuses an AI storage key outright (migration 0029)      |
+| UI                                    | "illustrative render" labels   | removed (both locales), `imageIllustrative` flag removed |
 
 The record is kept rather than deleted, the way `img-design-reference-crops` was kept: a removal
 that leaves no trace is a removal someone repeats by accident.
@@ -88,18 +88,18 @@ that leaves no trace is a removal someone repeats by accident.
 A Postgres 16 instance was built in the sandbox (contrib `pg_trgm` and `unaccent` compiled from
 source), the full migration chain applied and the seed run.
 
-| Check                                   | Result                                                        |
-| --------------------------------------- | ------------------------------------------------------------- |
-| `pnpm db:migrate:deploy`                | 25 migrations applied (through `0029_ai_images_not_displayed`) |
-| AI row marked `displayed` by hand       | refused by `trg_media_display_guard`: "an AI-generated picture cannot be displayed" |
-| `pnpm db:rollback:test`                 | PASS — up, down, up gives an identical schema (76 tables)      |
-| `pnpm db:seed`                          | 17 pictures reconciled (16 records + the licensed photograph)  |
-| `pnpm validate:image-registry`          | PASS — 17 records, database and registry agree                 |
-| `pnpm check:licenses`                   | PASS — 220 asset files, 225 paths, 37 records typed            |
-| `pnpm test:images`                      | PASS — 68 tests (33 of them this package's gate)               |
-| `pnpm typecheck`                        | PASS — all packages and every script project                   |
-| `photo-coverage.test.mjs`               | PASS — 8 tests, including "no AI-generated picture is left"    |
-| `pnpm i18n:check`                       | PASS — 1281 strings, ar/en parity                              |
+| Check                             | Result                                                                              |
+| --------------------------------- | ----------------------------------------------------------------------------------- |
+| `pnpm db:migrate:deploy`          | 25 migrations applied (through `0029_ai_images_not_displayed`)                      |
+| AI row marked `displayed` by hand | refused by `trg_media_display_guard`: "an AI-generated picture cannot be displayed" |
+| `pnpm db:rollback:test`           | PASS — up, down, up gives an identical schema (76 tables)                           |
+| `pnpm db:seed`                    | 17 pictures reconciled (16 records + the licensed photograph)                       |
+| `pnpm validate:image-registry`    | PASS — 17 records, database and registry agree                                      |
+| `pnpm check:licenses`             | PASS — 220 asset files, 225 paths, 37 records typed                                 |
+| `pnpm test:images`                | PASS — 68 tests (33 of them this package's gate)                                    |
+| `pnpm typecheck`                  | PASS — all packages and every script project                                        |
+| `photo-coverage.test.mjs`         | PASS — 8 tests, including "no AI-generated picture is left"                         |
+| `pnpm i18n:check`                 | PASS — 1281 strings, ar/en parity                                                   |
 
 Jobs that could not run here: the GitHub Actions container jobs (they cannot pull `postgres:16` or
 `redis:7` from Docker Hub on this runner, a registry-side block that fails before the first step on

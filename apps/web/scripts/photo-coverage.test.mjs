@@ -167,7 +167,9 @@ test('the picture files stay on disk at their declared size, ready for a licence
 
 test('no photograph file sits in the folder unclaimed', () => {
   const claimed = new Set(allVehiclePhotos().map(({ photo }) => path.basename(photo.src)));
-  const onDisk = existsSync(photoDir) ? readdirSync(photoDir).filter((f) => f.endsWith('.jpg')) : [];
+  const onDisk = existsSync(photoDir)
+    ? readdirSync(photoDir).filter((f) => f.endsWith('.jpg'))
+    : [];
   const orphans = onDisk.filter((f) => !claimed.has(f));
   assert.deepEqual(orphans, [], `files no car claims: ${orphans.join(', ')}`);
 });

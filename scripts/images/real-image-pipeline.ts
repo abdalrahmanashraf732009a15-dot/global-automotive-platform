@@ -565,7 +565,6 @@ export function readDealerPermissions(path: string): DealerPhotoPermission[] {
 /* The registry entries a picture needs                                      */
 /* ------------------------------------------------------------------------- */
 
-
 /** The asset id a catalogue model's photograph is recorded under. */
 export function assetIdFor(car: CarIdentity): string {
   return `img-real-${car.slug}`;

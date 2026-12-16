@@ -122,7 +122,7 @@ SELECT expect_reject('compatibility_records: no scope',
 SELECT expect_reject('compatibility_records: two scopes',
  $$INSERT INTO compatibility_records (product_id,generation_id,trim_id) VALUES ('40000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000004','30000000-0000-0000-0000-000000000007')$$);
 SELECT expect_accept('compatibility_records: exactly one scope',
- $$INSERT INTO compatibility_records (product_id,generation_id) VALUES ('40000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000004')$$);
+ $$INSERT INTO compatibility_records (product_id,generation_id,source_id,source_url,source_fetched_at) VALUES ('40000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=1','2026-12-16')$$);
 SELECT expect_reject('product_reviews: rating 0',
  $$INSERT INTO product_reviews (product_id,user_id,rating) VALUES ('40000000-0000-0000-0000-000000000003','00000000-0000-0000-0000-000000000001',0)$$);
 SELECT expect_reject('product_reviews: rating 6',
@@ -406,14 +406,15 @@ FROM (VALUES
 JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
 
 -- W1-W5 are verified for this generation; W6 is verified for a different one; W7 has none.
--- 0010 requires a verified row to name who verified it and when (ck_compat_verified_fields).
-INSERT INTO compatibility_records (product_id,generation_id) VALUES
- ('80000000-0000-0000-0000-000000000021','30000000-0000-0000-0000-000000000004'),
- ('80000000-0000-0000-0000-000000000022','30000000-0000-0000-0000-000000000004'),
- ('80000000-0000-0000-0000-000000000023','30000000-0000-0000-0000-000000000004'),
- ('80000000-0000-0000-0000-000000000024','30000000-0000-0000-0000-000000000004'),
- ('80000000-0000-0000-0000-000000000025','30000000-0000-0000-0000-000000000004'),
- ('80000000-0000-0000-0000-000000000026','80000000-0000-0000-0000-000000000001');
+-- 0010 requires a verified row to name who verified it and when (ck_compat_verified_fields),
+-- and 0028 requires a row above unverified to name its source, its page and the day it was read.
+INSERT INTO compatibility_records (product_id,generation_id,source_id,source_url,source_fetched_at) VALUES
+ ('80000000-0000-0000-0000-000000000021','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=21','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000022','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=22','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000023','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=23','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000024','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=24','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000025','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=25','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000026','80000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=26','2026-12-16');
 SELECT fn_approve_verified('compatibility_records', id, 90,
  '00000000-0000-0000-0000-000000000001','constraint-test fixture') FROM compatibility_records;
 
@@ -506,8 +507,10 @@ FROM (VALUES
 ) AS x(pid, code, num, txt)
 JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
 
-INSERT INTO compatibility_records (product_id,generation_id)
-SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid
+INSERT INTO compatibility_records (product_id,generation_id,source_id,source_url,source_fetched_at)
+SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid,
+       '40000000-0000-0000-0000-0000000000aa'::uuid,
+       'https://example.test/constraint-fixture#page=2', '2026-12-16'::date
 FROM (VALUES ('80000000-0000-0000-0000-000000000041'::uuid),
              ('80000000-0000-0000-0000-000000000042'::uuid),
              ('80000000-0000-0000-0000-000000000043'::uuid),

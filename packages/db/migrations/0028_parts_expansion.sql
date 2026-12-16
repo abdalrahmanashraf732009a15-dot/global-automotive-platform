@@ -20,14 +20,13 @@
 -- per order 056 (rule 15: no 0027 outside WP42; rule 16: no 0028 outside WP44).
 -- See D18 in docs/architecture/decisions.md for the policy.
 --
--- Why the provenance check is NOT VALID. Every row the parts pipeline writes
--- carries the page it was read from, but the constraint suite and the API tests
--- verify fitment fixtures through `fn_approve_verified` without a page, and a
--- VALID check would refuse those rows and take two suites red for a reason that
--- has nothing to do with this work package. NOT VALID still refuses every new
--- insert and every update, which is what stops the next unsourced fitment. The
--- fixtures are named M2 debt in the report, not a silent hole - the same call
--- 0022 made for `products`.
+-- Why the provenance check is NOT VALID. A database that already holds a
+-- fitment verified before this migration cannot satisfy it, and a VALID check
+-- would refuse to be created there and stop the migration rather than leave the
+-- old rows standing. NOT VALID still refuses every new insert and every update,
+-- so no unsourced fitment can be written from here on. The constraint suite's
+-- fitment fixtures now name a source, a page and a fetch day, which is the same
+-- move 0023 made for the product fixtures.
 --
 -- Why four indexes instead of one. `ck_compat_exactly_one_scope` (0001) says a
 -- record names exactly one of generation, production year, trim or vehicle

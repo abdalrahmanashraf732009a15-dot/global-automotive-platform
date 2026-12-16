@@ -112,8 +112,10 @@ that job is the check that `0028` applies and reverses cleanly.
 
 ## M2 debt this package names rather than hides
 
-- The constraint suite and the API tests verify fitment fixtures through `fn_approve_verified` with
-  no page, so `ck_compat_provenance` is `NOT VALID` on `compatibility_records`, exactly as
-  `ck_products_provenance` was in 0022. Those fixtures need a `data_sources` row and a page.
+- `ck_compat_provenance` is `NOT VALID` on `compatibility_records`: a database that already holds a
+  verified fitment from before 0028 cannot satisfy it, and a VALID check would stop the migration
+  there rather than let the old rows stand. Every new insert and every update is still refused. The
+  constraint suite's fitment fixtures now carry a source, a page and a fetch day, which is what made
+  the suite green again after the first CI run on this branch.
 - `data/parts/` does not exist: the feed lives in `scripts/parts/feeds/` because the dataset tools
   own `data/` and regenerate it.

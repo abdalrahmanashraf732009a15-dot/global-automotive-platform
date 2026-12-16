@@ -36,20 +36,31 @@ export class ListVehiclesDto {
   @Matches(/^[a-z0-9-]+$/, { message: 'body must be a lowercase slug' })
   body?: string;
 
-  @ApiPropertyOptional({ description: 'Market code, for example "US" or "EU"', maxLength: 2 })
+  /* Egypt only (order 060 WP55). The catalogue has one market and no market
+     dimension, so the service does not read this parameter: ?market=SA and ?market=EG
+     answer with the same catalogue. The field stays accepted, and ignored, so a
+     bookmarked or crawled link that carries a market is answered instead of refused,
+     and its shape is still validated. */
+  @ApiPropertyOptional({
+    deprecated: true,
+    description:
+      'Ignored. The catalogue has one market (Egypt, order 060 WP55) and the service does not read this parameter.',
+    maxLength: 2,
+  })
   @IsOptional()
   @IsString()
   @Matches(/^[A-Z]{2}$/, { message: 'market must be a two-letter ISO country or region code' })
   market?: string;
 
-  /* The pre-0006 band, kept so an old link still answers. It is not applied: its
-     bands ("under-50", "50-100", "over-100") are bare thousands with no currency,
-     and a configuration carries an amount in its own market's money (migration
-     0006), so 40,000 EGP and 40,000 EUR would be counted as the same number. The
-     response says the band was not applied instead of returning an empty list that
-     would read as "no car matches". The band that does apply is priceMin and
-     priceMax with currency, below. */
-  @ApiPropertyOptional({ enum: ['under-50', '50-100', 'over-100'] })
+  /* No price filter (order 060 WP56). A price band, a currency and the old band
+     names are accepted from an old link and ignored: the catalogue publishes no
+     amount, so there is nothing to compare one with. They are not read by the
+     service, and no response carries a price. */
+  @ApiPropertyOptional({
+    deprecated: true,
+    description: 'Ignored. No price is published (order 060 WP56).',
+    enum: ['under-50', '50-100', 'over-100'],
+  })
   @IsOptional()
   @IsIn(['under-50', '50-100', 'over-100'])
   price?: string;
@@ -85,13 +96,9 @@ export class ListVehiclesDto {
   @MaxLength(32)
   transmission?: string;
 
-  /* A price band compares like with like only inside one currency: a configuration
-     carries an amount in its own market's money (migration 0006), so a band across
-     markets would add EGP to EUR. currency is therefore required whenever either
-     end of the band is given, and the service refuses the band without it instead
-     of answering with a list that compared two currencies. */
   @ApiPropertyOptional({
-    description: 'Price currency code the band is expressed in, for example "EGP"',
+    deprecated: true,
+    description: 'Ignored. No price is published (order 060 WP56).',
     maxLength: 3,
   })
   @IsOptional()
@@ -100,8 +107,9 @@ export class ListVehiclesDto {
   currency?: string;
 
   @ApiPropertyOptional({
+    deprecated: true,
     minimum: 0,
-    description: 'Lowest price_amount to keep, in currency. Requires currency.',
+    description: 'Ignored. No price is published (order 060 WP56).',
   })
   @IsOptional()
   @Type(() => Number)
@@ -111,8 +119,9 @@ export class ListVehiclesDto {
   priceMin?: number;
 
   @ApiPropertyOptional({
+    deprecated: true,
     minimum: 0,
-    description: 'Highest price_amount to keep, in currency. Requires currency.',
+    description: 'Ignored. No price is published (order 060 WP56).',
   })
   @IsOptional()
   @Type(() => Number)
@@ -121,11 +130,14 @@ export class ListVehiclesDto {
   @Max(1_000_000_000)
   priceMax?: number;
 
+  /* The price orders are gone (order 060 WP56) and an old link that carries one is
+     answered in the catalogue order instead of being refused: a sort is not a
+     filter, and falling back changes what the visitor sees rather than hiding it. */
   @ApiPropertyOptional({
     enum: ['make', 'price-asc', 'price-desc', 'year-desc', 'year-asc', 'power-desc'],
     default: 'make',
     description:
-      'Order of the page. "make" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero.',
+      'Order of the page. "make" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero. The price orders are retired and answer in the catalogue order.',
   })
   @IsOptional()
   @IsIn(['make', 'price-asc', 'price-desc', 'year-desc', 'year-asc', 'power-desc'])

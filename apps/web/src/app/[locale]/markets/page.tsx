@@ -42,6 +42,11 @@ export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
 }
 
+/* The markets are counted from the catalogue, which is the API's, so the page is
+   rendered per request: a build with no API must not bake a page of zeros, and a
+   request with no API fails to the error boundary rather than reading a file. */
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({
   params,
 }: {

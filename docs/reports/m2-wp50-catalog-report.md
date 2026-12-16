@@ -77,12 +77,30 @@ not in the API's records today, and the pages now say so rather than filling the
   "not published by the manufacturer" line for the first, and draws no tile for
   the rest, which is the rule the page already followed for missing figures.
 
+## Rendering
+
+The home page, the markets page and the compare page used to be baked at build
+time from the file. They now read the API on every request (`dynamic =
+'force-dynamic'`): a build with no API would otherwise bake a page of zeros, and
+the deployment that builds the web app has no API of its own. A request with no
+API fails to the error boundary, which is the rule this package is built on; the
+page never reads a file instead. `cars`, the car page and `search` keep the states
+they already had (an "unavailable" block, a timeout block, and 60 s revalidation).
+
 ## Local gates
 
 `pnpm lint`, `pnpm format:check`, `pnpm typecheck` — all green on the head of this
-branch. `node --import tsx --test apps/web/tests/catalog.test.ts` — 5/5 against a
-live API. The hosted run on the pull request is the record for the jobs that need
-services (Database, API, compose, web build).
+branch. `next build` with no API reachable — green, and the three pages above come
+out dynamic rather than failing the build. With an API serving records, `/ar`,
+`/ar/markets`, `/ar/cars`, `/ar/cars/compare` and `/ar/cars/<id>` all render the
+API's rows (checked against a stand-in API server, since this machine has no
+Postgres).
+
+`node --import tsx --test apps/web/tests/catalog.test.ts` — 5/5 against a stand-in
+API server here. The hosted run on the pull request is the record for the five
+tests against the real seeded database, and for the jobs that need services
+(Database, API, compose, web build). The file-walking test also runs in the
+quality job, which needs no services.
 
 ## What this package does not do
 

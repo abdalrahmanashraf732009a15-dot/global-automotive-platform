@@ -10,7 +10,7 @@ import PageShell from '@/components/PageShell';
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
 }
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,

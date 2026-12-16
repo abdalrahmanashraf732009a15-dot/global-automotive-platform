@@ -27,6 +27,14 @@ type CarRow = VehicleSummary;
 
 const HERO_WORKSHOPS = (workshops as unknown as unknown[]).length;
 
+/* The catalogue is the API's, so this page is rendered per request instead of
+   being baked at build time. A build used to succeed without an API only because
+   the page read a committed file; baking an "unavailable" home page into the
+   deploy would be worse than rendering it when someone asks. When the API is down
+   at request time the page fails to the error boundary and never serves a file in
+   its place. */
+export const dynamic = 'force-dynamic';
+
 /* The eight slots the frame draws, filled by the marques that actually hold the
  * most cars: count first, then alphabetical by name so a tie never depends on
  * the order the records arrive in. Nothing is listed by hand, so the row stays

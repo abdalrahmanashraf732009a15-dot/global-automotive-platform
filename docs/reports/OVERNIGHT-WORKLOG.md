@@ -117,3 +117,7 @@ the gate still reads simulated LCP.
   cars page, not a threshold to relax; the last 8/8 green run is `925bb09`.
 - The web app has no `error.tsx` and no `loading.tsx`, and no `next/image` on the hero.
 - The sprint's own reports failed `format:check` at first and turned PR #70's lint job red; fixed.
+
+## sprint/verify-in-ci is ABANDONED (2026-12-08)
+
+sprint/verify-in-ci is ABANDONED. The sprint approach to verifying the dataset in CI was abandoned in favour of #75, ci(dataset): run verify.py on the committed dataset, which does the same job inside the workflow instead of on a side branch. sprint/verify-in-ci at fd73b63 is dead; sprint/verify-in-ci-2 at 9d9bfdd is #75's head. Recorded so the next reader does not resurrect the branch.

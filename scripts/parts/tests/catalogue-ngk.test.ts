@@ -158,7 +158,7 @@ describe('the WP44 feed gate', () => {
 
   it('refuses an invented part number', () => {
     const errors = validatePartFeeds([{ ...part, mpn: 'WP44-000001' }], []).errors;
-    assert.ok(errors.some((error) => error.includes('not a stock number')));
+    assert.ok(errors.some((error) => error.includes('not a part number this document prints')));
   });
 
   it('refuses a category outside the 100', () => {

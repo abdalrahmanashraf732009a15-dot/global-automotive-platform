@@ -47,8 +47,30 @@ report names the rows that rest on one signal.
 - **Social reach** has no accessible API (TikTok, YouTube, Instagram). Left null.
 - **The WP58 dealer catalogue** is on PR #245 (feat/m2-wp58-catalog-300, head 6bd563b2).
   The file on that branch, `apps/web/src/data/cars-pass.json`, holds 152 cars across six
-  markets, of which 26 are Egypt - not the 301-model Egyptian catalogue the brief described.
-  Recorded as a gap, not silently substituted.
+  markets, of which 26 are Egypt. That is not the 301-model Egyptian catalogue the brief
+  described, but it is most likely not a contradiction either: 301 is plausibly the
+  ingestion catalogue under `data/egypt` with its importer and migration, while
+  `cars-pass.json` is the legacy static snapshot that WP50 exists to stop reading. Open
+  question for the package owner to confirm with paths and counts. It is recorded here as
+  an open question and is not scored.
+
+## The top-50 enrichment, and the rule that goes with it
+
+The owner's ask is what young Egyptians love and modify, which volume does not measure. For
+ranks 1-50 only, three passes, in this order, and no re-rank until all three are done:
+
+1. **Google Trends, Egypt.** Per model, both the Arabic name and the English name, recorded
+   separately with the date. The report states which of the two would be used and why,
+   because the choice changes the number and hiding it would be the dishonest part.
+2. **Video.** Named Egyptian YouTube and TikTok channels with a video building that model,
+   with URL and date. Names, not counts.
+3. **Community and trade.** Egyptian Facebook groups for that model with their size where
+   it is visible, and tuning shops that list the model, each with URL and date.
+
+Evidence is recorded as names and links, in words: "three Egyptian channels build the
+Corolla" is the signal the owner asked for, and it survives scrutiny better than a
+synthetic index. Where a number is unavailable the qualitative evidence is recorded with its
+link rather than a null.
 
 ## Method
 

@@ -21,11 +21,11 @@ not a global best-seller list borrowed from another market.
 
 | Signal | Weight | What it is | Source | Read on |
 |---|---|---|---|---|
-| New-car sales rank 2025 | 0.40 | Ordinal rank of the model in Egyptian new light-vehicle sales for calendar 2025 | BestSellingCarsBlog, "Egypt Full Year 2025", 26 Feb 2026 | 17 Dec 2026 |
-| Used-marketplace listing volume | 0.60 | Number of live used listings for that model on Hatla2ee Egypt | eg.hatla2ee.com model page, "N Results" | 17 Dec 2026 |
+| New-car sales rank 2025 | 0.30 | Ordinal rank of the model in Egyptian new light-vehicle sales for calendar 2025 | BestSellingCarsBlog, "Egypt Full Year 2025", 26 Feb 2026 | 17 Dec 2026 |
+| Used-marketplace listing volume | 0.50 | Number of live used listings for that model on Hatla2ee Egypt | eg.hatla2ee.com model page, "N Results" | 17 Dec 2026 |
 | Google Trends, Egypt | 0.00 (missing) | Search interest per model | none available | - |
 | Social and video reach, Egypt | 0.00 (missing) | TikTok/YouTube/Instagram reach per model | none available | - |
-| Dealer catalogue (WP58) | 0.00 (missing) | Presence in the current Egyptian dealer catalogue | PR #245, branch feat/m2-wp58-catalog-300 | 17 Dec 2026 |
+| Dealer catalogue (WP58) | 0.20 | The model is in the current Egyptian dealer catalogue | PR #245, data/egypt/models/*.json (301 rows) | 17 Dec 2026 |
 
 Weights are renormalised per row over the signals that row actually has, so a row with one
 signal is not silently scored as if it had two. Every row carries `signals_used`, and the
@@ -45,14 +45,11 @@ report names the rows that rest on one signal.
 - **Google Trends** has no accessible API from this environment, and a browser pass is one
   model at a time. Left null rather than guessed.
 - **Social reach** has no accessible API (TikTok, YouTube, Instagram). Left null.
-- **The WP58 dealer catalogue** is on PR #245 (feat/m2-wp58-catalog-300, head 6bd563b2).
-  The file on that branch, `apps/web/src/data/cars-pass.json`, holds 152 cars across six
-  markets, of which 26 are Egypt. That is not the 301-model Egyptian catalogue the brief
-  described, but it is most likely not a contradiction either: 301 is plausibly the
-  ingestion catalogue under `data/egypt` with its importer and migration, while
-  `cars-pass.json` is the legacy static snapshot that WP50 exists to stop reading. Open
-  question for the package owner to confirm with paths and counts. It is recorded here as
-  an open question and is not scored.
+- **The WP58 dealer catalogue** is `data/egypt/models/*.json` on PR #245 (47 brand files,
+  301 rows, imported by `packages/db/scripts/import-egypt-catalogue.mjs`, validated by the
+  Database job). It is the current-market spine and is used here as a third signal.
+  `apps/web/src/data/cars-pass.json` on the same branch is the legacy static snapshot with
+  26 Egypt rows; WP50 removes its readers, so it is not evidence either way.
 
 ## The top-50 enrichment, and the rule that goes with it
 

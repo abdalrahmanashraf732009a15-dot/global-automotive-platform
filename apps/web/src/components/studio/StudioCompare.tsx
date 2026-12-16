@@ -48,11 +48,14 @@ export default function StudioCompare({
       >
         {on ? toggleOnLabel : toggleOffLabel}
       </button>
-      <dl className="studio-build-compare-list">
-        {changes.length === 0 ? (
-          <dd className="studio-build-compare-none">{noneLabel}</dd>
-        ) : (
-          changes.map((change) => (
+      {/* An empty <dl> with a lone <dd> is not a definition list: axe reports it as a
+          serious definition-list violation, and it was the one finding on this route in
+          both locales. The empty state is prose, so it is a paragraph. */}
+      {changes.length === 0 ? (
+        <p className="studio-build-compare-none">{noneLabel}</p>
+      ) : (
+        <dl className="studio-build-compare-list">
+          {changes.map((change) => (
             <div key={change.field} className="studio-build-compare-row" data-change={change.field}>
               <dt>{change.label}</dt>
               <dd>
@@ -63,9 +66,9 @@ export default function StudioCompare({
                 <span className="studio-build-compare-to">{change.to}</span>
               </dd>
             </div>
-          ))
-        )}
-      </dl>
+          ))}
+        </dl>
+      )}
       <p className="studio-build-compare-legend">
         {originalLabel} · {modifiedLabel} · {changeLabel}
       </p>

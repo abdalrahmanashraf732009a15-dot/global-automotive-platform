@@ -65,7 +65,7 @@ exists.
 - `pnpm lint` — clean.
 - `pnpm format:check` — clean.
 - `pnpm test:unit` — 142 pass, 0 fail (12 of them new).
-- `pnpm i18n:check` — 1163 strings, identical keys in ar and en, no literal text.
+- `pnpm i18n:check` — 1365 strings, identical keys in ar and en, no literal text.
 - `pnpm check:bidi` — clean.
 - `pnpm check:contrast` — 25 pairings pass.
 - `pnpm --filter @gap/web build` — compiles; `/[locale]/studio/build` is 5.85 kB, 109 kB

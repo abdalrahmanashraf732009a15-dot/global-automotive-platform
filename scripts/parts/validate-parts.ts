@@ -23,6 +23,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 import { ATE_DRUM_BRAKES } from './catalogue-ate.js';
+import { ATE_WEAR_PARTS } from './catalogue-ate-wear.js';
 import { CATEGORIES } from './categories.js';
 import { CATALOGUE, type FeedClaim, type FeedPart } from './catalogue-ngk.js';
 import { isIsoDate } from './provenance.js';
@@ -57,6 +58,14 @@ export const FEEDS: readonly FeedSource[] = [
     products: new URL('./feeds/ate-2026-drum-brakes-products.json', import.meta.url),
     claims: new URL('./feeds/ate-2026-drum-brakes-fitments.json', import.meta.url),
     // ATE prints `03.0137-0150.2`: two digits, a dot, four, a dash, four, a dot, one.
+    partNumber: /^\d{2}\.\d{4}-\d{4}\.\d$/,
+  },
+  {
+    sourceKey: ATE_WEAR_PARTS.key,
+    documentUrl: ATE_WEAR_PARTS.url,
+    products: new URL('./feeds/ate-2017-wear-products.json', import.meta.url),
+    claims: new URL('./feeds/ate-2017-wear-fitments.json', import.meta.url),
+    // Same ATE shape as the drum catalogue: `13.0460-7294.2`, `24.0122-0219.1`.
     partNumber: /^\d{2}\.\d{4}-\d{4}\.\d$/,
   },
 ];

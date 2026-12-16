@@ -188,3 +188,38 @@ The three most aggressively decimated card LODs (Porsche 930, BMW M4, Hilux) wer
 at 480x300 and compared against their full-size renders. All three hold up: panel gaps stay
 clean, the silhouette is intact, and the faceting is only visible on the Porsche's rear
 haunch. The check was done on pixels, not on a triangle count.
+
+### The rule, as decided (17 Dec 2026)
+
+Three tiers, and the middle one is the default:
+
+| Tier | What loads | When | Measured payload |
+|---|---|---|---|
+| Catalogue grid | the rendered PNG only | always | 0.30-0.47 MB per card |
+| Studio open | the studio LOD (512px textures) | when a visitor opens a car | 2.93-7.99 MB |
+| Full mesh | the undecimated GLB | only behind an explicit high-detail control, labelled as heavier in the UI | 14.0-41.6 MB |
+
+No welding of parts into one mesh to force a card GLB under a megabyte: the measurement
+showed it changes the model, and a model that has to be re-reviewed for a byte budget is
+the wrong trade. The PNG on the grid already solves the first load.
+
+### The interior survives the studio LOD
+
+The interior is the point of the studio - it is what gets modified - so the decimation was
+checked against it, not only against the silhouette.
+
+| Model | Interior check on the studio LOD |
+|---|---|
+| BMW M4 (F82) | verified by eye: steering wheel with badge, dash, centre console, shifter, red leather and carbon trim all intact; 49,190 of 113,133 interior triangles kept (43%) |
+| Honda S800 | verified by eye: dash, HONDA radio, gear lever and handbrake all present; leather grain slightly smoothed |
+| Toyota Hilux 2022 | verified by eye: seats, headrests and dash intact; 95,675 of 344,709 interior triangles kept (28%) |
+| Toyota Corolla Levin AE92 | named interior parts keep 72% of their triangles (5,734 of 7,954); the cabin is not visible from the review camera |
+| Porsche 911 (930) Turbo | not verifiable in this viewer: the cabin renders unlit black on both the full mesh and the LOD. The ratio is conservative (0.5, 126,687 of 241,260 triangles kept) |
+| BMW M3 (E30) | same as above; ratio 0.85, 79,865 of 117,261 triangles kept |
+
+Two models therefore still need a look inside before they are attached to a car, in a
+viewer whose interior surfaces are lit from inside. The other four are settled.
+
+The M4 and Hilux keep only 43% and 28% of their interior triangles and still read as intact,
+which is the useful lesson: triangle share is not the measure of whether an interior can be
+edited. The seats and dashboard that survive are the ones the camera sees.

@@ -47,6 +47,62 @@ describe('the service-centre list', () => {
     assert.ok(result.errors.some((error) => error.includes('unregistered source')));
   });
 
+  it('refuses a phone number the page does not print', () => {
+    const broken = [{ ...VERIFIED_CENTERS[0]!, phone: '16551' }, ...VERIFIED_CENTERS.slice(1)];
+    const result = validateCenters(broken, PLACEHOLDERS);
+    assert.equal(result.ok, false);
+    assert.ok(result.errors.some((error) => error.includes('is not what the page says')));
+  });
+
+  it('refuses a value with no sentence from the page behind it', () => {
+    const first = VERIFIED_CENTERS[0]!;
+    const broken = [
+      { ...first, phone: '16550', pageStates: { ...first.pageStates, phone: null } },
+      ...VERIFIED_CENTERS.slice(1),
+    ];
+    const result = validateCenters(broken, PLACEHOLDERS);
+    assert.equal(result.ok, false);
+    assert.ok(
+      result.errors.some((error) => error.includes('has no sentence from the page behind it')),
+    );
+  });
+
+  it("refuses a city the page does not name, and a website on another brand's host", () => {
+    const first = VERIFIED_CENTERS[0]!;
+    const withCity = [{ ...first, city: 'Alexandria' }, ...VERIFIED_CENTERS.slice(1)];
+    assert.ok(
+      validateCenters(withCity, PLACEHOLDERS).errors.some((error) =>
+        error.includes('is not what the page says'),
+      ),
+    );
+
+    const withWebsite = [
+      { ...first, website: 'https://www.kia.com.eg/dealers' },
+      ...VERIFIED_CENTERS.slice(1),
+    ];
+    assert.ok(
+      validateCenters(withWebsite, PLACEHOLDERS).errors.some((error) =>
+        error.includes('is not on the page it was read from'),
+      ),
+    );
+  });
+
+  it('leaves a field null where the page says nothing, instead of filling it in', () => {
+    const blank = VERIFIED_CENTERS.filter((row) => row.city === null || row.phone === null);
+    assert.ok(blank.length > 0, 'expected at least one centre the pages do not fully state');
+    for (const row of blank) {
+      assert.equal(row.city, row.pageStates.city === null ? null : row.city);
+      assert.equal(row.phone, row.pageStates.phone === null ? null : row.phone);
+    }
+  });
+
+  it('writes every placeholder in Arabic and gives it nothing to contact', () => {
+    for (const row of PLACEHOLDERS) {
+      assert.match(row.nameAr, /\p{Script=Arabic}/u);
+      assert.deepEqual(Object.keys(row).sort(), ['city', 'code', 'market', 'name', 'nameAr']);
+    }
+  });
+
   it('refuses a market that is not one of the three launch markets', () => {
     const broken = [{ ...VERIFIED_CENTERS[0]!, market: 'FR' }, ...VERIFIED_CENTERS.slice(1)];
     const result = validateCenters(broken, PLACEHOLDERS);

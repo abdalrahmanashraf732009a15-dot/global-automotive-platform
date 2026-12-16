@@ -90,8 +90,10 @@ export const SOURCES: readonly SourceDefinition[] = [
     name: 'Toyota Egypt - showrooms and service centres',
     url: 'https://toyota.com.eg/en/locations',
     notes:
-      "Toyota Egypt's own locations page: the care-centre branches and the 16550 hotline. It lists " +
-      'branches by name and area; it does not publish a street address or coordinates per branch.',
+      "Toyota Egypt's own locations page: the care-centre branches, and the branch detail the page " +
+      'opens gives the street address, the hotline (16550 for the care centres) and the governorate. ' +
+      'Read on 2026-12-16; nothing from the page is reproduced beyond the name, the address, the ' +
+      'number and a one-line note written here.',
     licence: {
       licenseType: 'proprietary-source',
       commercialUseAllowed: false,
@@ -124,8 +126,9 @@ export const SOURCES: readonly SourceDefinition[] = [
     name: 'BMW Egypt - dealer locator',
     url: 'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
     notes:
-      'BMW Egypt lists its centres with area and service-centre hours, and the 19269 hotline. The ' +
-      'page names areas rather than street numbers for most centres.',
+      'BMW Egypt lists its centres with their addresses and service-centre hours, and one hotline, ' +
+      '19269, for the dealer network. It does not name a city for a centre and does not publish a ' +
+      "number of a centre's own, so those fields stay null on the rows read from it.",
     licence: {
       licenseType: 'proprietary-source',
       commercialUseAllowed: false,
@@ -140,8 +143,9 @@ export const SOURCES: readonly SourceDefinition[] = [
     name: 'Mitsubishi Egypt (Diamond Motors) - dealer locator',
     url: 'https://www.mitsubishimotors-eg.com/en/buy/dealer-locator',
     notes:
-      'Diamond Motors lists dealers with the services each one offers. Only the rows whose service ' +
-      'column includes Service are used here; a sales-only point is not a service centre.',
+      'Diamond Motors lists each dealer with its governorate, the services it offers, its address and ' +
+      'its contacts number (16606). Only the rows whose service column includes Service are used ' +
+      'here; a sales-only point is not a service centre.',
     licence: {
       licenseType: 'proprietary-source',
       commercialUseAllowed: false,

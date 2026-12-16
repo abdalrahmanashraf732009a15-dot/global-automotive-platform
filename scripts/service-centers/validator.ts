@@ -3,11 +3,15 @@
  * tests and a reviewer read the same rules.
  *
  * Two levels. `validateCenters` checks the list with no database at all: counts,
- * markets, duplicate names, and the two promises the table makes - a verified
- * centre names the page it came from and what was read there, and a placeholder
- * carries no contact data. `validateDatabaseRows` checks rows that came back out
- * of `service_centers`, which is how the seeder proves it wrote what it said it
- * wrote and how a later audit checks the table without trusting the seeder.
+ * markets, duplicate names, the two promises the table makes - a verified centre
+ * names the page it came from and what was read there, and a placeholder carries
+ * no contact data - and one more: every value a centre carries is one the page
+ * says. That last rule is what makes "checked, not copied" mechanical. A row
+ * cannot gain a phone number, an address, a city or a website that the quoted
+ * sentence does not contain, and a field the page does not state has to be null.
+ * `validateDatabaseRows` checks rows that came back out of `service_centers`,
+ * which is how the seeder proves it wrote what it said it wrote and how a later
+ * audit checks the table without trusting the seeder.
  */
 import {
   EXPECTED_CENTERS,
@@ -19,6 +23,21 @@ import {
 import { SOURCE_KEYS } from '../parts/provenance.js';
 
 export const LAUNCH_MARKETS = ['EG', 'AE', 'SA'] as const;
+
+/** The fields a centre may carry, each of which has to be quoted from the page. */
+const QUOTED_FIELDS = ['city', 'address', 'phone', 'website'] as const;
+
+/** Whitespace and case are not evidence, so they are normalised away before comparing. */
+const normalise = (value: string): string => value.replace(/\s+/g, ' ').trim().toLowerCase();
+
+/** The host a URL points at, or '' when it is not a URL at all. */
+function hostOf(value: string): string {
+  try {
+    return new URL(value).host.replace(/^www\./, '').toLowerCase();
+  } catch {
+    return '';
+  }
+}
 
 export interface DatabaseCenterRow {
   name: string;
@@ -59,12 +78,48 @@ export function validateCenters(
     if (!(LAUNCH_MARKETS as readonly string[]).includes(row.market)) {
       errors.push(`${row.name}: ${row.market} is not a launch market`);
     }
-    if (!row.city.trim()) errors.push(`${row.name}: no city`);
+    // A city is not compulsory: a page that names the centre and its street but not the
+    // city is still a page, and the city stays null rather than being guessed from the
+    // district name. An empty string is still refused, because that is a mistake.
+    if (row.city !== null && !row.city.trim())
+      errors.push(`${row.name}: an empty city is not a city`);
     if (!row.address && !row.phone && !row.website) {
       errors.push(`${row.name}: a verified centre needs at least one way to reach it`);
     }
     if (row.note.trim().length < 30)
       errors.push(`${row.name}: the note does not say what was read`);
+
+    // Every value is one the page states. A field with no sentence behind it is a
+    // number, a street or a URL nothing can be checked against, which is the fake
+    // data the orders forbid - so it is refused here rather than discovered later.
+    const stated = row.pageStates;
+    if (!stated || !stated.name.trim()) {
+      errors.push(`${row.name}: no page statement for the centre's name`);
+    }
+    for (const field of QUOTED_FIELDS) {
+      const value = row[field];
+      const quote = stated?.[field] ?? null;
+      if (value && !quote) {
+        errors.push(`${row.name}: ${field} "${value}" has no sentence from the page behind it`);
+      }
+      if (!value && quote) {
+        errors.push(`${row.name}: the page states a ${field} the row does not carry`);
+      }
+      if (value && quote && !normalise(quote).includes(normalise(value))) {
+        errors.push(`${row.name}: ${field} "${value}" is not what the page says ("${quote}")`);
+      }
+    }
+    if (row.phone && !/^[0-9]{3,15}$/.test(row.phone)) {
+      errors.push(
+        `${row.name}: phone "${row.phone}" is not a dialable number as the page prints it`,
+      );
+    }
+    if (row.website) {
+      const page = SOURCE_URLS[row.sourceKey];
+      if (!hostOf(row.website) || hostOf(row.website) !== hostOf(page ?? '')) {
+        errors.push(`${row.name}: website ${row.website} is not on the page it was read from`);
+      }
+    }
   }
 
   const codes = new Set<string>();
@@ -80,6 +135,8 @@ export function validateCenters(
     }
     if (names.has(row.name.toLowerCase()))
       errors.push(`placeholder collides with a real centre: ${row.name}`);
+    if (!/\p{Script=Arabic}/u.test(row.nameAr))
+      errors.push(`${row.code}: a placeholder name is written in Arabic as well`);
   }
   return { ok: errors.length === 0, errors };
 }

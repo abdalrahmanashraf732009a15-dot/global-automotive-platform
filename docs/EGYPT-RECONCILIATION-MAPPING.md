@@ -24,7 +24,9 @@ Both dealers publish no equipment lists in Egypt, so those rows carry specs with
 
 ## Generation rule
 
-Both generations stay as separate catalogue rows. `mg5` (older MG5) and `zs` (older ZS) remain their own rows because someone searching for the car they own should find it; `mg5-new-eg` and `mg-zs-all-new-eg` are the rows that map to their "New MG5" and "All-New MG ZS". The older generation is a documented extra, not a duplicate.
+Owner decision 2026-12-16, and it is general rather than limited to MG5 and ZS: every generation that was sold in the market keeps its own row. One row per generation, the current one is not privileged over the older one, and neither is a duplicate of the other as long as they are genuinely different cars, because someone searching for the car they own should find it.
+
+Worked example: `mg5` and `zs` (older generation) stay as their own rows, and `mg5-new-eg` and `mg-zs-all-new-eg` are the rows that map to the dealer's "New MG5" and "All-New MG ZS".
 
 ## Work queue: the 90 models they have and we do not
 
@@ -36,5 +38,4 @@ Each queue entry takes their dealer naming, with the per-trim spec and equipment
 
 ## Also unresolved (needs the owner, not the merge)
 
-- Whether older generations beyond MG5 and ZS (for example a superseded trim line) follow the same "keep both" rule. Not needed for the first merge.
 - Their rows are all `unverified` in #235; the per-trim layer can confirm many of them once the merge lands.

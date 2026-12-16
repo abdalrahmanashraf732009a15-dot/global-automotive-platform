@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-16T12:53:41.354Z",
-  "queries": ["car interior", "car", "sedan", "sports car", "supercar", "suv"],
+  "generated_at": "2026-12-16T21:23:55.648Z",
+  "queries": ["car", "sedan", "suv", "sports car", "coupe"],
   "licences": ["cc0", "by"],
   "rejected": [
     {
-      "uid": "0511b2d668eb49f59385dc49dd1e4b04",
-      "title": "Mercedes Benz Car",
-      "source_url": "https://sketchfab.com/3d-models/none-0511b2d668eb49f59385dc49dd1e4b04",
+      "uid": "8aa8a57a42c242b7b54d6ff675ee474c",
+      "title": "Mercedes Benz GT Coupe AMG",
+      "source_url": "https://sketchfab.com/3d-models/none-8aa8a57a42c242b7b54d6ff675ee474c",
       "license_type": "CC-BY-4.0",
       "license_url": null,
       "status": "rejected",
@@ -25,55 +25,84 @@
         },
         {
           "code": "score",
-          "detail": "score 12 is below 70"
+          "detail": "score 17 is below 70"
         },
         {
           "code": "unverified-file",
           "detail": "the file was not downloaded, so nothing could be checked in it"
         }
       ],
-      "score": 12
+      "score": 17
     },
     {
-      "id": "sketchfab:eb6cf543aa7d45e3acee49887ae3135c",
-      "provider": "sketchfab",
-      "uid": "eb6cf543aa7d45e3acee49887ae3135c",
-      "title": "Old church modeling - Interior Scene",
-      "author": "Aurélien Martel",
-      "author_url": "https://sketchfab.com/aurelien_martel",
-      "source_url": "https://sketchfab.com/3d-models/old-church-modeling-interior-scene-eb6cf543aa7d45e3acee49887ae3135c",
+      "uid": "5708f2acc5ef40839b6eb50970e1c173",
+      "title": "2018 Mercedes C-Coupé DTM",
+      "source_url": "https://sketchfab.com/3d-models/none-5708f2acc5ef40839b6eb50970e1c173",
       "license_type": "CC-BY-4.0",
-      "license_url": "http://creativecommons.org/licenses/by/4.0/",
-      "attribution": "\"Old church modeling - Interior Scene\" (https://sketchfab.com/3d-models/old-church-modeling-interior-scene-eb6cf543aa7d45e3acee49887ae3135c) by Aurélien Martel, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "model_year": null,
-      "tags": [
-        "gaming",
-        "mystical",
-        "baked",
-        "uvmap",
-        "architecture",
-        "blender",
-        "interior",
-        "church"
-      ],
-      "score": 39,
-      "score_breakdown": {
-        "licence": 14,
-        "interior": 0,
-        "geometry": 4,
-        "metadata": 12,
-        "sourceTrust": 9,
-        "brandRisk": 0
-      },
+      "license_url": null,
       "status": "rejected",
       "reasons": [
         {
-          "code": "mesh",
-          "detail": "574640 triangles is above the real-time ceiling"
+          "code": "licence",
+          "detail": "no licence URL on the record"
         },
         {
-          "code": "interior",
-          "detail": "no interior mesh found in the file"
+          "code": "brand",
+          "detail": "blocked brand \"mercedes\" in title"
+        },
+        {
+          "code": "score",
+          "detail": "score 18 is below 70"
+        },
+        {
+          "code": "unverified-file",
+          "detail": "the file was not downloaded, so nothing could be checked in it"
+        }
+      ],
+      "score": 18
+    },
+    {
+      "uid": "ac4667c76f4e4e6c813ff3e72bc07ff8",
+      "title": "Mercedes-AMG GLE 63 Coupe 2022",
+      "source_url": "https://sketchfab.com/3d-models/none-ac4667c76f4e4e6c813ff3e72bc07ff8",
+      "license_type": "CC-BY-4.0",
+      "license_url": null,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "licence",
+          "detail": "no licence URL on the record"
+        },
+        {
+          "code": "brand",
+          "detail": "blocked brand \"mercedes\" in title"
+        },
+        {
+          "code": "score",
+          "detail": "score 20 is below 70"
+        },
+        {
+          "code": "unverified-file",
+          "detail": "the file was not downloaded, so nothing could be checked in it"
+        }
+      ],
+      "score": 20
+    },
+    {
+      "uid": "1b79ffa597de49d188537b3f40aa8b50",
+      "title": "Mercedes-Benz s63 Coupe Brabus 800",
+      "source_url": "https://sketchfab.com/3d-models/none-1b79ffa597de49d188537b3f40aa8b50",
+      "license_type": "CC-BY-4.0",
+      "license_url": null,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "licence",
+          "detail": "no licence URL on the record"
+        },
+        {
+          "code": "brand",
+          "detail": "blocked brand \"mercedes\" in title"
         },
         {
           "code": "generation",
@@ -81,108 +110,14 @@
         },
         {
           "code": "score",
-          "detail": "score 39 is below 70"
+          "detail": "score 18 is below 70"
         },
         {
-          "code": "visual-review",
-          "detail": "no visual review recorded for this file"
+          "code": "unverified-file",
+          "detail": "the file was not downloaded, so nothing could be checked in it"
         }
       ],
-      "file": {
-        "bytes": 56873488,
-        "sha256": "2cbf07a0769c75103f9fe5c88bc11534d253affcc37f1f702000ac75a6a4543a",
-        "triangles": 574640,
-        "meshes": 41,
-        "materials": 33,
-        "images": 0,
-        "has_interior": false,
-        "interior_nodes": [],
-        "watermark_hints": []
-      },
-      "generation": {
-        "ok": false,
-        "status": "unverifiable",
-        "reason": "the model does not state a model year"
-      },
-      "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:29.374Z"
-    },
-    {
-      "id": "sketchfab:916b51c7e5644eb2a6c9b3797ebb08cf",
-      "provider": "sketchfab",
-      "uid": "916b51c7e5644eb2a6c9b3797ebb08cf",
-      "title": "Destroyed Car 07 (Raw Scan)",
-      "author": "Renafox",
-      "author_url": "https://sketchfab.com/kryik1023",
-      "source_url": "https://sketchfab.com/3d-models/destroyed-car-07-raw-scan-916b51c7e5644eb2a6c9b3797ebb08cf",
-      "license_type": "CC-BY-4.0",
-      "license_url": "http://creativecommons.org/licenses/by/4.0/",
-      "attribution": "\"Destroyed Car 07 (Raw Scan)\" (https://sketchfab.com/3d-models/destroyed-car-07-raw-scan-916b51c7e5644eb2a6c9b3797ebb08cf) by Renafox, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "model_year": null,
-      "tags": [
-        "raw",
-        "apocalyptic",
-        "rusty",
-        "compact",
-        "junk",
-        "junkyard",
-        "hatchback",
-        "ruined",
-        "destroyed",
-        "crashed",
-        "1990s",
-        "Derelict"
-      ],
-      "score": 45,
-      "score_breakdown": {
-        "licence": 14,
-        "interior": 0,
-        "geometry": 4,
-        "metadata": 12,
-        "sourceTrust": 15,
-        "brandRisk": 0
-      },
-      "status": "rejected",
-      "reasons": [
-        {
-          "code": "mesh",
-          "detail": "2500000 triangles is above the real-time ceiling"
-        },
-        {
-          "code": "interior",
-          "detail": "no interior mesh found in the file"
-        },
-        {
-          "code": "generation",
-          "detail": "the model does not state a model year"
-        },
-        {
-          "code": "score",
-          "detail": "score 45 is below 70"
-        },
-        {
-          "code": "visual-review",
-          "detail": "no visual review recorded for this file"
-        }
-      ],
-      "file": {
-        "bytes": 98222300,
-        "sha256": "8db184d40669ba8c24409c0106c50ae0c5e73ddff21232598a096d2cc095f9b1",
-        "triangles": 2500000,
-        "meshes": 32,
-        "materials": 1,
-        "images": 0,
-        "has_interior": false,
-        "interior_nodes": [],
-        "watermark_hints": []
-      },
-      "generation": {
-        "ok": false,
-        "status": "unverifiable",
-        "reason": "the model does not state a model year"
-      },
-      "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:29.639Z"
+      "score": 18
     },
     {
       "id": "sketchfab:20f9af9b8a404d5cb022ac6fe87f21f5",
@@ -251,152 +186,7 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:29.828Z"
-    },
-    {
-      "id": "sketchfab:a361c0f7b7e041fc8f3437a5cbec681a",
-      "provider": "sketchfab",
-      "uid": "a361c0f7b7e041fc8f3437a5cbec681a",
-      "title": "ZIS-101A Sport (1938)",
-      "author": "Comrade1280",
-      "author_url": "https://sketchfab.com/comrade1280",
-      "source_url": "https://sketchfab.com/3d-models/zis-101a-sport-1938-a361c0f7b7e041fc8f3437a5cbec681a",
-      "license_type": "CC-BY-4.0",
-      "license_url": "http://creativecommons.org/licenses/by/4.0/",
-      "attribution": "\"ZIS-101A Sport (1938)\" (https://sketchfab.com/3d-models/zis-101a-sport-1938-a361c0f7b7e041fc8f3437a5cbec681a) by Comrade1280, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "model_year": null,
-      "tags": [
-        "convertible",
-        "vintage",
-        "russian",
-        "sportscar",
-        "USSR",
-        "zis",
-        "soviet-union",
-        "vehicle",
-        "racing",
-        "car",
-        "sport"
-      ],
-      "score": 65,
-      "score_breakdown": {
-        "licence": 14,
-        "interior": 20,
-        "geometry": 4,
-        "metadata": 12,
-        "sourceTrust": 15,
-        "brandRisk": 0
-      },
-      "status": "rejected",
-      "reasons": [
-        {
-          "code": "mesh",
-          "detail": "707432 triangles is above the real-time ceiling"
-        },
-        {
-          "code": "generation",
-          "detail": "the model does not state a model year"
-        },
-        {
-          "code": "score",
-          "detail": "score 65 is below 70"
-        },
-        {
-          "code": "visual-review",
-          "detail": "no visual review recorded for this file"
-        }
-      ],
-      "file": {
-        "bytes": 37609176,
-        "sha256": "3c345a943742c6efcc152ae6549a6dc8fe09d9a7021c5f29a4c606f22790ebbc",
-        "triangles": 707432,
-        "meshes": 27,
-        "materials": 16,
-        "images": 0,
-        "has_interior": true,
-        "interior_nodes": ["interior", "interior_intr01_0", "interior_intr01_0"],
-        "watermark_hints": []
-      },
-      "generation": {
-        "ok": false,
-        "status": "unverifiable",
-        "reason": "the model does not state a model year"
-      },
-      "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:30.317Z"
-    },
-    {
-      "id": "sketchfab:cd988423f3ff4cec8193cb1abfa11b8f",
-      "provider": "sketchfab",
-      "uid": "cd988423f3ff4cec8193cb1abfa11b8f",
-      "title": "Gothic Interior Kit (Mid-Poly)",
-      "author": "Zver 3D",
-      "author_url": "https://sketchfab.com/zver.3d",
-      "source_url": "https://sketchfab.com/3d-models/gothic-interior-kit-mid-poly-cd988423f3ff4cec8193cb1abfa11b8f",
-      "license_type": "CC-BY-4.0",
-      "license_url": "http://creativecommons.org/licenses/by/4.0/",
-      "attribution": "\"Gothic Interior Kit (Mid-Poly)\" (https://sketchfab.com/3d-models/gothic-interior-kit-mid-poly-cd988423f3ff4cec8193cb1abfa11b8f) by Zver 3D, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "model_year": null,
-      "tags": [
-        "victorian",
-        "ancient",
-        "assets",
-        "medieval",
-        "column",
-        "pack",
-        "gothic",
-        "props",
-        "statue",
-        "kitbash",
-        "freemodel",
-        "stone"
-      ],
-      "score": 55,
-      "score_breakdown": {
-        "licence": 14,
-        "interior": 0,
-        "geometry": 20,
-        "metadata": 12,
-        "sourceTrust": 9,
-        "brandRisk": 0
-      },
-      "status": "rejected",
-      "reasons": [
-        {
-          "code": "interior",
-          "detail": "no interior mesh found in the file"
-        },
-        {
-          "code": "generation",
-          "detail": "the model does not state a model year"
-        },
-        {
-          "code": "score",
-          "detail": "score 55 is below 70"
-        },
-        {
-          "code": "visual-review",
-          "detail": "no visual review recorded for this file"
-        }
-      ],
-      "file": {
-        "bytes": 8815196,
-        "sha256": "0d7bb2c5d4ab60d2c02890b6571ce6c243dfe547f12e6bf5f11eda5d6be7c371",
-        "triangles": 226304,
-        "meshes": 30,
-        "materials": 16,
-        "images": 0,
-        "has_interior": false,
-        "interior_nodes": [],
-        "watermark_hints": []
-      },
-      "generation": {
-        "ok": false,
-        "status": "unverifiable",
-        "reason": "the model does not state a model year"
-      },
-      "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:30.593Z"
+      "inspected_at": "2026-12-16T21:23:47.674Z"
     },
     {
       "id": "sketchfab:hliAt7xc6YU2XjXh5G4lzmQwFmR",
@@ -465,7 +255,7 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:30.805Z"
+      "inspected_at": "2026-12-16T21:23:47.861Z"
     },
     {
       "id": "sketchfab:b7b32eaca80d460c9338197e2c9d1408",
@@ -530,7 +320,7 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:31.057Z"
+      "inspected_at": "2026-12-16T21:23:48.079Z"
     },
     {
       "id": "sketchfab:78f76d386a4341b0b71745bdc50fd5ab",
@@ -599,7 +389,7 @@
         "reason": "model year 1971; no catalogue row to match it against yet"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:31.248Z"
+      "inspected_at": "2026-12-16T21:23:48.266Z"
     },
     {
       "id": "sketchfab:44de9112ce564d35be97a06c302a2fe3",
@@ -663,7 +453,7 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:31.461Z"
+      "inspected_at": "2026-12-16T21:23:48.450Z"
     },
     {
       "id": "sketchfab:5eda363ec26d4d1d86f39e7c1b0fdbb6",
@@ -736,213 +526,7 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:31.786Z"
-    },
-    {
-      "id": "sketchfab:d679af35b5694301a185c7454a700c73",
-      "provider": "sketchfab",
-      "uid": "d679af35b5694301a185c7454a700c73",
-      "title": "Lamborghini Centenario LP-770 Interior SDC",
-      "author": "SDC PERFORMANCE™️",
-      "author_url": "https://sketchfab.com/Lambo_SC04",
-      "source_url": "https://sketchfab.com/3d-models/lamborghini-centenario-lp-770-interior-sdc-d679af35b5694301a185c7454a700c73",
-      "license_type": "CC-BY-4.0",
-      "license_url": "http://creativecommons.org/licenses/by/4.0/",
-      "attribution": "\"Lamborghini Centenario LP-770 Interior SDC\" (https://sketchfab.com/3d-models/lamborghini-centenario-lp-770-interior-sdc-d679af35b5694301a185c7454a700c73) by SDC PERFORMANCE™️, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "model_year": 2017,
-      "tags": [
-        "gate",
-        "tire",
-        "lamborghini",
-        "aventador",
-        "sound",
-        "lp",
-        "motor",
-        "speed",
-        "supercar",
-        "turbo",
-        "italian",
-        "100"
-      ],
-      "score": 70,
-      "score_breakdown": {
-        "licence": 14,
-        "interior": 20,
-        "geometry": 12,
-        "metadata": 15,
-        "sourceTrust": 9,
-        "brandRisk": 0
-      },
-      "status": "rejected",
-      "reasons": [
-        {
-          "code": "watermark",
-          "detail": "names suggesting a mark: LOGO, Steering_Wheel_Logo"
-        },
-        {
-          "code": "visual-review",
-          "detail": "no visual review recorded for this file"
-        }
-      ],
-      "file": {
-        "bytes": 19997868,
-        "sha256": "0c76c02161483d7694db87f8f10d846f01a4b33454bd85f12b2c4d1f8048a4a1",
-        "triangles": 325733,
-        "meshes": 81,
-        "materials": 44,
-        "images": 0,
-        "has_interior": true,
-        "interior_nodes": ["Interior_6", "movsteer_1.0_7", "Seats_9"],
-        "watermark_hints": ["LOGO", "Steering_Wheel_Logo"]
-      },
-      "generation": {
-        "ok": false,
-        "status": "unlinked",
-        "reason": "model year 2017; no catalogue row to match it against yet"
-      },
-      "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:32.012Z"
-    },
-    {
-      "id": "sketchfab:8a540625b599428796cda78578040deb",
-      "provider": "sketchfab",
-      "uid": "8a540625b599428796cda78578040deb",
-      "title": "Red car wreck",
-      "author": "matousekfoto",
-      "author_url": "https://sketchfab.com/matousekfoto",
-      "source_url": "https://sketchfab.com/3d-models/red-car-wreck-8a540625b599428796cda78578040deb",
-      "license_type": "CC-BY-4.0",
-      "license_url": "http://creativecommons.org/licenses/by/4.0/",
-      "attribution": "\"Red car wreck\" (https://sketchfab.com/3d-models/red-car-wreck-8a540625b599428796cda78578040deb) by matousekfoto, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "model_year": null,
-      "tags": [
-        "automobile",
-        "abandoned",
-        "red",
-        "lost",
-        "cars",
-        "3d-scan",
-        "rust",
-        "traffic",
-        "photorealistic",
-        "broken",
-        "wreck",
-        "megane"
-      ],
-      "score": 39,
-      "score_breakdown": {
-        "licence": 14,
-        "interior": 0,
-        "geometry": 4,
-        "metadata": 12,
-        "sourceTrust": 9,
-        "brandRisk": 0
-      },
-      "status": "rejected",
-      "reasons": [
-        {
-          "code": "mesh",
-          "detail": "1255701 triangles is above the real-time ceiling"
-        },
-        {
-          "code": "interior",
-          "detail": "no interior mesh found in the file"
-        },
-        {
-          "code": "generation",
-          "detail": "the model does not state a model year"
-        },
-        {
-          "code": "score",
-          "detail": "score 39 is below 70"
-        },
-        {
-          "code": "visual-review",
-          "detail": "no visual review recorded for this file"
-        }
-      ],
-      "file": {
-        "bytes": 53714564,
-        "sha256": "edf00a7568558035f0b7438151efe93653da5bcf4f7ddb5e0624bb3de99c1abb",
-        "triangles": 1255701,
-        "meshes": 19,
-        "materials": 4,
-        "images": 0,
-        "has_interior": false,
-        "interior_nodes": [],
-        "watermark_hints": []
-      },
-      "generation": {
-        "ok": false,
-        "status": "unverifiable",
-        "reason": "the model does not state a model year"
-      },
-      "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:32.250Z"
-    },
-    {
-      "id": "sketchfab:a6a788778bb047929c69a09621099e29",
-      "provider": "sketchfab",
-      "uid": "a6a788778bb047929c69a09621099e29",
-      "title": "The Mansion interiors",
-      "author": "Veterock",
-      "author_url": "https://sketchfab.com/windofglass",
-      "source_url": "https://sketchfab.com/3d-models/the-mansion-interiors-a6a788778bb047929c69a09621099e29",
-      "license_type": "CC-BY-4.0",
-      "license_url": "http://creativecommons.org/licenses/by/4.0/",
-      "attribution": "\"The Mansion interiors\" (https://sketchfab.com/3d-models/the-mansion-interiors-a6a788778bb047929c69a09621099e29) by Veterock, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
-      "model_year": null,
-      "tags": ["interiors", "mansion", "horrorgame", "theevilwithin", "gamerip"],
-      "score": 39,
-      "score_breakdown": {
-        "licence": 14,
-        "interior": 0,
-        "geometry": 4,
-        "metadata": 12,
-        "sourceTrust": 9,
-        "brandRisk": 0
-      },
-      "status": "rejected",
-      "reasons": [
-        {
-          "code": "mesh",
-          "detail": "604233 triangles is above the real-time ceiling"
-        },
-        {
-          "code": "interior",
-          "detail": "no interior mesh found in the file"
-        },
-        {
-          "code": "generation",
-          "detail": "the model does not state a model year"
-        },
-        {
-          "code": "score",
-          "detail": "score 39 is below 70"
-        },
-        {
-          "code": "visual-review",
-          "detail": "no visual review recorded for this file"
-        }
-      ],
-      "file": {
-        "bytes": 146241424,
-        "sha256": "3ab419d8fe5436fccf562640521d6e1517a364e58e51ebdce0894322f3c3b16c",
-        "triangles": 604233,
-        "meshes": 208,
-        "materials": 100,
-        "images": 0,
-        "has_interior": false,
-        "interior_nodes": [],
-        "watermark_hints": []
-      },
-      "generation": {
-        "ok": false,
-        "status": "unverifiable",
-        "reason": "the model does not state a model year"
-      },
-      "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:32.554Z"
+      "inspected_at": "2026-12-16T21:23:48.663Z"
     },
     {
       "id": "sketchfab:0b4cd62e8620486f9b62c32d87d3ed0e",
@@ -1011,7 +595,7 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:32.740Z"
+      "inspected_at": "2026-12-16T21:23:48.894Z"
     },
     {
       "id": "sketchfab:3d2fbeed83494547a0a38db053eb4ff3",
@@ -1071,7 +655,140 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:32.956Z"
+      "inspected_at": "2026-12-16T21:23:49.074Z"
+    },
+    {
+      "id": "sketchfab:fa6c6113f1e34d9baaff80b5b586a25d",
+      "provider": "sketchfab",
+      "uid": "fa6c6113f1e34d9baaff80b5b586a25d",
+      "title": "Honda s800",
+      "author": "Yakpower",
+      "author_url": "https://sketchfab.com/Alexios_Apokaukos",
+      "source_url": "https://sketchfab.com/3d-models/honda-s800-fa6c6113f1e34d9baaff80b5b586a25d",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Honda s800\" (https://sketchfab.com/3d-models/honda-s800-fa6c6113f1e34d9baaff80b5b586a25d) by Yakpower, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "cars",
+        "japan",
+        "vintage",
+        "classic",
+        "automotive",
+        "honda",
+        "downloadable",
+        "s800",
+        "blender",
+        "blender3d",
+        "gameready",
+        "japanese"
+      ],
+      "score": 61,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 61 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 16620660,
+        "sha256": "f514300ce60b1eddab1b253b3d78bac6654f10b88278c6e5a2395ffa8f036f84",
+        "triangles": 184570,
+        "meshes": 38,
+        "materials": 38,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:49.244Z"
+    },
+    {
+      "id": "sketchfab:2b509d1bce104224b147c81757f6f43a",
+      "provider": "sketchfab",
+      "uid": "2b509d1bce104224b147c81757f6f43a",
+      "title": "Chevrolet Corvette (C7)",
+      "author": "Martin Trafas",
+      "author_url": "https://sketchfab.com/TinoD2",
+      "source_url": "https://sketchfab.com/3d-models/chevrolet-corvette-c7-2b509d1bce104224b147c81757f6f43a",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Chevrolet Corvette (C7)\" (https://sketchfab.com/3d-models/chevrolet-corvette-c7-2b509d1bce104224b147c81757f6f43a) by Martin Trafas, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": ["chevrolet", "sports", "corvette", "v8", "C7", "car", "super"],
+      "score": 59,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 4,
+        "metadata": 12,
+        "sourceTrust": 9,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "mesh",
+          "detail": "1070389 triangles is above the real-time ceiling"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 59 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 42715652,
+        "sha256": "c7221f111744efc688cbdc67b8833d4cc5d7933b790bc2239ae51b6a81561f65",
+        "triangles": 1070389,
+        "meshes": 55,
+        "materials": 34,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": ["CarBody 2_Interior_0"],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:49.441Z"
     },
     {
       "id": "sketchfab:09431a8df4344a84aa83a4095bef10fc",
@@ -1143,7 +860,7 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:33.917Z"
+      "inspected_at": "2026-12-16T21:23:49.621Z"
     },
     {
       "id": "sketchfab:acccd15d4e454399a39dbe40f4f6df71",
@@ -1203,7 +920,7 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:34.082Z"
+      "inspected_at": "2026-12-16T21:23:50.083Z"
     },
     {
       "id": "sketchfab:48b076dadec243cbb7b7d7d37de097d3",
@@ -1276,7 +993,7 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:34.426Z"
+      "inspected_at": "2026-12-16T21:23:50.251Z"
     },
     {
       "id": "sketchfab:0a20e49ad5774d778567cb5c3f345786",
@@ -1347,7 +1064,7 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:34.600Z"
+      "inspected_at": "2026-12-16T21:23:50.432Z"
     },
     {
       "id": "sketchfab:5818270ead0649498ab6120604b19f7f",
@@ -1420,7 +1137,7 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:34.774Z"
+      "inspected_at": "2026-12-16T21:23:50.892Z"
     },
     {
       "id": "sketchfab:81c1d168da1a42e0a554dc295e289044",
@@ -1490,28 +1207,41 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:34.941Z"
+      "inspected_at": "2026-12-16T21:23:51.056Z"
     },
     {
-      "id": "sketchfab:6d5fe4b9b8744afe9eb4616c4444886f",
+      "id": "sketchfab:1d411863389742ba8e1f700e8ec3c017",
       "provider": "sketchfab",
-      "uid": "6d5fe4b9b8744afe9eb4616c4444886f",
-      "title": "Car Pack 1",
-      "author": "buh",
-      "author_url": "https://sketchfab.com/buh-late",
-      "source_url": "https://sketchfab.com/3d-models/car-pack-1-6d5fe4b9b8744afe9eb4616c4444886f",
+      "uid": "1d411863389742ba8e1f700e8ec3c017",
+      "title": "vintage-wagon cartoon car",
+      "author": "DEDROX",
+      "author_url": "https://sketchfab.com/Raghavprasanna",
+      "source_url": "https://sketchfab.com/3d-models/vintage-wagon-cartoon-car-1d411863389742ba8e1f700e8ec3c017",
       "license_type": "CC-BY-4.0",
       "license_url": "http://creativecommons.org/licenses/by/4.0/",
-      "attribution": "\"Car Pack 1\" (https://sketchfab.com/3d-models/car-pack-1-6d5fe4b9b8744afe9eb4616c4444886f) by buh, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "attribution": "\"vintage-wagon cartoon car\" (https://sketchfab.com/3d-models/vintage-wagon-cartoon-car-1d411863389742ba8e1f700e8ec3c017) by DEDROX, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
       "model_year": null,
-      "tags": ["cars", "80's", "90s", "00s", "car"],
-      "score": 55,
+      "tags": [
+        "automobile",
+        "caricature",
+        "vintage",
+        "oldcar",
+        "vintagecar",
+        "stylizedcharacter",
+        "stylized-texture",
+        "substancepainter",
+        "cartoon",
+        "asset",
+        "blender",
+        "vehicle"
+      ],
+      "score": 53,
       "score_breakdown": {
         "licence": 14,
         "interior": 0,
-        "geometry": 20,
+        "geometry": 12,
         "metadata": 12,
-        "sourceTrust": 9,
+        "sourceTrust": 15,
         "brandRisk": 0
       },
       "status": "rejected",
@@ -1526,7 +1256,7 @@
         },
         {
           "code": "score",
-          "detail": "score 55 is below 70"
+          "detail": "score 53 is below 70"
         },
         {
           "code": "visual-review",
@@ -1534,11 +1264,11 @@
         }
       ],
       "file": {
-        "bytes": 12737488,
-        "sha256": "621d6fa6a4ca98696dc5082d56b9c5394158e9ba1b9b84acda068b547eacdf69",
-        "triangles": 130400,
-        "meshes": 26,
-        "materials": 8,
+        "bytes": 17720048,
+        "sha256": "711cad49ad65044ab97592b99ed2b0d33529380b14cfdaca066ca84cd658b41a",
+        "triangles": 398296,
+        "meshes": 57,
+        "materials": 11,
         "images": 0,
         "has_interior": false,
         "interior_nodes": [],
@@ -1550,7 +1280,84 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:35.755Z"
+      "inspected_at": "2026-12-16T21:23:51.223Z"
+    },
+    {
+      "id": "sketchfab:f132152d91dd41bda8ae806ad6e4a5d2",
+      "provider": "sketchfab",
+      "uid": "f132152d91dd41bda8ae806ad6e4a5d2",
+      "title": "BMW M6 [Gran Coupe]",
+      "author": "Black Snow",
+      "author_url": "https://sketchfab.com/BlackSnow02",
+      "source_url": "https://sketchfab.com/3d-models/bmw-m6-gran-coupe-f132152d91dd41bda8ae806ad6e4a5d2",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"BMW M6 [Gran Coupe]\" (https://sketchfab.com/3d-models/bmw-m6-gran-coupe-f132152d91dd41bda8ae806ad6e4a5d2) by Black Snow, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "blend",
+        "bmw",
+        "cars",
+        "m",
+        "transport",
+        "6",
+        "m6",
+        "blender",
+        "vehicle",
+        "car",
+        "free"
+      ],
+      "score": 67,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 12,
+        "metadata": 12,
+        "sourceTrust": 9,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 67 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 30662960,
+        "sha256": "c9d72c9d5706b22d6a970e3519cc9d7983ca66cb9f597e41c2d2d1e14ff903c0",
+        "triangles": 411218,
+        "meshes": 148,
+        "materials": 42,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": [
+          "f06d_steer",
+          "f06d_steer_f06d_pink_0",
+          "f06d_steer_f06d_plastik_0",
+          "f06d_steer_f06d_01_0",
+          "f06d_steer_f06d_chrome_0",
+          "f06d_steer_f06d_carpet_0",
+          "f06d_steer_f06d_gauge_knopka_0",
+          "f06d_seat_FL"
+        ],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:51.566Z"
     },
     {
       "id": "sketchfab:65f8f21ef0824e62b9fe36d17ebd8b99",
@@ -1610,7 +1417,77 @@
         "reason": "the model does not state a model year"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:36.025Z"
+      "inspected_at": "2026-12-16T21:23:51.743Z"
+    },
+    {
+      "id": "sketchfab:0c121fdfa4f744f9851def9427d372c2",
+      "provider": "sketchfab",
+      "uid": "0c121fdfa4f744f9851def9427d372c2",
+      "title": "SY Carola",
+      "author": "Scottish Maritime Museum",
+      "author_url": "https://sketchfab.com/ScottishMaritimeMuseum",
+      "source_url": "https://sketchfab.com/3d-models/sy-carola-0c121fdfa4f744f9851def9427d372c2",
+      "license_type": "CC0-1.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"SY Carola\" (https://sketchfab.com/3d-models/sy-carola-0c121fdfa4f744f9851def9427d372c2) by Scottish Maritime Museum, licensed CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/)",
+      "model_year": null,
+      "tags": [
+        "laserscanning",
+        "capturingreality",
+        "photogrammetry",
+        "scanningthehorizon",
+        "scottishmaritimemuseum"
+      ],
+      "score": 43,
+      "score_breakdown": {
+        "licence": 20,
+        "interior": 0,
+        "geometry": 4,
+        "metadata": 12,
+        "sourceTrust": 7,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "mesh",
+          "detail": "501313 triangles is above the real-time ceiling"
+        },
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 43 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 34076860,
+        "sha256": "eeeea75b8f486309e02fd317a9e180dedeb6c9463fccedeaa52781d86405776e",
+        "triangles": 501313,
+        "meshes": 11,
+        "materials": 4,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:52.484Z"
     },
     {
       "id": "sketchfab:4237c6f68cbf428cb26f576a7e475264",
@@ -1666,7 +1543,145 @@
         "reason": "model year 2015; no catalogue row to match it against yet"
       },
       "reviewed": false,
-      "inspected_at": "2026-12-16T12:53:41.354Z"
+      "inspected_at": "2026-12-16T21:23:52.849Z"
+    },
+    {
+      "id": "sketchfab:f2fd92c86b254335bdf9e05a4f58e0af",
+      "provider": "sketchfab",
+      "uid": "f2fd92c86b254335bdf9e05a4f58e0af",
+      "title": "sports car racing moscow",
+      "author": "amogusstrikesback2",
+      "author_url": "https://sketchfab.com/amogusstrikesback2",
+      "source_url": "https://sketchfab.com/3d-models/sports-car-racing-moscow-f2fd92c86b254335bdf9e05a4f58e0af",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"sports car racing moscow\" (https://sketchfab.com/3d-models/sports-car-racing-moscow-f2fd92c86b254335bdf9e05a4f58e0af) by amogusstrikesback2, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": ["sports", "moscow", "racing", "car", "race"],
+      "score": 53,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 7,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 53 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 12378892,
+        "sha256": "15da93f92df3b416c4b185202e1c08196c4556ac065ffa69d3f3f367f83a9b32",
+        "triangles": 113884,
+        "meshes": 1721,
+        "materials": 47,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:53.063Z"
+    },
+    {
+      "id": "sketchfab:e622086e10a947739c3de39c51abacb2",
+      "provider": "sketchfab",
+      "uid": "e622086e10a947739c3de39c51abacb2",
+      "title": "BMW M3 Coupe (E30) [stance style]",
+      "author": "Myedsu",
+      "author_url": "https://sketchfab.com/myedsu",
+      "source_url": "https://sketchfab.com/3d-models/bmw-m3-coupe-e30-stance-style-e622086e10a947739c3de39c51abacb2",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"BMW M3 Coupe (E30) [stance style]\" (https://sketchfab.com/3d-models/bmw-m3-coupe-e30-stance-style-e622086e10a947739c3de39c51abacb2) by Myedsu, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "style",
+        "bmw",
+        "transport",
+        "e30",
+        "germany",
+        "coupe",
+        "tuning",
+        "Stance",
+        "vehicle",
+        "car",
+        "lexyc16"
+      ],
+      "score": 65,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 12,
+        "metadata": 12,
+        "sourceTrust": 7,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "watermark",
+          "detail": "names suggesting a mark: BMW logo, BMW logo_texture logo_0, grill_alum logo_0, texture_logo, alum_logo"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 65 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 12749400,
+        "sha256": "7e6d04418aded3dd4351d2bc4af5df9c6bbd34fe0c5eb38d6e0cac12019219ca",
+        "triangles": 294681,
+        "meshes": 93,
+        "materials": 78,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": ["bmx_seat_0"],
+        "watermark_hints": [
+          "BMW logo",
+          "BMW logo_texture logo_0",
+          "grill_alum logo_0",
+          "texture_logo",
+          "alum_logo"
+        ]
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:55.648Z"
     }
   ]
 }

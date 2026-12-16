@@ -144,7 +144,7 @@ describe('EmailService', () => {
       expect(outcome.status).toBe('sent');
       expect(transport.sent).toHaveLength(1);
       expect(transport.sent[0]).toMatchObject({ to: 'driver@example.com' });
-      expect(transport.sent[0].subject).toBe('أهلًا بك في VISION');
+      expect(transport.sent[0].subject).toBe('مرحبًا بك في VISION');
       expect(transport.sent[0].html).toContain('https://vision.example/ar/cars');
     });
 

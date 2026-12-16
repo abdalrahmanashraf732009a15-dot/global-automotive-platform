@@ -10,42 +10,59 @@ transport is `UnconfiguredTransport`: the message is rendered, the send is repor
 `skipped`, and one log line says which purpose it was. Nothing is queued and nothing is
 retried. That is a supported state, not a broken one.
 
+## The provider decision
+
+**Resend, free plan, and nothing else** (owner decision, order 054). The project pays for
+no service and holds no card, so the only acceptable provider is one that stays free at
+this volume.
+
+SendGrid is refused by name: `EMAIL_PROVIDER=sendgrid` fails at boot. Twilio's free plan is
+a 60-day trial at 100 emails a day, after which sending stops until someone pays, and a
+trial that ends is not a free tier.
+
+A self-hosted SMTP server (`EMAIL_PROVIDER=smtp`) stays supported for one purpose: a local
+inbox (Mailpit) while developing. It is not a second provider for a deployment.
+
 ## What the owner has to provide
 
-Nothing below can be done from this repository; every item is an account, a secret or a
-DNS record that belongs to the owner.
+Nothing below can be done from this repository; every item is an account, a secret or a DNS
+record that belongs to the owner.
 
-| #   | What                                                                           | Where it comes from                                                                   | Who can do it                                                    |
-| --- | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| 1   | A provider account on a **free** plan                                          | Resend (free: 100 emails/day, 3 domains) — see the trial warning about SendGrid below | owner                                                            |
-| 2   | A **sending domain or subdomain** the project owns, e.g. `mail.vision.example` | the domain's registrar                                                                | owner                                                            |
-| 3   | DNS access for that domain (DKIM, SPF, DMARC records)                          | the DNS host (Cloudflare, Route 53, registrar)                                        | owner                                                            |
-| 4   | The provider's **API key** for SMTP                                            | provider dashboard → API Keys                                                         | owner, pasted into the secret store, never into chat or the repo |
-| 5   | `EMAIL_FROM` — the address messages come from, on the domain from #2           | decision, not a secret                                                                | owner + project manager                                          |
+| #   | What                                                                           | Where it comes from                            | Who can do it                                                   |
+| --- | ------------------------------------------------------------------------------ | ---------------------------------------------- | --------------------------------------------------------------- |
+| 1   | A Resend account on the **free** plan                                          | <https://resend.com>                           | owner                                                           |
+| 2   | A **sending domain or subdomain** the project owns, e.g. `mail.vision.example` | the domain's registrar                         | owner                                                           |
+| 3   | DNS access for that domain (DKIM, SPF, DMARC records)                          | the DNS host (Cloudflare, Route 53, registrar) | owner                                                           |
+| 4   | The Resend **API key** for SMTP                                                | Resend dashboard → API Keys                    | owner, saved into the secret store, never into chat or the repo |
+| 5   | `EMAIL_FROM` — the address messages come from, on the domain from #2           | decision, not a secret                         | owner + project manager                                         |
 
-The API key is a secret: it goes into the Instinct secret store through a secure-fill link
-and is read by the deployment as `RESEND_API_KEY` (or `SENDGRID_API_KEY`, or
-`EMAIL_SMTP_PASSWORD`). It is never committed, never printed, and never logged — the
-service logs the message id, not the credentials or the link.
+Until #1–#5 exist, the sender defaults to Resend's own test address,
+`onboarding@resend.dev`, and the API logs `event=email_test_sender_in_use` at boot. That
+address only delivers to the address the Resend account is registered with, so it proves
+the wiring and cannot write to a real user. It is a development default, never a launch
+value.
 
-## Choosing a provider
+## Going live: exactly what changes
 
-|               | Resend                                                                                                                   | SendGrid (Twilio)                                                                                                 |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- |
-| Free plan     | Yes: 100 emails/day, 3 custom domains, 30-day log retention                                                              | **No permanent free plan.** New accounts get a 60-day trial at 100 emails/day, then a paid plan from $19.95/month |
-| SMTP host     | `smtp.resend.com`                                                                                                        | `smtp.sendgrid.net`                                                                                               |
-| Ports         | 465 / 2465 (implicit TLS), 587 / 2587 / 25 (STARTTLS)                                                                    | 465 (implicit TLS), 587 / 25 (STARTTLS)                                                                           |
-| SMTP username | `resend`                                                                                                                 | `apikey` (literally that string)                                                                                  |
-| SMTP password | the API key                                                                                                              | the API key                                                                                                       |
-| Notes         | `X-Entity-Ref-ID` stops Gmail grouping a reset link into an older thread; `Resend-Idempotency-Key` suppresses duplicates | subdomains do not inherit domain authentication; each one is authenticated separately                             |
+Four values, and no code change:
 
-For this project — free, transactional only, low volume — **Resend's free plan is the one
-that stays free**. SendGrid is supported because the order names it, but a trial that ends
-after 60 days is not a free tier, and the project does not pay for services.
+| Step | Change                                                                                    | Where                                                        |
+| ---- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| 1    | Verify the sending domain in Resend and add its DNS records (below)                       | Resend dashboard + the DNS host                              |
+| 2    | `EMAIL_PROVIDER=resend`                                                                   | the deployment's environment                                 |
+| 3    | `RESEND_API_KEY=<the key>`                                                                | the secret store, read into the environment as that variable |
+| 4    | `EMAIL_FROM=VISION <no-reply@mail.vision.example>` (an address on the domain from step 1) | the deployment's environment                                 |
 
-## Provider setup, step by step
+Then send one message to a mailbox you control and read its headers: `Authentication-Results`
+must show `spf=pass`, `dkim=pass` and `dmarc=pass`. If `EMAIL_FROM` still contains
+`onboarding@resend.dev`, the boot warning says so and delivery is limited to the Resend
+account's own address.
 
-### 1. Resend
+`EMAIL_APP_BASE_URL` decides which origin the links in a message point at; it defaults to
+the first `WEB_ORIGIN`. Set it when the public site and the API are served from different
+hosts, or the links will point at the wrong one.
+
+## Resend setup, step by step
 
 1. Create the account and add the domain (or subdomain) in **Domains → Add Domain**.
    Sending from a subdomain keeps the root domain's reputation apart from transactional
@@ -64,20 +81,6 @@ after 60 days is not a free tier, and the project does not pay for services.
 4. Create an API key with sending permission. That key is both the SMTP password and the
    `RESEND_API_KEY` value.
 
-### 2. SendGrid
-
-1. **Settings → Sender Authentication → Authenticate Your Domain**, enter the root domain
-   or the subdomain that appears in the `From` address.
-2. Leave **Use automated security** on: SendGrid then maintains SPF and DKIM through
-   `CNAME` records (`em####.<domain>`, `s1._domainkey.<domain>`, `s2._domainkey.<domain>`)
-   and adds a DMARC `TXT` at `_dmarc.<domain>`.
-   With automated security off, the records are an `MX` at `em####.<domain>`, an SPF `TXT`
-   `v=spf1 include:sendgrid.net ~all`, a DKIM `TXT` `k=rsa; t=s; p=MIG…` at
-   `m1._domainkey.<domain>`, and the same DMARC record.
-3. Add every record, then click **Verify**.
-4. Create an API key (Settings → API Keys) with **Mail Send** permission. The SMTP username
-   is the literal string `apikey`; the password is that key.
-
 ## DNS authentication in detail
 
 Three records, three different jobs. A message passes a receiver's checks when **at least
@@ -87,12 +90,10 @@ receiver what to do when neither does.
 ### SPF — which servers may send as this domain
 
 One `TXT` record on the domain that appears in the envelope sender (the Return-Path). With
-Resend that is the `send.<domain>` subdomain the dashboard creates; with SendGrid it is the
-`em####.<domain>` subdomain.
+Resend that is the `send.<domain>` subdomain the dashboard creates.
 
 ```
-send.example.com.      TXT  "v=spf1 include:amazonses.com ~all"      (Resend generates the exact value)
-em1234.example.com.    TXT  "v=spf1 include:sendgrid.net ~all"      (SendGrid, automated security off)
+send.example.com.   TXT  "v=spf1 include:amazonses.com ~all"     (Resend generates the exact value)
 ```
 
 - **Exactly one SPF record per name.** Two `v=spf1` records at the same name is a permanent
@@ -109,17 +110,15 @@ em1234.example.com.    TXT  "v=spf1 include:sendgrid.net ~all"      (SendGrid, a
 
 ### DKIM — the signature that proves the message was not altered
 
-The provider holds the private key and signs every message; the public key sits in DNS:
+Resend holds the private key and signs every message; the public key sits in DNS:
 
 ```
-resend._domainkey.example.com.   TXT  "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GN…"      (Resend)
-s1._domainkey.example.com.       CNAME  s1.domainkey.u1234.wl123.sendgrid.net.  (SendGrid)
-s2._domainkey.example.com.       CNAME  s2.domainkey.u1234.wl123.sendgrid.net.
+resend._domainkey.example.com.   TXT  "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GN…"
 ```
 
-- The selector in the record name (`resend`, `s1`, `s2`) is the one the signer puts in the
+- The selector in the record name (`resend`) is the one the signer puts in the
   `DKIM-Signature` header. The dashboard's value is authoritative; do not retype it.
-- A 2048-bit key is what both providers generate. Do not shorten it.
+- A 2048-bit key is what the provider generates. Do not shorten it.
 - Rotating a key means publishing the new record before the provider switches to it.
 
 ### DMARC — what the receiver does when both fail
@@ -150,40 +149,34 @@ subdomains that never send mail, `sp=reject` protects them separately.
 
 ```bash
 dig +short TXT  resend._domainkey.example.com     # the DKIM public key
-dig +short TXT  send.example.com                  # the SPF record (Resend)
+dig +short TXT  send.example.com                  # the SPF record
 dig +short TXT  _dmarc.example.com                # the DMARC policy
-dig +short MX   send.example.com                  # the bounce return path (Resend)
+dig +short MX   send.example.com                  # the bounce return path
 ```
-
-Then send one real message to a mailbox you control and read its headers: `Authentication-Results`
-should say `spf=pass`, `dkim=pass` and `dmarc=pass`. A `dkim=pass` with `spf=fail` is normal
-while the Return-Path is still being set up; `dmarc=fail` is not.
 
 ## Variables the API reads
 
 All optional. With none of them set the API boots, renders every template, and sends
-nothing.
+nothing. The same list, with empty values, is in `.env.example`.
 
-| Variable                  | Default                          | Meaning                                                                               |
-| ------------------------- | -------------------------------- | ------------------------------------------------------------------------------------- |
-| `EMAIL_PROVIDER`          | unset                            | `resend`, `sendgrid`, `smtp`, or unset. Unset = no transport; every send is `skipped` |
-| `EMAIL_FROM`              | —                                | Sender, `VISION <no-reply@mail.example>`. **Required** when a provider is set         |
-| `EMAIL_REPLY_TO`          | unset                            | Reply-To for every message unless one sets its own                                    |
-| `RESEND_API_KEY`          | —                                | SMTP password for Resend; required when `EMAIL_PROVIDER=resend`                       |
-| `SENDGRID_API_KEY`        | —                                | SMTP password for SendGrid; required when `EMAIL_PROVIDER=sendgrid`                   |
-| `EMAIL_SMTP_HOST`         | —                                | Required when `EMAIL_PROVIDER=smtp`                                                   |
-| `EMAIL_SMTP_PORT`         | `587`                            | 1–65535                                                                               |
-| `EMAIL_SMTP_SECURE`       | `true` on port 465, else `false` | Implicit TLS from the first byte vs STARTTLS                                          |
-| `EMAIL_SMTP_USER`         | unset                            | Optional: some relays accept an authenticated IP with no username                     |
-| `EMAIL_SMTP_PASSWORD`     | —                                | Required when `EMAIL_PROVIDER=smtp`                                                   |
-| `EMAIL_APP_BASE_URL`      | first `WEB_ORIGIN`               | Absolute origin the links point at, no trailing slash                                 |
-| `EMAIL_LINK_SECRET`       | derived from `JWT_ACCESS_SECRET` | HMAC key for the one-time links; at least 32 characters when set                      |
-| `EMAIL_VERIFY_TTL_HOURS`  | `24`                             | Lifetime of a confirmation link (1–168)                                               |
-| `EMAIL_RESET_TTL_MINUTES` | `30`                             | Lifetime of a reset link (5–240)                                                      |
+| Variable                  | Default                          | Meaning                                                                                                  |
+| ------------------------- | -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `EMAIL_PROVIDER`          | unset                            | `resend`, `smtp`, or unset. Unset = no transport; every send is `skipped`. `sendgrid` is refused at boot |
+| `EMAIL_FROM`              | `VISION <onboarding@resend.dev>` | Sender. The default is Resend's test address: it reaches only the Resend account's own mailbox           |
+| `EMAIL_REPLY_TO`          | unset                            | Reply-To for every message unless one sets its own                                                       |
+| `RESEND_API_KEY`          | —                                | SMTP password; required when `EMAIL_PROVIDER=resend`                                                     |
+| `EMAIL_SMTP_HOST`         | —                                | Required when `EMAIL_PROVIDER=smtp` (local Mailpit)                                                      |
+| `EMAIL_SMTP_PORT`         | `587`                            | 1–65535                                                                                                  |
+| `EMAIL_SMTP_SECURE`       | `true` on port 465, else `false` | Implicit TLS from the first byte vs STARTTLS                                                             |
+| `EMAIL_SMTP_USER`         | unset                            | Optional: some relays accept an authenticated IP with no username                                        |
+| `EMAIL_SMTP_PASSWORD`     | —                                | Required when `EMAIL_PROVIDER=smtp`                                                                      |
+| `EMAIL_APP_BASE_URL`      | first `WEB_ORIGIN`               | Absolute origin the links point at, no trailing slash                                                    |
+| `EMAIL_LINK_SECRET`       | derived from `JWT_ACCESS_SECRET` | HMAC key for the one-time links; at least 32 characters when set                                         |
+| `EMAIL_VERIFY_TTL_HOURS`  | `24`                             | Lifetime of a confirmation link (1–168)                                                                  |
+| `EMAIL_RESET_TTL_MINUTES` | `30`                             | Lifetime of a reset link (5–240)                                                                         |
 
-A half-configured mailer fails at boot on purpose: a provider with no key, or a key with no
-`EMAIL_FROM`, is a process that would silently drop every message. The errors name the
-variable.
+A half-configured mailer fails at boot on purpose: a provider with no key is a process that
+would silently drop every message. The errors name the variable.
 
 Deriving `EMAIL_LINK_SECRET` from `JWT_ACCESS_SECRET` means rotating the JWT secret also
 retires every outstanding link. Set it explicitly if links must survive that rotation.
@@ -245,5 +238,6 @@ Checked on 2026-12-15 against the providers' own documentation:
 - Resend SMTP settings (host, ports, username): <https://resend.com/docs/send-with-smtp>
 - Resend domains, subdomains and record shapes: <https://resend.com/docs/add-a-domain>
 - Resend free plan limits (100 emails/day, 3 domains): <https://resend.com/pricing>
-- SendGrid domain authentication and the record sets: <https://www.twilio.com/docs/sendgrid/ui/account-and-settings/how-to-set-up-domain-authentication>
-- SendGrid free trial (100 emails/day for 60 days, no permanent free plan): <https://www.twilio.com/en-us/products/email-api/pricing> and <https://support.sendgrid.com/hc/en-us/articles/35270136965403>
+- SendGrid's free plan is a 60-day trial, which is why it is not used:
+  <https://www.twilio.com/en-us/products/email-api/pricing> and
+  <https://support.sendgrid.com/hc/en-us/articles/35270136965403>

@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { EmailConfig, loadEmailConfig } from './email';
 
 export { loadEmailConfig } from './email';
+export { DEFAULT_EMAIL_FROM, RESEND_TEST_SENDER } from './email';
 export type { EmailConfig, EmailProvider } from './email';
 
 loadDotenv({ path: resolve(__dirname, '../../../../.env') });

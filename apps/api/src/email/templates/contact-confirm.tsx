@@ -13,18 +13,18 @@ import type { ContactConfirmData, RenderedEmail } from './types';
 const COPY = {
   ar: {
     subject: 'وصلتنا رسالتك — VISION',
-    preheader: 'وصلت رسالتك لفريق VISION.',
+    preheader: 'وصلت رسالتك إلى فريق VISION.',
     heading: 'وصلتنا رسالتك',
     intro: (name: string, email: string) =>
-      `شكرًا يا ${name}. رسالتك وصلت لفريق VISION، وهنرد عليك على ${email}.`,
+      `شكرًا ${name}. وصلت رسالتك إلى فريق VISION، وسنرد عليك على ${email}.`,
     labels: {
       subject: 'الموضوع',
       message: 'الرسالة',
       reference: 'رقم الرسالة',
       none: 'بدون موضوع',
     },
-    note: 'مش محتاج ترد على الرسالة دي. لو عندك إضافة، ابعت رسالة جديدة من صفحة التواصل.',
-    footer: 'وصلتك هذه الرسالة لأن حد بعت رسالة من صفحة التواصل في VISION بالعنوان ده.',
+    note: 'لا حاجة إلى الرد على هذه الرسالة. إذا كان لديك إضافة، فأرسل رسالة جديدة من صفحة التواصل.',
+    footer: 'وصلتك هذه الرسالة لأن أحدهم أرسل رسالة من صفحة التواصل في VISION بهذا العنوان.',
   },
   en: {
     subject: 'We received your message — VISION',

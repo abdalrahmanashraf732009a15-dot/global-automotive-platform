@@ -48,24 +48,38 @@ describe('mail configuration', () => {
     });
   });
 
-  it('maps sendgrid to STARTTLS on 587 and reads SENDGRID_API_KEY', () => {
+  it('refuses SendGrid with the reason the project does not use it', () => {
+    expect(() =>
+      loadEmailConfig(
+        env({ EMAIL_PROVIDER: 'SendGrid', EMAIL_FROM: 'no-reply@vision.example' }),
+        ['https://vision.example'],
+        JWT,
+      ),
+    ).toThrow('SendGrid has no permanent free plan');
+  });
+
+  it("defaults the sender to Resend's test address and says so", () => {
+    const cfg = loadEmailConfig(
+      env({ EMAIL_PROVIDER: 'resend', RESEND_API_KEY: 're_test_key' }),
+      ['https://vision.example'],
+      JWT,
+    );
+    expect(cfg.from).toBe('VISION <onboarding@resend.dev>');
+    expect(cfg.usesTestSender).toBe(true);
+  });
+
+  it('stops calling the sender a test sender once a real address is set', () => {
     const cfg = loadEmailConfig(
       env({
-        EMAIL_PROVIDER: 'SendGrid',
-        EMAIL_FROM: 'no-reply@vision.example',
-        SENDGRID_API_KEY: 'SG.test',
+        EMAIL_PROVIDER: 'resend',
+        RESEND_API_KEY: 're_test_key',
+        EMAIL_FROM: 'VISION <no-reply@mail.vision.example>',
       }),
       ['https://vision.example'],
       JWT,
     );
-    expect(cfg).toMatchObject({
-      provider: 'sendgrid',
-      host: 'smtp.sendgrid.net',
-      port: 587,
-      secure: false,
-      user: 'apikey',
-      password: 'SG.test',
-    });
+    expect(cfg.usesTestSender).toBe(false);
+    expect(cfg.from).toBe('VISION <no-reply@mail.vision.example>');
   });
 
   it('takes a self-hosted SMTP server from the EMAIL_SMTP_* variables', () => {
@@ -114,11 +128,7 @@ describe('mail configuration', () => {
       { EMAIL_PROVIDER: 'resend', EMAIL_FROM: 'no-reply@vision.example' },
       'RESEND_API_KEY must be set when EMAIL_PROVIDER=resend',
     ],
-    [
-      'a provider without a sender',
-      { EMAIL_PROVIDER: 'sendgrid', SENDGRID_API_KEY: 'SG.test' },
-      'EMAIL_FROM must be set',
-    ],
+    ['a sender that is not an address', { EMAIL_FROM: 'VISION' }, 'EMAIL_FROM must be a sender'],
     ['an unknown provider', { EMAIL_PROVIDER: 'mailgun' }, 'EMAIL_PROVIDER must be'],
     [
       'a self-hosted server with no host',

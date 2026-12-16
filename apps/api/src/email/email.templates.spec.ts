@@ -100,7 +100,7 @@ describe('email templates', () => {
   it('says how long a reset link lives and that sessions end', () => {
     const message = render('reset-password', 'ar');
     expect(message.text).toContain('30 دقيقة');
-    expect(message.text).toContain('كل الجلسات المفتوحة بتتقفل');
+    expect(message.text).toContain('تُغلق جميع الجلسات المفتوحة');
   });
 
   it('echoes the contact message and its reference back to the sender', () => {
@@ -146,7 +146,20 @@ describe('email templates', () => {
       purpose: 'welcome',
       data: { locale: 'ar', catalogUrl: 'https://vision.example/ar/cars' },
     });
-    expect(message.html).toContain('أهلًا بيك');
+    expect(message.html).toContain('مرحبًا،');
+  });
+
+  it('writes the Arabic in Modern Standard Arabic, not the Egyptian colloquial of the chat', () => {
+    // The site's UI is فصحى, and a message that reads like a WhatsApp reply breaks the
+    // voice the rest of the product keeps. These are the markers that crept in before.
+    const colloquial = ['مش ', 'عشان', ' ده', 'اللي ', 'هتفضل', 'بتتقفل', 'لينك', 'أهلًا بيك'];
+    for (const purpose of TEMPLATE_PURPOSES) {
+      const message = render(purpose, 'ar');
+      for (const marker of colloquial) {
+        expect(message.html).not.toContain(marker);
+        expect(message.text).not.toContain(marker);
+      }
+    }
   });
 
   it('marks the message with a hidden preheader for the inbox list', () => {

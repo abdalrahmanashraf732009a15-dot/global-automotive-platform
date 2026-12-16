@@ -3,12 +3,27 @@ import { createHmac } from 'node:crypto';
 /**
  * Everything the mailer needs, read once at boot.
  *
- * No provider is configured by default, and that is a supported state: the service
- * then renders and logs and sends nothing. What is *not* supported is half a
- * configuration — a provider with no key, or a key with no sender address — because
- * that is a mailer that silently drops every message. Those fail at boot instead.
+ * The provider is Resend's free plan and nothing else (owner decision, order 054): the
+ * project pays for no service, and SendGrid no longer has a permanent free plan. A
+ * self-hosted SMTP server stays supported because that is how a developer runs a
+ * throwaway inbox locally, not as a second provider.
+ *
+ * No provider is configured by default, and that is a supported state: the service then
+ * renders and logs and sends nothing. What is *not* supported is half a configuration —
+ * a provider with no key — because that is a mailer that silently drops every message.
+ * Those fail at boot instead.
  */
-export type EmailProvider = 'resend' | 'sendgrid' | 'smtp';
+export type EmailProvider = 'resend' | 'smtp';
+
+/**
+ * Resend's own test sender. It only delivers to the address the Resend account is
+ * registered with, so it exists to prove the wiring and nothing else: a real launch
+ * sends from an address on a domain verified in Resend.
+ */
+export const RESEND_TEST_SENDER = 'onboarding@resend.dev';
+
+/** The sender used when `EMAIL_FROM` is unset. Loud in the docs, and warned about at boot. */
+export const DEFAULT_EMAIL_FROM = `VISION <${RESEND_TEST_SENDER}>`;
 
 export interface EmailConfig {
   /** Null = no provider configured: nothing is sent, and every send reports `skipped`. */
@@ -22,6 +37,8 @@ export interface EmailConfig {
   /** The sender: `VISION <no-reply@example.com>`. */
   from: string;
   replyTo: string | null;
+  /** True while `from` is Resend's test sender: a warning at boot, and in every report. */
+  usesTestSender: boolean;
   /** Absolute site origin the links in a message point at, with no trailing slash. */
   appBaseUrl: string;
   /** HMAC key for the one-time links. Derived from the JWT secret when unset. */
@@ -30,26 +47,7 @@ export interface EmailConfig {
   resetTtlMinutes: number;
 }
 
-/** The SMTP endpoints of the two hosted providers, and the variable their key lives in. */
-const HOSTED: Record<
-  'resend' | 'sendgrid',
-  { host: string; port: number; secure: boolean; user: string; keyEnv: string }
-> = {
-  resend: {
-    host: 'smtp.resend.com',
-    port: 465,
-    secure: true,
-    user: 'resend',
-    keyEnv: 'RESEND_API_KEY',
-  },
-  sendgrid: {
-    host: 'smtp.sendgrid.net',
-    port: 587,
-    secure: false,
-    user: 'apikey',
-    keyEnv: 'SENDGRID_API_KEY',
-  },
-};
+const RESEND = { host: 'smtp.resend.com', port: 465, secure: true, user: 'resend' };
 
 export function loadEmailConfig(
   env: NodeJS.ProcessEnv,
@@ -57,18 +55,26 @@ export function loadEmailConfig(
   jwtSecret: string,
 ): EmailConfig {
   const raw = (env.EMAIL_PROVIDER ?? '').trim().toLowerCase();
+  if (raw === 'sendgrid') {
+    throw new Error(
+      'EMAIL_PROVIDER=sendgrid is not supported: SendGrid has no permanent free plan (60-day trial only), and the project pays for no service. Use EMAIL_PROVIDER=resend.',
+    );
+  }
   const provider = raw === '' ? null : (raw as EmailProvider);
-  if (
-    provider !== null &&
-    provider !== 'resend' &&
-    provider !== 'sendgrid' &&
-    provider !== 'smtp'
-  ) {
-    throw new Error(`EMAIL_PROVIDER must be "resend", "sendgrid", "smtp" or unset (got "${raw}")`);
+  if (provider !== null && provider !== 'resend' && provider !== 'smtp') {
+    throw new Error(`EMAIL_PROVIDER must be "resend", "smtp" or unset (got "${raw}")`);
+  }
+
+  const from = (env.EMAIL_FROM ?? '').trim() || DEFAULT_EMAIL_FROM;
+  if (!from.includes('@')) {
+    throw new Error(
+      'EMAIL_FROM must be a sender address (for example "VISION <no-reply@vision.example>")',
+    );
   }
 
   const common = {
-    from: '',
+    from,
+    usesTestSender: from.includes(RESEND_TEST_SENDER),
     replyTo: (env.EMAIL_REPLY_TO ?? '').trim() || null,
     appBaseUrl: resolveAppBaseUrl(env, webOrigins),
     linkSecret: resolveLinkSecret(env, jwtSecret),
@@ -88,13 +94,6 @@ export function loadEmailConfig(
     };
   }
 
-  const from = (env.EMAIL_FROM ?? '').trim();
-  if (!from.includes('@')) {
-    throw new Error(
-      'EMAIL_FROM must be set to the sender address (for example "VISION <no-reply@vision.example>") when EMAIL_PROVIDER is set',
-    );
-  }
-
   if (provider === 'smtp') {
     const host = (env.EMAIL_SMTP_HOST ?? '').trim();
     if (!host) throw new Error('EMAIL_SMTP_HOST must be set when EMAIL_PROVIDER=smtp');
@@ -109,23 +108,12 @@ export function loadEmailConfig(
       user: (env.EMAIL_SMTP_USER ?? '').trim() || null,
       password,
       ...common,
-      from,
     };
   }
 
-  const hosted = HOSTED[provider];
-  const password = (env[hosted.keyEnv] ?? '').trim();
-  if (!password) throw new Error(`${hosted.keyEnv} must be set when EMAIL_PROVIDER=${provider}`);
-  return {
-    provider,
-    host: hosted.host,
-    port: hosted.port,
-    secure: hosted.secure,
-    user: hosted.user,
-    password,
-    ...common,
-    from,
-  };
+  const password = (env.RESEND_API_KEY ?? '').trim();
+  if (!password) throw new Error('RESEND_API_KEY must be set when EMAIL_PROVIDER=resend');
+  return { provider, ...RESEND, password, ...common };
 }
 
 function resolveAppBaseUrl(env: NodeJS.ProcessEnv, webOrigins: string[]): string {

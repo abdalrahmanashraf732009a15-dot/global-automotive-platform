@@ -273,7 +273,15 @@ export interface CompatibilityRecords {
   id: Generated<string>;
   product_id: string;
   production_year_id: string | null;
+  /**
+   * The day the page was read. Not the day the row was written.
+   */
+  source_fetched_at: Timestamp | null;
   source_id: string | null;
+  /**
+   * The exact page the fitment was read from, with the page number when the source is a document. A reviewer opens it and sees the row.
+   */
+  source_url: string | null;
   trim_id: string | null;
   updated_at: Generated<Timestamp>;
   vehicle_configuration_id: string | null;

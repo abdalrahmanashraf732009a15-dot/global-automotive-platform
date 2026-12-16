@@ -69,23 +69,6 @@ export const SOURCES: readonly SourceDefinition[] = [
     },
   },
   {
-    key: 'vision-placeholder-registry',
-    name: 'VISION service-centre placeholder registry (project-generated)',
-    url: 'https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/blob/feat/vision-phase-a/scripts/service-centers/centers.ts',
-    notes:
-      'The 90 layout placeholders. They are not businesses: they carry a market and a city and ' +
-      'nothing else, and every one is is_placeholder = true and unverified. This source exists so ' +
-      'that "where did this row come from" has an answer that is not a real workshop.',
-    licence: {
-      licenseType: 'project-generated',
-      commercialUseAllowed: true,
-      modificationAllowed: true,
-      attributionRequired: false,
-      redistributionAllowed: true,
-      notes: 'Written for this repository. No third-party rights.',
-    },
-  },
-  {
     key: 'toyota-eg-locations',
     name: 'Toyota Egypt - showrooms and service centres',
     url: 'https://toyota.com.eg/en/locations',

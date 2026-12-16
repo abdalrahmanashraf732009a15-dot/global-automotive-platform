@@ -1,14 +1,18 @@
-# Order 056 / WP45 — 100 service centres
+# Order 056 / WP45 — the service centres
 
 Branch `feat/m2-wp45-centers`, base `feat/vision-phase-a`. No migration: `service_centers`
 was created by 0022 and closed by 0023, and WP45 is data plus the rules that check it.
 
 ## What is in the table
 
-| #   | Rows                       | `verification_status` | `is_placeholder` |
-| --- | -------------------------- | --------------------- | ---------------- |
-| 10  | real centres, one row each | `in_review`           | `false`          |
-| 90  | layout placeholders        | `unverified`          | `true`           |
+**10 rows, all real centres, all `in_review`, and no placeholders.**
+
+The supervisor removed the 90 layout placeholders on 16 Dec 2026 (on this PR): an entry that
+is not a business does not belong in the catalogue, even when it is labelled as one. The
+schema is unchanged — `is_placeholder` and `ck_service_centers_placeholder` stay — but
+nothing writes such a row any more, and the seeder's read-back refuses to pass while a
+database holds one. `DELETE FROM service_centers WHERE is_placeholder;` is the one-line fix
+for a database that ran the earlier seeder.
 
 Nothing is `verified`. `in_review` is the ceiling this work package can reach: reading a
 brand's page is not a reviewer's sign-off, and the only path to `verified` is
@@ -16,8 +20,7 @@ brand's page is not a reviewer's sign-off, and the only path to `verified` is
 The seeder writes `in_review` and cannot write anything higher: `vdv_require_approval` is
 attached to the table and refuses a plain `INSERT` or `UPDATE` that claims `verified`.
 
-Every row carries a `source_id`. The placeholders cite the project-generated placeholder
-registry, the 10 cite the brand page each was read from.
+Every row carries a `source_id` and the page it was read from.
 
 ## The 10 centres, field by field
 
@@ -70,27 +73,11 @@ The order's WP45 sample rows were:
   does not exist, and `data_sources.url` is `NOT NULL UNIQUE` and is what a reviewer opens,
   so the rows cite the four real brand pages instead.
 
-## The 90 placeholders
-
-Each placeholder row carries exactly: `name`, `name_ar`, `market_code`, `city`,
-`is_placeholder = true`, `source_id`, `source_url` (the placeholder registry in this
-repository), `source_note`, `source_fetched_at`, `verification_status = 'unverified'`.
-
-It deliberately carries **no** `address`, `phone`, `website`, `latitude` or `longitude`, no
-`brand_id`, no `verified_at` and no `verified_note`. The table's
-`ck_service_centers_placeholder` check enforces the contact part: a placeholder with a phone
-or an address cannot be inserted at all.
-
-The names are `Placeholder service center NN (City)` in `name`, with the Arabic name in
-`name_ar` (`عنصر نائب لمركز خدمة NN (القاهرة)`). They read as layout slots, not as
-businesses, and no placeholder is ever written in a form that could be mistaken for a real
-workshop.
-
 ## The rules that keep it honest
 
 `scripts/service-centers/validator.ts`, run by `pnpm test:centers` in CI:
 
-1. 10 sourced centres and 90 placeholders, 100 in total, no duplicate names.
+1. Exactly 10 centres, no duplicate names.
 2. A centre's source key must be registered in `scripts/parts/provenance.ts`, and its page
    must be recorded in `SOURCE_URLS`.
 3. Every value a centre carries must appear in the sentence quoted for it in `pageStates`:
@@ -98,28 +85,28 @@ workshop.
    sentence for a field the row leaves null.
 4. A phone must be the digits the page prints, and a website must be on the host of the page
    it was read from.
-5. A placeholder must be Arabic-labelled and must carry nothing but name, city and market.
+5. No placeholder row is produced; a table that holds one is refused.
 
 `validateDatabaseRows` reads the table back after a write and checks the same promises
-against the rows, including `source_id` on every row, the fetch date, and that no placeholder
-carries contact data.
+against the rows, including `source_id` on every row, the fetch date, and the absence of
+placeholder rows.
 
 ## Evidence
 
 ```
 $ pnpm test:centers
-# tests 13
-# pass 13
+# tests 11
+# pass 11
 # fail 0
 
 $ pnpm --filter @gap/db exec tsc -p ../../scripts/service-centers/tsconfig.json
 (no output, exit 0)
 
-$ pnpm exec prettier --check scripts/service-centers
+$ pnpm exec prettier --check .
 All matched files use Prettier code style!
 
 $ pnpm --filter @gap/db exec tsx ../../scripts/service-centers/seeder.ts --dry-run
-centres: 10 sourced, 90 placeholders
+centres: 10 sourced, 0 placeholders
 dry run: nothing written
 ```
 

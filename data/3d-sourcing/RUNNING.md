@@ -132,3 +132,9 @@ After render: the contact-sheet audit.
 - pipeline.mjs now treats 5xx/timeout download-info and download errors as transient: the candidate is kept
   (m.transientMiss, 4 strikes across cycles before it is called gone) and the slot is skipped for 15 minutes
   instead of the run ending. `node reopen-transient.mjs` reopens slots closed by an earlier 5xx.
+
+## Open issue 2026-12-17 21:32 — slot year windows can sit in the wrong generation
+- porsche-911--old had years "2019-2020" (the 992 era) so a 2019 992 passed the generation gate. Rejected by hand.
+- The splitter cuts at the largest year gap between candidates; for rows whose two generations are both present in the
+  same decade this can hand the newer generation to the older slot. Before the catalogue ships, re-check every
+  two-slot row's `years` against the real generation, the same way the 48-model table was checked.

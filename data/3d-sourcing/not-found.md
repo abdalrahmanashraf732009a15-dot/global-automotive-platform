@@ -1,8 +1,8 @@
 # Not found / rejected
 
-Generated 2026-12-17T10:41:41.798Z
+Generated 2026-12-17T11:27:27.972Z
 
-143 rows
+153 rows
 
 ## Alfa Romeo 156 — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
@@ -13,6 +13,21 @@ Generated 2026-12-17T10:41:41.798Z
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - screened out before download: 3 geometry-only, 0 over the 60 MB cap
 - pages reviewed: https://sketchfab.com/search?type=models&q=Alfa%20Romeo%20MiTo&downloadable=true&sort_by=-likeCount
+
+## Audi A3 — single (2021-2022)
+- reason: duplicate slot: this car already has an accepted model of the same generation in another slot
+- candidates tried:
+  - Audi A3: model includes a large ground plane; not a clean vehicle asset
+  - audi A3/S3 8L: generation ambiguous: the source page states no model year and no generation/chassis code
+  - Audi A3 2021 trim: duplicate generation: same generation as audi-a3--new (Audi A3 2022, 2022-2022)
+- pages reviewed: https://sketchfab.com/models/5827999bcfde46d8a7c7dab841d15826 , https://sketchfab.com/models/d797c53493854d6db4d4985f3ab0785e , https://sketchfab.com/models/bb52322182cb47848a6b6ffd7b03bf87 , https://sketchfab.com/models/53cb1b80741543e98ab8a69d1c722931 , https://sketchfab.com/models/5e47cd3377d0480498e70d1beeffcdf3 , https://sketchfab.com/models/5856963f5c664e01b3181eaa75523f5f , https://sketchfab.com/models/070e6a27527a433baae83f55a40df536
+
+## Audi A3 — old (1999-1999)
+- reason: all 2 tried candidates failed the four rules
+- candidates tried:
+  - Audi A3 MK1 8L 1999-2006: livery / sponsor / decal names in the mesh
+  - Audi A3 8L MK1 1999-2006: livery / sponsor / decal names in the mesh
+- pages reviewed: https://sketchfab.com/models/92ad1307f3d045d181ee9d9d940d2814 , https://sketchfab.com/models/4cb12e99bf7e4ed1a93fa188c0d4aa95
 
 ## Audi e-tron — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
@@ -85,6 +100,19 @@ Generated 2026-12-17T10:41:41.798Z
   - 2020 BMW X5 M Competition: over the 8 MB compressed cap even at the lowest quality (9.2 MB)
 - pages reviewed: https://sketchfab.com/models/9b211d525797457e988c903f67d0b753
 
+## BMW X6 — old (2009-2009)
+- reason: all 1 tried candidates failed the four rules
+- candidates tried:
+  - BMW X6 M E71 2009-2014: geometry only: 8 textures, 0 textured materials
+- pages reviewed: https://sketchfab.com/models/9cd89571cd15446c9bd1aa5b3a9ec9c2
+
+## BMW X6 — new (2020-2020)
+- reason: all 2 tried candidates failed the four rules
+- candidates tried:
+  - 2020 BMW X6: duplicate generation: bmw-x6--new already holds this generation (BMW X6 2020, 2019-2026)
+  - 2020 BMW X6 X Drive40i: duplicate generation: bmw-x6--new already holds this generation (BMW X6 2020, 2019-2026)
+- pages reviewed: https://sketchfab.com/models/8f06ea5895cf4aefab7d0f1492ad1192 , https://sketchfab.com/models/58585e8286a7496b8f68b4006f8f407e
+
 ## BYD Han — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=BYD%20Han&downloadable=true&sort_by=-likeCount
@@ -124,6 +152,16 @@ Generated 2026-12-17T10:41:41.798Z
 ## Chevrolet Bolt — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Chevrolet%20Bolt&downloadable=true&sort_by=-likeCount
+
+## Chevrolet Captiva — single (2015-2026)
+- reason: all 5 tried candidates failed the four rules
+- candidates tried:
+  - Chevrolet Captiva 4: geometry only: 0 textures, 0 textured materials
+  - Chevrolet Captiva All Terr.: generation mismatch: source is مش متحدد (-) - الوصف كله "Captiva 4x4"، مفيش سنة ولا جيل
+  - CHEVROLET CAPTIVA 2026: geometry only: 0 textures, 0 textured materials
+  - Chevrolet Captiva MK1 2015-2018: geometry only: 0 textures, 0 textured materials
+  - Chevrolet Captiva 2015: geometry only: 0 textures, 0 textured materials
+- pages reviewed: https://sketchfab.com/models/a26600f16c544a15886dfa6ad1877622 , https://sketchfab.com/models/808a6ae1778c466fab6da5f0a43d5a31 , https://sketchfab.com/models/7362d3c8ba944fb781024d0e89de1bf0 , https://sketchfab.com/models/4bfa8e03d5ce49008671f1b8d961bdf5 , https://sketchfab.com/models/ecd75fdb5a1c4296b61dbdfa231c8015
 
 ## Chevrolet El Camino — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
@@ -425,6 +463,12 @@ Generated 2026-12-17T10:41:41.798Z
 - screened out before download: 10 geometry-only, 0 over the 60 MB cap
 - pages reviewed: https://sketchfab.com/search?type=models&q=Mitsubishi%20Colt&downloadable=true&sort_by=-likeCount
 
+## Mitsubishi Eclipse Cross — single (2024-2024)
+- reason: all 1 tried candidates failed the four rules
+- candidates tried:
+  - 2024 Mitsubishi Eclipse Cross GLX: duplicate generation: same generation as the accepted mitsubishi-eclipse-cross--single (Mitsubishi Eclipse Cross Facelift)
+- pages reviewed: https://sketchfab.com/models/d479fe46a5d94a85b699f4236b88e2b4
+
 ## Mitsubishi L200 — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Mitsubishi%20L200&downloadable=true&sort_by=-likeCount
@@ -492,6 +536,20 @@ Generated 2026-12-17T10:41:41.798Z
 - candidates tried:
   - Porsche Cayenne MK1 2002-2010: no interior visible through the glass (mean 0.93, std 0.035)
 - pages reviewed: https://sketchfab.com/models/b88a3f72f26b4b7dab502145fe3ebe74
+
+## Porsche Cayenne — gen3 (2020-2022)
+- reason: duplicate generation: another PO536 Cayenne (Coupe) - the row has no third distinct generation to fill this slot
+- candidates tried:
+  - 2022-porsche-cayenne-turbo-gt: duplicate generation: same generation as the accepted porsche-cayenne--new (2022 Porsche Cayenne Turbo GT)
+  - 2020 Porsche Cayenne Turbo Coupe: duplicate generation: another PO536 Cayenne (Coupe) - the row has no third distinct generation to fill this slot
+- pages reviewed: https://sketchfab.com/models/85d9292939424769b0283a05064e5860 , https://sketchfab.com/models/275ec998f90b4743a2636bc9d1906811
+
+## Porsche Macan — single (2019-2020)
+- reason: duplicate slot: this car already has an accepted model of the same generation in another slot
+- candidates tried:
+  - 2020 Porsche Macan: duplicate generation: same generation as the accepted porsche-macan--single (2022 Porsche Macan GTS)
+  - 2019 Porsche Macan Turbo: duplicate generation: same generation as porsche-macan--single (2022 Porsche Macan GTS, 2021-2024)
+- pages reviewed: https://sketchfab.com/models/14e73d3348d44fabb01ced4aa60c7db6 , https://sketchfab.com/models/15319e3dd6f54b649bde935dc14a28e9 , https://sketchfab.com/models/79bc581b746f417a8d1da0c3f947b70d
 
 ## Renault 12 — - 
 - reason: generation ambiguous: 2 candidates, none states its model year in the source name
@@ -567,6 +625,13 @@ Generated 2026-12-17T10:41:41.798Z
   - Seat Ibiza MK3 Cupra 2006: already used for another model
 - pages reviewed: https://sketchfab.com/models/9192eb32bbf9468fad06ac222f6ae61a
 
+## Seat Leon — verified-2014 (2014-2014)
+- reason: all 2 tried candidates failed the four rules
+- candidates tried:
+  - SEAT LEON FR 2014: modified: large rear wing and aftermarket wheels
+  - Seat Leon Cupra R: generation ambiguous: the source page states no model year and no generation/chassis code
+- pages reviewed: https://sketchfab.com/models/15aa95f7983640d3931ead1bc8af4a78 , https://sketchfab.com/models/5cb23e1e5a0e44e3bc3e20ad511329a0
+
 ## Subaru Crosstrek — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Subaru%20Crosstrek&downloadable=true&sort_by=-likeCount
@@ -620,6 +685,13 @@ Generated 2026-12-17T10:41:41.798Z
 ## Toyota Crown — - 
 - reason: generation ambiguous: 5 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Toyota%20Crown&downloadable=true&sort_by=-likeCount
+
+## Toyota Fortuner — old (2015-2016)
+- reason: all 2 tried candidates failed the four rules
+- candidates tried:
+  - Toyota+Fortuner+VRZ+2016: generation mismatch: source is a 2016 Fortuner (AN150, second generation), the same generation as the new slot; the old slot needs the 2005-2015 AN50/AN60
+  - 2015 Toyota Fortuner: duplicate generation: same generation as the accepted toyota-fortuner--old (2013 Toyota Fortuner)
+- pages reviewed: https://sketchfab.com/models/663a6ab1ca4248acb3d0468cb23ad52b , https://sketchfab.com/models/71e147b95d5f4d20ba505d47de9c8196
 
 ## Toyota Fortuner — new (2019-2022)
 - reason: over the 8 MB compressed cap even at the lowest quality (8.3 MB)

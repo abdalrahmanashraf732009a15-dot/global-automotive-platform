@@ -426,6 +426,21 @@ async function stageB(m) {
       }
     }
     const verdict = decide(ins, r);
+    // a second model of the same car must be a different generation: two accepted models whose
+    // source years are within four years of each other are almost always the same generation.
+    if (verdict.ok && ev && ev.years.length) {
+      const twin = Object.values(state.models).find((x) => x.id !== m.id && x.status === 'accepted' && x.carId === m.carId && x.gen && x.gen.years);
+      if (twin) {
+        const a = ev.years[0];
+        const b = Number(String(twin.gen.years).slice(0, 4));
+        if (Math.abs(a - b) <= 4) {
+          const reason = `duplicate generation: ${twin.id} already holds this generation (${twin.chosen.name}, ${twin.gen.years})`;
+          m.rejected.push({ uid: c.uid, name: c.name, reason });
+          logReject(m, { uid: c.uid, name: c.name, reason });
+          m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
+        }
+      }
+    }
     if (verdict.ok) {
       const kept = path.join(ROOT, 'glb', 'keep', `${c.uid}.glb`);
       const sha256 = crypto.createHash('sha256').update(fs.readFileSync(glb)).digest('hex');

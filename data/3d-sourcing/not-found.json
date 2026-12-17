@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T10:41:41.798Z",
- "count": 143,
+ "generated_at": "2026-12-17T11:27:27.972Z",
+ "count": 153,
  "rows": [
   {
    "car": "Ford F-Series",
@@ -183,6 +183,30 @@
     "https://sketchfab.com/search?type=models&q=Isuzu%20D-Max&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Toyota Fortuner",
+   "generation": "old",
+   "years": "2015-2016",
+   "status": "rejected",
+   "reason": "all 2 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/663a6ab1ca4248acb3d0468cb23ad52b",
+    "https://sketchfab.com/models/71e147b95d5f4d20ba505d47de9c8196"
+   ],
+   "models": [
+    {
+     "name": "Toyota+Fortuner+VRZ+2016",
+     "reason": "generation mismatch: source is a 2016 Fortuner (AN150, second generation), the same generation as the new slot; the old slot needs the 2005-2015 AN50/AN60",
+     "weight": false
+    },
+    {
+     "name": "2015 Toyota Fortuner",
+     "reason": "duplicate generation: same generation as the accepted toyota-fortuner--old (2013 Toyota Fortuner)",
+     "weight": false
+    }
+   ]
   },
   {
    "car": "Toyota Fortuner",
@@ -498,6 +522,55 @@
    ]
   },
   {
+   "car": "Porsche Cayenne",
+   "generation": "gen3",
+   "years": "2020-2022",
+   "status": "rejected",
+   "reason": "duplicate generation: another PO536 Cayenne (Coupe) - the row has no third distinct generation to fill this slot",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/85d9292939424769b0283a05064e5860",
+    "https://sketchfab.com/models/275ec998f90b4743a2636bc9d1906811"
+   ],
+   "models": [
+    {
+     "name": "2022-porsche-cayenne-turbo-gt",
+     "reason": "duplicate generation: same generation as the accepted porsche-cayenne--new (2022 Porsche Cayenne Turbo GT)",
+     "weight": false
+    },
+    {
+     "name": "2020 Porsche Cayenne Turbo Coupe",
+     "reason": "duplicate generation: another PO536 Cayenne (Coupe) - the row has no third distinct generation to fill this slot",
+     "weight": false
+    }
+   ]
+  },
+  {
+   "car": "Porsche Macan",
+   "generation": "single",
+   "years": "2019-2020",
+   "status": "rejected",
+   "reason": "duplicate slot: this car already has an accepted model of the same generation in another slot",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/14e73d3348d44fabb01ced4aa60c7db6",
+    "https://sketchfab.com/models/15319e3dd6f54b649bde935dc14a28e9",
+    "https://sketchfab.com/models/79bc581b746f417a8d1da0c3f947b70d"
+   ],
+   "models": [
+    {
+     "name": "2020 Porsche Macan",
+     "reason": "duplicate generation: same generation as the accepted porsche-macan--single (2022 Porsche Macan GTS)",
+     "weight": false
+    },
+    {
+     "name": "2019 Porsche Macan Turbo",
+     "reason": "duplicate generation: same generation as porsche-macan--single (2022 Porsche Macan GTS, 2021-2024)",
+     "weight": false
+    }
+   ]
+  },
+  {
    "car": "Porsche 959",
    "generation": "-",
    "years": "-",
@@ -798,6 +871,24 @@
    "models": []
   },
   {
+   "car": "Mitsubishi Eclipse Cross",
+   "generation": "single",
+   "years": "2024-2024",
+   "status": "rejected",
+   "reason": "all 1 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/d479fe46a5d94a85b699f4236b88e2b4"
+   ],
+   "models": [
+    {
+     "name": "2024 Mitsubishi Eclipse Cross GLX",
+     "reason": "duplicate generation: same generation as the accepted mitsubishi-eclipse-cross--single (Mitsubishi Eclipse Cross Facelift)",
+     "weight": false
+    }
+   ]
+  },
+  {
    "car": "Suzuki Grand Vitara",
    "generation": "-",
    "years": "-",
@@ -856,6 +947,48 @@
     "https://sketchfab.com/search?type=models&q=Kia%20Forte&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Chevrolet Captiva",
+   "generation": "single",
+   "years": "2015-2026",
+   "status": "rejected",
+   "reason": "all 5 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/a26600f16c544a15886dfa6ad1877622",
+    "https://sketchfab.com/models/808a6ae1778c466fab6da5f0a43d5a31",
+    "https://sketchfab.com/models/7362d3c8ba944fb781024d0e89de1bf0",
+    "https://sketchfab.com/models/4bfa8e03d5ce49008671f1b8d961bdf5",
+    "https://sketchfab.com/models/ecd75fdb5a1c4296b61dbdfa231c8015"
+   ],
+   "models": [
+    {
+     "name": "Chevrolet Captiva 4",
+     "reason": "geometry only: 0 textures, 0 textured materials",
+     "weight": false
+    },
+    {
+     "name": "Chevrolet Captiva All Terr.",
+     "reason": "generation mismatch: source is مش متحدد (-) - الوصف كله \"Captiva 4x4\"، مفيش سنة ولا جيل",
+     "weight": false
+    },
+    {
+     "name": "CHEVROLET CAPTIVA 2026",
+     "reason": "geometry only: 0 textures, 0 textured materials",
+     "weight": false
+    },
+    {
+     "name": "Chevrolet Captiva MK1 2015-2018",
+     "reason": "geometry only: 0 textures, 0 textured materials",
+     "weight": false
+    },
+    {
+     "name": "Chevrolet Captiva 2015",
+     "reason": "geometry only: 0 textures, 0 textured materials",
+     "weight": false
+    }
+   ]
   },
   {
    "car": "Chevrolet Bolt",
@@ -1002,6 +1135,48 @@
    "models": []
   },
   {
+   "car": "BMW X6",
+   "generation": "old",
+   "years": "2009-2009",
+   "status": "rejected",
+   "reason": "all 1 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/9cd89571cd15446c9bd1aa5b3a9ec9c2"
+   ],
+   "models": [
+    {
+     "name": "BMW X6 M E71 2009-2014",
+     "reason": "geometry only: 8 textures, 0 textured materials",
+     "weight": false
+    }
+   ]
+  },
+  {
+   "car": "BMW X6",
+   "generation": "new",
+   "years": "2020-2020",
+   "status": "rejected",
+   "reason": "all 2 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/8f06ea5895cf4aefab7d0f1492ad1192",
+    "https://sketchfab.com/models/58585e8286a7496b8f68b4006f8f407e"
+   ],
+   "models": [
+    {
+     "name": "2020 BMW X6",
+     "reason": "duplicate generation: bmw-x6--new already holds this generation (BMW X6 2020, 2019-2026)",
+     "weight": false
+    },
+    {
+     "name": "2020 BMW X6 X Drive40i",
+     "reason": "duplicate generation: bmw-x6--new already holds this generation (BMW X6 2020, 2019-2026)",
+     "weight": false
+    }
+   ]
+  },
+  {
    "car": "BMW X5",
    "generation": "old",
    "years": "2009-2009",
@@ -1117,6 +1292,64 @@
     "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20300SL&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Audi A3",
+   "generation": "single",
+   "years": "2021-2022",
+   "status": "rejected",
+   "reason": "duplicate slot: this car already has an accepted model of the same generation in another slot",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/5827999bcfde46d8a7c7dab841d15826",
+    "https://sketchfab.com/models/d797c53493854d6db4d4985f3ab0785e",
+    "https://sketchfab.com/models/bb52322182cb47848a6b6ffd7b03bf87",
+    "https://sketchfab.com/models/53cb1b80741543e98ab8a69d1c722931",
+    "https://sketchfab.com/models/5e47cd3377d0480498e70d1beeffcdf3",
+    "https://sketchfab.com/models/5856963f5c664e01b3181eaa75523f5f",
+    "https://sketchfab.com/models/070e6a27527a433baae83f55a40df536"
+   ],
+   "models": [
+    {
+     "name": "Audi A3",
+     "reason": "model includes a large ground plane; not a clean vehicle asset",
+     "weight": false
+    },
+    {
+     "name": "audi A3/S3 8L",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    },
+    {
+     "name": "Audi A3 2021 trim",
+     "reason": "duplicate generation: same generation as audi-a3--new (Audi A3 2022, 2022-2022)",
+     "weight": false
+    }
+   ]
+  },
+  {
+   "car": "Audi A3",
+   "generation": "old",
+   "years": "1999-1999",
+   "status": "rejected",
+   "reason": "all 2 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/92ad1307f3d045d181ee9d9d940d2814",
+    "https://sketchfab.com/models/4cb12e99bf7e4ed1a93fa188c0d4aa95"
+   ],
+   "models": [
+    {
+     "name": "Audi A3 MK1 8L 1999-2006",
+     "reason": "livery / sponsor / decal names in the mesh",
+     "weight": false
+    },
+    {
+     "name": "Audi A3 8L MK1 1999-2006",
+     "reason": "livery / sponsor / decal names in the mesh",
+     "weight": false
+    }
+   ]
   },
   {
    "car": "Audi Q3",
@@ -1445,6 +1678,30 @@
     "https://sketchfab.com/search?type=models&q=Alfa%20Romeo%20156&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Seat Leon",
+   "generation": "verified-2014",
+   "years": "2014-2014",
+   "status": "rejected",
+   "reason": "all 2 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/15aa95f7983640d3931ead1bc8af4a78",
+    "https://sketchfab.com/models/5cb23e1e5a0e44e3bc3e20ad511329a0"
+   ],
+   "models": [
+    {
+     "name": "SEAT LEON FR 2014",
+     "reason": "modified: large rear wing and aftermarket wheels",
+     "weight": false
+    },
+    {
+     "name": "Seat Leon Cupra R",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    }
+   ]
   },
   {
    "car": "Seat Arona",

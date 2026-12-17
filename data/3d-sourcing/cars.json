@@ -20,8 +20,7 @@
   ],
   "queries": [
    "Tesla Model Y",
-   "Tesla Model Y 2014",
-   "Tesla Model Y 2022"
+   "tesla Model Y 3d model"
   ],
   "priority": 101,
   "egyptRank": null
@@ -43,9 +42,7 @@
    ]
   ],
   "queries": [
-   "Toyota Corolla",
-   "Toyota Corolla 2014",
-   "Toyota Corolla 2022"
+   "Toyota Corolla"
   ],
   "priority": 102,
   "egyptRank": 2
@@ -67,9 +64,7 @@
    ]
   ],
   "queries": [
-   "Toyota RAV4",
-   "Toyota RAV4 2014",
-   "Toyota RAV4 2022"
+   "Toyota RAV4"
   ],
   "priority": 103,
   "egyptRank": null
@@ -92,8 +87,7 @@
   ],
   "queries": [
    "Honda CR-V",
-   "Honda CR-V 2014",
-   "Honda CR-V 2022"
+   "honda CR-V 3d model"
   ],
   "priority": 104,
   "egyptRank": null
@@ -116,9 +110,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Silverado",
-   "Chevrolet Silverado 2014",
-   "Chevrolet Silverado 2022"
+   "Chevrolet Silverado"
   ],
   "priority": 105,
   "egyptRank": null
@@ -141,8 +133,7 @@
   ],
   "queries": [
    "Ford F-Series",
-   "Ford F-Series 2014",
-   "Ford F-Series 2022"
+   "ford F-Series 3d model"
   ],
   "priority": 106,
   "egyptRank": null
@@ -164,9 +155,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Tucson",
-   "Hyundai Tucson 2014",
-   "Hyundai Tucson 2022"
+   "Hyundai Tucson"
   ],
   "priority": 107,
   "egyptRank": 14
@@ -188,9 +177,7 @@
    ]
   ],
   "queries": [
-   "Toyota Camry",
-   "Toyota Camry 2014",
-   "Toyota Camry 2022"
+   "Toyota Camry"
   ],
   "priority": 108,
   "egyptRank": null
@@ -212,9 +199,7 @@
    ]
   ],
   "queries": [
-   "Toyota Hilux",
-   "Toyota Hilux 2014",
-   "Toyota Hilux 2022"
+   "Toyota Hilux"
   ],
   "priority": 109,
   "egyptRank": null
@@ -238,8 +223,7 @@
   ],
   "queries": [
    "Volkswagen Tiguan",
-   "Volkswagen Tiguan 2014",
-   "Volkswagen Tiguan 2022"
+   "volkswagen Tiguan 3d model"
   ],
   "priority": 110,
   "egyptRank": 12
@@ -264,9 +248,7 @@
    ]
   ],
   "queries": [
-   "Toyota Corolla Cross",
-   "Toyota Corolla Cross 2014",
-   "Toyota Corolla Cross 2022"
+   "Toyota Corolla Cross"
   ],
   "priority": 111,
   "egyptRank": 2
@@ -289,8 +271,7 @@
   ],
   "queries": [
    "Kia Sportage",
-   "Kia Sportage 2014",
-   "Kia Sportage 2022"
+   "kia Sportage 3d model"
   ],
   "priority": 112,
   "egyptRank": 39
@@ -316,8 +297,7 @@
   ],
   "queries": [
    "BYD Song Plus",
-   "BYD Song Plus 2014",
-   "BYD Song Plus 2022"
+   "byd Song Plus 3d model"
   ],
   "priority": 113,
   "egyptRank": null
@@ -340,8 +320,7 @@
   ],
   "queries": [
    "Nissan Sentra",
-   "Nissan Sentra 2014",
-   "Nissan Sentra 2022"
+   "nissan Sentra 3d model"
   ],
   "priority": 114,
   "egyptRank": 9
@@ -366,9 +345,7 @@
    ]
   ],
   "queries": [
-   "Tesla Model 3",
-   "Tesla Model 3 2014",
-   "Tesla Model 3 2022"
+   "Tesla Model 3"
   ],
   "priority": 115,
   "egyptRank": null
@@ -391,8 +368,7 @@
   ],
   "queries": [
    "Honda Civic",
-   "Honda Civic 2014",
-   "Honda Civic 2022"
+   "honda Civic 3d model"
   ],
   "priority": 116,
   "egyptRank": 114
@@ -415,8 +391,7 @@
   ],
   "queries": [
    "Ram 1500",
-   "Ram 1500 2014",
-   "Ram 1500 2022"
+   "ram 1500 3d model"
   ],
   "priority": 117,
   "egyptRank": null
@@ -438,9 +413,7 @@
    ]
   ],
   "queries": [
-   "Ford Ranger",
-   "Ford Ranger 2014",
-   "Ford Ranger 2022"
+   "Ford Ranger"
   ],
   "priority": 118,
   "egyptRank": null
@@ -464,8 +437,7 @@
   ],
   "queries": [
    "Volkswagen Golf",
-   "Volkswagen Golf 2014",
-   "Volkswagen Golf 2022"
+   "volkswagen Golf 3d model"
   ],
   "priority": 119,
   "egyptRank": null
@@ -488,8 +460,7 @@
   ],
   "queries": [
    "Hyundai Elantra",
-   "Hyundai Elantra 2014",
-   "Hyundai Elantra 2022"
+   "hyundai Elantra 3d model"
   ],
   "priority": 120,
   "egyptRank": 48
@@ -517,9 +488,7 @@
    ]
   ],
   "queries": [
-   "Wuling Hongguang Mini EV",
-   "Wuling Hongguang Mini EV 2014",
-   "Wuling Hongguang Mini EV 2022"
+   "Wuling Hongguang Mini EV"
   ],
   "priority": 121,
   "egyptRank": null
@@ -541,9 +510,7 @@
    ]
   ],
   "queries": [
-   "Toyota Yaris",
-   "Toyota Yaris 2014",
-   "Toyota Yaris 2022"
+   "Toyota Yaris"
   ],
   "priority": 122,
   "egyptRank": 111
@@ -565,9 +532,7 @@
    ]
   ],
   "queries": [
-   "Toyota Tacoma",
-   "Toyota Tacoma 2014",
-   "Toyota Tacoma 2022"
+   "Toyota Tacoma"
   ],
   "priority": 123,
   "egyptRank": null
@@ -590,9 +555,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Equinox",
-   "Chevrolet Equinox 2014",
-   "Chevrolet Equinox 2022"
+   "Chevrolet Equinox"
   ],
   "priority": 124,
   "egyptRank": null
@@ -615,8 +578,7 @@
   ],
   "queries": [
    "Mazda CX-5",
-   "Mazda CX-5 2014",
-   "Mazda CX-5 2022"
+   "mazda CX-5 3d model"
   ],
   "priority": 125,
   "egyptRank": null
@@ -638,9 +600,7 @@
    ]
   ],
   "queries": [
-   "Nissan Rogue",
-   "Nissan Rogue 2014",
-   "Nissan Rogue 2022"
+   "Nissan Rogue"
   ],
   "priority": 126,
   "egyptRank": null
@@ -665,9 +625,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Santa Fe",
-   "Hyundai Santa Fe 2014",
-   "Hyundai Santa Fe 2022"
+   "Hyundai Santa Fe"
   ],
   "priority": 127,
   "egyptRank": null
@@ -689,9 +647,7 @@
    ]
   ],
   "queries": [
-   "Toyota Highlander",
-   "Toyota Highlander 2014",
-   "Toyota Highlander 2022"
+   "Toyota Highlander"
   ],
   "priority": 128,
   "egyptRank": null
@@ -717,8 +673,7 @@
   ],
   "queries": [
    "Changan CS75 Plus",
-   "Changan CS75 Plus 2014",
-   "Changan CS75 Plus 2022"
+   "changan CS75 Plus 3d model"
   ],
   "priority": 129,
   "egyptRank": null
@@ -740,9 +695,7 @@
    ]
   ],
   "queries": [
-   "BYD Dolphin",
-   "BYD Dolphin 2014",
-   "BYD Dolphin 2022"
+   "BYD Dolphin"
   ],
   "priority": 130,
   "egyptRank": null
@@ -768,8 +721,7 @@
   ],
   "queries": [
    "Geely Xingyue L",
-   "Geely Xingyue L 2014",
-   "Geely Xingyue L 2022"
+   "geely Xingyue L 3d model"
   ],
   "priority": 131,
   "egyptRank": null
@@ -792,9 +744,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen Passat",
-   "Volkswagen Passat 2014",
-   "Volkswagen Passat 2022"
+   "Volkswagen Passat"
   ],
   "priority": 132,
   "egyptRank": 87
@@ -817,9 +767,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen Polo",
-   "Volkswagen Polo 2014",
-   "Volkswagen Polo 2022"
+   "Volkswagen Polo"
   ],
   "priority": 133,
   "egyptRank": 127
@@ -841,9 +789,7 @@
    ]
   ],
   "queries": [
-   "Honda Accord",
-   "Honda Accord 2014",
-   "Honda Accord 2022"
+   "Honda Accord"
   ],
   "priority": 134,
   "egyptRank": null
@@ -865,9 +811,7 @@
    ]
   ],
   "queries": [
-   "Toyota Sienna",
-   "Toyota Sienna 2014",
-   "Toyota Sienna 2022"
+   "Toyota Sienna"
   ],
   "priority": 135,
   "egyptRank": null
@@ -892,9 +836,7 @@
    ]
   ],
   "queries": [
-   "BYD Atto 3",
-   "BYD Atto 3 2014",
-   "BYD Atto 3 2022"
+   "BYD Atto 3"
   ],
   "priority": 136,
   "egyptRank": null
@@ -919,9 +861,7 @@
    ]
   ],
   "queries": [
-   "Chery Tiggo 7",
-   "Chery Tiggo 7 2014",
-   "Chery Tiggo 7 2022"
+   "Chery Tiggo 7"
   ],
   "priority": 137,
   "egyptRank": 143
@@ -944,8 +884,7 @@
   ],
   "queries": [
    "Honda HR-V",
-   "Honda HR-V 2014",
-   "Honda HR-V 2022"
+   "honda HR-V 3d model"
   ],
   "priority": 138,
   "egyptRank": null
@@ -971,8 +910,7 @@
   ],
   "queries": [
    "Chery Tiggo 8",
-   "Chery Tiggo 8 2014",
-   "Chery Tiggo 8 2022"
+   "chery Tiggo 8 3d model"
   ],
   "priority": 139,
   "egyptRank": 30
@@ -995,8 +933,7 @@
   ],
   "queries": [
    "Geely Boyue",
-   "Geely Boyue 2014",
-   "Geely Boyue 2022"
+   "geely Boyue 3d model"
   ],
   "priority": 140,
   "egyptRank": null
@@ -1018,9 +955,7 @@
    ]
   ],
   "queries": [
-   "Haval H6",
-   "Haval H6 2014",
-   "Haval H6 2022"
+   "Haval H6"
   ],
   "priority": 141,
   "egyptRank": null
@@ -1046,8 +981,7 @@
   ],
   "queries": [
    "GAC Aion Y",
-   "GAC Aion Y 2014",
-   "GAC Aion Y 2022"
+   "gac Aion Y 3d model"
   ],
   "priority": 142,
   "egyptRank": null
@@ -1072,9 +1006,7 @@
    ]
   ],
   "queries": [
-   "BMW 3 Series",
-   "BMW 3 Series 2014",
-   "BMW 3 Series 2022"
+   "BMW 3 Series"
   ],
   "priority": 143,
   "egyptRank": null
@@ -1098,8 +1030,7 @@
   ],
   "queries": [
    "Mercedes-Benz C-Class",
-   "Mercedes-Benz C-Class 2014",
-   "Mercedes-Benz C-Class 2022"
+   "mercedes-benz C-Class 3d model"
   ],
   "priority": 144,
   "egyptRank": null
@@ -1121,9 +1052,7 @@
    ]
   ],
   "queries": [
-   "Audi A4",
-   "Audi A4 2014",
-   "Audi A4 2022"
+   "Audi A4"
   ],
   "priority": 145,
   "egyptRank": null
@@ -1145,9 +1074,7 @@
    ]
   ],
   "queries": [
-   "BMW X3",
-   "BMW X3 2014",
-   "BMW X3 2022"
+   "BMW X3"
   ],
   "priority": 146,
   "egyptRank": 15
@@ -1171,8 +1098,7 @@
   ],
   "queries": [
    "Mercedes-Benz GLC",
-   "Mercedes-Benz GLC 2014",
-   "Mercedes-Benz GLC 2022"
+   "mercedes-benz GLC 3d model"
   ],
   "priority": 147,
   "egyptRank": null
@@ -1194,9 +1120,7 @@
    ]
   ],
   "queries": [
-   "Audi Q5",
-   "Audi Q5 2014",
-   "Audi Q5 2022"
+   "Audi Q5"
   ],
   "priority": 148,
   "egyptRank": null
@@ -1224,9 +1148,7 @@
    ]
   ],
   "queries": [
-   "Toyota Land Cruiser Prado",
-   "Toyota Land Cruiser Prado 2014",
-   "Toyota Land Cruiser Prado 2022"
+   "Toyota Land Cruiser Prado"
   ],
   "priority": 149,
   "egyptRank": null
@@ -1248,9 +1170,7 @@
    ]
   ],
   "queries": [
-   "Mitsubishi Outlander",
-   "Mitsubishi Outlander 2014",
-   "Mitsubishi Outlander 2022"
+   "Mitsubishi Outlander"
   ],
   "priority": 150,
   "egyptRank": null
@@ -1272,9 +1192,7 @@
    ]
   ],
   "queries": [
-   "Subaru Forester",
-   "Subaru Forester 2014",
-   "Subaru Forester 2022"
+   "Subaru Forester"
   ],
   "priority": 151,
   "egyptRank": null
@@ -1296,9 +1214,7 @@
    ]
   ],
   "queries": [
-   "Suzuki Baleno",
-   "Suzuki Baleno 2014",
-   "Suzuki Baleno 2022"
+   "Suzuki Baleno"
   ],
   "priority": 152,
   "egyptRank": null
@@ -1321,8 +1237,7 @@
   ],
   "queries": [
    "Suzuki Swift",
-   "Suzuki Swift 2014",
-   "Suzuki Swift 2022"
+   "suzuki Swift 3d model"
   ],
   "priority": 153,
   "egyptRank": 31
@@ -1349,8 +1264,7 @@
   ],
   "queries": [
    "Maruti Suzuki Wagon R",
-   "Maruti Suzuki Wagon R 2014",
-   "Maruti Suzuki Wagon R 2022"
+   "maruti suzuki Wagon R 3d model"
   ],
   "priority": 154,
   "egyptRank": null
@@ -1373,9 +1287,7 @@
    ]
   ],
   "queries": [
-   "Maruti Suzuki Brezza",
-   "Maruti Suzuki Brezza 2014",
-   "Maruti Suzuki Brezza 2022"
+   "Maruti Suzuki Brezza"
   ],
   "priority": 155,
   "egyptRank": null
@@ -1398,9 +1310,7 @@
    ]
   ],
   "queries": [
-   "Maruti Suzuki Dzire",
-   "Maruti Suzuki Dzire 2014",
-   "Maruti Suzuki Dzire 2022"
+   "Maruti Suzuki Dzire"
   ],
   "priority": 156,
   "egyptRank": null
@@ -1422,9 +1332,7 @@
    ]
   ],
   "queries": [
-   "Mahindra Scorpio",
-   "Mahindra Scorpio 2014",
-   "Mahindra Scorpio 2022"
+   "Mahindra Scorpio"
   ],
   "priority": 157,
   "egyptRank": null
@@ -1446,9 +1354,7 @@
    ]
   ],
   "queries": [
-   "Renault Clio",
-   "Renault Clio 2014",
-   "Renault Clio 2022"
+   "Renault Clio"
   ],
   "priority": 158,
   "egyptRank": null
@@ -1470,9 +1376,7 @@
    ]
   ],
   "queries": [
-   "Dacia Sandero",
-   "Dacia Sandero 2014",
-   "Dacia Sandero 2022"
+   "Dacia Sandero"
   ],
   "priority": 159,
   "egyptRank": null
@@ -1494,9 +1398,7 @@
    ]
   ],
   "queries": [
-   "Opel Corsa",
-   "Opel Corsa 2014",
-   "Opel Corsa 2022"
+   "Opel Corsa"
   ],
   "priority": 160,
   "egyptRank": 99
@@ -1518,9 +1420,7 @@
    ]
   ],
   "queries": [
-   "Peugeot 208",
-   "Peugeot 208 2014",
-   "Peugeot 208 2022"
+   "Peugeot 208"
   ],
   "priority": 161,
   "egyptRank": 222
@@ -1542,9 +1442,7 @@
    ]
   ],
   "queries": [
-   "Dacia Duster",
-   "Dacia Duster 2014",
-   "Dacia Duster 2022"
+   "Dacia Duster"
   ],
   "priority": 162,
   "egyptRank": null
@@ -1560,16 +1458,14 @@
   "must": [
    [
     "skoda",
-    "škoda"
+    "\u0161koda"
    ],
    [
     "octavia"
    ]
   ],
   "queries": [
-   "Skoda Octavia",
-   "Skoda Octavia 2014",
-   "Skoda Octavia 2022"
+   "Skoda Octavia"
   ],
   "priority": 163,
   "egyptRank": 13
@@ -1591,9 +1487,7 @@
    ]
   ],
   "queries": [
-   "Renault Captur",
-   "Renault Captur 2014",
-   "Renault Captur 2022"
+   "Renault Captur"
   ],
   "priority": 164,
   "egyptRank": 185
@@ -1617,8 +1511,7 @@
   ],
   "queries": [
    "Volkswagen T-Roc",
-   "Volkswagen T-Roc 2014",
-   "Volkswagen T-Roc 2022"
+   "volkswagen T-Roc 3d model"
   ],
   "priority": 165,
   "egyptRank": null
@@ -1641,9 +1534,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen ID.4",
-   "Volkswagen ID.4 2014",
-   "Volkswagen ID.4 2022"
+   "Volkswagen ID.4"
   ],
   "priority": 166,
   "egyptRank": null
@@ -1666,8 +1557,7 @@
   ],
   "queries": [
    "BYD Han",
-   "BYD Han 2014",
-   "BYD Han 2022"
+   "byd Han 3d model"
   ],
   "priority": 167,
   "egyptRank": null
@@ -1689,9 +1579,7 @@
    ]
   ],
   "queries": [
-   "BYD Seagull",
-   "BYD Seagull 2014",
-   "BYD Seagull 2022"
+   "BYD Seagull"
   ],
   "priority": 168,
   "egyptRank": null
@@ -1713,9 +1601,7 @@
    ]
   ],
   "queries": [
-   "BYD Seal",
-   "BYD Seal 2014",
-   "BYD Seal 2022"
+   "BYD Seal"
   ],
   "priority": 169,
   "egyptRank": null
@@ -1737,9 +1623,7 @@
    ]
   ],
   "queries": [
-   "Toyota Prius",
-   "Toyota Prius 2014",
-   "Toyota Prius 2022"
+   "Toyota Prius"
   ],
   "priority": 170,
   "egyptRank": null
@@ -1761,9 +1645,7 @@
    ]
   ],
   "queries": [
-   "Toyota C-HR",
-   "Toyota C-HR 2014",
-   "Toyota C-HR 2022"
+   "Toyota C-HR"
   ],
   "priority": 171,
   "egyptRank": null
@@ -1786,8 +1668,7 @@
   ],
   "queries": [
    "Nissan Kicks",
-   "Nissan Kicks 2014",
-   "Nissan Kicks 2022"
+   "nissan Kicks 3d model"
   ],
   "priority": 172,
   "egyptRank": null
@@ -1809,9 +1690,7 @@
    ]
   ],
   "queries": [
-   "Honda Jazz",
-   "Honda Jazz 2014",
-   "Honda Jazz 2022"
+   "Honda Jazz"
   ],
   "priority": 173,
   "egyptRank": null
@@ -1833,9 +1712,7 @@
    ]
   ],
   "queries": [
-   "Kia Seltos",
-   "Kia Seltos 2014",
-   "Kia Seltos 2022"
+   "Kia Seltos"
   ],
   "priority": 174,
   "egyptRank": null
@@ -1858,9 +1735,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Onix",
-   "Chevrolet Onix 2014",
-   "Chevrolet Onix 2022"
+   "Chevrolet Onix"
   ],
   "priority": 175,
   "egyptRank": null
@@ -1882,9 +1757,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Creta",
-   "Hyundai Creta 2014",
-   "Hyundai Creta 2022"
+   "Hyundai Creta"
   ],
   "priority": 176,
   "egyptRank": 194
@@ -1907,8 +1780,7 @@
   ],
   "queries": [
    "Fiat Strada",
-   "Fiat Strada 2014",
-   "Fiat Strada 2022"
+   "fiat Strada 3d model"
   ],
   "priority": 177,
   "egyptRank": null
@@ -1931,8 +1803,7 @@
   ],
   "queries": [
    "Isuzu D-Max",
-   "Isuzu D-Max 2014",
-   "Isuzu D-Max 2022"
+   "isuzu D-Max 3d model"
   ],
   "priority": 178,
   "egyptRank": null
@@ -1954,9 +1825,7 @@
    ]
   ],
   "queries": [
-   "Toyota Fortuner",
-   "Toyota Fortuner 2014",
-   "Toyota Fortuner 2022"
+   "Toyota Fortuner"
   ],
   "priority": 179,
   "egyptRank": 19
@@ -1979,8 +1848,7 @@
   ],
   "queries": [
    "Mitsubishi L200",
-   "Mitsubishi L200 2014",
-   "Mitsubishi L200 2022"
+   "mitsubishi L200 3d model"
   ],
   "priority": 180,
   "egyptRank": null
@@ -2002,9 +1870,7 @@
    ]
   ],
   "queries": [
-   "Ford Kuga",
-   "Ford Kuga 2014",
-   "Ford Kuga 2022"
+   "Ford Kuga"
   ],
   "priority": 181,
   "egyptRank": 190
@@ -2026,9 +1892,7 @@
    ]
   ],
   "queries": [
-   "Honda Pilot",
-   "Honda Pilot 2014",
-   "Honda Pilot 2022"
+   "Honda Pilot"
   ],
   "priority": 182,
   "egyptRank": null
@@ -2050,9 +1914,7 @@
    ]
   ],
   "queries": [
-   "Jeep Compass",
-   "Jeep Compass 2014",
-   "Jeep Compass 2022"
+   "Jeep Compass"
   ],
   "priority": 183,
   "egyptRank": null
@@ -2077,9 +1939,7 @@
    ]
   ],
   "queries": [
-   "Jeep Grand Cherokee",
-   "Jeep Grand Cherokee 2014",
-   "Jeep Grand Cherokee 2022"
+   "Jeep Grand Cherokee"
   ],
   "priority": 184,
   "egyptRank": 11
@@ -2103,8 +1963,7 @@
   ],
   "queries": [
    "Lada Granta",
-   "Lada Granta 2014",
-   "Lada Granta 2022"
+   "lada Granta 3d model"
   ],
   "priority": 185,
   "egyptRank": 118
@@ -2128,8 +1987,7 @@
   ],
   "queries": [
    "Lada Niva",
-   "Lada Niva 2014",
-   "Lada Niva 2022"
+   "lada Niva 3d model"
   ],
   "priority": 186,
   "egyptRank": null
@@ -2150,11 +2008,7 @@
     "2008"
    ]
   ],
-  "queries": [
-   "Peugeot 2008",
-   "Peugeot 2008 2014",
-   "Peugeot 2008 2022"
-  ],
+  "queries": [],
   "priority": 187,
   "egyptRank": 96
  },
@@ -2169,16 +2023,14 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "c3"
    ]
   ],
   "queries": [
-   "Citroen C3",
-   "Citroen C3 2014",
-   "Citroen C3 2022"
+   "Citroen C3"
   ],
   "priority": 188,
   "egyptRank": 176
@@ -2201,8 +2053,7 @@
   ],
   "queries": [
    "MG ZS",
-   "MG ZS 2014",
-   "MG ZS 2022"
+   "mg ZS 3d model"
   ],
   "priority": 189,
   "egyptRank": 63
@@ -2224,9 +2075,7 @@
    ]
   ],
   "queries": [
-   "Wuling Hongguang",
-   "Wuling Hongguang 2014",
-   "Wuling Hongguang 2022"
+   "Wuling Hongguang"
   ],
   "priority": 190,
   "egyptRank": null
@@ -2249,8 +2098,7 @@
   ],
   "queries": [
    "Changan UNI-T",
-   "Changan UNI-T 2014",
-   "Changan UNI-T 2022"
+   "changan UNI-T 3d model"
   ],
   "priority": 191,
   "egyptRank": null
@@ -2273,8 +2121,7 @@
   ],
   "queries": [
    "Changan UNI-K",
-   "Changan UNI-K 2014",
-   "Changan UNI-K 2022"
+   "changan UNI-K 3d model"
   ],
   "priority": 192,
   "egyptRank": null
@@ -2297,8 +2144,7 @@
   ],
   "queries": [
    "Nissan Sunny",
-   "Nissan Sunny 2014",
-   "Nissan Sunny 2022"
+   "nissan Sunny 3d model"
   ],
   "priority": 193,
   "egyptRank": 1
@@ -2324,8 +2170,7 @@
   ],
   "queries": [
    "Chery Arrizo 5",
-   "Chery Arrizo 5 2014",
-   "Chery Arrizo 5 2022"
+   "chery Arrizo 5 3d model"
   ],
   "priority": 194,
   "egyptRank": 37
@@ -2347,9 +2192,7 @@
    ]
   ],
   "queries": [
-   "Ford Fiesta",
-   "Ford Fiesta 2014",
-   "Ford Fiesta 2022"
+   "Ford Fiesta"
   ],
   "priority": 195,
   "egyptRank": 173
@@ -2373,8 +2216,7 @@
   ],
   "queries": [
    "Volkswagen Beetle",
-   "Volkswagen Beetle 2014",
-   "Volkswagen Beetle 2022"
+   "volkswagen Beetle 3d model"
   ],
   "priority": 196,
   "egyptRank": null
@@ -2400,8 +2242,7 @@
   ],
   "queries": [
    "Ford Model T",
-   "Ford Model T 2014",
-   "Ford Model T 2022"
+   "ford Model T 3d model"
   ],
   "priority": 197,
   "egyptRank": null
@@ -2423,9 +2264,7 @@
    ]
   ],
   "queries": [
-   "Jeep Wrangler",
-   "Jeep Wrangler 2014",
-   "Jeep Wrangler 2022"
+   "Jeep Wrangler"
   ],
   "priority": 198,
   "egyptRank": 139
@@ -2448,8 +2287,7 @@
   ],
   "queries": [
    "Cadillac DeVille",
-   "Cadillac DeVille 2014",
-   "Cadillac DeVille 2022"
+   "cadillac DeVille 3d model"
   ],
   "priority": 199,
   "egyptRank": null
@@ -2472,9 +2310,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Impala",
-   "Chevrolet Impala 2014",
-   "Chevrolet Impala 2022"
+   "Chevrolet Impala"
   ],
   "priority": 200,
   "egyptRank": null
@@ -2497,8 +2333,7 @@
   ],
   "queries": [
    "Hindustan Ambassador",
-   "Hindustan Ambassador 2014",
-   "Hindustan Ambassador 2022"
+   "hindustan Ambassador 3d model"
   ],
   "priority": 201,
   "egyptRank": null
@@ -2514,16 +2349,14 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "2cv"
    ]
   ],
   "queries": [
-   "Citroen 2CV",
-   "Citroen 2CV 2014",
-   "Citroen 2CV 2022"
+   "Citroen 2CV"
   ],
   "priority": 202,
   "egyptRank": null
@@ -2545,9 +2378,7 @@
    ]
   ],
   "queries": [
-   "Fiat Uno",
-   "Fiat Uno 2014",
-   "Fiat Uno 2022"
+   "Fiat Uno"
   ],
   "priority": 203,
   "egyptRank": null
@@ -2572,9 +2403,7 @@
    ]
   ],
   "queries": [
-   "Lincoln Town Car",
-   "Lincoln Town Car 2014",
-   "Lincoln Town Car 2022"
+   "Lincoln Town Car"
   ],
   "priority": 204,
   "egyptRank": null
@@ -2596,9 +2425,7 @@
    ]
   ],
   "queries": [
-   "Mazda 323",
-   "Mazda 323 2014",
-   "Mazda 323 2022"
+   "Mazda 323"
   ],
   "priority": 205,
   "egyptRank": 117
@@ -2620,9 +2447,7 @@
    ]
   ],
   "queries": [
-   "Mitsubishi Lancer",
-   "Mitsubishi Lancer 2014",
-   "Mitsubishi Lancer 2022"
+   "Mitsubishi Lancer"
   ],
   "priority": 206,
   "egyptRank": 90
@@ -2644,9 +2469,7 @@
    ]
   ],
   "queries": [
-   "Peugeot 206",
-   "Peugeot 206 2014",
-   "Peugeot 206 2022"
+   "Peugeot 206"
   ],
   "priority": 207,
   "egyptRank": 217
@@ -2668,9 +2491,7 @@
    ]
   ],
   "queries": [
-   "Proton Saga",
-   "Proton Saga 2014",
-   "Proton Saga 2022"
+   "Proton Saga"
   ],
   "priority": 208,
   "egyptRank": 175
@@ -2692,9 +2513,7 @@
    ]
   ],
   "queries": [
-   "Seat Ibiza",
-   "Seat Ibiza 2014",
-   "Seat Ibiza 2022"
+   "Seat Ibiza"
   ],
   "priority": 209,
   "egyptRank": 10
@@ -2716,9 +2535,7 @@
    ]
   ],
   "queries": [
-   "Smart Fortwo",
-   "Smart Fortwo 2014",
-   "Smart Fortwo 2022"
+   "Smart Fortwo"
   ],
   "priority": 210,
   "egyptRank": null
@@ -2740,9 +2557,7 @@
    ]
   ],
   "queries": [
-   "Subaru Legacy",
-   "Subaru Legacy 2014",
-   "Subaru Legacy 2022"
+   "Subaru Legacy"
   ],
   "priority": 211,
   "egyptRank": null
@@ -2765,8 +2580,7 @@
   ],
   "queries": [
    "Volvo 240",
-   "Volvo 240 2014",
-   "Volvo 240 2022"
+   "volvo 240 3d model"
   ],
   "priority": 212,
   "egyptRank": null
@@ -2788,9 +2602,7 @@
    ]
   ],
   "queries": [
-   "Holden Commodore",
-   "Holden Commodore 2014",
-   "Holden Commodore 2022"
+   "Holden Commodore"
   ],
   "priority": 213,
   "egyptRank": null
@@ -2815,9 +2627,7 @@
    ]
   ],
   "queries": [
-   "Pontiac Grand Am",
-   "Pontiac Grand Am 2014",
-   "Pontiac Grand Am 2022"
+   "Pontiac Grand Am"
   ],
   "priority": 214,
   "egyptRank": null
@@ -2839,9 +2649,7 @@
    ]
   ],
   "queries": [
-   "Oldsmobile Cutlass",
-   "Oldsmobile Cutlass 2014",
-   "Oldsmobile Cutlass 2022"
+   "Oldsmobile Cutlass"
   ],
   "priority": 215,
   "egyptRank": null
@@ -2863,9 +2671,7 @@
    ]
   ],
   "queries": [
-   "Porsche 911",
-   "Porsche 911 2014",
-   "Porsche 911 2022"
+   "Porsche 911"
   ],
   "priority": 216,
   "egyptRank": null
@@ -2890,9 +2696,7 @@
    ]
   ],
   "queries": [
-   "Porsche 718 Cayman",
-   "Porsche 718 Cayman 2014",
-   "Porsche 718 Cayman 2022"
+   "Porsche 718 Cayman"
   ],
   "priority": 217,
   "egyptRank": null
@@ -2914,9 +2718,7 @@
    ]
   ],
   "queries": [
-   "Porsche Taycan",
-   "Porsche Taycan 2014",
-   "Porsche Taycan 2022"
+   "Porsche Taycan"
   ],
   "priority": 218,
   "egyptRank": null
@@ -2938,9 +2740,7 @@
    ]
   ],
   "queries": [
-   "Porsche Panamera",
-   "Porsche Panamera 2014",
-   "Porsche Panamera 2022"
+   "Porsche Panamera"
   ],
   "priority": 219,
   "egyptRank": null
@@ -2962,9 +2762,7 @@
    ]
   ],
   "queries": [
-   "Porsche Cayenne",
-   "Porsche Cayenne 2014",
-   "Porsche Cayenne 2022"
+   "Porsche Cayenne"
   ],
   "priority": 220,
   "egyptRank": 18
@@ -2986,9 +2784,7 @@
    ]
   ],
   "queries": [
-   "Porsche Macan",
-   "Porsche Macan 2014",
-   "Porsche Macan 2022"
+   "Porsche Macan"
   ],
   "priority": 221,
   "egyptRank": 22
@@ -3013,9 +2809,7 @@
    ]
   ],
   "queries": [
-   "Porsche 918 Spyder",
-   "Porsche 918 Spyder 2014",
-   "Porsche 918 Spyder 2022"
+   "Porsche 918 Spyder"
   ],
   "priority": 222,
   "egyptRank": null
@@ -3040,9 +2834,7 @@
    ]
   ],
   "queries": [
-   "Porsche Carrera GT",
-   "Porsche Carrera GT 2014",
-   "Porsche Carrera GT 2022"
+   "Porsche Carrera GT"
   ],
   "priority": 223,
   "egyptRank": null
@@ -3064,9 +2856,7 @@
    ]
   ],
   "queries": [
-   "Porsche 959",
-   "Porsche 959 2014",
-   "Porsche 959 2022"
+   "Porsche 959"
   ],
   "priority": 224,
   "egyptRank": null
@@ -3091,9 +2881,7 @@
    ]
   ],
   "queries": [
-   "Ferrari 488 GTB",
-   "Ferrari 488 GTB 2014",
-   "Ferrari 488 GTB 2022"
+   "Ferrari 488 GTB"
   ],
   "priority": 225,
   "egyptRank": null
@@ -3118,9 +2906,7 @@
    ]
   ],
   "queries": [
-   "Ferrari F8 Tributo",
-   "Ferrari F8 Tributo 2014",
-   "Ferrari F8 Tributo 2022"
+   "Ferrari F8 Tributo"
   ],
   "priority": 226,
   "egyptRank": null
@@ -3145,9 +2931,7 @@
    ]
   ],
   "queries": [
-   "Ferrari 296 GTB",
-   "Ferrari 296 GTB 2014",
-   "Ferrari 296 GTB 2022"
+   "Ferrari 296 GTB"
   ],
   "priority": 227,
   "egyptRank": null
@@ -3169,9 +2953,7 @@
    ]
   ],
   "queries": [
-   "Ferrari Roma",
-   "Ferrari Roma 2014",
-   "Ferrari Roma 2022"
+   "Ferrari Roma"
   ],
   "priority": 228,
   "egyptRank": null
@@ -3196,9 +2978,7 @@
    ]
   ],
   "queries": [
-   "Ferrari SF90 Stradale",
-   "Ferrari SF90 Stradale 2014",
-   "Ferrari SF90 Stradale 2022"
+   "Ferrari SF90 Stradale"
   ],
   "priority": 229,
   "egyptRank": null
@@ -3220,9 +3000,7 @@
    ]
   ],
   "queries": [
-   "Ferrari Purosangue",
-   "Ferrari Purosangue 2014",
-   "Ferrari Purosangue 2022"
+   "Ferrari Purosangue"
   ],
   "priority": 230,
   "egyptRank": null
@@ -3247,9 +3025,7 @@
    ]
   ],
   "queries": [
-   "Ferrari 458 Italia",
-   "Ferrari 458 Italia 2014",
-   "Ferrari 458 Italia 2022"
+   "Ferrari 458 Italia"
   ],
   "priority": 231,
   "egyptRank": null
@@ -3271,9 +3047,7 @@
    ]
   ],
   "queries": [
-   "Ferrari LaFerrari",
-   "Ferrari LaFerrari 2014",
-   "Ferrari LaFerrari 2022"
+   "Ferrari LaFerrari"
   ],
   "priority": 232,
   "egyptRank": null
@@ -3295,9 +3069,7 @@
    ]
   ],
   "queries": [
-   "Ferrari F40",
-   "Ferrari F40 2014",
-   "Ferrari F40 2022"
+   "Ferrari F40"
   ],
   "priority": 233,
   "egyptRank": null
@@ -3322,9 +3094,7 @@
    ]
   ],
   "queries": [
-   "Ferrari 812 Superfast",
-   "Ferrari 812 Superfast 2014",
-   "Ferrari 812 Superfast 2022"
+   "Ferrari 812 Superfast"
   ],
   "priority": 234,
   "egyptRank": null
@@ -3346,9 +3116,7 @@
    ]
   ],
   "queries": [
-   "Ferrari Testarossa",
-   "Ferrari Testarossa 2014",
-   "Ferrari Testarossa 2022"
+   "Ferrari Testarossa"
   ],
   "priority": 235,
   "egyptRank": null
@@ -3370,9 +3138,7 @@
    ]
   ],
   "queries": [
-   "Lamborghini Huracan",
-   "Lamborghini Huracan 2014",
-   "Lamborghini Huracan 2022"
+   "Lamborghini Huracan"
   ],
   "priority": 236,
   "egyptRank": null
@@ -3394,9 +3160,7 @@
    ]
   ],
   "queries": [
-   "Lamborghini Revuelto",
-   "Lamborghini Revuelto 2014",
-   "Lamborghini Revuelto 2022"
+   "Lamborghini Revuelto"
   ],
   "priority": 237,
   "egyptRank": null
@@ -3418,9 +3182,7 @@
    ]
   ],
   "queries": [
-   "Lamborghini Urus",
-   "Lamborghini Urus 2014",
-   "Lamborghini Urus 2022"
+   "Lamborghini Urus"
   ],
   "priority": 238,
   "egyptRank": null
@@ -3442,9 +3204,7 @@
    ]
   ],
   "queries": [
-   "Lamborghini Aventador",
-   "Lamborghini Aventador 2014",
-   "Lamborghini Aventador 2022"
+   "Lamborghini Aventador"
   ],
   "priority": 239,
   "egyptRank": null
@@ -3466,9 +3226,7 @@
    ]
   ],
   "queries": [
-   "Lamborghini Gallardo",
-   "Lamborghini Gallardo 2014",
-   "Lamborghini Gallardo 2022"
+   "Lamborghini Gallardo"
   ],
   "priority": 240,
   "egyptRank": null
@@ -3490,9 +3248,7 @@
    ]
   ],
   "queries": [
-   "Lamborghini Countach",
-   "Lamborghini Countach 2014",
-   "Lamborghini Countach 2022"
+   "Lamborghini Countach"
   ],
   "priority": 241,
   "egyptRank": null
@@ -3514,9 +3270,7 @@
    ]
   ],
   "queries": [
-   "Lamborghini Murcielago",
-   "Lamborghini Murcielago 2014",
-   "Lamborghini Murcielago 2022"
+   "Lamborghini Murcielago"
   ],
   "priority": 242,
   "egyptRank": null
@@ -3538,9 +3292,7 @@
    ]
   ],
   "queries": [
-   "Lamborghini Diablo",
-   "Lamborghini Diablo 2014",
-   "Lamborghini Diablo 2022"
+   "Lamborghini Diablo"
   ],
   "priority": 243,
   "egyptRank": null
@@ -3562,9 +3314,7 @@
    ]
   ],
   "queries": [
-   "McLaren 570S",
-   "McLaren 570S 2014",
-   "McLaren 570S 2022"
+   "McLaren 570S"
   ],
   "priority": 244,
   "egyptRank": null
@@ -3586,9 +3336,7 @@
    ]
   ],
   "queries": [
-   "McLaren Artura",
-   "McLaren Artura 2014",
-   "McLaren Artura 2022"
+   "McLaren Artura"
   ],
   "priority": 245,
   "egyptRank": null
@@ -3610,9 +3358,7 @@
    ]
   ],
   "queries": [
-   "McLaren 720S",
-   "McLaren 720S 2014",
-   "McLaren 720S 2022"
+   "McLaren 720S"
   ],
   "priority": 246,
   "egyptRank": null
@@ -3634,9 +3380,7 @@
    ]
   ],
   "queries": [
-   "McLaren F1",
-   "McLaren F1 2014",
-   "McLaren F1 2022"
+   "McLaren F1"
   ],
   "priority": 247,
   "egyptRank": null
@@ -3658,9 +3402,7 @@
    ]
   ],
   "queries": [
-   "McLaren Senna",
-   "McLaren Senna 2014",
-   "McLaren Senna 2022"
+   "McLaren Senna"
   ],
   "priority": 248,
   "egyptRank": null
@@ -3682,9 +3424,7 @@
    ]
   ],
   "queries": [
-   "McLaren P1",
-   "McLaren P1 2014",
-   "McLaren P1 2022"
+   "McLaren P1"
   ],
   "priority": 249,
   "egyptRank": null
@@ -3707,9 +3447,7 @@
    ]
   ],
   "queries": [
-   "Aston Martin DB11",
-   "Aston Martin DB11 2014",
-   "Aston Martin DB11 2022"
+   "Aston Martin DB11"
   ],
   "priority": 250,
   "egyptRank": null
@@ -3732,9 +3470,7 @@
    ]
   ],
   "queries": [
-   "Aston Martin Vantage",
-   "Aston Martin Vantage 2014",
-   "Aston Martin Vantage 2022"
+   "Aston Martin Vantage"
   ],
   "priority": 251,
   "egyptRank": null
@@ -3757,9 +3493,7 @@
    ]
   ],
   "queries": [
-   "Aston Martin DBS",
-   "Aston Martin DBS 2014",
-   "Aston Martin DBS 2022"
+   "Aston Martin DBS"
   ],
   "priority": 252,
   "egyptRank": null
@@ -3782,9 +3516,7 @@
    ]
   ],
   "queries": [
-   "Aston Martin DB5",
-   "Aston Martin DB5 2014",
-   "Aston Martin DB5 2022"
+   "Aston Martin DB5"
   ],
   "priority": 253,
   "egyptRank": null
@@ -3809,9 +3541,7 @@
    ]
   ],
   "queries": [
-   "Bentley Continental GT",
-   "Bentley Continental GT 2014",
-   "Bentley Continental GT 2022"
+   "Bentley Continental GT"
   ],
   "priority": 254,
   "egyptRank": null
@@ -3834,9 +3564,7 @@
    ]
   ],
   "queries": [
-   "Aston Martin Valkyrie",
-   "Aston Martin Valkyrie 2014",
-   "Aston Martin Valkyrie 2022"
+   "Aston Martin Valkyrie"
   ],
   "priority": 255,
   "egyptRank": null
@@ -3861,9 +3589,7 @@
    ]
   ],
   "queries": [
-   "Bentley Flying Spur",
-   "Bentley Flying Spur 2014",
-   "Bentley Flying Spur 2022"
+   "Bentley Flying Spur"
   ],
   "priority": 256,
   "egyptRank": null
@@ -3885,9 +3611,7 @@
    ]
   ],
   "queries": [
-   "Bentley Bentayga",
-   "Bentley Bentayga 2014",
-   "Bentley Bentayga 2022"
+   "Bentley Bentayga"
   ],
   "priority": 257,
   "egyptRank": 236
@@ -3911,9 +3635,7 @@
    ]
   ],
   "queries": [
-   "Rolls-Royce Ghost",
-   "Rolls-Royce Ghost 2014",
-   "Rolls-Royce Ghost 2022"
+   "Rolls-Royce Ghost"
   ],
   "priority": 258,
   "egyptRank": null
@@ -3937,9 +3659,7 @@
    ]
   ],
   "queries": [
-   "Rolls-Royce Cullinan",
-   "Rolls-Royce Cullinan 2014",
-   "Rolls-Royce Cullinan 2022"
+   "Rolls-Royce Cullinan"
   ],
   "priority": 259,
   "egyptRank": null
@@ -3963,9 +3683,7 @@
    ]
   ],
   "queries": [
-   "Rolls-Royce Phantom",
-   "Rolls-Royce Phantom 2014",
-   "Rolls-Royce Phantom 2022"
+   "Rolls-Royce Phantom"
   ],
   "priority": 260,
   "egyptRank": null
@@ -3987,9 +3705,7 @@
    ]
   ],
   "queries": [
-   "Bugatti Chiron",
-   "Bugatti Chiron 2014",
-   "Bugatti Chiron 2022"
+   "Bugatti Chiron"
   ],
   "priority": 261,
   "egyptRank": null
@@ -4011,9 +3727,7 @@
    ]
   ],
   "queries": [
-   "Bugatti Veyron",
-   "Bugatti Veyron 2014",
-   "Bugatti Veyron 2022"
+   "Bugatti Veyron"
   ],
   "priority": 262,
   "egyptRank": null
@@ -4035,9 +3749,7 @@
    ]
   ],
   "queries": [
-   "Koenigsegg Jesko",
-   "Koenigsegg Jesko 2014",
-   "Koenigsegg Jesko 2022"
+   "Koenigsegg Jesko"
   ],
   "priority": 263,
   "egyptRank": null
@@ -4059,9 +3771,7 @@
    ]
   ],
   "queries": [
-   "Pagani Huayra",
-   "Pagani Huayra 2014",
-   "Pagani Huayra 2022"
+   "Pagani Huayra"
   ],
   "priority": 264,
   "egyptRank": null
@@ -4083,9 +3793,7 @@
    ]
   ],
   "queries": [
-   "Nissan GT-R",
-   "Nissan GT-R 2014",
-   "Nissan GT-R 2022"
+   "Nissan GT-R"
   ],
   "priority": 265,
   "egyptRank": null
@@ -4113,9 +3821,7 @@
    ]
   ],
   "queries": [
-   "Nissan Skyline GT-R R34",
-   "Nissan Skyline GT-R R34 2014",
-   "Nissan Skyline GT-R R34 2022"
+   "Nissan Skyline GT-R R34"
   ],
   "priority": 266,
   "egyptRank": null
@@ -4140,9 +3846,7 @@
    ]
   ],
   "queries": [
-   "Nissan Silvia S15",
-   "Nissan Silvia S15 2014",
-   "Nissan Silvia S15 2022"
+   "Nissan Silvia S15"
   ],
   "priority": 267,
   "egyptRank": null
@@ -4164,9 +3868,7 @@
    ]
   ],
   "queries": [
-   "Nissan 370Z",
-   "Nissan 370Z 2014",
-   "Nissan 370Z 2022"
+   "Nissan 370Z"
   ],
   "priority": 268,
   "egyptRank": null
@@ -4188,9 +3890,7 @@
    ]
   ],
   "queries": [
-   "Nissan 350Z",
-   "Nissan 350Z 2014",
-   "Nissan 350Z 2022"
+   "Nissan 350Z"
   ],
   "priority": 269,
   "egyptRank": null
@@ -4212,9 +3912,7 @@
    ]
   ],
   "queries": [
-   "Nissan Patrol",
-   "Nissan Patrol 2014",
-   "Nissan Patrol 2022"
+   "Nissan Patrol"
   ],
   "priority": 270,
   "egyptRank": null
@@ -4236,9 +3934,7 @@
    ]
   ],
   "queries": [
-   "Nissan Altima",
-   "Nissan Altima 2014",
-   "Nissan Altima 2022"
+   "Nissan Altima"
   ],
   "priority": 271,
   "egyptRank": null
@@ -4260,9 +3956,7 @@
    ]
   ],
   "queries": [
-   "Nissan Maxima",
-   "Nissan Maxima 2014",
-   "Nissan Maxima 2022"
+   "Nissan Maxima"
   ],
   "priority": 272,
   "egyptRank": null
@@ -4284,9 +3978,7 @@
    ]
   ],
   "queries": [
-   "Nissan X-Trail",
-   "Nissan X-Trail 2014",
-   "Nissan X-Trail 2022"
+   "Nissan X-Trail"
   ],
   "priority": 273,
   "egyptRank": null
@@ -4308,9 +4000,7 @@
    ]
   ],
   "queries": [
-   "Nissan Qashqai",
-   "Nissan Qashqai 2014",
-   "Nissan Qashqai 2022"
+   "Nissan Qashqai"
   ],
   "priority": 274,
   "egyptRank": 57
@@ -4332,9 +4022,7 @@
    ]
   ],
   "queries": [
-   "Nissan Leaf",
-   "Nissan Leaf 2014",
-   "Nissan Leaf 2022"
+   "Nissan Leaf"
   ],
   "priority": 275,
   "egyptRank": null
@@ -4356,9 +4044,7 @@
    ]
   ],
   "queries": [
-   "Nissan Juke",
-   "Nissan Juke 2014",
-   "Nissan Juke 2022"
+   "Nissan Juke"
   ],
   "priority": 276,
   "egyptRank": 116
@@ -4380,9 +4066,7 @@
    ]
   ],
   "queries": [
-   "Nissan Ariya",
-   "Nissan Ariya 2014",
-   "Nissan Ariya 2022"
+   "Nissan Ariya"
   ],
   "priority": 277,
   "egyptRank": null
@@ -4404,9 +4088,7 @@
    ]
   ],
   "queries": [
-   "Nissan Navara",
-   "Nissan Navara 2014",
-   "Nissan Navara 2022"
+   "Nissan Navara"
   ],
   "priority": 278,
   "egyptRank": null
@@ -4428,9 +4110,7 @@
    ]
   ],
   "queries": [
-   "Nissan Pathfinder",
-   "Nissan Pathfinder 2014",
-   "Nissan Pathfinder 2022"
+   "Nissan Pathfinder"
   ],
   "priority": 279,
   "egyptRank": null
@@ -4452,9 +4132,7 @@
    ]
   ],
   "queries": [
-   "Nissan Armada",
-   "Nissan Armada 2014",
-   "Nissan Armada 2022"
+   "Nissan Armada"
   ],
   "priority": 280,
   "egyptRank": null
@@ -4476,9 +4154,7 @@
    ]
   ],
   "queries": [
-   "Nissan Micra",
-   "Nissan Micra 2014",
-   "Nissan Micra 2022"
+   "Nissan Micra"
   ],
   "priority": 281,
   "egyptRank": null
@@ -4500,9 +4176,7 @@
    ]
   ],
   "queries": [
-   "Nissan Tiida",
-   "Nissan Tiida 2014",
-   "Nissan Tiida 2022"
+   "Nissan Tiida"
   ],
   "priority": 282,
   "egyptRank": null
@@ -4524,9 +4198,7 @@
    ]
   ],
   "queries": [
-   "Nissan 240Z",
-   "Nissan 240Z 2014",
-   "Nissan 240Z 2022"
+   "Nissan 240Z"
   ],
   "priority": 283,
   "egyptRank": null
@@ -4548,9 +4220,7 @@
    ]
   ],
   "queries": [
-   "Toyota Supra",
-   "Toyota Supra 2014",
-   "Toyota Supra 2022"
+   "Toyota Supra"
   ],
   "priority": 284,
   "egyptRank": null
@@ -4572,9 +4242,7 @@
    ]
   ],
   "queries": [
-   "Toyota GR86",
-   "Toyota GR86 2014",
-   "Toyota GR86 2022"
+   "Toyota GR86"
   ],
   "priority": 285,
   "egyptRank": null
@@ -4599,9 +4267,7 @@
    ]
   ],
   "queries": [
-   "Toyota GR Yaris",
-   "Toyota GR Yaris 2014",
-   "Toyota GR Yaris 2022"
+   "Toyota GR Yaris"
   ],
   "priority": 286,
   "egyptRank": 111
@@ -4629,9 +4295,7 @@
    ]
   ],
   "queries": [
-   "Toyota Land Cruiser 300",
-   "Toyota Land Cruiser 300 2014",
-   "Toyota Land Cruiser 300 2022"
+   "Toyota Land Cruiser 300"
   ],
   "priority": 287,
   "egyptRank": null
@@ -4653,9 +4317,7 @@
    ]
   ],
   "queries": [
-   "Toyota Prado",
-   "Toyota Prado 2014",
-   "Toyota Prado 2022"
+   "Toyota Prado"
   ],
   "priority": 288,
   "egyptRank": null
@@ -4677,9 +4339,7 @@
    ]
   ],
   "queries": [
-   "Toyota Tundra",
-   "Toyota Tundra 2014",
-   "Toyota Tundra 2022"
+   "Toyota Tundra"
   ],
   "priority": 289,
   "egyptRank": null
@@ -4701,9 +4361,7 @@
    ]
   ],
   "queries": [
-   "Toyota Sequoia",
-   "Toyota Sequoia 2014",
-   "Toyota Sequoia 2022"
+   "Toyota Sequoia"
   ],
   "priority": 290,
   "egyptRank": null
@@ -4725,9 +4383,7 @@
    ]
   ],
   "queries": [
-   "Toyota 4Runner",
-   "Toyota 4Runner 2014",
-   "Toyota 4Runner 2022"
+   "Toyota 4Runner"
   ],
   "priority": 291,
   "egyptRank": null
@@ -4749,9 +4405,7 @@
    ]
   ],
   "queries": [
-   "Toyota Crown",
-   "Toyota Crown 2014",
-   "Toyota Crown 2022"
+   "Toyota Crown"
   ],
   "priority": 292,
   "egyptRank": null
@@ -4773,9 +4427,7 @@
    ]
   ],
   "queries": [
-   "Toyota Avalon",
-   "Toyota Avalon 2014",
-   "Toyota Avalon 2022"
+   "Toyota Avalon"
   ],
   "priority": 293,
   "egyptRank": null
@@ -4797,9 +4449,7 @@
    ]
   ],
   "queries": [
-   "Toyota Alphard",
-   "Toyota Alphard 2014",
-   "Toyota Alphard 2022"
+   "Toyota Alphard"
   ],
   "priority": 294,
   "egyptRank": null
@@ -4821,9 +4471,7 @@
    ]
   ],
   "queries": [
-   "Toyota Hiace",
-   "Toyota Hiace 2014",
-   "Toyota Hiace 2022"
+   "Toyota Hiace"
   ],
   "priority": 295,
   "egyptRank": null
@@ -4845,9 +4493,7 @@
    ]
   ],
   "queries": [
-   "Toyota bZ4X",
-   "Toyota bZ4X 2014",
-   "Toyota bZ4X 2022"
+   "Toyota bZ4X"
   ],
   "priority": 296,
   "egyptRank": null
@@ -4869,9 +4515,7 @@
    ]
   ],
   "queries": [
-   "Toyota Innova",
-   "Toyota Innova 2014",
-   "Toyota Innova 2022"
+   "Toyota Innova"
   ],
   "priority": 297,
   "egyptRank": null
@@ -4893,9 +4537,7 @@
    ]
   ],
   "queries": [
-   "Toyota Mirai",
-   "Toyota Mirai 2014",
-   "Toyota Mirai 2022"
+   "Toyota Mirai"
   ],
   "priority": 298,
   "egyptRank": null
@@ -4917,9 +4559,7 @@
    ]
   ],
   "queries": [
-   "Toyota MR2",
-   "Toyota MR2 2014",
-   "Toyota MR2 2022"
+   "Toyota MR2"
   ],
   "priority": 299,
   "egyptRank": null
@@ -4941,9 +4581,7 @@
    ]
   ],
   "queries": [
-   "Toyota Avensis",
-   "Toyota Avensis 2014",
-   "Toyota Avensis 2022"
+   "Toyota Avensis"
   ],
   "priority": 300,
   "egyptRank": null
@@ -4965,9 +4603,7 @@
    ]
   ],
   "queries": [
-   "Toyota Celica",
-   "Toyota Celica 2014",
-   "Toyota Celica 2022"
+   "Toyota Celica"
   ],
   "priority": 301,
   "egyptRank": null
@@ -4989,9 +4625,7 @@
    ]
   ],
   "queries": [
-   "Toyota Raize",
-   "Toyota Raize 2014",
-   "Toyota Raize 2022"
+   "Toyota Raize"
   ],
   "priority": 302,
   "egyptRank": null
@@ -5013,9 +4647,7 @@
    ]
   ],
   "queries": [
-   "Toyota Rush",
-   "Toyota Rush 2014",
-   "Toyota Rush 2022"
+   "Toyota Rush"
   ],
   "priority": 303,
   "egyptRank": null
@@ -5037,9 +4669,7 @@
    ]
   ],
   "queries": [
-   "Toyota 2000GT",
-   "Toyota 2000GT 2014",
-   "Toyota 2000GT 2022"
+   "Toyota 2000GT"
   ],
   "priority": 304,
   "egyptRank": null
@@ -5061,9 +4691,7 @@
    ]
   ],
   "queries": [
-   "Honda Passport",
-   "Honda Passport 2014",
-   "Honda Passport 2022"
+   "Honda Passport"
   ],
   "priority": 305,
   "egyptRank": null
@@ -5091,9 +4719,7 @@
    ]
   ],
   "queries": [
-   "Honda Civic Type R",
-   "Honda Civic Type R 2014",
-   "Honda Civic Type R 2022"
+   "Honda Civic Type R"
   ],
   "priority": 306,
   "egyptRank": 114
@@ -5115,9 +4741,7 @@
    ]
   ],
   "queries": [
-   "Honda City",
-   "Honda City 2014",
-   "Honda City 2022"
+   "Honda City"
   ],
   "priority": 307,
   "egyptRank": null
@@ -5139,9 +4763,7 @@
    ]
   ],
   "queries": [
-   "Honda Odyssey",
-   "Honda Odyssey 2014",
-   "Honda Odyssey 2022"
+   "Honda Odyssey"
   ],
   "priority": 308,
   "egyptRank": null
@@ -5163,9 +4785,7 @@
    ]
   ],
   "queries": [
-   "Honda NSX",
-   "Honda NSX 2014",
-   "Honda NSX 2022"
+   "Honda NSX"
   ],
   "priority": 309,
   "egyptRank": null
@@ -5187,9 +4807,7 @@
    ]
   ],
   "queries": [
-   "Honda Ridgeline",
-   "Honda Ridgeline 2014",
-   "Honda Ridgeline 2022"
+   "Honda Ridgeline"
   ],
   "priority": 310,
   "egyptRank": null
@@ -5211,9 +4829,7 @@
    ]
   ],
   "queries": [
-   "Honda S2000",
-   "Honda S2000 2014",
-   "Honda S2000 2022"
+   "Honda S2000"
   ],
   "priority": 311,
   "egyptRank": null
@@ -5235,9 +4851,7 @@
    ]
   ],
   "queries": [
-   "Honda Integra",
-   "Honda Integra 2014",
-   "Honda Integra 2022"
+   "Honda Integra"
   ],
   "priority": 312,
   "egyptRank": null
@@ -5259,9 +4873,7 @@
    ]
   ],
   "queries": [
-   "Honda Prelude",
-   "Honda Prelude 2014",
-   "Honda Prelude 2022"
+   "Honda Prelude"
   ],
   "priority": 313,
   "egyptRank": null
@@ -5283,9 +4895,7 @@
    ]
   ],
   "queries": [
-   "Honda CR-Z",
-   "Honda CR-Z 2014",
-   "Honda CR-Z 2022"
+   "Honda CR-Z"
   ],
   "priority": 314,
   "egyptRank": null
@@ -5307,9 +4917,7 @@
    ]
   ],
   "queries": [
-   "Honda ZR-V",
-   "Honda ZR-V 2014",
-   "Honda ZR-V 2022"
+   "Honda ZR-V"
   ],
   "priority": 315,
   "egyptRank": null
@@ -5331,9 +4939,7 @@
    ]
   ],
   "queries": [
-   "Honda Amaze",
-   "Honda Amaze 2014",
-   "Honda Amaze 2022"
+   "Honda Amaze"
   ],
   "priority": 316,
   "egyptRank": null
@@ -5355,9 +4961,7 @@
    ]
   ],
   "queries": [
-   "Honda Elevate",
-   "Honda Elevate 2014",
-   "Honda Elevate 2022"
+   "Honda Elevate"
   ],
   "priority": 317,
   "egyptRank": null
@@ -5379,9 +4983,7 @@
    ]
   ],
   "queries": [
-   "Mazda MX-5",
-   "Mazda MX-5 2014",
-   "Mazda MX-5 2022"
+   "Mazda MX-5"
   ],
   "priority": 318,
   "egyptRank": null
@@ -5403,9 +5005,7 @@
    ]
   ],
   "queries": [
-   "Mazda RX-7",
-   "Mazda RX-7 2014",
-   "Mazda RX-7 2022"
+   "Mazda RX-7"
   ],
   "priority": 319,
   "egyptRank": null
@@ -5427,9 +5027,7 @@
    ]
   ],
   "queries": [
-   "Mazda RX-8",
-   "Mazda RX-8 2014",
-   "Mazda RX-8 2022"
+   "Mazda RX-8"
   ],
   "priority": 320,
   "egyptRank": null
@@ -5451,9 +5049,7 @@
    ]
   ],
   "queries": [
-   "Mazda Mazda3",
-   "Mazda Mazda3 2014",
-   "Mazda Mazda3 2022"
+   "Mazda Mazda3"
   ],
   "priority": 321,
   "egyptRank": null
@@ -5475,9 +5071,7 @@
    ]
   ],
   "queries": [
-   "Mazda CX-3",
-   "Mazda CX-3 2014",
-   "Mazda CX-3 2022"
+   "Mazda CX-3"
   ],
   "priority": 322,
   "egyptRank": null
@@ -5499,9 +5093,7 @@
    ]
   ],
   "queries": [
-   "Mazda CX-30",
-   "Mazda CX-30 2014",
-   "Mazda CX-30 2022"
+   "Mazda CX-30"
   ],
   "priority": 323,
   "egyptRank": null
@@ -5523,9 +5115,7 @@
    ]
   ],
   "queries": [
-   "Mazda CX-50",
-   "Mazda CX-50 2014",
-   "Mazda CX-50 2022"
+   "Mazda CX-50"
   ],
   "priority": 324,
   "egyptRank": null
@@ -5547,9 +5137,7 @@
    ]
   ],
   "queries": [
-   "Mazda CX-60",
-   "Mazda CX-60 2014",
-   "Mazda CX-60 2022"
+   "Mazda CX-60"
   ],
   "priority": 325,
   "egyptRank": null
@@ -5571,9 +5159,7 @@
    ]
   ],
   "queries": [
-   "Mazda BT-50",
-   "Mazda BT-50 2014",
-   "Mazda BT-50 2022"
+   "Mazda BT-50"
   ],
   "priority": 326,
   "egyptRank": null
@@ -5595,9 +5181,7 @@
    ]
   ],
   "queries": [
-   "Subaru WRX",
-   "Subaru WRX 2014",
-   "Subaru WRX 2022"
+   "Subaru WRX"
   ],
   "priority": 327,
   "egyptRank": null
@@ -5622,9 +5206,7 @@
    ]
   ],
   "queries": [
-   "Subaru WRX STI",
-   "Subaru WRX STI 2014",
-   "Subaru WRX STI 2022"
+   "Subaru WRX STI"
   ],
   "priority": 328,
   "egyptRank": null
@@ -5646,9 +5228,7 @@
    ]
   ],
   "queries": [
-   "Subaru Impreza",
-   "Subaru Impreza 2014",
-   "Subaru Impreza 2022"
+   "Subaru Impreza"
   ],
   "priority": 329,
   "egyptRank": null
@@ -5670,9 +5250,7 @@
    ]
   ],
   "queries": [
-   "Subaru Outback",
-   "Subaru Outback 2014",
-   "Subaru Outback 2022"
+   "Subaru Outback"
   ],
   "priority": 330,
   "egyptRank": null
@@ -5694,9 +5272,7 @@
    ]
   ],
   "queries": [
-   "Subaru BRZ",
-   "Subaru BRZ 2014",
-   "Subaru BRZ 2022"
+   "Subaru BRZ"
   ],
   "priority": 331,
   "egyptRank": null
@@ -5718,9 +5294,7 @@
    ]
   ],
   "queries": [
-   "Subaru Crosstrek",
-   "Subaru Crosstrek 2014",
-   "Subaru Crosstrek 2022"
+   "Subaru Crosstrek"
   ],
   "priority": 332,
   "egyptRank": null
@@ -5745,9 +5319,7 @@
    ]
   ],
   "queries": [
-   "Mitsubishi Lancer Evolution",
-   "Mitsubishi Lancer Evolution 2014",
-   "Mitsubishi Lancer Evolution 2022"
+   "Mitsubishi Lancer Evolution"
   ],
   "priority": 333,
   "egyptRank": 90
@@ -5769,9 +5341,7 @@
    ]
   ],
   "queries": [
-   "Mitsubishi Eclipse",
-   "Mitsubishi Eclipse 2014",
-   "Mitsubishi Eclipse 2022"
+   "Mitsubishi Eclipse"
   ],
   "priority": 334,
   "egyptRank": null
@@ -5796,9 +5366,7 @@
    ]
   ],
   "queries": [
-   "Mitsubishi Eclipse Cross",
-   "Mitsubishi Eclipse Cross 2014",
-   "Mitsubishi Eclipse Cross 2022"
+   "Mitsubishi Eclipse Cross"
   ],
   "priority": 335,
   "egyptRank": 24
@@ -5823,9 +5391,7 @@
    ]
   ],
   "queries": [
-   "Mitsubishi Pajero Sport",
-   "Mitsubishi Pajero Sport 2014",
-   "Mitsubishi Pajero Sport 2022"
+   "Mitsubishi Pajero Sport"
   ],
   "priority": 336,
   "egyptRank": 145
@@ -5847,9 +5413,7 @@
    ]
   ],
   "queries": [
-   "Mitsubishi Triton",
-   "Mitsubishi Triton 2014",
-   "Mitsubishi Triton 2022"
+   "Mitsubishi Triton"
   ],
   "priority": 337,
   "egyptRank": null
@@ -5871,9 +5435,7 @@
    ]
   ],
   "queries": [
-   "Mitsubishi Pajero",
-   "Mitsubishi Pajero 2014",
-   "Mitsubishi Pajero 2022"
+   "Mitsubishi Pajero"
   ],
   "priority": 338,
   "egyptRank": 145
@@ -5895,9 +5457,7 @@
    ]
   ],
   "queries": [
-   "Mitsubishi ASX",
-   "Mitsubishi ASX 2014",
-   "Mitsubishi ASX 2022"
+   "Mitsubishi ASX"
   ],
   "priority": 339,
   "egyptRank": null
@@ -5919,9 +5479,7 @@
    ]
   ],
   "queries": [
-   "Mitsubishi Attrage",
-   "Mitsubishi Attrage 2014",
-   "Mitsubishi Attrage 2022"
+   "Mitsubishi Attrage"
   ],
   "priority": 340,
   "egyptRank": 121
@@ -5943,9 +5501,7 @@
    ]
   ],
   "queries": [
-   "Mitsubishi Xpander",
-   "Mitsubishi Xpander 2014",
-   "Mitsubishi Xpander 2022"
+   "Mitsubishi Xpander"
   ],
   "priority": 341,
   "egyptRank": 29
@@ -5967,9 +5523,7 @@
    ]
   ],
   "queries": [
-   "Suzuki Jimny",
-   "Suzuki Jimny 2014",
-   "Suzuki Jimny 2022"
+   "Suzuki Jimny"
   ],
   "priority": 342,
   "egyptRank": null
@@ -5994,9 +5548,7 @@
    ]
   ],
   "queries": [
-   "Suzuki Grand Vitara",
-   "Suzuki Grand Vitara 2014",
-   "Suzuki Grand Vitara 2022"
+   "Suzuki Grand Vitara"
   ],
   "priority": 343,
   "egyptRank": null
@@ -6018,9 +5570,7 @@
    ]
   ],
   "queries": [
-   "Suzuki Vitara",
-   "Suzuki Vitara 2014",
-   "Suzuki Vitara 2022"
+   "Suzuki Vitara"
   ],
   "priority": 344,
   "egyptRank": null
@@ -6042,9 +5592,7 @@
    ]
   ],
   "queries": [
-   "Suzuki S-Cross",
-   "Suzuki S-Cross 2014",
-   "Suzuki S-Cross 2022"
+   "Suzuki S-Cross"
   ],
   "priority": 345,
   "egyptRank": null
@@ -6066,9 +5614,7 @@
    ]
   ],
   "queries": [
-   "Suzuki Ertiga",
-   "Suzuki Ertiga 2014",
-   "Suzuki Ertiga 2022"
+   "Suzuki Ertiga"
   ],
   "priority": 346,
   "egyptRank": null
@@ -6090,9 +5636,7 @@
    ]
   ],
   "queries": [
-   "Suzuki XL7",
-   "Suzuki XL7 2014",
-   "Suzuki XL7 2022"
+   "Suzuki XL7"
   ],
   "priority": 347,
   "egyptRank": null
@@ -6114,9 +5658,7 @@
    ]
   ],
   "queries": [
-   "Suzuki Ignis",
-   "Suzuki Ignis 2014",
-   "Suzuki Ignis 2022"
+   "Suzuki Ignis"
   ],
   "priority": 348,
   "egyptRank": null
@@ -6138,9 +5680,7 @@
    ]
   ],
   "queries": [
-   "Suzuki Fronx",
-   "Suzuki Fronx 2014",
-   "Suzuki Fronx 2022"
+   "Suzuki Fronx"
   ],
   "priority": 349,
   "egyptRank": null
@@ -6162,9 +5702,7 @@
    ]
   ],
   "queries": [
-   "Suzuki Alto",
-   "Suzuki Alto 2014",
-   "Suzuki Alto 2022"
+   "Suzuki Alto"
   ],
   "priority": 350,
   "egyptRank": 40
@@ -6186,9 +5724,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Accent",
-   "Hyundai Accent 2014",
-   "Hyundai Accent 2022"
+   "Hyundai Accent"
   ],
   "priority": 351,
   "egyptRank": 89
@@ -6210,9 +5746,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Sonata",
-   "Hyundai Sonata 2014",
-   "Hyundai Sonata 2022"
+   "Hyundai Sonata"
   ],
   "priority": 352,
   "egyptRank": null
@@ -6234,9 +5768,7 @@
    ]
   ],
   "queries": [
-   "Hyundai i20",
-   "Hyundai i20 2014",
-   "Hyundai i20 2022"
+   "Hyundai i20"
   ],
   "priority": 353,
   "egyptRank": null
@@ -6258,9 +5790,7 @@
    ]
   ],
   "queries": [
-   "Hyundai i10",
-   "Hyundai i10 2014",
-   "Hyundai i10 2022"
+   "Hyundai i10"
   ],
   "priority": 354,
   "egyptRank": 147
@@ -6282,9 +5812,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Palisade",
-   "Hyundai Palisade 2014",
-   "Hyundai Palisade 2022"
+   "Hyundai Palisade"
   ],
   "priority": 355,
   "egyptRank": null
@@ -6306,9 +5834,7 @@
    ]
   ],
   "queries": [
-   "Hyundai i30",
-   "Hyundai i30 2014",
-   "Hyundai i30 2022"
+   "Hyundai i30"
   ],
   "priority": 356,
   "egyptRank": null
@@ -6330,9 +5856,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Kona",
-   "Hyundai Kona 2014",
-   "Hyundai Kona 2022"
+   "Hyundai Kona"
   ],
   "priority": 357,
   "egyptRank": null
@@ -6354,9 +5878,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Venue",
-   "Hyundai Venue 2014",
-   "Hyundai Venue 2022"
+   "Hyundai Venue"
   ],
   "priority": 358,
   "egyptRank": null
@@ -6378,9 +5900,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Verna",
-   "Hyundai Verna 2014",
-   "Hyundai Verna 2022"
+   "Hyundai Verna"
   ],
   "priority": 359,
   "egyptRank": 65
@@ -6405,9 +5925,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Ioniq 5",
-   "Hyundai Ioniq 5 2014",
-   "Hyundai Ioniq 5 2022"
+   "Hyundai Ioniq 5"
   ],
   "priority": 360,
   "egyptRank": null
@@ -6432,9 +5950,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Ioniq 6",
-   "Hyundai Ioniq 6 2014",
-   "Hyundai Ioniq 6 2022"
+   "Hyundai Ioniq 6"
   ],
   "priority": 361,
   "egyptRank": null
@@ -6456,9 +5972,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Staria",
-   "Hyundai Staria 2014",
-   "Hyundai Staria 2022"
+   "Hyundai Staria"
   ],
   "priority": 362,
   "egyptRank": null
@@ -6480,9 +5994,7 @@
    ]
   ],
   "queries": [
-   "Hyundai Veloster",
-   "Hyundai Veloster 2014",
-   "Hyundai Veloster 2022"
+   "Hyundai Veloster"
   ],
   "priority": 363,
   "egyptRank": null
@@ -6504,9 +6016,7 @@
    ]
   ],
   "queries": [
-   "Genesis G70",
-   "Genesis G70 2014",
-   "Genesis G70 2022"
+   "Genesis G70"
   ],
   "priority": 364,
   "egyptRank": null
@@ -6528,9 +6038,7 @@
    ]
   ],
   "queries": [
-   "Genesis G80",
-   "Genesis G80 2014",
-   "Genesis G80 2022"
+   "Genesis G80"
   ],
   "priority": 365,
   "egyptRank": null
@@ -6552,9 +6060,7 @@
    ]
   ],
   "queries": [
-   "Genesis G90",
-   "Genesis G90 2014",
-   "Genesis G90 2022"
+   "Genesis G90"
   ],
   "priority": 366,
   "egyptRank": null
@@ -6576,9 +6082,7 @@
    ]
   ],
   "queries": [
-   "Genesis GV70",
-   "Genesis GV70 2014",
-   "Genesis GV70 2022"
+   "Genesis GV70"
   ],
   "priority": 367,
   "egyptRank": null
@@ -6600,9 +6104,7 @@
    ]
   ],
   "queries": [
-   "Genesis GV80",
-   "Genesis GV80 2014",
-   "Genesis GV80 2022"
+   "Genesis GV80"
   ],
   "priority": 368,
   "egyptRank": null
@@ -6624,9 +6126,7 @@
    ]
   ],
   "queries": [
-   "Kia Sorento",
-   "Kia Sorento 2014",
-   "Kia Sorento 2022"
+   "Kia Sorento"
   ],
   "priority": 369,
   "egyptRank": 95
@@ -6648,9 +6148,7 @@
    ]
   ],
   "queries": [
-   "Kia Soul",
-   "Kia Soul 2014",
-   "Kia Soul 2022"
+   "Kia Soul"
   ],
   "priority": 370,
   "egyptRank": 136
@@ -6672,9 +6170,7 @@
    ]
   ],
   "queries": [
-   "Kia Carnival",
-   "Kia Carnival 2014",
-   "Kia Carnival 2022"
+   "Kia Carnival"
   ],
   "priority": 371,
   "egyptRank": 135
@@ -6696,9 +6192,7 @@
    ]
   ],
   "queries": [
-   "Kia K5",
-   "Kia K5 2014",
-   "Kia K5 2022"
+   "Kia K5"
   ],
   "priority": 372,
   "egyptRank": null
@@ -6720,9 +6214,7 @@
    ]
   ],
   "queries": [
-   "Kia Stinger",
-   "Kia Stinger 2014",
-   "Kia Stinger 2022"
+   "Kia Stinger"
   ],
   "priority": 373,
   "egyptRank": null
@@ -6744,9 +6236,7 @@
    ]
   ],
   "queries": [
-   "Kia Niro",
-   "Kia Niro 2014",
-   "Kia Niro 2022"
+   "Kia Niro"
   ],
   "priority": 374,
   "egyptRank": null
@@ -6768,9 +6258,7 @@
    ]
   ],
   "queries": [
-   "Kia Telluride",
-   "Kia Telluride 2014",
-   "Kia Telluride 2022"
+   "Kia Telluride"
   ],
   "priority": 375,
   "egyptRank": null
@@ -6792,9 +6280,7 @@
    ]
   ],
   "queries": [
-   "Kia EV9",
-   "Kia EV9 2014",
-   "Kia EV9 2022"
+   "Kia EV9"
   ],
   "priority": 376,
   "egyptRank": null
@@ -6816,9 +6302,7 @@
    ]
   ],
   "queries": [
-   "Kia EV6",
-   "Kia EV6 2014",
-   "Kia EV6 2022"
+   "Kia EV6"
   ],
   "priority": 377,
   "egyptRank": null
@@ -6840,9 +6324,7 @@
    ]
   ],
   "queries": [
-   "Kia Picanto",
-   "Kia Picanto 2014",
-   "Kia Picanto 2022"
+   "Kia Picanto"
   ],
   "priority": 378,
   "egyptRank": 75
@@ -6864,9 +6346,7 @@
    ]
   ],
   "queries": [
-   "Kia Rio",
-   "Kia Rio 2014",
-   "Kia Rio 2022"
+   "Kia Rio"
   ],
   "priority": 379,
   "egyptRank": 76
@@ -6888,9 +6368,7 @@
    ]
   ],
   "queries": [
-   "Kia Sonet",
-   "Kia Sonet 2014",
-   "Kia Sonet 2022"
+   "Kia Sonet"
   ],
   "priority": 380,
   "egyptRank": null
@@ -6912,9 +6390,7 @@
    ]
   ],
   "queries": [
-   "Kia Pegas",
-   "Kia Pegas 2014",
-   "Kia Pegas 2022"
+   "Kia Pegas"
   ],
   "priority": 381,
   "egyptRank": 227
@@ -6936,9 +6412,7 @@
    ]
   ],
   "queries": [
-   "Kia Carens",
-   "Kia Carens 2014",
-   "Kia Carens 2022"
+   "Kia Carens"
   ],
   "priority": 382,
   "egyptRank": 102
@@ -6960,9 +6434,7 @@
    ]
   ],
   "queries": [
-   "Kia Forte",
-   "Kia Forte 2014",
-   "Kia Forte 2022"
+   "Kia Forte"
   ],
   "priority": 383,
   "egyptRank": null
@@ -6984,9 +6456,7 @@
    ]
   ],
   "queries": [
-   "Kia Mohave",
-   "Kia Mohave 2014",
-   "Kia Mohave 2022"
+   "Kia Mohave"
   ],
   "priority": 384,
   "egyptRank": null
@@ -7009,9 +6479,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Corvette",
-   "Chevrolet Corvette 2014",
-   "Chevrolet Corvette 2022"
+   "Chevrolet Corvette"
   ],
   "priority": 385,
   "egyptRank": null
@@ -7034,9 +6502,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Camaro",
-   "Chevrolet Camaro 2014",
-   "Chevrolet Camaro 2022"
+   "Chevrolet Camaro"
   ],
   "priority": 386,
   "egyptRank": null
@@ -7059,9 +6525,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Tahoe",
-   "Chevrolet Tahoe 2014",
-   "Chevrolet Tahoe 2022"
+   "Chevrolet Tahoe"
   ],
   "priority": 387,
   "egyptRank": null
@@ -7084,9 +6548,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Suburban",
-   "Chevrolet Suburban 2014",
-   "Chevrolet Suburban 2022"
+   "Chevrolet Suburban"
   ],
   "priority": 388,
   "egyptRank": null
@@ -7109,9 +6571,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Blazer",
-   "Chevrolet Blazer 2014",
-   "Chevrolet Blazer 2022"
+   "Chevrolet Blazer"
   ],
   "priority": 389,
   "egyptRank": null
@@ -7134,9 +6594,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Trax",
-   "Chevrolet Trax 2014",
-   "Chevrolet Trax 2022"
+   "Chevrolet Trax"
   ],
   "priority": 390,
   "egyptRank": null
@@ -7159,9 +6617,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Traverse",
-   "Chevrolet Traverse 2014",
-   "Chevrolet Traverse 2022"
+   "Chevrolet Traverse"
   ],
   "priority": 391,
   "egyptRank": null
@@ -7184,9 +6640,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Malibu",
-   "Chevrolet Malibu 2014",
-   "Chevrolet Malibu 2022"
+   "Chevrolet Malibu"
   ],
   "priority": 392,
   "egyptRank": null
@@ -7209,9 +6663,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Captiva",
-   "Chevrolet Captiva 2014",
-   "Chevrolet Captiva 2022"
+   "Chevrolet Captiva"
   ],
   "priority": 393,
   "egyptRank": 26
@@ -7234,9 +6686,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Bolt",
-   "Chevrolet Bolt 2014",
-   "Chevrolet Bolt 2022"
+   "Chevrolet Bolt"
   ],
   "priority": 394,
   "egyptRank": null
@@ -7259,9 +6709,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Colorado",
-   "Chevrolet Colorado 2014",
-   "Chevrolet Colorado 2022"
+   "Chevrolet Colorado"
   ],
   "priority": 395,
   "egyptRank": null
@@ -7284,9 +6732,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Chevelle",
-   "Chevrolet Chevelle 2014",
-   "Chevrolet Chevelle 2022"
+   "Chevrolet Chevelle"
   ],
   "priority": 396,
   "egyptRank": null
@@ -7312,9 +6758,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Bel Air",
-   "Chevrolet Bel Air 2014",
-   "Chevrolet Bel Air 2022"
+   "Chevrolet Bel Air"
   ],
   "priority": 397,
   "egyptRank": null
@@ -7340,9 +6784,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet El Camino",
-   "Chevrolet El Camino 2014",
-   "Chevrolet El Camino 2022"
+   "Chevrolet El Camino"
   ],
   "priority": 398,
   "egyptRank": null
@@ -7365,9 +6807,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Nova",
-   "Chevrolet Nova 2014",
-   "Chevrolet Nova 2022"
+   "Chevrolet Nova"
   ],
   "priority": 399,
   "egyptRank": null
@@ -7393,9 +6833,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Monte Carlo",
-   "Chevrolet Monte Carlo 2014",
-   "Chevrolet Monte Carlo 2022"
+   "Chevrolet Monte Carlo"
   ],
   "priority": 400,
   "egyptRank": null
@@ -7417,9 +6855,7 @@
    ]
   ],
   "queries": [
-   "Ford Mustang",
-   "Ford Mustang 2014",
-   "Ford Mustang 2022"
+   "Ford Mustang"
   ],
   "priority": 401,
   "egyptRank": null
@@ -7444,9 +6880,7 @@
    ]
   ],
   "queries": [
-   "Ford F-150 Raptor",
-   "Ford F-150 Raptor 2014",
-   "Ford F-150 Raptor 2022"
+   "Ford F-150 Raptor"
   ],
   "priority": 402,
   "egyptRank": null
@@ -7471,9 +6905,7 @@
    ]
   ],
   "queries": [
-   "Ford Ranger Raptor",
-   "Ford Ranger Raptor 2014",
-   "Ford Ranger Raptor 2022"
+   "Ford Ranger Raptor"
   ],
   "priority": 403,
   "egyptRank": null
@@ -7495,9 +6927,7 @@
    ]
   ],
   "queries": [
-   "Ford Bronco",
-   "Ford Bronco 2014",
-   "Ford Bronco 2022"
+   "Ford Bronco"
   ],
   "priority": 404,
   "egyptRank": null
@@ -7522,9 +6952,7 @@
    ]
   ],
   "queries": [
-   "Ford Bronco Sport",
-   "Ford Bronco Sport 2014",
-   "Ford Bronco Sport 2022"
+   "Ford Bronco Sport"
   ],
   "priority": 405,
   "egyptRank": null
@@ -7546,9 +6974,7 @@
    ]
   ],
   "queries": [
-   "Ford Explorer",
-   "Ford Explorer 2014",
-   "Ford Explorer 2022"
+   "Ford Explorer"
   ],
   "priority": 406,
   "egyptRank": null
@@ -7570,9 +6996,7 @@
    ]
   ],
   "queries": [
-   "Ford Escape",
-   "Ford Escape 2014",
-   "Ford Escape 2022"
+   "Ford Escape"
   ],
   "priority": 407,
   "egyptRank": null
@@ -7594,9 +7018,7 @@
    ]
   ],
   "queries": [
-   "Ford Everest",
-   "Ford Everest 2014",
-   "Ford Everest 2022"
+   "Ford Everest"
   ],
   "priority": 408,
   "egyptRank": null
@@ -7618,9 +7040,7 @@
    ]
   ],
   "queries": [
-   "Ford Edge",
-   "Ford Edge 2014",
-   "Ford Edge 2022"
+   "Ford Edge"
   ],
   "priority": 409,
   "egyptRank": null
@@ -7642,9 +7062,7 @@
    ]
   ],
   "queries": [
-   "Ford Expedition",
-   "Ford Expedition 2014",
-   "Ford Expedition 2022"
+   "Ford Expedition"
   ],
   "priority": 410,
   "egyptRank": null
@@ -7666,9 +7084,7 @@
    ]
   ],
   "queries": [
-   "Ford Maverick",
-   "Ford Maverick 2014",
-   "Ford Maverick 2022"
+   "Ford Maverick"
   ],
   "priority": 411,
   "egyptRank": null
@@ -7690,9 +7106,7 @@
    ]
   ],
   "queries": [
-   "Ford Focus",
-   "Ford Focus 2014",
-   "Ford Focus 2022"
+   "Ford Focus"
   ],
   "priority": 412,
   "egyptRank": 94
@@ -7714,9 +7128,7 @@
    ]
   ],
   "queries": [
-   "Ford Taurus",
-   "Ford Taurus 2014",
-   "Ford Taurus 2022"
+   "Ford Taurus"
   ],
   "priority": 413,
   "egyptRank": null
@@ -7738,9 +7150,7 @@
    ]
   ],
   "queries": [
-   "Ford Fusion",
-   "Ford Fusion 2014",
-   "Ford Fusion 2022"
+   "Ford Fusion"
   ],
   "priority": 414,
   "egyptRank": 199
@@ -7762,9 +7172,7 @@
    ]
   ],
   "queries": [
-   "Ford Puma",
-   "Ford Puma 2014",
-   "Ford Puma 2022"
+   "Ford Puma"
   ],
   "priority": 415,
   "egyptRank": null
@@ -7786,9 +7194,7 @@
    ]
   ],
   "queries": [
-   "Ford GT",
-   "Ford GT 2014",
-   "Ford GT 2022"
+   "Ford GT"
   ],
   "priority": 416,
   "egyptRank": null
@@ -7810,9 +7216,7 @@
    ]
   ],
   "queries": [
-   "Ford GT40",
-   "Ford GT40 2014",
-   "Ford GT40 2022"
+   "Ford GT40"
   ],
   "priority": 417,
   "egyptRank": null
@@ -7834,9 +7238,7 @@
    ]
   ],
   "queries": [
-   "Ford Thunderbird",
-   "Ford Thunderbird 2014",
-   "Ford Thunderbird 2022"
+   "Ford Thunderbird"
   ],
   "priority": 418,
   "egyptRank": null
@@ -7858,9 +7260,7 @@
    ]
   ],
   "queries": [
-   "Dodge Charger",
-   "Dodge Charger 2014",
-   "Dodge Charger 2022"
+   "Dodge Charger"
   ],
   "priority": 419,
   "egyptRank": null
@@ -7882,9 +7282,7 @@
    ]
   ],
   "queries": [
-   "Dodge Durango",
-   "Dodge Durango 2014",
-   "Dodge Durango 2022"
+   "Dodge Durango"
   ],
   "priority": 420,
   "egyptRank": null
@@ -7906,9 +7304,7 @@
    ]
   ],
   "queries": [
-   "Dodge Challenger",
-   "Dodge Challenger 2014",
-   "Dodge Challenger 2022"
+   "Dodge Challenger"
   ],
   "priority": 421,
   "egyptRank": null
@@ -7930,9 +7326,7 @@
    ]
   ],
   "queries": [
-   "Dodge Viper",
-   "Dodge Viper 2014",
-   "Dodge Viper 2022"
+   "Dodge Viper"
   ],
   "priority": 422,
   "egyptRank": null
@@ -7954,9 +7348,7 @@
    ]
   ],
   "queries": [
-   "Ram TRX",
-   "Ram TRX 2014",
-   "Ram TRX 2022"
+   "Ram TRX"
   ],
   "priority": 423,
   "egyptRank": null
@@ -7978,9 +7370,7 @@
    ]
   ],
   "queries": [
-   "Ram 2500",
-   "Ram 2500 2014",
-   "Ram 2500 2022"
+   "Ram 2500"
   ],
   "priority": 424,
   "egyptRank": null
@@ -8002,9 +7392,7 @@
    ]
   ],
   "queries": [
-   "Jeep Gladiator",
-   "Jeep Gladiator 2014",
-   "Jeep Gladiator 2022"
+   "Jeep Gladiator"
   ],
   "priority": 425,
   "egyptRank": null
@@ -8026,9 +7414,7 @@
    ]
   ],
   "queries": [
-   "Jeep Cherokee",
-   "Jeep Cherokee 2014",
-   "Jeep Cherokee 2022"
+   "Jeep Cherokee"
   ],
   "priority": 426,
   "egyptRank": 110
@@ -8050,9 +7436,7 @@
    ]
   ],
   "queries": [
-   "Jeep Renegade",
-   "Jeep Renegade 2014",
-   "Jeep Renegade 2022"
+   "Jeep Renegade"
   ],
   "priority": 427,
   "egyptRank": 123
@@ -8074,9 +7458,7 @@
    ]
   ],
   "queries": [
-   "Jeep Wagoneer",
-   "Jeep Wagoneer 2014",
-   "Jeep Wagoneer 2022"
+   "Jeep Wagoneer"
   ],
   "priority": 428,
   "egyptRank": null
@@ -8098,9 +7480,7 @@
    ]
   ],
   "queries": [
-   "Cadillac CT5",
-   "Cadillac CT5 2014",
-   "Cadillac CT5 2022"
+   "Cadillac CT5"
   ],
   "priority": 429,
   "egyptRank": null
@@ -8122,9 +7502,7 @@
    ]
   ],
   "queries": [
-   "Jeep Commander",
-   "Jeep Commander 2014",
-   "Jeep Commander 2022"
+   "Jeep Commander"
   ],
   "priority": 430,
   "egyptRank": null
@@ -8146,9 +7524,7 @@
    ]
   ],
   "queries": [
-   "Cadillac Escalade",
-   "Cadillac Escalade 2014",
-   "Cadillac Escalade 2022"
+   "Cadillac Escalade"
   ],
   "priority": 431,
   "egyptRank": null
@@ -8170,9 +7546,7 @@
    ]
   ],
   "queries": [
-   "GMC Yukon",
-   "GMC Yukon 2014",
-   "GMC Yukon 2022"
+   "GMC Yukon"
   ],
   "priority": 432,
   "egyptRank": null
@@ -8194,9 +7568,7 @@
    ]
   ],
   "queries": [
-   "GMC Acadia",
-   "GMC Acadia 2014",
-   "GMC Acadia 2022"
+   "GMC Acadia"
   ],
   "priority": 433,
   "egyptRank": null
@@ -8218,9 +7590,7 @@
    ]
   ],
   "queries": [
-   "GMC Sierra",
-   "GMC Sierra 2014",
-   "GMC Sierra 2022"
+   "GMC Sierra"
   ],
   "priority": 434,
   "egyptRank": null
@@ -8245,9 +7615,7 @@
    ]
   ],
   "queries": [
-   "GMC Hummer EV",
-   "GMC Hummer EV 2014",
-   "GMC Hummer EV 2022"
+   "GMC Hummer EV"
   ],
   "priority": 435,
   "egyptRank": 221
@@ -8269,9 +7637,7 @@
    ]
   ],
   "queries": [
-   "GMC Canyon",
-   "GMC Canyon 2014",
-   "GMC Canyon 2022"
+   "GMC Canyon"
   ],
   "priority": 436,
   "egyptRank": null
@@ -8293,9 +7659,7 @@
    ]
   ],
   "queries": [
-   "Lincoln Navigator",
-   "Lincoln Navigator 2014",
-   "Lincoln Navigator 2022"
+   "Lincoln Navigator"
   ],
   "priority": 437,
   "egyptRank": null
@@ -8320,9 +7684,7 @@
    ]
   ],
   "queries": [
-   "Tesla Model S",
-   "Tesla Model S 2014",
-   "Tesla Model S 2022"
+   "Tesla Model S"
   ],
   "priority": 438,
   "egyptRank": null
@@ -8347,9 +7709,7 @@
    ]
   ],
   "queries": [
-   "Tesla Model X",
-   "Tesla Model X 2014",
-   "Tesla Model X 2022"
+   "Tesla Model X"
   ],
   "priority": 439,
   "egyptRank": null
@@ -8371,9 +7731,7 @@
    ]
   ],
   "queries": [
-   "Tesla Cybertruck",
-   "Tesla Cybertruck 2014",
-   "Tesla Cybertruck 2022"
+   "Tesla Cybertruck"
   ],
   "priority": 440,
   "egyptRank": null
@@ -8395,9 +7753,7 @@
    ]
   ],
   "queries": [
-   "Rivian R1T",
-   "Rivian R1T 2014",
-   "Rivian R1T 2022"
+   "Rivian R1T"
   ],
   "priority": 441,
   "egyptRank": null
@@ -8419,9 +7775,7 @@
    ]
   ],
   "queries": [
-   "Lucid Air",
-   "Lucid Air 2014",
-   "Lucid Air 2022"
+   "Lucid Air"
   ],
   "priority": 442,
   "egyptRank": null
@@ -8443,9 +7797,7 @@
    ]
   ],
   "queries": [
-   "Polestar 2",
-   "Polestar 2 2014",
-   "Polestar 2 2022"
+   "Polestar 2"
   ],
   "priority": 443,
   "egyptRank": null
@@ -8467,9 +7819,7 @@
    ]
   ],
   "queries": [
-   "Polestar 3",
-   "Polestar 3 2014",
-   "Polestar 3 2022"
+   "Polestar 3"
   ],
   "priority": 444,
   "egyptRank": null
@@ -8494,9 +7844,7 @@
    ]
   ],
   "queries": [
-   "BMW 1 Series",
-   "BMW 1 Series 2014",
-   "BMW 1 Series 2022"
+   "BMW 1 Series"
   ],
   "priority": 445,
   "egyptRank": null
@@ -8521,9 +7869,7 @@
    ]
   ],
   "queries": [
-   "BMW 2 Series",
-   "BMW 2 Series 2014",
-   "BMW 2 Series 2022"
+   "BMW 2 Series"
   ],
   "priority": 446,
   "egyptRank": null
@@ -8548,9 +7894,7 @@
    ]
   ],
   "queries": [
-   "BMW 4 Series",
-   "BMW 4 Series 2014",
-   "BMW 4 Series 2022"
+   "BMW 4 Series"
   ],
   "priority": 447,
   "egyptRank": null
@@ -8575,9 +7919,7 @@
    ]
   ],
   "queries": [
-   "BMW 5 Series",
-   "BMW 5 Series 2014",
-   "BMW 5 Series 2022"
+   "BMW 5 Series"
   ],
   "priority": 448,
   "egyptRank": null
@@ -8602,9 +7944,7 @@
    ]
   ],
   "queries": [
-   "BMW 7 Series",
-   "BMW 7 Series 2014",
-   "BMW 7 Series 2022"
+   "BMW 7 Series"
   ],
   "priority": 449,
   "egyptRank": null
@@ -8629,9 +7969,7 @@
    ]
   ],
   "queries": [
-   "BMW 8 Series",
-   "BMW 8 Series 2014",
-   "BMW 8 Series 2022"
+   "BMW 8 Series"
   ],
   "priority": 450,
   "egyptRank": null
@@ -8653,9 +7991,7 @@
    ]
   ],
   "queries": [
-   "BMW X1",
-   "BMW X1 2014",
-   "BMW X1 2022"
+   "BMW X1"
   ],
   "priority": 451,
   "egyptRank": 16
@@ -8677,9 +8013,7 @@
    ]
   ],
   "queries": [
-   "BMW X6",
-   "BMW X6 2014",
-   "BMW X6 2022"
+   "BMW X6"
   ],
   "priority": 452,
   "egyptRank": 28
@@ -8701,9 +8035,7 @@
    ]
   ],
   "queries": [
-   "BMW X5",
-   "BMW X5 2014",
-   "BMW X5 2022"
+   "BMW X5"
   ],
   "priority": 453,
   "egyptRank": 20
@@ -8725,9 +8057,7 @@
    ]
   ],
   "queries": [
-   "BMW X7",
-   "BMW X7 2014",
-   "BMW X7 2022"
+   "BMW X7"
   ],
   "priority": 454,
   "egyptRank": null
@@ -8749,9 +8079,7 @@
    ]
   ],
   "queries": [
-   "BMW XM",
-   "BMW XM 2014",
-   "BMW XM 2022"
+   "BMW XM"
   ],
   "priority": 455,
   "egyptRank": null
@@ -8773,9 +8101,7 @@
    ]
   ],
   "queries": [
-   "BMW i3",
-   "BMW i3 2014",
-   "BMW i3 2022"
+   "BMW i3"
   ],
   "priority": 456,
   "egyptRank": null
@@ -8797,9 +8123,7 @@
    ]
   ],
   "queries": [
-   "BMW Z4",
-   "BMW Z4 2014",
-   "BMW Z4 2022"
+   "BMW Z4"
   ],
   "priority": 457,
   "egyptRank": null
@@ -8821,9 +8145,7 @@
    ]
   ],
   "queries": [
-   "BMW i4",
-   "BMW i4 2014",
-   "BMW i4 2022"
+   "BMW i4"
   ],
   "priority": 458,
   "egyptRank": null
@@ -8845,9 +8167,7 @@
    ]
   ],
   "queries": [
-   "BMW i5",
-   "BMW i5 2014",
-   "BMW i5 2022"
+   "BMW i5"
   ],
   "priority": 459,
   "egyptRank": null
@@ -8869,9 +8189,7 @@
    ]
   ],
   "queries": [
-   "BMW i7",
-   "BMW i7 2014",
-   "BMW i7 2022"
+   "BMW i7"
   ],
   "priority": 460,
   "egyptRank": null
@@ -8893,9 +8211,7 @@
    ]
   ],
   "queries": [
-   "BMW iX",
-   "BMW iX 2014",
-   "BMW iX 2022"
+   "BMW iX"
   ],
   "priority": 461,
   "egyptRank": null
@@ -8917,9 +8233,7 @@
    ]
   ],
   "queries": [
-   "BMW M2",
-   "BMW M2 2014",
-   "BMW M2 2022"
+   "BMW M2"
   ],
   "priority": 462,
   "egyptRank": null
@@ -8941,9 +8255,7 @@
    ]
   ],
   "queries": [
-   "BMW M3",
-   "BMW M3 2014",
-   "BMW M3 2022"
+   "BMW M3"
   ],
   "priority": 463,
   "egyptRank": null
@@ -8965,9 +8277,7 @@
    ]
   ],
   "queries": [
-   "BMW M4",
-   "BMW M4 2014",
-   "BMW M4 2022"
+   "BMW M4"
   ],
   "priority": 464,
   "egyptRank": null
@@ -8989,9 +8299,7 @@
    ]
   ],
   "queries": [
-   "BMW M5",
-   "BMW M5 2014",
-   "BMW M5 2022"
+   "BMW M5"
   ],
   "priority": 465,
   "egyptRank": null
@@ -9013,9 +8321,7 @@
    ]
   ],
   "queries": [
-   "BMW M8",
-   "BMW M8 2014",
-   "BMW M8 2022"
+   "BMW M8"
   ],
   "priority": 466,
   "egyptRank": null
@@ -9036,11 +8342,7 @@
     "2002"
    ]
   ],
-  "queries": [
-   "BMW 2002",
-   "BMW 2002 2014",
-   "BMW 2002 2022"
-  ],
+  "queries": [],
   "priority": 467,
   "egyptRank": null
  },
@@ -9062,9 +8364,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz E-Class",
-   "Mercedes-Benz E-Class 2014",
-   "Mercedes-Benz E-Class 2022"
+   "Mercedes-Benz E-Class"
   ],
   "priority": 468,
   "egyptRank": null
@@ -9087,9 +8387,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz S-Class",
-   "Mercedes-Benz S-Class 2014",
-   "Mercedes-Benz S-Class 2022"
+   "Mercedes-Benz S-Class"
   ],
   "priority": 469,
   "egyptRank": null
@@ -9112,9 +8410,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz CLS",
-   "Mercedes-Benz CLS 2014",
-   "Mercedes-Benz CLS 2022"
+   "Mercedes-Benz CLS"
   ],
   "priority": 470,
   "egyptRank": null
@@ -9137,9 +8433,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz GLA",
-   "Mercedes-Benz GLA 2014",
-   "Mercedes-Benz GLA 2022"
+   "Mercedes-Benz GLA"
   ],
   "priority": 471,
   "egyptRank": null
@@ -9162,9 +8456,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz GLE",
-   "Mercedes-Benz GLE 2014",
-   "Mercedes-Benz GLE 2022"
+   "Mercedes-Benz GLE"
   ],
   "priority": 472,
   "egyptRank": null
@@ -9187,9 +8479,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz G-Class",
-   "Mercedes-Benz G-Class 2014",
-   "Mercedes-Benz G-Class 2022"
+   "Mercedes-Benz G-Class"
   ],
   "priority": 473,
   "egyptRank": null
@@ -9212,9 +8502,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz GLS",
-   "Mercedes-Benz GLS 2014",
-   "Mercedes-Benz GLS 2022"
+   "Mercedes-Benz GLS"
   ],
   "priority": 474,
   "egyptRank": 32
@@ -9237,9 +8525,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz EQB",
-   "Mercedes-Benz EQB 2014",
-   "Mercedes-Benz EQB 2022"
+   "Mercedes-Benz EQB"
   ],
   "priority": 475,
   "egyptRank": null
@@ -9262,9 +8548,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz EQE",
-   "Mercedes-Benz EQE 2014",
-   "Mercedes-Benz EQE 2022"
+   "Mercedes-Benz EQE"
   ],
   "priority": 476,
   "egyptRank": null
@@ -9287,9 +8571,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz EQS",
-   "Mercedes-Benz EQS 2014",
-   "Mercedes-Benz EQS 2022"
+   "Mercedes-Benz EQS"
   ],
   "priority": 477,
   "egyptRank": null
@@ -9312,9 +8594,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz SL",
-   "Mercedes-Benz SL 2014",
-   "Mercedes-Benz SL 2022"
+   "Mercedes-Benz SL"
   ],
   "priority": 478,
   "egyptRank": null
@@ -9340,9 +8620,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz AMG GT",
-   "Mercedes-Benz AMG GT 2014",
-   "Mercedes-Benz AMG GT 2022"
+   "Mercedes-Benz AMG GT"
   ],
   "priority": 479,
   "egyptRank": null
@@ -9365,9 +8643,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz 300SL",
-   "Mercedes-Benz 300SL 2014",
-   "Mercedes-Benz 300SL 2022"
+   "Mercedes-Benz 300SL"
   ],
   "priority": 480,
   "egyptRank": null
@@ -9390,9 +8666,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz 190E",
-   "Mercedes-Benz 190E 2014",
-   "Mercedes-Benz 190E 2022"
+   "Mercedes-Benz 190E"
   ],
   "priority": 481,
   "egyptRank": null
@@ -9414,9 +8688,7 @@
    ]
   ],
   "queries": [
-   "Audi A3",
-   "Audi A3 2014",
-   "Audi A3 2022"
+   "Audi A3"
   ],
   "priority": 482,
   "egyptRank": 25
@@ -9438,9 +8710,7 @@
    ]
   ],
   "queries": [
-   "Audi A1",
-   "Audi A1 2014",
-   "Audi A1 2022"
+   "Audi A1"
   ],
   "priority": 483,
   "egyptRank": 228
@@ -9462,9 +8732,7 @@
    ]
   ],
   "queries": [
-   "Audi A5",
-   "Audi A5 2014",
-   "Audi A5 2022"
+   "Audi A5"
   ],
   "priority": 484,
   "egyptRank": 54
@@ -9486,9 +8754,7 @@
    ]
   ],
   "queries": [
-   "Audi A7",
-   "Audi A7 2014",
-   "Audi A7 2022"
+   "Audi A7"
   ],
   "priority": 485,
   "egyptRank": null
@@ -9510,9 +8776,7 @@
    ]
   ],
   "queries": [
-   "Audi A6",
-   "Audi A6 2014",
-   "Audi A6 2022"
+   "Audi A6"
   ],
   "priority": 486,
   "egyptRank": null
@@ -9534,9 +8798,7 @@
    ]
   ],
   "queries": [
-   "Audi A8",
-   "Audi A8 2014",
-   "Audi A8 2022"
+   "Audi A8"
   ],
   "priority": 487,
   "egyptRank": null
@@ -9558,9 +8820,7 @@
    ]
   ],
   "queries": [
-   "Audi Q3",
-   "Audi Q3 2014",
-   "Audi Q3 2022"
+   "Audi Q3"
   ],
   "priority": 488,
   "egyptRank": 21
@@ -9582,9 +8842,7 @@
    ]
   ],
   "queries": [
-   "Audi Q2",
-   "Audi Q2 2014",
-   "Audi Q2 2022"
+   "Audi Q2"
   ],
   "priority": 489,
   "egyptRank": null
@@ -9606,9 +8864,7 @@
    ]
   ],
   "queries": [
-   "Audi Q7",
-   "Audi Q7 2014",
-   "Audi Q7 2022"
+   "Audi Q7"
   ],
   "priority": 490,
   "egyptRank": 35
@@ -9630,9 +8886,7 @@
    ]
   ],
   "queries": [
-   "Audi Q8",
-   "Audi Q8 2014",
-   "Audi Q8 2022"
+   "Audi Q8"
   ],
   "priority": 491,
   "egyptRank": 66
@@ -9654,9 +8908,7 @@
    ]
   ],
   "queries": [
-   "Audi TT",
-   "Audi TT 2014",
-   "Audi TT 2022"
+   "Audi TT"
   ],
   "priority": 492,
   "egyptRank": null
@@ -9678,9 +8930,7 @@
    ]
   ],
   "queries": [
-   "Audi RS3",
-   "Audi RS3 2014",
-   "Audi RS3 2022"
+   "Audi RS3"
   ],
   "priority": 493,
   "egyptRank": null
@@ -9702,9 +8952,7 @@
    ]
   ],
   "queries": [
-   "Audi R8",
-   "Audi R8 2014",
-   "Audi R8 2022"
+   "Audi R8"
   ],
   "priority": 494,
   "egyptRank": null
@@ -9726,9 +8974,7 @@
    ]
   ],
   "queries": [
-   "Audi RS6",
-   "Audi RS6 2014",
-   "Audi RS6 2022"
+   "Audi RS6"
   ],
   "priority": 495,
   "egyptRank": null
@@ -9750,9 +8996,7 @@
    ]
   ],
   "queries": [
-   "Audi e-tron",
-   "Audi e-tron 2014",
-   "Audi e-tron 2022"
+   "Audi e-tron"
   ],
   "priority": 496,
   "egyptRank": null
@@ -9777,9 +9021,7 @@
    ]
   ],
   "queries": [
-   "Audi e-tron GT",
-   "Audi e-tron GT 2014",
-   "Audi e-tron GT 2022"
+   "Audi e-tron GT"
   ],
   "priority": 497,
   "egyptRank": null
@@ -9804,9 +9046,7 @@
    ]
   ],
   "queries": [
-   "Audi Q4 e-tron",
-   "Audi Q4 e-tron 2014",
-   "Audi Q4 e-tron 2022"
+   "Audi Q4 e-tron"
   ],
   "priority": 498,
   "egyptRank": null
@@ -9832,9 +9072,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen Golf R",
-   "Volkswagen Golf R 2014",
-   "Volkswagen Golf R 2022"
+   "Volkswagen Golf R"
   ],
   "priority": 499,
   "egyptRank": null
@@ -9860,9 +9098,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen Golf GTI",
-   "Volkswagen Golf GTI 2014",
-   "Volkswagen Golf GTI 2022"
+   "Volkswagen Golf GTI"
   ],
   "priority": 500,
   "egyptRank": null
@@ -9885,9 +9121,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen Arteon",
-   "Volkswagen Arteon 2014",
-   "Volkswagen Arteon 2022"
+   "Volkswagen Arteon"
   ],
   "priority": 501,
   "egyptRank": null
@@ -9910,9 +9144,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen Touareg",
-   "Volkswagen Touareg 2014",
-   "Volkswagen Touareg 2022"
+   "Volkswagen Touareg"
   ],
   "priority": 502,
   "egyptRank": null
@@ -9935,9 +9167,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen Jetta",
-   "Volkswagen Jetta 2014",
-   "Volkswagen Jetta 2022"
+   "Volkswagen Jetta"
   ],
   "priority": 503,
   "egyptRank": 133
@@ -9960,9 +9190,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen ID.3",
-   "Volkswagen ID.3 2014",
-   "Volkswagen ID.3 2022"
+   "Volkswagen ID.3"
   ],
   "priority": 504,
   "egyptRank": null
@@ -9985,9 +9213,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen ID.6",
-   "Volkswagen ID.6 2014",
-   "Volkswagen ID.6 2022"
+   "Volkswagen ID.6"
   ],
   "priority": 505,
   "egyptRank": null
@@ -10010,9 +9236,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen ID.Buzz",
-   "Volkswagen ID.Buzz 2014",
-   "Volkswagen ID.Buzz 2022"
+   "Volkswagen ID.Buzz"
   ],
   "priority": 506,
   "egyptRank": null
@@ -10035,9 +9259,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen Amarok",
-   "Volkswagen Amarok 2014",
-   "Volkswagen Amarok 2022"
+   "Volkswagen Amarok"
   ],
   "priority": 507,
   "egyptRank": null
@@ -10060,9 +9282,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen Phaeton",
-   "Volkswagen Phaeton 2014",
-   "Volkswagen Phaeton 2022"
+   "Volkswagen Phaeton"
   ],
   "priority": 508,
   "egyptRank": null
@@ -10085,9 +9305,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen Scirocco",
-   "Volkswagen Scirocco 2014",
-   "Volkswagen Scirocco 2022"
+   "Volkswagen Scirocco"
   ],
   "priority": 509,
   "egyptRank": null
@@ -10109,9 +9327,7 @@
    ]
   ],
   "queries": [
-   "Volvo 850",
-   "Volvo 850 2014",
-   "Volvo 850 2022"
+   "Volvo 850"
   ],
   "priority": 510,
   "egyptRank": null
@@ -10133,9 +9349,7 @@
    ]
   ],
   "queries": [
-   "Volvo S60",
-   "Volvo S60 2014",
-   "Volvo S60 2022"
+   "Volvo S60"
   ],
   "priority": 511,
   "egyptRank": null
@@ -10157,9 +9371,7 @@
    ]
   ],
   "queries": [
-   "Volvo S90",
-   "Volvo S90 2014",
-   "Volvo S90 2022"
+   "Volvo S90"
   ],
   "priority": 512,
   "egyptRank": null
@@ -10181,9 +9393,7 @@
    ]
   ],
   "queries": [
-   "Volvo V60",
-   "Volvo V60 2014",
-   "Volvo V60 2022"
+   "Volvo V60"
   ],
   "priority": 513,
   "egyptRank": null
@@ -10205,9 +9415,7 @@
    ]
   ],
   "queries": [
-   "Volvo XC40",
-   "Volvo XC40 2014",
-   "Volvo XC40 2022"
+   "Volvo XC40"
   ],
   "priority": 514,
   "egyptRank": null
@@ -10229,9 +9437,7 @@
    ]
   ],
   "queries": [
-   "Volvo XC60",
-   "Volvo XC60 2014",
-   "Volvo XC60 2022"
+   "Volvo XC60"
   ],
   "priority": 515,
   "egyptRank": null
@@ -10253,9 +9459,7 @@
    ]
   ],
   "queries": [
-   "Volvo XC90",
-   "Volvo XC90 2014",
-   "Volvo XC90 2022"
+   "Volvo XC90"
   ],
   "priority": 516,
   "egyptRank": null
@@ -10277,9 +9481,7 @@
    ]
   ],
   "queries": [
-   "Volvo C40",
-   "Volvo C40 2014",
-   "Volvo C40 2022"
+   "Volvo C40"
   ],
   "priority": 517,
   "egyptRank": null
@@ -10301,9 +9503,7 @@
    ]
   ],
   "queries": [
-   "Volvo EX30",
-   "Volvo EX30 2014",
-   "Volvo EX30 2022"
+   "Volvo EX30"
   ],
   "priority": 518,
   "egyptRank": null
@@ -10325,9 +9525,7 @@
    ]
   ],
   "queries": [
-   "Saab 900",
-   "Saab 900 2014",
-   "Saab 900 2022"
+   "Saab 900"
   ],
   "priority": 519,
   "egyptRank": null
@@ -10349,9 +9547,7 @@
    ]
   ],
   "queries": [
-   "Saab 9-3",
-   "Saab 9-3 2014",
-   "Saab 9-3 2022"
+   "Saab 9-3"
   ],
   "priority": 520,
   "egyptRank": 235
@@ -10373,9 +9569,7 @@
    ]
   ],
   "queries": [
-   "Peugeot 205",
-   "Peugeot 205 2014",
-   "Peugeot 205 2022"
+   "Peugeot 205"
   ],
   "priority": 521,
   "egyptRank": null
@@ -10397,9 +9591,7 @@
    ]
   ],
   "queries": [
-   "Peugeot 308",
-   "Peugeot 308 2014",
-   "Peugeot 308 2022"
+   "Peugeot 308"
   ],
   "priority": 522,
   "egyptRank": null
@@ -10421,9 +9613,7 @@
    ]
   ],
   "queries": [
-   "Peugeot 508",
-   "Peugeot 508 2014",
-   "Peugeot 508 2022"
+   "Peugeot 508"
   ],
   "priority": 523,
   "egyptRank": 126
@@ -10445,9 +9635,7 @@
    ]
   ],
   "queries": [
-   "Peugeot 3008",
-   "Peugeot 3008 2014",
-   "Peugeot 3008 2022"
+   "Peugeot 3008"
   ],
   "priority": 524,
   "egyptRank": 5
@@ -10469,9 +9657,7 @@
    ]
   ],
   "queries": [
-   "Peugeot 5008",
-   "Peugeot 5008 2014",
-   "Peugeot 5008 2022"
+   "Peugeot 5008"
   ],
   "priority": 525,
   "egyptRank": 17
@@ -10487,16 +9673,14 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "c1"
    ]
   ],
   "queries": [
-   "Citroen C1",
-   "Citroen C1 2014",
-   "Citroen C1 2022"
+   "Citroen C1"
   ],
   "priority": 526,
   "egyptRank": null
@@ -10512,16 +9696,14 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "c4"
    ]
   ],
   "queries": [
-   "Citroen C4",
-   "Citroen C4 2014",
-   "Citroen C4 2022"
+   "Citroen C4"
   ],
   "priority": 527,
   "egyptRank": 159
@@ -10537,7 +9719,7 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "c5"
@@ -10547,9 +9729,7 @@
    ]
   ],
   "queries": [
-   "Citroen C5 Aircross",
-   "Citroen C5 Aircross 2014",
-   "Citroen C5 Aircross 2022"
+   "Citroen C5 Aircross"
   ],
   "priority": 528,
   "egyptRank": 153
@@ -10565,16 +9745,14 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "ds3"
    ]
   ],
   "queries": [
-   "Citroen DS3",
-   "Citroen DS3 2014",
-   "Citroen DS3 2022"
+   "Citroen DS3"
   ],
   "priority": 529,
   "egyptRank": null
@@ -10590,16 +9768,14 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "ami"
    ]
   ],
   "queries": [
-   "Citroen Ami",
-   "Citroen Ami 2014",
-   "Citroen Ami 2022"
+   "Citroen Ami"
   ],
   "priority": 530,
   "egyptRank": null
@@ -10621,9 +9797,7 @@
    ]
   ],
   "queries": [
-   "Renault Megane",
-   "Renault Megane 2014",
-   "Renault Megane 2022"
+   "Renault Megane"
   ],
   "priority": 531,
   "egyptRank": 3
@@ -10645,9 +9819,7 @@
    ]
   ],
   "queries": [
-   "Renault Kadjar",
-   "Renault Kadjar 2014",
-   "Renault Kadjar 2022"
+   "Renault Kadjar"
   ],
   "priority": 532,
   "egyptRank": 86
@@ -10669,9 +9841,7 @@
    ]
   ],
   "queries": [
-   "Renault Koleos",
-   "Renault Koleos 2014",
-   "Renault Koleos 2022"
+   "Renault Koleos"
   ],
   "priority": 533,
   "egyptRank": null
@@ -10693,9 +9863,7 @@
    ]
   ],
   "queries": [
-   "Renault Talisman",
-   "Renault Talisman 2014",
-   "Renault Talisman 2022"
+   "Renault Talisman"
   ],
   "priority": 534,
   "egyptRank": null
@@ -10717,9 +9885,7 @@
    ]
   ],
   "queries": [
-   "Renault Zoe",
-   "Renault Zoe 2014",
-   "Renault Zoe 2022"
+   "Renault Zoe"
   ],
   "priority": 535,
   "egyptRank": null
@@ -10741,9 +9907,7 @@
    ]
   ],
   "queries": [
-   "Renault Twingo",
-   "Renault Twingo 2014",
-   "Renault Twingo 2022"
+   "Renault Twingo"
   ],
   "priority": 536,
   "egyptRank": null
@@ -10765,9 +9929,7 @@
    ]
   ],
   "queries": [
-   "Renault Scenic",
-   "Renault Scenic 2014",
-   "Renault Scenic 2022"
+   "Renault Scenic"
   ],
   "priority": 537,
   "egyptRank": null
@@ -10789,9 +9951,7 @@
    ]
   ],
   "queries": [
-   "Renault Espace",
-   "Renault Espace 2014",
-   "Renault Espace 2022"
+   "Renault Espace"
   ],
   "priority": 538,
   "egyptRank": null
@@ -10813,9 +9973,7 @@
    ]
   ],
   "queries": [
-   "Renault Austral",
-   "Renault Austral 2014",
-   "Renault Austral 2022"
+   "Renault Austral"
   ],
   "priority": 539,
   "egyptRank": 67
@@ -10837,9 +9995,7 @@
    ]
   ],
   "queries": [
-   "Renault Arkana",
-   "Renault Arkana 2014",
-   "Renault Arkana 2022"
+   "Renault Arkana"
   ],
   "priority": 540,
   "egyptRank": null
@@ -10861,9 +10017,7 @@
    ]
   ],
   "queries": [
-   "Renault Logan",
-   "Renault Logan 2014",
-   "Renault Logan 2022"
+   "Renault Logan"
   ],
   "priority": 541,
   "egyptRank": 45
@@ -10885,9 +10039,7 @@
    ]
   ],
   "queries": [
-   "Renault Duster",
-   "Renault Duster 2014",
-   "Renault Duster 2022"
+   "Renault Duster"
   ],
   "priority": 542,
   "egyptRank": 6
@@ -10909,9 +10061,7 @@
    ]
   ],
   "queries": [
-   "Fiat 500",
-   "Fiat 500 2014",
-   "Fiat 500 2022"
+   "Fiat 500"
   ],
   "priority": 543,
   "egyptRank": null
@@ -10933,9 +10083,7 @@
    ]
   ],
   "queries": [
-   "Fiat 500X",
-   "Fiat 500X 2014",
-   "Fiat 500X 2022"
+   "Fiat 500X"
   ],
   "priority": 544,
   "egyptRank": 34
@@ -10957,9 +10105,7 @@
    ]
   ],
   "queries": [
-   "Fiat Tipo",
-   "Fiat Tipo 2014",
-   "Fiat Tipo 2022"
+   "Fiat Tipo"
   ],
   "priority": 545,
   "egyptRank": 8
@@ -10981,9 +10127,7 @@
    ]
   ],
   "queries": [
-   "Fiat Panda",
-   "Fiat Panda 2014",
-   "Fiat Panda 2022"
+   "Fiat Panda"
   ],
   "priority": 546,
   "egyptRank": null
@@ -11005,9 +10149,7 @@
    ]
   ],
   "queries": [
-   "Fiat Punto",
-   "Fiat Punto 2014",
-   "Fiat Punto 2022"
+   "Fiat Punto"
   ],
   "priority": 547,
   "egyptRank": null
@@ -11032,9 +10174,7 @@
    ]
   ],
   "queries": [
-   "Fiat 124 Spider",
-   "Fiat 124 Spider 2014",
-   "Fiat 124 Spider 2022"
+   "Fiat 124 Spider"
   ],
   "priority": 548,
   "egyptRank": null
@@ -11056,9 +10196,7 @@
    ]
   ],
   "queries": [
-   "Fiat Doblo",
-   "Fiat Doblo 2014",
-   "Fiat Doblo 2022"
+   "Fiat Doblo"
   ],
   "priority": 549,
   "egyptRank": null
@@ -11081,9 +10219,7 @@
    ]
   ],
   "queries": [
-   "Alfa Romeo Giulia",
-   "Alfa Romeo Giulia 2014",
-   "Alfa Romeo Giulia 2022"
+   "Alfa Romeo Giulia"
   ],
   "priority": 550,
   "egyptRank": null
@@ -11106,9 +10242,7 @@
    ]
   ],
   "queries": [
-   "Alfa Romeo Stelvio",
-   "Alfa Romeo Stelvio 2014",
-   "Alfa Romeo Stelvio 2022"
+   "Alfa Romeo Stelvio"
   ],
   "priority": 551,
   "egyptRank": null
@@ -11131,9 +10265,7 @@
    ]
   ],
   "queries": [
-   "Alfa Romeo Giulietta",
-   "Alfa Romeo Giulietta 2014",
-   "Alfa Romeo Giulietta 2022"
+   "Alfa Romeo Giulietta"
   ],
   "priority": 552,
   "egyptRank": null
@@ -11156,9 +10288,7 @@
    ]
   ],
   "queries": [
-   "Alfa Romeo MiTo",
-   "Alfa Romeo MiTo 2014",
-   "Alfa Romeo MiTo 2022"
+   "Alfa Romeo MiTo"
   ],
   "priority": 553,
   "egyptRank": null
@@ -11181,9 +10311,7 @@
    ]
   ],
   "queries": [
-   "Alfa Romeo 156",
-   "Alfa Romeo 156 2014",
-   "Alfa Romeo 156 2022"
+   "Alfa Romeo 156"
   ],
   "priority": 554,
   "egyptRank": null
@@ -11206,9 +10334,7 @@
    ]
   ],
   "queries": [
-   "Alfa Romeo 4C",
-   "Alfa Romeo 4C 2014",
-   "Alfa Romeo 4C 2022"
+   "Alfa Romeo 4C"
   ],
   "priority": 555,
   "egyptRank": null
@@ -11231,9 +10357,7 @@
    ]
   ],
   "queries": [
-   "Alfa Romeo 159",
-   "Alfa Romeo 159 2014",
-   "Alfa Romeo 159 2022"
+   "Alfa Romeo 159"
   ],
   "priority": 556,
   "egyptRank": null
@@ -11256,9 +10380,7 @@
    ]
   ],
   "queries": [
-   "Alfa Romeo Brera",
-   "Alfa Romeo Brera 2014",
-   "Alfa Romeo Brera 2022"
+   "Alfa Romeo Brera"
   ],
   "priority": 557,
   "egyptRank": null
@@ -11281,9 +10403,7 @@
    ]
   ],
   "queries": [
-   "Alfa Romeo Tonale",
-   "Alfa Romeo Tonale 2014",
-   "Alfa Romeo Tonale 2022"
+   "Alfa Romeo Tonale"
   ],
   "priority": 558,
   "egyptRank": null
@@ -11308,9 +10428,7 @@
    ]
   ],
   "queries": [
-   "Lancia Delta Integrale",
-   "Lancia Delta Integrale 2014",
-   "Lancia Delta Integrale 2022"
+   "Lancia Delta Integrale"
   ],
   "priority": 559,
   "egyptRank": null
@@ -11332,9 +10450,7 @@
    ]
   ],
   "queries": [
-   "Lancia Stratos",
-   "Lancia Stratos 2014",
-   "Lancia Stratos 2022"
+   "Lancia Stratos"
   ],
   "priority": 560,
   "egyptRank": null
@@ -11356,9 +10472,7 @@
    ]
   ],
   "queries": [
-   "Seat Leon",
-   "Seat Leon 2014",
-   "Seat Leon 2022"
+   "Seat Leon"
   ],
   "priority": 561,
   "egyptRank": 27
@@ -11380,9 +10494,7 @@
    ]
   ],
   "queries": [
-   "Seat Arona",
-   "Seat Arona 2014",
-   "Seat Arona 2022"
+   "Seat Arona"
   ],
   "priority": 562,
   "egyptRank": 38
@@ -11404,9 +10516,7 @@
    ]
   ],
   "queries": [
-   "Seat Ateca",
-   "Seat Ateca 2014",
-   "Seat Ateca 2022"
+   "Seat Ateca"
   ],
   "priority": 563,
   "egyptRank": 50
@@ -11428,9 +10538,7 @@
    ]
   ],
   "queries": [
-   "Cupra Formentor",
-   "Cupra Formentor 2014",
-   "Cupra Formentor 2022"
+   "Cupra Formentor"
   ],
   "priority": 564,
   "egyptRank": 109
@@ -11452,9 +10560,7 @@
    ]
   ],
   "queries": [
-   "Cupra Born",
-   "Cupra Born 2014",
-   "Cupra Born 2022"
+   "Cupra Born"
   ],
   "priority": 565,
   "egyptRank": null
@@ -11470,16 +10576,14 @@
   "must": [
    [
     "skoda",
-    "škoda"
+    "\u0161koda"
    ],
    [
     "superb"
    ]
   ],
   "queries": [
-   "Skoda Superb",
-   "Skoda Superb 2014",
-   "Skoda Superb 2022"
+   "Skoda Superb"
   ],
   "priority": 566,
   "egyptRank": 33
@@ -11495,16 +10599,14 @@
   "must": [
    [
     "skoda",
-    "škoda"
+    "\u0161koda"
    ],
    [
     "fabia"
    ]
   ],
   "queries": [
-   "Skoda Fabia",
-   "Skoda Fabia 2014",
-   "Skoda Fabia 2022"
+   "Skoda Fabia"
   ],
   "priority": 567,
   "egyptRank": null
@@ -11526,9 +10628,7 @@
    ]
   ],
   "queries": [
-   "BYD Qin",
-   "BYD Qin 2014",
-   "BYD Qin 2022"
+   "BYD Qin"
   ],
   "priority": 568,
   "egyptRank": null
@@ -11553,9 +10653,7 @@
    ]
   ],
   "queries": [
-   "GAC Aion S",
-   "GAC Aion S 2014",
-   "GAC Aion S 2022"
+   "GAC Aion S"
   ],
   "priority": 569,
   "egyptRank": null
@@ -11580,9 +10678,7 @@
    ]
   ],
   "queries": [
-   "Li Auto L7",
-   "Li Auto L7 2014",
-   "Li Auto L7 2022"
+   "Li Auto L7"
   ],
   "priority": 570,
   "egyptRank": null
@@ -11607,9 +10703,7 @@
    ]
   ],
   "queries": [
-   "Li Auto L9",
-   "Li Auto L9 2014",
-   "Li Auto L9 2022"
+   "Li Auto L9"
   ],
   "priority": 571,
   "egyptRank": null
@@ -11631,9 +10725,7 @@
    ]
   ],
   "queries": [
-   "Tata Nexon",
-   "Tata Nexon 2014",
-   "Tata Nexon 2022"
+   "Tata Nexon"
   ],
   "priority": 572,
   "egyptRank": null
@@ -11655,9 +10747,7 @@
    ]
   ],
   "queries": [
-   "BYD Tang",
-   "BYD Tang 2014",
-   "BYD Tang 2022"
+   "BYD Tang"
   ],
   "priority": 573,
   "egyptRank": null
@@ -11679,9 +10769,7 @@
    ]
   ],
   "queries": [
-   "Fiat Cronos",
-   "Fiat Cronos 2014",
-   "Fiat Cronos 2022"
+   "Fiat Cronos"
   ],
   "priority": 574,
   "egyptRank": null
@@ -11704,9 +10792,7 @@
    ]
   ],
   "queries": [
-   "Chevrolet Optra",
-   "Chevrolet Optra 2014",
-   "Chevrolet Optra 2022"
+   "Chevrolet Optra"
   ],
   "priority": 575,
   "egyptRank": 4
@@ -11734,9 +10820,7 @@
    ]
   ],
   "queries": [
-   "Chery Tiggo 4 Pro",
-   "Chery Tiggo 4 Pro 2014",
-   "Chery Tiggo 4 Pro 2022"
+   "Chery Tiggo 4 Pro"
   ],
   "priority": 576,
   "egyptRank": 44
@@ -11758,9 +10842,7 @@
    ]
   ],
   "queries": [
-   "MG MG5",
-   "MG MG5 2014",
-   "MG MG5 2022"
+   "MG MG5"
   ],
   "priority": 577,
   "egyptRank": null
@@ -11788,9 +10870,7 @@
    ]
   ],
   "queries": [
-   "Toyota Land Cruiser 70",
-   "Toyota Land Cruiser 70 2014",
-   "Toyota Land Cruiser 70 2022"
+   "Toyota Land Cruiser 70"
   ],
   "priority": 578,
   "egyptRank": null
@@ -11812,9 +10892,7 @@
    ]
   ],
   "queries": [
-   "Honda BR-V",
-   "Honda BR-V 2014",
-   "Honda BR-V 2022"
+   "Honda BR-V"
   ],
   "priority": 579,
   "egyptRank": null
@@ -11836,9 +10914,7 @@
    ]
   ],
   "queries": [
-   "Mazda Mazda6",
-   "Mazda Mazda6 2014",
-   "Mazda Mazda6 2022"
+   "Mazda Mazda6"
   ],
   "priority": 580,
   "egyptRank": null
@@ -11860,9 +10936,7 @@
    ]
   ],
   "queries": [
-   "Mazda CX-90",
-   "Mazda CX-90 2014",
-   "Mazda CX-90 2022"
+   "Mazda CX-90"
   ],
   "priority": 581,
   "egyptRank": null
@@ -11884,9 +10958,7 @@
    ]
   ],
   "queries": [
-   "Suzuki Celerio",
-   "Suzuki Celerio 2014",
-   "Suzuki Celerio 2022"
+   "Suzuki Celerio"
   ],
   "priority": 582,
   "egyptRank": null
@@ -11908,9 +10980,7 @@
    ]
   ],
   "queries": [
-   "Ford Mondeo",
-   "Ford Mondeo 2014",
-   "Ford Mondeo 2022"
+   "Ford Mondeo"
   ],
   "priority": 583,
   "egyptRank": null
@@ -11932,9 +11002,7 @@
    ]
   ],
   "queries": [
-   "Dodge Hornet",
-   "Dodge Hornet 2014",
-   "Dodge Hornet 2022"
+   "Dodge Hornet"
   ],
   "priority": 584,
   "egyptRank": null
@@ -11956,9 +11024,7 @@
    ]
   ],
   "queries": [
-   "Cadillac Lyriq",
-   "Cadillac Lyriq 2014",
-   "Cadillac Lyriq 2022"
+   "Cadillac Lyriq"
   ],
   "priority": 585,
   "egyptRank": null
@@ -11980,9 +11046,7 @@
    ]
   ],
   "queries": [
-   "Cadillac XT5",
-   "Cadillac XT5 2014",
-   "Cadillac XT5 2022"
+   "Cadillac XT5"
   ],
   "priority": 586,
   "egyptRank": null
@@ -12004,9 +11068,7 @@
    ]
   ],
   "queries": [
-   "Lincoln Aviator",
-   "Lincoln Aviator 2014",
-   "Lincoln Aviator 2022"
+   "Lincoln Aviator"
   ],
   "priority": 587,
   "egyptRank": null
@@ -12028,9 +11090,7 @@
    ]
   ],
   "queries": [
-   "Lincoln Corsair",
-   "Lincoln Corsair 2014",
-   "Lincoln Corsair 2022"
+   "Lincoln Corsair"
   ],
   "priority": 588,
   "egyptRank": null
@@ -12052,9 +11112,7 @@
    ]
   ],
   "queries": [
-   "Rivian R1S",
-   "Rivian R1S 2014",
-   "Rivian R1S 2022"
+   "Rivian R1S"
   ],
   "priority": 589,
   "egyptRank": null
@@ -12077,9 +11135,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz A-Class",
-   "Mercedes-Benz A-Class 2014",
-   "Mercedes-Benz A-Class 2022"
+   "Mercedes-Benz A-Class"
   ],
   "priority": 590,
   "egyptRank": null
@@ -12102,9 +11158,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz CLA",
-   "Mercedes-Benz CLA 2014",
-   "Mercedes-Benz CLA 2022"
+   "Mercedes-Benz CLA"
   ],
   "priority": 591,
   "egyptRank": null
@@ -12127,9 +11181,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz GLB",
-   "Mercedes-Benz GLB 2014",
-   "Mercedes-Benz GLB 2022"
+   "Mercedes-Benz GLB"
   ],
   "priority": 592,
   "egyptRank": null
@@ -12152,9 +11204,7 @@
    ]
   ],
   "queries": [
-   "Mercedes-Benz EQA",
-   "Mercedes-Benz EQA 2014",
-   "Mercedes-Benz EQA 2022"
+   "Mercedes-Benz EQA"
   ],
   "priority": 593,
   "egyptRank": null
@@ -12177,9 +11227,7 @@
    ]
   ],
   "queries": [
-   "Volkswagen Taos",
-   "Volkswagen Taos 2014",
-   "Volkswagen Taos 2022"
+   "Volkswagen Taos"
   ],
   "priority": 594,
   "egyptRank": null
@@ -12201,9 +11249,7 @@
    ]
   ],
   "queries": [
-   "Volvo EX90",
-   "Volvo EX90 2014",
-   "Volvo EX90 2022"
+   "Volvo EX90"
   ],
   "priority": 595,
   "egyptRank": null
@@ -12225,9 +11271,7 @@
    ]
   ],
   "queries": [
-   "Peugeot 301",
-   "Peugeot 301 2014",
-   "Peugeot 301 2022"
+   "Peugeot 301"
   ],
   "priority": 596,
   "egyptRank": 92
@@ -12243,16 +11287,14 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "berlingo"
    ]
   ],
   "queries": [
-   "Citroen Berlingo",
-   "Citroen Berlingo 2014",
-   "Citroen Berlingo 2022"
+   "Citroen Berlingo"
   ],
   "priority": 597,
   "egyptRank": null
@@ -12274,9 +11316,7 @@
    ]
   ],
   "queries": [
-   "Dacia Spring",
-   "Dacia Spring 2014",
-   "Dacia Spring 2022"
+   "Dacia Spring"
   ],
   "priority": 598,
   "egyptRank": null
@@ -12298,9 +11338,7 @@
    ]
   ],
   "queries": [
-   "Renault Jogger",
-   "Renault Jogger 2014",
-   "Renault Jogger 2022"
+   "Renault Jogger"
   ],
   "priority": 599,
   "egyptRank": null
@@ -12322,9 +11360,7 @@
    ]
   ],
   "queries": [
-   "Lancia Ypsilon",
-   "Lancia Ypsilon 2014",
-   "Lancia Ypsilon 2022"
+   "Lancia Ypsilon"
   ],
   "priority": 600,
   "egyptRank": null
@@ -12953,7 +11989,7 @@
   "must": [
    [
     "skoda",
-    "škoda"
+    "\u0161koda"
    ],
    [
     "felicia"

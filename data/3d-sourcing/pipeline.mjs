@@ -417,6 +417,11 @@ async function stageB(m) {
       m.rejected.push({ uid: c.uid, name: c.name, reason: `flat scene: bounding box ${ins.dims.map((x) => x.toFixed(2)).join('x')} (ground plane or blueprint)`, tris: ins.tris }); logReject(m, { uid: c.uid, name: c.name, reason: `flat scene: bounding box ${ins.dims.map((x) => x.toFixed(2)).join('x')}`, tris: ins.tris });
       m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
     }
+    if (ins.dims && ins.dims[1] > 0 && ins.dims[0] / ins.dims[1] < 1.25) {
+      m.rejected.push({ uid: c.uid, name: c.name, reason: `not car-shaped: bounding box ${ins.dims.map((x) => x.toFixed(1)).join('x')} (length/width ${(ins.dims[0] / ins.dims[1]).toFixed(2)})`, tris: ins.tris });
+      logReject(m, { uid: c.uid, name: c.name, reason: `not car-shaped: bounding box ${ins.dims.map((x) => x.toFixed(1)).join('x')}`, tris: ins.tris });
+      m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
+    }
     if (ins.liveryNames) {
       m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery / sponsor / decal names in the mesh', tris: ins.tris }); logReject(m, { uid: c.uid, name: c.name, reason: 'livery / sponsor / decal names in the mesh', tris: ins.tris });
       m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;

@@ -100,3 +100,9 @@ Expansion pass (owner-authorised after the current slots close):
    re-open the car (status pending, candidates cleared) so stage A searches again.
 3. Keep the same gates: any candidate whose own page does not state the model year or a generation code is
    rejected before a download call.
+
+## Standing rule: render audit every batch
+The name, generation and geometry gates cannot see a rally wing, a livery, green aftermarket wheels or a
+mesh that renders as a box. Every batch of new accepts gets a contact sheet of the hero renders and a
+visual pass before the manifest is pushed; anything that is not a stock car is rejected with the reason
+in rejectLog and the slot reopened. Observed rate: roughly one in three new accepts fails this pass.

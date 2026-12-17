@@ -242,6 +242,7 @@ async function stageB(m) {
     if (left() < 26000) { save(); return "timeout"; }
     const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
     if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {
+      await sleep(2000);
       const info = await downloadInfo(c.uid);
       m.attempts = (m.attempts || 0) + 1;
       if (info.rateLimited) { noteRateLimit(m); save(); return 'timeout'; }
@@ -278,8 +279,7 @@ async function stageB(m) {
     }
     if (left() < 28000) { save(); return "timeout"; }
 
-    const nxt = ordered[ordered.indexOf(c) + 1];
-    if (nxt) prefetch(nxt, m.carId);
+
     const prefix = path.join(ROOT, 'out', m.id);
     let r = null;
     const cacheFile = path.join(ROOT, 'out', `.cache-v2-${c.uid}.json`);
@@ -359,10 +359,7 @@ if (STAGE === 'A') {
   for (let i = 0; i < todo.length; i++) {
     const m = todo[i];
     if (done >= MAX || left() < 15000) break;
-    for (const nx of todo.slice(i + 1, i + 3)) {
-      const first = (nx.candidates || []).find((c) => !(nx.tried || []).includes(c.uid));
-      if (first) prefetch(first, nx.carId);
-    }
+    // prefetch disabled: it doubles the burst rate on an endpoint that throttles per account
     const r = await stageB(m);
     if (r === 'timeout') break;
     done++;

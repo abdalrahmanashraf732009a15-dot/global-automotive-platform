@@ -103,8 +103,9 @@ async function stageA(car) {
   st.prefiltered = {
     noTextures: withSize.filter((c) => !c.textures).length,
     overRawCap: withSize.filter((c) => c.size > 60e6).length,
+    lowPoly: withSize.filter((c) => c.faces > 0 && c.faces < 80000).length,
   };
-  withSize = withSize.filter((c) => c.textures > 0 && c.size <= 60e6);
+  withSize = withSize.filter((c) => c.textures > 0 && c.size <= 60e6 && !(c.faces > 0 && c.faces < 80000));
   if (!withSize.length) {
     st.status = 'no_candidates';
     st.reason = `no textured model within the 60 MB cap (${st.prefiltered.noTextures} geometry-only, ${st.prefiltered.overRawCap} over the cap)`;
@@ -173,7 +174,7 @@ async function stageA(car) {
       state.models[mid] = {
         id: mid, carId: car.id, car: car.car, make: car.make, model: car.model, tier: car.tier,
         rank: car.rank, generation: key, years: label, status: 'pending',
-        candidates: pool.map((c) => ({ uid: c.uid, name: c.name, licence: c.licence, author: c.author, url: c.url, size: c.size, year: c.year })),
+        candidates: pool.map((c) => ({ uid: c.uid, name: c.name, licence: c.licence, author: c.author, url: c.url, size: c.size, year: c.year, faces: c.faces })),
       };
     }
   }

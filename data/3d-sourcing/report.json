@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T06:27:43.722Z",
+ "generated_at": "2026-12-17T06:28:00.380Z",
  "cars": {
   "total": 533,
   "searched": 533,
@@ -8,14 +8,14 @@
  "models": {
   "total": 548,
   "accepted": 59,
-  "rejected": 61,
-  "pending": 428
+  "rejected": 90,
+  "pending": 399
  },
  "by_marque": {
   "alfa romeo": {
    "accepted": 0,
-   "rejected": 0,
-   "pending": 9
+   "rejected": 2,
+   "pending": 7
   },
   "aston martin": {
    "accepted": 0,
@@ -24,8 +24,8 @@
   },
   "audi": {
    "accepted": 2,
-   "rejected": 3,
-   "pending": 11
+   "rejected": 4,
+   "pending": 10
   },
   "bentley": {
    "accepted": 0,
@@ -34,8 +34,8 @@
   },
   "bmw": {
    "accepted": 4,
-   "rejected": 2,
-   "pending": 22
+   "rejected": 3,
+   "pending": 21
   },
   "bugatti": {
    "accepted": 0,
@@ -64,8 +64,8 @@
   },
   "chevrolet": {
    "accepted": 3,
-   "rejected": 0,
-   "pending": 24
+   "rejected": 1,
+   "pending": 23
   },
   "citroen": {
    "accepted": 0,
@@ -99,13 +99,13 @@
   },
   "fiat": {
    "accepted": 0,
-   "rejected": 1,
-   "pending": 8
+   "rejected": 3,
+   "pending": 6
   },
   "ford": {
    "accepted": 2,
-   "rejected": 1,
-   "pending": 27
+   "rejected": 2,
+   "pending": 26
   },
   "gac": {
    "accepted": 0,
@@ -144,8 +144,8 @@
   },
   "honda": {
    "accepted": 2,
-   "rejected": 5,
-   "pending": 15
+   "rejected": 7,
+   "pending": 13
   },
   "hyundai": {
    "accepted": 2,
@@ -199,13 +199,13 @@
   },
   "maruti suzuki": {
    "accepted": 0,
-   "rejected": 0,
-   "pending": 3
+   "rejected": 1,
+   "pending": 2
   },
   "mazda": {
    "accepted": 1,
-   "rejected": 0,
-   "pending": 3
+   "rejected": 2,
+   "pending": 1
   },
   "mclaren": {
    "accepted": 0,
@@ -214,8 +214,8 @@
   },
   "mercedes-benz": {
    "accepted": 1,
-   "rejected": 0,
-   "pending": 15
+   "rejected": 1,
+   "pending": 14
   },
   "mg": {
    "accepted": 1,
@@ -249,13 +249,13 @@
   },
   "peugeot": {
    "accepted": 2,
-   "rejected": 2,
-   "pending": 6
+   "rejected": 3,
+   "pending": 5
   },
   "polestar": {
    "accepted": 0,
-   "rejected": 0,
-   "pending": 2
+   "rejected": 1,
+   "pending": 1
   },
   "pontiac": {
    "accepted": 0,
@@ -269,8 +269,8 @@
   },
   "proton": {
    "accepted": 0,
-   "rejected": 0,
-   "pending": 2
+   "rejected": 1,
+   "pending": 1
   },
   "ram": {
    "accepted": 0,
@@ -279,8 +279,8 @@
   },
   "renault": {
    "accepted": 4,
-   "rejected": 1,
-   "pending": 13
+   "rejected": 5,
+   "pending": 9
   },
   "rivian": {
    "accepted": 0,
@@ -294,8 +294,8 @@
   },
   "saab": {
    "accepted": 0,
-   "rejected": 0,
-   "pending": 1
+   "rejected": 1,
+   "pending": 0
   },
   "seat": {
    "accepted": 2,
@@ -304,8 +304,8 @@
   },
   "skoda": {
    "accepted": 1,
-   "rejected": 2,
-   "pending": 2
+   "rejected": 3,
+   "pending": 1
   },
   "smart": {
    "accepted": 0,
@@ -329,18 +329,18 @@
   },
   "toyota": {
    "accepted": 9,
-   "rejected": 5,
-   "pending": 32
+   "rejected": 6,
+   "pending": 31
   },
   "volkswagen": {
    "accepted": 4,
-   "rejected": 3,
-   "pending": 15
+   "rejected": 5,
+   "pending": 13
   },
   "volvo": {
    "accepted": 0,
-   "rejected": 0,
-   "pending": 10
+   "rejected": 3,
+   "pending": 7
   },
   "wuling": {
    "accepted": 0,

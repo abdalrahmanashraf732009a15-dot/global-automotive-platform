@@ -1,8 +1,14 @@
 # Not found / rejected
 
-Generated 2026-12-17T06:27:43.833Z
+Generated 2026-12-17T06:28:00.499Z
 
-132 rows
+159 rows
+
+## Alfa Romeo 159 — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
+
+## Alfa Romeo Giulietta — single (2010-2016)
+- reason: only low-poly models available (under 80000 triangles each)
 
 ## Audi A5 — single (2012-2021)
 - reason: over the 8 MB compressed cap even at the lowest quality (15.5 MB)
@@ -39,10 +45,16 @@ Generated 2026-12-17T06:27:43.833Z
   - 2023 Audi Q8: over the 8 MB compressed cap even at the lowest quality (29.3 MB)
 - pages reviewed: https://sketchfab.com/models/bf68dd80cdd7449eb34d7f39d58861cb , https://sketchfab.com/models/1e94de20ad3f443388a76a5b2e6610b7 , https://sketchfab.com/models/c30b4a6ec479473a814d030da10e97a8
 
+## Audi TT — single (2020-2020)
+- reason: only low-poly models available (under 80000 triangles each)
+
 ## BMW 4 Series — - 
 - reason: no textured model within the 60 MB cap (5 geometry-only, 1 over the cap)
 - screened out before download: 5 geometry-only, 1 over the 60 MB cap
 - pages reviewed: https://sketchfab.com/search?type=models&q=BMW%204%20Series&downloadable=true&sort_by=-likeCount
+
+## BMW 5 Series — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
 
 ## BMW 8 Series — - 
 - reason: no textured model within the 60 MB cap (6 geometry-only, 1 over the cap)
@@ -155,6 +167,9 @@ Generated 2026-12-17T06:27:43.833Z
 - screened out before download: 1 geometry-only, 0 over the 60 MB cap
 - pages reviewed: https://sketchfab.com/search?type=models&q=Fiat%20128&downloadable=true&sort_by=-likeCount
 
+## Fiat 131 — iconic (1979-1979)
+- reason: only low-poly models available (under 80000 triangles each)
+
 ## Fiat 500X — - 
 - reason: no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)
 - screened out before download: 1 geometry-only, 0 over the 60 MB cap
@@ -163,6 +178,9 @@ Generated 2026-12-17T06:27:43.833Z
 ## Fiat Cronos — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Fiat%20Cronos&downloadable=true&sort_by=-likeCount
+
+## Fiat Doblo — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
 
 ## Fiat Punto Mk1 — iconic (1993-2011)
 - reason: no model of this generation (looked for mk1)
@@ -180,6 +198,9 @@ Generated 2026-12-17T06:27:43.833Z
 ## Ford F-Series — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Ford%20F-Series&downloadable=true&sort_by=-likeCount
+
+## Ford Fusion — single (2016-2016)
+- reason: only low-poly models available (under 80000 triangles each)
 
 ## GAC Aion S — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
@@ -232,6 +253,9 @@ Generated 2026-12-17T06:27:43.833Z
   - Honda Civic Ek9 Spoon Sports | www.vecarz.com: performance or modified variant, not the stock car
 - pages reviewed: https://sketchfab.com/models/382f78083aef442591d52c78af726b35 , https://sketchfab.com/models/b0c754a1aff24e31bcf8a8df7c92d721
 
+## Honda CR-V — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
+
 ## Honda CR-Z — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Honda%20CR-Z&downloadable=true&sort_by=-likeCount
@@ -239,6 +263,9 @@ Generated 2026-12-17T06:27:43.833Z
 ## Honda HR-V — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Honda%20HR-V&downloadable=true&sort_by=-likeCount
+
+## Honda Prelude — single (2025-2026)
+- reason: only low-poly models available (under 80000 triangles each)
 
 ## Hyundai Accent X3 — iconic (2004-2025)
 - reason: no model of this generation (looked for x3)
@@ -382,6 +409,9 @@ Generated 2026-12-17T06:27:43.833Z
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Lincoln%20Corsair&downloadable=true&sort_by=-likeCount
 
+## Maruti Suzuki Wagon R — single (2013-2013)
+- reason: only low-poly models available (under 80000 triangles each)
+
 ## Mazda BT-50 — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Mazda%20BT-50&downloadable=true&sort_by=-likeCount
@@ -406,6 +436,9 @@ Generated 2026-12-17T06:27:43.833Z
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Mazda%20CX-90&downloadable=true&sort_by=-likeCount
 
+## Mazda Mazda3 — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
+
 ## Mazda Mazda6 — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Mazda%20Mazda6&downloadable=true&sort_by=-likeCount
@@ -413,6 +446,9 @@ Generated 2026-12-17T06:27:43.833Z
 ## Mazda MX-5 — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Mazda%20MX-5&downloadable=true&sort_by=-likeCount
+
+## Mazda RX-7 — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
 
 ## Mazda RX-8 — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
@@ -575,11 +611,20 @@ Generated 2026-12-17T06:27:43.833Z
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Peugeot%20301&downloadable=true&sort_by=-likeCount
 
+## Peugeot 504 — iconic (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
+
+## Polestar 3 — single (2013-2013)
+- reason: only low-poly models available (under 80000 triangles each)
+
 ## Porsche Cayenne — old (2010-2010)
 - reason: over the 8 MB compressed cap even at the lowest quality (23.7 MB)
 - candidates tried:
   - Porsche Cayenne: over the 8 MB compressed cap even at the lowest quality (23.7 MB)
 - pages reviewed: https://sketchfab.com/models/d1fd357faf314607afc39a67d5b4f4f1 , https://sketchfab.com/models/bdc888633910404db4fa58e694c5ee39 , https://sketchfab.com/models/b533d0af0a7e411bba3c861fabd608ca , https://sketchfab.com/models/99a0484413834ea782a3d40a5b244334 , https://sketchfab.com/models/d82cc30c455b451c8f414df3c45d8358
+
+## Proton Wira — iconic (1993-1993)
+- reason: only low-poly models available (under 80000 triangles each)
 
 ## Ram 1500 — single (2019-2022)
 - reason: over the 8 MB compressed cap even at the lowest quality (12.7 MB)
@@ -587,6 +632,9 @@ Generated 2026-12-17T06:27:43.833Z
   - RAM 1500 Rebel Crew Cab 2019: geometry only: 0 textures, 0 textured materials
   - Dodge Ram 1500: over the 8 MB compressed cap even at the lowest quality (12.7 MB)
 - pages reviewed: https://sketchfab.com/models/b665e8745f8840a09d137b55516dcd57 , https://sketchfab.com/models/1d0057b4f1c74dbdac2b78e5db7eb6ce , https://sketchfab.com/models/3123474650104dcdb152d494e8c5ae32 , https://sketchfab.com/models/d6d548c5fe9f4749813f0a386edfd42c , https://sketchfab.com/models/700b8dffdf7644088b96380a5a7f1fab , https://sketchfab.com/models/ef2e8086b9c342799fa4b226e737a01e , https://sketchfab.com/models/34c10ffa55324d3580a11766b0b70612 , https://sketchfab.com/models/c3b9b485f705429bad398f6e7ff84cf8
+
+## Renault 9 — iconic (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
 
 ## Renault Jogger — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
@@ -598,6 +646,15 @@ Generated 2026-12-17T06:27:43.833Z
   - Renault Logan Universal: low-poly toy, 11004 triangles (under 80000)
 - pages reviewed: https://sketchfab.com/models/f989a13b8a7d492986a6c7a7c8c83a3e
 
+## Renault Scenic — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
+
+## Renault Talisman — single (2016-2016)
+- reason: only low-poly models available (under 80000 triangles each)
+
+## Renault Twingo — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
+
 ## Rivian R1S — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Rivian%20R1S&downloadable=true&sort_by=-likeCount
@@ -605,6 +662,9 @@ Generated 2026-12-17T06:27:43.833Z
 ## Saab 9-3 — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Saab%209-3&downloadable=true&sort_by=-likeCount
+
+## Saab 900 — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
 
 ## Seat Arona — - 
 - reason: no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)
@@ -622,6 +682,9 @@ Generated 2026-12-17T06:27:43.833Z
 - candidates tried:
   - Seat Ibiza Mk2: already used for another model
 - pages reviewed: https://sketchfab.com/models/fb0f07322c974db394ce69bb6b088d53
+
+## Skoda Felicia — iconic (1998-1998)
+- reason: only low-poly models available (under 80000 triangles each)
 
 ## Skoda Octavia — new (2025-2025)
 - reason: all 2 tried candidates failed the four rules
@@ -705,6 +768,9 @@ Generated 2026-12-17T06:27:43.833Z
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Toyota%20Land%20Cruiser%2070&downloadable=true&sort_by=-likeCount
 
+## Toyota MR2 — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
+
 ## Toyota RAV4 — new (2020-2023)
 - reason: over the 8 MB compressed cap even at the lowest quality (28.5 MB)
 - candidates tried:
@@ -720,6 +786,12 @@ Generated 2026-12-17T06:27:43.833Z
   - 2023 Toyota GRMN Yaris: geometry only: 0 textures, 0 textured materials
   - 2020 Toyota GR Yaris: performance or modified variant, not the stock car
 - pages reviewed: https://sketchfab.com/models/8fa01c20d1204cbd8a39ed77d8f1f7fe , https://sketchfab.com/models/1b6dd834e8184851887ddeab1e83bc28 , https://sketchfab.com/models/64b59fd607594eea8f737c9dc33a6067 , https://sketchfab.com/models/44cb958908b94aa5aad0d856994f35a3
+
+## Volkswagen Golf Mk2 — iconic (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
+
+## Volkswagen ID.3 — single (2027-2027)
+- reason: only low-poly models available (under 80000 triangles each)
 
 ## Volkswagen ID.Buzz — - 
 - reason: no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)
@@ -757,6 +829,15 @@ Generated 2026-12-17T06:27:43.833Z
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Volkswagen%20Taos&downloadable=true&sort_by=-likeCount
 
+## Volvo 850 — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
+
+## Volvo EX30 — single (year unstated)
+- reason: only low-poly models available (under 80000 triangles each)
+
 ## Volvo EX90 — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Volvo%20EX90&downloadable=true&sort_by=-likeCount
+
+## Volvo XC40 — single (2028-2028)
+- reason: only low-poly models available (under 80000 triangles each)

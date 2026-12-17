@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 40,
+ "count": 42,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -9056,6 +9056,935 @@
       ]
      },
      "sha256": "331f6d7a6fb11e101ab2ae39d25797b5bf7935541d6a75280643216f5cd1733c"
+    }
+   ]
+  },
+  {
+   "id": "porsche-cayenne--new-a",
+   "kind": "vehicle",
+   "car": "Porsche Cayenne",
+   "tier": "main",
+   "generation": "new",
+   "years": "2009-2009",
+   "generationSource": "source page: \"2009 Porsche Cayenne Turbo S  \"",
+   "render": "renders/porsche-cayenne--new-a_hero.jpg",
+   "interiorRender": "renders/porsche-cayenne--new-a_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/09c6832d4e4447c8b3992d7c51adbd8c",
+   "sha256": "630db9bc7d5756c8149d3b13bf4ec24b7d937d3e8c98b8a24f5d8d00e8f0261b",
+   "full": {
+    "file": "porsche-cayenne--new-a.full.glb",
+    "bytes": 10500180,
+    "sha256": "630db9bc7d5756c8149d3b13bf4ec24b7d937d3e8c98b8a24f5d8d00e8f0261b"
+   },
+   "attribution": "\"2009 Porsche Cayenne Turbo S\" (https://sketchfab.com/models/09c6832d4e4447c8b3992d7c51adbd8c) by supercarmodels, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "09c6832d4e4447c8b3992d7c51adbd8c",
+    "url": "https://sketchfab.com/models/09c6832d4e4447c8b3992d7c51adbd8c",
+    "author": "supercarmodels",
+    "name": "2009 Porsche Cayenne Turbo S",
+    "bytes": 10500180,
+    "triangles": 176901,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "porsche-cayenne--new-a.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-cayenne--new-a.high.glb",
+     "bytes": 3375296,
+     "triangles": 97393,
+     "sourceTriangles": 176901,
+     "primitives": 30,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.079,
+       0.003,
+       -2.25
+      ],
+      "max": [
+       1.079,
+       1.579,
+       2.25
+      ],
+      "size": [
+       2.158,
+       1.575,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.791,
+       0
+      ]
+     },
+     "sha256": "c36abdbdfab13b4c7764638ca0edb7a866981d99656f2c9002dc5652ccdabd15"
+    },
+    {
+     "level": 1,
+     "file": "porsche-cayenne--new-a.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-cayenne--new-a.medium.glb",
+     "bytes": 2294228,
+     "triangles": 46550,
+     "sourceTriangles": 97393,
+     "primitives": 30,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.078,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.079,
+       1.575,
+       2.25
+      ],
+      "size": [
+       2.157,
+       1.575,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.787,
+       0
+      ]
+     },
+     "sha256": "fac6759cb514ffc5147f028d927fb40e4148e87240b6479ed0befd16468a685d"
+    },
+    {
+     "level": 2,
+     "file": "porsche-cayenne--new-a.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-cayenne--new-a.low.glb",
+     "bytes": 1842120,
+     "triangles": 37559,
+     "sourceTriangles": 46550,
+     "primitives": 26,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.073,
+       0,
+       -2.249
+      ],
+      "max": [
+       1.053,
+       1.573,
+       2.25
+      ],
+      "size": [
+       2.126,
+       1.573,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.01,
+       0.787,
+       0
+      ]
+     },
+     "sha256": "aded5960d0d40d923a0fe193caee5c3ead6c99321ffa7d4fa5db43267ad844a0"
+    }
+   ]
+  },
+  {
+   "id": "porsche-cayenne--gen3",
+   "kind": "vehicle",
+   "car": "Porsche Cayenne",
+   "tier": "main",
+   "generation": "gen3",
+   "years": "2022-2022",
+   "generationSource": "source page: \"2022-porsche-cayenne-turbo-gt The 2022 Porsche Cayenne Turbo GT is the flagship performance SUV developed by Porsche based on the Cayenne Coupe, and it was also\"",
+   "render": "renders/porsche-cayenne--gen3_hero.jpg",
+   "interiorRender": "renders/porsche-cayenne--gen3_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/85d9292939424769b0283a05064e5860",
+   "sha256": "9ff0506933935e8e1468dba560c84ac54fafeb731be67ffeab34e2ac6b21528f",
+   "full": {
+    "file": "porsche-cayenne--gen3.full.glb",
+    "bytes": 18147440,
+    "sha256": "9ff0506933935e8e1468dba560c84ac54fafeb731be67ffeab34e2ac6b21528f"
+   },
+   "attribution": "\"2022-porsche-cayenne-turbo-gt\" (https://sketchfab.com/models/85d9292939424769b0283a05064e5860) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "85d9292939424769b0283a05064e5860",
+    "url": "https://sketchfab.com/models/85d9292939424769b0283a05064e5860",
+    "author": "tangwang920",
+    "name": "2022-porsche-cayenne-turbo-gt",
+    "bytes": 18147440,
+    "triangles": 250917,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "porsche-cayenne--gen3.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-cayenne--gen3.high.glb",
+     "bytes": 4376876,
+     "triangles": 125432,
+     "sourceTriangles": 250917,
+     "primitives": 24,
+     "nodes": [
+      {
+       "name": "Base_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Base_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Carbon1_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Carbon1_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Coloured_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Engine_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022EngineA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille1_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille2_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille2A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille3_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille3A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille4_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille4A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille5_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille5A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille6_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille6A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille7_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille7A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille8_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille8A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille9_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille9A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "InteriorTilling_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022InteriorTillingA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "Light_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022LightA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "ManufacturerPlate_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022ManufacturerPlateA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Textured_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022TexturedA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "WindowInside_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Window_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "body_1:Paint_Geo_lodABody_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Paint_Material_0",
+       "role": "body"
+      },
+      {
+       "name": "body_1:Paint_Geo_lodABody_lodA_Paint_2_0",
+       "role": "body"
+      },
+      {
+       "name": "badges:Badge_Geo_lodABody_lodA_Porsche_CayenneTurboGTRewardRecycled_2022BadgeA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "interior1:Interior_Geo_lodABody_lodA_Porsche_CayenneTurboGTRewardRecycled_2022InteriorA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "polySurface1_Porsche_CayenneTurboGTRewardRecycled_2022_Wheel1A_3D_3DWheel1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface709_Porsche_CayenneTurboGTRewardRecycled_2022_CallipersCalliperA_Zone_Material_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.999,
+       0,
+       -2.249
+      ],
+      "max": [
+       0.999,
+       1.483,
+       2.248
+      ],
+      "size": [
+       1.998,
+       1.483,
+       4.497
+      ]
+     },
+     "anchors": {
+      "interior": [
+       0.023,
+       0.879,
+       -0.605
+      ],
+      "focus": [
+       0,
+       0.741,
+       0
+      ]
+     },
+     "sha256": "94904c086112f62e02a65a5a3f0716bce1d2d5d147302784227fa1db1c0e7fb3"
+    },
+    {
+     "level": 1,
+     "file": "porsche-cayenne--gen3.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-cayenne--gen3.medium.glb",
+     "bytes": 1973348,
+     "triangles": 37768,
+     "sourceTriangles": 125432,
+     "primitives": 24,
+     "nodes": [
+      {
+       "name": "Base_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Base_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Carbon1_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Carbon1_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Coloured_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Engine_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022EngineA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille1_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille2_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille2A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille3_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille3A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille4_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille4A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille5_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille5A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille6_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille6A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille7_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille7A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille8_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille8A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille9_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille9A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "InteriorTilling_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022InteriorTillingA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "Light_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022LightA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "ManufacturerPlate_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022ManufacturerPlateA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Textured_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022TexturedA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "WindowInside_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Window_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "body_1:Paint_Geo_lodABody_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Paint_Material_0",
+       "role": "body"
+      },
+      {
+       "name": "body_1:Paint_Geo_lodABody_lodA_Paint_2_0",
+       "role": "body"
+      },
+      {
+       "name": "badges:Badge_Geo_lodABody_lodA_Porsche_CayenneTurboGTRewardRecycled_2022BadgeA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "interior1:Interior_Geo_lodABody_lodA_Porsche_CayenneTurboGTRewardRecycled_2022InteriorA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "polySurface1_Porsche_CayenneTurboGTRewardRecycled_2022_Wheel1A_3D_3DWheel1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface709_Porsche_CayenneTurboGTRewardRecycled_2022_CallipersCalliperA_Zone_Material_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.999,
+       0.002,
+       -2.246
+      ],
+      "max": [
+       0.999,
+       1.483,
+       2.245
+      ],
+      "size": [
+       1.998,
+       1.48,
+       4.49
+      ]
+     },
+     "anchors": {
+      "interior": [
+       0.023,
+       0.88,
+       -0.604
+      ],
+      "focus": [
+       0,
+       0.743,
+       0
+      ]
+     },
+     "sha256": "7304130ba3dcc59c1d4c9477b723f28acf9354bda5189263e8cb81e01e1472aa"
+    },
+    {
+     "level": 2,
+     "file": "porsche-cayenne--gen3.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-cayenne--gen3.low.glb",
+     "bytes": 1312008,
+     "triangles": 22220,
+     "sourceTriangles": 37768,
+     "primitives": 22,
+     "nodes": [
+      {
+       "name": "Base_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Base_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Carbon1_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Carbon1_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Coloured_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Engine_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022EngineA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille1_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille3_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille3A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille4_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille4A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille5_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille5A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille6_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille6A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille8_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille8A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille9_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Grille9A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "InteriorTilling_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022InteriorTillingA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "Light_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022LightA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "ManufacturerPlate_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022ManufacturerPlateA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Textured_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022TexturedA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "WindowInside_Geo_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Window_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "body_1:Paint_Geo_lodABody_lodA_Porsche_CayenneTurboGTRewardRecycled_2022Paint_Material_0",
+       "role": "body"
+      },
+      {
+       "name": "body_1:Paint_Geo_lodABody_lodA_Paint_2_0",
+       "role": "body"
+      },
+      {
+       "name": "badges:Badge_Geo_lodABody_lodA_Porsche_CayenneTurboGTRewardRecycled_2022BadgeA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "interior1:Interior_Geo_lodABody_lodA_Porsche_CayenneTurboGTRewardRecycled_2022InteriorA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "polySurface1_Porsche_CayenneTurboGTRewardRecycled_2022_Wheel1A_3D_3DWheel1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface709_Porsche_CayenneTurboGTRewardRecycled_2022_CallipersCalliperA_Zone_Material_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.993,
+       0.02,
+       -2.245
+      ],
+      "max": [
+       0.993,
+       1.458,
+       2.245
+      ],
+      "size": [
+       1.986,
+       1.438,
+       4.49
+      ]
+     },
+     "anchors": {
+      "interior": [
+       0.045,
+       0.875,
+       -0.59
+      ],
+      "focus": [
+       0,
+       0.739,
+       0
+      ]
+     },
+     "sha256": "604133682f2153dc690ad4d86e7da54cc9c93d83e91ee5d06f2a75aabde3a8d2"
     }
    ]
   },

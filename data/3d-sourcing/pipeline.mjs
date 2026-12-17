@@ -288,7 +288,8 @@ function genGate(m, car, ev) {
   if (!codes.length && ym) {
     const lo = Number(ym[1]); const hi = Number(ym[2]);
     if (hi - lo <= 12 && ev.years && ev.years.length) {
-      const inside = ev.years.some((y) => y >= lo - 1 && y <= hi + 1);
+      const slack = hi - lo <= 3 ? 0 : 1;
+      const inside = ev.years.some((y) => y >= lo - slack && y <= hi + slack);
       if (!inside) return { ok: false, why: `generation mismatch: source year(s) ${ev.years.join('/')} outside the row window ${lo}-${hi}` };
     }
   }

@@ -2075,7 +2075,7 @@
      "level": 0,
      "file": "toyota-corolla--single.high.glb",
      "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-corolla--single.high.glb",
-     "bytes": 5996160,
+     "bytes": 5996720,
      "triangles": 404957,
      "sourceTriangles": 1460434,
      "primitives": 16,
@@ -2147,19 +2147,19 @@
      ],
      "bounds": {
       "min": [
-       -2.25,
+       -1.004,
        0.001,
-       -1.004
+       -2.25
       ],
       "max": [
-       2.25,
+       1.004,
        1.416,
-       1.004
+       2.25
       ],
       "size": [
-       4.5,
+       2.007,
        1.416,
-       2.007
+       4.5
       ]
      },
      "anchors": {
@@ -2169,13 +2169,13 @@
        0
       ]
      },
-     "sha256": "b8db4c06dd7497a3b799377e65b2e0bfa9a73512525399fdd65dd4194a7737f8"
+     "sha256": "7af1eb722eafee4667233751f58dc6559393a7c7e0ac8efbf1cd63a51380fe04"
     },
     {
      "level": 1,
      "file": "toyota-corolla--single.medium.glb",
      "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-corolla--single.medium.glb",
-     "bytes": 3527896,
+     "bytes": 3528456,
      "triangles": 203940,
      "sourceTriangles": 1460434,
      "primitives": 16,
@@ -2247,19 +2247,19 @@
      ],
      "bounds": {
       "min": [
-       -2.25,
+       -1.004,
        0.001,
-       -1.004
+       -2.25
       ],
       "max": [
-       2.25,
+       1.004,
        1.416,
-       1.004
+       2.25
       ],
       "size": [
-       4.5,
+       2.007,
        1.416,
-       2.007
+       4.5
       ]
      },
      "anchors": {
@@ -2269,13 +2269,13 @@
        0
       ]
      },
-     "sha256": "d48771b285d49320ac396b3ef5f2240c2399980d4fe0c1e9ec93899c73a7af43"
+     "sha256": "5e579a7a6836fdb85d593f76d38cccff05fb29451b6aa99f977f66edebe08fa8"
     },
     {
      "level": 2,
      "file": "toyota-corolla--single.low.glb",
      "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-corolla--single.low.glb",
-     "bytes": 1743460,
+     "bytes": 1744020,
      "triangles": 83475,
      "sourceTriangles": 1460434,
      "primitives": 16,
@@ -2347,29 +2347,29 @@
      ],
      "bounds": {
       "min": [
-       -2.247,
+       -1,
        0.001,
-       -0.999
+       -2.247
       ],
       "max": [
-       2.241,
+       0.999,
        1.416,
-       1
+       2.241
       ],
       "size": [
-       4.488,
+       1.998,
        1.416,
-       1.998
+       4.488
       ]
      },
      "anchors": {
       "focus": [
-       -0.003,
+       0,
        0.708,
-       0
+       -0.003
       ]
      },
-     "sha256": "4a78b4a241efbdb5df57c3caa7f9c762114e8be85b119dc7dfbd3133d84998cd"
+     "sha256": "39dc9bfbc3538def08296cb9e165dd10588fecd7e45f36e28eb40d6d70564735"
     }
    ]
   },

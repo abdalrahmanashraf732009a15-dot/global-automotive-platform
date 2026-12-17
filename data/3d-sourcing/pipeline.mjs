@@ -62,7 +62,7 @@ async function stageA(car) {
     for (const q of car.queries) {
       if (left() < 12000) { save(); return 'timeout'; }
       const res = await search(q);
-      if (res.rateLimited) { st.rateLimitedAt = new Date().toISOString(); noteRateLimit(null); save(); return 'timeout'; }
+      if (res.rateLimited) { st.rateLimitedAt = new Date().toISOString(); st.lastError = 'search 429'; await sleep(20000); continue; }
       if (res.error) { st.lastError = res.error; continue; }
       for (const r of res.results) {
         if (seen.has(r.uid)) continue;
@@ -79,7 +79,7 @@ async function stageA(car) {
           size: arc.size || 0, textures: arc.textureCount || 0, texRes: arc.textureMaxResolution || 0,
         });
       }
-      await sleep(500);
+      await sleep(1500);
     }
     st.candidates = [...seen.values()];
     st.status = 'searched';
@@ -329,6 +329,7 @@ if (STAGE === 'A') {
     const r = await stageA(car);
     if (r === 'timeout') break;
     done++;
+    await sleep(2000);
   }
 } else {
   const todo = Object.values(state.models)

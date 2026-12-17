@@ -103,7 +103,7 @@ export default async function Page({
     year: c.year,
     /* One market is published (order 060 WP55), so every row carries it. */
     market: MARKET,
-    /* The model's own classification, which the category control lists. */
+    /* The model's own classification, which the category control lists (0038). */
     segment: c.segment ?? null,
     powerHp: c.powerHp ?? null,
     image: c.imageKey ?? null,

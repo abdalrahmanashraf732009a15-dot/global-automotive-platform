@@ -80,7 +80,7 @@ the product. Of the 152 records in the snapshot, 144 state seats, 125 state door
 
 Order 062 sent it back, and the fix is data, not wording:
 
-- **`0030_vehicle_figures.sql`** adds `seats`, `doors` and `top_speed_kmh` to
+- **`0038_vehicle_figures.sql`** adds `seats`, `doors` and `top_speed_kmh` to
   `vehicle_configurations`, beside the acceleration and the price a configuration
   already carries, each with a range check that allows NULL (a record that states
   no figure stays NULL; nothing defaults one).
@@ -133,7 +133,7 @@ The file-walking test also runs in the quality job, which needs no services.
 - No price or market logic: the price and market rules on every page are the ones
   that were already there, moved onto the API's field names, not rewritten.
 - No merge, no deploy, no change to the shared database, no migration run anywhere
-  but CI. `0030` and the import are the operator's to run:
+  but CI. `0038` and the import are the operator's to run:
   `pnpm db:migrate:deploy && pnpm db:import:catalogue`.
 - No renaming of any CI job, including the Database job whose name carries the
   constraint-test count.

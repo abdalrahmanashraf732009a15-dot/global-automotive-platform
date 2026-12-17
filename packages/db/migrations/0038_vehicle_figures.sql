@@ -1,5 +1,5 @@
 -- Up Migration
--- 0030 — the figures the catalogue carried and the import dropped (order 062, WP50 fix)
+-- 0038 — the figures the catalogue carried and the import dropped (order 062, WP50 fix)
 --
 -- The site used to print seats, doors and top speed from the committed snapshot. The importer
 -- (packages/db/scripts/import-cars-pass.mjs) never wrote them, so the moment every page moved onto
@@ -10,7 +10,7 @@
 -- The columns go on `vehicle_configurations`, beside `acceleration_0_100_s` and the price, because
 -- that is the row a car's figures hang off; `source_id` on the same row is the document the figures
 -- were read from, the same way `engine_configurations.power_hp` names its source. `segment` needs
--- no column: `vehicle_models.segment` has existed since 0001 and has always been NULL, and 0030's
+-- no column: `vehicle_models.segment` has existed since 0001 and has always been NULL, and 0038's
 -- import fills it from the same record.
 --
 -- A figure the record does not state stays NULL and the page says so per field; nothing here
@@ -30,11 +30,11 @@ ALTER TABLE vehicle_configurations
     CHECK (top_speed_kmh IS NULL OR (top_speed_kmh >= 30 AND top_speed_kmh <= 500));
 
 COMMENT ON COLUMN vehicle_configurations.seats IS
-  'Seats the record states. NULL means the record states none, never "five by default" (0030).';
+  'Seats the record states. NULL means the record states none, never "five by default" (0038).';
 COMMENT ON COLUMN vehicle_configurations.doors IS
-  'Doors the record states. NULL means the record states none (0030).';
+  'Doors the record states. NULL means the record states none (0038).';
 COMMENT ON COLUMN vehicle_configurations.top_speed_kmh IS
-  'Top speed in km/h as the source states it. NULL means the record states none (0030).';
+  'Top speed in km/h as the source states it. NULL means the record states none (0038).';
 
 -- Down Migration
 ALTER TABLE vehicle_configurations

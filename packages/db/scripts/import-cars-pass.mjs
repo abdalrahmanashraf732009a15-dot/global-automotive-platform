@@ -75,7 +75,7 @@ async function model(brandId, name, bodyStyle, segment) {
   );
   /* A model that was already there keeps the segment it has; one that never had
      one takes the record's own classification, which is the only place the
-     catalogue ever carried it (0030). */
+     catalogue ever carried it (0038). */
   if (segment) {
     await client.query('UPDATE vehicle_models SET segment = $2 WHERE id = $1 AND segment IS NULL', [
       created,
@@ -197,7 +197,7 @@ async function drivetrain(r) {
   ]);
 }
 
-/* The figures 0030 restores: the three the snapshot printed and the import used
+/* The figures 0038 restores: the three the snapshot printed and the import used
    to drop. The row that holds them names the document they came from, and the
    document's own line about each figure goes in the source's notes, so a number
    can be checked without opening the file. */

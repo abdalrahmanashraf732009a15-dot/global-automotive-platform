@@ -160,7 +160,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     zeroToHundred: car.acceleration0To100 ?? null,
     drive: car.drivetrainName ?? null,
     /* The engine name the record states, which the chip prefers over the fuel
-       when the car has no 0-100 time (0030 restores the field). */
+       when the car has no 0-100 time (0038 restores the field). */
     engine: car.engineName ?? null,
     fuel: car.fuelType ?? null,
   }));

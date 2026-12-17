@@ -343,8 +343,8 @@ async function stageB(m) {
     if (c.size > 60e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); logReject(m, { uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); m.tried.push(c.uid); save(); continue; }
 
     if (left() < 26000) { save(); return "timeout"; }
-    if (!nameTokensOk(c.name, car)) {
-      const reason = `name mismatch: the source title reads as a year, not the model (row is ${car.model})`;
+    if (!nameTokensOk(c.name, { model: m.model })) {
+      const reason = `name mismatch: the source title reads as a year, not the model (row is ${m.model})`;
       m.rejected.push({ uid: c.uid, name: c.name, reason });
       logReject(m, { uid: c.uid, name: c.name, reason });
       m.tried.push(c.uid); save(); continue;

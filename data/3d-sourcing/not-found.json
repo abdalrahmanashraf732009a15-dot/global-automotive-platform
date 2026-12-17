@@ -1,5 +1,57 @@
 [
  {
+  "car": "Tesla Model Y",
+  "id": "tesla-model-y",
+  "tier": "main",
+  "rank": 1,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 10,
+   "textured": 2,
+   "dated": 3,
+   "underCap": 9
+  },
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2021 Tesla Model Y",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (19.1 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Tesla%20Model%20Y&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota RAV4",
+  "id": "toyota-rav4",
+  "tier": "main",
+  "rank": 3,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 14,
+   "textured": 6,
+   "dated": 11,
+   "underCap": 14
+  },
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2021 Toyota RAV4 Adventure",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (29.1 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20RAV4&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Honda CR-V",
   "id": "honda-cr-v",
   "tier": "main",
@@ -292,6 +344,32 @@
   "search": "https://sketchfab.com/search?type=models&q=Opel%20Corsa&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Peugeot 208",
+  "id": "peugeot-208",
+  "tier": "main",
+  "rank": 61,
+  "egyptRank": 222,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 8,
+   "textured": 7,
+   "dated": 6,
+   "underCap": 7
+  },
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2021 Peugeot 208",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (32.9 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Peugeot%20208&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Renault Captur",
   "id": "renault-captur",
   "tier": "main",
@@ -384,6 +462,32 @@
   "search": "https://sketchfab.com/search?type=models&q=Nissan%20Kicks&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Hyundai Creta",
+  "id": "hyundai-creta",
+  "tier": "main",
+  "rank": 76,
+  "egyptRank": 194,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 5,
+   "textured": 4,
+   "dated": 2,
+   "underCap": 4
+  },
+  "examined": 1,
+  "breakdown": {
+   "livery, sponsor marks or race car": 1
+  },
+  "sample": [
+   {
+    "name": "2023 Hyundai Creta",
+    "reason": "livery: checkered roof decal and side graphics"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Hyundai%20Creta&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Fiat Strada",
   "id": "fiat-strada",
   "tier": "main",
@@ -439,6 +543,32 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20L200&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Ford Kuga",
+  "id": "ford-kuga",
+  "tier": "main",
+  "rank": 81,
+  "egyptRank": 190,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 3,
+   "textured": 1,
+   "dated": 2,
+   "underCap": 3
+  },
+  "examined": 1,
+  "breakdown": {
+   "other": 1
+  },
+  "sample": [
+   {
+    "name": "ford kuga 2012",
+    "reason": "renders as a semi-transparent ghost mesh, materials unusable"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Ford%20Kuga&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Lada Granta",
@@ -2047,6 +2177,37 @@
   "search": "https://sketchfab.com/search?type=models&q=Ford%20Focus&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Ford Fusion",
+  "id": "ford-fusion",
+  "tier": "main",
+  "rank": 314,
+  "egyptRank": 199,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 13,
+   "textured": 8,
+   "dated": 7,
+   "underCap": 10
+  },
+  "examined": 2,
+  "breakdown": {
+   "other": 1,
+   "modified or performance variant, not the stock car": 1
+  },
+  "sample": [
+   {
+    "name": "Ford Fusion (Europe) 2002-2012",
+    "reason": "cutaway model with internals exposed and doors open"
+   },
+   {
+    "name": "2009 Ford Fusion Europe",
+    "reason": "modified or game-rip subject in the source page text (\"GTA\")"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Ford%20Fusion&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Jeep Renegade",
   "id": "jeep-renegade",
   "tier": "main",
@@ -2375,6 +2536,37 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20300SL&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Audi A1",
+  "id": "audi-a1",
+  "tier": "main",
+  "rank": 383,
+  "egyptRank": 228,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 10,
+   "textured": 6,
+   "dated": 5,
+   "underCap": 10
+  },
+  "examined": 2,
+  "breakdown": {
+   "livery, sponsor marks or race car": 1,
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "Audi A1 MK1 (8X) 2010-2018",
+    "reason": "livery / sponsor / decal names in the mesh"
+   },
+   {
+    "name": "2021 Audi A1 S-Line",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (30.7 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Audi%20A1&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Audi A5",

@@ -167,8 +167,8 @@ function decide(ins, r) {
   if (h.whiteFlat > 0.55) return { ok: false, reason: `flat white shell in the render (whiteFlat ${h.whiteFlat})` };
   if ((h.hueBuckets || 0) < 3 && (h.meanSat || 0) < 0.09)
     return { ok: false, reason: `almost no colour in the render (sat ${h.meanSat}, hues ${h.hueBuckets})` };
-  if ((i.std || 0) < 0.045 || (i.mean || 0) < 0.035)
-    return { ok: false, reason: `interior view empty (mean ${i.mean}, std ${i.std})` };
+  if ((i.std || 0) < 0.05 || (i.mean || 0) < 0.05)
+    return { ok: false, reason: `no interior visible through the glass (mean ${i.mean}, std ${i.std})` };
   return { ok: true };
 }
 
@@ -182,17 +182,25 @@ async function stageB(m) {
   const ordered = m.candidates.slice().sort((a, b) => (VARIANT.test(a.name) ? 1 : 0) - (VARIANT.test(b.name) ? 1 : 0) || b.size - a.size);
   for (const c of ordered) {
     if (m.tried.includes(c.uid)) continue;
-    if (m.tried.length >= 4) break;
+    if (m.tried.length >= 6) break;
     if (acceptedUids.has(c.uid)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'already used for another model' }); m.tried.push(c.uid); save(); continue; }
     if (left() < 15000) { save(); return 'timeout'; }
     if (c.size > 120e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over 120 MB` }); m.tried.push(c.uid); save(); continue; }
 
-    if (left() < 38000) { save(); return 'timeout'; }
+    if (left() < 26000) { save(); return "timeout"; }
     const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
     if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {
-      const info = state.cars[m.carId].sizes[c.uid];
+      let info = state.cars[m.carId].sizes[c.uid];
       if (!info || !info.url) { m.tried.push(c.uid); save(); continue; }
-      const d = await fetchTo(info.url, glb);
+      let d = await fetchTo(info.url, glb);
+      if (d.error && /40[13]/.test(d.error)) {
+        // the signed S3 link from stage A has expired: mint a fresh one
+        const fresh = await downloadInfo(c.uid);
+        if (fresh.glb && fresh.glb.url) {
+          state.cars[m.carId].sizes[c.uid] = { size: fresh.glb.size, url: fresh.glb.url };
+          d = await fetchTo(fresh.glb.url, glb);
+        }
+      }
       if (d.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); m.tried.push(c.uid); save(); await sleep(2000); continue; }
       await sleep(2000);
     }
@@ -206,19 +214,19 @@ async function stageB(m) {
       m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery / sponsor / decal names in the mesh', tris: ins.tris });
       m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
     }
-    if (left() < 50000) { save(); return "timeout"; }
+    if (left() < 28000) { save(); return "timeout"; }
 
     const prefix = path.join(ROOT, 'out', m.id);
     let r = null;
-    const cacheFile = path.join(ROOT, 'out', `.cache-${c.uid}.json`);
+    const cacheFile = path.join(ROOT, 'out', `.cache-v2-${c.uid}.json`);
     if (fs.existsSync(cacheFile)) {
       r = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
       for (const suffix of ['_hero.jpg', '_inside.jpg']) {
-        const src = path.join(ROOT, 'out', `.cache-${c.uid}${suffix}`);
+        const src = path.join(ROOT, 'out', `.cache-v2-${c.uid}${suffix}`);
         if (fs.existsSync(src)) fs.copyFileSync(src, prefix + suffix);
       }
     } else try {
-      const out = execFileSync('node', [path.join(ROOT, 'render', 'render.mjs'), glb, prefix], { encoding: 'utf8', timeout: Math.min(45000, Math.max(25000, left() - 4000)) });
+      const out = execFileSync('node', [path.join(ROOT, 'render', 'render.mjs'), glb, prefix], { encoding: 'utf8', timeout: Math.max(25000, left() - 3000) });
       r = JSON.parse(out.trim().split('\n').pop());
     } catch (e) {
       r = { error: String(e.message || e).slice(0, 200) };
@@ -226,7 +234,7 @@ async function stageB(m) {
     if (r && !r.error && !fs.existsSync(cacheFile)) {
       fs.writeFileSync(cacheFile, JSON.stringify(r));
       for (const suffix of ['_hero.jpg', '_inside.jpg']) {
-        if (fs.existsSync(prefix + suffix)) fs.copyFileSync(prefix + suffix, path.join(ROOT, 'out', `.cache-${c.uid}${suffix}`));
+        if (fs.existsSync(prefix + suffix)) fs.copyFileSync(prefix + suffix, path.join(ROOT, 'out', `.cache-v2-${c.uid}${suffix}`));
       }
     }
     const verdict = decide(ins, r);

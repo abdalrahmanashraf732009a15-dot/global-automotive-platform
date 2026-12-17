@@ -26,3 +26,10 @@ Working dir: `/home/sandbox/work/3d` (workspace box). Repo clone: `/home/sandbox
   baseUrl/URL, sha256), HF Hub upload, studio wiring.
 - Hosting decision: Hugging Face public dataset repo; manifest supports a configured baseUrl or absolute URL
   plus sha256 per file. Full meshes stay local. Needs a HF write token (requested from the owner).
+
+## LODs and manifest
+    node lods.mjs --deadline 80        # builds <id>.high/.medium/.low.glb into models/ for accepted models
+    node manifest.mjs                  # writes catalogue-manifest.json (licence, attribution, renders, sha256)
+- LODs are meshopt-compressed, centred with the wheels on y=0, textures as WebP (2048/1024/512).
+- Verified: toyota-camry--new.low.glb (17.7k tris, 1.0 MB) still renders as a correct Camry with interior.
+- Hosting: Hugging Face public dataset repo; CATALOGUE_BASE_URL env var sets the manifest baseUrl.

@@ -12,9 +12,10 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
 const W = 1600, H = 1000;
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
 renderer.setSize(W, H);
 renderer.setPixelRatio(1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -51,7 +52,7 @@ async function setupEnv() {
 const key = new THREE.DirectionalLight(0xffffff, 2.6);
 key.position.set(5, 9, 6);
 key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048);
+key.shadow.mapSize.set(1024, 1024);
 key.shadow.camera.left = -8; key.shadow.camera.right = 8;
 key.shadow.camera.top = 8; key.shadow.camera.bottom = -8;
 key.shadow.radius = 6;
@@ -136,6 +137,7 @@ window.loadModel = async function (url) {
   if (!hdrReady) await setupEnv();
   if (root) { scene.remove(root); root.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
   const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
   const gltf = await loader.loadAsync(url);
   root = gltf.scene;
   root.traverse(o => {
@@ -206,21 +208,23 @@ window.shoot = function (az, el, dist, quality = 0.86) {
   return { url, stats: stats() };
 };
 
-window.shootInside = function (quality = 0.85) {
+window.shootInside = function (quality = 0.86) {
+  // cabin close-up through the glass, the way a person checks for an interior
   const len = Math.max(size.x, size.z);
-  const forwardZ = size.z >= size.x;
-  camera.fov = 78; camera.near = 0.02; camera.far = 100;
-  camera.position.set(center.x, bbox.min.y + size.y * 0.58, center.z - (forwardZ ? len * 0.30 : 0));
-  if (!forwardZ) camera.position.x = center.x - len * 0.30;
-  const target = forwardZ
-    ? new THREE.Vector3(center.x, bbox.min.y + size.y * 0.55, center.z + len)
-    : new THREE.Vector3(center.x + len, bbox.min.y + size.y * 0.55, center.z);
-  camera.lookAt(target);
+  const r = len * 0.62;
+  const a = THREE.MathUtils.degToRad(28), e = THREE.MathUtils.degToRad(11);
+  camera.fov = 42; camera.near = 0.02; camera.far = 100;
+  camera.position.set(
+    center.x + r * Math.cos(e) * Math.sin(a),
+    bbox.min.y + size.y * 0.62 + r * Math.sin(e),
+    center.z + r * Math.cos(e) * Math.cos(a),
+  );
+  camera.lookAt(center.x, bbox.min.y + size.y * 0.55, center.z);
   camera.updateProjectionMatrix();
-  cabin.intensity = 12;
+  cabin.intensity = 14;
   renderer.render(scene, camera);
   const url = renderer.domElement.toDataURL('image/jpeg', quality);
-  const st = statsCenter(0.6);
+  const st = statsCenter(0.42);
   cabin.intensity = 0;
   return { url, stats: st };
 };

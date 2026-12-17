@@ -1,0 +1,62 @@
+// Builds catalogue-manifest.json: one entry per accepted model, with licence, attribution,
+// tier, renders, LOD files and their sha256. Geometry fields stay compatible with the
+// studio's asset manifest (id, kind, lods[].file/bytes/triangles).
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+
+const ROOT = '/home/sandbox/work/3d';
+const BASE_URL = process.env.CATALOGUE_BASE_URL || 'https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/';
+const state = JSON.parse(fs.readFileSync(path.join(ROOT, 'state.json'), 'utf8'));
+
+const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const LICENCE = {
+  'CC0 Public Domain': { url: 'https://creativecommons.org/publicdomain/zero/1.0/', attributionRequired: false },
+  'CC Attribution': { url: 'https://creativecommons.org/licenses/by/4.0/', attributionRequired: true },
+  'CC Attribution-ShareAlike': { url: 'https://creativecommons.org/licenses/by-sa/4.0/', attributionRequired: true },
+};
+
+const assets = [];
+for (const m of Object.values(state.models)) {
+  if (m.status !== 'accepted' || !m.lods) continue;
+  const c = m.chosen;
+  const lic = LICENCE[c.licence] || { url: '', attributionRequired: true };
+  const short = c.licence === 'CC0 Public Domain' ? 'CC0-1.0' : c.licence === 'CC Attribution-ShareAlike' ? 'CC-BY-SA-4.0' : 'CC-BY-4.0';
+  const lods = m.lods.map((l) => {
+    const f = path.join(ROOT, 'models', l.file);
+    return { level: l.level, file: l.file, bytes: l.bytes, triangles: l.triangles, sourceTriangles: l.sourceTriangles, sha256: fs.existsSync(f) ? sha(f) : null };
+  });
+  assets.push({
+    id: m.id,
+    kind: 'vehicle',
+    car: m.car,
+    make: m.make,
+    model: m.model,
+    tier: m.tier,
+    generation: m.generation,
+    years: m.years,
+    render: `renders/${m.id}_hero.jpg`,
+    interiorRender: `renders/${m.id}_inside.jpg`,
+    licence: { label: c.licence, spdx: short, url: lic.url, commercialUse: true, attributionRequired: lic.attributionRequired },
+    attribution: `"${c.name}" (${c.url}) by ${c.author || 'unknown'}, licensed ${c.licence} (${lic.url}). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).`,
+    source: { provider: 'Sketchfab', uid: c.uid, url: c.url, author: c.author, name: c.name, bytes: c.size, triangles: c.tris, retrievedAt: new Date().toISOString().slice(0, 10) },
+    lods,
+  });
+}
+
+const manifest = {
+  schemaVersion: 1,
+  units: 'metres',
+  coordinateSystem: 'glTF right-handed, Y up, +Z forward',
+  baseUrl: BASE_URL,
+  notes: [
+    'Catalogue manifest for the VISION studio. Geometry fields (id, kind, lods[].file/bytes/triangles) match the studio asset manifest; the extra fields are catalogue metadata.',
+    'file is relative to baseUrl when baseUrl is set, otherwise to the studio public/models directory. Every uploaded file carries a sha256 so a mismatch can be detected.',
+    'tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.',
+    'Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset.',
+  ],
+  count: assets.length,
+  assets,
+};
+fs.writeFileSync(path.join(ROOT, 'catalogue-manifest.json'), JSON.stringify(manifest, null, 1));
+console.log(JSON.stringify({ assets: assets.length, withLods: assets.filter((a) => a.lods.length === 3).length }));

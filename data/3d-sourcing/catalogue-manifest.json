@@ -1,0 +1,71 @@
+{
+ "schemaVersion": 1,
+ "units": "metres",
+ "coordinateSystem": "glTF right-handed, Y up, +Z forward",
+ "baseUrl": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/",
+ "notes": [
+  "Catalogue manifest for the VISION studio. Geometry fields (id, kind, lods[].file/bytes/triangles) match the studio asset manifest; the extra fields are catalogue metadata.",
+  "file is relative to baseUrl when baseUrl is set, otherwise to the studio public/models directory. Every uploaded file carries a sha256 so a mismatch can be detected.",
+  "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
+  "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
+ ],
+ "count": 1,
+ "assets": [
+  {
+   "id": "toyota-camry--new",
+   "kind": "vehicle",
+   "car": "Toyota Camry",
+   "make": "toyota",
+   "model": "Camry",
+   "tier": "main",
+   "generation": "new",
+   "years": "2020-2022",
+   "render": "renders/toyota-camry--new_hero.jpg",
+   "interiorRender": "renders/toyota-camry--new_inside.jpg",
+   "licence": {
+    "label": "CC Attribution",
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/",
+    "commercialUse": true,
+    "attributionRequired": true
+   },
+   "attribution": "\"Toyota Camry 2020\" (https://sketchfab.com/models/236a5a6e2fa6420fbdf641f4800cd544) by ItsDiyor, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "236a5a6e2fa6420fbdf641f4800cd544",
+    "url": "https://sketchfab.com/models/236a5a6e2fa6420fbdf641f4800cd544",
+    "author": "ItsDiyor",
+    "name": "Toyota Camry 2020",
+    "bytes": 14050228,
+    "triangles": 176591,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "toyota-camry--new.high.glb",
+     "bytes": 4793100,
+     "triangles": 176081,
+     "sourceTriangles": 176591,
+     "sha256": "fb1c32ff1590793d55e48562c75d175fa95b482faf73ba747b84fcb1ecee07fb"
+    },
+    {
+     "level": 1,
+     "file": "toyota-camry--new.medium.glb",
+     "bytes": 2330452,
+     "triangles": 61625,
+     "sourceTriangles": 176591,
+     "sha256": "05fbb8e9fabc9e3ec510b4624c3a350583ae3c13bedd7e69608b2d98316514f2"
+    },
+    {
+     "level": 2,
+     "file": "toyota-camry--new.low.glb",
+     "bytes": 970844,
+     "triangles": 17675,
+     "sourceTriangles": 176591,
+     "sha256": "49b049eed28e1c5a82e186bbaeec3460d014d7ae37ccd1dfa8d6130fc5ba272b"
+    }
+   ]
+  }
+ ]
+}

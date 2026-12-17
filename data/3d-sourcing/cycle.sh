@@ -1,10 +1,10 @@
 #!/bin/bash
-# one work cycle, hard-capped to ~105s: search cars, then download+render pending models
+# one work cycle, hard-capped by the caller: keep the model backlog short, else keep searching cars
 cd /home/sandbox/work/3d
 exec 9>/tmp/pipe.lock
 flock -w 110 9
-start=$(date +%s)
-node pipeline.mjs --stage A --deadline 30 --max 4 2>>logs/cycle.log | tail -1
-el=$(($(date +%s)-start))
-B=$((92-el)); [ $B -lt 45 ] && B=45
-node pipeline.mjs --stage B --deadline $B --max 20 2>>logs/cycle.log | tail -1
+PEND=$(python3 -c "import json;s=json.load(open('state.json'));print(sum(1 for m in s['models'].values() if m['status']=='pending'))")
+if [ "$PEND" -lt 6 ]; then
+  node pipeline.mjs --stage A --deadline 26 --max 3 2>>logs/cycle.log | tail -1
+fi
+node pipeline.mjs --stage B --deadline 78 --max 20 2>>logs/cycle.log | tail -1

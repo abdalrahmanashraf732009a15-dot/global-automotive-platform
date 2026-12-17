@@ -1756,6 +1756,42 @@
   "search": "https://sketchfab.com/search?type=models&q=Pontiac%20Grand%20Am&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Porsche 911",
+  "id": "porsche-911",
+  "tier": "main",
+  "rank": 116,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 18,
+   "textured": 16,
+   "dated": 11,
+   "underCap": 13
+  },
+  "examined": 5,
+  "breakdown": {
+   "source is a different generation than the row": 2,
+   "other": 1,
+   "modified or performance variant, not the stock car": 2
+  },
+  "sample": [
+   {
+    "name": "2019 Porsche 911 Carrera S Cabriolet (992)",
+    "reason": "generation mismatch: the model is a 992 (2019+, current generation), the old slot expects the 991; the slot's own window (2019-2020) is mis-split"
+   },
+   {
+    "name": "Porsche 911 C4S 2020 Aerokit",
+    "reason": "generation mismatch: 992 (2019+) does not belong in the 991 slot (2012-2018); also an Aerokit aero package"
+   },
+   {
+    "name": "2024 Porsche 911 S/T",
+    "reason": "rigged/animated model (0 animations, 1 skins), renders exploded"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Porsche%20911&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Porsche 959",
   "id": "porsche-959",
   "tier": "main",

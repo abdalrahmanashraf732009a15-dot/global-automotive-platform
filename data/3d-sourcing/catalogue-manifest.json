@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 86,
+ "count": 87,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -15498,6 +15498,351 @@
       ]
      },
      "sha256": "3229ea818375f8db25391098e0ba53ae2c417bfbe8e9c458640770af7a30f8d8"
+    }
+   ]
+  },
+  {
+   "id": "porsche-718-cayman--single",
+   "kind": "vehicle",
+   "car": "Porsche 718 Cayman",
+   "tier": "main",
+   "generation": "GT4",
+   "years": "2020-2020",
+   "generationSource": "source page: \"2020 Porsche 718 Cayman GT4 The 2020 Porsche 718 Cayman GT4 is the flagship mid-engine rear-wheel-drive performance sports car of the Porsche 718 generation. Eq\"",
+   "render": "renders/porsche-718-cayman--single_hero.jpg",
+   "interiorRender": "renders/porsche-718-cayman--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/7e7c296ca6c24aab9b807d1c51d27922",
+   "sha256": "cb6e872957cf46d93711817d4928a1a3442d6b262c45acc4797c70fe823a852f",
+   "full": {
+    "file": "porsche-718-cayman--single.full.glb",
+    "bytes": 13274524,
+    "sha256": "cb6e872957cf46d93711817d4928a1a3442d6b262c45acc4797c70fe823a852f"
+   },
+   "attribution": "\"2020 Porsche 718 Cayman GT4\" (https://sketchfab.com/models/7e7c296ca6c24aab9b807d1c51d27922) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "7e7c296ca6c24aab9b807d1c51d27922",
+    "url": "https://sketchfab.com/models/7e7c296ca6c24aab9b807d1c51d27922",
+    "author": "tangwang920",
+    "name": "2020 Porsche 718 Cayman GT4",
+    "bytes": 13274524,
+    "triangles": 199186,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "porsche-718-cayman--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-718-cayman--single.high.glb",
+     "bytes": 2869056,
+     "triangles": 99552,
+     "sourceTriangles": 199186,
+     "primitives": 17,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_2540",
+       "role": "other"
+      },
+      {
+       "name": "Object_2579",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.008,
+       0,
+       -2.248
+      ],
+      "max": [
+       1.008,
+       1.293,
+       2.248
+      ],
+      "size": [
+       2.016,
+       1.293,
+       4.497
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.647,
+       0
+      ]
+     },
+     "sha256": "5fb8656acae11d961d4e68ededdbd1842531140c41d2f718f39be04e59a46bf9"
+    },
+    {
+     "level": 1,
+     "file": "porsche-718-cayman--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-718-cayman--single.medium.glb",
+     "bytes": 1220752,
+     "triangles": 30337,
+     "sourceTriangles": 99552,
+     "primitives": 17,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_2540",
+       "role": "other"
+      },
+      {
+       "name": "Object_2579",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.007,
+       0.013,
+       -2.246
+      ],
+      "max": [
+       1.006,
+       1.292,
+       2.248
+      ],
+      "size": [
+       2.013,
+       1.279,
+       4.495
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.653,
+       0.001
+      ]
+     },
+     "sha256": "aa9dd9643647dda518c9f554a3d2b21ea65c61036587fc1e01ddfb4ab59b7a10"
+    },
+    {
+     "level": 2,
+     "file": "porsche-718-cayman--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-718-cayman--single.low.glb",
+     "bytes": 689736,
+     "triangles": 14217,
+     "sourceTriangles": 30337,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_2540",
+       "role": "other"
+      },
+      {
+       "name": "Object_2579",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.005,
+       0,
+       -2.283
+      ],
+      "max": [
+       0.942,
+       1.225,
+       2.217
+      ],
+      "size": [
+       1.947,
+       1.225,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.032,
+       0.612,
+       -0.033
+      ]
+     },
+     "sha256": "d7ddb5f9bfd6e14bed81134acf1fc452db42b80af7a419fd07b9c239806ec481"
     }
    ]
   },

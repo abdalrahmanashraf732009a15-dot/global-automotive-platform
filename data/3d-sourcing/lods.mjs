@@ -6,7 +6,7 @@ import path from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
 import { dedup, prune, weld, simplify, textureCompress, resample, center, flatten, join } from '@gltf-transform/functions';
-import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
+import { MeshoptEncoder, MeshoptDecoder, MeshoptSimplifier } from 'meshoptimizer';
 import sharp from 'sharp';
 
 const ROOT = '/home/sandbox/work/3d';
@@ -22,6 +22,7 @@ const left = () => DEADLINE - (Date.now() - t0);
 
 fs.mkdirSync(path.join(ROOT, 'models'), { recursive: true });
 await MeshoptEncoder.ready;
+await MeshoptDecoder.ready;
 await MeshoptSimplifier.ready;
 
 // LOD plan under order 064's weight caps: every shipped file is at most 8 MB compressed.
@@ -97,17 +98,18 @@ function scaleModel(doc, targetLen = 4.5) {
 
 async function build(src, outDir, name) {
   const rows = [];
+  let input = src;
   for (const level of [0, 1, 2]) {
     let best = null;
-    const srcBytes = fs.statSync(src).size;
+    const srcBytes = fs.statSync(input).size;
     // start at the quality that usually lands under the cap, so big models skip a wasted pass
     const startIdx = level === 0 ? (srcBytes > 45e6 ? 1 : 0) : 0;
     for (const cfg of PLAN[level].slice(startIdx)) {
-      const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
-      const doc = await io.read(src);
+      const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
+      const doc = await io.read(input);
       const before = tris(doc);
       await doc.transform(dedup(), flatten(), join(), weld());
-      scaleModel(doc);
+      if (level === 0) scaleModel(doc);   // lower levels are built from an already-scaled LOD
       await doc.transform(center({ pivot: 'below' }),
         simplify({ simplifier: MeshoptSimplifier, ratio: cfg.ratio, error: cfg.error }),
         resample(), prune(),
@@ -119,6 +121,7 @@ async function build(src, outDir, name) {
       if (best.bytes <= CAP[level]) break;
     }
     rows.push(best);
+    input = path.join(outDir, best.file);   // cascade: the next level is built from this one
   }
   return rows;
 }

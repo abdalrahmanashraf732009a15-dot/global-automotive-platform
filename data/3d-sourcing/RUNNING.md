@@ -49,3 +49,10 @@ Working dir: `/home/sandbox/work/3d` (workspace box). Repo clone: `/home/sandbox
   and merges that geometry (nodes, bounds, anchors, primitives) with the catalogue metadata, so there is one contract,
   not a second invented one. Per-LOD absolute url + sha256 are included, plus top-level baseUrl.
 - Verify: toyota-rav4--old bounds min [-1.05,0,-2.25] max [1.05,1.85,2.25] size [2.1,1.85,4.5].
+
+## LOD scaling (solved 04:54)
+- Scale to metres and +Z forward by multiplying NODE translation/scale only, never the accessors:
+  the studio's generator resolves world bounds through node matrices, and mutating accessor arrays
+  leaves min/max stale (that is what produced 0.0 and 200 m bounds earlier).
+- All 12 accepted models verified at 4.0-5.0 m on their longest side; toyota-corolla--single still
+  needs the rotation pass (added 04:55) - rebuild it with the rest.

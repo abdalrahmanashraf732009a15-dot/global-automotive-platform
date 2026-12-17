@@ -76,6 +76,20 @@ function scaleModel(doc, targetLen = 4.5) {
     const sc = n.getScale();
     if (sc) n.setScale([sc[0] * s, sc[1] * s, sc[2] * s]);
   }
+  // turn the car so its length runs along +Z (the studio's contract) when it runs along X
+  if (ext[0] > ext[2]) {
+    const a = -Math.PI / 2, qy = [0, Math.sin(a / 2), 0, Math.cos(a / 2)];
+    const scene = doc.getRoot().listScenes()[0];
+    for (const n of scene.listChildren()) {
+      const r = n.getRotation() || [0, 0, 0, 1];
+      n.setRotation([
+        qy[3] * r[0] + qy[1] * r[2] - qy[2] * r[1],
+        qy[3] * r[1] - qy[1] * r[0] + qy[2] * r[3],
+        qy[3] * r[2] + qy[1] * r[3] + qy[2] * r[0],
+        qy[3] * r[3] - qy[1] * r[1] - qy[2] * r[2],
+      ]);
+    }
+  }
   // node transforms only: the geometry and its accessor min/max stay untouched, and both the
   // studio's generator and three.js resolve world bounds through the node matrices.
   return { scale: s, sourceExtent: ext };

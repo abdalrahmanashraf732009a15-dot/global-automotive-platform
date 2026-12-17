@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { CatalogueItem } from '@/components/CarsBrowser';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
-import { vehiclePhoto } from '@/lib/vehicle-photos';
 import { isDisplayed, NO_DISPLAY_STATE, type DisplayState } from '@/lib/image-display';
 
 export type CompareKey =
@@ -189,7 +188,7 @@ export function CompareBoard({
 
       <ul className="cmp-cards">
         {cars.map((c) => {
-          const cmpPhoto = c.photo ?? vehiclePhoto(c, display);
+          const cmpPhoto = c.photo;
           return (
             <li className="cmp-card" key={c.id}>
               <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>

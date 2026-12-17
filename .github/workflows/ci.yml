@@ -325,7 +325,14 @@ jobs:
       - name: The catalogue client reads the API, never a data file (its own tests)
         run: node --import tsx --test apps/web/tests/catalog.test.ts
       - name: Web build (route sizes captured for the summary)
-        run: pnpm --filter @gap/web build 2>&1 | tee /tmp/web-build.log
+        # pipefail, so a build that dies still fails this step. Without it the step
+        # reported the exit status of `tee`: on 2026-12-17 the build stopped at page
+        # 144 of 288 on a 429 and this step went green, leaving the bundle-budget
+        # step below to report "could not read the route table". A green that is not
+        # measured is the failure order 066 forbids (WP50).
+        run: |
+          set -o pipefail
+          pnpm --filter @gap/web build 2>&1 | tee /tmp/web-build.log
       - name: Bundle budget (first-load JS per route)
         run: node apps/web/scripts/check-bundle-budget.mjs /tmp/web-build.log apps/web/bundle-budget.json
       - name: Bundle-size report (first-load JS per route)

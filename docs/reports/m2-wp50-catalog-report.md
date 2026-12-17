@@ -112,6 +112,30 @@ API fails to the error boundary, which is the rule this package is built on; the
 page never reads a file instead. `cars`, the car page and `search` keep the states
 they already had (an "unavailable" block, a timeout block, and 60 s revalidation).
 
+## The build's own API calls, and the 429 it earned
+
+The car page used to build its "similar" row by pulling the whole catalogue and
+filtering in memory. With the catalogue in the database, `next build` prerenders
+one car page per vehicle, so each of those pages paged the list endpoint twice
+before fetching its own record, and the API's server bucket (WP51, 1000 requests a
+minute per source IP) refused the build at page 144 of 288:
+`Error: API /vehicles/<id> 429`. The rate limiter was working as designed; the
+build was greedy. The row is now one filtered four-row query
+(`queryVehicles({ body, take: 4 })`), which is also the API's own filter instead of
+a filter over a copy.
+
+Two things that came out of it, both fixed here:
+
+- the `Web build` step ran `pnpm ... build 2>&1 | tee`, so it reported `tee`'s exit
+  status and went green on a build that had died. It now runs with `set -o pipefail`,
+  which fixes a false pass rather than adding a check.
+- the bundle-budget step that went red afterwards was telling the truth: there was
+  no route table in the log because the build stopped before printing one. No budget
+  entry was changed; the gate's coverage of the car routes is unchanged.
+
+The next package that adds a prerendered page should assume the build shares one
+rate-limit bucket with everything else the web server asks for.
+
 ## Local gates
 
 `pnpm lint`, `pnpm format:check`, `pnpm typecheck` — all green on the head of this

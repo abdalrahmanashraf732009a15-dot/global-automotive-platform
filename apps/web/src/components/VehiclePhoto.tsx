@@ -12,8 +12,8 @@ export type PhotoSlot = {
   width: number;
   height: number;
   objectPosition?: string;
+  /** The credit the licence requires, with its source URL, or null. */
   credit?: string | null;
-  creditUrl?: string | null;
 };
 import { BrandMark } from './BrandMark';
 
@@ -60,7 +60,6 @@ export function VehiclePhoto({
   className = '',
   priority = false,
   sizes = '(min-width: 1000px) 320px, 45vw',
-  creditLink = false,
 }: {
   photo?: PhotoSlot | null;
   /** Whether the picture's record allows it on the page: the caller reads the
@@ -79,9 +78,6 @@ export function VehiclePhoto({
   priority?: boolean;
   /** How wide this picture is drawn, so the browser picks 840 or 1680 honestly. */
   sizes?: string;
-  /** Set where the slot is not inside a link, so a CC-BY credit can link to the
-   *  source page. Default false: a card's slot sits in the card's own link. */
-  creditLink?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   /* The decision is the caller's: it read the display state and withheld the
@@ -112,21 +108,10 @@ export function VehiclePhoto({
             onError={() => setFailed(true)}
           />
         </picture>
-        {/* A CC-BY picture obliges the page to credit its author. Inside a card
-            the slot sits in a link already, and a link inside a link is not
-            markup a browser accepts, so the credit is text there and a link only
-            where the caller says the slot is not wrapped (`creditLink`). */}
-        {shown.credit ? (
-          <span className="vphoto-credit">
-            {creditLink && shown.creditUrl ? (
-              <a href={shown.creditUrl} rel="noopener noreferrer nofollow" target="_blank">
-                {shown.credit}
-              </a>
-            ) : (
-              shown.credit
-            )}
-          </span>
-        ) : null}
+        {/* The credit a CC-BY picture obliges the page to show: one text node,
+            author, licence and the source URL, so no link is nested inside the
+            card's own link and the slot costs the bundle a few bytes. */}
+        {shown.credit ? <span className="vphoto-credit">{shown.credit}</span> : null}
       </>
     );
   }

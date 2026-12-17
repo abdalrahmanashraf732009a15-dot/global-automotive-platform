@@ -420,9 +420,6 @@ export default async function Car({ params }: P) {
               model={car.model}
               missingLabel={t('galleryMissing')}
               priority
-              /* The figure is not inside a link, so a CC-BY credit can link to the
-                 file's own page, which is what the licence asks for. */
-              creditLink
               /* The banner is 1fr of the page container beside a 401 px rail: about
                  880 px at the widest layout, the full width on a phone. Stated so the
                  browser picks the 840 or the 1680 file for the box it is drawn in. */

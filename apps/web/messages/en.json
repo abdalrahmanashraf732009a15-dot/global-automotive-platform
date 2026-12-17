@@ -139,7 +139,7 @@
     "terms": "Terms",
     "language": "Language",
     "rights": "© 2026 VISION. All rights reserved.",
-    "demo": "Figures shown in this preview are presentation copy. A car with no licensed photograph draws a placeholder, and no generated picture stands in for a real car."
+    "demo": "Presentation copy. Cars without a licensed photo show a placeholder."
   },
   "studio": {
     "title": "Studio (3D spike)",
@@ -1411,7 +1411,7 @@
     "statBrandsValue": "45+",
     "statWorkshopsValue": "250+",
     "statWorkshops": "Workshops",
-    "demoNote": "The figures in the band under the search are presentation copy for this preview. Cars without a licensed photograph draw a placeholder.",
+    "demoNote": "Figures under the search are presentation copy. Cars without a licensed photo show a placeholder.",
     "priceOnRequest": "Price on request",
     "showMore": "+ Show More",
     "showLess": "- Show Less",

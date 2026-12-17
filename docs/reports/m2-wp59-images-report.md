@@ -123,3 +123,18 @@ this repository does not have.
    code field deserves a data review in WP58.
 6. **No pull request.** This environment has no GitHub credentials: the branch exists locally, was
    never pushed, and nothing was merged.
+
+## The bundle budget has no headroom (order 062)
+
+`apps/web/bundle-budget.json` sets the first-load ceiling for `/[locale]` at **122 kB**, which is the
+value measured on the base commit: there is no headroom at all. The CC-BY credit line this package
+adds to the shared picture slot put that route at **123 kB** and failed the web build (order 062,
+item 3), even though the route's own chunk had grown by only 0.1 kB (16.4 → 16.5 kB) — the total
+rounded over the line. It now sits at exactly **16.4 kB / 122 kB**, the base's own numbers, after the
+credit was reduced to one text node (author, licence and the file's page in a single string, no
+nested link) and the messages this package touched were shortened.
+
+The fact worth recording: **any package that adds anything visible to `/[locale]` will trip this
+gate**, because the ceiling equals the measurement rather than sitting above it. The next change
+there needs either headroom in the budget or a per-route exception, and that is the reviewer's
+decision, not a change to slip in with a feature.

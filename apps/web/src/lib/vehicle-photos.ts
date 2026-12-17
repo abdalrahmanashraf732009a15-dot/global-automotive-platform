@@ -50,10 +50,9 @@ export type VehiclePhotoInfo = {
   height: number;
   /** Set when the crop needs to favour one side of the frame. */
   objectPosition?: string;
-  /** The credit line the licence requires, with the source page, or null. */
+  /** The credit line the licence requires — author, licence and the file's own
+   *  page — or null when the licence asks for no credit. */
   credit: string | null;
-  /** Where the credit links to: the file's own page at the source. */
-  creditUrl: string | null;
 };
 
 /** What a photo is looked up by: the car itself, not the row that holds it. A
@@ -76,6 +75,12 @@ function keyOf(v: VehicleIdentity): string {
 
 const BY_KEY = new Map(STORED.map((photo) => [photo.key, photo]));
 
+/** The credit a CC-BY picture requires: author, licence, and the file's page. */
+function creditOf(photo: StoredVehiclePhoto): string | null {
+  if (!photo.attributionRequired || !photo.attribution) return null;
+  return `${photo.attribution} / ${photo.licence} / ${photo.sourceUrl}`;
+}
+
 /**
  * The photograph for a car, or null when it has none (never another car's).
  *
@@ -97,11 +102,7 @@ export function vehiclePhoto(
     alt: '',
     width: stored.width,
     height: stored.height,
-    credit:
-      stored.attributionRequired && stored.attribution
-        ? `${stored.attribution} / ${stored.licence}`
-        : null,
-    creditUrl: stored.attributionRequired ? stored.sourceUrl : null,
+    credit: creditOf(stored),
   };
 }
 
@@ -117,11 +118,7 @@ export function allVehiclePhotos(): { key: string; photo: VehiclePhotoInfo }[] {
       alt: '',
       width: stored.width,
       height: stored.height,
-      credit:
-        stored.attributionRequired && stored.attribution
-          ? `${stored.attribution} / ${stored.licence}`
-          : null,
-      creditUrl: stored.attributionRequired ? stored.sourceUrl : null,
+      credit: creditOf(stored),
     },
   }));
 }

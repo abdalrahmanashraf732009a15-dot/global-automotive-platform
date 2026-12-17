@@ -98,10 +98,17 @@ const normalise = (text: string): string => text.split(BACKSPACE).join(' ');
 const ARTICLE = /\b(\d{2}\.\d{4}-\d{4}\.\d)\b/g;
 /** The number family ATE files a part under, which is how the catalogue says what it is. */
 const FAMILY = /\b(\d{2}\.\d{4})-\d{4}\.\d\b/;
-/** `(12-)` or `(01-08)` at the end of a model header. */
-const HEADER_TAIL = /\((\d{2})\s*-\s*(\d{2})?\)\s*$/;
+/**
+ * The year group a model header carries: `(12-)`, `(01-08)`. It is not always the last
+ * thing on the line — `L 300 (94-00) (Kabine und Chassis)` prints a body note after it
+ * — and a header that failed to match gave its rows to the model above: the wrong
+ * vehicle, not only the wrong year.
+ */
+const HEADER_YEARS = /\((\d{2})\s*-\s*(\d{2})?\)/;
 /** An engine row: leading indent, a variant name, then a power figure in kW. */
 const ENGINE = /^\s+(\S.{0,40}?)\s{2,}(\d{1,3})(?:\s|$)/;
+/** `05.15`, or `07.94 12.96`: the row's own from and to, printed as MM.YY. */
+const ROW_DATES = /\s(\d{2})\.(\d{2})(?:\s+(\d{2})\.(\d{2}))?(?=\s|$)/;
 
 /**
  * The category each ATE number family belongs to, read from the catalogue itself:
@@ -158,6 +165,13 @@ export interface WearRow {
   modelYearTo: number | null;
   engineVariant: string | null;
   kw: number | null;
+  /**
+   * The years the row itself prints (`05.15`, or `07.94 12.96`). A claim is dated by
+   * these, not by the year the model series starts: the row is what the catalogue
+   * claims the part fits, and the series header can be years earlier.
+   */
+  engineYearFrom: number | null;
+  engineYearTo: number | null;
   /** The part numbers the row prints, with the number family each one belongs to. */
   parts: { article: string; family: string }[];
 }
@@ -170,7 +184,16 @@ export interface WearParse {
   total: number;
   /** Lines inside the applications section that print no part number. */
   headers: number;
+  /**
+   * Lines that look like a model header but whose make this file does not know. Their
+   * rows are counted as unlinked instead of being given to the model above them, and
+   * the count is printed so a missing make shows up rather than misattributing rows.
+   */
+  unknownHeaders: string[];
 }
+
+/** A dimension column (`24,0 21,0`) is not a date; a month is 01-12. */
+const monthOk = (value: string): boolean => Number(value) >= 1 && Number(value) <= 12;
 
 const twoDigitsToYear = (value: string): number => {
   const year = Number(value);
@@ -197,6 +220,7 @@ export function parseWear(text: string): WearParse {
   let unlinked = 0;
   let total = 0;
   let headers = 0;
+  const unknownHeaders: string[] = [];
   let brand: string | null = null;
   let model: string | null = null;
   let platform: string | null = null;
@@ -213,17 +237,44 @@ export function parseWear(text: string): WearParse {
     for (const raw of page.split('\n')) {
       const line = raw.replace(/\s+$/, '');
       if (!line.trim()) continue;
-      const indent = line.length - line.trimStart().length;
-      const tail = HEADER_TAIL.exec(line.trim());
-      const split = tail && indent <= 3 ? splitMake(line) : null;
-      if (tail && split && split.rest) {
-        brand = split.make;
-        const series = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(split.rest);
-        const name = series ? series[1]!.trim() : split.rest;
-        platform = series ? series[2]!.trim() : null;
-        model = name;
-        modelYearFrom = twoDigitsToYear(tail[1]!);
-        modelYearTo = tail[2] ? twoDigitsToYear(tail[2]) : null;
+      // The catalogue sets two columns to a page, so a header can start far from the
+      // left margin; what makes it a header is the year group, not the indent.
+      const years = HEADER_YEARS.exec(line.trim());
+      if (!years) {
+        // A make printed on its own line (` FIAT`), with its models listed under it.
+        const split = splitMake(line);
+        if (split && !split.rest) {
+          brand = split.make;
+          model = null;
+          platform = null;
+          modelYearFrom = null;
+          continue;
+        }
+      }
+      if (years) {
+        const split = splitMake(line);
+        const rest = split && split.rest ? split.rest : line.trim();
+        // A model line under a make printed on its own (` FIAT` then ` PUNTO (05-)`).
+        // Anything else whose make this file does not know is counted, not guessed.
+        const make = split && split.rest ? split.make : model === null ? brand : null;
+        const at = rest.search(HEADER_YEARS);
+        if (!make || at <= 0) {
+          // Nothing says which make these rows belong to: count them, never guess.
+          unknownHeaders.push(line.trim());
+          model = null;
+          modelYearFrom = null;
+          continue;
+        }
+        brand = make;
+        model = rest.slice(0, at).trim();
+        platform =
+          rest
+            .slice(at)
+            .replace(/^\(/, '')
+            .replace(/\)\s*$/, '')
+            .trim() || null;
+        modelYearFrom = twoDigitsToYear(years[1]!);
+        modelYearTo = years[2] ? twoDigitsToYear(years[2]) : null;
         headers += 1;
         continue;
       }
@@ -238,6 +289,7 @@ export function parseWear(text: string): WearParse {
         continue;
       }
       const engine = ENGINE.exec(line);
+      const dates = ROW_DATES.exec(line);
       rows.push({
         printedPage,
         brand,
@@ -247,6 +299,8 @@ export function parseWear(text: string): WearParse {
         modelYearTo,
         engineVariant: engine ? engine[1]!.trim() : null,
         kw: engine ? Number(engine[2]) : null,
+        engineYearFrom: dates && monthOk(dates[1]!) ? twoDigitsToYear(dates[2]!) : null,
+        engineYearTo: dates && dates[4] && monthOk(dates[3]!) ? twoDigitsToYear(dates[4]) : null,
         parts: found.filter(
           (part, at) => found.findIndex((other) => other.article === part.article) === at,
         ),
@@ -254,7 +308,7 @@ export function parseWear(text: string): WearParse {
     }
   });
 
-  return { rows, unlinked, total, headers };
+  return { rows, unlinked, total, headers, unknownHeaders };
 }
 
 export interface WearSummary {
@@ -312,45 +366,61 @@ export function wearProducts(rows: readonly WearRow[]): FeedPart[] {
 }
 
 /**
- * One claim per part, make, model and model year. The model year is the year the
- * model header starts at; the row's own engine and dates stay in the note, where a
- * reviewer reads them against the page.
+ * One claim per part, make and model, dated by the row that prints the part number.
+ *
+ * Same rule as the drum-brake catalogue (#236, order 062): the year comes from the
+ * row the catalogue prints the number on, not from the model-series header, which is
+ * when the series started and can be years earlier. The series range stays in the
+ * note so a reviewer can read both against the page.
  */
 export function wearClaims(rows: readonly WearRow[]): FeedClaim[] {
-  const claims = new Map<string, FeedClaim>();
+  const claims = new Map<string, { row: WearRow; year: number; part: string; family: string }>();
   for (const row of rows) {
     for (const part of row.parts) {
       if (!categoryOfFamily(part.family)) continue;
-      const key = [part.article, row.brand, row.model, row.modelYearFrom].join('|');
-      if (claims.has(key)) continue;
-      const until = row.modelYearTo
-        ? String(row.modelYearTo)
-        : 'still in production at the print date';
-      const engine = row.engineVariant
-        ? `${row.engineVariant}${row.kw === null ? '' : `, ${row.kw} kW`}`
-        : 'engine variant not printed on the row';
-      claims.set(key, {
-        sku: `${BRAND}-${part.article}`,
-        brand: row.brand,
-        model: row.model,
-        modelYear: row.modelYearFrom,
-        note:
-          `Application: ${englishOfFamily(part.family)}, ${engine}, model year ${row.modelYearFrom} to ${until}` +
-          `${row.platform ? `, platform ${row.platform}` : ''}. ` +
-          `Read from the ${ATE_WEAR_PARTS.title}, printed page ${row.printedPage}.`,
-        sourceKey: ATE_WEAR_PARTS.key,
-        sourceUrl: pageUrl(row.printedPage),
-        fetchedAt: ATE_WEAR_PARTS.retrievedAt,
-      });
+      const key = [part.article, row.brand, row.model].join('|');
+      const year = row.engineYearFrom ?? row.modelYearFrom;
+      const seen = claims.get(key);
+      if (!seen) {
+        claims.set(key, { row, year, part: part.article, family: part.family });
+        continue;
+      }
+      // The row that prints the number is the earliest one; it dates the claim.
+      if (row.printedPage < seen.row.printedPage)
+        claims.set(key, { row, year, part: part.article, family: part.family });
     }
   }
-  return [...claims.values()].sort(
+  const built = [...claims.values()].map(({ row, year, part, family }) => {
+    const engineUntil = row.engineYearTo ? String(row.engineYearTo) : 'the row prints no end year';
+    const seriesUntil = row.modelYearTo
+      ? String(row.modelYearTo)
+      : 'still in production at the print date';
+    const engine = row.engineVariant
+      ? `${row.engineVariant}${row.kw === null ? '' : `, ${row.kw} kW`}`
+      : 'engine variant not printed on the row';
+    return {
+      sku: `${BRAND}-${part}`,
+      brand: row.brand,
+      model: row.model,
+      modelYear: year,
+      note:
+        `Application: ${englishOfFamily(family)}, ${engine}, fitted model year ${year} to ${engineUntil}` +
+        `, the model series ${row.modelYearFrom} to ${seriesUntil}` +
+        `${row.platform ? `, platform ${row.platform}` : ''}. ` +
+        `Read from the ${ATE_WEAR_PARTS.title}, printed page ${row.printedPage}.`,
+      sourceKey: ATE_WEAR_PARTS.key,
+      sourceUrl: pageUrl(row.printedPage),
+      fetchedAt: ATE_WEAR_PARTS.retrievedAt,
+    } satisfies FeedClaim;
+  });
+  built.sort(
     (a, b) =>
       a.sku.localeCompare(b.sku) ||
       a.brand.localeCompare(b.brand) ||
       a.model.localeCompare(b.model) ||
       a.modelYear - b.modelYear,
   );
+  return built;
 }
 
 export function summariseWear(parsed: WearParse): WearSummary {
@@ -410,6 +480,11 @@ function main(): void {
     `part numbers: ${summary.parts}  filed as products: ${summary.filedParts}  ` +
       `claims: ${summary.filedClaims}  vehicles: ${summary.vehicles}  makes: ${summary.makes}`,
   );
+  if (parsed.unknownHeaders.length)
+    console.log(
+      `headers whose make is not in this file: ${parsed.unknownHeaders.length} ` +
+        `(${[...new Set(parsed.unknownHeaders.map((h) => h.split(/\s+/)[0]))].join(', ')})`,
+    );
   console.log('part numbers by family:');
   for (const [family, count] of Object.entries(summary.byFamily).sort((a, b) => b[1] - a[1]))
     console.log(

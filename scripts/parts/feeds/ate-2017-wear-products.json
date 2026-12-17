@@ -12848,17 +12848,6 @@
     "fetchedAt": "2026-12-16"
   },
   {
-    "sku": "ATE-13.0460-5623.2",
-    "mpn": "13.0460-5623.2",
-    "name": "ATE disc brake pad set 13.0460-5623.2",
-    "brand": "ATE",
-    "category": "brake-pad",
-    "description": "Disc brake pad set, ATE 13.0460-5623.2. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 872, in the application block for SMART ROADSTER COUPE (BM452).",
-    "sourceKey": "ate-wear-parts-2017",
-    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=872",
-    "fetchedAt": "2026-12-16"
-  },
-  {
     "sku": "ATE-13.0460-5625.2",
     "mpn": "13.0460-5625.2",
     "name": "ATE disc brake pad set 13.0460-5625.2",
@@ -15064,7 +15053,7 @@
     "name": "ATE disc brake pad set 13.0460-5940.2",
     "brand": "ATE",
     "category": "brake-pad",
-    "description": "Disc brake pad set, ATE 13.0460-5940.2. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 553, in the application block for MITSUBISHI L 200.",
+    "description": "Disc brake pad set, ATE 13.0460-5940.2. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 553, in the application block for MITSUBISHI L 300.",
     "sourceKey": "ate-wear-parts-2017",
     "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=553",
     "fetchedAt": "2026-12-16"
@@ -21202,9 +21191,9 @@
     "name": "ATE brake disc 24.0109-0156.1",
     "brand": "ATE",
     "category": "brake-disc",
-    "description": "Brake disc, ATE 24.0109-0156.1. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 49, in the application block for ALFA ROMEO SPIDER.",
+    "description": "Brake disc, ATE 24.0109-0156.1. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 900, in the application block for TOYOTA IQ.",
     "sourceKey": "ate-wear-parts-2017",
-    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=49",
+    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=900",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -26339,9 +26328,9 @@
     "name": "ATE brake disc 24.0120-0219.1",
     "brand": "ATE",
     "category": "brake-disc",
-    "description": "Brake disc, ATE 24.0120-0219.1. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 49, in the application block for ALFA ROMEO SPIDER.",
+    "description": "Brake disc, ATE 24.0120-0219.1. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 900, in the application block for TOYOTA IQ.",
     "sourceKey": "ate-wear-parts-2017",
-    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=49",
+    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=900",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -26845,7 +26834,7 @@
     "name": "ATE brake disc 24.0122-0155.1",
     "brand": "ATE",
     "category": "brake-disc",
-    "description": "Brake disc, ATE 24.0122-0155.1. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 553, in the application block for MITSUBISHI L 200.",
+    "description": "Brake disc, ATE 24.0122-0155.1. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 553, in the application block for MITSUBISHI L 300.",
     "sourceKey": "ate-wear-parts-2017",
     "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=553",
     "fetchedAt": "2026-12-16"

@@ -87,6 +87,36 @@ describe('reading the ATE wear-parts catalogue', () => {
     assert.equal(summary.filedParts, 2);
   });
 
+  it('dates a claim by the row that prints the number, not by the series year', () => {
+    // The header says the series starts in 2012; the pad row prints 05.15.
+    const claims = wearClaims(parseWear(onPage(page)).rows);
+    assert.deepEqual(
+      claims.map((claim) => `${claim.sku} ${claim.modelYear}`),
+      ['ATE-13.0460-7294.2 2015', 'ATE-24.0110-0356.1 2016'],
+    );
+  });
+
+  it('reads a make printed on its own line, and counts a make it does not know', () => {
+    const parsed = parseWear(
+      onPage(
+        [
+          ' FIAT',
+          '   PUNTO (05-)',
+          '              1.2                48        01.05',
+          '  1.4                57        01.05                     13.0460-1111.1 601111',
+          ' PONTIAC TRANS SPORT (97-05)',
+          '  3.4                          03.97 12.05              24.0111-2222.1 412222',
+        ].join('\n'),
+      ),
+    );
+    assert.deepEqual(
+      parsed.rows.map((row) => [row.brand, row.model, row.engineYearFrom]),
+      [['FIAT', 'PUNTO', 2005]],
+    );
+    assert.equal(parsed.unknownHeaders.length, 1, 'PONTIAC is not a make this file knows');
+    assert.equal(parsed.unlinked, 1, 'its row is counted, not given to FIAT');
+  });
+
   it('produces feeds the gate accepts', () => {
     const parsed = parseWear(onPage(page));
     const report = validatePartFeeds(wearProducts(parsed.rows), wearClaims(parsed.rows), {

@@ -52,7 +52,7 @@ describe('auth', () => {
     expect(c).toMatch(/HttpOnly/i);
     expect(c).toMatch(/Secure/i);
     expect(c).toMatch(/SameSite=Lax/i);
-    expect(c).toMatch(/Path=\/auth/);
+    expect(c).toMatch(/Path=\/api\/v1\/auth/);
     expect(c).toMatch(/Max-Age=2592000/);
     expect(JSON.stringify(res.body)).not.toContain(cookieValue(raw, 'gap_rt') as string);
     const claims = new JwtService({ secret: TEST_SECRET }).verify(res.body.access);

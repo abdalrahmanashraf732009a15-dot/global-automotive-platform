@@ -73,7 +73,7 @@ describe('auth session tokens', () => {
       .find((c) => c.startsWith('gap_rt=')) as string;
     expect(cookie).toMatch(/HttpOnly/i);
     expect(cookie).toMatch(/SameSite=Lax/i);
-    expect(cookie).toMatch(/Path=\/auth/i);
+    expect(cookie).toMatch(/Path=\/api\/v1\/auth/i);
   });
 
   it('logout with a cookie this server never issued is still a 204 and changes nothing', async () => {

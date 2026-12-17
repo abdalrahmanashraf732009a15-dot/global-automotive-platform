@@ -71,7 +71,7 @@ describe('security', () => {
     expect(rt).toContain('HttpOnly');
     expect(rt).toContain('Secure');
     expect(rt).toContain('SameSite=Lax');
-    expect(rt).toContain('Path=/auth');
+    expect(rt).toContain('Path=/api/v1/auth');
     // access token in the body, refresh token never in the body
     expect(res.body.access).toBeDefined();
     expect(JSON.stringify(res.body)).not.toContain(rt.split(';')[0].slice(7));

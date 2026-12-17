@@ -1441,6 +1441,41 @@
   "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20Pajero%20Sport&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Mitsubishi Pajero",
+  "id": "mitsubishi-pajero",
+  "tier": "main",
+  "rank": 238,
+  "egyptRank": 145,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 21,
+   "textured": 10,
+   "dated": 12,
+   "underCap": 21
+  },
+  "examined": 5,
+  "breakdown": {
+   "other": 2,
+   "modified or performance variant, not the stock car": 3
+  },
+  "sample": [
+   {
+    "name": "Mitsubishi pajero 1998 4x4",
+    "reason": "broken geometry: the render is an empty white box, not a vehicle"
+   },
+   {
+    "name": "2000 Mitsubishi Pajero Sport Tuned",
+    "reason": "performance or modified variant, not the stock car"
+   },
+   {
+    "name": "Mitsubishi Pajero Montero Sport GT 2016",
+    "reason": "not car-shaped: bounding box 11.8x11.4x3.4 (length/width 1.04)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20Pajero&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Mitsubishi Attrage",
   "id": "mitsubishi-attrage",
   "tier": "main",
@@ -1553,6 +1588,32 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Suzuki%20Fronx&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Hyundai i10",
+  "id": "hyundai-i10",
+  "tier": "main",
+  "rank": 254,
+  "egyptRank": 147,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 14,
+   "textured": 10,
+   "dated": 9,
+   "underCap": 11
+  },
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2020 Hyundai Grand i10 NIOS",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (33.0 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Hyundai%20i10&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Hyundai i30",
@@ -2688,6 +2749,32 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Peugeot%203008&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Citroen C5 Aircross",
+  "id": "citroen-c5-aircross",
+  "tier": "main",
+  "rank": 428,
+  "egyptRank": 153,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 3,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 3
+  },
+  "examined": 1,
+  "breakdown": {
+   "scan or non-stock subject": 1
+  },
+  "sample": [
+   {
+    "name": "3D Scanned Citroën C5 Aircross (2017) [Free]",
+    "reason": "photogrammetry scan / rusty or abandoned subject, not a stock 3D model"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Citroen%20C5%20Aircross&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Citroen Ami",

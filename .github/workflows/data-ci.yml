@@ -14,6 +14,7 @@ on:
       - 'data/**'
       - 'packages/db/migrations/**'
       - 'scripts/ingestion/**'
+      - 'scripts/admin/**'
       - 'scripts/vdv/**'
       - 'scripts/ci/validate-data.ts'
       # The raw logs of this workflow's runs live here; a change to them re-runs
@@ -74,3 +75,15 @@ jobs:
       # has seen refuse anything.
       - run: pnpm validate:catalog
       - run: pnpm test:catalog
+      # WP43 (order 066): the review path, against the database rather than the files. The
+      # import writes the 301 catalogue models at `unverified`; the review pass promotes them
+      # through fn_approve_verified with a reviewer, a confidence of 95 or 90 and the evidence
+      # line as the reason; the gate then checks the result from the outside — every catalogue
+      # model verified and attributed, an audit row behind every verified row in every guarded
+      # table, and a plain UPDATE to `verified` refused with 42501. A green job here is the
+      # proof that `verified` on a catalogue row means a reviewer approved it, not that a
+      # script wrote a column.
+      - run: node packages/db/scripts/import-egypt-catalogue.mjs
+      - run: pnpm review:catalog --reviewer review@vision.internal --ensure-reviewer
+      - run: pnpm verify:review
+      - run: pnpm test:admin

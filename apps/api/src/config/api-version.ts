@@ -29,7 +29,7 @@ export const API_PREFIX = `api/${API_URL_VERSION}`;
 export const LEGACY_API_PREFIX = 'api';
 
 /** Routes served outside the versioned surface, by path without a leading slash. */
-export const UNVERSIONED_ROUTES: readonly string[] = ['health', 'metrics'];
+export const UNVERSIONED_ROUTES: readonly string[] = ['health', 'health/live', 'metrics'];
 
 /** The documentation routes under `/api`, which are not versioned and not redirected. */
 const DOCS_SEGMENTS: readonly string[] = ['docs'];
@@ -56,8 +56,22 @@ export function legacyRedirectTarget(originalUrl: string): string | null {
   const rest = path.slice(LEGACY_API_PREFIX.length + 2);
   const [segment] = rest.split('/');
   if (segment === 'v1') return null;
-  if (DOCS_SEGMENTS.includes(segment)) return null;
+  // `docs` covers /api/docs, /api/docs-json and /api/docs-yaml: the documentation of every
+  // version, which cannot belong to one of them.
+  if (DOCS_SEGMENTS.some((docs) => segment.startsWith(docs))) return null;
   return `/${API_PREFIX}/${rest}${query}`;
+}
+
+/**
+ * The path with the version segment removed, so a policy written against a route
+ * (`/auth/*` fails closed when the rate-limit store dies) keeps matching after the surface
+ * moved under the version. `/api/v1/auth/login` becomes `/auth/login`; an unversioned path is
+ * returned unchanged.
+ */
+export function unversionedPath(path: string): string {
+  const prefix = `/${API_PREFIX}`;
+  if (path === prefix || path === `${prefix}/`) return '/';
+  return path.startsWith(`${prefix}/`) ? path.slice(prefix.length) : path;
 }
 
 /**

@@ -2393,27 +2393,6 @@
         ]
       }
     },
-    "/api/v1/health/live": {
-      "get": {
-        "operationId": "HealthController_live",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Liveness: the process answers",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LivenessResponse"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "health"
-        ]
-      }
-    },
     "/api/v1/media": {
       "post": {
         "operationId": "MediaController_upload",
@@ -3499,12 +3478,33 @@
           "health"
         ]
       }
+    },
+    "/health/live": {
+      "get": {
+        "operationId": "HealthController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Liveness: the process answers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivenessResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
     }
   },
   "info": {
     "title": "Global Automotive Platform API",
     "description": "The routes this API serves today, generated from its controllers and DTOs. OpenAPI 3.1: a field that may be null is a type union with null, never a `nullable` flag.",
-    "version": "0.2.0",
+    "version": "1.0.0",
     "contact": {}
   },
   "tags": [],

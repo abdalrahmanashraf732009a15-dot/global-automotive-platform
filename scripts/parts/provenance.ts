@@ -122,6 +122,27 @@ export const SOURCES: readonly SourceDefinition[] = [
     },
   },
   {
+    key: 'ngk-catalogue-2026',
+    name: 'NGK Spark Plug & Glow Plug Catalogue 2026-2027 (Niterra)',
+    url: 'https://www.ngkntk.com/fileadmin/general_content_all_countries/catalogues/2026/ngk_catalogue_sparkplugglowplug_2026-2027_en.pdf',
+    notes:
+      'The manufacturer catalogue WP44 reads part numbers and applications from. Each row cites ' +
+      'the printed page it came from. It carries the part type, the stock number, the vehicle ' +
+      'manufacturer, the model series, the engine variant and the model years the plug is listed ' +
+      'for. It carries no price, no stock and no fitment for a vehicle it does not print.',
+    licence: {
+      licenseType: 'proprietary-source',
+      commercialUseAllowed: false,
+      modificationAllowed: false,
+      attributionRequired: true,
+      redistributionAllowed: false,
+      notes:
+        'Read as evidence that the part and the application exist, and as the source of the part ' +
+        'number, the model series and the model year. Facts are recorded; no page text, image or ' +
+        'logo is copied into the catalogue, and no page of the document is redistributed.',
+    },
+  },
+  {
     key: 'mitsubishi-eg-dealer-locator',
     name: 'Mitsubishi Egypt (Diamond Motors) - dealer locator',
     url: 'https://www.mitsubishimotors-eg.com/en/buy/dealer-locator',

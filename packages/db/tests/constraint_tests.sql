@@ -2,8 +2,8 @@
 -- v1.3.1 (test content unchanged since v1.2). Seeds minimal valid data, then proves each constraint REJECTS bad data and accepts good data.
 -- Output: table test_results (name, expected, passed). All rows must show passed = true.
 -- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus the rows two
--- tests insert directly (the partial-index test and the 0026 status-trail test). This file has 154
--- such calls, so 156 rows: grepping for the three helpers finds 154 calls and not 156 rows.
+-- tests insert directly (the partial-index test and the 0026 status-trail test). This file has 156
+-- such calls, so 158 rows: grepping for the three helpers finds 156 calls and not 158 rows.
 
 CREATE TABLE test_results (name text, expected text, passed boolean, reason text);
 
@@ -122,7 +122,7 @@ SELECT expect_reject('compatibility_records: no scope',
 SELECT expect_reject('compatibility_records: two scopes',
  $$INSERT INTO compatibility_records (product_id,generation_id,trim_id) VALUES ('40000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000004','30000000-0000-0000-0000-000000000007')$$);
 SELECT expect_accept('compatibility_records: exactly one scope',
- $$INSERT INTO compatibility_records (product_id,generation_id) VALUES ('40000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000004')$$);
+ $$INSERT INTO compatibility_records (product_id,generation_id,source_id,source_url,source_fetched_at) VALUES ('40000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=1','2026-12-16')$$);
 SELECT expect_reject('product_reviews: rating 0',
  $$INSERT INTO product_reviews (product_id,user_id,rating) VALUES ('40000000-0000-0000-0000-000000000003','00000000-0000-0000-0000-000000000001',0)$$);
 SELECT expect_reject('product_reviews: rating 6',
@@ -406,16 +406,29 @@ FROM (VALUES
 JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
 
 -- W1-W5 are verified for this generation; W6 is verified for a different one; W7 has none.
--- 0010 requires a verified row to name who verified it and when (ck_compat_verified_fields).
-INSERT INTO compatibility_records (product_id,generation_id) VALUES
- ('80000000-0000-0000-0000-000000000021','30000000-0000-0000-0000-000000000004'),
- ('80000000-0000-0000-0000-000000000022','30000000-0000-0000-0000-000000000004'),
- ('80000000-0000-0000-0000-000000000023','30000000-0000-0000-0000-000000000004'),
- ('80000000-0000-0000-0000-000000000024','30000000-0000-0000-0000-000000000004'),
- ('80000000-0000-0000-0000-000000000025','30000000-0000-0000-0000-000000000004'),
- ('80000000-0000-0000-0000-000000000026','80000000-0000-0000-0000-000000000001');
+-- 0010 requires a verified row to name who verified it and when (ck_compat_verified_fields),
+-- and 0028 requires a row above unverified to name its source, its page and the day it was read.
+INSERT INTO compatibility_records (product_id,generation_id,source_id,source_url,source_fetched_at) VALUES
+ ('80000000-0000-0000-0000-000000000021','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=21','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000022','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=22','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000023','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=23','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000024','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=24','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000025','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=25','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000026','80000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=26','2026-12-16');
 SELECT fn_approve_verified('compatibility_records', id, 90,
  '00000000-0000-0000-0000-000000000001','constraint-test fixture') FROM compatibility_records;
+
+-- 0028: a fitment above `unverified` names its source, the page it was read from and the
+-- day it was read. Both rows below are otherwise valid — one scope, a product that exists —
+-- so the only rule that can refuse them is ck_compat_provenance, and the needle proves it.
+SELECT expect_reject_msg('0028: a fitment above unverified with no source is refused',
+ $$INSERT INTO compatibility_records (product_id,generation_id,verification_status)
+   VALUES ('80000000-0000-0000-0000-000000000026','30000000-0000-0000-0000-000000000004','in_review')$$,
+ 'ck_compat_provenance');
+SELECT expect_reject_msg('0028: a fitment above unverified with a source but no page is refused',
+ $$INSERT INTO compatibility_records (product_id,generation_id,verification_status,source_id)
+   VALUES ('40000000-0000-0000-0000-000000000003','80000000-0000-0000-0000-000000000001','in_review','40000000-0000-0000-0000-0000000000aa')$$,
+ 'ck_compat_provenance');
 
 -- A product-backed option is a 'part' option that also names the product: the CHECK on
 -- customization_options has no product option_type, and it does not forbid product_id.
@@ -506,8 +519,10 @@ FROM (VALUES
 ) AS x(pid, code, num, txt)
 JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
 
-INSERT INTO compatibility_records (product_id,generation_id)
-SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid
+INSERT INTO compatibility_records (product_id,generation_id,source_id,source_url,source_fetched_at)
+SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid,
+       '40000000-0000-0000-0000-0000000000aa'::uuid,
+       'https://example.test/constraint-fixture#page=2', '2026-12-16'::date
 FROM (VALUES ('80000000-0000-0000-0000-000000000041'::uuid),
              ('80000000-0000-0000-0000-000000000042'::uuid),
              ('80000000-0000-0000-0000-000000000043'::uuid),

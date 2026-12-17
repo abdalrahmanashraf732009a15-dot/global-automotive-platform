@@ -38,6 +38,7 @@
     "test:ingestion": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/ingestion/*.test.ts ../../scripts/ingestion/pdf/*.test.ts",
     "test:images": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/images/tests/*.test.ts",
     "validate:image-registry": "pnpm --filter @gap/db exec tsx ../../scripts/validate-image-registry.ts",
+    "validate:parts": "pnpm --filter @gap/db exec tsx ../../scripts/parts/validate-parts.ts",
     "validate:licenses": "pnpm --dir packages/db exec tsx ../../scripts/validate-licenses.ts",
     "validate:all-data": "pnpm --filter @gap/db exec tsx ../../scripts/ci/validate-all-data.ts",
     "validate:all-data:check": "pnpm --filter @gap/db exec tsx ../../scripts/ci/validate-all-data.ts --check",

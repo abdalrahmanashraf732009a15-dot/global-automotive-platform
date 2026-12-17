@@ -1682,6 +1682,48 @@
       },
       "reviewed": false,
       "inspected_at": "2026-12-16T21:23:55.648Z"
+    },
+    {
+      "uid": "aff16ccc5954483784224bc4d776eccf",
+      "title": "Renault 12 Toros Sedan (1989) 1:24",
+      "source_url": "https://sketchfab.com/3d-models/renault-12-toros-sedan-1989-124-aff16ccc5954483784224bc4d776eccf",
+      "license_type": "CC0-1.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "realism",
+          "detail": "owner, 17 Dec 2026: \"they look like toys, not real cars\"; 1:24 hobby/print mesh. File removed from the repo, re-downloadable from source_url. Triangles 73016, sha256 414f0ffe66600a9e."
+        }
+      ]
+    },
+    {
+      "uid": "b659e65f80bb4cf38c6756b7cc9ee244",
+      "title": "Tofaş Şahin (Fiat 131) 1:24 — 3D Printable",
+      "source_url": "https://sketchfab.com/3d-models/tofas-sahin-fiat-131-124-3d-printable-b659e65f80bb4cf38c6756b7cc9ee244",
+      "license_type": "CC0-1.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "realism",
+          "detail": "owner, 17 Dec 2026: \"they look like toys, not real cars\"; 1:24 hobby/print mesh. File removed from the repo, re-downloadable from source_url. Triangles 61322, sha256 756cd23fbcff4ebc."
+        }
+      ]
+    },
+    {
+      "uid": "04355f610a4f4d01a0c85773c6018ab4",
+      "title": "Renault 5 (1972) 1:24 - High-Detail & STL",
+      "source_url": "https://sketchfab.com/3d-models/renault-5-1972-124-high-detail-stl-04355f610a4f4d01a0c85773c6018ab4",
+      "license_type": "CC0-1.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "realism",
+          "detail": "owner, 17 Dec 2026: \"they look like toys, not real cars\"; 1:24 hobby/print mesh. File removed from the repo, re-downloadable from source_url. Triangles 49676, sha256 7422d25be3456006."
+        }
+      ]
     }
   ]
 }

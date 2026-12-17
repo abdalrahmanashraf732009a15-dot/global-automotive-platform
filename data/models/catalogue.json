@@ -110,8 +110,13 @@
         "sourceTrust": 0,
         "brandRisk": 0
       },
-      "status": "accepted",
-      "reasons": [],
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "realism",
+          "detail": "rejected by the owner on 17 Dec 2026: \"they look like toys, not real cars\" - a 1:24 hobby/print mesh, not a car that reads as real at studio size; the GLB was removed from the repo and can be re-downloaded from its source_url"
+        }
+      ],
       "file": {
         "bytes": 2245508,
         "sha256": "414f0ffe66600a9e4eb26c43e7939f6d1fed0a244a8daea1b36014789d2e474f",
@@ -138,19 +143,21 @@
         "reason": "model year 1989; no catalogue row to match it against yet"
       },
       "reviewed": true,
-      "inspected_at": "2026-12-16T12:53:28.131Z"
+      "inspected_at": "2026-12-16T12:53:28.131Z",
+      "rejected_at": "2026-12-17",
+      "rejected_by": "owner (relayed by main agent)"
     },
     {
       "id": "sketchfab:b659e65f80bb4cf38c6756b7cc9ee244",
       "provider": "sketchfab",
       "uid": "b659e65f80bb4cf38c6756b7cc9ee244",
-      "title": "Tofa\u015f \u015eahin (Fiat 131) 1:24 \u2014 3D Printable",
+      "title": "Tofaş Şahin (Fiat 131) 1:24 — 3D Printable",
       "author": "Nozich",
       "author_url": "https://sketchfab.com/Nozich",
       "source_url": "https://sketchfab.com/3d-models/tofas-sahin-fiat-131-124-3d-printable-b659e65f80bb4cf38c6756b7cc9ee244",
       "license_type": "CC0-1.0",
       "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "\"Tofa\u015f \u015eahin (Fiat 131) 1:24 \u2014 3D Printable\" (https://sketchfab.com/3d-models/tofas-sahin-fiat-131-124-3d-printable-b659e65f80bb4cf38c6756b7cc9ee244) by Nozich, licensed CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/)",
+      "attribution": "\"Tofaş Şahin (Fiat 131) 1:24 — 3D Printable\" (https://sketchfab.com/3d-models/tofas-sahin-fiat-131-124-3d-printable-b659e65f80bb4cf38c6756b7cc9ee244) by Nozich, licensed CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/)",
       "model_year": 1988,
       "tags": [
         "stl",
@@ -175,8 +182,13 @@
         "sourceTrust": 0,
         "brandRisk": 0
       },
-      "status": "accepted",
-      "reasons": [],
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "realism",
+          "detail": "rejected by the owner on 17 Dec 2026: \"they look like toys, not real cars\" - a 1:24 hobby/print mesh, not a car that reads as real at studio size; the GLB was removed from the repo and can be re-downloaded from its source_url"
+        }
+      ],
       "file": {
         "bytes": 1936860,
         "sha256": "756cd23fbcff4ebcdf189401a027d8f3fbe748d3bb74c77d29f1cb8c6cf5eda5",
@@ -203,7 +215,9 @@
         "reason": "model year 1988; no catalogue row to match it against yet"
       },
       "reviewed": true,
-      "inspected_at": "2026-12-16T12:53:28.732Z"
+      "inspected_at": "2026-12-16T12:53:28.732Z",
+      "rejected_at": "2026-12-17",
+      "rejected_by": "owner (relayed by main agent)"
     },
     {
       "id": "sketchfab:04355f610a4f4d01a0c85773c6018ab4",
@@ -236,8 +250,13 @@
         "sourceTrust": 0,
         "brandRisk": 0
       },
-      "status": "accepted",
-      "reasons": [],
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "realism",
+          "detail": "rejected by the owner on 17 Dec 2026: \"they look like toys, not real cars\" - a 1:24 hobby/print mesh, not a car that reads as real at studio size; the GLB was removed from the repo and can be re-downloaded from its source_url"
+        }
+      ],
       "file": {
         "bytes": 1395440,
         "sha256": "7422d25be3456006ae7b9f172a8e17abf4ba20e5a127364f944a2c3786ef0128",
@@ -262,7 +281,9 @@
         "reason": "model year 1972; no catalogue row to match it against yet"
       },
       "reviewed": true,
-      "inspected_at": "2026-12-16T12:53:29.109Z"
+      "inspected_at": "2026-12-16T12:53:29.109Z",
+      "rejected_at": "2026-12-17",
+      "rejected_by": "owner (relayed by main agent)"
     }
   ]
 }

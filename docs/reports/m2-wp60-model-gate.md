@@ -244,3 +244,23 @@ refused at parse time so a typo cannot silently become a local path.
 
 Still assuming a local path: `MeasureRunner` (the measurement harness), which fetches the
 committed coupe on purpose. It is not the studio viewer and is left as it is.
+
+## Removal record: the three CC0 models, 17 Dec 2026
+
+The owner rejected these three on 17 Dec 2026 in his own words: **"they look like toys, not
+real cars"**. They were 1:24 hobby and 3D-print meshes, so they fail the realism criterion.
+Their GLBs were removed from `apps/web/public/models` - 5.58 MB that also pushed the static
+payload average past the 384 kB budget - and their catalogue rows now read `rejected`.
+
+This is a correction with a trail, not a quiet deletion: every one of them can be
+re-downloaded from the source below in a minute, and the reason and the decision are
+recorded here and in `data/models/rejections.json`.
+
+| Model                                      | Source                                                                                                 | Licence | Triangles | Why it was removed                                            |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------ | ------- | --------- | ------------------------------------------------------------- |
+| Renault 12 Toros Sedan (1989) 1:24         | https://sketchfab.com/3d-models/renault-12-toros-sedan-1989-124-aff16ccc5954483784224bc4d776eccf       | CC0-1.0 | 73,016    | owner: "they look like toys, not real cars" - 1:24 print mesh |
+| Tofaş Şahin (Fiat 131) 1:24 - 3D Printable | https://sketchfab.com/3d-models/tofas-sahin-fiat-131-124-3d-printable-b659e65f80bb4cf38c6756b7cc9ee244 | CC0-1.0 | 61,322    | owner: "they look like toys, not real cars" - 1:24 print mesh |
+| Renault 5 (1972) 1:24 - High-Detail & STL  | https://sketchfab.com/3d-models/renault-5-1972-124-high-detail-stl-04355f610a4f4d01a0c85773c6018ab4    | CC0-1.0 | 49,676    | owner: "they look like toys, not real cars" - 1:24 print mesh |
+
+The models that will actually ship come from the 1000-model catalogue work, with LODs and
+size caps. This branch is the studio and the pipeline; it is not where models land.

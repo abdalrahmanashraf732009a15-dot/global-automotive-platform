@@ -79,7 +79,7 @@ async function stageA(car) {
           size: arc.size || 0, textures: arc.textureCount || 0, texRes: arc.textureMaxResolution || 0,
         });
       }
-      await sleep(1500);
+      await sleep(1000);
     }
     st.candidates = [...seen.values()];
     st.status = 'searched';
@@ -243,7 +243,7 @@ async function stageB(m) {
       if (d.error && /40[13]/.test(d.error)) { m.awaitingFreshUrl = true; noteRateLimit(m); save(); return 'timeout'; }
       if (!d.error) noteDownloadOk();
       if (d.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); m.tried.push(c.uid); save(); await sleep(2000); continue; }
-      await sleep(2000);
+      await sleep(1200);
     }
     const ins = inspectGlb(glb);
     if (ins.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `bad glb: ${ins.error}` }); m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue; }
@@ -329,7 +329,7 @@ if (STAGE === 'A') {
     const r = await stageA(car);
     if (r === 'timeout') break;
     done++;
-    await sleep(2000);
+    await sleep(1200);
   }
 } else {
   const todo = Object.values(state.models)

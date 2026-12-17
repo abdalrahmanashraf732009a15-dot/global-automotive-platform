@@ -179,7 +179,10 @@ async function stageA(car) {
 }
 
 // ---------- stage B ----------
+const MIN_TRIS = 30000; // below this a car renders as a blocky toy, which the realism rule rejects
+
 function decide(ins, r) {
+  if (ins.tris < MIN_TRIS) return { ok: false, reason: `low-poly toy, ${ins.tris} triangles (under ${MIN_TRIS})` };
   if (!r || r.error) return { ok: false, reason: `render failed: ${String(r && r.error).slice(0, 120)}` };
   const h = r.hero || {}, i = r.inside || {};
   if (h.whiteFlat > 0.55) return { ok: false, reason: `flat white shell in the render (whiteFlat ${h.whiteFlat})` };

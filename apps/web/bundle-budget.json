@@ -25,6 +25,7 @@
     "/[locale]/services": 106,
     "/[locale]/sign-in": 119,
     "/[locale]/studio": 105,
+    "/[locale]/studio/build": 109,
     "/[locale]/studio/compare": 103,
     "/[locale]/studio/measure": 106,
     "/[locale]/terms": 103,

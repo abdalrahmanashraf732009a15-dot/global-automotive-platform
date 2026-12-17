@@ -8248,3 +8248,306 @@ body:has(.car-provenance) .site-foot {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* ------------------------------------------------------------------ build studio (WP46)
+
+   The configurator is a working screen: a stage and a panel beside it, on the site's
+   own tokens rather than the studio replica's dark application frame. Two columns on a
+   wide screen, one on a phone, and the stage keeps its own aspect so the car does not
+   reflow while a panel scrolls. */
+
+.studio-config {
+  display: block;
+  max-inline-size: 1360px;
+  margin-inline: auto;
+  padding: var(--gap-space-6) var(--gap-space-4) var(--gap-space-8);
+}
+
+.studio-build-head {
+  margin-block-end: var(--gap-space-5);
+}
+
+.studio-build-h1 {
+  margin: 0 0 var(--gap-space-2);
+  font: 700 var(--gap-text-2xl) var(--gap-font-ui);
+  color: var(--gap-fg);
+}
+
+.studio-build-intro {
+  margin: 0;
+  max-inline-size: 78ch;
+  color: var(--gap-fg-dim);
+  font: 400 var(--gap-text-base) var(--gap-font-ui);
+}
+
+.studio-build-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  gap: var(--gap-space-6);
+  align-items: start;
+}
+
+.studio-build-stage {
+  position: sticky;
+  inset-block-start: var(--gap-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-space-3);
+  min-inline-size: 0;
+}
+
+.studio-build-loading {
+  inline-size: 100%;
+  block-size: 420px;
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface-2);
+}
+
+.studio-build-view {
+  display: flex;
+  gap: var(--gap-space-2);
+}
+
+.studio-build-panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-space-5);
+  min-inline-size: 0;
+}
+
+.studio-build-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.studio-build-legend {
+  padding: 0;
+  margin-block-end: var(--gap-space-2);
+  font: 600 var(--gap-text-sm) var(--gap-font-ui);
+  color: var(--gap-fg);
+}
+
+.studio-build-hint {
+  margin: 0 0 var(--gap-space-2);
+  color: var(--gap-fg-dim);
+  font: 400 var(--gap-text-sm) var(--gap-font-ui);
+}
+
+.studio-build-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: var(--gap-space-2);
+}
+
+.studio-build-option {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-space-2);
+  min-block-size: 44px;
+  padding: var(--gap-space-2) var(--gap-space-3);
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font: 500 var(--gap-text-sm) var(--gap-font-ui);
+  text-align: start;
+  cursor: pointer;
+}
+
+.studio-build-option[data-checked='1'] {
+  border-color: var(--gap-accent-text);
+  box-shadow: inset 0 0 0 1px var(--gap-accent-text);
+}
+
+.studio-build-swatch {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--gap-line-strong);
+  flex: 0 0 auto;
+}
+
+.studio-build-option-note {
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-xs);
+}
+
+.studio-build-range {
+  inline-size: 100%;
+  max-inline-size: 320px;
+  accent-color: var(--gap-accent-text);
+}
+
+.studio-build-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: var(--gap-space-2) var(--gap-space-4);
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font: 600 var(--gap-text-sm) var(--gap-font-ui);
+  cursor: pointer;
+}
+
+.studio-build-action[aria-pressed='true'] {
+  border-color: var(--gap-accent-text);
+  color: var(--gap-accent-text);
+}
+
+.studio-build-action:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.studio-build-title {
+  margin: 0 0 var(--gap-space-2);
+  font: 600 var(--gap-text-lg) var(--gap-font-ui);
+  color: var(--gap-fg);
+}
+
+.studio-build-render-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-space-2);
+  margin-block-start: var(--gap-space-3);
+}
+
+.studio-build-render-image {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--gap-radius);
+  border: 1px solid var(--gap-line);
+}
+
+.studio-build-error {
+  margin: var(--gap-space-2) 0 0;
+  color: var(--gap-error);
+  font: 400 var(--gap-text-sm) var(--gap-font-ui);
+}
+
+.studio-build-compare-list {
+  margin: var(--gap-space-3) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-space-2);
+}
+
+.studio-build-compare-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--gap-space-2);
+  padding-block-end: var(--gap-space-2);
+  border-block-end: 1px solid var(--gap-line);
+  font: 400 var(--gap-text-sm) var(--gap-font-ui);
+}
+
+.studio-build-compare-row dt {
+  color: var(--gap-fg-dim);
+}
+
+.studio-build-compare-row dd {
+  margin: 0;
+  display: flex;
+  gap: var(--gap-space-2);
+  align-items: baseline;
+  color: var(--gap-fg);
+}
+
+.studio-build-compare-arrow {
+  color: var(--gap-fg-dim);
+}
+
+.studio-build-compare-legend {
+  margin: var(--gap-space-2) 0 0;
+  color: var(--gap-fg-dim);
+  font: 400 var(--gap-text-xs) var(--gap-font-ui);
+}
+
+.studio-build-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-2);
+}
+
+.studio-build-blocked-list,
+.studio-build-feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-space-2);
+}
+
+.studio-build-blocked-item,
+.studio-build-feature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--gap-space-2);
+  padding: var(--gap-space-2) 0;
+  border-block-end: 1px solid var(--gap-line);
+  font: 400 var(--gap-text-sm) var(--gap-font-ui);
+}
+
+.studio-build-blocked-label,
+.studio-build-feature-label {
+  color: var(--gap-fg);
+  font-weight: 600;
+}
+
+.studio-build-blocked-needs,
+.studio-build-feature-note {
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-xs);
+}
+
+.studio-build-feature-state {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--gap-accent-text);
+  flex: 0 0 auto;
+}
+
+.studio-build-feature-state[data-state='blocked'] {
+  background: var(--gap-fg-dim);
+}
+
+.studio-build-feature-badge {
+  margin-inline-start: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--gap-line-strong);
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-xs);
+}
+
+.studio-build-feature-badge[data-state='live'] {
+  border-color: var(--gap-accent-text);
+  color: var(--gap-accent-text);
+}
+
+@media (max-width: 960px) {
+  .studio-build-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-build-stage {
+    position: static;
+  }
+}
+
+/* The viewer's own grid puts the stage in one cell of an auto-placed grid; on the build
+   page the stage is the left column of the page's own grid, so it takes the cell whole. */
+.studio-build-stage .studio-viewer {
+  display: block;
+}
+.studio-build-stage .studio-viewer .studio-stage {
+  inline-size: 100%;
+  block-size: clamp(320px, 52vh, 560px);
+}

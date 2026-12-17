@@ -1617,5 +1617,109 @@
     "panelBuild": "Build",
     "panelCustomize": "Customize",
     "panelClose": "Close panel"
+  },
+  "studioBuild": {
+    "title": "Build studio",
+    "intro": "Choose the body, the wheels, the lighting and the interior, then export a render or share the link. A feature marked blocked has no licensed asset behind it yet, and the panel says what it needs.",
+    "viewerLabel": "Build studio 3D viewer",
+    "groups": {
+      "model": "Model",
+      "body": "Body colour",
+      "wheels": "Wheels",
+      "lighting": "Lighting",
+      "interior": "Interior colour",
+      "camera": "Camera"
+    },
+    "interiorNames": {
+      "obsidian": "Obsidian",
+      "slate": "Slate grey",
+      "sand": "Sand",
+      "tan": "Saddle tan",
+      "crimson": "Crimson",
+      "cream": "Cream"
+    },
+    "interiorShipped": "As shipped",
+    "exposureLabel": "Exposure",
+    "exposureValue": "Tone-mapping exposure {value}",
+    "inside": "Inside",
+    "outside": "Outside",
+    "insideUnavailable": "This model ships without interior geometry, so the interior views and the interior colour are off.",
+    "featureState": {
+      "live": "Live",
+      "blocked": "Blocked"
+    },
+    "featuresTitle": "The 20 studio features",
+    "featuresSummary": "Live means the renderer behind this page draws it. Blocked means the project has no asset for it, and the note says what would make it live.",
+    "featureNames": {
+      "view3d": "3D view",
+      "orbit360": "360 orbit",
+      "angles": "Camera angles",
+      "insideOutside": "Inside and outside",
+      "modelSwitch": "Model switch",
+      "bodyColours": "Body colours",
+      "wheels": "Wheels",
+      "lighting": "Lighting",
+      "interiorView": "Interior view",
+      "interiorColours": "Interior colours",
+      "tyres": "Tyres",
+      "bumpers": "Bumpers",
+      "grille": "Grille",
+      "spoiler": "Spoiler",
+      "bodyKits": "Body kits",
+      "seatsTrim": "Seats and trim",
+      "realisticRender": "Realistic render",
+      "saveDesign": "Save design",
+      "shareDesign": "Share design",
+      "compareOriginal": "Compare with the original"
+    },
+    "featureNotes": {
+      "tyres": "No licensed tyre geometry",
+      "bumpers": "No licensed part geometry with fitment data",
+      "grille": "No licensed part geometry with fitment data",
+      "spoiler": "No licensed part geometry with fitment data",
+      "bodyKits": "No licensed part geometry with fitment data",
+      "seatsTrim": "No separate seat or trim geometry"
+    },
+    "fieldNames": {
+      "model": "Model",
+      "paint": "Body colour",
+      "wheels": "Wheels",
+      "env": "Lighting",
+      "exposure": "Exposure",
+      "interiorColour": "Interior colour",
+      "camera": "Camera"
+    },
+    "blockedTitle": "Named in the order, not built",
+    "blockedNote": "These categories have no asset in the project. Each row says what is missing instead of offering a control that would change nothing.",
+    "blockedNeeds": {
+      "tyres": "A licensed tyre mesh with a sidewall profile and a fitment row per wheel size",
+      "partGeometry": "A licensed part mesh plus a fitment row naming the models that accept it",
+      "seatGeometry": "Separate seat and trim meshes with their own materials"
+    },
+    "compare": {
+      "title": "Original against modified",
+      "original": "Original",
+      "modified": "Modified",
+      "change": "Change",
+      "none": "This is the factory car: nothing has changed yet.",
+      "toggleOn": "Show the original",
+      "toggleOff": "Back to my build"
+    },
+    "render": {
+      "title": "Realistic render",
+      "label": "Render a PNG",
+      "busy": "Rendering",
+      "download": "Download the PNG",
+      "error": "The render did not come back. Try again.",
+      "fileName": "vision-studio-design.png"
+    },
+    "share": {
+      "title": "Save and share",
+      "save": "Save this design",
+      "saved": "Nothing saved in this browser yet.",
+      "share": "Copy the link",
+      "copied": "Link copied",
+      "count": "{count} designs saved in this browser"
+    }
   }
 }

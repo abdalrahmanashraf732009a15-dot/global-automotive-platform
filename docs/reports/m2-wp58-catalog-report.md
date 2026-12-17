@@ -93,13 +93,42 @@ Nothing merged, `main` untouched.
 
 12 of the 50 brands in the order have no model row, and 47 do. Eight brands beyond the order's list were added because they have their own Egyptian distributor page: KGM, Jetour, Forthing, Bestune, BAIC, SWM, Kaiyi, XPeng.
 
+## M2.5b gap: the twelve brands with no model row
+
+This is a declared gap, not a completed sweep. WP58b continues the work; nothing here was
+padded, guessed or re-scraped to hide it.
+
+| Brand      | Why it has no page                                                                    | What would close it                                                                          |
+| ---------- | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| Mazda      | no Egyptian distributor page exists; the only Mazda Egypt sites are used-car listings | a distributor site (Mazda Egypt is imported), or a dealer page that publishes a range        |
+| Infiniti   | infiniti-me.com covers the Middle East with no Egypt section                          | an Egyptian distributor page                                                                 |
+| Tesla      | Tesla publishes no Egyptian retail page; tesla-egypt.com is a third party             | an official Egyptian retail page, if Tesla opens one                                         |
+| Great Wall | greatwall.eg is the Haval range; no GWM/Tank/Poer range is published for Egypt        | a GWM-branded Egyptian page                                                                  |
+| Chrysler   | chryslergroupegypt.com is a stub with no model names                                  | a Stellantis page listing a Chrysler range for Egypt                                         |
+| GMC        | gmc-eg.com is a mining company, not the brand                                         | a GM Arabia GMC Egypt range page                                                             |
+| Dodge      | dodge.com.eg is a stub with no model names                                            | a Stellantis page listing a Dodge range for Egypt                                            |
+| Citroen    | 403 to this network and a crawl-infrastructure error through the fetch tool           | a readable citroen-eg.com page, or the distributor's own range page                          |
+| Ford       | fordegypt.com serves a client-rendered shell (3.8 kB, no names in the html)           | a rendered page or Ford's own API for the Egyptian range                                     |
+| Lexus      | lexus.com.eg is a client-rendered landing page in both languages                      | a server-rendered range page, or the model pages once enumerated                             |
+| OMODA      | omodajaecooeg.com is one page for both brands and prints only JAECOO models           | a separate OMODA range page                                                                  |
+| DFSK       | dfskegypt.com prints each model only inside a price line                              | a page that prints the model name on its own line, since a price may not enter the catalogue |
+
 ## Model years
 
-The page prints a model year on 5 of 301 models: GS4 MAX 2027, EMZOOM 2027, EMPOW 2027, Corolla 2026, Fortuner 2026. Nowhere else is a year written: `vehicle_models` has no year column (years live on `generations`/`production_years`, which this package does not create, because a generation code would be invented). The year is kept in the dataset where the page prints it and nowhere else.
+The page prints a model year on 5 of 301 models: GS4 MAX 2027, EMZOOM 2027, EMPOW 2027, Corolla 2026, Fortuner 2026. These five are the reviewer's confirmed figures from the Egyptian dealer pages and stay as they are. Nowhere else is a year written: `vehicle_models` has no year column (years live on `generations`/`production_years`, which this package does not create, because a generation code would be invented). The year is kept in the dataset where the page prints it and nowhere else.
+
+Duplicate nameplates are kept as the dealer writes them — `I30 Station Wagon`, `I30 FB`, `i30 HB`; `718`, `718 Cayman`, `718 Boxster`; `IONIQ 5 FL`, `IONIQ 5 N` — because normalising them belongs to a later variants layer, not to the models layer.
 
 ## What the package refuses to do
 
-- No price: not in a row, not in an evidence line (validate.ts rejects an evidence line carrying a currency amount), not in the importer.
+- No price: not in a row, not in an evidence line, not in the importer. `validate.ts` refuses
+  an evidence line that carries a currency amount _or_ a JSON `price`/`modelPrice` field, and
+  refuses a line that is a data payload at all (a line opening a JSON object). That rule exists
+  because of a real defect in the first push: three Nissan rows (SUNNY, SENTRA, MAGNITE) cited
+  the page's own JSON blob as their evidence line, and that blob carries nine dealer prices. The
+  rows now cite the bare lines the page prints (`SUNNY`, `SENTRA`, `MAGNITE`), the blob is not
+  used anywhere, and `tests/catalog.test.ts` pins the regression: that exact blob, offered as
+  evidence, has to be refused.
 - No trim, engine, power, torque, price, generation or body style: the file schema is closed and `body_style` is null on every row because no range page publishes one.
 - Nothing is verified: every row the importer writes is `unverified`, and no row claims a level.
 - No AI-generated or stock names: a name enters only if the dealer's own page prints it, and the evidence line is checked against the snapshot on every validate run.
@@ -123,6 +152,37 @@ reviewer wants that proved in CI, this step goes in the **Database** job right a
 What it would prove: the importer writes every one of the 301 models with a `source_id` and at
 `unverified`, and that a second run inserts nothing — the idempotence the script promises and
 that only a real database can show.
+
+## The gate's tests
+
+`pnpm test:catalog` runs `scripts/ingestion/egypt-catalog/tests/catalog.test.ts` — 17 tests, 5
+suites, all passing. They prove three things, each a failure this package actually had:
+
+- the robots.txt reader says no to the right pages: `*` is a wildcard, a trailing `$` anchors, a
+  longer `Allow` beats a shorter `Disallow`, and an empty file allows everything. The first
+  version treated `*` as a literal and refused three brands it should have read;
+- the catalogue on disk passes every rule at its real size (301 rows, 47 brands, 79 sources);
+- every rule refuses what it is for, one case per rule: a row with no source, a source not in the
+  registry, a name the snapshot does not print, evidence that is not in the snapshot, a price as
+  a currency amount, a price as a JSON field, a data payload offered as evidence, an unknown key,
+  a `body_style` nobody read, a year the evidence does not print, a duplicate slug, a package
+  under 300 models or 35 brands, and a row that claims a verification level in the file layer.
+
+## The Database job's own regeneration
+
+The Database job regenerates `packages/db/src/generated/db-types.ts` from the migrated schema and
+diffs it against the committed copy, so "regenerate after your migration" is proved by that job
+rather than by a hand-written file. It failed twice on this package before it passed, and both
+failures were mine: the first commit did not carry the four new `vehicle_models` columns at all,
+the second carried the columns but not the two column comments kysely-codegen copies into the
+interface. On head 6bd563b2 the step `git diff --exit-code packages/db/src/generated/db-types.ts`
+passes, which is the regeneration matching the committed file.
+
+## CI
+
+`validate:catalog` and `test:catalog` now run in the Data CI `validate` job, after the existing
+gate. That is the one workflow change this package makes, it was asked for by order 062, and no
+job name changed.
 
 ## Local verification
 

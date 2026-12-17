@@ -18,8 +18,9 @@
  *   4. a field this package did not read: price, trim, engine, power, a generation code. The
  *      file schema is closed to the models layer, so an invented attribute fails here rather
  *      than in review.
- *   5. a price anywhere in an evidence line. The order forbids prices in the catalogue, and an
- *      evidence line is the one place a price could slip in from the page.
+ *   5. a price anywhere in an evidence line — a currency amount or a JSON `price`/`modelPrice`
+ *      field — and a line that is a data payload rather than the page printing a name. The order forbids prices in the catalogue, and an evidence line is the one place a
+ *      price could slip in from the page without being a price column.
  *   6. two rows claiming one slug, or one (brand, name) — the catalogue's own uniqueness.
  *   7. a model year outside 2023–2027, or a year on a row whose evidence does not print it.
  *   8. fewer models or brands than the order asks for.
@@ -44,6 +45,25 @@ export const MODEL_KEYS = new Set([
 export const BRAND_KEYS = new Set(['brand', 'manufacturer', 'market', 'models']);
 export const EVIDENCE_KINDS = new Set(['page_heading', 'page_line', 'page_title']);
 export const PRICE_PATTERN = /(\d[\d,.]*\s*(EGP|USD|EUR|SAR|AED)|\b(EGP|USD|EUR|SAR|AED)\s*\d)/i;
+/**
+ * A price can also arrive without a currency next to it: the Nissan Egypt page publishes one
+ * JSON blob per model whose `modelPrice` is the dealer's number, and a naive evidence pick
+ * landed on that blob for three rows. A line carrying a price field is refused for the same
+ * reason a line carrying "EGP" is.
+ */
+export const PRICE_FIELD_PATTERN = /"(modelPrice|price|msrp|priceDisclaimer)"\s*:/i;
+/**
+ * A line that opens a JSON object is a data payload, not the page printing a model name: the
+ * Nissan Egypt blob starts `{"new-juke":{...`. This is the rule the price rule cannot cover on
+ * its own, because a payload can carry data other than prices.
+ */
+export const DATA_BLOB_PATTERN = /\{"/;
+/**
+ * A name line is a line: a heading, a nav label, a sentence of prose. This is a backstop far
+ * above the longest such line in the catalogue (548 characters, a Mercedes paragraph naming
+ * three saloons) and far below any payload.
+ */
+export const MAX_EVIDENCE_LENGTH = 1000;
 export const YEAR_MIN = 2023;
 export const YEAR_MAX = 2027;
 
@@ -188,8 +208,14 @@ export function validate(
       }
       if (!normalise(row.evidence).includes(normalise(row.name)))
         rowProblems.push(`${where}: the evidence line does not print the name`);
-      if (PRICE_PATTERN.test(row.evidence))
+      if (PRICE_PATTERN.test(row.evidence) || PRICE_FIELD_PATTERN.test(row.evidence))
         rowProblems.push(`${where}: the evidence line carries a price`);
+      if (DATA_BLOB_PATTERN.test(row.evidence))
+        rowProblems.push(`${where}: the evidence line is a data payload, not a printed name line`);
+      if ((row.evidence ?? '').length > MAX_EVIDENCE_LENGTH)
+        rowProblems.push(
+          `${where}: the evidence line is ${row.evidence.length} characters, too long to be a name line`,
+        );
       if (row.evidence_kind === 'page_heading' && !row.evidence.startsWith('#'))
         rowProblems.push(`${where}: a heading evidence line has to be a heading`);
       if (row.model_year !== undefined) {

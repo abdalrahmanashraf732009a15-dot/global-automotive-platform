@@ -67,3 +67,10 @@ jobs:
       - run: pnpm exec tsx scripts/ingestion/validate-data.ts
       # The gate this workflow exists for.
       - run: pnpm exec tsx scripts/ci/validate-data.ts
+      # WP58 (order 062): the Egyptian catalogue's own gate. Files only, no database: every
+      # model row cites a page, the name is printed on the evidence line it cites, no price or
+      # data payload in an evidence line, 300+ models from 35+ brands, nothing marked verified.
+      # Its tests come with it, because a gate whose rules are not exercised is a gate nobody
+      # has seen refuse anything.
+      - run: pnpm validate:catalog
+      - run: pnpm test:catalog

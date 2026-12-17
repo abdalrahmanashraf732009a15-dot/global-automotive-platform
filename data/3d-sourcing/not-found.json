@@ -1061,6 +1061,32 @@
   "search": "https://sketchfab.com/search?type=models&q=Nissan%20Kicks&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Kia Seltos",
+  "id": "kia-seltos",
+  "tier": "main",
+  "rank": 74,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 7,
+   "textured": 6,
+   "dated": 6,
+   "underCap": 6
+  },
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2021 Kia Seltos SX",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (16.5 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Kia%20Seltos&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Hyundai Creta",
   "id": "hyundai-creta",
   "tier": "main",

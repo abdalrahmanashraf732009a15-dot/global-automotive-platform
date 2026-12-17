@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 41,
+ "count": 43,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -16606,6 +16606,163 @@
    ]
   },
   {
+   "id": "audi-a3--new",
+   "kind": "vehicle",
+   "car": "Audi A3",
+   "tier": "main",
+   "generation": "new",
+   "years": "2022-2022",
+   "generationSource": "source page: \"Audi A3 2022 Audi A3 2022 motor audi motor a3 engine car\"",
+   "render": "renders/audi-a3--new_hero.jpg",
+   "interiorRender": "renders/audi-a3--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/5856963f5c664e01b3181eaa75523f5f",
+   "sha256": "57bbe58bd4450327fff5a620227ea5956122721d3d7cf0290a72f5f49f3f5c29",
+   "full": {
+    "file": "audi-a3--new.full.glb",
+    "bytes": 3174920,
+    "sha256": "57bbe58bd4450327fff5a620227ea5956122721d3d7cf0290a72f5f49f3f5c29"
+   },
+   "attribution": "\"Audi A3 2022\" (https://sketchfab.com/models/5856963f5c664e01b3181eaa75523f5f) by smussull, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "5856963f5c664e01b3181eaa75523f5f",
+    "url": "https://sketchfab.com/models/5856963f5c664e01b3181eaa75523f5f",
+    "author": "smussull",
+    "name": "Audi A3 2022",
+    "bytes": 6394472,
+    "triangles": 84702,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "audi-a3--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/audi-a3--new.high.glb",
+     "bytes": 1033976,
+     "triangles": 42351,
+     "sourceTriangles": 84702,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "defaultMaterial",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.627,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.627,
+       3.04,
+       2.249
+      ],
+      "size": [
+       3.255,
+       3.04,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       1.52,
+       0
+      ]
+     },
+     "sha256": "aa919d8cd69612f16e2ad00df00f0eb2eb112171a08c13d554bfb4f4f0af0465"
+    },
+    {
+     "level": 1,
+     "file": "audi-a3--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/audi-a3--new.medium.glb",
+     "bytes": 417412,
+     "triangles": 12705,
+     "sourceTriangles": 42351,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "defaultMaterial",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.627,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.627,
+       3.04,
+       2.249
+      ],
+      "size": [
+       3.255,
+       3.04,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       1.52,
+       0
+      ]
+     },
+     "sha256": "bcdf6dec1d958942c5b759be1747b3b7a6db5c96c47641728aa797d94cb9659a"
+    },
+    {
+     "level": 2,
+     "file": "audi-a3--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/audi-a3--new.low.glb",
+     "bytes": 222756,
+     "triangles": 5373,
+     "sourceTriangles": 12705,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "defaultMaterial",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.624,
+       0,
+       -2.222
+      ],
+      "max": [
+       1.627,
+       3.034,
+       2.242
+      ],
+      "size": [
+       3.25,
+       3.034,
+       4.464
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.002,
+       1.517,
+       0.01
+      ]
+     },
+     "sha256": "3e5e756202601c5f5f48a065e57872af33694ba63a0f56a89e7e1df88316e992"
+    }
+   ]
+  },
+  {
    "id": "peugeot-508--single",
    "kind": "vehicle",
    "car": "Peugeot 508",
@@ -18321,6 +18478,295 @@
       ]
      },
      "sha256": "b7c1fc0b6676ed6491f9f89fff53d6cfd29f3502b18eef5664f9f2803b7ca96f"
+    }
+   ]
+  },
+  {
+   "id": "seat-leon--single-a",
+   "kind": "vehicle",
+   "car": "Seat Leon",
+   "tier": "main",
+   "generation": "single",
+   "years": "2003-2003",
+   "generationSource": "source page: \"2003 Seat Leon Cupra R  \"",
+   "render": "renders/seat-leon--single-a_hero.jpg",
+   "interiorRender": "renders/seat-leon--single-a_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/35de0f788aa04ce5b9ebb390781645f1",
+   "sha256": "1d2f0df49f1df3544861490b13511851e244fb9e0a386184b9e0f92dcb4f1320",
+   "full": {
+    "file": "seat-leon--single-a.full.glb",
+    "bytes": 14286420,
+    "sha256": "1d2f0df49f1df3544861490b13511851e244fb9e0a386184b9e0f92dcb4f1320"
+   },
+   "attribution": "\"2003 Seat Leon Cupra R\" (https://sketchfab.com/models/35de0f788aa04ce5b9ebb390781645f1) by supercarmodels, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "35de0f788aa04ce5b9ebb390781645f1",
+    "url": "https://sketchfab.com/models/35de0f788aa04ce5b9ebb390781645f1",
+    "author": "supercarmodels",
+    "name": "2003 Seat Leon Cupra R",
+    "bytes": 14286420,
+    "triangles": 258158,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "seat-leon--single-a.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/seat-leon--single-a.high.glb",
+     "bytes": 3997512,
+     "triangles": 129005,
+     "sourceTriangles": 258158,
+     "primitives": 12,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.454,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.453,
+       1.559,
+       2.25
+      ],
+      "size": [
+       2.906,
+       1.559,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.78,
+       0
+      ]
+     },
+     "sha256": "f9fde5bd327b026a94ba1dc0d419bf00095297edf9f94211ea5ba15f651ff5e6"
+    },
+    {
+     "level": 1,
+     "file": "seat-leon--single-a.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/seat-leon--single-a.medium.glb",
+     "bytes": 2239176,
+     "triangles": 60755,
+     "sourceTriangles": 129005,
+     "primitives": 12,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.453,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.45,
+       1.559,
+       2.249
+      ],
+      "size": [
+       2.903,
+       1.559,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.78,
+       -0.001
+      ]
+     },
+     "sha256": "1ba5fe5f14b844635b5cf2dee7647f500ac14e658a2d1c2e1f53bf409bd342ad"
+    },
+    {
+     "level": 2,
+     "file": "seat-leon--single-a.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/seat-leon--single-a.low.glb",
+     "bytes": 1862140,
+     "triangles": 51372,
+     "sourceTriangles": 60755,
+     "primitives": 12,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.443,
+       0,
+       -2.227
+      ],
+      "max": [
+       1.452,
+       1.55,
+       2.223
+      ],
+      "size": [
+       2.895,
+       1.55,
+       4.451
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.004,
+       0.775,
+       -0.002
+      ]
+     },
+     "sha256": "be3161cf648f0c26a9480c2f290fa384fce25033c03b4fb4e9f091502d824224"
     }
    ]
   },

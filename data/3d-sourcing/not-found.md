@@ -1,8 +1,8 @@
 # Not found / rejected
 
-Generated 2026-12-17T11:27:27.972Z
+Generated 2026-12-17T11:32:36.724Z
 
-153 rows
+157 rows
 
 ## Alfa Romeo 156 — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
@@ -445,6 +445,12 @@ Generated 2026-12-17T11:27:27.972Z
 - screened out before download: 4 geometry-only, 2 over the 60 MB cap
 - pages reviewed: https://sketchfab.com/search?type=models&q=Mercedes-Benz%20GLB&downloadable=true&sort_by=-likeCount
 
+## Mercedes-Benz GLS — single (2022-2022)
+- reason: all 1 tried candidates failed the four rules
+- candidates tried:
+  - 2022 Mercedes-Benz AMG GLS 63: performance or modified variant, not the stock car
+- pages reviewed: https://sketchfab.com/models/d6d814e099914c5c84a3a8635fad4bb2
+
 ## Mercedes-Benz S-Class — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Mercedes-Benz%20S-Class&downloadable=true&sort_by=-likeCount
@@ -651,6 +657,33 @@ Generated 2026-12-17T11:27:27.972Z
 ## Suzuki S-Cross — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Suzuki%20S-Cross&downloadable=true&sort_by=-likeCount
+
+## Suzuki Swift — verified-2022 (2022-2022)
+- reason: all 6 tried candidates failed the four rules
+- candidates tried:
+  - Suzuki Swift Sport: over the 60 MB raw cap (92 MB)
+  - 2022 Maruti Suzuki Swift Dzire: generation mismatch: source is Swift Dzire (2017-2022) - المصدر سويفت دزاير (سيدان) مش السويفت الهاتشباك
+  - 2022_maruti_suzuki_swift_dzire: generation ambiguous: the source page states no model year and no generation/chassis code
+  - 2022 Suzuki Swift: livery / sponsor / decal names in the mesh
+  - 2022 Suzuki Swift: geometry only: 0 textures, 0 textured materials
+  - 2022 Suzuki Swift: geometry only: 37 textures, 0 textured materials
+- pages reviewed: https://sketchfab.com/models/cfba568fdc6f45fca3c2ca4bb7e4dee2 , https://sketchfab.com/models/95451c00cb2d48778f67d798167e7237 , https://sketchfab.com/models/fe559aa77c624401b4ed9c3db0e39b4e , https://sketchfab.com/models/ee9bcbc912e6455cbe10a63ff89edd0a , https://sketchfab.com/models/aae3db752be44a60aa25d61ac2a1201c , https://sketchfab.com/models/fbd46d92dcfd4cf987bdeb366fa1866c , https://sketchfab.com/models/498108571dfb4fbc8f963401d755a1a5 , https://sketchfab.com/models/218c3c0c6afd4d0eb343bd50d8868fd0
+
+## Suzuki Swift — single (2022-2022)
+- reason: all 3 tried candidates failed the four rules
+- candidates tried:
+  - 2022_maruti_suzuki_swift_dzire: generation ambiguous: the source page states no model year and no generation/chassis code
+  - 2022 Suzuki Swift: livery / sponsor / decal names in the mesh
+  - 2022 Suzuki Swift: geometry only: 37 textures, 0 textured materials
+- pages reviewed: https://sketchfab.com/models/ee9bcbc912e6455cbe10a63ff89edd0a , https://sketchfab.com/models/fbd46d92dcfd4cf987bdeb366fa1866c , https://sketchfab.com/models/fe559aa77c624401b4ed9c3db0e39b4e
+
+## Suzuki Swift Mk2 — single (2022-2022)
+- reason: all 3 tried candidates failed the four rules
+- candidates tried:
+  - 2022 Maruti Suzuki Swift Dzire: generation mismatch: the source page states no code and 2008/2022, the row needs MK2
+  - 2022 Suzuki Swift: generation mismatch: the source page states no code and 2022, the row needs MK2
+  - 2022 Suzuki Swift: generation mismatch: the source page states no code and 2022, the row needs MK2
+- pages reviewed: https://sketchfab.com/models/95451c00cb2d48778f67d798167e7237 , https://sketchfab.com/models/ee9bcbc912e6455cbe10a63ff89edd0a , https://sketchfab.com/models/fbd46d92dcfd4cf987bdeb366fa1866c
 
 ## Tata Nexon — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab

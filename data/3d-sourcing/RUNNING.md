@@ -86,3 +86,17 @@ Working dir: `/home/sandbox/work/3d` (workspace box). Repo clone: `/home/sandbox
 - porsche-macan--single (Macan I facelift 2022 GTS) vs porsche-macan--single-a (2020 Macan) - same generation.
 - mitsubishi-eclipse-cross--single (GK facelift) vs --single-a (2024 GLX) - same generation.
 Rule to apply: for one carId, keep the slot whose source states the more specific generation (chassis code in title/desc) and reopen the other with the reason "duplicate generation: same generation as <kept slot>".
+
+## Next lever: candidate supply (run this before more drain cycles)
+The drain has hit diminishing returns: with the generation gate live, most remaining candidates in the
+pre-gate pools close as "no compliant model" (30 slots so far) and the accept rate fell to about one per
+three cycles. The pool itself is now the bottleneck, not the download budget.
+
+Expansion pass (owner-authorised after the current slots close):
+1. Build an alias/code table for every car with no accepted model: chassis codes (AE92, AE101, W201, E30,
+   B13, 8V, 4L, PO536...), alternate marque spellings (Mercedes/Mercedes-Benz, VW/Volkswagen,
+   Chevy/Chevrolet), local Egyptian names (SW4, Elantra HD, Sunny N16/N17, Verna, Lancer EX).
+2. For each closed or no_candidate car, add 2-3 queries built from that table plus the row's year, then
+   re-open the car (status pending, candidates cleared) so stage A searches again.
+3. Keep the same gates: any candidate whose own page does not state the model year or a generation code is
+   rejected before a download call.

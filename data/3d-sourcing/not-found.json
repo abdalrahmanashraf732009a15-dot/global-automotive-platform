@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T11:27:27.972Z",
- "count": 153,
+ "generated_at": "2026-12-17T11:32:36.724Z",
+ "count": 157,
  "rows": [
   {
    "car": "Ford F-Series",
@@ -144,6 +144,86 @@
     {
      "name": "2024 BMW X3 M40i",
      "reason": "generation mismatch: source is G08 LCI M40i (2021-2024) - المصدر G08 M40i وهو نفس جيل الـ2020 المقبول، والصف الجديد عايز G45",
+     "weight": false
+    }
+   ]
+  },
+  {
+   "car": "Suzuki Swift",
+   "generation": "verified-2022",
+   "years": "2022-2022",
+   "status": "rejected",
+   "reason": "all 6 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/cfba568fdc6f45fca3c2ca4bb7e4dee2",
+    "https://sketchfab.com/models/95451c00cb2d48778f67d798167e7237",
+    "https://sketchfab.com/models/fe559aa77c624401b4ed9c3db0e39b4e",
+    "https://sketchfab.com/models/ee9bcbc912e6455cbe10a63ff89edd0a",
+    "https://sketchfab.com/models/aae3db752be44a60aa25d61ac2a1201c",
+    "https://sketchfab.com/models/fbd46d92dcfd4cf987bdeb366fa1866c",
+    "https://sketchfab.com/models/498108571dfb4fbc8f963401d755a1a5",
+    "https://sketchfab.com/models/218c3c0c6afd4d0eb343bd50d8868fd0"
+   ],
+   "models": [
+    {
+     "name": "Suzuki Swift Sport",
+     "reason": "over the 60 MB raw cap (92 MB)",
+     "weight": true
+    },
+    {
+     "name": "2022 Maruti Suzuki Swift Dzire",
+     "reason": "generation mismatch: source is Swift Dzire (2017-2022) - المصدر سويفت دزاير (سيدان) مش السويفت الهاتشباك",
+     "weight": false
+    },
+    {
+     "name": "2022_maruti_suzuki_swift_dzire",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    },
+    {
+     "name": "2022 Suzuki Swift",
+     "reason": "livery / sponsor / decal names in the mesh",
+     "weight": false
+    },
+    {
+     "name": "2022 Suzuki Swift",
+     "reason": "geometry only: 0 textures, 0 textured materials",
+     "weight": false
+    },
+    {
+     "name": "2022 Suzuki Swift",
+     "reason": "geometry only: 37 textures, 0 textured materials",
+     "weight": false
+    }
+   ]
+  },
+  {
+   "car": "Suzuki Swift",
+   "generation": "single",
+   "years": "2022-2022",
+   "status": "rejected",
+   "reason": "all 3 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/ee9bcbc912e6455cbe10a63ff89edd0a",
+    "https://sketchfab.com/models/fbd46d92dcfd4cf987bdeb366fa1866c",
+    "https://sketchfab.com/models/fe559aa77c624401b4ed9c3db0e39b4e"
+   ],
+   "models": [
+    {
+     "name": "2022_maruti_suzuki_swift_dzire",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    },
+    {
+     "name": "2022 Suzuki Swift",
+     "reason": "livery / sponsor / decal names in the mesh",
+     "weight": false
+    },
+    {
+     "name": "2022 Suzuki Swift",
+     "reason": "geometry only: 37 textures, 0 textured materials",
      "weight": false
     }
    ]
@@ -1264,6 +1344,24 @@
    "models": []
   },
   {
+   "car": "Mercedes-Benz GLS",
+   "generation": "single",
+   "years": "2022-2022",
+   "status": "rejected",
+   "reason": "all 1 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/d6d814e099914c5c84a3a8635fad4bb2"
+   ],
+   "models": [
+    {
+     "name": "2022 Mercedes-Benz AMG GLS 63",
+     "reason": "performance or modified variant, not the stock car",
+     "weight": false
+    }
+   ]
+  },
+  {
    "car": "Mercedes-Benz EQE",
    "generation": "-",
    "years": "-",
@@ -2335,6 +2433,36 @@
     {
      "name": "Seat Ibiza MK3 Cupra 2006",
      "reason": "already used for another model",
+     "weight": false
+    }
+   ]
+  },
+  {
+   "car": "Suzuki Swift Mk2",
+   "generation": "single",
+   "years": "2022-2022",
+   "status": "rejected",
+   "reason": "all 3 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/95451c00cb2d48778f67d798167e7237",
+    "https://sketchfab.com/models/ee9bcbc912e6455cbe10a63ff89edd0a",
+    "https://sketchfab.com/models/fbd46d92dcfd4cf987bdeb366fa1866c"
+   ],
+   "models": [
+    {
+     "name": "2022 Maruti Suzuki Swift Dzire",
+     "reason": "generation mismatch: the source page states no code and 2008/2022, the row needs MK2",
+     "weight": false
+    },
+    {
+     "name": "2022 Suzuki Swift",
+     "reason": "generation mismatch: the source page states no code and 2022, the row needs MK2",
+     "weight": false
+    },
+    {
+     "name": "2022 Suzuki Swift",
+     "reason": "generation mismatch: the source page states no code and 2022, the row needs MK2",
      "weight": false
     }
    ]

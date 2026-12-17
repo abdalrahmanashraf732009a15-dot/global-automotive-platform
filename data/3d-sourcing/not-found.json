@@ -1849,6 +1849,32 @@
   "search": "https://sketchfab.com/search?type=models&q=Porsche%20959&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Ferrari Purosangue",
+  "id": "ferrari-purosangue",
+  "tier": "main",
+  "rank": 130,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 4,
+   "textured": 4,
+   "dated": 4,
+   "underCap": 4
+  },
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2022 Ferrari Purosangue",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (32.9 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Ferrari%20Purosangue&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Lamborghini Huracan",
   "id": "lamborghini-huracan",
   "tier": "main",

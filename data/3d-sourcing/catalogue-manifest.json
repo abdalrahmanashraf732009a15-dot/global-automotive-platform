@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 96,
+ "count": 97,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -21318,6 +21318,399 @@
       ]
      },
      "sha256": "2e0b85582009ef067ab06bc8afdef82ca787ba2667d0079fc7fe4d51e2f87a26"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-sf90-stradale--single",
+   "kind": "vehicle",
+   "car": "Ferrari SF90 Stradale",
+   "tier": "main",
+   "generation": "SF90",
+   "years": "2020-2020",
+   "generationSource": "source page: \"2020 Ferrari SF90 Stradale Xpeng China ferrari tesla\"",
+   "render": "renders/ferrari-sf90-stradale--single_hero.jpg",
+   "interiorRender": "renders/ferrari-sf90-stradale--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/44b4539409cd4b94bf4d52a1f1616bbd",
+   "sha256": "7d2f16904d50713c83bd0851a3c75190ae02d038763ae2c9897d46300efdf9e1",
+   "full": {
+    "file": "ferrari-sf90-stradale--single.full.glb",
+    "bytes": 19501184,
+    "sha256": "7d2f16904d50713c83bd0851a3c75190ae02d038763ae2c9897d46300efdf9e1"
+   },
+   "attribution": "\"2020 Ferrari SF90 Stradale\" (https://sketchfab.com/models/44b4539409cd4b94bf4d52a1f1616bbd) by homicivan53, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "44b4539409cd4b94bf4d52a1f1616bbd",
+    "url": "https://sketchfab.com/models/44b4539409cd4b94bf4d52a1f1616bbd",
+    "author": "homicivan53",
+    "name": "2020 Ferrari SF90 Stradale",
+    "bytes": 19501184,
+    "triangles": 250185,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ferrari-sf90-stradale--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-sf90-stradale--single.high.glb",
+     "bytes": 4338396,
+     "triangles": 125500,
+     "sourceTriangles": 250185,
+     "primitives": 21,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_74",
+       "role": "other"
+      },
+      {
+       "name": "Object_1589",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.06,
+       0,
+       -2.249
+      ],
+      "max": [
+       1.059,
+       1.163,
+       2.249
+      ],
+      "size": [
+       2.119,
+       1.163,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.582,
+       0
+      ]
+     },
+     "sha256": "5a84c742b74560909fe2d1bf11ffb8320da026560181ccd9e3bfe1435aaccbd6"
+    },
+    {
+     "level": 1,
+     "file": "ferrari-sf90-stradale--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-sf90-stradale--single.medium.glb",
+     "bytes": 2166432,
+     "triangles": 46621,
+     "sourceTriangles": 125500,
+     "primitives": 21,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_74",
+       "role": "other"
+      },
+      {
+       "name": "Object_1589",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.059,
+       0.004,
+       -2.247
+      ],
+      "max": [
+       1.06,
+       1.163,
+       2.249
+      ],
+      "size": [
+       2.118,
+       1.159,
+       4.496
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.583,
+       0.001
+      ]
+     },
+     "sha256": "e8162aeb324e81ca8ebe082f1a3c8c15e4fbdc1f1b0983a2d890a3adf2ad7fd1"
+    },
+    {
+     "level": 2,
+     "file": "ferrari-sf90-stradale--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-sf90-stradale--single.low.glb",
+     "bytes": 1782292,
+     "triangles": 37680,
+     "sourceTriangles": 46621,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_74",
+       "role": "other"
+      },
+      {
+       "name": "Object_1589",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.059,
+       0.009,
+       -2.248
+      ],
+      "max": [
+       1.059,
+       1.146,
+       2.248
+      ],
+      "size": [
+       2.118,
+       1.137,
+       4.496
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.578,
+       0
+      ]
+     },
+     "sha256": "b0670322fcd6ac2c6291a8e781bc70313557ba048f135b3e179e38e2323874e8"
     }
    ]
   },

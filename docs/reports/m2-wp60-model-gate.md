@@ -33,12 +33,12 @@ criterion 2. They are 1:24 hobby and 3D-print meshes: thick panel gaps, flat pai
 simplified surfaces. The Porsche 992 GT3 R also fails criterion 1 outright, being a
 race car with a sponsor livery.
 
-| Model | Licence | Why it fails the new bar |
-|---|---|---|
-| Renault 12 Toros Sedan (1989) 1:24 | CC0-1.0 | realism: 1:24 print mesh |
-| Tofas Sahin (Fiat 131) 1:24 | CC0-1.0 | realism: 1:24 print mesh |
-| Renault 5 (1972) 1:24 | CC0-1.0 | realism: 1:24 print mesh |
-| 2024 Porsche 992 GT3 R | CC-BY-4.0 | stock: race car, sponsor livery; and not visually reviewed |
+| Model                              | Licence   | Why it fails the new bar                                   |
+| ---------------------------------- | --------- | ---------------------------------------------------------- |
+| Renault 12 Toros Sedan (1989) 1:24 | CC0-1.0   | realism: 1:24 print mesh                                   |
+| Tofas Sahin (Fiat 131) 1:24        | CC0-1.0   | realism: 1:24 print mesh                                   |
+| Renault 5 (1972) 1:24              | CC0-1.0   | realism: 1:24 print mesh                                   |
+| 2024 Porsche 992 GT3 R             | CC-BY-4.0 | stock: race car, sponsor livery; and not visually reviewed |
 
 Under the owner's rule the honest count on this branch is **0 accepted models**. The
 catalogue rows are left exactly as they are for now: this file changes the rule and the
@@ -53,29 +53,29 @@ Queries, each run against all three licences, 24 results per call: `car`, `sedan
 `hatchback`, `pickup truck`, `classic car`, `car interior`, `realistic car`, `coupe`,
 `van`. That is 30 searches.
 
-| Stage | Count |
-|---|---|
-| Unique downloadable results across the 30 searches | 392 |
-| Whose name or tags read as a car (after dropping fantasy, cartoon, low-poly and scenery) | 158 |
-| Of those, with 60 or more likes | 111 |
-| Downloaded and inspected with `scripts/models/glb.mjs` | 24 (2 more hit the download endpoint's 429 and were not retried) |
-| Rendered and judged by eye (three-quarter front, neutral background) | 20 |
-| **Pass all four criteria** | **9** |
-| Of those, inside the existing 250k real-time triangle ceiling | 2 |
-| Of those, inside the 500k hard ceiling | 3 |
+| Stage                                                                                    | Count                                                            |
+| ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| Unique downloadable results across the 30 searches                                       | 392                                                              |
+| Whose name or tags read as a car (after dropping fantasy, cartoon, low-poly and scenery) | 158                                                              |
+| Of those, with 60 or more likes                                                          | 111                                                              |
+| Downloaded and inspected with `scripts/models/glb.mjs`                                   | 24 (2 more hit the download endpoint's 429 and were not retried) |
+| Rendered and judged by eye (three-quarter front, neutral background)                     | 20                                                               |
+| **Pass all four criteria**                                                               | **9**                                                            |
+| Of those, inside the existing 250k real-time triangle ceiling                            | 2                                                                |
+| Of those, inside the 500k hard ceiling                                                   | 3                                                                |
 
-| Model (as listed) | Licence | Triangles | Realistic | Stock | Interior | Verdict |
-|---|---|---|---|---|---|---|
-| FREE 1975 Porsche 911 (930) Turbo | CC Attribution | 241,260 | pass | pass | yes - mirror, visor, seat and air freshener visible; dash reads black because the cabin surfaces are single-sided | PASS |
-| (FREE) 1972 Datsun 240k GT | CC Attribution-ShareAlike | 1,949,144 | pass | pass | yes - dash gauges, centre console, door cards | PASS |
-| BMW M4 f82 | CC Attribution | 506,866 | pass | pass | yes - red leather, steering wheel, dash, shifter | PASS |
-| Toyota AE86 Sprinter Trueno Zenki | CC Attribution | 706,212 | pass | check - dark bonnet, may be a carbon panel | yes - dash, cluster, wheel, console, seats | PASS (stock caveat) |
-| 2022 Toyota Hilux | CC Attribution | 982,533 | pass | pass | yes - seats, headrests, dash | PASS |
-| [FREE] BMW M3 E30 | CC Attribution | 117,261 | pass | pass | partial - red door cards visible, dash unlit | PASS |
-| (FREE) Porsche 911 Carrera 4S | CC Attribution-ShareAlike | 652,660 | pass | pass | partial - vents, mirror, seat backs | PASS |
-| Honda s800 | CC Attribution | 184,570 | pass | pass | yes - dash, HONDA radio, gear lever, handbrake (open top) | PASS |
-| Toyota Corolla Levin AE92 GT APEX Kouki | CC Attribution | 253,556 | pass | pass | named parts only - steer_*, FrontSeat* | PASS |
-| Volvo S90 Recharge (Free) | CC Attribution | 3,273,670 | marginal - dull plastic | marginal | named parts only - seats | FAIL (realism) |
+| Model (as listed)                       | Licence                   | Triangles | Realistic               | Stock                                      | Interior                                                                                                          | Verdict             |
+| --------------------------------------- | ------------------------- | --------- | ----------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------- | ------------------- |
+| FREE 1975 Porsche 911 (930) Turbo       | CC Attribution            | 241,260   | pass                    | pass                                       | yes - mirror, visor, seat and air freshener visible; dash reads black because the cabin surfaces are single-sided | PASS                |
+| (FREE) 1972 Datsun 240k GT              | CC Attribution-ShareAlike | 1,949,144 | pass                    | pass                                       | yes - dash gauges, centre console, door cards                                                                     | PASS                |
+| BMW M4 f82                              | CC Attribution            | 506,866   | pass                    | pass                                       | yes - red leather, steering wheel, dash, shifter                                                                  | PASS                |
+| Toyota AE86 Sprinter Trueno Zenki       | CC Attribution            | 706,212   | pass                    | check - dark bonnet, may be a carbon panel | yes - dash, cluster, wheel, console, seats                                                                        | PASS (stock caveat) |
+| 2022 Toyota Hilux                       | CC Attribution            | 982,533   | pass                    | pass                                       | yes - seats, headrests, dash                                                                                      | PASS                |
+| [FREE] BMW M3 E30                       | CC Attribution            | 117,261   | pass                    | pass                                       | partial - red door cards visible, dash unlit                                                                      | PASS                |
+| (FREE) Porsche 911 Carrera 4S           | CC Attribution-ShareAlike | 652,660   | pass                    | pass                                       | partial - vents, mirror, seat backs                                                                               | PASS                |
+| Honda s800                              | CC Attribution            | 184,570   | pass                    | pass                                       | yes - dash, HONDA radio, gear lever, handbrake (open top)                                                         | PASS                |
+| Toyota Corolla Levin AE92 GT APEX Kouki | CC Attribution            | 253,556   | pass                    | pass                                       | named parts only - steer__, FrontSeat_                                                                            | PASS                |
+| Volvo S90 Recharge (Free)               | CC Attribution            | 3,273,670 | marginal - dull plastic | marginal                                   | named parts only - seats                                                                                          | FAIL (realism)      |
 
 Rejected on realism, seen in the render: Audi R8 (wrong proportions, cheap surfacing),
 Honda NSX 1990 (flat plastic, bad wheels), 1989 Chevrolet Suburban (semi-transparent,
@@ -99,9 +99,10 @@ BMW M3 E30 (117k) and the Honda s800 (185k) sit inside the 250k ceiling, and the
 Levin AE92 (254k) is just over it.
 
 So the honest headline is: free photoreal stock cars with interiors do exist on Sketchfab
+
 - nine of them, all CC BY or CC BY-SA, attribution kept - but they are the exception, and
-most of them do not fit the studio's real-time budget as delivered. Serving them needs a
-decimated or LOD version, which is a decision about the budget, not about the licence.
+  most of them do not fit the studio's real-time budget as delivered. Serving them needs a
+  decimated or LOD version, which is a decision about the budget, not about the licence.
 
 ## What was not judged
 
@@ -141,15 +142,15 @@ and no extra JS on the route.
 
 ### Measured, six models that pass the four criteria
 
-| Model | Full mesh | Studio LOD (512px) | gzip | Card LOD (256px) | Card thumbnail |
-|---|---|---|---|---|---|
-| Porsche 911 (930) Turbo | 241,260 tris / 22.0 MB | 126,687 / 3.46 MB | 2.41 MB | 65,483 / 1.86 MB | 0.30 MB |
-| BMW M3 (E30) | 117,261 / 14.0 MB | 79,865 / 2.93 MB | 1.75 MB | 43,875 / 1.77 MB | 0.40 MB |
-| BMW M4 (F82) | 506,866 / 23.5 MB | 296,664 / 7.76 MB | 3.46 MB | 220,242 / 6.37 MB | 0.43 MB |
-| Honda S800 | 184,570 / 16.6 MB | 119,720 / 3.19 MB | 2.41 MB | 43,067 / 1.33 MB | 0.44 MB |
-| Toyota Corolla Levin AE92 | 253,556 / 20.4 MB | 137,534 / 4.55 MB | 2.64 MB | 85,263 / 3.11 MB | 0.47 MB |
-| Toyota Hilux 2022 | 982,533 / 41.6 MB | 279,746 / 7.99 MB | 4.61 MB | 198,764 / 6.16 MB | 0.38 MB |
-| **Total** | **138.1 MB** | **29.9 MB** | **17.3 MB** | **20.6 MB** | **2.4 MB** |
+| Model                     | Full mesh              | Studio LOD (512px) | gzip        | Card LOD (256px)  | Card thumbnail |
+| ------------------------- | ---------------------- | ------------------ | ----------- | ----------------- | -------------- |
+| Porsche 911 (930) Turbo   | 241,260 tris / 22.0 MB | 126,687 / 3.46 MB  | 2.41 MB     | 65,483 / 1.86 MB  | 0.30 MB        |
+| BMW M3 (E30)              | 117,261 / 14.0 MB      | 79,865 / 2.93 MB   | 1.75 MB     | 43,875 / 1.77 MB  | 0.40 MB        |
+| BMW M4 (F82)              | 506,866 / 23.5 MB      | 296,664 / 7.76 MB  | 3.46 MB     | 220,242 / 6.37 MB | 0.43 MB        |
+| Honda S800                | 184,570 / 16.6 MB      | 119,720 / 3.19 MB  | 2.41 MB     | 43,067 / 1.33 MB  | 0.44 MB        |
+| Toyota Corolla Levin AE92 | 253,556 / 20.4 MB      | 137,534 / 4.55 MB  | 2.64 MB     | 85,263 / 3.11 MB  | 0.47 MB        |
+| Toyota Hilux 2022         | 982,533 / 41.6 MB      | 279,746 / 7.99 MB  | 4.61 MB     | 198,764 / 6.16 MB | 0.38 MB        |
+| **Total**                 | **138.1 MB**           | **29.9 MB**        | **17.3 MB** | **20.6 MB**       | **2.4 MB**     |
 
 ### What the numbers say
 
@@ -193,11 +194,11 @@ haunch. The check was done on pixels, not on a triangle count.
 
 Three tiers, and the middle one is the default:
 
-| Tier | What loads | When | Measured payload |
-|---|---|---|---|
-| Catalogue grid | the rendered PNG only | always | 0.30-0.47 MB per card |
-| Studio open | the studio LOD (512px textures) | when a visitor opens a car | 2.93-7.99 MB |
-| Full mesh | the undecimated GLB | only behind an explicit high-detail control, labelled as heavier in the UI | 14.0-41.6 MB |
+| Tier           | What loads                      | When                                                                       | Measured payload      |
+| -------------- | ------------------------------- | -------------------------------------------------------------------------- | --------------------- |
+| Catalogue grid | the rendered PNG only           | always                                                                     | 0.30-0.47 MB per card |
+| Studio open    | the studio LOD (512px textures) | when a visitor opens a car                                                 | 2.93-7.99 MB          |
+| Full mesh      | the undecimated GLB             | only behind an explicit high-detail control, labelled as heavier in the UI | 14.0-41.6 MB          |
 
 No welding of parts into one mesh to force a card GLB under a megabyte: the measurement
 showed it changes the model, and a model that has to be re-reviewed for a byte budget is
@@ -208,14 +209,14 @@ the wrong trade. The PNG on the grid already solves the first load.
 The interior is the point of the studio - it is what gets modified - so the decimation was
 checked against it, not only against the silhouette.
 
-| Model | Interior check on the studio LOD |
-|---|---|
-| BMW M4 (F82) | verified by eye: steering wheel with badge, dash, centre console, shifter, red leather and carbon trim all intact; 49,190 of 113,133 interior triangles kept (43%) |
-| Honda S800 | verified by eye: dash, HONDA radio, gear lever and handbrake all present; leather grain slightly smoothed |
-| Toyota Hilux 2022 | verified by eye: seats, headrests and dash intact; 95,675 of 344,709 interior triangles kept (28%) |
-| Toyota Corolla Levin AE92 | named interior parts keep 72% of their triangles (5,734 of 7,954); the cabin is not visible from the review camera |
-| Porsche 911 (930) Turbo | not verifiable in this viewer: the cabin renders unlit black on both the full mesh and the LOD. The ratio is conservative (0.5, 126,687 of 241,260 triangles kept) |
-| BMW M3 (E30) | same as above; ratio 0.85, 79,865 of 117,261 triangles kept |
+| Model                     | Interior check on the studio LOD                                                                                                                                   |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| BMW M4 (F82)              | verified by eye: steering wheel with badge, dash, centre console, shifter, red leather and carbon trim all intact; 49,190 of 113,133 interior triangles kept (43%) |
+| Honda S800                | verified by eye: dash, HONDA radio, gear lever and handbrake all present; leather grain slightly smoothed                                                          |
+| Toyota Hilux 2022         | verified by eye: seats, headrests and dash intact; 95,675 of 344,709 interior triangles kept (28%)                                                                 |
+| Toyota Corolla Levin AE92 | named interior parts keep 72% of their triangles (5,734 of 7,954); the cabin is not visible from the review camera                                                 |
+| Porsche 911 (930) Turbo   | not verifiable in this viewer: the cabin renders unlit black on both the full mesh and the LOD. The ratio is conservative (0.5, 126,687 of 241,260 triangles kept) |
+| BMW M3 (E30)              | same as above; ratio 0.85, 79,865 of 117,261 triangles kept                                                                                                        |
 
 Two models therefore still need a look inside before they are attached to a car, in a
 viewer whose interior surfaces are lit from inside. The other four are settled.

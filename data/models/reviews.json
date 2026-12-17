@@ -9,9 +9,7 @@
       "interior": "present",
       "reviewed_at": "2026-12-16T14:52:00+02:00",
       "reviewer": "WP46 task agent (visual inspection of the rendered model)",
-      "evidence": [
-        "/downloads/model-renault5-front.png"
-      ],
+      "evidence": ["/downloads/model-renault5-front.png"],
       "note": "Rendered in the review harness (scripts/models/review.html) from the exact file whose sha256 is the key: exterior three-quarter, side and interior views inspected at 1200x800. No overlay, stamp or provider mark on the body, glass or textures; no inverted faces, holes or floating geometry visible; the interior is modelled (seats, dashboard, wheel, door cards), not a dark shell. Trademark note: the model carries the marque badge and, on the Renault 5, a period plate reading the model name. That is a trademark question a licence does not settle and the supervisor has to rule on it."
     },
     "756cd23fbcff4ebcdf189401a027d8f3fbe748d3bb74c77d29f1cb8c6cf5eda5": {
@@ -22,9 +20,7 @@
       "interior": "present",
       "reviewed_at": "2026-12-16T14:52:00+02:00",
       "reviewer": "WP46 task agent (visual inspection of the rendered model)",
-      "evidence": [
-        "/downloads/model-tofas-front.png"
-      ],
+      "evidence": ["/downloads/model-tofas-front.png"],
       "note": "Rendered in the review harness (scripts/models/review.html) from the exact file whose sha256 is the key: exterior three-quarter, side and interior views inspected at 1200x800. No overlay, stamp or provider mark on the body, glass or textures; no inverted faces, holes or floating geometry visible; the interior is modelled (seats, dashboard, wheel, door cards), not a dark shell. Trademark note: the model carries the marque badge and, on the Renault 5, a period plate reading the model name. That is a trademark question a licence does not settle and the supervisor has to rule on it."
     },
     "414f0ffe66600a9e4eb26c43e7939f6d1fed0a244a8daea1b36014789d2e474f": {
@@ -35,9 +31,7 @@
       "interior": "present",
       "reviewed_at": "2026-12-16T14:52:00+02:00",
       "reviewer": "WP46 task agent (visual inspection of the rendered model)",
-      "evidence": [
-        "/downloads/model-renault12-front.png"
-      ],
+      "evidence": ["/downloads/model-renault12-front.png"],
       "note": "Rendered in the review harness (scripts/models/review.html) from the exact file whose sha256 is the key: exterior three-quarter, side and interior views inspected at 1200x800. No overlay, stamp or provider mark on the body, glass or textures; no inverted faces, holes or floating geometry visible; the interior is modelled (seats, dashboard, wheel, door cards), not a dark shell. Trademark note: the model carries the marque badge and, on the Renault 5, a period plate reading the model name. That is a trademark question a licence does not settle and the supervisor has to rule on it."
     }
   }

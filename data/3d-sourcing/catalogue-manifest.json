@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 48,
+ "count": 49,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -13217,6 +13217,408 @@
       ]
      },
      "sha256": "6777f5f18d88e2da3d90a2212e359f93f7f60756e790700f80683820d5f32599"
+    }
+   ]
+  },
+  {
+   "id": "hyundai-accent--single",
+   "kind": "vehicle",
+   "car": "Hyundai Accent",
+   "make": "hyundai",
+   "model": "Accent",
+   "tier": "main",
+   "generation": "single",
+   "years": "2015-2015",
+   "generationSource": "source page: \"Hyundai Accent 2015 Hatchback  \"",
+   "render": "renders/hyundai-accent--single_hero.jpg",
+   "interiorRender": "renders/hyundai-accent--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/982895c6d0ad4d9f8550bce07cb7e8c0",
+   "sha256": "d94e2f3cb285ead05000be51a36746260f84aa67859b9ceab34efa479cd2f901",
+   "full": {
+    "file": "hyundai-accent--single.full.glb",
+    "bytes": 16772896,
+    "sha256": "d94e2f3cb285ead05000be51a36746260f84aa67859b9ceab34efa479cd2f901"
+   },
+   "attribution": "\"Hyundai Accent 2015 Hatchback\" (https://sketchfab.com/models/982895c6d0ad4d9f8550bce07cb7e8c0) by zapkolenko07, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "982895c6d0ad4d9f8550bce07cb7e8c0",
+    "url": "https://sketchfab.com/models/982895c6d0ad4d9f8550bce07cb7e8c0",
+    "author": "zapkolenko07",
+    "name": "Hyundai Accent 2015 Hatchback",
+    "bytes": 16772896,
+    "triangles": 307500,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "hyundai-accent--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-accent--single.high.glb",
+     "bytes": 5033884,
+     "triangles": 163847,
+     "sourceTriangles": 307500,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "ok_0-material",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "body1-material",
+       "role": "body"
+      },
+      {
+       "name": "chrome-material",
+       "role": "other"
+      },
+      {
+       "name": "wheel_002-material",
+       "role": "wheel"
+      },
+      {
+       "name": "glass_007-material",
+       "role": "glass"
+      },
+      {
+       "name": "glass_005-material",
+       "role": "glass"
+      },
+      {
+       "name": "ok_0-material",
+       "role": "other"
+      },
+      {
+       "name": "ok_1-material",
+       "role": "other"
+      },
+      {
+       "name": "window-material",
+       "role": "other"
+      },
+      {
+       "name": "primary_001-material",
+       "role": "other"
+      },
+      {
+       "name": "slans_000-material",
+       "role": "other"
+      },
+      {
+       "name": "lights_000-material",
+       "role": "other"
+      },
+      {
+       "name": "BlackPlastic_001-material",
+       "role": "other"
+      },
+      {
+       "name": "wheel_005-material",
+       "role": "wheel"
+      },
+      {
+       "name": "body2-material",
+       "role": "body"
+      },
+      {
+       "name": "solaris2017_milfa5-material",
+       "role": "other"
+      },
+      {
+       "name": "solaris2017_engine-material",
+       "role": "other"
+      },
+      {
+       "name": "solaris2017_002-material",
+       "role": "other"
+      },
+      {
+       "name": "gavril_v8-material",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.984,
+       0.006,
+       -2.155
+      ],
+      "max": [
+       0.984,
+       1.405,
+       2.155
+      ],
+      "size": [
+       1.968,
+       1.399,
+       4.31
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       0,
+       0.721,
+       0.07
+      ],
+      "focus": [
+       0,
+       0.705,
+       0
+      ]
+     },
+     "sha256": "1164d37973ac7b134ea953b7eb41c58345869de2974973ba7800b834877b87c9"
+    },
+    {
+     "level": 1,
+     "file": "hyundai-accent--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-accent--single.medium.glb",
+     "bytes": 3596544,
+     "triangles": 91702,
+     "sourceTriangles": 163847,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "ok_0-material",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "body1-material",
+       "role": "body"
+      },
+      {
+       "name": "chrome-material",
+       "role": "other"
+      },
+      {
+       "name": "wheel_002-material",
+       "role": "wheel"
+      },
+      {
+       "name": "glass_007-material",
+       "role": "glass"
+      },
+      {
+       "name": "glass_005-material",
+       "role": "glass"
+      },
+      {
+       "name": "ok_0-material",
+       "role": "other"
+      },
+      {
+       "name": "ok_1-material",
+       "role": "other"
+      },
+      {
+       "name": "window-material",
+       "role": "other"
+      },
+      {
+       "name": "primary_001-material",
+       "role": "other"
+      },
+      {
+       "name": "slans_000-material",
+       "role": "other"
+      },
+      {
+       "name": "lights_000-material",
+       "role": "other"
+      },
+      {
+       "name": "BlackPlastic_001-material",
+       "role": "other"
+      },
+      {
+       "name": "wheel_005-material",
+       "role": "wheel"
+      },
+      {
+       "name": "body2-material",
+       "role": "body"
+      },
+      {
+       "name": "solaris2017_milfa5-material",
+       "role": "other"
+      },
+      {
+       "name": "solaris2017_engine-material",
+       "role": "other"
+      },
+      {
+       "name": "solaris2017_002-material",
+       "role": "other"
+      },
+      {
+       "name": "gavril_v8-material",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.983,
+       0,
+       -2.155
+      ],
+      "max": [
+       0.984,
+       1.399,
+       2.155
+      ],
+      "size": [
+       1.967,
+       1.399,
+       4.31
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       -0.003,
+       0.718,
+       0.07
+      ],
+      "focus": [
+       0,
+       0.7,
+       0
+      ]
+     },
+     "sha256": "d33320c396e2b154ec936989b99ce40a48feb3dd9c6c2e14282a1f2d4eeac3d4"
+    },
+    {
+     "level": 2,
+     "file": "hyundai-accent--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-accent--single.low.glb",
+     "bytes": 3407852,
+     "triangles": 83694,
+     "sourceTriangles": 91702,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "ok_0-material",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "body1-material",
+       "role": "body"
+      },
+      {
+       "name": "chrome-material",
+       "role": "other"
+      },
+      {
+       "name": "wheel_002-material",
+       "role": "wheel"
+      },
+      {
+       "name": "glass_007-material",
+       "role": "glass"
+      },
+      {
+       "name": "glass_005-material",
+       "role": "glass"
+      },
+      {
+       "name": "ok_0-material",
+       "role": "other"
+      },
+      {
+       "name": "ok_1-material",
+       "role": "other"
+      },
+      {
+       "name": "window-material",
+       "role": "other"
+      },
+      {
+       "name": "primary_001-material",
+       "role": "other"
+      },
+      {
+       "name": "slans_000-material",
+       "role": "other"
+      },
+      {
+       "name": "lights_000-material",
+       "role": "other"
+      },
+      {
+       "name": "BlackPlastic_001-material",
+       "role": "other"
+      },
+      {
+       "name": "wheel_005-material",
+       "role": "wheel"
+      },
+      {
+       "name": "body2-material",
+       "role": "body"
+      },
+      {
+       "name": "solaris2017_milfa5-material",
+       "role": "other"
+      },
+      {
+       "name": "solaris2017_engine-material",
+       "role": "other"
+      },
+      {
+       "name": "solaris2017_002-material",
+       "role": "other"
+      },
+      {
+       "name": "gavril_v8-material",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.983,
+       0.005,
+       -2.155
+      ],
+      "max": [
+       0.983,
+       1.386,
+       2.155
+      ],
+      "size": [
+       1.967,
+       1.381,
+       4.31
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       0,
+       0.695,
+       0.073
+      ],
+      "focus": [
+       0,
+       0.696,
+       0
+      ]
+     },
+     "sha256": "aeda67597a027ea7f75a51545c6f14273fde8cf1bc9df136f7b94523e0db55d2"
     }
    ]
   },

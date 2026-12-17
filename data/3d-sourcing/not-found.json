@@ -570,6 +570,41 @@
   "search": "https://sketchfab.com/search?type=models&q=Hindustan%20Ambassador&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Mitsubishi Lancer",
+  "id": "mitsubishi-lancer",
+  "tier": "main",
+  "rank": 106,
+  "egyptRank": 90,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 23,
+   "textured": 19,
+   "dated": 13,
+   "underCap": 23
+  },
+  "examined": 6,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 5,
+   "geometry only, no textures": 1
+  },
+  "sample": [
+   {
+    "name": "2002_mitsubishi_lancer_evolution_vii",
+    "reason": "performance or modified variant, not the stock car"
+   },
+   {
+    "name": "2002_mitsubishi_lancer_evolution_vii_damd_-_2f2f",
+    "reason": "performance or modified variant, not the stock car"
+   },
+   {
+    "name": "2002_Mitsubishi_Lancer_Evolution_VII_DAMD_-_2F2",
+    "reason": "performance or modified variant, not the stock car"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20Lancer&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Volvo 240",
   "id": "volvo-240",
   "tier": "main",

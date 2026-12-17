@@ -15,6 +15,20 @@ const CARS = JSON.parse(fs.readFileSync(path.join(ROOT, 'cars.json'), 'utf8'));
 const STATE_PATH = path.join(ROOT, 'state.json');
 const state = fs.existsSync(STATE_PATH) ? JSON.parse(fs.readFileSync(STATE_PATH, 'utf8')) : { cars: {}, models: {} };
 state.cars = state.cars || {}; state.models = state.models || {};
+const LADDER_MIN = [15, 30, 60, 120];
+function noteRateLimit(m) {
+  const t = state.throttle || { step: 0, history: [] };
+  t.step = Math.min((t.step || 0) + 1, LADDER_MIN.length);
+  t.last429 = new Date().toISOString();
+  t.history = [...(t.history || []).slice(-40), t.last429];
+  t.nextProbeAt = Date.now() + LADDER_MIN[t.step - 1] * 60000;
+  state.throttle = t;
+  if (m) m.lastRateLimitedAt = t.last429;
+}
+function noteDownloadOk() {
+  const t = state.throttle;
+  if (t && (t.step || t.nextProbeAt)) { t.step = 0; t.nextProbeAt = 0; t.lastOk = new Date().toISOString(); }
+}
 const save = () => { const tmp = STATE_PATH + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(state)); fs.renameSync(tmp, STATE_PATH); };
 
 const args = process.argv.slice(2);
@@ -48,7 +62,7 @@ async function stageA(car) {
     for (const q of car.queries) {
       if (left() < 12000) { save(); return 'timeout'; }
       const res = await search(q);
-      if (res.rateLimited) { st.rateLimitedAt = new Date().toISOString(); state.cooldownUntil = Date.now() + 600000; save(); return 'timeout'; }
+      if (res.rateLimited) { st.rateLimitedAt = new Date().toISOString(); noteRateLimit(null); save(); return 'timeout'; }
       if (res.error) { st.lastError = res.error; continue; }
       for (const r of res.results) {
         if (seen.has(r.uid)) continue;
@@ -84,6 +98,20 @@ async function stageA(car) {
   let withSize = st.candidates
     .filter((c) => c.size > 0 && c.size <= 130e6)
     .sort((a, b) => b.size - a.size);
+  // cheap prefilter from the archive metadata, before any download-URL call is spent:
+  // a model with no textures renders as a clay shell, and one over the raw cap is a weight rejection anyway.
+  st.prefiltered = {
+    noTextures: withSize.filter((c) => !c.textures).length,
+    overRawCap: withSize.filter((c) => c.size > 60e6).length,
+  };
+  withSize = withSize.filter((c) => c.textures > 0 && c.size <= 60e6);
+  if (!withSize.length) {
+    st.status = 'no_candidates';
+    st.reason = `no textured model within the 60 MB cap (${st.prefiltered.noTextures} geometry-only, ${st.prefiltered.overRawCap} over the cap)`;
+    save();
+    return 'done';
+  }
+
   // scope: model years 2010-2027 for the main tier (undated models stay eligible)
   if (car.tier !== 'enthusiast') {
     const inWindow = withSize.filter((c) => !c.year || (c.year >= 2010 && c.year <= 2027));
@@ -169,7 +197,7 @@ function prefetch(c, carId) {
   if (fs.existsSync(glb) && fs.statSync(glb).size > 1000) return;
   dl.set(c.uid, (async () => {
     const info = await downloadInfo(c.uid);
-    if (info.rateLimited) { state.cooldownUntil = Date.now() + 600000; return { error: 'rate limited' }; }
+    if (info.rateLimited) { noteRateLimit(null); return { error: 'rate limited' }; }
     if (!info.glb || !info.glb.url) return { error: 'no glb archive' };
     return fetchTo(info.glb.url, glb);
   })().catch((e) => ({ error: String(e) })));
@@ -199,7 +227,8 @@ async function stageB(m) {
     const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
     if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {
       const info = await downloadInfo(c.uid);
-      if (info.rateLimited) { state.cooldownUntil = Date.now() + 600000; save(); return 'timeout'; }
+      m.attempts = (m.attempts || 0) + 1;
+      if (info.rateLimited) { noteRateLimit(m); save(); return 'timeout'; }
       if (!info.glb || !info.glb.url) { m.rejected.push({ uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); m.tried.push(c.uid); save(); continue; }
       let d;
       if (dl.has(c.uid)) { d = await dl.get(c.uid); } else { d = await fetchTo(info.url, glb); }
@@ -211,7 +240,8 @@ async function stageB(m) {
           d = await fetchTo(fresh.glb.url, glb);
         }
       }
-      if (d.error && /40[13]/.test(d.error)) { m.awaitingFreshUrl = true; save(); return 'timeout'; }
+      if (d.error && /40[13]/.test(d.error)) { m.awaitingFreshUrl = true; noteRateLimit(m); save(); return 'timeout'; }
+      if (!d.error) noteDownloadOk();
       if (d.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); m.tried.push(c.uid); save(); await sleep(2000); continue; }
       await sleep(2000);
     }

@@ -16,15 +16,36 @@ const LICENCE = {
   'CC Attribution-ShareAlike': { url: 'https://creativecommons.org/licenses/by-sa/4.0/', attributionRequired: true },
 };
 
+// geometry (nodes, bounds, anchors, primitives) comes from the studio's own generator so the
+// runtime contract is the studio's, not a second one invented here.
+const geomPath = path.join(ROOT, 'stage/public/models/asset_manifest.json');
+const geom = fs.existsSync(geomPath) ? JSON.parse(fs.readFileSync(geomPath, 'utf8')) : { assets: [] };
+const geomById = new Map(geom.assets.map((a) => [a.id, a]));
+
 const assets = [];
 for (const m of Object.values(state.models)) {
   if (m.status !== 'accepted' || !m.lods) continue;
   const c = m.chosen;
   const lic = LICENCE[c.licence] || { url: '', attributionRequired: true };
   const short = c.licence === 'CC0 Public Domain' ? 'CC0-1.0' : c.licence === 'CC Attribution-ShareAlike' ? 'CC-BY-SA-4.0' : 'CC-BY-4.0';
+  const g = geomById.get(m.id);
+  const geomLods = g ? g.lods : [];
   const lods = (m.lods || []).map((l) => {
     const f = path.join(ROOT, 'models', l.file);
-    return { level: l.level, file: l.file, bytes: l.bytes, triangles: l.triangles, sourceTriangles: l.sourceTriangles, sha256: fs.existsSync(f) ? sha(f) : null };
+    const gl = geomLods.find((x) => x.level === l.level) || {};
+    return {
+      level: l.level,
+      file: l.file,
+      url: BASE_URL + l.file,
+      bytes: l.bytes,
+      triangles: l.triangles,
+      sourceTriangles: l.sourceTriangles,
+      primitives: gl.primitives ?? 0,
+      nodes: gl.nodes ?? [],
+      bounds: gl.bounds ?? { min: [0, 0, 0], max: [0, 0, 0], size: [0, 0, 0] },
+      anchors: gl.anchors ?? {},
+      sha256: fs.existsSync(f) ? sha(f) : null,
+    };
   });
   assets.push({
     id: m.id,

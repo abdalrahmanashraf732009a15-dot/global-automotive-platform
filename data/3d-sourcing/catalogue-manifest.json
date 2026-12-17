@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 5,
+ "count": 12,
  "assets": [
   {
    "id": "toyota-rav4--old",
@@ -46,25 +46,349 @@
     {
      "level": 0,
      "file": "toyota-rav4--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-rav4--old.high.glb",
      "bytes": 4762552,
      "triangles": 280981,
      "sourceTriangles": 562166,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -2722.981,
+       0,
+       -5831.382
+      ],
+      "max": [
+       2722.981,
+       4787.165,
+       5831.717
+      ],
+      "size": [
+       5445.963,
+       4787.165,
+       11663.099
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       2393.582,
+       0.168
+      ]
+     },
      "sha256": "74211ef52f904855e314a9c579cc5dba299909cc837c31fe020800180125ee40"
     },
     {
      "level": 1,
      "file": "toyota-rav4--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-rav4--old.medium.glb",
      "bytes": 3214896,
      "triangles": 169043,
      "sourceTriangles": 562166,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -2722.981,
+       0,
+       -5831.382
+      ],
+      "max": [
+       2722.981,
+       4787.165,
+       5831.717
+      ],
+      "size": [
+       5445.963,
+       4787.165,
+       11663.099
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       2393.582,
+       0.168
+      ]
+     },
      "sha256": "e182ba74f1553ce2c73af8d55a46cc8cb5dde68d89b7641035aef6bd73f2d932"
     },
     {
      "level": 2,
      "file": "toyota-rav4--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-rav4--old.low.glb",
      "bytes": 1483928,
      "triangles": 57026,
      "sourceTriangles": 562166,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -2722.981,
+       0,
+       -5830.505
+      ],
+      "max": [
+       2722.981,
+       4787.165,
+       5831.717
+      ],
+      "size": [
+       5445.963,
+       4787.165,
+       11662.222
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       2393.582,
+       0.606
+      ]
+     },
      "sha256": "fa7995bcab2cf55e144c3adf086a4a31431ac1ea14715bb94fe5ac6cf7d48009"
     }
    ]
@@ -108,25 +432,589 @@
     {
      "level": 0,
      "file": "chevrolet-silverado--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/chevrolet-silverado--new.high.glb",
      "bytes": 5380800,
      "triangles": 232390,
      "sourceTriangles": 472163,
+     "primitives": 40,
+     "nodes": [
+      {
+       "name": "Ext_bedisde_boxes__carpaint_B4W_carpaint_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_bedside_boxes__chrome_B4W_chrome_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_bedside_boxes__plasticdiffuse_B4W_plasticdiffuse_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_silvertrunklogo_plasticshinyalpha_B4W_plasticshinyalpha__chevlogo_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_aluminiumshiny_B4W_aluminiumshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_chrome_B4W_chrome_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_plasticdiffuse__logobump_B4W_plasticdiffuse_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_RST_plasticdiffuse__red_B4W_plasticshiny__red_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_woodshiny_B4W_woodshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_rubber_B4W_rubber_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_plasticdiffuse__brown_B4W_plasticdiffuse__brown_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_leather__cream_B4W_leather__cream_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_fabricsalpha__stitches_B4W_fabricalpha__stitches_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_RR_selfillumshiny__buttons_B4W_selfillumshiny__buttons_004_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_RR_glasstinted_B4W_glasstinted_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RL_leather__brown_B4W_leather__brown_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_FR_carpaint_B4W_carpaint_004_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext__RST_Door_FR_blackpaint_B4W_blackpaint_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_FR_aluminiumbrushed__bose1_B4W_aluminiumshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_RST_exaughts_aluminiumbrushed_B4W_aluminiumbrushed_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_carbonshiny_B4W_carbonrough_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_chromeorange__squarepattern_B4W_chromeorange__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_chromered_B4W_chromered__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_chromered__squarepattern_B4W_chromered__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_details_RST_plastcishiny_B4W_plasticshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_brushedmetal_B4W_brushedmetal_001_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_chromeorange_B4W_chromeorange__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_glassclear_RED_GLAS_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_glassclear__lightsbump_B4W_glassclear__lightsbump_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_plasticshiny__logo4x4_B4W_plasticshiny__logo4x5_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_rear_plasticshiny__plates_B4W_plasticshiny__plates_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_RST_fabrics_B4W_fabrics_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_RST_plasticdiffuse__lightgrey_B4W_plasticdiffuse__lightgrey_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_fabric__carpet_B4W_fabrics__carpet_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_fabrics__belts_B4W_fabrics__belts_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_fabricsalpha__stitchessteeringwheel_B4W_fabricalpha__stitchessteeringwheel_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_leather__cream_perforated_B4W_leather__greyperforated_0",
+       "role": "other"
+      },
+      {
+       "name": "LightsMain_B4W_lightcold_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_wheel_PZX_RST_tyres__offoad_B4W_tyres__offoad_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_wheel_PZX_plasticdiffuse001_B4W_plasticdiffuse_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.125,
+       0,
+       -0.296
+      ],
+      "max": [
+       0.125,
+       0.2,
+       0.296
+      ],
+      "size": [
+       0.25,
+       0.2,
+       0.592
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.1,
+       0
+      ]
+     },
      "sha256": "2f09f118f373b1c89647394221d87dcdd1990aa7022bd7d7f3fcc77a0c6c2bb1"
     },
     {
      "level": 1,
      "file": "chevrolet-silverado--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/chevrolet-silverado--new.medium.glb",
      "bytes": 3991048,
      "triangles": 149336,
      "sourceTriangles": 472163,
+     "primitives": 40,
+     "nodes": [
+      {
+       "name": "Ext_bedisde_boxes__carpaint_B4W_carpaint_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_bedside_boxes__chrome_B4W_chrome_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_bedside_boxes__plasticdiffuse_B4W_plasticdiffuse_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_silvertrunklogo_plasticshinyalpha_B4W_plasticshinyalpha__chevlogo_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_aluminiumshiny_B4W_aluminiumshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_chrome_B4W_chrome_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_plasticdiffuse__logobump_B4W_plasticdiffuse_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_RST_plasticdiffuse__red_B4W_plasticshiny__red_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_woodshiny_B4W_woodshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_rubber_B4W_rubber_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_plasticdiffuse__brown_B4W_plasticdiffuse__brown_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_leather__cream_B4W_leather__cream_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_fabricsalpha__stitches_B4W_fabricalpha__stitches_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_RR_selfillumshiny__buttons_B4W_selfillumshiny__buttons_004_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_RR_glasstinted_B4W_glasstinted_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RL_leather__brown_B4W_leather__brown_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_FR_carpaint_B4W_carpaint_004_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext__RST_Door_FR_blackpaint_B4W_blackpaint_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_FR_aluminiumbrushed__bose1_B4W_aluminiumshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_RST_exaughts_aluminiumbrushed_B4W_aluminiumbrushed_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_carbonshiny_B4W_carbonrough_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_chromeorange__squarepattern_B4W_chromeorange__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_chromered_B4W_chromered__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_chromered__squarepattern_B4W_chromered__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_details_RST_plastcishiny_B4W_plasticshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_brushedmetal_B4W_brushedmetal_001_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_chromeorange_B4W_chromeorange__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_glassclear_RED_GLAS_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_glassclear__lightsbump_B4W_glassclear__lightsbump_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_plasticshiny__logo4x4_B4W_plasticshiny__logo4x5_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_rear_plasticshiny__plates_B4W_plasticshiny__plates_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_RST_fabrics_B4W_fabrics_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_RST_plasticdiffuse__lightgrey_B4W_plasticdiffuse__lightgrey_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_fabric__carpet_B4W_fabrics__carpet_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_fabrics__belts_B4W_fabrics__belts_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_fabricsalpha__stitchessteeringwheel_B4W_fabricalpha__stitchessteeringwheel_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_leather__cream_perforated_B4W_leather__greyperforated_0",
+       "role": "other"
+      },
+      {
+       "name": "LightsMain_B4W_lightcold_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_wheel_PZX_RST_tyres__offoad_B4W_tyres__offoad_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_wheel_PZX_plasticdiffuse001_B4W_plasticdiffuse_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.125,
+       0,
+       -0.296
+      ],
+      "max": [
+       0.125,
+       0.2,
+       0.296
+      ],
+      "size": [
+       0.25,
+       0.2,
+       0.592
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.1,
+       0
+      ]
+     },
      "sha256": "a3d1f7ebd807e769f8d39024c58c17f24e2337d281ff73f41191bf236e93db23"
     },
     {
      "level": 2,
      "file": "chevrolet-silverado--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/chevrolet-silverado--new.low.glb",
      "bytes": 2238084,
      "triangles": 50536,
      "sourceTriangles": 472163,
+     "primitives": 40,
+     "nodes": [
+      {
+       "name": "Ext_bedisde_boxes__carpaint_B4W_carpaint_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_bedside_boxes__chrome_B4W_chrome_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_bedside_boxes__plasticdiffuse_B4W_plasticdiffuse_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_silvertrunklogo_plasticshinyalpha_B4W_plasticshinyalpha__chevlogo_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_aluminiumshiny_B4W_aluminiumshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_chrome_B4W_chrome_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_plasticdiffuse__logobump_B4W_plasticdiffuse_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_Trunk_RST_plasticdiffuse__red_B4W_plasticshiny__red_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_woodshiny_B4W_woodshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_rubber_B4W_rubber_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_plasticdiffuse__brown_B4W_plasticdiffuse__brown_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_leather__cream_B4W_leather__cream_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RR_fabricsalpha__stitches_B4W_fabricalpha__stitches_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_RR_selfillumshiny__buttons_B4W_selfillumshiny__buttons_004_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_RR_glasstinted_B4W_glasstinted_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_RL_leather__brown_B4W_leather__brown_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_Door_FR_carpaint_B4W_carpaint_004_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext__RST_Door_FR_blackpaint_B4W_blackpaint_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_Door_FR_aluminiumbrushed__bose1_B4W_aluminiumshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_RST_exaughts_aluminiumbrushed_B4W_aluminiumbrushed_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_carbonshiny_B4W_carbonrough_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_chromeorange__squarepattern_B4W_chromeorange__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_chromered_B4W_chromered__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_chromered__squarepattern_B4W_chromered__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_details_RST_plastcishiny_B4W_plasticshiny_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_brushedmetal_B4W_brushedmetal_001_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_chromeorange_B4W_chromeorange__squarepattern_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_glassclear_RED_GLAS_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_glassclear__lightsbump_B4W_glassclear__lightsbump_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_main_plasticshiny__logo4x4_B4W_plasticshiny__logo4x5_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_rear_plasticshiny__plates_B4W_plasticshiny__plates_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_RST_fabrics_B4W_fabrics_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_RST_plasticdiffuse__lightgrey_B4W_plasticdiffuse__lightgrey_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_fabric__carpet_B4W_fabrics__carpet_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_fabrics__belts_B4W_fabrics__belts_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_fabricsalpha__stitchessteeringwheel_B4W_fabricalpha__stitchessteeringwheel_0",
+       "role": "other"
+      },
+      {
+       "name": "Int_main_leather__cream_perforated_B4W_leather__greyperforated_0",
+       "role": "other"
+      },
+      {
+       "name": "LightsMain_B4W_lightcold_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_wheel_PZX_RST_tyres__offoad_B4W_tyres__offoad_0",
+       "role": "other"
+      },
+      {
+       "name": "Ext_wheel_PZX_plasticdiffuse001_B4W_plasticdiffuse_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.125,
+       0,
+       -0.296
+      ],
+      "max": [
+       0.125,
+       0.2,
+       0.296
+      ],
+      "size": [
+       0.25,
+       0.2,
+       0.592
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.1,
+       0
+      ]
+     },
      "sha256": "25ff81e8cd2df9d5258cd8f1e87ae4b385da0d45fb7d6fd10db32a98709ca215"
     }
    ]
@@ -170,25 +1058,277 @@
     {
      "level": 0,
      "file": "chevrolet-silverado--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/chevrolet-silverado--old.high.glb",
      "bytes": 2673516,
      "triangles": 87157,
      "sourceTriangles": 166423,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_95",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_104",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_131",
+       "role": "other"
+      },
+      {
+       "name": "Object_134",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -5.106,
+       0,
+       -10.905
+      ],
+      "max": [
+       5.106,
+       7.966,
+       10.911
+      ],
+      "size": [
+       10.212,
+       7.966,
+       21.816
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       3.983,
+       0.003
+      ]
+     },
      "sha256": "53d8b866a8de7b8a3900007fe02bf98265f4ab9c6155bf383cda9d788231190b"
     },
     {
      "level": 1,
      "file": "chevrolet-silverado--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/chevrolet-silverado--old.medium.glb",
      "bytes": 2295852,
      "triangles": 68630,
      "sourceTriangles": 166423,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_95",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_104",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_131",
+       "role": "other"
+      },
+      {
+       "name": "Object_134",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -5.105,
+       0,
+       -10.897
+      ],
+      "max": [
+       5.105,
+       7.966,
+       10.911
+      ],
+      "size": [
+       10.211,
+       7.966,
+       21.808
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       3.983,
+       0.007
+      ]
+     },
      "sha256": "41b0a1c1651b87dbac55824468b9d94f4d716d45277fe24bb1bda833b2cb4f6b"
     },
     {
      "level": 2,
      "file": "chevrolet-silverado--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/chevrolet-silverado--old.low.glb",
      "bytes": 1857692,
      "triangles": 49269,
      "sourceTriangles": 166423,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_95",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_104",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_131",
+       "role": "other"
+      },
+      {
+       "name": "Object_134",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -5.104,
+       0.152,
+       -10.897
+      ],
+      "max": [
+       5.104,
+       7.959,
+       10.881
+      ],
+      "size": [
+       10.207,
+       7.807,
+       21.778
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       4.056,
+       -0.008
+      ]
+     },
      "sha256": "4bb7b28d584aacf04834d84031ef9f000a3ed98c49009afa8c064586aff22130"
     }
    ]
@@ -232,25 +1372,661 @@
     {
      "level": 0,
      "file": "hyundai-tucson--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-tucson--new.high.glb",
      "bytes": 4096576,
      "triangles": 154197,
      "sourceTriangles": 307685,
+     "primitives": 46,
+     "nodes": [
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_126",
+       "role": "other"
+      },
+      {
+       "name": "Object_153",
+       "role": "other"
+      },
+      {
+       "name": "Object_196",
+       "role": "other"
+      },
+      {
+       "name": "Object_202",
+       "role": "other"
+      },
+      {
+       "name": "Object_218",
+       "role": "other"
+      },
+      {
+       "name": "Object_276",
+       "role": "other"
+      },
+      {
+       "name": "Object_312",
+       "role": "other"
+      },
+      {
+       "name": "Object_315",
+       "role": "other"
+      },
+      {
+       "name": "Object_318",
+       "role": "other"
+      },
+      {
+       "name": "Object_321",
+       "role": "other"
+      },
+      {
+       "name": "Object_324",
+       "role": "other"
+      },
+      {
+       "name": "Object_334",
+       "role": "other"
+      },
+      {
+       "name": "Object_337",
+       "role": "other"
+      },
+      {
+       "name": "Object_343",
+       "role": "other"
+      },
+      {
+       "name": "Object_365",
+       "role": "other"
+      },
+      {
+       "name": "Object_379",
+       "role": "other"
+      },
+      {
+       "name": "Object_388",
+       "role": "other"
+      },
+      {
+       "name": "Object_426",
+       "role": "other"
+      },
+      {
+       "name": "Object_437",
+       "role": "other"
+      },
+      {
+       "name": "Object_444",
+       "role": "other"
+      },
+      {
+       "name": "Object_447",
+       "role": "other"
+      },
+      {
+       "name": "Object_453",
+       "role": "other"
+      },
+      {
+       "name": "Object_475",
+       "role": "other"
+      },
+      {
+       "name": "Object_478",
+       "role": "other"
+      },
+      {
+       "name": "Object_490",
+       "role": "other"
+      },
+      {
+       "name": "Object_509",
+       "role": "other"
+      },
+      {
+       "name": "Object_515",
+       "role": "other"
+      },
+      {
+       "name": "Object_521",
+       "role": "other"
+      },
+      {
+       "name": "Object_524",
+       "role": "other"
+      },
+      {
+       "name": "Object_527",
+       "role": "other"
+      },
+      {
+       "name": "Object_541",
+       "role": "other"
+      },
+      {
+       "name": "Object_544",
+       "role": "other"
+      },
+      {
+       "name": "Object_547",
+       "role": "other"
+      },
+      {
+       "name": "Object_607",
+       "role": "other"
+      },
+      {
+       "name": "Object_697",
+       "role": "other"
+      },
+      {
+       "name": "Object_1019",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.011,
+       0,
+       -0.023
+      ],
+      "max": [
+       0.011,
+       0.016,
+       0.023
+      ],
+      "size": [
+       0.022,
+       0.016,
+       0.047
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.008,
+       0
+      ]
+     },
      "sha256": "739cd4089798dab7c1336b9c8343afe125035e7a1c30f0fb734feb97563c8deb"
     },
     {
      "level": 1,
      "file": "hyundai-tucson--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-tucson--new.medium.glb",
      "bytes": 2448396,
      "triangles": 93178,
      "sourceTriangles": 307685,
+     "primitives": 46,
+     "nodes": [
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_126",
+       "role": "other"
+      },
+      {
+       "name": "Object_153",
+       "role": "other"
+      },
+      {
+       "name": "Object_196",
+       "role": "other"
+      },
+      {
+       "name": "Object_202",
+       "role": "other"
+      },
+      {
+       "name": "Object_218",
+       "role": "other"
+      },
+      {
+       "name": "Object_276",
+       "role": "other"
+      },
+      {
+       "name": "Object_312",
+       "role": "other"
+      },
+      {
+       "name": "Object_315",
+       "role": "other"
+      },
+      {
+       "name": "Object_318",
+       "role": "other"
+      },
+      {
+       "name": "Object_321",
+       "role": "other"
+      },
+      {
+       "name": "Object_324",
+       "role": "other"
+      },
+      {
+       "name": "Object_334",
+       "role": "other"
+      },
+      {
+       "name": "Object_337",
+       "role": "other"
+      },
+      {
+       "name": "Object_343",
+       "role": "other"
+      },
+      {
+       "name": "Object_365",
+       "role": "other"
+      },
+      {
+       "name": "Object_379",
+       "role": "other"
+      },
+      {
+       "name": "Object_388",
+       "role": "other"
+      },
+      {
+       "name": "Object_426",
+       "role": "other"
+      },
+      {
+       "name": "Object_437",
+       "role": "other"
+      },
+      {
+       "name": "Object_444",
+       "role": "other"
+      },
+      {
+       "name": "Object_447",
+       "role": "other"
+      },
+      {
+       "name": "Object_453",
+       "role": "other"
+      },
+      {
+       "name": "Object_475",
+       "role": "other"
+      },
+      {
+       "name": "Object_478",
+       "role": "other"
+      },
+      {
+       "name": "Object_490",
+       "role": "other"
+      },
+      {
+       "name": "Object_509",
+       "role": "other"
+      },
+      {
+       "name": "Object_515",
+       "role": "other"
+      },
+      {
+       "name": "Object_521",
+       "role": "other"
+      },
+      {
+       "name": "Object_524",
+       "role": "other"
+      },
+      {
+       "name": "Object_527",
+       "role": "other"
+      },
+      {
+       "name": "Object_541",
+       "role": "other"
+      },
+      {
+       "name": "Object_544",
+       "role": "other"
+      },
+      {
+       "name": "Object_547",
+       "role": "other"
+      },
+      {
+       "name": "Object_607",
+       "role": "other"
+      },
+      {
+       "name": "Object_697",
+       "role": "other"
+      },
+      {
+       "name": "Object_1019",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.011,
+       0,
+       -0.023
+      ],
+      "max": [
+       0.011,
+       0.016,
+       0.023
+      ],
+      "size": [
+       0.022,
+       0.016,
+       0.047
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.008,
+       0
+      ]
+     },
      "sha256": "8b5bc82d9491a65b35e9031efaf9b6748894c2ebfe4a159aaf6f6bf1c9fa124f"
     },
     {
      "level": 2,
      "file": "hyundai-tucson--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-tucson--new.low.glb",
      "bytes": 1107040,
      "triangles": 32894,
      "sourceTriangles": 307685,
+     "primitives": 46,
+     "nodes": [
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_126",
+       "role": "other"
+      },
+      {
+       "name": "Object_153",
+       "role": "other"
+      },
+      {
+       "name": "Object_196",
+       "role": "other"
+      },
+      {
+       "name": "Object_202",
+       "role": "other"
+      },
+      {
+       "name": "Object_218",
+       "role": "other"
+      },
+      {
+       "name": "Object_276",
+       "role": "other"
+      },
+      {
+       "name": "Object_312",
+       "role": "other"
+      },
+      {
+       "name": "Object_315",
+       "role": "other"
+      },
+      {
+       "name": "Object_318",
+       "role": "other"
+      },
+      {
+       "name": "Object_321",
+       "role": "other"
+      },
+      {
+       "name": "Object_324",
+       "role": "other"
+      },
+      {
+       "name": "Object_334",
+       "role": "other"
+      },
+      {
+       "name": "Object_337",
+       "role": "other"
+      },
+      {
+       "name": "Object_343",
+       "role": "other"
+      },
+      {
+       "name": "Object_365",
+       "role": "other"
+      },
+      {
+       "name": "Object_379",
+       "role": "other"
+      },
+      {
+       "name": "Object_388",
+       "role": "other"
+      },
+      {
+       "name": "Object_426",
+       "role": "other"
+      },
+      {
+       "name": "Object_437",
+       "role": "other"
+      },
+      {
+       "name": "Object_444",
+       "role": "other"
+      },
+      {
+       "name": "Object_447",
+       "role": "other"
+      },
+      {
+       "name": "Object_453",
+       "role": "other"
+      },
+      {
+       "name": "Object_475",
+       "role": "other"
+      },
+      {
+       "name": "Object_478",
+       "role": "other"
+      },
+      {
+       "name": "Object_490",
+       "role": "other"
+      },
+      {
+       "name": "Object_509",
+       "role": "other"
+      },
+      {
+       "name": "Object_515",
+       "role": "other"
+      },
+      {
+       "name": "Object_521",
+       "role": "other"
+      },
+      {
+       "name": "Object_524",
+       "role": "other"
+      },
+      {
+       "name": "Object_527",
+       "role": "other"
+      },
+      {
+       "name": "Object_541",
+       "role": "other"
+      },
+      {
+       "name": "Object_544",
+       "role": "other"
+      },
+      {
+       "name": "Object_547",
+       "role": "other"
+      },
+      {
+       "name": "Object_607",
+       "role": "other"
+      },
+      {
+       "name": "Object_697",
+       "role": "other"
+      },
+      {
+       "name": "Object_1019",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.011,
+       0,
+       -0.023
+      ],
+      "max": [
+       0.011,
+       0.016,
+       0.023
+      ],
+      "size": [
+       0.022,
+       0.016,
+       0.047
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.008,
+       0
+      ]
+     },
      "sha256": "ae8a38f71b0815282d5dfbb32e33ac9b4f4966f15515c592a4a0017cb0f78c86"
     }
    ]
@@ -294,26 +2070,2970 @@
     {
      "level": 0,
      "file": "toyota-corolla--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-corolla--single.high.glb",
      "bytes": 5994816,
      "triangles": 404957,
      "sourceTriangles": 1460434,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "581_grey_0",
+       "role": "other"
+      },
+      {
+       "name": "528_glasss_0",
+       "role": "other"
+      },
+      {
+       "name": "484_body_0",
+       "role": "other"
+      },
+      {
+       "name": "457_black_0",
+       "role": "other"
+      },
+      {
+       "name": "315_black_0",
+       "role": "other"
+      },
+      {
+       "name": "286_steel2_0",
+       "role": "other"
+      },
+      {
+       "name": "219_refl_black_0",
+       "role": "other"
+      },
+      {
+       "name": "133_refl_black_0",
+       "role": "other"
+      },
+      {
+       "name": "110_red_0",
+       "role": "other"
+      },
+      {
+       "name": "84_lightt_0",
+       "role": "other"
+      },
+      {
+       "name": "71_Iron_Clean_Distorted_0",
+       "role": "other"
+      },
+      {
+       "name": "46_04___Default_0",
+       "role": "other"
+      },
+      {
+       "name": "35_Red_Light_0",
+       "role": "other"
+      },
+      {
+       "name": "24_wire_204204204_0",
+       "role": "other"
+      },
+      {
+       "name": "15_red_0",
+       "role": "other"
+      },
+      {
+       "name": "3_GlassRed1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -2316.022,
+       0.619,
+       -1033.073
+      ],
+      "max": [
+       2316.022,
+       1457.916,
+       1033.08
+      ],
+      "size": [
+       4632.044,
+       1457.297,
+       2066.153
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       729.268,
+       0.004
+      ]
+     },
      "sha256": "0a229b5cfca1afffa52842c98c911c2823f0c295c049368f2cab13a562855ade"
     },
     {
      "level": 1,
      "file": "toyota-corolla--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-corolla--single.medium.glb",
      "bytes": 3526552,
      "triangles": 203940,
      "sourceTriangles": 1460434,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "581_grey_0",
+       "role": "other"
+      },
+      {
+       "name": "528_glasss_0",
+       "role": "other"
+      },
+      {
+       "name": "484_body_0",
+       "role": "other"
+      },
+      {
+       "name": "457_black_0",
+       "role": "other"
+      },
+      {
+       "name": "315_black_0",
+       "role": "other"
+      },
+      {
+       "name": "286_steel2_0",
+       "role": "other"
+      },
+      {
+       "name": "219_refl_black_0",
+       "role": "other"
+      },
+      {
+       "name": "133_refl_black_0",
+       "role": "other"
+      },
+      {
+       "name": "110_red_0",
+       "role": "other"
+      },
+      {
+       "name": "84_lightt_0",
+       "role": "other"
+      },
+      {
+       "name": "71_Iron_Clean_Distorted_0",
+       "role": "other"
+      },
+      {
+       "name": "46_04___Default_0",
+       "role": "other"
+      },
+      {
+       "name": "35_Red_Light_0",
+       "role": "other"
+      },
+      {
+       "name": "24_wire_204204204_0",
+       "role": "other"
+      },
+      {
+       "name": "15_red_0",
+       "role": "other"
+      },
+      {
+       "name": "3_GlassRed1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -2315.845,
+       0.619,
+       -1033.08
+      ],
+      "max": [
+       2316.022,
+       1457.916,
+       1033.08
+      ],
+      "size": [
+       4631.868,
+       1457.297,
+       2066.161
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.088,
+       729.268,
+       0
+      ]
+     },
      "sha256": "d306b7d4f10f9f3e3fffbac30584a97c0aa2daf729f2a7eedd4abf723738159d"
     },
     {
      "level": 2,
      "file": "toyota-corolla--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-corolla--single.low.glb",
      "bytes": 1742116,
      "triangles": 83475,
      "sourceTriangles": 1460434,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "581_grey_0",
+       "role": "other"
+      },
+      {
+       "name": "528_glasss_0",
+       "role": "other"
+      },
+      {
+       "name": "484_body_0",
+       "role": "other"
+      },
+      {
+       "name": "457_black_0",
+       "role": "other"
+      },
+      {
+       "name": "315_black_0",
+       "role": "other"
+      },
+      {
+       "name": "286_steel2_0",
+       "role": "other"
+      },
+      {
+       "name": "219_refl_black_0",
+       "role": "other"
+      },
+      {
+       "name": "133_refl_black_0",
+       "role": "other"
+      },
+      {
+       "name": "110_red_0",
+       "role": "other"
+      },
+      {
+       "name": "84_lightt_0",
+       "role": "other"
+      },
+      {
+       "name": "71_Iron_Clean_Distorted_0",
+       "role": "other"
+      },
+      {
+       "name": "46_04___Default_0",
+       "role": "other"
+      },
+      {
+       "name": "35_Red_Light_0",
+       "role": "other"
+      },
+      {
+       "name": "24_wire_204204204_0",
+       "role": "other"
+      },
+      {
+       "name": "15_red_0",
+       "role": "other"
+      },
+      {
+       "name": "3_GlassRed1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -2313.417,
+       0.619,
+       -1028.137
+      ],
+      "max": [
+       2306.386,
+       1457.916,
+       1028.887
+      ],
+      "size": [
+       4619.803,
+       1457.297,
+       2057.024
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -3.515,
+       729.268,
+       0.375
+      ]
+     },
      "sha256": "f867ba0194c414fe2a2429971fe29f3738e8a41e2a1dc92b404d51850e65080b"
+    }
+   ]
+  },
+  {
+   "id": "toyota-camry--new",
+   "kind": "vehicle",
+   "car": "Toyota Camry",
+   "make": "toyota",
+   "model": "Camry",
+   "tier": "main",
+   "generation": "new",
+   "years": "2020-2022",
+   "render": "renders/toyota-camry--new_hero.jpg",
+   "interiorRender": "renders/toyota-camry--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/236a5a6e2fa6420fbdf641f4800cd544",
+   "sha256": "ceef98b58fc0a202fc8b195ddfa6811f948584e29481cfcc703e9a2512c75be0",
+   "full": {
+    "file": "toyota-camry--new.full.glb",
+    "bytes": 14050228,
+    "sha256": "ceef98b58fc0a202fc8b195ddfa6811f948584e29481cfcc703e9a2512c75be0"
+   },
+   "attribution": "\"Toyota Camry 2020\" (https://sketchfab.com/models/236a5a6e2fa6420fbdf641f4800cd544) by ItsDiyor, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "236a5a6e2fa6420fbdf641f4800cd544",
+    "url": "https://sketchfab.com/models/236a5a6e2fa6420fbdf641f4800cd544",
+    "author": "ItsDiyor",
+    "name": "Toyota Camry 2020",
+    "bytes": 14050228,
+    "triangles": 176591,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "toyota-camry--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-camry--new.high.glb",
+     "bytes": 2960340,
+     "triangles": 88037,
+     "sourceTriangles": 176591,
+     "primitives": 4,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.069,
+       0,
+       -2.444
+      ],
+      "max": [
+       1.069,
+       1.472,
+       2.444
+      ],
+      "size": [
+       2.139,
+       1.472,
+       4.888
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.736,
+       0
+      ]
+     },
+     "sha256": "e39b6c0cb3045f491dea629464dfe14d38023ca97211e621ec4092a7c22853df"
+    },
+    {
+     "level": 1,
+     "file": "toyota-camry--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-camry--new.medium.glb",
+     "bytes": 1961024,
+     "triangles": 52820,
+     "sourceTriangles": 176591,
+     "primitives": 4,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.069,
+       0,
+       -2.444
+      ],
+      "max": [
+       1.069,
+       1.472,
+       2.444
+      ],
+      "size": [
+       2.138,
+       1.472,
+       4.888
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.736,
+       0
+      ]
+     },
+     "sha256": "d3137830622d3218cb03704cbd6d6e4e0bae55da51d0d6260f416abca43c855e"
+    },
+    {
+     "level": 2,
+     "file": "toyota-camry--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-camry--new.low.glb",
+     "bytes": 944764,
+     "triangles": 18761,
+     "sourceTriangles": 176591,
+     "primitives": 4,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.067,
+       0.048,
+       -2.444
+      ],
+      "max": [
+       1.067,
+       1.469,
+       2.444
+      ],
+      "size": [
+       2.133,
+       1.422,
+       4.888
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.758,
+       0
+      ]
+     },
+     "sha256": "9e50f5509f5a764e8e277a5f499b09189022be4854ec293d01815063ee451b9e"
+    }
+   ]
+  },
+  {
+   "id": "toyota-camry--old",
+   "kind": "vehicle",
+   "car": "Toyota Camry",
+   "make": "toyota",
+   "model": "Camry",
+   "tier": "main",
+   "generation": "old",
+   "years": "2010-2014",
+   "render": "renders/toyota-camry--old_hero.jpg",
+   "interiorRender": "renders/toyota-camry--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/2a34389e6ec94600953f367e91a251e4",
+   "sha256": "9eeacdb4df84689e9ec40f6e9c28aaece3c05d5c14b6e878aaeee71f2b705992",
+   "full": {
+    "file": "toyota-camry--old.full.glb",
+    "bytes": 421792,
+    "sha256": "9eeacdb4df84689e9ec40f6e9c28aaece3c05d5c14b6e878aaeee71f2b705992"
+   },
+   "attribution": "\"2014 Toyota Camry SE\" (https://sketchfab.com/models/2a34389e6ec94600953f367e91a251e4) by ImperialBlue3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "2a34389e6ec94600953f367e91a251e4",
+    "url": "https://sketchfab.com/models/2a34389e6ec94600953f367e91a251e4",
+    "author": "ImperialBlue3D",
+    "name": "2014 Toyota Camry SE",
+    "bytes": 421792,
+    "triangles": 2354,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "toyota-camry--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-camry--old.high.glb",
+     "bytes": 73688,
+     "triangles": 1176,
+     "sourceTriangles": 2354,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Body_Material.001_0",
+       "role": "body"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.119,
+       0,
+       -2.705
+      ],
+      "max": [
+       1.119,
+       1.706,
+       2.705
+      ],
+      "size": [
+       2.238,
+       1.706,
+       5.41
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.853,
+       0
+      ]
+     },
+     "sha256": "c535d70e9d7963a7a546258f44bd0d461f8ca9992a07251920300c68594abbcc"
+    },
+    {
+     "level": 1,
+     "file": "toyota-camry--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-camry--old.medium.glb",
+     "bytes": 61460,
+     "triangles": 705,
+     "sourceTriangles": 2354,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Body_Material.001_0",
+       "role": "body"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.119,
+       0,
+       -2.705
+      ],
+      "max": [
+       1.119,
+       1.706,
+       2.705
+      ],
+      "size": [
+       2.238,
+       1.706,
+       5.41
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.853,
+       0
+      ]
+     },
+     "sha256": "cc1e93f753eef5006bf802872549556c489e93cfc2c28414b4fccd29d0f0e988"
+    },
+    {
+     "level": 2,
+     "file": "toyota-camry--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-camry--old.low.glb",
+     "bytes": 34896,
+     "triangles": 523,
+     "sourceTriangles": 2354,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Body_Material.001_0",
+       "role": "body"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.119,
+       0.007,
+       -2.705
+      ],
+      "max": [
+       1.119,
+       1.706,
+       2.705
+      ],
+      "size": [
+       2.238,
+       1.699,
+       5.41
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.857,
+       0
+      ]
+     },
+     "sha256": "aaffa1f631ab5403f994456cecb2bafc7d9228fa294fe3795a0e72839ad33a9a"
+    }
+   ]
+  },
+  {
+   "id": "toyota-hilux--single",
+   "kind": "vehicle",
+   "car": "Toyota Hilux",
+   "make": "toyota",
+   "model": "Hilux",
+   "tier": "main",
+   "generation": "single",
+   "years": "2016-2022",
+   "render": "renders/toyota-hilux--single_hero.jpg",
+   "interiorRender": "renders/toyota-hilux--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/09bfce9141874544adf34f1792bf7202",
+   "sha256": "1b6abd01d7681381c71a1fd2090c1574d7a0b1274944a0dde0eac766cf1da520",
+   "full": {
+    "file": "toyota-hilux--single.full.glb",
+    "bytes": 41727852,
+    "sha256": "1b6abd01d7681381c71a1fd2090c1574d7a0b1274944a0dde0eac766cf1da520"
+   },
+   "attribution": "\"Toyota Hilux 2022 (Left Hand drive)\" (https://sketchfab.com/models/09bfce9141874544adf34f1792bf7202) by julianbarretoramirez19, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "09bfce9141874544adf34f1792bf7202",
+    "url": "https://sketchfab.com/models/09bfce9141874544adf34f1792bf7202",
+    "author": "julianbarretoramirez19",
+    "name": "Toyota Hilux 2022 (Left Hand drive)",
+    "bytes": 41727852,
+    "triangles": 979795,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "toyota-hilux--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-hilux--single.high.glb",
+     "bytes": 7216032,
+     "triangles": 277094,
+     "sourceTriangles": 979795,
+     "primitives": 29,
+     "nodes": [
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_197",
+       "role": "other"
+      },
+      {
+       "name": "Object_199",
+       "role": "other"
+      },
+      {
+       "name": "Object_262",
+       "role": "other"
+      },
+      {
+       "name": "Object_305",
+       "role": "other"
+      },
+      {
+       "name": "Object_327",
+       "role": "other"
+      },
+      {
+       "name": "Object_331",
+       "role": "other"
+      },
+      {
+       "name": "Object_333",
+       "role": "other"
+      },
+      {
+       "name": "Object_337",
+       "role": "other"
+      },
+      {
+       "name": "Object_431",
+       "role": "other"
+      },
+      {
+       "name": "Object_462",
+       "role": "other"
+      },
+      {
+       "name": "Object_490",
+       "role": "other"
+      },
+      {
+       "name": "Object_576",
+       "role": "other"
+      },
+      {
+       "name": "Object_578",
+       "role": "other"
+      },
+      {
+       "name": "Object_580",
+       "role": "other"
+      },
+      {
+       "name": "Object_582",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.039,
+       0,
+       -2.663
+      ],
+      "max": [
+       1.039,
+       1.889,
+       2.663
+      ],
+      "size": [
+       2.078,
+       1.889,
+       5.326
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.944,
+       0
+      ]
+     },
+     "sha256": "17a41434b8fc10dcc4e6ea780238fa80fb8cb4bfb320f81ada8085e08c1af821"
+    },
+    {
+     "level": 1,
+     "file": "toyota-hilux--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-hilux--single.medium.glb",
+     "bytes": 4737328,
+     "triangles": 146339,
+     "sourceTriangles": 979795,
+     "primitives": 29,
+     "nodes": [
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_197",
+       "role": "other"
+      },
+      {
+       "name": "Object_199",
+       "role": "other"
+      },
+      {
+       "name": "Object_262",
+       "role": "other"
+      },
+      {
+       "name": "Object_305",
+       "role": "other"
+      },
+      {
+       "name": "Object_327",
+       "role": "other"
+      },
+      {
+       "name": "Object_331",
+       "role": "other"
+      },
+      {
+       "name": "Object_333",
+       "role": "other"
+      },
+      {
+       "name": "Object_337",
+       "role": "other"
+      },
+      {
+       "name": "Object_431",
+       "role": "other"
+      },
+      {
+       "name": "Object_462",
+       "role": "other"
+      },
+      {
+       "name": "Object_490",
+       "role": "other"
+      },
+      {
+       "name": "Object_576",
+       "role": "other"
+      },
+      {
+       "name": "Object_578",
+       "role": "other"
+      },
+      {
+       "name": "Object_580",
+       "role": "other"
+      },
+      {
+       "name": "Object_582",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.039,
+       0,
+       -2.663
+      ],
+      "max": [
+       1.039,
+       1.889,
+       2.662
+      ],
+      "size": [
+       2.078,
+       1.889,
+       5.325
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.944,
+       0
+      ]
+     },
+     "sha256": "3223b38f44e8ea843b7879c64243092f59c7815430db4c106c585bf16ea6bd79"
+    },
+    {
+     "level": 2,
+     "file": "toyota-hilux--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-hilux--single.low.glb",
+     "bytes": 3341040,
+     "triangles": 93080,
+     "sourceTriangles": 979795,
+     "primitives": 29,
+     "nodes": [
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_197",
+       "role": "other"
+      },
+      {
+       "name": "Object_199",
+       "role": "other"
+      },
+      {
+       "name": "Object_262",
+       "role": "other"
+      },
+      {
+       "name": "Object_305",
+       "role": "other"
+      },
+      {
+       "name": "Object_327",
+       "role": "other"
+      },
+      {
+       "name": "Object_331",
+       "role": "other"
+      },
+      {
+       "name": "Object_333",
+       "role": "other"
+      },
+      {
+       "name": "Object_337",
+       "role": "other"
+      },
+      {
+       "name": "Object_431",
+       "role": "other"
+      },
+      {
+       "name": "Object_462",
+       "role": "other"
+      },
+      {
+       "name": "Object_490",
+       "role": "other"
+      },
+      {
+       "name": "Object_576",
+       "role": "other"
+      },
+      {
+       "name": "Object_578",
+       "role": "other"
+      },
+      {
+       "name": "Object_580",
+       "role": "other"
+      },
+      {
+       "name": "Object_582",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.037,
+       0.003,
+       -2.663
+      ],
+      "max": [
+       1.034,
+       1.889,
+       2.651
+      ],
+      "size": [
+       2.071,
+       1.886,
+       5.314
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.946,
+       -0.006
+      ]
+     },
+     "sha256": "1a93616eb9a6d32d8f18c24929bf67df1d37fd612a22bd6b3cbe5baf2578d0bc"
+    }
+   ]
+  },
+  {
+   "id": "volkswagen-tiguan--single",
+   "kind": "vehicle",
+   "car": "Volkswagen Tiguan",
+   "make": "volkswagen",
+   "model": "Tiguan",
+   "tier": "main",
+   "generation": "single",
+   "years": "2014-2023",
+   "render": "renders/volkswagen-tiguan--single_hero.jpg",
+   "interiorRender": "renders/volkswagen-tiguan--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/1d7d043003df486aa66f83f566553634",
+   "sha256": "86297392ced185e77a7fa2d5a153add09d1a1261ddb1bb85eff7d1e1fbe10178",
+   "full": {
+    "file": "volkswagen-tiguan--single.full.glb",
+    "bytes": 43036224,
+    "sha256": "86297392ced185e77a7fa2d5a153add09d1a1261ddb1bb85eff7d1e1fbe10178"
+   },
+   "attribution": "\"2022 Volkswagen Tiguan L\" (https://sketchfab.com/models/1d7d043003df486aa66f83f566553634) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "1d7d043003df486aa66f83f566553634",
+    "url": "https://sketchfab.com/models/1d7d043003df486aa66f83f566553634",
+    "author": "tangwang920",
+    "name": "2022 Volkswagen Tiguan L",
+    "bytes": 43036224,
+    "triangles": 811914,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "volkswagen-tiguan--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/volkswagen-tiguan--single.high.glb",
+     "bytes": 5624532,
+     "triangles": 221566,
+     "sourceTriangles": 811914,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_135",
+       "role": "other"
+      },
+      {
+       "name": "Object_153",
+       "role": "other"
+      },
+      {
+       "name": "Object_159",
+       "role": "other"
+      },
+      {
+       "name": "Object_171",
+       "role": "other"
+      },
+      {
+       "name": "Object_191",
+       "role": "other"
+      },
+      {
+       "name": "Object_203",
+       "role": "other"
+      },
+      {
+       "name": "Object_206",
+       "role": "other"
+      },
+      {
+       "name": "Object_242",
+       "role": "other"
+      },
+      {
+       "name": "Object_248",
+       "role": "other"
+      },
+      {
+       "name": "Object_263",
+       "role": "other"
+      },
+      {
+       "name": "Object_266",
+       "role": "other"
+      },
+      {
+       "name": "Object_269",
+       "role": "other"
+      },
+      {
+       "name": "Object_309",
+       "role": "other"
+      },
+      {
+       "name": "Object_342",
+       "role": "other"
+      },
+      {
+       "name": "Object_364",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.015,
+       0,
+       -0.033
+      ],
+      "max": [
+       0.015,
+       0.024,
+       0.033
+      ],
+      "size": [
+       0.03,
+       0.023,
+       0.067
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.012,
+       0
+      ]
+     },
+     "sha256": "98814e4c15c88dade0541b49b646422e94b47a65f1405efdb34e5d620c8c842f"
+    },
+    {
+     "level": 1,
+     "file": "volkswagen-tiguan--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/volkswagen-tiguan--single.medium.glb",
+     "bytes": 3717076,
+     "triangles": 121758,
+     "sourceTriangles": 811914,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_135",
+       "role": "other"
+      },
+      {
+       "name": "Object_153",
+       "role": "other"
+      },
+      {
+       "name": "Object_159",
+       "role": "other"
+      },
+      {
+       "name": "Object_171",
+       "role": "other"
+      },
+      {
+       "name": "Object_191",
+       "role": "other"
+      },
+      {
+       "name": "Object_203",
+       "role": "other"
+      },
+      {
+       "name": "Object_206",
+       "role": "other"
+      },
+      {
+       "name": "Object_242",
+       "role": "other"
+      },
+      {
+       "name": "Object_248",
+       "role": "other"
+      },
+      {
+       "name": "Object_263",
+       "role": "other"
+      },
+      {
+       "name": "Object_266",
+       "role": "other"
+      },
+      {
+       "name": "Object_269",
+       "role": "other"
+      },
+      {
+       "name": "Object_309",
+       "role": "other"
+      },
+      {
+       "name": "Object_342",
+       "role": "other"
+      },
+      {
+       "name": "Object_364",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.015,
+       0,
+       -0.033
+      ],
+      "max": [
+       0.015,
+       0.024,
+       0.033
+      ],
+      "size": [
+       0.03,
+       0.023,
+       0.067
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.012,
+       0
+      ]
+     },
+     "sha256": "d677957242649a2836b28b80273a1aa77e3519573b2b81eddefd0532b19fd274"
+    },
+    {
+     "level": 2,
+     "file": "volkswagen-tiguan--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/volkswagen-tiguan--single.low.glb",
+     "bytes": 2643980,
+     "triangles": 73931,
+     "sourceTriangles": 811914,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_135",
+       "role": "other"
+      },
+      {
+       "name": "Object_153",
+       "role": "other"
+      },
+      {
+       "name": "Object_159",
+       "role": "other"
+      },
+      {
+       "name": "Object_171",
+       "role": "other"
+      },
+      {
+       "name": "Object_191",
+       "role": "other"
+      },
+      {
+       "name": "Object_203",
+       "role": "other"
+      },
+      {
+       "name": "Object_206",
+       "role": "other"
+      },
+      {
+       "name": "Object_242",
+       "role": "other"
+      },
+      {
+       "name": "Object_248",
+       "role": "other"
+      },
+      {
+       "name": "Object_263",
+       "role": "other"
+      },
+      {
+       "name": "Object_266",
+       "role": "other"
+      },
+      {
+       "name": "Object_269",
+       "role": "other"
+      },
+      {
+       "name": "Object_309",
+       "role": "other"
+      },
+      {
+       "name": "Object_342",
+       "role": "other"
+      },
+      {
+       "name": "Object_364",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.015,
+       0,
+       -0.033
+      ],
+      "max": [
+       0.015,
+       0.024,
+       0.033
+      ],
+      "size": [
+       0.03,
+       0.023,
+       0.067
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.012,
+       0
+      ]
+     },
+     "sha256": "a445b606accbc45a6a8c6fd8441d91d5032e57bebd8ccb82e635ea9195f915ff"
+    }
+   ]
+  },
+  {
+   "id": "tesla-model-3--single",
+   "kind": "vehicle",
+   "car": "Tesla Model 3",
+   "make": "tesla",
+   "model": "Model 3",
+   "tier": "main",
+   "generation": "single",
+   "years": "2018-2024",
+   "render": "renders/tesla-model-3--single_hero.jpg",
+   "interiorRender": "renders/tesla-model-3--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/5af35a4772f240039a6e58c58998555b",
+   "sha256": "6b4db635cdcd2d87551f3f56da7246d7d66f96455f430c37e131a32761f9c0fa",
+   "full": {
+    "file": "tesla-model-3--single.full.glb",
+    "bytes": 22858264,
+    "sha256": "6b4db635cdcd2d87551f3f56da7246d7d66f96455f430c37e131a32761f9c0fa"
+   },
+   "attribution": "\"Tesla model 3\" (https://sketchfab.com/models/5af35a4772f240039a6e58c58998555b) by dannzjs, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "5af35a4772f240039a6e58c58998555b",
+    "url": "https://sketchfab.com/models/5af35a4772f240039a6e58c58998555b",
+    "author": "dannzjs",
+    "name": "Tesla model 3",
+    "bytes": 22858264,
+    "triangles": 684315,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "tesla-model-3--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/tesla-model-3--single.high.glb",
+     "bytes": 5581008,
+     "triangles": 339934,
+     "sourceTriangles": 684315,
+     "primitives": 36,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_83",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      },
+      {
+       "name": "Object_103",
+       "role": "other"
+      },
+      {
+       "name": "Object_121",
+       "role": "other"
+      },
+      {
+       "name": "Object_129",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_175",
+       "role": "other"
+      },
+      {
+       "name": "Object_181",
+       "role": "other"
+      },
+      {
+       "name": "Object_193",
+       "role": "other"
+      },
+      {
+       "name": "Object_195",
+       "role": "other"
+      },
+      {
+       "name": "Object_199",
+       "role": "other"
+      },
+      {
+       "name": "Object_205",
+       "role": "other"
+      },
+      {
+       "name": "Object_209",
+       "role": "other"
+      },
+      {
+       "name": "Object_222",
+       "role": "other"
+      },
+      {
+       "name": "Object_256",
+       "role": "other"
+      },
+      {
+       "name": "Object_258",
+       "role": "other"
+      },
+      {
+       "name": "Object_270",
+       "role": "other"
+      },
+      {
+       "name": "Object_344",
+       "role": "other"
+      },
+      {
+       "name": "Object_362",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -122.433,
+       0.184,
+       -262.922
+      ],
+      "max": [
+       122.433,
+       157.804,
+       262.906
+      ],
+      "size": [
+       244.867,
+       157.62,
+       525.828
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       78.994,
+       -0.008
+      ]
+     },
+     "sha256": "d67eb43b2730b6316b031817d630f128493a0ad34a3f516e3c5ff8fa9117b2d3"
+    },
+    {
+     "level": 1,
+     "file": "tesla-model-3--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/tesla-model-3--single.medium.glb",
+     "bytes": 3651520,
+     "triangles": 203929,
+     "sourceTriangles": 684315,
+     "primitives": 36,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_83",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      },
+      {
+       "name": "Object_103",
+       "role": "other"
+      },
+      {
+       "name": "Object_121",
+       "role": "other"
+      },
+      {
+       "name": "Object_129",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_175",
+       "role": "other"
+      },
+      {
+       "name": "Object_181",
+       "role": "other"
+      },
+      {
+       "name": "Object_193",
+       "role": "other"
+      },
+      {
+       "name": "Object_195",
+       "role": "other"
+      },
+      {
+       "name": "Object_199",
+       "role": "other"
+      },
+      {
+       "name": "Object_205",
+       "role": "other"
+      },
+      {
+       "name": "Object_209",
+       "role": "other"
+      },
+      {
+       "name": "Object_222",
+       "role": "other"
+      },
+      {
+       "name": "Object_256",
+       "role": "other"
+      },
+      {
+       "name": "Object_258",
+       "role": "other"
+      },
+      {
+       "name": "Object_270",
+       "role": "other"
+      },
+      {
+       "name": "Object_344",
+       "role": "other"
+      },
+      {
+       "name": "Object_362",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -122.433,
+       0.184,
+       -262.922
+      ],
+      "max": [
+       122.433,
+       157.75,
+       262.906
+      ],
+      "size": [
+       244.867,
+       157.566,
+       525.828
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       78.967,
+       -0.008
+      ]
+     },
+     "sha256": "5a51b18864d7450f9371c57c11643a7a641e13745e725644440a0aaceafed9ef"
+    },
+    {
+     "level": 2,
+     "file": "tesla-model-3--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/tesla-model-3--single.low.glb",
+     "bytes": 980876,
+     "triangles": 36902,
+     "sourceTriangles": 684315,
+     "primitives": 35,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_83",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      },
+      {
+       "name": "Object_103",
+       "role": "other"
+      },
+      {
+       "name": "Object_121",
+       "role": "other"
+      },
+      {
+       "name": "Object_129",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_175",
+       "role": "other"
+      },
+      {
+       "name": "Object_181",
+       "role": "other"
+      },
+      {
+       "name": "Object_193",
+       "role": "other"
+      },
+      {
+       "name": "Object_195",
+       "role": "other"
+      },
+      {
+       "name": "Object_199",
+       "role": "other"
+      },
+      {
+       "name": "Object_205",
+       "role": "other"
+      },
+      {
+       "name": "Object_209",
+       "role": "other"
+      },
+      {
+       "name": "Object_222",
+       "role": "other"
+      },
+      {
+       "name": "Object_256",
+       "role": "other"
+      },
+      {
+       "name": "Object_258",
+       "role": "other"
+      },
+      {
+       "name": "Object_270",
+       "role": "other"
+      },
+      {
+       "name": "Object_344",
+       "role": "other"
+      },
+      {
+       "name": "Object_362",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -122.433,
+       1.008,
+       -262.875
+      ],
+      "max": [
+       122.433,
+       157.707,
+       262.877
+      ],
+      "size": [
+       244.867,
+       156.699,
+       525.752
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       79.358,
+       0.001
+      ]
+     },
+     "sha256": "72975845c35519956b88c9ac6c818891e8b71f42344d64be208b15098a98c3a4"
+    }
+   ]
+  },
+  {
+   "id": "ford-ranger--old",
+   "kind": "vehicle",
+   "car": "Ford Ranger",
+   "make": "ford",
+   "model": "Ranger",
+   "tier": "main",
+   "generation": "old",
+   "years": "2011-2011",
+   "render": "renders/ford-ranger--old_hero.jpg",
+   "interiorRender": "renders/ford-ranger--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/7c94a52bf2f14060bd054f51f7b06d19",
+   "sha256": "9497573f98cfde6f1ecca4c5b0ebb8744cd74c3c5d22820eb42b78c3d778e178",
+   "full": {
+    "file": "ford-ranger--old.full.glb",
+    "bytes": 7465760,
+    "sha256": "9497573f98cfde6f1ecca4c5b0ebb8744cd74c3c5d22820eb42b78c3d778e178"
+   },
+   "attribution": "\"Ford Ranger Offroad\" (https://sketchfab.com/models/7c94a52bf2f14060bd054f51f7b06d19) by CursedCrown, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "7c94a52bf2f14060bd054f51f7b06d19",
+    "url": "https://sketchfab.com/models/7c94a52bf2f14060bd054f51f7b06d19",
+    "author": "CursedCrown",
+    "name": "Ford Ranger Offroad",
+    "bytes": 7465760,
+    "triangles": 62017,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ford-ranger--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ford-ranger--old.high.glb",
+     "bytes": 1584224,
+     "triangles": 34745,
+     "sourceTriangles": 62017,
+     "primitives": 27,
+     "nodes": [
+      {
+       "name": "hub_rf_wheel_lb.012_0",
+       "role": "other"
+      },
+      {
+       "name": "wheel_lb.002_wheel_lb.013_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_lb.002_wheel_lb.014_0",
+       "role": "wheel"
+      },
+      {
+       "name": "chassis_primary.002_0",
+       "role": "other"
+      },
+      {
+       "name": "interior_interior.010_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.011_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.012_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.013_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.014_0",
+       "role": "interior"
+      },
+      {
+       "name": "suspension.001_suspension.007_0",
+       "role": "other"
+      },
+      {
+       "name": "suspension.001_suspension.006_0",
+       "role": "other"
+      },
+      {
+       "name": "suspension.001_suspension.008_0",
+       "role": "other"
+      },
+      {
+       "name": "frame_frame.008_0",
+       "role": "other"
+      },
+      {
+       "name": "frame_frame.007_0",
+       "role": "other"
+      },
+      {
+       "name": "exhaust1_exhaust1.002_0",
+       "role": "other"
+      },
+      {
+       "name": "lights2_lights2.002_0",
+       "role": "other"
+      },
+      {
+       "name": "glow_glow.027_0",
+       "role": "other"
+      },
+      {
+       "name": "glow_glow.035_0",
+       "role": "other"
+      },
+      {
+       "name": "f_shake_mu=0.5_tl=0.01_f_shake_mu=0.5_tl=0.01.004_0",
+       "role": "other"
+      },
+      {
+       "name": "f_shake_mu=0.5_tl=0.01_f_shake_mu=0.5_tl=0.01.005_0",
+       "role": "other"
+      },
+      {
+       "name": "transmission_f.001_transmission_f.003_0",
+       "role": "other"
+      },
+      {
+       "name": "transmission_r.001_wheel_lb.012_0",
+       "role": "other"
+      },
+      {
+       "name": "glass_windscreen_ok.002_0",
+       "role": "glass"
+      },
+      {
+       "name": "movsteer_1.001_movsteer_1.0.002_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_plastic.005_0",
+       "role": "other"
+      },
+      {
+       "name": "bumper_front_ok_bumper_front_ok.002_0",
+       "role": "other"
+      },
+      {
+       "name": "bumper_rear_bumper_rear.002_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.113,
+       0,
+       -2.806
+      ],
+      "max": [
+       1.113,
+       2.157,
+       2.806
+      ],
+      "size": [
+       2.225,
+       2.157,
+       5.611
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       0.001,
+       0.51,
+       -0.107
+      ],
+      "interior": [
+       0,
+       1.409,
+       -0.264
+      ],
+      "focus": [
+       0,
+       1.078,
+       0
+      ]
+     },
+     "sha256": "a8130d1399054ad2f2c79fa393e6b7c6e1fe4a0f69923b11e70b88e0c99697d1"
+    },
+    {
+     "level": 1,
+     "file": "ford-ranger--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ford-ranger--old.medium.glb",
+     "bytes": 1302732,
+     "triangles": 25515,
+     "sourceTriangles": 62017,
+     "primitives": 27,
+     "nodes": [
+      {
+       "name": "hub_rf_wheel_lb.012_0",
+       "role": "other"
+      },
+      {
+       "name": "wheel_lb.002_wheel_lb.013_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_lb.002_wheel_lb.014_0",
+       "role": "wheel"
+      },
+      {
+       "name": "chassis_primary.002_0",
+       "role": "other"
+      },
+      {
+       "name": "interior_interior.010_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.011_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.012_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.013_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.014_0",
+       "role": "interior"
+      },
+      {
+       "name": "suspension.001_suspension.007_0",
+       "role": "other"
+      },
+      {
+       "name": "suspension.001_suspension.006_0",
+       "role": "other"
+      },
+      {
+       "name": "suspension.001_suspension.008_0",
+       "role": "other"
+      },
+      {
+       "name": "frame_frame.008_0",
+       "role": "other"
+      },
+      {
+       "name": "frame_frame.007_0",
+       "role": "other"
+      },
+      {
+       "name": "exhaust1_exhaust1.002_0",
+       "role": "other"
+      },
+      {
+       "name": "lights2_lights2.002_0",
+       "role": "other"
+      },
+      {
+       "name": "glow_glow.027_0",
+       "role": "other"
+      },
+      {
+       "name": "glow_glow.035_0",
+       "role": "other"
+      },
+      {
+       "name": "f_shake_mu=0.5_tl=0.01_f_shake_mu=0.5_tl=0.01.004_0",
+       "role": "other"
+      },
+      {
+       "name": "f_shake_mu=0.5_tl=0.01_f_shake_mu=0.5_tl=0.01.005_0",
+       "role": "other"
+      },
+      {
+       "name": "transmission_f.001_transmission_f.003_0",
+       "role": "other"
+      },
+      {
+       "name": "transmission_r.001_wheel_lb.012_0",
+       "role": "other"
+      },
+      {
+       "name": "glass_windscreen_ok.002_0",
+       "role": "glass"
+      },
+      {
+       "name": "movsteer_1.001_movsteer_1.0.002_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_plastic.005_0",
+       "role": "other"
+      },
+      {
+       "name": "bumper_front_ok_bumper_front_ok.002_0",
+       "role": "other"
+      },
+      {
+       "name": "bumper_rear_bumper_rear.002_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.111,
+       0,
+       -2.806
+      ],
+      "max": [
+       1.113,
+       2.154,
+       2.806
+      ],
+      "size": [
+       2.224,
+       2.154,
+       5.611
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       0.001,
+       0.51,
+       -0.107
+      ],
+      "interior": [
+       0,
+       1.409,
+       -0.264
+      ],
+      "focus": [
+       0.001,
+       1.077,
+       0
+      ]
+     },
+     "sha256": "beddc8b6cd47d37db45aa32712b2c71d9248aea985d98375621b6b452e1caee0"
+    },
+    {
+     "level": 2,
+     "file": "ford-ranger--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ford-ranger--old.low.glb",
+     "bytes": 1026336,
+     "triangles": 19394,
+     "sourceTriangles": 62017,
+     "primitives": 27,
+     "nodes": [
+      {
+       "name": "hub_rf_wheel_lb.012_0",
+       "role": "other"
+      },
+      {
+       "name": "wheel_lb.002_wheel_lb.013_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_lb.002_wheel_lb.014_0",
+       "role": "wheel"
+      },
+      {
+       "name": "chassis_primary.002_0",
+       "role": "other"
+      },
+      {
+       "name": "interior_interior.010_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.011_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.012_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.013_0",
+       "role": "interior"
+      },
+      {
+       "name": "interior_interior.014_0",
+       "role": "interior"
+      },
+      {
+       "name": "suspension.001_suspension.007_0",
+       "role": "other"
+      },
+      {
+       "name": "suspension.001_suspension.006_0",
+       "role": "other"
+      },
+      {
+       "name": "suspension.001_suspension.008_0",
+       "role": "other"
+      },
+      {
+       "name": "frame_frame.008_0",
+       "role": "other"
+      },
+      {
+       "name": "frame_frame.007_0",
+       "role": "other"
+      },
+      {
+       "name": "exhaust1_exhaust1.002_0",
+       "role": "other"
+      },
+      {
+       "name": "lights2_lights2.002_0",
+       "role": "other"
+      },
+      {
+       "name": "glow_glow.027_0",
+       "role": "other"
+      },
+      {
+       "name": "glow_glow.035_0",
+       "role": "other"
+      },
+      {
+       "name": "f_shake_mu=0.5_tl=0.01_f_shake_mu=0.5_tl=0.01.004_0",
+       "role": "other"
+      },
+      {
+       "name": "f_shake_mu=0.5_tl=0.01_f_shake_mu=0.5_tl=0.01.005_0",
+       "role": "other"
+      },
+      {
+       "name": "transmission_f.001_transmission_f.003_0",
+       "role": "other"
+      },
+      {
+       "name": "transmission_r.001_wheel_lb.012_0",
+       "role": "other"
+      },
+      {
+       "name": "glass_windscreen_ok.002_0",
+       "role": "glass"
+      },
+      {
+       "name": "movsteer_1.001_movsteer_1.0.002_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_plastic.005_0",
+       "role": "other"
+      },
+      {
+       "name": "bumper_front_ok_bumper_front_ok.002_0",
+       "role": "other"
+      },
+      {
+       "name": "bumper_rear_bumper_rear.002_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.105,
+       0,
+       -2.806
+      ],
+      "max": [
+       1.104,
+       2.129,
+       2.806
+      ],
+      "size": [
+       2.209,
+       2.129,
+       5.611
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       0.001,
+       0.51,
+       -0.107
+      ],
+      "interior": [
+       0,
+       1.407,
+       -0.253
+      ],
+      "focus": [
+       -0.001,
+       1.065,
+       0
+      ]
+     },
+     "sha256": "6039b9da47c378dfc2e8fa96283a8444920d37affd9bae2eacbfa4133af5d5c9"
+    }
+   ]
+  },
+  {
+   "id": "ford-ranger--new",
+   "kind": "vehicle",
+   "car": "Ford Ranger",
+   "make": "ford",
+   "model": "Ranger",
+   "tier": "main",
+   "generation": "new",
+   "years": "2022-2023",
+   "render": "renders/ford-ranger--new_hero.jpg",
+   "interiorRender": "renders/ford-ranger--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/e93ac097ee9a46a4a9decca9aceed03c",
+   "sha256": "65a35dd9232f2e8cbfc3ab0f911f411e5a878e3eb9117d9a40228e5ef814adc8",
+   "full": {
+    "file": "ford-ranger--new.full.glb",
+    "bytes": 27191100,
+    "sha256": "65a35dd9232f2e8cbfc3ab0f911f411e5a878e3eb9117d9a40228e5ef814adc8"
+   },
+   "attribution": "\"Ford Ranger Next-Gen 2023 Sport\" (https://sketchfab.com/models/e93ac097ee9a46a4a9decca9aceed03c) by Asadawut.Kaewma, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "e93ac097ee9a46a4a9decca9aceed03c",
+    "url": "https://sketchfab.com/models/e93ac097ee9a46a4a9decca9aceed03c",
+    "author": "Asadawut.Kaewma",
+    "name": "Ford Ranger Next-Gen 2023 Sport",
+    "bytes": 27191100,
+    "triangles": 792791,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ford-ranger--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ford-ranger--new.high.glb",
+     "bytes": 6507180,
+     "triangles": 432054,
+     "sourceTriangles": 792791,
+     "primitives": 18,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.071,
+       0,
+       -2.648
+      ],
+      "max": [
+       1.071,
+       1.912,
+       2.648
+      ],
+      "size": [
+       2.142,
+       1.912,
+       5.296
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.956,
+       0
+      ]
+     },
+     "sha256": "3b0dbc129cce1de66df9e829ced55d922c0b15af1e3b8378aace236623e159dc"
+    },
+    {
+     "level": 1,
+     "file": "ford-ranger--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ford-ranger--new.medium.glb",
+     "bytes": 3650392,
+     "triangles": 177903,
+     "sourceTriangles": 792791,
+     "primitives": 18,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.071,
+       0.002,
+       -2.648
+      ],
+      "max": [
+       1.071,
+       1.911,
+       2.648
+      ],
+      "size": [
+       2.142,
+       1.909,
+       5.296
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.957,
+       0
+      ]
+     },
+     "sha256": "f60ad1ba7f2ac5896515e597d5c12a45ff19d725e77af5c8b23b2f7c17209c0c"
+    },
+    {
+     "level": 2,
+     "file": "ford-ranger--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ford-ranger--new.low.glb",
+     "bytes": 2892688,
+     "triangles": 119728,
+     "sourceTriangles": 792791,
+     "primitives": 18,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.071,
+       0.002,
+       -2.648
+      ],
+      "max": [
+       1.071,
+       1.91,
+       2.648
+      ],
+      "size": [
+       2.142,
+       1.907,
+       5.295
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.956,
+       0
+      ]
+     },
+     "sha256": "e9ca3ee43a615da27abb0bb77172b28f081b869b62606070d53b336830701acb"
     }
    ]
   }

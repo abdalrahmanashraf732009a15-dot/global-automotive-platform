@@ -36,6 +36,29 @@ const NAMES = { 0: 'high', 1: 'medium', 2: 'low' };
 const tris = (doc) => doc.getRoot().listMeshes().flatMap((m) => m.listPrimitives())
   .reduce((a, p) => a + (p.getIndices()?.getCount() ?? p.getAttribute('POSITION').getCount()) / 3, 0);
 
+// real-world scale: the studio manifest declares metres, so the longest side of the car becomes 4.5 m
+function scaleToMetres(doc, targetLen = 4.5) {
+  const prims = doc.getRoot().listMeshes().flatMap((m) => m.listPrimitives());
+  let min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+  for (const p of prims) {
+    const acc = p.getAttribute('POSITION'); if (!acc) continue;
+    const a = acc.getMin([]), b = acc.getMax([]);
+    for (let i = 0; i < 3; i++) { min[i] = Math.min(min[i], a[i]); max[i] = Math.max(max[i], b[i]); }
+  }
+  const len = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
+  if (!Number.isFinite(len) || len <= 0) return null;
+  const s = targetLen / len;
+  for (const p of prims) {
+    const acc = p.getAttribute('POSITION'); if (!acc) continue;
+    const arr = acc.getArray(); if (!arr) continue;
+    for (let i = 0; i < arr.length; i++) arr[i] *= s;
+    acc.setArray(arr);
+    acc.setMin(acc.getMin([]).map((v) => v * s));
+    acc.setMax(acc.getMax([]).map((v) => v * s));
+  }
+  return s;
+}
+
 async function build(src, outDir, name) {
   const rows = [];
   for (const level of [0, 1, 2]) {
@@ -49,6 +72,7 @@ async function build(src, outDir, name) {
         resample(), prune(),
         textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [cfg.tex, cfg.tex], quality: 78 })];
       await doc.transform(...steps);
+      scaleToMetres(doc);
       doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
       const file = path.join(outDir, `${name}.${NAMES[level]}.glb`);
       await io.write(file, doc);

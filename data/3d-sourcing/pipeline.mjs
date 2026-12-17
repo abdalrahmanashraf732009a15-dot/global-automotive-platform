@@ -174,15 +174,18 @@ function decide(ins, r) {
 
 const acceptedUids = new Set(Object.values(state.models).filter((x) => x.status === 'accepted' && x.chosen).map((x) => x.chosen.uid));
 
-const VARIANT = /\b(amg|gr |gr$|type r|nismo|trd|shelby|abarth|jcw|gt3|gt2|rs6|rs3|rs4|m sport|\bm[2-8]\b|sti|wrx|raptor|trail boss|z71|ss |hellcat|redeye|trackhawk)\b/i;
+const SCAN = /(raw ?scan|3d ?scan|photogrammetr|lidar|reality ?capture|drone capture|rusty|rusted|abandoned|junkyard|barn ?find|derelict|wreck)/i;
+const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby\b|\babarth\b|\bjcw\b|\bsti\b|\bwrx\b|\braptor\b|hellcat|redeye|trackhawk|spoon|brabus|\bgt[23]\b|\brs[3-7]\b|rally|race ?spec|tuned|modified|custom|widebody|body ?kit|stanced|lowered)/i;
 
 async function stageB(m) {
   m.rejected = m.rejected || [];
   m.tried = m.tried || [];
-  const ordered = m.candidates.slice().sort((a, b) => (VARIANT.test(a.name) ? 1 : 0) - (VARIANT.test(b.name) ? 1 : 0) || b.size - a.size);
+  const ordered = m.candidates.filter((c) => !SCAN.test(c.name) && !VARIANT.test(c.name)).concat(m.candidates.filter((c) => SCAN.test(c.name) || VARIANT.test(c.name))).sort((a, b) => (VARIANT.test(a.name) ? 1 : 0) - (VARIANT.test(b.name) ? 1 : 0) || b.size - a.size);
   for (const c of ordered) {
     if (m.tried.includes(c.uid)) continue;
     if (m.tried.length >= 6) break;
+    if (VARIANT.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'performance or modified variant, not the stock car' }); m.tried.push(c.uid); save(); continue; }
+    if (SCAN.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); m.tried.push(c.uid); save(); continue; }
     if (acceptedUids.has(c.uid)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'already used for another model' }); m.tried.push(c.uid); save(); continue; }
     if (left() < 15000) { save(); return 'timeout'; }
     if (c.size > 120e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over 120 MB` }); m.tried.push(c.uid); save(); continue; }

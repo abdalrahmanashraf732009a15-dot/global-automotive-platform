@@ -19,13 +19,13 @@ not a global best-seller list borrowed from another market.
 
 ## Signals, weights, and what each one is
 
-| Signal | Weight | What it is | Source | Read on |
-|---|---|---|---|---|
-| New-car sales rank 2025 | 0.30 | Ordinal rank of the model in Egyptian new light-vehicle sales for calendar 2025 | BestSellingCarsBlog, "Egypt Full Year 2025", 26 Feb 2026 | 17 Dec 2026 |
-| Used-marketplace listing volume | 0.50 | Number of live used listings for that model on Hatla2ee Egypt | eg.hatla2ee.com model page, "N Results" | 17 Dec 2026 |
-| Google Trends, Egypt | 0.00 (missing) | Search interest per model | none available | - |
-| Social and video reach, Egypt | 0.00 (missing) | TikTok/YouTube/Instagram reach per model | none available | - |
-| Dealer catalogue (WP58) | 0.20 | The model is in the current Egyptian dealer catalogue | PR #245, data/egypt/models/*.json (301 rows) | 17 Dec 2026 |
+| Signal                          | Weight         | What it is                                                                      | Source                                                   | Read on     |
+| ------------------------------- | -------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------- | ----------- |
+| New-car sales rank 2025         | 0.30           | Ordinal rank of the model in Egyptian new light-vehicle sales for calendar 2025 | BestSellingCarsBlog, "Egypt Full Year 2025", 26 Feb 2026 | 17 Dec 2026 |
+| Used-marketplace listing volume | 0.50           | Number of live used listings for that model on Hatla2ee Egypt                   | eg.hatla2ee.com model page, "N Results"                  | 17 Dec 2026 |
+| Google Trends, Egypt            | 0.00 (missing) | Search interest per model                                                       | none available                                           | -           |
+| Social and video reach, Egypt   | 0.00 (missing) | TikTok/YouTube/Instagram reach per model                                        | none available                                           | -           |
+| Dealer catalogue (WP58)         | 0.20           | The model is in the current Egyptian dealer catalogue                           | PR #245, data/egypt/models/*.json (301 rows)             | 17 Dec 2026 |
 
 Weights are renormalised per row over the signals that row actually has, so a row with one
 signal is not silently scored as if it had two. Every row carries `signals_used`, and the
@@ -90,8 +90,9 @@ count and its date, the 2025 sales rank where it exists, the score, and `signals
 All rows except the ten 2025 sales-rank models rest on the marketplace count alone. That is
 the honest state of a two-signal list: the second signal only covers the top ten. The list is
 still usable for its purpose - it tells the owner which nameplates have real volume in Egypt
+
 - but it is a volume ranking, not a desire ranking. Nothing here measures what young buyers
-want, because that signal is the one that is missing.
+  want, because that signal is the one that is missing.
 
 ## What would move it to three signals
 
@@ -112,12 +113,12 @@ a date. Where no named source was found, the model is listed as unevidenced inst
 ranked on a guess. That is why the tier is short - the evidence pass for it has only just
 started, and a four-row tier that is true beats a twenty-row tier that is invented.
 
-| # | Model | Evidence found | Used-market context (Hatla2ee, 17 Dec 2026) |
-|---|---|---|---|
-| 1 | Fiat 128 | two Egyptian community threads dedicated to modifying and tuning the 128 (e7na.roo7.biz, aswanicars.yoo7.com) | 38 listings, 1985-2008 |
-| 2 | Lada 2107 | Egyptian Nile Motors thread on the modifications to make to a 2107 | 17 listings, 2005-2014 |
-| 3 | Volkswagen Golf 2 | Nile Motors engine-swap thread (2.0 2E), Egyptian press naming the Golf among cheap project cars | - |
-| 4 | Lada 2105 | same Lada modification community as the 2107 | 10 listings, 1994-2012 |
+| #   | Model             | Evidence found                                                                                                | Used-market context (Hatla2ee, 17 Dec 2026) |
+| --- | ----------------- | ------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| 1   | Fiat 128          | two Egyptian community threads dedicated to modifying and tuning the 128 (e7na.roo7.biz, aswanicars.yoo7.com) | 38 listings, 1985-2008                      |
+| 2   | Lada 2107         | Egyptian Nile Motors thread on the modifications to make to a 2107                                            | 17 listings, 2005-2014                      |
+| 3   | Volkswagen Golf 2 | Nile Motors engine-swap thread (2.0 2E), Egyptian press naming the Golf among cheap project cars              | -                                           |
+| 4   | Lada 2105         | same Lada modification community as the 2107                                                                  | 10 listings, 1994-2012                      |
 
 Candidates with no Egyptian modification source found yet, and therefore not ranked: Fiat
 127, older Honda Civic generations, older Mitsubishi Lancer generations (volume on

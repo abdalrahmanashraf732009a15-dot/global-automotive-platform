@@ -1,0 +1,48 @@
+# Egypt catalogue source snapshot
+# source_id: audi-egypt-eg
+# url: https://www.audi-eg.com/en/models/
+# retrieved_at: 2026-12-16
+# page_title: Models > Home
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Models > Home
+
+# All models
+
+A6
+
+![A6](https://mediaservice.audi.com/media/fast/H4sIAAAAAAAAAFvzloG1tIiBOTrayfuvpGh6-m1zJgaGigIGBgZGoDhTtNOaz-I_2DhCHsCEtzEwF-SlMwJZKUycmbmJ6an6QD4_I3taTmV-aUkxO0grz_Sv61bMkVrEn38rXiGSo_O8kPjWrwysQF2MCkCC-ROQ4NsKJDiCGcAkyDwfELEWxGeyYmZgYK0AMiIZQICPr7QopyCxKDFXrzwzpSRDUMOASCDM7uIa4ujpEwwA_YfRY-kAAAA)
+
+1 Model
+
+A3
+
+![A3](https://mediaservice.audi.com/media/fast/H4sIAAAAAAAAAFvzloG1tIiBOTrayfuvpGh6-m1zJgaGigIGBgZGoDhTtNOaz-I_2DhCHsCEtzEwF-SlMwJZKUycmbmJ6an6QD4_I3taTmV-aUkxO0grz-7G7wGi0-dulDgrxaXTw3o5W-NpDQMrUBfjJSDBIgIk-KKABEc4A5gEmbcQRJwE8ZnMmRkYWCuAjEgGEODjKy3KKUgsSszVK89MKckQ1DAgEgizu7iGOHr6BAMABIUZb-kAAAA)
+
+2 Models
+
+A5
+
+![A5](https://mediaservice.audi.com/media/fast/H4sIAAAAAAAA_1vzloG1tIiBOTrayfuvpGh6-m1zJgaGigIGBgZGoDhTtNOaz-I_2DhCHsCEtzEwF-SlMwJZKUycmbmJ6an6QD4_I3taTmV-aUkxO0grj1pMhEzLri2P_XfNNGibfo7_trdAIgMrUBfjEiDBIgAk-OYACQ5DBjAJMq8NRJwA8ZkMmBkYWCuAjEgGEODjKy3KKUgsSszVK89MKckQ1DAgEgizu7iGOHr6BAMAyhoxf-kAAAA)
+
+1 Model
+
+Q3
+
+![Q3](https://mediaservice.audi.com/media/fast/v3_1vzloG1tIiBKdppzWfxH2wcIQ-YGBgqChgYGE4wMBfkpTMCWSlMnJm5iemp-kC-OH9aTmV-aUmxvpGBkZluoTE_IztUhB2olJGHwXLK2YrMZt2ke5_kA6Y-r9C7n6eUzMAKNIfxNpBgfg0k-JiBBEcRA5gE2bAIRMwH8ZkMmBkYWCuAjEgGEODjKy3KKUgsSszVK89MKckQ1DAgEgizu7iGOHr6BAMAscwMDeMAAAA)
+
+2 Models
+
+Q7
+
+![Q7](https://mediaservice.audi.com/media/fast/H4sIAAAAAAAAAFvzloG1tIiBOTrayfuvpGh6-m1zJgaGigIGBgZGoDhTtNOaz-I_2DhCHsCEtzEwF-SlMwJZKUycmbmJ6an6QD4_I3taTmV-aUkxO0grD2OyqLTKt_wJhe_4iuV9t21dFR34mIEVqItRBUgwzwYSfF-ABMdRBjAJMi8DRFSC-EyWzAwMrBVARiQDCPDxlRblFCQWJebqlWemlGQIahgQCYTZXVxDHD19ggErcR9B6QAAAA)
+
+1 Model
+
+Q8
+
+![Q8](https://mediaservice.audi.com/media/fast/H4sIAAAAAAAAAFvzloG1tIiBOTrayfuvpGh6-m1zJgaGigIGBgZGoDhTtNOaz-I_2DhCHsCEtzEwF-SlMwJZKUycmbmJ6an6QD4_I3taTmV-aUkxO0grz_L0Lb1OBua6acVlp1_YP901pTGtmIEVqItRF0gwHwUSfA-ABMcOBjAJMi8URJSC-EzGzAwMrBVARiQDCPDxlRblFCQWJebqlWemlGQIahgQCYTZXVxDHD19ggHC0NfI6QAAAA)
+
+2 Models
+
+© 2023 Audi Egypt. All Rights Reserved.

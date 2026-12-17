@@ -1,0 +1,485 @@
+{
+  "retrieved_at": "2026-12-16",
+  "market": {
+    "code": "EG",
+    "name": "Egypt"
+  },
+  "sources": [
+    {
+      "id": "toyota-corolla-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/corolla",
+      "page_title": "Toyota Corolla 2026",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/toyota-corolla-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "toyota-fortuner-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-fortuner",
+      "page_title": "2026Toyota Fortuner | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/toyota-fortuner-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "toyota-hilux-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-hilux",
+      "page_title": "Toyota Hilux | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/toyota-hilux-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "toyota-land-cruiser-prado-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-landcruiser-prado",
+      "page_title": "Land Cruiser Prado - Reach the unreachable | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/toyota-land-cruiser-prado-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "toyota-rav4-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-rav4",
+      "page_title": "Toyota RAV4  | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/toyota-rav4-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "toyota-ace-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-ace",
+      "page_title": "Toyota HiAce | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/toyota-ace-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "toyota-coaster-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-coaster",
+      "page_title": "Toyota Coaster | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/toyota-coaster-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "nissan-egypt-eg",
+      "brand": "Nissan",
+      "manufacturer": "Nissan",
+      "url": "https://en.nissan.com.eg/vehicles/new.html",
+      "page_title": "New Vehicles & Latest Models prices | Nissan Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/nissan-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "hyundai-egypt-eg",
+      "brand": "Hyundai",
+      "manufacturer": "Hyundai",
+      "url": "https://hyundai-egypt.net/hyundai-models/",
+      "page_title": "Models - Hyundai",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/hyundai-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "kia-egypt-eg",
+      "brand": "Kia",
+      "manufacturer": "Kia",
+      "url": "https://www.kia.com.eg/",
+      "page_title": "Kia Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/kia-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "chevrolet-egypt-eg",
+      "brand": "Chevrolet",
+      "manufacturer": "Chevrolet",
+      "url": "https://www.chevroletarabia.com/eg-en/cars.html",
+      "page_title": "Chevrolet 2026 Latest Cars, Vans & Trucks | Chevrolet Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/chevrolet-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "mg-egypt-eg",
+      "brand": "MG",
+      "manufacturer": "MG",
+      "url": "https://www.mgmotor.com.eg/buying-guide/",
+      "page_title": "Buying Guide | MG Motors in Egypt  - MG",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/mg-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "suzuki-egypt-eg",
+      "brand": "Suzuki",
+      "manufacturer": "Suzuki",
+      "url": "https://suzukiegypt.net/passenger/",
+      "page_title": "Passenger – Suzuki Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/suzuki-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "mitsubishi-egypt-eg",
+      "brand": "Mitsubishi",
+      "manufacturer": "Mitsubishi",
+      "url": "https://www.mitsubishimotors-eg.com/en/cars",
+      "page_title": "New Cars | Explore Our Range | Mitsubishi Motors Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/mitsubishi-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "haval-egypt-eg",
+      "brand": "Haval",
+      "manufacturer": "Haval",
+      "url": "https://greatwall.eg/en/",
+      "page_title": "Haval Egypt | SUV Cars | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/haval-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "volkswagen-egypt-eg",
+      "brand": "Volkswagen",
+      "manufacturer": "Volkswagen",
+      "url": "https://www.vw-eg.com/Volkswage-car-models/",
+      "page_title": "Volkswagen | Car Models",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/volkswagen-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "byd-egypt-eg",
+      "brand": "BYD",
+      "manufacturer": "BYD",
+      "url": "https://www.byd-egypt.com/",
+      "page_title": "Electric Cars, Sedans and SUVs I BYD Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/byd-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "kgm-egypt-eg",
+      "brand": "KGM",
+      "manufacturer": "KGM",
+      "url": "https://www.kgmegypt.com/",
+      "page_title": "KGM Egypt, Tivoli Vehicles 4x4 | KGMegypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/kgm-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "renault-egypt-eg",
+      "brand": "Renault",
+      "manufacturer": "Renault",
+      "url": "https://www.renault.com.eg/",
+      "page_title": "Best French cars in Egypt | Renault Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/renault-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "audi-egypt-eg",
+      "brand": "Audi",
+      "manufacturer": "Audi",
+      "url": "https://www.audi-eg.com/en/models/",
+      "page_title": "Models > Home",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/audi-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "peugeot-egypt-eg",
+      "brand": "Peugeot",
+      "manufacturer": "Peugeot",
+      "url": "https://www.peugeot-eg.com/en/help-me-choose/peugeot-range.html",
+      "page_title": "Peugeot Range",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/peugeot-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "changan-egypt-eg",
+      "brand": "Changan",
+      "manufacturer": "Changan",
+      "url": "https://changan.com.eg/en/landing/",
+      "page_title": "Changan Egypt",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/changan-egypt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "honda-accord-eg",
+      "brand": "Honda",
+      "manufacturer": "Honda",
+      "url": "https://hondaegypt.com.eg/cars/accord/28",
+      "page_title": "Honda Accord  | Official Honda Egypt Website",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/honda-accord-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "honda-crv-eg",
+      "brand": "Honda",
+      "manufacturer": "Honda",
+      "url": "https://hondaegypt.com.eg/cars/crv/4",
+      "page_title": "Honda CRV  | Official Honda Egypt Website",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/honda-crv-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "honda-zr-v-eg",
+      "brand": "Honda",
+      "manufacturer": "Honda",
+      "url": "https://hondaegypt.com.eg/cars/zr-v/23",
+      "page_title": "Honda ZR-V  | Official Honda Egypt Website",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/honda-zr-v-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "fiat-500x-eg",
+      "brand": "Fiat",
+      "manufacturer": "Fiat",
+      "url": "https://www.fiat.com.eg/en/",
+      "page_title": "Fiat Egypt Official Website - New cars, promotions and mobility",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/fiat-500x-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "fiat-tipo-eg",
+      "brand": "Fiat",
+      "manufacturer": "Fiat",
+      "url": "https://www.fiat.com.eg/en/models/new-tipo",
+      "page_title": "Fiat Tipo Hatchback and Station Wagon | Fiat IT",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/fiat-tipo-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "fiat-topolino-eg",
+      "brand": "Fiat",
+      "manufacturer": "Fiat",
+      "url": "https://www.fiat.com.eg/en/models/topolino",
+      "page_title": "topolino",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/fiat-topolino-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "fiat-e-ulysse-eg",
+      "brand": "Fiat",
+      "manufacturer": "Fiat",
+      "url": "https://www.fiat.com.eg/en/models/e-ulysse",
+      "page_title": "Fiat E-Ulysse: the iconic electric MPV | Fiat",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/fiat-e-ulysse-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "chery-arrizo-5-eg",
+      "brand": "Chery",
+      "manufacturer": "Chery",
+      "url": "https://www.chery-eg.com/en/car/arrizo-5",
+      "page_title": "Arrizo 5 | Chery Egypt | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/chery-arrizo-5-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "chery-arrizo-6-gt-eg",
+      "brand": "Chery",
+      "manufacturer": "Chery",
+      "url": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+      "page_title": "Arrizo 6 GT | Chery Egypt | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/chery-arrizo-6-gt-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "chery-arrizo-8-eg",
+      "brand": "Chery",
+      "manufacturer": "Chery",
+      "url": "https://www.chery-eg.com/en/car/arrizo-8",
+      "page_title": "Arrizo 8 | Chery Egypt | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/chery-arrizo-8-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "chery-tiggo-7-pro-max-eg",
+      "brand": "Chery",
+      "manufacturer": "Chery",
+      "url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+      "page_title": "Tiggo 7 Pro Max | Chery Egypt | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/chery-tiggo-7-pro-max-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    },
+    {
+      "id": "chery-tiggo-8-eg",
+      "brand": "Chery",
+      "manufacturer": "Chery",
+      "url": "https://www.chery-eg.com/en/car/tiggo-8",
+      "page_title": "Tiggo 8 | Chery Egypt | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "snapshot": "data/egypt/snapshots/chery-tiggo-8-eg.txt",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer/manufacturer publication with no licence granting reuse. The package keeps a snapshot of the page text as evidence of what the page said on the retrieval date (fair use, for verification), committed to a private review repository and not redistributed, published or served. Only the model name the page prints and the fact that the model is sold in Egypt are used as data; no image or logo is copied. Same licence reading as the existing seed sources (packages/db/seed/vehicles.json)."
+      }
+    }
+  ]
+}

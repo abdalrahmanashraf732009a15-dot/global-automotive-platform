@@ -1,0 +1,53 @@
+# Egypt catalogue source snapshot
+# source_id: toyota-rav4-eg
+# url: https://toyota.com.eg/en/models/toyota-rav4
+# retrieved_at: 2026-12-16
+# page_title: Toyota RAV4  | Toyota Egypt
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Toyota RAV4 | Toyota Egypt
+
+ Toyota RAV4 
+
+ Refined and individual, the New RAV4 range fuses true SUV character with style and technology. 
+
+- Multifunction Steering Wheel 
+- Cruise Control 
+- Automatic & Dual AC 
+- 7 Inch Touch Screen with Parking Camera 
+- Front & Back Parking Sensors 
+
+![Red mica Toyota RAV4](https://toyota.com.eg/storage/2760/conversions/image-(52)-optimized.png "Red Mica")
+
+ From 5,700,000 EGP 
+
+ Engine Capacity 2487 CC 
+
+ Horse Power 203 HP/6600 RPM 
+
+### Toyota RAV4
+
+##### Toyota RAV4 comes in 1 grades that fit all the needs. 
+
+- ![RAV4 - Full Options](https://toyota.com.eg/storage/5286/conversions/240-side-(1)-(1)-optimized.png "RAV4 - Full Options")
+
+ Compare 
+
+#### RAV4 - Full Options 
+
+#### 5,700,000 EGP
+
+- 2487 CC 
+- 203 RPM 6600/HP 
+- Touch Screen 
+- Large Trunk Space 
+- Sunroof 
+- Leather Seats + Heater 
+- Rear Spoiler 
+- Wireless Charger 
+
+ See all specs Compare 
+
+ the new RAV4 
+
+ RAV4 Brochure

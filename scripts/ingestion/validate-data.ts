@@ -128,8 +128,10 @@ const TABLES_WITH_ATTRIBUTION = [
 ];
 
 /**
- * The three tables that have no source_id column at all. For these, the only place a row's source
- * can be recorded is audit_logs, so a row without a provenance row there is a row with no source.
+ * The three identity tables whose rows carry a provenance row in audit_logs. For these, a row
+ * without a provenance row there is a row with no source. `manufacturers` and `vehicle_models`
+ * also carry `source_id` on the row itself (0024 and 0031); the audit row stays the check here
+ * because it is the one both writers — the seed and the ingestions — have always written.
  */
 const TABLES_WITH_PROVENANCE = ['manufacturers', 'brands', 'vehicle_models'];
 

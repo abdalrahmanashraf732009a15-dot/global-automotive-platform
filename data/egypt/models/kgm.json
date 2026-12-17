@@ -1,0 +1,23 @@
+{
+  "brand": "KGM",
+  "manufacturer": "KGM",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Tivoli",
+      "slug": "kgm-tivoli",
+      "body_style": null,
+      "source_id": "kgm-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## Tivoli"
+    },
+    {
+      "name": "Torres",
+      "slug": "kgm-torres",
+      "body_style": null,
+      "source_id": "kgm-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## Torres"
+    }
+  ]
+}

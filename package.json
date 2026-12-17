@@ -61,7 +61,8 @@
     "test:centers": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/service-centers/tests/*.test.ts",
     "test:models": "node --test scripts/models/gate.test.mjs",
     "validate:models": "node scripts/models/validate-catalogue.mjs",
-    "models:batch": "node scripts/models/run-batch.mjs"
+    "models:batch": "node scripts/models/run-batch.mjs",
+    "validate:egypt-catalogue": "node scripts/ingestion/egypt/validate-egypt.mjs"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

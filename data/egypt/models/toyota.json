@@ -1,0 +1,63 @@
+{
+  "brand": "Toyota",
+  "manufacturer": "Toyota",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "ACE",
+      "slug": "toyota-ace",
+      "body_style": null,
+      "source_id": "toyota-ace-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Toyota ACE"
+    },
+    {
+      "name": "Coaster",
+      "slug": "toyota-coaster",
+      "body_style": null,
+      "source_id": "toyota-coaster-eg",
+      "evidence_kind": "page_title",
+      "evidence": "Toyota Coaster | Toyota Egypt"
+    },
+    {
+      "name": "Corolla",
+      "slug": "toyota-corolla",
+      "body_style": null,
+      "source_id": "toyota-corolla-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Toyota Corolla"
+    },
+    {
+      "name": "Fortuner",
+      "slug": "toyota-fortuner",
+      "body_style": null,
+      "source_id": "toyota-fortuner-eg",
+      "evidence_kind": "page_title",
+      "evidence": "2026Toyota Fortuner | Toyota Egypt"
+    },
+    {
+      "name": "Hilux",
+      "slug": "toyota-hilux",
+      "body_style": null,
+      "source_id": "toyota-hilux-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Toyota Hilux"
+    },
+    {
+      "name": "Land Cruiser Prado",
+      "slug": "toyota-land-cruiser-prado",
+      "body_style": null,
+      "source_id": "toyota-land-cruiser-prado-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Land Cruiser Prado"
+    },
+    {
+      "name": "RAV4",
+      "slug": "toyota-rav4",
+      "body_style": null,
+      "source_id": "toyota-rav4-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Toyota RAV4"
+    }
+  ]
+}

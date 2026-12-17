@@ -1,0 +1,130 @@
+# Egypt catalogue source snapshot
+# source_id: mg-egypt-eg
+# url: https://www.mgmotor.com.eg/buying-guide/
+# retrieved_at: 2026-12-16
+# page_title: Buying Guide | MG Motors in Egypt  - MG
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Buying Guide | MG Motors in Egypt - MG
+
+- FAQS
+- Login
+- 16424
+
+# Buying Guide
+
+We will help you find your dream car
+
+![RX5 Plus](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+### RX5 Plus
+
+ 1.5L Turbo 
+
+ 171 @ 5600 
+
+ Starts From: 1,500,000 EGP 
+
+![MG One](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+### MG One
+
+ 1.5L Turbo 
+
+ 181 
+
+ Starts From: 1,425,000 EGP 
+
+![MG Cyberster](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+### MG Cyberster
+
+ 340 
+
+ Starts From: 2,850,000 EGP 
+
+![MG7](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+### MG7
+
+ 1.5L Turbo 
+
+ 185 
+
+ Starts From: 1,775,000 EGP 
+
+![New MG5](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+### New MG5
+
+ 1.5L 
+
+ 110 @ 6000 
+
+ Prices will be added soon 
+
+![G50 Plus](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+### G50 Plus
+
+ 1.5L Turbo 
+
+ 170 
+
+ Starts From: 1,325,000 EGP 
+
+![MG RX9](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+### MG RX9
+
+ 1.5T + 24.7 Kwh 
+
+ 295 
+
+ Starts From: 1,989,990 EGP 
+
+![All-New MG ZS](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+### All-New MG ZS
+
+ 1.5L Turbo 
+
+ 170 @ 6000 
+
+ Prices will be added soon 
+
+![MG GT](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+### MG GT
+
+ 1.5L Turbo 
+
+ 170 
+
+ Starts From: 1,175,000 EGP 
+
+![HS](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+### HS
+
+ 1.5L Turbo 
+
+ 170 
+
+ Starts From: 1,675,000 EGP 
+
+- 16424
+- ![](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+![](https://www.mgmotor.com.eg/wp-content/themes/mg/assets/img/icons/facebook.png)
+- ![](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+![](https://www.mgmotor.com.eg/wp-content/themes/mg/assets/img/icons/insta.png)
+- ![](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+![](https://www.mgmotor.com.eg/wp-content/themes/mg/assets/img/icons/tik-tok.png)
+- ![](data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%200%200'%3E%3C/svg%3E)
+
+![](https://www.mgmotor.com.eg/wp-content/themes/mg/assets/img/icons/Youtube.png)
+
+Copyrights © 2025 - 2026 MG

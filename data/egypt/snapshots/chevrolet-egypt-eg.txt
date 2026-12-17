@@ -1,0 +1,136 @@
+# Egypt catalogue source snapshot
+# source_id: chevrolet-egypt-eg
+# url: https://www.chevroletarabia.com/eg-en/cars.html
+# retrieved_at: 2026-12-16
+# page_title: Chevrolet 2026 Latest Cars, Vans & Trucks | Chevrolet Egypt
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Chevrolet 2026 Latest Cars, Vans & Trucks | Chevrolet Egypt
+
+# OPTRA 
+
+![2026 Optra](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/new/En-2500x1000.png?imwidth=960)
+
+# CAPTIVA 
+
+![Captiva](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2024-captiva/masthead/masthead-desktop.png?imwidth=960)
+
+# T-SERIES 
+
+![T-Series](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/Dababh-2025-2500x1000-ISA.jpg?imwidth=960)
+
+# SPARK EUV 
+
+![Spark EUV](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/master/english/index/electric/2025-spark-euv/masthead/new/Spark-EUV-Masthead-Desktop-Eng-2500x1000px.jpg?imwidth=960)
+
+# The All-New Captiva EV 
+
+## EVERYDAY SPACE, EVERYDAY POWER 
+
+![2026 Chevrolet Captiva EV](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/2026-captiva-ev/2500x1000-captiva-masterhead-en.png?imwidth=960)
+
+![Captiva Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2024-captiva/my24-captiva-promotile.jpg?imwidth=960)
+
+Exceed The Expected
+
+Chevrolet Captiva comes to defy all expectations for what an SUV should be. Apart from its distinctive styling throughout, this 7-seater has enough room to fit everything or everyone.
+
+![T-Series Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/promo-tile-3.jpg?imwidth=960)
+
+Power Driven Design
+
+Equipped with a powerful and reliable drivetrain, the Chevrolet T-Series features beautiful aesthetics with a bold front grille, and seamlessly flowing headlights.
+
+![Why Chevrolet Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/2018-whychevy.jpg?imwidth=960)
+
+Why Chevrolet
+
+At Chevrolet, we do more than just move you. We drive you toward new possibilities. It's a promise that enables us to keep you safe and connected on the road.
+
+![Virtual Tour](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/360-Tour-visual-EN.png?imwidth=960)
+
+ The new Chevrolet 360° virtual showroom. The new Chevrolet 360° virtual showroom. 
+
+ Welcome to Chevrolet 360° virtual showroom! Explore your favorite Chevrolet models from the comfort of your own home. Relax and enjoy an interior and exterior tour of our latest Captiva models and check out all the features that make them unique. Have fun! Experience our showroom whenever you want. 
+
+ Welcome to Chevrolet 360° virtual showroom! Explore your favorite Chevrolet models from the comfort of your own home. Relax and enjoy an interior and exterior tour of our latest Captiva models and check out all the features that make them unique. Have fun! Experience our showroom whenever you want. 
+
+![Captiva Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2020-captiva/jellybean/new/Homepageteaser.jpg?imwidth=960)
+
+ Exceed The Expected Exceed The Expected 
+
+ Chevrolet Captiva comes to defy all expectations for what an SUV should be. Apart from its distinctive styling throughout, this 7-seater has enough room to fit everything or everyone. 
+
+ Chevrolet Captiva comes to defy all expectations for what an SUV should be. Apart from its distinctive styling throughout, this 7-seater has enough room to fit everything or everyone. 
+
+![The ideal truck for you](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/The-Ideal-Truck-for-You.png?imwidth=960)
+
+ The ideal truck for you The ideal truck for you 
+
+ Chevrolet N-Series (Jumbo) offers a wide range of trucks that suit your business needs 
+
+ Chevrolet N-Series (Jumbo) offers a wide range of trucks that suit your business needs 
+
+![T-Series Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/promo-tile-3.jpg?imwidth=960)
+
+ Power Driven Design Power Driven Design 
+
+ Equipped with a powerful and reliable drivetrain, the Chevrolet T-Series features beautiful aesthetics with a bold front grille, and seamlessly flowing headlights. 
+
+ Equipped with a powerful and reliable drivetrain, the Chevrolet T-Series features beautiful aesthetics with a bold front grille, and seamlessly flowing headlights. 
+
+![T-Series Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/promo-tile-3.jpg?imwidth=960)
+
+ Power Driven Design Power Driven Design 
+
+ Equipped with a powerful and reliable drivetrain, the Chevrolet T-Series features beautiful aesthetics with a bold front grille, and seamlessly flowing headlights. 
+
+ Equipped with a powerful and reliable drivetrain, the Chevrolet T-Series features beautiful aesthetics with a bold front grille, and seamlessly flowing headlights. 
+
+![Optra Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/2018-optra-ext-gal-g01.jpg?imwidth=960)
+
+ When life gives you more When life gives you more 
+
+ Chevrolet Optra embodies the bold pioneering spirit and ingenuity. Conceptualized as stylish, following lines and muscular yet classy sedan, this car is the complete package in itself. 
+
+ Chevrolet Optra embodies the bold pioneering spirit and ingenuity. Conceptualized as stylish, following lines and muscular yet classy sedan, this car is the complete package in itself. 
+
+![Move Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/Promo%20Tile%20MOVE.jpg?imwidth=960)
+
+ The perfect van for you The perfect van for you 
+
+ Chevrolet Move arrives with full force offering a 3in1 package that combines quality, affordability and durability. 
+
+ Chevrolet Move arrives with full force offering a 3in1 package that combines quality, affordability and durability. 
+
+![Optra Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/2018-optra-ext-gal-g01.jpg?imwidth=960)
+
+ When life gives you more When life gives you more 
+
+ Chevrolet Optra embodies the bold pioneering spirit and ingenuity. Conceptualized as stylish, following lines and muscular yet classy sedan, this car is the complete package in itself. 
+
+ Chevrolet Optra embodies the bold pioneering spirit and ingenuity. Conceptualized as stylish, following lines and muscular yet classy sedan, this car is the complete package in itself. 
+
+![Move Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/Promo%20Tile%20MOVE.jpg?imwidth=960)
+
+ The perfect van for you The perfect van for you 
+
+ Chevrolet Move arrives with full force offering a 3in1 package that combines quality, affordability and durability. 
+
+ Chevrolet Move arrives with full force offering a 3in1 package that combines quality, affordability and durability. 
+
+![Optra Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/2018-optra-ext-gal-g01.jpg?imwidth=960)
+
+ When life gives you more When life gives you more 
+
+ Chevrolet Optra embodies the bold pioneering spirit and ingenuity. Conceptualized as stylish, following lines and muscular yet classy sedan, this car is the complete package in itself. 
+
+ Chevrolet Optra embodies the bold pioneering spirit and ingenuity. Conceptualized as stylish, following lines and muscular yet classy sedan, this car is the complete package in itself. 
+
+![Move Promo Tile](https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/index-subcontent/01-images/Promo%20Tile%20MOVE.jpg?imwidth=960)
+
+ The perfect van for you The perfect van for you 
+
+ Chevrolet Move arrives with full force offering a 3in1 package that combines quality, affordability and durability. 
+
+ Chevrolet Move arrives with full force offering a 3in1 package that combines quality, affordability and durability.

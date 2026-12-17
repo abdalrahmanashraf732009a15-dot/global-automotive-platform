@@ -1,0 +1,39 @@
+{
+  "brand": "Fiat",
+  "manufacturer": "Fiat",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "500x",
+      "slug": "fiat-500x",
+      "body_style": null,
+      "source_id": "fiat-500x-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# 500x"
+    },
+    {
+      "name": "E-Ulysse",
+      "slug": "fiat-e-ulysse",
+      "body_style": null,
+      "source_id": "fiat-e-ulysse-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# E-Ulysse"
+    },
+    {
+      "name": "Tipo",
+      "slug": "fiat-tipo",
+      "body_style": null,
+      "source_id": "fiat-tipo-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# Fiat Tipo"
+    },
+    {
+      "name": "Topolino",
+      "slug": "fiat-topolino",
+      "body_style": null,
+      "source_id": "fiat-topolino-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# Topolino"
+    }
+  ]
+}

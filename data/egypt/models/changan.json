@@ -1,0 +1,63 @@
+{
+  "brand": "Changan",
+  "manufacturer": "Changan",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "CS35 Plus",
+      "slug": "changan-cs35-plus",
+      "body_style": null,
+      "source_id": "changan-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## CS35 Plus"
+    },
+    {
+      "name": "CS55 Plus",
+      "slug": "changan-cs55-plus",
+      "body_style": null,
+      "source_id": "changan-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## CS55 Plus"
+    },
+    {
+      "name": "CS75 PLUS",
+      "slug": "changan-cs75-plus",
+      "body_style": null,
+      "source_id": "changan-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### CS75 PLUS"
+    },
+    {
+      "name": "EADO",
+      "slug": "changan-eado",
+      "body_style": null,
+      "source_id": "changan-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## EADO"
+    },
+    {
+      "name": "EADO Plus",
+      "slug": "changan-eado-plus",
+      "body_style": null,
+      "source_id": "changan-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## EADO Plus"
+    },
+    {
+      "name": "UNI-T",
+      "slug": "changan-uni-t",
+      "body_style": null,
+      "source_id": "changan-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## UNI-T"
+    },
+    {
+      "name": "UNI-V",
+      "slug": "changan-uni-v",
+      "body_style": null,
+      "source_id": "changan-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "## UNI-V"
+    }
+  ]
+}

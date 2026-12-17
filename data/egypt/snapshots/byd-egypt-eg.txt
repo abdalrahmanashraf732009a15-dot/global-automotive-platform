@@ -1,0 +1,88 @@
+# Egypt catalogue source snapshot
+# source_id: byd-egypt-eg
+# url: https://www.byd-egypt.com/
+# retrieved_at: 2026-12-16
+# page_title: Electric Cars, Sedans and SUVs I BYD Egypt
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Electric Cars, Sedans and SUVs I BYD Egypt
+
+### BYD Super DM
+
+ ![](https://www.byd-egypt.com/front-assets/img/global/Super_DM-i.jpg) 
+
+### BYD e-Platform 3.0
+
+### What is a NEV
+
+ ![](https://www.byd-egypt.com/front-assets/img/global/e-platform_3_0.jpg) 
+
+### BYD Blade Battery
+
+ ![](https://www.byd-egypt.com/front-assets/img/global/Blade_battery.jpg) 
+
+### BYD Super DM
+
+ ![](https://www.byd-egypt.com/front-assets/img/global/Super_DM-i.jpg) 
+
+### BYD e-Platform 3.0
+
+ ![](https://www.byd-egypt.com/front-assets/img/global/e-platform_3_0.jpg) 
+
+## BYD DOLPHIN SURF
+
+ The Compact Electric City Car 
+
+![](https://www.byd-egypt.com/front-assets/img/home/dolphin-surf-pc.webp)
+
+## BYD SEALION 6 EV
+
+ Electric Compact SUV 
+
+![](https://www.byd-egypt.com/front-assets/img-models/section01_2560.jpg)
+
+## BYD SEALION 6
+
+ Plug-in Hybrid Compact SUV 
+
+![](https://www.byd-egypt.com/front-assets/img/sealion-6/banner-bottom-pc.jpg)
+
+## BYD ATTO 8
+
+ Plug-in Hybrid 7 Seats SUV 
+
+![](https://www.byd-egypt.com/front-assets/img/atto-8/BYD-Atto_8_PC_10.jpg)
+
+## BYD ATTO 2
+
+Small Electric SUV
+
+ ![BYD ATTO 2](https://www.byd-egypt.com/front-assets/img/global/Nav_BYD_SEAL_U_EV.png) 
+
+## BYD ATTO 3
+
+Expressive and dynamic C-SUV
+
+ ![BYD ATTO 3](https://www.byd-egypt.com/front-assets/img/global/BYD-SEAL-6-DM-i.png) 
+
+## BYD DOLPHIN
+
+Electric Car
+
+ ![BYD DOLPHIN](https://www.byd-egypt.com/front-assets/img/global/BYD_DOLPHIN_SURF.png) 
+
+What is NEV?
+
+Over the last few years, electric cars have become more popular with more of them appearing on our roads. Typically, these are referred to as EVs. But there is another term that you may not be familiar with — NEV.
+
+![](https://www.byd-egypt.com/front-assets/img/technology/NEV-environmental-benefits.jpg)
+
+Electric Cars
+
+At BYD, our electric vehicles are different; our industry-leading battery technology marries perfectly with innovative design to create a range of EVs that are as safe as they are luxurious. Time to upgrade? Discover our available models today. 
+
+Models![](https://www.byd-egypt.com/front-assets/img/global/add.svg) 
+
+ BYD DOLPHIN SURF BYD SEALION 6 EV BYD SEALION 6 BYD ATTO 8 BYD SEALION 5 BYD TI7 
+
+©️ BYD Egypt All rights reserved.

@@ -1,0 +1,80 @@
+# Egypt catalogue source snapshot
+# source_id: fiat-500x-eg
+# url: https://www.fiat.com.eg/en/
+# retrieved_at: 2026-12-16
+# page_title: Fiat Egypt Official Website - New cars, promotions and mobility
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Fiat Egypt Official Website - New cars, promotions and mobility
+
+# 500x
+
+## Discover the future of Fiat together with Olivier Francois, from Ginevra - Italy
+
+![](https://www.fiat.com.eg/content/dam/fiat2023/cross/homepage/videofeb24/mobile.jpg)
+
+## No more grey
+
+ ![](https://www.fiat.com.eg/content/dam/fiat2023/cross/homepage/no-more-grey-cover/mobile.jpg) 
+
+![](https://www.fiat.com.eg/content/dam/fiat2023/cross/homepage/collezione-500-1957/test/mobile.jpg)
+
+## 500 Collezione 1957 
+
+If you always found the 500 charming and unique, imagine having one in 1957.
+
+ Tipo
+
+![](https://www.fiat.com.eg/content/dam/cps/fiat/es-es/Promotions/fiat-tipo-sedan-particulares/mar-25/Tipo_darkblue_1440x810.jpg)
+
+ Petrol 
+
+ 500X
+
+![](https://www.fiat.com.eg/content/dam/fiat2023/cross/model-range/500x/mobile.jpg)
+
+ Petrol 
+
+ Topolino
+
+![](https://www.fiat.com.eg/content/dam/cps/fiat/tr-tr/promotions/2025/subat/topolino-dolcevita-subata-ozel-bir-sey/2025_subat_kampanya_fiat_topolino_1440x810.jpg)
+
+ Full Electric 
+
+ E-Ulysse
+
+![](https://www.fiat.com.eg/content/dam/cps/fiat/es-es/Promotions/fiat-e-ulysse-electrico/FIAT_ES_ULYSSE_1440x810.jpg)
+
+ Electric 
+
+## The fastest way to get your Fiat 
+
+![](https://www.fiat.com.eg/content/dam/fiat2023/cross/homepage/the-fastest-way-to-get-your-fiat/stock/mobile.jpg)
+
+Discover all the Fiat vehicles available in stock.
+
+ New Fiat 600e: Fiat’s electric comeback to the B-segment 
+
+![](https://www.fiat.com.eg/content/dam/fiat2023/cross/homepage/galleryfullscreen/news2/mobile.jpg)
+
+Fiat returns to the B-segment with the New Fiat 600e for an “augmented” driving pleasure. 
+
+ New Fiat Topolino: electrifying urban mobility with a unique taste of Dolce Vita 
+
+![](https://www.fiat.com.eg/content/dam/fiat2023/cross/homepage/galleryfullscreen/news3/mobile.jpg)
+
+The New Topolino has all the basics for sustainable freedom in the city: reduced carbon footprint, reduced space footprint, reduced sound footprint. 
+
+ Panda 4x4 celebrates 40 years of success introducing the new Panda 4x40° Limited Edition 
+
+![](https://www.fiat.com.eg/content/dam/fiat2023/cross/homepage/galleryfullscreen/news4/mobile.jpg)
+
+Fiat celebrates the 40th anniversary of its Panda 4x4 with a collector’s edition of just 1,983 units, in honor of the year the undisputed icon was born. 
+
+ Italians love the new Fiat 600e: awarded as “La Novità 2024” by the popular jury of Quattroruote magazine 
+
+![](https://www.fiat.com.eg/content/dam/fiat2023/cross/homepage/galleryfullscreen/news5/mobile.jpg)
+
+test test
+
+The images are for illustrative and indicative purposes only and some may show versions, trims, accessories and/or equipment available only on request and upon payment. The available colors and the seats' upholstery may vary for technical and/or construction and commercial reasons and may only be available on vehicles in stock.

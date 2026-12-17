@@ -1,0 +1,26 @@
+# Egypt catalogue source snapshot
+# source_id: honda-crv-eg
+# url: https://hondaegypt.com.eg/cars/crv/4
+# retrieved_at: 2026-12-16
+# page_title: Honda CRV  | Official Honda Egypt Website
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Honda CRV | Official Honda Egypt Website 
+
+THE BAR HAS BEEN RAISED, AGAIN
+
+The CR-V is a perennial class leader representing the SUV standard
+
+CRV
+
+The CR-V is a perennial class leader representing the SUV standard
+
+CRV Colors
+
+![](https://hondaegypt.com.eg/storage/colors/74/CRV-images-X06ZII9tIM.png)
+
+![](https://hondaegypt.com.eg/storage/videos/83/CRV-images-iiVrZQpBRk.png)
+
+ ![](https://hondaegypt.com.eg/storage/videos/83/conversions/CRV-images-iiVrZQpBRk-video_thumb.jpg) 
+
+ 19811

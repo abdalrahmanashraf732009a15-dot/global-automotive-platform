@@ -1,0 +1,134 @@
+# Egypt catalogue source snapshot
+# source_id: kia-egypt-eg
+# url: https://www.kia.com.eg/
+# retrieved_at: 2026-12-16
+# page_title: Kia Egypt
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Kia Egypt 
+
+![The K4](https://www.kia.com.eg/uploads/models/68ada703415a91756210947.png)
+
+###### The K4
+
+![The Seltos](https://www.kia.com.eg/uploads/models/68ada6bfd7b891756210879.png)
+
+![The Sportage](https://www.kia.com.eg/uploads/models/68ada897652961756211351.png)
+
+![EV3](https://www.kia.com.eg/uploads/models/ev3.png)
+
+![EV5](https://www.kia.com.eg/uploads/models/ev5.png)
+
+![EV6](https://www.kia.com.eg/uploads/models/ev6.png)
+
+> Locations > Request a quote > TEST DRIVE > BROCHURE > 19542
+
+ SUV MPV EV Sedan PBV 
+
+ ![The Sportage](https://www.kia.com.eg/uploads/sliders/sportage.png) ![The Sportage](https://www.kia.com.eg/uploads/sliders/sportage.png) ![The Sportage](https://www.kia.com.eg/uploads/sliders/sportage.png) 
+
+2027
+
+## The Sportage
+
+ Starting at EGP 1,850,000 Power up to 180/5,500 Fuel Tank Capacity 54L 
+
+ ![The Carnival](https://www.kia.com.eg/uploads/sliders/Carnival.png) ![The Carnival](https://www.kia.com.eg/uploads/sliders/Carnival.png) ![The Carnival](https://www.kia.com.eg/uploads/sliders/Carnival.png) 
+
+2026
+
+## The Carnival
+
+ Starting at EGP 3,850,000 Power up to 245HP Fuel Tank Capacity 67L 
+
+ ![The Sorento](https://www.kia.com.eg/uploads/sliders/sorento.png) ![The Sorento](https://www.kia.com.eg/uploads/sliders/sorento.png) ![The Sorento](https://www.kia.com.eg/uploads/sliders/sorento.png) 
+
+2026
+
+## The Sorento
+
+ Starting at EGP 3,550,000 Power up to 230 HP/5500 Fuel Tank Capacity 67L 
+
+ ![The Seltos](https://www.kia.com.eg/uploads/sliders/Seltos.png) ![The Seltos](https://www.kia.com.eg/uploads/sliders/Seltos.png) ![The Seltos](https://www.kia.com.eg/uploads/sliders/Seltos.png) 
+
+2027
+
+## The Seltos
+
+ Starting at EGP 1,370,000 Power up to 140 @ 6,000 Fuel Tank Capacity 50L 
+
+ ![The K4](https://www.kia.com.eg/uploads/sliders/K4.png) ![The K4](https://www.kia.com.eg/uploads/sliders/K4.png) ![The K4](https://www.kia.com.eg/uploads/sliders/K4.png) 
+
+2027
+
+## The K4
+
+ Starting at EGP 1,550,000 Power up to 190 HP @ 6,000 rpm Fuel Tank Capacity 47L 
+
+ ![EV3](https://www.kia.com.eg/uploads/sliders/6afe4f3b8b0ff1795051323.png) ![EV3](https://www.kia.com.eg/uploads/sliders/6afe4f3b8b0ff1795051323.png) ![EV3](https://www.kia.com.eg/uploads/sliders/6afe4f3b8b0ff1795051323.png) 
+
+2027
+
+## EV3
+
+ Starting at EGP 1,450,000 Power up to 201 HP Range Up to 605 KM 
+
+ ![EV5](https://www.kia.com.eg/uploads/sliders/6afe532fb964c1795052335.png) ![EV5](https://www.kia.com.eg/uploads/sliders/6afe532fb964c1795052335.png) ![EV5](https://www.kia.com.eg/uploads/sliders/6afe532fb964c1795052335.png) 
+
+2026
+
+## EV5
+
+ Starting at EGP 2,100,000 Power up to 350 HP Range Up to 555 KM 
+
+ ![EV6](https://www.kia.com.eg/uploads/sliders/6afe540682eb21795052550.png) ![EV6](https://www.kia.com.eg/uploads/sliders/6afe540682eb21795052550.png) ![EV6](https://www.kia.com.eg/uploads/sliders/6afe540682eb21795052550.png) 
+
+2027
+
+## EV6
+
+ Starting at EGP 2,350,000 Power up to 640 HP Range Up to 586 KM 
+
+ ![EV9](https://www.kia.com.eg/uploads/sliders/6afe54b5587731795052725.png) ![EV9](https://www.kia.com.eg/uploads/sliders/6afe54b5587731795052725.png) ![EV9](https://www.kia.com.eg/uploads/sliders/6afe54b5587731795052725.png) 
+
+2027
+
+## EV9
+
+ Starting at EGP 3,750,000 Power up to 380 HP Range Up to 500 KM 
+
+ ![PV5 Passenger](https://www.kia.com.eg/uploads/sliders/6b1fce9f126fa1797246623.png) ![PV5 Passenger](https://www.kia.com.eg/uploads/sliders/6b1fce9f126fa1797246623.png) ![PV5 Passenger](https://www.kia.com.eg/uploads/sliders/6b1fce9f126fa1797246623.png) 
+
+2027
+
+## PV5 Passenger
+
+ Starting at 2,550,000 EGP Power up to 160 HP Fuel Tank Capacity 412 KM 
+
+ ![PV5 Cargo](https://www.kia.com.eg/uploads/sliders/6b1fcf231db511797246755.png) ![PV5 Cargo](https://www.kia.com.eg/uploads/sliders/6b1fcf231db511797246755.png) ![PV5 Cargo](https://www.kia.com.eg/uploads/sliders/6b1fcf231db511797246755.png) 
+
+2027
+
+## PV5 Cargo
+
+ Starting at 2,550,000 EGP Power up to 160 HP Fuel Tank Capacity 412 KM 
+
+![Kia Locations](https://www.kia.com.eg/img/location.png)
+
+## Kia Locations
+
+![Kia Locations](https://www.kia.com.eg/img/testDrive.jpg)
+
+## Test Drive
+
+Rock The Road With Our Cars Now With Your Test Drive
+
+ ![About Kia Egypt](https://www.kia.com.eg/img/EIT.jpg) 
+
+## About Kia x EIT
+
+ In 2006, the Egyptian International Trading & Agencies Co. (EIT), the sole distributor of Kia Motors in Egypt, has been established as a subsidiary of EIM Group. Today, Kia has truly become a market leader in Egypt and boasts an ever-expanding product line-up of Sedan and SUV that is sold all over Egypt. 
+
+ For More Assistance Call +19542 
+
+![KIA egypt](https://www.kia.com.eg/img/global/egypt.png) Egypt © Kia Cooperation 2026 Developed by Icon Creations

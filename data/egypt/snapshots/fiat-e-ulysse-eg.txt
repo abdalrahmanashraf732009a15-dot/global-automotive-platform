@@ -1,0 +1,46 @@
+# Egypt catalogue source snapshot
+# source_id: fiat-e-ulysse-eg
+# url: https://www.fiat.com.eg/en/models/e-ulysse
+# retrieved_at: 2026-12-16
+# page_title: Fiat E-Ulysse: the iconic electric MPV | Fiat
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Fiat E-Ulysse: the iconic electric MPV | Fiat
+
+# E-Ulysse
+
+The electric era of an iconic​ people mover
+
+![](https://www.fiat.com.eg/content/dam/fiat2023/cross/models/e-ulysse-mca/e-ulysse/canva/1/mobile.jpg)
+
+## Get ready to be electrified
+
+Up to 360km of autonomy in WLTP range 
+
+It does not compromise any of its interior spaces 
+
+Up to 13 tech safety features to support you​ 
+
+With 10'' touchscreen radio with mirror screen 
+
+## Unique features 
+
+Your new E-Ulysse is packed with unique features. Explore each one of them and let yourself be enchanted! 
+
+## The fastest way to get your E-Ulysse 
+
+Discover the Fiat vehicles available in stock.
+
+## Need some help?
+
+Call us at 19984 
+
+Showrooms and Service Centers: Saturday to Thursday, from 9:00 AM to 5:00 PM Call Center working hours are from 9:00 AM to 9:00 PM on all days. 
+
+## A full set of car services 
+
+Fiat Authorized repairer offer you a full expertise of your Fiat. Our Fiat technicians are fully trained to know your vehicle by heart. Whatever the work to be performed on your Fiat, from the simple annual check, to bodywork, they are fully trained on the latest technology built on your Fiat. We built it, we back it. 
+
+Maintenance 
+
+In order to take care or your Fiat in the long term, we recommend regular maintenance of your Fiat!

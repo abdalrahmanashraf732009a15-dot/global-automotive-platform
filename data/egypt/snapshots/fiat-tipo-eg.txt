@@ -1,0 +1,48 @@
+# Egypt catalogue source snapshot
+# source_id: fiat-tipo-eg
+# url: https://www.fiat.com.eg/en/models/new-tipo
+# retrieved_at: 2026-12-16
+# page_title: Fiat Tipo Hatchback and Station Wagon | Fiat IT
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Fiat Tipo Hatchback and Station Wagon | Fiat IT
+
+# Fiat Tipo
+
+Adventurous spirits come in all sizes. Available as a Sedan manual and automatic.
+
+![](https://www.fiat.com.eg/content/dam/fiat2023/cross/models/new-tipo/model/canva/1/mobile.jpg)
+
+## For safer and hight tech adventures!
+
+Safer With up to 6 new tech safety features
+
+Sportive performance​ 1.6 diesel DCT version & 1.6 diesel MT Sedan version
+
+Sporty & elegant The sporty urban style with a classy elegant flair
+
+Guaranteed fun With the 5'' DAB or the 7'' and 10'' touchscreen radio
+
+## Unique features 
+
+Your new Tipo is packed with unique features. Explore each one of them and let yourself be enchanted!
+
+## Discover all trims 
+
+Because one just isn't enough, Tipo has two versions for you!​ Choose the one that best suits your needs.​
+
+## Need some help?
+
+Call us at 19984 
+
+Showrooms and Service Centers: Saturday to Thursday, from 9:00 AM to 5:00 PM Call Center working hours are from 9:00 AM to 9:00 PM on all days. 
+
+For inquiries and comments. 
+
+## A full set of car services 
+
+Fiat Authorized repairer offer you a full expertise of your Fiat. Our Fiat technicians are fully trained to know your vehicle by heart. Whatever the work to be performed on your Fiat, from the simple annual check, to bodywork, they are fully trained on the latest technology built on your Fiat. We built it, we back it. 
+
+Maintenance 
+
+In order to take care or your Fiat in the long term, we recommend regular maintenance of your Fiat!

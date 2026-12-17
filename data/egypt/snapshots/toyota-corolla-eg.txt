@@ -1,0 +1,218 @@
+# Egypt catalogue source snapshot
+# source_id: toyota-corolla-eg
+# url: https://toyota.com.eg/en/models/corolla
+# retrieved_at: 2026-12-16
+# page_title: Toyota Corolla 2026
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Toyota Corolla 2026
+
+ Toyota Corolla 
+
+ Where limitless fun meets ultimate performance 
+
+- 6 Airbags 
+- ABS + EBD + BA + VSC 
+- 8" Touch screen with Apple CarPlay & Android Auto 
+- Digital Dual-zone Air Conditioning 
+- Wireless Charger 
+- Tire Pressure Warning System 
+- Sport Rims 225/55 R17 
+- Two-Tone Exterior Body Color 
+- Automatic Rain Sensor 
+
+![Dark Teal](https://toyota.com.eg/storage/34173/conversions/darkteal2f-optimized.png "Dark Teal")
+
+ From 1,280,000 EGP 
+
+ Engine Capacity 1598 CC 
+
+ Horse Power 120 HP/ 6000 RPM 
+
+### Toyota Corolla 2026 – The World’s Best, Made Even Better 
+
+ There’s a reason Toyota Corolla continues to be the world’s best-selling car. Built on decades of proven quality, the 2026 Corolla delivers the perfect blend of reliability, efficiency, and everyday comfort. Its responsive 1.6-liter engine offers smooth performance and excellent fuel economy, making every drive, whether in the city or on the highway, effortless and reassuring. 
+
+![Sleek Design, Confident Presence](https://toyota.com.eg/storage/49821/02.jpg "Sleek Design, Confident Presence")
+
+### Sleek Design, Confident Presence 
+
+ Toyota Corolla 2026 features a sleek and purposeful exterior that reflects its modern character. LED headlights and tail lamps ensure clear visibility and a distinctive signature on the road. Select grades have 17-inch alloy wheels and a sunroof, offering an elevated, sportier appearance. Convenience is built into every detail: smart entry, push-start ignition, and automatic folding mirrors make daily use easier, while the rear-view camera supports confident maneuvering. Complementing its streamlined design, the Corolla offers a 470-liter trunk, ready for your everyday needs and weekend plans. 
+
+### Every Detail, Designed for You 
+
+ Step inside the Corolla and experience a cabin shaped around comfort, clarity, and ease of use. The 8-inch touchscreen with Apple CarPlay, Android Auto, USB, Bluetooth, and a 6-speaker audio system keeps you seamlessly connected. A wireless charger and front and rear USB ports ensure all devices stay powered throughout the drive. The 12.3-inch digital dashboard displays your information with precision, while features such as cruise control, an auto-dimming mirror, and rear AC vents add to the sense of refinement. Higher trims offer leather seating and dual-zone automatic climate control for enhanced comfort. With smart steering wheel controls, and well- designed storage spaces, the Corolla interior remains practical, intuitive, and ready for everyday life. 
+
+### Protection at Every Turn 
+
+ Safety has always been a Toyota priority, and Corolla 2026 is no exception. Equipped with essential active and passive safety features, it supports confidence and control in every drive. ABS, EBD, Brake Assist, Vehicle Stability Control, and Hill Assist Control help maintain stability and braking performance in varying conditions. It comes with 6 airbags—front, side, and curtain—to protect all occupants. With dependable Toyota engineering at its core, the Corolla is designed to keep you and your passengers protected on every road ahead. 
+
+### 5 years/150,000 km warranty 
+
+ The Toyota warranty means you can just get into your Corolla and drive safely in the knowledge that your car is covered with 5 years/150,000 km warranty. 
+
+### Toyota Corolla
+
+##### Toyota Corolla comes in 4 grades that fit all the needs. 
+
+- ![Corolla - Active](https://toyota.com.eg/storage/34218/conversions/red_active-optimized.png "Corolla - Active")
+
+ Compare 
+
+#### Corolla - Active 
+
+#### 1,280,000 EGP
+
+##### Active M/T 
+
+- Automatic CVT 
+- Driver & Passenger Airbags 
+- ABS + EBD 
+- Brake Assist (BA) + Hill Assist Control (HAC) 
+- Vehicle Stability Control (VSC) 
+- Multi-Function Steering Wheel (DISP+TEL+VOICE+AUDIO) 
+- Wheel Cap 195/65 R15 
+- All Power Windows Auto Up/Down 
+- 8 Inch Touch Screen 
+- 7 Inch Multi information display 
+- Wireless Charger 
+
+ See all specs Compare 
+- ![Corolla - Comfort](https://toyota.com.eg/storage/34220/conversions/comfort-optimized.png "Corolla - Comfort")
+
+ Compare 
+
+#### Corolla - Comfort 
+
+#### 1,380,000 EGP
+
+##### Active Plus 
+
+- (Active+) 
+- Front Fog Light -White LED 
+- 3 Spoke Steering Wheel Leather 
+- Rear & Side Glass Privacy Black 
+- Sport Rims 205/55 R16 
+- Wireless Charger 
+
+ See all specs Compare 
+- ![Corolla - Smart](https://toyota.com.eg/storage/34219/conversions/smart-optimized.png "Corolla - Smart")
+
+ Compare 
+
+#### Corolla - Smart 
+
+#### 1,480,000 EGP
+
+##### Comfort Plus 
+
+- (Comfort +) 
+- Head & Tail Lamp BI PES LED 
+- Digital AC + Rear AC Outlets 
+- Keyless Smart Entry (Driver+Passenger+Luggage) 
+- Exterior Rear View Mirror(Electric )+ Signal Turn 
+- Folding Rear View Mirrors 
+- Heater Rear View Mirrors (Electric) 
+- Wireless Charger 
+- Automatic Rain Sensor 
+- 12.3 Inch Multi Information Display 
+
+ See all specs Compare 
+- Compare 
+
+#### Corolla - Elegance 
+
+#### 1,630,000 EGP
+
+##### Smart Sunroof+ 
+
+- (Smart +) 
+- Sunroof 
+- Two Tone Color 
+- Front, Side & Curtain Airbags 
+- 8" Inch Touch Screen 
+- Leather + Fabric Seats 
+- Wireless Charger 
+- Sport Rims 225/45 R17 
+- Headlamp cleaner 
+
+ See all specs Compare 
+
+- Compare 
+
+#### Corolla - Active 
+
+#### 1,280,000 EGP
+
+##### Active M/T 
+
+- Automatic CVT 
+- Driver & Passenger Airbags 
+- ABS + EBD 
+- Brake Assist (BA) + Hill Assist Control (HAC) 
+- Vehicle Stability Control (VSC) 
+- Multi-Function Steering Wheel (DISP+TEL+VOICE+AUDIO) 
+- Wheel Cap 195/65 R15 
+- All Power Windows Auto Up/Down 
+- 8 Inch Touch Screen 
+- 7 Inch Multi information display 
+- Wireless Charger 
+
+ Compare 
+- Compare 
+
+#### Corolla - Comfort 
+
+#### 1,380,000 EGP
+
+##### Active Plus 
+
+- (Active+) 
+- Front Fog Light -White LED 
+- 3 Spoke Steering Wheel Leather 
+- Rear & Side Glass Privacy Black 
+- Sport Rims 205/55 R16 
+- Wireless Charger 
+
+ Compare 
+- Compare 
+
+#### Corolla - Smart 
+
+#### 1,480,000 EGP
+
+##### Comfort Plus 
+
+- (Comfort +) 
+- Head & Tail Lamp BI PES LED 
+- Digital AC + Rear AC Outlets 
+- Keyless Smart Entry (Driver+Passenger+Luggage) 
+- Exterior Rear View Mirror(Electric )+ Signal Turn 
+- Folding Rear View Mirrors 
+- Heater Rear View Mirrors (Electric) 
+- Wireless Charger 
+- Automatic Rain Sensor 
+- 12.3 Inch Multi Information Display 
+
+ Compare 
+- Compare 
+
+#### Corolla - Elegance 
+
+#### 1,630,000 EGP
+
+##### Smart Sunroof+ 
+
+- (Smart +) 
+- Sunroof 
+- Two Tone Color 
+- Front, Side & Curtain Airbags 
+- 8" Inch Touch Screen 
+- Leather + Fabric Seats 
+- Wireless Charger 
+- Sport Rims 225/45 R17 
+- Headlamp cleaner 
+
+ Compare 
+
+All rights reserved to Toyota Egypt 2026

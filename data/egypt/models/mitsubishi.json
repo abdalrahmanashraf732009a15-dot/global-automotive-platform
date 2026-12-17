@@ -1,0 +1,39 @@
+{
+  "brand": "Mitsubishi",
+  "manufacturer": "Mitsubishi",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "DESTINATOR",
+      "slug": "mitsubishi-destinator",
+      "body_style": null,
+      "source_id": "mitsubishi-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### DESTINATOR"
+    },
+    {
+      "name": "ECLIPSE CROSS",
+      "slug": "mitsubishi-eclipse-cross",
+      "body_style": null,
+      "source_id": "mitsubishi-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### ECLIPSE CROSS"
+    },
+    {
+      "name": "OUTLANDER SPORT",
+      "slug": "mitsubishi-outlander-sport",
+      "body_style": null,
+      "source_id": "mitsubishi-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### OUTLANDER SPORT"
+    },
+    {
+      "name": "XPANDER",
+      "slug": "mitsubishi-xpander",
+      "body_style": null,
+      "source_id": "mitsubishi-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### XPANDER"
+    }
+  ]
+}

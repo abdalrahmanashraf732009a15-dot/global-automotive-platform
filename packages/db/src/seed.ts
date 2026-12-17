@@ -466,8 +466,12 @@ export async function seed(
       );
       const modelId = (
         await one(
-          `INSERT INTO vehicle_models (brand_id, name, slug, body_style, status) VALUES ($1,$2,$3,$4,'draft') RETURNING id`,
-          [brandId, v.model.name, v.model.slug, v.model.bodyStyle],
+          // 0031 puts the source on the model row itself, so the seed writes it there as
+          // well as into audit_logs: a row written without one is a row with no provenance
+          // that can be joined.
+          `INSERT INTO vehicle_models (brand_id, name, slug, body_style, status, source_id)
+           VALUES ($1,$2,$3,$4,'draft',$5) RETURNING id`,
+          [brandId, v.model.name, v.model.slug, v.model.bodyStyle, primarySource],
         )
       ).id;
       await provenance('vehicle_models', modelId, v.sourceKeys[0]);

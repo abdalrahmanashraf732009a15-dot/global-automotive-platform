@@ -1,0 +1,251 @@
+# Egypt catalogue source snapshot
+# source_id: peugeot-egypt-eg
+# url: https://www.peugeot-eg.com/en/help-me-choose/peugeot-range.html
+# retrieved_at: 2026-12-16
+# page_title: Peugeot Range
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Peugeot Range
+
+Peugeot Range![START](https://www.peugeot-eg.com/content/dam/peugeot/master/home/peugeot-logo.png "START")
+
+# PEUGEOT RANGE
+
+FILTER BY CATEGORY
+
+Category
+
+FILTER BY CATEGORY
+
+SUV
+
+FAMILY
+
+MOTORISATION
+
+Motorisation
+
+MOTORISATION
+
+PETROL
+
+NO RESULTS FOUND
+
+Peugeot Range
+[SKIP TO CONTENT](#main)
+[
+**
+](#)
+* [
+en
+]()
+* [
+ar
+](/ar/help-me-choose/peugeot-range.html)
+* [](/en/navigation-partials/primary-navigation-mobile/home.html)
+* [OUR MODELS
+](#)
+* **START
+* OUR MODELS
+*
+[
+![](/content/dam/peugeot/egypt/models-thumbnails/all-new-2008-thumb.png "New 2008 SUV")
+New 2008 SUV
+](/en/our-models/new-2008-suv.html)
+[
+![408](/content/dam/peugeot/egypt/models-thumbnails/all-new-408-thumb.png "408")
+408
+](/en/our-models/nouvelle-408.html)
+[
+![](/content/dam/peugeot/egypt/all-new-3008/all-new-3008-bbc.png "All-New 3008")
+All-New 3008
+](/en/our-models/new-peugeot-3008/hybrid.html)
+[
+![](/content/dam/peugeot/egypt/models-thumbnails/all-new-5008-thumb.png "All-New 5008")
+All-New 5008
+](/en/our-models/new-peugeot-5008/hybrid.html)
+* [
+![](/content/dam/peugeot/egypt/models-thumbnails/all-new-2008-thumb.png)
+New 2008 SUV
+](/en/our-models/new-2008-suv.html)
+* [
+![408](/content/dam/peugeot/egypt/models-thumbnails/all-new-408-thumb.png "408")
+408
+](/en/our-models/nouvelle-408.html)
+* [
+![](/content/dam/peugeot/egypt/all-new-3008/all-new-3008-bbc.png)
+All-New 3008
+](/en/our-models/new-peugeot-3008/hybrid.html)
+* [
+![](/content/dam/peugeot/egypt/models-thumbnails/all-new-5008-thumb.png)
+All-New 5008
+](/en/our-models/new-peugeot-5008/hybrid.html)
+*
+[Our Range
+](/en/help-me-choose/peugeot-range.html)
+[
+REQUEST A QUOTE
+](/en/tools/request-quote.html)
+DISCOVER OUR SUV RANGE
+[
+![NOS VÉHICULES ÉLECTRIQUES]()
+](/en/our-range/category/electric.html)
+[
+**
+](/en/our-models/category/suv.html)
+**
+* [BUY
+](#)
+* **START
+* BUY
+* [BUY A PEUGEOT
+](#)
+* **BUY
+* BUY A PEUGEOT
+* [Buy online
+](https://store.peugeot-eg.com/#_ga=2.18866366.664659629.1652864013-1957416543.1649327695)
+* [MOBILITY & CONNECTIVITY
+](#)
+* **BUY
+* MOBILITY & CONNECTIVITY
+* [Discover all our connected services
+](/en/buy/mobility-connectivity/connected-services.html)
+* [FINANCING & SERVICE
+](#)
+* **BUY
+* FINANCING & SERVICE
+* [SERVICE CONTRACT AND WARRANTY EXTENSION
+](/en/owners/assistance-and-warranty/service-contracts-and-warranty-extensions.html)
+*
+[REQUEST A QUOTE
+](/en/tools/request-quote.html)
+[
+BOOK A TEST DRIVE
+](/en/tools/test-drive.html)
+[
+BUY ONLINE
+](https://store.peugeot-eg.com/#_ga=2.18866366.664659629.1652864013-1957416543.1649327695)
+BUY YOUR PEUGEOT ONLINE
+[
+![ACHETER MA PEUGEOT EN LIGNE]()
+](/en/buy/mobility-and-connectivity/buy-my-peugeot-online.html)
+**
+* [AFTERSALES SERVICE
+](#)
+* **START
+* AFTERSALES SERVICE
+* [MAINTAIN YOUR CAR
+](#)
+* **AFTERSALES SERVICE
+* MAINTAIN YOUR CAR
+* [LATEST OFFERS
+](/en/owners/mantain-your-car/offres-du-moment.html)
+* [MAINTENANCE
+](/en/owners/maintain-your-car/maintenance.html)
+* [PEUGEOT SERVICE
+](/en/owners/maintain-your-car/peugeot-servicing.html)
+* [OWNER MANUAL
+](https://public.servicebox-parts.com/APddb/)
+* [PARTS & ACCESSORIES
+](#)
+* **AFTERSALES SERVICE
+* PARTS & ACCESSORIES
+* [ACESSORIES
+](/en/owners/parts-and-accessories/accessories.html)
+* [PARTS
+](/en/owners/parts-and-accessories/parts.html)
+* [TYRES
+](/en/owners/parts-and-accessories/tyres.html)
+* [ASSISTANCE & WARRANTY
+](#)
+* **AFTERSALES SERVICE
+* ASSISTANCE & WARRANTY
+* [WARRANTIES
+](/en/owners/assistance-warranty/warranty.html)
+* [Peugeot Assistance
+](/en/owners/assistance-warranty/peugeot-assistance.html)
+* [PAYMENT PLANS
+](/en/owners/assistance-warranty/payment-plans.html)
+*
+[REQUEST A MAINTENANCE QUOTATION
+](/en/tools/find-a-retailer.html)
+[
+REQUEST AN APPOINTMENT
+](https://rendezvousenligne.peugeot.fr/rdv-forfait.aspx?idpdv=0&_ga=2.49878370.533233088.1614535644-933376914.1610558159&_gac=1.88100969.1612795533.Cj0KCQiA34OBBhCcARIsAG32uvMbIIVX3nC0mc32S3ns3aprT0g_bCrINsg1pqx5guDoKErYPP_QECAaAkNmEALw_wcB)
+[
+FIND A WORKSHOP
+](/en/tools/find-a-retailer.html)
+PEUGEOT SERVICING
+[
+![PEUGEOT SERVICE]()
+](/en/owners/mantain-your-car/peugeot-service/detail-page.html)
+**
+* [UNIVERS PEUGEOT
+](#)
+* **START
+* UNIVERS PEUGEOT
+* [UNIVERS PEUGEOT
+](#)
+* **UNIVERS PEUGEOT
+* UNIVERS PEUGEOT
+* [210 YEARS OF PASSION
+](/en/brand/about-us.html)
+* [BRAND HISTORY
+](/en/brand/about-us/history.html)
+* [PEUGEOT NEWS
+](/en/brand/about-us/news.html)
+* [INNOVATION
+](#)
+* **UNIVERS PEUGEOT
+* INNOVATION
+* [INNOVATION AND TECHNOLOGY
+](/en/brand/innovation.html)
+* [CONCEPT CARS
+](/en/brand/innovation/concept-cars.html)
+* [PEUGEOT I COCKPIT
+](/en/brand/innovation/peugeot-i-cockpit.html)
+* [DRIVING AID
+](/en/brand/innovation/driving-aids.html)
+* [TECHNOLOGIES
+](/en/brand/innovation/technologies.html)
+*
+[DISCOVER
+](/en/our-range/category/sport.html)
+[
+Visitez notre boutique lifestyle
+](https://boutique.peugeot.com)
+[
+Roulez en vélo Peugeot
+](https://cycles.peugeot.fr)
+PEUGEOT SPORT UNIVERSE
+[
+![PEUGEOT SPORT UNIVERSE]()
+](https://www.thenewfaceofpeugeot.com/fr/brand)
+**
+Peugeot Range
+[
+![START](/content/dam/peugeot/master/home/peugeot-logo.png "START")
+](/en/)
+**
+# PEUGEOT RANGE
+**
+FILTER BY CATEGORY
+Category
+* [****FILTER BY CATEGORY**
+](#)
+* [****SUV**
+](#)
+* [****FAMILY**
+](#)
+MOTORISATION
+Motorisation
+* [****MOTORISATION**
+](#)
+* [****PETROL**
+](#)
+NO RESULTS FOUND
+[
+**
+](#)
+[**](#)
+[**](#)

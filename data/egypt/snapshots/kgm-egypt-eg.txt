@@ -1,0 +1,80 @@
+# Egypt catalogue source snapshot
+# source_id: kgm-egypt-eg
+# url: https://www.kgmegypt.com/
+# retrieved_at: 2026-12-16
+# page_title: KGM Egypt, Tivoli Vehicles 4x4 | KGMegypt
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+KGM Egypt, Tivoli Vehicles 4x4 | KGMegypt
+
+## Tivoli
+
+### Tivoli - 5years/ 100,000 KM Warranty
+
+![img](https://www.kgmegypt.com/upload/iblock/ed7/ed7cf17bb35cf36e5173b1cf10c9862d.jpg)
+
+## Torres
+
+![img](https://www.kgmegypt.com/upload/iblock/c6b/c6b848e9daf63bdb3b1225abec9b40ab.jpg)
+
+## 2024 Models Now In Egypt
+
+## Tivoli
+
+### Tivoli - 5years/ 100,000 KM Warranty
+
+![img](https://www.kgmegypt.com/upload/iblock/ed7/ed7cf17bb35cf36e5173b1cf10c9862d.jpg)
+
+## Torres
+
+## Why Ssangyong?
+
+ ![SsangYong Safety](https://www.kgmegypt.com/bitrix/templates/main/img/img2.jpg "SsangYong Safety") 
+
+### Safety
+
+ SsangYong offers top-notch safety standards so one doesn’t have to think whether a place is “safe” to go to or not. 
+
+ ![SsangYong Expertise](https://www.kgmegypt.com/upload/medialibrary/a63/a63f27e7d5536e3492e2e9b8e17aed21.jpg "SsangYong Expertise") 
+
+### Expertise
+
+ 60 years of SUV manufacturing, Ssangyong established global guidelines for all vehicles to qualify as a “SsangYong” brand-name barer. 
+
+ ![SsangYong Technology](https://www.kgmegypt.com/upload/medialibrary/939/939249d4c40f1ce9299a959c717cf1c7.jpg "SsangYong Technology") 
+
+### Technology
+
+ Presenting Korean technology at its best! SsangYong adopts world-class innovative features making any adventure a hi-tech one. 
+
+ ![SsangYong Performance](https://www.kgmegypt.com/upload/medialibrary/173/173268df81dbc2974bc61bcc1187b483.jpg "SsangYong Performance") 
+
+### Performance
+
+ Strength, durability, & reliability. The three key parameters to defining SsangYong’s performance. 
+
+## A SsangYong story.. Over 60 years of Heritage
+
+ In 1954, SsangYong marked the date as the company's year of foundation. The organization of Hadonghwan Motor Company in South Korea became the first step that leads the creation of the SsangYong cars. The first endeavor of the company was to deliver Jeep cars for the American army. 
+
+ At that year, there was unrest between the northern part and southern part of the Korean peninsula. It is because of that unrest and people's desire to not be caught in the crossfire, that the demand for cars which can be used for moving became higher. This increase of demand became favorable to the company in terms of development. This became the company's stepping stone, paving the way to the release of civil cars and cars for export. 
+
+ ![img](https://www.kgmegypt.com/bitrix/templates/main/img/poster.jpg) 
+
+#### Service Centers
+
+ Search through our list of service centers. 
+
+#### Shedule a test drive
+
+ Come discover what SsangYong is all about. 
+
+#### Find a dealer
+
+ Check out our expanding network of dealers and locate a dealer near you. 
+
+#### Media
+
+ Interesting wallpapers and videos for Press and Media. 
+
+© 2026 kgmegypt.com

@@ -1,0 +1,22 @@
+# Egypt catalogue source snapshot
+# source_id: honda-accord-eg
+# url: https://hondaegypt.com.eg/cars/accord/28
+# retrieved_at: 2026-12-16
+# page_title: Honda Accord  | Official Honda Egypt Website
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Honda Accord | Official Honda Egypt Website 
+
+Honda Accord Stride in sophistication
+
+Accord Stride in sophistication
+
+Accord Colors
+
+ ![](https://hondaegypt.com.eg/storage/colors/1529/-images-5ep9zMpKug.webp) 
+
+![](https://hondaegypt.com.eg/storage/videos/1538/-images-VFKmQOhVGD.mp4)
+
+ ![](https://hondaegypt.com.eg/storage/videos/1538/conversions/-images-VFKmQOhVGD-video_thumb.jpg) 
+
+ 19811

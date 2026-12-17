@@ -1,0 +1,87 @@
+{
+  "brand": "MG",
+  "manufacturer": "MG",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "All-New MG ZS",
+      "slug": "mg-all-new-mg-zs",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### All-New MG ZS"
+    },
+    {
+      "name": "G50 Plus",
+      "slug": "mg-g50-plus",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### G50 Plus"
+    },
+    {
+      "name": "HS",
+      "slug": "mg-hs",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### HS"
+    },
+    {
+      "name": "MG Cyberster",
+      "slug": "mg-mg-cyberster",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### MG Cyberster"
+    },
+    {
+      "name": "MG GT",
+      "slug": "mg-mg-gt",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### MG GT"
+    },
+    {
+      "name": "MG One",
+      "slug": "mg-mg-one",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### MG One"
+    },
+    {
+      "name": "MG RX9",
+      "slug": "mg-mg-rx9",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### MG RX9"
+    },
+    {
+      "name": "MG7",
+      "slug": "mg-mg7",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### MG7"
+    },
+    {
+      "name": "New MG5",
+      "slug": "mg-new-mg5",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### New MG5"
+    },
+    {
+      "name": "RX5 Plus",
+      "slug": "mg-rx5-plus",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### RX5 Plus"
+    }
+  ]
+}

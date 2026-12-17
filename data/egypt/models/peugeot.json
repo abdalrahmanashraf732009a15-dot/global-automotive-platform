@@ -1,0 +1,39 @@
+{
+  "brand": "Peugeot",
+  "manufacturer": "Peugeot",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "408",
+      "slug": "peugeot-408",
+      "body_style": null,
+      "source_id": "peugeot-egypt-eg",
+      "evidence_kind": "page_line",
+      "evidence": "408"
+    },
+    {
+      "name": "All-New 3008",
+      "slug": "peugeot-all-new-3008",
+      "body_style": null,
+      "source_id": "peugeot-egypt-eg",
+      "evidence_kind": "page_line",
+      "evidence": "All-New 3008"
+    },
+    {
+      "name": "All-New 5008",
+      "slug": "peugeot-all-new-5008",
+      "body_style": null,
+      "source_id": "peugeot-egypt-eg",
+      "evidence_kind": "page_line",
+      "evidence": "All-New 5008"
+    },
+    {
+      "name": "New 2008 SUV",
+      "slug": "peugeot-new-2008-suv",
+      "body_style": null,
+      "source_id": "peugeot-egypt-eg",
+      "evidence_kind": "page_line",
+      "evidence": "New 2008 SUV"
+    }
+  ]
+}

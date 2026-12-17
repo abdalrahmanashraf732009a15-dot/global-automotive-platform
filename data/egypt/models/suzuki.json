@@ -1,0 +1,79 @@
+{
+  "brand": "Suzuki",
+  "manufacturer": "Suzuki",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Alto",
+      "slug": "suzuki-alto",
+      "body_style": null,
+      "source_id": "suzuki-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Alto"
+    },
+    {
+      "name": "Baleno",
+      "slug": "suzuki-baleno",
+      "body_style": null,
+      "source_id": "suzuki-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Baleno"
+    },
+    {
+      "name": "Dzire",
+      "slug": "suzuki-dzire",
+      "body_style": null,
+      "source_id": "suzuki-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Dzire"
+    },
+    {
+      "name": "Ertiga",
+      "slug": "suzuki-ertiga",
+      "body_style": null,
+      "source_id": "suzuki-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Ertiga"
+    },
+    {
+      "name": "Fronx",
+      "slug": "suzuki-fronx",
+      "body_style": null,
+      "source_id": "suzuki-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Fronx"
+    },
+    {
+      "name": "Grand Vitara",
+      "slug": "suzuki-grand-vitara",
+      "body_style": null,
+      "source_id": "suzuki-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Grand Vitara"
+    },
+    {
+      "name": "Jimny",
+      "slug": "suzuki-jimny",
+      "body_style": null,
+      "source_id": "suzuki-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Jimny"
+    },
+    {
+      "name": "S-Presso",
+      "slug": "suzuki-s-presso",
+      "body_style": null,
+      "source_id": "suzuki-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### S-Presso"
+    },
+    {
+      "name": "Swift",
+      "slug": "suzuki-swift",
+      "body_style": null,
+      "source_id": "suzuki-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "### Swift"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# Egypt catalogue source snapshot
+# source_id: toyota-coaster-eg
+# url: https://toyota.com.eg/en/models/toyota-coaster
+# retrieved_at: 2026-12-16
+# page_title: Toyota Coaster | Toyota Egypt
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Toyota Coaster | Toyota Egypt
+
+‪
+
+‬
+
+Toyota Coaster | Toyota Egypt
+ 
+‪
+‬

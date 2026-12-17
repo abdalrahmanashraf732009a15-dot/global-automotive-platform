@@ -1,0 +1,47 @@
+{
+  "brand": "Chevrolet",
+  "manufacturer": "Chevrolet",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "CAPTIVA",
+      "slug": "chevrolet-captiva",
+      "body_style": null,
+      "source_id": "chevrolet-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# CAPTIVA"
+    },
+    {
+      "name": "Captiva EV",
+      "slug": "chevrolet-captiva-ev",
+      "body_style": null,
+      "source_id": "chevrolet-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# The All-New Captiva EV"
+    },
+    {
+      "name": "OPTRA",
+      "slug": "chevrolet-optra",
+      "body_style": null,
+      "source_id": "chevrolet-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# OPTRA"
+    },
+    {
+      "name": "SPARK EUV",
+      "slug": "chevrolet-spark-euv",
+      "body_style": null,
+      "source_id": "chevrolet-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# SPARK EUV"
+    },
+    {
+      "name": "T-SERIES",
+      "slug": "chevrolet-t-series",
+      "body_style": null,
+      "source_id": "chevrolet-egypt-eg",
+      "evidence_kind": "page_heading",
+      "evidence": "# T-SERIES"
+    }
+  ]
+}

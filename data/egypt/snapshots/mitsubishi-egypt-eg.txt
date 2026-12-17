@@ -1,0 +1,39 @@
+# Egypt catalogue source snapshot
+# source_id: mitsubishi-egypt-eg
+# url: https://www.mitsubishimotors-eg.com/en/cars
+# retrieved_at: 2026-12-16
+# page_title: New Cars | Explore Our Range | Mitsubishi Motors Egypt
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+New Cars | Explore Our Range | Mitsubishi Motors Egypt
+
+# Our Range
+
+Whatever you're looking for, whether it's an SUV or 7 Seater, Mitsubishi Motors always have a vehicle that's right for you. Mitsubishi drives your ambition to explore your life progressively and adventurously.
+
+- ![Destinator ](https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors/images/cars/destinator/2026/primary/exterior/26destinator-02/D34_0_26DESTINATOR-02_Side.png?width=720&quality=70&auto=webp)
+
+### DESTINATOR
+
+Price upon enquiry
+- ![Eclips Cross](https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/cars/eclipse-cross/2021/primary/exterior/Hero%204%20.png?width=720&quality=70&auto=webp)
+
+### ECLIPSE CROSS
+
+Price upon enquiry
+- ![Xpander 2027](https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors/images/cars/xpander/2026/primary/exterior/26xpander-04/C31_0_26XPANDER-04_Side.png?width=720&quality=70&auto=webp)
+
+### XPANDER
+
+Price upon enquiry
+- ![OUTLANDER SPORT](https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors/images/cars/xforce/2025/primary/exterior/25xforce-01/Y37_0_25XFORCE-01_Side.png?width=720&quality=70&auto=webp)
+
+### OUTLANDER SPORT
+
+Price upon enquiry
+
+### Test drive a Mitsubishi car
+
+A test drive is a great way to help you choose the car that’s right for you. If you want to get behind the wheel of a Mitsubishi, we’ll help you locate your nearest dealership. And from there your test drive is just a click away.
+
+© Mitsubishi Motors Corporation 2025. All rights reserved.

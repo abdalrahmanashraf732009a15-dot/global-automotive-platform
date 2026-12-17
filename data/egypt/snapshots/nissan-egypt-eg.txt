@@ -1,0 +1,58 @@
+# Egypt catalogue source snapshot
+# source_id: nissan-egypt-eg
+# url: https://en.nissan.com.eg/vehicles/new.html
+# retrieved_at: 2026-12-16
+# page_title: New Vehicles & Latest Models prices | Nissan Egypt
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+New Vehicles & Latest Models prices | Nissan Egypt
+
+# DISCOVER OUR EXCITING & EXTENSIVE RANGE FIND YOUR PERFECT NISSAN 
+
+- ![](https://www-europe.nissan-cdn.net/content/dam/Nissan/nissan_middle_east/Cars-Side-Shots/Sunny.jpg.ximg.l_4_m.smart.jpg)
+
+### SUNNY 
+
+- Starting from
+- ![](https://www-europe.nissan-cdn.net/content/dam/Nissan/nissan_middle_east/Cars-Side-Shots/Sentra-old.jpg.ximg.l_4_m.smart.jpg)
+
+### SENTRA 
+
+- Starting from
+- ![X-TRAIL e-POWER](https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/vehicles/x-trail/2026/x-trail-e-power.jpg.ximg.l_4_m.smart.jpg)
+
+### X-TRAIL e-POWER 
+
+- Starting from
+- ![MAGNITE](https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/vehicles/magnite/grades/Magnite-side.jpg.ximg.l_4_m.smart.jpg)
+
+### MAGNITE 
+
+- Starting from
+- ![NEW JUKE](https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/vehicles/new-juke/red/NEW-JUKE.jpg.ximg.l_4_m.smart.jpg)
+
+### NEW JUKE 
+
+- Starting from
+- ![Qashqai](https://www-europe.nissan-cdn.net/content/dam/Nissan/nissan_middle_east/Cars-Side-Shots/NEW-QASHQAI.jpg.ximg.l_4_m.smart.jpg)
+
+### NEW QASHQAI 
+
+- Starting from
+- ![all-new patrol](https://www-europe.nissan-cdn.net/content/dam/Nissan/nissan_middle_east/Cars-Side-Shots/ALL-NEW-PATROL.webp.ximg.l_4_m.smart.webp)
+
+### ALL-NEW PATROL 
+
+- Starting from
+- ![navara single cab](https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/vehicles/Navara/SC/grades/navara-grades.png.ximg.l_4_m.smart.png)
+
+### NAVARA SINGLE CAB 
+
+- Starting from
+- ![Navara DC](https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/vehicles/Navara/DC/NAVARA-DC.png.ximg.l_4_m.smart.png)
+
+### NAVARA DOUBLE CAB 
+
+- Starting from
+
+© Nissan 2026

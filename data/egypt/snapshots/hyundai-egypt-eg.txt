@@ -1,0 +1,100 @@
+# Egypt catalogue source snapshot
+# source_id: hyundai-egypt-eg
+# url: https://hyundai-egypt.net/hyundai-models/
+# retrieved_at: 2026-12-16
+# page_title: Models - Hyundai
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Models - Hyundai
+
+# Models
+
+![Venue](https://hyundai-egypt.net/wp-content/uploads/2026/09/2021-venue-sel-scarlet-red-pearl-hero-1_Small-Carousel-1.png)
+
+## Venue
+
+![I30 Station Wagon](https://hyundai-egypt.net/wp-content/uploads/2026/04/PNG-Thumbail-1013X620.png)
+
+## I30 Station Wagon
+
+![IONIQ 9](https://hyundai-egypt.net/wp-content/uploads/2026/02/HY-IONIQ-9-Thumbnail-Image-1013x551-copy.png)
+
+## IONIQ 9
+
+![I30 FB](https://hyundai-egypt.net/wp-content/uploads/2025/09/i30-FB_PNG-Thumbail-1013x551-3.png)
+
+## I30 FB
+
+![i30 HB](https://hyundai-egypt.net/wp-content/uploads/2025/09/i30-Hb-sizes_PNG-Thumbail-1013x551-2.png)
+
+## i30 HB
+
+![IONIQ 5 N](https://hyundai-egypt.net/wp-content/uploads/2025/02/1013x620-1.png)
+
+## IONIQ 5 N
+
+![Staria](https://hyundai-egypt.net/wp-content/uploads/2024/12/1013x620.png)
+
+## Staria
+
+![IONIQ 6](https://hyundai-egypt.net/wp-content/uploads/2024/12/1013x620-1.png)
+
+## IONIQ 6
+
+![Santa Fe](https://hyundai-egypt.net/wp-content/uploads/2024/08/2.png)
+
+## Santa Fe
+
+![IONIQ 5 FL](https://hyundai-egypt.net/wp-content/uploads/2024/03/1.png)
+
+## IONIQ 5 FL
+
+![TUCSON](https://hyundai-egypt.net/wp-content/uploads/2024/11/3.png)
+
+## TUCSON
+
+![ELANTRA AD](https://hyundai-egypt.net/wp-content/uploads/2021/09/H-1.png)
+
+## ELANTRA AD
+
+![I30 FB](https://hyundai-egypt.net/wp-content/uploads/2025/09/i30-FB_PNG-Thumbail-1013x551-3.png)
+
+## I30 FB
+
+![IONIQ 5 N](https://hyundai-egypt.net/wp-content/uploads/2025/02/1013x620-1.png)
+
+## IONIQ 5 N
+
+![ELANTRA AD](https://hyundai-egypt.net/wp-content/uploads/2021/09/H-1.png)
+
+## ELANTRA AD
+
+![IONIQ 9](https://hyundai-egypt.net/wp-content/uploads/2026/02/HY-IONIQ-9-Thumbnail-Image-1013x551-copy.png)
+
+## IONIQ 9
+
+![Santa Fe](https://hyundai-egypt.net/wp-content/uploads/2024/08/2.png)
+
+## Santa Fe
+
+![TUCSON](https://hyundai-egypt.net/wp-content/uploads/2024/11/3.png)
+
+## TUCSON
+
+![Venue](https://hyundai-egypt.net/wp-content/uploads/2026/09/2021-venue-sel-scarlet-red-pearl-hero-1_Small-Carousel-1.png)
+
+## Venue
+
+![I30 Station Wagon](https://hyundai-egypt.net/wp-content/uploads/2026/04/PNG-Thumbail-1013X620.png)
+
+## I30 Station Wagon
+
+![i30 HB](https://hyundai-egypt.net/wp-content/uploads/2025/09/i30-Hb-sizes_PNG-Thumbail-1013x551-2.png)
+
+## i30 HB
+
+![IONIQ 6](https://hyundai-egypt.net/wp-content/uploads/2024/12/1013x620-1.png)
+
+## IONIQ 6
+
+![IONIQ 5 FL](https://hyundai-egypt.net/wp-content/uploads/2024/03/1.png)

@@ -1,0 +1,86 @@
+# Egypt catalogue source snapshot
+# source_id: renault-egypt-eg
+# url: https://www.renault.com.eg/
+# retrieved_at: 2026-12-16
+# page_title: Best French cars in Egypt | Renault Egypt
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Best French cars in Egypt | Renault Egypt
+
+![Renault Duster](https://www.renault.com.eg/CountriesData/Egypt/images/cars/HELIOS/2025/Boreal/Boreal-Desktop_ig_w1500_h400.jpeg)
+
+## RENAULT Boreal
+
+no one dreams small
+
+starting from EGP 1,470,000
+
+![duster](https://www.renault.com.eg/CountriesData/Egypt/images/NewSlider2026/Duster-desktop_ig_w1500_h400.png)
+
+## Duster
+
+starting from EGP 1,195,000
+
+![Renault](https://www.renault.com.eg/CountriesData/Egypt/images/cars/HELIOS/2023/HJFph1/KardianSomaca/Beautyshots/1-somaca-beautyshot-desktop-004_ig_w1500_h400.jpg)
+
+## Renault Kardian
+
+the change that changes everything
+
+starting from: 875,000 EGP
+
+![range](https://www.renault.com.eg/CountriesData/Egypt/images/austral-xhn-reveal-homepage-banner-desktop_ig_w1500_h400.jpg)
+
+## Austral
+
+tech control – take control
+
+starting from EGP 1,550,000
+
+![New Renault Megane](https://www.renault.com.eg/CountriesData/Egypt/images/AboutRenault2/renault-megane-sedan-lff-ph2-beautyshots-desktop-2_ig_w1500_h400.jpg)
+
+## Megane
+
+experience tomorrow today book it now online
+
+starting from EGP 1,220,000
+
+![kadjar](https://www.renault.com.eg/CountriesData/Egypt/images/AboutRenault2/renault-taliant-beautyshot-desktop-01-2_ig_w1500_h400.jpg)
+
+## Renault Taliant
+
+get what you want from life
+
+starting from EGP 755,000
+
+ ![DUSTER](https://www.renault.com.eg/CountriesData/Egypt/images/3-duster_ig_w320_h200.png) DUSTER ![BOREAL](https://www.renault.com.eg/CountriesData/Egypt/images/cars/HELIOS/2025/Boreal/packshot/Boreal-resized-1_ig_w320_h200.jpeg) BOREAL ![AUSTRAL](https://www.renault.com.eg/CountriesData/Egypt/images/austral-xhn-packshot_ig_w320_h200.png) AUSTRAL ![TALIANT](https://www.renault.com.eg/CountriesData/Egypt/images/5-taliant_ig_w320_h200.png) TALIANT ![MEGANE](https://www.renault.com.eg/CountriesData/Egypt/images/4-megane_ig_w320_h200.png) MEGANE ![KARDIAN](https://www.renault.com.eg/CountriesData/Egypt/images/AboutRenault2/thumbnail-kardian-hjf-ph1-somaca_ig_w320_h200.png) KARDIAN 
+
+ SUV 
+
+ ![DUSTER](https://www.renault.com.eg/CountriesData/Egypt/images/3-duster_ig_w320_h200.png) DUSTER ![BOREAL](https://www.renault.com.eg/CountriesData/Egypt/images/cars/HELIOS/2025/Boreal/packshot/Boreal-resized-1_ig_w320_h200.jpeg) BOREAL ![AUSTRAL](https://www.renault.com.eg/CountriesData/Egypt/images/austral-xhn-packshot_ig_w320_h200.png) AUSTRAL 
+
+ Sedan 
+
+ ![TALIANT](https://www.renault.com.eg/CountriesData/Egypt/images/5-taliant_ig_w320_h200.png) TALIANT ![MEGANE](https://www.renault.com.eg/CountriesData/Egypt/images/4-megane_ig_w320_h200.png) MEGANE 
+
+ Cross Over 
+
+ ![KARDIAN](https://www.renault.com.eg/CountriesData/Egypt/images/AboutRenault2/thumbnail-kardian-hjf-ph1-somaca_ig_w320_h200.png) KARDIAN 
+
+![myrenault](https://www.renault.com.eg/CountriesData/Egypt/images/AboutRenault2/Poster-English_ig_w400_h225.jpg)
+
+ become an exclusive Renault member. it's easy and fast 
+
+ wherever and whenever you are, the benefits and services designed especially for you and your Renault are a click away 
+
+![newRenault](https://www.renault.com.eg/CountriesData/Egypt/images/herohomepage/desktop/renfrisco_ig_w400_h225.png)
+
+ welcome to all Renault family 
+
+ discover the wide range of Renault SUV and sedan finest vehicles that perfectly fit your needs 
+
+![renault-delaer-network](https://www.renault.com.eg/CountriesData/Egypt/images/AboutRenault/See-thtrough-425x335-cm_ig_w400_h225.jpg)
+
+ discover our EIM & authorised dealers network in Egypt 
+
+ find the nearest showroom, parts store, or service centre to you, via our wide dealers network

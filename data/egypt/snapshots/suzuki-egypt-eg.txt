@@ -1,0 +1,55 @@
+# Egypt catalogue source snapshot
+# source_id: suzuki-egypt-eg
+# url: https://suzukiegypt.net/passenger/
+# retrieved_at: 2026-12-16
+# page_title: Passenger – Suzuki Egypt
+# note: page text as extracted by the fetch tool on the retrieval date; markdown headings preserved. Kept as evidence of what the page said (fair use, for verification), not redistributed.
+--- page text ---
+Passenger – Suzuki Egypt
+
+- 16680
+
+- 1010 Moon ave, Cairo, Egypt 
+- 16680
+
+![Fronx](https://suzukiegypt.net/wp-content/uploads/2025/08/featured-9-1.jpg)
+
+### Fronx
+
+![Dzire](https://suzukiegypt.net/wp-content/uploads/2022/12/featured-9-1.jpg)
+
+### Dzire
+
+![Alto](https://suzukiegypt.net/wp-content/uploads/2022/12/alto.jpg)
+
+### Alto
+
+![Grand Vitara](https://suzukiegypt.net/wp-content/uploads/2025/08/featured-9-1.jpg)
+
+### Grand Vitara
+
+![S-Presso](https://suzukiegypt.net/wp-content/uploads/2022/12/spresso.jpg)
+
+### S-Presso
+
+![Jimny](https://suzukiegypt.net/wp-content/uploads/2022/12/featured-9-3.jpg)
+
+### Jimny
+
+![Ertiga](https://suzukiegypt.net/wp-content/uploads/2022/12/featured-1.jpg)
+
+### Ertiga
+
+![Baleno](https://suzukiegypt.net/wp-content/uploads/2022/12/featured-2.jpg)
+
+### Baleno
+
+![Swift](https://suzukiegypt.net/wp-content/uploads/2022/11/featured-9.jpg)
+
+### Swift
+
+![](https://suzukiegypt.net/wp-content/uploads/2022/11/logo2.png)
+
+Suzuki is one of the top 10 manufacturers in the world. We’ve been around since 1909, which means we’ve got more than a century of engineering milestones behind us – and we think the future looks pretty exciting, too. Why? Because we’ve always made products that people want in their lives – and that’s never going to change.
+
+Copyright © 2021. Suzuki Egypt. Developed By DivisionsLab

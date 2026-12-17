@@ -59,6 +59,13 @@ rather than reusing a number another open branch holds. A branch that later want
 `0028` is WP44's: order 056 assigned it to the parts and fitment provenance work, rule 16 keeps it
 off every branch but WP44's, and it is the number `0028_parts_expansion.sql` carries.
 
+`0033` is WP43's: `vehicle_models` joins `fn_approve_verified`'s allowed list and the approval
+guard `vdv_require_approval`, so a catalogue model can no longer be flipped to `verified` by a plain
+`UPDATE` (order 066, Part 7). It stacks on `0032` — it re-creates the function `0023` wrote and
+attaches the guard `0012` defined to the table whose columns `0032` added — so it lands after `0032`
+or not at all. `0029`, `0030` and `0031` stay reserved for the images and parts packages that
+claimed them.
+
 ## The rules that go with the register
 
 1. **A number belongs to one work package.** `0013` is WP14's and to nothing else. Any other branch

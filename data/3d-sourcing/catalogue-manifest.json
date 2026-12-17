@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 82,
+ "count": 83,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -10549,6 +10549,383 @@
       ]
      },
      "sha256": "4786db9732b3ff2af6467b6152f64841da611e787794c5febe9376d3c56c3402"
+    }
+   ]
+  },
+  {
+   "id": "jeep-compass--single",
+   "kind": "vehicle",
+   "car": "Jeep Compass",
+   "tier": "main",
+   "generation": "single",
+   "years": "2022-2022",
+   "generationSource": "source page: \"Jeep Compass 2022 Lowpoly  cars suv jeep jeep-compass car-vehicle usa car suv-vehicle\"",
+   "render": "renders/jeep-compass--single_hero.jpg",
+   "interiorRender": "renders/jeep-compass--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/e4087350c4d84d8391de09b405c96488",
+   "sha256": "9837df4e2a9b24c150872e93297abcf0dc3bb5225f99b4a933dd76105f985101",
+   "full": {
+    "file": "jeep-compass--single.full.glb",
+    "bytes": 14697996,
+    "sha256": "9837df4e2a9b24c150872e93297abcf0dc3bb5225f99b4a933dd76105f985101"
+   },
+   "attribution": "\"Jeep Compass 2022 Lowpoly\" (https://sketchfab.com/models/e4087350c4d84d8391de09b405c96488) by Davidson741, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "e4087350c4d84d8391de09b405c96488",
+    "url": "https://sketchfab.com/models/e4087350c4d84d8391de09b405c96488",
+    "author": "Davidson741",
+    "name": "Jeep Compass 2022 Lowpoly",
+    "bytes": 15996620,
+    "triangles": 334688,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "jeep-compass--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-compass--single.high.glb",
+     "bytes": 4269488,
+     "triangles": 173911,
+     "sourceTriangles": 334688,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.037,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.037,
+       1.698,
+       2.25
+      ],
+      "size": [
+       2.075,
+       1.698,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.849,
+       0
+      ]
+     },
+     "sha256": "b45acd02fa2c4ee80216db5a45e1608be3b5937f074108688ee2c7bd6a1cb502"
+    },
+    {
+     "level": 1,
+     "file": "jeep-compass--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-compass--single.medium.glb",
+     "bytes": 2452196,
+     "triangles": 81559,
+     "sourceTriangles": 173911,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.037,
+       0,
+       -2.242
+      ],
+      "max": [
+       1.037,
+       1.697,
+       2.25
+      ],
+      "size": [
+       2.075,
+       1.697,
+       4.492
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.849,
+       0.004
+      ]
+     },
+     "sha256": "1085d83d74230a5794144dd0df696284d96439b8810a1b8f718d5c1ca4f03d38"
+    },
+    {
+     "level": 2,
+     "file": "jeep-compass--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-compass--single.low.glb",
+     "bytes": 2043060,
+     "triangles": 65613,
+     "sourceTriangles": 81559,
+     "primitives": 18,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.037,
+       0,
+       -2.237
+      ],
+      "max": [
+       1.033,
+       1.681,
+       2.246
+      ],
+      "size": [
+       2.07,
+       1.681,
+       4.483
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.002,
+       0.84,
+       0.004
+      ]
+     },
+     "sha256": "2238b9869f7069c66b18efccddbe2ac57e78bc42f4fda2ffe6a26da20c422b7d"
     }
    ]
   },

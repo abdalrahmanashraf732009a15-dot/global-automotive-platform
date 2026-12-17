@@ -1271,6 +1271,32 @@
   "search": "https://sketchfab.com/search?type=models&q=Peugeot%202008&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "MG ZS",
+  "id": "mg-zs",
+  "tier": "main",
+  "rank": 89,
+  "egyptRank": 63,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 3,
+   "textured": 3,
+   "dated": 1,
+   "underCap": 3
+  },
+  "examined": 1,
+  "breakdown": {
+   "scan or non-stock subject": 1
+  },
+  "sample": [
+   {
+    "name": "3D Scanned MG ZS (2017) [Free]",
+    "reason": "photogrammetry scan / rusty or abandoned subject, not a stock 3D model"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=MG%20ZS&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Changan UNI-T",
   "id": "changan-uni-t",
   "tier": "main",

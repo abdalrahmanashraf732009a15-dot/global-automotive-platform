@@ -115,3 +115,13 @@ years); long-wheelbase bodies; duplicate generation within one car (source years
 accepted slot); rigged/animated models; flat scene / non-car-shaped bounding box; component names.
 After download: texture count, triangle floor, livery names in the mesh, render stats, 8 MB shipped cap.
 After render: the contact-sheet audit.
+
+## Gotchas (learned 2026-12-17)
+- `fixscale.mjs` edits the LODs in `models/`, NOT the copies in `stage/public/models/`. Order that works:
+  copy models -> gen-asset-manifest -> fixscale (once) -> copy models again -> gen-asset-manifest -> manifest -> validate.
+  Running fixscale twice in a row double-scales the same model (7.91 m -> 1.46 m). If a model is already over-corrected,
+  rebuild its LODs with `node lods.mjs --only <slot>` before scaling again.
+- `visual-audit-once.mjs.bak` holds a hardcoded rejection list from the 11:36 render audit. It is a one-off; do not
+  re-run it, it will re-reject slots that have since been re-sourced.
+- `lods.mjs` weight-rejects a slot (over the 8 MB compressed cap at the lowest quality) by setting status `rejected`
+  and pushing to `m.rejected`, without a rejectLog entry. Counts stay consistent; rejectLog is not the full picture.

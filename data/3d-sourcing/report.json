@@ -1,221 +1,71 @@
 {
- "generated_at": "2026-12-17T06:28:00.380Z",
+ "generated_at": "2026-12-17T09:34:09.275Z",
  "cars": {
   "total": 533,
   "searched": 533,
-  "no_candidates": 72
+  "no_candidates": 126
  },
  "models": {
-  "total": 548,
+  "total": 530,
   "accepted": 59,
-  "rejected": 90,
-  "pending": 399
+  "rejected": 0,
+  "pending": 471
  },
  "by_marque": {
-  "alfa romeo": {
-   "accepted": 0,
-   "rejected": 2,
-   "pending": 7
-  },
-  "aston martin": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 5
-  },
   "audi": {
    "accepted": 2,
-   "rejected": 4,
-   "pending": 10
-  },
-  "bentley": {
-   "accepted": 0,
    "rejected": 0,
-   "pending": 4
+   "pending": 0
   },
   "bmw": {
    "accepted": 4,
-   "rejected": 3,
-   "pending": 21
-  },
-  "bugatti": {
-   "accepted": 0,
    "rejected": 0,
-   "pending": 2
-  },
-  "byd": {
-   "accepted": 0,
-   "rejected": 1,
-   "pending": 5
-  },
-  "cadillac": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 4
-  },
-  "changan": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 1
-  },
-  "chery": {
-   "accepted": 0,
-   "rejected": 2,
-   "pending": 1
+   "pending": 0
   },
   "chevrolet": {
    "accepted": 3,
-   "rejected": 1,
-   "pending": 23
-  },
-  "citroen": {
-   "accepted": 0,
    "rejected": 0,
-   "pending": 8
+   "pending": 0
   },
   "cupra": {
    "accepted": 1,
    "rejected": 0,
-   "pending": 1
-  },
-  "dacia": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 3
-  },
-  "daewoo": {
-   "accepted": 0,
-   "rejected": 1,
    "pending": 0
-  },
-  "dodge": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 6
-  },
-  "ferrari": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 12
-  },
-  "fiat": {
-   "accepted": 0,
-   "rejected": 3,
-   "pending": 6
   },
   "ford": {
    "accepted": 2,
-   "rejected": 2,
-   "pending": 26
-  },
-  "gac": {
-   "accepted": 0,
    "rejected": 0,
-   "pending": 1
-  },
-  "geely": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 2
-  },
-  "genesis": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 5
-  },
-  "gmc": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 4
-  },
-  "haval": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 2
-  },
-  "hindustan": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 1
-  },
-  "holden": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 1
+   "pending": 0
   },
   "honda": {
    "accepted": 2,
-   "rejected": 7,
-   "pending": 13
+   "rejected": 0,
+   "pending": 0
   },
   "hyundai": {
    "accepted": 2,
-   "rejected": 3,
-   "pending": 18
+   "rejected": 0,
+   "pending": 0
   },
   "jeep": {
    "accepted": 2,
-   "rejected": 3,
-   "pending": 5
+   "rejected": 0,
+   "pending": 0
   },
   "kia": {
    "accepted": 6,
-   "rejected": 6,
-   "pending": 14
-  },
-  "koenigsegg": {
-   "accepted": 0,
    "rejected": 0,
-   "pending": 1
-  },
-  "lada": {
-   "accepted": 0,
-   "rejected": 1,
-   "pending": 2
-  },
-  "lamborghini": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 10
-  },
-  "lancia": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 2
-  },
-  "lincoln": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 2
-  },
-  "lucid": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 1
-  },
-  "mahindra": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 1
-  },
-  "maruti suzuki": {
-   "accepted": 0,
-   "rejected": 1,
-   "pending": 2
+   "pending": 0
   },
   "mazda": {
    "accepted": 1,
-   "rejected": 2,
-   "pending": 1
-  },
-  "mclaren": {
-   "accepted": 0,
    "rejected": 0,
-   "pending": 6
+   "pending": 0
   },
   "mercedes-benz": {
    "accepted": 1,
-   "rejected": 1,
-   "pending": 14
+   "rejected": 0,
+   "pending": 0
   },
   "mg": {
    "accepted": 1,
@@ -224,138 +74,69 @@
   },
   "mitsubishi": {
    "accepted": 2,
-   "rejected": 3,
-   "pending": 10
+   "rejected": 0,
+   "pending": 0
   },
   "nissan": {
    "accepted": 2,
-   "rejected": 6,
-   "pending": 23
-  },
-  "oldsmobile": {
-   "accepted": 0,
    "rejected": 0,
-   "pending": 1
-  },
-  "opel": {
-   "accepted": 0,
-   "rejected": 3,
    "pending": 0
-  },
-  "pagani": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 1
   },
   "peugeot": {
    "accepted": 2,
-   "rejected": 3,
-   "pending": 5
-  },
-  "polestar": {
-   "accepted": 0,
-   "rejected": 1,
-   "pending": 1
-  },
-  "pontiac": {
-   "accepted": 0,
    "rejected": 0,
-   "pending": 1
+   "pending": 0
   },
   "porsche": {
    "accepted": 2,
-   "rejected": 1,
-   "pending": 10
-  },
-  "proton": {
-   "accepted": 0,
-   "rejected": 1,
-   "pending": 1
-  },
-  "ram": {
-   "accepted": 0,
-   "rejected": 1,
-   "pending": 2
+   "rejected": 0,
+   "pending": 0
   },
   "renault": {
    "accepted": 4,
-   "rejected": 5,
-   "pending": 9
-  },
-  "rivian": {
-   "accepted": 0,
    "rejected": 0,
-   "pending": 1
-  },
-  "rolls-royce": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 3
-  },
-  "saab": {
-   "accepted": 0,
-   "rejected": 1,
    "pending": 0
   },
   "seat": {
    "accepted": 2,
-   "rejected": 2,
+   "rejected": 0,
    "pending": 0
   },
   "skoda": {
    "accepted": 1,
-   "rejected": 3,
-   "pending": 1
-  },
-  "smart": {
-   "accepted": 0,
    "rejected": 0,
-   "pending": 1
-  },
-  "subaru": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 12
+   "pending": 0
   },
   "suzuki": {
    "accepted": 3,
-   "rejected": 1,
-   "pending": 8
+   "rejected": 0,
+   "pending": 0
   },
   "tesla": {
    "accepted": 1,
-   "rejected": 2,
-   "pending": 3
+   "rejected": 0,
+   "pending": 0
   },
   "toyota": {
    "accepted": 9,
-   "rejected": 6,
-   "pending": 31
+   "rejected": 0,
+   "pending": 0
+  },
+  "unknown": {
+   "accepted": 0,
+   "rejected": 0,
+   "pending": 471
   },
   "volkswagen": {
    "accepted": 4,
-   "rejected": 5,
-   "pending": 13
-  },
-  "volvo": {
-   "accepted": 0,
-   "rejected": 3,
-   "pending": 7
-  },
-  "wuling": {
-   "accepted": 0,
    "rejected": 0,
-   "pending": 2
+   "pending": 0
   }
  },
  "rejection_reasons": {
-  "geometry only, no textures": 96,
-  "other": 64,
-  "over the 60 MB raw cap": 43,
-  "over the 8 MB compressed cap": 16,
-  "performance or modified variant": 12,
-  "download failed": 5,
-  "photogrammetry scan or rusty subject": 2,
+  "geometry only, no textures": 39,
+  "over the 60 MB raw cap": 19,
+  "other": 12,
   "no interior visible": 1
  },
  "licence_table": {

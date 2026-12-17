@@ -1,26 +1,26 @@
 {
- "generated_at": "2026-12-17T06:28:00.563Z",
+ "generated_at": "2026-12-17T09:34:09.397Z",
  "cars": {
   "total": 533,
   "searched": 533,
-  "with_slots": 461,
-  "no_candidates": 72
+  "with_slots": 407,
+  "no_candidates": 126
  },
  "slots": {
-  "total": 548,
+  "total": 530,
   "accepted": 59,
-  "rejected": 90,
-  "pending": 399
+  "rejected": 0,
+  "pending": 471
  },
  "candidates": {
-  "queued": 2369,
-  "tried": 298,
+  "queued": 1258,
+  "tried": 131,
   "screened_out_before_download": {
    "noTextures": 651,
    "overCap": 147
   }
  },
- "pass_rate": 0.396,
+ "pass_rate": 1,
  "seconds_per_model_avg": 36.6,
  "samples": 160,
  "licences": {

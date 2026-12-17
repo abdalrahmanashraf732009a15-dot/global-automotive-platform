@@ -125,31 +125,43 @@ async function stageA(car) {
     return 'done';
   }
 
-  // generation split: split at the largest year gap when it is at least 4 years
+  // Generation buckets. A slot is only honest if the models in it agree on a generation, so:
+  // undated models are dropped (their generation cannot be verified from the source), and any group
+  // whose model years span more than 4 years is split again at its largest gap until it does not.
+  const undated = withSize.filter((c) => !c.year);
   const dated = withSize.filter((c) => c.year);
-  const years = [...new Set(dated.map((c) => c.year))].sort((a, b) => a - b);
-  let splitAt = null;
-  if (years.length > 1) {
-    let best = 0;
-    for (let i = 1; i < years.length; i++) {
-      const gap = years[i] - years[i - 1];
-      const older = dated.filter((c) => c.year < years[i]).length;
-      const newer = dated.filter((c) => c.year >= years[i]).length;
-      if (gap > best && older >= 2 && newer >= 2) { best = gap; splitAt = years[i]; }
-    }
-    if (best < 3) splitAt = null;
-  }
-
+  st.generationAmbiguous = undated.length;
   const buckets = {};
-  for (const c of withSize) {
-    const key = car.tier === 'enthusiast' ? 'iconic' : !splitAt ? 'single' : c.year && c.year >= splitAt ? 'new' : 'old';
-    (buckets[key] = buckets[key] || []).push(c);
+  if (car.tier === 'enthusiast') {
+    buckets.iconic = dated;
+  } else {
+    let groups = [dated];
+    for (let guard = 0; guard < 6; guard++) {
+      const next = [];
+      let changed = false;
+      for (const g of groups) {
+        const years = [...new Set(g.map((c) => c.year))].sort((a, b) => a - b);
+        if (years.length > 1 && years[years.length - 1] - years[0] > 4) {
+          let best = 0, at = null;
+          for (let i = 1; i < years.length; i++) {
+            const gap = years[i] - years[i - 1];
+            if (gap > best) { best = gap; at = years[i]; }
+          }
+          next.push(g.filter((c) => c.year < at), g.filter((c) => c.year >= at));
+          changed = true;
+        } else next.push(g);
+      }
+      groups = next.filter((g) => g.length);
+      if (!changed) break;
+    }
+    groups.sort((a, b) => Math.min(...a.map((c) => c.year)) - Math.min(...b.map((c) => c.year)));
+    groups.forEach((g, i) => { buckets[groups.length === 1 ? 'single' : i === 0 ? 'old' : i === 1 ? 'new' : `gen${i + 1}`] = g; });
   }
-  if (car.tier !== 'enthusiast' && splitAt && buckets.old && buckets.new) {
-    // a "new" bucket made only of undated models is unreliable; keep them with the old shape
-    buckets.old.push(...(buckets.new || []).filter((c) => !c.year));
-    buckets.new = (buckets.new || []).filter((c) => c.year);
-    if (!buckets.new.length) delete buckets.new;
+  if (!dated.length) {
+    st.status = 'no_candidates';
+    st.reason = `no model states its own year, so no generation could be verified (${undated.length} undated candidates)`;
+    save();
+    return 'done';
   }
 
   st.buckets = {};

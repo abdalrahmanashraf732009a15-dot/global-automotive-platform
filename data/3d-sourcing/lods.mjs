@@ -24,29 +24,38 @@ fs.mkdirSync(path.join(ROOT, 'models'), { recursive: true });
 await MeshoptEncoder.ready;
 await MeshoptSimplifier.ready;
 
-const LODS = [
-  { lod: 0, name: 'high', ratio: 1, tex: 2048, error: 0.0001 },
-  { lod: 1, name: 'medium', ratio: 0.35, tex: 1024, error: 0.01 },
-  { lod: 2, name: 'low', ratio: 0.08, tex: 512, error: 0.05 },
-];
+// LOD plan under order 064's weight caps: every shipped file is at most 8 MB compressed.
+const PLAN = {
+  0: [{ ratio: 0.5, tex: 1024, error: 0.02 }, { ratio: 0.28, tex: 512, error: 0.06 }, { ratio: 0.14, tex: 512, error: 0.2 }],
+  1: [{ ratio: 0.3, tex: 512, error: 0.06 }, { ratio: 0.14, tex: 512, error: 0.2 }],
+  2: [{ ratio: 0.1, tex: 256, error: 0.2 }, { ratio: 0.05, tex: 256, error: 0.4 }],
+};
+const CAP = { 0: 8e6, 1: 4e6, 2: 1.5e6 };
+const NAMES = { 0: 'high', 1: 'medium', 2: 'low' };
 
 const tris = (doc) => doc.getRoot().listMeshes().flatMap((m) => m.listPrimitives())
   .reduce((a, p) => a + (p.getIndices()?.getCount() ?? p.getAttribute('POSITION').getCount()) / 3, 0);
 
 async function build(src, outDir, name) {
   const rows = [];
-  for (const L of LODS) {
-    const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
-    const doc = await io.read(src);
-    const before = tris(doc);
-    const steps = [dedup(), flatten(), join(), weld(), center({ pivot: 'below' })];
-    if (L.ratio < 1) steps.push(simplify({ simplifier: MeshoptSimplifier, ratio: L.ratio, error: L.error }));
-    steps.push(resample(), prune(), textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [L.tex, L.tex], quality: 80 }));
-    await doc.transform(...steps);
-    doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
-    const file = path.join(outDir, `${name}.${L.name}.glb`);
-    await io.write(file, doc);
-    rows.push({ level: L.lod, file: `${name}.${L.name}.glb`, bytes: fs.statSync(file).size, triangles: Math.round(tris(doc)), sourceTriangles: Math.round(before) });
+  for (const level of [0, 1, 2]) {
+    let best = null;
+    for (const cfg of PLAN[level]) {
+      const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
+      const doc = await io.read(src);
+      const before = tris(doc);
+      const steps = [dedup(), flatten(), join(), weld(), center({ pivot: 'below' }),
+        simplify({ simplifier: MeshoptSimplifier, ratio: cfg.ratio, error: cfg.error }),
+        resample(), prune(),
+        textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [cfg.tex, cfg.tex], quality: 78 })];
+      await doc.transform(...steps);
+      doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
+      const file = path.join(outDir, `${name}.${NAMES[level]}.glb`);
+      await io.write(file, doc);
+      best = { level, file: `${name}.${NAMES[level]}.glb`, bytes: fs.statSync(file).size, triangles: Math.round(tris(doc)), sourceTriangles: Math.round(before), cfg };
+      if (best.bytes <= CAP[level]) break;
+    }
+    rows.push(best);
   }
   return rows;
 }
@@ -58,7 +67,24 @@ for (const m of todo) {
   const src = path.join(ROOT, 'glb', 'keep', `${m.chosen.uid}.glb`);
   if (!fs.existsSync(src)) { m.lodsError = 'source glb missing'; save(); continue; }
   try {
-    m.lods = await build(src, path.join(ROOT, 'models'), m.id);
+    const rows = await build(src, path.join(ROOT, 'models'), m.id);
+    if (rows[0].bytes > CAP[0]) {
+      for (const r of rows) fs.rmSync(path.join(ROOT, 'models', r.file), { force: true });
+      m.status = 'rejected';
+      m.reason = `over the 8 MB compressed cap even at the lowest quality (${(rows[0].bytes / 1e6).toFixed(1)} MB)`;
+      m.rejected = m.rejected || [];
+      m.rejected.push({ uid: m.chosen.uid, name: m.chosen.name, reason: m.reason, weight: true });
+      delete m.lods;
+      save();
+      console.error(m.id, 'weight rejection', m.reason);
+      continue;
+    }
+    m.lods = rows;
+    const full = path.join(ROOT, 'models', `${m.id}.full.glb`);
+    try { if (fs.existsSync(full)) fs.rmSync(full); fs.linkSync(src, full); } catch { fs.copyFileSync(src, full); }
+    m.full = { file: `${m.id}.full.glb`, bytes: fs.statSync(full).size, sha256: m.chosen.sha256 };
+    const t = rows.map((l) => l.triangles);
+    if (t[2] > t[0] * 0.4) m.lodsWarn = `LOD2 is ${Math.round((t[2] / t[0]) * 100)}% of LOD0: the mesh resisted simplification`;
     save();
     done++;
     console.error(new Date().toISOString().slice(11, 19), m.id, 'lods', m.lods.map((l) => `${(l.bytes / 1e6).toFixed(1)}MB/${l.triangles}`).join(' '));

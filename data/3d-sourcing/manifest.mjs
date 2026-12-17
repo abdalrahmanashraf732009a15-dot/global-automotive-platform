@@ -22,7 +22,7 @@ for (const m of Object.values(state.models)) {
   const c = m.chosen;
   const lic = LICENCE[c.licence] || { url: '', attributionRequired: true };
   const short = c.licence === 'CC0 Public Domain' ? 'CC0-1.0' : c.licence === 'CC Attribution-ShareAlike' ? 'CC-BY-SA-4.0' : 'CC-BY-4.0';
-  const lods = m.lods.map((l) => {
+  const lods = (m.lods || []).map((l) => {
     const f = path.join(ROOT, 'models', l.file);
     return { level: l.level, file: l.file, bytes: l.bytes, triangles: l.triangles, sourceTriangles: l.sourceTriangles, sha256: fs.existsSync(f) ? sha(f) : null };
   });
@@ -37,7 +37,15 @@ for (const m of Object.values(state.models)) {
     years: m.years,
     render: `renders/${m.id}_hero.jpg`,
     interiorRender: `renders/${m.id}_inside.jpg`,
-    licence: { label: c.licence, spdx: short, url: lic.url, commercialUse: true, attributionRequired: lic.attributionRequired },
+    license_type: c.licenceType || short.toLowerCase(),
+    license_url: lic.url || 'https://creativecommons.org/licenses/by/4.0/',
+    license_label: c.licence,
+    license_commercial_use: true,
+    license_attribution_required: lic.attributionRequired,
+    license_share_alike: !!c.shareAlike,
+    source_url: c.url,
+    sha256: c.sha256,
+    full: m.full || null,
     attribution: `"${c.name}" (${c.url}) by ${c.author || 'unknown'}, licensed ${c.licence} (${lic.url}). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).`,
     source: { provider: 'Sketchfab', uid: c.uid, url: c.url, author: c.author, name: c.name, bytes: c.size, triangles: c.tris, retrievedAt: new Date().toISOString().slice(0, 10) },
     lods,

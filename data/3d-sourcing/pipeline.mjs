@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import { search, downloadInfo, fetchTo, sleep, ALLOWED } from './lib/sf.mjs';
 import { inspectGlb } from './lib/inspect.mjs';
 
@@ -47,7 +48,7 @@ async function stageA(car) {
     for (const q of car.queries) {
       if (left() < 12000) { save(); return 'timeout'; }
       const res = await search(q);
-      if (res.rateLimited) { st.rateLimitedAt = new Date().toISOString(); save(); return 'timeout'; }
+      if (res.rateLimited) { st.rateLimitedAt = new Date().toISOString(); state.cooldownUntil = Date.now() + 600000; save(); return 'timeout'; }
       if (res.error) { st.lastError = res.error; continue; }
       for (const r of res.results) {
         if (seen.has(r.uid)) continue;
@@ -84,7 +85,7 @@ async function stageA(car) {
   for (const c of need) {
     if (left() < 12000) { save(); return 'timeout'; }
     const info = await downloadInfo(c.uid);
-    if (info.rateLimited) { st.rateLimitedAt = new Date().toISOString(); save(); return 'timeout'; }
+    if (info.rateLimited) { st.rateLimitedAt = new Date().toISOString(); state.cooldownUntil = Date.now() + 600000; save(); return 'timeout'; }
     st.sizes[c.uid] = info.glb ? { size: info.glb.size, url: info.glb.url } : { error: info.error || 'no glb' };
     save();
     await sleep(900);
@@ -172,6 +173,16 @@ function decide(ins, r) {
   return { ok: true };
 }
 
+const dl = new Map();
+function prefetch(c, carId) {
+  if (!c || dl.has(c.uid)) return;
+  const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
+  if (fs.existsSync(glb) && fs.statSync(glb).size > 1000) return;
+  const info = (state.cars[carId] || {}).sizes && state.cars[carId].sizes[c.uid];
+  if (!info || !info.url) return;
+  dl.set(c.uid, fetchTo(info.url, glb).catch((e) => ({ error: String(e) })));
+}
+
 const acceptedUids = new Set(Object.values(state.models).filter((x) => x.status === 'accepted' && x.chosen).map((x) => x.chosen.uid));
 
 const SCAN = /(raw ?scan|3d ?scan|photogrammetr|lidar|reality ?capture|drone capture|rusty|rusted|abandoned|junkyard|barn ?find|derelict|wreck)/i;
@@ -180,7 +191,9 @@ const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby
 async function stageB(m) {
   m.rejected = m.rejected || [];
   m.tried = m.tried || [];
-  const ordered = m.candidates.filter((c) => !SCAN.test(c.name) && !VARIANT.test(c.name)).concat(m.candidates.filter((c) => SCAN.test(c.name) || VARIANT.test(c.name))).sort((a, b) => (VARIANT.test(a.name) ? 1 : 0) - (VARIANT.test(b.name) ? 1 : 0) || b.size - a.size);
+  const licRank = (c) => (c.licence === 'CC0 Public Domain' ? 0 : c.licence === 'CC Attribution' ? 1 : 2);
+  const bad = (c) => (SCAN.test(c.name) || VARIANT.test(c.name) ? 1 : 0);
+  const ordered = m.candidates.slice().sort((a, b) => licRank(a) - licRank(b) || bad(a) - bad(b) || b.size - a.size);
   for (const c of ordered) {
     if (m.tried.includes(c.uid)) continue;
     if (m.tried.length >= 6) break;
@@ -188,22 +201,25 @@ async function stageB(m) {
     if (SCAN.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); m.tried.push(c.uid); save(); continue; }
     if (acceptedUids.has(c.uid)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'already used for another model' }); m.tried.push(c.uid); save(); continue; }
     if (left() < 15000) { save(); return 'timeout'; }
-    if (c.size > 120e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over 120 MB` }); m.tried.push(c.uid); save(); continue; }
+    if (c.size > 60e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); m.tried.push(c.uid); save(); continue; }
 
     if (left() < 26000) { save(); return "timeout"; }
     const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
     if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {
       let info = state.cars[m.carId].sizes[c.uid];
       if (!info || !info.url) { m.tried.push(c.uid); save(); continue; }
-      let d = await fetchTo(info.url, glb);
+      let d;
+      if (dl.has(c.uid)) { d = await dl.get(c.uid); } else { d = await fetchTo(info.url, glb); }
       if (d.error && /40[13]/.test(d.error)) {
         // the signed S3 link from stage A has expired: mint a fresh one
         const fresh = await downloadInfo(c.uid);
+        if (fresh.rateLimited) { state.cooldownUntil = Date.now() + 600000; save(); return 'timeout'; }
         if (fresh.glb && fresh.glb.url) {
           state.cars[m.carId].sizes[c.uid] = { size: fresh.glb.size, url: fresh.glb.url };
           d = await fetchTo(fresh.glb.url, glb);
         }
       }
+      if (d.error && /40[13]/.test(d.error)) { m.awaitingFreshUrl = true; save(); return 'timeout'; }
       if (d.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); m.tried.push(c.uid); save(); await sleep(2000); continue; }
       await sleep(2000);
     }
@@ -219,6 +235,8 @@ async function stageB(m) {
     }
     if (left() < 28000) { save(); return "timeout"; }
 
+    const nxt = ordered[ordered.indexOf(c) + 1];
+    if (nxt) prefetch(nxt, m.carId);
     const prefix = path.join(ROOT, 'out', m.id);
     let r = null;
     const cacheFile = path.join(ROOT, 'out', `.cache-v2-${c.uid}.json`);
@@ -242,11 +260,16 @@ async function stageB(m) {
     }
     const verdict = decide(ins, r);
     if (verdict.ok) {
+      const kept = path.join(ROOT, 'glb', 'keep', `${c.uid}.glb`);
+      const sha256 = crypto.createHash('sha256').update(fs.readFileSync(kept)).digest('hex');
       m.status = 'accepted';
       m.chosen = {
         uid: c.uid, name: c.name, licence: c.licence, author: c.author, url: c.url,
         size: c.size, tris: ins.tris, images: ins.images, year: c.year,
         hero: `${m.id}_hero.jpg`, inside: `${m.id}_inside.jpg`,
+        sha256, sourceBytes: fs.statSync(kept).size,
+        licenceType: c.licence === 'CC0 Public Domain' ? 'cc0' : c.licence === 'CC Attribution' ? 'cc-by' : 'cc-by-sa',
+        shareAlike: c.licence === 'CC Attribution-ShareAlike',
         stats: { hero: r.hero, inside: r.inside, dims: r.model && r.model.size },
       };
       m.renders = true;
@@ -277,6 +300,10 @@ if (STAGE === 'A') {
     const st = state.cars[c.id];
     return !st || st.status === 'pending' || (st.status === 'searched' && !st.modelIds);
   };
+  if (state.cooldownUntil && Date.now() < state.cooldownUntil) {
+    console.log(JSON.stringify({ stage: 'A', skipped: 'sketchfab download endpoint rate-limited', until: new Date(state.cooldownUntil).toISOString() }));
+    process.exit(0);
+  }
   const todo = CARS.filter((c) => (!ONLY || c.id === ONLY) && resumable(c))
     .sort((a, b) => a.priority - b.priority);
   for (const car of todo) {
@@ -289,8 +316,13 @@ if (STAGE === 'A') {
   const todo = Object.values(state.models)
     .filter((m) => m.status === 'pending' && (!ONLY || m.carId === ONLY))
     .sort((a, b) => a.rank - b.rank || (a.generation === 'old' ? -1 : 1));
-  for (const m of todo) {
+  for (let i = 0; i < todo.length; i++) {
+    const m = todo[i];
     if (done >= MAX || left() < 15000) break;
+    for (const nx of todo.slice(i + 1, i + 3)) {
+      const first = (nx.candidates || []).find((c) => !(nx.tried || []).includes(c.uid));
+      if (first) prefetch(first, nx.carId);
+    }
     const r = await stageB(m);
     if (r === 'timeout') break;
     done++;

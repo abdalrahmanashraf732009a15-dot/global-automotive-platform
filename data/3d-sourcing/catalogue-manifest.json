@@ -9,61 +9,311 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 1,
+ "count": 5,
  "assets": [
   {
-   "id": "toyota-camry--new",
+   "id": "toyota-rav4--old",
    "kind": "vehicle",
-   "car": "Toyota Camry",
+   "car": "Toyota RAV4",
    "make": "toyota",
-   "model": "Camry",
+   "model": "RAV4",
    "tier": "main",
-   "generation": "new",
-   "years": "2020-2022",
-   "render": "renders/toyota-camry--new_hero.jpg",
-   "interiorRender": "renders/toyota-camry--new_inside.jpg",
-   "licence": {
-    "label": "CC Attribution",
-    "spdx": "CC-BY-4.0",
-    "url": "https://creativecommons.org/licenses/by/4.0/",
-    "commercialUse": true,
-    "attributionRequired": true
-   },
-   "attribution": "\"Toyota Camry 2020\" (https://sketchfab.com/models/236a5a6e2fa6420fbdf641f4800cd544) by ItsDiyor, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "generation": "old",
+   "years": "2000-2009",
+   "render": "renders/toyota-rav4--old_hero.jpg",
+   "interiorRender": "renders/toyota-rav4--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/1e751cec81cb46868512e4f1f6ec2ac5",
+   "sha256": "be942b0b9e37056493ec01b5b37ef766d01dd21642a524956537cb4b4eaeccdb",
+   "full": null,
+   "attribution": "\"Toyota RAV4 EV\" (https://sketchfab.com/models/1e751cec81cb46868512e4f1f6ec2ac5) by niev, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
    "source": {
     "provider": "Sketchfab",
-    "uid": "236a5a6e2fa6420fbdf641f4800cd544",
-    "url": "https://sketchfab.com/models/236a5a6e2fa6420fbdf641f4800cd544",
-    "author": "ItsDiyor",
-    "name": "Toyota Camry 2020",
-    "bytes": 14050228,
-    "triangles": 176591,
+    "uid": "1e751cec81cb46868512e4f1f6ec2ac5",
+    "url": "https://sketchfab.com/models/1e751cec81cb46868512e4f1f6ec2ac5",
+    "author": "niev",
+    "name": "Toyota RAV4 EV",
+    "bytes": 18748248,
+    "triangles": 562166,
     "retrievedAt": "2026-12-17"
    },
    "lods": [
     {
      "level": 0,
-     "file": "toyota-camry--new.high.glb",
-     "bytes": 4793100,
-     "triangles": 176081,
-     "sourceTriangles": 176591,
-     "sha256": "fb1c32ff1590793d55e48562c75d175fa95b482faf73ba747b84fcb1ecee07fb"
+     "file": "toyota-rav4--old.high.glb",
+     "bytes": 4762552,
+     "triangles": 280981,
+     "sourceTriangles": 562166,
+     "sha256": "74211ef52f904855e314a9c579cc5dba299909cc837c31fe020800180125ee40"
     },
     {
      "level": 1,
-     "file": "toyota-camry--new.medium.glb",
-     "bytes": 2330452,
-     "triangles": 61625,
-     "sourceTriangles": 176591,
-     "sha256": "05fbb8e9fabc9e3ec510b4624c3a350583ae3c13bedd7e69608b2d98316514f2"
+     "file": "toyota-rav4--old.medium.glb",
+     "bytes": 3214896,
+     "triangles": 169043,
+     "sourceTriangles": 562166,
+     "sha256": "e182ba74f1553ce2c73af8d55a46cc8cb5dde68d89b7641035aef6bd73f2d932"
     },
     {
      "level": 2,
-     "file": "toyota-camry--new.low.glb",
-     "bytes": 970844,
-     "triangles": 17675,
-     "sourceTriangles": 176591,
-     "sha256": "49b049eed28e1c5a82e186bbaeec3460d014d7ae37ccd1dfa8d6130fc5ba272b"
+     "file": "toyota-rav4--old.low.glb",
+     "bytes": 1483928,
+     "triangles": 57026,
+     "sourceTriangles": 562166,
+     "sha256": "fa7995bcab2cf55e144c3adf086a4a31431ac1ea14715bb94fe5ac6cf7d48009"
+    }
+   ]
+  },
+  {
+   "id": "chevrolet-silverado--new",
+   "kind": "vehicle",
+   "car": "Chevrolet Silverado",
+   "make": "chevrolet",
+   "model": "Silverado",
+   "tier": "main",
+   "generation": "new",
+   "years": "2019-2024",
+   "render": "renders/chevrolet-silverado--new_hero.jpg",
+   "interiorRender": "renders/chevrolet-silverado--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/6a0be94fec824513bffe48df57d0b17a",
+   "sha256": "994cccbe8432e1402257b8845ce3910294fb7e94c31e2d3ca220ae140ecfd600",
+   "full": {
+    "file": "chevrolet-silverado--new.full.glb",
+    "bytes": 31537384,
+    "sha256": "994cccbe8432e1402257b8845ce3910294fb7e94c31e2d3ca220ae140ecfd600"
+   },
+   "attribution": "\"2020 Chevrolet Silverado 1500 RST\" (https://sketchfab.com/models/6a0be94fec824513bffe48df57d0b17a) by ddiaz-design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "6a0be94fec824513bffe48df57d0b17a",
+    "url": "https://sketchfab.com/models/6a0be94fec824513bffe48df57d0b17a",
+    "author": "ddiaz-design",
+    "name": "2020 Chevrolet Silverado 1500 RST",
+    "bytes": 31537384,
+    "triangles": 472163,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "chevrolet-silverado--new.high.glb",
+     "bytes": 5380800,
+     "triangles": 232390,
+     "sourceTriangles": 472163,
+     "sha256": "2f09f118f373b1c89647394221d87dcdd1990aa7022bd7d7f3fcc77a0c6c2bb1"
+    },
+    {
+     "level": 1,
+     "file": "chevrolet-silverado--new.medium.glb",
+     "bytes": 3991048,
+     "triangles": 149336,
+     "sourceTriangles": 472163,
+     "sha256": "a3d1f7ebd807e769f8d39024c58c17f24e2337d281ff73f41191bf236e93db23"
+    },
+    {
+     "level": 2,
+     "file": "chevrolet-silverado--new.low.glb",
+     "bytes": 2238084,
+     "triangles": 50536,
+     "sourceTriangles": 472163,
+     "sha256": "25ff81e8cd2df9d5258cd8f1e87ae4b385da0d45fb7d6fd10db32a98709ca215"
+    }
+   ]
+  },
+  {
+   "id": "chevrolet-silverado--old",
+   "kind": "vehicle",
+   "car": "Chevrolet Silverado",
+   "make": "chevrolet",
+   "model": "Silverado",
+   "tier": "main",
+   "generation": "old",
+   "years": "2010-2010",
+   "render": "renders/chevrolet-silverado--old_hero.jpg",
+   "interiorRender": "renders/chevrolet-silverado--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/148de42d1db64a3db068fdf1c911d00a",
+   "sha256": "3611267681b0d8ca10ef25a17c27df0de9fb1781d736c39fa65221c1a7c371b0",
+   "full": {
+    "file": "chevrolet-silverado--old.full.glb",
+    "bytes": 11775848,
+    "sha256": "3611267681b0d8ca10ef25a17c27df0de9fb1781d736c39fa65221c1a7c371b0"
+   },
+   "attribution": "\"free_2010_chevrolet_silverado_z71_4x4\" (https://sketchfab.com/models/148de42d1db64a3db068fdf1c911d00a) by watsonmalik459, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "148de42d1db64a3db068fdf1c911d00a",
+    "url": "https://sketchfab.com/models/148de42d1db64a3db068fdf1c911d00a",
+    "author": "watsonmalik459",
+    "name": "free_2010_chevrolet_silverado_z71_4x4",
+    "bytes": 11775848,
+    "triangles": 166423,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "chevrolet-silverado--old.high.glb",
+     "bytes": 2673516,
+     "triangles": 87157,
+     "sourceTriangles": 166423,
+     "sha256": "53d8b866a8de7b8a3900007fe02bf98265f4ab9c6155bf383cda9d788231190b"
+    },
+    {
+     "level": 1,
+     "file": "chevrolet-silverado--old.medium.glb",
+     "bytes": 2295852,
+     "triangles": 68630,
+     "sourceTriangles": 166423,
+     "sha256": "41b0a1c1651b87dbac55824468b9d94f4d716d45277fe24bb1bda833b2cb4f6b"
+    },
+    {
+     "level": 2,
+     "file": "chevrolet-silverado--old.low.glb",
+     "bytes": 1857692,
+     "triangles": 49269,
+     "sourceTriangles": 166423,
+     "sha256": "4bb7b28d584aacf04834d84031ef9f000a3ed98c49009afa8c064586aff22130"
+    }
+   ]
+  },
+  {
+   "id": "hyundai-tucson--new",
+   "kind": "vehicle",
+   "car": "Hyundai Tucson",
+   "make": "hyundai",
+   "model": "Tucson",
+   "tier": "main",
+   "generation": "new",
+   "years": "2021-2025",
+   "render": "renders/hyundai-tucson--new_hero.jpg",
+   "interiorRender": "renders/hyundai-tucson--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/bbe9c80f1fa547ee96d14658ad5a826a",
+   "sha256": "5ee7e7a2d875f74b937f1a2522b23549d330f95801c1ca1f83cda7e68a417d95",
+   "full": {
+    "file": "hyundai-tucson--new.full.glb",
+    "bytes": 24659212,
+    "sha256": "5ee7e7a2d875f74b937f1a2522b23549d330f95801c1ca1f83cda7e68a417d95"
+   },
+   "attribution": "\"2025 Hyundai Tucson L Turbo Hybrid\" (https://sketchfab.com/models/bbe9c80f1fa547ee96d14658ad5a826a) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "bbe9c80f1fa547ee96d14658ad5a826a",
+    "url": "https://sketchfab.com/models/bbe9c80f1fa547ee96d14658ad5a826a",
+    "author": "tangwang920",
+    "name": "2025 Hyundai Tucson L Turbo Hybrid",
+    "bytes": 24659212,
+    "triangles": 307685,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "hyundai-tucson--new.high.glb",
+     "bytes": 4096576,
+     "triangles": 154197,
+     "sourceTriangles": 307685,
+     "sha256": "739cd4089798dab7c1336b9c8343afe125035e7a1c30f0fb734feb97563c8deb"
+    },
+    {
+     "level": 1,
+     "file": "hyundai-tucson--new.medium.glb",
+     "bytes": 2448396,
+     "triangles": 93178,
+     "sourceTriangles": 307685,
+     "sha256": "8b5bc82d9491a65b35e9031efaf9b6748894c2ebfe4a159aaf6f6bf1c9fa124f"
+    },
+    {
+     "level": 2,
+     "file": "hyundai-tucson--new.low.glb",
+     "bytes": 1107040,
+     "triangles": 32894,
+     "sourceTriangles": 307685,
+     "sha256": "ae8a38f71b0815282d5dfbb32e33ac9b4f4966f15515c592a4a0017cb0f78c86"
+    }
+   ]
+  },
+  {
+   "id": "toyota-corolla--single",
+   "kind": "vehicle",
+   "car": "Toyota Corolla",
+   "make": "toyota",
+   "model": "Corolla",
+   "tier": "main",
+   "generation": "single",
+   "years": "2017-2026",
+   "render": "renders/toyota-corolla--single_hero.jpg",
+   "interiorRender": "renders/toyota-corolla--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/9a435c41ed0b46b1aff9735f65105479",
+   "sha256": "6ced84ff0abd4ef94268233eaf1a0c21b8f8691f8fb2ec7127df98207dfe4e74",
+   "full": {
+    "file": "toyota-corolla--single.full.glb",
+    "bytes": 48433280,
+    "sha256": "6ced84ff0abd4ef94268233eaf1a0c21b8f8691f8fb2ec7127df98207dfe4e74"
+   },
+   "attribution": "\"Toyota Corolla Hybrid 2023\" (https://sketchfab.com/models/9a435c41ed0b46b1aff9735f65105479) by niev, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "9a435c41ed0b46b1aff9735f65105479",
+    "url": "https://sketchfab.com/models/9a435c41ed0b46b1aff9735f65105479",
+    "author": "niev",
+    "name": "Toyota Corolla Hybrid 2023",
+    "bytes": 48433280,
+    "triangles": 1460434,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "toyota-corolla--single.high.glb",
+     "bytes": 5994816,
+     "triangles": 404957,
+     "sourceTriangles": 1460434,
+     "sha256": "0a229b5cfca1afffa52842c98c911c2823f0c295c049368f2cab13a562855ade"
+    },
+    {
+     "level": 1,
+     "file": "toyota-corolla--single.medium.glb",
+     "bytes": 3526552,
+     "triangles": 203940,
+     "sourceTriangles": 1460434,
+     "sha256": "d306b7d4f10f9f3e3fffbac30584a97c0aa2daf729f2a7eedd4abf723738159d"
+    },
+    {
+     "level": 2,
+     "file": "toyota-corolla--single.low.glb",
+     "bytes": 1742116,
+     "triangles": 83475,
+     "sourceTriangles": 1460434,
+     "sha256": "f867ba0194c414fe2a2429971fe29f3738e8a41e2a1dc92b404d51850e65080b"
     }
    ]
   }

@@ -1,5 +1,5 @@
 -- Up Migration
--- 0033 — the catalogue's models join the approval path (WP43, order 066)
+-- 0039 — the catalogue's models join the approval path (WP43, order 066)
 --
 -- The hole this closes.
 --
@@ -137,7 +137,7 @@ CREATE TRIGGER trg_vdv_require_approval
   FOR EACH ROW EXECUTE FUNCTION public.vdv_require_approval();
 
 COMMENT ON TRIGGER trg_vdv_require_approval ON public.vehicle_models IS
-  'WP43 (0033): a model row may only become verified through fn_approve_verified, which '
+  'WP43 (0039): a model row may only become verified through fn_approve_verified, which '
   'records a reviewer, a confidence of 90-100 and a reason.';
 
 -- Down Migration

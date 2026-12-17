@@ -26,7 +26,7 @@ above **succeeded**. The audit trigger then recorded the change as if a reviewer
 whatever `app.confidence` and `app.reason` the client chose to set. "Verified" on a model meant
 nothing.
 
-`0033_vehicle_models_approval_guard.sql` closes it:
+`0039_vehicle_models_approval_guard.sql` closes it:
 
 1. `vehicle_models` joins `fn_approve_verified`'s allowed list, so the function can reach it;
 2. `vdv_require_approval` is attached to the table, so a plain `INSERT`/`UPDATE` that writes
@@ -62,7 +62,7 @@ back.
 
 ## Measured
 
-Run against PostgreSQL 19 with `0001`–`0033`, the seed, the WP58 import and the review applied.
+Run against PostgreSQL 19 with `0001`–`0039`, the seed, the WP58 import and the review applied.
 CI runs the same steps against `postgres:16` (the service in `data-ci.yml`), which is the version
 that counts.
 
@@ -161,7 +161,7 @@ pnpm test:admin
 
 ## What a reviewer should check first
 
-1. `0033` adds nothing but the two things above — read the header, then the diff.
+1. `0039` adds nothing but the two things above — read the header, then the diff.
 2. The audit rows are the evidence: `SELECT reviewer, reason, confidence_level FROM
 verification_audit WHERE table_name = 'vehicle_models' LIMIT 5;` returns the reviewer's id, the
    evidence line, the page and the date, not a verdict.

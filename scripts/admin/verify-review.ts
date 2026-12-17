@@ -36,7 +36,7 @@ import {
 
 const ROOT = join(import.meta.dirname, '..', '..');
 
-/** Every table the approval guard is attached to: 0012's seven, 0023's three, 0033's one. */
+/** Every table the approval guard is attached to: 0012's seven, 0023's three, 0039's one. */
 export const GUARDED_TABLES = [
   'asset_licenses',
   'engine_configurations',
@@ -71,9 +71,7 @@ async function count(client: DbClient, sql: string, values: unknown[] = []): Pro
 }
 
 /** The sixth check: two rolled-back transactions that try the door from both sides. */
-async function proveGuard(
-  client: DbClient,
-): Promise<{
+async function proveGuard(client: DbClient): Promise<{
   refused: { code: string | null; message: string } | null;
   accepted: boolean;
   detail: string;

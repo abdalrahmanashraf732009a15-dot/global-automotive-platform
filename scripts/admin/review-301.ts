@@ -15,7 +15,7 @@
  *      audit row is that a person is accountable for it. `--ensure-reviewer` creates the
  *      account on a database that has none (a fresh CI database), and says so loudly.
  *   4. approves each model through `fn_approve_verified` — the only writer that can set
- *      `verified` now that 0033 attaches the guard to `vehicle_models` — with a
+ *      `verified` now that 0039 attaches the guard to `vehicle_models` — with a
  *      confidence of 95 or 90 (never below 90), the reviewer's id, and the evidence as
  *      the reason. The rows that hang under a model (configurations, specifications,
  *      dimensions) go through the same function when they exist; the WP58 package ships

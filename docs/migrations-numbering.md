@@ -32,13 +32,7 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0030   | WP61         | parts 10k + fitment                   | reserved (order 060)                              |
 | 0031   | WP41/42      | vehicle_models provenance (catalogue) | claimed on `feat/m2-wp41-*` (#235)                |
 | 0032   | WP58         | vehicle_models provenance             | in use (`0032_vehicle_models_provenance.sql`)     |
-| 0033   | WP43         | vehicle_models approval guard         | in use (`0033_vehicle_models_approval_guard.sql`) |
-| 0034   | WP66         | garage                                | reserved (order 066)                              |
-| 0035   | WP67         | favourites                            | reserved (order 066)                              |
-| 0036   | WP68         | notifications                         | reserved (order 066)                              |
-| 0037   | WP69         | preferences                           | reserved (order 066)                              |
-| 0038   | WP50         | vehicle figures: seats, doors, ...    | reserved (order 066)                              |
-| 0039   | WP82         | variants                              | reserved (order 066)                              |
+| 0039   | WP43         | vehicle_models approval guard         | in use (`0039_vehicle_models_approval_guard.sql`) |
 
 In one line, as the orders state it:
 
@@ -66,14 +60,7 @@ rather than reusing a number another open branch holds. A branch that later want
 `0028` is WP44's: order 056 assigned it to the parts and fitment provenance work, rule 16 keeps it
 off every branch but WP44's, and it is the number `0028_parts_expansion.sql` carries.
 
-**The order 066 register, fixed by the supervisor on 17 Dec 2026.** `0029` WP59 images · `0030`
-WP61 parts · `0031` the Egyptian catalogue provenance on #235 · `0032` the same columns on WP58,
-dropped when `0031` lands · `0033` WP43's approval guard · `0034` WP66 garage · `0035` WP67
-favourites · `0036` WP68 notifications · `0037` WP69 preferences · `0038` WP50 vehicle figures ·
-`0039` WP82 variants. A package that wants a number above `0039` reserves it here first, in the same
-change that creates the file.
-
-`0033` is WP43's: `vehicle_models` joins `fn_approve_verified`'s allowed list and the approval
+`0039` is WP43's: `vehicle_models` joins `fn_approve_verified`'s allowed list and the approval
 guard `vdv_require_approval`, so a catalogue model can no longer be flipped to `verified` by a plain
 `UPDATE` (order 066, Part 7). It stacks on `0032` — it re-creates the function `0023` wrote and
 attaches the guard `0012` defined to the table whose columns `0032` added — so it lands after `0032`

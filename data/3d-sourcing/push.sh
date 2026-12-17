@@ -1,0 +1,14 @@
+#!/bin/bash
+set -e
+R=/home/sandbox/repo
+D=$R/data/3d-sourcing
+mkdir -p $D/tools/lib $D/tools/render
+cp /home/sandbox/work/3d/{cars.json,state.json,pipeline.mjs,build-cars.mjs,cycle.sh,push.sh} $D/ 2>/dev/null || true
+cp /home/sandbox/work/3d/lib/*.mjs $D/tools/lib/
+cp /home/sandbox/work/3d/render/{page.html,render.mjs} $D/tools/render/
+cd $R
+git add -A data/3d-sourcing
+git commit -qm "data(3d): sourcing state ${1:-update}" || exit 0
+GH="$(cat /home/sandbox/.vault/github-fine-grained-token-global-automotive-platform-d42ca0/password)"
+git push -q "https://x-access-token:${GH}@github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform.git" HEAD:feat/m2-3d-catalogue-1000 2>&1 | sed "s/${GH}/***/g"
+echo pushed

@@ -1,0 +1,12645 @@
+[
+ {
+  "id": "tesla-model-y",
+  "kind": "car",
+  "tier": "main",
+  "rank": 1,
+  "car": "Tesla Model Y",
+  "make": "tesla",
+  "model": "Model Y",
+  "must": [
+   [
+    "tesla"
+   ],
+   [
+    "model"
+   ],
+   [
+    "y"
+   ]
+  ],
+  "queries": [
+   "Tesla Model Y",
+   "Tesla Model Y 2014",
+   "Tesla Model Y 2022"
+  ],
+  "priority": 101
+ },
+ {
+  "id": "toyota-corolla",
+  "kind": "car",
+  "tier": "main",
+  "rank": 2,
+  "car": "Toyota Corolla",
+  "make": "toyota",
+  "model": "Corolla",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "corolla"
+   ]
+  ],
+  "queries": [
+   "Toyota Corolla",
+   "Toyota Corolla 2014",
+   "Toyota Corolla 2022"
+  ],
+  "priority": 102
+ },
+ {
+  "id": "toyota-rav4",
+  "kind": "car",
+  "tier": "main",
+  "rank": 3,
+  "car": "Toyota RAV4",
+  "make": "toyota",
+  "model": "RAV4",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "rav4"
+   ]
+  ],
+  "queries": [
+   "Toyota RAV4",
+   "Toyota RAV4 2014",
+   "Toyota RAV4 2022"
+  ],
+  "priority": 103
+ },
+ {
+  "id": "honda-cr-v",
+  "kind": "car",
+  "tier": "main",
+  "rank": 4,
+  "car": "Honda CR-V",
+  "make": "honda",
+  "model": "CR-V",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "crv"
+   ]
+  ],
+  "queries": [
+   "Honda CR-V",
+   "Honda CR-V 2014",
+   "Honda CR-V 2022"
+  ],
+  "priority": 104
+ },
+ {
+  "id": "chevrolet-silverado",
+  "kind": "car",
+  "tier": "main",
+  "rank": 5,
+  "car": "Chevrolet Silverado",
+  "make": "chevrolet",
+  "model": "Silverado",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "silverado"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Silverado",
+   "Chevrolet Silverado 2014",
+   "Chevrolet Silverado 2022"
+  ],
+  "priority": 105
+ },
+ {
+  "id": "ford-f-series",
+  "kind": "car",
+  "tier": "main",
+  "rank": 6,
+  "car": "Ford F-Series",
+  "make": "ford",
+  "model": "F-Series",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "fseries"
+   ]
+  ],
+  "queries": [
+   "Ford F-Series",
+   "Ford F-Series 2014",
+   "Ford F-Series 2022"
+  ],
+  "priority": 106
+ },
+ {
+  "id": "hyundai-tucson",
+  "kind": "car",
+  "tier": "main",
+  "rank": 7,
+  "car": "Hyundai Tucson",
+  "make": "hyundai",
+  "model": "Tucson",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "tucson"
+   ]
+  ],
+  "queries": [
+   "Hyundai Tucson",
+   "Hyundai Tucson 2014",
+   "Hyundai Tucson 2022"
+  ],
+  "priority": 107
+ },
+ {
+  "id": "toyota-camry",
+  "kind": "car",
+  "tier": "main",
+  "rank": 8,
+  "car": "Toyota Camry",
+  "make": "toyota",
+  "model": "Camry",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "camry"
+   ]
+  ],
+  "queries": [
+   "Toyota Camry",
+   "Toyota Camry 2014",
+   "Toyota Camry 2022"
+  ],
+  "priority": 108
+ },
+ {
+  "id": "toyota-hilux",
+  "kind": "car",
+  "tier": "main",
+  "rank": 9,
+  "car": "Toyota Hilux",
+  "make": "toyota",
+  "model": "Hilux",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "hilux"
+   ]
+  ],
+  "queries": [
+   "Toyota Hilux",
+   "Toyota Hilux 2014",
+   "Toyota Hilux 2022"
+  ],
+  "priority": 109
+ },
+ {
+  "id": "volkswagen-tiguan",
+  "kind": "car",
+  "tier": "main",
+  "rank": 10,
+  "car": "Volkswagen Tiguan",
+  "make": "volkswagen",
+  "model": "Tiguan",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "tiguan"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Tiguan",
+   "Volkswagen Tiguan 2014",
+   "Volkswagen Tiguan 2022"
+  ],
+  "priority": 110
+ },
+ {
+  "id": "toyota-corolla-cross",
+  "kind": "car",
+  "tier": "main",
+  "rank": 11,
+  "car": "Toyota Corolla Cross",
+  "make": "toyota",
+  "model": "Corolla Cross",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "corolla"
+   ],
+   [
+    "cross"
+   ]
+  ],
+  "queries": [
+   "Toyota Corolla Cross",
+   "Toyota Corolla Cross 2014",
+   "Toyota Corolla Cross 2022"
+  ],
+  "priority": 111
+ },
+ {
+  "id": "kia-sportage",
+  "kind": "car",
+  "tier": "main",
+  "rank": 12,
+  "car": "Kia Sportage",
+  "make": "kia",
+  "model": "Sportage",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "sportage"
+   ]
+  ],
+  "queries": [
+   "Kia Sportage",
+   "Kia Sportage 2014",
+   "Kia Sportage 2022"
+  ],
+  "priority": 112
+ },
+ {
+  "id": "byd-song-plus",
+  "kind": "car",
+  "tier": "main",
+  "rank": 13,
+  "car": "BYD Song Plus",
+  "make": "byd",
+  "model": "Song Plus",
+  "must": [
+   [
+    "byd"
+   ],
+   [
+    "song"
+   ],
+   [
+    "plus"
+   ]
+  ],
+  "queries": [
+   "BYD Song Plus",
+   "BYD Song Plus 2014",
+   "BYD Song Plus 2022"
+  ],
+  "priority": 113
+ },
+ {
+  "id": "nissan-sentra",
+  "kind": "car",
+  "tier": "main",
+  "rank": 14,
+  "car": "Nissan Sentra",
+  "make": "nissan",
+  "model": "Sentra",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "sentra"
+   ]
+  ],
+  "queries": [
+   "Nissan Sentra",
+   "Nissan Sentra 2014",
+   "Nissan Sentra 2022"
+  ],
+  "priority": 114
+ },
+ {
+  "id": "tesla-model-3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 15,
+  "car": "Tesla Model 3",
+  "make": "tesla",
+  "model": "Model 3",
+  "must": [
+   [
+    "tesla"
+   ],
+   [
+    "model"
+   ],
+   [
+    "3"
+   ]
+  ],
+  "queries": [
+   "Tesla Model 3",
+   "Tesla Model 3 2014",
+   "Tesla Model 3 2022"
+  ],
+  "priority": 115
+ },
+ {
+  "id": "honda-civic",
+  "kind": "car",
+  "tier": "main",
+  "rank": 16,
+  "car": "Honda Civic",
+  "make": "honda",
+  "model": "Civic",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "civic"
+   ]
+  ],
+  "queries": [
+   "Honda Civic",
+   "Honda Civic 2014",
+   "Honda Civic 2022"
+  ],
+  "priority": 116
+ },
+ {
+  "id": "ram-1500",
+  "kind": "car",
+  "tier": "main",
+  "rank": 17,
+  "car": "Ram 1500",
+  "make": "ram",
+  "model": "1500",
+  "must": [
+   [
+    "ram"
+   ],
+   [
+    "1500"
+   ]
+  ],
+  "queries": [
+   "Ram 1500",
+   "Ram 1500 2014",
+   "Ram 1500 2022"
+  ],
+  "priority": 117
+ },
+ {
+  "id": "ford-ranger",
+  "kind": "car",
+  "tier": "main",
+  "rank": 18,
+  "car": "Ford Ranger",
+  "make": "ford",
+  "model": "Ranger",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "ranger"
+   ]
+  ],
+  "queries": [
+   "Ford Ranger",
+   "Ford Ranger 2014",
+   "Ford Ranger 2022"
+  ],
+  "priority": 118
+ },
+ {
+  "id": "volkswagen-golf",
+  "kind": "car",
+  "tier": "main",
+  "rank": 19,
+  "car": "Volkswagen Golf",
+  "make": "volkswagen",
+  "model": "Golf",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "golf"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Golf",
+   "Volkswagen Golf 2014",
+   "Volkswagen Golf 2022"
+  ],
+  "priority": 119
+ },
+ {
+  "id": "hyundai-elantra",
+  "kind": "car",
+  "tier": "main",
+  "rank": 20,
+  "car": "Hyundai Elantra",
+  "make": "hyundai",
+  "model": "Elantra",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "elantra"
+   ]
+  ],
+  "queries": [
+   "Hyundai Elantra",
+   "Hyundai Elantra 2014",
+   "Hyundai Elantra 2022"
+  ],
+  "priority": 120
+ },
+ {
+  "id": "wuling-hongguang-mini-ev",
+  "kind": "car",
+  "tier": "main",
+  "rank": 21,
+  "car": "Wuling Hongguang Mini EV",
+  "make": "wuling",
+  "model": "Hongguang Mini EV",
+  "must": [
+   [
+    "wuling"
+   ],
+   [
+    "hongguang"
+   ],
+   [
+    "mini"
+   ],
+   [
+    "ev"
+   ]
+  ],
+  "queries": [
+   "Wuling Hongguang Mini EV",
+   "Wuling Hongguang Mini EV 2014",
+   "Wuling Hongguang Mini EV 2022"
+  ],
+  "priority": 121
+ },
+ {
+  "id": "toyota-yaris",
+  "kind": "car",
+  "tier": "main",
+  "rank": 22,
+  "car": "Toyota Yaris",
+  "make": "toyota",
+  "model": "Yaris",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "yaris"
+   ]
+  ],
+  "queries": [
+   "Toyota Yaris",
+   "Toyota Yaris 2014",
+   "Toyota Yaris 2022"
+  ],
+  "priority": 122
+ },
+ {
+  "id": "toyota-tacoma",
+  "kind": "car",
+  "tier": "main",
+  "rank": 23,
+  "car": "Toyota Tacoma",
+  "make": "toyota",
+  "model": "Tacoma",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "tacoma"
+   ]
+  ],
+  "queries": [
+   "Toyota Tacoma",
+   "Toyota Tacoma 2014",
+   "Toyota Tacoma 2022"
+  ],
+  "priority": 123
+ },
+ {
+  "id": "chevrolet-equinox",
+  "kind": "car",
+  "tier": "main",
+  "rank": 24,
+  "car": "Chevrolet Equinox",
+  "make": "chevrolet",
+  "model": "Equinox",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "equinox"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Equinox",
+   "Chevrolet Equinox 2014",
+   "Chevrolet Equinox 2022"
+  ],
+  "priority": 124
+ },
+ {
+  "id": "mazda-cx-5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 25,
+  "car": "Mazda CX-5",
+  "make": "mazda",
+  "model": "CX-5",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "cx5"
+   ]
+  ],
+  "queries": [
+   "Mazda CX-5",
+   "Mazda CX-5 2014",
+   "Mazda CX-5 2022"
+  ],
+  "priority": 125
+ },
+ {
+  "id": "nissan-rogue",
+  "kind": "car",
+  "tier": "main",
+  "rank": 26,
+  "car": "Nissan Rogue",
+  "make": "nissan",
+  "model": "Rogue",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "rogue"
+   ]
+  ],
+  "queries": [
+   "Nissan Rogue",
+   "Nissan Rogue 2014",
+   "Nissan Rogue 2022"
+  ],
+  "priority": 126
+ },
+ {
+  "id": "hyundai-santa-fe",
+  "kind": "car",
+  "tier": "main",
+  "rank": 27,
+  "car": "Hyundai Santa Fe",
+  "make": "hyundai",
+  "model": "Santa Fe",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "santa"
+   ],
+   [
+    "fe"
+   ]
+  ],
+  "queries": [
+   "Hyundai Santa Fe",
+   "Hyundai Santa Fe 2014",
+   "Hyundai Santa Fe 2022"
+  ],
+  "priority": 127
+ },
+ {
+  "id": "toyota-highlander",
+  "kind": "car",
+  "tier": "main",
+  "rank": 28,
+  "car": "Toyota Highlander",
+  "make": "toyota",
+  "model": "Highlander",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "highlander"
+   ]
+  ],
+  "queries": [
+   "Toyota Highlander",
+   "Toyota Highlander 2014",
+   "Toyota Highlander 2022"
+  ],
+  "priority": 128
+ },
+ {
+  "id": "changan-cs75-plus",
+  "kind": "car",
+  "tier": "main",
+  "rank": 29,
+  "car": "Changan CS75 Plus",
+  "make": "changan",
+  "model": "CS75 Plus",
+  "must": [
+   [
+    "changan"
+   ],
+   [
+    "cs75"
+   ],
+   [
+    "plus"
+   ]
+  ],
+  "queries": [
+   "Changan CS75 Plus",
+   "Changan CS75 Plus 2014",
+   "Changan CS75 Plus 2022"
+  ],
+  "priority": 129
+ },
+ {
+  "id": "byd-dolphin",
+  "kind": "car",
+  "tier": "main",
+  "rank": 30,
+  "car": "BYD Dolphin",
+  "make": "byd",
+  "model": "Dolphin",
+  "must": [
+   [
+    "byd"
+   ],
+   [
+    "dolphin"
+   ]
+  ],
+  "queries": [
+   "BYD Dolphin",
+   "BYD Dolphin 2014",
+   "BYD Dolphin 2022"
+  ],
+  "priority": 130
+ },
+ {
+  "id": "geely-xingyue-l",
+  "kind": "car",
+  "tier": "main",
+  "rank": 31,
+  "car": "Geely Xingyue L",
+  "make": "geely",
+  "model": "Xingyue L",
+  "must": [
+   [
+    "geely"
+   ],
+   [
+    "xingyue"
+   ],
+   [
+    "l"
+   ]
+  ],
+  "queries": [
+   "Geely Xingyue L",
+   "Geely Xingyue L 2014",
+   "Geely Xingyue L 2022"
+  ],
+  "priority": 131
+ },
+ {
+  "id": "volkswagen-passat",
+  "kind": "car",
+  "tier": "main",
+  "rank": 32,
+  "car": "Volkswagen Passat",
+  "make": "volkswagen",
+  "model": "Passat",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "passat"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Passat",
+   "Volkswagen Passat 2014",
+   "Volkswagen Passat 2022"
+  ],
+  "priority": 132
+ },
+ {
+  "id": "volkswagen-polo",
+  "kind": "car",
+  "tier": "main",
+  "rank": 33,
+  "car": "Volkswagen Polo",
+  "make": "volkswagen",
+  "model": "Polo",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "polo"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Polo",
+   "Volkswagen Polo 2014",
+   "Volkswagen Polo 2022"
+  ],
+  "priority": 133
+ },
+ {
+  "id": "honda-accord",
+  "kind": "car",
+  "tier": "main",
+  "rank": 34,
+  "car": "Honda Accord",
+  "make": "honda",
+  "model": "Accord",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "accord"
+   ]
+  ],
+  "queries": [
+   "Honda Accord",
+   "Honda Accord 2014",
+   "Honda Accord 2022"
+  ],
+  "priority": 134
+ },
+ {
+  "id": "toyota-sienna",
+  "kind": "car",
+  "tier": "main",
+  "rank": 35,
+  "car": "Toyota Sienna",
+  "make": "toyota",
+  "model": "Sienna",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "sienna"
+   ]
+  ],
+  "queries": [
+   "Toyota Sienna",
+   "Toyota Sienna 2014",
+   "Toyota Sienna 2022"
+  ],
+  "priority": 135
+ },
+ {
+  "id": "byd-atto-3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 36,
+  "car": "BYD Atto 3",
+  "make": "byd",
+  "model": "Atto 3",
+  "must": [
+   [
+    "byd"
+   ],
+   [
+    "atto"
+   ],
+   [
+    "3"
+   ]
+  ],
+  "queries": [
+   "BYD Atto 3",
+   "BYD Atto 3 2014",
+   "BYD Atto 3 2022"
+  ],
+  "priority": 136
+ },
+ {
+  "id": "chery-tiggo-7",
+  "kind": "car",
+  "tier": "main",
+  "rank": 37,
+  "car": "Chery Tiggo 7",
+  "make": "chery",
+  "model": "Tiggo 7",
+  "must": [
+   [
+    "chery"
+   ],
+   [
+    "tiggo"
+   ],
+   [
+    "7"
+   ]
+  ],
+  "queries": [
+   "Chery Tiggo 7",
+   "Chery Tiggo 7 2014",
+   "Chery Tiggo 7 2022"
+  ],
+  "priority": 137
+ },
+ {
+  "id": "honda-hr-v",
+  "kind": "car",
+  "tier": "main",
+  "rank": 38,
+  "car": "Honda HR-V",
+  "make": "honda",
+  "model": "HR-V",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "hrv"
+   ]
+  ],
+  "queries": [
+   "Honda HR-V",
+   "Honda HR-V 2014",
+   "Honda HR-V 2022"
+  ],
+  "priority": 138
+ },
+ {
+  "id": "chery-tiggo-8",
+  "kind": "car",
+  "tier": "main",
+  "rank": 39,
+  "car": "Chery Tiggo 8",
+  "make": "chery",
+  "model": "Tiggo 8",
+  "must": [
+   [
+    "chery"
+   ],
+   [
+    "tiggo"
+   ],
+   [
+    "8"
+   ]
+  ],
+  "queries": [
+   "Chery Tiggo 8",
+   "Chery Tiggo 8 2014",
+   "Chery Tiggo 8 2022"
+  ],
+  "priority": 139
+ },
+ {
+  "id": "geely-boyue",
+  "kind": "car",
+  "tier": "main",
+  "rank": 40,
+  "car": "Geely Boyue",
+  "make": "geely",
+  "model": "Boyue",
+  "must": [
+   [
+    "geely"
+   ],
+   [
+    "boyue"
+   ]
+  ],
+  "queries": [
+   "Geely Boyue",
+   "Geely Boyue 2014",
+   "Geely Boyue 2022"
+  ],
+  "priority": 140
+ },
+ {
+  "id": "haval-h6",
+  "kind": "car",
+  "tier": "main",
+  "rank": 41,
+  "car": "Haval H6",
+  "make": "haval",
+  "model": "H6",
+  "must": [
+   [
+    "haval"
+   ],
+   [
+    "h6"
+   ]
+  ],
+  "queries": [
+   "Haval H6",
+   "Haval H6 2014",
+   "Haval H6 2022"
+  ],
+  "priority": 141
+ },
+ {
+  "id": "gac-aion-y",
+  "kind": "car",
+  "tier": "main",
+  "rank": 42,
+  "car": "GAC Aion Y",
+  "make": "gac",
+  "model": "Aion Y",
+  "must": [
+   [
+    "gac"
+   ],
+   [
+    "aion"
+   ],
+   [
+    "y"
+   ]
+  ],
+  "queries": [
+   "GAC Aion Y",
+   "GAC Aion Y 2014",
+   "GAC Aion Y 2022"
+  ],
+  "priority": 142
+ },
+ {
+  "id": "bmw-3-series",
+  "kind": "car",
+  "tier": "main",
+  "rank": 43,
+  "car": "BMW 3 Series",
+  "make": "bmw",
+  "model": "3 Series",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "3"
+   ],
+   [
+    "series"
+   ]
+  ],
+  "queries": [
+   "BMW 3 Series",
+   "BMW 3 Series 2014",
+   "BMW 3 Series 2022"
+  ],
+  "priority": 143
+ },
+ {
+  "id": "mercedes-benz-c-class",
+  "kind": "car",
+  "tier": "main",
+  "rank": 44,
+  "car": "Mercedes-Benz C-Class",
+  "make": "mercedes-benz",
+  "model": "C-Class",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "cclass"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz C-Class",
+   "Mercedes-Benz C-Class 2014",
+   "Mercedes-Benz C-Class 2022"
+  ],
+  "priority": 144
+ },
+ {
+  "id": "audi-a4",
+  "kind": "car",
+  "tier": "main",
+  "rank": 45,
+  "car": "Audi A4",
+  "make": "audi",
+  "model": "A4",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "a4"
+   ]
+  ],
+  "queries": [
+   "Audi A4",
+   "Audi A4 2014",
+   "Audi A4 2022"
+  ],
+  "priority": 145
+ },
+ {
+  "id": "bmw-x3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 46,
+  "car": "BMW X3",
+  "make": "bmw",
+  "model": "X3",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "x3"
+   ]
+  ],
+  "queries": [
+   "BMW X3",
+   "BMW X3 2014",
+   "BMW X3 2022"
+  ],
+  "priority": 146
+ },
+ {
+  "id": "mercedes-benz-glc",
+  "kind": "car",
+  "tier": "main",
+  "rank": 47,
+  "car": "Mercedes-Benz GLC",
+  "make": "mercedes-benz",
+  "model": "GLC",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "glc"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz GLC",
+   "Mercedes-Benz GLC 2014",
+   "Mercedes-Benz GLC 2022"
+  ],
+  "priority": 147
+ },
+ {
+  "id": "audi-q5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 48,
+  "car": "Audi Q5",
+  "make": "audi",
+  "model": "Q5",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "q5"
+   ]
+  ],
+  "queries": [
+   "Audi Q5",
+   "Audi Q5 2014",
+   "Audi Q5 2022"
+  ],
+  "priority": 148
+ },
+ {
+  "id": "toyota-land-cruiser-prado",
+  "kind": "car",
+  "tier": "main",
+  "rank": 49,
+  "car": "Toyota Land Cruiser Prado",
+  "make": "toyota",
+  "model": "Land Cruiser Prado",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "land"
+   ],
+   [
+    "cruiser"
+   ],
+   [
+    "prado"
+   ]
+  ],
+  "queries": [
+   "Toyota Land Cruiser Prado",
+   "Toyota Land Cruiser Prado 2014",
+   "Toyota Land Cruiser Prado 2022"
+  ],
+  "priority": 149
+ },
+ {
+  "id": "mitsubishi-outlander",
+  "kind": "car",
+  "tier": "main",
+  "rank": 50,
+  "car": "Mitsubishi Outlander",
+  "make": "mitsubishi",
+  "model": "Outlander",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "outlander"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi Outlander",
+   "Mitsubishi Outlander 2014",
+   "Mitsubishi Outlander 2022"
+  ],
+  "priority": 150
+ },
+ {
+  "id": "subaru-forester",
+  "kind": "car",
+  "tier": "main",
+  "rank": 51,
+  "car": "Subaru Forester",
+  "make": "subaru",
+  "model": "Forester",
+  "must": [
+   [
+    "subaru"
+   ],
+   [
+    "forester"
+   ]
+  ],
+  "queries": [
+   "Subaru Forester",
+   "Subaru Forester 2014",
+   "Subaru Forester 2022"
+  ],
+  "priority": 151
+ },
+ {
+  "id": "suzuki-baleno",
+  "kind": "car",
+  "tier": "main",
+  "rank": 52,
+  "car": "Suzuki Baleno",
+  "make": "suzuki",
+  "model": "Baleno",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "baleno"
+   ]
+  ],
+  "queries": [
+   "Suzuki Baleno",
+   "Suzuki Baleno 2014",
+   "Suzuki Baleno 2022"
+  ],
+  "priority": 152
+ },
+ {
+  "id": "suzuki-swift",
+  "kind": "car",
+  "tier": "main",
+  "rank": 53,
+  "car": "Suzuki Swift",
+  "make": "suzuki",
+  "model": "Swift",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "swift"
+   ]
+  ],
+  "queries": [
+   "Suzuki Swift",
+   "Suzuki Swift 2014",
+   "Suzuki Swift 2022"
+  ],
+  "priority": 153
+ },
+ {
+  "id": "maruti-suzuki-wagon-r",
+  "kind": "car",
+  "tier": "main",
+  "rank": 54,
+  "car": "Maruti Suzuki Wagon R",
+  "make": "maruti suzuki",
+  "model": "Wagon R",
+  "must": [
+   [
+    "maruti",
+    "suzuki"
+   ],
+   [
+    "wagon"
+   ],
+   [
+    "r"
+   ]
+  ],
+  "queries": [
+   "Maruti Suzuki Wagon R",
+   "Maruti Suzuki Wagon R 2014",
+   "Maruti Suzuki Wagon R 2022"
+  ],
+  "priority": 154
+ },
+ {
+  "id": "maruti-suzuki-brezza",
+  "kind": "car",
+  "tier": "main",
+  "rank": 55,
+  "car": "Maruti Suzuki Brezza",
+  "make": "maruti suzuki",
+  "model": "Brezza",
+  "must": [
+   [
+    "maruti",
+    "suzuki"
+   ],
+   [
+    "brezza"
+   ]
+  ],
+  "queries": [
+   "Maruti Suzuki Brezza",
+   "Maruti Suzuki Brezza 2014",
+   "Maruti Suzuki Brezza 2022"
+  ],
+  "priority": 155
+ },
+ {
+  "id": "maruti-suzuki-dzire",
+  "kind": "car",
+  "tier": "main",
+  "rank": 56,
+  "car": "Maruti Suzuki Dzire",
+  "make": "maruti suzuki",
+  "model": "Dzire",
+  "must": [
+   [
+    "maruti",
+    "suzuki"
+   ],
+   [
+    "dzire"
+   ]
+  ],
+  "queries": [
+   "Maruti Suzuki Dzire",
+   "Maruti Suzuki Dzire 2014",
+   "Maruti Suzuki Dzire 2022"
+  ],
+  "priority": 156
+ },
+ {
+  "id": "mahindra-scorpio",
+  "kind": "car",
+  "tier": "main",
+  "rank": 57,
+  "car": "Mahindra Scorpio",
+  "make": "mahindra",
+  "model": "Scorpio",
+  "must": [
+   [
+    "mahindra"
+   ],
+   [
+    "scorpio"
+   ]
+  ],
+  "queries": [
+   "Mahindra Scorpio",
+   "Mahindra Scorpio 2014",
+   "Mahindra Scorpio 2022"
+  ],
+  "priority": 157
+ },
+ {
+  "id": "renault-clio",
+  "kind": "car",
+  "tier": "main",
+  "rank": 58,
+  "car": "Renault Clio",
+  "make": "renault",
+  "model": "Clio",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "clio"
+   ]
+  ],
+  "queries": [
+   "Renault Clio",
+   "Renault Clio 2014",
+   "Renault Clio 2022"
+  ],
+  "priority": 158
+ },
+ {
+  "id": "dacia-sandero",
+  "kind": "car",
+  "tier": "main",
+  "rank": 59,
+  "car": "Dacia Sandero",
+  "make": "dacia",
+  "model": "Sandero",
+  "must": [
+   [
+    "dacia"
+   ],
+   [
+    "sandero"
+   ]
+  ],
+  "queries": [
+   "Dacia Sandero",
+   "Dacia Sandero 2014",
+   "Dacia Sandero 2022"
+  ],
+  "priority": 159
+ },
+ {
+  "id": "opel-corsa",
+  "kind": "car",
+  "tier": "main",
+  "rank": 60,
+  "car": "Opel Corsa",
+  "make": "opel",
+  "model": "Corsa",
+  "must": [
+   [
+    "opel"
+   ],
+   [
+    "corsa"
+   ]
+  ],
+  "queries": [
+   "Opel Corsa",
+   "Opel Corsa 2014",
+   "Opel Corsa 2022"
+  ],
+  "priority": 160
+ },
+ {
+  "id": "peugeot-208",
+  "kind": "car",
+  "tier": "main",
+  "rank": 61,
+  "car": "Peugeot 208",
+  "make": "peugeot",
+  "model": "208",
+  "must": [
+   [
+    "peugeot"
+   ],
+   [
+    "208"
+   ]
+  ],
+  "queries": [
+   "Peugeot 208",
+   "Peugeot 208 2014",
+   "Peugeot 208 2022"
+  ],
+  "priority": 161
+ },
+ {
+  "id": "dacia-duster",
+  "kind": "car",
+  "tier": "main",
+  "rank": 62,
+  "car": "Dacia Duster",
+  "make": "dacia",
+  "model": "Duster",
+  "must": [
+   [
+    "dacia"
+   ],
+   [
+    "duster"
+   ]
+  ],
+  "queries": [
+   "Dacia Duster",
+   "Dacia Duster 2014",
+   "Dacia Duster 2022"
+  ],
+  "priority": 162
+ },
+ {
+  "id": "skoda-octavia",
+  "kind": "car",
+  "tier": "main",
+  "rank": 63,
+  "car": "Skoda Octavia",
+  "make": "skoda",
+  "model": "Octavia",
+  "must": [
+   [
+    "skoda",
+    "\u0161koda"
+   ],
+   [
+    "octavia"
+   ]
+  ],
+  "queries": [
+   "Skoda Octavia",
+   "Skoda Octavia 2014",
+   "Skoda Octavia 2022"
+  ],
+  "priority": 163
+ },
+ {
+  "id": "renault-captur",
+  "kind": "car",
+  "tier": "main",
+  "rank": 64,
+  "car": "Renault Captur",
+  "make": "renault",
+  "model": "Captur",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "captur"
+   ]
+  ],
+  "queries": [
+   "Renault Captur",
+   "Renault Captur 2014",
+   "Renault Captur 2022"
+  ],
+  "priority": 164
+ },
+ {
+  "id": "volkswagen-t-roc",
+  "kind": "car",
+  "tier": "main",
+  "rank": 65,
+  "car": "Volkswagen T-Roc",
+  "make": "volkswagen",
+  "model": "T-Roc",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "troc"
+   ]
+  ],
+  "queries": [
+   "Volkswagen T-Roc",
+   "Volkswagen T-Roc 2014",
+   "Volkswagen T-Roc 2022"
+  ],
+  "priority": 165
+ },
+ {
+  "id": "volkswagen-id-4",
+  "kind": "car",
+  "tier": "main",
+  "rank": 66,
+  "car": "Volkswagen ID.4",
+  "make": "volkswagen",
+  "model": "ID.4",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "id.4"
+   ]
+  ],
+  "queries": [
+   "Volkswagen ID.4",
+   "Volkswagen ID.4 2014",
+   "Volkswagen ID.4 2022"
+  ],
+  "priority": 166
+ },
+ {
+  "id": "byd-han",
+  "kind": "car",
+  "tier": "main",
+  "rank": 67,
+  "car": "BYD Han",
+  "make": "byd",
+  "model": "Han",
+  "must": [
+   [
+    "byd"
+   ],
+   [
+    "han"
+   ]
+  ],
+  "queries": [
+   "BYD Han",
+   "BYD Han 2014",
+   "BYD Han 2022"
+  ],
+  "priority": 167
+ },
+ {
+  "id": "byd-seagull",
+  "kind": "car",
+  "tier": "main",
+  "rank": 68,
+  "car": "BYD Seagull",
+  "make": "byd",
+  "model": "Seagull",
+  "must": [
+   [
+    "byd"
+   ],
+   [
+    "seagull"
+   ]
+  ],
+  "queries": [
+   "BYD Seagull",
+   "BYD Seagull 2014",
+   "BYD Seagull 2022"
+  ],
+  "priority": 168
+ },
+ {
+  "id": "byd-seal",
+  "kind": "car",
+  "tier": "main",
+  "rank": 69,
+  "car": "BYD Seal",
+  "make": "byd",
+  "model": "Seal",
+  "must": [
+   [
+    "byd"
+   ],
+   [
+    "seal"
+   ]
+  ],
+  "queries": [
+   "BYD Seal",
+   "BYD Seal 2014",
+   "BYD Seal 2022"
+  ],
+  "priority": 169
+ },
+ {
+  "id": "toyota-prius",
+  "kind": "car",
+  "tier": "main",
+  "rank": 70,
+  "car": "Toyota Prius",
+  "make": "toyota",
+  "model": "Prius",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "prius"
+   ]
+  ],
+  "queries": [
+   "Toyota Prius",
+   "Toyota Prius 2014",
+   "Toyota Prius 2022"
+  ],
+  "priority": 170
+ },
+ {
+  "id": "toyota-c-hr",
+  "kind": "car",
+  "tier": "main",
+  "rank": 71,
+  "car": "Toyota C-HR",
+  "make": "toyota",
+  "model": "C-HR",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "chr"
+   ]
+  ],
+  "queries": [
+   "Toyota C-HR",
+   "Toyota C-HR 2014",
+   "Toyota C-HR 2022"
+  ],
+  "priority": 171
+ },
+ {
+  "id": "nissan-kicks",
+  "kind": "car",
+  "tier": "main",
+  "rank": 72,
+  "car": "Nissan Kicks",
+  "make": "nissan",
+  "model": "Kicks",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "kicks"
+   ]
+  ],
+  "queries": [
+   "Nissan Kicks",
+   "Nissan Kicks 2014",
+   "Nissan Kicks 2022"
+  ],
+  "priority": 172
+ },
+ {
+  "id": "honda-jazz",
+  "kind": "car",
+  "tier": "main",
+  "rank": 73,
+  "car": "Honda Jazz",
+  "make": "honda",
+  "model": "Jazz",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "jazz"
+   ]
+  ],
+  "queries": [
+   "Honda Jazz",
+   "Honda Jazz 2014",
+   "Honda Jazz 2022"
+  ],
+  "priority": 173
+ },
+ {
+  "id": "kia-seltos",
+  "kind": "car",
+  "tier": "main",
+  "rank": 74,
+  "car": "Kia Seltos",
+  "make": "kia",
+  "model": "Seltos",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "seltos"
+   ]
+  ],
+  "queries": [
+   "Kia Seltos",
+   "Kia Seltos 2014",
+   "Kia Seltos 2022"
+  ],
+  "priority": 174
+ },
+ {
+  "id": "chevrolet-onix",
+  "kind": "car",
+  "tier": "main",
+  "rank": 75,
+  "car": "Chevrolet Onix",
+  "make": "chevrolet",
+  "model": "Onix",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "onix"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Onix",
+   "Chevrolet Onix 2014",
+   "Chevrolet Onix 2022"
+  ],
+  "priority": 175
+ },
+ {
+  "id": "hyundai-creta",
+  "kind": "car",
+  "tier": "main",
+  "rank": 76,
+  "car": "Hyundai Creta",
+  "make": "hyundai",
+  "model": "Creta",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "creta"
+   ]
+  ],
+  "queries": [
+   "Hyundai Creta",
+   "Hyundai Creta 2014",
+   "Hyundai Creta 2022"
+  ],
+  "priority": 176
+ },
+ {
+  "id": "fiat-strada",
+  "kind": "car",
+  "tier": "main",
+  "rank": 77,
+  "car": "Fiat Strada",
+  "make": "fiat",
+  "model": "Strada",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "strada"
+   ]
+  ],
+  "queries": [
+   "Fiat Strada",
+   "Fiat Strada 2014",
+   "Fiat Strada 2022"
+  ],
+  "priority": 177
+ },
+ {
+  "id": "isuzu-d-max",
+  "kind": "car",
+  "tier": "main",
+  "rank": 78,
+  "car": "Isuzu D-Max",
+  "make": "isuzu",
+  "model": "D-Max",
+  "must": [
+   [
+    "isuzu"
+   ],
+   [
+    "dmax"
+   ]
+  ],
+  "queries": [
+   "Isuzu D-Max",
+   "Isuzu D-Max 2014",
+   "Isuzu D-Max 2022"
+  ],
+  "priority": 178
+ },
+ {
+  "id": "toyota-fortuner",
+  "kind": "car",
+  "tier": "main",
+  "rank": 79,
+  "car": "Toyota Fortuner",
+  "make": "toyota",
+  "model": "Fortuner",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "fortuner"
+   ]
+  ],
+  "queries": [
+   "Toyota Fortuner",
+   "Toyota Fortuner 2014",
+   "Toyota Fortuner 2022"
+  ],
+  "priority": 179
+ },
+ {
+  "id": "mitsubishi-l200",
+  "kind": "car",
+  "tier": "main",
+  "rank": 80,
+  "car": "Mitsubishi L200",
+  "make": "mitsubishi",
+  "model": "L200",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "l200"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi L200",
+   "Mitsubishi L200 2014",
+   "Mitsubishi L200 2022"
+  ],
+  "priority": 180
+ },
+ {
+  "id": "ford-kuga",
+  "kind": "car",
+  "tier": "main",
+  "rank": 81,
+  "car": "Ford Kuga",
+  "make": "ford",
+  "model": "Kuga",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "kuga"
+   ]
+  ],
+  "queries": [
+   "Ford Kuga",
+   "Ford Kuga 2014",
+   "Ford Kuga 2022"
+  ],
+  "priority": 181
+ },
+ {
+  "id": "honda-pilot",
+  "kind": "car",
+  "tier": "main",
+  "rank": 82,
+  "car": "Honda Pilot",
+  "make": "honda",
+  "model": "Pilot",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "pilot"
+   ]
+  ],
+  "queries": [
+   "Honda Pilot",
+   "Honda Pilot 2014",
+   "Honda Pilot 2022"
+  ],
+  "priority": 182
+ },
+ {
+  "id": "jeep-compass",
+  "kind": "car",
+  "tier": "main",
+  "rank": 83,
+  "car": "Jeep Compass",
+  "make": "jeep",
+  "model": "Compass",
+  "must": [
+   [
+    "jeep"
+   ],
+   [
+    "compass"
+   ]
+  ],
+  "queries": [
+   "Jeep Compass",
+   "Jeep Compass 2014",
+   "Jeep Compass 2022"
+  ],
+  "priority": 183
+ },
+ {
+  "id": "jeep-grand-cherokee",
+  "kind": "car",
+  "tier": "main",
+  "rank": 84,
+  "car": "Jeep Grand Cherokee",
+  "make": "jeep",
+  "model": "Grand Cherokee",
+  "must": [
+   [
+    "jeep"
+   ],
+   [
+    "grand"
+   ],
+   [
+    "cherokee"
+   ]
+  ],
+  "queries": [
+   "Jeep Grand Cherokee",
+   "Jeep Grand Cherokee 2014",
+   "Jeep Grand Cherokee 2022"
+  ],
+  "priority": 184
+ },
+ {
+  "id": "lada-granta",
+  "kind": "car",
+  "tier": "main",
+  "rank": 85,
+  "car": "Lada Granta",
+  "make": "lada",
+  "model": "Granta",
+  "must": [
+   [
+    "lada",
+    "vaz"
+   ],
+   [
+    "granta"
+   ]
+  ],
+  "queries": [
+   "Lada Granta",
+   "Lada Granta 2014",
+   "Lada Granta 2022"
+  ],
+  "priority": 185
+ },
+ {
+  "id": "lada-niva",
+  "kind": "car",
+  "tier": "main",
+  "rank": 86,
+  "car": "Lada Niva",
+  "make": "lada",
+  "model": "Niva",
+  "must": [
+   [
+    "lada",
+    "vaz"
+   ],
+   [
+    "niva"
+   ]
+  ],
+  "queries": [
+   "Lada Niva",
+   "Lada Niva 2014",
+   "Lada Niva 2022"
+  ],
+  "priority": 186
+ },
+ {
+  "id": "peugeot-2008",
+  "kind": "car",
+  "tier": "main",
+  "rank": 87,
+  "car": "Peugeot 2008",
+  "make": "peugeot",
+  "model": "2008",
+  "must": [
+   [
+    "peugeot"
+   ],
+   [
+    "2008"
+   ]
+  ],
+  "queries": [
+   "Peugeot 2008",
+   "Peugeot 2008 2014",
+   "Peugeot 2008 2022"
+  ],
+  "priority": 187
+ },
+ {
+  "id": "citroen-c3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 88,
+  "car": "Citroen C3",
+  "make": "citroen",
+  "model": "C3",
+  "must": [
+   [
+    "citroen",
+    "citro\u00ebn"
+   ],
+   [
+    "c3"
+   ]
+  ],
+  "queries": [
+   "Citroen C3",
+   "Citroen C3 2014",
+   "Citroen C3 2022"
+  ],
+  "priority": 188
+ },
+ {
+  "id": "mg-zs",
+  "kind": "car",
+  "tier": "main",
+  "rank": 89,
+  "car": "MG ZS",
+  "make": "mg",
+  "model": "ZS",
+  "must": [
+   [
+    "mg"
+   ],
+   [
+    "zs"
+   ]
+  ],
+  "queries": [
+   "MG ZS",
+   "MG ZS 2014",
+   "MG ZS 2022"
+  ],
+  "priority": 189
+ },
+ {
+  "id": "wuling-hongguang",
+  "kind": "car",
+  "tier": "main",
+  "rank": 90,
+  "car": "Wuling Hongguang",
+  "make": "wuling",
+  "model": "Hongguang",
+  "must": [
+   [
+    "wuling"
+   ],
+   [
+    "hongguang"
+   ]
+  ],
+  "queries": [
+   "Wuling Hongguang",
+   "Wuling Hongguang 2014",
+   "Wuling Hongguang 2022"
+  ],
+  "priority": 190
+ },
+ {
+  "id": "changan-uni-t",
+  "kind": "car",
+  "tier": "main",
+  "rank": 91,
+  "car": "Changan UNI-T",
+  "make": "changan",
+  "model": "UNI-T",
+  "must": [
+   [
+    "changan"
+   ],
+   [
+    "unit"
+   ]
+  ],
+  "queries": [
+   "Changan UNI-T",
+   "Changan UNI-T 2014",
+   "Changan UNI-T 2022"
+  ],
+  "priority": 191
+ },
+ {
+  "id": "changan-uni-k",
+  "kind": "car",
+  "tier": "main",
+  "rank": 92,
+  "car": "Changan UNI-K",
+  "make": "changan",
+  "model": "UNI-K",
+  "must": [
+   [
+    "changan"
+   ],
+   [
+    "unik"
+   ]
+  ],
+  "queries": [
+   "Changan UNI-K",
+   "Changan UNI-K 2014",
+   "Changan UNI-K 2022"
+  ],
+  "priority": 192
+ },
+ {
+  "id": "nissan-sunny",
+  "kind": "car",
+  "tier": "main",
+  "rank": 93,
+  "car": "Nissan Sunny",
+  "make": "nissan",
+  "model": "Sunny",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "sunny"
+   ]
+  ],
+  "queries": [
+   "Nissan Sunny",
+   "Nissan Sunny 2014",
+   "Nissan Sunny 2022"
+  ],
+  "priority": 193
+ },
+ {
+  "id": "chery-arrizo-5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 94,
+  "car": "Chery Arrizo 5",
+  "make": "chery",
+  "model": "Arrizo 5",
+  "must": [
+   [
+    "chery"
+   ],
+   [
+    "arrizo"
+   ],
+   [
+    "5"
+   ]
+  ],
+  "queries": [
+   "Chery Arrizo 5",
+   "Chery Arrizo 5 2014",
+   "Chery Arrizo 5 2022"
+  ],
+  "priority": 194
+ },
+ {
+  "id": "ford-fiesta",
+  "kind": "car",
+  "tier": "main",
+  "rank": 95,
+  "car": "Ford Fiesta",
+  "make": "ford",
+  "model": "Fiesta",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "fiesta"
+   ]
+  ],
+  "queries": [
+   "Ford Fiesta",
+   "Ford Fiesta 2014",
+   "Ford Fiesta 2022"
+  ],
+  "priority": 195
+ },
+ {
+  "id": "volkswagen-beetle",
+  "kind": "car",
+  "tier": "main",
+  "rank": 96,
+  "car": "Volkswagen Beetle",
+  "make": "volkswagen",
+  "model": "Beetle",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "beetle"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Beetle",
+   "Volkswagen Beetle 2014",
+   "Volkswagen Beetle 2022"
+  ],
+  "priority": 196
+ },
+ {
+  "id": "ford-model-t",
+  "kind": "car",
+  "tier": "main",
+  "rank": 97,
+  "car": "Ford Model T",
+  "make": "ford",
+  "model": "Model T",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "model"
+   ],
+   [
+    "t"
+   ]
+  ],
+  "queries": [
+   "Ford Model T",
+   "Ford Model T 2014",
+   "Ford Model T 2022"
+  ],
+  "priority": 197
+ },
+ {
+  "id": "jeep-wrangler",
+  "kind": "car",
+  "tier": "main",
+  "rank": 98,
+  "car": "Jeep Wrangler",
+  "make": "jeep",
+  "model": "Wrangler",
+  "must": [
+   [
+    "jeep"
+   ],
+   [
+    "wrangler"
+   ]
+  ],
+  "queries": [
+   "Jeep Wrangler",
+   "Jeep Wrangler 2014",
+   "Jeep Wrangler 2022"
+  ],
+  "priority": 198
+ },
+ {
+  "id": "cadillac-deville",
+  "kind": "car",
+  "tier": "main",
+  "rank": 99,
+  "car": "Cadillac DeVille",
+  "make": "cadillac",
+  "model": "DeVille",
+  "must": [
+   [
+    "cadillac"
+   ],
+   [
+    "deville"
+   ]
+  ],
+  "queries": [
+   "Cadillac DeVille",
+   "Cadillac DeVille 2014",
+   "Cadillac DeVille 2022"
+  ],
+  "priority": 199
+ },
+ {
+  "id": "chevrolet-impala",
+  "kind": "car",
+  "tier": "main",
+  "rank": 100,
+  "car": "Chevrolet Impala",
+  "make": "chevrolet",
+  "model": "Impala",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "impala"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Impala",
+   "Chevrolet Impala 2014",
+   "Chevrolet Impala 2022"
+  ],
+  "priority": 200
+ },
+ {
+  "id": "hindustan-ambassador",
+  "kind": "car",
+  "tier": "main",
+  "rank": 101,
+  "car": "Hindustan Ambassador",
+  "make": "hindustan",
+  "model": "Ambassador",
+  "must": [
+   [
+    "hindustan"
+   ],
+   [
+    "ambassador"
+   ]
+  ],
+  "queries": [
+   "Hindustan Ambassador",
+   "Hindustan Ambassador 2014",
+   "Hindustan Ambassador 2022"
+  ],
+  "priority": 201
+ },
+ {
+  "id": "citroen-2cv",
+  "kind": "car",
+  "tier": "main",
+  "rank": 102,
+  "car": "Citroen 2CV",
+  "make": "citroen",
+  "model": "2CV",
+  "must": [
+   [
+    "citroen",
+    "citro\u00ebn"
+   ],
+   [
+    "2cv"
+   ]
+  ],
+  "queries": [
+   "Citroen 2CV",
+   "Citroen 2CV 2014",
+   "Citroen 2CV 2022"
+  ],
+  "priority": 202
+ },
+ {
+  "id": "fiat-uno",
+  "kind": "car",
+  "tier": "main",
+  "rank": 103,
+  "car": "Fiat Uno",
+  "make": "fiat",
+  "model": "Uno",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "uno"
+   ]
+  ],
+  "queries": [
+   "Fiat Uno",
+   "Fiat Uno 2014",
+   "Fiat Uno 2022"
+  ],
+  "priority": 203
+ },
+ {
+  "id": "lincoln-town-car",
+  "kind": "car",
+  "tier": "main",
+  "rank": 104,
+  "car": "Lincoln Town Car",
+  "make": "lincoln",
+  "model": "Town Car",
+  "must": [
+   [
+    "lincoln"
+   ],
+   [
+    "town"
+   ],
+   [
+    "car"
+   ]
+  ],
+  "queries": [
+   "Lincoln Town Car",
+   "Lincoln Town Car 2014",
+   "Lincoln Town Car 2022"
+  ],
+  "priority": 204
+ },
+ {
+  "id": "mazda-323",
+  "kind": "car",
+  "tier": "main",
+  "rank": 105,
+  "car": "Mazda 323",
+  "make": "mazda",
+  "model": "323",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "323"
+   ]
+  ],
+  "queries": [
+   "Mazda 323",
+   "Mazda 323 2014",
+   "Mazda 323 2022"
+  ],
+  "priority": 205
+ },
+ {
+  "id": "mitsubishi-lancer",
+  "kind": "car",
+  "tier": "main",
+  "rank": 106,
+  "car": "Mitsubishi Lancer",
+  "make": "mitsubishi",
+  "model": "Lancer",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "lancer"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi Lancer",
+   "Mitsubishi Lancer 2014",
+   "Mitsubishi Lancer 2022"
+  ],
+  "priority": 206
+ },
+ {
+  "id": "peugeot-206",
+  "kind": "car",
+  "tier": "main",
+  "rank": 107,
+  "car": "Peugeot 206",
+  "make": "peugeot",
+  "model": "206",
+  "must": [
+   [
+    "peugeot"
+   ],
+   [
+    "206"
+   ]
+  ],
+  "queries": [
+   "Peugeot 206",
+   "Peugeot 206 2014",
+   "Peugeot 206 2022"
+  ],
+  "priority": 207
+ },
+ {
+  "id": "proton-saga",
+  "kind": "car",
+  "tier": "main",
+  "rank": 108,
+  "car": "Proton Saga",
+  "make": "proton",
+  "model": "Saga",
+  "must": [
+   [
+    "proton"
+   ],
+   [
+    "saga"
+   ]
+  ],
+  "queries": [
+   "Proton Saga",
+   "Proton Saga 2014",
+   "Proton Saga 2022"
+  ],
+  "priority": 208
+ },
+ {
+  "id": "seat-ibiza",
+  "kind": "car",
+  "tier": "main",
+  "rank": 109,
+  "car": "Seat Ibiza",
+  "make": "seat",
+  "model": "Ibiza",
+  "must": [
+   [
+    "seat"
+   ],
+   [
+    "ibiza"
+   ]
+  ],
+  "queries": [
+   "Seat Ibiza",
+   "Seat Ibiza 2014",
+   "Seat Ibiza 2022"
+  ],
+  "priority": 209
+ },
+ {
+  "id": "smart-fortwo",
+  "kind": "car",
+  "tier": "main",
+  "rank": 110,
+  "car": "Smart Fortwo",
+  "make": "smart",
+  "model": "Fortwo",
+  "must": [
+   [
+    "smart"
+   ],
+   [
+    "fortwo"
+   ]
+  ],
+  "queries": [
+   "Smart Fortwo",
+   "Smart Fortwo 2014",
+   "Smart Fortwo 2022"
+  ],
+  "priority": 210
+ },
+ {
+  "id": "subaru-legacy",
+  "kind": "car",
+  "tier": "main",
+  "rank": 111,
+  "car": "Subaru Legacy",
+  "make": "subaru",
+  "model": "Legacy",
+  "must": [
+   [
+    "subaru"
+   ],
+   [
+    "legacy"
+   ]
+  ],
+  "queries": [
+   "Subaru Legacy",
+   "Subaru Legacy 2014",
+   "Subaru Legacy 2022"
+  ],
+  "priority": 211
+ },
+ {
+  "id": "volvo-240",
+  "kind": "car",
+  "tier": "main",
+  "rank": 112,
+  "car": "Volvo 240",
+  "make": "volvo",
+  "model": "240",
+  "must": [
+   [
+    "volvo"
+   ],
+   [
+    "240"
+   ]
+  ],
+  "queries": [
+   "Volvo 240",
+   "Volvo 240 2014",
+   "Volvo 240 2022"
+  ],
+  "priority": 212
+ },
+ {
+  "id": "holden-commodore",
+  "kind": "car",
+  "tier": "main",
+  "rank": 113,
+  "car": "Holden Commodore",
+  "make": "holden",
+  "model": "Commodore",
+  "must": [
+   [
+    "holden"
+   ],
+   [
+    "commodore"
+   ]
+  ],
+  "queries": [
+   "Holden Commodore",
+   "Holden Commodore 2014",
+   "Holden Commodore 2022"
+  ],
+  "priority": 213
+ },
+ {
+  "id": "pontiac-grand-am",
+  "kind": "car",
+  "tier": "main",
+  "rank": 114,
+  "car": "Pontiac Grand Am",
+  "make": "pontiac",
+  "model": "Grand Am",
+  "must": [
+   [
+    "pontiac"
+   ],
+   [
+    "grand"
+   ],
+   [
+    "am"
+   ]
+  ],
+  "queries": [
+   "Pontiac Grand Am",
+   "Pontiac Grand Am 2014",
+   "Pontiac Grand Am 2022"
+  ],
+  "priority": 214
+ },
+ {
+  "id": "oldsmobile-cutlass",
+  "kind": "car",
+  "tier": "main",
+  "rank": 115,
+  "car": "Oldsmobile Cutlass",
+  "make": "oldsmobile",
+  "model": "Cutlass",
+  "must": [
+   [
+    "oldsmobile"
+   ],
+   [
+    "cutlass"
+   ]
+  ],
+  "queries": [
+   "Oldsmobile Cutlass",
+   "Oldsmobile Cutlass 2014",
+   "Oldsmobile Cutlass 2022"
+  ],
+  "priority": 215
+ },
+ {
+  "id": "porsche-911",
+  "kind": "car",
+  "tier": "main",
+  "rank": 116,
+  "car": "Porsche 911",
+  "make": "porsche",
+  "model": "911",
+  "must": [
+   [
+    "porsche"
+   ],
+   [
+    "911"
+   ]
+  ],
+  "queries": [
+   "Porsche 911",
+   "Porsche 911 2014",
+   "Porsche 911 2022"
+  ],
+  "priority": 216
+ },
+ {
+  "id": "porsche-718-cayman",
+  "kind": "car",
+  "tier": "main",
+  "rank": 117,
+  "car": "Porsche 718 Cayman",
+  "make": "porsche",
+  "model": "718 Cayman",
+  "must": [
+   [
+    "porsche"
+   ],
+   [
+    "718"
+   ],
+   [
+    "cayman"
+   ]
+  ],
+  "queries": [
+   "Porsche 718 Cayman",
+   "Porsche 718 Cayman 2014",
+   "Porsche 718 Cayman 2022"
+  ],
+  "priority": 217
+ },
+ {
+  "id": "porsche-taycan",
+  "kind": "car",
+  "tier": "main",
+  "rank": 118,
+  "car": "Porsche Taycan",
+  "make": "porsche",
+  "model": "Taycan",
+  "must": [
+   [
+    "porsche"
+   ],
+   [
+    "taycan"
+   ]
+  ],
+  "queries": [
+   "Porsche Taycan",
+   "Porsche Taycan 2014",
+   "Porsche Taycan 2022"
+  ],
+  "priority": 218
+ },
+ {
+  "id": "porsche-panamera",
+  "kind": "car",
+  "tier": "main",
+  "rank": 119,
+  "car": "Porsche Panamera",
+  "make": "porsche",
+  "model": "Panamera",
+  "must": [
+   [
+    "porsche"
+   ],
+   [
+    "panamera"
+   ]
+  ],
+  "queries": [
+   "Porsche Panamera",
+   "Porsche Panamera 2014",
+   "Porsche Panamera 2022"
+  ],
+  "priority": 219
+ },
+ {
+  "id": "porsche-cayenne",
+  "kind": "car",
+  "tier": "main",
+  "rank": 120,
+  "car": "Porsche Cayenne",
+  "make": "porsche",
+  "model": "Cayenne",
+  "must": [
+   [
+    "porsche"
+   ],
+   [
+    "cayenne"
+   ]
+  ],
+  "queries": [
+   "Porsche Cayenne",
+   "Porsche Cayenne 2014",
+   "Porsche Cayenne 2022"
+  ],
+  "priority": 220
+ },
+ {
+  "id": "porsche-macan",
+  "kind": "car",
+  "tier": "main",
+  "rank": 121,
+  "car": "Porsche Macan",
+  "make": "porsche",
+  "model": "Macan",
+  "must": [
+   [
+    "porsche"
+   ],
+   [
+    "macan"
+   ]
+  ],
+  "queries": [
+   "Porsche Macan",
+   "Porsche Macan 2014",
+   "Porsche Macan 2022"
+  ],
+  "priority": 221
+ },
+ {
+  "id": "porsche-918-spyder",
+  "kind": "car",
+  "tier": "main",
+  "rank": 122,
+  "car": "Porsche 918 Spyder",
+  "make": "porsche",
+  "model": "918 Spyder",
+  "must": [
+   [
+    "porsche"
+   ],
+   [
+    "918"
+   ],
+   [
+    "spyder"
+   ]
+  ],
+  "queries": [
+   "Porsche 918 Spyder",
+   "Porsche 918 Spyder 2014",
+   "Porsche 918 Spyder 2022"
+  ],
+  "priority": 222
+ },
+ {
+  "id": "porsche-carrera-gt",
+  "kind": "car",
+  "tier": "main",
+  "rank": 123,
+  "car": "Porsche Carrera GT",
+  "make": "porsche",
+  "model": "Carrera GT",
+  "must": [
+   [
+    "porsche"
+   ],
+   [
+    "carrera"
+   ],
+   [
+    "gt"
+   ]
+  ],
+  "queries": [
+   "Porsche Carrera GT",
+   "Porsche Carrera GT 2014",
+   "Porsche Carrera GT 2022"
+  ],
+  "priority": 223
+ },
+ {
+  "id": "porsche-959",
+  "kind": "car",
+  "tier": "main",
+  "rank": 124,
+  "car": "Porsche 959",
+  "make": "porsche",
+  "model": "959",
+  "must": [
+   [
+    "porsche"
+   ],
+   [
+    "959"
+   ]
+  ],
+  "queries": [
+   "Porsche 959",
+   "Porsche 959 2014",
+   "Porsche 959 2022"
+  ],
+  "priority": 224
+ },
+ {
+  "id": "ferrari-488-gtb",
+  "kind": "car",
+  "tier": "main",
+  "rank": 125,
+  "car": "Ferrari 488 GTB",
+  "make": "ferrari",
+  "model": "488 GTB",
+  "must": [
+   [
+    "ferrari"
+   ],
+   [
+    "488"
+   ],
+   [
+    "gtb"
+   ]
+  ],
+  "queries": [
+   "Ferrari 488 GTB",
+   "Ferrari 488 GTB 2014",
+   "Ferrari 488 GTB 2022"
+  ],
+  "priority": 225
+ },
+ {
+  "id": "ferrari-f8-tributo",
+  "kind": "car",
+  "tier": "main",
+  "rank": 126,
+  "car": "Ferrari F8 Tributo",
+  "make": "ferrari",
+  "model": "F8 Tributo",
+  "must": [
+   [
+    "ferrari"
+   ],
+   [
+    "f8"
+   ],
+   [
+    "tributo"
+   ]
+  ],
+  "queries": [
+   "Ferrari F8 Tributo",
+   "Ferrari F8 Tributo 2014",
+   "Ferrari F8 Tributo 2022"
+  ],
+  "priority": 226
+ },
+ {
+  "id": "ferrari-296-gtb",
+  "kind": "car",
+  "tier": "main",
+  "rank": 127,
+  "car": "Ferrari 296 GTB",
+  "make": "ferrari",
+  "model": "296 GTB",
+  "must": [
+   [
+    "ferrari"
+   ],
+   [
+    "296"
+   ],
+   [
+    "gtb"
+   ]
+  ],
+  "queries": [
+   "Ferrari 296 GTB",
+   "Ferrari 296 GTB 2014",
+   "Ferrari 296 GTB 2022"
+  ],
+  "priority": 227
+ },
+ {
+  "id": "ferrari-roma",
+  "kind": "car",
+  "tier": "main",
+  "rank": 128,
+  "car": "Ferrari Roma",
+  "make": "ferrari",
+  "model": "Roma",
+  "must": [
+   [
+    "ferrari"
+   ],
+   [
+    "roma"
+   ]
+  ],
+  "queries": [
+   "Ferrari Roma",
+   "Ferrari Roma 2014",
+   "Ferrari Roma 2022"
+  ],
+  "priority": 228
+ },
+ {
+  "id": "ferrari-sf90-stradale",
+  "kind": "car",
+  "tier": "main",
+  "rank": 129,
+  "car": "Ferrari SF90 Stradale",
+  "make": "ferrari",
+  "model": "SF90 Stradale",
+  "must": [
+   [
+    "ferrari"
+   ],
+   [
+    "sf90"
+   ],
+   [
+    "stradale"
+   ]
+  ],
+  "queries": [
+   "Ferrari SF90 Stradale",
+   "Ferrari SF90 Stradale 2014",
+   "Ferrari SF90 Stradale 2022"
+  ],
+  "priority": 229
+ },
+ {
+  "id": "ferrari-purosangue",
+  "kind": "car",
+  "tier": "main",
+  "rank": 130,
+  "car": "Ferrari Purosangue",
+  "make": "ferrari",
+  "model": "Purosangue",
+  "must": [
+   [
+    "ferrari"
+   ],
+   [
+    "purosangue"
+   ]
+  ],
+  "queries": [
+   "Ferrari Purosangue",
+   "Ferrari Purosangue 2014",
+   "Ferrari Purosangue 2022"
+  ],
+  "priority": 230
+ },
+ {
+  "id": "ferrari-458-italia",
+  "kind": "car",
+  "tier": "main",
+  "rank": 131,
+  "car": "Ferrari 458 Italia",
+  "make": "ferrari",
+  "model": "458 Italia",
+  "must": [
+   [
+    "ferrari"
+   ],
+   [
+    "458"
+   ],
+   [
+    "italia"
+   ]
+  ],
+  "queries": [
+   "Ferrari 458 Italia",
+   "Ferrari 458 Italia 2014",
+   "Ferrari 458 Italia 2022"
+  ],
+  "priority": 231
+ },
+ {
+  "id": "ferrari-laferrari",
+  "kind": "car",
+  "tier": "main",
+  "rank": 132,
+  "car": "Ferrari LaFerrari",
+  "make": "ferrari",
+  "model": "LaFerrari",
+  "must": [
+   [
+    "ferrari"
+   ],
+   [
+    "laferrari"
+   ]
+  ],
+  "queries": [
+   "Ferrari LaFerrari",
+   "Ferrari LaFerrari 2014",
+   "Ferrari LaFerrari 2022"
+  ],
+  "priority": 232
+ },
+ {
+  "id": "ferrari-f40",
+  "kind": "car",
+  "tier": "main",
+  "rank": 133,
+  "car": "Ferrari F40",
+  "make": "ferrari",
+  "model": "F40",
+  "must": [
+   [
+    "ferrari"
+   ],
+   [
+    "f40"
+   ]
+  ],
+  "queries": [
+   "Ferrari F40",
+   "Ferrari F40 2014",
+   "Ferrari F40 2022"
+  ],
+  "priority": 233
+ },
+ {
+  "id": "ferrari-812-superfast",
+  "kind": "car",
+  "tier": "main",
+  "rank": 134,
+  "car": "Ferrari 812 Superfast",
+  "make": "ferrari",
+  "model": "812 Superfast",
+  "must": [
+   [
+    "ferrari"
+   ],
+   [
+    "812"
+   ],
+   [
+    "superfast"
+   ]
+  ],
+  "queries": [
+   "Ferrari 812 Superfast",
+   "Ferrari 812 Superfast 2014",
+   "Ferrari 812 Superfast 2022"
+  ],
+  "priority": 234
+ },
+ {
+  "id": "ferrari-testarossa",
+  "kind": "car",
+  "tier": "main",
+  "rank": 135,
+  "car": "Ferrari Testarossa",
+  "make": "ferrari",
+  "model": "Testarossa",
+  "must": [
+   [
+    "ferrari"
+   ],
+   [
+    "testarossa"
+   ]
+  ],
+  "queries": [
+   "Ferrari Testarossa",
+   "Ferrari Testarossa 2014",
+   "Ferrari Testarossa 2022"
+  ],
+  "priority": 235
+ },
+ {
+  "id": "lamborghini-huracan",
+  "kind": "car",
+  "tier": "main",
+  "rank": 136,
+  "car": "Lamborghini Huracan",
+  "make": "lamborghini",
+  "model": "Huracan",
+  "must": [
+   [
+    "lamborghini"
+   ],
+   [
+    "huracan"
+   ]
+  ],
+  "queries": [
+   "Lamborghini Huracan",
+   "Lamborghini Huracan 2014",
+   "Lamborghini Huracan 2022"
+  ],
+  "priority": 236
+ },
+ {
+  "id": "lamborghini-revuelto",
+  "kind": "car",
+  "tier": "main",
+  "rank": 137,
+  "car": "Lamborghini Revuelto",
+  "make": "lamborghini",
+  "model": "Revuelto",
+  "must": [
+   [
+    "lamborghini"
+   ],
+   [
+    "revuelto"
+   ]
+  ],
+  "queries": [
+   "Lamborghini Revuelto",
+   "Lamborghini Revuelto 2014",
+   "Lamborghini Revuelto 2022"
+  ],
+  "priority": 237
+ },
+ {
+  "id": "lamborghini-urus",
+  "kind": "car",
+  "tier": "main",
+  "rank": 138,
+  "car": "Lamborghini Urus",
+  "make": "lamborghini",
+  "model": "Urus",
+  "must": [
+   [
+    "lamborghini"
+   ],
+   [
+    "urus"
+   ]
+  ],
+  "queries": [
+   "Lamborghini Urus",
+   "Lamborghini Urus 2014",
+   "Lamborghini Urus 2022"
+  ],
+  "priority": 238
+ },
+ {
+  "id": "lamborghini-aventador",
+  "kind": "car",
+  "tier": "main",
+  "rank": 139,
+  "car": "Lamborghini Aventador",
+  "make": "lamborghini",
+  "model": "Aventador",
+  "must": [
+   [
+    "lamborghini"
+   ],
+   [
+    "aventador"
+   ]
+  ],
+  "queries": [
+   "Lamborghini Aventador",
+   "Lamborghini Aventador 2014",
+   "Lamborghini Aventador 2022"
+  ],
+  "priority": 239
+ },
+ {
+  "id": "lamborghini-gallardo",
+  "kind": "car",
+  "tier": "main",
+  "rank": 140,
+  "car": "Lamborghini Gallardo",
+  "make": "lamborghini",
+  "model": "Gallardo",
+  "must": [
+   [
+    "lamborghini"
+   ],
+   [
+    "gallardo"
+   ]
+  ],
+  "queries": [
+   "Lamborghini Gallardo",
+   "Lamborghini Gallardo 2014",
+   "Lamborghini Gallardo 2022"
+  ],
+  "priority": 240
+ },
+ {
+  "id": "lamborghini-countach",
+  "kind": "car",
+  "tier": "main",
+  "rank": 141,
+  "car": "Lamborghini Countach",
+  "make": "lamborghini",
+  "model": "Countach",
+  "must": [
+   [
+    "lamborghini"
+   ],
+   [
+    "countach"
+   ]
+  ],
+  "queries": [
+   "Lamborghini Countach",
+   "Lamborghini Countach 2014",
+   "Lamborghini Countach 2022"
+  ],
+  "priority": 241
+ },
+ {
+  "id": "lamborghini-murcielago",
+  "kind": "car",
+  "tier": "main",
+  "rank": 142,
+  "car": "Lamborghini Murcielago",
+  "make": "lamborghini",
+  "model": "Murcielago",
+  "must": [
+   [
+    "lamborghini"
+   ],
+   [
+    "murcielago"
+   ]
+  ],
+  "queries": [
+   "Lamborghini Murcielago",
+   "Lamborghini Murcielago 2014",
+   "Lamborghini Murcielago 2022"
+  ],
+  "priority": 242
+ },
+ {
+  "id": "lamborghini-diablo",
+  "kind": "car",
+  "tier": "main",
+  "rank": 143,
+  "car": "Lamborghini Diablo",
+  "make": "lamborghini",
+  "model": "Diablo",
+  "must": [
+   [
+    "lamborghini"
+   ],
+   [
+    "diablo"
+   ]
+  ],
+  "queries": [
+   "Lamborghini Diablo",
+   "Lamborghini Diablo 2014",
+   "Lamborghini Diablo 2022"
+  ],
+  "priority": 243
+ },
+ {
+  "id": "mclaren-570s",
+  "kind": "car",
+  "tier": "main",
+  "rank": 144,
+  "car": "McLaren 570S",
+  "make": "mclaren",
+  "model": "570S",
+  "must": [
+   [
+    "mclaren"
+   ],
+   [
+    "570s"
+   ]
+  ],
+  "queries": [
+   "McLaren 570S",
+   "McLaren 570S 2014",
+   "McLaren 570S 2022"
+  ],
+  "priority": 244
+ },
+ {
+  "id": "mclaren-artura",
+  "kind": "car",
+  "tier": "main",
+  "rank": 145,
+  "car": "McLaren Artura",
+  "make": "mclaren",
+  "model": "Artura",
+  "must": [
+   [
+    "mclaren"
+   ],
+   [
+    "artura"
+   ]
+  ],
+  "queries": [
+   "McLaren Artura",
+   "McLaren Artura 2014",
+   "McLaren Artura 2022"
+  ],
+  "priority": 245
+ },
+ {
+  "id": "mclaren-720s",
+  "kind": "car",
+  "tier": "main",
+  "rank": 146,
+  "car": "McLaren 720S",
+  "make": "mclaren",
+  "model": "720S",
+  "must": [
+   [
+    "mclaren"
+   ],
+   [
+    "720s"
+   ]
+  ],
+  "queries": [
+   "McLaren 720S",
+   "McLaren 720S 2014",
+   "McLaren 720S 2022"
+  ],
+  "priority": 246
+ },
+ {
+  "id": "mclaren-f1",
+  "kind": "car",
+  "tier": "main",
+  "rank": 147,
+  "car": "McLaren F1",
+  "make": "mclaren",
+  "model": "F1",
+  "must": [
+   [
+    "mclaren"
+   ],
+   [
+    "f1"
+   ]
+  ],
+  "queries": [
+   "McLaren F1",
+   "McLaren F1 2014",
+   "McLaren F1 2022"
+  ],
+  "priority": 247
+ },
+ {
+  "id": "mclaren-senna",
+  "kind": "car",
+  "tier": "main",
+  "rank": 148,
+  "car": "McLaren Senna",
+  "make": "mclaren",
+  "model": "Senna",
+  "must": [
+   [
+    "mclaren"
+   ],
+   [
+    "senna"
+   ]
+  ],
+  "queries": [
+   "McLaren Senna",
+   "McLaren Senna 2014",
+   "McLaren Senna 2022"
+  ],
+  "priority": 248
+ },
+ {
+  "id": "mclaren-p1",
+  "kind": "car",
+  "tier": "main",
+  "rank": 149,
+  "car": "McLaren P1",
+  "make": "mclaren",
+  "model": "P1",
+  "must": [
+   [
+    "mclaren"
+   ],
+   [
+    "p1"
+   ]
+  ],
+  "queries": [
+   "McLaren P1",
+   "McLaren P1 2014",
+   "McLaren P1 2022"
+  ],
+  "priority": 249
+ },
+ {
+  "id": "aston-martin-db11",
+  "kind": "car",
+  "tier": "main",
+  "rank": 150,
+  "car": "Aston Martin DB11",
+  "make": "aston martin",
+  "model": "DB11",
+  "must": [
+   [
+    "aston martin",
+    "aston"
+   ],
+   [
+    "db11"
+   ]
+  ],
+  "queries": [
+   "Aston Martin DB11",
+   "Aston Martin DB11 2014",
+   "Aston Martin DB11 2022"
+  ],
+  "priority": 250
+ },
+ {
+  "id": "aston-martin-vantage",
+  "kind": "car",
+  "tier": "main",
+  "rank": 151,
+  "car": "Aston Martin Vantage",
+  "make": "aston martin",
+  "model": "Vantage",
+  "must": [
+   [
+    "aston martin",
+    "aston"
+   ],
+   [
+    "vantage"
+   ]
+  ],
+  "queries": [
+   "Aston Martin Vantage",
+   "Aston Martin Vantage 2014",
+   "Aston Martin Vantage 2022"
+  ],
+  "priority": 251
+ },
+ {
+  "id": "aston-martin-dbs",
+  "kind": "car",
+  "tier": "main",
+  "rank": 152,
+  "car": "Aston Martin DBS",
+  "make": "aston martin",
+  "model": "DBS",
+  "must": [
+   [
+    "aston martin",
+    "aston"
+   ],
+   [
+    "dbs"
+   ]
+  ],
+  "queries": [
+   "Aston Martin DBS",
+   "Aston Martin DBS 2014",
+   "Aston Martin DBS 2022"
+  ],
+  "priority": 252
+ },
+ {
+  "id": "aston-martin-db5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 153,
+  "car": "Aston Martin DB5",
+  "make": "aston martin",
+  "model": "DB5",
+  "must": [
+   [
+    "aston martin",
+    "aston"
+   ],
+   [
+    "db5"
+   ]
+  ],
+  "queries": [
+   "Aston Martin DB5",
+   "Aston Martin DB5 2014",
+   "Aston Martin DB5 2022"
+  ],
+  "priority": 253
+ },
+ {
+  "id": "bentley-continental-gt",
+  "kind": "car",
+  "tier": "main",
+  "rank": 154,
+  "car": "Bentley Continental GT",
+  "make": "bentley",
+  "model": "Continental GT",
+  "must": [
+   [
+    "bentley"
+   ],
+   [
+    "continental"
+   ],
+   [
+    "gt"
+   ]
+  ],
+  "queries": [
+   "Bentley Continental GT",
+   "Bentley Continental GT 2014",
+   "Bentley Continental GT 2022"
+  ],
+  "priority": 254
+ },
+ {
+  "id": "aston-martin-valkyrie",
+  "kind": "car",
+  "tier": "main",
+  "rank": 155,
+  "car": "Aston Martin Valkyrie",
+  "make": "aston martin",
+  "model": "Valkyrie",
+  "must": [
+   [
+    "aston martin",
+    "aston"
+   ],
+   [
+    "valkyrie"
+   ]
+  ],
+  "queries": [
+   "Aston Martin Valkyrie",
+   "Aston Martin Valkyrie 2014",
+   "Aston Martin Valkyrie 2022"
+  ],
+  "priority": 255
+ },
+ {
+  "id": "bentley-flying-spur",
+  "kind": "car",
+  "tier": "main",
+  "rank": 156,
+  "car": "Bentley Flying Spur",
+  "make": "bentley",
+  "model": "Flying Spur",
+  "must": [
+   [
+    "bentley"
+   ],
+   [
+    "flying"
+   ],
+   [
+    "spur"
+   ]
+  ],
+  "queries": [
+   "Bentley Flying Spur",
+   "Bentley Flying Spur 2014",
+   "Bentley Flying Spur 2022"
+  ],
+  "priority": 256
+ },
+ {
+  "id": "bentley-bentayga",
+  "kind": "car",
+  "tier": "main",
+  "rank": 157,
+  "car": "Bentley Bentayga",
+  "make": "bentley",
+  "model": "Bentayga",
+  "must": [
+   [
+    "bentley"
+   ],
+   [
+    "bentayga"
+   ]
+  ],
+  "queries": [
+   "Bentley Bentayga",
+   "Bentley Bentayga 2014",
+   "Bentley Bentayga 2022"
+  ],
+  "priority": 257
+ },
+ {
+  "id": "rolls-royce-ghost",
+  "kind": "car",
+  "tier": "main",
+  "rank": 158,
+  "car": "Rolls-Royce Ghost",
+  "make": "rolls-royce",
+  "model": "Ghost",
+  "must": [
+   [
+    "rolls royce",
+    "rollsroyce",
+    "rolls-royce"
+   ],
+   [
+    "ghost"
+   ]
+  ],
+  "queries": [
+   "Rolls-Royce Ghost",
+   "Rolls-Royce Ghost 2014",
+   "Rolls-Royce Ghost 2022"
+  ],
+  "priority": 258
+ },
+ {
+  "id": "rolls-royce-cullinan",
+  "kind": "car",
+  "tier": "main",
+  "rank": 159,
+  "car": "Rolls-Royce Cullinan",
+  "make": "rolls-royce",
+  "model": "Cullinan",
+  "must": [
+   [
+    "rolls royce",
+    "rollsroyce",
+    "rolls-royce"
+   ],
+   [
+    "cullinan"
+   ]
+  ],
+  "queries": [
+   "Rolls-Royce Cullinan",
+   "Rolls-Royce Cullinan 2014",
+   "Rolls-Royce Cullinan 2022"
+  ],
+  "priority": 259
+ },
+ {
+  "id": "rolls-royce-phantom",
+  "kind": "car",
+  "tier": "main",
+  "rank": 160,
+  "car": "Rolls-Royce Phantom",
+  "make": "rolls-royce",
+  "model": "Phantom",
+  "must": [
+   [
+    "rolls royce",
+    "rollsroyce",
+    "rolls-royce"
+   ],
+   [
+    "phantom"
+   ]
+  ],
+  "queries": [
+   "Rolls-Royce Phantom",
+   "Rolls-Royce Phantom 2014",
+   "Rolls-Royce Phantom 2022"
+  ],
+  "priority": 260
+ },
+ {
+  "id": "bugatti-chiron",
+  "kind": "car",
+  "tier": "main",
+  "rank": 161,
+  "car": "Bugatti Chiron",
+  "make": "bugatti",
+  "model": "Chiron",
+  "must": [
+   [
+    "bugatti"
+   ],
+   [
+    "chiron"
+   ]
+  ],
+  "queries": [
+   "Bugatti Chiron",
+   "Bugatti Chiron 2014",
+   "Bugatti Chiron 2022"
+  ],
+  "priority": 261
+ },
+ {
+  "id": "bugatti-veyron",
+  "kind": "car",
+  "tier": "main",
+  "rank": 162,
+  "car": "Bugatti Veyron",
+  "make": "bugatti",
+  "model": "Veyron",
+  "must": [
+   [
+    "bugatti"
+   ],
+   [
+    "veyron"
+   ]
+  ],
+  "queries": [
+   "Bugatti Veyron",
+   "Bugatti Veyron 2014",
+   "Bugatti Veyron 2022"
+  ],
+  "priority": 262
+ },
+ {
+  "id": "koenigsegg-jesko",
+  "kind": "car",
+  "tier": "main",
+  "rank": 163,
+  "car": "Koenigsegg Jesko",
+  "make": "koenigsegg",
+  "model": "Jesko",
+  "must": [
+   [
+    "koenigsegg"
+   ],
+   [
+    "jesko"
+   ]
+  ],
+  "queries": [
+   "Koenigsegg Jesko",
+   "Koenigsegg Jesko 2014",
+   "Koenigsegg Jesko 2022"
+  ],
+  "priority": 263
+ },
+ {
+  "id": "pagani-huayra",
+  "kind": "car",
+  "tier": "main",
+  "rank": 164,
+  "car": "Pagani Huayra",
+  "make": "pagani",
+  "model": "Huayra",
+  "must": [
+   [
+    "pagani"
+   ],
+   [
+    "huayra"
+   ]
+  ],
+  "queries": [
+   "Pagani Huayra",
+   "Pagani Huayra 2014",
+   "Pagani Huayra 2022"
+  ],
+  "priority": 264
+ },
+ {
+  "id": "nissan-gt-r",
+  "kind": "car",
+  "tier": "main",
+  "rank": 165,
+  "car": "Nissan GT-R",
+  "make": "nissan",
+  "model": "GT-R",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "gtr"
+   ]
+  ],
+  "queries": [
+   "Nissan GT-R",
+   "Nissan GT-R 2014",
+   "Nissan GT-R 2022"
+  ],
+  "priority": 265
+ },
+ {
+  "id": "nissan-skyline-gt-r-r34",
+  "kind": "car",
+  "tier": "main",
+  "rank": 166,
+  "car": "Nissan Skyline GT-R R34",
+  "make": "nissan",
+  "model": "Skyline GT-R R34",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "skyline"
+   ],
+   [
+    "gtr"
+   ],
+   [
+    "r34"
+   ]
+  ],
+  "queries": [
+   "Nissan Skyline GT-R R34",
+   "Nissan Skyline GT-R R34 2014",
+   "Nissan Skyline GT-R R34 2022"
+  ],
+  "priority": 266
+ },
+ {
+  "id": "nissan-silvia-s15",
+  "kind": "car",
+  "tier": "main",
+  "rank": 167,
+  "car": "Nissan Silvia S15",
+  "make": "nissan",
+  "model": "Silvia S15",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "silvia"
+   ],
+   [
+    "s15"
+   ]
+  ],
+  "queries": [
+   "Nissan Silvia S15",
+   "Nissan Silvia S15 2014",
+   "Nissan Silvia S15 2022"
+  ],
+  "priority": 267
+ },
+ {
+  "id": "nissan-370z",
+  "kind": "car",
+  "tier": "main",
+  "rank": 168,
+  "car": "Nissan 370Z",
+  "make": "nissan",
+  "model": "370Z",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "370z"
+   ]
+  ],
+  "queries": [
+   "Nissan 370Z",
+   "Nissan 370Z 2014",
+   "Nissan 370Z 2022"
+  ],
+  "priority": 268
+ },
+ {
+  "id": "nissan-350z",
+  "kind": "car",
+  "tier": "main",
+  "rank": 169,
+  "car": "Nissan 350Z",
+  "make": "nissan",
+  "model": "350Z",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "350z"
+   ]
+  ],
+  "queries": [
+   "Nissan 350Z",
+   "Nissan 350Z 2014",
+   "Nissan 350Z 2022"
+  ],
+  "priority": 269
+ },
+ {
+  "id": "nissan-patrol",
+  "kind": "car",
+  "tier": "main",
+  "rank": 170,
+  "car": "Nissan Patrol",
+  "make": "nissan",
+  "model": "Patrol",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "patrol"
+   ]
+  ],
+  "queries": [
+   "Nissan Patrol",
+   "Nissan Patrol 2014",
+   "Nissan Patrol 2022"
+  ],
+  "priority": 270
+ },
+ {
+  "id": "nissan-altima",
+  "kind": "car",
+  "tier": "main",
+  "rank": 171,
+  "car": "Nissan Altima",
+  "make": "nissan",
+  "model": "Altima",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "altima"
+   ]
+  ],
+  "queries": [
+   "Nissan Altima",
+   "Nissan Altima 2014",
+   "Nissan Altima 2022"
+  ],
+  "priority": 271
+ },
+ {
+  "id": "nissan-maxima",
+  "kind": "car",
+  "tier": "main",
+  "rank": 172,
+  "car": "Nissan Maxima",
+  "make": "nissan",
+  "model": "Maxima",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "maxima"
+   ]
+  ],
+  "queries": [
+   "Nissan Maxima",
+   "Nissan Maxima 2014",
+   "Nissan Maxima 2022"
+  ],
+  "priority": 272
+ },
+ {
+  "id": "nissan-x-trail",
+  "kind": "car",
+  "tier": "main",
+  "rank": 173,
+  "car": "Nissan X-Trail",
+  "make": "nissan",
+  "model": "X-Trail",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "xtrail"
+   ]
+  ],
+  "queries": [
+   "Nissan X-Trail",
+   "Nissan X-Trail 2014",
+   "Nissan X-Trail 2022"
+  ],
+  "priority": 273
+ },
+ {
+  "id": "nissan-qashqai",
+  "kind": "car",
+  "tier": "main",
+  "rank": 174,
+  "car": "Nissan Qashqai",
+  "make": "nissan",
+  "model": "Qashqai",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "qashqai"
+   ]
+  ],
+  "queries": [
+   "Nissan Qashqai",
+   "Nissan Qashqai 2014",
+   "Nissan Qashqai 2022"
+  ],
+  "priority": 274
+ },
+ {
+  "id": "nissan-leaf",
+  "kind": "car",
+  "tier": "main",
+  "rank": 175,
+  "car": "Nissan Leaf",
+  "make": "nissan",
+  "model": "Leaf",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "leaf"
+   ]
+  ],
+  "queries": [
+   "Nissan Leaf",
+   "Nissan Leaf 2014",
+   "Nissan Leaf 2022"
+  ],
+  "priority": 275
+ },
+ {
+  "id": "nissan-juke",
+  "kind": "car",
+  "tier": "main",
+  "rank": 176,
+  "car": "Nissan Juke",
+  "make": "nissan",
+  "model": "Juke",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "juke"
+   ]
+  ],
+  "queries": [
+   "Nissan Juke",
+   "Nissan Juke 2014",
+   "Nissan Juke 2022"
+  ],
+  "priority": 276
+ },
+ {
+  "id": "nissan-ariya",
+  "kind": "car",
+  "tier": "main",
+  "rank": 177,
+  "car": "Nissan Ariya",
+  "make": "nissan",
+  "model": "Ariya",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "ariya"
+   ]
+  ],
+  "queries": [
+   "Nissan Ariya",
+   "Nissan Ariya 2014",
+   "Nissan Ariya 2022"
+  ],
+  "priority": 277
+ },
+ {
+  "id": "nissan-navara",
+  "kind": "car",
+  "tier": "main",
+  "rank": 178,
+  "car": "Nissan Navara",
+  "make": "nissan",
+  "model": "Navara",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "navara"
+   ]
+  ],
+  "queries": [
+   "Nissan Navara",
+   "Nissan Navara 2014",
+   "Nissan Navara 2022"
+  ],
+  "priority": 278
+ },
+ {
+  "id": "nissan-pathfinder",
+  "kind": "car",
+  "tier": "main",
+  "rank": 179,
+  "car": "Nissan Pathfinder",
+  "make": "nissan",
+  "model": "Pathfinder",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "pathfinder"
+   ]
+  ],
+  "queries": [
+   "Nissan Pathfinder",
+   "Nissan Pathfinder 2014",
+   "Nissan Pathfinder 2022"
+  ],
+  "priority": 279
+ },
+ {
+  "id": "nissan-armada",
+  "kind": "car",
+  "tier": "main",
+  "rank": 180,
+  "car": "Nissan Armada",
+  "make": "nissan",
+  "model": "Armada",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "armada"
+   ]
+  ],
+  "queries": [
+   "Nissan Armada",
+   "Nissan Armada 2014",
+   "Nissan Armada 2022"
+  ],
+  "priority": 280
+ },
+ {
+  "id": "nissan-micra",
+  "kind": "car",
+  "tier": "main",
+  "rank": 181,
+  "car": "Nissan Micra",
+  "make": "nissan",
+  "model": "Micra",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "micra"
+   ]
+  ],
+  "queries": [
+   "Nissan Micra",
+   "Nissan Micra 2014",
+   "Nissan Micra 2022"
+  ],
+  "priority": 281
+ },
+ {
+  "id": "nissan-tiida",
+  "kind": "car",
+  "tier": "main",
+  "rank": 182,
+  "car": "Nissan Tiida",
+  "make": "nissan",
+  "model": "Tiida",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "tiida"
+   ]
+  ],
+  "queries": [
+   "Nissan Tiida",
+   "Nissan Tiida 2014",
+   "Nissan Tiida 2022"
+  ],
+  "priority": 282
+ },
+ {
+  "id": "nissan-240z",
+  "kind": "car",
+  "tier": "main",
+  "rank": 183,
+  "car": "Nissan 240Z",
+  "make": "nissan",
+  "model": "240Z",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "240z"
+   ]
+  ],
+  "queries": [
+   "Nissan 240Z",
+   "Nissan 240Z 2014",
+   "Nissan 240Z 2022"
+  ],
+  "priority": 283
+ },
+ {
+  "id": "toyota-supra",
+  "kind": "car",
+  "tier": "main",
+  "rank": 184,
+  "car": "Toyota Supra",
+  "make": "toyota",
+  "model": "Supra",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "supra"
+   ]
+  ],
+  "queries": [
+   "Toyota Supra",
+   "Toyota Supra 2014",
+   "Toyota Supra 2022"
+  ],
+  "priority": 284
+ },
+ {
+  "id": "toyota-gr86",
+  "kind": "car",
+  "tier": "main",
+  "rank": 185,
+  "car": "Toyota GR86",
+  "make": "toyota",
+  "model": "GR86",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "gr86"
+   ]
+  ],
+  "queries": [
+   "Toyota GR86",
+   "Toyota GR86 2014",
+   "Toyota GR86 2022"
+  ],
+  "priority": 285
+ },
+ {
+  "id": "toyota-gr-yaris",
+  "kind": "car",
+  "tier": "main",
+  "rank": 186,
+  "car": "Toyota GR Yaris",
+  "make": "toyota",
+  "model": "GR Yaris",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "gr"
+   ],
+   [
+    "yaris"
+   ]
+  ],
+  "queries": [
+   "Toyota GR Yaris",
+   "Toyota GR Yaris 2014",
+   "Toyota GR Yaris 2022"
+  ],
+  "priority": 286
+ },
+ {
+  "id": "toyota-land-cruiser-300",
+  "kind": "car",
+  "tier": "main",
+  "rank": 187,
+  "car": "Toyota Land Cruiser 300",
+  "make": "toyota",
+  "model": "Land Cruiser 300",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "land"
+   ],
+   [
+    "cruiser"
+   ],
+   [
+    "300"
+   ]
+  ],
+  "queries": [
+   "Toyota Land Cruiser 300",
+   "Toyota Land Cruiser 300 2014",
+   "Toyota Land Cruiser 300 2022"
+  ],
+  "priority": 287
+ },
+ {
+  "id": "toyota-prado",
+  "kind": "car",
+  "tier": "main",
+  "rank": 188,
+  "car": "Toyota Prado",
+  "make": "toyota",
+  "model": "Prado",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "prado"
+   ]
+  ],
+  "queries": [
+   "Toyota Prado",
+   "Toyota Prado 2014",
+   "Toyota Prado 2022"
+  ],
+  "priority": 288
+ },
+ {
+  "id": "toyota-tundra",
+  "kind": "car",
+  "tier": "main",
+  "rank": 189,
+  "car": "Toyota Tundra",
+  "make": "toyota",
+  "model": "Tundra",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "tundra"
+   ]
+  ],
+  "queries": [
+   "Toyota Tundra",
+   "Toyota Tundra 2014",
+   "Toyota Tundra 2022"
+  ],
+  "priority": 289
+ },
+ {
+  "id": "toyota-sequoia",
+  "kind": "car",
+  "tier": "main",
+  "rank": 190,
+  "car": "Toyota Sequoia",
+  "make": "toyota",
+  "model": "Sequoia",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "sequoia"
+   ]
+  ],
+  "queries": [
+   "Toyota Sequoia",
+   "Toyota Sequoia 2014",
+   "Toyota Sequoia 2022"
+  ],
+  "priority": 290
+ },
+ {
+  "id": "toyota-4runner",
+  "kind": "car",
+  "tier": "main",
+  "rank": 191,
+  "car": "Toyota 4Runner",
+  "make": "toyota",
+  "model": "4Runner",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "4runner"
+   ]
+  ],
+  "queries": [
+   "Toyota 4Runner",
+   "Toyota 4Runner 2014",
+   "Toyota 4Runner 2022"
+  ],
+  "priority": 291
+ },
+ {
+  "id": "toyota-crown",
+  "kind": "car",
+  "tier": "main",
+  "rank": 192,
+  "car": "Toyota Crown",
+  "make": "toyota",
+  "model": "Crown",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "crown"
+   ]
+  ],
+  "queries": [
+   "Toyota Crown",
+   "Toyota Crown 2014",
+   "Toyota Crown 2022"
+  ],
+  "priority": 292
+ },
+ {
+  "id": "toyota-avalon",
+  "kind": "car",
+  "tier": "main",
+  "rank": 193,
+  "car": "Toyota Avalon",
+  "make": "toyota",
+  "model": "Avalon",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "avalon"
+   ]
+  ],
+  "queries": [
+   "Toyota Avalon",
+   "Toyota Avalon 2014",
+   "Toyota Avalon 2022"
+  ],
+  "priority": 293
+ },
+ {
+  "id": "toyota-alphard",
+  "kind": "car",
+  "tier": "main",
+  "rank": 194,
+  "car": "Toyota Alphard",
+  "make": "toyota",
+  "model": "Alphard",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "alphard"
+   ]
+  ],
+  "queries": [
+   "Toyota Alphard",
+   "Toyota Alphard 2014",
+   "Toyota Alphard 2022"
+  ],
+  "priority": 294
+ },
+ {
+  "id": "toyota-hiace",
+  "kind": "car",
+  "tier": "main",
+  "rank": 195,
+  "car": "Toyota Hiace",
+  "make": "toyota",
+  "model": "Hiace",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "hiace"
+   ]
+  ],
+  "queries": [
+   "Toyota Hiace",
+   "Toyota Hiace 2014",
+   "Toyota Hiace 2022"
+  ],
+  "priority": 295
+ },
+ {
+  "id": "toyota-bz4x",
+  "kind": "car",
+  "tier": "main",
+  "rank": 196,
+  "car": "Toyota bZ4X",
+  "make": "toyota",
+  "model": "bZ4X",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "bz4x"
+   ]
+  ],
+  "queries": [
+   "Toyota bZ4X",
+   "Toyota bZ4X 2014",
+   "Toyota bZ4X 2022"
+  ],
+  "priority": 296
+ },
+ {
+  "id": "toyota-innova",
+  "kind": "car",
+  "tier": "main",
+  "rank": 197,
+  "car": "Toyota Innova",
+  "make": "toyota",
+  "model": "Innova",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "innova"
+   ]
+  ],
+  "queries": [
+   "Toyota Innova",
+   "Toyota Innova 2014",
+   "Toyota Innova 2022"
+  ],
+  "priority": 297
+ },
+ {
+  "id": "toyota-mirai",
+  "kind": "car",
+  "tier": "main",
+  "rank": 198,
+  "car": "Toyota Mirai",
+  "make": "toyota",
+  "model": "Mirai",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "mirai"
+   ]
+  ],
+  "queries": [
+   "Toyota Mirai",
+   "Toyota Mirai 2014",
+   "Toyota Mirai 2022"
+  ],
+  "priority": 298
+ },
+ {
+  "id": "toyota-mr2",
+  "kind": "car",
+  "tier": "main",
+  "rank": 199,
+  "car": "Toyota MR2",
+  "make": "toyota",
+  "model": "MR2",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "mr2"
+   ]
+  ],
+  "queries": [
+   "Toyota MR2",
+   "Toyota MR2 2014",
+   "Toyota MR2 2022"
+  ],
+  "priority": 299
+ },
+ {
+  "id": "toyota-avensis",
+  "kind": "car",
+  "tier": "main",
+  "rank": 200,
+  "car": "Toyota Avensis",
+  "make": "toyota",
+  "model": "Avensis",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "avensis"
+   ]
+  ],
+  "queries": [
+   "Toyota Avensis",
+   "Toyota Avensis 2014",
+   "Toyota Avensis 2022"
+  ],
+  "priority": 300
+ },
+ {
+  "id": "toyota-celica",
+  "kind": "car",
+  "tier": "main",
+  "rank": 201,
+  "car": "Toyota Celica",
+  "make": "toyota",
+  "model": "Celica",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "celica"
+   ]
+  ],
+  "queries": [
+   "Toyota Celica",
+   "Toyota Celica 2014",
+   "Toyota Celica 2022"
+  ],
+  "priority": 301
+ },
+ {
+  "id": "toyota-raize",
+  "kind": "car",
+  "tier": "main",
+  "rank": 202,
+  "car": "Toyota Raize",
+  "make": "toyota",
+  "model": "Raize",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "raize"
+   ]
+  ],
+  "queries": [
+   "Toyota Raize",
+   "Toyota Raize 2014",
+   "Toyota Raize 2022"
+  ],
+  "priority": 302
+ },
+ {
+  "id": "toyota-rush",
+  "kind": "car",
+  "tier": "main",
+  "rank": 203,
+  "car": "Toyota Rush",
+  "make": "toyota",
+  "model": "Rush",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "rush"
+   ]
+  ],
+  "queries": [
+   "Toyota Rush",
+   "Toyota Rush 2014",
+   "Toyota Rush 2022"
+  ],
+  "priority": 303
+ },
+ {
+  "id": "toyota-2000gt",
+  "kind": "car",
+  "tier": "main",
+  "rank": 204,
+  "car": "Toyota 2000GT",
+  "make": "toyota",
+  "model": "2000GT",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "2000gt"
+   ]
+  ],
+  "queries": [
+   "Toyota 2000GT",
+   "Toyota 2000GT 2014",
+   "Toyota 2000GT 2022"
+  ],
+  "priority": 304
+ },
+ {
+  "id": "honda-passport",
+  "kind": "car",
+  "tier": "main",
+  "rank": 205,
+  "car": "Honda Passport",
+  "make": "honda",
+  "model": "Passport",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "passport"
+   ]
+  ],
+  "queries": [
+   "Honda Passport",
+   "Honda Passport 2014",
+   "Honda Passport 2022"
+  ],
+  "priority": 305
+ },
+ {
+  "id": "honda-civic-type-r",
+  "kind": "car",
+  "tier": "main",
+  "rank": 206,
+  "car": "Honda Civic Type R",
+  "make": "honda",
+  "model": "Civic Type R",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "civic"
+   ],
+   [
+    "type"
+   ],
+   [
+    "r"
+   ]
+  ],
+  "queries": [
+   "Honda Civic Type R",
+   "Honda Civic Type R 2014",
+   "Honda Civic Type R 2022"
+  ],
+  "priority": 306
+ },
+ {
+  "id": "honda-city",
+  "kind": "car",
+  "tier": "main",
+  "rank": 207,
+  "car": "Honda City",
+  "make": "honda",
+  "model": "City",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "city"
+   ]
+  ],
+  "queries": [
+   "Honda City",
+   "Honda City 2014",
+   "Honda City 2022"
+  ],
+  "priority": 307
+ },
+ {
+  "id": "honda-odyssey",
+  "kind": "car",
+  "tier": "main",
+  "rank": 208,
+  "car": "Honda Odyssey",
+  "make": "honda",
+  "model": "Odyssey",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "odyssey"
+   ]
+  ],
+  "queries": [
+   "Honda Odyssey",
+   "Honda Odyssey 2014",
+   "Honda Odyssey 2022"
+  ],
+  "priority": 308
+ },
+ {
+  "id": "honda-nsx",
+  "kind": "car",
+  "tier": "main",
+  "rank": 209,
+  "car": "Honda NSX",
+  "make": "honda",
+  "model": "NSX",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "nsx"
+   ]
+  ],
+  "queries": [
+   "Honda NSX",
+   "Honda NSX 2014",
+   "Honda NSX 2022"
+  ],
+  "priority": 309
+ },
+ {
+  "id": "honda-ridgeline",
+  "kind": "car",
+  "tier": "main",
+  "rank": 210,
+  "car": "Honda Ridgeline",
+  "make": "honda",
+  "model": "Ridgeline",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "ridgeline"
+   ]
+  ],
+  "queries": [
+   "Honda Ridgeline",
+   "Honda Ridgeline 2014",
+   "Honda Ridgeline 2022"
+  ],
+  "priority": 310
+ },
+ {
+  "id": "honda-s2000",
+  "kind": "car",
+  "tier": "main",
+  "rank": 211,
+  "car": "Honda S2000",
+  "make": "honda",
+  "model": "S2000",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "s2000"
+   ]
+  ],
+  "queries": [
+   "Honda S2000",
+   "Honda S2000 2014",
+   "Honda S2000 2022"
+  ],
+  "priority": 311
+ },
+ {
+  "id": "honda-integra",
+  "kind": "car",
+  "tier": "main",
+  "rank": 212,
+  "car": "Honda Integra",
+  "make": "honda",
+  "model": "Integra",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "integra"
+   ]
+  ],
+  "queries": [
+   "Honda Integra",
+   "Honda Integra 2014",
+   "Honda Integra 2022"
+  ],
+  "priority": 312
+ },
+ {
+  "id": "honda-prelude",
+  "kind": "car",
+  "tier": "main",
+  "rank": 213,
+  "car": "Honda Prelude",
+  "make": "honda",
+  "model": "Prelude",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "prelude"
+   ]
+  ],
+  "queries": [
+   "Honda Prelude",
+   "Honda Prelude 2014",
+   "Honda Prelude 2022"
+  ],
+  "priority": 313
+ },
+ {
+  "id": "honda-cr-z",
+  "kind": "car",
+  "tier": "main",
+  "rank": 214,
+  "car": "Honda CR-Z",
+  "make": "honda",
+  "model": "CR-Z",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "crz"
+   ]
+  ],
+  "queries": [
+   "Honda CR-Z",
+   "Honda CR-Z 2014",
+   "Honda CR-Z 2022"
+  ],
+  "priority": 314
+ },
+ {
+  "id": "honda-zr-v",
+  "kind": "car",
+  "tier": "main",
+  "rank": 215,
+  "car": "Honda ZR-V",
+  "make": "honda",
+  "model": "ZR-V",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "zrv"
+   ]
+  ],
+  "queries": [
+   "Honda ZR-V",
+   "Honda ZR-V 2014",
+   "Honda ZR-V 2022"
+  ],
+  "priority": 315
+ },
+ {
+  "id": "honda-amaze",
+  "kind": "car",
+  "tier": "main",
+  "rank": 216,
+  "car": "Honda Amaze",
+  "make": "honda",
+  "model": "Amaze",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "amaze"
+   ]
+  ],
+  "queries": [
+   "Honda Amaze",
+   "Honda Amaze 2014",
+   "Honda Amaze 2022"
+  ],
+  "priority": 316
+ },
+ {
+  "id": "honda-elevate",
+  "kind": "car",
+  "tier": "main",
+  "rank": 217,
+  "car": "Honda Elevate",
+  "make": "honda",
+  "model": "Elevate",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "elevate"
+   ]
+  ],
+  "queries": [
+   "Honda Elevate",
+   "Honda Elevate 2014",
+   "Honda Elevate 2022"
+  ],
+  "priority": 317
+ },
+ {
+  "id": "mazda-mx-5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 218,
+  "car": "Mazda MX-5",
+  "make": "mazda",
+  "model": "MX-5",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "mx5"
+   ]
+  ],
+  "queries": [
+   "Mazda MX-5",
+   "Mazda MX-5 2014",
+   "Mazda MX-5 2022"
+  ],
+  "priority": 318
+ },
+ {
+  "id": "mazda-rx-7",
+  "kind": "car",
+  "tier": "main",
+  "rank": 219,
+  "car": "Mazda RX-7",
+  "make": "mazda",
+  "model": "RX-7",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "rx7"
+   ]
+  ],
+  "queries": [
+   "Mazda RX-7",
+   "Mazda RX-7 2014",
+   "Mazda RX-7 2022"
+  ],
+  "priority": 319
+ },
+ {
+  "id": "mazda-rx-8",
+  "kind": "car",
+  "tier": "main",
+  "rank": 220,
+  "car": "Mazda RX-8",
+  "make": "mazda",
+  "model": "RX-8",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "rx8"
+   ]
+  ],
+  "queries": [
+   "Mazda RX-8",
+   "Mazda RX-8 2014",
+   "Mazda RX-8 2022"
+  ],
+  "priority": 320
+ },
+ {
+  "id": "mazda-mazda3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 221,
+  "car": "Mazda Mazda3",
+  "make": "mazda",
+  "model": "Mazda3",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "mazda3"
+   ]
+  ],
+  "queries": [
+   "Mazda Mazda3",
+   "Mazda Mazda3 2014",
+   "Mazda Mazda3 2022"
+  ],
+  "priority": 321
+ },
+ {
+  "id": "mazda-cx-3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 222,
+  "car": "Mazda CX-3",
+  "make": "mazda",
+  "model": "CX-3",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "cx3"
+   ]
+  ],
+  "queries": [
+   "Mazda CX-3",
+   "Mazda CX-3 2014",
+   "Mazda CX-3 2022"
+  ],
+  "priority": 322
+ },
+ {
+  "id": "mazda-cx-30",
+  "kind": "car",
+  "tier": "main",
+  "rank": 223,
+  "car": "Mazda CX-30",
+  "make": "mazda",
+  "model": "CX-30",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "cx30"
+   ]
+  ],
+  "queries": [
+   "Mazda CX-30",
+   "Mazda CX-30 2014",
+   "Mazda CX-30 2022"
+  ],
+  "priority": 323
+ },
+ {
+  "id": "mazda-cx-50",
+  "kind": "car",
+  "tier": "main",
+  "rank": 224,
+  "car": "Mazda CX-50",
+  "make": "mazda",
+  "model": "CX-50",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "cx50"
+   ]
+  ],
+  "queries": [
+   "Mazda CX-50",
+   "Mazda CX-50 2014",
+   "Mazda CX-50 2022"
+  ],
+  "priority": 324
+ },
+ {
+  "id": "mazda-cx-60",
+  "kind": "car",
+  "tier": "main",
+  "rank": 225,
+  "car": "Mazda CX-60",
+  "make": "mazda",
+  "model": "CX-60",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "cx60"
+   ]
+  ],
+  "queries": [
+   "Mazda CX-60",
+   "Mazda CX-60 2014",
+   "Mazda CX-60 2022"
+  ],
+  "priority": 325
+ },
+ {
+  "id": "mazda-bt-50",
+  "kind": "car",
+  "tier": "main",
+  "rank": 226,
+  "car": "Mazda BT-50",
+  "make": "mazda",
+  "model": "BT-50",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "bt50"
+   ]
+  ],
+  "queries": [
+   "Mazda BT-50",
+   "Mazda BT-50 2014",
+   "Mazda BT-50 2022"
+  ],
+  "priority": 326
+ },
+ {
+  "id": "subaru-wrx",
+  "kind": "car",
+  "tier": "main",
+  "rank": 227,
+  "car": "Subaru WRX",
+  "make": "subaru",
+  "model": "WRX",
+  "must": [
+   [
+    "subaru"
+   ],
+   [
+    "wrx"
+   ]
+  ],
+  "queries": [
+   "Subaru WRX",
+   "Subaru WRX 2014",
+   "Subaru WRX 2022"
+  ],
+  "priority": 327
+ },
+ {
+  "id": "subaru-wrx-sti",
+  "kind": "car",
+  "tier": "main",
+  "rank": 228,
+  "car": "Subaru WRX STI",
+  "make": "subaru",
+  "model": "WRX STI",
+  "must": [
+   [
+    "subaru"
+   ],
+   [
+    "wrx"
+   ],
+   [
+    "sti"
+   ]
+  ],
+  "queries": [
+   "Subaru WRX STI",
+   "Subaru WRX STI 2014",
+   "Subaru WRX STI 2022"
+  ],
+  "priority": 328
+ },
+ {
+  "id": "subaru-impreza",
+  "kind": "car",
+  "tier": "main",
+  "rank": 229,
+  "car": "Subaru Impreza",
+  "make": "subaru",
+  "model": "Impreza",
+  "must": [
+   [
+    "subaru"
+   ],
+   [
+    "impreza"
+   ]
+  ],
+  "queries": [
+   "Subaru Impreza",
+   "Subaru Impreza 2014",
+   "Subaru Impreza 2022"
+  ],
+  "priority": 329
+ },
+ {
+  "id": "subaru-outback",
+  "kind": "car",
+  "tier": "main",
+  "rank": 230,
+  "car": "Subaru Outback",
+  "make": "subaru",
+  "model": "Outback",
+  "must": [
+   [
+    "subaru"
+   ],
+   [
+    "outback"
+   ]
+  ],
+  "queries": [
+   "Subaru Outback",
+   "Subaru Outback 2014",
+   "Subaru Outback 2022"
+  ],
+  "priority": 330
+ },
+ {
+  "id": "subaru-brz",
+  "kind": "car",
+  "tier": "main",
+  "rank": 231,
+  "car": "Subaru BRZ",
+  "make": "subaru",
+  "model": "BRZ",
+  "must": [
+   [
+    "subaru"
+   ],
+   [
+    "brz"
+   ]
+  ],
+  "queries": [
+   "Subaru BRZ",
+   "Subaru BRZ 2014",
+   "Subaru BRZ 2022"
+  ],
+  "priority": 331
+ },
+ {
+  "id": "subaru-crosstrek",
+  "kind": "car",
+  "tier": "main",
+  "rank": 232,
+  "car": "Subaru Crosstrek",
+  "make": "subaru",
+  "model": "Crosstrek",
+  "must": [
+   [
+    "subaru"
+   ],
+   [
+    "crosstrek"
+   ]
+  ],
+  "queries": [
+   "Subaru Crosstrek",
+   "Subaru Crosstrek 2014",
+   "Subaru Crosstrek 2022"
+  ],
+  "priority": 332
+ },
+ {
+  "id": "mitsubishi-lancer-evolution",
+  "kind": "car",
+  "tier": "main",
+  "rank": 233,
+  "car": "Mitsubishi Lancer Evolution",
+  "make": "mitsubishi",
+  "model": "Lancer Evolution",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "lancer"
+   ],
+   [
+    "evolution"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi Lancer Evolution",
+   "Mitsubishi Lancer Evolution 2014",
+   "Mitsubishi Lancer Evolution 2022"
+  ],
+  "priority": 333
+ },
+ {
+  "id": "mitsubishi-eclipse",
+  "kind": "car",
+  "tier": "main",
+  "rank": 234,
+  "car": "Mitsubishi Eclipse",
+  "make": "mitsubishi",
+  "model": "Eclipse",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "eclipse"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi Eclipse",
+   "Mitsubishi Eclipse 2014",
+   "Mitsubishi Eclipse 2022"
+  ],
+  "priority": 334
+ },
+ {
+  "id": "mitsubishi-eclipse-cross",
+  "kind": "car",
+  "tier": "main",
+  "rank": 235,
+  "car": "Mitsubishi Eclipse Cross",
+  "make": "mitsubishi",
+  "model": "Eclipse Cross",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "eclipse"
+   ],
+   [
+    "cross"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi Eclipse Cross",
+   "Mitsubishi Eclipse Cross 2014",
+   "Mitsubishi Eclipse Cross 2022"
+  ],
+  "priority": 335
+ },
+ {
+  "id": "mitsubishi-pajero-sport",
+  "kind": "car",
+  "tier": "main",
+  "rank": 236,
+  "car": "Mitsubishi Pajero Sport",
+  "make": "mitsubishi",
+  "model": "Pajero Sport",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "pajero"
+   ],
+   [
+    "sport"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi Pajero Sport",
+   "Mitsubishi Pajero Sport 2014",
+   "Mitsubishi Pajero Sport 2022"
+  ],
+  "priority": 336
+ },
+ {
+  "id": "mitsubishi-triton",
+  "kind": "car",
+  "tier": "main",
+  "rank": 237,
+  "car": "Mitsubishi Triton",
+  "make": "mitsubishi",
+  "model": "Triton",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "triton"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi Triton",
+   "Mitsubishi Triton 2014",
+   "Mitsubishi Triton 2022"
+  ],
+  "priority": 337
+ },
+ {
+  "id": "mitsubishi-pajero",
+  "kind": "car",
+  "tier": "main",
+  "rank": 238,
+  "car": "Mitsubishi Pajero",
+  "make": "mitsubishi",
+  "model": "Pajero",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "pajero"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi Pajero",
+   "Mitsubishi Pajero 2014",
+   "Mitsubishi Pajero 2022"
+  ],
+  "priority": 338
+ },
+ {
+  "id": "mitsubishi-asx",
+  "kind": "car",
+  "tier": "main",
+  "rank": 239,
+  "car": "Mitsubishi ASX",
+  "make": "mitsubishi",
+  "model": "ASX",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "asx"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi ASX",
+   "Mitsubishi ASX 2014",
+   "Mitsubishi ASX 2022"
+  ],
+  "priority": 339
+ },
+ {
+  "id": "mitsubishi-attrage",
+  "kind": "car",
+  "tier": "main",
+  "rank": 240,
+  "car": "Mitsubishi Attrage",
+  "make": "mitsubishi",
+  "model": "Attrage",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "attrage"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi Attrage",
+   "Mitsubishi Attrage 2014",
+   "Mitsubishi Attrage 2022"
+  ],
+  "priority": 340
+ },
+ {
+  "id": "mitsubishi-xpander",
+  "kind": "car",
+  "tier": "main",
+  "rank": 241,
+  "car": "Mitsubishi Xpander",
+  "make": "mitsubishi",
+  "model": "Xpander",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "xpander"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi Xpander",
+   "Mitsubishi Xpander 2014",
+   "Mitsubishi Xpander 2022"
+  ],
+  "priority": 341
+ },
+ {
+  "id": "suzuki-jimny",
+  "kind": "car",
+  "tier": "main",
+  "rank": 242,
+  "car": "Suzuki Jimny",
+  "make": "suzuki",
+  "model": "Jimny",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "jimny"
+   ]
+  ],
+  "queries": [
+   "Suzuki Jimny",
+   "Suzuki Jimny 2014",
+   "Suzuki Jimny 2022"
+  ],
+  "priority": 342
+ },
+ {
+  "id": "suzuki-grand-vitara",
+  "kind": "car",
+  "tier": "main",
+  "rank": 243,
+  "car": "Suzuki Grand Vitara",
+  "make": "suzuki",
+  "model": "Grand Vitara",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "grand"
+   ],
+   [
+    "vitara"
+   ]
+  ],
+  "queries": [
+   "Suzuki Grand Vitara",
+   "Suzuki Grand Vitara 2014",
+   "Suzuki Grand Vitara 2022"
+  ],
+  "priority": 343
+ },
+ {
+  "id": "suzuki-vitara",
+  "kind": "car",
+  "tier": "main",
+  "rank": 244,
+  "car": "Suzuki Vitara",
+  "make": "suzuki",
+  "model": "Vitara",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "vitara"
+   ]
+  ],
+  "queries": [
+   "Suzuki Vitara",
+   "Suzuki Vitara 2014",
+   "Suzuki Vitara 2022"
+  ],
+  "priority": 344
+ },
+ {
+  "id": "suzuki-s-cross",
+  "kind": "car",
+  "tier": "main",
+  "rank": 245,
+  "car": "Suzuki S-Cross",
+  "make": "suzuki",
+  "model": "S-Cross",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "scross"
+   ]
+  ],
+  "queries": [
+   "Suzuki S-Cross",
+   "Suzuki S-Cross 2014",
+   "Suzuki S-Cross 2022"
+  ],
+  "priority": 345
+ },
+ {
+  "id": "suzuki-ertiga",
+  "kind": "car",
+  "tier": "main",
+  "rank": 246,
+  "car": "Suzuki Ertiga",
+  "make": "suzuki",
+  "model": "Ertiga",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "ertiga"
+   ]
+  ],
+  "queries": [
+   "Suzuki Ertiga",
+   "Suzuki Ertiga 2014",
+   "Suzuki Ertiga 2022"
+  ],
+  "priority": 346
+ },
+ {
+  "id": "suzuki-xl7",
+  "kind": "car",
+  "tier": "main",
+  "rank": 247,
+  "car": "Suzuki XL7",
+  "make": "suzuki",
+  "model": "XL7",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "xl7"
+   ]
+  ],
+  "queries": [
+   "Suzuki XL7",
+   "Suzuki XL7 2014",
+   "Suzuki XL7 2022"
+  ],
+  "priority": 347
+ },
+ {
+  "id": "suzuki-ignis",
+  "kind": "car",
+  "tier": "main",
+  "rank": 248,
+  "car": "Suzuki Ignis",
+  "make": "suzuki",
+  "model": "Ignis",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "ignis"
+   ]
+  ],
+  "queries": [
+   "Suzuki Ignis",
+   "Suzuki Ignis 2014",
+   "Suzuki Ignis 2022"
+  ],
+  "priority": 348
+ },
+ {
+  "id": "suzuki-fronx",
+  "kind": "car",
+  "tier": "main",
+  "rank": 249,
+  "car": "Suzuki Fronx",
+  "make": "suzuki",
+  "model": "Fronx",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "fronx"
+   ]
+  ],
+  "queries": [
+   "Suzuki Fronx",
+   "Suzuki Fronx 2014",
+   "Suzuki Fronx 2022"
+  ],
+  "priority": 349
+ },
+ {
+  "id": "suzuki-alto",
+  "kind": "car",
+  "tier": "main",
+  "rank": 250,
+  "car": "Suzuki Alto",
+  "make": "suzuki",
+  "model": "Alto",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "alto"
+   ]
+  ],
+  "queries": [
+   "Suzuki Alto",
+   "Suzuki Alto 2014",
+   "Suzuki Alto 2022"
+  ],
+  "priority": 350
+ },
+ {
+  "id": "hyundai-accent",
+  "kind": "car",
+  "tier": "main",
+  "rank": 251,
+  "car": "Hyundai Accent",
+  "make": "hyundai",
+  "model": "Accent",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "accent"
+   ]
+  ],
+  "queries": [
+   "Hyundai Accent",
+   "Hyundai Accent 2014",
+   "Hyundai Accent 2022"
+  ],
+  "priority": 351
+ },
+ {
+  "id": "hyundai-sonata",
+  "kind": "car",
+  "tier": "main",
+  "rank": 252,
+  "car": "Hyundai Sonata",
+  "make": "hyundai",
+  "model": "Sonata",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "sonata"
+   ]
+  ],
+  "queries": [
+   "Hyundai Sonata",
+   "Hyundai Sonata 2014",
+   "Hyundai Sonata 2022"
+  ],
+  "priority": 352
+ },
+ {
+  "id": "hyundai-i20",
+  "kind": "car",
+  "tier": "main",
+  "rank": 253,
+  "car": "Hyundai i20",
+  "make": "hyundai",
+  "model": "i20",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "i20"
+   ]
+  ],
+  "queries": [
+   "Hyundai i20",
+   "Hyundai i20 2014",
+   "Hyundai i20 2022"
+  ],
+  "priority": 353
+ },
+ {
+  "id": "hyundai-i10",
+  "kind": "car",
+  "tier": "main",
+  "rank": 254,
+  "car": "Hyundai i10",
+  "make": "hyundai",
+  "model": "i10",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "i10"
+   ]
+  ],
+  "queries": [
+   "Hyundai i10",
+   "Hyundai i10 2014",
+   "Hyundai i10 2022"
+  ],
+  "priority": 354
+ },
+ {
+  "id": "hyundai-palisade",
+  "kind": "car",
+  "tier": "main",
+  "rank": 255,
+  "car": "Hyundai Palisade",
+  "make": "hyundai",
+  "model": "Palisade",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "palisade"
+   ]
+  ],
+  "queries": [
+   "Hyundai Palisade",
+   "Hyundai Palisade 2014",
+   "Hyundai Palisade 2022"
+  ],
+  "priority": 355
+ },
+ {
+  "id": "hyundai-i30",
+  "kind": "car",
+  "tier": "main",
+  "rank": 256,
+  "car": "Hyundai i30",
+  "make": "hyundai",
+  "model": "i30",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "i30"
+   ]
+  ],
+  "queries": [
+   "Hyundai i30",
+   "Hyundai i30 2014",
+   "Hyundai i30 2022"
+  ],
+  "priority": 356
+ },
+ {
+  "id": "hyundai-kona",
+  "kind": "car",
+  "tier": "main",
+  "rank": 257,
+  "car": "Hyundai Kona",
+  "make": "hyundai",
+  "model": "Kona",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "kona"
+   ]
+  ],
+  "queries": [
+   "Hyundai Kona",
+   "Hyundai Kona 2014",
+   "Hyundai Kona 2022"
+  ],
+  "priority": 357
+ },
+ {
+  "id": "hyundai-venue",
+  "kind": "car",
+  "tier": "main",
+  "rank": 258,
+  "car": "Hyundai Venue",
+  "make": "hyundai",
+  "model": "Venue",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "venue"
+   ]
+  ],
+  "queries": [
+   "Hyundai Venue",
+   "Hyundai Venue 2014",
+   "Hyundai Venue 2022"
+  ],
+  "priority": 358
+ },
+ {
+  "id": "hyundai-verna",
+  "kind": "car",
+  "tier": "main",
+  "rank": 259,
+  "car": "Hyundai Verna",
+  "make": "hyundai",
+  "model": "Verna",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "verna"
+   ]
+  ],
+  "queries": [
+   "Hyundai Verna",
+   "Hyundai Verna 2014",
+   "Hyundai Verna 2022"
+  ],
+  "priority": 359
+ },
+ {
+  "id": "hyundai-ioniq-5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 260,
+  "car": "Hyundai Ioniq 5",
+  "make": "hyundai",
+  "model": "Ioniq 5",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "ioniq"
+   ],
+   [
+    "5"
+   ]
+  ],
+  "queries": [
+   "Hyundai Ioniq 5",
+   "Hyundai Ioniq 5 2014",
+   "Hyundai Ioniq 5 2022"
+  ],
+  "priority": 360
+ },
+ {
+  "id": "hyundai-ioniq-6",
+  "kind": "car",
+  "tier": "main",
+  "rank": 261,
+  "car": "Hyundai Ioniq 6",
+  "make": "hyundai",
+  "model": "Ioniq 6",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "ioniq"
+   ],
+   [
+    "6"
+   ]
+  ],
+  "queries": [
+   "Hyundai Ioniq 6",
+   "Hyundai Ioniq 6 2014",
+   "Hyundai Ioniq 6 2022"
+  ],
+  "priority": 361
+ },
+ {
+  "id": "hyundai-staria",
+  "kind": "car",
+  "tier": "main",
+  "rank": 262,
+  "car": "Hyundai Staria",
+  "make": "hyundai",
+  "model": "Staria",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "staria"
+   ]
+  ],
+  "queries": [
+   "Hyundai Staria",
+   "Hyundai Staria 2014",
+   "Hyundai Staria 2022"
+  ],
+  "priority": 362
+ },
+ {
+  "id": "hyundai-veloster",
+  "kind": "car",
+  "tier": "main",
+  "rank": 263,
+  "car": "Hyundai Veloster",
+  "make": "hyundai",
+  "model": "Veloster",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "veloster"
+   ]
+  ],
+  "queries": [
+   "Hyundai Veloster",
+   "Hyundai Veloster 2014",
+   "Hyundai Veloster 2022"
+  ],
+  "priority": 363
+ },
+ {
+  "id": "genesis-g70",
+  "kind": "car",
+  "tier": "main",
+  "rank": 264,
+  "car": "Genesis G70",
+  "make": "genesis",
+  "model": "G70",
+  "must": [
+   [
+    "genesis"
+   ],
+   [
+    "g70"
+   ]
+  ],
+  "queries": [
+   "Genesis G70",
+   "Genesis G70 2014",
+   "Genesis G70 2022"
+  ],
+  "priority": 364
+ },
+ {
+  "id": "genesis-g80",
+  "kind": "car",
+  "tier": "main",
+  "rank": 265,
+  "car": "Genesis G80",
+  "make": "genesis",
+  "model": "G80",
+  "must": [
+   [
+    "genesis"
+   ],
+   [
+    "g80"
+   ]
+  ],
+  "queries": [
+   "Genesis G80",
+   "Genesis G80 2014",
+   "Genesis G80 2022"
+  ],
+  "priority": 365
+ },
+ {
+  "id": "genesis-g90",
+  "kind": "car",
+  "tier": "main",
+  "rank": 266,
+  "car": "Genesis G90",
+  "make": "genesis",
+  "model": "G90",
+  "must": [
+   [
+    "genesis"
+   ],
+   [
+    "g90"
+   ]
+  ],
+  "queries": [
+   "Genesis G90",
+   "Genesis G90 2014",
+   "Genesis G90 2022"
+  ],
+  "priority": 366
+ },
+ {
+  "id": "genesis-gv70",
+  "kind": "car",
+  "tier": "main",
+  "rank": 267,
+  "car": "Genesis GV70",
+  "make": "genesis",
+  "model": "GV70",
+  "must": [
+   [
+    "genesis"
+   ],
+   [
+    "gv70"
+   ]
+  ],
+  "queries": [
+   "Genesis GV70",
+   "Genesis GV70 2014",
+   "Genesis GV70 2022"
+  ],
+  "priority": 367
+ },
+ {
+  "id": "genesis-gv80",
+  "kind": "car",
+  "tier": "main",
+  "rank": 268,
+  "car": "Genesis GV80",
+  "make": "genesis",
+  "model": "GV80",
+  "must": [
+   [
+    "genesis"
+   ],
+   [
+    "gv80"
+   ]
+  ],
+  "queries": [
+   "Genesis GV80",
+   "Genesis GV80 2014",
+   "Genesis GV80 2022"
+  ],
+  "priority": 368
+ },
+ {
+  "id": "kia-sorento",
+  "kind": "car",
+  "tier": "main",
+  "rank": 269,
+  "car": "Kia Sorento",
+  "make": "kia",
+  "model": "Sorento",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "sorento"
+   ]
+  ],
+  "queries": [
+   "Kia Sorento",
+   "Kia Sorento 2014",
+   "Kia Sorento 2022"
+  ],
+  "priority": 369
+ },
+ {
+  "id": "kia-soul",
+  "kind": "car",
+  "tier": "main",
+  "rank": 270,
+  "car": "Kia Soul",
+  "make": "kia",
+  "model": "Soul",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "soul"
+   ]
+  ],
+  "queries": [
+   "Kia Soul",
+   "Kia Soul 2014",
+   "Kia Soul 2022"
+  ],
+  "priority": 370
+ },
+ {
+  "id": "kia-carnival",
+  "kind": "car",
+  "tier": "main",
+  "rank": 271,
+  "car": "Kia Carnival",
+  "make": "kia",
+  "model": "Carnival",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "carnival"
+   ]
+  ],
+  "queries": [
+   "Kia Carnival",
+   "Kia Carnival 2014",
+   "Kia Carnival 2022"
+  ],
+  "priority": 371
+ },
+ {
+  "id": "kia-k5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 272,
+  "car": "Kia K5",
+  "make": "kia",
+  "model": "K5",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "k5"
+   ]
+  ],
+  "queries": [
+   "Kia K5",
+   "Kia K5 2014",
+   "Kia K5 2022"
+  ],
+  "priority": 372
+ },
+ {
+  "id": "kia-stinger",
+  "kind": "car",
+  "tier": "main",
+  "rank": 273,
+  "car": "Kia Stinger",
+  "make": "kia",
+  "model": "Stinger",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "stinger"
+   ]
+  ],
+  "queries": [
+   "Kia Stinger",
+   "Kia Stinger 2014",
+   "Kia Stinger 2022"
+  ],
+  "priority": 373
+ },
+ {
+  "id": "kia-niro",
+  "kind": "car",
+  "tier": "main",
+  "rank": 274,
+  "car": "Kia Niro",
+  "make": "kia",
+  "model": "Niro",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "niro"
+   ]
+  ],
+  "queries": [
+   "Kia Niro",
+   "Kia Niro 2014",
+   "Kia Niro 2022"
+  ],
+  "priority": 374
+ },
+ {
+  "id": "kia-telluride",
+  "kind": "car",
+  "tier": "main",
+  "rank": 275,
+  "car": "Kia Telluride",
+  "make": "kia",
+  "model": "Telluride",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "telluride"
+   ]
+  ],
+  "queries": [
+   "Kia Telluride",
+   "Kia Telluride 2014",
+   "Kia Telluride 2022"
+  ],
+  "priority": 375
+ },
+ {
+  "id": "kia-ev9",
+  "kind": "car",
+  "tier": "main",
+  "rank": 276,
+  "car": "Kia EV9",
+  "make": "kia",
+  "model": "EV9",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "ev9"
+   ]
+  ],
+  "queries": [
+   "Kia EV9",
+   "Kia EV9 2014",
+   "Kia EV9 2022"
+  ],
+  "priority": 376
+ },
+ {
+  "id": "kia-ev6",
+  "kind": "car",
+  "tier": "main",
+  "rank": 277,
+  "car": "Kia EV6",
+  "make": "kia",
+  "model": "EV6",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "ev6"
+   ]
+  ],
+  "queries": [
+   "Kia EV6",
+   "Kia EV6 2014",
+   "Kia EV6 2022"
+  ],
+  "priority": 377
+ },
+ {
+  "id": "kia-picanto",
+  "kind": "car",
+  "tier": "main",
+  "rank": 278,
+  "car": "Kia Picanto",
+  "make": "kia",
+  "model": "Picanto",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "picanto"
+   ]
+  ],
+  "queries": [
+   "Kia Picanto",
+   "Kia Picanto 2014",
+   "Kia Picanto 2022"
+  ],
+  "priority": 378
+ },
+ {
+  "id": "kia-rio",
+  "kind": "car",
+  "tier": "main",
+  "rank": 279,
+  "car": "Kia Rio",
+  "make": "kia",
+  "model": "Rio",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "rio"
+   ]
+  ],
+  "queries": [
+   "Kia Rio",
+   "Kia Rio 2014",
+   "Kia Rio 2022"
+  ],
+  "priority": 379
+ },
+ {
+  "id": "kia-sonet",
+  "kind": "car",
+  "tier": "main",
+  "rank": 280,
+  "car": "Kia Sonet",
+  "make": "kia",
+  "model": "Sonet",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "sonet"
+   ]
+  ],
+  "queries": [
+   "Kia Sonet",
+   "Kia Sonet 2014",
+   "Kia Sonet 2022"
+  ],
+  "priority": 380
+ },
+ {
+  "id": "kia-pegas",
+  "kind": "car",
+  "tier": "main",
+  "rank": 281,
+  "car": "Kia Pegas",
+  "make": "kia",
+  "model": "Pegas",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "pegas"
+   ]
+  ],
+  "queries": [
+   "Kia Pegas",
+   "Kia Pegas 2014",
+   "Kia Pegas 2022"
+  ],
+  "priority": 381
+ },
+ {
+  "id": "kia-carens",
+  "kind": "car",
+  "tier": "main",
+  "rank": 282,
+  "car": "Kia Carens",
+  "make": "kia",
+  "model": "Carens",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "carens"
+   ]
+  ],
+  "queries": [
+   "Kia Carens",
+   "Kia Carens 2014",
+   "Kia Carens 2022"
+  ],
+  "priority": 382
+ },
+ {
+  "id": "kia-forte",
+  "kind": "car",
+  "tier": "main",
+  "rank": 283,
+  "car": "Kia Forte",
+  "make": "kia",
+  "model": "Forte",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "forte"
+   ]
+  ],
+  "queries": [
+   "Kia Forte",
+   "Kia Forte 2014",
+   "Kia Forte 2022"
+  ],
+  "priority": 383
+ },
+ {
+  "id": "kia-mohave",
+  "kind": "car",
+  "tier": "main",
+  "rank": 284,
+  "car": "Kia Mohave",
+  "make": "kia",
+  "model": "Mohave",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "mohave"
+   ]
+  ],
+  "queries": [
+   "Kia Mohave",
+   "Kia Mohave 2014",
+   "Kia Mohave 2022"
+  ],
+  "priority": 384
+ },
+ {
+  "id": "chevrolet-corvette",
+  "kind": "car",
+  "tier": "main",
+  "rank": 285,
+  "car": "Chevrolet Corvette",
+  "make": "chevrolet",
+  "model": "Corvette",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "corvette"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Corvette",
+   "Chevrolet Corvette 2014",
+   "Chevrolet Corvette 2022"
+  ],
+  "priority": 385
+ },
+ {
+  "id": "chevrolet-camaro",
+  "kind": "car",
+  "tier": "main",
+  "rank": 286,
+  "car": "Chevrolet Camaro",
+  "make": "chevrolet",
+  "model": "Camaro",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "camaro"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Camaro",
+   "Chevrolet Camaro 2014",
+   "Chevrolet Camaro 2022"
+  ],
+  "priority": 386
+ },
+ {
+  "id": "chevrolet-tahoe",
+  "kind": "car",
+  "tier": "main",
+  "rank": 287,
+  "car": "Chevrolet Tahoe",
+  "make": "chevrolet",
+  "model": "Tahoe",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "tahoe"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Tahoe",
+   "Chevrolet Tahoe 2014",
+   "Chevrolet Tahoe 2022"
+  ],
+  "priority": 387
+ },
+ {
+  "id": "chevrolet-suburban",
+  "kind": "car",
+  "tier": "main",
+  "rank": 288,
+  "car": "Chevrolet Suburban",
+  "make": "chevrolet",
+  "model": "Suburban",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "suburban"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Suburban",
+   "Chevrolet Suburban 2014",
+   "Chevrolet Suburban 2022"
+  ],
+  "priority": 388
+ },
+ {
+  "id": "chevrolet-blazer",
+  "kind": "car",
+  "tier": "main",
+  "rank": 289,
+  "car": "Chevrolet Blazer",
+  "make": "chevrolet",
+  "model": "Blazer",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "blazer"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Blazer",
+   "Chevrolet Blazer 2014",
+   "Chevrolet Blazer 2022"
+  ],
+  "priority": 389
+ },
+ {
+  "id": "chevrolet-trax",
+  "kind": "car",
+  "tier": "main",
+  "rank": 290,
+  "car": "Chevrolet Trax",
+  "make": "chevrolet",
+  "model": "Trax",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "trax"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Trax",
+   "Chevrolet Trax 2014",
+   "Chevrolet Trax 2022"
+  ],
+  "priority": 390
+ },
+ {
+  "id": "chevrolet-traverse",
+  "kind": "car",
+  "tier": "main",
+  "rank": 291,
+  "car": "Chevrolet Traverse",
+  "make": "chevrolet",
+  "model": "Traverse",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "traverse"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Traverse",
+   "Chevrolet Traverse 2014",
+   "Chevrolet Traverse 2022"
+  ],
+  "priority": 391
+ },
+ {
+  "id": "chevrolet-malibu",
+  "kind": "car",
+  "tier": "main",
+  "rank": 292,
+  "car": "Chevrolet Malibu",
+  "make": "chevrolet",
+  "model": "Malibu",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "malibu"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Malibu",
+   "Chevrolet Malibu 2014",
+   "Chevrolet Malibu 2022"
+  ],
+  "priority": 392
+ },
+ {
+  "id": "chevrolet-captiva",
+  "kind": "car",
+  "tier": "main",
+  "rank": 293,
+  "car": "Chevrolet Captiva",
+  "make": "chevrolet",
+  "model": "Captiva",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "captiva"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Captiva",
+   "Chevrolet Captiva 2014",
+   "Chevrolet Captiva 2022"
+  ],
+  "priority": 393
+ },
+ {
+  "id": "chevrolet-bolt",
+  "kind": "car",
+  "tier": "main",
+  "rank": 294,
+  "car": "Chevrolet Bolt",
+  "make": "chevrolet",
+  "model": "Bolt",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "bolt"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Bolt",
+   "Chevrolet Bolt 2014",
+   "Chevrolet Bolt 2022"
+  ],
+  "priority": 394
+ },
+ {
+  "id": "chevrolet-colorado",
+  "kind": "car",
+  "tier": "main",
+  "rank": 295,
+  "car": "Chevrolet Colorado",
+  "make": "chevrolet",
+  "model": "Colorado",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "colorado"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Colorado",
+   "Chevrolet Colorado 2014",
+   "Chevrolet Colorado 2022"
+  ],
+  "priority": 395
+ },
+ {
+  "id": "chevrolet-chevelle",
+  "kind": "car",
+  "tier": "main",
+  "rank": 296,
+  "car": "Chevrolet Chevelle",
+  "make": "chevrolet",
+  "model": "Chevelle",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "chevelle"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Chevelle",
+   "Chevrolet Chevelle 2014",
+   "Chevrolet Chevelle 2022"
+  ],
+  "priority": 396
+ },
+ {
+  "id": "chevrolet-bel-air",
+  "kind": "car",
+  "tier": "main",
+  "rank": 297,
+  "car": "Chevrolet Bel Air",
+  "make": "chevrolet",
+  "model": "Bel Air",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "bel"
+   ],
+   [
+    "air"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Bel Air",
+   "Chevrolet Bel Air 2014",
+   "Chevrolet Bel Air 2022"
+  ],
+  "priority": 397
+ },
+ {
+  "id": "chevrolet-el-camino",
+  "kind": "car",
+  "tier": "main",
+  "rank": 298,
+  "car": "Chevrolet El Camino",
+  "make": "chevrolet",
+  "model": "El Camino",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "el"
+   ],
+   [
+    "camino"
+   ]
+  ],
+  "queries": [
+   "Chevrolet El Camino",
+   "Chevrolet El Camino 2014",
+   "Chevrolet El Camino 2022"
+  ],
+  "priority": 398
+ },
+ {
+  "id": "chevrolet-nova",
+  "kind": "car",
+  "tier": "main",
+  "rank": 299,
+  "car": "Chevrolet Nova",
+  "make": "chevrolet",
+  "model": "Nova",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "nova"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Nova",
+   "Chevrolet Nova 2014",
+   "Chevrolet Nova 2022"
+  ],
+  "priority": 399
+ },
+ {
+  "id": "chevrolet-monte-carlo",
+  "kind": "car",
+  "tier": "main",
+  "rank": 300,
+  "car": "Chevrolet Monte Carlo",
+  "make": "chevrolet",
+  "model": "Monte Carlo",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "monte"
+   ],
+   [
+    "carlo"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Monte Carlo",
+   "Chevrolet Monte Carlo 2014",
+   "Chevrolet Monte Carlo 2022"
+  ],
+  "priority": 400
+ },
+ {
+  "id": "ford-mustang",
+  "kind": "car",
+  "tier": "main",
+  "rank": 301,
+  "car": "Ford Mustang",
+  "make": "ford",
+  "model": "Mustang",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "mustang"
+   ]
+  ],
+  "queries": [
+   "Ford Mustang",
+   "Ford Mustang 2014",
+   "Ford Mustang 2022"
+  ],
+  "priority": 401
+ },
+ {
+  "id": "ford-f-150-raptor",
+  "kind": "car",
+  "tier": "main",
+  "rank": 302,
+  "car": "Ford F-150 Raptor",
+  "make": "ford",
+  "model": "F-150 Raptor",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "f150"
+   ],
+   [
+    "raptor"
+   ]
+  ],
+  "queries": [
+   "Ford F-150 Raptor",
+   "Ford F-150 Raptor 2014",
+   "Ford F-150 Raptor 2022"
+  ],
+  "priority": 402
+ },
+ {
+  "id": "ford-ranger-raptor",
+  "kind": "car",
+  "tier": "main",
+  "rank": 303,
+  "car": "Ford Ranger Raptor",
+  "make": "ford",
+  "model": "Ranger Raptor",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "ranger"
+   ],
+   [
+    "raptor"
+   ]
+  ],
+  "queries": [
+   "Ford Ranger Raptor",
+   "Ford Ranger Raptor 2014",
+   "Ford Ranger Raptor 2022"
+  ],
+  "priority": 403
+ },
+ {
+  "id": "ford-bronco",
+  "kind": "car",
+  "tier": "main",
+  "rank": 304,
+  "car": "Ford Bronco",
+  "make": "ford",
+  "model": "Bronco",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "bronco"
+   ]
+  ],
+  "queries": [
+   "Ford Bronco",
+   "Ford Bronco 2014",
+   "Ford Bronco 2022"
+  ],
+  "priority": 404
+ },
+ {
+  "id": "ford-bronco-sport",
+  "kind": "car",
+  "tier": "main",
+  "rank": 305,
+  "car": "Ford Bronco Sport",
+  "make": "ford",
+  "model": "Bronco Sport",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "bronco"
+   ],
+   [
+    "sport"
+   ]
+  ],
+  "queries": [
+   "Ford Bronco Sport",
+   "Ford Bronco Sport 2014",
+   "Ford Bronco Sport 2022"
+  ],
+  "priority": 405
+ },
+ {
+  "id": "ford-explorer",
+  "kind": "car",
+  "tier": "main",
+  "rank": 306,
+  "car": "Ford Explorer",
+  "make": "ford",
+  "model": "Explorer",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "explorer"
+   ]
+  ],
+  "queries": [
+   "Ford Explorer",
+   "Ford Explorer 2014",
+   "Ford Explorer 2022"
+  ],
+  "priority": 406
+ },
+ {
+  "id": "ford-escape",
+  "kind": "car",
+  "tier": "main",
+  "rank": 307,
+  "car": "Ford Escape",
+  "make": "ford",
+  "model": "Escape",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "escape"
+   ]
+  ],
+  "queries": [
+   "Ford Escape",
+   "Ford Escape 2014",
+   "Ford Escape 2022"
+  ],
+  "priority": 407
+ },
+ {
+  "id": "ford-everest",
+  "kind": "car",
+  "tier": "main",
+  "rank": 308,
+  "car": "Ford Everest",
+  "make": "ford",
+  "model": "Everest",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "everest"
+   ]
+  ],
+  "queries": [
+   "Ford Everest",
+   "Ford Everest 2014",
+   "Ford Everest 2022"
+  ],
+  "priority": 408
+ },
+ {
+  "id": "ford-edge",
+  "kind": "car",
+  "tier": "main",
+  "rank": 309,
+  "car": "Ford Edge",
+  "make": "ford",
+  "model": "Edge",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "edge"
+   ]
+  ],
+  "queries": [
+   "Ford Edge",
+   "Ford Edge 2014",
+   "Ford Edge 2022"
+  ],
+  "priority": 409
+ },
+ {
+  "id": "ford-expedition",
+  "kind": "car",
+  "tier": "main",
+  "rank": 310,
+  "car": "Ford Expedition",
+  "make": "ford",
+  "model": "Expedition",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "expedition"
+   ]
+  ],
+  "queries": [
+   "Ford Expedition",
+   "Ford Expedition 2014",
+   "Ford Expedition 2022"
+  ],
+  "priority": 410
+ },
+ {
+  "id": "ford-maverick",
+  "kind": "car",
+  "tier": "main",
+  "rank": 311,
+  "car": "Ford Maverick",
+  "make": "ford",
+  "model": "Maverick",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "maverick"
+   ]
+  ],
+  "queries": [
+   "Ford Maverick",
+   "Ford Maverick 2014",
+   "Ford Maverick 2022"
+  ],
+  "priority": 411
+ },
+ {
+  "id": "ford-focus",
+  "kind": "car",
+  "tier": "main",
+  "rank": 312,
+  "car": "Ford Focus",
+  "make": "ford",
+  "model": "Focus",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "focus"
+   ]
+  ],
+  "queries": [
+   "Ford Focus",
+   "Ford Focus 2014",
+   "Ford Focus 2022"
+  ],
+  "priority": 412
+ },
+ {
+  "id": "ford-taurus",
+  "kind": "car",
+  "tier": "main",
+  "rank": 313,
+  "car": "Ford Taurus",
+  "make": "ford",
+  "model": "Taurus",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "taurus"
+   ]
+  ],
+  "queries": [
+   "Ford Taurus",
+   "Ford Taurus 2014",
+   "Ford Taurus 2022"
+  ],
+  "priority": 413
+ },
+ {
+  "id": "ford-fusion",
+  "kind": "car",
+  "tier": "main",
+  "rank": 314,
+  "car": "Ford Fusion",
+  "make": "ford",
+  "model": "Fusion",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "fusion"
+   ]
+  ],
+  "queries": [
+   "Ford Fusion",
+   "Ford Fusion 2014",
+   "Ford Fusion 2022"
+  ],
+  "priority": 414
+ },
+ {
+  "id": "ford-puma",
+  "kind": "car",
+  "tier": "main",
+  "rank": 315,
+  "car": "Ford Puma",
+  "make": "ford",
+  "model": "Puma",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "puma"
+   ]
+  ],
+  "queries": [
+   "Ford Puma",
+   "Ford Puma 2014",
+   "Ford Puma 2022"
+  ],
+  "priority": 415
+ },
+ {
+  "id": "ford-gt",
+  "kind": "car",
+  "tier": "main",
+  "rank": 316,
+  "car": "Ford GT",
+  "make": "ford",
+  "model": "GT",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "gt"
+   ]
+  ],
+  "queries": [
+   "Ford GT",
+   "Ford GT 2014",
+   "Ford GT 2022"
+  ],
+  "priority": 416
+ },
+ {
+  "id": "ford-gt40",
+  "kind": "car",
+  "tier": "main",
+  "rank": 317,
+  "car": "Ford GT40",
+  "make": "ford",
+  "model": "GT40",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "gt40"
+   ]
+  ],
+  "queries": [
+   "Ford GT40",
+   "Ford GT40 2014",
+   "Ford GT40 2022"
+  ],
+  "priority": 417
+ },
+ {
+  "id": "ford-thunderbird",
+  "kind": "car",
+  "tier": "main",
+  "rank": 318,
+  "car": "Ford Thunderbird",
+  "make": "ford",
+  "model": "Thunderbird",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "thunderbird"
+   ]
+  ],
+  "queries": [
+   "Ford Thunderbird",
+   "Ford Thunderbird 2014",
+   "Ford Thunderbird 2022"
+  ],
+  "priority": 418
+ },
+ {
+  "id": "dodge-charger",
+  "kind": "car",
+  "tier": "main",
+  "rank": 319,
+  "car": "Dodge Charger",
+  "make": "dodge",
+  "model": "Charger",
+  "must": [
+   [
+    "dodge"
+   ],
+   [
+    "charger"
+   ]
+  ],
+  "queries": [
+   "Dodge Charger",
+   "Dodge Charger 2014",
+   "Dodge Charger 2022"
+  ],
+  "priority": 419
+ },
+ {
+  "id": "dodge-durango",
+  "kind": "car",
+  "tier": "main",
+  "rank": 320,
+  "car": "Dodge Durango",
+  "make": "dodge",
+  "model": "Durango",
+  "must": [
+   [
+    "dodge"
+   ],
+   [
+    "durango"
+   ]
+  ],
+  "queries": [
+   "Dodge Durango",
+   "Dodge Durango 2014",
+   "Dodge Durango 2022"
+  ],
+  "priority": 420
+ },
+ {
+  "id": "dodge-challenger",
+  "kind": "car",
+  "tier": "main",
+  "rank": 321,
+  "car": "Dodge Challenger",
+  "make": "dodge",
+  "model": "Challenger",
+  "must": [
+   [
+    "dodge"
+   ],
+   [
+    "challenger"
+   ]
+  ],
+  "queries": [
+   "Dodge Challenger",
+   "Dodge Challenger 2014",
+   "Dodge Challenger 2022"
+  ],
+  "priority": 421
+ },
+ {
+  "id": "dodge-viper",
+  "kind": "car",
+  "tier": "main",
+  "rank": 322,
+  "car": "Dodge Viper",
+  "make": "dodge",
+  "model": "Viper",
+  "must": [
+   [
+    "dodge"
+   ],
+   [
+    "viper"
+   ]
+  ],
+  "queries": [
+   "Dodge Viper",
+   "Dodge Viper 2014",
+   "Dodge Viper 2022"
+  ],
+  "priority": 422
+ },
+ {
+  "id": "ram-trx",
+  "kind": "car",
+  "tier": "main",
+  "rank": 323,
+  "car": "Ram TRX",
+  "make": "ram",
+  "model": "TRX",
+  "must": [
+   [
+    "ram"
+   ],
+   [
+    "trx"
+   ]
+  ],
+  "queries": [
+   "Ram TRX",
+   "Ram TRX 2014",
+   "Ram TRX 2022"
+  ],
+  "priority": 423
+ },
+ {
+  "id": "ram-2500",
+  "kind": "car",
+  "tier": "main",
+  "rank": 324,
+  "car": "Ram 2500",
+  "make": "ram",
+  "model": "2500",
+  "must": [
+   [
+    "ram"
+   ],
+   [
+    "2500"
+   ]
+  ],
+  "queries": [
+   "Ram 2500",
+   "Ram 2500 2014",
+   "Ram 2500 2022"
+  ],
+  "priority": 424
+ },
+ {
+  "id": "jeep-gladiator",
+  "kind": "car",
+  "tier": "main",
+  "rank": 325,
+  "car": "Jeep Gladiator",
+  "make": "jeep",
+  "model": "Gladiator",
+  "must": [
+   [
+    "jeep"
+   ],
+   [
+    "gladiator"
+   ]
+  ],
+  "queries": [
+   "Jeep Gladiator",
+   "Jeep Gladiator 2014",
+   "Jeep Gladiator 2022"
+  ],
+  "priority": 425
+ },
+ {
+  "id": "jeep-cherokee",
+  "kind": "car",
+  "tier": "main",
+  "rank": 326,
+  "car": "Jeep Cherokee",
+  "make": "jeep",
+  "model": "Cherokee",
+  "must": [
+   [
+    "jeep"
+   ],
+   [
+    "cherokee"
+   ]
+  ],
+  "queries": [
+   "Jeep Cherokee",
+   "Jeep Cherokee 2014",
+   "Jeep Cherokee 2022"
+  ],
+  "priority": 426
+ },
+ {
+  "id": "jeep-renegade",
+  "kind": "car",
+  "tier": "main",
+  "rank": 327,
+  "car": "Jeep Renegade",
+  "make": "jeep",
+  "model": "Renegade",
+  "must": [
+   [
+    "jeep"
+   ],
+   [
+    "renegade"
+   ]
+  ],
+  "queries": [
+   "Jeep Renegade",
+   "Jeep Renegade 2014",
+   "Jeep Renegade 2022"
+  ],
+  "priority": 427
+ },
+ {
+  "id": "jeep-wagoneer",
+  "kind": "car",
+  "tier": "main",
+  "rank": 328,
+  "car": "Jeep Wagoneer",
+  "make": "jeep",
+  "model": "Wagoneer",
+  "must": [
+   [
+    "jeep"
+   ],
+   [
+    "wagoneer"
+   ]
+  ],
+  "queries": [
+   "Jeep Wagoneer",
+   "Jeep Wagoneer 2014",
+   "Jeep Wagoneer 2022"
+  ],
+  "priority": 428
+ },
+ {
+  "id": "cadillac-ct5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 329,
+  "car": "Cadillac CT5",
+  "make": "cadillac",
+  "model": "CT5",
+  "must": [
+   [
+    "cadillac"
+   ],
+   [
+    "ct5"
+   ]
+  ],
+  "queries": [
+   "Cadillac CT5",
+   "Cadillac CT5 2014",
+   "Cadillac CT5 2022"
+  ],
+  "priority": 429
+ },
+ {
+  "id": "jeep-commander",
+  "kind": "car",
+  "tier": "main",
+  "rank": 330,
+  "car": "Jeep Commander",
+  "make": "jeep",
+  "model": "Commander",
+  "must": [
+   [
+    "jeep"
+   ],
+   [
+    "commander"
+   ]
+  ],
+  "queries": [
+   "Jeep Commander",
+   "Jeep Commander 2014",
+   "Jeep Commander 2022"
+  ],
+  "priority": 430
+ },
+ {
+  "id": "cadillac-escalade",
+  "kind": "car",
+  "tier": "main",
+  "rank": 331,
+  "car": "Cadillac Escalade",
+  "make": "cadillac",
+  "model": "Escalade",
+  "must": [
+   [
+    "cadillac"
+   ],
+   [
+    "escalade"
+   ]
+  ],
+  "queries": [
+   "Cadillac Escalade",
+   "Cadillac Escalade 2014",
+   "Cadillac Escalade 2022"
+  ],
+  "priority": 431
+ },
+ {
+  "id": "gmc-yukon",
+  "kind": "car",
+  "tier": "main",
+  "rank": 332,
+  "car": "GMC Yukon",
+  "make": "gmc",
+  "model": "Yukon",
+  "must": [
+   [
+    "gmc"
+   ],
+   [
+    "yukon"
+   ]
+  ],
+  "queries": [
+   "GMC Yukon",
+   "GMC Yukon 2014",
+   "GMC Yukon 2022"
+  ],
+  "priority": 432
+ },
+ {
+  "id": "gmc-acadia",
+  "kind": "car",
+  "tier": "main",
+  "rank": 333,
+  "car": "GMC Acadia",
+  "make": "gmc",
+  "model": "Acadia",
+  "must": [
+   [
+    "gmc"
+   ],
+   [
+    "acadia"
+   ]
+  ],
+  "queries": [
+   "GMC Acadia",
+   "GMC Acadia 2014",
+   "GMC Acadia 2022"
+  ],
+  "priority": 433
+ },
+ {
+  "id": "gmc-sierra",
+  "kind": "car",
+  "tier": "main",
+  "rank": 334,
+  "car": "GMC Sierra",
+  "make": "gmc",
+  "model": "Sierra",
+  "must": [
+   [
+    "gmc"
+   ],
+   [
+    "sierra"
+   ]
+  ],
+  "queries": [
+   "GMC Sierra",
+   "GMC Sierra 2014",
+   "GMC Sierra 2022"
+  ],
+  "priority": 434
+ },
+ {
+  "id": "gmc-hummer-ev",
+  "kind": "car",
+  "tier": "main",
+  "rank": 335,
+  "car": "GMC Hummer EV",
+  "make": "gmc",
+  "model": "Hummer EV",
+  "must": [
+   [
+    "gmc"
+   ],
+   [
+    "hummer"
+   ],
+   [
+    "ev"
+   ]
+  ],
+  "queries": [
+   "GMC Hummer EV",
+   "GMC Hummer EV 2014",
+   "GMC Hummer EV 2022"
+  ],
+  "priority": 435
+ },
+ {
+  "id": "gmc-canyon",
+  "kind": "car",
+  "tier": "main",
+  "rank": 336,
+  "car": "GMC Canyon",
+  "make": "gmc",
+  "model": "Canyon",
+  "must": [
+   [
+    "gmc"
+   ],
+   [
+    "canyon"
+   ]
+  ],
+  "queries": [
+   "GMC Canyon",
+   "GMC Canyon 2014",
+   "GMC Canyon 2022"
+  ],
+  "priority": 436
+ },
+ {
+  "id": "lincoln-navigator",
+  "kind": "car",
+  "tier": "main",
+  "rank": 337,
+  "car": "Lincoln Navigator",
+  "make": "lincoln",
+  "model": "Navigator",
+  "must": [
+   [
+    "lincoln"
+   ],
+   [
+    "navigator"
+   ]
+  ],
+  "queries": [
+   "Lincoln Navigator",
+   "Lincoln Navigator 2014",
+   "Lincoln Navigator 2022"
+  ],
+  "priority": 437
+ },
+ {
+  "id": "tesla-model-s",
+  "kind": "car",
+  "tier": "main",
+  "rank": 338,
+  "car": "Tesla Model S",
+  "make": "tesla",
+  "model": "Model S",
+  "must": [
+   [
+    "tesla"
+   ],
+   [
+    "model"
+   ],
+   [
+    "s"
+   ]
+  ],
+  "queries": [
+   "Tesla Model S",
+   "Tesla Model S 2014",
+   "Tesla Model S 2022"
+  ],
+  "priority": 438
+ },
+ {
+  "id": "tesla-model-x",
+  "kind": "car",
+  "tier": "main",
+  "rank": 339,
+  "car": "Tesla Model X",
+  "make": "tesla",
+  "model": "Model X",
+  "must": [
+   [
+    "tesla"
+   ],
+   [
+    "model"
+   ],
+   [
+    "x"
+   ]
+  ],
+  "queries": [
+   "Tesla Model X",
+   "Tesla Model X 2014",
+   "Tesla Model X 2022"
+  ],
+  "priority": 439
+ },
+ {
+  "id": "tesla-cybertruck",
+  "kind": "car",
+  "tier": "main",
+  "rank": 340,
+  "car": "Tesla Cybertruck",
+  "make": "tesla",
+  "model": "Cybertruck",
+  "must": [
+   [
+    "tesla"
+   ],
+   [
+    "cybertruck"
+   ]
+  ],
+  "queries": [
+   "Tesla Cybertruck",
+   "Tesla Cybertruck 2014",
+   "Tesla Cybertruck 2022"
+  ],
+  "priority": 440
+ },
+ {
+  "id": "rivian-r1t",
+  "kind": "car",
+  "tier": "main",
+  "rank": 341,
+  "car": "Rivian R1T",
+  "make": "rivian",
+  "model": "R1T",
+  "must": [
+   [
+    "rivian"
+   ],
+   [
+    "r1t"
+   ]
+  ],
+  "queries": [
+   "Rivian R1T",
+   "Rivian R1T 2014",
+   "Rivian R1T 2022"
+  ],
+  "priority": 441
+ },
+ {
+  "id": "lucid-air",
+  "kind": "car",
+  "tier": "main",
+  "rank": 342,
+  "car": "Lucid Air",
+  "make": "lucid",
+  "model": "Air",
+  "must": [
+   [
+    "lucid"
+   ],
+   [
+    "air"
+   ]
+  ],
+  "queries": [
+   "Lucid Air",
+   "Lucid Air 2014",
+   "Lucid Air 2022"
+  ],
+  "priority": 442
+ },
+ {
+  "id": "polestar-2",
+  "kind": "car",
+  "tier": "main",
+  "rank": 343,
+  "car": "Polestar 2",
+  "make": "polestar",
+  "model": "2",
+  "must": [
+   [
+    "polestar"
+   ],
+   [
+    "2"
+   ]
+  ],
+  "queries": [
+   "Polestar 2",
+   "Polestar 2 2014",
+   "Polestar 2 2022"
+  ],
+  "priority": 443
+ },
+ {
+  "id": "polestar-3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 344,
+  "car": "Polestar 3",
+  "make": "polestar",
+  "model": "3",
+  "must": [
+   [
+    "polestar"
+   ],
+   [
+    "3"
+   ]
+  ],
+  "queries": [
+   "Polestar 3",
+   "Polestar 3 2014",
+   "Polestar 3 2022"
+  ],
+  "priority": 444
+ },
+ {
+  "id": "bmw-1-series",
+  "kind": "car",
+  "tier": "main",
+  "rank": 345,
+  "car": "BMW 1 Series",
+  "make": "bmw",
+  "model": "1 Series",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "1"
+   ],
+   [
+    "series"
+   ]
+  ],
+  "queries": [
+   "BMW 1 Series",
+   "BMW 1 Series 2014",
+   "BMW 1 Series 2022"
+  ],
+  "priority": 445
+ },
+ {
+  "id": "bmw-2-series",
+  "kind": "car",
+  "tier": "main",
+  "rank": 346,
+  "car": "BMW 2 Series",
+  "make": "bmw",
+  "model": "2 Series",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "2"
+   ],
+   [
+    "series"
+   ]
+  ],
+  "queries": [
+   "BMW 2 Series",
+   "BMW 2 Series 2014",
+   "BMW 2 Series 2022"
+  ],
+  "priority": 446
+ },
+ {
+  "id": "bmw-4-series",
+  "kind": "car",
+  "tier": "main",
+  "rank": 347,
+  "car": "BMW 4 Series",
+  "make": "bmw",
+  "model": "4 Series",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "4"
+   ],
+   [
+    "series"
+   ]
+  ],
+  "queries": [
+   "BMW 4 Series",
+   "BMW 4 Series 2014",
+   "BMW 4 Series 2022"
+  ],
+  "priority": 447
+ },
+ {
+  "id": "bmw-5-series",
+  "kind": "car",
+  "tier": "main",
+  "rank": 348,
+  "car": "BMW 5 Series",
+  "make": "bmw",
+  "model": "5 Series",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "5"
+   ],
+   [
+    "series"
+   ]
+  ],
+  "queries": [
+   "BMW 5 Series",
+   "BMW 5 Series 2014",
+   "BMW 5 Series 2022"
+  ],
+  "priority": 448
+ },
+ {
+  "id": "bmw-7-series",
+  "kind": "car",
+  "tier": "main",
+  "rank": 349,
+  "car": "BMW 7 Series",
+  "make": "bmw",
+  "model": "7 Series",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "7"
+   ],
+   [
+    "series"
+   ]
+  ],
+  "queries": [
+   "BMW 7 Series",
+   "BMW 7 Series 2014",
+   "BMW 7 Series 2022"
+  ],
+  "priority": 449
+ },
+ {
+  "id": "bmw-8-series",
+  "kind": "car",
+  "tier": "main",
+  "rank": 350,
+  "car": "BMW 8 Series",
+  "make": "bmw",
+  "model": "8 Series",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "8"
+   ],
+   [
+    "series"
+   ]
+  ],
+  "queries": [
+   "BMW 8 Series",
+   "BMW 8 Series 2014",
+   "BMW 8 Series 2022"
+  ],
+  "priority": 450
+ },
+ {
+  "id": "bmw-x1",
+  "kind": "car",
+  "tier": "main",
+  "rank": 351,
+  "car": "BMW X1",
+  "make": "bmw",
+  "model": "X1",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "x1"
+   ]
+  ],
+  "queries": [
+   "BMW X1",
+   "BMW X1 2014",
+   "BMW X1 2022"
+  ],
+  "priority": 451
+ },
+ {
+  "id": "bmw-x6",
+  "kind": "car",
+  "tier": "main",
+  "rank": 352,
+  "car": "BMW X6",
+  "make": "bmw",
+  "model": "X6",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "x6"
+   ]
+  ],
+  "queries": [
+   "BMW X6",
+   "BMW X6 2014",
+   "BMW X6 2022"
+  ],
+  "priority": 452
+ },
+ {
+  "id": "bmw-x5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 353,
+  "car": "BMW X5",
+  "make": "bmw",
+  "model": "X5",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "x5"
+   ]
+  ],
+  "queries": [
+   "BMW X5",
+   "BMW X5 2014",
+   "BMW X5 2022"
+  ],
+  "priority": 453
+ },
+ {
+  "id": "bmw-x7",
+  "kind": "car",
+  "tier": "main",
+  "rank": 354,
+  "car": "BMW X7",
+  "make": "bmw",
+  "model": "X7",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "x7"
+   ]
+  ],
+  "queries": [
+   "BMW X7",
+   "BMW X7 2014",
+   "BMW X7 2022"
+  ],
+  "priority": 454
+ },
+ {
+  "id": "bmw-xm",
+  "kind": "car",
+  "tier": "main",
+  "rank": 355,
+  "car": "BMW XM",
+  "make": "bmw",
+  "model": "XM",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "xm"
+   ]
+  ],
+  "queries": [
+   "BMW XM",
+   "BMW XM 2014",
+   "BMW XM 2022"
+  ],
+  "priority": 455
+ },
+ {
+  "id": "bmw-i3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 356,
+  "car": "BMW i3",
+  "make": "bmw",
+  "model": "i3",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "i3"
+   ]
+  ],
+  "queries": [
+   "BMW i3",
+   "BMW i3 2014",
+   "BMW i3 2022"
+  ],
+  "priority": 456
+ },
+ {
+  "id": "bmw-z4",
+  "kind": "car",
+  "tier": "main",
+  "rank": 357,
+  "car": "BMW Z4",
+  "make": "bmw",
+  "model": "Z4",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "z4"
+   ]
+  ],
+  "queries": [
+   "BMW Z4",
+   "BMW Z4 2014",
+   "BMW Z4 2022"
+  ],
+  "priority": 457
+ },
+ {
+  "id": "bmw-i4",
+  "kind": "car",
+  "tier": "main",
+  "rank": 358,
+  "car": "BMW i4",
+  "make": "bmw",
+  "model": "i4",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "i4"
+   ]
+  ],
+  "queries": [
+   "BMW i4",
+   "BMW i4 2014",
+   "BMW i4 2022"
+  ],
+  "priority": 458
+ },
+ {
+  "id": "bmw-i5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 359,
+  "car": "BMW i5",
+  "make": "bmw",
+  "model": "i5",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "i5"
+   ]
+  ],
+  "queries": [
+   "BMW i5",
+   "BMW i5 2014",
+   "BMW i5 2022"
+  ],
+  "priority": 459
+ },
+ {
+  "id": "bmw-i7",
+  "kind": "car",
+  "tier": "main",
+  "rank": 360,
+  "car": "BMW i7",
+  "make": "bmw",
+  "model": "i7",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "i7"
+   ]
+  ],
+  "queries": [
+   "BMW i7",
+   "BMW i7 2014",
+   "BMW i7 2022"
+  ],
+  "priority": 460
+ },
+ {
+  "id": "bmw-ix",
+  "kind": "car",
+  "tier": "main",
+  "rank": 361,
+  "car": "BMW iX",
+  "make": "bmw",
+  "model": "iX",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "ix"
+   ]
+  ],
+  "queries": [
+   "BMW iX",
+   "BMW iX 2014",
+   "BMW iX 2022"
+  ],
+  "priority": 461
+ },
+ {
+  "id": "bmw-m2",
+  "kind": "car",
+  "tier": "main",
+  "rank": 362,
+  "car": "BMW M2",
+  "make": "bmw",
+  "model": "M2",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "m2"
+   ]
+  ],
+  "queries": [
+   "BMW M2",
+   "BMW M2 2014",
+   "BMW M2 2022"
+  ],
+  "priority": 462
+ },
+ {
+  "id": "bmw-m3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 363,
+  "car": "BMW M3",
+  "make": "bmw",
+  "model": "M3",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "m3"
+   ]
+  ],
+  "queries": [
+   "BMW M3",
+   "BMW M3 2014",
+   "BMW M3 2022"
+  ],
+  "priority": 463
+ },
+ {
+  "id": "bmw-m4",
+  "kind": "car",
+  "tier": "main",
+  "rank": 364,
+  "car": "BMW M4",
+  "make": "bmw",
+  "model": "M4",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "m4"
+   ]
+  ],
+  "queries": [
+   "BMW M4",
+   "BMW M4 2014",
+   "BMW M4 2022"
+  ],
+  "priority": 464
+ },
+ {
+  "id": "bmw-m5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 365,
+  "car": "BMW M5",
+  "make": "bmw",
+  "model": "M5",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "m5"
+   ]
+  ],
+  "queries": [
+   "BMW M5",
+   "BMW M5 2014",
+   "BMW M5 2022"
+  ],
+  "priority": 465
+ },
+ {
+  "id": "bmw-m8",
+  "kind": "car",
+  "tier": "main",
+  "rank": 366,
+  "car": "BMW M8",
+  "make": "bmw",
+  "model": "M8",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "m8"
+   ]
+  ],
+  "queries": [
+   "BMW M8",
+   "BMW M8 2014",
+   "BMW M8 2022"
+  ],
+  "priority": 466
+ },
+ {
+  "id": "bmw-2002",
+  "kind": "car",
+  "tier": "main",
+  "rank": 367,
+  "car": "BMW 2002",
+  "make": "bmw",
+  "model": "2002",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "2002"
+   ]
+  ],
+  "queries": [
+   "BMW 2002",
+   "BMW 2002 2014",
+   "BMW 2002 2022"
+  ],
+  "priority": 467
+ },
+ {
+  "id": "mercedes-benz-e-class",
+  "kind": "car",
+  "tier": "main",
+  "rank": 368,
+  "car": "Mercedes-Benz E-Class",
+  "make": "mercedes-benz",
+  "model": "E-Class",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "eclass"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz E-Class",
+   "Mercedes-Benz E-Class 2014",
+   "Mercedes-Benz E-Class 2022"
+  ],
+  "priority": 468
+ },
+ {
+  "id": "mercedes-benz-s-class",
+  "kind": "car",
+  "tier": "main",
+  "rank": 369,
+  "car": "Mercedes-Benz S-Class",
+  "make": "mercedes-benz",
+  "model": "S-Class",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "sclass"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz S-Class",
+   "Mercedes-Benz S-Class 2014",
+   "Mercedes-Benz S-Class 2022"
+  ],
+  "priority": 469
+ },
+ {
+  "id": "mercedes-benz-cls",
+  "kind": "car",
+  "tier": "main",
+  "rank": 370,
+  "car": "Mercedes-Benz CLS",
+  "make": "mercedes-benz",
+  "model": "CLS",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "cls"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz CLS",
+   "Mercedes-Benz CLS 2014",
+   "Mercedes-Benz CLS 2022"
+  ],
+  "priority": 470
+ },
+ {
+  "id": "mercedes-benz-gla",
+  "kind": "car",
+  "tier": "main",
+  "rank": 371,
+  "car": "Mercedes-Benz GLA",
+  "make": "mercedes-benz",
+  "model": "GLA",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "gla"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz GLA",
+   "Mercedes-Benz GLA 2014",
+   "Mercedes-Benz GLA 2022"
+  ],
+  "priority": 471
+ },
+ {
+  "id": "mercedes-benz-gle",
+  "kind": "car",
+  "tier": "main",
+  "rank": 372,
+  "car": "Mercedes-Benz GLE",
+  "make": "mercedes-benz",
+  "model": "GLE",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "gle"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz GLE",
+   "Mercedes-Benz GLE 2014",
+   "Mercedes-Benz GLE 2022"
+  ],
+  "priority": 472
+ },
+ {
+  "id": "mercedes-benz-g-class",
+  "kind": "car",
+  "tier": "main",
+  "rank": 373,
+  "car": "Mercedes-Benz G-Class",
+  "make": "mercedes-benz",
+  "model": "G-Class",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "gclass"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz G-Class",
+   "Mercedes-Benz G-Class 2014",
+   "Mercedes-Benz G-Class 2022"
+  ],
+  "priority": 473
+ },
+ {
+  "id": "mercedes-benz-gls",
+  "kind": "car",
+  "tier": "main",
+  "rank": 374,
+  "car": "Mercedes-Benz GLS",
+  "make": "mercedes-benz",
+  "model": "GLS",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "gls"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz GLS",
+   "Mercedes-Benz GLS 2014",
+   "Mercedes-Benz GLS 2022"
+  ],
+  "priority": 474
+ },
+ {
+  "id": "mercedes-benz-eqb",
+  "kind": "car",
+  "tier": "main",
+  "rank": 375,
+  "car": "Mercedes-Benz EQB",
+  "make": "mercedes-benz",
+  "model": "EQB",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "eqb"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz EQB",
+   "Mercedes-Benz EQB 2014",
+   "Mercedes-Benz EQB 2022"
+  ],
+  "priority": 475
+ },
+ {
+  "id": "mercedes-benz-eqe",
+  "kind": "car",
+  "tier": "main",
+  "rank": 376,
+  "car": "Mercedes-Benz EQE",
+  "make": "mercedes-benz",
+  "model": "EQE",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "eqe"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz EQE",
+   "Mercedes-Benz EQE 2014",
+   "Mercedes-Benz EQE 2022"
+  ],
+  "priority": 476
+ },
+ {
+  "id": "mercedes-benz-eqs",
+  "kind": "car",
+  "tier": "main",
+  "rank": 377,
+  "car": "Mercedes-Benz EQS",
+  "make": "mercedes-benz",
+  "model": "EQS",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "eqs"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz EQS",
+   "Mercedes-Benz EQS 2014",
+   "Mercedes-Benz EQS 2022"
+  ],
+  "priority": 477
+ },
+ {
+  "id": "mercedes-benz-sl",
+  "kind": "car",
+  "tier": "main",
+  "rank": 378,
+  "car": "Mercedes-Benz SL",
+  "make": "mercedes-benz",
+  "model": "SL",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "sl"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz SL",
+   "Mercedes-Benz SL 2014",
+   "Mercedes-Benz SL 2022"
+  ],
+  "priority": 478
+ },
+ {
+  "id": "mercedes-benz-amg-gt",
+  "kind": "car",
+  "tier": "main",
+  "rank": 379,
+  "car": "Mercedes-Benz AMG GT",
+  "make": "mercedes-benz",
+  "model": "AMG GT",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "amg"
+   ],
+   [
+    "gt"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz AMG GT",
+   "Mercedes-Benz AMG GT 2014",
+   "Mercedes-Benz AMG GT 2022"
+  ],
+  "priority": 479
+ },
+ {
+  "id": "mercedes-benz-300sl",
+  "kind": "car",
+  "tier": "main",
+  "rank": 380,
+  "car": "Mercedes-Benz 300SL",
+  "make": "mercedes-benz",
+  "model": "300SL",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "300sl"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz 300SL",
+   "Mercedes-Benz 300SL 2014",
+   "Mercedes-Benz 300SL 2022"
+  ],
+  "priority": 480
+ },
+ {
+  "id": "mercedes-benz-190e",
+  "kind": "car",
+  "tier": "main",
+  "rank": 381,
+  "car": "Mercedes-Benz 190E",
+  "make": "mercedes-benz",
+  "model": "190E",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "190e"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz 190E",
+   "Mercedes-Benz 190E 2014",
+   "Mercedes-Benz 190E 2022"
+  ],
+  "priority": 481
+ },
+ {
+  "id": "audi-a3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 382,
+  "car": "Audi A3",
+  "make": "audi",
+  "model": "A3",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "a3"
+   ]
+  ],
+  "queries": [
+   "Audi A3",
+   "Audi A3 2014",
+   "Audi A3 2022"
+  ],
+  "priority": 482
+ },
+ {
+  "id": "audi-a1",
+  "kind": "car",
+  "tier": "main",
+  "rank": 383,
+  "car": "Audi A1",
+  "make": "audi",
+  "model": "A1",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "a1"
+   ]
+  ],
+  "queries": [
+   "Audi A1",
+   "Audi A1 2014",
+   "Audi A1 2022"
+  ],
+  "priority": 483
+ },
+ {
+  "id": "audi-a5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 384,
+  "car": "Audi A5",
+  "make": "audi",
+  "model": "A5",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "a5"
+   ]
+  ],
+  "queries": [
+   "Audi A5",
+   "Audi A5 2014",
+   "Audi A5 2022"
+  ],
+  "priority": 484
+ },
+ {
+  "id": "audi-a7",
+  "kind": "car",
+  "tier": "main",
+  "rank": 385,
+  "car": "Audi A7",
+  "make": "audi",
+  "model": "A7",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "a7"
+   ]
+  ],
+  "queries": [
+   "Audi A7",
+   "Audi A7 2014",
+   "Audi A7 2022"
+  ],
+  "priority": 485
+ },
+ {
+  "id": "audi-a6",
+  "kind": "car",
+  "tier": "main",
+  "rank": 386,
+  "car": "Audi A6",
+  "make": "audi",
+  "model": "A6",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "a6"
+   ]
+  ],
+  "queries": [
+   "Audi A6",
+   "Audi A6 2014",
+   "Audi A6 2022"
+  ],
+  "priority": 486
+ },
+ {
+  "id": "audi-a8",
+  "kind": "car",
+  "tier": "main",
+  "rank": 387,
+  "car": "Audi A8",
+  "make": "audi",
+  "model": "A8",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "a8"
+   ]
+  ],
+  "queries": [
+   "Audi A8",
+   "Audi A8 2014",
+   "Audi A8 2022"
+  ],
+  "priority": 487
+ },
+ {
+  "id": "audi-q3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 388,
+  "car": "Audi Q3",
+  "make": "audi",
+  "model": "Q3",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "q3"
+   ]
+  ],
+  "queries": [
+   "Audi Q3",
+   "Audi Q3 2014",
+   "Audi Q3 2022"
+  ],
+  "priority": 488
+ },
+ {
+  "id": "audi-q2",
+  "kind": "car",
+  "tier": "main",
+  "rank": 389,
+  "car": "Audi Q2",
+  "make": "audi",
+  "model": "Q2",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "q2"
+   ]
+  ],
+  "queries": [
+   "Audi Q2",
+   "Audi Q2 2014",
+   "Audi Q2 2022"
+  ],
+  "priority": 489
+ },
+ {
+  "id": "audi-q7",
+  "kind": "car",
+  "tier": "main",
+  "rank": 390,
+  "car": "Audi Q7",
+  "make": "audi",
+  "model": "Q7",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "q7"
+   ]
+  ],
+  "queries": [
+   "Audi Q7",
+   "Audi Q7 2014",
+   "Audi Q7 2022"
+  ],
+  "priority": 490
+ },
+ {
+  "id": "audi-q8",
+  "kind": "car",
+  "tier": "main",
+  "rank": 391,
+  "car": "Audi Q8",
+  "make": "audi",
+  "model": "Q8",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "q8"
+   ]
+  ],
+  "queries": [
+   "Audi Q8",
+   "Audi Q8 2014",
+   "Audi Q8 2022"
+  ],
+  "priority": 491
+ },
+ {
+  "id": "audi-tt",
+  "kind": "car",
+  "tier": "main",
+  "rank": 392,
+  "car": "Audi TT",
+  "make": "audi",
+  "model": "TT",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "tt"
+   ]
+  ],
+  "queries": [
+   "Audi TT",
+   "Audi TT 2014",
+   "Audi TT 2022"
+  ],
+  "priority": 492
+ },
+ {
+  "id": "audi-rs3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 393,
+  "car": "Audi RS3",
+  "make": "audi",
+  "model": "RS3",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "rs3"
+   ]
+  ],
+  "queries": [
+   "Audi RS3",
+   "Audi RS3 2014",
+   "Audi RS3 2022"
+  ],
+  "priority": 493
+ },
+ {
+  "id": "audi-r8",
+  "kind": "car",
+  "tier": "main",
+  "rank": 394,
+  "car": "Audi R8",
+  "make": "audi",
+  "model": "R8",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "r8"
+   ]
+  ],
+  "queries": [
+   "Audi R8",
+   "Audi R8 2014",
+   "Audi R8 2022"
+  ],
+  "priority": 494
+ },
+ {
+  "id": "audi-rs6",
+  "kind": "car",
+  "tier": "main",
+  "rank": 395,
+  "car": "Audi RS6",
+  "make": "audi",
+  "model": "RS6",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "rs6"
+   ]
+  ],
+  "queries": [
+   "Audi RS6",
+   "Audi RS6 2014",
+   "Audi RS6 2022"
+  ],
+  "priority": 495
+ },
+ {
+  "id": "audi-e-tron",
+  "kind": "car",
+  "tier": "main",
+  "rank": 396,
+  "car": "Audi e-tron",
+  "make": "audi",
+  "model": "e-tron",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "etron"
+   ]
+  ],
+  "queries": [
+   "Audi e-tron",
+   "Audi e-tron 2014",
+   "Audi e-tron 2022"
+  ],
+  "priority": 496
+ },
+ {
+  "id": "audi-e-tron-gt",
+  "kind": "car",
+  "tier": "main",
+  "rank": 397,
+  "car": "Audi e-tron GT",
+  "make": "audi",
+  "model": "e-tron GT",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "etron"
+   ],
+   [
+    "gt"
+   ]
+  ],
+  "queries": [
+   "Audi e-tron GT",
+   "Audi e-tron GT 2014",
+   "Audi e-tron GT 2022"
+  ],
+  "priority": 497
+ },
+ {
+  "id": "audi-q4-e-tron",
+  "kind": "car",
+  "tier": "main",
+  "rank": 398,
+  "car": "Audi Q4 e-tron",
+  "make": "audi",
+  "model": "Q4 e-tron",
+  "must": [
+   [
+    "audi"
+   ],
+   [
+    "q4"
+   ],
+   [
+    "etron"
+   ]
+  ],
+  "queries": [
+   "Audi Q4 e-tron",
+   "Audi Q4 e-tron 2014",
+   "Audi Q4 e-tron 2022"
+  ],
+  "priority": 498
+ },
+ {
+  "id": "volkswagen-golf-r",
+  "kind": "car",
+  "tier": "main",
+  "rank": 399,
+  "car": "Volkswagen Golf R",
+  "make": "volkswagen",
+  "model": "Golf R",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "golf"
+   ],
+   [
+    "r"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Golf R",
+   "Volkswagen Golf R 2014",
+   "Volkswagen Golf R 2022"
+  ],
+  "priority": 499
+ },
+ {
+  "id": "volkswagen-golf-gti",
+  "kind": "car",
+  "tier": "main",
+  "rank": 400,
+  "car": "Volkswagen Golf GTI",
+  "make": "volkswagen",
+  "model": "Golf GTI",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "golf"
+   ],
+   [
+    "gti"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Golf GTI",
+   "Volkswagen Golf GTI 2014",
+   "Volkswagen Golf GTI 2022"
+  ],
+  "priority": 500
+ },
+ {
+  "id": "volkswagen-arteon",
+  "kind": "car",
+  "tier": "main",
+  "rank": 401,
+  "car": "Volkswagen Arteon",
+  "make": "volkswagen",
+  "model": "Arteon",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "arteon"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Arteon",
+   "Volkswagen Arteon 2014",
+   "Volkswagen Arteon 2022"
+  ],
+  "priority": 501
+ },
+ {
+  "id": "volkswagen-touareg",
+  "kind": "car",
+  "tier": "main",
+  "rank": 402,
+  "car": "Volkswagen Touareg",
+  "make": "volkswagen",
+  "model": "Touareg",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "touareg"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Touareg",
+   "Volkswagen Touareg 2014",
+   "Volkswagen Touareg 2022"
+  ],
+  "priority": 502
+ },
+ {
+  "id": "volkswagen-jetta",
+  "kind": "car",
+  "tier": "main",
+  "rank": 403,
+  "car": "Volkswagen Jetta",
+  "make": "volkswagen",
+  "model": "Jetta",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "jetta"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Jetta",
+   "Volkswagen Jetta 2014",
+   "Volkswagen Jetta 2022"
+  ],
+  "priority": 503
+ },
+ {
+  "id": "volkswagen-id-3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 404,
+  "car": "Volkswagen ID.3",
+  "make": "volkswagen",
+  "model": "ID.3",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "id.3"
+   ]
+  ],
+  "queries": [
+   "Volkswagen ID.3",
+   "Volkswagen ID.3 2014",
+   "Volkswagen ID.3 2022"
+  ],
+  "priority": 504
+ },
+ {
+  "id": "volkswagen-id-6",
+  "kind": "car",
+  "tier": "main",
+  "rank": 405,
+  "car": "Volkswagen ID.6",
+  "make": "volkswagen",
+  "model": "ID.6",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "id.6"
+   ]
+  ],
+  "queries": [
+   "Volkswagen ID.6",
+   "Volkswagen ID.6 2014",
+   "Volkswagen ID.6 2022"
+  ],
+  "priority": 505
+ },
+ {
+  "id": "volkswagen-id-buzz",
+  "kind": "car",
+  "tier": "main",
+  "rank": 406,
+  "car": "Volkswagen ID.Buzz",
+  "make": "volkswagen",
+  "model": "ID.Buzz",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "id.buzz"
+   ]
+  ],
+  "queries": [
+   "Volkswagen ID.Buzz",
+   "Volkswagen ID.Buzz 2014",
+   "Volkswagen ID.Buzz 2022"
+  ],
+  "priority": 506
+ },
+ {
+  "id": "volkswagen-amarok",
+  "kind": "car",
+  "tier": "main",
+  "rank": 407,
+  "car": "Volkswagen Amarok",
+  "make": "volkswagen",
+  "model": "Amarok",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "amarok"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Amarok",
+   "Volkswagen Amarok 2014",
+   "Volkswagen Amarok 2022"
+  ],
+  "priority": 507
+ },
+ {
+  "id": "volkswagen-phaeton",
+  "kind": "car",
+  "tier": "main",
+  "rank": 408,
+  "car": "Volkswagen Phaeton",
+  "make": "volkswagen",
+  "model": "Phaeton",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "phaeton"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Phaeton",
+   "Volkswagen Phaeton 2014",
+   "Volkswagen Phaeton 2022"
+  ],
+  "priority": 508
+ },
+ {
+  "id": "volkswagen-scirocco",
+  "kind": "car",
+  "tier": "main",
+  "rank": 409,
+  "car": "Volkswagen Scirocco",
+  "make": "volkswagen",
+  "model": "Scirocco",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "scirocco"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Scirocco",
+   "Volkswagen Scirocco 2014",
+   "Volkswagen Scirocco 2022"
+  ],
+  "priority": 509
+ },
+ {
+  "id": "volvo-850",
+  "kind": "car",
+  "tier": "main",
+  "rank": 410,
+  "car": "Volvo 850",
+  "make": "volvo",
+  "model": "850",
+  "must": [
+   [
+    "volvo"
+   ],
+   [
+    "850"
+   ]
+  ],
+  "queries": [
+   "Volvo 850",
+   "Volvo 850 2014",
+   "Volvo 850 2022"
+  ],
+  "priority": 510
+ },
+ {
+  "id": "volvo-s60",
+  "kind": "car",
+  "tier": "main",
+  "rank": 411,
+  "car": "Volvo S60",
+  "make": "volvo",
+  "model": "S60",
+  "must": [
+   [
+    "volvo"
+   ],
+   [
+    "s60"
+   ]
+  ],
+  "queries": [
+   "Volvo S60",
+   "Volvo S60 2014",
+   "Volvo S60 2022"
+  ],
+  "priority": 511
+ },
+ {
+  "id": "volvo-s90",
+  "kind": "car",
+  "tier": "main",
+  "rank": 412,
+  "car": "Volvo S90",
+  "make": "volvo",
+  "model": "S90",
+  "must": [
+   [
+    "volvo"
+   ],
+   [
+    "s90"
+   ]
+  ],
+  "queries": [
+   "Volvo S90",
+   "Volvo S90 2014",
+   "Volvo S90 2022"
+  ],
+  "priority": 512
+ },
+ {
+  "id": "volvo-v60",
+  "kind": "car",
+  "tier": "main",
+  "rank": 413,
+  "car": "Volvo V60",
+  "make": "volvo",
+  "model": "V60",
+  "must": [
+   [
+    "volvo"
+   ],
+   [
+    "v60"
+   ]
+  ],
+  "queries": [
+   "Volvo V60",
+   "Volvo V60 2014",
+   "Volvo V60 2022"
+  ],
+  "priority": 513
+ },
+ {
+  "id": "volvo-xc40",
+  "kind": "car",
+  "tier": "main",
+  "rank": 414,
+  "car": "Volvo XC40",
+  "make": "volvo",
+  "model": "XC40",
+  "must": [
+   [
+    "volvo"
+   ],
+   [
+    "xc40"
+   ]
+  ],
+  "queries": [
+   "Volvo XC40",
+   "Volvo XC40 2014",
+   "Volvo XC40 2022"
+  ],
+  "priority": 514
+ },
+ {
+  "id": "volvo-xc60",
+  "kind": "car",
+  "tier": "main",
+  "rank": 415,
+  "car": "Volvo XC60",
+  "make": "volvo",
+  "model": "XC60",
+  "must": [
+   [
+    "volvo"
+   ],
+   [
+    "xc60"
+   ]
+  ],
+  "queries": [
+   "Volvo XC60",
+   "Volvo XC60 2014",
+   "Volvo XC60 2022"
+  ],
+  "priority": 515
+ },
+ {
+  "id": "volvo-xc90",
+  "kind": "car",
+  "tier": "main",
+  "rank": 416,
+  "car": "Volvo XC90",
+  "make": "volvo",
+  "model": "XC90",
+  "must": [
+   [
+    "volvo"
+   ],
+   [
+    "xc90"
+   ]
+  ],
+  "queries": [
+   "Volvo XC90",
+   "Volvo XC90 2014",
+   "Volvo XC90 2022"
+  ],
+  "priority": 516
+ },
+ {
+  "id": "volvo-c40",
+  "kind": "car",
+  "tier": "main",
+  "rank": 417,
+  "car": "Volvo C40",
+  "make": "volvo",
+  "model": "C40",
+  "must": [
+   [
+    "volvo"
+   ],
+   [
+    "c40"
+   ]
+  ],
+  "queries": [
+   "Volvo C40",
+   "Volvo C40 2014",
+   "Volvo C40 2022"
+  ],
+  "priority": 517
+ },
+ {
+  "id": "volvo-ex30",
+  "kind": "car",
+  "tier": "main",
+  "rank": 418,
+  "car": "Volvo EX30",
+  "make": "volvo",
+  "model": "EX30",
+  "must": [
+   [
+    "volvo"
+   ],
+   [
+    "ex30"
+   ]
+  ],
+  "queries": [
+   "Volvo EX30",
+   "Volvo EX30 2014",
+   "Volvo EX30 2022"
+  ],
+  "priority": 518
+ },
+ {
+  "id": "saab-900",
+  "kind": "car",
+  "tier": "main",
+  "rank": 419,
+  "car": "Saab 900",
+  "make": "saab",
+  "model": "900",
+  "must": [
+   [
+    "saab"
+   ],
+   [
+    "900"
+   ]
+  ],
+  "queries": [
+   "Saab 900",
+   "Saab 900 2014",
+   "Saab 900 2022"
+  ],
+  "priority": 519
+ },
+ {
+  "id": "saab-9-3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 420,
+  "car": "Saab 9-3",
+  "make": "saab",
+  "model": "9-3",
+  "must": [
+   [
+    "saab"
+   ],
+   [
+    "93"
+   ]
+  ],
+  "queries": [
+   "Saab 9-3",
+   "Saab 9-3 2014",
+   "Saab 9-3 2022"
+  ],
+  "priority": 520
+ },
+ {
+  "id": "peugeot-205",
+  "kind": "car",
+  "tier": "main",
+  "rank": 421,
+  "car": "Peugeot 205",
+  "make": "peugeot",
+  "model": "205",
+  "must": [
+   [
+    "peugeot"
+   ],
+   [
+    "205"
+   ]
+  ],
+  "queries": [
+   "Peugeot 205",
+   "Peugeot 205 2014",
+   "Peugeot 205 2022"
+  ],
+  "priority": 521
+ },
+ {
+  "id": "peugeot-308",
+  "kind": "car",
+  "tier": "main",
+  "rank": 422,
+  "car": "Peugeot 308",
+  "make": "peugeot",
+  "model": "308",
+  "must": [
+   [
+    "peugeot"
+   ],
+   [
+    "308"
+   ]
+  ],
+  "queries": [
+   "Peugeot 308",
+   "Peugeot 308 2014",
+   "Peugeot 308 2022"
+  ],
+  "priority": 522
+ },
+ {
+  "id": "peugeot-508",
+  "kind": "car",
+  "tier": "main",
+  "rank": 423,
+  "car": "Peugeot 508",
+  "make": "peugeot",
+  "model": "508",
+  "must": [
+   [
+    "peugeot"
+   ],
+   [
+    "508"
+   ]
+  ],
+  "queries": [
+   "Peugeot 508",
+   "Peugeot 508 2014",
+   "Peugeot 508 2022"
+  ],
+  "priority": 523
+ },
+ {
+  "id": "peugeot-3008",
+  "kind": "car",
+  "tier": "main",
+  "rank": 424,
+  "car": "Peugeot 3008",
+  "make": "peugeot",
+  "model": "3008",
+  "must": [
+   [
+    "peugeot"
+   ],
+   [
+    "3008"
+   ]
+  ],
+  "queries": [
+   "Peugeot 3008",
+   "Peugeot 3008 2014",
+   "Peugeot 3008 2022"
+  ],
+  "priority": 524
+ },
+ {
+  "id": "peugeot-5008",
+  "kind": "car",
+  "tier": "main",
+  "rank": 425,
+  "car": "Peugeot 5008",
+  "make": "peugeot",
+  "model": "5008",
+  "must": [
+   [
+    "peugeot"
+   ],
+   [
+    "5008"
+   ]
+  ],
+  "queries": [
+   "Peugeot 5008",
+   "Peugeot 5008 2014",
+   "Peugeot 5008 2022"
+  ],
+  "priority": 525
+ },
+ {
+  "id": "citroen-c1",
+  "kind": "car",
+  "tier": "main",
+  "rank": 426,
+  "car": "Citroen C1",
+  "make": "citroen",
+  "model": "C1",
+  "must": [
+   [
+    "citroen",
+    "citro\u00ebn"
+   ],
+   [
+    "c1"
+   ]
+  ],
+  "queries": [
+   "Citroen C1",
+   "Citroen C1 2014",
+   "Citroen C1 2022"
+  ],
+  "priority": 526
+ },
+ {
+  "id": "citroen-c4",
+  "kind": "car",
+  "tier": "main",
+  "rank": 427,
+  "car": "Citroen C4",
+  "make": "citroen",
+  "model": "C4",
+  "must": [
+   [
+    "citroen",
+    "citro\u00ebn"
+   ],
+   [
+    "c4"
+   ]
+  ],
+  "queries": [
+   "Citroen C4",
+   "Citroen C4 2014",
+   "Citroen C4 2022"
+  ],
+  "priority": 527
+ },
+ {
+  "id": "citroen-c5-aircross",
+  "kind": "car",
+  "tier": "main",
+  "rank": 428,
+  "car": "Citroen C5 Aircross",
+  "make": "citroen",
+  "model": "C5 Aircross",
+  "must": [
+   [
+    "citroen",
+    "citro\u00ebn"
+   ],
+   [
+    "c5"
+   ],
+   [
+    "aircross"
+   ]
+  ],
+  "queries": [
+   "Citroen C5 Aircross",
+   "Citroen C5 Aircross 2014",
+   "Citroen C5 Aircross 2022"
+  ],
+  "priority": 528
+ },
+ {
+  "id": "citroen-ds3",
+  "kind": "car",
+  "tier": "main",
+  "rank": 429,
+  "car": "Citroen DS3",
+  "make": "citroen",
+  "model": "DS3",
+  "must": [
+   [
+    "citroen",
+    "citro\u00ebn"
+   ],
+   [
+    "ds3"
+   ]
+  ],
+  "queries": [
+   "Citroen DS3",
+   "Citroen DS3 2014",
+   "Citroen DS3 2022"
+  ],
+  "priority": 529
+ },
+ {
+  "id": "citroen-ami",
+  "kind": "car",
+  "tier": "main",
+  "rank": 430,
+  "car": "Citroen Ami",
+  "make": "citroen",
+  "model": "Ami",
+  "must": [
+   [
+    "citroen",
+    "citro\u00ebn"
+   ],
+   [
+    "ami"
+   ]
+  ],
+  "queries": [
+   "Citroen Ami",
+   "Citroen Ami 2014",
+   "Citroen Ami 2022"
+  ],
+  "priority": 530
+ },
+ {
+  "id": "renault-megane",
+  "kind": "car",
+  "tier": "main",
+  "rank": 431,
+  "car": "Renault Megane",
+  "make": "renault",
+  "model": "Megane",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "megane"
+   ]
+  ],
+  "queries": [
+   "Renault Megane",
+   "Renault Megane 2014",
+   "Renault Megane 2022"
+  ],
+  "priority": 531
+ },
+ {
+  "id": "renault-kadjar",
+  "kind": "car",
+  "tier": "main",
+  "rank": 432,
+  "car": "Renault Kadjar",
+  "make": "renault",
+  "model": "Kadjar",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "kadjar"
+   ]
+  ],
+  "queries": [
+   "Renault Kadjar",
+   "Renault Kadjar 2014",
+   "Renault Kadjar 2022"
+  ],
+  "priority": 532
+ },
+ {
+  "id": "renault-koleos",
+  "kind": "car",
+  "tier": "main",
+  "rank": 433,
+  "car": "Renault Koleos",
+  "make": "renault",
+  "model": "Koleos",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "koleos"
+   ]
+  ],
+  "queries": [
+   "Renault Koleos",
+   "Renault Koleos 2014",
+   "Renault Koleos 2022"
+  ],
+  "priority": 533
+ },
+ {
+  "id": "renault-talisman",
+  "kind": "car",
+  "tier": "main",
+  "rank": 434,
+  "car": "Renault Talisman",
+  "make": "renault",
+  "model": "Talisman",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "talisman"
+   ]
+  ],
+  "queries": [
+   "Renault Talisman",
+   "Renault Talisman 2014",
+   "Renault Talisman 2022"
+  ],
+  "priority": 534
+ },
+ {
+  "id": "renault-zoe",
+  "kind": "car",
+  "tier": "main",
+  "rank": 435,
+  "car": "Renault Zoe",
+  "make": "renault",
+  "model": "Zoe",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "zoe"
+   ]
+  ],
+  "queries": [
+   "Renault Zoe",
+   "Renault Zoe 2014",
+   "Renault Zoe 2022"
+  ],
+  "priority": 535
+ },
+ {
+  "id": "renault-twingo",
+  "kind": "car",
+  "tier": "main",
+  "rank": 436,
+  "car": "Renault Twingo",
+  "make": "renault",
+  "model": "Twingo",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "twingo"
+   ]
+  ],
+  "queries": [
+   "Renault Twingo",
+   "Renault Twingo 2014",
+   "Renault Twingo 2022"
+  ],
+  "priority": 536
+ },
+ {
+  "id": "renault-scenic",
+  "kind": "car",
+  "tier": "main",
+  "rank": 437,
+  "car": "Renault Scenic",
+  "make": "renault",
+  "model": "Scenic",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "scenic"
+   ]
+  ],
+  "queries": [
+   "Renault Scenic",
+   "Renault Scenic 2014",
+   "Renault Scenic 2022"
+  ],
+  "priority": 537
+ },
+ {
+  "id": "renault-espace",
+  "kind": "car",
+  "tier": "main",
+  "rank": 438,
+  "car": "Renault Espace",
+  "make": "renault",
+  "model": "Espace",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "espace"
+   ]
+  ],
+  "queries": [
+   "Renault Espace",
+   "Renault Espace 2014",
+   "Renault Espace 2022"
+  ],
+  "priority": 538
+ },
+ {
+  "id": "renault-austral",
+  "kind": "car",
+  "tier": "main",
+  "rank": 439,
+  "car": "Renault Austral",
+  "make": "renault",
+  "model": "Austral",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "austral"
+   ]
+  ],
+  "queries": [
+   "Renault Austral",
+   "Renault Austral 2014",
+   "Renault Austral 2022"
+  ],
+  "priority": 539
+ },
+ {
+  "id": "renault-arkana",
+  "kind": "car",
+  "tier": "main",
+  "rank": 440,
+  "car": "Renault Arkana",
+  "make": "renault",
+  "model": "Arkana",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "arkana"
+   ]
+  ],
+  "queries": [
+   "Renault Arkana",
+   "Renault Arkana 2014",
+   "Renault Arkana 2022"
+  ],
+  "priority": 540
+ },
+ {
+  "id": "renault-logan",
+  "kind": "car",
+  "tier": "main",
+  "rank": 441,
+  "car": "Renault Logan",
+  "make": "renault",
+  "model": "Logan",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "logan"
+   ]
+  ],
+  "queries": [
+   "Renault Logan",
+   "Renault Logan 2014",
+   "Renault Logan 2022"
+  ],
+  "priority": 541
+ },
+ {
+  "id": "renault-duster",
+  "kind": "car",
+  "tier": "main",
+  "rank": 442,
+  "car": "Renault Duster",
+  "make": "renault",
+  "model": "Duster",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "duster"
+   ]
+  ],
+  "queries": [
+   "Renault Duster",
+   "Renault Duster 2014",
+   "Renault Duster 2022"
+  ],
+  "priority": 542
+ },
+ {
+  "id": "fiat-500",
+  "kind": "car",
+  "tier": "main",
+  "rank": 443,
+  "car": "Fiat 500",
+  "make": "fiat",
+  "model": "500",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "500"
+   ]
+  ],
+  "queries": [
+   "Fiat 500",
+   "Fiat 500 2014",
+   "Fiat 500 2022"
+  ],
+  "priority": 543
+ },
+ {
+  "id": "fiat-500x",
+  "kind": "car",
+  "tier": "main",
+  "rank": 444,
+  "car": "Fiat 500X",
+  "make": "fiat",
+  "model": "500X",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "500x"
+   ]
+  ],
+  "queries": [
+   "Fiat 500X",
+   "Fiat 500X 2014",
+   "Fiat 500X 2022"
+  ],
+  "priority": 544
+ },
+ {
+  "id": "fiat-tipo",
+  "kind": "car",
+  "tier": "main",
+  "rank": 445,
+  "car": "Fiat Tipo",
+  "make": "fiat",
+  "model": "Tipo",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "tipo"
+   ]
+  ],
+  "queries": [
+   "Fiat Tipo",
+   "Fiat Tipo 2014",
+   "Fiat Tipo 2022"
+  ],
+  "priority": 545
+ },
+ {
+  "id": "fiat-panda",
+  "kind": "car",
+  "tier": "main",
+  "rank": 446,
+  "car": "Fiat Panda",
+  "make": "fiat",
+  "model": "Panda",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "panda"
+   ]
+  ],
+  "queries": [
+   "Fiat Panda",
+   "Fiat Panda 2014",
+   "Fiat Panda 2022"
+  ],
+  "priority": 546
+ },
+ {
+  "id": "fiat-punto",
+  "kind": "car",
+  "tier": "main",
+  "rank": 447,
+  "car": "Fiat Punto",
+  "make": "fiat",
+  "model": "Punto",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "punto"
+   ]
+  ],
+  "queries": [
+   "Fiat Punto",
+   "Fiat Punto 2014",
+   "Fiat Punto 2022"
+  ],
+  "priority": 547
+ },
+ {
+  "id": "fiat-124-spider",
+  "kind": "car",
+  "tier": "main",
+  "rank": 448,
+  "car": "Fiat 124 Spider",
+  "make": "fiat",
+  "model": "124 Spider",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "124"
+   ],
+   [
+    "spider"
+   ]
+  ],
+  "queries": [
+   "Fiat 124 Spider",
+   "Fiat 124 Spider 2014",
+   "Fiat 124 Spider 2022"
+  ],
+  "priority": 548
+ },
+ {
+  "id": "fiat-doblo",
+  "kind": "car",
+  "tier": "main",
+  "rank": 449,
+  "car": "Fiat Doblo",
+  "make": "fiat",
+  "model": "Doblo",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "doblo"
+   ]
+  ],
+  "queries": [
+   "Fiat Doblo",
+   "Fiat Doblo 2014",
+   "Fiat Doblo 2022"
+  ],
+  "priority": 549
+ },
+ {
+  "id": "alfa-romeo-giulia",
+  "kind": "car",
+  "tier": "main",
+  "rank": 450,
+  "car": "Alfa Romeo Giulia",
+  "make": "alfa romeo",
+  "model": "Giulia",
+  "must": [
+   [
+    "alfa romeo",
+    "alfa"
+   ],
+   [
+    "giulia"
+   ]
+  ],
+  "queries": [
+   "Alfa Romeo Giulia",
+   "Alfa Romeo Giulia 2014",
+   "Alfa Romeo Giulia 2022"
+  ],
+  "priority": 550
+ },
+ {
+  "id": "alfa-romeo-stelvio",
+  "kind": "car",
+  "tier": "main",
+  "rank": 451,
+  "car": "Alfa Romeo Stelvio",
+  "make": "alfa romeo",
+  "model": "Stelvio",
+  "must": [
+   [
+    "alfa romeo",
+    "alfa"
+   ],
+   [
+    "stelvio"
+   ]
+  ],
+  "queries": [
+   "Alfa Romeo Stelvio",
+   "Alfa Romeo Stelvio 2014",
+   "Alfa Romeo Stelvio 2022"
+  ],
+  "priority": 551
+ },
+ {
+  "id": "alfa-romeo-giulietta",
+  "kind": "car",
+  "tier": "main",
+  "rank": 452,
+  "car": "Alfa Romeo Giulietta",
+  "make": "alfa romeo",
+  "model": "Giulietta",
+  "must": [
+   [
+    "alfa romeo",
+    "alfa"
+   ],
+   [
+    "giulietta"
+   ]
+  ],
+  "queries": [
+   "Alfa Romeo Giulietta",
+   "Alfa Romeo Giulietta 2014",
+   "Alfa Romeo Giulietta 2022"
+  ],
+  "priority": 552
+ },
+ {
+  "id": "alfa-romeo-mito",
+  "kind": "car",
+  "tier": "main",
+  "rank": 453,
+  "car": "Alfa Romeo MiTo",
+  "make": "alfa romeo",
+  "model": "MiTo",
+  "must": [
+   [
+    "alfa romeo",
+    "alfa"
+   ],
+   [
+    "mito"
+   ]
+  ],
+  "queries": [
+   "Alfa Romeo MiTo",
+   "Alfa Romeo MiTo 2014",
+   "Alfa Romeo MiTo 2022"
+  ],
+  "priority": 553
+ },
+ {
+  "id": "alfa-romeo-156",
+  "kind": "car",
+  "tier": "main",
+  "rank": 454,
+  "car": "Alfa Romeo 156",
+  "make": "alfa romeo",
+  "model": "156",
+  "must": [
+   [
+    "alfa romeo",
+    "alfa"
+   ],
+   [
+    "156"
+   ]
+  ],
+  "queries": [
+   "Alfa Romeo 156",
+   "Alfa Romeo 156 2014",
+   "Alfa Romeo 156 2022"
+  ],
+  "priority": 554
+ },
+ {
+  "id": "alfa-romeo-4c",
+  "kind": "car",
+  "tier": "main",
+  "rank": 455,
+  "car": "Alfa Romeo 4C",
+  "make": "alfa romeo",
+  "model": "4C",
+  "must": [
+   [
+    "alfa romeo",
+    "alfa"
+   ],
+   [
+    "4c"
+   ]
+  ],
+  "queries": [
+   "Alfa Romeo 4C",
+   "Alfa Romeo 4C 2014",
+   "Alfa Romeo 4C 2022"
+  ],
+  "priority": 555
+ },
+ {
+  "id": "alfa-romeo-159",
+  "kind": "car",
+  "tier": "main",
+  "rank": 456,
+  "car": "Alfa Romeo 159",
+  "make": "alfa romeo",
+  "model": "159",
+  "must": [
+   [
+    "alfa romeo",
+    "alfa"
+   ],
+   [
+    "159"
+   ]
+  ],
+  "queries": [
+   "Alfa Romeo 159",
+   "Alfa Romeo 159 2014",
+   "Alfa Romeo 159 2022"
+  ],
+  "priority": 556
+ },
+ {
+  "id": "alfa-romeo-brera",
+  "kind": "car",
+  "tier": "main",
+  "rank": 457,
+  "car": "Alfa Romeo Brera",
+  "make": "alfa romeo",
+  "model": "Brera",
+  "must": [
+   [
+    "alfa romeo",
+    "alfa"
+   ],
+   [
+    "brera"
+   ]
+  ],
+  "queries": [
+   "Alfa Romeo Brera",
+   "Alfa Romeo Brera 2014",
+   "Alfa Romeo Brera 2022"
+  ],
+  "priority": 557
+ },
+ {
+  "id": "alfa-romeo-tonale",
+  "kind": "car",
+  "tier": "main",
+  "rank": 458,
+  "car": "Alfa Romeo Tonale",
+  "make": "alfa romeo",
+  "model": "Tonale",
+  "must": [
+   [
+    "alfa romeo",
+    "alfa"
+   ],
+   [
+    "tonale"
+   ]
+  ],
+  "queries": [
+   "Alfa Romeo Tonale",
+   "Alfa Romeo Tonale 2014",
+   "Alfa Romeo Tonale 2022"
+  ],
+  "priority": 558
+ },
+ {
+  "id": "lancia-delta-integrale",
+  "kind": "car",
+  "tier": "main",
+  "rank": 459,
+  "car": "Lancia Delta Integrale",
+  "make": "lancia",
+  "model": "Delta Integrale",
+  "must": [
+   [
+    "lancia"
+   ],
+   [
+    "delta"
+   ],
+   [
+    "integrale"
+   ]
+  ],
+  "queries": [
+   "Lancia Delta Integrale",
+   "Lancia Delta Integrale 2014",
+   "Lancia Delta Integrale 2022"
+  ],
+  "priority": 559
+ },
+ {
+  "id": "lancia-stratos",
+  "kind": "car",
+  "tier": "main",
+  "rank": 460,
+  "car": "Lancia Stratos",
+  "make": "lancia",
+  "model": "Stratos",
+  "must": [
+   [
+    "lancia"
+   ],
+   [
+    "stratos"
+   ]
+  ],
+  "queries": [
+   "Lancia Stratos",
+   "Lancia Stratos 2014",
+   "Lancia Stratos 2022"
+  ],
+  "priority": 560
+ },
+ {
+  "id": "seat-leon",
+  "kind": "car",
+  "tier": "main",
+  "rank": 461,
+  "car": "Seat Leon",
+  "make": "seat",
+  "model": "Leon",
+  "must": [
+   [
+    "seat"
+   ],
+   [
+    "leon"
+   ]
+  ],
+  "queries": [
+   "Seat Leon",
+   "Seat Leon 2014",
+   "Seat Leon 2022"
+  ],
+  "priority": 561
+ },
+ {
+  "id": "seat-arona",
+  "kind": "car",
+  "tier": "main",
+  "rank": 462,
+  "car": "Seat Arona",
+  "make": "seat",
+  "model": "Arona",
+  "must": [
+   [
+    "seat"
+   ],
+   [
+    "arona"
+   ]
+  ],
+  "queries": [
+   "Seat Arona",
+   "Seat Arona 2014",
+   "Seat Arona 2022"
+  ],
+  "priority": 562
+ },
+ {
+  "id": "seat-ateca",
+  "kind": "car",
+  "tier": "main",
+  "rank": 463,
+  "car": "Seat Ateca",
+  "make": "seat",
+  "model": "Ateca",
+  "must": [
+   [
+    "seat"
+   ],
+   [
+    "ateca"
+   ]
+  ],
+  "queries": [
+   "Seat Ateca",
+   "Seat Ateca 2014",
+   "Seat Ateca 2022"
+  ],
+  "priority": 563
+ },
+ {
+  "id": "cupra-formentor",
+  "kind": "car",
+  "tier": "main",
+  "rank": 464,
+  "car": "Cupra Formentor",
+  "make": "cupra",
+  "model": "Formentor",
+  "must": [
+   [
+    "cupra"
+   ],
+   [
+    "formentor"
+   ]
+  ],
+  "queries": [
+   "Cupra Formentor",
+   "Cupra Formentor 2014",
+   "Cupra Formentor 2022"
+  ],
+  "priority": 564
+ },
+ {
+  "id": "cupra-born",
+  "kind": "car",
+  "tier": "main",
+  "rank": 465,
+  "car": "Cupra Born",
+  "make": "cupra",
+  "model": "Born",
+  "must": [
+   [
+    "cupra"
+   ],
+   [
+    "born"
+   ]
+  ],
+  "queries": [
+   "Cupra Born",
+   "Cupra Born 2014",
+   "Cupra Born 2022"
+  ],
+  "priority": 565
+ },
+ {
+  "id": "skoda-superb",
+  "kind": "car",
+  "tier": "main",
+  "rank": 466,
+  "car": "Skoda Superb",
+  "make": "skoda",
+  "model": "Superb",
+  "must": [
+   [
+    "skoda",
+    "\u0161koda"
+   ],
+   [
+    "superb"
+   ]
+  ],
+  "queries": [
+   "Skoda Superb",
+   "Skoda Superb 2014",
+   "Skoda Superb 2022"
+  ],
+  "priority": 566
+ },
+ {
+  "id": "skoda-fabia",
+  "kind": "car",
+  "tier": "main",
+  "rank": 467,
+  "car": "Skoda Fabia",
+  "make": "skoda",
+  "model": "Fabia",
+  "must": [
+   [
+    "skoda",
+    "\u0161koda"
+   ],
+   [
+    "fabia"
+   ]
+  ],
+  "queries": [
+   "Skoda Fabia",
+   "Skoda Fabia 2014",
+   "Skoda Fabia 2022"
+  ],
+  "priority": 567
+ },
+ {
+  "id": "byd-qin",
+  "kind": "car",
+  "tier": "main",
+  "rank": 468,
+  "car": "BYD Qin",
+  "make": "byd",
+  "model": "Qin",
+  "must": [
+   [
+    "byd"
+   ],
+   [
+    "qin"
+   ]
+  ],
+  "queries": [
+   "BYD Qin",
+   "BYD Qin 2014",
+   "BYD Qin 2022"
+  ],
+  "priority": 568
+ },
+ {
+  "id": "gac-aion-s",
+  "kind": "car",
+  "tier": "main",
+  "rank": 469,
+  "car": "GAC Aion S",
+  "make": "gac",
+  "model": "Aion S",
+  "must": [
+   [
+    "gac"
+   ],
+   [
+    "aion"
+   ],
+   [
+    "s"
+   ]
+  ],
+  "queries": [
+   "GAC Aion S",
+   "GAC Aion S 2014",
+   "GAC Aion S 2022"
+  ],
+  "priority": 569
+ },
+ {
+  "id": "li-auto-l7",
+  "kind": "car",
+  "tier": "main",
+  "rank": 470,
+  "car": "Li Auto L7",
+  "make": "li",
+  "model": "Auto L7",
+  "must": [
+   [
+    "li"
+   ],
+   [
+    "auto"
+   ],
+   [
+    "l7"
+   ]
+  ],
+  "queries": [
+   "Li Auto L7",
+   "Li Auto L7 2014",
+   "Li Auto L7 2022"
+  ],
+  "priority": 570
+ },
+ {
+  "id": "li-auto-l9",
+  "kind": "car",
+  "tier": "main",
+  "rank": 471,
+  "car": "Li Auto L9",
+  "make": "li",
+  "model": "Auto L9",
+  "must": [
+   [
+    "li"
+   ],
+   [
+    "auto"
+   ],
+   [
+    "l9"
+   ]
+  ],
+  "queries": [
+   "Li Auto L9",
+   "Li Auto L9 2014",
+   "Li Auto L9 2022"
+  ],
+  "priority": 571
+ },
+ {
+  "id": "tata-nexon",
+  "kind": "car",
+  "tier": "main",
+  "rank": 472,
+  "car": "Tata Nexon",
+  "make": "tata",
+  "model": "Nexon",
+  "must": [
+   [
+    "tata"
+   ],
+   [
+    "nexon"
+   ]
+  ],
+  "queries": [
+   "Tata Nexon",
+   "Tata Nexon 2014",
+   "Tata Nexon 2022"
+  ],
+  "priority": 572
+ },
+ {
+  "id": "byd-tang",
+  "kind": "car",
+  "tier": "main",
+  "rank": 473,
+  "car": "BYD Tang",
+  "make": "byd",
+  "model": "Tang",
+  "must": [
+   [
+    "byd"
+   ],
+   [
+    "tang"
+   ]
+  ],
+  "queries": [
+   "BYD Tang",
+   "BYD Tang 2014",
+   "BYD Tang 2022"
+  ],
+  "priority": 573
+ },
+ {
+  "id": "fiat-cronos",
+  "kind": "car",
+  "tier": "main",
+  "rank": 474,
+  "car": "Fiat Cronos",
+  "make": "fiat",
+  "model": "Cronos",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "cronos"
+   ]
+  ],
+  "queries": [
+   "Fiat Cronos",
+   "Fiat Cronos 2014",
+   "Fiat Cronos 2022"
+  ],
+  "priority": 574
+ },
+ {
+  "id": "chevrolet-optra",
+  "kind": "car",
+  "tier": "main",
+  "rank": 475,
+  "car": "Chevrolet Optra",
+  "make": "chevrolet",
+  "model": "Optra",
+  "must": [
+   [
+    "chevrolet",
+    "chevy"
+   ],
+   [
+    "optra"
+   ]
+  ],
+  "queries": [
+   "Chevrolet Optra",
+   "Chevrolet Optra 2014",
+   "Chevrolet Optra 2022"
+  ],
+  "priority": 575
+ },
+ {
+  "id": "chery-tiggo-4-pro",
+  "kind": "car",
+  "tier": "main",
+  "rank": 476,
+  "car": "Chery Tiggo 4 Pro",
+  "make": "chery",
+  "model": "Tiggo 4 Pro",
+  "must": [
+   [
+    "chery"
+   ],
+   [
+    "tiggo"
+   ],
+   [
+    "4"
+   ],
+   [
+    "pro"
+   ]
+  ],
+  "queries": [
+   "Chery Tiggo 4 Pro",
+   "Chery Tiggo 4 Pro 2014",
+   "Chery Tiggo 4 Pro 2022"
+  ],
+  "priority": 576
+ },
+ {
+  "id": "mg-mg5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 477,
+  "car": "MG MG5",
+  "make": "mg",
+  "model": "MG5",
+  "must": [
+   [
+    "mg"
+   ],
+   [
+    "mg5"
+   ]
+  ],
+  "queries": [
+   "MG MG5",
+   "MG MG5 2014",
+   "MG MG5 2022"
+  ],
+  "priority": 577
+ },
+ {
+  "id": "toyota-land-cruiser-70",
+  "kind": "car",
+  "tier": "main",
+  "rank": 478,
+  "car": "Toyota Land Cruiser 70",
+  "make": "toyota",
+  "model": "Land Cruiser 70",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "land"
+   ],
+   [
+    "cruiser"
+   ],
+   [
+    "70"
+   ]
+  ],
+  "queries": [
+   "Toyota Land Cruiser 70",
+   "Toyota Land Cruiser 70 2014",
+   "Toyota Land Cruiser 70 2022"
+  ],
+  "priority": 578
+ },
+ {
+  "id": "honda-br-v",
+  "kind": "car",
+  "tier": "main",
+  "rank": 479,
+  "car": "Honda BR-V",
+  "make": "honda",
+  "model": "BR-V",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "brv"
+   ]
+  ],
+  "queries": [
+   "Honda BR-V",
+   "Honda BR-V 2014",
+   "Honda BR-V 2022"
+  ],
+  "priority": 579
+ },
+ {
+  "id": "mazda-mazda6",
+  "kind": "car",
+  "tier": "main",
+  "rank": 480,
+  "car": "Mazda Mazda6",
+  "make": "mazda",
+  "model": "Mazda6",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "mazda6"
+   ]
+  ],
+  "queries": [
+   "Mazda Mazda6",
+   "Mazda Mazda6 2014",
+   "Mazda Mazda6 2022"
+  ],
+  "priority": 580
+ },
+ {
+  "id": "mazda-cx-90",
+  "kind": "car",
+  "tier": "main",
+  "rank": 481,
+  "car": "Mazda CX-90",
+  "make": "mazda",
+  "model": "CX-90",
+  "must": [
+   [
+    "mazda"
+   ],
+   [
+    "cx90"
+   ]
+  ],
+  "queries": [
+   "Mazda CX-90",
+   "Mazda CX-90 2014",
+   "Mazda CX-90 2022"
+  ],
+  "priority": 581
+ },
+ {
+  "id": "suzuki-celerio",
+  "kind": "car",
+  "tier": "main",
+  "rank": 482,
+  "car": "Suzuki Celerio",
+  "make": "suzuki",
+  "model": "Celerio",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "celerio"
+   ]
+  ],
+  "queries": [
+   "Suzuki Celerio",
+   "Suzuki Celerio 2014",
+   "Suzuki Celerio 2022"
+  ],
+  "priority": 582
+ },
+ {
+  "id": "ford-mondeo",
+  "kind": "car",
+  "tier": "main",
+  "rank": 483,
+  "car": "Ford Mondeo",
+  "make": "ford",
+  "model": "Mondeo",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "mondeo"
+   ]
+  ],
+  "queries": [
+   "Ford Mondeo",
+   "Ford Mondeo 2014",
+   "Ford Mondeo 2022"
+  ],
+  "priority": 583
+ },
+ {
+  "id": "dodge-hornet",
+  "kind": "car",
+  "tier": "main",
+  "rank": 484,
+  "car": "Dodge Hornet",
+  "make": "dodge",
+  "model": "Hornet",
+  "must": [
+   [
+    "dodge"
+   ],
+   [
+    "hornet"
+   ]
+  ],
+  "queries": [
+   "Dodge Hornet",
+   "Dodge Hornet 2014",
+   "Dodge Hornet 2022"
+  ],
+  "priority": 584
+ },
+ {
+  "id": "cadillac-lyriq",
+  "kind": "car",
+  "tier": "main",
+  "rank": 485,
+  "car": "Cadillac Lyriq",
+  "make": "cadillac",
+  "model": "Lyriq",
+  "must": [
+   [
+    "cadillac"
+   ],
+   [
+    "lyriq"
+   ]
+  ],
+  "queries": [
+   "Cadillac Lyriq",
+   "Cadillac Lyriq 2014",
+   "Cadillac Lyriq 2022"
+  ],
+  "priority": 585
+ },
+ {
+  "id": "cadillac-xt5",
+  "kind": "car",
+  "tier": "main",
+  "rank": 486,
+  "car": "Cadillac XT5",
+  "make": "cadillac",
+  "model": "XT5",
+  "must": [
+   [
+    "cadillac"
+   ],
+   [
+    "xt5"
+   ]
+  ],
+  "queries": [
+   "Cadillac XT5",
+   "Cadillac XT5 2014",
+   "Cadillac XT5 2022"
+  ],
+  "priority": 586
+ },
+ {
+  "id": "lincoln-aviator",
+  "kind": "car",
+  "tier": "main",
+  "rank": 487,
+  "car": "Lincoln Aviator",
+  "make": "lincoln",
+  "model": "Aviator",
+  "must": [
+   [
+    "lincoln"
+   ],
+   [
+    "aviator"
+   ]
+  ],
+  "queries": [
+   "Lincoln Aviator",
+   "Lincoln Aviator 2014",
+   "Lincoln Aviator 2022"
+  ],
+  "priority": 587
+ },
+ {
+  "id": "lincoln-corsair",
+  "kind": "car",
+  "tier": "main",
+  "rank": 488,
+  "car": "Lincoln Corsair",
+  "make": "lincoln",
+  "model": "Corsair",
+  "must": [
+   [
+    "lincoln"
+   ],
+   [
+    "corsair"
+   ]
+  ],
+  "queries": [
+   "Lincoln Corsair",
+   "Lincoln Corsair 2014",
+   "Lincoln Corsair 2022"
+  ],
+  "priority": 588
+ },
+ {
+  "id": "rivian-r1s",
+  "kind": "car",
+  "tier": "main",
+  "rank": 489,
+  "car": "Rivian R1S",
+  "make": "rivian",
+  "model": "R1S",
+  "must": [
+   [
+    "rivian"
+   ],
+   [
+    "r1s"
+   ]
+  ],
+  "queries": [
+   "Rivian R1S",
+   "Rivian R1S 2014",
+   "Rivian R1S 2022"
+  ],
+  "priority": 589
+ },
+ {
+  "id": "mercedes-benz-a-class",
+  "kind": "car",
+  "tier": "main",
+  "rank": 490,
+  "car": "Mercedes-Benz A-Class",
+  "make": "mercedes-benz",
+  "model": "A-Class",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "aclass"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz A-Class",
+   "Mercedes-Benz A-Class 2014",
+   "Mercedes-Benz A-Class 2022"
+  ],
+  "priority": 590
+ },
+ {
+  "id": "mercedes-benz-cla",
+  "kind": "car",
+  "tier": "main",
+  "rank": 491,
+  "car": "Mercedes-Benz CLA",
+  "make": "mercedes-benz",
+  "model": "CLA",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "cla"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz CLA",
+   "Mercedes-Benz CLA 2014",
+   "Mercedes-Benz CLA 2022"
+  ],
+  "priority": 591
+ },
+ {
+  "id": "mercedes-benz-glb",
+  "kind": "car",
+  "tier": "main",
+  "rank": 492,
+  "car": "Mercedes-Benz GLB",
+  "make": "mercedes-benz",
+  "model": "GLB",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "glb"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz GLB",
+   "Mercedes-Benz GLB 2014",
+   "Mercedes-Benz GLB 2022"
+  ],
+  "priority": 592
+ },
+ {
+  "id": "mercedes-benz-eqa",
+  "kind": "car",
+  "tier": "main",
+  "rank": 493,
+  "car": "Mercedes-Benz EQA",
+  "make": "mercedes-benz",
+  "model": "EQA",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "eqa"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz EQA",
+   "Mercedes-Benz EQA 2014",
+   "Mercedes-Benz EQA 2022"
+  ],
+  "priority": 593
+ },
+ {
+  "id": "volkswagen-taos",
+  "kind": "car",
+  "tier": "main",
+  "rank": 494,
+  "car": "Volkswagen Taos",
+  "make": "volkswagen",
+  "model": "Taos",
+  "must": [
+   [
+    "volkswagen",
+    "vw"
+   ],
+   [
+    "taos"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Taos",
+   "Volkswagen Taos 2014",
+   "Volkswagen Taos 2022"
+  ],
+  "priority": 594
+ },
+ {
+  "id": "volvo-ex90",
+  "kind": "car",
+  "tier": "main",
+  "rank": 495,
+  "car": "Volvo EX90",
+  "make": "volvo",
+  "model": "EX90",
+  "must": [
+   [
+    "volvo"
+   ],
+   [
+    "ex90"
+   ]
+  ],
+  "queries": [
+   "Volvo EX90",
+   "Volvo EX90 2014",
+   "Volvo EX90 2022"
+  ],
+  "priority": 595
+ },
+ {
+  "id": "peugeot-301",
+  "kind": "car",
+  "tier": "main",
+  "rank": 496,
+  "car": "Peugeot 301",
+  "make": "peugeot",
+  "model": "301",
+  "must": [
+   [
+    "peugeot"
+   ],
+   [
+    "301"
+   ]
+  ],
+  "queries": [
+   "Peugeot 301",
+   "Peugeot 301 2014",
+   "Peugeot 301 2022"
+  ],
+  "priority": 596
+ },
+ {
+  "id": "citroen-berlingo",
+  "kind": "car",
+  "tier": "main",
+  "rank": 497,
+  "car": "Citroen Berlingo",
+  "make": "citroen",
+  "model": "Berlingo",
+  "must": [
+   [
+    "citroen",
+    "citro\u00ebn"
+   ],
+   [
+    "berlingo"
+   ]
+  ],
+  "queries": [
+   "Citroen Berlingo",
+   "Citroen Berlingo 2014",
+   "Citroen Berlingo 2022"
+  ],
+  "priority": 597
+ },
+ {
+  "id": "dacia-spring",
+  "kind": "car",
+  "tier": "main",
+  "rank": 498,
+  "car": "Dacia Spring",
+  "make": "dacia",
+  "model": "Spring",
+  "must": [
+   [
+    "dacia"
+   ],
+   [
+    "spring"
+   ]
+  ],
+  "queries": [
+   "Dacia Spring",
+   "Dacia Spring 2014",
+   "Dacia Spring 2022"
+  ],
+  "priority": 598
+ },
+ {
+  "id": "renault-jogger",
+  "kind": "car",
+  "tier": "main",
+  "rank": 499,
+  "car": "Renault Jogger",
+  "make": "renault",
+  "model": "Jogger",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "jogger"
+   ]
+  ],
+  "queries": [
+   "Renault Jogger",
+   "Renault Jogger 2014",
+   "Renault Jogger 2022"
+  ],
+  "priority": 599
+ },
+ {
+  "id": "lancia-ypsilon",
+  "kind": "car",
+  "tier": "main",
+  "rank": 500,
+  "car": "Lancia Ypsilon",
+  "make": "lancia",
+  "model": "Ypsilon",
+  "must": [
+   [
+    "lancia"
+   ],
+   [
+    "ypsilon"
+   ]
+  ],
+  "queries": [
+   "Lancia Ypsilon",
+   "Lancia Ypsilon 2014",
+   "Lancia Ypsilon 2022"
+  ],
+  "priority": 600
+ },
+ {
+  "id": "fiat-128",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1000,
+  "car": "Fiat 128",
+  "make": "fiat",
+  "model": "128",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "128"
+   ]
+  ],
+  "queries": [
+   "Fiat 128",
+   "Fiat 128",
+   "Fiat 128"
+  ],
+  "priority": 1000
+ },
+ {
+  "id": "lada-2107",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1001,
+  "car": "Lada 2107",
+  "make": "lada",
+  "model": "2107",
+  "must": [
+   [
+    "lada",
+    "vaz"
+   ],
+   [
+    "2107"
+   ]
+  ],
+  "queries": [
+   "Lada 2107",
+   "Lada 2107",
+   "Lada 2107"
+  ],
+  "priority": 1001
+ },
+ {
+  "id": "fiat-127",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1002,
+  "car": "Fiat 127",
+  "make": "fiat",
+  "model": "127",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "127"
+   ]
+  ],
+  "queries": [
+   "Fiat 127",
+   "Fiat 127",
+   "Fiat 127"
+  ],
+  "priority": 1002
+ },
+ {
+  "id": "volkswagen-golf-mk2",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1003,
+  "car": "Volkswagen Golf Mk2",
+  "make": "volkswagen",
+  "model": "Golf Mk2",
+  "must": [
+   [
+    "volkswagen"
+   ],
+   [
+    "golf"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Golf Mk2",
+   "Volkswagen Golf",
+   "Volkswagen Golf Mk2"
+  ],
+  "priority": 1003,
+  "prefer": [
+   "mk2"
+  ]
+ },
+ {
+  "id": "honda-civic-ek",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1004,
+  "car": "Honda Civic EK",
+  "make": "honda",
+  "model": "Civic EK",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "civic"
+   ]
+  ],
+  "queries": [
+   "Honda Civic EK",
+   "Honda Civic",
+   "Honda Civic EK"
+  ],
+  "priority": 1004,
+  "prefer": [
+   "ek"
+  ]
+ },
+ {
+  "id": "honda-civic-eg",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1005,
+  "car": "Honda Civic EG",
+  "make": "honda",
+  "model": "Civic EG",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "civic"
+   ]
+  ],
+  "queries": [
+   "Honda Civic EG",
+   "Honda Civic",
+   "Honda Civic EG"
+  ],
+  "priority": 1005,
+  "prefer": [
+   "eg"
+  ]
+ },
+ {
+  "id": "toyota-corolla-ae92",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1007,
+  "car": "Toyota Corolla AE92",
+  "make": "toyota",
+  "model": "Corolla AE92",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "corolla"
+   ]
+  ],
+  "queries": [
+   "Toyota Corolla AE92",
+   "Toyota Corolla",
+   "Toyota Corolla AE92"
+  ],
+  "priority": 1007,
+  "prefer": [
+   "ae92"
+  ]
+ },
+ {
+  "id": "toyota-corolla-ae101",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1008,
+  "car": "Toyota Corolla AE101",
+  "make": "toyota",
+  "model": "Corolla AE101",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "corolla"
+   ]
+  ],
+  "queries": [
+   "Toyota Corolla AE101",
+   "Toyota Corolla",
+   "Toyota Corolla AE101"
+  ],
+  "priority": 1008,
+  "prefer": [
+   "ae101"
+  ]
+ },
+ {
+  "id": "fiat-131",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1009,
+  "car": "Fiat 131",
+  "make": "fiat",
+  "model": "131",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "131"
+   ]
+  ],
+  "queries": [
+   "Fiat 131",
+   "Fiat 131",
+   "Fiat 131"
+  ],
+  "priority": 1009
+ },
+ {
+  "id": "opel-kadett-e",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1010,
+  "car": "Opel Kadett E",
+  "make": "opel",
+  "model": "Kadett E",
+  "must": [
+   [
+    "opel"
+   ],
+   [
+    "kadett"
+   ]
+  ],
+  "queries": [
+   "Opel Kadett E",
+   "Opel Kadett E",
+   "Opel Kadett E"
+  ],
+  "priority": 1010,
+  "prefer": [
+   "kadett e"
+  ]
+ },
+ {
+  "id": "opel-astra-f",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1011,
+  "car": "Opel Astra F",
+  "make": "opel",
+  "model": "Astra F",
+  "must": [
+   [
+    "opel"
+   ],
+   [
+    "astra"
+   ]
+  ],
+  "queries": [
+   "Opel Astra F",
+   "Opel Astra F",
+   "Opel Astra F"
+  ],
+  "priority": 1011,
+  "prefer": [
+   "astra f"
+  ]
+ },
+ {
+  "id": "bmw-e30",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1012,
+  "car": "BMW E30",
+  "make": "bmw",
+  "model": "E30",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "e30"
+   ]
+  ],
+  "queries": [
+   "BMW E30",
+   "BMW E30",
+   "BMW E30"
+  ],
+  "priority": 1012
+ },
+ {
+  "id": "bmw-e36",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1013,
+  "car": "BMW E36",
+  "make": "bmw",
+  "model": "E36",
+  "must": [
+   [
+    "bmw"
+   ],
+   [
+    "e36"
+   ]
+  ],
+  "queries": [
+   "BMW E36",
+   "BMW E36",
+   "BMW E36"
+  ],
+  "priority": 1013
+ },
+ {
+  "id": "nissan-sunny-b13",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1015,
+  "car": "Nissan Sunny B13",
+  "make": "nissan",
+  "model": "Sunny B13",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "sunny"
+   ]
+  ],
+  "queries": [
+   "Nissan Sunny B13",
+   "Nissan Sunny",
+   "Nissan Sunny B13"
+  ],
+  "priority": 1015,
+  "prefer": [
+   "b13"
+  ]
+ },
+ {
+  "id": "nissan-sunny-b14",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1016,
+  "car": "Nissan Sunny B14",
+  "make": "nissan",
+  "model": "Sunny B14",
+  "must": [
+   [
+    "nissan"
+   ],
+   [
+    "sunny"
+   ]
+  ],
+  "queries": [
+   "Nissan Sunny B14",
+   "Nissan Sunny",
+   "Nissan Sunny B14"
+  ],
+  "priority": 1016,
+  "prefer": [
+   "b14"
+  ]
+ },
+ {
+  "id": "renault-12",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1017,
+  "car": "Renault 12",
+  "make": "renault",
+  "model": "12",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "12"
+   ]
+  ],
+  "queries": [
+   "Renault 12",
+   "Renault 12",
+   "Renault 12"
+  ],
+  "priority": 1017
+ },
+ {
+  "id": "peugeot-504",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1018,
+  "car": "Peugeot 504",
+  "make": "peugeot",
+  "model": "504",
+  "must": [
+   [
+    "peugeot"
+   ],
+   [
+    "504"
+   ]
+  ],
+  "queries": [
+   "Peugeot 504",
+   "Peugeot 504",
+   "Peugeot 504"
+  ],
+  "priority": 1018
+ },
+ {
+  "id": "ford-escort-mk5",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1019,
+  "car": "Ford Escort Mk5",
+  "make": "ford",
+  "model": "Escort Mk5",
+  "must": [
+   [
+    "ford"
+   ],
+   [
+    "escort"
+   ]
+  ],
+  "queries": [
+   "Ford Escort Mk5",
+   "Ford Escort",
+   "Ford Escort Mk5"
+  ],
+  "priority": 1019,
+  "prefer": [
+   "mk5"
+  ]
+ },
+ {
+  "id": "fiat-tempra",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1020,
+  "car": "Fiat Tempra",
+  "make": "fiat",
+  "model": "Tempra",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "tempra"
+   ]
+  ],
+  "queries": [
+   "Fiat Tempra",
+   "Fiat Tempra",
+   "Fiat Tempra"
+  ],
+  "priority": 1020
+ },
+ {
+  "id": "fiat-punto-mk1",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1021,
+  "car": "Fiat Punto Mk1",
+  "make": "fiat",
+  "model": "Punto Mk1",
+  "must": [
+   [
+    "fiat"
+   ],
+   [
+    "punto"
+   ]
+  ],
+  "queries": [
+   "Fiat Punto Mk1",
+   "Fiat Punto",
+   "Fiat Punto Mk1"
+  ],
+  "priority": 1021,
+  "prefer": [
+   "mk1"
+  ]
+ },
+ {
+  "id": "daewoo-lanos",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1022,
+  "car": "Daewoo Lanos",
+  "make": "daewoo",
+  "model": "Lanos",
+  "must": [
+   [
+    "daewoo"
+   ],
+   [
+    "lanos"
+   ]
+  ],
+  "queries": [
+   "Daewoo Lanos",
+   "Daewoo Lanos",
+   "Daewoo Lanos"
+  ],
+  "priority": 1022
+ },
+ {
+  "id": "hyundai-accent-x3",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1023,
+  "car": "Hyundai Accent X3",
+  "make": "hyundai",
+  "model": "Accent X3",
+  "must": [
+   [
+    "hyundai"
+   ],
+   [
+    "accent"
+   ]
+  ],
+  "queries": [
+   "Hyundai Accent X3",
+   "Hyundai Accent",
+   "Hyundai Accent X3"
+  ],
+  "priority": 1023,
+  "prefer": [
+   "x3"
+  ]
+ },
+ {
+  "id": "kia-pride",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1024,
+  "car": "Kia Pride",
+  "make": "kia",
+  "model": "Pride",
+  "must": [
+   [
+    "kia"
+   ],
+   [
+    "pride"
+   ]
+  ],
+  "queries": [
+   "Kia Pride",
+   "Kia Pride",
+   "Kia Pride"
+  ],
+  "priority": 1024
+ },
+ {
+  "id": "proton-wira",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1025,
+  "car": "Proton Wira",
+  "make": "proton",
+  "model": "Wira",
+  "must": [
+   [
+    "proton"
+   ],
+   [
+    "wira"
+   ]
+  ],
+  "queries": [
+   "Proton Wira",
+   "Proton Wira",
+   "Proton Wira"
+  ],
+  "priority": 1025
+ },
+ {
+  "id": "skoda-felicia",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1026,
+  "car": "Skoda Felicia",
+  "make": "skoda",
+  "model": "Felicia",
+  "must": [
+   [
+    "skoda",
+    "\u0161koda"
+   ],
+   [
+    "felicia"
+   ]
+  ],
+  "queries": [
+   "Skoda Felicia",
+   "Skoda Felicia",
+   "Skoda Felicia"
+  ],
+  "priority": 1026
+ },
+ {
+  "id": "seat-ibiza-mk2",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1027,
+  "car": "Seat Ibiza Mk2",
+  "make": "seat",
+  "model": "Ibiza Mk2",
+  "must": [
+   [
+    "seat"
+   ],
+   [
+    "ibiza"
+   ]
+  ],
+  "queries": [
+   "Seat Ibiza Mk2",
+   "Seat Ibiza",
+   "Seat Ibiza Mk2"
+  ],
+  "priority": 1027,
+  "prefer": [
+   "mk2"
+  ]
+ },
+ {
+  "id": "suzuki-swift-mk2",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1028,
+  "car": "Suzuki Swift Mk2",
+  "make": "suzuki",
+  "model": "Swift Mk2",
+  "must": [
+   [
+    "suzuki"
+   ],
+   [
+    "swift"
+   ]
+  ],
+  "queries": [
+   "Suzuki Swift Mk2",
+   "Suzuki Swift",
+   "Suzuki Swift Mk2"
+  ],
+  "priority": 1028,
+  "prefer": [
+   "mk2"
+  ]
+ },
+ {
+  "id": "mitsubishi-colt",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1029,
+  "car": "Mitsubishi Colt",
+  "make": "mitsubishi",
+  "model": "Colt",
+  "must": [
+   [
+    "mitsubishi"
+   ],
+   [
+    "colt"
+   ]
+  ],
+  "queries": [
+   "Mitsubishi Colt",
+   "Mitsubishi Colt",
+   "Mitsubishi Colt"
+  ],
+  "priority": 1029
+ },
+ {
+  "id": "honda-civic-ef",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1030,
+  "car": "Honda Civic EF",
+  "make": "honda",
+  "model": "Civic EF",
+  "must": [
+   [
+    "honda"
+   ],
+   [
+    "civic"
+   ]
+  ],
+  "queries": [
+   "Honda Civic EF",
+   "Honda Civic",
+   "Honda Civic EF"
+  ],
+  "priority": 1030,
+  "prefer": [
+   "ef"
+  ]
+ },
+ {
+  "id": "toyota-corolla-ae111",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1031,
+  "car": "Toyota Corolla AE111",
+  "make": "toyota",
+  "model": "Corolla AE111",
+  "must": [
+   [
+    "toyota"
+   ],
+   [
+    "corolla"
+   ]
+  ],
+  "queries": [
+   "Toyota Corolla AE111",
+   "Toyota Corolla",
+   "Toyota Corolla AE111"
+  ],
+  "priority": 1031,
+  "prefer": [
+   "ae111"
+  ]
+ },
+ {
+  "id": "volkswagen-golf-mk1",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1032,
+  "car": "Volkswagen Golf Mk1",
+  "make": "volkswagen",
+  "model": "Golf Mk1",
+  "must": [
+   [
+    "volkswagen"
+   ],
+   [
+    "golf"
+   ]
+  ],
+  "queries": [
+   "Volkswagen Golf Mk1",
+   "Volkswagen Golf",
+   "Volkswagen Golf Mk1"
+  ],
+  "priority": 1032,
+  "prefer": [
+   "mk1"
+  ]
+ },
+ {
+  "id": "renault-9",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1033,
+  "car": "Renault 9",
+  "make": "renault",
+  "model": "9",
+  "must": [
+   [
+    "renault"
+   ],
+   [
+    "9"
+   ]
+  ],
+  "queries": [
+   "Renault 9",
+   "Renault 9",
+   "Renault 9"
+  ],
+  "priority": 1033
+ },
+ {
+  "id": "mercedes-benz-w123",
+  "kind": "car",
+  "tier": "enthusiast",
+  "rank": 1034,
+  "car": "Mercedes-Benz W123",
+  "make": "mercedes-benz",
+  "model": "W123",
+  "must": [
+   [
+    "mercedes",
+    "benz"
+   ],
+   [
+    "w123"
+   ]
+  ],
+  "queries": [
+   "Mercedes-Benz W123",
+   "Mercedes-Benz",
+   "Mercedes-Benz W123"
+  ],
+  "priority": 1034
+ }
+]

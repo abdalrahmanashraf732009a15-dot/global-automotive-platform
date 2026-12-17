@@ -1,0 +1,255 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>render</title>
+<style>html,body{margin:0;padding:0;overflow:hidden;background:#111}canvas{display:block}</style>
+<script type="importmap">{"imports":{
+  "three":"./node_modules/three/build/three.module.js",
+  "three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const W = 1600, H = 1000;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H);
+renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, W / H, 0.05, 500);
+
+let pmrem = new THREE.PMREMGenerator(renderer);
+let hdrReady = false;
+
+async function setupEnv() {
+  try {
+    const rgbe = new RGBELoader();
+    const tex = await rgbe.loadAsync('./studio.hdr');
+    tex.mapping = THREE.EquirectangularReflectionMapping;
+    const env = pmrem.fromEquirectangular(tex).texture;
+    scene.environment = env;
+    scene.background = new THREE.Color(0x14161a);
+    hdrReady = true;
+  } catch (e) {
+    const env = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+    scene.environment = env;
+    scene.background = new THREE.Color(0x14161a);
+    hdrReady = 'fallback';
+  }
+}
+
+// soft key + fill + rim, like the approved studio setup
+const key = new THREE.DirectionalLight(0xffffff, 2.6);
+key.position.set(5, 9, 6);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+key.shadow.camera.left = -8; key.shadow.camera.right = 8;
+key.shadow.camera.top = 8; key.shadow.camera.bottom = -8;
+key.shadow.radius = 6;
+key.shadow.bias = -0.0008;
+scene.add(key);
+const fill = new THREE.DirectionalLight(0xdfe8ff, 0.7); fill.position.set(-7, 5, -4); scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 1.1); rim.position.set(-3, 4, -9); scene.add(rim);
+scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2d33, 0.55));
+const cabin = new THREE.PointLight(0xfff3e0, 0, 6, 2); scene.add(cabin);
+
+const floorMat = new THREE.MeshStandardMaterial({ color: 0x090b0d, roughness: 0.26, metalness: 0.35, envMapIntensity: 0.22 });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), floorMat);
+floor.rotation.x = -Math.PI / 2;
+floor.receiveShadow = true;
+scene.add(floor);
+
+// radial contact shadow under the car: grounds it even when the shadow map is soft
+function shadowTexture() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  const rad = g.createRadialGradient(128, 128, 10, 128, 128, 126);
+  rad.addColorStop(0, 'rgba(0,0,0,0.85)');
+  rad.addColorStop(0.55, 'rgba(0,0,0,0.45)');
+  rad.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = rad; g.fillRect(0, 0, 256, 256);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const contact = new THREE.Mesh(
+  new THREE.PlaneGeometry(1, 1),
+  new THREE.MeshBasicMaterial({ map: shadowTexture(), transparent: true, depthWrite: false, opacity: 0.9 }),
+);
+contact.rotation.x = -Math.PI / 2;
+contact.renderOrder = 1;
+scene.add(contact);
+
+let root = null, bbox = null, size = null, center = null;
+
+function stats() {
+  const gl = renderer.getContext();
+  const w = renderer.domElement.width, h = renderer.domElement.height;
+  const px = new Uint8Array(w * h * 4);
+  gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  let satSum = 0, n = 0, whiteFlat = 0, dark = 0;
+  const hues = new Set();
+  for (let i = 0; i < px.length; i += 4 * 7) { // sample every 7th pixel
+    const r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    const l = (mx + mn) / 2;
+    const s = mx === mn ? 0 : (l > 0.5 ? (mx - mn) / (2 - mx - mn) : (mx - mn) / (mx + mn));
+    satSum += s; n++;
+    if (s < 0.07 && l > 0.62) whiteFlat++;
+    if (l < 0.12) dark++;
+    if (s > 0.18) hues.add(Math.round(((mx === r ? (g - b) / (mx - mn) : mx === g ? 2 + (b - r) / (mx - mn) : 4 + (r - g) / (mx - mn)) * 60 + 360) % 360 / 12));
+  }
+  return {
+    meanSat: +(satSum / n).toFixed(3),
+    whiteFlat: +(whiteFlat / n).toFixed(3),
+    darkFrac: +(dark / n).toFixed(3),
+    hueBuckets: hues.size,
+  };
+}
+
+function statsCenter(frac = 0.5) {
+  const gl = renderer.getContext();
+  const w = renderer.domElement.width, h = renderer.domElement.height;
+  const cw = Math.floor(w * frac), ch = Math.floor(h * frac);
+  const px = new Uint8Array(cw * ch * 4);
+  gl.readPixels(Math.floor((w - cw) / 2), Math.floor((h - ch) / 2), cw, ch, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  let sum = 0, sum2 = 0, n = 0, satSum = 0;
+  for (let i = 0; i < px.length; i += 4 * 3) {
+    const r = px[i] / 255, g = px[i + 1] / 255, b = px[i + 2] / 255;
+    const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    sum += l; sum2 += l * l; n++;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    satSum += mx === 0 ? 0 : (mx - mn) / mx;
+  }
+  const mean = sum / n;
+  return { mean: +mean.toFixed(3), std: +Math.sqrt(Math.max(0, sum2 / n - mean * mean)).toFixed(3), sat: +(satSum / n).toFixed(3) };
+}
+
+window.loadModel = async function (url) {
+  if (!hdrReady) await setupEnv();
+  if (root) { scene.remove(root); root.traverse(o => { if (o.geometry) o.geometry.dispose(); }); }
+  const loader = new GLTFLoader();
+  const gltf = await loader.loadAsync(url);
+  root = gltf.scene;
+  root.traverse(o => {
+    if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = false; }
+  });
+  scene.add(root);
+  bbox = new THREE.Box3().setFromObject(root);
+  size = bbox.getSize(new THREE.Vector3());
+  center = bbox.getCenter(new THREE.Vector3());
+  // A car's up axis is its shortest extent. If that is Z the model is Z-up (Blender),
+  // if it is X it is X-up; rotate so up is Y.
+  let zUp = false;
+  const dims = [['x', size.x], ['y', size.y], ['z', size.z]].sort((a, b) => a[1] - b[1]);
+  if (dims[0][0] === 'z') {
+    zUp = true;
+    root.rotation.x = -Math.PI / 2;
+  } else if (dims[0][0] === 'x') {
+    zUp = 'x';
+    root.rotation.z = Math.PI / 2;
+  }
+  if (zUp) {
+    root.updateMatrixWorld(true);
+    bbox = new THREE.Box3().setFromObject(root);
+    size = bbox.getSize(new THREE.Vector3());
+    center = bbox.getCenter(new THREE.Vector3());
+  }
+  // normalise scale to a real car (~4.5 m long) so lighting/framing are consistent
+  const len = Math.max(size.x, size.z);
+  const s = len > 0 ? 4.5 / len : 1;
+  root.scale.setScalar(s);
+  root.updateMatrixWorld(true);
+  bbox = new THREE.Box3().setFromObject(root);
+  size = bbox.getSize(new THREE.Vector3());
+  center = bbox.getCenter(new THREE.Vector3());
+  floor.position.y = bbox.min.y;
+  contact.position.set(center.x, bbox.min.y + 0.006, center.z);
+  contact.scale.set(size.x * 1.9, Math.max(size.x, size.z) * 1.35, 1);
+  cabin.position.set(center.x, bbox.min.y + size.y * 0.62, center.z);
+  cabin.intensity = 0;
+  let tris = 0, meshes = 0;
+  root.traverse(o => {
+    if (o.isMesh && o.geometry) {
+      meshes++;
+      const idx = o.geometry.index;
+      tris += idx ? idx.count / 3 : (o.geometry.attributes.position ? o.geometry.attributes.position.count / 3 : 0);
+    }
+  });
+  return { zUp, tris: Math.round(tris), meshes, size: [+size.x.toFixed(3), +size.y.toFixed(3), +size.z.toFixed(3)] };
+};
+
+function placeCamera(az, el, dist) {
+  const r = Math.max(size.x, size.y, size.z) * dist;
+  const a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el);
+  camera.position.set(
+    center.x + r * Math.cos(e) * Math.sin(a),
+    bbox.min.y + size.y * 0.45 + r * Math.sin(e),
+    center.z + r * Math.cos(e) * Math.cos(a),
+  );
+  camera.lookAt(center.x, bbox.min.y + size.y * 0.42, center.z);
+  camera.fov = 38; camera.near = 0.05; camera.far = 500; camera.updateProjectionMatrix();
+}
+
+window.shoot = function (az, el, dist, quality = 0.86) {
+  placeCamera(az, el, dist);
+  cabin.intensity = 0;
+  renderer.render(scene, camera);
+  const url = renderer.domElement.toDataURL('image/jpeg', quality);
+  return { url, stats: stats() };
+};
+
+window.shootInside = function (quality = 0.85) {
+  const len = Math.max(size.x, size.z);
+  const forwardZ = size.z >= size.x;
+  camera.fov = 78; camera.near = 0.02; camera.far = 100;
+  camera.position.set(center.x, bbox.min.y + size.y * 0.58, center.z - (forwardZ ? len * 0.30 : 0));
+  if (!forwardZ) camera.position.x = center.x - len * 0.30;
+  const target = forwardZ
+    ? new THREE.Vector3(center.x, bbox.min.y + size.y * 0.55, center.z + len)
+    : new THREE.Vector3(center.x + len, bbox.min.y + size.y * 0.55, center.z);
+  camera.lookAt(target);
+  camera.updateProjectionMatrix();
+  cabin.intensity = 12;
+  renderer.render(scene, camera);
+  const url = renderer.domElement.toDataURL('image/jpeg', quality);
+  const st = statsCenter(0.6);
+  cabin.intensity = 0;
+  return { url, stats: st };
+};
+
+window.shootInside2 = function (quality = 0.86) {
+  // second cabin position: front seat, looking back and slightly down
+  const len = Math.max(size.x, size.z);
+  const forwardZ = size.z >= size.x;
+  camera.fov = 82; camera.near = 0.02; camera.far = 100;
+  camera.position.set(
+    center.x + (forwardZ ? 0 : len * 0.30),
+    bbox.min.y + size.y * 0.58,
+    center.z + (forwardZ ? len * 0.30 : 0),
+  );
+  const target = forwardZ
+    ? new THREE.Vector3(center.x, bbox.min.y + size.y * 0.45, center.z - len)
+    : new THREE.Vector3(center.x - len, bbox.min.y + size.y * 0.45, center.z);
+  void target;
+  camera.lookAt(target);
+  camera.updateProjectionMatrix();
+  cabin.intensity = 12;
+  renderer.render(scene, camera);
+  const url = renderer.domElement.toDataURL('image/jpeg', quality);
+  const st = statsCenter(0.6);
+  cabin.intensity = 0;
+  return { url, stats: st };
+};
+
+window.ready = true;
+</script>
+</body>
+</html>

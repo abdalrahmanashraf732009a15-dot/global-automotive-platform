@@ -1,0 +1,292 @@
+// Sequential, resumable sourcing worker.
+//   node pipeline.mjs --deadline 100 [--car <id>] [--stage A|B] [--max <n>]
+// Stage A: car -> candidate pool with GLB sizes -> one or two generation buckets.
+// Stage B: model -> download the largest passing candidate, inspect, render, decide.
+// state.json is written after every change, so a killed shell loses nothing.
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { search, downloadInfo, fetchTo, sleep, ALLOWED } from './lib/sf.mjs';
+import { inspectGlb } from './lib/inspect.mjs';
+
+const ROOT = '/home/sandbox/work/3d';
+const CARS = JSON.parse(fs.readFileSync(path.join(ROOT, 'cars.json'), 'utf8'));
+const STATE_PATH = path.join(ROOT, 'state.json');
+const state = fs.existsSync(STATE_PATH) ? JSON.parse(fs.readFileSync(STATE_PATH, 'utf8')) : { cars: {}, models: {} };
+state.cars = state.cars || {}; state.models = state.models || {};
+const save = () => { const tmp = STATE_PATH + '.tmp'; fs.writeFileSync(tmp, JSON.stringify(state)); fs.renameSync(tmp, STATE_PATH); };
+
+const args = process.argv.slice(2);
+const arg = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const DEADLINE = Number(arg('--deadline', '100')) * 1000;
+const STAGE = arg('--stage', 'A');
+const ONLY = arg('--car', null);
+const MAX = Number(arg('--max', '100'));
+const t0 = Date.now();
+const left = () => DEADLINE - (Date.now() - t0);
+const log = (...a) => console.error(new Date().toISOString().slice(11, 19), ...a);
+
+for (const d of ['glb', 'glb/keep', 'out', 'logs']) fs.mkdirSync(path.join(ROOT, d), { recursive: true });
+
+const passes = (name, groups) => {
+  const n = name.toLowerCase();
+  return groups.every((alts) => alts.some((a) => n.includes(a)));
+};
+const yearOf = (name) => {
+  const m = name.match(/(19[5-9]\d|20[0-3]\d)/);
+  return m ? Number(m[1]) : null;
+};
+
+// ---------- stage A ----------
+async function stageA(car) {
+  const st = state.cars[car.id] || { id: car.id, car: car.car, tier: car.tier, rank: car.rank, status: 'pending' };
+  state.cars[car.id] = st;
+
+  if (!st.candidates) {
+    const seen = new Map();
+    for (const q of car.queries) {
+      if (left() < 12000) { save(); return 'timeout'; }
+      const res = await search(q);
+      if (res.error) { st.lastError = res.error; continue; }
+      for (const r of res.results) {
+        if (seen.has(r.uid)) continue;
+        const label = (r.license && r.license.label) || '';
+        const name = r.name || '';
+        if (!ALLOWED.has(label)) continue;
+        if (!passes(name, car.must)) continue;
+        seen.set(r.uid, {
+          uid: r.uid, name, licence: label, faces: r.faceCount || 0,
+          url: `https://sketchfab.com/models/${r.uid}`,
+          author: (r.user && r.user.username) || '',
+          year: yearOf(name),
+        });
+      }
+      await sleep(500);
+    }
+    st.candidates = [...seen.values()];
+    st.status = 'searched';
+    save();
+  }
+
+  if (!st.candidates.length) {
+    st.status = 'no_candidates';
+    st.reason = 'no free, licence-passing, name-matching model on Sketchfab';
+    save();
+    return 'done';
+  }
+
+  // sizes for the most promising candidates (highest face count first, capped)
+  st.sizes = st.sizes || {};
+  const target = st.candidates.slice().sort((a, b) => b.faces - a.faces).slice(0, 10);
+  st.target = target.map((c) => c.uid);
+  const need = target.filter((c) => st.sizes[c.uid] === undefined);
+  for (const c of need) {
+    if (left() < 12000) { save(); return 'timeout'; }
+    const info = await downloadInfo(c.uid);
+    st.sizes[c.uid] = info.glb ? { size: info.glb.size, url: info.glb.url } : { error: info.error || 'no glb' };
+    save();
+    await sleep(900);
+  }
+
+  let withSize = st.candidates.filter((c) => (st.target || []).includes(c.uid))
+    .map((c) => ({ ...c, size: (st.sizes[c.uid] || {}).size || 0 }))
+    .filter((c) => c.size > 0 && c.size <= 130e6)
+    .sort((a, b) => b.size - a.size);
+  // scope: model years 2010-2027 for the main tier (undated models stay eligible)
+  if (car.tier !== 'enthusiast') {
+    const inWindow = withSize.filter((c) => !c.year || (c.year >= 2010 && c.year <= 2027));
+    if (inWindow.length) withSize = inWindow;
+  }
+  if (!withSize.length) {
+    st.status = 'no_candidates';
+    st.reason = 'every candidate failed the size fetch or was over 130 MB';
+    save();
+    return 'done';
+  }
+
+  // generation split: split at the largest year gap when it is at least 4 years
+  const dated = withSize.filter((c) => c.year);
+  const years = [...new Set(dated.map((c) => c.year))].sort((a, b) => a - b);
+  let splitAt = null;
+  if (years.length > 1) {
+    let best = 0;
+    for (let i = 1; i < years.length; i++) {
+      const gap = years[i] - years[i - 1];
+      const older = dated.filter((c) => c.year < years[i]).length;
+      const newer = dated.filter((c) => c.year >= years[i]).length;
+      if (gap > best && older >= 2 && newer >= 2) { best = gap; splitAt = years[i]; }
+    }
+    if (best < 3) splitAt = null;
+  }
+
+  const buckets = {};
+  for (const c of withSize) {
+    const key = car.tier === 'enthusiast' ? 'iconic' : !splitAt ? 'single' : c.year && c.year >= splitAt ? 'new' : 'old';
+    (buckets[key] = buckets[key] || []).push(c);
+  }
+  if (car.tier !== 'enthusiast' && splitAt && buckets.old && buckets.new) {
+    // a "new" bucket made only of undated models is unreliable; keep them with the old shape
+    buckets.old.push(...(buckets.new || []).filter((c) => !c.year));
+    buckets.new = (buckets.new || []).filter((c) => c.year);
+    if (!buckets.new.length) delete buckets.new;
+  }
+
+  st.buckets = {};
+  st.modelIds = [];
+  for (const [key, list] of Object.entries(buckets)) {
+    if (!list.length) continue;
+    let pool = list;
+    if (car.prefer && car.prefer.length) {
+      const hit = list.filter((c) => car.prefer.some((p) => c.name.toLowerCase().includes(p)));
+      if (hit.length) pool = hit;
+    }
+    const ys = pool.map((c) => c.year).filter(Boolean).sort((a, b) => a - b);
+    const label = ys.length ? `${ys[0]}-${ys[ys.length - 1]}` : 'year unstated';
+    const mid = `${car.id}--${key}`;
+    st.buckets[key] = { label, count: pool.length };
+    st.modelIds.push(mid);
+    if (!state.models[mid]) {
+      state.models[mid] = {
+        id: mid, carId: car.id, car: car.car, make: car.make, model: car.model, tier: car.tier,
+        rank: car.rank, generation: key, years: label, status: 'pending',
+        candidates: pool.map((c) => ({ uid: c.uid, name: c.name, licence: c.licence, author: c.author, url: c.url, size: c.size, year: c.year })),
+      };
+    }
+  }
+  st.status = 'split';
+  save();
+  return 'done';
+}
+
+// ---------- stage B ----------
+function decide(ins, r) {
+  if (!r || r.error) return { ok: false, reason: `render failed: ${String(r && r.error).slice(0, 120)}` };
+  const h = r.hero || {}, i = r.inside || {};
+  if (h.whiteFlat > 0.55) return { ok: false, reason: `flat white shell in the render (whiteFlat ${h.whiteFlat})` };
+  if ((h.hueBuckets || 0) < 3 && (h.meanSat || 0) < 0.09)
+    return { ok: false, reason: `almost no colour in the render (sat ${h.meanSat}, hues ${h.hueBuckets})` };
+  if ((i.std || 0) < 0.045 || (i.mean || 0) < 0.035)
+    return { ok: false, reason: `interior view empty (mean ${i.mean}, std ${i.std})` };
+  return { ok: true };
+}
+
+const acceptedUids = new Set(Object.values(state.models).filter((x) => x.status === 'accepted' && x.chosen).map((x) => x.chosen.uid));
+
+const VARIANT = /\b(amg|gr |gr$|type r|nismo|trd|shelby|abarth|jcw|gt3|gt2|rs6|rs3|rs4|m sport|\bm[2-8]\b|sti|wrx|raptor|trail boss|z71|ss |hellcat|redeye|trackhawk)\b/i;
+
+async function stageB(m) {
+  m.rejected = m.rejected || [];
+  m.tried = m.tried || [];
+  const ordered = m.candidates.slice().sort((a, b) => (VARIANT.test(a.name) ? 1 : 0) - (VARIANT.test(b.name) ? 1 : 0) || b.size - a.size);
+  for (const c of ordered) {
+    if (m.tried.includes(c.uid)) continue;
+    if (m.tried.length >= 4) break;
+    if (acceptedUids.has(c.uid)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'already used for another model' }); m.tried.push(c.uid); save(); continue; }
+    if (left() < 15000) { save(); return 'timeout'; }
+    if (c.size > 120e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over 120 MB` }); m.tried.push(c.uid); save(); continue; }
+
+    if (left() < 38000) { save(); return 'timeout'; }
+    const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
+    if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {
+      const info = state.cars[m.carId].sizes[c.uid];
+      if (!info || !info.url) { m.tried.push(c.uid); save(); continue; }
+      const d = await fetchTo(info.url, glb);
+      if (d.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); m.tried.push(c.uid); save(); await sleep(2000); continue; }
+      await sleep(2000);
+    }
+    const ins = inspectGlb(glb);
+    if (ins.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `bad glb: ${ins.error}` }); m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue; }
+    if (!ins.images || !ins.texMaterials) {
+      m.rejected.push({ uid: c.uid, name: c.name, reason: `geometry only: ${ins.images} textures, ${ins.texMaterials} textured materials`, tris: ins.tris });
+      m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
+    }
+    if (ins.liveryNames) {
+      m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery / sponsor / decal names in the mesh', tris: ins.tris });
+      m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
+    }
+    if (left() < 48000) { save(); return 'timeout'; }
+
+    const prefix = path.join(ROOT, 'out', m.id);
+    let r = null;
+    const cacheFile = path.join(ROOT, 'out', `.cache-${c.uid}.json`);
+    if (fs.existsSync(cacheFile)) {
+      r = JSON.parse(fs.readFileSync(cacheFile, 'utf8'));
+      for (const suffix of ['_hero.jpg', '_inside.jpg']) {
+        const src = path.join(ROOT, 'out', `.cache-${c.uid}${suffix}`);
+        if (fs.existsSync(src)) fs.copyFileSync(src, prefix + suffix);
+      }
+    } else try {
+      const out = execFileSync('node', [path.join(ROOT, 'render', 'render.mjs'), glb, prefix], { encoding: 'utf8', timeout: Math.max(25000, left() - 4000) });
+      r = JSON.parse(out.trim().split('\n').pop());
+    } catch (e) {
+      r = { error: String(e.message || e).slice(0, 200) };
+    }
+    if (r && !r.error && !fs.existsSync(cacheFile)) {
+      fs.writeFileSync(cacheFile, JSON.stringify(r));
+      for (const suffix of ['_hero.jpg', '_inside.jpg']) {
+        if (fs.existsSync(prefix + suffix)) fs.copyFileSync(prefix + suffix, path.join(ROOT, 'out', `.cache-${c.uid}${suffix}`));
+      }
+    }
+    const verdict = decide(ins, r);
+    if (verdict.ok) {
+      m.status = 'accepted';
+      m.chosen = {
+        uid: c.uid, name: c.name, licence: c.licence, author: c.author, url: c.url,
+        size: c.size, tris: ins.tris, images: ins.images, year: c.year,
+        hero: `${m.id}_hero.jpg`, inside: `${m.id}_inside.jpg`,
+        stats: { hero: r.hero, inside: r.inside, dims: r.model && r.model.size },
+      };
+      m.renders = true;
+      fs.renameSync(glb, path.join(ROOT, 'glb', 'keep', `${c.uid}.glb`));
+      m.tried.push(c.uid);
+      acceptedUids.add(c.uid);
+      save();
+      log(m.id, 'ACCEPTED', c.name, (c.size / 1e6).toFixed(1) + 'MB', ins.tris + 'tris');
+      return 'done';
+    }
+    m.rejected.push({ uid: c.uid, name: c.name, reason: verdict.reason, tris: ins.tris, stats: { hero: r && r.hero, inside: r && r.inside } });
+    m.tried.push(c.uid);
+    fs.rmSync(glb, { force: true });
+    save();
+    log(m.id, 'reject', c.name, '|', verdict.reason);
+  }
+  m.status = 'rejected';
+  m.reason = `all ${m.tried.length} tried candidates failed the four rules`;
+  save();
+  log(m.id, 'no compliant model');
+  return 'done';
+}
+
+// ---------- driver ----------
+let done = 0;
+if (STAGE === 'A') {
+  const resumable = (c) => {
+    const st = state.cars[c.id];
+    return !st || st.status === 'pending' || (st.status === 'searched' && !st.modelIds);
+  };
+  const todo = CARS.filter((c) => (!ONLY || c.id === ONLY) && resumable(c))
+    .sort((a, b) => a.priority - b.priority);
+  for (const car of todo) {
+    if (done >= MAX || left() < 22000) break;
+    const r = await stageA(car);
+    if (r === 'timeout') break;
+    done++;
+  }
+} else {
+  const todo = Object.values(state.models)
+    .filter((m) => m.status === 'pending' && (!ONLY || m.carId === ONLY))
+    .sort((a, b) => a.rank - b.rank || (a.generation === 'old' ? -1 : 1));
+  for (const m of todo) {
+    if (done >= MAX || left() < 15000) break;
+    const r = await stageB(m);
+    if (r === 'timeout') break;
+    done++;
+  }
+}
+save();
+const c = (o, k) => Object.values(o).filter((x) => x.status === k).length;
+console.log(JSON.stringify({
+  stage: STAGE, processed: done, elapsed: Math.round((Date.now() - t0) / 1000),
+  cars: { pending: c(state.cars, 'pending'), searched: c(state.cars, 'searched'), split: c(state.cars, 'split'), none: c(state.cars, 'no_candidates') },
+  models: { pending: c(state.models, 'pending'), accepted: c(state.models, 'accepted'), rejected: c(state.models, 'rejected'), total: Object.keys(state.models).length },
+}));

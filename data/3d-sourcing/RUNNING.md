@@ -72,3 +72,9 @@ Working dir: `/home/sandbox/work/3d` (workspace box). Repo clone: `/home/sandbox
   and the model pages reviewed.
 - stats.mjs -> stats.json: cars, slots, candidates screened (including those screened out before download),
   pass rate, average seconds per model from the decision log.
+
+## LOD scale correction (06:27)
+- lods.mjs scales through node transforms; a few models measure stale matrices, so after the generator runs,
+  `node fixscale.mjs` wraps any LOD whose longest side is not 4.5 m in one node carrying the correction.
+- Order of a full rebuild: node lods.mjs -> copy models/*.glb into stage/public/models -> node stage/scripts/gen-asset-manifest.mjs
+  -> node fixscale.mjs -> regenerate the generator manifest -> node manifest.mjs -> report/notfound/stats.

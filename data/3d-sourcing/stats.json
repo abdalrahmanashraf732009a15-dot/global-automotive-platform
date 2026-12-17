@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T03:30:03.926Z",
+ "generated_at": "2026-12-17T06:27:43.902Z",
  "cars": {
   "total": 533,
   "searched": 533,
@@ -8,26 +8,27 @@
  },
  "slots": {
   "total": 548,
-  "accepted": 10,
-  "rejected": 9,
-  "pending": 529
+  "accepted": 59,
+  "rejected": 61,
+  "pending": 428
  },
  "candidates": {
   "queued": 3057,
-  "tried": 58,
+  "tried": 298,
   "screened_out_before_download": {
    "noTextures": 651,
    "overCap": 147
   }
  },
- "pass_rate": 0.526,
- "seconds_per_model_avg": 50.3,
- "samples": 44,
+ "pass_rate": 0.492,
+ "seconds_per_model_avg": 36.6,
+ "samples": 160,
  "licences": {
-  "cc-by": 10
+  "cc-by": 56,
+  "cc-by-sa": 3
  },
  "bytes": {
-  "source_total_mb": 284,
-  "lods_total_mb": 103.3
+  "source_total_mb": 1406.1,
+  "lods_total_mb": 522.3
  }
 }

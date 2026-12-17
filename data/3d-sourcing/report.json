@@ -1,26 +1,31 @@
 {
- "generated_at": "2026-12-17T02:54:45.507Z",
+ "generated_at": "2026-12-17T06:27:43.722Z",
  "cars": {
-  "total": 349,
-  "searched": 348,
-  "no_candidates": 21
+  "total": 533,
+  "searched": 533,
+  "no_candidates": 72
  },
  "models": {
-  "total": 406,
-  "accepted": 12,
-  "rejected": 9,
-  "pending": 385
+  "total": 548,
+  "accepted": 59,
+  "rejected": 61,
+  "pending": 428
  },
  "by_marque": {
+  "alfa romeo": {
+   "accepted": 0,
+   "rejected": 0,
+   "pending": 9
+  },
   "aston martin": {
    "accepted": 0,
    "rejected": 0,
    "pending": 5
   },
   "audi": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 2
+   "accepted": 2,
+   "rejected": 3,
+   "pending": 11
   },
   "bentley": {
    "accepted": 0,
@@ -28,9 +33,9 @@
    "pending": 4
   },
   "bmw": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 6
+   "accepted": 4,
+   "rejected": 2,
+   "pending": 22
   },
   "bugatti": {
    "accepted": 0,
@@ -54,23 +59,33 @@
   },
   "chery": {
    "accepted": 0,
-   "rejected": 0,
-   "pending": 3
+   "rejected": 2,
+   "pending": 1
   },
   "chevrolet": {
-   "accepted": 2,
+   "accepted": 3,
    "rejected": 0,
-   "pending": 25
+   "pending": 24
   },
   "citroen": {
    "accepted": 0,
    "rejected": 0,
-   "pending": 3
+   "pending": 8
+  },
+  "cupra": {
+   "accepted": 1,
+   "rejected": 0,
+   "pending": 1
   },
   "dacia": {
    "accepted": 0,
    "rejected": 0,
    "pending": 3
+  },
+  "daewoo": {
+   "accepted": 0,
+   "rejected": 1,
+   "pending": 0
   },
   "dodge": {
    "accepted": 0,
@@ -84,13 +99,13 @@
   },
   "fiat": {
    "accepted": 0,
-   "rejected": 0,
-   "pending": 2
+   "rejected": 1,
+   "pending": 8
   },
   "ford": {
    "accepted": 2,
-   "rejected": 0,
-   "pending": 26
+   "rejected": 1,
+   "pending": 27
   },
   "gac": {
    "accepted": 0,
@@ -128,24 +143,24 @@
    "pending": 1
   },
   "honda": {
-   "accepted": 0,
-   "rejected": 2,
-   "pending": 17
+   "accepted": 2,
+   "rejected": 5,
+   "pending": 15
   },
   "hyundai": {
-   "accepted": 1,
-   "rejected": 0,
-   "pending": 21
+   "accepted": 2,
+   "rejected": 3,
+   "pending": 18
   },
   "jeep": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 10
+   "accepted": 2,
+   "rejected": 3,
+   "pending": 5
   },
   "kia": {
-   "accepted": 0,
-   "rejected": 1,
-   "pending": 25
+   "accepted": 6,
+   "rejected": 6,
+   "pending": 14
   },
   "koenigsegg": {
    "accepted": 0,
@@ -154,13 +169,18 @@
   },
   "lada": {
    "accepted": 0,
-   "rejected": 0,
+   "rejected": 1,
    "pending": 2
   },
   "lamborghini": {
    "accepted": 0,
    "rejected": 0,
    "pending": 10
+  },
+  "lancia": {
+   "accepted": 0,
+   "rejected": 0,
+   "pending": 2
   },
   "lincoln": {
    "accepted": 0,
@@ -183,9 +203,9 @@
    "pending": 3
   },
   "mazda": {
-   "accepted": 0,
+   "accepted": 1,
    "rejected": 0,
-   "pending": 4
+   "pending": 3
   },
   "mclaren": {
    "accepted": 0,
@@ -193,24 +213,24 @@
    "pending": 6
   },
   "mercedes-benz": {
-   "accepted": 0,
+   "accepted": 1,
    "rejected": 0,
-   "pending": 1
+   "pending": 15
   },
   "mg": {
-   "accepted": 0,
+   "accepted": 1,
    "rejected": 0,
-   "pending": 1
+   "pending": 0
   },
   "mitsubishi": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 14
+   "accepted": 2,
+   "rejected": 3,
+   "pending": 10
   },
   "nissan": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 29
+   "accepted": 2,
+   "rejected": 6,
+   "pending": 23
   },
   "oldsmobile": {
    "accepted": 0,
@@ -219,8 +239,8 @@
   },
   "opel": {
    "accepted": 0,
-   "rejected": 0,
-   "pending": 2
+   "rejected": 3,
+   "pending": 0
   },
   "pagani": {
    "accepted": 0,
@@ -228,9 +248,9 @@
    "pending": 1
   },
   "peugeot": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 4
+   "accepted": 2,
+   "rejected": 2,
+   "pending": 6
   },
   "polestar": {
    "accepted": 0,
@@ -243,14 +263,14 @@
    "pending": 1
   },
   "porsche": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 13
+   "accepted": 2,
+   "rejected": 1,
+   "pending": 10
   },
   "proton": {
    "accepted": 0,
    "rejected": 0,
-   "pending": 1
+   "pending": 2
   },
   "ram": {
    "accepted": 0,
@@ -258,9 +278,9 @@
    "pending": 2
   },
   "renault": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 4
+   "accepted": 4,
+   "rejected": 1,
+   "pending": 13
   },
   "rivian": {
    "accepted": 0,
@@ -272,14 +292,19 @@
    "rejected": 0,
    "pending": 3
   },
-  "seat": {
+  "saab": {
    "accepted": 0,
    "rejected": 0,
    "pending": 1
   },
+  "seat": {
+   "accepted": 2,
+   "rejected": 2,
+   "pending": 0
+  },
   "skoda": {
-   "accepted": 0,
-   "rejected": 0,
+   "accepted": 1,
+   "rejected": 2,
    "pending": 2
   },
   "smart": {
@@ -293,9 +318,9 @@
    "pending": 12
   },
   "suzuki": {
-   "accepted": 0,
-   "rejected": 0,
-   "pending": 11
+   "accepted": 3,
+   "rejected": 1,
+   "pending": 8
   },
   "tesla": {
    "accepted": 1,
@@ -303,19 +328,19 @@
    "pending": 3
   },
   "toyota": {
-   "accepted": 5,
-   "rejected": 1,
-   "pending": 37
+   "accepted": 9,
+   "rejected": 5,
+   "pending": 32
   },
   "volkswagen": {
-   "accepted": 1,
-   "rejected": 1,
-   "pending": 7
+   "accepted": 4,
+   "rejected": 3,
+   "pending": 15
   },
   "volvo": {
    "accepted": 0,
    "rejected": 0,
-   "pending": 1
+   "pending": 10
   },
   "wuling": {
    "accepted": 0,
@@ -324,16 +349,22 @@
   }
  },
  "rejection_reasons": {
-  "geometry only, no textures": 24,
-  "download failed": 7,
-  "other": 6,
-  "over the 60 MB raw cap": 5,
-  "performance or modified variant": 4,
-  "over the 8 MB compressed cap": 3,
-  "photogrammetry scan or rusty subject": 1
+  "geometry only, no textures": 96,
+  "other": 64,
+  "over the 60 MB raw cap": 43,
+  "over the 8 MB compressed cap": 16,
+  "performance or modified variant": 12,
+  "download failed": 5,
+  "photogrammetry scan or rusty subject": 2,
+  "no interior visible": 1
  },
  "licence_table": {
-  "CC Attribution": 12
+  "CC Attribution": 56,
+  "CC Attribution-ShareAlike": 3
  },
- "share_alike_accepted": []
+ "share_alike_accepted": [
+  "peugeot-5008--single",
+  "renault-austral--single",
+  "cupra-formentor--single"
+ ]
 }

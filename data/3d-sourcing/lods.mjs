@@ -66,18 +66,25 @@ function worldExtent(doc) {
   return [max[0] - min[0], max[1] - min[1], max[2] - min[2]];
 }
 
-function scaleModel(doc, targetLen = 4.5) {
-  const ext = worldExtent(doc);
-  const len = Math.max(...ext);
-  if (!Number.isFinite(len) || len <= 0) return null;
-  const s = targetLen / len;
+function applyNodeScale(doc, f) {
   for (const n of doc.getRoot().listNodes()) {
     const t = n.getTranslation();
-    if (t) n.setTranslation([t[0] * s, t[1] * s, t[2] * s]);
+    if (t) n.setTranslation([t[0] * f, t[1] * f, t[2] * f]);
     const sc = n.getScale();
-    if (sc) n.setScale([sc[0] * s, sc[1] * s, sc[2] * s]);
+    if (sc) n.setScale([sc[0] * f, sc[1] * f, sc[2] * f]);
   }
-  // turn the car so its length runs along +Z (the studio's contract) when it runs along X
+}
+
+function scaleModel(doc, targetLen = 4.5) {
+  const first = worldExtent(doc);
+  for (let pass = 0; pass < 3; pass++) {
+    const ext = worldExtent(doc);
+    const len = Math.max(...ext);
+    if (!Number.isFinite(len) || len <= 0) return null;
+    if (Math.abs(len - targetLen) / targetLen <= 0.02) break;
+    applyNodeScale(doc, targetLen / len);
+  }
+  const ext = worldExtent(doc);
   if (ext[0] > ext[2]) {
     const a = -Math.PI / 2, qy = [0, Math.sin(a / 2), 0, Math.cos(a / 2)];
     const scene = doc.getRoot().listScenes()[0];
@@ -91,9 +98,7 @@ function scaleModel(doc, targetLen = 4.5) {
       ]);
     }
   }
-  // node transforms only: the geometry and its accessor min/max stay untouched, and both the
-  // studio's generator and three.js resolve world bounds through the node matrices.
-  return { scale: s, sourceExtent: ext };
+  return { sourceExtent: first };
 }
 
 async function build(src, outDir, name) {

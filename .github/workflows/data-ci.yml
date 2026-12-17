@@ -72,5 +72,13 @@ jobs:
       # data payload in an evidence line, 300+ models from 35+ brands, nothing marked verified.
       # Its tests come with it, because a gate whose rules are not exercised is a gate nobody
       # has seen refuse anything.
+      # WP58's importer, against the database this job has just migrated and seeded. This is
+      # the step that proves the 301 rows land: it runs the import twice (the second must insert
+      # nothing), then test:catalog asserts the rows, the sources and the seeded manufacturers.
+      - name: The Egyptian catalogue imports into the seeded database, twice without duplicating
+        run: |
+          node packages/db/scripts/import-egypt-catalogue.mjs
+          node packages/db/scripts/import-egypt-catalogue.mjs --json > /tmp/egypt-second-run.json
+          node -e "const r=require('/tmp/egypt-second-run.json'); if (r.inserted.models !== 0 || r.models_without_source !== 0) { console.error(JSON.stringify(r.inserted)); process.exit(1) }"
       - run: pnpm validate:catalog
       - run: pnpm test:catalog

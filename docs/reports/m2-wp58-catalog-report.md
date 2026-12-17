@@ -184,6 +184,49 @@ passes, which is the regeneration matching the committed file.
 gate. That is the one workflow change this package makes, it was asked for by order 062, and no
 job name changed.
 
+## The importer against a seeded database, and the manufacturer collision
+
+The first push could not import into a seeded database, and nobody had run it there: the Data CI
+job validated files only. The seed writes the four makes it knows under their full corporate names
+with the short slug — `Toyota Motor Corporation` / `toyota`, and the same for Honda, Mazda and
+Ford — so a name-only lookup in the importer missed them and the insert died on
+`manufacturers_slug_key`.
+
+The fix: a manufacturer is resolved by **name or slug**, and an existing row is reused as it
+stands. The import never renames a row another package owns and never duplicates a company. The
+run report now lists every manufacturer it reused under an existing name, so the substitution is
+visible rather than silent.
+
+Proved against a real database (a PostgreSQL 16-compatible server started for the purpose, with
+every migration applied and the seed run first):
+
+```
+$ node packages/db/scripts/import-egypt-catalogue.mjs
+files: 47 brands, 301 models, 79 sources
+inserted: 301 models, 45 brands, 29 manufacturers, 78 sources
+reused: 0 models, 2 brands, 18 manufacturers, 1 sources
+verification levels on the rows seen: unverified 301, other 0
+models without a source: 0
+manufacturers reused under an existing name: Honda -> Honda Motor Co., Ltd. (honda), Toyota -> Toyota Motor Corporation (toyota)
+
+$ node packages/db/scripts/import-egypt-catalogue.mjs --json   # second run
+inserted { data_sources: 0, manufacturers: 0, brands: 0, models: 0 }
+reused   { data_sources: 79, manufacturers: 47, brands: 47, models: 301 }
+```
+
+`tests/import.test.ts` runs that against whatever database `DATABASE_URL` points at, skips when
+there is none, and asserts: 301 rows read, none without a source, all 301 `unverified`, a second
+run inserting nothing, no manufacturer slug used twice, `toyota`, `honda`, `mazda` and `ford` each
+resolving to exactly one row that keeps the seed's name, and every catalogue row for those makes
+present with a source. With a database up, `pnpm test:catalog` is 18 tests, 18 passing.
+
+**This fix is shared with WP43's PR #250**, which found the defect and carries the same
+resolution on its own branch. Whichever lands first, the other should drop its copy rather than
+diverge: the rule is "resolve by name or slug, reuse the row, never rename, never duplicate".
+
+The Data CI `validate` job now also runs the importer against the database it has just migrated
+and seeded, twice, and fails if the second run inserts anything.
+
 ## Local verification
 
 Run in this environment:
@@ -205,4 +248,4 @@ ALL PASSED
 
 Also green on the pushed head: `tsc -p scripts/ingestion/egypt-catalog/tsconfig.json` (the new package is in `pnpm typecheck`), `eslint scripts/ingestion/egypt-catalog`, and `prettier --check` over the data, the report and the scripts.
 
-**Not run here, and why:** the database half. This environment has the PostgreSQL client and no server, and no Docker, so `migrate:up`, the rollback test and `import-egypt-catalogue.mjs` could not be executed. CI's Database job is the authority for those, and it is currently failing for the whole repository before its first step: the runner cannot pull `postgres:16` from Docker Hub (anonymous pull, registry-side block). That is not a code failure and this package does not report it as red or green.
+**Not run here in the first push, and why:** the database half. This environment has the PostgreSQL client and no server, and no Docker, so `migrate:up`, the rollback test and `import-egypt-catalogue.mjs` could not be executed. CI's Database job is the authority for those, and it is currently failing for the whole repository before its first step: the runner cannot pull `postgres:16` from Docker Hub (anonymous pull, registry-side block). That is not a code failure and this package does not report it as red or green.

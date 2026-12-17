@@ -133,6 +133,7 @@ const report = {
   inserted: { data_sources: 0, manufacturers: 0, brands: 0, models: 0 },
   reused: { data_sources: 0, manufacturers: 0, brands: 0, models: 0 },
   verified_levels: { unverified: 0, other: 0 },
+  manufacturers_resolved_by_slug: [],
   models_without_source: 0,
 };
 
@@ -195,16 +196,34 @@ try {
   }
 
   for (const brand of brands) {
+    /* A manufacturer is resolved by name OR by slug, and an existing row is reused as it
+       stands. The seed already writes the four Japanese and American makes under their full
+       corporate names with the short slug — `Toyota Motor Corporation` / `toyota`, and the
+       same for Honda, Mazda and Ford — so a name-only lookup misses them and an insert then
+       dies on `manufacturers_slug_key`. Reusing the row is the only answer that does not
+       either duplicate the company or rename a row another package owns. */
     const manufacturerName = brand.manufacturer.trim();
-    let manufacturerId = await idOf(`SELECT id FROM manufacturers WHERE name = $1`, [
-      manufacturerName,
-    ]);
+    const manufacturerSlug = slugOf(manufacturerName);
+    let manufacturerId = await idOf(
+      `SELECT id FROM manufacturers WHERE name = $1 OR slug = $2 ORDER BY (name = $1) DESC LIMIT 1`,
+      [manufacturerName, manufacturerSlug],
+    );
     if (manufacturerId) {
       report.reused.manufacturers += 1;
+      const existing = await one(`SELECT name, slug FROM manufacturers WHERE id = $1`, [
+        manufacturerId,
+      ]);
+      if (existing && existing.name !== manufacturerName) {
+        report.manufacturers_resolved_by_slug.push({
+          catalogue_name: manufacturerName,
+          existing_name: existing.name,
+          slug: existing.slug,
+        });
+      }
     } else {
       manufacturerId = await idOf(
         `INSERT INTO manufacturers (name, slug) VALUES ($1, $2) RETURNING id`,
-        [manufacturerName, slugOf(manufacturerName)],
+        [manufacturerName, manufacturerSlug],
       );
       report.inserted.manufacturers += 1;
     }
@@ -285,4 +304,11 @@ if (asJson) {
       .join(', ')}`,
   );
   console.log(`models without a source: ${report.models_without_source}`);
+  if (report.manufacturers_resolved_by_slug.length) {
+    console.log(
+      `manufacturers reused under an existing name: ${report.manufacturers_resolved_by_slug
+        .map((m) => `${m.catalogue_name} -> ${m.existing_name} (${m.slug})`)
+        .join(', ')}`,
+    );
+  }
 }

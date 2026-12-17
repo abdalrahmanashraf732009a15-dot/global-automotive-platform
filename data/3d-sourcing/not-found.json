@@ -1792,6 +1792,32 @@
   "search": "https://sketchfab.com/search?type=models&q=Porsche%20911&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Porsche Taycan",
+  "id": "porsche-taycan",
+  "tier": "main",
+  "rank": 118,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 15,
+   "textured": 7,
+   "dated": 6,
+   "underCap": 12
+  },
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2023 Porsche Taycan Turbo S",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (23.1 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Porsche%20Taycan&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Porsche 959",
   "id": "porsche-959",
   "tier": "main",

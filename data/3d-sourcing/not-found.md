@@ -1,13 +1,13 @@
 # 3D catalogue: not found
 
-87 models accepted across 75 cars. 252 cars are closed with no accepted model (nothing left to try); 308 slots are still open on other cars.
+88 models accepted across 76 cars. 252 cars are closed with no accepted model (nothing left to try); 307 slots are still open on other cars.
 
 Free-pool ceiling measured over the whole list of 533 cars: 382 cars have at least one usable free candidate (textured, under 60 MB, dated); 98 have candidates but none usable; 53 have none at all.
 
 | # | car | tier | candidates | examined | why |
 |---|---|---|---|---|---|
 | 1 | Tesla Model Y | main | 10 (2 textured, 3 dated) | 1 | every candidate failed the four rules |
-| 2 | Toyota RAV4 | main | 14 (6 textured, 11 dated) | 1 | every candidate failed the four rules |
+| 2 | Toyota RAV4 | main | 14 (6 textured, 11 dated) | 2 | every candidate failed the four rules |
 | 3 | Honda CR-V | main | 8 (5 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
 | 4 | Ford F-Series | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
 | 5 | BYD Song Plus | main | 2 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
@@ -49,7 +49,7 @@ Free-pool ceiling measured over the whole list of 533 cars: 382 cars have at lea
 | 41 | BYD Han | main | 2 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
 | 42 | Toyota Prius | main | 19 (12 textured, 13 dated) | 1 | every candidate failed the four rules |
 | 43 | Nissan Kicks | main | 3 (1 textured, 2 dated) | 0 | candidate filtered before any download (1 textured, 2 dated, 0 under the cap) |
-| 44 | Kia Seltos | main | 7 (6 textured, 6 dated) | 1 | every candidate failed the four rules |
+| 44 | Kia Seltos | main | 7 (6 textured, 6 dated) | 2 | every candidate failed the four rules |
 | 45 | Hyundai Creta | main | 5 (4 textured, 2 dated) | 1 | every candidate failed the four rules |
 | 46 | Fiat Strada | main | 3 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
 | 47 | Isuzu D-Max | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
@@ -74,7 +74,7 @@ Free-pool ceiling measured over the whole list of 533 cars: 382 cars have at lea
 | 66 | Lincoln Town Car | main | 17 (15 textured, 13 dated) | 3 | every candidate failed the four rules |
 | 67 | Mazda 323 | main | 13 (9 textured, 8 dated) | 6 | every candidate failed the four rules |
 | 68 | Mitsubishi Lancer | main | 23 (19 textured, 13 dated) | 6 | every candidate failed the four rules |
-| 69 | Smart Fortwo | main | 15 (5 textured, 8 dated) | 1 | every candidate failed the four rules |
+| 69 | Smart Fortwo | main | 15 (5 textured, 8 dated) | 2 | every candidate failed the four rules |
 | 70 | Volvo 240 | main | 9 (1 textured, 3 dated) | 0 | candidate filtered before any download (1 textured, 3 dated, 6 under the cap) |
 | 71 | Holden Commodore | main | 19 (6 textured, 3 dated) | 1 | every candidate failed the four rules |
 | 72 | Pontiac Grand Am | main | 1 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |

@@ -27,7 +27,7 @@ await MeshoptSimplifier.ready;
 
 // LOD plan under order 064's weight caps: every shipped file is at most 8 MB compressed.
 const PLAN = {
-  0: [{ ratio: 0.5, tex: 1024, error: 0.02 }, { ratio: 0.28, tex: 512, error: 0.06 }, { ratio: 0.14, tex: 512, error: 0.2 }],
+  0: [{ ratio: 0.5, tex: 1024, error: 0.02 }, { ratio: 0.28, tex: 512, error: 0.06 }, { ratio: 0.14, tex: 512, error: 0.2 }, { ratio: 0.2, tex: 256, error: 0.3, q: 62 }, { ratio: 0.1, tex: 256, error: 0.5, q: 52 }],
   1: [{ ratio: 0.3, tex: 512, error: 0.06 }, { ratio: 0.14, tex: 512, error: 0.2 }],
   2: [{ ratio: 0.1, tex: 256, error: 0.2 }, { ratio: 0.05, tex: 256, error: 0.4 }],
 };
@@ -124,7 +124,7 @@ async function build(src, outDir, name) {
       await doc.transform(center({ pivot: 'below' }),
         simplify({ simplifier: MeshoptSimplifier, ratio: cfg.ratio, error: cfg.error }),
         resample(), prune(),
-        textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [cfg.tex, cfg.tex], quality: 78 }));
+        textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [cfg.tex, cfg.tex], quality: cfg.q ?? 78 }));
       doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
       const file = path.join(outDir, `${name}.${NAMES[level]}.glb`);
       await io.write(file, doc);

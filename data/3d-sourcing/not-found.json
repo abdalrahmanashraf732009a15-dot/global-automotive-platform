@@ -39,11 +39,15 @@
    "dated": 11,
    "underCap": 14
   },
-  "examined": 1,
+  "examined": 2,
   "breakdown": {
-   "over the raw size cap": 1
+   "over the raw size cap": 2
   },
   "sample": [
+   {
+    "name": "2021 Toyota RAV4 Adventure",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (29.1 MB)"
+   },
    {
     "name": "2021 Toyota RAV4 Adventure",
     "reason": "over the 8 MB compressed cap even at the lowest quality (29.1 MB)"
@@ -1074,11 +1078,15 @@
    "dated": 6,
    "underCap": 6
   },
-  "examined": 1,
+  "examined": 2,
   "breakdown": {
-   "over the raw size cap": 1
+   "over the raw size cap": 2
   },
   "sample": [
+   {
+    "name": "2021 Kia Seltos SX",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (16.5 MB)"
+   },
    {
     "name": "2021 Kia Seltos SX",
     "reason": "over the 8 MB compressed cap even at the lowest quality (16.5 MB)"
@@ -1679,14 +1687,18 @@
    "dated": 8,
    "underCap": 13
   },
-  "examined": 1,
+  "examined": 2,
   "breakdown": {
-   "over the raw size cap": 1
+   "over the raw size cap": 2
   },
   "sample": [
    {
     "name": "2010 Smart ForTwo",
     "reason": "over the 8 MB compressed cap even at the lowest quality (12.7 MB)"
+   },
+   {
+    "name": "2010 Smart ForTwo",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (12.6 MB)"
    }
   ],
   "search": "https://sketchfab.com/search?type=models&q=Smart%20Fortwo&downloadable=true&sort_by=-likeCount"

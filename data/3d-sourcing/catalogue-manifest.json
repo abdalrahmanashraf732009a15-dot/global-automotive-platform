@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 87,
+ "count": 88,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -15843,6 +15843,367 @@
       ]
      },
      "sha256": "d7ddb5f9bfd6e14bed81134acf1fc452db42b80af7a419fd07b9c239806ec481"
+    }
+   ]
+  },
+  {
+   "id": "porsche-panamera--old",
+   "kind": "vehicle",
+   "car": "Porsche Panamera",
+   "tier": "main",
+   "generation": "old",
+   "years": "2010-2010",
+   "generationSource": "source page: \"2010 Porsche Panamera Turbo 4.8 L twin-turbocharged V8 500 hp 7-speed PDK dual-clutch automatic Model from Roblox Studio unity unity3d porsche-panamera\"",
+   "render": "renders/porsche-panamera--old_hero.jpg",
+   "interiorRender": "renders/porsche-panamera--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/bf9186606d40493fb72274ff40f4269d",
+   "sha256": "3929a2b3658c3c24874087665383eb61a6462a4869d533b824f9010ddabc6463",
+   "full": {
+    "file": "porsche-panamera--old.full.glb",
+    "bytes": 7180268,
+    "sha256": "3929a2b3658c3c24874087665383eb61a6462a4869d533b824f9010ddabc6463"
+   },
+   "attribution": "\"2010 Porsche Panamera Turbo\" (https://sketchfab.com/models/bf9186606d40493fb72274ff40f4269d) by adrianaflak09, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "bf9186606d40493fb72274ff40f4269d",
+    "url": "https://sketchfab.com/models/bf9186606d40493fb72274ff40f4269d",
+    "author": "adrianaflak09",
+    "name": "2010 Porsche Panamera Turbo",
+    "bytes": 7180268,
+    "triangles": 112480,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "porsche-panamera--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-panamera--old.high.glb",
+     "bytes": 2196728,
+     "triangles": 61758,
+     "sourceTriangles": 112480,
+     "primitives": 18,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_111",
+       "role": "other"
+      },
+      {
+       "name": "Object_123",
+       "role": "other"
+      },
+      {
+       "name": "Object_163",
+       "role": "other"
+      },
+      {
+       "name": "Object_181",
+       "role": "other"
+      },
+      {
+       "name": "Object_189",
+       "role": "other"
+      },
+      {
+       "name": "Object_191",
+       "role": "other"
+      },
+      {
+       "name": "Object_199",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.961,
+       0.003,
+       -2.25
+      ],
+      "max": [
+       0.961,
+       1.282,
+       2.25
+      ],
+      "size": [
+       1.922,
+       1.279,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.643,
+       0
+      ]
+     },
+     "sha256": "9351593b67c41ead247a080a9aa82b94fc94730b8b20cd0c38e8c8639fd51f56"
+    },
+    {
+     "level": 1,
+     "file": "porsche-panamera--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-panamera--old.medium.glb",
+     "bytes": 1772484,
+     "triangles": 45119,
+     "sourceTriangles": 61758,
+     "primitives": 18,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_111",
+       "role": "other"
+      },
+      {
+       "name": "Object_123",
+       "role": "other"
+      },
+      {
+       "name": "Object_163",
+       "role": "other"
+      },
+      {
+       "name": "Object_181",
+       "role": "other"
+      },
+      {
+       "name": "Object_189",
+       "role": "other"
+      },
+      {
+       "name": "Object_191",
+       "role": "other"
+      },
+      {
+       "name": "Object_199",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.961,
+       0,
+       -2.246
+      ],
+      "max": [
+       0.96,
+       1.264,
+       2.246
+      ],
+      "size": [
+       1.921,
+       1.264,
+       4.492
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.632,
+       0
+      ]
+     },
+     "sha256": "fb561f6702b4da9214509f031b971eeb47db91a24350aea01fb6ed55b35504dd"
+    },
+    {
+     "level": 2,
+     "file": "porsche-panamera--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-panamera--old.low.glb",
+     "bytes": 1617208,
+     "triangles": 43255,
+     "sourceTriangles": 45119,
+     "primitives": 18,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_111",
+       "role": "other"
+      },
+      {
+       "name": "Object_123",
+       "role": "other"
+      },
+      {
+       "name": "Object_163",
+       "role": "other"
+      },
+      {
+       "name": "Object_181",
+       "role": "other"
+      },
+      {
+       "name": "Object_189",
+       "role": "other"
+      },
+      {
+       "name": "Object_191",
+       "role": "other"
+      },
+      {
+       "name": "Object_199",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.96,
+       0,
+       -2.246
+      ],
+      "max": [
+       0.96,
+       1.264,
+       2.246
+      ],
+      "size": [
+       1.921,
+       1.264,
+       4.492
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.632,
+       0
+      ]
+     },
+     "sha256": "74dfecee3273938b8dfb6132eb6a226dc299dbb24250a09eaf679b11420c9f67"
     }
    ]
   },

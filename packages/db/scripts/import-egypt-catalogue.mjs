@@ -196,9 +196,18 @@ try {
 
   for (const brand of brands) {
     const manufacturerName = brand.manufacturer.trim();
-    let manufacturerId = await idOf(`SELECT id FROM manufacturers WHERE name = $1`, [
-      manufacturerName,
-    ]);
+    /* The manufacturer is resolved by name first and by slug second. The catalogue
+       names the maker the way the Egyptian page does ("Toyota"), and the seed holds
+       the legal entity ("Toyota Motor Corporation", slug `toyota`). Matching on the
+       name alone missed that row and then collided on `manufacturers_slug_key`; four
+       seeded makers are affected (Toyota, Honda, Mazda, Ford). Reusing the existing
+       manufacturer is the correct answer: it is the same maker under a shorter name,
+       and the provenance row written below still names the page the model came from. */
+    let manufacturerId = await idOf(
+      `SELECT id FROM manufacturers WHERE name = $1 OR slug = $2
+       ORDER BY (name = $1) DESC LIMIT 1`,
+      [manufacturerName, slugOf(manufacturerName)],
+    );
     if (manufacturerId) {
       report.reused.manufacturers += 1;
     } else {

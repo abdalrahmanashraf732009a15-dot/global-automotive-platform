@@ -252,7 +252,8 @@ function routeTemplates(dir: string, prefix: string[] = []): string[][] {
 
 async function resolveCarId(api: string): Promise<string | null> {
   try {
-    const response = await fetch(`${api}/vehicles?take=1`);
+    // WP63: the API's client routes live under /api/v1 (docs/api/versioning.md).
+    const response = await fetch(`${api}/api/v1/vehicles?take=1`);
     if (!response.ok) return null;
     const body = (await response.json()) as
       { items?: { id?: string }[] } | { id?: string }[] | null;

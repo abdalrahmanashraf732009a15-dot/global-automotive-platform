@@ -1,3 +1,4 @@
+import { apiBase } from './api-base';
 export interface VehicleSummary {
   id: string;
   make: string;
@@ -43,7 +44,7 @@ export interface VehicleDetail extends VehicleSummary {
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
   media: unknown[];
 }
-const base = () => process.env.API_URL ?? 'http://localhost:4000';
+const base = apiBase;
 
 /** How long one server-side request to the API may take before it is abandoned.
  *  A request that never answers would otherwise hold the page open until the

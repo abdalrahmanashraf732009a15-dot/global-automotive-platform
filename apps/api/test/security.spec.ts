@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { cookieValue, createApp, createUser, pool } from './helpers';
+import { cookieValue, createApp, createUser, pool, v1 } from './helpers';
 
 /**
  * Stage 03 (J7): security pass. Helmet headers, CORS allowlist, refresh
@@ -53,7 +53,7 @@ describe('security', () => {
     expect(evil.headers['access-control-allow-origin']).toBeUndefined();
     // preflight from a disallowed origin must not be answered with allow headers
     const pre = await request(http())
-      .options('/auth/login')
+      .options(v1('/auth/login'))
       .set('Origin', 'https://evil.example')
       .set('Access-Control-Request-Method', 'POST')
       .expect(403);
@@ -62,7 +62,7 @@ describe('security', () => {
 
   it('refresh cookie is HttpOnly, Secure, SameSite=Lax, path /auth', async () => {
     const res = await request(http())
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', '10.20.0.1')
       .send({ email: 'j7-sec@example.test', password: PW })
       .expect(200);
@@ -80,26 +80,26 @@ describe('security', () => {
   it('reusing a rotated refresh token revokes the whole family', async () => {
     await createUser(db, 'j7-sec-reuse@example.test', PW, { role: 'user' });
     const login = await request(http())
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', '10.20.0.2')
       .send({ email: 'j7-sec-reuse@example.test', password: PW })
       .expect(200);
     const rt1 = cookieValue(login.headers['set-cookie'], 'gap_rt') as string;
     // legitimate rotation: rt1 -> rt2
     const rotated = await request(http())
-      .post('/auth/refresh')
+      .post(v1('/auth/refresh'))
       .set('Cookie', `gap_rt=${rt1}`)
       .expect(200);
     const rt2 = cookieValue(rotated.headers['set-cookie'], 'gap_rt') as string;
     // attacker replays the stolen rt1 -> rejected AND the family is killed
     const replay = await request(http())
-      .post('/auth/refresh')
+      .post(v1('/auth/refresh'))
       .set('Cookie', `gap_rt=${rt1}`)
       .expect(401);
     expect(replay.body.code).toBe('REFRESH_TOKEN_REUSED');
     // the legitimate rt2 is now dead too
     const after = await request(http())
-      .post('/auth/refresh')
+      .post(v1('/auth/refresh'))
       .set('Cookie', `gap_rt=${rt2}`)
       .expect(401);
     expect(after.body.code).toBe('REFRESH_TOKEN_REUSED');
@@ -134,7 +134,7 @@ describe('security', () => {
       'take=2&skip=0&make=honda&year=2024&minLevel=1',
     ];
     for (const q of junk) {
-      const res = await request(http()).get(`/vehicles?${q}`);
+      const res = await request(http()).get(v1(`/vehicles?${q}`));
       expect([200, 400]).toContain(res.status);
       expect(JSON.stringify(res.body)).not.toMatch(
         /at [A-Z][A-Za-z]+\.|node_modules|SELECT .* FROM/i,
@@ -163,7 +163,7 @@ describe('security', () => {
       `make=' AND SLEEP(5)--`,
     ];
     for (const q of probes) {
-      const res = await request(http()).get(`/vehicles?${q}`);
+      const res = await request(http()).get(v1(`/vehicles?${q}`));
       expect([200, 400]).toContain(res.status);
       if (res.status === 200) {
         // 'OR 1=1' style probes must not widen the result beyond the seeded 5

@@ -1,4 +1,5 @@
-import { INestApplication, ValidationPipe } from '@nestjs/common';
+import { INestApplication, RequestMethod, ValidationPipe } from '@nestjs/common';
+import type { NextFunction, Request, Response } from 'express';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import { DestinationStream } from 'pino';
@@ -10,6 +11,7 @@ import { ErrorTracker } from './monitoring/error-tracker';
 import { MetricsRegistry } from './monitoring/metrics.registry';
 import { traceMiddleware } from './monitoring/trace-context';
 import { mountSwagger } from './openapi/swagger';
+import { API_PREFIX, UNVERSIONED_ROUTES, legacyRedirectTarget } from './config/api-version';
 
 /** Shared by main.ts and the integration tests so both run the same pipeline. */
 export function configureApp(
@@ -17,6 +19,25 @@ export function configureApp(
   cfg: AppConfig,
   logStream?: DestinationStream,
 ): void {
+  /* WP63: the pre-versioning surface answers a redirect before anything else runs, so a
+     legacy client is sent to its versioned route instead of being counted, logged and rate
+     limited as though it had reached a real one. Registered first on purpose: everything
+     below this line assumes the request is going to a route the app serves. */
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    const target = legacyRedirectTarget(req.originalUrl ?? req.url ?? '');
+    if (target === null) {
+      next();
+      return;
+    }
+    res.setHeader('Location', target);
+    res.setHeader('Link', `</${API_PREFIX}>; rel="successor-version"`);
+    res.status(308).end();
+  });
+  /* WP63: every controller route is served under the version. The health and metrics routes
+     are excluded because the deployment polls and scrapes them at their unversioned paths. */
+  app.setGlobalPrefix(API_PREFIX, {
+    exclude: UNVERSIONED_ROUTES.map((path) => ({ path, method: RequestMethod.ALL })),
+  });
   const logger = buildLogger(cfg.logLevel, logStream);
   /* The registry the module already provides, so the error tracker writes to
      the same counters the scrape renders. */

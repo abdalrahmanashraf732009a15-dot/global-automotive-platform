@@ -3,7 +3,7 @@ import request from 'supertest';
 import sharp from 'sharp';
 import * as piexif from 'piexifjs';
 import { MEDIA_MAX_BYTES_DEFAULT } from '../src/config/env';
-import { createApp, createUser, LogCapture, pool } from './helpers';
+import { createApp, createUser, LogCapture, pool, v1 } from './helpers';
 
 const PW = 'test-password-fake-000';
 let ipCounter = 0;
@@ -62,7 +62,7 @@ function pdfEvidence(): Buffer {
 
 async function login(app: INestApplication, email: string): Promise<string> {
   const res = await request(app.getHttpServer())
-    .post('/auth/login')
+    .post(v1('/auth/login'))
     .set('X-Forwarded-For', fwd())
     .send({ email, password: PW })
     .expect(200);
@@ -97,7 +97,7 @@ describe('media upload with licence evidence', () => {
   });
 
   const uploadReq = (tok: string | null) => {
-    let r = request(app.getHttpServer()).post('/media').set('X-Forwarded-For', fwd());
+    let r = request(app.getHttpServer()).post(v1('/media')).set('X-Forwarded-For', fwd());
     if (tok) r = r.set('Authorization', `Bearer ${tok}`);
     return r;
   };
@@ -283,7 +283,7 @@ describe('media upload with licence evidence', () => {
     );
     const viId = vi.rows[0].id;
     const detailBefore = await request(app.getHttpServer())
-      .get(`/vehicles/${vcfgId}`)
+      .get(v1(`/vehicles/${vcfgId}`))
       .set('X-Forwarded-For', fwd());
     expect(detailBefore.body.contentLevel).toBe(1);
     expect(detailBefore.body.media.map((m: { id: string }) => m.id)).not.toContain(viId);
@@ -303,13 +303,13 @@ describe('media upload with licence evidence', () => {
     await p.query(`UPDATE vehicle_configurations SET content_level = 2 WHERE id = $1`, [vcfgId]);
 
     const detailAfter = await request(app.getHttpServer())
-      .get(`/vehicles/${vcfgId}`)
+      .get(v1(`/vehicles/${vcfgId}`))
       .set('X-Forwarded-For', fwd());
     expect(detailAfter.body.contentLevel).toBe(2);
     expect(detailAfter.body.media.map((m: { id: string }) => m.id)).toContain(viId);
 
     const revoke = await request(app.getHttpServer())
-      .patch(`/media/${mediaAssetId}/licence/revoke`)
+      .patch(v1(`/media/${mediaAssetId}/licence/revoke`))
       .set('Authorization', `Bearer ${adminTok}`)
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -325,7 +325,7 @@ describe('media upload with licence evidence', () => {
     expect(vimg.rows[0].status).toBe('draft');
 
     const detailRevoked = await request(app.getHttpServer())
-      .get(`/vehicles/${vcfgId}`)
+      .get(v1(`/vehicles/${vcfgId}`))
       .set('X-Forwarded-For', fwd());
     expect(detailRevoked.body.contentLevel).toBe(1);
     expect(detailRevoked.body.media.map((m: { id: string }) => m.id)).not.toContain(viId);
@@ -349,7 +349,7 @@ describe('media upload with licence evidence', () => {
       .field('commercialUseAllowed', 'true')
       .expect(201);
     const lic = await request(app.getHttpServer())
-      .get(`/media/${res.body.mediaAssetId}/licence`)
+      .get(v1(`/media/${res.body.mediaAssetId}/licence`))
       .set('Authorization', `Bearer ${adminTok}`)
       .set('X-Forwarded-For', fwd())
       .expect(200);

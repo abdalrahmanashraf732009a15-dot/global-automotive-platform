@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { OPENAPI_VERSION } from '../src/openapi/spec';
 import { SWAGGER_JSON_PATH } from '../src/openapi/swagger';
-import { createApp } from './helpers';
+import { createApp, v1 } from './helpers';
 
 describe('health and platform wiring', () => {
   let app: INestApplication;
@@ -41,20 +41,20 @@ describe('health and platform wiring', () => {
 
   it('CORS allows only the configured web origin', async () => {
     const allowed = await request(app.getHttpServer())
-      .options('/vehicles')
+      .options(v1('/vehicles'))
       .set('Origin', 'http://localhost:3000')
       .set('Access-Control-Request-Method', 'GET');
     expect(allowed.headers['access-control-allow-origin']).toBe('http://localhost:3000');
     expect(allowed.headers['access-control-allow-credentials']).toBe('true');
     const denied = await request(app.getHttpServer())
-      .options('/vehicles')
+      .options(v1('/vehicles'))
       .set('Origin', 'https://evil.example')
       .set('Access-Control-Request-Method', 'GET');
     expect(denied.headers['access-control-allow-origin']).toBeUndefined();
   });
 
   it('unknown route uses the one error shape', async () => {
-    const res = await request(app.getHttpServer()).get('/nope').expect(404);
+    const res = await request(app.getHttpServer()).get(v1('/nope')).expect(404);
     expect(Object.keys(res.body).sort()).toEqual([
       'code',
       'message',
@@ -70,14 +70,15 @@ describe('health and platform wiring', () => {
     const res = await request(app.getHttpServer()).get(`/${SWAGGER_JSON_PATH}`).expect(200);
     expect(res.body.openapi).toBe(OPENAPI_VERSION);
     const paths = Object.keys(res.body.paths);
+    // The document keys are the served paths: the versioned ones carry /api/v1 (WP63).
     for (const p of [
-      '/health',
-      '/vehicles',
-      '/vehicles/{id}',
-      '/auth/login',
-      '/auth/refresh',
-      '/auth/logout',
-      '/users/me',
+      v1('/health'),
+      v1('/vehicles'),
+      v1('/vehicles/{id}'),
+      v1('/auth/login'),
+      v1('/auth/refresh'),
+      v1('/auth/logout'),
+      v1('/users/me'),
     ]) {
       expect(paths).toContain(p);
     }

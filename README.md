@@ -96,6 +96,7 @@ docs/             decisions, ADRs, architecture, ops, evidence, reports, licence
 | [docs/architecture/data-dictionary.md](docs/architecture/data-dictionary.md)               | Tables, columns and foreign keys, generated from the schema         |
 | [docs/migrations-numbering.md](docs/migrations-numbering.md)                               | The migration number register and the rules that go with it         |
 | [apps/api/openapi.json](apps/api/openapi.json)                                             | The API contract (OpenAPI 3.1); Swagger UI at `/api/docs`           |
+| [docs/api/versioning.md](docs/api/versioning.md)                                           | The URL version, what breaks it, and the deprecation policy         |
 | [docs/ops/local-setup.md](docs/ops/local-setup.md)                                         | Local setup as it was verified in Stage 03                          |
 | [docs/ops/database-migration-and-rollback.md](docs/ops/database-migration-and-rollback.md) | How to migrate, roll back, and restore                              |
 | [docs/ops/backup-and-restore.md](docs/ops/backup-and-restore.md)                           | The backup and restore procedure and its test                       |
@@ -109,6 +110,12 @@ docs/             decisions, ADRs, architecture, ops, evidence, reports, licence
 | [CHANGELOG.md](CHANGELOG.md)                                                               | What changed, per release, with the run that proves it              |
 
 ## The API contract (OpenAPI 3.1)
+
+**The client surface is versioned.** Every client route is served under `/api/v1`; the
+pre-versioning `/api/*` paths answer a `308` to the same route under the version, and `/health`,
+`/metrics` and `/api/docs` stay where the deployment polls them. What a version promises, what
+counts as a breaking change, and how a version is deprecated and retired:
+[docs/api/versioning.md](docs/api/versioning.md).
 
 `apps/api/openapi.json` is the published contract. It is generated from the controllers and DTOs,
 never written by hand, and it is OpenAPI 3.1: a field that may be null is a type union with null

@@ -213,7 +213,14 @@ function prefetch(c, carId) {
 const acceptedUids = new Set(Object.values(state.models).filter((x) => x.status === 'accepted' && x.chosen).map((x) => x.chosen.uid));
 
 const SCAN = /(raw ?scan|3d ?scan|photogrammetr|lidar|reality ?capture|drone capture|rusty|rusted|abandoned|junkyard|barn ?find|derelict|wreck)/i;
-const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby\b|\babarth\b|\bjcw\b|\bsti\b|\bwrx\b|\braptor\b|hellcat|redeye|trackhawk|\btrx\b|spoon|brabus|\bgt[23]\b|\brs[3-7]\b|rally|race ?spec|tuned|modified|custom|widebody|body ?kit|stanced|lowered|offroad|off-road|lifted|roll ?cage|roll ?bar|safari|overland|monster ?truck|\bkit\b|rocket ?bunny|stance|tuned|swap)/i;
+const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby\b|\babarth\b|\bjcw\b|\bsti\b|\bwrx\b|\braptor\b|hellcat|redeye|trackhawk|\btrx\b|spoon|brabus|\bgt[23]\b|\brs[3-7]\b|rally|race ?spec|tuned|modified|custom|widebody|body ?kit|stanced|lowered|offroad|off-road|lifted|roll ?cage|roll ?bar|safari|overland|monster ?truck|\bkit\b|rocket ?bunny|stance|tuned|swap|evolution|\bevo\b)/i;
+
+function variantOf(name, carName) {
+  const hit = name.match(VARIANT);
+  if (!hit) return null;
+  // a car whose own name carries the badge (Mitsubishi Lancer Evolution) is not a variant of itself
+  return carName.toLowerCase().includes(hit[0].toLowerCase()) ? null : hit[0];
+}
 
 async function stageB(m) {
   m.rejected = m.rejected || [];
@@ -224,7 +231,7 @@ async function stageB(m) {
   for (const c of ordered) {
     if (m.tried.includes(c.uid)) continue;
     if (m.tried.length >= 6) break;
-    if (VARIANT.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'performance or modified variant, not the stock car' }); m.tried.push(c.uid); save(); continue; }
+    if (variantOf(c.name, m.car)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'performance or modified variant, not the stock car' }); m.tried.push(c.uid); save(); continue; }
     if (SCAN.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); m.tried.push(c.uid); save(); continue; }
     if (/livery|sponsor|decal|sticker|police|taxi|ambulance|fire ?truck|rally|nascar|drift/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery or marked vehicle in the model name, not stock' }); m.tried.push(c.uid); save(); continue; }
     if (/(\band\b|&|\bpack\b|\bcollection\b|\bset\b|\bvs\b|\bbundle\b)/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'multi-vehicle pack or collection, not a single car' }); m.tried.push(c.uid); save(); continue; }

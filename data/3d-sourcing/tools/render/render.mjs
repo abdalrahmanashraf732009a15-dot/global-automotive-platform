@@ -38,7 +38,7 @@ try {
     await page.setViewport({ width: 1000, height: 625 });
     await page.evaluate(() => { const c = document.querySelector('canvas'); });
     let ins = await page.evaluate(() => window.shootInside(0.86));
-    if (!ins.stats || ins.stats.std < 0.02) {
+    if (!ins.stats || ins.stats.std < 0.06) {
       const alt = await page.evaluate(() => window.shootInside2(0.86));
       if (alt.stats && alt.stats.std > (ins.stats ? ins.stats.std : 0)) ins = alt;
     }

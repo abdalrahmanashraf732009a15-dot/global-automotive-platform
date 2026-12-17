@@ -4309,5 +4309,162 @@
    "dealer_catalogue_wp58": false,
    "dealer_score": 0.0
   }
- ]
+ ],
+ "enthusiast_tier": {
+  "note": "Pre-2010 youth-modified cars, kept as a separate tier and ranked by the strength of the Egyptian modification scene, not by marketplace volume. Evidence is named sources with URLs and dates; a model with no named source is listed as unevidenced rather than ranked on a guess.",
+  "ranking_rule": "named Egyptian sources (channels, forums, groups, shops) that document building or modifying the model, most first",
+  "ranked": [
+   {
+    "rank": 1,
+    "make": "Fiat",
+    "model": "128",
+    "years": "1970s-2000s",
+    "strength": "documented",
+    "named_sources": [
+     {
+      "name": "e7na.roo7.biz - \"طريقة تحديث الفيات 128 والتعديل فيها\"",
+      "url": "https://e7na.roo7.biz/t71-topic",
+      "date_read": "2026-12-17",
+      "what": "Egyptian community thread dedicated to modifying the 128"
+     },
+     {
+      "name": "aswanicars.yoo7.com - \"طرق تظبيط الفيات 128 والتعديل فيها حصريا\"",
+      "url": "https://aswanicars.yoo7.com/t70-topic",
+      "date_read": "2026-12-17",
+      "what": "Egyptian forum thread on tuning the 128"
+     }
+    ],
+    "marketplace_context": {
+     "listings": 38,
+     "year_range": "1985-2008",
+     "source": "Hatla2ee",
+     "date_read": "2026-12-17"
+    }
+   },
+   {
+    "rank": 2,
+    "make": "Lada",
+    "model": "2107",
+    "years": "1982-2014",
+    "strength": "partial",
+    "named_sources": [
+     {
+      "name": "nilemotors.net - Lada 2107 modification thread",
+      "url": "https://www.nilemotors.net/Nile/forum/",
+      "date_read": "2026-12-17",
+      "what": "Egyptian Nile Motors thread listing the modifications to make to a Lada 2107"
+     }
+    ],
+    "marketplace_context": {
+     "listings": 17,
+     "year_range": "2005-2014",
+     "source": "Hatla2ee",
+     "date_read": "2026-12-17"
+    }
+   },
+   {
+    "rank": 3,
+    "make": "Volkswagen",
+    "model": "Golf 2",
+    "years": "1984-1992",
+    "strength": "partial",
+    "named_sources": [
+     {
+      "name": "nilemotors.net - 2.0 2E engine swap thread",
+      "url": "https://www.nilemotors.net/Nile/493306-2000cc-2e.html",
+      "date_read": "2026-12-17",
+      "what": "Egyptian engine-swap thread of the kind the Golf 2 scene is built on"
+     },
+     {
+      "name": "Almasry Alyoum - cheap cars for tuning projects",
+      "url": "https://www.almasryalyoum.com/news/details/2865105",
+      "date_read": "2026-12-17",
+      "what": "Egyptian press naming the Golf among cheap project cars"
+     }
+    ],
+    "marketplace_context": {
+     "listings": null,
+     "year_range": null,
+     "source": "Hatla2ee",
+     "date_read": "2026-12-17"
+    }
+   },
+   {
+    "rank": 4,
+    "make": "Lada",
+    "model": "2105",
+    "years": "1980-2012",
+    "strength": "partial",
+    "named_sources": [
+     {
+      "name": "nilemotors.net - Lada modification threads",
+      "url": "https://www.nilemotors.net/Nile/forum/",
+      "date_read": "2026-12-17",
+      "what": "same Egyptian Lada modification community as the 2107"
+     }
+    ],
+    "marketplace_context": {
+     "listings": 10,
+     "year_range": "1994-2012",
+     "source": "Hatla2ee",
+     "date_read": "2026-12-17"
+    }
+   }
+  ],
+  "unevidenced_candidates": [
+   {
+    "make": "Fiat",
+    "model": "127",
+    "why": "searches returned generic tuning content, no Egyptian source that names the model"
+   },
+   {
+    "make": "Honda",
+    "model": "Civic (older generations)",
+    "why": "search hits were US-market builds; no Egyptian source confirmed"
+   },
+   {
+    "make": "Mitsubishi",
+    "model": "Lancer (older generations)",
+    "why": "Hatla2ee shows volume (Puma 56, Shark 81 listings) but no named Egyptian modification source yet"
+   },
+   {
+    "make": "Toyota",
+    "model": "Corolla AE92",
+    "why": "only used-car listings found; no modification source"
+   },
+   {
+    "make": "Fiat",
+    "model": "131",
+    "why": "no Egyptian source found"
+   },
+   {
+    "make": "SEAT",
+    "model": "133",
+    "why": "search returned unrelated legal-content results"
+   },
+   {
+    "make": "BMW",
+    "model": "E30",
+    "why": "only foreign drift content found; no Egyptian source confirmed"
+   }
+  ],
+  "general_egyptian_channels_noted": [
+   {
+    "name": "cars modification تعديلات السيارات (@carsmodification7777)",
+    "url": "https://www.youtube.com/@carsmodification7777",
+    "date_read": "2026-12-17",
+    "what": "20.2K subscribers, 356 videos, Egyptian; content seen is bumpers and parts for modern cars (Tucson, Sportage, Elantra), so not evidence for the classic tier"
+   },
+   {
+    "name": "Tuning Mania Egypt",
+    "url": "https://www.youtube.com/channel/UCKjGT-x6jeOEKtjR0JFzuhA",
+    "date_read": "2026-12-17",
+    "what": "28 subscribers, 9 videos - too small to count as scene evidence"
+   }
+  ]
+ },
+ "scope": {
+  "main_list": "model years 2010-2027, ranked on listings + dealer catalogue + 2025 sales",
+  "enthusiast_tier": "pre-2010 youth-modified cars, ranked on documented Egyptian modification scene only"
+ }
 }

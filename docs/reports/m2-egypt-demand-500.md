@@ -99,3 +99,34 @@ want, because that signal is the one that is missing.
   That is a bounded job, unlike 500.
 - A licensed Egyptian sales dataset with per-model units (AMIC or a reseller), which would
   turn the sales signal from ten rows into all of them.
+
+## The enthusiast tier (pre-2010, youth-modified)
+
+Added 17 Dec 2026 on the owner's instruction: pre-2010 cars are back in, but only the old
+youth-modified scene, and only as a separate tier. The main list above is untouched and is
+still 2010-2027.
+
+This tier is ranked by **documented Egyptian modification activity**, not by marketplace
+volume: named forums, channels, groups and shops that build the model, each with a URL and
+a date. Where no named source was found, the model is listed as unevidenced instead of being
+ranked on a guess. That is why the tier is short - the evidence pass for it has only just
+started, and a four-row tier that is true beats a twenty-row tier that is invented.
+
+| # | Model | Evidence found | Used-market context (Hatla2ee, 17 Dec 2026) |
+|---|---|---|---|
+| 1 | Fiat 128 | two Egyptian community threads dedicated to modifying and tuning the 128 (e7na.roo7.biz, aswanicars.yoo7.com) | 38 listings, 1985-2008 |
+| 2 | Lada 2107 | Egyptian Nile Motors thread on the modifications to make to a 2107 | 17 listings, 2005-2014 |
+| 3 | Volkswagen Golf 2 | Nile Motors engine-swap thread (2.0 2E), Egyptian press naming the Golf among cheap project cars | - |
+| 4 | Lada 2105 | same Lada modification community as the 2107 | 10 listings, 1994-2012 |
+
+Candidates with no Egyptian modification source found yet, and therefore not ranked: Fiat
+127, older Honda Civic generations, older Mitsubishi Lancer generations (volume on
+Hatla2ee but no named modification source), Toyota Corolla AE92, Fiat 131, SEAT 133, BMW
+E30.
+
+Two Egyptian channels were checked and do not count as evidence for this tier: "cars
+modification تعديلات السيارات" (20.2K subscribers, 356 videos) builds modern cars - bumpers
+and parts for Tucson, Sportage and Elantra - and "Tuning Mania Egypt" has 28 subscribers.
+
+The next pass for this tier is the same three-pass method as the top-50 enrichment, applied
+to the seven unevidenced candidates.

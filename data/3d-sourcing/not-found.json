@@ -1711,6 +1711,32 @@
   "search": "https://sketchfab.com/search?type=models&q=Volvo%20240&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Holden Commodore",
+  "id": "holden-commodore",
+  "tier": "main",
+  "rank": 113,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 19,
+   "textured": 6,
+   "dated": 3,
+   "underCap": 13
+  },
+  "examined": 1,
+  "breakdown": {
+   "livery, sponsor marks or race car": 1
+  },
+  "sample": [
+   {
+    "name": "Holden Commodore (VY) 2002-2004",
+    "reason": "livery / sponsor / decal names in the mesh"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Holden%20Commodore&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Pontiac Grand Am",
   "id": "pontiac-grand-am",
   "tier": "main",

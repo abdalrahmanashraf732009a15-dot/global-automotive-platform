@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 84,
+ "count": 86,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -15136,6 +15136,368 @@
       ]
      },
      "sha256": "a6b1dc9a27e974a6c8bee45808cda7427ad4cdcd25791433d23d30b2ee120852"
+    }
+   ]
+  },
+  {
+   "id": "subaru-legacy--single",
+   "kind": "vehicle",
+   "car": "Subaru Legacy",
+   "tier": "main",
+   "generation": "single",
+   "years": "2014-2014",
+   "generationSource": "source page: \"2014 Subaru Legacy This is a premium low-poly 3D model of the Subaru Legacy 2014, the ultimate icon of mid-2010s mid-size sedan sophistication, pioneering confi\"",
+   "render": "renders/subaru-legacy--single_hero.jpg",
+   "interiorRender": "renders/subaru-legacy--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/3eb8706eb5c84b08a8112221317bb75f",
+   "sha256": "d22656a8fe758fd99e82d8b46871e157a49b21f75c0d5238ea2687eda29ce1d2",
+   "full": {
+    "file": "subaru-legacy--single.full.glb",
+    "bytes": 25272196,
+    "sha256": "d22656a8fe758fd99e82d8b46871e157a49b21f75c0d5238ea2687eda29ce1d2"
+   },
+   "attribution": "\"2014 Subaru Legacy\" (https://sketchfab.com/models/3eb8706eb5c84b08a8112221317bb75f) by teenlin3, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "3eb8706eb5c84b08a8112221317bb75f",
+    "url": "https://sketchfab.com/models/3eb8706eb5c84b08a8112221317bb75f",
+    "author": "teenlin3",
+    "name": "2014 Subaru Legacy",
+    "bytes": 50762244,
+    "triangles": 497424,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "subaru-legacy--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/subaru-legacy--single.high.glb",
+     "bytes": 7091200,
+     "triangles": 248711,
+     "sourceTriangles": 497424,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.159,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.159,
+       1.593,
+       2.25
+      ],
+      "size": [
+       2.318,
+       1.593,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.797,
+       0
+      ]
+     },
+     "sha256": "5a0f4971d1191b104d44d0e620c7b478e7c5fb0a2be194a3853cce577ce51579"
+    },
+    {
+     "level": 1,
+     "file": "subaru-legacy--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/subaru-legacy--single.medium.glb",
+     "bytes": 2832968,
+     "triangles": 74613,
+     "sourceTriangles": 248711,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.158,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       1.158,
+       1.593,
+       2.249
+      ],
+      "size": [
+       2.317,
+       1.593,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.797,
+       -0.001
+      ]
+     },
+     "sha256": "e80d215429de237de160c9bbcf687ea900254982f528a7101e145f47689cbfb4"
+    },
+    {
+     "level": 2,
+     "file": "subaru-legacy--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/subaru-legacy--single.low.glb",
+     "bytes": 832652,
+     "triangles": 17581,
+     "sourceTriangles": 74613,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.144,
+       0,
+       -2.245
+      ],
+      "max": [
+       1.146,
+       1.592,
+       2.249
+      ],
+      "size": [
+       2.291,
+       1.592,
+       4.495
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.001,
+       0.796,
+       0.002
+      ]
+     },
+     "sha256": "96a54e5a6da39b7d1d12f6d80bec5d3480c1b692493cc60beb071d77b0f85dec"
+    }
+   ]
+  },
+  {
+   "id": "oldsmobile-cutlass--new",
+   "kind": "vehicle",
+   "car": "Oldsmobile Cutlass",
+   "tier": "main",
+   "generation": "new",
+   "years": "1975-1975",
+   "generationSource": "source page: \"1975 Oldsmobile Cutlass Sedan  \"",
+   "render": "renders/oldsmobile-cutlass--new_hero.jpg",
+   "interiorRender": "renders/oldsmobile-cutlass--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/b1c0aed2244f4f4a801d29412ecf3342",
+   "sha256": "674c1873681477dbe8f23911a6960d7fce950a9a126b309355d065c5c82f4bc6",
+   "full": {
+    "file": "oldsmobile-cutlass--new.full.glb",
+    "bytes": 8715644,
+    "sha256": "674c1873681477dbe8f23911a6960d7fce950a9a126b309355d065c5c82f4bc6"
+   },
+   "attribution": "\"1975 Oldsmobile Cutlass Sedan\" (https://sketchfab.com/models/b1c0aed2244f4f4a801d29412ecf3342) by supercarmodels, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "b1c0aed2244f4f4a801d29412ecf3342",
+    "url": "https://sketchfab.com/models/b1c0aed2244f4f4a801d29412ecf3342",
+    "author": "supercarmodels",
+    "name": "1975 Oldsmobile Cutlass Sedan",
+    "bytes": 14374444,
+    "triangles": 93032,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "oldsmobile-cutlass--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/oldsmobile-cutlass--new.high.glb",
+     "bytes": 1361904,
+     "triangles": 46464,
+     "sourceTriangles": 93032,
+     "primitives": 5,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.924,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.924,
+       1.266,
+       2.25
+      ],
+      "size": [
+       1.848,
+       1.266,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.633,
+       0
+      ]
+     },
+     "sha256": "0a4e1102b0dde43369462e2957ad6d8fd1dbf06fd96f78128355c2346c4b8d68"
+    },
+    {
+     "level": 1,
+     "file": "oldsmobile-cutlass--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/oldsmobile-cutlass--new.medium.glb",
+     "bytes": 619144,
+     "triangles": 15732,
+     "sourceTriangles": 46464,
+     "primitives": 5,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.923,
+       0.003,
+       -2.248
+      ],
+      "max": [
+       0.92,
+       1.266,
+       2.248
+      ],
+      "size": [
+       1.843,
+       1.263,
+       4.496
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.634,
+       0
+      ]
+     },
+     "sha256": "f0642ba9b594d32876d77d9aeb5545d9057d2046159a7dd1111ae8125a515cf3"
+    },
+    {
+     "level": 2,
+     "file": "oldsmobile-cutlass--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/oldsmobile-cutlass--new.low.glb",
+     "bytes": 409612,
+     "triangles": 9012,
+     "sourceTriangles": 15732,
+     "primitives": 5,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.887,
+       0.079,
+       -2.248
+      ],
+      "max": [
+       0.891,
+       1.213,
+       2.248
+      ],
+      "size": [
+       1.778,
+       1.134,
+       4.496
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.002,
+       0.646,
+       0
+      ]
+     },
+     "sha256": "3229ea818375f8db25391098e0ba53ae2c417bfbe8e9c458640770af7a30f8d8"
     }
    ]
   },

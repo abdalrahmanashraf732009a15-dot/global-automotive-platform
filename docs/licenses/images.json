@@ -228,9 +228,7 @@
     {
       "id": "studio-stage-hero",
       "licenseType": "PROJECT-GENERATED",
-      "files": [
-        "apps/web/public/models/stage-hero.webp"
-      ],
+      "files": ["apps/web/public/models/stage-hero.webp"],
       "kind": "generated-image",
       "producedAt": "2026-12-10",
       "note": "Illustrative studio image generated for the Customization Studio stage. Not a photograph, not a catalogue vehicle, not third-party stock. The reference page was used only for lighting and camera angle.",
@@ -445,9 +443,7 @@
         "height": 500
       },
       "producedAt": "2026-12-10",
-      "files": [
-        "apps/web/public/images/maps/world-ne-110m.svg"
-      ],
+      "files": ["apps/web/public/images/maps/world-ne-110m.svg"],
       "license": "PUBLIC-DOMAIN",
       "approvalStatus": "PUBLIC DOMAIN (Natural Earth)",
       "displayDecision": "Natural Earth, public domain"
@@ -600,9 +596,9 @@
     },
     {
       "id": "img-real-ford-mustang",
-      "title": "Ford Mustang 2024 — photograph from wikimedia",
+      "title": "Ford Mustang 2024 - photograph from wikimedia",
       "author": "OWS Photography",
-      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_Mustang_Convertible_(S650)_Washington_DC_Metro_Area,_USA.jpg",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_Mustang_GT_(S650)_Washington_DC_Metro_Area,_USA.jpg",
       "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)",
       "licenseType": "CC-BY-4.0",
       "commercialUseAllowed": true,
@@ -610,14 +606,14 @@
       "attributionText": "OWS Photography / https://commons.wikimedia.org/wiki/File:Ford_Mustang_Convertible_(S650)_Washington_DC_Metro_Area,_USA.jpg / CC BY 4.0",
       "retrievedAt": "2026-12-16",
       "match": "generation",
-      "changes": "None: the stored file is the downloaded bytes. The 840 and 1680 derivatives are pixel-resampled copies of the same file, written by this pipeline.",
-      "logoCheck": "NOT REVIEWED: the photograph shows the car as its manufacturer built it, including any marque. Display waits on the owner.",
+      "changes": "The stored file is the Commons 1280 px rendering of the original 2170x1736 photograph, re-encoded once at quality 72 (mozjpeg) to bring it under the site's 192 kB per-file budget: 130,964 bytes, 1280x1024. The 840x672 derivative beside it is a pixel-resampled copy written by the pipeline. No crop, no colour change.",
+      "logoCheck": "NOT REVIEWED: the photograph shows the car as Ford built it, including the marque and the GT badge. Display waits on the owner.",
       "approvalStatus": "LICENCE RECORDED, NOT DISPLAYED (order 058 WP59, 2026-12-16)",
       "type": "image",
       "kind": "photograph",
       "files": [
-        "apps/web/public/images/vehicles/real/ford-mustang-efecbdea.jpg",
-        "apps/web/public/images/vehicles/real/840/ford-mustang-efecbdea.jpg"
+        "apps/web/public/images/vehicles/real/ford-mustang-ed49b8ba.jpg",
+        "apps/web/public/images/vehicles/real/840/ford-mustang-ed49b8ba.jpg"
       ]
     }
   ]

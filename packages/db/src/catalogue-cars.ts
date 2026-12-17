@@ -22,11 +22,14 @@ export type CatalogueCar = {
   startYear: number | null;
   endYear: number | null;
   modelYear: number | null;
+  /** `vehicle_models.body_style`: what the catalogue says the car is. A
+   *  photograph whose title names a different body style is refused. */
+  bodyStyle: string | null;
 };
 
 const CATALOGUE_SQL = `
   SELECT DISTINCT b.name AS make, vm.name AS model, vm.slug AS slug,
-         g.code AS generation_code, g.start_year, g.end_year, py.model_year
+         vm.body_style, g.code AS generation_code, g.start_year, g.end_year, py.model_year
     FROM brands b
     JOIN vehicle_models vm ON vm.brand_id = b.id
     LEFT JOIN generations g ON g.model_id = vm.id
@@ -42,6 +45,7 @@ export async function readCatalogueCars(url: string): Promise<CatalogueCar[]> {
       make: string;
       model: string;
       slug: string;
+      body_style: string | null;
       generation_code: string | null;
       start_year: number | string | null;
       end_year: number | string | null;
@@ -51,6 +55,7 @@ export async function readCatalogueCars(url: string): Promise<CatalogueCar[]> {
       make: row.make,
       model: row.model,
       slug: row.slug,
+      bodyStyle: row.body_style,
       generationCode: row.generation_code,
       startYear: row.start_year === null ? null : Number(row.start_year),
       endYear: row.end_year === null ? null : Number(row.end_year),

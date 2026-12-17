@@ -19,14 +19,14 @@ export const VEHICLE_PHOTOS: StoredVehiclePhoto[] = [
   {
     key: 'ford/mustang/2024',
     assetId: 'img-real-ford-mustang',
-    src: '/images/vehicles/real/840/ford-mustang-efecbdea.jpg',
-    srcSet: '/images/vehicles/real/840/ford-mustang-efecbdea.jpg 840w',
+    src: '/images/vehicles/real/840/ford-mustang-ed49b8ba.jpg',
+    srcSet: '/images/vehicles/real/840/ford-mustang-ed49b8ba.jpg 840w',
     width: 840,
-    height: 560,
-    licence: 'CC BY 4.0',
+    height: 672,
+    licence: 'CC-BY-4.0',
     attribution: 'OWS Photography',
     attributionRequired: true,
     sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Ford_Mustang_Convertible_(S650)_Washington_DC_Metro_Area,_USA.jpg',
+      'https://commons.wikimedia.org/wiki/File:Ford_Mustang_GT_(S650)_Washington_DC_Metro_Area,_USA.jpg',
   },
 ];

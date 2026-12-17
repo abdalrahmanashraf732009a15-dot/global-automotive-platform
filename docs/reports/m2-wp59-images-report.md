@@ -37,13 +37,13 @@ larger file.
 
 ## What ran
 
-| Car                     | Result           | Licence   | Photograph                                                                                |
-| ----------------------- | ---------------- | --------- | ----------------------------------------------------------------------------------------- |
-| Ford Mustang 2024       | applied          | CC BY 4.0 | `File:Ford Mustang Convertible (S650) Washington DC Metro Area, USA.jpg`, OWS Photography |
-| Honda CR-V 2024         | sourced, pending | CC BY 4.0 | Commons, 6th generation (`RS` is the catalogue's code)                                    |
-| Honda Civic Type R 2023 | sourced, pending | CC BY 4.0 | `File:Honda Civic Type R (FL5) …`                                                         |
-| Toyota GR86 2022        | sourced, pending | CC0       | `File:2025 Toyota GR86 RZ.jpg` (ZN8 generation, 2025 build)                               |
-| Mazda MX-5 Miata 2024   | **no match**     | —         | Commons serves only CC BY-SA for this model, which is refused                             |
+| Car                     | Result           | Licence   | Photograph                                                                               |
+| ----------------------- | ---------------- | --------- | ---------------------------------------------------------------------------------------- |
+| Ford Mustang 2024       | applied          | CC BY 4.0 | `File:Ford Mustang GT (S650) Washington DC Metro Area, USA.jpg`, OWS Photography (coupe) |
+| Honda CR-V 2024         | sourced, pending | CC BY 4.0 | Commons, 6th generation (`RS` is the catalogue's code)                                   |
+| Honda Civic Type R 2023 | sourced, pending | CC BY 4.0 | `File:Honda Civic Type R (FL5) …`                                                        |
+| Toyota GR86 2022        | sourced, pending | CC0       | `File:2025 Toyota GR86 RZ.jpg` (ZN8 generation, 2025 build)                              |
+| Mazda MX-5 Miata 2024   | **no match**     | —         | Commons serves only CC BY-SA for this model, which is refused                            |
 
 The run applies one picture per pass and stops on a Wikimedia rate limit (HTTP 429) rather than
 retrying into it; the pipeline is resumable per car and writes its registries after every picture,

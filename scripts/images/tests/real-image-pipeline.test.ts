@@ -284,6 +284,53 @@ describe('the registry entries', () => {
   });
 });
 
+describe('body style', () => {
+  const coupe: CarIdentity = { ...GR86, bodyStyle: 'coupe' };
+
+  it('refuses a convertible for a coupe row, which is what order 062 rejected', () => {
+    const verdict = assessCandidate(
+      goodCandidate({
+        title: 'Ford Mustang Convertible (S650) front.jpg',
+        description: 'Ford Mustang Convertible',
+      }),
+      { ...coupe, make: 'Ford', model: 'Mustang' },
+    );
+    assert.equal(verdict.ok, false);
+    assert.match(verdict.ok === false ? verdict.reason : '', /convertible/);
+  });
+
+  it('accepts a coupe title for a coupe row', () => {
+    const verdict = assessCandidate(
+      goodCandidate({ title: '2022 Toyota GR86 coupe front.jpg' }),
+      coupe,
+    );
+    assert.equal(verdict.ok, true);
+  });
+
+  it('accepts a title that names no body style', () => {
+    const verdict = assessCandidate(goodCandidate(), coupe);
+    assert.equal(verdict.ok, true);
+  });
+
+  it('reads roadster and convertible as one style, so an MX-5 is not refused for its own word', () => {
+    const mx5: CarIdentity = {
+      make: 'Mazda',
+      model: 'MX-5 Miata',
+      slug: 'mazda-mx-5-miata',
+      generationCode: 'ND',
+      startYear: 2015,
+      endYear: 2024,
+      modelYear: 2024,
+      bodyStyle: 'roadster',
+    };
+    const verdict = assessCandidate(
+      goodCandidate({ title: 'Mazda MX-5 ND convertible 2024.jpg', description: '' }),
+      mx5,
+    );
+    assert.equal(verdict.ok, true);
+  });
+});
+
 describe('the keys', () => {
   it('names the asset after the model, not the row', () => {
     assert.equal(assetIdFor(GR86), 'img-real-toyota-gr86');

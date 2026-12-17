@@ -136,6 +136,8 @@ export type CarIdentity = {
   endYear: number | null;
   /** The model year the catalogue row states, e.g. 2022. */
   modelYear: number | null;
+  /** `vehicle_models.body_style` — `coupe`, `suv`, `hatchback`, … */
+  bodyStyle?: string | null;
 };
 
 export type MatchKind = 'exact' | 'generation';
@@ -168,6 +170,50 @@ export type Candidate = {
   /** Anything the description says that matters to the decision. */
   description?: string;
 };
+
+/**
+ * The body styles a title can name, and the words that name them. A photograph of
+ * a convertible is not a photograph of a coupe: the reviewer and the owner
+ * rejected exactly that on 2026-12-17 (order 062), so the word in the title is a
+ * rule now and not a detail.
+ */
+export const BODY_STYLE_WORDS: Record<string, string[]> = {
+  convertible: [
+    'convertible',
+    'cabriolet',
+    'cabrio',
+    'roadster',
+    'spyder',
+    'spider',
+    'targa',
+    'drophead',
+    'soft top',
+  ],
+  coupe: ['coupe', 'fastback'],
+  hatchback: ['hatchback', 'hatch'],
+  sedan: ['sedan', 'saloon'],
+  suv: ['suv', 'crossover'],
+  wagon: ['wagon', 'estate'],
+  pickup: ['pickup', 'truck'],
+  van: ['van', 'minivan', 'mpv'],
+};
+
+/** The body style a title states, or null when it states none. */
+export function statedBodyStyle(text: string): string | null {
+  const normal = normalise(text);
+  for (const [style, words] of Object.entries(BODY_STYLE_WORDS)) {
+    for (const word of words) {
+      if (new RegExp(`(^| )${escapeRegExp(normalise(word))}($| )`).test(normal)) return style;
+    }
+  }
+  return null;
+}
+
+/** The catalogue's own words for a body style, folded to the same vocabulary. */
+export function catalogueBodyStyle(bodyStyle: string | null | undefined): string | null {
+  if (!bodyStyle) return null;
+  return statedBodyStyle(bodyStyle) ?? (normalise(bodyStyle) || null);
+}
 
 export type Verdict = { ok: true; match: MatchKind } | { ok: false; reason: string };
 
@@ -266,6 +312,19 @@ export function assessCandidate(candidate: Candidate, car: CarIdentity): Verdict
     return {
       ok: false,
       reason: `${candidate.width}x${candidate.height} is below the 1200x800 minimum`,
+    };
+  }
+
+  /* A photograph that names a body style the catalogue row does not have is a
+     photograph of a different car: the convertible applied to a coupe row is why
+     this check exists. A title that names no style is not refused — most Commons
+     titles do not — but a title that names one has to agree. */
+  const statedStyle = statedBodyStyle(`${candidate.title} ${candidate.description ?? ''}`);
+  const wantedStyle = catalogueBodyStyle(car.bodyStyle);
+  if (statedStyle && wantedStyle && statedStyle !== wantedStyle) {
+    return {
+      ok: false,
+      reason: `the title says ${statedStyle}, the catalogue says ${wantedStyle}: a different body style is a different car`,
     };
   }
 
@@ -639,6 +698,7 @@ export function licenceRecord(
   match: MatchKind,
   retrievedAt: string,
   files: string[],
+  reencoded = false,
 ) {
   return {
     id: assetIdFor(car),
@@ -656,8 +716,9 @@ export function licenceRecord(
       : null,
     retrievedAt,
     match,
-    changes:
-      'None: the stored file is the downloaded bytes. The 840 and 1680 derivatives are pixel-resampled copies of the same file, written by this pipeline.',
+    changes: reencoded
+      ? "The stored file is the source's own rendering, re-encoded once (mozjpeg, the quality chosen to fit the site's 192 kB per-file budget) because the download was over it. The 840 and 1680 derivatives are pixel-resampled copies written by this pipeline. No crop, no colour change."
+      : 'None: the stored file is the downloaded bytes. The 840 and 1680 derivatives are pixel-resampled copies of the same file, written by this pipeline.',
     logoCheck:
       'NOT REVIEWED: the photograph shows the car as its manufacturer built it, including any marque. Display waits on the owner.',
     approvalStatus: 'LICENCE RECORDED, NOT DISPLAYED (order 058 WP59, 2026-12-16)',
@@ -694,6 +755,14 @@ export function photoKeyOf(car: CarIdentity): string {
 /* ------------------------------------------------------------------------- */
 /* The run                                                                   */
 /* ------------------------------------------------------------------------- */
+
+/**
+ * The per-file ceiling apps/web/performance-budget.json sets for the images
+ * directory (192 kB). A source over it is re-encoded once, at the highest quality
+ * that fits; the licence record says so, because a re-encode is a change and CC-BY
+ * requires changes to be indicated. The ceiling is not raised to fit a picture.
+ */
+export const MAX_SOURCE_BYTES = 192 * 1024;
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(HERE, '..', '..');
@@ -756,7 +825,13 @@ async function applyPhoto(
   candidate: Candidate,
   match: MatchKind,
   retrievedAt: string,
-): Promise<{ entry: VehiclePhotoEntry; files: string[]; sha256: string; usedFallback: boolean }> {
+): Promise<{
+  entry: VehiclePhotoEntry;
+  files: string[];
+  sha256: string;
+  usedFallback: boolean;
+  reencoded: boolean;
+}> {
   if (!candidate.downloadUrl) throw new Error(`${candidate.title}: no download URL`);
 
   /* Wikimedia rate-limits a burst of original-file downloads (HTTP 429). The
@@ -788,24 +863,42 @@ async function applyPhoto(
     }
   }
 
-  const hash = createHash('sha256').update(image.bytes).digest('hex').slice(0, 8);
+  const sharpModule = (await import('sharp')).default;
+  let stored = image.bytes;
+  let reencoded = false;
+  if (stored.length > MAX_SOURCE_BYTES) {
+    for (const quality of [72, 66, 60]) {
+      const smaller = await sharpModule(stored).jpeg({ quality, mozjpeg: true }).toBuffer();
+      if (smaller.length <= MAX_SOURCE_BYTES) {
+        stored = smaller;
+        reencoded = true;
+        break;
+      }
+    }
+    if (!reencoded) {
+      throw new Error(
+        `${candidate.title}: over the ${MAX_SOURCE_BYTES} byte budget and re-encoding did not fit`,
+      );
+    }
+  }
+
+  const hash = createHash('sha256').update(stored).digest('hex').slice(0, 8);
   const name = `${car.slug}-${hash}.${extensionFor(image.format)}`;
 
   mkdirSync(join(PUBLIC_DIR, '840'), { recursive: true });
   mkdirSync(join(PUBLIC_DIR, '1680'), { recursive: true });
-  writeFileSync(join(PUBLIC_DIR, name), image.bytes);
+  writeFileSync(join(PUBLIC_DIR, name), stored);
 
   /* The derivatives the card and the car page ask for. The source stays in the
      repository untouched; these are pixel-resampled copies of it. The 1680 step
      is written only when the source is at least that wide: a srcSet that claims a
      size the file does not have is a lie the browser acts on. */
-  const sharp = (await import('sharp')).default;
   const widths = image.width >= 1_680 ? [840, 1_680] : [840];
   for (const width of widths) {
     const out = join(PUBLIC_DIR, String(width), name);
-    await sharp(image.bytes)
+    await sharpModule(stored)
       .resize({ width, withoutEnlargement: true })
-      .jpeg({ quality: 82 })
+      .jpeg({ quality: 76, mozjpeg: true })
       .toFile(out);
   }
 
@@ -838,7 +931,13 @@ async function applyPhoto(
   };
   void match;
   void retrievedAt;
-  return { entry, files, sha256: image.sha256, usedFallback };
+  return {
+    entry,
+    files,
+    sha256: createHash('sha256').update(stored).digest('hex'),
+    usedFallback,
+    reencoded,
+  };
 }
 
 async function main(): Promise<number> {
@@ -952,7 +1051,7 @@ async function main(): Promise<number> {
       if (!search.chosen) continue;
       const label = `${search.car.make} ${search.car.model} ${search.car.modelYear ?? ''}`.trim();
       try {
-        const { entry, files, sha256, usedFallback } = await applyPhoto(
+        const { entry, files, sha256, usedFallback, reencoded } = await applyPhoto(
           search.car,
           search.chosen.candidate,
           search.chosen.match,
@@ -970,6 +1069,7 @@ async function main(): Promise<number> {
           search.chosen.match,
           retrievedAt,
           files,
+          reencoded,
         );
 
         const registryIndex = registry.assets.findIndex((a) => a.id === registryEntryValue.id);

@@ -58,6 +58,24 @@ function FactIcon({ name }: { name: keyof typeof FACT_ICONS | string }) {
 // Lighthouse and crawlers do not count). CI builds the web app with the API
 // already running; unknown ids still render on demand (dynamicParams default).
 export const revalidate = 60;
+
+/**
+ * How many car pages the build prerenders, per locale.
+ *
+ * Every prerendered car page asks the API for its record and its similar row, and
+ * `next build` renders pages in parallel workers that do not share a fetch cache,
+ * so the same page costs its requests once per worker. Asking for the whole
+ * catalogue spent the API's own server bucket (WP51, 1000 requests a minute per
+ * source IP) and the build died at page 144 of 288 on a 429. The catalogue is
+ * heading for 300+ models, so prerendering all of it does not scale either way.
+ *
+ * The first page of the catalogue is prerendered and the rest are rendered on
+ * demand and cached for 60 s by `revalidate` above: the same HTML, built when
+ * someone asks for it instead of all at once. This is not a cache of the data:
+ * every request still goes to the API.
+ */
+const PRERENDERED_CARS = 12;
+
 export async function generateStaticParams() {
   let fromApi: string[] = [];
   try {
@@ -65,7 +83,7 @@ export async function generateStaticParams() {
   } catch {
     fromApi = [];
   }
-  const ids = [...new Set(fromApi)];
+  const ids = [...new Set(fromApi)].slice(0, PRERENDERED_CARS);
   return ids.flatMap((id) => [
     { locale: 'ar', id },
     { locale: 'en', id },

@@ -133,8 +133,17 @@ Two things that came out of it, both fixed here:
   no route table in the log because the build stopped before printing one. No budget
   entry was changed; the gate's coverage of the car routes is unchanged.
 
+The fix was not enough on its own: the build still died at page 144 of 288, because
+`next build` renders in parallel workers that do not share a fetch cache, so every
+prerendered car page costs its two requests once per worker. Prerendering the whole
+catalogue at build also does not scale to the 300+ models the catalogue is heading
+for, so the car page now prerenders the first twelve (`PRERENDERED_CARS`) and the
+rest render on demand and are cached for 60 s by the route's own `revalidate`. Same
+HTML, built when someone asks for it.
+
 The next package that adds a prerendered page should assume the build shares one
-rate-limit bucket with everything else the web server asks for.
+rate-limit bucket with everything else the web server asks for, and that a page
+prerendered N times costs N times its requests.
 
 ## Local gates
 

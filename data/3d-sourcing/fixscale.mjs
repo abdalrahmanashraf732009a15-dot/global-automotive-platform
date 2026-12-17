@@ -13,11 +13,12 @@ await MeshoptEncoder.ready; await MeshoptDecoder.ready;
 let fixed = 0;
 for (const a of geo.assets) {
   if (!a.lods) continue;
-  const size = a.lods[0].bounds.size;
-  const len = Math.max(...size);
-  if (Math.abs(len - 4.5) / 4.5 <= 0.02) continue;
-  const f = 4.5 / len;
+  let touched = 0;
   for (const l of a.lods) {
+    const size = (l.bounds && l.bounds.size) || [0, 0, 0];
+    const len = Math.max(...size);
+    if (!len || Math.abs(len - 4.5) / 4.5 <= 0.02) continue;
+    const f = 4.5 / len;
     const file = path.join(ROOT, 'models', l.file);
     if (!fs.existsSync(file)) continue;
     const io = new NodeIO().registerExtensions(ALL_EXTENSIONS)
@@ -30,8 +31,9 @@ for (const a of geo.assets) {
     doc.createExtension((await import('@gltf-transform/extensions')).EXTMeshoptCompression)
       .setRequired(true).setEncoderOptions({ method: 1 });
     await io.write(file, doc);
+    console.error('scaled', a.id, 'lod' + l.level, 'by', f.toFixed(4));
+    touched++;
   }
-  console.error('scaled', a.id, 'by', f.toFixed(4));
-  fixed++;
+  if (touched) fixed++;
 }
 console.log(JSON.stringify({ fixed }));

@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 34,
+ "count": 40,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -1269,6 +1269,529 @@
       ]
      },
      "sha256": "c6161e9c6859479426b0497df2ab9ddae8f8ddbb909e221d2613795e89041f5b"
+    }
+   ]
+  },
+  {
+   "id": "hyundai-tucson--new",
+   "kind": "vehicle",
+   "car": "Hyundai Tucson",
+   "make": "hyundai",
+   "model": "Tucson",
+   "tier": "main",
+   "generation": "verified-2025",
+   "years": "2025-2025",
+   "generationSource": "source page: \"2025 Hyundai Tucson Plug- In Hybrid The 2025 Hyundai Tucson Plug-In Hybrid is a compact plug-in hybrid SUV launched by the Hyundai brand. \"",
+   "render": "renders/hyundai-tucson--new_hero.jpg",
+   "interiorRender": "renders/hyundai-tucson--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8",
+   "sha256": "47a5677dd719134b7c4f0584640cdf3d66924e622449965ecd29c482bda17ae3",
+   "full": {
+    "file": "hyundai-tucson--new.full.glb",
+    "bytes": 22631316,
+    "sha256": "47a5677dd719134b7c4f0584640cdf3d66924e622449965ecd29c482bda17ae3"
+   },
+   "attribution": "\"2025 Hyundai Tucson Plug- In Hybrid\" (https://sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "d475600c7ede4ff1ad2c2e7315c869b8",
+    "url": "https://sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8",
+    "author": "tangwang920",
+    "name": "2025 Hyundai Tucson Plug- In Hybrid",
+    "bytes": 22631316,
+    "triangles": 406226,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "hyundai-tucson--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-tucson--new.high.glb",
+     "bytes": 5675740,
+     "triangles": 202984,
+     "sourceTriangles": 406226,
+     "primitives": 32,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_118",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_122",
+       "role": "other"
+      },
+      {
+       "name": "Object_124",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_130",
+       "role": "other"
+      },
+      {
+       "name": "Object_132",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_146",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_166",
+       "role": "other"
+      },
+      {
+       "name": "Object_172",
+       "role": "other"
+      },
+      {
+       "name": "Object_174",
+       "role": "other"
+      },
+      {
+       "name": "Object_198",
+       "role": "other"
+      },
+      {
+       "name": "Object_219",
+       "role": "other"
+      },
+      {
+       "name": "Object_258",
+       "role": "other"
+      },
+      {
+       "name": "Object_272",
+       "role": "other"
+      },
+      {
+       "name": "Object_274",
+       "role": "other"
+      },
+      {
+       "name": "Object_276",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.039,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       1.039,
+       1.605,
+       2.25
+      ],
+      "size": [
+       2.078,
+       1.604,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.803,
+       0
+      ]
+     },
+     "sha256": "e87bd43c43cec62be4fd2b9d4cdd5157bdcd0f04e64433c2a25fa820d191c67c"
+    },
+    {
+     "level": 1,
+     "file": "hyundai-tucson--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-tucson--new.medium.glb",
+     "bytes": 2670560,
+     "triangles": 65145,
+     "sourceTriangles": 202984,
+     "primitives": 32,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_118",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_122",
+       "role": "other"
+      },
+      {
+       "name": "Object_124",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_130",
+       "role": "other"
+      },
+      {
+       "name": "Object_132",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_146",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_166",
+       "role": "other"
+      },
+      {
+       "name": "Object_172",
+       "role": "other"
+      },
+      {
+       "name": "Object_174",
+       "role": "other"
+      },
+      {
+       "name": "Object_198",
+       "role": "other"
+      },
+      {
+       "name": "Object_219",
+       "role": "other"
+      },
+      {
+       "name": "Object_258",
+       "role": "other"
+      },
+      {
+       "name": "Object_272",
+       "role": "other"
+      },
+      {
+       "name": "Object_274",
+       "role": "other"
+      },
+      {
+       "name": "Object_276",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.037,
+       0.002,
+       -2.249
+      ],
+      "max": [
+       1.037,
+       1.6,
+       2.249
+      ],
+      "size": [
+       2.074,
+       1.597,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.801,
+       0
+      ]
+     },
+     "sha256": "17d64e5996eea48238c3004d2dfc36d1fa4683e9b7302fb4abd040a139f60104"
+    },
+    {
+     "level": 2,
+     "file": "hyundai-tucson--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-tucson--new.low.glb",
+     "bytes": 1543348,
+     "triangles": 30402,
+     "sourceTriangles": 65145,
+     "primitives": 30,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_118",
+       "role": "other"
+      },
+      {
+       "name": "Object_124",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_130",
+       "role": "other"
+      },
+      {
+       "name": "Object_132",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_146",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_166",
+       "role": "other"
+      },
+      {
+       "name": "Object_172",
+       "role": "other"
+      },
+      {
+       "name": "Object_174",
+       "role": "other"
+      },
+      {
+       "name": "Object_198",
+       "role": "other"
+      },
+      {
+       "name": "Object_219",
+       "role": "other"
+      },
+      {
+       "name": "Object_258",
+       "role": "other"
+      },
+      {
+       "name": "Object_272",
+       "role": "other"
+      },
+      {
+       "name": "Object_274",
+       "role": "other"
+      },
+      {
+       "name": "Object_276",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.032,
+       0.037,
+       -2.249
+      ],
+      "max": [
+       1.033,
+       1.583,
+       2.244
+      ],
+      "size": [
+       2.065,
+       1.546,
+       4.493
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.001,
+       0.81,
+       -0.002
+      ]
+     },
+     "sha256": "cb94b00bd893c8ecdfe39f2988cf32d5cf9a0d0465c033d9eb6fd6a51144862d"
     }
    ]
   },
@@ -6175,6 +6698,668 @@
    ]
   },
   {
+   "id": "skoda-octavia--old",
+   "kind": "vehicle",
+   "car": "Skoda Octavia",
+   "tier": "main",
+   "generation": "old",
+   "years": "2009-2009",
+   "generationSource": "source page: \"2009 Skoda Octavia Combi 2009 Skoda Octavia Combi ![](https://car-images.bauersecure.com/wp-images/13140/1skodaoctaviafacelift.jpg) Free skoda combi 2009 octavi\"",
+   "render": "renders/skoda-octavia--old_hero.jpg",
+   "interiorRender": "renders/skoda-octavia--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/9b9f212d14b34d44bebf9fbb22afa54a",
+   "sha256": "4c979cc53c7c17d90cfbc6dd9b3d84ef2ac1bdac5fcd7363bdfa121e82967012",
+   "full": {
+    "file": "skoda-octavia--old.full.glb",
+    "bytes": 17442696,
+    "sha256": "4c979cc53c7c17d90cfbc6dd9b3d84ef2ac1bdac5fcd7363bdfa121e82967012"
+   },
+   "attribution": "\"2009 Skoda Octavia Combi\" (https://sketchfab.com/models/9b9f212d14b34d44bebf9fbb22afa54a) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "9b9f212d14b34d44bebf9fbb22afa54a",
+    "url": "https://sketchfab.com/models/9b9f212d14b34d44bebf9fbb22afa54a",
+    "author": "tonielpro520",
+    "name": "2009 Skoda Octavia Combi",
+    "bytes": 17442696,
+    "triangles": 484346,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "skoda-octavia--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-octavia--old.high.glb",
+     "bytes": 4860884,
+     "triangles": 241910,
+     "sourceTriangles": 484346,
+     "primitives": 15,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_89",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_110",
+       "role": "other"
+      },
+      {
+       "name": "Object_122",
+       "role": "other"
+      },
+      {
+       "name": "Object_158",
+       "role": "other"
+      },
+      {
+       "name": "Object_215",
+       "role": "other"
+      },
+      {
+       "name": "Object_233",
+       "role": "other"
+      },
+      {
+       "name": "Object_251",
+       "role": "other"
+      },
+      {
+       "name": "Object_254",
+       "role": "other"
+      },
+      {
+       "name": "Object_260",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.992,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.992,
+       1.713,
+       2.25
+      ],
+      "size": [
+       1.983,
+       1.713,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.856,
+       0
+      ]
+     },
+     "sha256": "22e75addee45fbdda59abe5166da8e36a8205626af3049bcc2df4d6613f0e2bb"
+    },
+    {
+     "level": 1,
+     "file": "skoda-octavia--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-octavia--old.medium.glb",
+     "bytes": 2356004,
+     "triangles": 87250,
+     "sourceTriangles": 241910,
+     "primitives": 15,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_89",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_110",
+       "role": "other"
+      },
+      {
+       "name": "Object_122",
+       "role": "other"
+      },
+      {
+       "name": "Object_158",
+       "role": "other"
+      },
+      {
+       "name": "Object_215",
+       "role": "other"
+      },
+      {
+       "name": "Object_233",
+       "role": "other"
+      },
+      {
+       "name": "Object_251",
+       "role": "other"
+      },
+      {
+       "name": "Object_254",
+       "role": "other"
+      },
+      {
+       "name": "Object_260",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.991,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.991,
+       1.475,
+       2.25
+      ],
+      "size": [
+       1.983,
+       1.475,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.738,
+       0
+      ]
+     },
+     "sha256": "aeede10df30a4d9e225510b4eca40c12846c5e6aeb4ea7aa7a4aa9fe90807284"
+    },
+    {
+     "level": 2,
+     "file": "skoda-octavia--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-octavia--old.low.glb",
+     "bytes": 1742260,
+     "triangles": 49021,
+     "sourceTriangles": 87250,
+     "primitives": 15,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_89",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_110",
+       "role": "other"
+      },
+      {
+       "name": "Object_122",
+       "role": "other"
+      },
+      {
+       "name": "Object_158",
+       "role": "other"
+      },
+      {
+       "name": "Object_215",
+       "role": "other"
+      },
+      {
+       "name": "Object_233",
+       "role": "other"
+      },
+      {
+       "name": "Object_251",
+       "role": "other"
+      },
+      {
+       "name": "Object_254",
+       "role": "other"
+      },
+      {
+       "name": "Object_260",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.99,
+       0,
+       -2.244
+      ],
+      "max": [
+       0.99,
+       1.434,
+       2.249
+      ],
+      "size": [
+       1.98,
+       1.434,
+       4.493
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.717,
+       0.002
+      ]
+     },
+     "sha256": "21917a110f1f2879324c0a837adf4fbefe553bc33e2d14ef5c79309031d27c8b"
+    }
+   ]
+  },
+  {
+   "id": "skoda-octavia--new",
+   "kind": "vehicle",
+   "car": "Skoda Octavia",
+   "tier": "main",
+   "generation": "EA211",
+   "years": "2019-2019",
+   "generationSource": "source page: \"2019 Skoda Octavia TSI 280 The 2019 Skoda Octavia TSI 280 is the top-spec performance compact family car built on the Volkswagen MQB platform. As the flagship p\"",
+   "render": "renders/skoda-octavia--new_hero.jpg",
+   "interiorRender": "renders/skoda-octavia--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/a9be7fdcc7e645489db7a34fb6e1c3d0",
+   "sha256": "fa6de71689b605e3fc370bad73488b768cf82c72b1bb0d55e58207368c32e5ff",
+   "full": {
+    "file": "skoda-octavia--new.full.glb",
+    "bytes": 8318964,
+    "sha256": "fa6de71689b605e3fc370bad73488b768cf82c72b1bb0d55e58207368c32e5ff"
+   },
+   "attribution": "\"2019 Skoda Octavia TSI 280\" (https://sketchfab.com/models/a9be7fdcc7e645489db7a34fb6e1c3d0) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "a9be7fdcc7e645489db7a34fb6e1c3d0",
+    "url": "https://sketchfab.com/models/a9be7fdcc7e645489db7a34fb6e1c3d0",
+    "author": "tangwang920",
+    "name": "2019 Skoda Octavia TSI 280",
+    "bytes": 8318964,
+    "triangles": 132520,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "skoda-octavia--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-octavia--new.high.glb",
+     "bytes": 2244912,
+     "triangles": 65883,
+     "sourceTriangles": 132520,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_141",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_176",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.978,
+       0,
+       -2.248
+      ],
+      "max": [
+       0.978,
+       1.424,
+       2.25
+      ],
+      "size": [
+       1.956,
+       1.424,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.712,
+       0.001
+      ]
+     },
+     "sha256": "64edd00bc34448e9c68e0ade3988cedb0e6a58b5062a0ba437f9155843a20727"
+    },
+    {
+     "level": 1,
+     "file": "skoda-octavia--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-octavia--new.medium.glb",
+     "bytes": 1011616,
+     "triangles": 22551,
+     "sourceTriangles": 65883,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_141",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_176",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.975,
+       0.006,
+       -2.249
+      ],
+      "max": [
+       0.975,
+       1.423,
+       2.244
+      ],
+      "size": [
+       1.95,
+       1.417,
+       4.493
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.714,
+       -0.003
+      ]
+     },
+     "sha256": "d48725fd2e74142bbe5cc6b683c5e4b2378a2af006845cf4ccf3b533793a12a0"
+    },
+    {
+     "level": 2,
+     "file": "skoda-octavia--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-octavia--new.low.glb",
+     "bytes": 667628,
+     "triangles": 14650,
+     "sourceTriangles": 22551,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_141",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_176",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.975,
+       0.005,
+       -2.24
+      ],
+      "max": [
+       0.974,
+       1.397,
+       2.247
+      ],
+      "size": [
+       1.949,
+       1.392,
+       4.487
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.701,
+       0.003
+      ]
+     },
+     "sha256": "2544bab183f6b3b19251038f9c2997692ca93f0112c6ac95688f6b04d54b29ba"
+    }
+   ]
+  },
+  {
    "id": "toyota-fortuner--old",
    "kind": "vehicle",
    "car": "Toyota Fortuner",
@@ -6610,6 +7795,840 @@
       ]
      },
      "sha256": "4786db9732b3ff2af6467b6152f64841da611e787794c5febe9376d3c56c3402"
+    }
+   ]
+  },
+  {
+   "id": "jeep-grand-cherokee--old-a",
+   "kind": "vehicle",
+   "car": "Jeep Grand Cherokee",
+   "tier": "main",
+   "generation": "old",
+   "years": "2009-2009",
+   "generationSource": "source page: \"2009 Jeep Grand Cherokee SRT-8 The 2009 Jeep Grand Cherokee SRT-8 is the first-generation flagship performance SUV developed by the Jeep SRT Performance Divisio\"",
+   "render": "renders/jeep-grand-cherokee--old-a_hero.jpg",
+   "interiorRender": "renders/jeep-grand-cherokee--old-a_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/e248793739cd407498937b9a4c10200d",
+   "sha256": "5b01fe51af7af11eaa9267397b34d21acbdab1d5f3df3556c98cf1cc5afe3725",
+   "full": {
+    "file": "jeep-grand-cherokee--old-a.full.glb",
+    "bytes": 10485292,
+    "sha256": "5b01fe51af7af11eaa9267397b34d21acbdab1d5f3df3556c98cf1cc5afe3725"
+   },
+   "attribution": "\"2009 Jeep Grand Cherokee SRT-8\" (https://sketchfab.com/models/e248793739cd407498937b9a4c10200d) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "e248793739cd407498937b9a4c10200d",
+    "url": "https://sketchfab.com/models/e248793739cd407498937b9a4c10200d",
+    "author": "tangwang920",
+    "name": "2009 Jeep Grand Cherokee SRT-8",
+    "bytes": 10835172,
+    "triangles": 182795,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "jeep-grand-cherokee--old-a.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-grand-cherokee--old-a.high.glb",
+     "bytes": 2857268,
+     "triangles": 91404,
+     "sourceTriangles": 182795,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_134",
+       "role": "other"
+      },
+      {
+       "name": "Object_275",
+       "role": "other"
+      },
+      {
+       "name": "Object_287",
+       "role": "other"
+      },
+      {
+       "name": "Object_311",
+       "role": "other"
+      },
+      {
+       "name": "Object_314",
+       "role": "other"
+      },
+      {
+       "name": "Object_317",
+       "role": "other"
+      },
+      {
+       "name": "Object_323",
+       "role": "other"
+      },
+      {
+       "name": "Object_329",
+       "role": "other"
+      },
+      {
+       "name": "Object_332",
+       "role": "other"
+      },
+      {
+       "name": "Object_335",
+       "role": "other"
+      },
+      {
+       "name": "Object_353",
+       "role": "other"
+      },
+      {
+       "name": "Object_467",
+       "role": "other"
+      },
+      {
+       "name": "Object_479",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.039,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.039,
+       1.854,
+       2.249
+      ],
+      "size": [
+       2.079,
+       1.854,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.927,
+       -0.001
+      ]
+     },
+     "sha256": "8c8919bf05a5247b527953f55abc16b8cb397b43367533d8442b94b4ba70bf1f"
+    },
+    {
+     "level": 1,
+     "file": "jeep-grand-cherokee--old-a.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-grand-cherokee--old-a.medium.glb",
+     "bytes": 1476048,
+     "triangles": 36493,
+     "sourceTriangles": 91404,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_134",
+       "role": "other"
+      },
+      {
+       "name": "Object_275",
+       "role": "other"
+      },
+      {
+       "name": "Object_287",
+       "role": "other"
+      },
+      {
+       "name": "Object_311",
+       "role": "other"
+      },
+      {
+       "name": "Object_314",
+       "role": "other"
+      },
+      {
+       "name": "Object_317",
+       "role": "other"
+      },
+      {
+       "name": "Object_323",
+       "role": "other"
+      },
+      {
+       "name": "Object_329",
+       "role": "other"
+      },
+      {
+       "name": "Object_332",
+       "role": "other"
+      },
+      {
+       "name": "Object_335",
+       "role": "other"
+      },
+      {
+       "name": "Object_353",
+       "role": "other"
+      },
+      {
+       "name": "Object_467",
+       "role": "other"
+      },
+      {
+       "name": "Object_479",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.039,
+       0.008,
+       -2.242
+      ],
+      "max": [
+       1.038,
+       1.849,
+       2.249
+      ],
+      "size": [
+       2.077,
+       1.841,
+       4.491
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.929,
+       0.004
+      ]
+     },
+     "sha256": "5b50e720d6610e3a1fdf306d3025ef907389308fa7f2fe84aef8e94331adca6e"
+    },
+    {
+     "level": 2,
+     "file": "jeep-grand-cherokee--old-a.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-grand-cherokee--old-a.low.glb",
+     "bytes": 1057756,
+     "triangles": 25002,
+     "sourceTriangles": 36493,
+     "primitives": 24,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_134",
+       "role": "other"
+      },
+      {
+       "name": "Object_275",
+       "role": "other"
+      },
+      {
+       "name": "Object_287",
+       "role": "other"
+      },
+      {
+       "name": "Object_311",
+       "role": "other"
+      },
+      {
+       "name": "Object_314",
+       "role": "other"
+      },
+      {
+       "name": "Object_317",
+       "role": "other"
+      },
+      {
+       "name": "Object_323",
+       "role": "other"
+      },
+      {
+       "name": "Object_329",
+       "role": "other"
+      },
+      {
+       "name": "Object_335",
+       "role": "other"
+      },
+      {
+       "name": "Object_353",
+       "role": "other"
+      },
+      {
+       "name": "Object_467",
+       "role": "other"
+      },
+      {
+       "name": "Object_479",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.014,
+       0,
+       -2.244
+      ],
+      "max": [
+       1.023,
+       1.618,
+       2.239
+      ],
+      "size": [
+       2.037,
+       1.618,
+       4.483
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.005,
+       0.809,
+       -0.003
+      ]
+     },
+     "sha256": "9c445461ee38a3d9508be249ddc1a515ccd15e60f399eedc9cfd3712a99f706f"
+    }
+   ]
+  },
+  {
+   "id": "seat-ibiza--single-a",
+   "kind": "vehicle",
+   "car": "Seat Ibiza",
+   "tier": "main",
+   "generation": "MK3",
+   "years": "2006-2006",
+   "generationSource": "source page: \"Seat Ibiza MK3 Cupra 2006  \"",
+   "render": "renders/seat-ibiza--single-a_hero.jpg",
+   "interiorRender": "renders/seat-ibiza--single-a_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/9192eb32bbf9468fad06ac222f6ae61a",
+   "sha256": "410bf0bb63fd864e7ef6c2a929ee36c5615d88aa3c8652bf15926bb7bd033caf",
+   "full": {
+    "file": "seat-ibiza--single-a.full.glb",
+    "bytes": 8003296,
+    "sha256": "410bf0bb63fd864e7ef6c2a929ee36c5615d88aa3c8652bf15926bb7bd033caf"
+   },
+   "attribution": "\"Seat Ibiza MK3 Cupra 2006\" (https://sketchfab.com/models/9192eb32bbf9468fad06ac222f6ae61a) by szymonpasterczyk, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "9192eb32bbf9468fad06ac222f6ae61a",
+    "url": "https://sketchfab.com/models/9192eb32bbf9468fad06ac222f6ae61a",
+    "author": "szymonpasterczyk",
+    "name": "Seat Ibiza MK3 Cupra 2006",
+    "bytes": 8021712,
+    "triangles": 118399,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "seat-ibiza--single-a.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/seat-ibiza--single-a.high.glb",
+     "bytes": 2018300,
+     "triangles": 59432,
+     "sourceTriangles": 118399,
+     "primitives": 21,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_70",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.014,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.014,
+       1.969,
+       2.25
+      ],
+      "size": [
+       2.027,
+       1.969,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.985,
+       0
+      ]
+     },
+     "sha256": "f45c7def63671d3bc001d36756bfe1c2281adf6d4ae372e31b5301c11a097608"
+    },
+    {
+     "level": 1,
+     "file": "seat-ibiza--single-a.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/seat-ibiza--single-a.medium.glb",
+     "bytes": 960272,
+     "triangles": 19204,
+     "sourceTriangles": 59432,
+     "primitives": 21,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_70",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.014,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.014,
+       1.619,
+       2.25
+      ],
+      "size": [
+       2.027,
+       1.619,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.81,
+       0
+      ]
+     },
+     "sha256": "a142b4e7c0cfa2a9208100a7f67ecc8fb9c72a240c1822330547ba16d3a31356"
+    },
+    {
+     "level": 2,
+     "file": "seat-ibiza--single-a.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/seat-ibiza--single-a.low.glb",
+     "bytes": 474040,
+     "triangles": 9465,
+     "sourceTriangles": 19204,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_70",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.953,
+       0.002,
+       -2.213
+      ],
+      "max": [
+       0.953,
+       1.587,
+       2.238
+      ],
+      "size": [
+       1.906,
+       1.586,
+       4.45
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.794,
+       0.012
+      ]
+     },
+     "sha256": "a6b1dc9a27e974a6c8bee45808cda7427ad4cdcd25791433d23d30b2ee120852"
     }
    ]
   },
@@ -15250,6 +17269,569 @@
       ]
      },
      "sha256": "a2a3bd79f7af6cb5071137a9ffa6f068817124637996a2283264de37f3383766"
+    }
+   ]
+  },
+  {
+   "id": "renault-duster--single",
+   "kind": "vehicle",
+   "car": "Renault Duster",
+   "make": "renault",
+   "model": "Duster",
+   "tier": "main",
+   "generation": "single",
+   "years": "2015-2015",
+   "generationSource": "source page: \"Renault Duster 2015 simplemente descargué un .skp y lo modifiqué para que se pareciera más. renault 2015 duster dacia dacia-duster renault-duster\"",
+   "render": "renders/renault-duster--single_hero.jpg",
+   "interiorRender": "renders/renault-duster--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/70085280588b440f8e9d6fcff9211c42",
+   "sha256": "7dd051ddc51ac196a4a25af0a50a7c84c9194dc2226b234cb3cef3c47ac6afed",
+   "full": {
+    "file": "renault-duster--single.full.glb",
+    "bytes": 10757384,
+    "sha256": "7dd051ddc51ac196a4a25af0a50a7c84c9194dc2226b234cb3cef3c47ac6afed"
+   },
+   "attribution": "\"Renault Duster 2015\" (https://sketchfab.com/models/70085280588b440f8e9d6fcff9211c42) by no_lo_seXD, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "70085280588b440f8e9d6fcff9211c42",
+    "url": "https://sketchfab.com/models/70085280588b440f8e9d6fcff9211c42",
+    "author": "no_lo_seXD",
+    "name": "Renault Duster 2015",
+    "bytes": 10757384,
+    "triangles": 154511,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "renault-duster--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/renault-duster--single.high.glb",
+     "bytes": 4784336,
+     "triangles": 99147,
+     "sourceTriangles": 154511,
+     "primitives": 39,
+     "nodes": [
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_133",
+       "role": "other"
+      },
+      {
+       "name": "Object_137",
+       "role": "other"
+      },
+      {
+       "name": "Object_138",
+       "role": "other"
+      },
+      {
+       "name": "Object_140",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_145",
+       "role": "other"
+      },
+      {
+       "name": "Object_146",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_154",
+       "role": "other"
+      },
+      {
+       "name": "Object_155",
+       "role": "other"
+      },
+      {
+       "name": "Object_156",
+       "role": "other"
+      },
+      {
+       "name": "Object_158",
+       "role": "other"
+      },
+      {
+       "name": "Object_162",
+       "role": "other"
+      },
+      {
+       "name": "Object_166",
+       "role": "other"
+      },
+      {
+       "name": "Object_167",
+       "role": "other"
+      },
+      {
+       "name": "Object_168",
+       "role": "other"
+      },
+      {
+       "name": "Object_169",
+       "role": "other"
+      },
+      {
+       "name": "Object_170",
+       "role": "other"
+      },
+      {
+       "name": "Object_176",
+       "role": "other"
+      },
+      {
+       "name": "Object_177",
+       "role": "other"
+      },
+      {
+       "name": "Object_179",
+       "role": "other"
+      },
+      {
+       "name": "Object_184",
+       "role": "other"
+      },
+      {
+       "name": "Object_196",
+       "role": "other"
+      },
+      {
+       "name": "Object_198",
+       "role": "other"
+      },
+      {
+       "name": "Object_202",
+       "role": "other"
+      },
+      {
+       "name": "Object_210",
+       "role": "other"
+      },
+      {
+       "name": "Object_211",
+       "role": "other"
+      },
+      {
+       "name": "Object_241",
+       "role": "other"
+      },
+      {
+       "name": "Object_242",
+       "role": "other"
+      },
+      {
+       "name": "Object_271",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -2.238,
+       0.055,
+       -0.753
+      ],
+      "max": [
+       2.262,
+       3.301,
+       0.753
+      ],
+      "size": [
+       4.5,
+       3.246,
+       1.507
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.012,
+       1.678,
+       0
+      ]
+     },
+     "sha256": "92872ff52b8d323b05fd81ce77e58dd56a67f824db61a3a06fec8d1da6dfbc8f"
+    },
+    {
+     "level": 1,
+     "file": "renault-duster--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/renault-duster--single.medium.glb",
+     "bytes": 4019940,
+     "triangles": 60311,
+     "sourceTriangles": 99147,
+     "primitives": 35,
+     "nodes": [
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_133",
+       "role": "other"
+      },
+      {
+       "name": "Object_137",
+       "role": "other"
+      },
+      {
+       "name": "Object_138",
+       "role": "other"
+      },
+      {
+       "name": "Object_140",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_145",
+       "role": "other"
+      },
+      {
+       "name": "Object_146",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_154",
+       "role": "other"
+      },
+      {
+       "name": "Object_155",
+       "role": "other"
+      },
+      {
+       "name": "Object_158",
+       "role": "other"
+      },
+      {
+       "name": "Object_162",
+       "role": "other"
+      },
+      {
+       "name": "Object_166",
+       "role": "other"
+      },
+      {
+       "name": "Object_167",
+       "role": "other"
+      },
+      {
+       "name": "Object_168",
+       "role": "other"
+      },
+      {
+       "name": "Object_169",
+       "role": "other"
+      },
+      {
+       "name": "Object_170",
+       "role": "other"
+      },
+      {
+       "name": "Object_176",
+       "role": "other"
+      },
+      {
+       "name": "Object_177",
+       "role": "other"
+      },
+      {
+       "name": "Object_179",
+       "role": "other"
+      },
+      {
+       "name": "Object_184",
+       "role": "other"
+      },
+      {
+       "name": "Object_196",
+       "role": "other"
+      },
+      {
+       "name": "Object_198",
+       "role": "other"
+      },
+      {
+       "name": "Object_202",
+       "role": "other"
+      },
+      {
+       "name": "Object_210",
+       "role": "other"
+      },
+      {
+       "name": "Object_211",
+       "role": "other"
+      },
+      {
+       "name": "Object_241",
+       "role": "other"
+      },
+      {
+       "name": "Object_242",
+       "role": "other"
+      },
+      {
+       "name": "Object_271",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.69,
+       0.177,
+       -1.276
+      ],
+      "max": [
+       3.81,
+       3.992,
+       1.274
+      ],
+      "size": [
+       4.5,
+       3.814,
+       2.55
+      ]
+     },
+     "anchors": {
+      "focus": [
+       1.56,
+       2.085,
+       -0.001
+      ]
+     },
+     "sha256": "c2ce21a6bfe32bd90bc4c363e61237baddea009bd317801fbffbc72da6f9f9c2"
+    },
+    {
+     "level": 2,
+     "file": "renault-duster--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/renault-duster--single.low.glb",
+     "bytes": 3709992,
+     "triangles": 54423,
+     "sourceTriangles": 60311,
+     "primitives": 30,
+     "nodes": [
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_133",
+       "role": "other"
+      },
+      {
+       "name": "Object_137",
+       "role": "other"
+      },
+      {
+       "name": "Object_138",
+       "role": "other"
+      },
+      {
+       "name": "Object_140",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_146",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_154",
+       "role": "other"
+      },
+      {
+       "name": "Object_158",
+       "role": "other"
+      },
+      {
+       "name": "Object_166",
+       "role": "other"
+      },
+      {
+       "name": "Object_167",
+       "role": "other"
+      },
+      {
+       "name": "Object_168",
+       "role": "other"
+      },
+      {
+       "name": "Object_169",
+       "role": "other"
+      },
+      {
+       "name": "Object_170",
+       "role": "other"
+      },
+      {
+       "name": "Object_176",
+       "role": "other"
+      },
+      {
+       "name": "Object_177",
+       "role": "other"
+      },
+      {
+       "name": "Object_179",
+       "role": "other"
+      },
+      {
+       "name": "Object_184",
+       "role": "other"
+      },
+      {
+       "name": "Object_196",
+       "role": "other"
+      },
+      {
+       "name": "Object_198",
+       "role": "other"
+      },
+      {
+       "name": "Object_202",
+       "role": "other"
+      },
+      {
+       "name": "Object_210",
+       "role": "other"
+      },
+      {
+       "name": "Object_211",
+       "role": "other"
+      },
+      {
+       "name": "Object_242",
+       "role": "other"
+      },
+      {
+       "name": "Object_271",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -2.158,
+       0.57,
+       -1.329
+      ],
+      "max": [
+       2.342,
+       3.894,
+       1.326
+      ],
+      "size": [
+       4.499,
+       3.324,
+       2.655
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.092,
+       2.232,
+       -0.001
+      ]
+     },
+     "sha256": "b7c1fc0b6676ed6491f9f89fff53d6cfd29f3502b18eef5664f9f2803b7ca96f"
     }
    ]
   },

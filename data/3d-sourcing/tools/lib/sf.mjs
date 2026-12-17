@@ -13,7 +13,7 @@ export async function search(q, count = 24) {
   const url = `https://api.sketchfab.com/v3/search?type=models&q=${encodeURIComponent(q)}&downloadable=true&count=${count}&sort_by=-likeCount`;
   for (let attempt = 0; attempt < 3; attempt++) {
     const r = await fetch(url, { headers: H() });
-    if (r.status === 429) { await sleep(20000 + Math.random() * 20000); continue; }
+    if (r.status === 429) return { rateLimited: true, error: 'search 429' };
     if (!r.ok) return { error: `search ${r.status}` };
     const j = await r.json();
     return { results: j.results || [] };
@@ -24,7 +24,7 @@ export async function search(q, count = 24) {
 export async function downloadInfo(uid) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const r = await fetch(`https://api.sketchfab.com/v3/models/${uid}/download`, { headers: H() });
-    if (r.status === 429) { await sleep(20000 + Math.random() * 20000); continue; }
+    if (r.status === 429) return { rateLimited: true, error: 'download-info 429' };
     if (!r.ok) return { error: `download-info ${r.status}` };
     const j = await r.json();
     return { glb: j.glb || null, gltf: j.gltf || null, source: j.source || null };

@@ -47,6 +47,7 @@ async function stageA(car) {
     for (const q of car.queries) {
       if (left() < 12000) { save(); return 'timeout'; }
       const res = await search(q);
+      if (res.rateLimited) { st.rateLimitedAt = new Date().toISOString(); save(); return 'timeout'; }
       if (res.error) { st.lastError = res.error; continue; }
       for (const r of res.results) {
         if (seen.has(r.uid)) continue;
@@ -83,6 +84,7 @@ async function stageA(car) {
   for (const c of need) {
     if (left() < 12000) { save(); return 'timeout'; }
     const info = await downloadInfo(c.uid);
+    if (info.rateLimited) { st.rateLimitedAt = new Date().toISOString(); save(); return 'timeout'; }
     st.sizes[c.uid] = info.glb ? { size: info.glb.size, url: info.glb.url } : { error: info.error || 'no glb' };
     save();
     await sleep(900);

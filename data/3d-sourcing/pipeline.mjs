@@ -206,7 +206,7 @@ async function stageB(m) {
       m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery / sponsor / decal names in the mesh', tris: ins.tris });
       m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
     }
-    if (left() < 48000) { save(); return 'timeout'; }
+    if (left() < 50000) { save(); return "timeout"; }
 
     const prefix = path.join(ROOT, 'out', m.id);
     let r = null;
@@ -218,7 +218,7 @@ async function stageB(m) {
         if (fs.existsSync(src)) fs.copyFileSync(src, prefix + suffix);
       }
     } else try {
-      const out = execFileSync('node', [path.join(ROOT, 'render', 'render.mjs'), glb, prefix], { encoding: 'utf8', timeout: Math.max(25000, left() - 4000) });
+      const out = execFileSync('node', [path.join(ROOT, 'render', 'render.mjs'), glb, prefix], { encoding: 'utf8', timeout: Math.min(45000, Math.max(25000, left() - 4000)) });
       r = JSON.parse(out.trim().split('\n').pop());
     } catch (e) {
       r = { error: String(e.message || e).slice(0, 200) };

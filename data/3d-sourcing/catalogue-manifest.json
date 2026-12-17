@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 97,
+ "count": 98,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -21711,6 +21711,531 @@
       ]
      },
      "sha256": "b0670322fcd6ac2c6291a8e781bc70313557ba048f135b3e179e38e2323874e8"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-458-italia--single",
+   "kind": "vehicle",
+   "car": "Ferrari 458 Italia",
+   "tier": "main",
+   "generation": "F430",
+   "years": "2011-2011",
+   "generationSource": "source page: \"2011_ferrari_458_italia The 2011 Ferrari 458 Italia is the flagship mid-engine supercar that succeeded the Ferrari F430. Penned by Pininfarina, it is the brand'\"",
+   "render": "renders/ferrari-458-italia--single_hero.jpg",
+   "interiorRender": "renders/ferrari-458-italia--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/6a9572dc08204545b0b36dba44a4c41f",
+   "sha256": "2b68a0d6caa7045e8cd07fac764e2654d294f70fd733bef688d70ba0328124c4",
+   "full": {
+    "file": "ferrari-458-italia--single.full.glb",
+    "bytes": 35064472,
+    "sha256": "2b68a0d6caa7045e8cd07fac764e2654d294f70fd733bef688d70ba0328124c4"
+   },
+   "attribution": "\"2011_ferrari_458_italia\" (https://sketchfab.com/models/6a9572dc08204545b0b36dba44a4c41f) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "6a9572dc08204545b0b36dba44a4c41f",
+    "url": "https://sketchfab.com/models/6a9572dc08204545b0b36dba44a4c41f",
+    "author": "tangwang920",
+    "name": "2011_ferrari_458_italia",
+    "bytes": 35292716,
+    "triangles": 712989,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ferrari-458-italia--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-458-italia--single.high.glb",
+     "bytes": 7987604,
+     "triangles": 355796,
+     "sourceTriangles": 712989,
+     "primitives": 33,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_140",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_239",
+       "role": "other"
+      },
+      {
+       "name": "Object_245",
+       "role": "other"
+      },
+      {
+       "name": "Object_287",
+       "role": "other"
+      },
+      {
+       "name": "Object_404",
+       "role": "other"
+      },
+      {
+       "name": "Object_458",
+       "role": "other"
+      },
+      {
+       "name": "Object_461",
+       "role": "other"
+      },
+      {
+       "name": "Object_464",
+       "role": "other"
+      },
+      {
+       "name": "Object_467",
+       "role": "other"
+      },
+      {
+       "name": "Object_473",
+       "role": "other"
+      },
+      {
+       "name": "Object_479",
+       "role": "other"
+      },
+      {
+       "name": "Object_482",
+       "role": "other"
+      },
+      {
+       "name": "Object_494",
+       "role": "other"
+      },
+      {
+       "name": "Object_500",
+       "role": "other"
+      },
+      {
+       "name": "Object_533",
+       "role": "other"
+      },
+      {
+       "name": "Object_566",
+       "role": "other"
+      },
+      {
+       "name": "Object_572",
+       "role": "other"
+      },
+      {
+       "name": "Object_575",
+       "role": "other"
+      },
+      {
+       "name": "Object_632",
+       "role": "other"
+      },
+      {
+       "name": "Object_653",
+       "role": "other"
+      },
+      {
+       "name": "Object_656",
+       "role": "other"
+      },
+      {
+       "name": "Object_659",
+       "role": "other"
+      },
+      {
+       "name": "Object_668",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.134,
+       0,
+       -2.266
+      ],
+      "max": [
+       1.134,
+       1.22,
+       2.266
+      ],
+      "size": [
+       2.268,
+       1.22,
+       4.533
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.61,
+       0
+      ]
+     },
+     "sha256": "b98d4ca6b50577ac0fb8f921167d1d6f69b5c35ae0c22abd99cf363ed4e6a515"
+    },
+    {
+     "level": 1,
+     "file": "ferrari-458-italia--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-458-italia--single.medium.glb",
+     "bytes": 3419944,
+     "triangles": 111629,
+     "sourceTriangles": 355796,
+     "primitives": 33,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_140",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_239",
+       "role": "other"
+      },
+      {
+       "name": "Object_245",
+       "role": "other"
+      },
+      {
+       "name": "Object_287",
+       "role": "other"
+      },
+      {
+       "name": "Object_404",
+       "role": "other"
+      },
+      {
+       "name": "Object_458",
+       "role": "other"
+      },
+      {
+       "name": "Object_461",
+       "role": "other"
+      },
+      {
+       "name": "Object_464",
+       "role": "other"
+      },
+      {
+       "name": "Object_467",
+       "role": "other"
+      },
+      {
+       "name": "Object_473",
+       "role": "other"
+      },
+      {
+       "name": "Object_479",
+       "role": "other"
+      },
+      {
+       "name": "Object_482",
+       "role": "other"
+      },
+      {
+       "name": "Object_494",
+       "role": "other"
+      },
+      {
+       "name": "Object_500",
+       "role": "other"
+      },
+      {
+       "name": "Object_533",
+       "role": "other"
+      },
+      {
+       "name": "Object_566",
+       "role": "other"
+      },
+      {
+       "name": "Object_572",
+       "role": "other"
+      },
+      {
+       "name": "Object_575",
+       "role": "other"
+      },
+      {
+       "name": "Object_632",
+       "role": "other"
+      },
+      {
+       "name": "Object_653",
+       "role": "other"
+      },
+      {
+       "name": "Object_656",
+       "role": "other"
+      },
+      {
+       "name": "Object_659",
+       "role": "other"
+      },
+      {
+       "name": "Object_668",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.134,
+       0.001,
+       -2.263
+      ],
+      "max": [
+       1.133,
+       1.22,
+       2.266
+      ],
+      "size": [
+       2.267,
+       1.219,
+       4.529
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.61,
+       0.001
+      ]
+     },
+     "sha256": "073932ec790c1142c65d166930f33b73b0d0b39f29b22d46bc15b4fcac772c2c"
+    },
+    {
+     "level": 2,
+     "file": "ferrari-458-italia--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-458-italia--single.low.glb",
+     "bytes": 2080400,
+     "triangles": 54281,
+     "sourceTriangles": 111629,
+     "primitives": 29,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_140",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_239",
+       "role": "other"
+      },
+      {
+       "name": "Object_245",
+       "role": "other"
+      },
+      {
+       "name": "Object_287",
+       "role": "other"
+      },
+      {
+       "name": "Object_404",
+       "role": "other"
+      },
+      {
+       "name": "Object_458",
+       "role": "other"
+      },
+      {
+       "name": "Object_461",
+       "role": "other"
+      },
+      {
+       "name": "Object_464",
+       "role": "other"
+      },
+      {
+       "name": "Object_467",
+       "role": "other"
+      },
+      {
+       "name": "Object_473",
+       "role": "other"
+      },
+      {
+       "name": "Object_482",
+       "role": "other"
+      },
+      {
+       "name": "Object_500",
+       "role": "other"
+      },
+      {
+       "name": "Object_533",
+       "role": "other"
+      },
+      {
+       "name": "Object_566",
+       "role": "other"
+      },
+      {
+       "name": "Object_575",
+       "role": "other"
+      },
+      {
+       "name": "Object_632",
+       "role": "other"
+      },
+      {
+       "name": "Object_653",
+       "role": "other"
+      },
+      {
+       "name": "Object_656",
+       "role": "other"
+      },
+      {
+       "name": "Object_659",
+       "role": "other"
+      },
+      {
+       "name": "Object_668",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.121,
+       0.012,
+       -2.265
+      ],
+      "max": [
+       1.122,
+       1.196,
+       2.263
+      ],
+      "size": [
+       2.243,
+       1.183,
+       4.527
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.604,
+       -0.001
+      ]
+     },
+     "sha256": "ec990343c1b1753368d04ddd210ce1d3dac8efd788287c79c830aa6932f34efb"
     }
    ]
   },

@@ -337,6 +337,7 @@ async function stageB(m) {
   const ordered = m.candidates.slice().sort((a, b) => licRank(a) - licRank(b) || bad(a) - bad(b) || b.size - a.size);
   for (const c of ordered) {
     if (m.tried.includes(c.uid)) continue;
+    const T = { t0: Date.now() };
     if (m.tried.length >= 6) break;
     if (variantOf(c.name, m.car)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'performance or modified variant, not the stock car' }); logReject(m, { uid: c.uid, name: c.name, reason: 'performance or modified variant, not the stock car' }); m.tried.push(c.uid); save(); continue; }
     if (SCAN.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); logReject(m, { uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); m.tried.push(c.uid); save(); continue; }
@@ -393,6 +394,7 @@ async function stageB(m) {
       const since = Date.now() - (state.lastDownloadCallAt || 0);
       if (since < 55000) await sleep(55000 - since);
       state.lastDownloadCallAt = Date.now();
+      T.wait = Date.now() - T.t0; T.t1 = Date.now();
       const info = await downloadInfo(c.uid);
       m.attempts = (m.attempts || 0) + 1;
       if (info.rateLimited) { noteRateLimit(m); save(); return 'timeout'; }
@@ -428,6 +430,7 @@ async function stageB(m) {
       m.rejected.push({ uid: c.uid, name: c.name, reason: `download produced no file (${(d && d.error) || 'unknown'})` }); logReject(m, { uid: c.uid, name: c.name, reason: `download produced no file (${(d && d.error) || 'unknown'})` });
       m.tried.push(c.uid); save(); continue;
     }
+    T.dl = Date.now() - (T.t1 || T.t0); T.t2 = Date.now();
     const ins = inspectGlb(glb);
     if (ins.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `bad glb: ${ins.error}` }); logReject(m, { uid: c.uid, name: c.name, reason: `bad glb: ${ins.error}` }); m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue; }
     if (!ins.images || !ins.texMaterials) {
@@ -469,11 +472,14 @@ async function stageB(m) {
         if (fs.existsSync(src)) fs.copyFileSync(src, prefix + suffix);
       }
     } else try {
+      T.ins = Date.now() - (T.t2 || T.t0); T.t3 = Date.now();
       const out = execFileSync('node', [path.join(ROOT, 'render', 'render.mjs'), glb, prefix], { encoding: 'utf8', timeout: Math.max(25000, left() - 3000) });
       r = JSON.parse(out.trim().split('\n').pop());
     } catch (e) {
       r = { error: String(e.message || e).slice(0, 200) };
     }
+    T.render = Date.now() - (T.t3 || T.t0);
+    log(m.id, 'timing', JSON.stringify({ wait: T.wait ?? null, dl: T.dl ?? null, ins: T.ins ?? null, render: T.render ?? null, total: Date.now() - T.t0 }));
     if (r && !r.error && !fs.existsSync(cacheFile)) {
       fs.writeFileSync(cacheFile, JSON.stringify(r));
       for (const suffix of ['_hero.jpg', '_inside.jpg']) {

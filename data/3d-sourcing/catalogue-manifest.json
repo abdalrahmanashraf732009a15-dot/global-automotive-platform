@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 77,
+ "count": 79,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -8513,6 +8513,728 @@
       ]
      },
      "sha256": "947be393a36b6c8adf00a0c70f9a2ea3381d07880492e1e99e2dd9d0eb26670f"
+    }
+   ]
+  },
+  {
+   "id": "byd-seal--single",
+   "kind": "vehicle",
+   "car": "BYD Seal",
+   "tier": "main",
+   "generation": "single",
+   "years": "2025-2025",
+   "generationSource": "source page: \"2025 BYD Seal 6 DM-i Touring The 2025 BYD Seal 6 DM-i Touring is a plug-in hybrid station wagon launched by BYD for the global market. As the brand's first mid-\"",
+   "render": "renders/byd-seal--single_hero.jpg",
+   "interiorRender": "renders/byd-seal--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/6b03726721fe443e82cbddf048880fa2",
+   "sha256": "9972a737eefae9f86ed7a3a15e821e7944ad86bf6d1d149d1f78f43a9c9a9239",
+   "full": {
+    "file": "byd-seal--single.full.glb",
+    "bytes": 51004608,
+    "sha256": "9972a737eefae9f86ed7a3a15e821e7944ad86bf6d1d149d1f78f43a9c9a9239"
+   },
+   "attribution": "\"2025 BYD Seal 6 DM-i Touring\" (https://sketchfab.com/models/6b03726721fe443e82cbddf048880fa2) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "6b03726721fe443e82cbddf048880fa2",
+    "url": "https://sketchfab.com/models/6b03726721fe443e82cbddf048880fa2",
+    "author": "tangwang920",
+    "name": "2025 BYD Seal 6 DM-i Touring",
+    "bytes": 51812920,
+    "triangles": 292128,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "byd-seal--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/byd-seal--single.high.glb",
+     "bytes": 3236412,
+     "triangles": 96055,
+     "sourceTriangles": 292128,
+     "primitives": 36,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_104",
+       "role": "other"
+      },
+      {
+       "name": "Object_110",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_131",
+       "role": "other"
+      },
+      {
+       "name": "Object_145",
+       "role": "other"
+      },
+      {
+       "name": "Object_148",
+       "role": "other"
+      },
+      {
+       "name": "Object_162",
+       "role": "other"
+      },
+      {
+       "name": "Object_165",
+       "role": "other"
+      },
+      {
+       "name": "Object_168",
+       "role": "other"
+      },
+      {
+       "name": "Object_177",
+       "role": "other"
+      },
+      {
+       "name": "Object_183",
+       "role": "other"
+      },
+      {
+       "name": "Object_186",
+       "role": "other"
+      },
+      {
+       "name": "Object_192",
+       "role": "other"
+      },
+      {
+       "name": "Object_195",
+       "role": "other"
+      },
+      {
+       "name": "Object_198",
+       "role": "other"
+      },
+      {
+       "name": "Object_204",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.96,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       0.96,
+       1.419,
+       2.25
+      ],
+      "size": [
+       1.921,
+       1.418,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.71,
+       0
+      ]
+     },
+     "sha256": "bf1fd354cf9ce2b03c8a7e144bd28dac1e16e2bb903de7bdd0de910ec2a4c473"
+    },
+    {
+     "level": 1,
+     "file": "byd-seal--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/byd-seal--single.medium.glb",
+     "bytes": 2443208,
+     "triangles": 60927,
+     "sourceTriangles": 96055,
+     "primitives": 36,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_104",
+       "role": "other"
+      },
+      {
+       "name": "Object_110",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_131",
+       "role": "other"
+      },
+      {
+       "name": "Object_145",
+       "role": "other"
+      },
+      {
+       "name": "Object_148",
+       "role": "other"
+      },
+      {
+       "name": "Object_162",
+       "role": "other"
+      },
+      {
+       "name": "Object_165",
+       "role": "other"
+      },
+      {
+       "name": "Object_168",
+       "role": "other"
+      },
+      {
+       "name": "Object_177",
+       "role": "other"
+      },
+      {
+       "name": "Object_183",
+       "role": "other"
+      },
+      {
+       "name": "Object_186",
+       "role": "other"
+      },
+      {
+       "name": "Object_192",
+       "role": "other"
+      },
+      {
+       "name": "Object_195",
+       "role": "other"
+      },
+      {
+       "name": "Object_198",
+       "role": "other"
+      },
+      {
+       "name": "Object_204",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.955,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.955,
+       1.413,
+       2.25
+      ],
+      "size": [
+       1.911,
+       1.413,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.706,
+       0
+      ]
+     },
+     "sha256": "741bf819175ef4e8747f0787f8c721aa6568b42472af6115960ceea976eefd1a"
+    },
+    {
+     "level": 2,
+     "file": "byd-seal--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/byd-seal--single.low.glb",
+     "bytes": 1594532,
+     "triangles": 53131,
+     "sourceTriangles": 60927,
+     "primitives": 33,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_104",
+       "role": "other"
+      },
+      {
+       "name": "Object_110",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_131",
+       "role": "other"
+      },
+      {
+       "name": "Object_145",
+       "role": "other"
+      },
+      {
+       "name": "Object_148",
+       "role": "other"
+      },
+      {
+       "name": "Object_165",
+       "role": "other"
+      },
+      {
+       "name": "Object_168",
+       "role": "other"
+      },
+      {
+       "name": "Object_177",
+       "role": "other"
+      },
+      {
+       "name": "Object_186",
+       "role": "other"
+      },
+      {
+       "name": "Object_192",
+       "role": "other"
+      },
+      {
+       "name": "Object_195",
+       "role": "other"
+      },
+      {
+       "name": "Object_198",
+       "role": "other"
+      },
+      {
+       "name": "Object_204",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.955,
+       0.02,
+       -2.25
+      ],
+      "max": [
+       0.955,
+       1.413,
+       2.245
+      ],
+      "size": [
+       1.911,
+       1.393,
+       4.494
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.716,
+       -0.003
+      ]
+     },
+     "sha256": "4591a0f72a295720184ee1218fb4065a9165bbda54727e24922126012379201c"
+    }
+   ]
+  },
+  {
+   "id": "toyota-c-hr--single",
+   "kind": "vehicle",
+   "car": "Toyota C-HR",
+   "tier": "main",
+   "generation": "single",
+   "years": "2024-2024",
+   "generationSource": "source page: \"Toyota Chr 2024 This is a premium low-poly 3D model of the 2024 Toyota C-HR, the ultimate icon of mid-2020s subcompact crossover sophistication, pioneering vers\"",
+   "render": "renders/toyota-c-hr--single_hero.jpg",
+   "interiorRender": "renders/toyota-c-hr--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/4e4f64fb6e7d432f84344bea83238f1d",
+   "sha256": "d963148f7987294b340020cd58a8378c76665cc67b2aeeee0de9576a508f63e6",
+   "full": {
+    "file": "toyota-c-hr--single.full.glb",
+    "bytes": 24872684,
+    "sha256": "d963148f7987294b340020cd58a8378c76665cc67b2aeeee0de9576a508f63e6"
+   },
+   "attribution": "\"Toyota Chr 2024\" (https://sketchfab.com/models/4e4f64fb6e7d432f84344bea83238f1d) by teenlin3, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "4e4f64fb6e7d432f84344bea83238f1d",
+    "url": "https://sketchfab.com/models/4e4f64fb6e7d432f84344bea83238f1d",
+    "author": "teenlin3",
+    "name": "Toyota Chr 2024",
+    "bytes": 45152360,
+    "triangles": 499570,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "toyota-c-hr--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-c-hr--single.high.glb",
+     "bytes": 7184704,
+     "triangles": 249784,
+     "sourceTriangles": 499570,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.271,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.271,
+       1.822,
+       2.25
+      ],
+      "size": [
+       2.543,
+       1.822,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.911,
+       0
+      ]
+     },
+     "sha256": "9ca0edfc67b71fa438385a512aa3598f289dcf25415743b856eec9bb64906f37"
+    },
+    {
+     "level": 1,
+     "file": "toyota-c-hr--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-c-hr--single.medium.glb",
+     "bytes": 2835560,
+     "triangles": 74934,
+     "sourceTriangles": 249784,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.271,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       1.271,
+       1.821,
+       2.25
+      ],
+      "size": [
+       2.542,
+       1.82,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.911,
+       0
+      ]
+     },
+     "sha256": "21822ec075ee41a0073535c9cd8087f9df489425f2116abb4fe15d2d3c0e6d91"
+    },
+    {
+     "level": 2,
+     "file": "toyota-c-hr--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-c-hr--single.low.glb",
+     "bytes": 912556,
+     "triangles": 18392,
+     "sourceTriangles": 74934,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.261,
+       0.009,
+       -2.247
+      ],
+      "max": [
+       1.268,
+       1.82,
+       2.249
+      ],
+      "size": [
+       2.529,
+       1.811,
+       4.496
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.003,
+       0.914,
+       0.001
+      ]
+     },
+     "sha256": "e4955a4292520e5c505f63fd56978022677b60dc4cc021773c175292d8ea0fa6"
     }
    ]
   },

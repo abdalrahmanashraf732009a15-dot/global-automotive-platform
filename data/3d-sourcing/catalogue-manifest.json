@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 98,
+ "count": 101,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -22236,6 +22236,1205 @@
       ]
      },
      "sha256": "ec990343c1b1753368d04ddd210ce1d3dac8efd788287c79c830aa6932f34efb"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-laferrari--single",
+   "kind": "vehicle",
+   "car": "Ferrari LaFerrari",
+   "tier": "main",
+   "generation": "single",
+   "years": "2013-2013",
+   "generationSource": "source page: \"2013 Ferrari laferrari  \"",
+   "render": "renders/ferrari-laferrari--single_hero.jpg",
+   "interiorRender": "renders/ferrari-laferrari--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/3fe5c7894c1141249b2401952372dfe7",
+   "sha256": "1276b53bb58d4815380906c6711ecfacad5f65c2382750954dc7de126e660f41",
+   "full": {
+    "file": "ferrari-laferrari--single.full.glb",
+    "bytes": 13553940,
+    "sha256": "1276b53bb58d4815380906c6711ecfacad5f65c2382750954dc7de126e660f41"
+   },
+   "attribution": "\"2013 Ferrari laferrari\" (https://sketchfab.com/models/3fe5c7894c1141249b2401952372dfe7) by 9810264190, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "3fe5c7894c1141249b2401952372dfe7",
+    "url": "https://sketchfab.com/models/3fe5c7894c1141249b2401952372dfe7",
+    "author": "9810264190",
+    "name": "2013 Ferrari laferrari",
+    "bytes": 13553940,
+    "triangles": 170739,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ferrari-laferrari--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-laferrari--single.high.glb",
+     "bytes": 2882100,
+     "triangles": 85770,
+     "sourceTriangles": 170739,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.006,
+       0.007,
+       -2.25
+      ],
+      "max": [
+       1.006,
+       1.041,
+       2.25
+      ],
+      "size": [
+       2.012,
+       1.034,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.524,
+       0
+      ]
+     },
+     "sha256": "c1981102406120fa6cf937294b0b18aa4534368d01e4adb669c75348ad4f0a14"
+    },
+    {
+     "level": 1,
+     "file": "ferrari-laferrari--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-laferrari--single.medium.glb",
+     "bytes": 1343316,
+     "triangles": 27886,
+     "sourceTriangles": 85770,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.997,
+       0.004,
+       -2.247
+      ],
+      "max": [
+       0.999,
+       1.032,
+       2.246
+      ],
+      "size": [
+       1.996,
+       1.027,
+       4.493
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.001,
+       0.518,
+       -0.001
+      ]
+     },
+     "sha256": "8f4521d3cb95206363b8d5144e8ff0b8faac6501a333619d9976dc3ba75aee48"
+    },
+    {
+     "level": 2,
+     "file": "ferrari-laferrari--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-laferrari--single.low.glb",
+     "bytes": 1005264,
+     "triangles": 20445,
+     "sourceTriangles": 27886,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.998,
+       0,
+       -2.246
+      ],
+      "max": [
+       0.996,
+       1.027,
+       2.246
+      ],
+      "size": [
+       1.994,
+       1.027,
+       4.492
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.514,
+       0
+      ]
+     },
+     "sha256": "d27ef5e0492a8d9801bd6ddaf8673d38ca16b9d7be57ca8bc5071c2a01bb3da3"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-f40--single",
+   "kind": "vehicle",
+   "car": "Ferrari F40",
+   "tier": "main",
+   "generation": "F40",
+   "years": "1987-1992",
+   "generationSource": "source page: \"1987 Ferrari F40 Repositorio de modelos 3D de Ddiaz Design ![](https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Ferrari_F40_11.jpg/1200px-Ferrari_F40_1\"",
+   "render": "renders/ferrari-f40--single_hero.jpg",
+   "interiorRender": "renders/ferrari-f40--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/80b0cdeb364b4223a006f3be12f16dc4",
+   "sha256": "2570e0ea5984a6fc64386ca201df0300dc164892833aafeca9349a64dd523348",
+   "full": {
+    "file": "ferrari-f40--single.full.glb",
+    "bytes": 9440392,
+    "sha256": "2570e0ea5984a6fc64386ca201df0300dc164892833aafeca9349a64dd523348"
+   },
+   "attribution": "\"1987 Ferrari F40\" (https://sketchfab.com/models/80b0cdeb364b4223a006f3be12f16dc4) by ddiaz-design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "80b0cdeb364b4223a006f3be12f16dc4",
+    "url": "https://sketchfab.com/models/80b0cdeb364b4223a006f3be12f16dc4",
+    "author": "ddiaz-design",
+    "name": "1987 Ferrari F40",
+    "bytes": 9440392,
+    "triangles": 145760,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ferrari-f40--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-f40--single.high.glb",
+     "bytes": 2319076,
+     "triangles": 72990,
+     "sourceTriangles": 145760,
+     "primitives": 19,
+     "nodes": [
+      {
+       "name": "F:Carbon1M_Geo_lodA_Carbon1M_Geo_lodA_Ferrari_F40RewardRecycled_1987Carbon1M_Material_F:Ferrari_F40RewardRecycled_1987Carbon1M_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Grille1_Geo_lodA_Grille1_Geo_lodA_Ferrari_F40RewardRecycled_1987Grille1A_Material_F:Ferrari_F40RewardRecycled_1987Grille1A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:InteriorTilling_Geo_lodA_InteriorTilling_Geo_lodA_Ferrari_F40RewardRecycled_1987InteriorTillingA_Material_F:Ferrari_F40RewardRecycled_1987InteriorTillingA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Coloured_Geo_lodA_Kit0_Coloured_Geo_lodA_Ferrari_F40RewardRecycled_1987Coloured_Material_F:Ferrari_F40RewardRecycled_1987Coloured_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Grille2_Geo_lodA_Grille2_Geo_lodA_Ferrari_F40RewardRecycled_1987Grille2A_Material_F:Ferrari_F40RewardRecycled_1987Grille2A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kevlar1_Geo_lodA_Kevlar1_Geo_lodA_Ferrari_F40RewardRecycled_1987Kevlar1_Material_F:Ferrari_F40RewardRecycled_1987Kevlar1_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Paint_Geo_lodA_Kit0_Paint_Geo_lodA_Ferrari_F40RewardRecycled_1987Paint_Material_F:Ferrari_F40RewardRecycled_1987Paint_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Light_Geo_lodA_Light_Geo_lodA_Ferrari_F40RewardRecycled_1987LightA_Material_F:Ferrari_F40RewardRecycled_1987LightA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Engine_Geo_lodA_Engine_Geo_lodA_Ferrari_F40RewardRecycled_1987EngineA_Material_F:Ferrari_F40RewardRecycled_1987EngineA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Grille3_Geo_lodA_Grille3_Geo_lodA_Ferrari_F40RewardRecycled_1987Grille3A_Material_F:Ferrari_F40RewardRecycled_1987Grille3A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Badge_Geo_lodA_Kit0_Badge_Geo_lodA_Ferrari_F40RewardRecycled_1987BadgeA_Material_F:Ferrari_F40RewardRecycled_1987BadgeA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Window_Geo_lodA_Kit0_Window_Geo_lodA_Ferrari_F40RewardRecycled_1987Window_Material_F:Ferrari_F40RewardRecycled_1987Window_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Window_Geo_lodA_Kit0_Window_Geo_lodA_Ferrari_F40RewardRecycled_1987Window_Material_orange_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Window_Geo_lodA_Kit0_Window_Geo_lodA_Ferrari_F40RewardRecycled_1987Window_Material_red_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Interior_Geo_lodA_Interior_Geo_lodA_Ferrari_F40RewardRecycled_1987InteriorA_Material_F:Ferrari_F40RewardRecycled_1987InteriorA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Base_Geo_lodA_Kit0_Base_Geo_lodA_Ferrari_F40RewardRecycled_1987Base_Material_F:Ferrari_F40RewardRecycled_1987Base_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:ManufacturerPlate_Geo_lodA_ManufacturerPlate_Geo_lodA_Ferrari_F40RewardRecycled_1987ManufacturerPlateA_Material_F:Ferrari_F40RewardRecycled_1987ManufacturerPlateA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface182_F:Ferrari_F40RewardRecycled_1987_Wheel1A_3D_3DWheel2A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface781_F:Ferrari_F40RewardRecycled_1987CalliperGloss_Material1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.01,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.01,
+       1.148,
+       2.248
+      ],
+      "size": [
+       2.02,
+       1.148,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.574,
+       -0.001
+      ]
+     },
+     "sha256": "b260a001b8582e3b43b198c789147c150fb2efb572c15d1cb3045479e39ceec8"
+    },
+    {
+     "level": 1,
+     "file": "ferrari-f40--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-f40--single.medium.glb",
+     "bytes": 1132472,
+     "triangles": 24999,
+     "sourceTriangles": 72990,
+     "primitives": 19,
+     "nodes": [
+      {
+       "name": "F:Carbon1M_Geo_lodA_Carbon1M_Geo_lodA_Ferrari_F40RewardRecycled_1987Carbon1M_Material_F:Ferrari_F40RewardRecycled_1987Carbon1M_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Grille1_Geo_lodA_Grille1_Geo_lodA_Ferrari_F40RewardRecycled_1987Grille1A_Material_F:Ferrari_F40RewardRecycled_1987Grille1A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:InteriorTilling_Geo_lodA_InteriorTilling_Geo_lodA_Ferrari_F40RewardRecycled_1987InteriorTillingA_Material_F:Ferrari_F40RewardRecycled_1987InteriorTillingA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Coloured_Geo_lodA_Kit0_Coloured_Geo_lodA_Ferrari_F40RewardRecycled_1987Coloured_Material_F:Ferrari_F40RewardRecycled_1987Coloured_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Grille2_Geo_lodA_Grille2_Geo_lodA_Ferrari_F40RewardRecycled_1987Grille2A_Material_F:Ferrari_F40RewardRecycled_1987Grille2A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kevlar1_Geo_lodA_Kevlar1_Geo_lodA_Ferrari_F40RewardRecycled_1987Kevlar1_Material_F:Ferrari_F40RewardRecycled_1987Kevlar1_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Paint_Geo_lodA_Kit0_Paint_Geo_lodA_Ferrari_F40RewardRecycled_1987Paint_Material_F:Ferrari_F40RewardRecycled_1987Paint_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Light_Geo_lodA_Light_Geo_lodA_Ferrari_F40RewardRecycled_1987LightA_Material_F:Ferrari_F40RewardRecycled_1987LightA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Engine_Geo_lodA_Engine_Geo_lodA_Ferrari_F40RewardRecycled_1987EngineA_Material_F:Ferrari_F40RewardRecycled_1987EngineA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Grille3_Geo_lodA_Grille3_Geo_lodA_Ferrari_F40RewardRecycled_1987Grille3A_Material_F:Ferrari_F40RewardRecycled_1987Grille3A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Badge_Geo_lodA_Kit0_Badge_Geo_lodA_Ferrari_F40RewardRecycled_1987BadgeA_Material_F:Ferrari_F40RewardRecycled_1987BadgeA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Window_Geo_lodA_Kit0_Window_Geo_lodA_Ferrari_F40RewardRecycled_1987Window_Material_F:Ferrari_F40RewardRecycled_1987Window_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Window_Geo_lodA_Kit0_Window_Geo_lodA_Ferrari_F40RewardRecycled_1987Window_Material_orange_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Window_Geo_lodA_Kit0_Window_Geo_lodA_Ferrari_F40RewardRecycled_1987Window_Material_red_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Interior_Geo_lodA_Interior_Geo_lodA_Ferrari_F40RewardRecycled_1987InteriorA_Material_F:Ferrari_F40RewardRecycled_1987InteriorA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Base_Geo_lodA_Kit0_Base_Geo_lodA_Ferrari_F40RewardRecycled_1987Base_Material_F:Ferrari_F40RewardRecycled_1987Base_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:ManufacturerPlate_Geo_lodA_ManufacturerPlate_Geo_lodA_Ferrari_F40RewardRecycled_1987ManufacturerPlateA_Material_F:Ferrari_F40RewardRecycled_1987ManufacturerPlateA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface182_F:Ferrari_F40RewardRecycled_1987_Wheel1A_3D_3DWheel2A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface781_F:Ferrari_F40RewardRecycled_1987CalliperGloss_Material1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.01,
+       0.013,
+       -2.249
+      ],
+      "max": [
+       1.01,
+       1.148,
+       2.247
+      ],
+      "size": [
+       2.019,
+       1.136,
+       4.496
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.581,
+       -0.001
+      ]
+     },
+     "sha256": "0724fc24f391d9980176ee6c8612e1b07003cef6ace2b9c1b0a87a86623c2b6d"
+    },
+    {
+     "level": 2,
+     "file": "ferrari-f40--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-f40--single.low.glb",
+     "bytes": 728868,
+     "triangles": 15520,
+     "sourceTriangles": 24999,
+     "primitives": 19,
+     "nodes": [
+      {
+       "name": "F:Carbon1M_Geo_lodA_Carbon1M_Geo_lodA_Ferrari_F40RewardRecycled_1987Carbon1M_Material_F:Ferrari_F40RewardRecycled_1987Carbon1M_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Grille1_Geo_lodA_Grille1_Geo_lodA_Ferrari_F40RewardRecycled_1987Grille1A_Material_F:Ferrari_F40RewardRecycled_1987Grille1A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:InteriorTilling_Geo_lodA_InteriorTilling_Geo_lodA_Ferrari_F40RewardRecycled_1987InteriorTillingA_Material_F:Ferrari_F40RewardRecycled_1987InteriorTillingA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Coloured_Geo_lodA_Kit0_Coloured_Geo_lodA_Ferrari_F40RewardRecycled_1987Coloured_Material_F:Ferrari_F40RewardRecycled_1987Coloured_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Grille2_Geo_lodA_Grille2_Geo_lodA_Ferrari_F40RewardRecycled_1987Grille2A_Material_F:Ferrari_F40RewardRecycled_1987Grille2A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kevlar1_Geo_lodA_Kevlar1_Geo_lodA_Ferrari_F40RewardRecycled_1987Kevlar1_Material_F:Ferrari_F40RewardRecycled_1987Kevlar1_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Paint_Geo_lodA_Kit0_Paint_Geo_lodA_Ferrari_F40RewardRecycled_1987Paint_Material_F:Ferrari_F40RewardRecycled_1987Paint_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Light_Geo_lodA_Light_Geo_lodA_Ferrari_F40RewardRecycled_1987LightA_Material_F:Ferrari_F40RewardRecycled_1987LightA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Engine_Geo_lodA_Engine_Geo_lodA_Ferrari_F40RewardRecycled_1987EngineA_Material_F:Ferrari_F40RewardRecycled_1987EngineA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Grille3_Geo_lodA_Grille3_Geo_lodA_Ferrari_F40RewardRecycled_1987Grille3A_Material_F:Ferrari_F40RewardRecycled_1987Grille3A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Badge_Geo_lodA_Kit0_Badge_Geo_lodA_Ferrari_F40RewardRecycled_1987BadgeA_Material_F:Ferrari_F40RewardRecycled_1987BadgeA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Window_Geo_lodA_Kit0_Window_Geo_lodA_Ferrari_F40RewardRecycled_1987Window_Material_F:Ferrari_F40RewardRecycled_1987Window_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Window_Geo_lodA_Kit0_Window_Geo_lodA_Ferrari_F40RewardRecycled_1987Window_Material_orange_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Window_Geo_lodA_Kit0_Window_Geo_lodA_Ferrari_F40RewardRecycled_1987Window_Material_red_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Interior_Geo_lodA_Interior_Geo_lodA_Ferrari_F40RewardRecycled_1987InteriorA_Material_F:Ferrari_F40RewardRecycled_1987InteriorA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:Kit0_Base_Geo_lodA_Kit0_Base_Geo_lodA_Ferrari_F40RewardRecycled_1987Base_Material_F:Ferrari_F40RewardRecycled_1987Base_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "F:ManufacturerPlate_Geo_lodA_ManufacturerPlate_Geo_lodA_Ferrari_F40RewardRecycled_1987ManufacturerPlateA_Material_F:Ferrari_F40RewardRecycled_1987ManufacturerPlateA_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface182_F:Ferrari_F40RewardRecycled_1987_Wheel1A_3D_3DWheel2A_Material1_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface781_F:Ferrari_F40RewardRecycled_1987CalliperGloss_Material1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.008,
+       0.008,
+       -2.248
+      ],
+      "max": [
+       1.003,
+       1.106,
+       2.248
+      ],
+      "size": [
+       2.011,
+       1.098,
+       4.496
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.002,
+       0.557,
+       0
+      ]
+     },
+     "sha256": "0e89c1df8d3923d7b3816ef7a9ed4f0b08c1e2c5fe66850702a5e884bbeee7fa"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-812-superfast--single",
+   "kind": "vehicle",
+   "car": "Ferrari 812 Superfast",
+   "tier": "main",
+   "generation": "V12",
+   "years": "2018-2018",
+   "generationSource": "source page: \"2018_ferrari_812_superfast The 2018 Ferrari 812 Superfast is the magnum opus of Ferrari's front-mounted V12 flagship sports cars, and it is also the first produ\"",
+   "render": "renders/ferrari-812-superfast--single_hero.jpg",
+   "interiorRender": "renders/ferrari-812-superfast--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/98652e975cdb4772aaf4e3dba9ffe712",
+   "sha256": "3b63108195092a5ae5836f92f7c1a5c127beb7654f56e80383f98356f8ab13c7",
+   "full": {
+    "file": "ferrari-812-superfast--single.full.glb",
+    "bytes": 11314884,
+    "sha256": "3b63108195092a5ae5836f92f7c1a5c127beb7654f56e80383f98356f8ab13c7"
+   },
+   "attribution": "\"2018_ferrari_812_superfast\" (https://sketchfab.com/models/98652e975cdb4772aaf4e3dba9ffe712) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "98652e975cdb4772aaf4e3dba9ffe712",
+    "url": "https://sketchfab.com/models/98652e975cdb4772aaf4e3dba9ffe712",
+    "author": "tangwang920",
+    "name": "2018_ferrari_812_superfast",
+    "bytes": 11314884,
+    "triangles": 142577,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ferrari-812-superfast--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-812-superfast--single.high.glb",
+     "bytes": 2912392,
+     "triangles": 71280,
+     "sourceTriangles": 142577,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.023,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.023,
+       1.224,
+       2.25
+      ],
+      "size": [
+       2.045,
+       1.224,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.612,
+       0
+      ]
+     },
+     "sha256": "b7115399ebe8c77569db0c976a197e59ba50dc9a032527cee00054fd51c5d380"
+    },
+    {
+     "level": 1,
+     "file": "ferrari-812-superfast--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-812-superfast--single.medium.glb",
+     "bytes": 1319008,
+     "triangles": 21387,
+     "sourceTriangles": 71280,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.022,
+       0.018,
+       -2.242
+      ],
+      "max": [
+       1.02,
+       1.218,
+       2.249
+      ],
+      "size": [
+       2.042,
+       1.2,
+       4.491
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.618,
+       0.004
+      ]
+     },
+     "sha256": "7db246f59ac56e94530794515e307fd4101ee721a9ce32734e1e1b365b2e398c"
+    },
+    {
+     "level": 2,
+     "file": "ferrari-812-superfast--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-812-superfast--single.low.glb",
+     "bytes": 902788,
+     "triangles": 13578,
+     "sourceTriangles": 21387,
+     "primitives": 19,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.019,
+       0,
+       -2.242
+      ],
+      "max": [
+       1.021,
+       1.181,
+       2.21
+      ],
+      "size": [
+       2.04,
+       1.181,
+       4.452
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.001,
+       0.591,
+       -0.016
+      ]
+     },
+     "sha256": "81cd40c671f9aa38ea53cce8b9ba3d7aa9cb4c2df20fe69e88a8241c442eaab8"
     }
    ]
   },

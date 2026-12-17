@@ -56,3 +56,11 @@ Working dir: `/home/sandbox/work/3d` (workspace box). Repo clone: `/home/sandbox
   leaves min/max stale (that is what produced 0.0 and 200 m bounds earlier).
 - All 12 accepted models verified at 4.0-5.0 m on their longest side; toyota-corolla--single still
   needs the rotation pass (added 04:55) - rebuild it with the rest.
+
+## Where the queue stands (05:28)
+- Car list fully searched: 533 cars, 461 with model slots, 72 with nothing that passes the licence/texture/size screens.
+- 548 model slots: 527 pending, 12 accepted with files+hashes+LODs+renders, 9 rejected with reasons.
+- 2937 candidate assets queued behind the download throttle. Two-generation split triggered on ~87 cars only,
+  because after the texture and size screens most pools hold 3-6 usable models spanning few years.
+  Revisit generation coverage after the queue drains, with generation-code queries per car.
+- Download endpoint: ladder at the 2-hour step. run.sh refuses to probe before state.throttle.nextProbeAt.

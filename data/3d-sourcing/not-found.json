@@ -1196,6 +1196,41 @@
   "search": "https://sketchfab.com/search?type=models&q=Ford%20Kuga&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Honda Pilot",
+  "id": "honda-pilot",
+  "tier": "main",
+  "rank": 82,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 10,
+   "textured": 7,
+   "dated": 7,
+   "underCap": 8
+  },
+  "examined": 4,
+  "breakdown": {
+   "scan or non-stock subject": 1,
+   "other": 3
+  },
+  "sample": [
+   {
+    "name": "2005 Honda Pilot Photoscan",
+    "reason": "photogrammetry scan / rusty or abandoned subject, not a stock 3D model"
+   },
+   {
+    "name": "2016 Honda Pilot Elite AWD W/ Road Trip Package",
+    "reason": "accessories: rear-mounted bicycle rack and cargo carrier (Road Trip Package)"
+   },
+   {
+    "name": "2016 Honda Pilot Elite AWD",
+    "reason": "accessories: Thule roof rack and crossbars fitted"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20Pilot&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Lada Granta",
   "id": "lada-granta",
   "tier": "main",
@@ -1430,6 +1465,32 @@
   "search": "https://sketchfab.com/search?type=models&q=Cadillac%20DeVille&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Chevrolet Impala",
+  "id": "chevrolet-impala",
+  "tier": "main",
+  "rank": 100,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 26,
+   "textured": 17,
+   "dated": 22,
+   "underCap": 22
+  },
+  "examined": 1,
+  "breakdown": {
+   "other": 1
+  },
+  "sample": [
+   {
+    "name": "Chevrolet Impala 2009 Sedan (Old)",
+    "reason": "not car-shaped: bounding box 9.9x9.9x2.9 (length/width 1.00)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Chevrolet%20Impala&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Hindustan Ambassador",
   "id": "hindustan-ambassador",
   "tier": "main",
@@ -1447,6 +1508,32 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Hindustan%20Ambassador&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Citroen 2CV",
+  "id": "citroen-2cv",
+  "tier": "main",
+  "rank": 102,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 8,
+   "textured": 7,
+   "dated": 2,
+   "underCap": 5
+  },
+  "examined": 1,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 1
+  },
+  "sample": [
+   {
+    "name": "Citroën 2CV Safari 2026-MS",
+    "reason": "performance or modified variant, not the stock car"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Citroen%202CV&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Mazda 323",

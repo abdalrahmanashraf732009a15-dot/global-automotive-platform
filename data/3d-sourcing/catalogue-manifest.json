@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 83,
+ "count": 84,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -11812,6 +11812,331 @@
       ]
      },
      "sha256": "63893b42bcb55565a90152b9362b5247576baddedc606343ca408160cf1e752a"
+    }
+   ]
+  },
+  {
+   "id": "wuling-hongguang--old",
+   "kind": "vehicle",
+   "car": "Wuling Hongguang",
+   "tier": "main",
+   "generation": "old",
+   "years": "2015-2015",
+   "generationSource": "source page: \"Wuling Hongguang S 2015  \"",
+   "render": "renders/wuling-hongguang--old_hero.jpg",
+   "interiorRender": "renders/wuling-hongguang--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/4929f48478de465bb78e0fbdf4591735",
+   "sha256": "bb75d7805cc425301b456f62be59ea9a152d786998e2ce28bee21078a8ba8e62",
+   "full": {
+    "file": "wuling-hongguang--old.full.glb",
+    "bytes": 14330480,
+    "sha256": "bb75d7805cc425301b456f62be59ea9a152d786998e2ce28bee21078a8ba8e62"
+   },
+   "attribution": "\"Wuling Hongguang S 2015\" (https://sketchfab.com/models/4929f48478de465bb78e0fbdf4591735) by playmode280513, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "4929f48478de465bb78e0fbdf4591735",
+    "url": "https://sketchfab.com/models/4929f48478de465bb78e0fbdf4591735",
+    "author": "playmode280513",
+    "name": "Wuling Hongguang S 2015",
+    "bytes": 14330480,
+    "triangles": 382457,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "wuling-hongguang--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/wuling-hongguang--old.high.glb",
+     "bytes": 4106788,
+     "triangles": 191108,
+     "sourceTriangles": 382457,
+     "primitives": 15,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_130",
+       "role": "other"
+      },
+      {
+       "name": "Object_167",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.004,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       1.004,
+       1.823,
+       2.25
+      ],
+      "size": [
+       2.008,
+       1.823,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.912,
+       0
+      ]
+     },
+     "sha256": "93ce2807703192ddb8f7ffaa4817024f8c02c846751baf287e0efae202001c70"
+    },
+    {
+     "level": 1,
+     "file": "wuling-hongguang--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/wuling-hongguang--old.medium.glb",
+     "bytes": 1765960,
+     "triangles": 60123,
+     "sourceTriangles": 191108,
+     "primitives": 15,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_130",
+       "role": "other"
+      },
+      {
+       "name": "Object_167",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.002,
+       0.002,
+       -2.249
+      ],
+      "max": [
+       1.003,
+       1.823,
+       2.248
+      ],
+      "size": [
+       2.005,
+       1.821,
+       4.497
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.912,
+       0
+      ]
+     },
+     "sha256": "6286f8b7ad8df1ed4110a274cc168f531016b351a07cc03c315b3b152043499d"
+    },
+    {
+     "level": 2,
+     "file": "wuling-hongguang--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/wuling-hongguang--old.low.glb",
+     "bytes": 1183060,
+     "triangles": 34790,
+     "sourceTriangles": 60123,
+     "primitives": 15,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_130",
+       "role": "other"
+      },
+      {
+       "name": "Object_167",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.993,
+       0.041,
+       -2.22
+      ],
+      "max": [
+       0.988,
+       1.821,
+       2.248
+      ],
+      "size": [
+       1.98,
+       1.779,
+       4.468
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.003,
+       0.931,
+       0.014
+      ]
+     },
+     "sha256": "a2159ce248d26c438eb32ed44a9501961500a2b2d0c24abd9d02dd32a218b985"
     }
    ]
   },

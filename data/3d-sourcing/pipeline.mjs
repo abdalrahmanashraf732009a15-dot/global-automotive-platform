@@ -158,7 +158,11 @@ async function stageA(car) {
     let pool = list;
     if (car.prefer && car.prefer.length) {
       const hit = list.filter((c) => car.prefer.some((p) => c.name.toLowerCase().includes(p)));
-      if (hit.length) pool = hit;
+      if (!hit.length) {
+        st.preferMiss = `no candidate matches the generation code ${car.prefer.join('/')}; ${list.length} other-generation candidates ignored`;
+        continue;
+      }
+      pool = hit;
     }
     const ys = pool.map((c) => c.year).filter(Boolean).sort((a, b) => a - b);
     const label = ys.length ? `${ys[0]}-${ys[ys.length - 1]}` : 'year unstated';
@@ -223,6 +227,7 @@ async function stageB(m) {
     if (VARIANT.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'performance or modified variant, not the stock car' }); m.tried.push(c.uid); save(); continue; }
     if (SCAN.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); m.tried.push(c.uid); save(); continue; }
     if (/livery|sponsor|decal|sticker|police|taxi|ambulance|fire ?truck|rally|nascar|drift/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery or marked vehicle in the model name, not stock' }); m.tried.push(c.uid); save(); continue; }
+    if (/(\band\b|&|\bpack\b|\bcollection\b|\bset\b|\bvs\b|\bbundle\b)/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'multi-vehicle pack or collection, not a single car' }); m.tried.push(c.uid); save(); continue; }
     if (acceptedUids.has(c.uid)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'already used for another model' }); m.tried.push(c.uid); save(); continue; }
     if (left() < 15000) { save(); return 'timeout'; }
     if (c.size > 60e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); m.tried.push(c.uid); save(); continue; }
@@ -235,7 +240,7 @@ async function stageB(m) {
       if (info.rateLimited) { noteRateLimit(m); save(); return 'timeout'; }
       if (!info.glb || !info.glb.url) { m.rejected.push({ uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); m.tried.push(c.uid); save(); continue; }
       let d;
-      if (dl.has(c.uid)) { d = await dl.get(c.uid); } else { d = await fetchTo(info.url, glb); }
+      if (dl.has(c.uid)) { d = await dl.get(c.uid); } else { d = await fetchTo(info.glb.url, glb); }
       if (d.error && /40[13]/.test(d.error)) {
         // the signed S3 link from stage A has expired: mint a fresh one
         const fresh = await downloadInfo(c.uid);
@@ -248,6 +253,11 @@ async function stageB(m) {
       if (!d.error) noteDownloadOk();
       if (d.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); m.tried.push(c.uid); save(); await sleep(2000); continue; }
       await sleep(1200);
+    }
+    if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {
+      if (d && /rate limited|no glb archive/i.test(d.error || '')) { noteRateLimit(m); save(); return 'timeout'; }
+      m.rejected.push({ uid: c.uid, name: c.name, reason: `download produced no file (${(d && d.error) || 'unknown'})` });
+      m.tried.push(c.uid); save(); continue;
     }
     const ins = inspectGlb(glb);
     if (ins.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `bad glb: ${ins.error}` }); m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue; }
@@ -287,13 +297,13 @@ async function stageB(m) {
     const verdict = decide(ins, r);
     if (verdict.ok) {
       const kept = path.join(ROOT, 'glb', 'keep', `${c.uid}.glb`);
-      const sha256 = crypto.createHash('sha256').update(fs.readFileSync(kept)).digest('hex');
+      const sha256 = crypto.createHash('sha256').update(fs.readFileSync(glb)).digest('hex');
       m.status = 'accepted';
       m.chosen = {
         uid: c.uid, name: c.name, licence: c.licence, author: c.author, url: c.url,
         size: c.size, tris: ins.tris, images: ins.images, year: c.year,
         hero: `${m.id}_hero.jpg`, inside: `${m.id}_inside.jpg`,
-        sha256, sourceBytes: fs.statSync(kept).size,
+        sha256, sourceBytes: fs.statSync(glb).size,
         licenceType: c.licence === 'CC0 Public Domain' ? 'cc0' : c.licence === 'CC Attribution' ? 'cc-by' : 'cc-by-sa',
         shareAlike: c.licence === 'CC Attribution-ShareAlike',
         stats: { hero: r.hero, inside: r.inside, dims: r.model && r.model.size },

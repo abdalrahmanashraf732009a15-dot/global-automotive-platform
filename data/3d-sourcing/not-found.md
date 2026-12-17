@@ -1,8 +1,8 @@
 # Not found / rejected
 
-Generated 2026-12-17T11:38:28.247Z
+Generated 2026-12-17T11:45:02.304Z
 
-161 rows
+170 rows
 
 ## Alfa Romeo 156 — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
@@ -28,6 +28,19 @@ Generated 2026-12-17T11:38:28.247Z
   - Audi A3 MK1 8L 1999-2006: livery / sponsor / decal names in the mesh
   - Audi A3 8L MK1 1999-2006: livery / sponsor / decal names in the mesh
 - pages reviewed: https://sketchfab.com/models/92ad1307f3d045d181ee9d9d940d2814 , https://sketchfab.com/models/4cb12e99bf7e4ed1a93fa188c0d4aa95
+
+## Audi A5 — old (2009-2012)
+- reason: all 2 tried candidates failed the four rules
+- candidates tried:
+  - Audi A5 3.0 TDI Cabriolet 8T 2009: livery / sponsor / decal names in the mesh
+  - 2012 audi a5 dtm: race car: DTM-spec A5 with rear wing, splitter and sponsor livery in the render, not the stock car
+- pages reviewed: https://sketchfab.com/models/89838e625dbc46eaab9c872591315d91 , https://sketchfab.com/models/b1a58a62e8bc4360aea8edf93fb47f71
+
+## Audi A5 — new (2021-2021)
+- reason: over the 8 MB compressed cap even at the lowest quality (15.5 MB)
+- candidates tried:
+  - Audi A5 Sportback S Line - 2021: over the 8 MB compressed cap even at the lowest quality (15.5 MB)
+- pages reviewed: https://sketchfab.com/models/aa9b8d495d324fa1adfe6eab519e21a9
 
 ## Audi e-tron — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
@@ -337,9 +350,39 @@ Generated 2026-12-17T11:38:28.247Z
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Kia%20Forte&downloadable=true&sort_by=-likeCount
 
+## Kia Picanto — old (2017-2017)
+- reason: all 1 tried candidates failed the four rules
+- candidates tried:
+  - 2017 Kia Picanto GT- Line: rigged/animated model (0 animations, 1 skins), renders exploded
+- pages reviewed: https://sketchfab.com/models/269962fb1f9140c0b0342612e13e3c65
+
+## Kia Picanto — new (2024-2024)
+- reason: all 2 tried candidates failed the four rules
+- candidates tried:
+  - 2024 Kia Picanto GT- Line: duplicate generation: kia-picanto--new already holds this generation (2024 Kia Picanto GT- Line, 2023-2026)
+  - 2024-kia-picanto-gt-line: duplicate generation: kia-picanto--new already holds this generation (2024 Kia Picanto GT- Line, 2023-2026)
+- pages reviewed: https://sketchfab.com/models/a87c4223422447b8b729035438247ef2 , https://sketchfab.com/models/0dcd064e89674e75bdd4e620f62ec032
+
 ## Kia Pride — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Kia%20Pride&downloadable=true&sort_by=-likeCount
+
+## Kia Rio — verified-2015 (2015-2015)
+- reason: all 6 tried candidates failed the four rules
+- candidates tried:
+  - KIA RIO 2013 Hatch: over the 60 MB raw cap (90 MB)
+  - Kia Rio Hatchback: over the 60 MB raw cap (87 MB)
+  - Kia Rio: geometry only: 0 textures, 0 textured materials
+  - KIA RIO: geometry only: 0 textures, 0 textured materials
+  - KIA RIO: geometry only: 0 textures, 0 textured materials
+  - Kia Rio 2015 Hatchback: wrong subject: seat/interior component, not a vehicle
+- pages reviewed: https://sketchfab.com/models/1e458d21862f4cef96076147f0744d62 , https://sketchfab.com/models/6f1952ba75dc48fab50a4336542f477d , https://sketchfab.com/models/7b707244caad4520a0c5f91e6cf11b4e , https://sketchfab.com/models/933e9fb6bf92435188986755795093f5 , https://sketchfab.com/models/f9442fbfcc2547a4889bd921faf75eaa , https://sketchfab.com/models/0b50b97334e148f9bf923e2ada56e088 , https://sketchfab.com/models/a96709757b8f453fa8809c1931e93d41 , https://sketchfab.com/models/7f1979ed53b945d28103ffc578463d22
+
+## Kia Rio — new (2021-2023)
+- reason: over the 8 MB compressed cap even at the lowest quality (18.6 MB)
+- candidates tried:
+  - 2021+ Kia+ Rio+ Hatchback: over the 8 MB compressed cap even at the lowest quality (18.6 MB)
+- pages reviewed: https://sketchfab.com/models/5ca4715f559d4fe393b50e4e3e919b17 , https://sketchfab.com/models/2cc0a3137be84648accda19fecc8d80f
 
 ## Lada 2107 — - 
 - reason: generation ambiguous: 4 candidates, none states its model year in the source name
@@ -474,6 +517,20 @@ Generated 2026-12-17T11:38:28.247Z
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=MG%20MG5&downloadable=true&sort_by=-likeCount
 
+## MG ZS — single (2017-2017)
+- reason: all 3 tried candidates failed the four rules
+- candidates tried:
+  - Mg Astor Zs: livery / sponsor / decal names in the mesh
+  - MG ZS series 2 - 3 phase charger: wrong subject: the model is an EV battery pack, not a vehicle
+  - 3D Scanned MG ZS (2017) [Free]: photogrammetry scan / rusty or abandoned subject, not a stock 3D model
+- pages reviewed: https://sketchfab.com/models/373b2ab7a9ae421a8ff6844b989683f1 , https://sketchfab.com/models/6e58b43abe184759838d4ac6fd7df411 , https://sketchfab.com/models/312b4d32457c40e098304077c6a95ec8
+
+## MG ZS — single (2017-2017)
+- reason: all 1 tried candidates failed the four rules
+- candidates tried:
+  - 3D Scanned MG ZS (2017) [Free]: photogrammetry scan / rusty or abandoned subject, not a stock 3D model
+- pages reviewed: https://sketchfab.com/models/312b4d32457c40e098304077c6a95ec8
+
 ## Mitsubishi Colt — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - screened out before download: 10 geometry-only, 0 over the 60 MB cap
@@ -508,6 +565,12 @@ Generated 2026-12-17T11:38:28.247Z
 ## Nissan Micra — - 
 - reason: generation ambiguous: 5 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Nissan%20Micra&downloadable=true&sort_by=-likeCount
+
+## Nissan Qashqai — single (2022-2022)
+- reason: over the 8 MB compressed cap even at the lowest quality (28.1 MB)
+- candidates tried:
+  - 2022 Nissan Qashqai: over the 8 MB compressed cap even at the lowest quality (28.1 MB)
+- pages reviewed: https://sketchfab.com/models/3c7f36f8e67d43b7b26e901880806503
 
 ## Nissan Sunny — single (2018-2018)
 - reason: all 6 tried candidates failed the four rules

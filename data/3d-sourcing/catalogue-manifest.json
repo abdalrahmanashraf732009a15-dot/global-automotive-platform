@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 46,
+ "count": 47,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -15202,6 +15202,790 @@
       ]
      },
      "sha256": "9c582c3588807b26c3f2cf0f509c7ebc949a218532799c709e12dce6de78e1ee"
+    }
+   ]
+  },
+  {
+   "id": "kia-rio--old-a",
+   "kind": "vehicle",
+   "car": "Kia Rio",
+   "tier": "main",
+   "generation": "old",
+   "years": "2015-2015",
+   "generationSource": "source page: \"KIA Rio 2015 Hatchback  \"",
+   "render": "renders/kia-rio--old-a_hero.jpg",
+   "interiorRender": "renders/kia-rio--old-a_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/a96709757b8f453fa8809c1931e93d41",
+   "sha256": "d1546a100276fca5f6c3c36070942b4270dbd869b3c881a78fdffe01247a0b3c",
+   "full": {
+    "file": "kia-rio--old-a.full.glb",
+    "bytes": 6039392,
+    "sha256": "d1546a100276fca5f6c3c36070942b4270dbd869b3c881a78fdffe01247a0b3c"
+   },
+   "attribution": "\"KIA Rio 2015 Hatchback\" (https://sketchfab.com/models/a96709757b8f453fa8809c1931e93d41) by zapkolenko07, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "a96709757b8f453fa8809c1931e93d41",
+    "url": "https://sketchfab.com/models/a96709757b8f453fa8809c1931e93d41",
+    "author": "zapkolenko07",
+    "name": "KIA Rio 2015 Hatchback",
+    "bytes": 6039392,
+    "triangles": 136700,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "kia-rio--old-a.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/kia-rio--old-a.high.glb",
+     "bytes": 1764380,
+     "triangles": 68354,
+     "sourceTriangles": 136700,
+     "primitives": 55,
+     "nodes": [
+      {
+       "name": "BlackPlastic-material",
+       "role": "other"
+      },
+      {
+       "name": "black-material",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "body1-material",
+       "role": "body"
+      },
+      {
+       "name": "head_lights_0-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_2-material",
+       "role": "other"
+      },
+      {
+       "name": "int_13-material",
+       "role": "other"
+      },
+      {
+       "name": "primary_002-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_1-material",
+       "role": "other"
+      },
+      {
+       "name": "trunk_5-material",
+       "role": "other"
+      },
+      {
+       "name": "trunk_6-material",
+       "role": "other"
+      },
+      {
+       "name": "body1-material",
+       "role": "body"
+      },
+      {
+       "name": "head_lights_0-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_1-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_2-material",
+       "role": "other"
+      },
+      {
+       "name": "doorfender_rr_4-material",
+       "role": "other"
+      },
+      {
+       "name": "secondary-material",
+       "role": "other"
+      },
+      {
+       "name": "int_4-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_3-material",
+       "role": "other"
+      },
+      {
+       "name": "glass_002-material",
+       "role": "glass"
+      },
+      {
+       "name": "int_12-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_6-material",
+       "role": "other"
+      },
+      {
+       "name": "glass_001-material",
+       "role": "glass"
+      },
+      {
+       "name": "window-material",
+       "role": "other"
+      },
+      {
+       "name": "secondary-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_10-material",
+       "role": "other"
+      },
+      {
+       "name": "bumper_f_3-material",
+       "role": "other"
+      },
+      {
+       "name": "bumper_f_4-material",
+       "role": "other"
+      },
+      {
+       "name": "bumper_f_5-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_3-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_4-material",
+       "role": "other"
+      },
+      {
+       "name": "bumper_r_9-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_5-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_f_3-material",
+       "role": "other"
+      },
+      {
+       "name": "bodyshell_3-material",
+       "role": "body"
+      },
+      {
+       "name": "chassis_4-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_5-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_6-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_7-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_8-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_9-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_10-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_10-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_11-material",
+       "role": "other"
+      },
+      {
+       "name": "MaterialLowAndHighBeam-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_fst_2-material",
+       "role": "other"
+      },
+      {
+       "name": "int_10-material",
+       "role": "other"
+      },
+      {
+       "name": "int_11-material",
+       "role": "other"
+      },
+      {
+       "name": "int_13-material",
+       "role": "other"
+      },
+      {
+       "name": "podveska_1-material",
+       "role": "other"
+      },
+      {
+       "name": "windscreen_4-material",
+       "role": "other"
+      },
+      {
+       "name": "body2-material",
+       "role": "body"
+      },
+      {
+       "name": "wheel_2-material",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_3-material",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_4-material",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.977,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.977,
+       1.493,
+       2.25
+      ],
+      "size": [
+       1.954,
+       1.493,
+       4.5
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       0.708,
+       0.335,
+       1.194
+      ],
+      "focus": [
+       0,
+       0.746,
+       0
+      ]
+     },
+     "sha256": "d01b54e98b2ee8850d9bd6f20e2871545d148d8c85c3cc74e24e97a0ff7fa279"
+    },
+    {
+     "level": 1,
+     "file": "kia-rio--old-a.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/kia-rio--old-a.medium.glb",
+     "bytes": 871696,
+     "triangles": 22463,
+     "sourceTriangles": 68354,
+     "primitives": 55,
+     "nodes": [
+      {
+       "name": "BlackPlastic-material",
+       "role": "other"
+      },
+      {
+       "name": "black-material",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "body1-material",
+       "role": "body"
+      },
+      {
+       "name": "head_lights_0-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_2-material",
+       "role": "other"
+      },
+      {
+       "name": "int_13-material",
+       "role": "other"
+      },
+      {
+       "name": "primary_002-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_1-material",
+       "role": "other"
+      },
+      {
+       "name": "trunk_5-material",
+       "role": "other"
+      },
+      {
+       "name": "trunk_6-material",
+       "role": "other"
+      },
+      {
+       "name": "body1-material",
+       "role": "body"
+      },
+      {
+       "name": "head_lights_0-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_1-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_2-material",
+       "role": "other"
+      },
+      {
+       "name": "doorfender_rr_4-material",
+       "role": "other"
+      },
+      {
+       "name": "secondary-material",
+       "role": "other"
+      },
+      {
+       "name": "int_4-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_3-material",
+       "role": "other"
+      },
+      {
+       "name": "glass_002-material",
+       "role": "glass"
+      },
+      {
+       "name": "int_12-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_6-material",
+       "role": "other"
+      },
+      {
+       "name": "glass_001-material",
+       "role": "glass"
+      },
+      {
+       "name": "window-material",
+       "role": "other"
+      },
+      {
+       "name": "secondary-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_10-material",
+       "role": "other"
+      },
+      {
+       "name": "bumper_f_3-material",
+       "role": "other"
+      },
+      {
+       "name": "bumper_f_4-material",
+       "role": "other"
+      },
+      {
+       "name": "bumper_f_5-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_3-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_4-material",
+       "role": "other"
+      },
+      {
+       "name": "bumper_r_9-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_5-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_f_3-material",
+       "role": "other"
+      },
+      {
+       "name": "bodyshell_3-material",
+       "role": "body"
+      },
+      {
+       "name": "chassis_4-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_5-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_6-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_7-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_8-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_9-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_10-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_10-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_11-material",
+       "role": "other"
+      },
+      {
+       "name": "MaterialLowAndHighBeam-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_fst_2-material",
+       "role": "other"
+      },
+      {
+       "name": "int_10-material",
+       "role": "other"
+      },
+      {
+       "name": "int_11-material",
+       "role": "other"
+      },
+      {
+       "name": "int_13-material",
+       "role": "other"
+      },
+      {
+       "name": "podveska_1-material",
+       "role": "other"
+      },
+      {
+       "name": "windscreen_4-material",
+       "role": "other"
+      },
+      {
+       "name": "body2-material",
+       "role": "body"
+      },
+      {
+       "name": "wheel_2-material",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_3-material",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_4-material",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.977,
+       0.008,
+       -2.242
+      ],
+      "max": [
+       0.977,
+       1.491,
+       2.25
+      ],
+      "size": [
+       1.954,
+       1.484,
+       4.492
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       0.708,
+       0.339,
+       1.194
+      ],
+      "focus": [
+       0,
+       0.75,
+       0.004
+      ]
+     },
+     "sha256": "2e6beafa77429e57d462fa21e2d3d68022779727b7031adac35e2c7f7b412df2"
+    },
+    {
+     "level": 2,
+     "file": "kia-rio--old-a.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/kia-rio--old-a.low.glb",
+     "bytes": 500884,
+     "triangles": 9632,
+     "sourceTriangles": 22463,
+     "primitives": 46,
+     "nodes": [
+      {
+       "name": "BlackPlastic-material",
+       "role": "other"
+      },
+      {
+       "name": "black-material",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "body1-material",
+       "role": "body"
+      },
+      {
+       "name": "head_lights_0-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_2-material",
+       "role": "other"
+      },
+      {
+       "name": "int_13-material",
+       "role": "other"
+      },
+      {
+       "name": "primary_002-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_1-material",
+       "role": "other"
+      },
+      {
+       "name": "trunk_5-material",
+       "role": "other"
+      },
+      {
+       "name": "body1-material",
+       "role": "body"
+      },
+      {
+       "name": "head_lights_0-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_1-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_2-material",
+       "role": "other"
+      },
+      {
+       "name": "doorfender_rr_4-material",
+       "role": "other"
+      },
+      {
+       "name": "secondary-material",
+       "role": "other"
+      },
+      {
+       "name": "int_4-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_3-material",
+       "role": "other"
+      },
+      {
+       "name": "glass_002-material",
+       "role": "glass"
+      },
+      {
+       "name": "head_lights_6-material",
+       "role": "other"
+      },
+      {
+       "name": "glass_001-material",
+       "role": "glass"
+      },
+      {
+       "name": "window-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_10-material",
+       "role": "other"
+      },
+      {
+       "name": "bumper_f_5-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_3-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_4-material",
+       "role": "other"
+      },
+      {
+       "name": "bodyshell_3-material",
+       "role": "body"
+      },
+      {
+       "name": "chassis_4-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_5-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_6-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_7-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_8-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_9-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_r_10-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_10-material",
+       "role": "other"
+      },
+      {
+       "name": "head_lights_11-material",
+       "role": "other"
+      },
+      {
+       "name": "MaterialLowAndHighBeam-material",
+       "role": "other"
+      },
+      {
+       "name": "fenders_fst_2-material",
+       "role": "other"
+      },
+      {
+       "name": "int_10-material",
+       "role": "other"
+      },
+      {
+       "name": "int_11-material",
+       "role": "other"
+      },
+      {
+       "name": "int_13-material",
+       "role": "other"
+      },
+      {
+       "name": "podveska_1-material",
+       "role": "other"
+      },
+      {
+       "name": "body2-material",
+       "role": "body"
+      },
+      {
+       "name": "wheel_2-material",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_3-material",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_4-material",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.974,
+       0.01,
+       -2.216
+      ],
+      "max": [
+       0.974,
+       1.472,
+       2.046
+      ],
+      "size": [
+       1.948,
+       1.462,
+       4.262
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       0.708,
+       0.327,
+       1.19
+      ],
+      "focus": [
+       0,
+       0.741,
+       -0.085
+      ]
+     },
+     "sha256": "46d0be490927936366472ce38bb59c3780f39a069a44973f980cdda8212f15e3"
     }
    ]
   },

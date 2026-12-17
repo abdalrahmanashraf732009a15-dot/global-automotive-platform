@@ -1,8 +1,8 @@
 # Not found / rejected
 
-Generated 2026-12-17T09:34:18.187Z
+Generated 2026-12-17T10:28:31.112Z
 
-126 rows
+138 rows
 
 ## Alfa Romeo 156 — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
@@ -59,6 +59,13 @@ Generated 2026-12-17T09:34:18.187Z
 - reason: no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)
 - screened out before download: 1 geometry-only, 0 over the 60 MB cap
 - pages reviewed: https://sketchfab.com/search?type=models&q=BMW%20i5&downloadable=true&sort_by=-likeCount
+
+## BMW X3 — verified-2024 (2024-2024)
+- reason: all 2 tried candidates failed the four rules
+- candidates tried:
+  - 2026 BMW X3: over the 60 MB raw cap (78 MB)
+  - 2024 BMW X3 M40i: generation mismatch: source is G08 LCI M40i (2021-2024) - المصدر G08 M40i وهو نفس جيل الـ2020 المقبول، والصف الجديد عايز G45
+- pages reviewed: https://sketchfab.com/models/73212a0045524ca0804b82b813847a94 , https://sketchfab.com/models/e8ed970ecc75468ebc0e2f34c42d9648
 
 ## BYD Han — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
@@ -236,6 +243,25 @@ Generated 2026-12-17T09:34:18.187Z
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Isuzu%20D-Max&downloadable=true&sort_by=-likeCount
 
+## Jeep Grand Cherokee — old (2012-2015)
+- reason: all 6 tried candidates failed the four rules
+- candidates tried:
+  - Jeep grand Cherokee: generation mismatch: source is مش متحدد (-) - لا سنة ولا كود شاسيه في العنوان أو الوصف أو التاجات
+  - 2015 Jeep Grand Cherokee Photoscan: low-poly toy, 73544 triangles (under 80000)
+  - 2013 Jeep Grand Cherokee SRT8: livery / sponsor / decal names in the mesh
+  - 2012 Jeep Grand Cherokee SRT8: livery / sponsor / decal names in the mesh
+  - 2013 Jeep Grand Cherokee SRT8: low-poly toy, 31180 triangles (under 80000)
+  - Jeep Grand Cherokee Trackhawk: performance or modified variant, not the stock car
+- pages reviewed: https://sketchfab.com/models/949a34f3ab174c899b2596bd53403b6f , https://sketchfab.com/models/8e634f2eaf6e491c9220ad0623dd3664 , https://sketchfab.com/models/57b5432b2e8146f49cc21d2c20643db5 , https://sketchfab.com/models/211b3f928bce44e2a3f56e65a5b9b7b6 , https://sketchfab.com/models/f8024595e11c48119877c9c7cc554abc , https://sketchfab.com/models/828acfccf2b14f09a3669e6f7ed0b520 , https://sketchfab.com/models/1e77cb173f244f48aab92075f4f95505 , https://sketchfab.com/models/0ea0927a3b134199bbad73f99c6b92e7
+
+## Jeep Grand Cherokee — new (2018-2019)
+- reason: all 3 tried candidates failed the four rules
+- candidates tried:
+  - 2019 Jeep Grand Cherokee TrackHawk: performance or modified variant, not the stock car
+  - 2018_jeep_grand_cherokee_trackhawk: performance or modified variant, not the stock car
+  - 2018-jeep-grand-cherokee-trackhawk: performance or modified variant, not the stock car
+- pages reviewed: https://sketchfab.com/models/a26dc75d23bd473fb384bb7d2b0d619f , https://sketchfab.com/models/1591078d7746440193f74c3c79e911a0 , https://sketchfab.com/models/be99dc6d45c34bf0ac6e7072050f2fa0
+
 ## Jeep Wagoneer — - 
 - reason: no textured model within the 60 MB cap (2 geometry-only, 2 over the cap)
 - screened out before download: 2 geometry-only, 2 over the 60 MB cap
@@ -405,6 +431,17 @@ Generated 2026-12-17T09:34:18.187Z
 - reason: generation ambiguous: 5 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Nissan%20Micra&downloadable=true&sort_by=-likeCount
 
+## Nissan Sunny — single (2018-2018)
+- reason: all 6 tried candidates failed the four rules
+- candidates tried:
+  - Nissan Sunny N 14 Hatch: over the 60 MB raw cap (89 MB)
+  - Nissan Sunny N 14: over the 60 MB raw cap (89 MB)
+  - Nissan Sunny: over the 60 MB raw cap (87 MB)
+  - Nissan Sunny Classic: over the 60 MB raw cap (87 MB)
+  - Nissan Sunny n13 motor: broken geometry: mesh renders exploded/tangled
+  - VEHICLE - NISSAN DATSUN SUNNY TRUCK (B20): low-poly toy, 5738 triangles (under 80000)
+- pages reviewed: https://sketchfab.com/models/1b1485367c8540918b9474a66c969651 , https://sketchfab.com/models/8e37af53572145de88664edd9b146452 , https://sketchfab.com/models/748eba8bcf5a4c9bb3fcb0132d5edaa9 , https://sketchfab.com/models/e62ceff139834f8b9e0e24d24211efad , https://sketchfab.com/models/2b1c1ac6f00744f9884cd9a4d96901d3 , https://sketchfab.com/models/47ddb2004dfe4d4ebeca59fc2200ad39 , https://sketchfab.com/models/bcc1e3520b7548b6bcbd84f9839f8c9e , https://sketchfab.com/models/eb7d06f2b2984d3c94f8c3f6168c0e3a
+
 ## Nissan Sunny B13 — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - screened out before download: 3 geometry-only, 4 over the 60 MB cap
@@ -437,9 +474,26 @@ Generated 2026-12-17T09:34:18.187Z
 - screened out before download: 5 geometry-only, 2 over the 60 MB cap
 - pages reviewed: https://sketchfab.com/search?type=models&q=Renault%2012&downloadable=true&sort_by=-likeCount
 
+## Renault Duster — single (2015-2015)
+- reason: all 1 tried candidates failed the four rules
+- candidates tried:
+  - Renault Duster 2015: already used for another model
+- pages reviewed: https://sketchfab.com/models/70085280588b440f8e9d6fcff9211c42
+
 ## Renault Jogger — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Renault%20Jogger&downloadable=true&sort_by=-likeCount
+
+## Renault Megane — single (2018-2018)
+- reason: all 6 tried candidates failed the four rules
+- candidates tried:
+  - Renault Megane 2 Phase 2 Privilege Rouge Vif: generation mismatch: source is Megane II Phase 2 (2002-2008) - المصدر ميجان 2 فيز 2 (التاج بيقول 2006) والصف عايز الميجان الحالية
+  - Renault Megane Estate: generation ambiguous: the source page states no model year and no generation/chassis code
+  - 2018 Renault Megane R.S. Trophy 300: livery / sponsor / decal names in the mesh
+  - Renault Megane R.S. Trophy MK1: low-poly toy, 27268 triangles (under 80000)
+  - Renault Megane E-Tech Electric Facelift: generation mismatch: source year(s) 2026 outside the row window 2018-2018
+  - Renault Megane I (PS 1 Low-poly): generation ambiguous: the source page states no model year and no generation/chassis code
+- pages reviewed: https://sketchfab.com/models/50740e1ed4ff4dfd8a246fccb7729f0f , https://sketchfab.com/models/016abc8e1f44453b935c6430e350a909 , https://sketchfab.com/models/c982a8ff6d944bbfa9a00ac897e4e37d , https://sketchfab.com/models/9bce63693bc2458ab8b3a9170f1718f7 , https://sketchfab.com/models/07be4c5f006441a4bccd6d3e0caae418 , https://sketchfab.com/models/50e6848e840441c4ba79354d80a483c6 , https://sketchfab.com/models/79157fd9f60c42138807d2c42c60228c
 
 ## Renault Zoe — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
@@ -472,6 +526,23 @@ Generated 2026-12-17T09:34:18.187Z
 - screened out before download: 1 geometry-only, 0 over the 60 MB cap
 - pages reviewed: https://sketchfab.com/search?type=models&q=Seat%20Arona&downloadable=true&sort_by=-likeCount
 
+## Seat Ibiza — single (2022-2022)
+- reason: all 6 tried candidates failed the four rules
+- candidates tried:
+  - 2022 Seat Ibiza FR: over the 60 MB raw cap (94 MB)
+  - Seat Ibiza Mk2: modified: body kit, blacked hood, aftermarket wheels
+  - Seat Ibiza Cupra: generation ambiguous: the source page states no model year and no generation/chassis code
+  - Seat Ibiza Cupra: generation ambiguous: the source page states no model year and no generation/chassis code
+  - Seat Ibiza headlight: generation ambiguous: the source page states no model year and no generation/chassis code
+  - Seat Ibiza: generation ambiguous: the source page states no model year and no generation/chassis code
+- pages reviewed: https://sketchfab.com/models/5c572786b0d344ba9e1979bfc59415f4 , https://sketchfab.com/models/fb0f07322c974db394ce69bb6b088d53 , https://sketchfab.com/models/42ba67a869314512b716589ff397a67f , https://sketchfab.com/models/5de2b3264f9d45c6a10219f930bfc5d4 , https://sketchfab.com/models/831e29eab966463bbb43a40ca9ef87b0 , https://sketchfab.com/models/3cca9404a94d4c89ac109014bbd7d495
+
+## Seat Ibiza Mk2 — single (2006-2006)
+- reason: all 1 tried candidates failed the four rules
+- candidates tried:
+  - Seat Ibiza MK3 Cupra 2006: already used for another model
+- pages reviewed: https://sketchfab.com/models/9192eb32bbf9468fad06ac222f6ae61a
+
 ## Subaru Crosstrek — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Subaru%20Crosstrek&downloadable=true&sort_by=-likeCount
@@ -500,6 +571,27 @@ Generated 2026-12-17T09:34:18.187Z
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - screened out before download: 3 geometry-only, 3 over the 60 MB cap
 - pages reviewed: https://sketchfab.com/search?type=models&q=Tesla%20Cybertruck&downloadable=true&sort_by=-likeCount
+
+## Toyota Corolla AE101 — single (1980-2017)
+- reason: all 2 tried candidates failed the four rules
+- candidates tried:
+  - Toyota corolla e70 (1980): already used for another model
+  - toyota-corolla-e170-2017: generation mismatch: source is a Corolla E170 (2017), the row needs AE101
+- pages reviewed: https://sketchfab.com/models/d87af59849814c5cb35a0c233f2c2f19 , https://sketchfab.com/models/c4d66d21968c41da89114e2300578bc5
+
+## Toyota Corolla AE111 — single (1980-2017)
+- reason: all 2 tried candidates failed the four rules
+- candidates tried:
+  - Toyota corolla e70 (1980): already used for another model
+  - toyota-corolla-e170-2017: already used for another model
+- pages reviewed: https://sketchfab.com/models/d87af59849814c5cb35a0c233f2c2f19 , https://sketchfab.com/models/c4d66d21968c41da89114e2300578bc5
+
+## Toyota Corolla AE92 — single (1980-2017)
+- reason: all 2 tried candidates failed the four rules
+- candidates tried:
+  - Toyota corolla e70 (1980): generation mismatch: source is a Corolla E70 (1980), the row needs AE92
+  - toyota-corolla-e170-2017: generation mismatch: the source page states no code and 2017, the row needs AE92
+- pages reviewed: https://sketchfab.com/models/d87af59849814c5cb35a0c233f2c2f19 , https://sketchfab.com/models/c4d66d21968c41da89114e2300578bc5
 
 ## Toyota Crown — - 
 - reason: generation ambiguous: 5 candidates, none states its model year in the source name
@@ -538,6 +630,17 @@ Generated 2026-12-17T09:34:18.187Z
 ## Volkswagen Taos — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Volkswagen%20Taos&downloadable=true&sort_by=-likeCount
+
+## Volkswagen Tiguan — verified-2022 (2022-2022)
+- reason: all 6 tried candidates failed the four rules
+- candidates tried:
+  - Volkswagen Tiguan R: geometry only: 0 textures, 0 textured materials
+  - Volkswagen Tiguan: geometry only: 0 textures, 0 textured materials
+  - 2022 Volkswagen Tiguan L: generation mismatch: source is AD1 (Tiguan L) (2016-2023) - نسخة LWB (Tiguan L / Tucson L) مش العربية اللي بتتباع في مصر
+  - 2022 Volkswagen Tiguan L 430 PHEV: long-wheelbase version (Tiguan L 430 PHEV), not the body sold in Egypt
+  - Volkswagen Tiguan: generation ambiguous: the source page states no model year and no generation/chassis code
+  - 2023 Volkswagen Tiguan Allspace R- Line: geometry only: 0 textures, 0 textured materials
+- pages reviewed: https://sketchfab.com/models/fd2a936a964e4731881180e91cd9fc29 , https://sketchfab.com/models/381fa512d4d74188acd6a72a1d847b90 , https://sketchfab.com/models/1d7d043003df486aa66f83f566553634 , https://sketchfab.com/models/cbab7c2ec1c549bebb6bebf1fed6cbb9 , https://sketchfab.com/models/721d1fd3aee640e9b4d0b3321d6627c4 , https://sketchfab.com/models/e6bbe389e4a442c38df5d3b3cb3c7d2b , https://sketchfab.com/models/6886e629076d468e81060a8ae089755c , https://sketchfab.com/models/fc46a721e21440a2a641750007942a13
 
 ## Volvo EX90 — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab

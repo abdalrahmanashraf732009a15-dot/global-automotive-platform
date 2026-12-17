@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T09:34:18.187Z",
- "count": 126,
+ "generated_at": "2026-12-17T10:28:31.112Z",
+ "count": 138,
  "rows": [
   {
    "car": "Ford F-Series",
@@ -13,6 +13,56 @@
     "https://sketchfab.com/search?type=models&q=Ford%20F-Series&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Volkswagen Tiguan",
+   "generation": "verified-2022",
+   "years": "2022-2022",
+   "status": "rejected",
+   "reason": "all 6 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/fd2a936a964e4731881180e91cd9fc29",
+    "https://sketchfab.com/models/381fa512d4d74188acd6a72a1d847b90",
+    "https://sketchfab.com/models/1d7d043003df486aa66f83f566553634",
+    "https://sketchfab.com/models/cbab7c2ec1c549bebb6bebf1fed6cbb9",
+    "https://sketchfab.com/models/721d1fd3aee640e9b4d0b3321d6627c4",
+    "https://sketchfab.com/models/e6bbe389e4a442c38df5d3b3cb3c7d2b",
+    "https://sketchfab.com/models/6886e629076d468e81060a8ae089755c",
+    "https://sketchfab.com/models/fc46a721e21440a2a641750007942a13"
+   ],
+   "models": [
+    {
+     "name": "Volkswagen Tiguan R",
+     "reason": "geometry only: 0 textures, 0 textured materials",
+     "weight": false
+    },
+    {
+     "name": "Volkswagen Tiguan",
+     "reason": "geometry only: 0 textures, 0 textured materials",
+     "weight": false
+    },
+    {
+     "name": "2022 Volkswagen Tiguan L",
+     "reason": "generation mismatch: source is AD1 (Tiguan L) (2016-2023) - نسخة LWB (Tiguan L / Tucson L) مش العربية اللي بتتباع في مصر",
+     "weight": false
+    },
+    {
+     "name": "2022 Volkswagen Tiguan L 430 PHEV",
+     "reason": "long-wheelbase version (Tiguan L 430 PHEV), not the body sold in Egypt",
+     "weight": false
+    },
+    {
+     "name": "Volkswagen Tiguan",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    },
+    {
+     "name": "2023 Volkswagen Tiguan Allspace R- Line",
+     "reason": "geometry only: 0 textures, 0 textured materials",
+     "weight": false
+    }
+   ]
   },
   {
    "car": "Hyundai Elantra",
@@ -75,6 +125,30 @@
    "models": []
   },
   {
+   "car": "BMW X3",
+   "generation": "verified-2024",
+   "years": "2024-2024",
+   "status": "rejected",
+   "reason": "all 2 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/73212a0045524ca0804b82b813847a94",
+    "https://sketchfab.com/models/e8ed970ecc75468ebc0e2f34c42d9648"
+   ],
+   "models": [
+    {
+     "name": "2026 BMW X3",
+     "reason": "over the 60 MB raw cap (78 MB)",
+     "weight": true
+    },
+    {
+     "name": "2024 BMW X3 M40i",
+     "reason": "generation mismatch: source is G08 LCI M40i (2021-2024) - المصدر G08 M40i وهو نفس جيل الـ2020 المقبول، والصف الجديد عايز G45",
+     "weight": false
+    }
+   ]
+  },
+  {
    "car": "Volkswagen T-Roc",
    "generation": "-",
    "years": "-",
@@ -123,6 +197,86 @@
    "models": []
   },
   {
+   "car": "Jeep Grand Cherokee",
+   "generation": "old",
+   "years": "2012-2015",
+   "status": "rejected",
+   "reason": "all 6 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/949a34f3ab174c899b2596bd53403b6f",
+    "https://sketchfab.com/models/8e634f2eaf6e491c9220ad0623dd3664",
+    "https://sketchfab.com/models/57b5432b2e8146f49cc21d2c20643db5",
+    "https://sketchfab.com/models/211b3f928bce44e2a3f56e65a5b9b7b6",
+    "https://sketchfab.com/models/f8024595e11c48119877c9c7cc554abc",
+    "https://sketchfab.com/models/828acfccf2b14f09a3669e6f7ed0b520",
+    "https://sketchfab.com/models/1e77cb173f244f48aab92075f4f95505",
+    "https://sketchfab.com/models/0ea0927a3b134199bbad73f99c6b92e7"
+   ],
+   "models": [
+    {
+     "name": "Jeep grand Cherokee",
+     "reason": "generation mismatch: source is مش متحدد (-) - لا سنة ولا كود شاسيه في العنوان أو الوصف أو التاجات",
+     "weight": false
+    },
+    {
+     "name": "2015 Jeep Grand Cherokee Photoscan",
+     "reason": "low-poly toy, 73544 triangles (under 80000)",
+     "weight": false
+    },
+    {
+     "name": "2013 Jeep Grand Cherokee SRT8",
+     "reason": "livery / sponsor / decal names in the mesh",
+     "weight": false
+    },
+    {
+     "name": "2012 Jeep Grand Cherokee SRT8",
+     "reason": "livery / sponsor / decal names in the mesh",
+     "weight": false
+    },
+    {
+     "name": "2013 Jeep Grand Cherokee SRT8",
+     "reason": "low-poly toy, 31180 triangles (under 80000)",
+     "weight": false
+    },
+    {
+     "name": "Jeep Grand Cherokee Trackhawk",
+     "reason": "performance or modified variant, not the stock car",
+     "weight": false
+    }
+   ]
+  },
+  {
+   "car": "Jeep Grand Cherokee",
+   "generation": "new",
+   "years": "2018-2019",
+   "status": "rejected",
+   "reason": "all 3 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/a26dc75d23bd473fb384bb7d2b0d619f",
+    "https://sketchfab.com/models/1591078d7746440193f74c3c79e911a0",
+    "https://sketchfab.com/models/be99dc6d45c34bf0ac6e7072050f2fa0"
+   ],
+   "models": [
+    {
+     "name": "2019 Jeep Grand Cherokee TrackHawk",
+     "reason": "performance or modified variant, not the stock car",
+     "weight": false
+    },
+    {
+     "name": "2018_jeep_grand_cherokee_trackhawk",
+     "reason": "performance or modified variant, not the stock car",
+     "weight": false
+    },
+    {
+     "name": "2018-jeep-grand-cherokee-trackhawk",
+     "reason": "performance or modified variant, not the stock car",
+     "weight": false
+    }
+   ]
+  },
+  {
    "car": "Lada Niva",
    "generation": "-",
    "years": "-",
@@ -157,6 +311,56 @@
     "https://sketchfab.com/search?type=models&q=Changan%20UNI-K&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Nissan Sunny",
+   "generation": "single",
+   "years": "2018-2018",
+   "status": "rejected",
+   "reason": "all 6 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/1b1485367c8540918b9474a66c969651",
+    "https://sketchfab.com/models/8e37af53572145de88664edd9b146452",
+    "https://sketchfab.com/models/748eba8bcf5a4c9bb3fcb0132d5edaa9",
+    "https://sketchfab.com/models/e62ceff139834f8b9e0e24d24211efad",
+    "https://sketchfab.com/models/2b1c1ac6f00744f9884cd9a4d96901d3",
+    "https://sketchfab.com/models/47ddb2004dfe4d4ebeca59fc2200ad39",
+    "https://sketchfab.com/models/bcc1e3520b7548b6bcbd84f9839f8c9e",
+    "https://sketchfab.com/models/eb7d06f2b2984d3c94f8c3f6168c0e3a"
+   ],
+   "models": [
+    {
+     "name": "Nissan Sunny N 14 Hatch",
+     "reason": "over the 60 MB raw cap (89 MB)",
+     "weight": true
+    },
+    {
+     "name": "Nissan Sunny N 14",
+     "reason": "over the 60 MB raw cap (89 MB)",
+     "weight": true
+    },
+    {
+     "name": "Nissan Sunny",
+     "reason": "over the 60 MB raw cap (87 MB)",
+     "weight": true
+    },
+    {
+     "name": "Nissan Sunny Classic",
+     "reason": "over the 60 MB raw cap (87 MB)",
+     "weight": true
+    },
+    {
+     "name": "Nissan Sunny n13 motor",
+     "reason": "broken geometry: mesh renders exploded/tangled",
+     "weight": false
+    },
+    {
+     "name": "VEHICLE - NISSAN DATSUN SUNNY TRUCK (B20)",
+     "reason": "low-poly toy, 5738 triangles (under 80000)",
+     "weight": false
+    }
+   ]
   },
   {
    "car": "Volkswagen Beetle",
@@ -205,6 +409,54 @@
     "https://sketchfab.com/search?type=models&q=Hindustan%20Ambassador&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Seat Ibiza",
+   "generation": "single",
+   "years": "2022-2022",
+   "status": "rejected",
+   "reason": "all 6 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/5c572786b0d344ba9e1979bfc59415f4",
+    "https://sketchfab.com/models/fb0f07322c974db394ce69bb6b088d53",
+    "https://sketchfab.com/models/42ba67a869314512b716589ff397a67f",
+    "https://sketchfab.com/models/5de2b3264f9d45c6a10219f930bfc5d4",
+    "https://sketchfab.com/models/831e29eab966463bbb43a40ca9ef87b0",
+    "https://sketchfab.com/models/3cca9404a94d4c89ac109014bbd7d495"
+   ],
+   "models": [
+    {
+     "name": "2022 Seat Ibiza FR",
+     "reason": "over the 60 MB raw cap (94 MB)",
+     "weight": true
+    },
+    {
+     "name": "Seat Ibiza Mk2",
+     "reason": "modified: body kit, blacked hood, aftermarket wheels",
+     "weight": false
+    },
+    {
+     "name": "Seat Ibiza Cupra",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    },
+    {
+     "name": "Seat Ibiza Cupra",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    },
+    {
+     "name": "Seat Ibiza headlight",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    },
+    {
+     "name": "Seat Ibiza",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    }
+   ]
   },
   {
    "car": "Porsche 959",
@@ -915,6 +1167,55 @@
    "models": []
   },
   {
+   "car": "Renault Megane",
+   "generation": "single",
+   "years": "2018-2018",
+   "status": "rejected",
+   "reason": "all 6 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/50740e1ed4ff4dfd8a246fccb7729f0f",
+    "https://sketchfab.com/models/016abc8e1f44453b935c6430e350a909",
+    "https://sketchfab.com/models/c982a8ff6d944bbfa9a00ac897e4e37d",
+    "https://sketchfab.com/models/9bce63693bc2458ab8b3a9170f1718f7",
+    "https://sketchfab.com/models/07be4c5f006441a4bccd6d3e0caae418",
+    "https://sketchfab.com/models/50e6848e840441c4ba79354d80a483c6",
+    "https://sketchfab.com/models/79157fd9f60c42138807d2c42c60228c"
+   ],
+   "models": [
+    {
+     "name": "Renault Megane 2 Phase 2 Privilege Rouge Vif",
+     "reason": "generation mismatch: source is Megane II Phase 2 (2002-2008) - المصدر ميجان 2 فيز 2 (التاج بيقول 2006) والصف عايز الميجان الحالية",
+     "weight": false
+    },
+    {
+     "name": "Renault Megane Estate",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    },
+    {
+     "name": "2018 Renault Megane R.S. Trophy 300",
+     "reason": "livery / sponsor / decal names in the mesh",
+     "weight": false
+    },
+    {
+     "name": "Renault Megane R.S. Trophy MK1",
+     "reason": "low-poly toy, 27268 triangles (under 80000)",
+     "weight": false
+    },
+    {
+     "name": "Renault Megane E-Tech Electric Facelift",
+     "reason": "generation mismatch: source year(s) 2026 outside the row window 2018-2018",
+     "weight": false
+    },
+    {
+     "name": "Renault Megane I (PS 1 Low-poly)",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    }
+   ]
+  },
+  {
    "car": "Renault Zoe",
    "generation": "-",
    "years": "-",
@@ -928,6 +1229,24 @@
     "https://sketchfab.com/search?type=models&q=Renault%20Zoe&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Renault Duster",
+   "generation": "single",
+   "years": "2015-2015",
+   "status": "rejected",
+   "reason": "all 1 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/70085280588b440f8e9d6fcff9211c42"
+   ],
+   "models": [
+    {
+     "name": "Renault Duster 2015",
+     "reason": "already used for another model",
+     "weight": false
+    }
+   ]
   },
   {
    "car": "Fiat 500",
@@ -1488,6 +1807,54 @@
    "models": []
   },
   {
+   "car": "Toyota Corolla AE92",
+   "generation": "single",
+   "years": "1980-2017",
+   "status": "rejected",
+   "reason": "all 2 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/d87af59849814c5cb35a0c233f2c2f19",
+    "https://sketchfab.com/models/c4d66d21968c41da89114e2300578bc5"
+   ],
+   "models": [
+    {
+     "name": "Toyota corolla e70 (1980)",
+     "reason": "generation mismatch: source is a Corolla E70 (1980), the row needs AE92",
+     "weight": false
+    },
+    {
+     "name": "toyota-corolla-e170-2017",
+     "reason": "generation mismatch: the source page states no code and 2017, the row needs AE92",
+     "weight": false
+    }
+   ]
+  },
+  {
+   "car": "Toyota Corolla AE101",
+   "generation": "single",
+   "years": "1980-2017",
+   "status": "rejected",
+   "reason": "all 2 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/d87af59849814c5cb35a0c233f2c2f19",
+    "https://sketchfab.com/models/c4d66d21968c41da89114e2300578bc5"
+   ],
+   "models": [
+    {
+     "name": "Toyota corolla e70 (1980)",
+     "reason": "already used for another model",
+     "weight": false
+    },
+    {
+     "name": "toyota-corolla-e170-2017",
+     "reason": "generation mismatch: source is a Corolla E170 (2017), the row needs AE101",
+     "weight": false
+    }
+   ]
+  },
+  {
    "car": "Opel Kadett E",
    "generation": "-",
    "years": "-",
@@ -1605,6 +1972,24 @@
    "models": []
   },
   {
+   "car": "Seat Ibiza Mk2",
+   "generation": "single",
+   "years": "2006-2006",
+   "status": "rejected",
+   "reason": "all 1 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/9192eb32bbf9468fad06ac222f6ae61a"
+   ],
+   "models": [
+    {
+     "name": "Seat Ibiza MK3 Cupra 2006",
+     "reason": "already used for another model",
+     "weight": false
+    }
+   ]
+  },
+  {
    "car": "Mitsubishi Colt",
    "generation": "-",
    "years": "-",
@@ -1618,6 +2003,30 @@
     "https://sketchfab.com/search?type=models&q=Mitsubishi%20Colt&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Toyota Corolla AE111",
+   "generation": "single",
+   "years": "1980-2017",
+   "status": "rejected",
+   "reason": "all 2 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/d87af59849814c5cb35a0c233f2c2f19",
+    "https://sketchfab.com/models/c4d66d21968c41da89114e2300578bc5"
+   ],
+   "models": [
+    {
+     "name": "Toyota corolla e70 (1980)",
+     "reason": "already used for another model",
+     "weight": false
+    },
+    {
+     "name": "toyota-corolla-e170-2017",
+     "reason": "already used for another model",
+     "weight": false
+    }
+   ]
   },
   {
    "car": "Mercedes-Benz W123",

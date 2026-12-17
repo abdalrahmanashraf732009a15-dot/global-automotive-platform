@@ -72388,7 +72388,7 @@
    "rank": 7,
    "generation": "verified-2025",
    "years": "2025-2025",
-   "status": "pending",
+   "status": "accepted",
    "candidates": [
     {
      "uid": "574deec95f094e9192b0023d3d4ad607",
@@ -72459,12 +72459,55 @@
    "tried": [
     "574deec95f094e9192b0023d3d4ad607",
     "5291c15c2177413fb72b92843fa97edb",
-    "bbe9c80f1fa547ee96d14658ad5a826a"
+    "bbe9c80f1fa547ee96d14658ad5a826a",
+    "d475600c7ede4ff1ad2c2e7315c869b8"
    ],
-   "renders": false,
+   "renders": true,
    "lodsError": "[EXT_meshopt_compression] Please install extension dependency, \"meshopt.decoder\".",
    "egyptRank": 14,
-   "prio": 14
+   "prio": 14,
+   "attempts": 1,
+   "gen": {
+    "code": null,
+    "years": "2025-2025",
+    "evidence": "source page: \"2025 Hyundai Tucson Plug- In Hybrid The 2025 Hyundai Tucson Plug-In Hybrid is a compact plug-in hybrid SUV launched by the Hyundai brand. \"",
+    "source": "sketchfab title/description/tags"
+   },
+   "chosen": {
+    "uid": "d475600c7ede4ff1ad2c2e7315c869b8",
+    "name": "2025 Hyundai Tucson Plug- In Hybrid",
+    "licence": "CC Attribution",
+    "author": "tangwang920",
+    "url": "https://sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8",
+    "size": 22631316,
+    "tris": 406226,
+    "images": 23,
+    "year": 2025,
+    "hero": "hyundai-tucson--new_hero.jpg",
+    "inside": "hyundai-tucson--new_inside.jpg",
+    "sha256": "47a5677dd719134b7c4f0584640cdf3d66924e622449965ecd29c482bda17ae3",
+    "sourceBytes": 22631316,
+    "licenceType": "cc-by",
+    "shareAlike": false,
+    "stats": {
+     "hero": {
+      "meanSat": 0.049,
+      "whiteFlat": 0.199,
+      "darkFrac": 0.214,
+      "hueBuckets": 11
+     },
+     "inside": {
+      "mean": 0.438,
+      "std": 0.306,
+      "sat": 0.047
+     },
+     "dims": [
+      2.078,
+      1.605,
+      4.5
+     ]
+    }
+   }
   },
   "toyota-camry--new": {
    "id": "toyota-camry--new",
@@ -72794,7 +72837,7 @@
    "rank": 10,
    "generation": "verified-2022",
    "years": "2022-2022",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "fd2a936a964e4731881180e91cd9fc29",
@@ -72902,18 +72945,33 @@
      "name": "2022 Volkswagen Tiguan L 430 PHEV",
      "reason": "long-wheelbase version (Tiguan L 430 PHEV), not the body sold in Egypt",
      "tris": 729652
+    },
+    {
+     "uid": "721d1fd3aee640e9b4d0b3321d6627c4",
+     "name": "Volkswagen Tiguan",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code"
+    },
+    {
+     "uid": "e6bbe389e4a442c38df5d3b3cb3c7d2b",
+     "name": "2023 Volkswagen Tiguan Allspace R- Line",
+     "reason": "geometry only: 0 textures, 0 textured materials",
+     "tris": 469008
     }
    ],
    "tried": [
     "fd2a936a964e4731881180e91cd9fc29",
     "381fa512d4d74188acd6a72a1d847b90",
     "1d7d043003df486aa66f83f566553634",
-    "cbab7c2ec1c549bebb6bebf1fed6cbb9"
+    "cbab7c2ec1c549bebb6bebf1fed6cbb9",
+    "721d1fd3aee640e9b4d0b3321d6627c4",
+    "e6bbe389e4a442c38df5d3b3cb3c7d2b"
    ],
    "renders": false,
    "lodsError": "[EXT_meshopt_compression] Please install extension dependency, \"meshopt.decoder\".",
    "egyptRank": 12,
-   "prio": 12
+   "prio": 12,
+   "attempts": 1,
+   "reason": "all 6 tried candidates failed the four rules"
   },
   "toyota-corolla-cross--single": {
    "id": "toyota-corolla-cross--single",
@@ -74661,7 +74719,7 @@
    "rank": 46,
    "generation": "verified-2024",
    "years": "2024-2024",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "73212a0045524ca0804b82b813847a94",
@@ -74702,7 +74760,8 @@
     "73212a0045524ca0804b82b813847a94",
     "e8ed970ecc75468ebc0e2f34c42d9648"
    ],
-   "renders": false
+   "renders": false,
+   "reason": "all 2 tried candidates failed the four rules"
   },
   "bmw-x3--old": {
    "id": "bmw-x3--old",
@@ -75710,9 +75769,19 @@
    "renders": true
   },
   "skoda-octavia--new": {
-   "tried": [],
-   "rejected": [],
-   "attempts": 0,
+   "tried": [
+    "3575951730894da0ab4999a1be549b93",
+    "a9be7fdcc7e645489db7a34fb6e1c3d0"
+   ],
+   "rejected": [
+    {
+     "uid": "3575951730894da0ab4999a1be549b93",
+     "name": "Skoda Octavia MK3 Facelift 2016-2020",
+     "reason": "geometry only: 1 textures, 0 textured materials",
+     "tris": 135965
+    }
+   ],
+   "attempts": 2,
    "id": "skoda-octavia--new",
    "carId": "skoda-octavia",
    "car": "Skoda Octavia",
@@ -75722,7 +75791,7 @@
    "prio": 13,
    "generation": "new",
    "years": "2016-2020",
-   "status": "pending",
+   "status": "accepted",
    "candidates": [
     {
      "uid": "3575951730894da0ab4999a1be549b93",
@@ -75754,7 +75823,49 @@
      "year": 2020,
      "faces": 146996
     }
-   ]
+   ],
+   "gen": {
+    "code": "EA211",
+    "years": "2019-2019",
+    "evidence": "source page: \"2019 Skoda Octavia TSI 280 The 2019 Skoda Octavia TSI 280 is the top-spec performance compact family car built on the Volkswagen MQB platform. As the flagship p\"",
+    "source": "sketchfab title/description/tags"
+   },
+   "chosen": {
+    "uid": "a9be7fdcc7e645489db7a34fb6e1c3d0",
+    "name": "2019 Skoda Octavia TSI 280",
+    "licence": "CC Attribution",
+    "author": "tangwang920",
+    "url": "https://sketchfab.com/models/a9be7fdcc7e645489db7a34fb6e1c3d0",
+    "size": 8318964,
+    "tris": 132520,
+    "images": 10,
+    "year": 2019,
+    "hero": "skoda-octavia--new_hero.jpg",
+    "inside": "skoda-octavia--new_inside.jpg",
+    "sha256": "fa6de71689b605e3fc370bad73488b768cf82c72b1bb0d55e58207368c32e5ff",
+    "sourceBytes": 8318964,
+    "licenceType": "cc-by",
+    "shareAlike": false,
+    "stats": {
+     "hero": {
+      "meanSat": 0.083,
+      "whiteFlat": 0.168,
+      "darkFrac": 0.186,
+      "hueBuckets": 10
+     },
+     "inside": {
+      "mean": 0.448,
+      "std": 0.262,
+      "sat": 0.155
+     },
+     "dims": [
+      1.956,
+      1.425,
+      4.5
+     ]
+    }
+   },
+   "renders": true
   },
   "renault-captur--old": {
    "tried": [],
@@ -78965,9 +79076,31 @@
    }
   },
   "porsche-cayenne--old": {
-   "tried": [],
-   "rejected": [],
-   "attempts": 0,
+   "tried": [
+    "b88a3f72f26b4b7dab502145fe3ebe74"
+   ],
+   "rejected": [
+    {
+     "uid": "b88a3f72f26b4b7dab502145fe3ebe74",
+     "name": "Porsche Cayenne MK1 2002-2010",
+     "reason": "no interior visible through the glass (mean 0.93, std 0.035)",
+     "tris": 81771,
+     "stats": {
+      "hero": {
+       "meanSat": 0.043,
+       "whiteFlat": 0.29,
+       "darkFrac": 0.187,
+       "hueBuckets": 0
+      },
+      "inside": {
+       "mean": 0.93,
+       "std": 0.035,
+       "sat": 0.005
+      }
+     }
+    }
+   ],
+   "attempts": 1,
    "id": "porsche-cayenne--old",
    "carId": "porsche-cayenne",
    "car": "Porsche Cayenne",
@@ -78977,7 +79110,7 @@
    "prio": 18,
    "generation": "old",
    "years": "2002-2002",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "b88a3f72f26b4b7dab502145fe3ebe74",
@@ -78989,12 +79122,22 @@
      "year": 2002,
      "faces": 81771
     }
-   ]
+   ],
+   "reason": "all 1 tried candidates failed the four rules"
   },
   "porsche-cayenne--new-a": {
-   "tried": [],
-   "rejected": [],
-   "attempts": 0,
+   "tried": [
+    "99a0484413834ea782a3d40a5b244334"
+   ],
+   "rejected": [
+    {
+     "uid": "99a0484413834ea782a3d40a5b244334",
+     "name": "KorbenDallas Porsche Cayenne 958 2010",
+     "reason": "livery: sponsor decal across the windshield in the render, and the 958 body does not match the 2009-2010 row",
+     "tris": 395956
+    }
+   ],
+   "attempts": 1,
    "id": "porsche-cayenne--new-a",
    "carId": "porsche-cayenne",
    "car": "Porsche Cayenne",
@@ -79026,7 +79169,8 @@
      "year": 2010,
      "faces": 395961
     }
-   ]
+   ],
+   "renders": false
   },
   "porsche-cayenne--gen3": {
    "tried": [],
@@ -97381,7 +97525,7 @@
   ],
   "lastOk": "2026-12-17T10:09:45.618Z"
  },
- "lastDownloadCallAt": 1797502922761,
+ "lastDownloadCallAt": 1797503269324,
  "rejectLog": [
   {
    "car": "MG ZS",
@@ -97806,6 +97950,46 @@
    "reason": "long-wheelbase version (Tiguan L 430 PHEV), not the body sold in Egypt",
    "weight": false,
    "at": "2026-12-17T10:22:57.147Z"
+  },
+  {
+   "car": "Volkswagen Tiguan",
+   "slot": "volkswagen-tiguan--single",
+   "name": "Volkswagen Tiguan",
+   "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+   "weight": false,
+   "at": "2026-12-17T10:23:14.143Z"
+  },
+  {
+   "car": "Volkswagen Tiguan",
+   "slot": "volkswagen-tiguan--single",
+   "name": "2023 Volkswagen Tiguan Allspace R- Line",
+   "reason": "geometry only: 0 textures, 0 textured materials",
+   "weight": false,
+   "at": "2026-12-17T10:23:18.539Z"
+  },
+  {
+   "car": "Skoda Octavia",
+   "slot": "skoda-octavia--new",
+   "name": "Skoda Octavia MK3 Facelift 2016-2020",
+   "reason": "geometry only: 1 textures, 0 textured materials",
+   "weight": false,
+   "at": "2026-12-17T10:24:12.533Z"
+  },
+  {
+   "car": "Porsche Cayenne",
+   "slot": "porsche-cayenne--old",
+   "name": "Porsche Cayenne MK1 2002-2010",
+   "reason": "no interior visible through the glass (mean 0.93, std 0.035)",
+   "weight": false,
+   "at": "2026-12-17T10:27:21.617Z"
+  },
+  {
+   "car": "Porsche Cayenne",
+   "slot": "porsche-cayenne--new-a",
+   "name": "KorbenDallas Porsche Cayenne 958 2010",
+   "reason": "livery: sponsor decal across the windshield in the render, and the 958 body does not match the 2009-2010 row",
+   "weight": false,
+   "at": "2026-12-17T10:28:30.670Z"
   }
  ]
 }

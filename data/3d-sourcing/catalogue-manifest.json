@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 72,
+ "count": 77,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -6698,6 +6698,801 @@
    ]
   },
   {
+   "id": "renault-clio--single",
+   "kind": "vehicle",
+   "car": "Renault Clio",
+   "tier": "main",
+   "generation": "single",
+   "years": "2020-2020",
+   "generationSource": "source page: \"Renault Clio RS Line 2020  \"",
+   "render": "renders/renault-clio--single_hero.jpg",
+   "interiorRender": "renders/renault-clio--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/2f280af8bd504371ac57d5d7d727c095",
+   "sha256": "557737b75c571c3e5337553ac3b7ee3f4ca63344f920c2dfd02d6a2ecad0e9c5",
+   "full": {
+    "file": "renault-clio--single.full.glb",
+    "bytes": 55603132,
+    "sha256": "557737b75c571c3e5337553ac3b7ee3f4ca63344f920c2dfd02d6a2ecad0e9c5"
+   },
+   "attribution": "\"Renault Clio RS Line 2020\" (https://sketchfab.com/models/2f280af8bd504371ac57d5d7d727c095) by niev, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "2f280af8bd504371ac57d5d7d727c095",
+    "url": "https://sketchfab.com/models/2f280af8bd504371ac57d5d7d727c095",
+    "author": "niev",
+    "name": "Renault Clio RS Line 2020",
+    "bytes": 55627284,
+    "triangles": 1548355,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "renault-clio--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/renault-clio--single.high.glb",
+     "bytes": 7940760,
+     "triangles": 416052,
+     "sourceTriangles": 1548355,
+     "primitives": 2,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.098,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.098,
+       1.868,
+       2.25
+      ],
+      "size": [
+       2.196,
+       1.868,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.934,
+       0
+      ]
+     },
+     "sha256": "4ac8edd41f33686c89ee4b5be5e48c8fa4ca9644e5f745da4e55dc9a5dce80c8"
+    },
+    {
+     "level": 1,
+     "file": "renault-clio--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/renault-clio--single.medium.glb",
+     "bytes": 3776608,
+     "triangles": 124490,
+     "sourceTriangles": 416052,
+     "primitives": 2,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.098,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       1.098,
+       1.867,
+       2.249
+      ],
+      "size": [
+       2.196,
+       1.866,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.934,
+       0
+      ]
+     },
+     "sha256": "4fe83c476ff386edef496ecc1f0c8ecc85ff4ee39583253e420dbda055af428f"
+    },
+    {
+     "level": 2,
+     "file": "renault-clio--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/renault-clio--single.low.glb",
+     "bytes": 3003880,
+     "triangles": 86498,
+     "sourceTriangles": 124490,
+     "primitives": 2,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.095,
+       0.018,
+       -2.244
+      ],
+      "max": [
+       1.095,
+       1.508,
+       2.232
+      ],
+      "size": [
+       2.189,
+       1.49,
+       4.476
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.763,
+       -0.006
+      ]
+     },
+     "sha256": "9fd53c994fec68cb8bd75fdaccf9fcceb4f0dbb02b5af4ff4b7cbbe226885aee"
+    }
+   ]
+  },
+  {
+   "id": "dacia-sandero--old",
+   "kind": "vehicle",
+   "car": "Dacia Sandero",
+   "tier": "main",
+   "generation": "Sandero I",
+   "years": "2008-2012",
+   "generationSource": "render shows the Sandero I body; the source title year (2000) predates the model, so the production years are used",
+   "render": "renders/dacia-sandero--old_hero.jpg",
+   "interiorRender": "renders/dacia-sandero--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/313c05fa917f451eae848dd361404a85",
+   "sha256": "edb9f49ba6651525c7d7c63e73f003a1f9f67e2b9319d5f0f4ed918fb5e61a62",
+   "full": {
+    "file": "dacia-sandero--old.full.glb",
+    "bytes": 11311848,
+    "sha256": "edb9f49ba6651525c7d7c63e73f003a1f9f67e2b9319d5f0f4ed918fb5e61a62"
+   },
+   "attribution": "\"2000 Dacia Sandero\" (https://sketchfab.com/models/313c05fa917f451eae848dd361404a85) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "313c05fa917f451eae848dd361404a85",
+    "url": "https://sketchfab.com/models/313c05fa917f451eae848dd361404a85",
+    "author": "tonielpro520",
+    "name": "2000 Dacia Sandero",
+    "bytes": 11311848,
+    "triangles": 102365,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "dacia-sandero--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/dacia-sandero--old.high.glb",
+     "bytes": 6032624,
+     "triangles": 94449,
+     "sourceTriangles": 102365,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.102,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.102,
+       1.643,
+       2.25
+      ],
+      "size": [
+       2.205,
+       1.643,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.822,
+       0
+      ]
+     },
+     "sha256": "32a4c046e75db77d8b07a58189d0787171a967431792d67c945967dadc795492"
+    },
+    {
+     "level": 1,
+     "file": "dacia-sandero--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/dacia-sandero--old.medium.glb",
+     "bytes": 6024204,
+     "triangles": 94191,
+     "sourceTriangles": 94449,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.102,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.102,
+       1.643,
+       2.25
+      ],
+      "size": [
+       2.205,
+       1.643,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.822,
+       0
+      ]
+     },
+     "sha256": "1bb5b435c7e5bde56eb7ec819f8c699548373527e105bcee8ac6458ca56e1649"
+    },
+    {
+     "level": 2,
+     "file": "dacia-sandero--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/dacia-sandero--old.low.glb",
+     "bytes": 6015252,
+     "triangles": 94118,
+     "sourceTriangles": 94191,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.102,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.102,
+       1.643,
+       2.25
+      ],
+      "size": [
+       2.205,
+       1.643,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.822,
+       0
+      ]
+     },
+     "sha256": "f2cdba0cf085c2de76bbbb9f0c23ee39d45092beddb5f2891bd1721c3db08824"
+    }
+   ]
+  },
+  {
+   "id": "dacia-duster--new",
+   "kind": "vehicle",
+   "car": "Dacia Duster",
+   "tier": "main",
+   "generation": "new",
+   "years": "2021-2021",
+   "generationSource": "source page: \"Dacia Duster 2021-ITA Scene1  \"",
+   "render": "renders/dacia-duster--new_hero.jpg",
+   "interiorRender": "renders/dacia-duster--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/a39e5e2fe34f45399e080f1491162898",
+   "sha256": "ec1abaea8142aa86991fd260c2b634a88a1cb01d6399f3455c47f8c41d61a141",
+   "full": {
+    "file": "dacia-duster--new.full.glb",
+    "bytes": 41693876,
+    "sha256": "ec1abaea8142aa86991fd260c2b634a88a1cb01d6399f3455c47f8c41d61a141"
+   },
+   "attribution": "\"Dacia Duster 2021-ITA Scene1\" (https://sketchfab.com/models/a39e5e2fe34f45399e080f1491162898) by playmode280513, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "a39e5e2fe34f45399e080f1491162898",
+    "url": "https://sketchfab.com/models/a39e5e2fe34f45399e080f1491162898",
+    "author": "playmode280513",
+    "name": "Dacia Duster 2021-ITA Scene1",
+    "bytes": 41693876,
+    "triangles": 1137010,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "dacia-duster--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/dacia-duster--new.high.glb",
+     "bytes": 6545732,
+     "triangles": 310069,
+     "sourceTriangles": 1137010,
+     "primitives": 8,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_70",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.048,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.049,
+       1.744,
+       2.25
+      ],
+      "size": [
+       2.097,
+       1.744,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.872,
+       0
+      ]
+     },
+     "sha256": "b2c304955b1799f968a9ee833440db6614e9c87b6a4800e144e2cadd0e60a405"
+    },
+    {
+     "level": 1,
+     "file": "dacia-duster--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/dacia-duster--new.medium.glb",
+     "bytes": 3060124,
+     "triangles": 112843,
+     "sourceTriangles": 310069,
+     "primitives": 8,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_70",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.048,
+       0,
+       -2.249
+      ],
+      "max": [
+       1.048,
+       1.744,
+       2.25
+      ],
+      "size": [
+       2.097,
+       1.744,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.872,
+       0
+      ]
+     },
+     "sha256": "612b629a0db7dd26693e49a26fff24b95bc3448eaf05f603e153bd289a4a2914"
+    },
+    {
+     "level": 2,
+     "file": "dacia-duster--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/dacia-duster--new.low.glb",
+     "bytes": 2195624,
+     "triangles": 76184,
+     "sourceTriangles": 112843,
+     "primitives": 8,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_70",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.048,
+       0,
+       -2.231
+      ],
+      "max": [
+       1.048,
+       1.744,
+       2.25
+      ],
+      "size": [
+       2.097,
+       1.744,
+       4.48
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.872,
+       0.01
+      ]
+     },
+     "sha256": "8ce35d76b669525206bec6e1ede57ac404f997c869051da0dbcb25fcdec72bde"
+    }
+   ]
+  },
+  {
    "id": "skoda-octavia--old",
    "kind": "vehicle",
    "car": "Skoda Octavia",
@@ -7356,6 +8151,368 @@
       ]
      },
      "sha256": "2544bab183f6b3b19251038f9c2997692ca93f0112c6ac95688f6b04d54b29ba"
+    }
+   ]
+  },
+  {
+   "id": "volkswagen-id-4--single",
+   "kind": "vehicle",
+   "car": "Volkswagen ID.4",
+   "tier": "main",
+   "generation": "single",
+   "years": "2021-2021",
+   "generationSource": "source page: \"Volkswagen ID.4 2021 Volkswagen ID.4 2021 \"",
+   "render": "renders/volkswagen-id-4--single_hero.jpg",
+   "interiorRender": "renders/volkswagen-id-4--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/502c1a0c911b4dfbaae57a7b25ec890f",
+   "sha256": "3883edb9c6cf8831063e4ae1fd639f1d54bc2ee84aa407d0ad21936cb9f06b7c",
+   "full": {
+    "file": "volkswagen-id-4--single.full.glb",
+    "bytes": 17018000,
+    "sha256": "3883edb9c6cf8831063e4ae1fd639f1d54bc2ee84aa407d0ad21936cb9f06b7c"
+   },
+   "attribution": "\"Volkswagen ID.4 2021\" (https://sketchfab.com/models/502c1a0c911b4dfbaae57a7b25ec890f) by ItsDiyor, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "502c1a0c911b4dfbaae57a7b25ec890f",
+    "url": "https://sketchfab.com/models/502c1a0c911b4dfbaae57a7b25ec890f",
+    "author": "ItsDiyor",
+    "name": "Volkswagen ID.4 2021",
+    "bytes": 20851108,
+    "triangles": 224854,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "volkswagen-id-4--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/volkswagen-id-4--single.high.glb",
+     "bytes": 3631512,
+     "triangles": 111892,
+     "sourceTriangles": 224854,
+     "primitives": 5,
+     "nodes": [
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.084,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.084,
+       1.605,
+       2.249
+      ],
+      "size": [
+       2.168,
+       1.605,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.802,
+       0
+      ]
+     },
+     "sha256": "33dafdffe678e6c372a99ca8422b2e7094daa1ed1d042a80c7a406be421ead6b"
+    },
+    {
+     "level": 1,
+     "file": "volkswagen-id-4--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/volkswagen-id-4--single.medium.glb",
+     "bytes": 1514044,
+     "triangles": 33517,
+     "sourceTriangles": 111892,
+     "primitives": 5,
+     "nodes": [
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.083,
+       0.002,
+       -2.249
+      ],
+      "max": [
+       1.084,
+       1.6,
+       2.248
+      ],
+      "size": [
+       2.167,
+       1.598,
+       4.497
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.801,
+       -0.001
+      ]
+     },
+     "sha256": "606811a1e75a0168101eb472810d81005a9586cd1bd6fbe041f493763e8199d5"
+    },
+    {
+     "level": 2,
+     "file": "volkswagen-id-4--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/volkswagen-id-4--single.low.glb",
+     "bytes": 1084672,
+     "triangles": 19182,
+     "sourceTriangles": 33517,
+     "primitives": 5,
+     "nodes": [
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.083,
+       0.029,
+       -2.248
+      ],
+      "max": [
+       1.083,
+       1.598,
+       2.239
+      ],
+      "size": [
+       2.167,
+       1.569,
+       4.487
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.813,
+       -0.005
+      ]
+     },
+     "sha256": "3d41483316d31dc156473678262dcd1bfaa6265a13d93ddc558418395c2d607d"
+    }
+   ]
+  },
+  {
+   "id": "byd-seagull--single",
+   "kind": "vehicle",
+   "car": "BYD Seagull",
+   "tier": "main",
+   "generation": "single",
+   "years": "2025-2025",
+   "generationSource": "source page: \"BYD Seagull (2025) BYD Seagull (2025) iA webapp https://3d.hunyuan.tencent.com/ Tencent Hunyuan 3D multi view: front-right, riht-front, left-rear, rear-left ref\"",
+   "render": "renders/byd-seagull--single_hero.jpg",
+   "interiorRender": "renders/byd-seagull--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/a215ce29514d4730891f12baf24f36fe",
+   "sha256": "55e918bfa590e400169d36e7fdc9ce4998a4330ee0e995b0fbb1a338b83b1163",
+   "full": {
+    "file": "byd-seagull--single.full.glb",
+    "bytes": 20628880,
+    "sha256": "55e918bfa590e400169d36e7fdc9ce4998a4330ee0e995b0fbb1a338b83b1163"
+   },
+   "attribution": "\"BYD Seagull (2025)\" (https://sketchfab.com/models/a215ce29514d4730891f12baf24f36fe) by MimmoLagonigro, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "a215ce29514d4730891f12baf24f36fe",
+    "url": "https://sketchfab.com/models/a215ce29514d4730891f12baf24f36fe",
+    "author": "MimmoLagonigro",
+    "name": "BYD Seagull (2025)",
+    "bytes": 42384380,
+    "triangles": 300000,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "byd-seagull--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/byd-seagull--single.high.glb",
+     "bytes": 4375224,
+     "triangles": 150000,
+     "sourceTriangles": 300000,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.375,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.375,
+       1.971,
+       2.25
+      ],
+      "size": [
+       2.749,
+       1.971,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.985,
+       0
+      ]
+     },
+     "sha256": "85e3c63f6cab8c3f5fa7f00ad9f57047c776c88d5952b0c164126b8eec449b95"
+    },
+    {
+     "level": 1,
+     "file": "byd-seagull--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/byd-seagull--single.medium.glb",
+     "bytes": 1748264,
+     "triangles": 45000,
+     "sourceTriangles": 150000,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.374,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       1.374,
+       1.971,
+       2.25
+      ],
+      "size": [
+       2.748,
+       1.969,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.986,
+       0
+      ]
+     },
+     "sha256": "6f403a96245fd5d7cc0b0153249334f5966df76f4b9a6cc041f340b099107cd1"
+    },
+    {
+     "level": 2,
+     "file": "byd-seagull--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/byd-seagull--single.low.glb",
+     "bytes": 485100,
+     "triangles": 9198,
+     "sourceTriangles": 45000,
+     "primitives": 1,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.372,
+       0.012,
+       -2.24
+      ],
+      "max": [
+       1.363,
+       1.956,
+       2.248
+      ],
+      "size": [
+       2.735,
+       1.944,
+       4.488
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.004,
+       0.984,
+       0.004
+      ]
+     },
+     "sha256": "947be393a36b6c8adf00a0c70f9a2ea3381d07880492e1e99e2dd9d0eb26670f"
     }
    ]
   },

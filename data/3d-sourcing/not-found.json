@@ -722,6 +722,73 @@
   "search": "https://sketchfab.com/search?type=models&q=Subaru%20Forester&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Suzuki Baleno",
+  "id": "suzuki-baleno",
+  "tier": "main",
+  "rank": 52,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 5,
+   "textured": 3,
+   "dated": 3,
+   "underCap": 5
+  },
+  "examined": 2,
+  "breakdown": {
+   "livery, sponsor marks or race car": 1,
+   "modified or performance variant, not the stock car": 1
+  },
+  "sample": [
+   {
+    "name": "2022 Suzuki Baleno",
+    "reason": "livery / sponsor / decal names in the mesh"
+   },
+   {
+    "name": "2022 Maruti Suzuki Baleno",
+    "reason": "modified or game-rip subject in the source page text (\"GTA\")"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Suzuki%20Baleno&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Suzuki Swift",
+  "id": "suzuki-swift",
+  "tier": "main",
+  "rank": 53,
+  "egyptRank": 31,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 15,
+   "textured": 12,
+   "dated": 7,
+   "underCap": 13
+  },
+  "examined": 3,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 1,
+   "livery, sponsor marks or race car": 1,
+   "geometry only, no textures": 1
+  },
+  "sample": [
+   {
+    "name": "2022 Maruti Suzuki Swift Dzire",
+    "reason": "modified or game-rip subject in the source page text (\"GTA\")"
+   },
+   {
+    "name": "2022 Suzuki Swift",
+    "reason": "livery / sponsor / decal names in the mesh"
+   },
+   {
+    "name": "2022 Suzuki Swift",
+    "reason": "geometry only: 37 textures, 0 textured materials"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Suzuki%20Swift&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Maruti Suzuki Wagon R",
   "id": "maruti-suzuki-wagon-r",
   "tier": "main",
@@ -739,6 +806,89 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Maruti%20Suzuki%20Wagon%20R&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Maruti Suzuki Brezza",
+  "id": "maruti-suzuki-brezza",
+  "tier": "main",
+  "rank": 55,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 1
+  },
+  "examined": 1,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 1
+  },
+  "sample": [
+   {
+    "name": "2022 Maruti Suzuki Vitara Brezza",
+    "reason": "modified or game-rip subject in the source page text (\"GTA\")"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Maruti%20Suzuki%20Brezza&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Maruti Suzuki Dzire",
+  "id": "maruti-suzuki-dzire",
+  "tier": "main",
+  "rank": 56,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 3,
+   "textured": 3,
+   "dated": 2,
+   "underCap": 3
+  },
+  "examined": 2,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 1,
+   "no model year or generation code on the source page": 1
+  },
+  "sample": [
+   {
+    "name": "2022 Maruti Suzuki Swift Dzire",
+    "reason": "modified or game-rip subject in the source page text (\"GTA\")"
+   },
+   {
+    "name": "2022_maruti_suzuki_swift_dzire",
+    "reason": "generation ambiguous: the source page states no model year and no generation/chassis code"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Maruti%20Suzuki%20Dzire&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mahindra Scorpio",
+  "id": "mahindra-scorpio",
+  "tier": "main",
+  "rank": 57,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 4,
+   "textured": 2,
+   "dated": 2,
+   "underCap": 4
+  },
+  "examined": 1,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 1
+  },
+  "sample": [
+   {
+    "name": "2022 Mahindra Scorpio-N",
+    "reason": "modified or game-rip subject in the source page text (\"GTA\")"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Mahindra%20Scorpio&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Opel Corsa",

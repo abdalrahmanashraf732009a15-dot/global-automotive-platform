@@ -32,6 +32,9 @@ const page = [
   '1.3                    44 08/95→12/02             24.3727-0747.2 580747 L= 1252',
 ].join('\n');
 
+/** The parser reads the applications section (printed pages 359-955), so put the sample inside it. */
+const onPage = (text: string): string => `${'\f'.repeat(400)}${text}`;
+
 describe('reading the ATE drum-brake catalogue', () => {
   it('files only the components the taxonomy has a category for', () => {
     assert.deepEqual(Object.keys(CATEGORY_BY_COMPONENT).sort(), [
@@ -44,7 +47,7 @@ describe('reading the ATE drum-brake catalogue', () => {
   });
 
   it('reads the make, model, platform and years off the model header', () => {
-    const row = parseAte(page).rows[0];
+    const row = parseAte(onPage(page)).rows[0];
     assert.ok(row, 'no row was read');
     assert.equal(row.brand, 'BMW');
     assert.equal(row.model, 'Z3 Coupe');
@@ -54,11 +57,11 @@ describe('reading the ATE drum-brake catalogue', () => {
     assert.equal(row.modelYearTo, 2003);
     assert.equal(row.partNumber, '03.0137-0150.2');
     assert.equal(row.shortCode, '650150');
-    assert.equal(row.printedPage, ATE_DRUM_BRAKES.pageOffset, 'page 1 of the document');
+    assert.equal(row.printedPage, 400 + ATE_DRUM_BRAKES.pageOffset, 'the page the sample sits on');
   });
 
   it('counts a row with no header above it as unlinked instead of guessing a make', () => {
-    const parsed = parseAte(page);
+    const parsed = parseAte(onPage(page));
     assert.equal(parsed.unlinked, 1, 'the product-list row at the top has no make');
     assert.equal(parsed.total, 5);
     assert.equal(
@@ -68,7 +71,7 @@ describe('reading the ATE drum-brake catalogue', () => {
   });
 
   it('makes one product per part number, and only for a filed category', () => {
-    const products = ateProducts(parseAte(page).rows);
+    const products = ateProducts(parseAte(onPage(page)).rows);
     assert.deepEqual(
       products.map((product) => `${product.mpn} ${product.category}`),
       ['03.0137-0150.2 brake-shoe', '03.0137-0305.2 brake-drum'],
@@ -81,11 +84,13 @@ describe('reading the ATE drum-brake catalogue', () => {
     assert.match(products[0]!.description, /Bremsbackensatz/);
   });
 
-  it('claims a fitment per part, make, model and first model year', () => {
-    const { claims, withoutCategory } = ateClaims(parseAte(page).rows);
+  it('dates a claim by the engine row that prints the number, not by the model header', () => {
+    const { claims, withoutCategory } = ateClaims(parseAte(onPage(page)).rows);
+    // The header says the Z3 Coupe series starts in 1997; the row that prints the shoe
+    // says 06/01→06/03, and that is the fitment the catalogue claims.
     assert.deepEqual(
       claims.map((claim) => `${claim.sku} ${claim.brand} ${claim.model} ${claim.modelYear}`),
-      ['ATE-03.0137-0150.2 BMW Z3 Coupe 1997', 'ATE-03.0137-0305.2 BMW Z3 Roadster 1995'],
+      ['ATE-03.0137-0150.2 BMW Z3 Coupe 2001', 'ATE-03.0137-0305.2 BMW Z3 Roadster 1995'],
     );
     assert.equal(withoutCategory, 1, 'the handbrake cable row has no category');
     assert.equal(
@@ -94,8 +99,26 @@ describe('reading the ATE drum-brake catalogue', () => {
     );
   });
 
+  it('reads a header with no end date, instead of giving its rows to the model above', () => {
+    const parsed = parseAte(
+      onPage(
+        [
+          ' OPEL - COMBO Kasten (X12) 10/01→',
+          '           Bremstrommel',
+          '1.6                       64 10/01→            03.0137-0445.2 650445 Ø 294 x 47',
+        ].join('\n'),
+      ),
+    );
+    assert.equal(parsed.unlinked, 0);
+    assert.equal(parsed.rows.length, 1);
+    assert.equal(parsed.rows[0]!.model, 'COMBO Kasten');
+    assert.equal(parsed.rows[0]!.modelYearFrom, 2001);
+    assert.equal(parsed.rows[0]!.modelYearTo, null);
+    assert.equal(parsed.rows[0]!.engineYearFrom, 2001);
+  });
+
   it('reports what it left out rather than dropping it silently', () => {
-    const summary = summariseAte(parseAte(page));
+    const summary = summariseAte(parseAte(onPage(page)));
     assert.deepEqual(summary, {
       applicationRows: 5,
       unlinkedRows: 1,
@@ -109,7 +132,7 @@ describe('reading the ATE drum-brake catalogue', () => {
   });
 
   it('passes the feed gate it will be published through', () => {
-    const parsed = parseAte(page);
+    const parsed = parseAte(onPage(page));
     const feed = {
       sourceKey: ATE_DRUM_BRAKES.key,
       documentUrl: ATE_DRUM_BRAKES.url,
@@ -122,7 +145,7 @@ describe('reading the ATE drum-brake catalogue', () => {
   });
 
   it('refuses a part number that is not the shape ATE prints', () => {
-    const parsed = parseAte(page);
+    const parsed = parseAte(onPage(page));
     const feed = {
       sourceKey: ATE_DRUM_BRAKES.key,
       documentUrl: ATE_DRUM_BRAKES.url,

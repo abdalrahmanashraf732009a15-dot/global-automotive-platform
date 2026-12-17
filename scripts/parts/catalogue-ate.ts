@@ -40,6 +40,15 @@ export const ATE_DRUM_BRAKES = {
   retrievedAt: '2026-12-16',
   /** The PDF's page 1 prints "1" at the foot, so the printed page is the index plus one. */
   pageOffset: 1,
+  /**
+   * The applications section only, from the catalogue's own table of contents:
+   * "Fahrzeugverwendungen / Applications of vehicles" starts on printed page 359 and
+   * the WVA cross-reference list starts on 956. A part number outside that range is
+   * printed beside a drawing or in a cross-reference table, not on an application
+   * row, so it is not a fitment claim.
+   */
+  applicationsFrom: 359,
+  applicationsTo: 955,
 } as const;
 
 export const BRAND = 'ATE';
@@ -60,9 +69,16 @@ export interface AteRow {
   brand: string | null;
   model: string;
   platform: string | null;
-  /** The model year the model header starts at, which is what a claim is dated by. */
+  /** The years the model header prints, which describe the model series, not the row. */
   modelYearFrom: number;
   modelYearTo: number | null;
+  /**
+   * The years the engine row itself prints. A claim is dated by these, because the
+   * row the part number is printed on is what the catalogue claims the part fits;
+   * the header year is when the series started, which can be years earlier.
+   */
+  engineYearFrom: number | null;
+  engineYearTo: number | null;
   component: string | null;
   engineVariant: string | null;
   kw: number | null;
@@ -81,12 +97,18 @@ export interface AteParse {
 const BACKSPACE = String.fromCharCode(8);
 const normalise = (text: string): string => text.split(BACKSPACE).join(' ');
 
-/** `OPEL - ASTRA G CLASSIC Stufenheck (T98) 03/04→07/09` */
+/**
+ * `OPEL - ASTRA G CLASSIC Stufenheck (T98) 03/04→07/09`, and the open-ended form
+ * `OPEL - COMBO Kasten/Großraumlimousine 10/01→` that the catalogue also prints.
+ * Requiring an end date dropped every open-ended header, and the rows under it were
+ * then read as the model above: a wrong vehicle, not just a wrong year.
+ */
 const HEADER =
-  /^([A-ZÄÖÜ][A-ZÄÖÜ0-9 .&/+-]{1,40}?) - (.+?) (\d{2})\/(\d{2})\s*→\s*(\d{2})\/(\d{2})\s*$/;
+  /^([A-ZÄÖÜ][A-ZÄÖÜ0-9 .&/+-]{1,40}?) - (.+?) (\d{2})\/(\d{2})\s*→\s*(?:(\d{2})\/(\d{2}))?\s*$/;
 const PART = /\b(\d{2}\.\d{4}-\d{4}\.\d)\s+(\d{6})\b/;
 const COMPONENT = /^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß ,./&()-]{3,60}$/;
-const ENGINE = /^(.{1,42}?)\s+(\d{2,3})\s+(?:-\s+)?(\d{2})\/(\d{2})→/;
+/** `1.4  114 07/07→06/10` — the variant, the kW and the years the row prints. */
+const ENGINE = /^(.{1,42}?)\s+(\d{2,3})\s+(?:-\s+)?(\d{2})\/(\d{2})→\s*(?:(\d{2})\/(\d{2}))?/;
 
 const twoDigitsToYear = (value: string): number => {
   const year = Number(value);
@@ -104,8 +126,22 @@ export function parseAte(text: string): AteParse {
   let modelYearFrom: number | null = null;
   let modelYearTo: number | null = null;
   let component: string | null = null;
+  // The engine row the part numbers below it belong to: ATE prints the number once,
+  // on the first row of a group, and the rows under it carry the same application.
+  let engine: {
+    variant: string | null;
+    kw: number | null;
+    from: number | null;
+    to: number | null;
+  } = { variant: null, kw: null, from: null, to: null };
 
   pages.forEach((page, index) => {
+    const printedPage = index + ATE_DRUM_BRAKES.pageOffset;
+    if (
+      printedPage < ATE_DRUM_BRAKES.applicationsFrom ||
+      printedPage > ATE_DRUM_BRAKES.applicationsTo
+    )
+      return;
     for (const raw of page.split('\n')) {
       const line = raw.replace(/\s+$/, '');
       if (!line.trim()) continue;
@@ -118,9 +154,22 @@ export function parseAte(text: string): AteParse {
         // Group 3 and 5 are the month; 4 and 6 are the year. Reading the month as the
         // year would date every claim to 2001-2012 whatever the catalogue printed.
         modelYearFrom = twoDigitsToYear(header[4]!);
-        modelYearTo = twoDigitsToYear(header[6]!);
+        modelYearTo = header[6] ? twoDigitsToYear(header[6]) : null;
         component = null;
+        engine = { variant: null, kw: null, from: null, to: null };
         continue;
+      }
+      // An engine row starts at the left margin; the rows under it are indented. Reading
+      // the indented ones as engine rows would date a claim from a column of numbers
+      // that is not a date.
+      const row = line.length - line.trimStart().length === 0 ? ENGINE.exec(line.trim()) : null;
+      if (row && twoDigitsToYear(row[4]!) >= 1950 && twoDigitsToYear(row[4]!) <= 2027) {
+        engine = {
+          variant: row[1]!.trim(),
+          kw: Number(row[2]),
+          from: twoDigitsToYear(row[4]!),
+          to: row[6] ? twoDigitsToYear(row[6]) : null,
+        };
       }
       const part = PART.exec(line);
       if (part) {
@@ -129,17 +178,18 @@ export function parseAte(text: string): AteParse {
           unlinked += 1;
           continue;
         }
-        const engine = ENGINE.exec(line.trim());
         rows.push({
-          printedPage: index + ATE_DRUM_BRAKES.pageOffset,
+          printedPage,
           brand,
           model,
           platform,
           modelYearFrom,
           modelYearTo,
+          engineYearFrom: engine.from,
+          engineYearTo: engine.to,
           component,
-          engineVariant: engine ? engine[1]!.trim() : null,
-          kw: engine ? Number(engine[2]) : null,
+          engineVariant: engine.variant,
+          kw: engine.kw,
           partNumber: part[1]!,
           shortCode: part[2]!,
         });
@@ -212,12 +262,17 @@ export interface AteClaims {
 }
 
 /**
- * One claim per part, make, model and model year. The model year is the year the
- * model header starts at; the row's own engine dates stay in the note, where a
- * reviewer reads them.
+ * One claim per part, make and model, dated by the row that prints the part number.
+ *
+ * That row is the catalogue's own statement about the fitment: ATE prints the number
+ * once, on the first engine row of a group, and the rows under it are the same
+ * application. Dating the claim by the model header instead (the year the series
+ * started) dates it earlier than the row whenever a later engine version is the one
+ * the part is listed for, which is what order 062 asked to be fixed. The model
+ * series range stays in the note, where a reviewer reads it against the page.
  */
 export function ateClaims(rows: readonly AteRow[]): AteClaims {
-  const claims = new Map<string, FeedClaim>();
+  const claims = new Map<string, { row: AteRow; year: number; brand: string }>();
   let withoutCategory = 0;
   let merged = 0;
   for (const row of rows) {
@@ -226,39 +281,48 @@ export function ateClaims(rows: readonly AteRow[]): AteClaims {
       continue;
     }
     if (!row.brand) continue;
-    const key = [`${BRAND}-${row.partNumber}`, row.brand, row.model, row.modelYearFrom].join('|');
-    if (claims.has(key)) {
-      merged += 1;
+    const key = [`${BRAND}-${row.partNumber}`, row.brand, row.model].join('|');
+    const year = row.engineYearFrom ?? row.modelYearFrom;
+    const seen = claims.get(key);
+    if (!seen) {
+      claims.set(key, { row, year, brand: row.brand });
       continue;
     }
-    const until = row.modelYearTo
+    merged += 1;
+    // The row that prints the number is the earliest one; it is the one that dates the claim.
+    if (row.printedPage < seen.row.printedPage) claims.set(key, { row, year, brand: row.brand });
+  }
+  const built = [...claims.values()].map(({ row, year, brand }) => {
+    const engineUntil = row.engineYearTo ? String(row.engineYearTo) : 'the row prints no end year';
+    const seriesUntil = row.modelYearTo
       ? String(row.modelYearTo)
       : 'still in production at the print date';
     const engine = row.engineVariant
       ? `${row.engineVariant}${row.kw === null ? '' : `, ${row.kw} kW`}`
       : 'engine variant not printed on the row';
-    claims.set(key, {
+    return {
       sku: `${BRAND}-${row.partNumber}`,
-      brand: row.brand,
+      brand,
       model: row.model,
-      modelYear: row.modelYearFrom,
+      modelYear: year,
       note:
-        `Application: ${row.component}, ${engine}, model year ${row.modelYearFrom} to ${until}` +
+        `Application: ${row.component}, ${engine}, fitted model year ${year} to ${engineUntil}` +
+        `, the model series ${row.modelYearFrom} to ${seriesUntil}` +
         `${row.platform ? `, platform ${row.platform}` : ''}. ` +
         `Read from the ${ATE_DRUM_BRAKES.title}, printed page ${row.printedPage}.`,
       sourceKey: ATE_DRUM_BRAKES.key,
       sourceUrl: pageUrl(row.printedPage),
       fetchedAt: ATE_DRUM_BRAKES.retrievedAt,
-    });
-  }
-  const sorted = [...claims.values()].sort(
+    } satisfies FeedClaim;
+  });
+  built.sort(
     (a, b) =>
       a.sku.localeCompare(b.sku) ||
       a.brand.localeCompare(b.brand) ||
       a.model.localeCompare(b.model) ||
       a.modelYear - b.modelYear,
   );
-  return { claims: sorted, withoutCategory, merged };
+  return { claims: built, withoutCategory, merged };
 }
 
 export interface AteSummary {

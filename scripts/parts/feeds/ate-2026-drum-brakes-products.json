@@ -4229,9 +4229,9 @@
     "name": "ATE brake drum 24.0220-3007.1",
     "brand": "ATE",
     "category": "brake-drum",
-    "description": "Brake drum, ATE 24.0220-3007.1 (short code 480064). The catalogue names it \"Bremstrommel\". Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 415.",
+    "description": "Brake drum, ATE 24.0220-3007.1 (short code 480064). The catalogue names it \"Bremstrommel\". Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 360.",
     "sourceKey": "ate-drum-brakes-2026",
-    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=415",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=360",
     "fetchedAt": "2026-12-16"
   },
   {

@@ -23,11 +23,11 @@ const dbRow = (over: Partial<DatabaseCenterRow> = {}): DatabaseCenterRow => ({
 });
 
 describe('the service-centre list', () => {
-  it('is exactly the 10 centres read from the brands pages, and no placeholders', () => {
+  it('is exactly the 43 centres read from the brands pages, and no placeholders', () => {
     const result = validateCenters(VERIFIED_CENTERS);
     assert.deepEqual(result.errors, []);
     assert.equal(VERIFIED_CENTERS.length, EXPECTED_CENTERS);
-    assert.equal(EXPECTED_CENTERS, 10);
+    assert.equal(EXPECTED_CENTERS, 43);
   });
 
   it('refuses a centre with no way to reach it', () => {

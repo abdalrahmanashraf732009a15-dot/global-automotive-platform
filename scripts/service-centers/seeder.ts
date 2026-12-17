@@ -68,7 +68,7 @@ export async function seedCenters(client: DbClient): Promise<{ centres: number }
           sourceId,
           SOURCE_URLS[row.sourceKey],
           row.note,
-          SOURCE_FETCHED_AT,
+          row.fetchedAt ?? SOURCE_FETCHED_AT,
           `Read on ${SOURCE_FETCHED_AT}: ${row.note}`,
         ],
       );

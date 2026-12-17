@@ -272,13 +272,13 @@
       "retrievedAt": "2026-12-16",
       "changes": "None yet: the file is the provider download, unmodified, so the review that accepted it describes exactly these bytes (sha256 in data/models/catalogue.json).",
       "logoCheck": "VISUALLY REVIEWED 2026-12-16 in scripts/models/review.html from this exact file: three-quarter, side and interior views. No overlay, stamp or provider mark on body, glass or textures. Trademark note: the model carries the marque badge, and the Renault 5 a period plate naming the model; a licence does not settle a trademark, and that question is recorded for the supervisor in data/models/reviews.json.",
-      "approvalStatus": "catalogue model, licence and interior verified; not yet attached to a vehicle_model row",
+      "approvalStatus": "removed from the repo on 17 Dec 2026 - the owner rejected it (\"they look like toys, not real cars\"). No file ships; the licence record is kept so the source and its terms stay traceable. Re-download from sourceUrl.",
       "type": "3d-model",
       "score": 75,
       "triangles": 73016,
       "sha256": "414f0ffe66600a9e4eb26c43e7939f6d1fed0a244a8daea1b36014789d2e474f",
-      "files": ["apps/web/public/models/sketchfab-aff16ccc5954483784224bc4d776eccf.glb"],
-      "notes": "Sourced and gated by scripts/models/run-batch.mjs (WP60). The generation window stays open until the model is attached to a catalogue row."
+      "files": [],
+      "notes": "Sourced and gated by scripts/models/run-batch.mjs (WP60). The generation window stays open until the model is attached to a catalogue row. REMOVED 2026-12-17: owner rejected as not realistic; GLB deleted from the repo, record retained."
     },
     {
       "id": "sketchfab-b659e65f80bb4cf38c6756b7cc9ee244",
@@ -295,13 +295,13 @@
       "retrievedAt": "2026-12-16",
       "changes": "None yet: the file is the provider download, unmodified, so the review that accepted it describes exactly these bytes (sha256 in data/models/catalogue.json).",
       "logoCheck": "VISUALLY REVIEWED 2026-12-16 in scripts/models/review.html from this exact file: three-quarter, side and interior views. No overlay, stamp or provider mark on body, glass or textures. Trademark note: the model carries the marque badge, and the Renault 5 a period plate naming the model; a licence does not settle a trademark, and that question is recorded for the supervisor in data/models/reviews.json.",
-      "approvalStatus": "catalogue model, licence and interior verified; not yet attached to a vehicle_model row",
+      "approvalStatus": "removed from the repo on 17 Dec 2026 - the owner rejected it (\"they look like toys, not real cars\"). No file ships; the licence record is kept so the source and its terms stay traceable. Re-download from sourceUrl.",
       "type": "3d-model",
       "score": 75,
       "triangles": 61322,
       "sha256": "756cd23fbcff4ebcdf189401a027d8f3fbe748d3bb74c77d29f1cb8c6cf5eda5",
-      "files": ["apps/web/public/models/sketchfab-b659e65f80bb4cf38c6756b7cc9ee244.glb"],
-      "notes": "Sourced and gated by scripts/models/run-batch.mjs (WP60). The generation window stays open until the model is attached to a catalogue row."
+      "files": [],
+      "notes": "Sourced and gated by scripts/models/run-batch.mjs (WP60). The generation window stays open until the model is attached to a catalogue row. REMOVED 2026-12-17: owner rejected as not realistic; GLB deleted from the repo, record retained."
     },
     {
       "id": "sketchfab-04355f610a4f4d01a0c85773c6018ab4",
@@ -318,13 +318,13 @@
       "retrievedAt": "2026-12-16",
       "changes": "None yet: the file is the provider download, unmodified, so the review that accepted it describes exactly these bytes (sha256 in data/models/catalogue.json).",
       "logoCheck": "VISUALLY REVIEWED 2026-12-16 in scripts/models/review.html from this exact file: three-quarter, side and interior views. No overlay, stamp or provider mark on body, glass or textures. Trademark note: the model carries the marque badge, and the Renault 5 a period plate naming the model; a licence does not settle a trademark, and that question is recorded for the supervisor in data/models/reviews.json.",
-      "approvalStatus": "catalogue model, licence and interior verified; not yet attached to a vehicle_model row",
+      "approvalStatus": "removed from the repo on 17 Dec 2026 - the owner rejected it (\"they look like toys, not real cars\"). No file ships; the licence record is kept so the source and its terms stay traceable. Re-download from sourceUrl.",
       "type": "3d-model",
       "score": 75,
       "triangles": 49676,
       "sha256": "7422d25be3456006ae7b9f172a8e17abf4ba20e5a127364f944a2c3786ef0128",
-      "files": ["apps/web/public/models/sketchfab-04355f610a4f4d01a0c85773c6018ab4.glb"],
-      "notes": "Sourced and gated by scripts/models/run-batch.mjs (WP60). The generation window stays open until the model is attached to a catalogue row."
+      "files": [],
+      "notes": "Sourced and gated by scripts/models/run-batch.mjs (WP60). The generation window stays open until the model is attached to a catalogue row. REMOVED 2026-12-17: owner rejected as not realistic; GLB deleted from the repo, record retained."
     }
   ],
   "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL).",

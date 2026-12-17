@@ -261,15 +261,21 @@ function genEvidence(md) {
 
 // A car row that names a generation (AE92, E70, W201, Mk2, 128) may only take a model whose own page
 // states that same generation. A row without a code falls back to the slot's model-year window.
-function carCodes(carName) {
+function carCodes(carName, modelName) {
   const out = new Set();
-  for (const t of String(carName || '').match(/\b[A-Za-z]{1,3}\d{1,4}[A-Za-z]?\b/g) || []) out.add(t.toUpperCase());
-  for (const t of String(carName || '').match(/\b\d{3,4}\b/g) || []) out.add(t);
+  // the model name itself is never a generation code: "Peugeot 2008" must not read 2008 as one
+  const model = String(modelName || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  for (const t of String(carName || '').match(/\b[A-Za-z]{1,3}\d{1,4}[A-Za-z]?\b/g) || []) {
+    if (t.toUpperCase() !== model) out.add(t.toUpperCase());
+  }
+  for (const t of String(carName || '').match(/\b\d{3,4}\b/g) || []) {
+    if (t !== model) out.add(t);
+  }
   return [...out];
 }
 function genGate(m, car, ev) {
   const text = String(ev.text || '').toLowerCase();
-  const codes = carCodes(car.car);
+  const codes = carCodes(car.car, car.model);
   const tail = String(car.car || '').match(/^(.*\S)\s+([1-9])$/);
   if (tail) {
     const d = tail[2];
@@ -358,6 +364,14 @@ async function stageB(m) {
       logReject(m, { uid: c.uid, name: c.name, reason });
       m.tried.push(c.uid); save(); continue;
     }
+    const MODTEXT = /\b(tuned|modified|custom|widebody|stanced|slammed|lowered|drift|rally|race ?spec|dtm|livery|decal|sponsor|forza|need for speed|nfs|gta|midnight club|asphalt|beamng|assetto)\b/i;
+    if (ev && MODTEXT.test(ev.text)) {
+      const hit = (ev.text.match(MODTEXT) || [])[0];
+      const reason = `modified or game-rip subject in the source page text ("${hit}")`;
+      m.rejected.push({ uid: c.uid, name: c.name, reason });
+      logReject(m, { uid: c.uid, name: c.name, reason });
+      m.tried.push(c.uid); save(); continue;
+    }
     if (ev && /(tiguan l\b|tucson l\b|long wheelbase|\blwb\b)/i.test(ev.text)) {
       const reason = 'long-wheelbase version (LWB), not the body sold in Egypt';
       m.rejected.push({ uid: c.uid, name: c.name, reason });
@@ -365,7 +379,7 @@ async function stageB(m) {
       m.tried.push(c.uid); save(); continue;
     }
     if (ev) {
-      const g = genGate(m, { car: m.car }, ev);
+      const g = genGate(m, { car: m.car, model: m.model }, ev);
       if (!g.ok) {
         m.rejected.push({ uid: c.uid, name: c.name, reason: g.why });
         logReject(m, { uid: c.uid, name: c.name, reason: g.why });

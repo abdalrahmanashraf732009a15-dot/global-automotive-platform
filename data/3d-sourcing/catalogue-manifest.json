@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 49,
+ "count": 52,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -8240,6 +8240,700 @@
    ]
   },
   {
+   "id": "jeep-wrangler--old",
+   "kind": "vehicle",
+   "car": "Jeep Wrangler",
+   "tier": "main",
+   "generation": "old",
+   "years": "2007-2007",
+   "generationSource": "source page: \"2007 Jeep Wrangler Rubicon this Is Off-road off-road\"",
+   "render": "renders/jeep-wrangler--old_hero.jpg",
+   "interiorRender": "renders/jeep-wrangler--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/e8ad5a9f0489416599c50781e08bf70c",
+   "sha256": "d1bb1964e6de1aa3f219e7bb227be5d1bd9a00e58d2f75cbb1fb441914e146ce",
+   "full": {
+    "file": "jeep-wrangler--old.full.glb",
+    "bytes": 5644824,
+    "sha256": "d1bb1964e6de1aa3f219e7bb227be5d1bd9a00e58d2f75cbb1fb441914e146ce"
+   },
+   "attribution": "\"2007 Jeep Wrangler Rubicon\" (https://sketchfab.com/models/e8ad5a9f0489416599c50781e08bf70c) by homicivan53, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "e8ad5a9f0489416599c50781e08bf70c",
+    "url": "https://sketchfab.com/models/e8ad5a9f0489416599c50781e08bf70c",
+    "author": "homicivan53",
+    "name": "2007 Jeep Wrangler Rubicon",
+    "bytes": 5644824,
+    "triangles": 85314,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "jeep-wrangler--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-wrangler--old.high.glb",
+     "bytes": 1178548,
+     "triangles": 42641,
+     "sourceTriangles": 85314,
+     "primitives": 11,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_74",
+       "role": "other"
+      },
+      {
+       "name": "Object_77",
+       "role": "other"
+      },
+      {
+       "name": "Object_80",
+       "role": "other"
+      },
+      {
+       "name": "Object_83",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.065,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.065,
+       1.909,
+       2.249
+      ],
+      "size": [
+       2.131,
+       1.909,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.954,
+       -0.001
+      ]
+     },
+     "sha256": "49cd59c5493b932b7bb4396fe3183c6a7b8d7ea07188f204f21410436a89e2ae"
+    },
+    {
+     "level": 1,
+     "file": "jeep-wrangler--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-wrangler--old.medium.glb",
+     "bytes": 549796,
+     "triangles": 13216,
+     "sourceTriangles": 42641,
+     "primitives": 11,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_74",
+       "role": "other"
+      },
+      {
+       "name": "Object_77",
+       "role": "other"
+      },
+      {
+       "name": "Object_80",
+       "role": "other"
+      },
+      {
+       "name": "Object_83",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.059,
+       0,
+       -2.249
+      ],
+      "max": [
+       1.056,
+       1.909,
+       2.246
+      ],
+      "size": [
+       2.115,
+       1.909,
+       4.495
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.954,
+       -0.002
+      ]
+     },
+     "sha256": "3d9ff26714134cb063d23df69a9e407aed3e9b1aa7b1fa9480b9017990f62785"
+    },
+    {
+     "level": 2,
+     "file": "jeep-wrangler--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-wrangler--old.low.glb",
+     "bytes": 371332,
+     "triangles": 8044,
+     "sourceTriangles": 13216,
+     "primitives": 11,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_74",
+       "role": "other"
+      },
+      {
+       "name": "Object_77",
+       "role": "other"
+      },
+      {
+       "name": "Object_80",
+       "role": "other"
+      },
+      {
+       "name": "Object_83",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.057,
+       0.01,
+       -2.19
+      ],
+      "max": [
+       0.996,
+       1.893,
+       2.217
+      ],
+      "size": [
+       2.053,
+       1.883,
+       4.407
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.031,
+       0.952,
+       0.014
+      ]
+     },
+     "sha256": "b42ca175681d40176e979ceefffe2a5823b7d91ff49e8d7b7a88a1336f0d8ab8"
+    }
+   ]
+  },
+  {
+   "id": "jeep-wrangler--gen3",
+   "kind": "vehicle",
+   "car": "Jeep Wrangler",
+   "tier": "main",
+   "generation": "gen3",
+   "years": "2023-2023",
+   "generationSource": "source page: \"2023-jeep-wrangler-rubicon-392-20th-anniversary The 2023 Jeep Wrangler Rubicon 392 20th Anniversary is a limited-edition flagship model launched by Jeep to comm\"",
+   "render": "renders/jeep-wrangler--gen3_hero.jpg",
+   "interiorRender": "renders/jeep-wrangler--gen3_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/b2ed6d03b2944c35a19f55ba5dce8f82",
+   "sha256": "e2ff8632608f7261794df8cfdcb96b7a8f4fe1c9ba267be13e36a71523079908",
+   "full": {
+    "file": "jeep-wrangler--gen3.full.glb",
+    "bytes": 18785360,
+    "sha256": "e2ff8632608f7261794df8cfdcb96b7a8f4fe1c9ba267be13e36a71523079908"
+   },
+   "attribution": "\"2023-jeep-wrangler-rubicon-392-20th-anniversary\" (https://sketchfab.com/models/b2ed6d03b2944c35a19f55ba5dce8f82) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "b2ed6d03b2944c35a19f55ba5dce8f82",
+    "url": "https://sketchfab.com/models/b2ed6d03b2944c35a19f55ba5dce8f82",
+    "author": "tangwang920",
+    "name": "2023-jeep-wrangler-rubicon-392-20th-anniversary",
+    "bytes": 18785360,
+    "triangles": 368012,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "jeep-wrangler--gen3.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-wrangler--gen3.high.glb",
+     "bytes": 5354908,
+     "triangles": 193111,
+     "sourceTriangles": 368012,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust1_J:MI_Cabin1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust2_J:MI_Cabin_Leather_A1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust3_J:MI_Cabin_Leather_C1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust4_J:MI_Cabin_Leather_B1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In8_J:MI_Cabin_Plastic_A_008_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In5_sti_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In4_J:MI_Logo_008_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In3_J:MI_1355060001_004_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In10_Glass_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In11_J:MI_Exhaust1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light_J:MI_Light_010_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light10_J:MI_Logo_A_002_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light3_red_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light5_J:MI_Rim_002_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light6_J:MI_Plastic1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Hood_101_001_SK_Hood_101_MI_Exhaust_013_J:MI_Engine1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_002_J:MI_Mirror_004_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Light_F_101_SM_Light_F_101_MI_Glass_Light_002_orange_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Fender_F_101_SM_Fender_F_101_MI_Logo_013_J:MI_Grid_A1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_015_J:MI_Grid_B1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_020_J:malla_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_017_J:MI_Cabin_Grid_C1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_011_J:carpet_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_007_J:MI_Dashboard1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:Ani_Wheel_BL69_J:MI_ChangeA_Brake1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.865,
+       0,
+       -0.92
+      ],
+      "max": [
+       0.865,
+       4.499,
+       0.92
+      ],
+      "size": [
+       1.731,
+       4.499,
+       1.84
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       2.25,
+       0
+      ]
+     },
+     "sha256": "3cce0b04408b2f20457bbbf5354296d5c0763d4d1fc3ba62c249d56068622c86"
+    },
+    {
+     "level": 1,
+     "file": "jeep-wrangler--gen3.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-wrangler--gen3.medium.glb",
+     "bytes": 3179904,
+     "triangles": 78936,
+     "sourceTriangles": 193111,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust1_J:MI_Cabin1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust2_J:MI_Cabin_Leather_A1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust3_J:MI_Cabin_Leather_C1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust4_J:MI_Cabin_Leather_B1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In8_J:MI_Cabin_Plastic_A_008_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In5_sti_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In4_J:MI_Logo_008_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In3_J:MI_1355060001_004_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In10_Glass_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In11_J:MI_Exhaust1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light_J:MI_Light_010_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light10_J:MI_Logo_A_002_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light3_red_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light5_J:MI_Rim_002_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light6_J:MI_Plastic1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Hood_101_001_SK_Hood_101_MI_Exhaust_013_J:MI_Engine1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_002_J:MI_Mirror_004_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Light_F_101_SM_Light_F_101_MI_Glass_Light_002_orange_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Fender_F_101_SM_Fender_F_101_MI_Logo_013_J:MI_Grid_A1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_015_J:MI_Grid_B1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_020_J:malla_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_017_J:MI_Cabin_Grid_C1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_011_J:carpet_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_007_J:MI_Dashboard1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:Ani_Wheel_BL69_J:MI_ChangeA_Brake1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.865,
+       0.008,
+       -0.919
+      ],
+      "max": [
+       0.865,
+       4.494,
+       0.919
+      ],
+      "size": [
+       1.731,
+       4.486,
+       1.837
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       2.251,
+       0
+      ]
+     },
+     "sha256": "fb9e9c8af4e8c455095d6af44f7a88308f16d000200204efe47efa7a23aba4f0"
+    },
+    {
+     "level": 2,
+     "file": "jeep-wrangler--gen3.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/jeep-wrangler--gen3.low.glb",
+     "bytes": 2257332,
+     "triangles": 53669,
+     "sourceTriangles": 78936,
+     "primitives": 18,
+     "nodes": [
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust1_J:MI_Cabin1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust2_J:MI_Cabin_Leather_A1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust3_J:MI_Cabin_Leather_C1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Body_Bones_101_001_SK_Body_Bones_101_MI_Exhaust4_J:MI_Cabin_Leather_B1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In8_J:MI_Cabin_Plastic_A_008_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In5_sti_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In4_J:MI_Logo_008_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In3_J:MI_1355060001_004_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In10_Glass_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Door_BL_101_001_SK_Door_BL_101_MI_Glass_In11_J:MI_Exhaust1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light_J:MI_Light_010_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light3_red_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light5_J:MI_Rim_002_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light6_J:MI_Plastic1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SK_Hood_101_001_SK_Hood_101_MI_Exhaust_013_J:MI_Engine1_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_020_J:malla_0",
+       "role": "other"
+      },
+      {
+       "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_011_J:carpet_0",
+       "role": "other"
+      },
+      {
+       "name": "J:Ani_Wheel_BL69_J:MI_ChangeA_Brake1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.865,
+       0,
+       -0.919
+      ],
+      "max": [
+       0.855,
+       4.473,
+       0.919
+      ],
+      "size": [
+       1.72,
+       4.473,
+       1.837
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.005,
+       2.237,
+       0
+      ]
+     },
+     "sha256": "e5327ff20e2cecd64ae7ca8be2266fb8f2e22c3aed227de29f3ae751d380e4c2"
+    }
+   ]
+  },
+  {
    "id": "seat-ibiza--single-a",
    "kind": "vehicle",
    "car": "Seat Ibiza",
@@ -13376,7 +14070,7 @@
        0
       ]
      },
-     "sha256": "1164d37973ac7b134ea953b7eb41c58345869de2974973ba7800b834877b87c9"
+     "sha256": "cdf1c3ea447c8720d291547d98800d544b944919b4a1a6f0f30dc3e119bb2b2b"
     },
     {
      "level": 1,
@@ -13497,7 +14191,7 @@
        0
       ]
      },
-     "sha256": "d33320c396e2b154ec936989b99ce40a48feb3dd9c6c2e14282a1f2d4eeac3d4"
+     "sha256": "5401e1f7db1cc0f69f1bf42e5ca3952045f9faeca376311bd15bb0a522f70f76"
     },
     {
      "level": 2,
@@ -13618,7 +14312,7 @@
        0
       ]
      },
-     "sha256": "aeda67597a027ea7f75a51545c6f14273fde8cf1bc9df136f7b94523e0db55d2"
+     "sha256": "a918b255799087552e0a136f0898f48862ade621707e73d0448a19abc8e1bdd1"
     }
    ]
   },
@@ -14703,6 +15397,187 @@
       ]
      },
      "sha256": "99487d9be5ad49f3de4c18ade411183c9ddf967d3d6431f04ecf7f817deb6e6f"
+    }
+   ]
+  },
+  {
+   "id": "kia-soul--single",
+   "kind": "vehicle",
+   "car": "Kia Soul",
+   "tier": "main",
+   "generation": "single",
+   "years": "2022-2022",
+   "generationSource": "source page: \"2022 Kia Soul GT-Line Detailed exterior with full materials. Interior quality left to be desired. ![https://media.ed.edmunds-media.com/kia/soul/2022/oem/2022_ki\"",
+   "render": "renders/kia-soul--single_hero.jpg",
+   "interiorRender": "renders/kia-soul--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/b53651656ba24582a3777c790e74741c",
+   "sha256": "3ccac7629ad3fb7587569b4b590bec89a644fb8f9335e114037d2e05abcd64c4",
+   "full": {
+    "file": "kia-soul--single.full.glb",
+    "bytes": 16640832,
+    "sha256": "3ccac7629ad3fb7587569b4b590bec89a644fb8f9335e114037d2e05abcd64c4"
+   },
+   "attribution": "\"2022 Kia Soul GT-Line\" (https://sketchfab.com/models/b53651656ba24582a3777c790e74741c) by twr422, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "b53651656ba24582a3777c790e74741c",
+    "url": "https://sketchfab.com/models/b53651656ba24582a3777c790e74741c",
+    "author": "twr422",
+    "name": "2022 Kia Soul GT-Line",
+    "bytes": 20153104,
+    "triangles": 194030,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "kia-soul--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/kia-soul--single.high.glb",
+     "bytes": 3545828,
+     "triangles": 96183,
+     "sourceTriangles": 194030,
+     "primitives": 3,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.088,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.088,
+       1.784,
+       2.25
+      ],
+      "size": [
+       2.177,
+       1.784,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.892,
+       0
+      ]
+     },
+     "sha256": "9f04e9a8a99eb90309987891d19c7abb04011f06cbcad1aad65ef39566cdfc4c"
+    },
+    {
+     "level": 1,
+     "file": "kia-soul--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/kia-soul--single.medium.glb",
+     "bytes": 1630356,
+     "triangles": 31155,
+     "sourceTriangles": 96183,
+     "primitives": 3,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.088,
+       0.017,
+       -2.25
+      ],
+      "max": [
+       1.088,
+       1.782,
+       2.248
+      ],
+      "size": [
+       2.177,
+       1.765,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.9,
+       -0.001
+      ]
+     },
+     "sha256": "55d85b3ff1725ada2ca6f135148d71841e6e75c43570371b56b5e01aaa1946c3"
+    },
+    {
+     "level": 2,
+     "file": "kia-soul--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/kia-soul--single.low.glb",
+     "bytes": 1386776,
+     "triangles": 23976,
+     "sourceTriangles": 31155,
+     "primitives": 3,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.088,
+       0,
+       -2.238
+      ],
+      "max": [
+       1.088,
+       1.765,
+       2.245
+      ],
+      "size": [
+       2.177,
+       1.765,
+       4.482
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.882,
+       0.004
+      ]
+     },
+     "sha256": "666d3500aa4e8ba42e06ebe3287c28fc956a5ab0feef7294ca28c7d9a839415a"
     }
    ]
   },
@@ -16808,7 +17683,7 @@
        -0.085
       ]
      },
-     "sha256": "46d0be490927936366472ce38bb59c3780f39a069a44973f980cdda8212f15e3"
+     "sha256": "c9a049fc4a797fce3347416cc79305860197af1be0ba99232134200be138c99a"
     }
    ]
   },

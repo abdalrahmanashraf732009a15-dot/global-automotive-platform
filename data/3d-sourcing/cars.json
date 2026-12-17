@@ -1527,7 +1527,7 @@
   "must": [
    [
     "skoda",
-    "škoda"
+    "\u0161koda"
    ],
    [
     "octavia"
@@ -2077,7 +2077,9 @@
     "2008"
    ]
   ],
-  "queries": [],
+  "queries": [
+   "Peugeot 2008"
+  ],
   "priority": 187,
   "egyptRank": 96
  },
@@ -2092,7 +2094,7 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "c3"
@@ -2418,7 +2420,7 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "2cv"
@@ -8414,7 +8416,9 @@
     "2002"
    ]
   ],
-  "queries": [],
+  "queries": [
+   "BMW 2002"
+  ],
   "priority": 467,
   "egyptRank": null
  },
@@ -9745,7 +9749,7 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "c1"
@@ -9768,7 +9772,7 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "c4"
@@ -9791,7 +9795,7 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "c5"
@@ -9817,7 +9821,7 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "ds3"
@@ -9840,7 +9844,7 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "ami"
@@ -10648,7 +10652,7 @@
   "must": [
    [
     "skoda",
-    "škoda"
+    "\u0161koda"
    ],
    [
     "superb"
@@ -10671,7 +10675,7 @@
   "must": [
    [
     "skoda",
-    "škoda"
+    "\u0161koda"
    ],
    [
     "fabia"
@@ -11359,7 +11363,7 @@
   "must": [
    [
     "citroen",
-    "citroën"
+    "citro\u00ebn"
    ],
    [
     "berlingo"
@@ -12061,7 +12065,7 @@
   "must": [
    [
     "skoda",
-    "škoda"
+    "\u0161koda"
    ],
    [
     "felicia"

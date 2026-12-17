@@ -266,6 +266,32 @@
   "search": "https://sketchfab.com/search?type=models&q=Maruti%20Suzuki%20Wagon%20R&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Opel Corsa",
+  "id": "opel-corsa",
+  "tier": "main",
+  "rank": 60,
+  "egyptRank": 99,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 15,
+   "textured": 5,
+   "dated": 12,
+   "underCap": 14
+  },
+  "examined": 1,
+  "breakdown": {
+   "geometry only, no textures": 1
+  },
+  "sample": [
+   {
+    "name": "Opel Corsa 5-door D 2006-2014",
+    "reason": "geometry only: 4 textures, 0 textured materials"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Opel%20Corsa&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Volkswagen T-Roc",
   "id": "volkswagen-t-roc",
   "tier": "main",
@@ -418,6 +444,43 @@
   "search": "https://sketchfab.com/search?type=models&q=Lada%20Niva&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Peugeot 2008",
+  "id": "peugeot-2008",
+  "tier": "main",
+  "rank": 87,
+  "egyptRank": 96,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 12,
+   "textured": 10,
+   "dated": 12,
+   "underCap": 10
+  },
+  "examined": 8,
+  "breakdown": {
+   "other": 3,
+   "scan or non-stock subject": 1,
+   "source is a different generation than the row": 1,
+   "same generation already accepted for this car": 3
+  },
+  "sample": [
+   {
+    "name": "2008 Peugeot 307",
+    "reason": "name mismatch: source is a Peugeot 307; the 2008 in the title is the model year, the row is the 2008 crossover"
+   },
+   {
+    "name": "Peugeot 2008 MK1 2013-2019",
+    "reason": "broken geometry: the render shows a distorted box, not a car"
+   },
+   {
+    "name": "3D Scanned Peugeot 2008 (2016) [Free]",
+    "reason": "photogrammetry scan / rusty or abandoned subject, not a stock 3D model"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Peugeot%202008&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Changan UNI-T",
   "id": "changan-uni-t",
   "tier": "main",
@@ -568,6 +631,41 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Hindustan%20Ambassador&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda 323",
+  "id": "mazda-323",
+  "tier": "main",
+  "rank": 105,
+  "egyptRank": 117,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 13,
+   "textured": 9,
+   "dated": 8,
+   "underCap": 8
+  },
+  "examined": 6,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 2,
+   "no model year or generation code on the source page": 4
+  },
+  "sample": [
+   {
+    "name": "Mazda 323",
+    "reason": "modified: oversized aftermarket wheels"
+   },
+   {
+    "name": "Mazda_323",
+    "reason": "generation ambiguous: the source page states no model year and no generation/chassis code"
+   },
+   {
+    "name": "Mazda 323F BG",
+    "reason": "generation ambiguous: the source page states no model year and no generation/chassis code"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20323&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Mitsubishi Lancer",
@@ -3537,6 +3635,63 @@
   "search": "https://sketchfab.com/search?type=models&q=Fiat%20127&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Honda Civic EK",
+  "id": "honda-civic-ek",
+  "tier": "enthusiast",
+  "rank": 1004,
+  "egyptRank": 114,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 9,
+   "textured": 7,
+   "dated": 4,
+   "underCap": 8
+  },
+  "examined": 2,
+  "breakdown": {
+   "livery, sponsor marks or race car": 1,
+   "modified or performance variant, not the stock car": 1
+  },
+  "sample": [
+   {
+    "name": "Honda Civic Ferio EK 2000",
+    "reason": "livery / sponsor / decal names in the mesh"
+   },
+   {
+    "name": "Honda Civic TypeR FK8 Vaho 2018 | www.vecarz.com",
+    "reason": "performance or modified variant, not the stock car"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20Civic%20EK&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Honda Civic EG",
+  "id": "honda-civic-eg",
+  "tier": "enthusiast",
+  "rank": 1005,
+  "egyptRank": 114,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 13,
+   "textured": 9,
+   "dated": 6,
+   "underCap": 12
+  },
+  "examined": 1,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 1
+  },
+  "sample": [
+   {
+    "name": "Honda Civic TypeR FK8 Vaho 2018 | www.vecarz.com",
+    "reason": "performance or modified variant, not the stock car"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20Civic%20EG&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Toyota Corolla AE101",
   "id": "toyota-corolla-ae101",
   "tier": "enthusiast",
@@ -3934,6 +4089,32 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20Colt&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Honda Civic EF",
+  "id": "honda-civic-ef",
+  "tier": "enthusiast",
+  "rank": 1030,
+  "egyptRank": 114,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 8,
+   "textured": 6,
+   "dated": 3,
+   "underCap": 7
+  },
+  "examined": 1,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 1
+  },
+  "sample": [
+   {
+    "name": "Honda Civic TypeR FK8 Vaho 2018 | www.vecarz.com",
+    "reason": "performance or modified variant, not the stock car"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20Civic%20EF&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Toyota Corolla AE111",

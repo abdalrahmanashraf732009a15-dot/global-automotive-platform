@@ -223,3 +223,23 @@ viewer whose interior surfaces are lit from inside. The other four are settled.
 The M4 and Hilux keep only 43% and 28% of their interior triangles and still read as intact,
 which is the useful lesson: triangle share is not the measure of whether an interior can be
 edited. The seats and dashboard that survive are the ones the camera sees.
+
+## Where a model file lives: the manifest contract (17 Dec 2026)
+
+The catalogue will reach 2-3 GB of LODs, which cannot live in git, so the studio no longer
+assumes a model is a file under `apps/web/public/models`. The manifest carries the location:
+
+- `baseUrl` at the root is an optional prefix (Hugging Face hosting, not a paid CDN). With
+  no `baseUrl` the files resolve under `/models/` exactly as before, so the handful of
+  models already committed keep working unchanged.
+- An entry may carry `url` instead of relying on `file` + `baseUrl`; an absolute entry url
+  wins over the prefix.
+- `sha256` and the licence record ride along on the entry and are passed through untouched.
+
+`assetUrl(entry, manifest)` in `apps/web/src/lib/asset-manifest.ts` is the single place that
+decides the URL, and the studio viewer asks it before loading. No host is hardcoded in the
+app: the sourcing agent owns the manifest, the studio owns reading it. A relative `url` is
+refused at parse time so a typo cannot silently become a local path.
+
+Still assuming a local path: `MeasureRunner` (the measurement harness), which fetches the
+committed coupe on purpose. It is not the studio viewer and is left as it is.

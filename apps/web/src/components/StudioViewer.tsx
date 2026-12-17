@@ -9,7 +9,13 @@ import {
   resolveCamera,
   type CameraPresetCode,
 } from '@/lib/camera-presets';
-import { findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
+import {
+  assetUrl,
+  findVehicle,
+  loadAssetManifest,
+  lodFor,
+  type AssetBounds,
+} from '@/lib/asset-manifest';
 import {
   BODY_PAINTS,
   EXPOSURE_DEFAULT,
@@ -599,7 +605,19 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       if (window.__studio) window.__studio.inFlight = R.current.inFlight;
       const t0 = performance.now();
       const LOD_NAMES = ['high', 'medium', 'low'] as const;
-      const url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
+      /* The manifest owns where a model lives: an absolute url, or a file under its
+         baseUrl, or - when the manifest does not describe this model - the local
+         convention the committed models use. No host is assumed here. */
+      let url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
+      try {
+        const manifest = await loadAssetManifest();
+        const vehicle = findVehicle(manifest, model);
+        const level = effLod === 1 || effLod === 2 ? effLod : 0;
+        const entry = vehicle ? lodFor(vehicle, level) : undefined;
+        if (entry) url = assetUrl(entry, manifest);
+      } catch {
+        /* no manifest, or it does not describe this model: keep the local path */
+      }
       let loaded;
       try {
         setLoadError(null);

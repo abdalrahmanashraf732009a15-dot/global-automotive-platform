@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 63,
+ "count": 66,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -28353,6 +28353,1415 @@
       ]
      },
      "sha256": "abd83868434cd36a2ea01ac6c8925a6241ccd3cda8fc77c4f58daa830d2dcfeb"
+    }
+   ]
+  },
+  {
+   "id": "chevrolet-equinox--single",
+   "kind": "vehicle",
+   "car": "Chevrolet Equinox",
+   "make": "chevrolet",
+   "model": "Equinox",
+   "tier": "main",
+   "generation": "single",
+   "years": "2017-2018",
+   "generationSource": "source page: \"2018 Chevrolet Equinox Premier The 2018 Chevrolet Equinox Premier is the range-topping flagship trim of this generation of the Equinox, which made its official \"",
+   "render": "renders/chevrolet-equinox--single_hero.jpg",
+   "interiorRender": "renders/chevrolet-equinox--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/f71a75f282fb4f77a2f8c0b615326c40",
+   "sha256": "c386fb5e697822ee7e67525c4ac7626fcd2f9753f58d3b88c66ac383d55ca8a8",
+   "full": {
+    "file": "chevrolet-equinox--single.full.glb",
+    "bytes": 32228500,
+    "sha256": "c386fb5e697822ee7e67525c4ac7626fcd2f9753f58d3b88c66ac383d55ca8a8"
+   },
+   "attribution": "\"2018 Chevrolet Equinox Premier\" (https://sketchfab.com/models/f71a75f282fb4f77a2f8c0b615326c40) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "f71a75f282fb4f77a2f8c0b615326c40",
+    "url": "https://sketchfab.com/models/f71a75f282fb4f77a2f8c0b615326c40",
+    "author": "tangwang920",
+    "name": "2018 Chevrolet Equinox Premier",
+    "bytes": 33663768,
+    "triangles": 296126,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "chevrolet-equinox--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/chevrolet-equinox--single.high.glb",
+     "bytes": 5519248,
+     "triangles": 148029,
+     "sourceTriangles": 296126,
+     "primitives": 48,
+     "nodes": [
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_150",
+       "role": "other"
+      },
+      {
+       "name": "Object_153",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_164",
+       "role": "other"
+      },
+      {
+       "name": "Object_166",
+       "role": "other"
+      },
+      {
+       "name": "Object_175",
+       "role": "other"
+      },
+      {
+       "name": "Object_177",
+       "role": "other"
+      },
+      {
+       "name": "Object_187",
+       "role": "other"
+      },
+      {
+       "name": "Object_190",
+       "role": "other"
+      },
+      {
+       "name": "Object_193",
+       "role": "other"
+      },
+      {
+       "name": "Object_196",
+       "role": "other"
+      },
+      {
+       "name": "Object_212",
+       "role": "other"
+      },
+      {
+       "name": "Object_239",
+       "role": "other"
+      },
+      {
+       "name": "Object_245",
+       "role": "other"
+      },
+      {
+       "name": "Object_248",
+       "role": "other"
+      },
+      {
+       "name": "Object_251",
+       "role": "other"
+      },
+      {
+       "name": "Object_254",
+       "role": "other"
+      },
+      {
+       "name": "Object_270",
+       "role": "other"
+      },
+      {
+       "name": "Object_276",
+       "role": "other"
+      },
+      {
+       "name": "Object_282",
+       "role": "other"
+      },
+      {
+       "name": "Object_288",
+       "role": "other"
+      },
+      {
+       "name": "Object_345",
+       "role": "other"
+      },
+      {
+       "name": "Object_354",
+       "role": "other"
+      },
+      {
+       "name": "Object_366",
+       "role": "other"
+      },
+      {
+       "name": "Object_375",
+       "role": "other"
+      },
+      {
+       "name": "Object_378",
+       "role": "other"
+      },
+      {
+       "name": "Object_381",
+       "role": "other"
+      },
+      {
+       "name": "Object_387",
+       "role": "other"
+      },
+      {
+       "name": "Object_396",
+       "role": "other"
+      },
+      {
+       "name": "Object_399",
+       "role": "other"
+      },
+      {
+       "name": "Object_422",
+       "role": "other"
+      },
+      {
+       "name": "Object_446",
+       "role": "other"
+      },
+      {
+       "name": "Object_449",
+       "role": "other"
+      },
+      {
+       "name": "Object_452",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.039,
+       0.003,
+       -2.285
+      ],
+      "max": [
+       1.039,
+       1.673,
+       2.285
+      ],
+      "size": [
+       2.077,
+       1.67,
+       4.57
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.838,
+       0
+      ]
+     },
+     "sha256": "c45d7b2f4d0eddcd308bbd28fe0f9ab3fe974ebbff99daa9b2fcb79300979756"
+    },
+    {
+     "level": 1,
+     "file": "chevrolet-equinox--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/chevrolet-equinox--single.medium.glb",
+     "bytes": 3067028,
+     "triangles": 55534,
+     "sourceTriangles": 148029,
+     "primitives": 48,
+     "nodes": [
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_150",
+       "role": "other"
+      },
+      {
+       "name": "Object_153",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_164",
+       "role": "other"
+      },
+      {
+       "name": "Object_166",
+       "role": "other"
+      },
+      {
+       "name": "Object_175",
+       "role": "other"
+      },
+      {
+       "name": "Object_177",
+       "role": "other"
+      },
+      {
+       "name": "Object_187",
+       "role": "other"
+      },
+      {
+       "name": "Object_190",
+       "role": "other"
+      },
+      {
+       "name": "Object_193",
+       "role": "other"
+      },
+      {
+       "name": "Object_196",
+       "role": "other"
+      },
+      {
+       "name": "Object_212",
+       "role": "other"
+      },
+      {
+       "name": "Object_239",
+       "role": "other"
+      },
+      {
+       "name": "Object_245",
+       "role": "other"
+      },
+      {
+       "name": "Object_248",
+       "role": "other"
+      },
+      {
+       "name": "Object_251",
+       "role": "other"
+      },
+      {
+       "name": "Object_254",
+       "role": "other"
+      },
+      {
+       "name": "Object_270",
+       "role": "other"
+      },
+      {
+       "name": "Object_276",
+       "role": "other"
+      },
+      {
+       "name": "Object_282",
+       "role": "other"
+      },
+      {
+       "name": "Object_288",
+       "role": "other"
+      },
+      {
+       "name": "Object_345",
+       "role": "other"
+      },
+      {
+       "name": "Object_354",
+       "role": "other"
+      },
+      {
+       "name": "Object_366",
+       "role": "other"
+      },
+      {
+       "name": "Object_375",
+       "role": "other"
+      },
+      {
+       "name": "Object_378",
+       "role": "other"
+      },
+      {
+       "name": "Object_381",
+       "role": "other"
+      },
+      {
+       "name": "Object_387",
+       "role": "other"
+      },
+      {
+       "name": "Object_396",
+       "role": "other"
+      },
+      {
+       "name": "Object_399",
+       "role": "other"
+      },
+      {
+       "name": "Object_422",
+       "role": "other"
+      },
+      {
+       "name": "Object_446",
+       "role": "other"
+      },
+      {
+       "name": "Object_449",
+       "role": "other"
+      },
+      {
+       "name": "Object_452",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.038,
+       0,
+       -2.284
+      ],
+      "max": [
+       1.038,
+       1.666,
+       2.285
+      ],
+      "size": [
+       2.077,
+       1.666,
+       4.569
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.833,
+       0
+      ]
+     },
+     "sha256": "c14c0400079375ed0906b6ee8e30322dc3367108132e76a3b72a027a90fc29a3"
+    },
+    {
+     "level": 2,
+     "file": "chevrolet-equinox--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/chevrolet-equinox--single.low.glb",
+     "bytes": 1845132,
+     "triangles": 22663,
+     "sourceTriangles": 55534,
+     "primitives": 48,
+     "nodes": [
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_150",
+       "role": "other"
+      },
+      {
+       "name": "Object_153",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_164",
+       "role": "other"
+      },
+      {
+       "name": "Object_166",
+       "role": "other"
+      },
+      {
+       "name": "Object_175",
+       "role": "other"
+      },
+      {
+       "name": "Object_177",
+       "role": "other"
+      },
+      {
+       "name": "Object_187",
+       "role": "other"
+      },
+      {
+       "name": "Object_190",
+       "role": "other"
+      },
+      {
+       "name": "Object_193",
+       "role": "other"
+      },
+      {
+       "name": "Object_196",
+       "role": "other"
+      },
+      {
+       "name": "Object_212",
+       "role": "other"
+      },
+      {
+       "name": "Object_239",
+       "role": "other"
+      },
+      {
+       "name": "Object_245",
+       "role": "other"
+      },
+      {
+       "name": "Object_248",
+       "role": "other"
+      },
+      {
+       "name": "Object_251",
+       "role": "other"
+      },
+      {
+       "name": "Object_254",
+       "role": "other"
+      },
+      {
+       "name": "Object_270",
+       "role": "other"
+      },
+      {
+       "name": "Object_276",
+       "role": "other"
+      },
+      {
+       "name": "Object_282",
+       "role": "other"
+      },
+      {
+       "name": "Object_288",
+       "role": "other"
+      },
+      {
+       "name": "Object_345",
+       "role": "other"
+      },
+      {
+       "name": "Object_354",
+       "role": "other"
+      },
+      {
+       "name": "Object_366",
+       "role": "other"
+      },
+      {
+       "name": "Object_375",
+       "role": "other"
+      },
+      {
+       "name": "Object_378",
+       "role": "other"
+      },
+      {
+       "name": "Object_381",
+       "role": "other"
+      },
+      {
+       "name": "Object_387",
+       "role": "other"
+      },
+      {
+       "name": "Object_396",
+       "role": "other"
+      },
+      {
+       "name": "Object_399",
+       "role": "other"
+      },
+      {
+       "name": "Object_422",
+       "role": "other"
+      },
+      {
+       "name": "Object_446",
+       "role": "other"
+      },
+      {
+       "name": "Object_449",
+       "role": "other"
+      },
+      {
+       "name": "Object_452",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.038,
+       0,
+       -2.283
+      ],
+      "max": [
+       1.037,
+       1.666,
+       2.283
+      ],
+      "size": [
+       2.075,
+       1.666,
+       4.566
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.833,
+       0
+      ]
+     },
+     "sha256": "46b737d6f9747f39dfd37eb0be81ec9aae514f15b469fa5d7996b2d5ebd1212e"
+    }
+   ]
+  },
+  {
+   "id": "toyota-highlander--single",
+   "kind": "vehicle",
+   "car": "Toyota Highlander",
+   "make": "toyota",
+   "model": "Highlander",
+   "tier": "main",
+   "generation": "single",
+   "years": "2020-2020",
+   "generationSource": "source page: \"Toyota Highlander 2020 Toyota Highlander 2020 \"",
+   "render": "renders/toyota-highlander--single_hero.jpg",
+   "interiorRender": "renders/toyota-highlander--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/ff144d062f244a3ebfae71bc2a41564b",
+   "sha256": "c8b2eb4068887241f0e37c7103cb15343f7a95a6693af9ff8f3fdfcaefe43978",
+   "full": {
+    "file": "toyota-highlander--single.full.glb",
+    "bytes": 16062388,
+    "sha256": "c8b2eb4068887241f0e37c7103cb15343f7a95a6693af9ff8f3fdfcaefe43978"
+   },
+   "attribution": "\"Toyota Highlander 2020\" (https://sketchfab.com/models/ff144d062f244a3ebfae71bc2a41564b) by ItsDiyor, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "ff144d062f244a3ebfae71bc2a41564b",
+    "url": "https://sketchfab.com/models/ff144d062f244a3ebfae71bc2a41564b",
+    "author": "ItsDiyor",
+    "name": "Toyota Highlander 2020",
+    "bytes": 20460640,
+    "triangles": 200288,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "toyota-highlander--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-highlander--single.high.glb",
+     "bytes": 3302744,
+     "triangles": 99787,
+     "sourceTriangles": 200288,
+     "primitives": 5,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.992,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.992,
+       1.607,
+       2.25
+      ],
+      "size": [
+       1.984,
+       1.607,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.803,
+       0
+      ]
+     },
+     "sha256": "5e7c869b3bce51b79b7a92cce367906c608eacd1b0b04cf8ef9651966500f59b"
+    },
+    {
+     "level": 1,
+     "file": "toyota-highlander--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-highlander--single.medium.glb",
+     "bytes": 1398668,
+     "triangles": 29931,
+     "sourceTriangles": 99787,
+     "primitives": 5,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.992,
+       0.002,
+       -2.249
+      ],
+      "max": [
+       0.992,
+       1.607,
+       2.25
+      ],
+      "size": [
+       1.984,
+       1.604,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.805,
+       0.001
+      ]
+     },
+     "sha256": "7f9aeef5a151f9386330727631d169f56db660900a57191621b6ce5297972728"
+    },
+    {
+     "level": 2,
+     "file": "toyota-highlander--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-highlander--single.low.glb",
+     "bytes": 933524,
+     "triangles": 16287,
+     "sourceTriangles": 29931,
+     "primitives": 5,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.992,
+       0.042,
+       -2.244
+      ],
+      "max": [
+       0.992,
+       1.604,
+       2.237
+      ],
+      "size": [
+       1.983,
+       1.562,
+       4.481
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.823,
+       -0.003
+      ]
+     },
+     "sha256": "e39253bf6139cabcd2aaa3b35554c6d3ad4b38e1d6c0d1e843a2ab7a1038cf66"
+    }
+   ]
+  },
+  {
+   "id": "byd-dolphin--single",
+   "kind": "vehicle",
+   "car": "BYD Dolphin",
+   "make": "byd",
+   "model": "Dolphin",
+   "tier": "main",
+   "generation": "single",
+   "years": "2021-2021",
+   "generationSource": "source page: \"2021 BYD Dolphin EV The 2021 BYD Dolphin EV is the first model of BYD's Ocean Series, as well as the world's first mass-produced all-electric compact vehicle bu\"",
+   "render": "renders/byd-dolphin--single_hero.jpg",
+   "interiorRender": "renders/byd-dolphin--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/3e5b4885b72e4fc9ba9620d93a04264b",
+   "sha256": "dca5de84a84a317b886f77ac4935899e4bc5b780216580567f406f103a5188bc",
+   "full": {
+    "file": "byd-dolphin--single.full.glb",
+    "bytes": 34246344,
+    "sha256": "dca5de84a84a317b886f77ac4935899e4bc5b780216580567f406f103a5188bc"
+   },
+   "attribution": "\"2021 BYD Dolphin EV\" (https://sketchfab.com/models/3e5b4885b72e4fc9ba9620d93a04264b) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "3e5b4885b72e4fc9ba9620d93a04264b",
+    "url": "https://sketchfab.com/models/3e5b4885b72e4fc9ba9620d93a04264b",
+    "author": "tangwang920",
+    "name": "2021 BYD Dolphin EV",
+    "bytes": 34246344,
+    "triangles": 434095,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "byd-dolphin--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/byd-dolphin--single.high.glb",
+     "bytes": 7307728,
+     "triangles": 149312,
+     "sourceTriangles": 434095,
+     "primitives": 28,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_70",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_76",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_91",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_103",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.146,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.146,
+       1.738,
+       2.249
+      ],
+      "size": [
+       2.292,
+       1.738,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.869,
+       0
+      ]
+     },
+     "sha256": "ae2e2bc2e17b703ad119b401727e6c6d178223568d140b833964caaaae0f8dde"
+    },
+    {
+     "level": 1,
+     "file": "byd-dolphin--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/byd-dolphin--single.medium.glb",
+     "bytes": 5150004,
+     "triangles": 83716,
+     "sourceTriangles": 149312,
+     "primitives": 28,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_70",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_76",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_91",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_103",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.14,
+       0,
+       -2.243
+      ],
+      "max": [
+       1.14,
+       1.738,
+       2.242
+      ],
+      "size": [
+       2.28,
+       1.738,
+       4.485
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.869,
+       -0.001
+      ]
+     },
+     "sha256": "d5e8b2dae1c03dd30dd53e2a7128cf9cf5f744a856ccf5b8e780b49809cbaff5"
+    },
+    {
+     "level": 2,
+     "file": "byd-dolphin--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/byd-dolphin--single.low.glb",
+     "bytes": 4796452,
+     "triangles": 80996,
+     "sourceTriangles": 83716,
+     "primitives": 27,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_70",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_76",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_103",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.14,
+       0,
+       -2.242
+      ],
+      "max": [
+       1.14,
+       1.738,
+       2.242
+      ],
+      "size": [
+       2.28,
+       1.738,
+       4.485
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.869,
+       0
+      ]
+     },
+     "sha256": "fb18ea5a6ac9b8a372ded86c4a61319c89b61d30e73ce8ceeff65cf604f00bac"
     }
    ]
   }

@@ -286,6 +286,32 @@
   "search": "https://sketchfab.com/search?type=models&q=Toyota%20Yaris&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Toyota Tacoma",
+  "id": "toyota-tacoma",
+  "tier": "main",
+  "rank": 23,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 10,
+   "textured": 5,
+   "dated": 4,
+   "underCap": 9
+  },
+  "examined": 1,
+  "breakdown": {
+   "other": 1
+  },
+  "sample": [
+   {
+    "name": "2019 Toyota Tacoma",
+    "reason": "wireframe/line geometry in the model (2511 non-triangle primitives), renders with a mesh overlay"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Tacoma&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Mazda CX-5",
   "id": "mazda-cx-5",
   "tier": "main",
@@ -303,6 +329,58 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Mazda%20CX-5&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan Rogue",
+  "id": "nissan-rogue",
+  "tier": "main",
+  "rank": 26,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 4,
+   "textured": 3,
+   "dated": 3,
+   "underCap": 3
+  },
+  "examined": 1,
+  "breakdown": {
+   "other": 1
+  },
+  "sample": [
+   {
+    "name": "2023 Nissan Rogue",
+    "reason": "damaged/deformed body (crumpled roof) and a floor plane baked into the model"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20Rogue&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Hyundai Santa Fe",
+  "id": "hyundai-santa-fe",
+  "tier": "main",
+  "rank": 27,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 14,
+   "textured": 8,
+   "dated": 8,
+   "underCap": 11
+  },
+  "examined": 1,
+  "breakdown": {
+   "other": 1
+  },
+  "sample": [
+   {
+    "name": "Hyundai Santa-Fe 2024 MX5 USA",
+    "reason": "wireframe/line geometry in the model (2 non-triangle primitives), renders with a mesh overlay"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Hyundai%20Santa%20Fe&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Changan CS75 Plus",

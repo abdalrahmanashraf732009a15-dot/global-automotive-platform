@@ -8,10 +8,10 @@
   "status": "not found",
   "reason": "every candidate is undated, so its generation cannot be verified",
   "pool": {
-   "total": 1,
-   "textured": 1,
+   "total": 8,
+   "textured": 5,
    "dated": 0,
-   "underCap": 1
+   "underCap": 7
   },
   "examined": 0,
   "breakdown": {},
@@ -57,18 +57,37 @@
   "search": "https://sketchfab.com/search?type=models&q=BYD%20Song%20Plus&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Toyota Yaris",
+  "id": "toyota-yaris",
+  "tier": "main",
+  "rank": 22,
+  "egyptRank": 111,
+  "status": "not found",
+  "reason": "candidate filtered before any download (13 textured, 11 dated, 16 under the cap)",
+  "pool": {
+   "total": 17,
+   "textured": 13,
+   "dated": 11,
+   "underCap": 16
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Yaris&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Mazda CX-5",
   "id": "mazda-cx-5",
   "tier": "main",
   "rank": 25,
   "egyptRank": null,
   "status": "not found",
-  "reason": "candidate filtered before any download (1 textured, 1 dated, 0 under the cap)",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 1 under the cap)",
   "pool": {
-   "total": 1,
+   "total": 2,
    "textured": 1,
    "dated": 1,
-   "underCap": 0
+   "underCap": 1
   },
   "examined": 0,
   "breakdown": {},
@@ -103,34 +122,15 @@
   "status": "not found",
   "reason": "every candidate is undated, so its generation cannot be verified",
   "pool": {
-   "total": 1,
-   "textured": 1,
+   "total": 2,
+   "textured": 2,
    "dated": 0,
-   "underCap": 1
+   "underCap": 2
   },
   "examined": 0,
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Geely%20Xingyue%20L&downloadable=true&sort_by=-likeCount"
- },
- {
-  "car": "Honda HR-V",
-  "id": "honda-hr-v",
-  "tier": "main",
-  "rank": 38,
-  "egyptRank": null,
-  "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
-  "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
-   "underCap": 0
-  },
-  "examined": 0,
-  "breakdown": {},
-  "sample": [],
-  "search": "https://sketchfab.com/search?type=models&q=Honda%20HR-V&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Chery Tiggo 8",
@@ -190,6 +190,25 @@
   "search": "https://sketchfab.com/search?type=models&q=GAC%20Aion%20Y&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "BMW 3 Series",
+  "id": "bmw-3-series",
+  "tier": "main",
+  "rank": 43,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (9 textured, 11 dated, 11 under the cap)",
+  "pool": {
+   "total": 17,
+   "textured": 9,
+   "dated": 11,
+   "underCap": 11
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BMW%203%20Series&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Mercedes-Benz C-Class",
   "id": "mercedes-benz-c-class",
   "tier": "main",
@@ -215,36 +234,17 @@
   "rank": 47,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 3 under the cap)",
   "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
-   "underCap": 0
+   "total": 3,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 3
   },
   "examined": 0,
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20GLC&downloadable=true&sort_by=-likeCount"
- },
- {
-  "car": "Suzuki Swift",
-  "id": "suzuki-swift",
-  "tier": "main",
-  "rank": 53,
-  "egyptRank": 31,
-  "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
-  "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
-   "underCap": 0
-  },
-  "examined": 0,
-  "breakdown": {},
-  "sample": [],
-  "search": "https://sketchfab.com/search?type=models&q=Suzuki%20Swift&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Maruti Suzuki Wagon R",
@@ -253,12 +253,12 @@
   "rank": 54,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "candidate filtered before any download (2 textured, 1 dated, 1 under the cap)",
   "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
-   "underCap": 0
+   "total": 2,
+   "textured": 2,
+   "dated": 1,
+   "underCap": 1
   },
   "examined": 0,
   "breakdown": {},
@@ -291,12 +291,12 @@
   "rank": 67,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "every candidate is undated, so its generation cannot be verified",
   "pool": {
-   "total": 0,
-   "textured": 0,
+   "total": 2,
+   "textured": 1,
    "dated": 0,
-   "underCap": 0
+   "underCap": 2
   },
   "examined": 0,
   "breakdown": {},
@@ -310,11 +310,11 @@
   "rank": 72,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "candidate filtered before any download (1 textured, 2 dated, 0 under the cap)",
   "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
+   "total": 3,
+   "textured": 1,
+   "dated": 2,
    "underCap": 0
   },
   "examined": 0,
@@ -329,12 +329,12 @@
   "rank": 77,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "every candidate is undated, so its generation cannot be verified",
   "pool": {
-   "total": 0,
-   "textured": 0,
+   "total": 3,
+   "textured": 1,
    "dated": 0,
-   "underCap": 0
+   "underCap": 3
   },
   "examined": 0,
   "breakdown": {},
@@ -367,12 +367,12 @@
   "rank": 80,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "candidate filtered before any download (15 textured, 7 dated, 15 under the cap)",
   "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
-   "underCap": 0
+   "total": 20,
+   "textured": 15,
+   "dated": 7,
+   "underCap": 15
   },
   "examined": 0,
   "breakdown": {},
@@ -386,12 +386,12 @@
   "rank": 85,
   "egyptRank": 118,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "every candidate is undated, so its generation cannot be verified",
   "pool": {
-   "total": 0,
-   "textured": 0,
+   "total": 2,
+   "textured": 2,
    "dated": 0,
-   "underCap": 0
+   "underCap": 2
   },
   "examined": 0,
   "breakdown": {},
@@ -405,36 +405,17 @@
   "rank": 86,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "candidate filtered before any download (7 textured, 2 dated, 8 under the cap)",
   "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
-   "underCap": 0
+   "total": 14,
+   "textured": 7,
+   "dated": 2,
+   "underCap": 8
   },
   "examined": 0,
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Lada%20Niva&downloadable=true&sort_by=-likeCount"
- },
- {
-  "car": "MG ZS",
-  "id": "mg-zs",
-  "tier": "main",
-  "rank": 89,
-  "egyptRank": 63,
-  "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
-  "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
-   "underCap": 0
-  },
-  "examined": 0,
-  "breakdown": {},
-  "sample": [],
-  "search": "https://sketchfab.com/search?type=models&q=MG%20ZS&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Changan UNI-T",
@@ -481,12 +462,12 @@
   "rank": 93,
   "egyptRank": 1,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "candidate filtered before any download (7 textured, 3 dated, 6 under the cap)",
   "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
-   "underCap": 0
+   "total": 10,
+   "textured": 7,
+   "dated": 3,
+   "underCap": 6
   },
   "examined": 0,
   "breakdown": {},
@@ -500,10 +481,10 @@
   "rank": 94,
   "egyptRank": 37,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "every candidate is undated, so its generation cannot be verified",
   "pool": {
-   "total": 0,
-   "textured": 0,
+   "total": 1,
+   "textured": 1,
    "dated": 0,
    "underCap": 0
   },
@@ -519,12 +500,12 @@
   "rank": 96,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "candidate filtered before any download (17 textured, 3 dated, 11 under the cap)",
   "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
-   "underCap": 0
+   "total": 18,
+   "textured": 17,
+   "dated": 3,
+   "underCap": 11
   },
   "examined": 0,
   "breakdown": {},
@@ -538,12 +519,12 @@
   "rank": 97,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "every candidate is undated, so its generation cannot be verified",
   "pool": {
-   "total": 0,
-   "textured": 0,
+   "total": 10,
+   "textured": 5,
    "dated": 0,
-   "underCap": 0
+   "underCap": 9
   },
   "examined": 0,
   "breakdown": {},
@@ -557,12 +538,12 @@
   "rank": 99,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "candidate filtered before any download (6 textured, 5 dated, 10 under the cap)",
   "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
-   "underCap": 0
+   "total": 10,
+   "textured": 6,
+   "dated": 5,
+   "underCap": 10
   },
   "examined": 0,
   "breakdown": {},
@@ -576,12 +557,12 @@
   "rank": 101,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "every candidate is undated, so its generation cannot be verified",
   "pool": {
-   "total": 0,
-   "textured": 0,
+   "total": 4,
+   "textured": 2,
    "dated": 0,
-   "underCap": 0
+   "underCap": 4
   },
   "examined": 0,
   "breakdown": {},
@@ -595,12 +576,12 @@
   "rank": 112,
   "egyptRank": null,
   "status": "not found",
-  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "reason": "candidate filtered before any download (1 textured, 3 dated, 6 under the cap)",
   "pool": {
-   "total": 0,
-   "textured": 0,
-   "dated": 0,
-   "underCap": 0
+   "total": 9,
+   "textured": 1,
+   "dated": 3,
+   "underCap": 6
   },
   "examined": 0,
   "breakdown": {},
@@ -1764,6 +1745,44 @@
   "search": "https://sketchfab.com/search?type=models&q=Ford%20Maverick&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Ford Focus",
+  "id": "ford-focus",
+  "tier": "main",
+  "rank": 312,
+  "egyptRank": 94,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 8,
+   "textured": 5,
+   "dated": 2,
+   "underCap": 8
+  },
+  "examined": 7,
+  "breakdown": {
+   "other": 1,
+   "livery, sponsor marks or race car": 1,
+   "source is a different generation than the row": 1,
+   "no model year or generation code on the source page": 3,
+   "scan or non-stock subject": 1
+  },
+  "sample": [
+   {
+    "name": "Ford Focus Sedan",
+    "reason": "toy diecast on a display plinth, low detail"
+   },
+   {
+    "name": "Ford Focus British Police Car, UK",
+    "reason": "livery or marked vehicle in the model name, not stock"
+   },
+   {
+    "name": "Ford Focus ST (MK3)",
+    "reason": "generation mismatch: source year(s) 1999/2010/2011/2012 outside the row window 2014-2014"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Ford%20Focus&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Jeep Wagoneer",
   "id": "jeep-wagoneer",
   "tier": "main",
@@ -1914,25 +1933,6 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=BMW%204%20Series&downloadable=true&sort_by=-likeCount"
- },
- {
-  "car": "BMW 5 Series",
-  "id": "bmw-5-series",
-  "tier": "main",
-  "rank": 348,
-  "egyptRank": null,
-  "status": "not found",
-  "reason": "candidate filtered before any download (2 textured, 1 dated, 3 under the cap)",
-  "pool": {
-   "total": 4,
-   "textured": 2,
-   "dated": 1,
-   "underCap": 3
-  },
-  "examined": 0,
-  "breakdown": {},
-  "sample": [],
-  "search": "https://sketchfab.com/search?type=models&q=BMW%205%20Series&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "BMW 8 Series",
@@ -2202,6 +2202,32 @@
    }
   ],
   "search": "https://sketchfab.com/search?type=models&q=Audi%20Q7&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Audi Q8",
+  "id": "audi-q8",
+  "tier": "main",
+  "rank": 391,
+  "egyptRank": 66,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 8,
+   "textured": 5,
+   "dated": 5,
+   "underCap": 5
+  },
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2023 Audi Q8",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (29.3 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Audi%20Q8&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Audi TT",
@@ -3702,6 +3728,41 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Daewoo%20Lanos&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Hyundai Accent X3",
+  "id": "hyundai-accent-x3",
+  "tier": "enthusiast",
+  "rank": 1023,
+  "egyptRank": 89,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 14,
+   "textured": 8,
+   "dated": 10,
+   "underCap": 12
+  },
+  "examined": 5,
+  "breakdown": {
+   "source is a different generation than the row": 3,
+   "other": 2
+  },
+  "sample": [
+   {
+    "name": "Hyundai Accent 2025",
+    "reason": "generation mismatch: the source page states no code and 2025, the row needs X3"
+   },
+   {
+    "name": "Hyundai Accent 2013 blue",
+    "reason": "already used for another model"
+   },
+   {
+    "name": "Hyundai Accent (TaGAZ) 2004",
+    "reason": "already used for another model"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Hyundai%20Accent%20X3&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Kia Pride",

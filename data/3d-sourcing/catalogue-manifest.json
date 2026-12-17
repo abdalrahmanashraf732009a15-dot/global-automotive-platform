@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 47,
+ "count": 51,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -8240,6 +8240,679 @@
    ]
   },
   {
+   "id": "mitsubishi-lancer--new",
+   "kind": "vehicle",
+   "car": "Mitsubishi Lancer",
+   "tier": "main",
+   "generation": "MK8",
+   "years": "2007-2017",
+   "generationSource": "source page: \"Mitsubishi Lancer MK8 2007-2017  \"",
+   "render": "renders/mitsubishi-lancer--new_hero.jpg",
+   "interiorRender": "renders/mitsubishi-lancer--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/8d8480d71b094f609924275bdc3e5e6c",
+   "sha256": "a7491dd03a817214735101f7abc8f88ce83cb8a767ecb49b69e26ca2542b940a",
+   "full": {
+    "file": "mitsubishi-lancer--new.full.glb",
+    "bytes": 22934980,
+    "sha256": "a7491dd03a817214735101f7abc8f88ce83cb8a767ecb49b69e26ca2542b940a"
+   },
+   "attribution": "\"Mitsubishi Lancer MK8 2007-2017\" (https://sketchfab.com/models/8d8480d71b094f609924275bdc3e5e6c) by szymonpasterczyk, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "8d8480d71b094f609924275bdc3e5e6c",
+    "url": "https://sketchfab.com/models/8d8480d71b094f609924275bdc3e5e6c",
+    "author": "szymonpasterczyk",
+    "name": "Mitsubishi Lancer MK8 2007-2017",
+    "bytes": 23989848,
+    "triangles": 415704,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "mitsubishi-lancer--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mitsubishi-lancer--new.high.glb",
+     "bytes": 6317792,
+     "triangles": 209402,
+     "sourceTriangles": 415704,
+     "primitives": 45,
+     "nodes": [
+      {
+       "name": "RRpbrPaintPrimary-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_grille_c-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrMatteBlack-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_glass-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Dark_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrPaintPrimary-material",
+       "role": "other"
+      },
+      {
+       "name": "steer_01a-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Dark_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Aluminium_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Plastic_Red_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Chrome_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrGlossBlack-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_steer_b-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Dark_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Chrome_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "v8_classic-material",
+       "role": "other"
+      },
+      {
+       "name": "supercharger_blower-material",
+       "role": "other"
+      },
+      {
+       "name": "v8_classic-material",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "v8_classic-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Seatbelts-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Black_Interior_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Carpet-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Rear_Seats-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Plastic_Red_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Stitch-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_light_on-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrMatteBlack-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_headlight_black-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Leather-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrPaintSecondary-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Chrome_Rough_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Speedo_Imperial-material",
+       "role": "other"
+      },
+      {
+       "name": "evo_gauges_screen-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Gloss_Red_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Tacho-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_gear_P-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_kilometers-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Needles-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Black_Interior_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst_interior-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst_engine-material",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.992,
+       0,
+       -2.221
+      ],
+      "max": [
+       0.992,
+       1.374,
+       2.221
+      ],
+      "size": [
+       1.984,
+       1.374,
+       4.443
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.687,
+       0
+      ]
+     },
+     "sha256": "915482e40def26c15ce62552d736977bf38a14365981f0259d717b15f6df5fd6"
+    },
+    {
+     "level": 1,
+     "file": "mitsubishi-lancer--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mitsubishi-lancer--new.medium.glb",
+     "bytes": 2985900,
+     "triangles": 75037,
+     "sourceTriangles": 209402,
+     "primitives": 45,
+     "nodes": [
+      {
+       "name": "RRpbrPaintPrimary-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_grille_c-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrMatteBlack-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_glass-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Dark_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrPaintPrimary-material",
+       "role": "other"
+      },
+      {
+       "name": "steer_01a-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Dark_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Aluminium_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Plastic_Red_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Chrome_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrGlossBlack-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_steer_b-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Dark_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Chrome_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "v8_classic-material",
+       "role": "other"
+      },
+      {
+       "name": "supercharger_blower-material",
+       "role": "other"
+      },
+      {
+       "name": "v8_classic-material",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "v8_classic-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Seatbelts-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Black_Interior_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Carpet-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Rear_Seats-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Plastic_Red_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Stitch-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_light_on-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrMatteBlack-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_headlight_black-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Leather-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrPaintSecondary-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Chrome_Rough_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Speedo_Imperial-material",
+       "role": "other"
+      },
+      {
+       "name": "evo_gauges_screen-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Gloss_Red_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Tacho-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_gear_P-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_kilometers-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Needles-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Black_Interior_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst_interior-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst_engine-material",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.992,
+       0,
+       -2.217
+      ],
+      "max": [
+       0.992,
+       1.272,
+       2.221
+      ],
+      "size": [
+       1.984,
+       1.272,
+       4.438
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.636,
+       0.002
+      ]
+     },
+     "sha256": "5c7530eb1cbc1deda97cd4dcda4ecccf88f8517e1f816e8ca6446d240378f068"
+    },
+    {
+     "level": 2,
+     "file": "mitsubishi-lancer--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mitsubishi-lancer--new.low.glb",
+     "bytes": 2451444,
+     "triangles": 60545,
+     "sourceTriangles": 75037,
+     "primitives": 42,
+     "nodes": [
+      {
+       "name": "RRpbrPaintPrimary-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_grille_c-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrMatteBlack-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_glass-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Dark_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrPaintPrimary-material",
+       "role": "other"
+      },
+      {
+       "name": "steer_01a-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Dark_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Aluminium_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Plastic_Red_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Chrome_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrGlossBlack-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_steer_b-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Dark_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Chrome_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "v8_classic-material",
+       "role": "other"
+      },
+      {
+       "name": "supercharger_blower-material",
+       "role": "other"
+      },
+      {
+       "name": "v8_classic-material",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "v8_classic-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Seatbelts-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Black_Interior_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Carpet-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Rear_Seats-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Plastic_Red_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Stitch-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrMatteBlack-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Steel_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_headlight_black-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Leather-material",
+       "role": "other"
+      },
+      {
+       "name": "RRpbrPaintSecondary-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Chrome_Rough_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Speedo_Imperial-material",
+       "role": "other"
+      },
+      {
+       "name": "evo_gauges_screen-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Gloss_Red_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_Tacho-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Evo_gear_P-material",
+       "role": "other"
+      },
+      {
+       "name": "RLA_Mat_Black_Interior_v1_0-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst_interior-material",
+       "role": "other"
+      },
+      {
+       "name": "sunburst_engine-material",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.992,
+       0.002,
+       -2.178
+      ],
+      "max": [
+       0.992,
+       1.245,
+       2.212
+      ],
+      "size": [
+       1.984,
+       1.244,
+       4.39
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.624,
+       0.017
+      ]
+     },
+     "sha256": "38b5ba3c0bc938a53b84598aa77cec09b424241013b7bbf5f75e63733982a462"
+    }
+   ]
+  },
+  {
    "id": "seat-ibiza--single-a",
    "kind": "vehicle",
    "car": "Seat Ibiza",
@@ -11856,6 +12529,435 @@
    ]
   },
   {
+   "id": "mitsubishi-lancer-evolution--single-a",
+   "kind": "vehicle",
+   "car": "Mitsubishi Lancer Evolution",
+   "tier": "main",
+   "generation": "single",
+   "years": "2001-2002",
+   "generationSource": "source page: \"2002_mitsubishi_lancer_evolution_vii The 2002 Mitsubishi Lancer Evolution VII (EVO VII) is the seventh-generation EVO model launched by Mitsubishi in 2001. It a\"",
+   "render": "renders/mitsubishi-lancer-evolution--single-a_hero.jpg",
+   "interiorRender": "renders/mitsubishi-lancer-evolution--single-a_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/85d8a00e14a044de9712586fa71a5523",
+   "sha256": "ba0236ab9ea1a0a37477f9616da4d9a3a4a45f7ee72592304656653583d0b8a7",
+   "full": {
+    "file": "mitsubishi-lancer-evolution--single-a.full.glb",
+    "bytes": 15790772,
+    "sha256": "ba0236ab9ea1a0a37477f9616da4d9a3a4a45f7ee72592304656653583d0b8a7"
+   },
+   "attribution": "\"2002_mitsubishi_lancer_evolution_vii\" (https://sketchfab.com/models/85d8a00e14a044de9712586fa71a5523) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "85d8a00e14a044de9712586fa71a5523",
+    "url": "https://sketchfab.com/models/85d8a00e14a044de9712586fa71a5523",
+    "author": "tangwang920",
+    "name": "2002_mitsubishi_lancer_evolution_vii",
+    "bytes": 15790772,
+    "triangles": 239603,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "mitsubishi-lancer-evolution--single-a.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mitsubishi-lancer-evolution--single-a.high.glb",
+     "bytes": 3386888,
+     "triangles": 119451,
+     "sourceTriangles": 239603,
+     "primitives": 24,
+     "nodes": [
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_1231",
+       "role": "other"
+      },
+      {
+       "name": "Object_1234",
+       "role": "other"
+      },
+      {
+       "name": "Object_1748",
+       "role": "other"
+      },
+      {
+       "name": "Object_1751",
+       "role": "other"
+      },
+      {
+       "name": "Object_1754",
+       "role": "other"
+      },
+      {
+       "name": "Object_1757",
+       "role": "other"
+      },
+      {
+       "name": "Object_1760",
+       "role": "other"
+      },
+      {
+       "name": "Object_1763",
+       "role": "other"
+      },
+      {
+       "name": "Object_1765",
+       "role": "other"
+      },
+      {
+       "name": "Object_1767",
+       "role": "other"
+      },
+      {
+       "name": "Object_1770",
+       "role": "other"
+      },
+      {
+       "name": "Object_1773",
+       "role": "other"
+      },
+      {
+       "name": "Object_1776",
+       "role": "other"
+      },
+      {
+       "name": "Object_1779",
+       "role": "other"
+      },
+      {
+       "name": "Object_1781",
+       "role": "other"
+      },
+      {
+       "name": "Object_1784",
+       "role": "other"
+      },
+      {
+       "name": "Object_1790",
+       "role": "other"
+      },
+      {
+       "name": "Object_1793",
+       "role": "other"
+      },
+      {
+       "name": "Object_1796",
+       "role": "other"
+      },
+      {
+       "name": "Object_1799",
+       "role": "other"
+      },
+      {
+       "name": "Object_1802",
+       "role": "other"
+      },
+      {
+       "name": "Object_1805",
+       "role": "other"
+      },
+      {
+       "name": "Object_1811",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.942,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.942,
+       1.7,
+       2.25
+      ],
+      "size": [
+       1.884,
+       1.7,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.85,
+       0
+      ]
+     },
+     "sha256": "717b4d24e8df6f70ed3dd608acad1956025eac98fd3b202418155d1802087b89"
+    },
+    {
+     "level": 1,
+     "file": "mitsubishi-lancer-evolution--single-a.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mitsubishi-lancer-evolution--single-a.medium.glb",
+     "bytes": 1550888,
+     "triangles": 35867,
+     "sourceTriangles": 119451,
+     "primitives": 24,
+     "nodes": [
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_1231",
+       "role": "other"
+      },
+      {
+       "name": "Object_1234",
+       "role": "other"
+      },
+      {
+       "name": "Object_1748",
+       "role": "other"
+      },
+      {
+       "name": "Object_1751",
+       "role": "other"
+      },
+      {
+       "name": "Object_1754",
+       "role": "other"
+      },
+      {
+       "name": "Object_1757",
+       "role": "other"
+      },
+      {
+       "name": "Object_1760",
+       "role": "other"
+      },
+      {
+       "name": "Object_1763",
+       "role": "other"
+      },
+      {
+       "name": "Object_1765",
+       "role": "other"
+      },
+      {
+       "name": "Object_1767",
+       "role": "other"
+      },
+      {
+       "name": "Object_1770",
+       "role": "other"
+      },
+      {
+       "name": "Object_1773",
+       "role": "other"
+      },
+      {
+       "name": "Object_1776",
+       "role": "other"
+      },
+      {
+       "name": "Object_1779",
+       "role": "other"
+      },
+      {
+       "name": "Object_1781",
+       "role": "other"
+      },
+      {
+       "name": "Object_1784",
+       "role": "other"
+      },
+      {
+       "name": "Object_1790",
+       "role": "other"
+      },
+      {
+       "name": "Object_1793",
+       "role": "other"
+      },
+      {
+       "name": "Object_1796",
+       "role": "other"
+      },
+      {
+       "name": "Object_1799",
+       "role": "other"
+      },
+      {
+       "name": "Object_1802",
+       "role": "other"
+      },
+      {
+       "name": "Object_1805",
+       "role": "other"
+      },
+      {
+       "name": "Object_1811",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.939,
+       0.005,
+       -2.25
+      ],
+      "max": [
+       0.938,
+       1.515,
+       2.248
+      ],
+      "size": [
+       1.877,
+       1.511,
+       4.497
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.76,
+       -0.001
+      ]
+     },
+     "sha256": "1c8fed901920c3d9223f1c0fff92d5315d627f4e74d782f82f71577e3e6eafac"
+    },
+    {
+     "level": 2,
+     "file": "mitsubishi-lancer-evolution--single-a.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mitsubishi-lancer-evolution--single-a.low.glb",
+     "bytes": 830996,
+     "triangles": 14575,
+     "sourceTriangles": 35867,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_1231",
+       "role": "other"
+      },
+      {
+       "name": "Object_1234",
+       "role": "other"
+      },
+      {
+       "name": "Object_1748",
+       "role": "other"
+      },
+      {
+       "name": "Object_1751",
+       "role": "other"
+      },
+      {
+       "name": "Object_1754",
+       "role": "other"
+      },
+      {
+       "name": "Object_1757",
+       "role": "other"
+      },
+      {
+       "name": "Object_1760",
+       "role": "other"
+      },
+      {
+       "name": "Object_1763",
+       "role": "other"
+      },
+      {
+       "name": "Object_1765",
+       "role": "other"
+      },
+      {
+       "name": "Object_1767",
+       "role": "other"
+      },
+      {
+       "name": "Object_1770",
+       "role": "other"
+      },
+      {
+       "name": "Object_1773",
+       "role": "other"
+      },
+      {
+       "name": "Object_1776",
+       "role": "other"
+      },
+      {
+       "name": "Object_1779",
+       "role": "other"
+      },
+      {
+       "name": "Object_1781",
+       "role": "other"
+      },
+      {
+       "name": "Object_1784",
+       "role": "other"
+      },
+      {
+       "name": "Object_1793",
+       "role": "other"
+      },
+      {
+       "name": "Object_1796",
+       "role": "other"
+      },
+      {
+       "name": "Object_1799",
+       "role": "other"
+      },
+      {
+       "name": "Object_1802",
+       "role": "other"
+      },
+      {
+       "name": "Object_1805",
+       "role": "other"
+      },
+      {
+       "name": "Object_1811",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.925,
+       0.019,
+       -2.244
+      ],
+      "max": [
+       0.923,
+       1.508,
+       2.234
+      ],
+      "size": [
+       1.847,
+       1.489,
+       4.479
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.764,
+       -0.005
+      ]
+     },
+     "sha256": "47a161675c73e45a31b09c1822811bf62b922fcc1608582b7c3e14129872d576"
+    }
+   ]
+  },
+  {
    "id": "mitsubishi-eclipse-cross--single",
    "kind": "vehicle",
    "car": "Mitsubishi Eclipse Cross",
@@ -13217,6 +14319,878 @@
       ]
      },
      "sha256": "6777f5f18d88e2da3d90a2212e359f93f7f60756e790700f80683820d5f32599"
+    }
+   ]
+  },
+  {
+   "id": "hyundai-accent--single",
+   "kind": "vehicle",
+   "car": "Hyundai Accent",
+   "make": "hyundai",
+   "model": "Accent",
+   "tier": "main",
+   "generation": "single",
+   "years": "2013-2013",
+   "generationSource": "source page: \"Hyundai Accent 2013 blue  \"",
+   "render": "renders/hyundai-accent--single_hero.jpg",
+   "interiorRender": "renders/hyundai-accent--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/d53f780f29fe4b1d8c9876ef5dd33eff",
+   "sha256": "003581841ebfce287e5ac1b1da4f88f2305901bc7a569e2814f4245e388fdc9c",
+   "full": {
+    "file": "hyundai-accent--single.full.glb",
+    "bytes": 41739688,
+    "sha256": "003581841ebfce287e5ac1b1da4f88f2305901bc7a569e2814f4245e388fdc9c"
+   },
+   "attribution": "\"Hyundai Accent 2013 blue\" (https://sketchfab.com/models/d53f780f29fe4b1d8c9876ef5dd33eff) by SanjithKid45, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "d53f780f29fe4b1d8c9876ef5dd33eff",
+    "url": "https://sketchfab.com/models/d53f780f29fe4b1d8c9876ef5dd33eff",
+    "author": "SanjithKid45",
+    "name": "Hyundai Accent 2013 blue",
+    "bytes": 41739688,
+    "triangles": 951340,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "hyundai-accent--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-accent--single.high.glb",
+     "bytes": 6402528,
+     "triangles": 288074,
+     "sourceTriangles": 951340,
+     "primitives": 26,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_91",
+       "role": "other"
+      },
+      {
+       "name": "Object_95",
+       "role": "other"
+      },
+      {
+       "name": "Object_97",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_123",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_127",
+       "role": "other"
+      },
+      {
+       "name": "Object_129",
+       "role": "other"
+      },
+      {
+       "name": "Object_131",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.028,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.028,
+       1.503,
+       2.25
+      ],
+      "size": [
+       2.057,
+       1.503,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.751,
+       0
+      ]
+     },
+     "sha256": "09870b4346f56340893e280ed72d583bedb5794ce59adaf0e42ba7b277608c71"
+    },
+    {
+     "level": 1,
+     "file": "hyundai-accent--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-accent--single.medium.glb",
+     "bytes": 3862332,
+     "triangles": 131730,
+     "sourceTriangles": 288074,
+     "primitives": 26,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_91",
+       "role": "other"
+      },
+      {
+       "name": "Object_95",
+       "role": "other"
+      },
+      {
+       "name": "Object_97",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_123",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_127",
+       "role": "other"
+      },
+      {
+       "name": "Object_129",
+       "role": "other"
+      },
+      {
+       "name": "Object_131",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.028,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.027,
+       1.502,
+       2.247
+      ],
+      "size": [
+       2.055,
+       1.502,
+       4.497
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.751,
+       -0.001
+      ]
+     },
+     "sha256": "badd90f8ffcb06fc5bdbc8ab3fd650ab21543f85bec28ff1537a421c02d4480c"
+    },
+    {
+     "level": 2,
+     "file": "hyundai-accent--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-accent--single.low.glb",
+     "bytes": 3120456,
+     "triangles": 94998,
+     "sourceTriangles": 131730,
+     "primitives": 24,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_91",
+       "role": "other"
+      },
+      {
+       "name": "Object_95",
+       "role": "other"
+      },
+      {
+       "name": "Object_97",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_123",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_127",
+       "role": "other"
+      },
+      {
+       "name": "Object_129",
+       "role": "other"
+      },
+      {
+       "name": "Object_131",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.026,
+       0,
+       -2.234
+      ],
+      "max": [
+       1.028,
+       1.482,
+       2.244
+      ],
+      "size": [
+       2.054,
+       1.482,
+       4.479
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.001,
+       0.741,
+       0.005
+      ]
+     },
+     "sha256": "2f1d2e7c7fd9b7226e6d1cff06e5c7ddc9b8a53dbb71e29b2c3c344d3b1c7f73"
+    }
+   ]
+  },
+  {
+   "id": "hyundai-accent--old",
+   "kind": "vehicle",
+   "car": "Hyundai Accent",
+   "tier": "main",
+   "generation": "old",
+   "years": "2004-2004",
+   "generationSource": "source page: \"Hyundai Accent (TaGAZ) 2004 3D model Hyundai Accent - this is a popular model of the budget segment. more - https://www.instagram.com/panderlaike_designer/ 3D-м\"",
+   "render": "renders/hyundai-accent--old_hero.jpg",
+   "interiorRender": "renders/hyundai-accent--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/b00b5faebc314e54aef423e46230e963",
+   "sha256": "1940cbfca35a5dcbba26dfca62a1869748978c358184035651aca6c70973eae1",
+   "full": {
+    "file": "hyundai-accent--old.full.glb",
+    "bytes": 31480984,
+    "sha256": "1940cbfca35a5dcbba26dfca62a1869748978c358184035651aca6c70973eae1"
+   },
+   "attribution": "\"Hyundai Accent (TaGAZ) 2004\" (https://sketchfab.com/models/b00b5faebc314e54aef423e46230e963) by panderlaike_design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "b00b5faebc314e54aef423e46230e963",
+    "url": "https://sketchfab.com/models/b00b5faebc314e54aef423e46230e963",
+    "author": "panderlaike_design",
+    "name": "Hyundai Accent (TaGAZ) 2004",
+    "bytes": 32062308,
+    "triangles": 770621,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "hyundai-accent--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-accent--old.high.glb",
+     "bytes": 5689032,
+     "triangles": 218607,
+     "sourceTriangles": 770621,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_76",
+       "role": "other"
+      },
+      {
+       "name": "Object_82",
+       "role": "other"
+      },
+      {
+       "name": "Object_92",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      },
+      {
+       "name": "Object_118",
+       "role": "other"
+      },
+      {
+       "name": "Object_122",
+       "role": "other"
+      },
+      {
+       "name": "Object_132",
+       "role": "other"
+      },
+      {
+       "name": "Object_142",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_145",
+       "role": "other"
+      },
+      {
+       "name": "Object_155",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_173",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.013,
+       0,
+       -2.228
+      ],
+      "max": [
+       1.013,
+       1.512,
+       2.228
+      ],
+      "size": [
+       2.025,
+       1.512,
+       4.455
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.756,
+       0
+      ]
+     },
+     "sha256": "bb48ef38ef7f87977fda1b52b13ead2ba2cb5dd173b5315cd10ea6056580483d"
+    },
+    {
+     "level": 1,
+     "file": "hyundai-accent--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-accent--old.medium.glb",
+     "bytes": 3667012,
+     "triangles": 107475,
+     "sourceTriangles": 218607,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_76",
+       "role": "other"
+      },
+      {
+       "name": "Object_82",
+       "role": "other"
+      },
+      {
+       "name": "Object_92",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      },
+      {
+       "name": "Object_118",
+       "role": "other"
+      },
+      {
+       "name": "Object_122",
+       "role": "other"
+      },
+      {
+       "name": "Object_132",
+       "role": "other"
+      },
+      {
+       "name": "Object_142",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_145",
+       "role": "other"
+      },
+      {
+       "name": "Object_155",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_173",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.012,
+       0,
+       -2.227
+      ],
+      "max": [
+       1.012,
+       1.512,
+       2.228
+      ],
+      "size": [
+       2.024,
+       1.512,
+       4.455
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.756,
+       0
+      ]
+     },
+     "sha256": "057ec4f42ed7125ea939d6de3fb43a71d97927dac8091fbb5a1ad5fb4780261e"
+    },
+    {
+     "level": 2,
+     "file": "hyundai-accent--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/hyundai-accent--old.low.glb",
+     "bytes": 3064440,
+     "triangles": 76834,
+     "sourceTriangles": 107475,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_76",
+       "role": "other"
+      },
+      {
+       "name": "Object_82",
+       "role": "other"
+      },
+      {
+       "name": "Object_92",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      },
+      {
+       "name": "Object_118",
+       "role": "other"
+      },
+      {
+       "name": "Object_122",
+       "role": "other"
+      },
+      {
+       "name": "Object_132",
+       "role": "other"
+      },
+      {
+       "name": "Object_142",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_145",
+       "role": "other"
+      },
+      {
+       "name": "Object_155",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_173",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.012,
+       0,
+       -2.223
+      ],
+      "max": [
+       1.012,
+       1.507,
+       2.226
+      ],
+      "size": [
+       2.024,
+       1.507,
+       4.449
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.753,
+       0.001
+      ]
+     },
+     "sha256": "6cec13915566dca5aba774be984f5243ba4fbc1f03df1cfbe58cf0ed2ad16f52"
     }
    ]
   },

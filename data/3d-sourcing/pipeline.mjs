@@ -296,6 +296,20 @@ function genGate(m, car, ev) {
   return { ok: true };
 }
 
+
+// A model name that is itself a four-digit number (Peugeot 2008/3008/5008, Mazda 323, Fiat 128) is easy
+// to confuse with a model year: "2008 Peugeot 307" contains the token 2008 but is a 307. Strip the
+// leading year token before checking the name.
+function nameTokensOk(name, car) {
+  const model = String((car && car.model) || '').trim();
+  if (!/^(19|20)\d{2}$/.test(model)) return true;
+  let t = String(name || '').replace(/[_+]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const parts = t.split(' ');
+  if (parts.length > 1 && /^(19|20)\d{2}$/.test(parts[0])) parts.shift();
+  t = parts.join(' ');
+  return t.toLowerCase().includes(model.toLowerCase());
+}
+
 const acceptedUids = new Set(Object.values(state.models).filter((x) => x.status === 'accepted' && x.chosen).map((x) => x.chosen.uid));
 
 const COMPONENT = /(\bbattery\b|\binterior\b|\bdashboard\b|cut-?away|\bsectioned\b|\bchassis\b|\bengine\b|\bmotor\b|\bgearbox\b|\bsuspension\b|body ?in ?white|\bmock-?up\b|\bblueprint\b|\bwheels?\b|\brims?\b|\btyres?\b|\btires?\b|\bbumper\b|\bgrille?\b)/i;
@@ -329,6 +343,12 @@ async function stageB(m) {
     if (c.size > 60e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); logReject(m, { uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); m.tried.push(c.uid); save(); continue; }
 
     if (left() < 26000) { save(); return "timeout"; }
+    if (!nameTokensOk(c.name, car)) {
+      const reason = `name mismatch: the source title reads as a year, not the model (row is ${car.model})`;
+      m.rejected.push({ uid: c.uid, name: c.name, reason });
+      logReject(m, { uid: c.uid, name: c.name, reason });
+      m.tried.push(c.uid); save(); continue;
+    }
     const md = await meta(c.uid);
     if (md.rateLimited) { noteRateLimit(m); save(); return 'timeout'; }
     const ev = md.error ? null : genEvidence(md);

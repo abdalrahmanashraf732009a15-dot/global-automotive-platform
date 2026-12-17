@@ -42,7 +42,10 @@
    ]
   ],
   "queries": [
-   "Toyota Corolla"
+   "Toyota Corolla",
+   "Toyota Corolla E170",
+   "Toyota Corolla E210",
+   "Toyota Corolla E140"
   ],
   "priority": 102,
   "egyptRank": 2
@@ -64,7 +67,10 @@
    ]
   ],
   "queries": [
-   "Toyota RAV4"
+   "Toyota RAV4",
+   "Toyota RAV 4",
+   "Toyota RAV4 XA30",
+   "Toyota RAV4 XA40"
   ],
   "priority": 103,
   "egyptRank": null
@@ -87,7 +93,8 @@
   ],
   "queries": [
    "Honda CR-V",
-   "honda CR-V 3d model"
+   "honda CR-V 3d model",
+   "Honda CRV"
   ],
   "priority": 104,
   "egyptRank": null
@@ -133,7 +140,10 @@
   ],
   "queries": [
    "Ford F-Series",
-   "ford F-Series 3d model"
+   "ford F-Series 3d model",
+   "Ford F150",
+   "Ford F-150",
+   "Ford F 150"
   ],
   "priority": 106,
   "egyptRank": null
@@ -223,7 +233,9 @@
   ],
   "queries": [
    "Volkswagen Tiguan",
-   "volkswagen Tiguan 3d model"
+   "volkswagen Tiguan 3d model",
+   "Volkswagen Tiguan AD1",
+   "Volkswagen Tiguan 5N"
   ],
   "priority": 110,
   "egyptRank": 12
@@ -271,7 +283,9 @@
   ],
   "queries": [
    "Kia Sportage",
-   "kia Sportage 3d model"
+   "kia Sportage 3d model",
+   "Kia Sportage QL",
+   "Kia Sportage SL"
   ],
   "priority": 112,
   "egyptRank": 39
@@ -297,7 +311,9 @@
   ],
   "queries": [
    "BYD Song Plus",
-   "byd Song Plus 3d model"
+   "byd Song Plus 3d model",
+   "BYD Song",
+   "BYD Song Pro"
   ],
   "priority": 113,
   "egyptRank": null
@@ -320,7 +336,10 @@
   ],
   "queries": [
    "Nissan Sentra",
-   "nissan Sentra 3d model"
+   "nissan Sentra 3d model",
+   "Nissan Sunny N16",
+   "Nissan Sunny N17",
+   "Nissan Sentra B17"
   ],
   "priority": 114,
   "egyptRank": 9
@@ -368,7 +387,11 @@
   ],
   "queries": [
    "Honda Civic",
-   "honda Civic 3d model"
+   "honda Civic 3d model",
+   "Honda Civic EK",
+   "Honda Civic FD",
+   "Honda Civic FC",
+   "Honda Civic EG"
   ],
   "priority": 116,
   "egyptRank": 114
@@ -391,7 +414,8 @@
   ],
   "queries": [
    "Ram 1500",
-   "ram 1500 3d model"
+   "ram 1500 3d model",
+   "Dodge Ram 1500"
   ],
   "priority": 117,
   "egyptRank": null
@@ -437,7 +461,10 @@
   ],
   "queries": [
    "Volkswagen Golf",
-   "volkswagen Golf 3d model"
+   "volkswagen Golf 3d model",
+   "Volkswagen Golf Mk7",
+   "Volkswagen Golf Mk6",
+   "Volkswagen Golf GTI"
   ],
   "priority": 119,
   "egyptRank": null
@@ -460,7 +487,11 @@
   ],
   "queries": [
    "Hyundai Elantra",
-   "hyundai Elantra 3d model"
+   "hyundai Elantra 3d model",
+   "Hyundai Avante",
+   "Elantra HD",
+   "Elantra MD",
+   "Elantra CN7"
   ],
   "priority": 120,
   "egyptRank": 48
@@ -488,7 +519,9 @@
    ]
   ],
   "queries": [
-   "Wuling Hongguang Mini EV"
+   "Wuling Hongguang Mini EV",
+   "Wuling Mini EV",
+   "Wuling Hongguang Mini"
   ],
   "priority": 121,
   "egyptRank": null
@@ -510,7 +543,9 @@
    ]
   ],
   "queries": [
-   "Toyota Yaris"
+   "Toyota Yaris",
+   "Toyota Yaris XP130",
+   "Toyota Vitz"
   ],
   "priority": 122,
   "egyptRank": 111
@@ -578,7 +613,8 @@
   ],
   "queries": [
    "Mazda CX-5",
-   "mazda CX-5 3d model"
+   "mazda CX-5 3d model",
+   "Mazda CX5"
   ],
   "priority": 125,
   "egyptRank": null
@@ -600,7 +636,8 @@
    ]
   ],
   "queries": [
-   "Nissan Rogue"
+   "Nissan Rogue",
+   "Nissan X-Trail T32"
   ],
   "priority": 126,
   "egyptRank": null
@@ -647,7 +684,8 @@
    ]
   ],
   "queries": [
-   "Toyota Highlander"
+   "Toyota Highlander",
+   "Toyota Kluger"
   ],
   "priority": 128,
   "egyptRank": null
@@ -673,7 +711,8 @@
   ],
   "queries": [
    "Changan CS75 Plus",
-   "changan CS75 Plus 3d model"
+   "changan CS75 Plus 3d model",
+   "Changan CS75"
   ],
   "priority": 129,
   "egyptRank": null
@@ -721,7 +760,9 @@
   ],
   "queries": [
    "Geely Xingyue L",
-   "geely Xingyue L 3d model"
+   "geely Xingyue L 3d model",
+   "Geely Monjaro",
+   "Geely Xingyue"
   ],
   "priority": 131,
   "egyptRank": null
@@ -744,7 +785,9 @@
    ]
   ],
   "queries": [
-   "Volkswagen Passat"
+   "Volkswagen Passat",
+   "Volkswagen Passat B8",
+   "Volkswagen Passat B7"
   ],
   "priority": 132,
   "egyptRank": 87
@@ -836,7 +879,8 @@
    ]
   ],
   "queries": [
-   "BYD Atto 3"
+   "BYD Atto 3",
+   "BYD Yuan Plus"
   ],
   "priority": 136,
   "egyptRank": null
@@ -861,7 +905,8 @@
    ]
   ],
   "queries": [
-   "Chery Tiggo 7"
+   "Chery Tiggo 7",
+   "Chery Tiggo 7 Pro"
   ],
   "priority": 137,
   "egyptRank": 143
@@ -884,7 +929,9 @@
   ],
   "queries": [
    "Honda HR-V",
-   "honda HR-V 3d model"
+   "honda HR-V 3d model",
+   "Honda HRV",
+   "Honda Vezel"
   ],
   "priority": 138,
   "egyptRank": null
@@ -910,7 +957,8 @@
   ],
   "queries": [
    "Chery Tiggo 8",
-   "chery Tiggo 8 3d model"
+   "chery Tiggo 8 3d model",
+   "Chery Tiggo 8 Pro"
   ],
   "priority": 139,
   "egyptRank": 30
@@ -933,7 +981,9 @@
   ],
   "queries": [
    "Geely Boyue",
-   "geely Boyue 3d model"
+   "geely Boyue 3d model",
+   "Geely Atlas",
+   "Proton X70"
   ],
   "priority": 140,
   "egyptRank": null
@@ -955,7 +1005,8 @@
    ]
   ],
   "queries": [
-   "Haval H6"
+   "Haval H6",
+   "Great Wall Haval H6"
   ],
   "priority": 141,
   "egyptRank": null
@@ -981,7 +1032,9 @@
   ],
   "queries": [
    "GAC Aion Y",
-   "gac Aion Y 3d model"
+   "gac Aion Y 3d model",
+   "Aion Y",
+   "GAC Aion Y Plus"
   ],
   "priority": 142,
   "egyptRank": null
@@ -1006,7 +1059,10 @@
    ]
   ],
   "queries": [
-   "BMW 3 Series"
+   "BMW 3 Series",
+   "BMW E90",
+   "BMW F30",
+   "BMW G20"
   ],
   "priority": 143,
   "egyptRank": null
@@ -1030,7 +1086,11 @@
   ],
   "queries": [
    "Mercedes-Benz C-Class",
-   "mercedes-benz C-Class 3d model"
+   "mercedes-benz C-Class 3d model",
+   "Mercedes C Class",
+   "Mercedes-Benz W204",
+   "Mercedes-Benz W205",
+   "Mercedes C200"
   ],
   "priority": 144,
   "egyptRank": null
@@ -1052,7 +1112,9 @@
    ]
   ],
   "queries": [
-   "Audi A4"
+   "Audi A4",
+   "Audi A4 B8",
+   "Audi A4 B9"
   ],
   "priority": 145,
   "egyptRank": null
@@ -1098,7 +1160,9 @@
   ],
   "queries": [
    "Mercedes-Benz GLC",
-   "mercedes-benz GLC 3d model"
+   "mercedes-benz GLC 3d model",
+   "Mercedes GLC",
+   "Mercedes-Benz X253"
   ],
   "priority": 147,
   "egyptRank": null
@@ -1120,7 +1184,9 @@
    ]
   ],
   "queries": [
-   "Audi Q5"
+   "Audi Q5",
+   "Audi Q5 8R",
+   "Audi Q5 FY"
   ],
   "priority": 148,
   "egyptRank": null
@@ -1148,7 +1214,10 @@
    ]
   ],
   "queries": [
-   "Toyota Land Cruiser Prado"
+   "Toyota Land Cruiser Prado",
+   "Toyota Prado",
+   "Land Cruiser Prado 120",
+   "Land Cruiser Prado 150"
   ],
   "priority": 149,
   "egyptRank": null
@@ -1458,7 +1527,7 @@
   "must": [
    [
     "skoda",
-    "\u0161koda"
+    "škoda"
    ],
    [
     "octavia"
@@ -2023,7 +2092,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "c3"
@@ -2349,7 +2418,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "2cv"
@@ -7919,7 +7988,10 @@
    ]
   ],
   "queries": [
-   "BMW 5 Series"
+   "BMW 5 Series",
+   "BMW E60",
+   "BMW F10",
+   "BMW G30"
   ],
   "priority": 448,
   "egyptRank": null
@@ -9673,7 +9745,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "c1"
@@ -9696,7 +9768,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "c4"
@@ -9719,7 +9791,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "c5"
@@ -9745,7 +9817,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "ds3"
@@ -9768,7 +9840,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "ami"
@@ -10576,7 +10648,7 @@
   "must": [
    [
     "skoda",
-    "\u0161koda"
+    "škoda"
    ],
    [
     "superb"
@@ -10599,7 +10671,7 @@
   "must": [
    [
     "skoda",
-    "\u0161koda"
+    "škoda"
    ],
    [
     "fabia"
@@ -11287,7 +11359,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "berlingo"
@@ -11989,7 +12061,7 @@
   "must": [
    [
     "skoda",
-    "\u0161koda"
+    "škoda"
    ],
    [
     "felicia"

@@ -27,6 +27,9 @@ export interface VerifiedCenter {
   brand: string;
   market: string;
   city: string | null;
+  /** The city as an Arabic page prints it. NULL when the page is in another language: a
+   *  translation is not a reading, so this is never filled from `city`. */
+  cityAr?: string | null;
   address: string | null;
   phone: string | null;
   website: string | null;

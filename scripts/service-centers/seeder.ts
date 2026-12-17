@@ -47,11 +47,13 @@ export async function seedCenters(client: DbClient): Promise<{ centres: number }
       const sourceId = await ensureSource(client, row.sourceKey);
       await client.query(
         `INSERT INTO service_centers
-           (brand_id, name, name_ar, market_code, city, address, phone, website, is_placeholder,
-            source_id, source_url, source_note, source_fetched_at, verification_status, verified_note)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, false, $9, $10, $11, $12, 'in_review', $13)
+           (brand_id, name, name_ar, market_code, city, city_ar, address, phone, website,
+            is_placeholder, source_id, source_url, source_note, source_fetched_at,
+            verification_status, verified_note)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, false, $10, $11, $12, $13, 'in_review', $14)
          ON CONFLICT (name, market_code) DO UPDATE SET
            brand_id = EXCLUDED.brand_id, name_ar = EXCLUDED.name_ar, city = EXCLUDED.city,
+           city_ar = EXCLUDED.city_ar,
            address = EXCLUDED.address, phone = EXCLUDED.phone, website = EXCLUDED.website,
            source_id = EXCLUDED.source_id, source_url = EXCLUDED.source_url,
            source_note = EXCLUDED.source_note, source_fetched_at = EXCLUDED.source_fetched_at,
@@ -62,6 +64,7 @@ export async function seedCenters(client: DbClient): Promise<{ centres: number }
           row.nameAr,
           row.market,
           row.city,
+          row.cityAr ?? null,
           row.address,
           row.phone,
           row.website,

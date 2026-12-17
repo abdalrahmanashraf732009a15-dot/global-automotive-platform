@@ -396,7 +396,14 @@ async function stageB(m) {
       const info = await downloadInfo(c.uid);
       m.attempts = (m.attempts || 0) + 1;
       if (info.rateLimited) { noteRateLimit(m); save(); return 'timeout'; }
-      if (!info.glb || !info.glb.url) { m.rejected.push({ uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); logReject(m, { uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); m.tried.push(c.uid); save(); continue; }
+      if (!info.glb || !info.glb.url) {
+        // A 5xx from the download-info endpoint is the server failing, not the model: keep the
+        // candidate for a later cycle instead of burning it. Four misses over separate cycles
+        // and it is treated as genuinely gone.
+        const transient = /5\d\d|timeout|fetch failed|ECONN|socket/i.test(info.error || '');
+        if (transient && (m.transientMiss = (m.transientMiss || 0) + 1) < 4) { save(); return 'timeout'; }
+        m.rejected.push({ uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); logReject(m, { uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); m.tried.push(c.uid); save(); continue;
+      }
       let d;
       if (dl.has(c.uid)) { d = await dl.get(c.uid); } else { d = await fetchTo(info.glb.url, glb); }
       if (d.error && /40[13]/.test(d.error)) {
@@ -409,7 +416,11 @@ async function stageB(m) {
       }
       if (d.error && /40[13]/.test(d.error)) { m.awaitingFreshUrl = true; noteRateLimit(m); save(); return 'timeout'; }
       if (!d.error) noteDownloadOk();
-      if (d.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); logReject(m, { uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); m.tried.push(c.uid); save(); await sleep(2000); continue; }
+      if (d.error) {
+        const transient = /get 5\d\d|timeout|fetch failed|ECONN|socket/i.test(d.error || '');
+        if (transient && (m.transientMiss = (m.transientMiss || 0) + 1) < 4) { save(); return 'timeout'; }
+        m.rejected.push({ uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); logReject(m, { uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); m.tried.push(c.uid); save(); await sleep(2000); continue;
+      }
       await sleep(1200);
     }
     if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {

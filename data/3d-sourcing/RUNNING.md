@@ -42,3 +42,10 @@ Working dir: `/home/sandbox/work/3d` (workspace box). Repo clone: `/home/sandbox
 - Hugging Face: upload.mjs pushes models/ + renders/ to a public dataset repo over git; needs the write token.
 - Known limit: some meshes resist meshoptimizer simplification (e.g. the Sportage QL, the RAV4 new). Their LOD0 stays
   above 8 MB and they are weight-rejected, even though they passed the four rules. Recorded as weight rejections.
+
+## Studio wiring (done)
+- LODs are built in metres (longest side 4.5 m) and centred with the base at y=0, matching the studio's manifest contract.
+- manifest.mjs runs the studio's own apps/web/scripts/gen-asset-manifest.mjs over the LOD files in stage/public/models/
+  and merges that geometry (nodes, bounds, anchors, primitives) with the catalogue metadata, so there is one contract,
+  not a second invented one. Per-LOD absolute url + sha256 are included, plus top-level baseUrl.
+- Verify: toyota-rav4--old bounds min [-1.05,0,-2.25] max [1.05,1.85,2.25] size [2.1,1.85,4.5].

@@ -53,8 +53,6 @@ function scaleToMetres(doc, targetLen = 4.5) {
     const arr = acc.getArray(); if (!arr) continue;
     for (let i = 0; i < arr.length; i++) arr[i] *= s;
     acc.setArray(arr);
-    acc.setMin(acc.getMin([]).map((v) => v * s));
-    acc.setMax(acc.getMax([]).map((v) => v * s));
   }
   return s;
 }
@@ -67,12 +65,13 @@ async function build(src, outDir, name) {
       const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
       const doc = await io.read(src);
       const before = tris(doc);
-      const steps = [dedup(), flatten(), join(), weld(), center({ pivot: 'below' }),
-        simplify({ simplifier: MeshoptSimplifier, ratio: cfg.ratio, error: cfg.error }),
-        resample(), prune(),
-        textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [cfg.tex, cfg.tex], quality: 78 })];
+      const steps = [dedup(), flatten(), join(), weld()];
       await doc.transform(...steps);
       scaleToMetres(doc);
+      await doc.transform(center({ pivot: 'below' }),
+        simplify({ simplifier: MeshoptSimplifier, ratio: cfg.ratio, error: cfg.error }),
+        resample(), prune(),
+        textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [cfg.tex, cfg.tex], quality: 78 }));
       doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
       const file = path.join(outDir, `${name}.${NAMES[level]}.glb`);
       await io.write(file, doc);

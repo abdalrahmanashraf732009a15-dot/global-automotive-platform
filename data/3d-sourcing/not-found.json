@@ -1,2878 +1,3910 @@
-{
- "generated_at": "2026-12-17T11:45:02.304Z",
- "count": 170,
- "rows": [
-  {
-   "car": "Ford F-Series",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Ford%20F-Series&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Volkswagen Tiguan",
-   "generation": "verified-2022",
-   "years": "2022-2022",
-   "status": "rejected",
-   "reason": "all 6 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/fd2a936a964e4731881180e91cd9fc29",
-    "https://sketchfab.com/models/381fa512d4d74188acd6a72a1d847b90",
-    "https://sketchfab.com/models/1d7d043003df486aa66f83f566553634",
-    "https://sketchfab.com/models/cbab7c2ec1c549bebb6bebf1fed6cbb9",
-    "https://sketchfab.com/models/721d1fd3aee640e9b4d0b3321d6627c4",
-    "https://sketchfab.com/models/e6bbe389e4a442c38df5d3b3cb3c7d2b",
-    "https://sketchfab.com/models/6886e629076d468e81060a8ae089755c",
-    "https://sketchfab.com/models/fc46a721e21440a2a641750007942a13"
-   ],
-   "models": [
-    {
-     "name": "Volkswagen Tiguan R",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "Volkswagen Tiguan",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "2022 Volkswagen Tiguan L",
-     "reason": "generation mismatch: source is AD1 (Tiguan L) (2016-2023) - نسخة LWB (Tiguan L / Tucson L) مش العربية اللي بتتباع في مصر",
-     "weight": false
-    },
-    {
-     "name": "2022 Volkswagen Tiguan L 430 PHEV",
-     "reason": "long-wheelbase version (Tiguan L 430 PHEV), not the body sold in Egypt",
-     "weight": false
-    },
-    {
-     "name": "Volkswagen Tiguan",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    },
-    {
-     "name": "2023 Volkswagen Tiguan Allspace R- Line",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Hyundai Elantra",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "every candidate failed the size fetch or was over 130 MB",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Hyundai%20Elantra&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Geely Xingyue L",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Geely%20Xingyue%20L&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Honda HR-V",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Honda%20HR-V&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "GAC Aion Y",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=GAC%20Aion%20Y&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mercedes-Benz C-Class",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20C-Class&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "BMW X3",
-   "generation": "verified-2024",
-   "years": "2024-2024",
-   "status": "rejected",
-   "reason": "all 2 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/73212a0045524ca0804b82b813847a94",
-    "https://sketchfab.com/models/e8ed970ecc75468ebc0e2f34c42d9648"
-   ],
-   "models": [
-    {
-     "name": "2026 BMW X3",
-     "reason": "over the 60 MB raw cap (78 MB)",
-     "weight": true
-    },
-    {
-     "name": "2024 BMW X3 M40i",
-     "reason": "generation mismatch: source is G08 LCI M40i (2021-2024) - المصدر G08 M40i وهو نفس جيل الـ2020 المقبول، والصف الجديد عايز G45",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Suzuki Swift",
-   "generation": "verified-2022",
-   "years": "2022-2022",
-   "status": "rejected",
-   "reason": "all 6 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/cfba568fdc6f45fca3c2ca4bb7e4dee2",
-    "https://sketchfab.com/models/95451c00cb2d48778f67d798167e7237",
-    "https://sketchfab.com/models/fe559aa77c624401b4ed9c3db0e39b4e",
-    "https://sketchfab.com/models/ee9bcbc912e6455cbe10a63ff89edd0a",
-    "https://sketchfab.com/models/aae3db752be44a60aa25d61ac2a1201c",
-    "https://sketchfab.com/models/fbd46d92dcfd4cf987bdeb366fa1866c",
-    "https://sketchfab.com/models/498108571dfb4fbc8f963401d755a1a5",
-    "https://sketchfab.com/models/218c3c0c6afd4d0eb343bd50d8868fd0"
-   ],
-   "models": [
-    {
-     "name": "Suzuki Swift Sport",
-     "reason": "over the 60 MB raw cap (92 MB)",
-     "weight": true
-    },
-    {
-     "name": "2022 Maruti Suzuki Swift Dzire",
-     "reason": "generation mismatch: source is Swift Dzire (2017-2022) - المصدر سويفت دزاير (سيدان) مش السويفت الهاتشباك",
-     "weight": false
-    },
-    {
-     "name": "2022_maruti_suzuki_swift_dzire",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    },
-    {
-     "name": "2022 Suzuki Swift",
-     "reason": "livery / sponsor / decal names in the mesh",
-     "weight": false
-    },
-    {
-     "name": "2022 Suzuki Swift",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "2022 Suzuki Swift",
-     "reason": "geometry only: 37 textures, 0 textured materials",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Suzuki Swift",
-   "generation": "single",
-   "years": "2022-2022",
-   "status": "rejected",
-   "reason": "all 3 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/ee9bcbc912e6455cbe10a63ff89edd0a",
-    "https://sketchfab.com/models/fbd46d92dcfd4cf987bdeb366fa1866c",
-    "https://sketchfab.com/models/fe559aa77c624401b4ed9c3db0e39b4e"
-   ],
-   "models": [
-    {
-     "name": "2022_maruti_suzuki_swift_dzire",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    },
-    {
-     "name": "2022 Suzuki Swift",
-     "reason": "livery / sponsor / decal names in the mesh",
-     "weight": false
-    },
-    {
-     "name": "2022 Suzuki Swift",
-     "reason": "geometry only: 37 textures, 0 textured materials",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Volkswagen T-Roc",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Volkswagen%20T-Roc&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "BYD Han",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=BYD%20Han&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Isuzu D-Max",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Isuzu%20D-Max&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Toyota Fortuner",
-   "generation": "old",
-   "years": "2015-2016",
-   "status": "rejected",
-   "reason": "all 2 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/663a6ab1ca4248acb3d0468cb23ad52b",
-    "https://sketchfab.com/models/71e147b95d5f4d20ba505d47de9c8196"
-   ],
-   "models": [
-    {
-     "name": "Toyota+Fortuner+VRZ+2016",
-     "reason": "generation mismatch: source is a 2016 Fortuner (AN150, second generation), the same generation as the new slot; the old slot needs the 2005-2015 AN50/AN60",
-     "weight": false
-    },
-    {
-     "name": "2015 Toyota Fortuner",
-     "reason": "duplicate generation: same generation as the accepted toyota-fortuner--old (2013 Toyota Fortuner)",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Toyota Fortuner",
-   "generation": "new",
-   "years": "2019-2022",
-   "status": "rejected",
-   "reason": "over the 8 MB compressed cap even at the lowest quality (8.3 MB)",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/3d9701bc2610466198f2cea996bd0fdc",
-    "https://sketchfab.com/models/e5956757c58146d2a00921aa17b7750f",
-    "https://sketchfab.com/models/d2fcf47de2114a88b529fb7b0c507d1b",
-    "https://sketchfab.com/models/32abd6b558a449bd928be5680c9a6a6f"
-   ],
-   "models": [
-    {
-     "name": "2019 Toyota Fortuner",
-     "reason": "over the 8 MB compressed cap even at the lowest quality (8.3 MB)",
-     "weight": true
-    }
-   ]
-  },
-  {
-   "car": "Mitsubishi L200",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mitsubishi%20L200&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Jeep Grand Cherokee",
-   "generation": "old",
-   "years": "2012-2015",
-   "status": "rejected",
-   "reason": "all 6 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/949a34f3ab174c899b2596bd53403b6f",
-    "https://sketchfab.com/models/8e634f2eaf6e491c9220ad0623dd3664",
-    "https://sketchfab.com/models/57b5432b2e8146f49cc21d2c20643db5",
-    "https://sketchfab.com/models/211b3f928bce44e2a3f56e65a5b9b7b6",
-    "https://sketchfab.com/models/f8024595e11c48119877c9c7cc554abc",
-    "https://sketchfab.com/models/828acfccf2b14f09a3669e6f7ed0b520",
-    "https://sketchfab.com/models/1e77cb173f244f48aab92075f4f95505",
-    "https://sketchfab.com/models/0ea0927a3b134199bbad73f99c6b92e7"
-   ],
-   "models": [
-    {
-     "name": "Jeep grand Cherokee",
-     "reason": "generation mismatch: source is مش متحدد (-) - لا سنة ولا كود شاسيه في العنوان أو الوصف أو التاجات",
-     "weight": false
-    },
-    {
-     "name": "2015 Jeep Grand Cherokee Photoscan",
-     "reason": "low-poly toy, 73544 triangles (under 80000)",
-     "weight": false
-    },
-    {
-     "name": "2013 Jeep Grand Cherokee SRT8",
-     "reason": "livery / sponsor / decal names in the mesh",
-     "weight": false
-    },
-    {
-     "name": "2012 Jeep Grand Cherokee SRT8",
-     "reason": "livery / sponsor / decal names in the mesh",
-     "weight": false
-    },
-    {
-     "name": "2013 Jeep Grand Cherokee SRT8",
-     "reason": "low-poly toy, 31180 triangles (under 80000)",
-     "weight": false
-    },
-    {
-     "name": "Jeep Grand Cherokee Trackhawk",
-     "reason": "performance or modified variant, not the stock car",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Jeep Grand Cherokee",
-   "generation": "new",
-   "years": "2018-2019",
-   "status": "rejected",
-   "reason": "all 3 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/a26dc75d23bd473fb384bb7d2b0d619f",
-    "https://sketchfab.com/models/1591078d7746440193f74c3c79e911a0",
-    "https://sketchfab.com/models/be99dc6d45c34bf0ac6e7072050f2fa0"
-   ],
-   "models": [
-    {
-     "name": "2019 Jeep Grand Cherokee TrackHawk",
-     "reason": "performance or modified variant, not the stock car",
-     "weight": false
-    },
-    {
-     "name": "2018_jeep_grand_cherokee_trackhawk",
-     "reason": "performance or modified variant, not the stock car",
-     "weight": false
-    },
-    {
-     "name": "2018-jeep-grand-cherokee-trackhawk",
-     "reason": "performance or modified variant, not the stock car",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Lada Niva",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Lada%20Niva&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "MG ZS",
-   "generation": "single",
-   "years": "2017-2017",
-   "status": "rejected",
-   "reason": "all 3 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/373b2ab7a9ae421a8ff6844b989683f1",
-    "https://sketchfab.com/models/6e58b43abe184759838d4ac6fd7df411",
-    "https://sketchfab.com/models/312b4d32457c40e098304077c6a95ec8"
-   ],
-   "models": [
-    {
-     "name": "Mg Astor Zs",
-     "reason": "livery / sponsor / decal names in the mesh",
-     "weight": false
-    },
-    {
-     "name": "MG ZS series 2 - 3 phase charger",
-     "reason": "wrong subject: the model is an EV battery pack, not a vehicle",
-     "weight": false
-    },
-    {
-     "name": "3D Scanned MG ZS (2017) [Free]",
-     "reason": "photogrammetry scan / rusty or abandoned subject, not a stock 3D model",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "MG ZS",
-   "generation": "single",
-   "years": "2017-2017",
-   "status": "rejected",
-   "reason": "all 1 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/312b4d32457c40e098304077c6a95ec8"
-   ],
-   "models": [
-    {
-     "name": "3D Scanned MG ZS (2017) [Free]",
-     "reason": "photogrammetry scan / rusty or abandoned subject, not a stock 3D model",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Changan UNI-T",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Changan%20UNI-T&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Changan UNI-K",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Changan%20UNI-K&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Nissan Sunny",
-   "generation": "single",
-   "years": "2018-2018",
-   "status": "rejected",
-   "reason": "all 6 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/1b1485367c8540918b9474a66c969651",
-    "https://sketchfab.com/models/8e37af53572145de88664edd9b146452",
-    "https://sketchfab.com/models/748eba8bcf5a4c9bb3fcb0132d5edaa9",
-    "https://sketchfab.com/models/e62ceff139834f8b9e0e24d24211efad",
-    "https://sketchfab.com/models/2b1c1ac6f00744f9884cd9a4d96901d3",
-    "https://sketchfab.com/models/47ddb2004dfe4d4ebeca59fc2200ad39",
-    "https://sketchfab.com/models/bcc1e3520b7548b6bcbd84f9839f8c9e",
-    "https://sketchfab.com/models/eb7d06f2b2984d3c94f8c3f6168c0e3a"
-   ],
-   "models": [
-    {
-     "name": "Nissan Sunny N 14 Hatch",
-     "reason": "over the 60 MB raw cap (89 MB)",
-     "weight": true
-    },
-    {
-     "name": "Nissan Sunny N 14",
-     "reason": "over the 60 MB raw cap (89 MB)",
-     "weight": true
-    },
-    {
-     "name": "Nissan Sunny",
-     "reason": "over the 60 MB raw cap (87 MB)",
-     "weight": true
-    },
-    {
-     "name": "Nissan Sunny Classic",
-     "reason": "over the 60 MB raw cap (87 MB)",
-     "weight": true
-    },
-    {
-     "name": "Nissan Sunny n13 motor",
-     "reason": "broken geometry: mesh renders exploded/tangled",
-     "weight": false
-    },
-    {
-     "name": "VEHICLE - NISSAN DATSUN SUNNY TRUCK (B20)",
-     "reason": "low-poly toy, 5738 triangles (under 80000)",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Volkswagen Beetle",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 3 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Volkswagen%20Beetle&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Ford Model T",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Ford%20Model%20T&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Cadillac DeVille",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Cadillac%20DeVille&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Hindustan Ambassador",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Hindustan%20Ambassador&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Seat Ibiza",
-   "generation": "single",
-   "years": "2022-2022",
-   "status": "rejected",
-   "reason": "all 6 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/5c572786b0d344ba9e1979bfc59415f4",
-    "https://sketchfab.com/models/fb0f07322c974db394ce69bb6b088d53",
-    "https://sketchfab.com/models/42ba67a869314512b716589ff397a67f",
-    "https://sketchfab.com/models/5de2b3264f9d45c6a10219f930bfc5d4",
-    "https://sketchfab.com/models/831e29eab966463bbb43a40ca9ef87b0",
-    "https://sketchfab.com/models/3cca9404a94d4c89ac109014bbd7d495"
-   ],
-   "models": [
-    {
-     "name": "2022 Seat Ibiza FR",
-     "reason": "over the 60 MB raw cap (94 MB)",
-     "weight": true
-    },
-    {
-     "name": "Seat Ibiza Mk2",
-     "reason": "modified: body kit, blacked hood, aftermarket wheels",
-     "weight": false
-    },
-    {
-     "name": "Seat Ibiza Cupra",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    },
-    {
-     "name": "Seat Ibiza Cupra",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    },
-    {
-     "name": "Seat Ibiza headlight",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    },
-    {
-     "name": "Seat Ibiza",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Porsche Cayenne",
-   "generation": "old",
-   "years": "2002-2002",
-   "status": "rejected",
-   "reason": "all 1 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/b88a3f72f26b4b7dab502145fe3ebe74"
-   ],
-   "models": [
-    {
-     "name": "Porsche Cayenne MK1 2002-2010",
-     "reason": "no interior visible through the glass (mean 0.93, std 0.035)",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Porsche Cayenne",
-   "generation": "gen3",
-   "years": "2020-2022",
-   "status": "rejected",
-   "reason": "duplicate generation: another PO536 Cayenne (Coupe) - the row has no third distinct generation to fill this slot",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/85d9292939424769b0283a05064e5860",
-    "https://sketchfab.com/models/275ec998f90b4743a2636bc9d1906811"
-   ],
-   "models": [
-    {
-     "name": "2022-porsche-cayenne-turbo-gt",
-     "reason": "duplicate generation: same generation as the accepted porsche-cayenne--new (2022 Porsche Cayenne Turbo GT)",
-     "weight": false
-    },
-    {
-     "name": "2020 Porsche Cayenne Turbo Coupe",
-     "reason": "duplicate generation: another PO536 Cayenne (Coupe) - the row has no third distinct generation to fill this slot",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Porsche Macan",
-   "generation": "single",
-   "years": "2019-2020",
-   "status": "rejected",
-   "reason": "duplicate slot: this car already has an accepted model of the same generation in another slot",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/14e73d3348d44fabb01ced4aa60c7db6",
-    "https://sketchfab.com/models/15319e3dd6f54b649bde935dc14a28e9",
-    "https://sketchfab.com/models/79bc581b746f417a8d1da0c3f947b70d"
-   ],
-   "models": [
-    {
-     "name": "2020 Porsche Macan",
-     "reason": "duplicate generation: same generation as the accepted porsche-macan--single (2022 Porsche Macan GTS)",
-     "weight": false
-    },
-    {
-     "name": "2019 Porsche Macan Turbo",
-     "reason": "duplicate generation: same generation as porsche-macan--single (2022 Porsche Macan GTS, 2021-2024)",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Porsche 959",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 5 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Porsche%20959&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Lamborghini Huracan",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 3 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Lamborghini%20Huracan&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "McLaren 570S",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 5 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=McLaren%20570S&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Bentley Bentayga",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Bentley%20Bentayga&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Rolls-Royce Ghost",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 4 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Rolls-Royce%20Ghost&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Rolls-Royce Cullinan",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Rolls-Royce%20Cullinan&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Nissan 350Z",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Nissan%20350Z&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Nissan X-Trail",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Nissan%20X-Trail&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Nissan Qashqai",
-   "generation": "single",
-   "years": "2022-2022",
-   "status": "rejected",
-   "reason": "over the 8 MB compressed cap even at the lowest quality (28.1 MB)",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/3c7f36f8e67d43b7b26e901880806503"
-   ],
-   "models": [
-    {
-     "name": "2022 Nissan Qashqai",
-     "reason": "over the 8 MB compressed cap even at the lowest quality (28.1 MB)",
-     "weight": true
-    }
-   ]
-  },
-  {
-   "car": "Nissan Leaf",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Nissan%20Leaf&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Nissan Juke",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Nissan%20Juke&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Nissan Micra",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 5 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Nissan%20Micra&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Nissan 240Z",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Nissan%20240Z&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Toyota Crown",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 5 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Toyota%20Crown&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Toyota Mirai",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Toyota%20Mirai&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Toyota Raize",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Toyota%20Raize&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Honda CR-Z",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Honda%20CR-Z&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mazda MX-5",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mazda%20MX-5&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mazda RX-8",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mazda%20RX-8&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mazda CX-3",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mazda%20CX-3&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mazda CX-30",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mazda%20CX-30&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mazda CX-50",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mazda%20CX-50&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mazda CX-60",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mazda%20CX-60&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mazda BT-50",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mazda%20BT-50&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Subaru WRX STI",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Subaru%20WRX%20STI&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Subaru Crosstrek",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Subaru%20Crosstrek&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mitsubishi Eclipse Cross",
-   "generation": "single",
-   "years": "2024-2024",
-   "status": "rejected",
-   "reason": "all 1 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/d479fe46a5d94a85b699f4236b88e2b4"
-   ],
-   "models": [
-    {
-     "name": "2024 Mitsubishi Eclipse Cross GLX",
-     "reason": "duplicate generation: same generation as the accepted mitsubishi-eclipse-cross--single (Mitsubishi Eclipse Cross Facelift)",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Suzuki Grand Vitara",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Suzuki%20Grand%20Vitara&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Suzuki S-Cross",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Suzuki%20S-Cross&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Suzuki Alto",
-   "generation": "old",
-   "years": "2011-2011",
-   "status": "rejected",
-   "reason": "all 6 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/ef0571fb71d54919b4e9208bf68ba87d",
-    "https://sketchfab.com/models/3a0603ad76c24637821693bd6dc48d8c",
-    "https://sketchfab.com/models/467f2e28ff334919879841216766903b",
-    "https://sketchfab.com/models/00edb1d4d89c428d9e0cf6be818a29ca",
-    "https://sketchfab.com/models/cbb00e2ea6ed4d9ca5686d6594bcaefa",
-    "https://sketchfab.com/models/519e0cac626440dcaacf904619352ca4",
-    "https://sketchfab.com/models/3f81d762ab98455c8755b867b021e722",
-    "https://sketchfab.com/models/ead52856775d4a1892eb12fe4e1373fe"
-   ],
-   "models": [
-    {
-     "name": "Suzuki Alto 2011",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "Suzuki Alto K10",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "Stylized Suzuki Alto Works",
-     "reason": "low-poly toy, 6245 triangles (under 80000)",
-     "weight": false
-    },
-    {
-     "name": "Suzuki Alto Works (HA36S)",
-     "reason": "low-poly toy, 20629 triangles (under 80000)",
-     "weight": false
-    },
-    {
-     "name": "Suzuki Alto",
-     "reason": "generation mismatch: source is مش متحدد (-) - لا سنة ولا جيل في المصدر",
-     "weight": false
-    },
-    {
-     "name": "Retro Anime Suzuki Alto",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Hyundai Ioniq 6",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Hyundai%20Ioniq%206&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Genesis G70",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Genesis%20G70&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Kia Picanto",
-   "generation": "old",
-   "years": "2017-2017",
-   "status": "rejected",
-   "reason": "all 1 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/269962fb1f9140c0b0342612e13e3c65"
-   ],
-   "models": [
-    {
-     "name": "2017 Kia Picanto GT- Line",
-     "reason": "rigged/animated model (0 animations, 1 skins), renders exploded",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Kia Picanto",
-   "generation": "new",
-   "years": "2024-2024",
-   "status": "rejected",
-   "reason": "all 2 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/a87c4223422447b8b729035438247ef2",
-    "https://sketchfab.com/models/0dcd064e89674e75bdd4e620f62ec032"
-   ],
-   "models": [
-    {
-     "name": "2024 Kia Picanto GT- Line",
-     "reason": "duplicate generation: kia-picanto--new already holds this generation (2024 Kia Picanto GT- Line, 2023-2026)",
-     "weight": false
-    },
-    {
-     "name": "2024-kia-picanto-gt-line",
-     "reason": "duplicate generation: kia-picanto--new already holds this generation (2024 Kia Picanto GT- Line, 2023-2026)",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Kia Rio",
-   "generation": "verified-2015",
-   "years": "2015-2015",
-   "status": "rejected",
-   "reason": "all 6 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/1e458d21862f4cef96076147f0744d62",
-    "https://sketchfab.com/models/6f1952ba75dc48fab50a4336542f477d",
-    "https://sketchfab.com/models/7b707244caad4520a0c5f91e6cf11b4e",
-    "https://sketchfab.com/models/933e9fb6bf92435188986755795093f5",
-    "https://sketchfab.com/models/f9442fbfcc2547a4889bd921faf75eaa",
-    "https://sketchfab.com/models/0b50b97334e148f9bf923e2ada56e088",
-    "https://sketchfab.com/models/a96709757b8f453fa8809c1931e93d41",
-    "https://sketchfab.com/models/7f1979ed53b945d28103ffc578463d22"
-   ],
-   "models": [
-    {
-     "name": "KIA RIO 2013 Hatch",
-     "reason": "over the 60 MB raw cap (90 MB)",
-     "weight": true
-    },
-    {
-     "name": "Kia Rio Hatchback",
-     "reason": "over the 60 MB raw cap (87 MB)",
-     "weight": true
-    },
-    {
-     "name": "Kia Rio",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "KIA RIO",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "KIA RIO",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "Kia Rio 2015 Hatchback",
-     "reason": "wrong subject: seat/interior component, not a vehicle",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Kia Rio",
-   "generation": "new",
-   "years": "2021-2023",
-   "status": "rejected",
-   "reason": "over the 8 MB compressed cap even at the lowest quality (18.6 MB)",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/5ca4715f559d4fe393b50e4e3e919b17",
-    "https://sketchfab.com/models/2cc0a3137be84648accda19fecc8d80f"
-   ],
-   "models": [
-    {
-     "name": "2021+ Kia+ Rio+ Hatchback",
-     "reason": "over the 8 MB compressed cap even at the lowest quality (18.6 MB)",
-     "weight": true
-    }
-   ]
-  },
-  {
-   "car": "Kia Forte",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Kia%20Forte&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Chevrolet Captiva",
-   "generation": "single",
-   "years": "2015-2026",
-   "status": "rejected",
-   "reason": "all 5 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/a26600f16c544a15886dfa6ad1877622",
-    "https://sketchfab.com/models/808a6ae1778c466fab6da5f0a43d5a31",
-    "https://sketchfab.com/models/7362d3c8ba944fb781024d0e89de1bf0",
-    "https://sketchfab.com/models/4bfa8e03d5ce49008671f1b8d961bdf5",
-    "https://sketchfab.com/models/ecd75fdb5a1c4296b61dbdfa231c8015"
-   ],
-   "models": [
-    {
-     "name": "Chevrolet Captiva 4",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "Chevrolet Captiva All Terr.",
-     "reason": "generation mismatch: source is مش متحدد (-) - الوصف كله \"Captiva 4x4\"، مفيش سنة ولا جيل",
-     "weight": false
-    },
-    {
-     "name": "CHEVROLET CAPTIVA 2026",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "Chevrolet Captiva MK1 2015-2018",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "Chevrolet Captiva 2015",
-     "reason": "geometry only: 0 textures, 0 textured materials",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Chevrolet Bolt",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Chevrolet%20Bolt&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Chevrolet El Camino",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Chevrolet%20El%20Camino&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Jeep Wagoneer",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (2 geometry-only, 2 over the cap)",
-   "detail": {
-    "noTextures": 2,
-    "overRawCap": 2
+[
+ {
+  "car": "Honda CR-V",
+  "id": "honda-cr-v",
+  "tier": "main",
+  "rank": 4,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20CR-V&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Ford F-Series",
+  "id": "ford-f-series",
+  "tier": "main",
+  "rank": 6,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Ford%20F-Series&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "BYD Song Plus",
+  "id": "byd-song-plus",
+  "tier": "main",
+  "rank": 13,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 2,
+   "textured": 0,
+   "dated": 1,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BYD%20Song%20Plus&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda CX-5",
+  "id": "mazda-cx-5",
+  "tier": "main",
+  "rank": 25,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 0 under the cap)",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20CX-5&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Changan CS75 Plus",
+  "id": "changan-cs75-plus",
+  "tier": "main",
+  "rank": 29,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 3 dated, 1 under the cap)",
+  "pool": {
+   "total": 3,
+   "textured": 2,
+   "dated": 3,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Changan%20CS75%20Plus&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Geely Xingyue L",
+  "id": "geely-xingyue-l",
+  "tier": "main",
+  "rank": 31,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Geely%20Xingyue%20L&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Honda HR-V",
+  "id": "honda-hr-v",
+  "tier": "main",
+  "rank": 38,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20HR-V&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Chery Tiggo 8",
+  "id": "chery-tiggo-8",
+  "tier": "main",
+  "rank": 39,
+  "egyptRank": 30,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 3,
+   "textured": 0,
+   "dated": 2,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Chery%20Tiggo%208&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Geely Boyue",
+  "id": "geely-boyue",
+  "tier": "main",
+  "rank": 40,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 2 dated, 0 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 2,
+   "dated": 2,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Geely%20Boyue&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "GAC Aion Y",
+  "id": "gac-aion-y",
+  "tier": "main",
+  "rank": 42,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=GAC%20Aion%20Y&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mercedes-Benz C-Class",
+  "id": "mercedes-benz-c-class",
+  "tier": "main",
+  "rank": 44,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20C-Class&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mercedes-Benz GLC",
+  "id": "mercedes-benz-glc",
+  "tier": "main",
+  "rank": 47,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20GLC&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Suzuki Swift",
+  "id": "suzuki-swift",
+  "tier": "main",
+  "rank": 53,
+  "egyptRank": 31,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Suzuki%20Swift&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Maruti Suzuki Wagon R",
+  "id": "maruti-suzuki-wagon-r",
+  "tier": "main",
+  "rank": 54,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Maruti%20Suzuki%20Wagon%20R&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volkswagen T-Roc",
+  "id": "volkswagen-t-roc",
+  "tier": "main",
+  "rank": 65,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volkswagen%20T-Roc&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "BYD Han",
+  "id": "byd-han",
+  "tier": "main",
+  "rank": 67,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BYD%20Han&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan Kicks",
+  "id": "nissan-kicks",
+  "tier": "main",
+  "rank": 72,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20Kicks&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat Strada",
+  "id": "fiat-strada",
+  "tier": "main",
+  "rank": 77,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20Strada&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Isuzu D-Max",
+  "id": "isuzu-d-max",
+  "tier": "main",
+  "rank": 78,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Isuzu%20D-Max&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mitsubishi L200",
+  "id": "mitsubishi-l200",
+  "tier": "main",
+  "rank": 80,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20L200&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Lada Granta",
+  "id": "lada-granta",
+  "tier": "main",
+  "rank": 85,
+  "egyptRank": 118,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Lada%20Granta&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Lada Niva",
+  "id": "lada-niva",
+  "tier": "main",
+  "rank": 86,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Lada%20Niva&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "MG ZS",
+  "id": "mg-zs",
+  "tier": "main",
+  "rank": 89,
+  "egyptRank": 63,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=MG%20ZS&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Changan UNI-T",
+  "id": "changan-uni-t",
+  "tier": "main",
+  "rank": 91,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Changan%20UNI-T&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Changan UNI-K",
+  "id": "changan-uni-k",
+  "tier": "main",
+  "rank": 92,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Changan%20UNI-K&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan Sunny",
+  "id": "nissan-sunny",
+  "tier": "main",
+  "rank": 93,
+  "egyptRank": 1,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20Sunny&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Chery Arrizo 5",
+  "id": "chery-arrizo-5",
+  "tier": "main",
+  "rank": 94,
+  "egyptRank": 37,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Chery%20Arrizo%205&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volkswagen Beetle",
+  "id": "volkswagen-beetle",
+  "tier": "main",
+  "rank": 96,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volkswagen%20Beetle&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Ford Model T",
+  "id": "ford-model-t",
+  "tier": "main",
+  "rank": 97,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Ford%20Model%20T&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Cadillac DeVille",
+  "id": "cadillac-deville",
+  "tier": "main",
+  "rank": 99,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Cadillac%20DeVille&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Hindustan Ambassador",
+  "id": "hindustan-ambassador",
+  "tier": "main",
+  "rank": 101,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Hindustan%20Ambassador&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volvo 240",
+  "id": "volvo-240",
+  "tier": "main",
+  "rank": 112,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volvo%20240&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Pontiac Grand Am",
+  "id": "pontiac-grand-am",
+  "tier": "main",
+  "rank": 114,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 1,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Pontiac%20Grand%20Am&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Porsche 959",
+  "id": "porsche-959",
+  "tier": "main",
+  "rank": 124,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (8 textured, 1 dated, 7 under the cap)",
+  "pool": {
+   "total": 10,
+   "textured": 8,
+   "dated": 1,
+   "underCap": 7
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Porsche%20959&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Lamborghini Huracan",
+  "id": "lamborghini-huracan",
+  "tier": "main",
+  "rank": 136,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 1 dated, 4 under the cap)",
+  "pool": {
+   "total": 4,
+   "textured": 4,
+   "dated": 1,
+   "underCap": 4
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Lamborghini%20Huracan&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "McLaren 570S",
+  "id": "mclaren-570s",
+  "tier": "main",
+  "rank": 144,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (9 textured, 2 dated, 11 under the cap)",
+  "pool": {
+   "total": 12,
+   "textured": 9,
+   "dated": 2,
+   "underCap": 11
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=McLaren%20570S&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Bentley Bentayga",
+  "id": "bentley-bentayga",
+  "tier": "main",
+  "rank": 157,
+  "egyptRank": 236,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 3,
+   "textured": 2,
+   "dated": 0,
+   "underCap": 3
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Bentley%20Bentayga&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Rolls-Royce Ghost",
+  "id": "rolls-royce-ghost",
+  "tier": "main",
+  "rank": 158,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 1 dated, 12 under the cap)",
+  "pool": {
+   "total": 12,
+   "textured": 4,
+   "dated": 1,
+   "underCap": 12
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Rolls-Royce%20Ghost&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Rolls-Royce Cullinan",
+  "id": "rolls-royce-cullinan",
+  "tier": "main",
+  "rank": 159,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (3 textured, 1 dated, 6 under the cap)",
+  "pool": {
+   "total": 6,
+   "textured": 3,
+   "dated": 1,
+   "underCap": 6
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Rolls-Royce%20Cullinan&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan 370Z",
+  "id": "nissan-370z",
+  "tier": "main",
+  "rank": 168,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (8 textured, 3 dated, 9 under the cap)",
+  "pool": {
+   "total": 9,
+   "textured": 8,
+   "dated": 3,
+   "underCap": 9
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20370Z&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan 350Z",
+  "id": "nissan-350z",
+  "tier": "main",
+  "rank": 169,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (6 textured, 1 dated, 9 under the cap)",
+  "pool": {
+   "total": 10,
+   "textured": 6,
+   "dated": 1,
+   "underCap": 9
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20350Z&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan X-Trail",
+  "id": "nissan-x-trail",
+  "tier": "main",
+  "rank": 173,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20X-Trail&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan Leaf",
+  "id": "nissan-leaf",
+  "tier": "main",
+  "rank": 175,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (6 textured, 6 dated, 10 under the cap)",
+  "pool": {
+   "total": 12,
+   "textured": 6,
+   "dated": 6,
+   "underCap": 10
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20Leaf&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan Juke",
+  "id": "nissan-juke",
+  "tier": "main",
+  "rank": 176,
+  "egyptRank": 116,
+  "status": "not found",
+  "reason": "candidate filtered before any download (5 textured, 6 dated, 11 under the cap)",
+  "pool": {
+   "total": 12,
+   "textured": 5,
+   "dated": 6,
+   "underCap": 11
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20Juke&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan Micra",
+  "id": "nissan-micra",
+  "tier": "main",
+  "rank": 181,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (9 textured, 4 dated, 12 under the cap)",
+  "pool": {
+   "total": 15,
+   "textured": 9,
+   "dated": 4,
+   "underCap": 12
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20Micra&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan Tiida",
+  "id": "nissan-tiida",
+  "tier": "main",
+  "rank": 182,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 3 dated, 3 under the cap)",
+  "pool": {
+   "total": 5,
+   "textured": 4,
+   "dated": 3,
+   "underCap": 3
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20Tiida&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan 240Z",
+  "id": "nissan-240z",
+  "tier": "main",
+  "rank": 183,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (6 textured, 1 dated, 5 under the cap)",
+  "pool": {
+   "total": 7,
+   "textured": 6,
+   "dated": 1,
+   "underCap": 5
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20240Z&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota Sequoia",
+  "id": "toyota-sequoia",
+  "tier": "main",
+  "rank": 190,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 2 dated, 2 under the cap)",
+  "pool": {
+   "total": 3,
+   "textured": 1,
+   "dated": 2,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Sequoia&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota Crown",
+  "id": "toyota-crown",
+  "tier": "main",
+  "rank": 192,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (7 textured, 7 dated, 15 under the cap)",
+  "pool": {
+   "total": 16,
+   "textured": 7,
+   "dated": 7,
+   "underCap": 15
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Crown&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota Avalon",
+  "id": "toyota-avalon",
+  "tier": "main",
+  "rank": 193,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (3 textured, 5 dated, 2 under the cap)",
+  "pool": {
+   "total": 5,
+   "textured": 3,
+   "dated": 5,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Avalon&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota Mirai",
+  "id": "toyota-mirai",
+  "tier": "main",
+  "rank": 198,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Mirai&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota Raize",
+  "id": "toyota-raize",
+  "tier": "main",
+  "rank": 202,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Raize&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota Rush",
+  "id": "toyota-rush",
+  "tier": "main",
+  "rank": 203,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 2,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Rush&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota 2000GT",
+  "id": "toyota-2000gt",
+  "tier": "main",
+  "rank": 204,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 4 dated, 4 under the cap)",
+  "pool": {
+   "total": 4,
+   "textured": 1,
+   "dated": 4,
+   "underCap": 4
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%202000GT&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Honda CR-Z",
+  "id": "honda-cr-z",
+  "tier": "main",
+  "rank": 214,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20CR-Z&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Honda ZR-V",
+  "id": "honda-zr-v",
+  "tier": "main",
+  "rank": 215,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20ZR-V&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Honda Amaze",
+  "id": "honda-amaze",
+  "tier": "main",
+  "rank": 216,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 2,
+   "textured": 0,
+   "dated": 1,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20Amaze&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda MX-5",
+  "id": "mazda-mx-5",
+  "tier": "main",
+  "rank": 218,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20MX-5&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda RX-7",
+  "id": "mazda-rx-7",
+  "tier": "main",
+  "rank": 219,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 2,
+   "textured": 2,
+   "dated": 0,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20RX-7&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda RX-8",
+  "id": "mazda-rx-8",
+  "tier": "main",
+  "rank": 220,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20RX-8&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda Mazda3",
+  "id": "mazda-mazda3",
+  "tier": "main",
+  "rank": 221,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 1,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20Mazda3&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda CX-3",
+  "id": "mazda-cx-3",
+  "tier": "main",
+  "rank": 222,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20CX-3&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda CX-30",
+  "id": "mazda-cx-30",
+  "tier": "main",
+  "rank": 223,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20CX-30&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda CX-50",
+  "id": "mazda-cx-50",
+  "tier": "main",
+  "rank": 224,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20CX-50&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda CX-60",
+  "id": "mazda-cx-60",
+  "tier": "main",
+  "rank": 225,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20CX-60&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda BT-50",
+  "id": "mazda-bt-50",
+  "tier": "main",
+  "rank": 226,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20BT-50&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Subaru WRX STI",
+  "id": "subaru-wrx-sti",
+  "tier": "main",
+  "rank": 228,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (3 textured, 1 dated, 2 under the cap)",
+  "pool": {
+   "total": 3,
+   "textured": 3,
+   "dated": 1,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Subaru%20WRX%20STI&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Subaru Crosstrek",
+  "id": "subaru-crosstrek",
+  "tier": "main",
+  "rank": 232,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (5 textured, 2 dated, 3 under the cap)",
+  "pool": {
+   "total": 6,
+   "textured": 5,
+   "dated": 2,
+   "underCap": 3
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Subaru%20Crosstrek&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mitsubishi Attrage",
+  "id": "mitsubishi-attrage",
+  "tier": "main",
+  "rank": 240,
+  "egyptRank": 121,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20Attrage&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mitsubishi Xpander",
+  "id": "mitsubishi-xpander",
+  "tier": "main",
+  "rank": 241,
+  "egyptRank": 29,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 1 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20Xpander&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Suzuki Grand Vitara",
+  "id": "suzuki-grand-vitara",
+  "tier": "main",
+  "rank": 243,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 5 dated, 7 under the cap)",
+  "pool": {
+   "total": 8,
+   "textured": 4,
+   "dated": 5,
+   "underCap": 7
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Suzuki%20Grand%20Vitara&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Suzuki S-Cross",
+  "id": "suzuki-s-cross",
+  "tier": "main",
+  "rank": 245,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Suzuki%20S-Cross&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Suzuki XL7",
+  "id": "suzuki-xl7",
+  "tier": "main",
+  "rank": 247,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Suzuki%20XL7&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Suzuki Fronx",
+  "id": "suzuki-fronx",
+  "tier": "main",
+  "rank": 249,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 1,
+   "textured": 0,
+   "dated": 1,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Suzuki%20Fronx&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Hyundai i30",
+  "id": "hyundai-i30",
+  "tier": "main",
+  "rank": 256,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 10 dated, 14 under the cap)",
+  "pool": {
+   "total": 15,
+   "textured": 4,
+   "dated": 10,
+   "underCap": 14
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Hyundai%20i30&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Hyundai Venue",
+  "id": "hyundai-venue",
+  "tier": "main",
+  "rank": 258,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 0 under the cap)",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Hyundai%20Venue&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Hyundai Verna",
+  "id": "hyundai-verna",
+  "tier": "main",
+  "rank": 259,
+  "egyptRank": 65,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 1 dated, 1 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 2,
+   "dated": 1,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Hyundai%20Verna&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Hyundai Ioniq 6",
+  "id": "hyundai-ioniq-6",
+  "tier": "main",
+  "rank": 261,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 2 dated, 5 under the cap)",
+  "pool": {
+   "total": 6,
+   "textured": 2,
+   "dated": 2,
+   "underCap": 5
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Hyundai%20Ioniq%206&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Genesis G70",
+  "id": "genesis-g70",
+  "tier": "main",
+  "rank": 264,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 2 dated, 5 under the cap)",
+  "pool": {
+   "total": 7,
+   "textured": 4,
+   "dated": 2,
+   "underCap": 5
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Genesis%20G70&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Genesis G80",
+  "id": "genesis-g80",
+  "tier": "main",
+  "rank": 265,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 1 dated, 0 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 2,
+   "dated": 1,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Genesis%20G80&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Genesis G90",
+  "id": "genesis-g90",
+  "tier": "main",
+  "rank": 266,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 0 under the cap)",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Genesis%20G90&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Genesis GV70",
+  "id": "genesis-gv70",
+  "tier": "main",
+  "rank": 267,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Genesis%20GV70&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Kia Pegas",
+  "id": "kia-pegas",
+  "tier": "main",
+  "rank": 281,
+  "egyptRank": 227,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Kia%20Pegas&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Kia Carens",
+  "id": "kia-carens",
+  "tier": "main",
+  "rank": 282,
+  "egyptRank": 102,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 4 dated, 0 under the cap)",
+  "pool": {
+   "total": 4,
+   "textured": 4,
+   "dated": 4,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Kia%20Carens&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Kia Forte",
+  "id": "kia-forte",
+  "tier": "main",
+  "rank": 283,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (7 textured, 6 dated, 4 under the cap)",
+  "pool": {
+   "total": 9,
+   "textured": 7,
+   "dated": 6,
+   "underCap": 4
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Kia%20Forte&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Kia Mohave",
+  "id": "kia-mohave",
+  "tier": "main",
+  "rank": 284,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (3 textured, 4 dated, 1 under the cap)",
+  "pool": {
+   "total": 4,
+   "textured": 3,
+   "dated": 4,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Kia%20Mohave&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Chevrolet Captiva",
+  "id": "chevrolet-captiva",
+  "tier": "main",
+  "rank": 293,
+  "egyptRank": 26,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 7,
+   "textured": 3,
+   "dated": 5,
+   "underCap": 5
+  },
+  "examined": 5,
+  "breakdown": {
+   "geometry only, no textures": 4,
+   "source is a different generation than the row": 1
+  },
+  "sample": [
+   {
+    "name": "Chevrolet Captiva 4",
+    "reason": "geometry only: 0 textures, 0 textured materials"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Jeep%20Wagoneer&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "GMC Canyon",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
+   {
+    "name": "Chevrolet Captiva All Terr.",
+    "reason": "generation mismatch: source is مش متحدد (-) - الوصف كله \"Captiva 4x4\"، مفيش سنة ولا جيل"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=GMC%20Canyon&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
+   {
+    "name": "CHEVROLET CAPTIVA 2026",
+    "reason": "geometry only: 0 textures, 0 textured materials"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Chevrolet%20Captiva&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Chevrolet Bolt",
+  "id": "chevrolet-bolt",
+  "tier": "main",
+  "rank": 294,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 2
   },
-  {
-   "car": "Tesla Cybertruck",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 3,
-    "overRawCap": 3
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Chevrolet%20Bolt&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Chevrolet El Camino",
+  "id": "chevrolet-el-camino",
+  "tier": "main",
+  "rank": 298,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 4 dated, 6 under the cap)",
+  "pool": {
+   "total": 7,
+   "textured": 4,
+   "dated": 4,
+   "underCap": 6
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Chevrolet%20El%20Camino&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Ford F-150 Raptor",
+  "id": "ford-f-150-raptor",
+  "tier": "main",
+  "rank": 302,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 0 under the cap)",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Ford%20F-150%20Raptor&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Ford Ranger Raptor",
+  "id": "ford-ranger-raptor",
+  "tier": "main",
+  "rank": 303,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 7 dated, 8 under the cap)",
+  "pool": {
+   "total": 8,
+   "textured": 2,
+   "dated": 7,
+   "underCap": 8
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Ford%20Ranger%20Raptor&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Ford Maverick",
+  "id": "ford-maverick",
+  "tier": "main",
+  "rank": 311,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 0 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Ford%20Maverick&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Jeep Wagoneer",
+  "id": "jeep-wagoneer",
+  "tier": "main",
+  "rank": 328,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 1 dated, 2 under the cap)",
+  "pool": {
+   "total": 4,
+   "textured": 2,
+   "dated": 1,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Jeep%20Wagoneer&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "GMC Canyon",
+  "id": "gmc-canyon",
+  "tier": "main",
+  "rank": 336,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 1,
+   "textured": 0,
+   "dated": 1,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=GMC%20Canyon&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Tesla Cybertruck",
+  "id": "tesla-cybertruck",
+  "tier": "main",
+  "rank": 340,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (10 textured, 1 dated, 10 under the cap)",
+  "pool": {
+   "total": 13,
+   "textured": 10,
+   "dated": 1,
+   "underCap": 10
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Tesla%20Cybertruck&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Rivian R1T",
+  "id": "rivian-r1t",
+  "tier": "main",
+  "rank": 341,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 2,
+   "textured": 2,
+   "dated": 0,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Rivian%20R1T&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Lucid Air",
+  "id": "lucid-air",
+  "tier": "main",
+  "rank": 342,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 8,
+   "textured": 2,
+   "dated": 0,
+   "underCap": 7
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Lucid%20Air&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Polestar 3",
+  "id": "polestar-3",
+  "tier": "main",
+  "rank": 344,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 1 under the cap)",
+  "pool": {
+   "total": 1,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Polestar%203&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "BMW 1 Series",
+  "id": "bmw-1-series",
+  "tier": "main",
+  "rank": 345,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 2 dated, 6 under the cap)",
+  "pool": {
+   "total": 6,
+   "textured": 4,
+   "dated": 2,
+   "underCap": 6
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BMW%201%20Series&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "BMW 4 Series",
+  "id": "bmw-4-series",
+  "tier": "main",
+  "rank": 347,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 5,
+   "textured": 0,
+   "dated": 3,
+   "underCap": 4
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BMW%204%20Series&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "BMW 5 Series",
+  "id": "bmw-5-series",
+  "tier": "main",
+  "rank": 348,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 1 dated, 3 under the cap)",
+  "pool": {
+   "total": 4,
+   "textured": 2,
+   "dated": 1,
+   "underCap": 3
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BMW%205%20Series&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "BMW 8 Series",
+  "id": "bmw-8-series",
+  "tier": "main",
+  "rank": 350,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 6,
+   "textured": 0,
+   "dated": 2,
+   "underCap": 5
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BMW%208%20Series&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "BMW X1",
+  "id": "bmw-x1",
+  "tier": "main",
+  "rank": 351,
+  "egyptRank": 16,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 7 dated, 9 under the cap)",
+  "pool": {
+   "total": 12,
+   "textured": 4,
+   "dated": 7,
+   "underCap": 9
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BMW%20X1&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "BMW i5",
+  "id": "bmw-i5",
+  "tier": "main",
+  "rank": 359,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 1,
+   "textured": 0,
+   "dated": 1,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BMW%20i5&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mercedes-Benz E-Class",
+  "id": "mercedes-benz-e-class",
+  "tier": "main",
+  "rank": 368,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20E-Class&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mercedes-Benz S-Class",
+  "id": "mercedes-benz-s-class",
+  "tier": "main",
+  "rank": 369,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20S-Class&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mercedes-Benz G-Class",
+  "id": "mercedes-benz-g-class",
+  "tier": "main",
+  "rank": 373,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20G-Class&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mercedes-Benz EQE",
+  "id": "mercedes-benz-eqe",
+  "tier": "main",
+  "rank": 376,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 3,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20EQE&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mercedes-Benz 300SL",
+  "id": "mercedes-benz-300sl",
+  "tier": "main",
+  "rank": 380,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 8,
+   "textured": 3,
+   "dated": 0,
+   "underCap": 7
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20300SL&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Audi A5",
+  "id": "audi-a5",
+  "tier": "main",
+  "rank": 384,
+  "egyptRank": 54,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 15,
+   "textured": 9,
+   "dated": 8,
+   "underCap": 15
+  },
+  "examined": 3,
+  "breakdown": {
+   "livery, sponsor marks or race car": 2,
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "Audi A5 3.0 TDI Cabriolet 8T 2009",
+    "reason": "livery / sponsor / decal names in the mesh"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Tesla%20Cybertruck&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Rivian R1T",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 0,
-    "overRawCap": 0
+   {
+    "name": "2012 audi a5 dtm",
+    "reason": "race car: DTM-spec A5 with rear wing, splitter and sponsor livery in the render, not the stock car"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Rivian%20R1T&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
+   {
+    "name": "Audi A5 Sportback S Line - 2021",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (15.5 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Audi%20A5&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Audi Q3",
+  "id": "audi-q3",
+  "tier": "main",
+  "rank": 388,
+  "egyptRank": 21,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 8,
+   "textured": 3,
+   "dated": 1,
+   "underCap": 7
   },
-  {
-   "car": "Lucid Air",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 6,
-    "overRawCap": 1
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2014 Audi Q3",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (32.6 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Audi%20Q3&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Audi Q2",
+  "id": "audi-q2",
+  "tier": "main",
+  "rank": 389,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 1,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Audi%20Q2&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Audi Q7",
+  "id": "audi-q7",
+  "tier": "main",
+  "rank": 390,
+  "egyptRank": 35,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 17,
+   "textured": 6,
+   "dated": 5,
+   "underCap": 15
+  },
+  "examined": 5,
+  "breakdown": {
+   "geometry only, no textures": 1,
+   "source is a different generation than the row": 1,
+   "too low-poly to look real": 1,
+   "no model year or generation code on the source page": 2
+  },
+  "sample": [
+   {
+    "name": "Audi Q7 (Red)",
+    "reason": "geometry only: 6 textures, 0 textured materials"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Lucid%20Air&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "BMW 1 Series",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 2,
-    "overRawCap": 0
+   {
+    "name": "Audi Q7 V12",
+    "reason": "generation mismatch: source is Q7 4L V12 (2008-2012) - المصدر الجيل الأول 4L V12 والصف عايز 2015+ (4M)"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=BMW%201%20Series&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
+   {
+    "name": "2015 Audi Q7",
+    "reason": "low-poly toy, 57667 triangles (under 80000)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Audi%20Q7&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Audi TT",
+  "id": "audi-tt",
+  "tier": "main",
+  "rank": 392,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (3 textured, 5 dated, 5 under the cap)",
+  "pool": {
+   "total": 7,
+   "textured": 3,
+   "dated": 5,
+   "underCap": 5
   },
-  {
-   "car": "BMW 4 Series",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (5 geometry-only, 1 over the cap)",
-   "detail": {
-    "noTextures": 5,
-    "overRawCap": 1
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Audi%20TT&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Audi e-tron",
+  "id": "audi-e-tron",
+  "tier": "main",
+  "rank": 396,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Audi%20e-tron&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Audi e-tron GT",
+  "id": "audi-e-tron-gt",
+  "tier": "main",
+  "rank": 397,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Audi%20e-tron%20GT&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Audi Q4 e-tron",
+  "id": "audi-q4-e-tron",
+  "tier": "main",
+  "rank": 398,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Audi%20Q4%20e-tron&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volkswagen ID.3",
+  "id": "volkswagen-id-3",
+  "tier": "main",
+  "rank": 404,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 2 dated, 2 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 2,
+   "dated": 2,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volkswagen%20ID.3&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volkswagen ID.Buzz",
+  "id": "volkswagen-id-buzz",
+  "tier": "main",
+  "rank": 406,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 1,
+   "textured": 0,
+   "dated": 1,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volkswagen%20ID.Buzz&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volkswagen Phaeton",
+  "id": "volkswagen-phaeton",
+  "tier": "main",
+  "rank": 408,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 2,
+   "textured": 0,
+   "dated": 1,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volkswagen%20Phaeton&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volvo 850",
+  "id": "volvo-850",
+  "tier": "main",
+  "rank": 410,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (3 textured, 5 dated, 6 under the cap)",
+  "pool": {
+   "total": 7,
+   "textured": 3,
+   "dated": 5,
+   "underCap": 6
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volvo%20850&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volvo S90",
+  "id": "volvo-s90",
+  "tier": "main",
+  "rank": 412,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (3 textured, 1 dated, 2 under the cap)",
+  "pool": {
+   "total": 4,
+   "textured": 3,
+   "dated": 1,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volvo%20S90&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volvo XC40",
+  "id": "volvo-xc40",
+  "tier": "main",
+  "rank": 414,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 2 dated, 2 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 2,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volvo%20XC40&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volvo EX30",
+  "id": "volvo-ex30",
+  "tier": "main",
+  "rank": 418,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volvo%20EX30&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Saab 900",
+  "id": "saab-900",
+  "tier": "main",
+  "rank": 419,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 1 dated, 4 under the cap)",
+  "pool": {
+   "total": 4,
+   "textured": 2,
+   "dated": 1,
+   "underCap": 4
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Saab%20900&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Saab 9-3",
+  "id": "saab-9-3",
+  "tier": "main",
+  "rank": 420,
+  "egyptRank": 235,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Saab%209-3&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Peugeot 3008",
+  "id": "peugeot-3008",
+  "tier": "main",
+  "rank": 424,
+  "egyptRank": 5,
+  "status": "not found",
+  "reason": "candidate filtered before any download (5 textured, 1 dated, 5 under the cap)",
+  "pool": {
+   "total": 7,
+   "textured": 5,
+   "dated": 1,
+   "underCap": 5
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Peugeot%203008&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Citroen Ami",
+  "id": "citroen-ami",
+  "tier": "main",
+  "rank": 430,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 3,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 3
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Citroen%20Ami&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Renault Megane",
+  "id": "renault-megane",
+  "tier": "main",
+  "rank": 431,
+  "egyptRank": 3,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 18,
+   "textured": 7,
+   "dated": 6,
+   "underCap": 17
+  },
+  "examined": 6,
+  "breakdown": {
+   "source is a different generation than the row": 2,
+   "no model year or generation code on the source page": 2,
+   "livery, sponsor marks or race car": 1,
+   "too low-poly to look real": 1
+  },
+  "sample": [
+   {
+    "name": "Renault Megane 2 Phase 2 Privilege Rouge Vif",
+    "reason": "generation mismatch: source is Megane II Phase 2 (2002-2008) - المصدر ميجان 2 فيز 2 (التاج بيقول 2006) والصف عايز الميجان الحالية"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=BMW%204%20Series&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "BMW 8 Series",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (6 geometry-only, 1 over the cap)",
-   "detail": {
-    "noTextures": 6,
-    "overRawCap": 1
+   {
+    "name": "Renault Megane Estate",
+    "reason": "generation ambiguous: the source page states no model year and no generation/chassis code"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=BMW%208%20Series&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
+   {
+    "name": "2018 Renault Megane R.S. Trophy 300",
+    "reason": "livery / sponsor / decal names in the mesh"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Renault%20Megane&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Renault Talisman",
+  "id": "renault-talisman",
+  "tier": "main",
+  "rank": 434,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 2 dated, 2 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 2,
+   "underCap": 2
   },
-  {
-   "car": "BMW X6",
-   "generation": "old",
-   "years": "2009-2009",
-   "status": "rejected",
-   "reason": "all 1 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/9cd89571cd15446c9bd1aa5b3a9ec9c2"
-   ],
-   "models": [
-    {
-     "name": "BMW X6 M E71 2009-2014",
-     "reason": "geometry only: 8 textures, 0 textured materials",
-     "weight": false
-    }
-   ]
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Renault%20Talisman&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Renault Zoe",
+  "id": "renault-zoe",
+  "tier": "main",
+  "rank": 435,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 1 dated, 6 under the cap)",
+  "pool": {
+   "total": 7,
+   "textured": 4,
+   "dated": 1,
+   "underCap": 6
   },
-  {
-   "car": "BMW X6",
-   "generation": "new",
-   "years": "2020-2020",
-   "status": "rejected",
-   "reason": "all 2 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/8f06ea5895cf4aefab7d0f1492ad1192",
-    "https://sketchfab.com/models/58585e8286a7496b8f68b4006f8f407e"
-   ],
-   "models": [
-    {
-     "name": "2020 BMW X6",
-     "reason": "duplicate generation: bmw-x6--new already holds this generation (BMW X6 2020, 2019-2026)",
-     "weight": false
-    },
-    {
-     "name": "2020 BMW X6 X Drive40i",
-     "reason": "duplicate generation: bmw-x6--new already holds this generation (BMW X6 2020, 2019-2026)",
-     "weight": false
-    }
-   ]
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Renault%20Zoe&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Renault Twingo",
+  "id": "renault-twingo",
+  "tier": "main",
+  "rank": 436,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (5 textured, 1 dated, 4 under the cap)",
+  "pool": {
+   "total": 7,
+   "textured": 5,
+   "dated": 1,
+   "underCap": 4
   },
-  {
-   "car": "BMW X5",
-   "generation": "old",
-   "years": "2009-2009",
-   "status": "rejected",
-   "reason": "over the 8 MB compressed cap even at the lowest quality (13.1 MB)",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/08b867223842444baaf88bd442991c5f"
-   ],
-   "models": [
-    {
-     "name": "2009 BMW X5 XDrive 4.8i",
-     "reason": "over the 8 MB compressed cap even at the lowest quality (13.1 MB)",
-     "weight": true
-    }
-   ]
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Renault%20Twingo&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Renault Logan",
+  "id": "renault-logan",
+  "tier": "main",
+  "rank": 441,
+  "egyptRank": 45,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 3 dated, 7 under the cap)",
+  "pool": {
+   "total": 8,
+   "textured": 2,
+   "dated": 3,
+   "underCap": 7
   },
-  {
-   "car": "BMW X5",
-   "generation": "new",
-   "years": "2020-2020",
-   "status": "rejected",
-   "reason": "over the 8 MB compressed cap even at the lowest quality (9.2 MB)",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/9b211d525797457e988c903f67d0b753"
-   ],
-   "models": [
-    {
-     "name": "2020 BMW X5 M Competition",
-     "reason": "over the 8 MB compressed cap even at the lowest quality (9.2 MB)",
-     "weight": true
-    }
-   ]
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Renault%20Logan&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat 500",
+  "id": "fiat-500",
+  "tier": "main",
+  "rank": 443,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (10 textured, 3 dated, 9 under the cap)",
+  "pool": {
+   "total": 12,
+   "textured": 10,
+   "dated": 3,
+   "underCap": 9
   },
-  {
-   "car": "BMW i5",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20500&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat 500X",
+  "id": "fiat-500x",
+  "tier": "main",
+  "rank": 444,
+  "egyptRank": 34,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 1,
+   "textured": 0,
+   "dated": 1,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20500X&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat Tipo",
+  "id": "fiat-tipo",
+  "tier": "main",
+  "rank": 445,
+  "egyptRank": 8,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 9,
+   "textured": 0,
+   "dated": 2,
+   "underCap": 6
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20Tipo&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat Panda",
+  "id": "fiat-panda",
+  "tier": "main",
+  "rank": 446,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (7 textured, 8 dated, 18 under the cap)",
+  "pool": {
+   "total": 18,
+   "textured": 7,
+   "dated": 8,
+   "underCap": 18
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20Panda&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat 124 Spider",
+  "id": "fiat-124-spider",
+  "tier": "main",
+  "rank": 448,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 1,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20124%20Spider&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat Doblo",
+  "id": "fiat-doblo",
+  "tier": "main",
+  "rank": 449,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 7 dated, 8 under the cap)",
+  "pool": {
+   "total": 8,
+   "textured": 1,
+   "dated": 7,
+   "underCap": 8
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20Doblo&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Alfa Romeo MiTo",
+  "id": "alfa-romeo-mito",
+  "tier": "main",
+  "rank": 453,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 1 dated, 5 under the cap)",
+  "pool": {
+   "total": 5,
+   "textured": 2,
+   "dated": 1,
+   "underCap": 5
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Alfa%20Romeo%20MiTo&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Alfa Romeo 156",
+  "id": "alfa-romeo-156",
+  "tier": "main",
+  "rank": 454,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (5 textured, 7 dated, 11 under the cap)",
+  "pool": {
+   "total": 12,
+   "textured": 5,
+   "dated": 7,
+   "underCap": 11
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Alfa%20Romeo%20156&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Alfa Romeo 159",
+  "id": "alfa-romeo-159",
+  "tier": "main",
+  "rank": 456,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 1 dated, 2 under the cap)",
+  "pool": {
+   "total": 4,
+   "textured": 2,
+   "dated": 1,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Alfa%20Romeo%20159&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Seat Arona",
+  "id": "seat-arona",
+  "tier": "main",
+  "rank": 462,
+  "egyptRank": 38,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 1,
+   "textured": 0,
+   "dated": 1,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Seat%20Arona&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Seat Ateca",
+  "id": "seat-ateca",
+  "tier": "main",
+  "rank": 463,
+  "egyptRank": 50,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 2 dated, 2 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 2,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Seat%20Ateca&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "BYD Qin",
+  "id": "byd-qin",
+  "tier": "main",
+  "rank": 468,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BYD%20Qin&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "GAC Aion S",
+  "id": "gac-aion-s",
+  "tier": "main",
+  "rank": 469,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=GAC%20Aion%20S&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Li Auto L7",
+  "id": "li-auto-l7",
+  "tier": "main",
+  "rank": 470,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Li%20Auto%20L7&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Li Auto L9",
+  "id": "li-auto-l9",
+  "tier": "main",
+  "rank": 471,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Li%20Auto%20L9&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Tata Nexon",
+  "id": "tata-nexon",
+  "tier": "main",
+  "rank": 472,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Tata%20Nexon&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "BYD Tang",
+  "id": "byd-tang",
+  "tier": "main",
+  "rank": 473,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BYD%20Tang&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat Cronos",
+  "id": "fiat-cronos",
+  "tier": "main",
+  "rank": 474,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20Cronos&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Chevrolet Optra",
+  "id": "chevrolet-optra",
+  "tier": "main",
+  "rank": 475,
+  "egyptRank": 4,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Chevrolet%20Optra&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Chery Tiggo 4 Pro",
+  "id": "chery-tiggo-4-pro",
+  "tier": "main",
+  "rank": 476,
+  "egyptRank": 44,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Chery%20Tiggo%204%20Pro&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "MG MG5",
+  "id": "mg-mg5",
+  "tier": "main",
+  "rank": 477,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=MG%20MG5&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota Land Cruiser 70",
+  "id": "toyota-land-cruiser-70",
+  "tier": "main",
+  "rank": 478,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Land%20Cruiser%2070&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Honda BR-V",
+  "id": "honda-br-v",
+  "tier": "main",
+  "rank": 479,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20BR-V&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda Mazda6",
+  "id": "mazda-mazda6",
+  "tier": "main",
+  "rank": 480,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20Mazda6&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mazda CX-90",
+  "id": "mazda-cx-90",
+  "tier": "main",
+  "rank": 481,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mazda%20CX-90&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Suzuki Celerio",
+  "id": "suzuki-celerio",
+  "tier": "main",
+  "rank": 482,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Suzuki%20Celerio&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Ford Mondeo",
+  "id": "ford-mondeo",
+  "tier": "main",
+  "rank": 483,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 2 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Ford%20Mondeo&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Dodge Hornet",
+  "id": "dodge-hornet",
+  "tier": "main",
+  "rank": 484,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Dodge%20Hornet&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Cadillac Lyriq",
+  "id": "cadillac-lyriq",
+  "tier": "main",
+  "rank": 485,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Cadillac%20Lyriq&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Cadillac XT5",
+  "id": "cadillac-xt5",
+  "tier": "main",
+  "rank": 486,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Cadillac%20XT5&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Lincoln Aviator",
+  "id": "lincoln-aviator",
+  "tier": "main",
+  "rank": 487,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Lincoln%20Aviator&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Lincoln Corsair",
+  "id": "lincoln-corsair",
+  "tier": "main",
+  "rank": 488,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Lincoln%20Corsair&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Rivian R1S",
+  "id": "rivian-r1s",
+  "tier": "main",
+  "rank": 489,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Rivian%20R1S&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mercedes-Benz A-Class",
+  "id": "mercedes-benz-a-class",
+  "tier": "main",
+  "rank": 490,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20A-Class&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mercedes-Benz GLB",
+  "id": "mercedes-benz-glb",
+  "tier": "main",
+  "rank": 492,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 4,
+   "textured": 0,
+   "dated": 4,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20GLB&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mercedes-Benz EQA",
+  "id": "mercedes-benz-eqa",
+  "tier": "main",
+  "rank": 493,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 2,
+   "textured": 0,
+   "dated": 2,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20EQA&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volkswagen Taos",
+  "id": "volkswagen-taos",
+  "tier": "main",
+  "rank": 494,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volkswagen%20Taos&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volvo EX90",
+  "id": "volvo-ex90",
+  "tier": "main",
+  "rank": 495,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Volvo%20EX90&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Peugeot 301",
+  "id": "peugeot-301",
+  "tier": "main",
+  "rank": 496,
+  "egyptRank": 92,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Peugeot%20301&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Citroen Berlingo",
+  "id": "citroen-berlingo",
+  "tier": "main",
+  "rank": 497,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Citroen%20Berlingo&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Dacia Spring",
+  "id": "dacia-spring",
+  "tier": "main",
+  "rank": 498,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Dacia%20Spring&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Renault Jogger",
+  "id": "renault-jogger",
+  "tier": "main",
+  "rank": 499,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Renault%20Jogger&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Lancia Ypsilon",
+  "id": "lancia-ypsilon",
+  "tier": "main",
+  "rank": 500,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Lancia%20Ypsilon&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat 128",
+  "id": "fiat-128",
+  "tier": "enthusiast",
+  "rank": 1000,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 1,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 1
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20128&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Lada 2107",
+  "id": "lada-2107",
+  "tier": "enthusiast",
+  "rank": 1001,
+  "egyptRank": 183,
+  "status": "not found",
+  "reason": "candidate filtered before any download (14 textured, 1 dated, 15 under the cap)",
+  "pool": {
+   "total": 15,
+   "textured": 14,
+   "dated": 1,
+   "underCap": 15
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Lada%202107&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat 127",
+  "id": "fiat-127",
+  "tier": "enthusiast",
+  "rank": 1002,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 2 under the cap)",
+  "pool": {
+   "total": 3,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20127&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota Corolla AE101",
+  "id": "toyota-corolla-ae101",
+  "tier": "enthusiast",
+  "rank": 1008,
+  "egyptRank": 2,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 10,
+   "textured": 7,
+   "dated": 3,
+   "underCap": 9
+  },
+  "examined": 2,
+  "breakdown": {
+   "other": 1,
+   "source is a different generation than the row": 1
+  },
+  "sample": [
+   {
+    "name": "Toyota corolla e70 (1980)",
+    "reason": "already used for another model"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=BMW%20i5&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
+   {
+    "name": "toyota-corolla-e170-2017",
+    "reason": "generation mismatch: source is a Corolla E170 (2017), the row needs AE101"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Corolla%20AE101&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat 131",
+  "id": "fiat-131",
+  "tier": "enthusiast",
+  "rank": 1009,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 3 under the cap)",
+  "pool": {
+   "total": 3,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 3
   },
-  {
-   "car": "Mercedes-Benz E-Class",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20E-Class&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20131&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Opel Kadett E",
+  "id": "opel-kadett-e",
+  "tier": "enthusiast",
+  "rank": 1010,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is geometry only (no textures)",
+  "pool": {
+   "total": 4,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 3
   },
-  {
-   "car": "Mercedes-Benz S-Class",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20S-Class&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Opel%20Kadett%20E&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Opel Astra F",
+  "id": "opel-astra-f",
+  "tier": "enthusiast",
+  "rank": 1011,
+  "egyptRank": 53,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 2,
+   "underCap": 2
   },
-  {
-   "car": "Mercedes-Benz G-Class",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20G-Class&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
+  "examined": 1,
+  "breakdown": {
+   "geometry only, no textures": 1
   },
-  {
-   "car": "Mercedes-Benz GLS",
-   "generation": "single",
-   "years": "2022-2022",
-   "status": "rejected",
-   "reason": "all 1 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/d6d814e099914c5c84a3a8635fad4bb2"
-   ],
-   "models": [
-    {
-     "name": "2022 Mercedes-Benz AMG GLS 63",
-     "reason": "performance or modified variant, not the stock car",
-     "weight": false
-    }
-   ]
+  "sample": [
+   {
+    "name": "Opel Astra F 1996 Estate",
+    "reason": "geometry only: 99 textures, 0 textured materials"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Opel%20Astra%20F&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "BMW E36",
+  "id": "bmw-e36",
+  "tier": "enthusiast",
+  "rank": 1013,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (6 textured, 2 dated, 7 under the cap)",
+  "pool": {
+   "total": 7,
+   "textured": 6,
+   "dated": 2,
+   "underCap": 7
   },
-  {
-   "car": "Mercedes-Benz EQE",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 2,
-    "overRawCap": 1
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=BMW%20E36&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan Sunny B13",
+  "id": "nissan-sunny-b13",
+  "tier": "enthusiast",
+  "rank": 1015,
+  "egyptRank": 1,
+  "status": "not found",
+  "reason": "candidate filtered before any download (7 textured, 3 dated, 6 under the cap)",
+  "pool": {
+   "total": 10,
+   "textured": 7,
+   "dated": 3,
+   "underCap": 6
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20Sunny%20B13&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Nissan Sunny B14",
+  "id": "nissan-sunny-b14",
+  "tier": "enthusiast",
+  "rank": 1016,
+  "egyptRank": 1,
+  "status": "not found",
+  "reason": "candidate filtered before any download (7 textured, 3 dated, 6 under the cap)",
+  "pool": {
+   "total": 10,
+   "textured": 7,
+   "dated": 3,
+   "underCap": 6
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20Sunny%20B14&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Renault 12",
+  "id": "renault-12",
+  "tier": "enthusiast",
+  "rank": 1017,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (5 textured, 1 dated, 8 under the cap)",
+  "pool": {
+   "total": 10,
+   "textured": 5,
+   "dated": 1,
+   "underCap": 8
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Renault%2012&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Peugeot 504",
+  "id": "peugeot-504",
+  "tier": "enthusiast",
+  "rank": 1018,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (3 textured, 2 dated, 7 under the cap)",
+  "pool": {
+   "total": 9,
+   "textured": 3,
+   "dated": 2,
+   "underCap": 7
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Peugeot%20504&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Fiat Tempra",
+  "id": "fiat-tempra",
+  "tier": "enthusiast",
+  "rank": 1020,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (1 textured, 1 dated, 2 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20Tempra&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Daewoo Lanos",
+  "id": "daewoo-lanos",
+  "tier": "enthusiast",
+  "rank": 1022,
+  "egyptRank": 93,
+  "status": "not found",
+  "reason": "candidate filtered before any download (4 textured, 2 dated, 6 under the cap)",
+  "pool": {
+   "total": 6,
+   "textured": 4,
+   "dated": 2,
+   "underCap": 6
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Daewoo%20Lanos&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Kia Pride",
+  "id": "kia-pride",
+  "tier": "enthusiast",
+  "rank": 1024,
+  "egyptRank": 158,
+  "status": "not found",
+  "reason": "no free, licence-passing, name-matching model on Sketchfab",
+  "pool": {
+   "total": 0,
+   "textured": 0,
+   "dated": 0,
+   "underCap": 0
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Kia%20Pride&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Proton Wira",
+  "id": "proton-wira",
+  "tier": "enthusiast",
+  "rank": 1025,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 1 dated, 3 under the cap)",
+  "pool": {
+   "total": 3,
+   "textured": 2,
+   "dated": 1,
+   "underCap": 3
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Proton%20Wira&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Skoda Felicia",
+  "id": "skoda-felicia",
+  "tier": "enthusiast",
+  "rank": 1026,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (2 textured, 2 dated, 2 under the cap)",
+  "pool": {
+   "total": 2,
+   "textured": 2,
+   "dated": 2,
+   "underCap": 2
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Skoda%20Felicia&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Seat Ibiza Mk2",
+  "id": "seat-ibiza-mk2",
+  "tier": "enthusiast",
+  "rank": 1027,
+  "egyptRank": 10,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 12,
+   "textured": 7,
+   "dated": 7,
+   "underCap": 11
+  },
+  "examined": 1,
+  "breakdown": {
+   "other": 1
+  },
+  "sample": [
+   {
+    "name": "Seat Ibiza MK3 Cupra 2006",
+    "reason": "already used for another model"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Seat%20Ibiza%20Mk2&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Suzuki Swift Mk2",
+  "id": "suzuki-swift-mk2",
+  "tier": "enthusiast",
+  "rank": 1028,
+  "egyptRank": 31,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 13,
+   "textured": 10,
+   "dated": 6,
+   "underCap": 12
+  },
+  "examined": 3,
+  "breakdown": {
+   "source is a different generation than the row": 3
+  },
+  "sample": [
+   {
+    "name": "2022 Maruti Suzuki Swift Dzire",
+    "reason": "generation mismatch: the source page states no code and 2008/2022, the row needs MK2"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20EQE&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mercedes-Benz 300SL",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 5,
-    "overRawCap": 1
+   {
+    "name": "2022 Suzuki Swift",
+    "reason": "generation mismatch: the source page states no code and 2022, the row needs MK2"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20300SL&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
+   {
+    "name": "2022 Suzuki Swift",
+    "reason": "generation mismatch: the source page states no code and 2022, the row needs MK2"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Suzuki%20Swift%20Mk2&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mitsubishi Colt",
+  "id": "mitsubishi-colt",
+  "tier": "enthusiast",
+  "rank": 1029,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (3 textured, 9 dated, 11 under the cap)",
+  "pool": {
+   "total": 13,
+   "textured": 3,
+   "dated": 9,
+   "underCap": 11
   },
-  {
-   "car": "Audi A3",
-   "generation": "single",
-   "years": "2021-2022",
-   "status": "rejected",
-   "reason": "duplicate slot: this car already has an accepted model of the same generation in another slot",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/5827999bcfde46d8a7c7dab841d15826",
-    "https://sketchfab.com/models/d797c53493854d6db4d4985f3ab0785e",
-    "https://sketchfab.com/models/bb52322182cb47848a6b6ffd7b03bf87",
-    "https://sketchfab.com/models/53cb1b80741543e98ab8a69d1c722931",
-    "https://sketchfab.com/models/5e47cd3377d0480498e70d1beeffcdf3",
-    "https://sketchfab.com/models/5856963f5c664e01b3181eaa75523f5f",
-    "https://sketchfab.com/models/070e6a27527a433baae83f55a40df536"
-   ],
-   "models": [
-    {
-     "name": "Audi A3",
-     "reason": "model includes a large ground plane; not a clean vehicle asset",
-     "weight": false
-    },
-    {
-     "name": "audi A3/S3 8L",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    },
-    {
-     "name": "Audi A3 2021 trim",
-     "reason": "duplicate generation: same generation as audi-a3--new (Audi A3 2022, 2022-2022)",
-     "weight": false
-    }
-   ]
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20Colt&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota Corolla AE111",
+  "id": "toyota-corolla-ae111",
+  "tier": "enthusiast",
+  "rank": 1031,
+  "egyptRank": 2,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 10,
+   "textured": 7,
+   "dated": 3,
+   "underCap": 9
   },
-  {
-   "car": "Audi A3",
-   "generation": "old",
-   "years": "1999-1999",
-   "status": "rejected",
-   "reason": "all 2 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/92ad1307f3d045d181ee9d9d940d2814",
-    "https://sketchfab.com/models/4cb12e99bf7e4ed1a93fa188c0d4aa95"
-   ],
-   "models": [
-    {
-     "name": "Audi A3 MK1 8L 1999-2006",
-     "reason": "livery / sponsor / decal names in the mesh",
-     "weight": false
-    },
-    {
-     "name": "Audi A3 8L MK1 1999-2006",
-     "reason": "livery / sponsor / decal names in the mesh",
-     "weight": false
-    }
-   ]
+  "examined": 2,
+  "breakdown": {
+   "other": 2
   },
-  {
-   "car": "Audi A5",
-   "generation": "old",
-   "years": "2009-2012",
-   "status": "rejected",
-   "reason": "all 2 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/89838e625dbc46eaab9c872591315d91",
-    "https://sketchfab.com/models/b1a58a62e8bc4360aea8edf93fb47f71"
-   ],
-   "models": [
-    {
-     "name": "Audi A5 3.0 TDI Cabriolet 8T 2009",
-     "reason": "livery / sponsor / decal names in the mesh",
-     "weight": false
-    },
-    {
-     "name": "2012 audi a5 dtm",
-     "reason": "race car: DTM-spec A5 with rear wing, splitter and sponsor livery in the render, not the stock car",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Audi A5",
-   "generation": "new",
-   "years": "2021-2021",
-   "status": "rejected",
-   "reason": "over the 8 MB compressed cap even at the lowest quality (15.5 MB)",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/aa9b8d495d324fa1adfe6eab519e21a9"
-   ],
-   "models": [
-    {
-     "name": "Audi A5 Sportback S Line - 2021",
-     "reason": "over the 8 MB compressed cap even at the lowest quality (15.5 MB)",
-     "weight": true
-    }
-   ]
-  },
-  {
-   "car": "Audi Q3",
-   "generation": "single",
-   "years": "2014-2014",
-   "status": "rejected",
-   "reason": "over the 8 MB compressed cap even at the lowest quality (32.6 MB)",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/d95e025603c9449997be95048d10af68"
-   ],
-   "models": [
-    {
-     "name": "2014 Audi Q3",
-     "reason": "over the 8 MB compressed cap even at the lowest quality (32.6 MB)",
-     "weight": true
-    }
-   ]
-  },
-  {
-   "car": "Audi Q2",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
+  "sample": [
+   {
+    "name": "Toyota corolla e70 (1980)",
+    "reason": "already used for another model"
    },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Audi%20Q2&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Audi Q7",
-   "generation": "single",
-   "years": "2015-2015",
-   "status": "rejected",
-   "reason": "all 5 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/55736f8c390844c1abba418c3cdfe7dd",
-    "https://sketchfab.com/models/0e5e9dae93c9456d896daa4bbe77eea2",
-    "https://sketchfab.com/models/d4a18a7aa15f4a34a2cb159e593d948f",
-    "https://sketchfab.com/models/ac988ab9307e4e999f00ac3550c431d5",
-    "https://sketchfab.com/models/e2857117cbf34dca8cc75c0433f79e1e"
-   ],
-   "models": [
-    {
-     "name": "Audi Q7 (Red)",
-     "reason": "geometry only: 6 textures, 0 textured materials",
-     "weight": false
-    },
-    {
-     "name": "Audi Q7 V12",
-     "reason": "generation mismatch: source is Q7 4L V12 (2008-2012) - المصدر الجيل الأول 4L V12 والصف عايز 2015+ (4M)",
-     "weight": false
-    },
-    {
-     "name": "2015 Audi Q7",
-     "reason": "low-poly toy, 57667 triangles (under 80000)",
-     "weight": false
-    },
-    {
-     "name": "Audi Q7",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    },
-    {
-     "name": "Audi Q7",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Audi e-tron",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Audi%20e-tron&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Audi e-tron GT",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Audi%20e-tron%20GT&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Audi Q4 e-tron",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Audi%20Q4%20e-tron&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Volkswagen ID.Buzz",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Volkswagen%20ID.Buzz&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Volkswagen Phaeton",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (2 geometry-only, 0 over the cap)",
-   "detail": {
-    "noTextures": 2,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Volkswagen%20Phaeton&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Volvo S90",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Volvo%20S90&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Saab 9-3",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Saab%209-3&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Citroen Ami",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 2,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Citroen%20Ami&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Renault Megane",
-   "generation": "single",
-   "years": "2018-2018",
-   "status": "rejected",
-   "reason": "all 6 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/50740e1ed4ff4dfd8a246fccb7729f0f",
-    "https://sketchfab.com/models/016abc8e1f44453b935c6430e350a909",
-    "https://sketchfab.com/models/c982a8ff6d944bbfa9a00ac897e4e37d",
-    "https://sketchfab.com/models/9bce63693bc2458ab8b3a9170f1718f7",
-    "https://sketchfab.com/models/07be4c5f006441a4bccd6d3e0caae418",
-    "https://sketchfab.com/models/50e6848e840441c4ba79354d80a483c6",
-    "https://sketchfab.com/models/79157fd9f60c42138807d2c42c60228c"
-   ],
-   "models": [
-    {
-     "name": "Renault Megane 2 Phase 2 Privilege Rouge Vif",
-     "reason": "generation mismatch: source is Megane II Phase 2 (2002-2008) - المصدر ميجان 2 فيز 2 (التاج بيقول 2006) والصف عايز الميجان الحالية",
-     "weight": false
-    },
-    {
-     "name": "Renault Megane Estate",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    },
-    {
-     "name": "2018 Renault Megane R.S. Trophy 300",
-     "reason": "livery / sponsor / decal names in the mesh",
-     "weight": false
-    },
-    {
-     "name": "Renault Megane R.S. Trophy MK1",
-     "reason": "low-poly toy, 27268 triangles (under 80000)",
-     "weight": false
-    },
-    {
-     "name": "Renault Megane E-Tech Electric Facelift",
-     "reason": "generation mismatch: source year(s) 2026 outside the row window 2018-2018",
-     "weight": false
-    },
-    {
-     "name": "Renault Megane I (PS 1 Low-poly)",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Renault Zoe",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 3,
-    "overRawCap": 1
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Renault%20Zoe&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Renault Duster",
-   "generation": "single",
-   "years": "2015-2015",
-   "status": "rejected",
-   "reason": "all 1 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/70085280588b440f8e9d6fcff9211c42"
-   ],
-   "models": [
-    {
-     "name": "Renault Duster 2015",
-     "reason": "already used for another model",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Fiat 500",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 4 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 2,
-    "overRawCap": 1
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Fiat%20500&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Fiat 500X",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Fiat%20500X&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Fiat Tipo",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (8 geometry-only, 2 over the cap)",
-   "detail": {
-    "noTextures": 8,
-    "overRawCap": 2
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Fiat%20Tipo&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Fiat Panda",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 3 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 11,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Fiat%20Panda&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Fiat 124 Spider",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Fiat%20124%20Spider&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Alfa Romeo MiTo",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 3,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Alfa%20Romeo%20MiTo&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Alfa Romeo 156",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 7,
-    "overRawCap": 1
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Alfa%20Romeo%20156&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Seat Leon",
-   "generation": "verified-2014",
-   "years": "2014-2014",
-   "status": "rejected",
-   "reason": "all 2 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/15aa95f7983640d3931ead1bc8af4a78",
-    "https://sketchfab.com/models/5cb23e1e5a0e44e3bc3e20ad511329a0"
-   ],
-   "models": [
-    {
-     "name": "SEAT LEON FR 2014",
-     "reason": "modified: large rear wing and aftermarket wheels",
-     "weight": false
-    },
-    {
-     "name": "Seat Leon Cupra R",
-     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Seat Arona",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Seat%20Arona&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Skoda Superb",
-   "generation": "gen3",
-   "years": "2017-2018",
-   "status": "rejected",
-   "reason": "all 2 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/50f2317cc6724b8cbc19729e570201bf",
-    "https://sketchfab.com/models/c00b3e7017f849208a372acc62dc6add"
-   ],
-   "models": [
-    {
-     "name": "Skoda_Superb_2018_–_3D_Model_For_Cinema_4D_C4d_&",
-     "reason": "multi-vehicle pack or collection, not a single car",
-     "weight": false
-    },
-    {
-     "name": "Skoda Superb 2017",
-     "reason": "duplicate generation: skoda-superb--single already holds this generation (2017 Skoda Superb, 2015-2023)",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "BYD Qin",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=BYD%20Qin&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "GAC Aion S",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=GAC%20Aion%20S&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Li Auto L7",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Li%20Auto%20L7&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Li Auto L9",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Li%20Auto%20L9&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Tata Nexon",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Tata%20Nexon&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "BYD Tang",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=BYD%20Tang&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Fiat Cronos",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Fiat%20Cronos&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Chevrolet Optra",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Chevrolet%20Optra&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Chery Tiggo 4 Pro",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Chery%20Tiggo%204%20Pro&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "MG MG5",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=MG%20MG5&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Toyota Land Cruiser 70",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Toyota%20Land%20Cruiser%2070&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Honda BR-V",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Honda%20BR-V&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mazda Mazda6",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mazda%20Mazda6&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mazda CX-90",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mazda%20CX-90&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Suzuki Celerio",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Suzuki%20Celerio&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Ford Mondeo",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Ford%20Mondeo&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Dodge Hornet",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Dodge%20Hornet&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Cadillac Lyriq",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Cadillac%20Lyriq&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Cadillac XT5",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Cadillac%20XT5&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Lincoln Aviator",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Lincoln%20Aviator&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Lincoln Corsair",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Lincoln%20Corsair&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Rivian R1S",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Rivian%20R1S&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mercedes-Benz A-Class",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20A-Class&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mercedes-Benz GLB",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (4 geometry-only, 2 over the cap)",
-   "detail": {
-    "noTextures": 4,
-    "overRawCap": 2
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20GLB&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Mercedes-Benz EQA",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (2 geometry-only, 0 over the cap)",
-   "detail": {
-    "noTextures": 2,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20EQA&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Volkswagen Taos",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Volkswagen%20Taos&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Volvo EX90",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Volvo%20EX90&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Peugeot 301",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Peugeot%20301&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Citroen Berlingo",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Citroen%20Berlingo&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Dacia Spring",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Dacia%20Spring&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Renault Jogger",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Renault%20Jogger&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Lancia Ypsilon",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Lancia%20Ypsilon&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Fiat 128",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Fiat%20128&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Lada 2107",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 4 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Lada%202107&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Fiat 127",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (2 geometry-only, 1 over the cap)",
-   "detail": {
-    "noTextures": 2,
-    "overRawCap": 1
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Fiat%20127&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Toyota Corolla AE92",
-   "generation": "single",
-   "years": "1980-2017",
-   "status": "rejected",
-   "reason": "all 2 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/d87af59849814c5cb35a0c233f2c2f19",
-    "https://sketchfab.com/models/c4d66d21968c41da89114e2300578bc5"
-   ],
-   "models": [
-    {
-     "name": "Toyota corolla e70 (1980)",
-     "reason": "generation mismatch: source is a Corolla E70 (1980), the row needs AE92",
-     "weight": false
-    },
-    {
-     "name": "toyota-corolla-e170-2017",
-     "reason": "generation mismatch: the source page states no code and 2017, the row needs AE92",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Toyota Corolla AE101",
-   "generation": "single",
-   "years": "1980-2017",
-   "status": "rejected",
-   "reason": "all 2 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/d87af59849814c5cb35a0c233f2c2f19",
-    "https://sketchfab.com/models/c4d66d21968c41da89114e2300578bc5"
-   ],
-   "models": [
-    {
-     "name": "Toyota corolla e70 (1980)",
-     "reason": "already used for another model",
-     "weight": false
-    },
-    {
-     "name": "toyota-corolla-e170-2017",
-     "reason": "generation mismatch: source is a Corolla E170 (2017), the row needs AE101",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Opel Kadett E",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no textured model within the 60 MB cap (3 geometry-only, 0 over the cap)",
-   "detail": {
-    "noTextures": 3,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Opel%20Kadett%20E&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Opel Astra F",
-   "generation": "single",
-   "years": "1996-1996",
-   "status": "rejected",
-   "reason": "all 1 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/c46cbd8563314225a655878bbe5ad37e"
-   ],
-   "models": [
-    {
-     "name": "Opel Astra F 1996 Estate",
-     "reason": "geometry only: 99 textures, 0 textured materials",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "BMW E36",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=BMW%20E36&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Nissan Sunny B13",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 3,
-    "overRawCap": 4
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Nissan%20Sunny%20B13&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Nissan Sunny B14",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 3,
-    "overRawCap": 4
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Nissan%20Sunny%20B14&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Renault 12",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 5,
-    "overRawCap": 2
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Renault%2012&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Fiat Tempra",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 1,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Fiat%20Tempra&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Daewoo Lanos",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 2 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 2,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Daewoo%20Lanos&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Kia Pride",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "no free, licence-passing, name-matching model on Sketchfab",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Kia%20Pride&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Seat Ibiza Mk2",
-   "generation": "single",
-   "years": "2006-2006",
-   "status": "rejected",
-   "reason": "all 1 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/9192eb32bbf9468fad06ac222f6ae61a"
-   ],
-   "models": [
-    {
-     "name": "Seat Ibiza MK3 Cupra 2006",
-     "reason": "already used for another model",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Suzuki Swift Mk2",
-   "generation": "single",
-   "years": "2022-2022",
-   "status": "rejected",
-   "reason": "all 3 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/95451c00cb2d48778f67d798167e7237",
-    "https://sketchfab.com/models/ee9bcbc912e6455cbe10a63ff89edd0a",
-    "https://sketchfab.com/models/fbd46d92dcfd4cf987bdeb366fa1866c"
-   ],
-   "models": [
-    {
-     "name": "2022 Maruti Suzuki Swift Dzire",
-     "reason": "generation mismatch: the source page states no code and 2008/2022, the row needs MK2",
-     "weight": false
-    },
-    {
-     "name": "2022 Suzuki Swift",
-     "reason": "generation mismatch: the source page states no code and 2022, the row needs MK2",
-     "weight": false
-    },
-    {
-     "name": "2022 Suzuki Swift",
-     "reason": "generation mismatch: the source page states no code and 2022, the row needs MK2",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Mitsubishi Colt",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 10,
-    "overRawCap": 0
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mitsubishi%20Colt&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  },
-  {
-   "car": "Toyota Corolla AE111",
-   "generation": "single",
-   "years": "1980-2017",
-   "status": "rejected",
-   "reason": "all 2 tried candidates failed the four rules",
-   "detail": null,
-   "reviewed": [
-    "https://sketchfab.com/models/d87af59849814c5cb35a0c233f2c2f19",
-    "https://sketchfab.com/models/c4d66d21968c41da89114e2300578bc5"
-   ],
-   "models": [
-    {
-     "name": "Toyota corolla e70 (1980)",
-     "reason": "already used for another model",
-     "weight": false
-    },
-    {
-     "name": "toyota-corolla-e170-2017",
-     "reason": "already used for another model",
-     "weight": false
-    }
-   ]
-  },
-  {
-   "car": "Mercedes-Benz W123",
-   "generation": "-",
-   "years": "-",
-   "status": "not found",
-   "reason": "generation ambiguous: 1 candidates, none states its model year in the source name",
-   "detail": {
-    "noTextures": 3,
-    "overRawCap": 1
-   },
-   "reviewed": [
-    "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20W123&downloadable=true&sort_by=-likeCount"
-   ],
-   "models": []
-  }
- ]
-}
+   {
+    "name": "toyota-corolla-e170-2017",
+    "reason": "already used for another model"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Corolla%20AE111&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Renault 9",
+  "id": "renault-9",
+  "tier": "enthusiast",
+  "rank": 1033,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate is undated, so its generation cannot be verified",
+  "pool": {
+   "total": 3,
+   "textured": 1,
+   "dated": 0,
+   "underCap": 3
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Renault%209&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mercedes-Benz W123",
+  "id": "mercedes-benz-w123",
+  "tier": "enthusiast",
+  "rank": 1034,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "candidate filtered before any download (3 textured, 1 dated, 5 under the cap)",
+  "pool": {
+   "total": 6,
+   "textured": 3,
+   "dated": 1,
+   "underCap": 5
+  },
+  "examined": 0,
+  "breakdown": {},
+  "sample": [],
+  "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20W123&downloadable=true&sort_by=-likeCount"
+ }
+]

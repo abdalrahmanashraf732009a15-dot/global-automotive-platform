@@ -3,10 +3,10 @@ import { AppConfig } from '../config/env';
 import {
   FixedWindowCounter,
   RATE_LIMIT_WINDOW_MS,
-  SecurityRateLimitMiddleware,
   clientIp,
   isServerToServer,
-} from './rate-limit.middleware';
+} from '../common/throttle/fixed-window';
+import { SecurityRateLimitMiddleware } from './rate-limit.middleware';
 
 function cfg(over: Partial<AppConfig> = {}): AppConfig {
   return {
@@ -187,21 +187,23 @@ describe('SecurityRateLimitMiddleware', () => {
     expect(run(mw, fakeReq({ ip: '198.51.100.2' })).next).toBe(true);
   });
 
-  it('gives server-to-server calls their own, higher ceiling on the same address', () => {
+  it('leaves a server-to-server request to its own middleware: passed through, not counted here', () => {
     const mw = new SecurityRateLimitMiddleware(
       cfg({ securityRateLimitPerMinute: 1, securityServerRateLimitPerMinute: 3 }),
     );
-    const server = (): Request => fakeReq({ headers: {} });
-    expect(run(mw, server()).next).toBe(true);
-    expect(run(mw, server()).next).toBe(true);
-    expect(run(mw, server()).next).toBe(true);
-    const refused = run(mw, server());
-    expect(refused.next).toBe(false);
-    expect(refused.headers['ratelimit-limit']).toBe('3');
-    expect(refused.headers['ratelimit-bucket']).toBe('server');
-    // the visitor bucket on the same address is untouched by all of that
+    // No Origin, no Sec-Fetch-*: the web tier's own call. It is counted by
+    // ServerToServerRateLimitMiddleware, so this counter must neither spend the visitor's
+    // bucket on it nor write this bucket's headers over the server bucket's.
+    for (let i = 0; i < 10; i++) {
+      const server = run(mw, fakeReq({ headers: {} }));
+      expect(server.next).toBe(true);
+      expect(server.headers['ratelimit-limit']).toBeUndefined();
+      expect(server.headers['ratelimit-bucket']).toBeUndefined();
+    }
+    // the visitor's bucket on the same address is untouched by all of that
     const visitor = run(mw, fakeReq());
     expect(visitor.next).toBe(true);
+    expect(visitor.headers['ratelimit-limit']).toBe('1');
     expect(visitor.headers['ratelimit-bucket']).toBe('client');
     expect(run(mw, fakeReq()).next).toBe(false);
   });

@@ -115,6 +115,9 @@ describe('security layer (WP24)', () => {
         .expect(429);
       expect(refused.headers['ratelimit-limit']).toBe('3');
       expect(refused.headers['ratelimit-bucket']).toBe('server');
+      // the server bucket's refusal is its own code: the web tier being over its ceiling is
+      // a deployment signal, and it must not read like a visitor being throttled
+      expect(refused.body).toMatchObject({ statusCode: 429, code: 'SERVER_LIMIT' });
       // a visitor on the same address still has its own, untouched 1/minute bucket
       const visitor = await request(splitHttp)
         .get('/health')

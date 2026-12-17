@@ -2,9 +2,12 @@ import {
   DynamicModule,
   Inject,
   Injectable,
+  MiddlewareConsumer,
   Module,
+  NestModule,
   OnApplicationShutdown,
   OnModuleInit,
+  RequestMethod,
 } from '@nestjs/common';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
@@ -15,6 +18,7 @@ import { BuildsModule } from './builds/builds.module';
 import { CurrencyModule } from './currency/currency.module';
 import { StudioModule } from './studio/studio.module';
 import { ClientThrottlerGuard } from './common/throttle.guard';
+import { ServerToServerRateLimitMiddleware } from './common/throttle/server-limit.middleware';
 import { RATE_LIMIT_REDIS } from './common/throttle/redis-token';
 import { PublicCacheInterceptor } from './common/public-cache';
 import { RedisThrottlerStorage, createRateLimitRedis } from './common/throttle/redis-store';
@@ -53,7 +57,21 @@ import { VdvModule } from './vdv/vdv.module';
 import { VehiclesModule } from './vehicles/vehicles.module';
 
 @Module({})
-export class AppModule {
+export class AppModule implements NestModule {
+  /**
+   * The web tier's own bucket, applied to every route. SecurityModule owns the visitor's
+   * bucket and the rest of the edge layer; this one is wired here because it is the
+   * deployment's ceiling rather than a visitor protection, and it must exist whether or
+   * not the security layer is loaded. Each request is counted by exactly one of the two:
+   * a browser-marked request is passed through here, a server-to-server request is passed
+   * through there.
+   */
+  configure(consumer: MiddlewareConsumer): void {
+    consumer
+      .apply(ServerToServerRateLimitMiddleware)
+      .forRoutes({ path: '*splat', method: RequestMethod.ALL });
+  }
+
   static register(cfg: AppConfig): DynamicModule {
     const rateLimitRedis = cfg.redisUrl ? createRateLimitRedis(cfg.redisUrl) : null;
     return {

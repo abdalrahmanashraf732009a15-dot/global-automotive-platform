@@ -141,6 +141,8 @@ export const SOURCES: readonly SourceDefinition[] = [
         'number, the model series and the model year. Facts are recorded; no page text, image or ' +
         'logo is copied into the catalogue, and no page of the document is redistributed.',
     },
+  },
+  {
     key: 'chery-eg-find-us',
     name: 'Chery Egypt (GB Auto) - Find us',
     url: 'https://www.chery-eg.com/en/find_us',

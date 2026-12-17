@@ -222,6 +222,7 @@ async function stageB(m) {
     if (m.tried.length >= 6) break;
     if (VARIANT.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'performance or modified variant, not the stock car' }); m.tried.push(c.uid); save(); continue; }
     if (SCAN.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); m.tried.push(c.uid); save(); continue; }
+    if (/livery|sponsor|decal|sticker|police|taxi|ambulance|fire ?truck|rally|nascar|drift/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery or marked vehicle in the model name, not stock' }); m.tried.push(c.uid); save(); continue; }
     if (acceptedUids.has(c.uid)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'already used for another model' }); m.tried.push(c.uid); save(); continue; }
     if (left() < 15000) { save(); return 'timeout'; }
     if (c.size > 60e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); m.tried.push(c.uid); save(); continue; }
@@ -337,7 +338,7 @@ if (STAGE === 'A') {
 } else {
   const todo = Object.values(state.models)
     .filter((m) => m.status === 'pending' && (!ONLY || m.carId === ONLY))
-    .sort((a, b) => a.rank - b.rank || (a.generation === 'old' ? -1 : 1));
+    .sort((a, b) => (a.prio ?? 1000 + a.rank) - (b.prio ?? 1000 + b.rank) || (a.generation === 'old' ? -1 : 1));
   for (let i = 0; i < todo.length; i++) {
     const m = todo[i];
     if (done >= MAX || left() < 15000) break;

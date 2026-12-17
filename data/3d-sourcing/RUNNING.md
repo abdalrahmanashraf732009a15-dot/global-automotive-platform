@@ -64,3 +64,11 @@ Working dir: `/home/sandbox/work/3d` (workspace box). Repo clone: `/home/sandbox
   because after the texture and size screens most pools hold 3-6 usable models spanning few years.
   Revisit generation coverage after the queue drains, with generation-code queries per car.
 - Download endpoint: ladder at the 2-hour step. run.sh refuses to probe before state.throttle.nextProbeAt.
+
+## Queue order and reporting (05:30)
+- Egypt first: prioritise.mjs maps each car onto data/models/egypt-demand-500.json (236 ranked models, from
+  branch feat/m2-egypt-demand-500). 113 of 533 cars match; they carry egyptRank and are processed first.
+- notfound.mjs -> not-found.json / not-found.md: every car or generation with no compliant model, its reason,
+  and the model pages reviewed.
+- stats.mjs -> stats.json: cars, slots, candidates screened (including those screened out before download),
+  pass rate, average seconds per model from the decision log.

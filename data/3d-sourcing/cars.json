@@ -23,7 +23,8 @@
    "Tesla Model Y 2014",
    "Tesla Model Y 2022"
   ],
-  "priority": 101
+  "priority": 101,
+  "egyptRank": null
  },
  {
   "id": "toyota-corolla",
@@ -46,7 +47,8 @@
    "Toyota Corolla 2014",
    "Toyota Corolla 2022"
   ],
-  "priority": 102
+  "priority": 102,
+  "egyptRank": 2
  },
  {
   "id": "toyota-rav4",
@@ -69,7 +71,8 @@
    "Toyota RAV4 2014",
    "Toyota RAV4 2022"
   ],
-  "priority": 103
+  "priority": 103,
+  "egyptRank": null
  },
  {
   "id": "honda-cr-v",
@@ -92,7 +95,8 @@
    "Honda CR-V 2014",
    "Honda CR-V 2022"
   ],
-  "priority": 104
+  "priority": 104,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-silverado",
@@ -116,7 +120,8 @@
    "Chevrolet Silverado 2014",
    "Chevrolet Silverado 2022"
   ],
-  "priority": 105
+  "priority": 105,
+  "egyptRank": null
  },
  {
   "id": "ford-f-series",
@@ -139,7 +144,8 @@
    "Ford F-Series 2014",
    "Ford F-Series 2022"
   ],
-  "priority": 106
+  "priority": 106,
+  "egyptRank": null
  },
  {
   "id": "hyundai-tucson",
@@ -162,7 +168,8 @@
    "Hyundai Tucson 2014",
    "Hyundai Tucson 2022"
   ],
-  "priority": 107
+  "priority": 107,
+  "egyptRank": 14
  },
  {
   "id": "toyota-camry",
@@ -185,7 +192,8 @@
    "Toyota Camry 2014",
    "Toyota Camry 2022"
   ],
-  "priority": 108
+  "priority": 108,
+  "egyptRank": null
  },
  {
   "id": "toyota-hilux",
@@ -208,7 +216,8 @@
    "Toyota Hilux 2014",
    "Toyota Hilux 2022"
   ],
-  "priority": 109
+  "priority": 109,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-tiguan",
@@ -232,7 +241,8 @@
    "Volkswagen Tiguan 2014",
    "Volkswagen Tiguan 2022"
   ],
-  "priority": 110
+  "priority": 110,
+  "egyptRank": 12
  },
  {
   "id": "toyota-corolla-cross",
@@ -258,7 +268,8 @@
    "Toyota Corolla Cross 2014",
    "Toyota Corolla Cross 2022"
   ],
-  "priority": 111
+  "priority": 111,
+  "egyptRank": 2
  },
  {
   "id": "kia-sportage",
@@ -281,7 +292,8 @@
    "Kia Sportage 2014",
    "Kia Sportage 2022"
   ],
-  "priority": 112
+  "priority": 112,
+  "egyptRank": 39
  },
  {
   "id": "byd-song-plus",
@@ -307,7 +319,8 @@
    "BYD Song Plus 2014",
    "BYD Song Plus 2022"
   ],
-  "priority": 113
+  "priority": 113,
+  "egyptRank": null
  },
  {
   "id": "nissan-sentra",
@@ -330,7 +343,8 @@
    "Nissan Sentra 2014",
    "Nissan Sentra 2022"
   ],
-  "priority": 114
+  "priority": 114,
+  "egyptRank": 9
  },
  {
   "id": "tesla-model-3",
@@ -356,7 +370,8 @@
    "Tesla Model 3 2014",
    "Tesla Model 3 2022"
   ],
-  "priority": 115
+  "priority": 115,
+  "egyptRank": null
  },
  {
   "id": "honda-civic",
@@ -379,7 +394,8 @@
    "Honda Civic 2014",
    "Honda Civic 2022"
   ],
-  "priority": 116
+  "priority": 116,
+  "egyptRank": 114
  },
  {
   "id": "ram-1500",
@@ -402,7 +418,8 @@
    "Ram 1500 2014",
    "Ram 1500 2022"
   ],
-  "priority": 117
+  "priority": 117,
+  "egyptRank": null
  },
  {
   "id": "ford-ranger",
@@ -425,7 +442,8 @@
    "Ford Ranger 2014",
    "Ford Ranger 2022"
   ],
-  "priority": 118
+  "priority": 118,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-golf",
@@ -449,7 +467,8 @@
    "Volkswagen Golf 2014",
    "Volkswagen Golf 2022"
   ],
-  "priority": 119
+  "priority": 119,
+  "egyptRank": null
  },
  {
   "id": "hyundai-elantra",
@@ -472,7 +491,8 @@
    "Hyundai Elantra 2014",
    "Hyundai Elantra 2022"
   ],
-  "priority": 120
+  "priority": 120,
+  "egyptRank": 48
  },
  {
   "id": "wuling-hongguang-mini-ev",
@@ -501,7 +521,8 @@
    "Wuling Hongguang Mini EV 2014",
    "Wuling Hongguang Mini EV 2022"
   ],
-  "priority": 121
+  "priority": 121,
+  "egyptRank": null
  },
  {
   "id": "toyota-yaris",
@@ -524,7 +545,8 @@
    "Toyota Yaris 2014",
    "Toyota Yaris 2022"
   ],
-  "priority": 122
+  "priority": 122,
+  "egyptRank": 111
  },
  {
   "id": "toyota-tacoma",
@@ -547,7 +569,8 @@
    "Toyota Tacoma 2014",
    "Toyota Tacoma 2022"
   ],
-  "priority": 123
+  "priority": 123,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-equinox",
@@ -571,7 +594,8 @@
    "Chevrolet Equinox 2014",
    "Chevrolet Equinox 2022"
   ],
-  "priority": 124
+  "priority": 124,
+  "egyptRank": null
  },
  {
   "id": "mazda-cx-5",
@@ -594,7 +618,8 @@
    "Mazda CX-5 2014",
    "Mazda CX-5 2022"
   ],
-  "priority": 125
+  "priority": 125,
+  "egyptRank": null
  },
  {
   "id": "nissan-rogue",
@@ -617,7 +642,8 @@
    "Nissan Rogue 2014",
    "Nissan Rogue 2022"
   ],
-  "priority": 126
+  "priority": 126,
+  "egyptRank": null
  },
  {
   "id": "hyundai-santa-fe",
@@ -643,7 +669,8 @@
    "Hyundai Santa Fe 2014",
    "Hyundai Santa Fe 2022"
   ],
-  "priority": 127
+  "priority": 127,
+  "egyptRank": null
  },
  {
   "id": "toyota-highlander",
@@ -666,7 +693,8 @@
    "Toyota Highlander 2014",
    "Toyota Highlander 2022"
   ],
-  "priority": 128
+  "priority": 128,
+  "egyptRank": null
  },
  {
   "id": "changan-cs75-plus",
@@ -692,7 +720,8 @@
    "Changan CS75 Plus 2014",
    "Changan CS75 Plus 2022"
   ],
-  "priority": 129
+  "priority": 129,
+  "egyptRank": null
  },
  {
   "id": "byd-dolphin",
@@ -715,7 +744,8 @@
    "BYD Dolphin 2014",
    "BYD Dolphin 2022"
   ],
-  "priority": 130
+  "priority": 130,
+  "egyptRank": null
  },
  {
   "id": "geely-xingyue-l",
@@ -741,7 +771,8 @@
    "Geely Xingyue L 2014",
    "Geely Xingyue L 2022"
   ],
-  "priority": 131
+  "priority": 131,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-passat",
@@ -765,7 +796,8 @@
    "Volkswagen Passat 2014",
    "Volkswagen Passat 2022"
   ],
-  "priority": 132
+  "priority": 132,
+  "egyptRank": 87
  },
  {
   "id": "volkswagen-polo",
@@ -789,7 +821,8 @@
    "Volkswagen Polo 2014",
    "Volkswagen Polo 2022"
   ],
-  "priority": 133
+  "priority": 133,
+  "egyptRank": 127
  },
  {
   "id": "honda-accord",
@@ -812,7 +845,8 @@
    "Honda Accord 2014",
    "Honda Accord 2022"
   ],
-  "priority": 134
+  "priority": 134,
+  "egyptRank": null
  },
  {
   "id": "toyota-sienna",
@@ -835,7 +869,8 @@
    "Toyota Sienna 2014",
    "Toyota Sienna 2022"
   ],
-  "priority": 135
+  "priority": 135,
+  "egyptRank": null
  },
  {
   "id": "byd-atto-3",
@@ -861,7 +896,8 @@
    "BYD Atto 3 2014",
    "BYD Atto 3 2022"
   ],
-  "priority": 136
+  "priority": 136,
+  "egyptRank": null
  },
  {
   "id": "chery-tiggo-7",
@@ -887,7 +923,8 @@
    "Chery Tiggo 7 2014",
    "Chery Tiggo 7 2022"
   ],
-  "priority": 137
+  "priority": 137,
+  "egyptRank": 143
  },
  {
   "id": "honda-hr-v",
@@ -910,7 +947,8 @@
    "Honda HR-V 2014",
    "Honda HR-V 2022"
   ],
-  "priority": 138
+  "priority": 138,
+  "egyptRank": null
  },
  {
   "id": "chery-tiggo-8",
@@ -936,7 +974,8 @@
    "Chery Tiggo 8 2014",
    "Chery Tiggo 8 2022"
   ],
-  "priority": 139
+  "priority": 139,
+  "egyptRank": 30
  },
  {
   "id": "geely-boyue",
@@ -959,7 +998,8 @@
    "Geely Boyue 2014",
    "Geely Boyue 2022"
   ],
-  "priority": 140
+  "priority": 140,
+  "egyptRank": null
  },
  {
   "id": "haval-h6",
@@ -982,7 +1022,8 @@
    "Haval H6 2014",
    "Haval H6 2022"
   ],
-  "priority": 141
+  "priority": 141,
+  "egyptRank": null
  },
  {
   "id": "gac-aion-y",
@@ -1008,7 +1049,8 @@
    "GAC Aion Y 2014",
    "GAC Aion Y 2022"
   ],
-  "priority": 142
+  "priority": 142,
+  "egyptRank": null
  },
  {
   "id": "bmw-3-series",
@@ -1034,7 +1076,8 @@
    "BMW 3 Series 2014",
    "BMW 3 Series 2022"
   ],
-  "priority": 143
+  "priority": 143,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-c-class",
@@ -1058,7 +1101,8 @@
    "Mercedes-Benz C-Class 2014",
    "Mercedes-Benz C-Class 2022"
   ],
-  "priority": 144
+  "priority": 144,
+  "egyptRank": null
  },
  {
   "id": "audi-a4",
@@ -1081,7 +1125,8 @@
    "Audi A4 2014",
    "Audi A4 2022"
   ],
-  "priority": 145
+  "priority": 145,
+  "egyptRank": null
  },
  {
   "id": "bmw-x3",
@@ -1104,7 +1149,8 @@
    "BMW X3 2014",
    "BMW X3 2022"
   ],
-  "priority": 146
+  "priority": 146,
+  "egyptRank": 15
  },
  {
   "id": "mercedes-benz-glc",
@@ -1128,7 +1174,8 @@
    "Mercedes-Benz GLC 2014",
    "Mercedes-Benz GLC 2022"
   ],
-  "priority": 147
+  "priority": 147,
+  "egyptRank": null
  },
  {
   "id": "audi-q5",
@@ -1151,7 +1198,8 @@
    "Audi Q5 2014",
    "Audi Q5 2022"
   ],
-  "priority": 148
+  "priority": 148,
+  "egyptRank": null
  },
  {
   "id": "toyota-land-cruiser-prado",
@@ -1180,7 +1228,8 @@
    "Toyota Land Cruiser Prado 2014",
    "Toyota Land Cruiser Prado 2022"
   ],
-  "priority": 149
+  "priority": 149,
+  "egyptRank": null
  },
  {
   "id": "mitsubishi-outlander",
@@ -1203,7 +1252,8 @@
    "Mitsubishi Outlander 2014",
    "Mitsubishi Outlander 2022"
   ],
-  "priority": 150
+  "priority": 150,
+  "egyptRank": null
  },
  {
   "id": "subaru-forester",
@@ -1226,7 +1276,8 @@
    "Subaru Forester 2014",
    "Subaru Forester 2022"
   ],
-  "priority": 151
+  "priority": 151,
+  "egyptRank": null
  },
  {
   "id": "suzuki-baleno",
@@ -1249,7 +1300,8 @@
    "Suzuki Baleno 2014",
    "Suzuki Baleno 2022"
   ],
-  "priority": 152
+  "priority": 152,
+  "egyptRank": null
  },
  {
   "id": "suzuki-swift",
@@ -1272,7 +1324,8 @@
    "Suzuki Swift 2014",
    "Suzuki Swift 2022"
   ],
-  "priority": 153
+  "priority": 153,
+  "egyptRank": 31
  },
  {
   "id": "maruti-suzuki-wagon-r",
@@ -1299,7 +1352,8 @@
    "Maruti Suzuki Wagon R 2014",
    "Maruti Suzuki Wagon R 2022"
   ],
-  "priority": 154
+  "priority": 154,
+  "egyptRank": null
  },
  {
   "id": "maruti-suzuki-brezza",
@@ -1323,7 +1377,8 @@
    "Maruti Suzuki Brezza 2014",
    "Maruti Suzuki Brezza 2022"
   ],
-  "priority": 155
+  "priority": 155,
+  "egyptRank": null
  },
  {
   "id": "maruti-suzuki-dzire",
@@ -1347,7 +1402,8 @@
    "Maruti Suzuki Dzire 2014",
    "Maruti Suzuki Dzire 2022"
   ],
-  "priority": 156
+  "priority": 156,
+  "egyptRank": null
  },
  {
   "id": "mahindra-scorpio",
@@ -1370,7 +1426,8 @@
    "Mahindra Scorpio 2014",
    "Mahindra Scorpio 2022"
   ],
-  "priority": 157
+  "priority": 157,
+  "egyptRank": null
  },
  {
   "id": "renault-clio",
@@ -1393,7 +1450,8 @@
    "Renault Clio 2014",
    "Renault Clio 2022"
   ],
-  "priority": 158
+  "priority": 158,
+  "egyptRank": null
  },
  {
   "id": "dacia-sandero",
@@ -1416,7 +1474,8 @@
    "Dacia Sandero 2014",
    "Dacia Sandero 2022"
   ],
-  "priority": 159
+  "priority": 159,
+  "egyptRank": null
  },
  {
   "id": "opel-corsa",
@@ -1439,7 +1498,8 @@
    "Opel Corsa 2014",
    "Opel Corsa 2022"
   ],
-  "priority": 160
+  "priority": 160,
+  "egyptRank": 99
  },
  {
   "id": "peugeot-208",
@@ -1462,7 +1522,8 @@
    "Peugeot 208 2014",
    "Peugeot 208 2022"
   ],
-  "priority": 161
+  "priority": 161,
+  "egyptRank": 222
  },
  {
   "id": "dacia-duster",
@@ -1485,7 +1546,8 @@
    "Dacia Duster 2014",
    "Dacia Duster 2022"
   ],
-  "priority": 162
+  "priority": 162,
+  "egyptRank": null
  },
  {
   "id": "skoda-octavia",
@@ -1498,7 +1560,7 @@
   "must": [
    [
     "skoda",
-    "\u0161koda"
+    "škoda"
    ],
    [
     "octavia"
@@ -1509,7 +1571,8 @@
    "Skoda Octavia 2014",
    "Skoda Octavia 2022"
   ],
-  "priority": 163
+  "priority": 163,
+  "egyptRank": 13
  },
  {
   "id": "renault-captur",
@@ -1532,7 +1595,8 @@
    "Renault Captur 2014",
    "Renault Captur 2022"
   ],
-  "priority": 164
+  "priority": 164,
+  "egyptRank": 185
  },
  {
   "id": "volkswagen-t-roc",
@@ -1556,7 +1620,8 @@
    "Volkswagen T-Roc 2014",
    "Volkswagen T-Roc 2022"
   ],
-  "priority": 165
+  "priority": 165,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-id-4",
@@ -1580,7 +1645,8 @@
    "Volkswagen ID.4 2014",
    "Volkswagen ID.4 2022"
   ],
-  "priority": 166
+  "priority": 166,
+  "egyptRank": null
  },
  {
   "id": "byd-han",
@@ -1603,7 +1669,8 @@
    "BYD Han 2014",
    "BYD Han 2022"
   ],
-  "priority": 167
+  "priority": 167,
+  "egyptRank": null
  },
  {
   "id": "byd-seagull",
@@ -1626,7 +1693,8 @@
    "BYD Seagull 2014",
    "BYD Seagull 2022"
   ],
-  "priority": 168
+  "priority": 168,
+  "egyptRank": null
  },
  {
   "id": "byd-seal",
@@ -1649,7 +1717,8 @@
    "BYD Seal 2014",
    "BYD Seal 2022"
   ],
-  "priority": 169
+  "priority": 169,
+  "egyptRank": null
  },
  {
   "id": "toyota-prius",
@@ -1672,7 +1741,8 @@
    "Toyota Prius 2014",
    "Toyota Prius 2022"
   ],
-  "priority": 170
+  "priority": 170,
+  "egyptRank": null
  },
  {
   "id": "toyota-c-hr",
@@ -1695,7 +1765,8 @@
    "Toyota C-HR 2014",
    "Toyota C-HR 2022"
   ],
-  "priority": 171
+  "priority": 171,
+  "egyptRank": null
  },
  {
   "id": "nissan-kicks",
@@ -1718,7 +1789,8 @@
    "Nissan Kicks 2014",
    "Nissan Kicks 2022"
   ],
-  "priority": 172
+  "priority": 172,
+  "egyptRank": null
  },
  {
   "id": "honda-jazz",
@@ -1741,7 +1813,8 @@
    "Honda Jazz 2014",
    "Honda Jazz 2022"
   ],
-  "priority": 173
+  "priority": 173,
+  "egyptRank": null
  },
  {
   "id": "kia-seltos",
@@ -1764,7 +1837,8 @@
    "Kia Seltos 2014",
    "Kia Seltos 2022"
   ],
-  "priority": 174
+  "priority": 174,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-onix",
@@ -1788,7 +1862,8 @@
    "Chevrolet Onix 2014",
    "Chevrolet Onix 2022"
   ],
-  "priority": 175
+  "priority": 175,
+  "egyptRank": null
  },
  {
   "id": "hyundai-creta",
@@ -1811,7 +1886,8 @@
    "Hyundai Creta 2014",
    "Hyundai Creta 2022"
   ],
-  "priority": 176
+  "priority": 176,
+  "egyptRank": 194
  },
  {
   "id": "fiat-strada",
@@ -1834,7 +1910,8 @@
    "Fiat Strada 2014",
    "Fiat Strada 2022"
   ],
-  "priority": 177
+  "priority": 177,
+  "egyptRank": null
  },
  {
   "id": "isuzu-d-max",
@@ -1857,7 +1934,8 @@
    "Isuzu D-Max 2014",
    "Isuzu D-Max 2022"
   ],
-  "priority": 178
+  "priority": 178,
+  "egyptRank": null
  },
  {
   "id": "toyota-fortuner",
@@ -1880,7 +1958,8 @@
    "Toyota Fortuner 2014",
    "Toyota Fortuner 2022"
   ],
-  "priority": 179
+  "priority": 179,
+  "egyptRank": 19
  },
  {
   "id": "mitsubishi-l200",
@@ -1903,7 +1982,8 @@
    "Mitsubishi L200 2014",
    "Mitsubishi L200 2022"
   ],
-  "priority": 180
+  "priority": 180,
+  "egyptRank": null
  },
  {
   "id": "ford-kuga",
@@ -1926,7 +2006,8 @@
    "Ford Kuga 2014",
    "Ford Kuga 2022"
   ],
-  "priority": 181
+  "priority": 181,
+  "egyptRank": 190
  },
  {
   "id": "honda-pilot",
@@ -1949,7 +2030,8 @@
    "Honda Pilot 2014",
    "Honda Pilot 2022"
   ],
-  "priority": 182
+  "priority": 182,
+  "egyptRank": null
  },
  {
   "id": "jeep-compass",
@@ -1972,7 +2054,8 @@
    "Jeep Compass 2014",
    "Jeep Compass 2022"
   ],
-  "priority": 183
+  "priority": 183,
+  "egyptRank": null
  },
  {
   "id": "jeep-grand-cherokee",
@@ -1998,7 +2081,8 @@
    "Jeep Grand Cherokee 2014",
    "Jeep Grand Cherokee 2022"
   ],
-  "priority": 184
+  "priority": 184,
+  "egyptRank": 11
  },
  {
   "id": "lada-granta",
@@ -2022,7 +2106,8 @@
    "Lada Granta 2014",
    "Lada Granta 2022"
   ],
-  "priority": 185
+  "priority": 185,
+  "egyptRank": 118
  },
  {
   "id": "lada-niva",
@@ -2046,7 +2131,8 @@
    "Lada Niva 2014",
    "Lada Niva 2022"
   ],
-  "priority": 186
+  "priority": 186,
+  "egyptRank": null
  },
  {
   "id": "peugeot-2008",
@@ -2069,7 +2155,8 @@
    "Peugeot 2008 2014",
    "Peugeot 2008 2022"
   ],
-  "priority": 187
+  "priority": 187,
+  "egyptRank": 96
  },
  {
   "id": "citroen-c3",
@@ -2082,7 +2169,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "c3"
@@ -2093,7 +2180,8 @@
    "Citroen C3 2014",
    "Citroen C3 2022"
   ],
-  "priority": 188
+  "priority": 188,
+  "egyptRank": 176
  },
  {
   "id": "mg-zs",
@@ -2116,7 +2204,8 @@
    "MG ZS 2014",
    "MG ZS 2022"
   ],
-  "priority": 189
+  "priority": 189,
+  "egyptRank": 63
  },
  {
   "id": "wuling-hongguang",
@@ -2139,7 +2228,8 @@
    "Wuling Hongguang 2014",
    "Wuling Hongguang 2022"
   ],
-  "priority": 190
+  "priority": 190,
+  "egyptRank": null
  },
  {
   "id": "changan-uni-t",
@@ -2162,7 +2252,8 @@
    "Changan UNI-T 2014",
    "Changan UNI-T 2022"
   ],
-  "priority": 191
+  "priority": 191,
+  "egyptRank": null
  },
  {
   "id": "changan-uni-k",
@@ -2185,7 +2276,8 @@
    "Changan UNI-K 2014",
    "Changan UNI-K 2022"
   ],
-  "priority": 192
+  "priority": 192,
+  "egyptRank": null
  },
  {
   "id": "nissan-sunny",
@@ -2208,7 +2300,8 @@
    "Nissan Sunny 2014",
    "Nissan Sunny 2022"
   ],
-  "priority": 193
+  "priority": 193,
+  "egyptRank": 1
  },
  {
   "id": "chery-arrizo-5",
@@ -2234,7 +2327,8 @@
    "Chery Arrizo 5 2014",
    "Chery Arrizo 5 2022"
   ],
-  "priority": 194
+  "priority": 194,
+  "egyptRank": 37
  },
  {
   "id": "ford-fiesta",
@@ -2257,7 +2351,8 @@
    "Ford Fiesta 2014",
    "Ford Fiesta 2022"
   ],
-  "priority": 195
+  "priority": 195,
+  "egyptRank": 173
  },
  {
   "id": "volkswagen-beetle",
@@ -2281,7 +2376,8 @@
    "Volkswagen Beetle 2014",
    "Volkswagen Beetle 2022"
   ],
-  "priority": 196
+  "priority": 196,
+  "egyptRank": null
  },
  {
   "id": "ford-model-t",
@@ -2307,7 +2403,8 @@
    "Ford Model T 2014",
    "Ford Model T 2022"
   ],
-  "priority": 197
+  "priority": 197,
+  "egyptRank": null
  },
  {
   "id": "jeep-wrangler",
@@ -2330,7 +2427,8 @@
    "Jeep Wrangler 2014",
    "Jeep Wrangler 2022"
   ],
-  "priority": 198
+  "priority": 198,
+  "egyptRank": 139
  },
  {
   "id": "cadillac-deville",
@@ -2353,7 +2451,8 @@
    "Cadillac DeVille 2014",
    "Cadillac DeVille 2022"
   ],
-  "priority": 199
+  "priority": 199,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-impala",
@@ -2377,7 +2476,8 @@
    "Chevrolet Impala 2014",
    "Chevrolet Impala 2022"
   ],
-  "priority": 200
+  "priority": 200,
+  "egyptRank": null
  },
  {
   "id": "hindustan-ambassador",
@@ -2400,7 +2500,8 @@
    "Hindustan Ambassador 2014",
    "Hindustan Ambassador 2022"
   ],
-  "priority": 201
+  "priority": 201,
+  "egyptRank": null
  },
  {
   "id": "citroen-2cv",
@@ -2413,7 +2514,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "2cv"
@@ -2424,7 +2525,8 @@
    "Citroen 2CV 2014",
    "Citroen 2CV 2022"
   ],
-  "priority": 202
+  "priority": 202,
+  "egyptRank": null
  },
  {
   "id": "fiat-uno",
@@ -2447,7 +2549,8 @@
    "Fiat Uno 2014",
    "Fiat Uno 2022"
   ],
-  "priority": 203
+  "priority": 203,
+  "egyptRank": null
  },
  {
   "id": "lincoln-town-car",
@@ -2473,7 +2576,8 @@
    "Lincoln Town Car 2014",
    "Lincoln Town Car 2022"
   ],
-  "priority": 204
+  "priority": 204,
+  "egyptRank": null
  },
  {
   "id": "mazda-323",
@@ -2496,7 +2600,8 @@
    "Mazda 323 2014",
    "Mazda 323 2022"
   ],
-  "priority": 205
+  "priority": 205,
+  "egyptRank": 117
  },
  {
   "id": "mitsubishi-lancer",
@@ -2519,7 +2624,8 @@
    "Mitsubishi Lancer 2014",
    "Mitsubishi Lancer 2022"
   ],
-  "priority": 206
+  "priority": 206,
+  "egyptRank": 90
  },
  {
   "id": "peugeot-206",
@@ -2542,7 +2648,8 @@
    "Peugeot 206 2014",
    "Peugeot 206 2022"
   ],
-  "priority": 207
+  "priority": 207,
+  "egyptRank": 217
  },
  {
   "id": "proton-saga",
@@ -2565,7 +2672,8 @@
    "Proton Saga 2014",
    "Proton Saga 2022"
   ],
-  "priority": 208
+  "priority": 208,
+  "egyptRank": 175
  },
  {
   "id": "seat-ibiza",
@@ -2588,7 +2696,8 @@
    "Seat Ibiza 2014",
    "Seat Ibiza 2022"
   ],
-  "priority": 209
+  "priority": 209,
+  "egyptRank": 10
  },
  {
   "id": "smart-fortwo",
@@ -2611,7 +2720,8 @@
    "Smart Fortwo 2014",
    "Smart Fortwo 2022"
   ],
-  "priority": 210
+  "priority": 210,
+  "egyptRank": null
  },
  {
   "id": "subaru-legacy",
@@ -2634,7 +2744,8 @@
    "Subaru Legacy 2014",
    "Subaru Legacy 2022"
   ],
-  "priority": 211
+  "priority": 211,
+  "egyptRank": null
  },
  {
   "id": "volvo-240",
@@ -2657,7 +2768,8 @@
    "Volvo 240 2014",
    "Volvo 240 2022"
   ],
-  "priority": 212
+  "priority": 212,
+  "egyptRank": null
  },
  {
   "id": "holden-commodore",
@@ -2680,7 +2792,8 @@
    "Holden Commodore 2014",
    "Holden Commodore 2022"
   ],
-  "priority": 213
+  "priority": 213,
+  "egyptRank": null
  },
  {
   "id": "pontiac-grand-am",
@@ -2706,7 +2819,8 @@
    "Pontiac Grand Am 2014",
    "Pontiac Grand Am 2022"
   ],
-  "priority": 214
+  "priority": 214,
+  "egyptRank": null
  },
  {
   "id": "oldsmobile-cutlass",
@@ -2729,7 +2843,8 @@
    "Oldsmobile Cutlass 2014",
    "Oldsmobile Cutlass 2022"
   ],
-  "priority": 215
+  "priority": 215,
+  "egyptRank": null
  },
  {
   "id": "porsche-911",
@@ -2752,7 +2867,8 @@
    "Porsche 911 2014",
    "Porsche 911 2022"
   ],
-  "priority": 216
+  "priority": 216,
+  "egyptRank": null
  },
  {
   "id": "porsche-718-cayman",
@@ -2778,7 +2894,8 @@
    "Porsche 718 Cayman 2014",
    "Porsche 718 Cayman 2022"
   ],
-  "priority": 217
+  "priority": 217,
+  "egyptRank": null
  },
  {
   "id": "porsche-taycan",
@@ -2801,7 +2918,8 @@
    "Porsche Taycan 2014",
    "Porsche Taycan 2022"
   ],
-  "priority": 218
+  "priority": 218,
+  "egyptRank": null
  },
  {
   "id": "porsche-panamera",
@@ -2824,7 +2942,8 @@
    "Porsche Panamera 2014",
    "Porsche Panamera 2022"
   ],
-  "priority": 219
+  "priority": 219,
+  "egyptRank": null
  },
  {
   "id": "porsche-cayenne",
@@ -2847,7 +2966,8 @@
    "Porsche Cayenne 2014",
    "Porsche Cayenne 2022"
   ],
-  "priority": 220
+  "priority": 220,
+  "egyptRank": 18
  },
  {
   "id": "porsche-macan",
@@ -2870,7 +2990,8 @@
    "Porsche Macan 2014",
    "Porsche Macan 2022"
   ],
-  "priority": 221
+  "priority": 221,
+  "egyptRank": 22
  },
  {
   "id": "porsche-918-spyder",
@@ -2896,7 +3017,8 @@
    "Porsche 918 Spyder 2014",
    "Porsche 918 Spyder 2022"
   ],
-  "priority": 222
+  "priority": 222,
+  "egyptRank": null
  },
  {
   "id": "porsche-carrera-gt",
@@ -2922,7 +3044,8 @@
    "Porsche Carrera GT 2014",
    "Porsche Carrera GT 2022"
   ],
-  "priority": 223
+  "priority": 223,
+  "egyptRank": null
  },
  {
   "id": "porsche-959",
@@ -2945,7 +3068,8 @@
    "Porsche 959 2014",
    "Porsche 959 2022"
   ],
-  "priority": 224
+  "priority": 224,
+  "egyptRank": null
  },
  {
   "id": "ferrari-488-gtb",
@@ -2971,7 +3095,8 @@
    "Ferrari 488 GTB 2014",
    "Ferrari 488 GTB 2022"
   ],
-  "priority": 225
+  "priority": 225,
+  "egyptRank": null
  },
  {
   "id": "ferrari-f8-tributo",
@@ -2997,7 +3122,8 @@
    "Ferrari F8 Tributo 2014",
    "Ferrari F8 Tributo 2022"
   ],
-  "priority": 226
+  "priority": 226,
+  "egyptRank": null
  },
  {
   "id": "ferrari-296-gtb",
@@ -3023,7 +3149,8 @@
    "Ferrari 296 GTB 2014",
    "Ferrari 296 GTB 2022"
   ],
-  "priority": 227
+  "priority": 227,
+  "egyptRank": null
  },
  {
   "id": "ferrari-roma",
@@ -3046,7 +3173,8 @@
    "Ferrari Roma 2014",
    "Ferrari Roma 2022"
   ],
-  "priority": 228
+  "priority": 228,
+  "egyptRank": null
  },
  {
   "id": "ferrari-sf90-stradale",
@@ -3072,7 +3200,8 @@
    "Ferrari SF90 Stradale 2014",
    "Ferrari SF90 Stradale 2022"
   ],
-  "priority": 229
+  "priority": 229,
+  "egyptRank": null
  },
  {
   "id": "ferrari-purosangue",
@@ -3095,7 +3224,8 @@
    "Ferrari Purosangue 2014",
    "Ferrari Purosangue 2022"
   ],
-  "priority": 230
+  "priority": 230,
+  "egyptRank": null
  },
  {
   "id": "ferrari-458-italia",
@@ -3121,7 +3251,8 @@
    "Ferrari 458 Italia 2014",
    "Ferrari 458 Italia 2022"
   ],
-  "priority": 231
+  "priority": 231,
+  "egyptRank": null
  },
  {
   "id": "ferrari-laferrari",
@@ -3144,7 +3275,8 @@
    "Ferrari LaFerrari 2014",
    "Ferrari LaFerrari 2022"
   ],
-  "priority": 232
+  "priority": 232,
+  "egyptRank": null
  },
  {
   "id": "ferrari-f40",
@@ -3167,7 +3299,8 @@
    "Ferrari F40 2014",
    "Ferrari F40 2022"
   ],
-  "priority": 233
+  "priority": 233,
+  "egyptRank": null
  },
  {
   "id": "ferrari-812-superfast",
@@ -3193,7 +3326,8 @@
    "Ferrari 812 Superfast 2014",
    "Ferrari 812 Superfast 2022"
   ],
-  "priority": 234
+  "priority": 234,
+  "egyptRank": null
  },
  {
   "id": "ferrari-testarossa",
@@ -3216,7 +3350,8 @@
    "Ferrari Testarossa 2014",
    "Ferrari Testarossa 2022"
   ],
-  "priority": 235
+  "priority": 235,
+  "egyptRank": null
  },
  {
   "id": "lamborghini-huracan",
@@ -3239,7 +3374,8 @@
    "Lamborghini Huracan 2014",
    "Lamborghini Huracan 2022"
   ],
-  "priority": 236
+  "priority": 236,
+  "egyptRank": null
  },
  {
   "id": "lamborghini-revuelto",
@@ -3262,7 +3398,8 @@
    "Lamborghini Revuelto 2014",
    "Lamborghini Revuelto 2022"
   ],
-  "priority": 237
+  "priority": 237,
+  "egyptRank": null
  },
  {
   "id": "lamborghini-urus",
@@ -3285,7 +3422,8 @@
    "Lamborghini Urus 2014",
    "Lamborghini Urus 2022"
   ],
-  "priority": 238
+  "priority": 238,
+  "egyptRank": null
  },
  {
   "id": "lamborghini-aventador",
@@ -3308,7 +3446,8 @@
    "Lamborghini Aventador 2014",
    "Lamborghini Aventador 2022"
   ],
-  "priority": 239
+  "priority": 239,
+  "egyptRank": null
  },
  {
   "id": "lamborghini-gallardo",
@@ -3331,7 +3470,8 @@
    "Lamborghini Gallardo 2014",
    "Lamborghini Gallardo 2022"
   ],
-  "priority": 240
+  "priority": 240,
+  "egyptRank": null
  },
  {
   "id": "lamborghini-countach",
@@ -3354,7 +3494,8 @@
    "Lamborghini Countach 2014",
    "Lamborghini Countach 2022"
   ],
-  "priority": 241
+  "priority": 241,
+  "egyptRank": null
  },
  {
   "id": "lamborghini-murcielago",
@@ -3377,7 +3518,8 @@
    "Lamborghini Murcielago 2014",
    "Lamborghini Murcielago 2022"
   ],
-  "priority": 242
+  "priority": 242,
+  "egyptRank": null
  },
  {
   "id": "lamborghini-diablo",
@@ -3400,7 +3542,8 @@
    "Lamborghini Diablo 2014",
    "Lamborghini Diablo 2022"
   ],
-  "priority": 243
+  "priority": 243,
+  "egyptRank": null
  },
  {
   "id": "mclaren-570s",
@@ -3423,7 +3566,8 @@
    "McLaren 570S 2014",
    "McLaren 570S 2022"
   ],
-  "priority": 244
+  "priority": 244,
+  "egyptRank": null
  },
  {
   "id": "mclaren-artura",
@@ -3446,7 +3590,8 @@
    "McLaren Artura 2014",
    "McLaren Artura 2022"
   ],
-  "priority": 245
+  "priority": 245,
+  "egyptRank": null
  },
  {
   "id": "mclaren-720s",
@@ -3469,7 +3614,8 @@
    "McLaren 720S 2014",
    "McLaren 720S 2022"
   ],
-  "priority": 246
+  "priority": 246,
+  "egyptRank": null
  },
  {
   "id": "mclaren-f1",
@@ -3492,7 +3638,8 @@
    "McLaren F1 2014",
    "McLaren F1 2022"
   ],
-  "priority": 247
+  "priority": 247,
+  "egyptRank": null
  },
  {
   "id": "mclaren-senna",
@@ -3515,7 +3662,8 @@
    "McLaren Senna 2014",
    "McLaren Senna 2022"
   ],
-  "priority": 248
+  "priority": 248,
+  "egyptRank": null
  },
  {
   "id": "mclaren-p1",
@@ -3538,7 +3686,8 @@
    "McLaren P1 2014",
    "McLaren P1 2022"
   ],
-  "priority": 249
+  "priority": 249,
+  "egyptRank": null
  },
  {
   "id": "aston-martin-db11",
@@ -3562,7 +3711,8 @@
    "Aston Martin DB11 2014",
    "Aston Martin DB11 2022"
   ],
-  "priority": 250
+  "priority": 250,
+  "egyptRank": null
  },
  {
   "id": "aston-martin-vantage",
@@ -3586,7 +3736,8 @@
    "Aston Martin Vantage 2014",
    "Aston Martin Vantage 2022"
   ],
-  "priority": 251
+  "priority": 251,
+  "egyptRank": null
  },
  {
   "id": "aston-martin-dbs",
@@ -3610,7 +3761,8 @@
    "Aston Martin DBS 2014",
    "Aston Martin DBS 2022"
   ],
-  "priority": 252
+  "priority": 252,
+  "egyptRank": null
  },
  {
   "id": "aston-martin-db5",
@@ -3634,7 +3786,8 @@
    "Aston Martin DB5 2014",
    "Aston Martin DB5 2022"
   ],
-  "priority": 253
+  "priority": 253,
+  "egyptRank": null
  },
  {
   "id": "bentley-continental-gt",
@@ -3660,7 +3813,8 @@
    "Bentley Continental GT 2014",
    "Bentley Continental GT 2022"
   ],
-  "priority": 254
+  "priority": 254,
+  "egyptRank": null
  },
  {
   "id": "aston-martin-valkyrie",
@@ -3684,7 +3838,8 @@
    "Aston Martin Valkyrie 2014",
    "Aston Martin Valkyrie 2022"
   ],
-  "priority": 255
+  "priority": 255,
+  "egyptRank": null
  },
  {
   "id": "bentley-flying-spur",
@@ -3710,7 +3865,8 @@
    "Bentley Flying Spur 2014",
    "Bentley Flying Spur 2022"
   ],
-  "priority": 256
+  "priority": 256,
+  "egyptRank": null
  },
  {
   "id": "bentley-bentayga",
@@ -3733,7 +3889,8 @@
    "Bentley Bentayga 2014",
    "Bentley Bentayga 2022"
   ],
-  "priority": 257
+  "priority": 257,
+  "egyptRank": 236
  },
  {
   "id": "rolls-royce-ghost",
@@ -3758,7 +3915,8 @@
    "Rolls-Royce Ghost 2014",
    "Rolls-Royce Ghost 2022"
   ],
-  "priority": 258
+  "priority": 258,
+  "egyptRank": null
  },
  {
   "id": "rolls-royce-cullinan",
@@ -3783,7 +3941,8 @@
    "Rolls-Royce Cullinan 2014",
    "Rolls-Royce Cullinan 2022"
   ],
-  "priority": 259
+  "priority": 259,
+  "egyptRank": null
  },
  {
   "id": "rolls-royce-phantom",
@@ -3808,7 +3967,8 @@
    "Rolls-Royce Phantom 2014",
    "Rolls-Royce Phantom 2022"
   ],
-  "priority": 260
+  "priority": 260,
+  "egyptRank": null
  },
  {
   "id": "bugatti-chiron",
@@ -3831,7 +3991,8 @@
    "Bugatti Chiron 2014",
    "Bugatti Chiron 2022"
   ],
-  "priority": 261
+  "priority": 261,
+  "egyptRank": null
  },
  {
   "id": "bugatti-veyron",
@@ -3854,7 +4015,8 @@
    "Bugatti Veyron 2014",
    "Bugatti Veyron 2022"
   ],
-  "priority": 262
+  "priority": 262,
+  "egyptRank": null
  },
  {
   "id": "koenigsegg-jesko",
@@ -3877,7 +4039,8 @@
    "Koenigsegg Jesko 2014",
    "Koenigsegg Jesko 2022"
   ],
-  "priority": 263
+  "priority": 263,
+  "egyptRank": null
  },
  {
   "id": "pagani-huayra",
@@ -3900,7 +4063,8 @@
    "Pagani Huayra 2014",
    "Pagani Huayra 2022"
   ],
-  "priority": 264
+  "priority": 264,
+  "egyptRank": null
  },
  {
   "id": "nissan-gt-r",
@@ -3923,7 +4087,8 @@
    "Nissan GT-R 2014",
    "Nissan GT-R 2022"
   ],
-  "priority": 265
+  "priority": 265,
+  "egyptRank": null
  },
  {
   "id": "nissan-skyline-gt-r-r34",
@@ -3952,7 +4117,8 @@
    "Nissan Skyline GT-R R34 2014",
    "Nissan Skyline GT-R R34 2022"
   ],
-  "priority": 266
+  "priority": 266,
+  "egyptRank": null
  },
  {
   "id": "nissan-silvia-s15",
@@ -3978,7 +4144,8 @@
    "Nissan Silvia S15 2014",
    "Nissan Silvia S15 2022"
   ],
-  "priority": 267
+  "priority": 267,
+  "egyptRank": null
  },
  {
   "id": "nissan-370z",
@@ -4001,7 +4168,8 @@
    "Nissan 370Z 2014",
    "Nissan 370Z 2022"
   ],
-  "priority": 268
+  "priority": 268,
+  "egyptRank": null
  },
  {
   "id": "nissan-350z",
@@ -4024,7 +4192,8 @@
    "Nissan 350Z 2014",
    "Nissan 350Z 2022"
   ],
-  "priority": 269
+  "priority": 269,
+  "egyptRank": null
  },
  {
   "id": "nissan-patrol",
@@ -4047,7 +4216,8 @@
    "Nissan Patrol 2014",
    "Nissan Patrol 2022"
   ],
-  "priority": 270
+  "priority": 270,
+  "egyptRank": null
  },
  {
   "id": "nissan-altima",
@@ -4070,7 +4240,8 @@
    "Nissan Altima 2014",
    "Nissan Altima 2022"
   ],
-  "priority": 271
+  "priority": 271,
+  "egyptRank": null
  },
  {
   "id": "nissan-maxima",
@@ -4093,7 +4264,8 @@
    "Nissan Maxima 2014",
    "Nissan Maxima 2022"
   ],
-  "priority": 272
+  "priority": 272,
+  "egyptRank": null
  },
  {
   "id": "nissan-x-trail",
@@ -4116,7 +4288,8 @@
    "Nissan X-Trail 2014",
    "Nissan X-Trail 2022"
   ],
-  "priority": 273
+  "priority": 273,
+  "egyptRank": null
  },
  {
   "id": "nissan-qashqai",
@@ -4139,7 +4312,8 @@
    "Nissan Qashqai 2014",
    "Nissan Qashqai 2022"
   ],
-  "priority": 274
+  "priority": 274,
+  "egyptRank": 57
  },
  {
   "id": "nissan-leaf",
@@ -4162,7 +4336,8 @@
    "Nissan Leaf 2014",
    "Nissan Leaf 2022"
   ],
-  "priority": 275
+  "priority": 275,
+  "egyptRank": null
  },
  {
   "id": "nissan-juke",
@@ -4185,7 +4360,8 @@
    "Nissan Juke 2014",
    "Nissan Juke 2022"
   ],
-  "priority": 276
+  "priority": 276,
+  "egyptRank": 116
  },
  {
   "id": "nissan-ariya",
@@ -4208,7 +4384,8 @@
    "Nissan Ariya 2014",
    "Nissan Ariya 2022"
   ],
-  "priority": 277
+  "priority": 277,
+  "egyptRank": null
  },
  {
   "id": "nissan-navara",
@@ -4231,7 +4408,8 @@
    "Nissan Navara 2014",
    "Nissan Navara 2022"
   ],
-  "priority": 278
+  "priority": 278,
+  "egyptRank": null
  },
  {
   "id": "nissan-pathfinder",
@@ -4254,7 +4432,8 @@
    "Nissan Pathfinder 2014",
    "Nissan Pathfinder 2022"
   ],
-  "priority": 279
+  "priority": 279,
+  "egyptRank": null
  },
  {
   "id": "nissan-armada",
@@ -4277,7 +4456,8 @@
    "Nissan Armada 2014",
    "Nissan Armada 2022"
   ],
-  "priority": 280
+  "priority": 280,
+  "egyptRank": null
  },
  {
   "id": "nissan-micra",
@@ -4300,7 +4480,8 @@
    "Nissan Micra 2014",
    "Nissan Micra 2022"
   ],
-  "priority": 281
+  "priority": 281,
+  "egyptRank": null
  },
  {
   "id": "nissan-tiida",
@@ -4323,7 +4504,8 @@
    "Nissan Tiida 2014",
    "Nissan Tiida 2022"
   ],
-  "priority": 282
+  "priority": 282,
+  "egyptRank": null
  },
  {
   "id": "nissan-240z",
@@ -4346,7 +4528,8 @@
    "Nissan 240Z 2014",
    "Nissan 240Z 2022"
   ],
-  "priority": 283
+  "priority": 283,
+  "egyptRank": null
  },
  {
   "id": "toyota-supra",
@@ -4369,7 +4552,8 @@
    "Toyota Supra 2014",
    "Toyota Supra 2022"
   ],
-  "priority": 284
+  "priority": 284,
+  "egyptRank": null
  },
  {
   "id": "toyota-gr86",
@@ -4392,7 +4576,8 @@
    "Toyota GR86 2014",
    "Toyota GR86 2022"
   ],
-  "priority": 285
+  "priority": 285,
+  "egyptRank": null
  },
  {
   "id": "toyota-gr-yaris",
@@ -4418,7 +4603,8 @@
    "Toyota GR Yaris 2014",
    "Toyota GR Yaris 2022"
   ],
-  "priority": 286
+  "priority": 286,
+  "egyptRank": 111
  },
  {
   "id": "toyota-land-cruiser-300",
@@ -4447,7 +4633,8 @@
    "Toyota Land Cruiser 300 2014",
    "Toyota Land Cruiser 300 2022"
   ],
-  "priority": 287
+  "priority": 287,
+  "egyptRank": null
  },
  {
   "id": "toyota-prado",
@@ -4470,7 +4657,8 @@
    "Toyota Prado 2014",
    "Toyota Prado 2022"
   ],
-  "priority": 288
+  "priority": 288,
+  "egyptRank": null
  },
  {
   "id": "toyota-tundra",
@@ -4493,7 +4681,8 @@
    "Toyota Tundra 2014",
    "Toyota Tundra 2022"
   ],
-  "priority": 289
+  "priority": 289,
+  "egyptRank": null
  },
  {
   "id": "toyota-sequoia",
@@ -4516,7 +4705,8 @@
    "Toyota Sequoia 2014",
    "Toyota Sequoia 2022"
   ],
-  "priority": 290
+  "priority": 290,
+  "egyptRank": null
  },
  {
   "id": "toyota-4runner",
@@ -4539,7 +4729,8 @@
    "Toyota 4Runner 2014",
    "Toyota 4Runner 2022"
   ],
-  "priority": 291
+  "priority": 291,
+  "egyptRank": null
  },
  {
   "id": "toyota-crown",
@@ -4562,7 +4753,8 @@
    "Toyota Crown 2014",
    "Toyota Crown 2022"
   ],
-  "priority": 292
+  "priority": 292,
+  "egyptRank": null
  },
  {
   "id": "toyota-avalon",
@@ -4585,7 +4777,8 @@
    "Toyota Avalon 2014",
    "Toyota Avalon 2022"
   ],
-  "priority": 293
+  "priority": 293,
+  "egyptRank": null
  },
  {
   "id": "toyota-alphard",
@@ -4608,7 +4801,8 @@
    "Toyota Alphard 2014",
    "Toyota Alphard 2022"
   ],
-  "priority": 294
+  "priority": 294,
+  "egyptRank": null
  },
  {
   "id": "toyota-hiace",
@@ -4631,7 +4825,8 @@
    "Toyota Hiace 2014",
    "Toyota Hiace 2022"
   ],
-  "priority": 295
+  "priority": 295,
+  "egyptRank": null
  },
  {
   "id": "toyota-bz4x",
@@ -4654,7 +4849,8 @@
    "Toyota bZ4X 2014",
    "Toyota bZ4X 2022"
   ],
-  "priority": 296
+  "priority": 296,
+  "egyptRank": null
  },
  {
   "id": "toyota-innova",
@@ -4677,7 +4873,8 @@
    "Toyota Innova 2014",
    "Toyota Innova 2022"
   ],
-  "priority": 297
+  "priority": 297,
+  "egyptRank": null
  },
  {
   "id": "toyota-mirai",
@@ -4700,7 +4897,8 @@
    "Toyota Mirai 2014",
    "Toyota Mirai 2022"
   ],
-  "priority": 298
+  "priority": 298,
+  "egyptRank": null
  },
  {
   "id": "toyota-mr2",
@@ -4723,7 +4921,8 @@
    "Toyota MR2 2014",
    "Toyota MR2 2022"
   ],
-  "priority": 299
+  "priority": 299,
+  "egyptRank": null
  },
  {
   "id": "toyota-avensis",
@@ -4746,7 +4945,8 @@
    "Toyota Avensis 2014",
    "Toyota Avensis 2022"
   ],
-  "priority": 300
+  "priority": 300,
+  "egyptRank": null
  },
  {
   "id": "toyota-celica",
@@ -4769,7 +4969,8 @@
    "Toyota Celica 2014",
    "Toyota Celica 2022"
   ],
-  "priority": 301
+  "priority": 301,
+  "egyptRank": null
  },
  {
   "id": "toyota-raize",
@@ -4792,7 +4993,8 @@
    "Toyota Raize 2014",
    "Toyota Raize 2022"
   ],
-  "priority": 302
+  "priority": 302,
+  "egyptRank": null
  },
  {
   "id": "toyota-rush",
@@ -4815,7 +5017,8 @@
    "Toyota Rush 2014",
    "Toyota Rush 2022"
   ],
-  "priority": 303
+  "priority": 303,
+  "egyptRank": null
  },
  {
   "id": "toyota-2000gt",
@@ -4838,7 +5041,8 @@
    "Toyota 2000GT 2014",
    "Toyota 2000GT 2022"
   ],
-  "priority": 304
+  "priority": 304,
+  "egyptRank": null
  },
  {
   "id": "honda-passport",
@@ -4861,7 +5065,8 @@
    "Honda Passport 2014",
    "Honda Passport 2022"
   ],
-  "priority": 305
+  "priority": 305,
+  "egyptRank": null
  },
  {
   "id": "honda-civic-type-r",
@@ -4890,7 +5095,8 @@
    "Honda Civic Type R 2014",
    "Honda Civic Type R 2022"
   ],
-  "priority": 306
+  "priority": 306,
+  "egyptRank": 114
  },
  {
   "id": "honda-city",
@@ -4913,7 +5119,8 @@
    "Honda City 2014",
    "Honda City 2022"
   ],
-  "priority": 307
+  "priority": 307,
+  "egyptRank": null
  },
  {
   "id": "honda-odyssey",
@@ -4936,7 +5143,8 @@
    "Honda Odyssey 2014",
    "Honda Odyssey 2022"
   ],
-  "priority": 308
+  "priority": 308,
+  "egyptRank": null
  },
  {
   "id": "honda-nsx",
@@ -4959,7 +5167,8 @@
    "Honda NSX 2014",
    "Honda NSX 2022"
   ],
-  "priority": 309
+  "priority": 309,
+  "egyptRank": null
  },
  {
   "id": "honda-ridgeline",
@@ -4982,7 +5191,8 @@
    "Honda Ridgeline 2014",
    "Honda Ridgeline 2022"
   ],
-  "priority": 310
+  "priority": 310,
+  "egyptRank": null
  },
  {
   "id": "honda-s2000",
@@ -5005,7 +5215,8 @@
    "Honda S2000 2014",
    "Honda S2000 2022"
   ],
-  "priority": 311
+  "priority": 311,
+  "egyptRank": null
  },
  {
   "id": "honda-integra",
@@ -5028,7 +5239,8 @@
    "Honda Integra 2014",
    "Honda Integra 2022"
   ],
-  "priority": 312
+  "priority": 312,
+  "egyptRank": null
  },
  {
   "id": "honda-prelude",
@@ -5051,7 +5263,8 @@
    "Honda Prelude 2014",
    "Honda Prelude 2022"
   ],
-  "priority": 313
+  "priority": 313,
+  "egyptRank": null
  },
  {
   "id": "honda-cr-z",
@@ -5074,7 +5287,8 @@
    "Honda CR-Z 2014",
    "Honda CR-Z 2022"
   ],
-  "priority": 314
+  "priority": 314,
+  "egyptRank": null
  },
  {
   "id": "honda-zr-v",
@@ -5097,7 +5311,8 @@
    "Honda ZR-V 2014",
    "Honda ZR-V 2022"
   ],
-  "priority": 315
+  "priority": 315,
+  "egyptRank": null
  },
  {
   "id": "honda-amaze",
@@ -5120,7 +5335,8 @@
    "Honda Amaze 2014",
    "Honda Amaze 2022"
   ],
-  "priority": 316
+  "priority": 316,
+  "egyptRank": null
  },
  {
   "id": "honda-elevate",
@@ -5143,7 +5359,8 @@
    "Honda Elevate 2014",
    "Honda Elevate 2022"
   ],
-  "priority": 317
+  "priority": 317,
+  "egyptRank": null
  },
  {
   "id": "mazda-mx-5",
@@ -5166,7 +5383,8 @@
    "Mazda MX-5 2014",
    "Mazda MX-5 2022"
   ],
-  "priority": 318
+  "priority": 318,
+  "egyptRank": null
  },
  {
   "id": "mazda-rx-7",
@@ -5189,7 +5407,8 @@
    "Mazda RX-7 2014",
    "Mazda RX-7 2022"
   ],
-  "priority": 319
+  "priority": 319,
+  "egyptRank": null
  },
  {
   "id": "mazda-rx-8",
@@ -5212,7 +5431,8 @@
    "Mazda RX-8 2014",
    "Mazda RX-8 2022"
   ],
-  "priority": 320
+  "priority": 320,
+  "egyptRank": null
  },
  {
   "id": "mazda-mazda3",
@@ -5235,7 +5455,8 @@
    "Mazda Mazda3 2014",
    "Mazda Mazda3 2022"
   ],
-  "priority": 321
+  "priority": 321,
+  "egyptRank": null
  },
  {
   "id": "mazda-cx-3",
@@ -5258,7 +5479,8 @@
    "Mazda CX-3 2014",
    "Mazda CX-3 2022"
   ],
-  "priority": 322
+  "priority": 322,
+  "egyptRank": null
  },
  {
   "id": "mazda-cx-30",
@@ -5281,7 +5503,8 @@
    "Mazda CX-30 2014",
    "Mazda CX-30 2022"
   ],
-  "priority": 323
+  "priority": 323,
+  "egyptRank": null
  },
  {
   "id": "mazda-cx-50",
@@ -5304,7 +5527,8 @@
    "Mazda CX-50 2014",
    "Mazda CX-50 2022"
   ],
-  "priority": 324
+  "priority": 324,
+  "egyptRank": null
  },
  {
   "id": "mazda-cx-60",
@@ -5327,7 +5551,8 @@
    "Mazda CX-60 2014",
    "Mazda CX-60 2022"
   ],
-  "priority": 325
+  "priority": 325,
+  "egyptRank": null
  },
  {
   "id": "mazda-bt-50",
@@ -5350,7 +5575,8 @@
    "Mazda BT-50 2014",
    "Mazda BT-50 2022"
   ],
-  "priority": 326
+  "priority": 326,
+  "egyptRank": null
  },
  {
   "id": "subaru-wrx",
@@ -5373,7 +5599,8 @@
    "Subaru WRX 2014",
    "Subaru WRX 2022"
   ],
-  "priority": 327
+  "priority": 327,
+  "egyptRank": null
  },
  {
   "id": "subaru-wrx-sti",
@@ -5399,7 +5626,8 @@
    "Subaru WRX STI 2014",
    "Subaru WRX STI 2022"
   ],
-  "priority": 328
+  "priority": 328,
+  "egyptRank": null
  },
  {
   "id": "subaru-impreza",
@@ -5422,7 +5650,8 @@
    "Subaru Impreza 2014",
    "Subaru Impreza 2022"
   ],
-  "priority": 329
+  "priority": 329,
+  "egyptRank": null
  },
  {
   "id": "subaru-outback",
@@ -5445,7 +5674,8 @@
    "Subaru Outback 2014",
    "Subaru Outback 2022"
   ],
-  "priority": 330
+  "priority": 330,
+  "egyptRank": null
  },
  {
   "id": "subaru-brz",
@@ -5468,7 +5698,8 @@
    "Subaru BRZ 2014",
    "Subaru BRZ 2022"
   ],
-  "priority": 331
+  "priority": 331,
+  "egyptRank": null
  },
  {
   "id": "subaru-crosstrek",
@@ -5491,7 +5722,8 @@
    "Subaru Crosstrek 2014",
    "Subaru Crosstrek 2022"
   ],
-  "priority": 332
+  "priority": 332,
+  "egyptRank": null
  },
  {
   "id": "mitsubishi-lancer-evolution",
@@ -5517,7 +5749,8 @@
    "Mitsubishi Lancer Evolution 2014",
    "Mitsubishi Lancer Evolution 2022"
   ],
-  "priority": 333
+  "priority": 333,
+  "egyptRank": 90
  },
  {
   "id": "mitsubishi-eclipse",
@@ -5540,7 +5773,8 @@
    "Mitsubishi Eclipse 2014",
    "Mitsubishi Eclipse 2022"
   ],
-  "priority": 334
+  "priority": 334,
+  "egyptRank": null
  },
  {
   "id": "mitsubishi-eclipse-cross",
@@ -5566,7 +5800,8 @@
    "Mitsubishi Eclipse Cross 2014",
    "Mitsubishi Eclipse Cross 2022"
   ],
-  "priority": 335
+  "priority": 335,
+  "egyptRank": 24
  },
  {
   "id": "mitsubishi-pajero-sport",
@@ -5592,7 +5827,8 @@
    "Mitsubishi Pajero Sport 2014",
    "Mitsubishi Pajero Sport 2022"
   ],
-  "priority": 336
+  "priority": 336,
+  "egyptRank": 145
  },
  {
   "id": "mitsubishi-triton",
@@ -5615,7 +5851,8 @@
    "Mitsubishi Triton 2014",
    "Mitsubishi Triton 2022"
   ],
-  "priority": 337
+  "priority": 337,
+  "egyptRank": null
  },
  {
   "id": "mitsubishi-pajero",
@@ -5638,7 +5875,8 @@
    "Mitsubishi Pajero 2014",
    "Mitsubishi Pajero 2022"
   ],
-  "priority": 338
+  "priority": 338,
+  "egyptRank": 145
  },
  {
   "id": "mitsubishi-asx",
@@ -5661,7 +5899,8 @@
    "Mitsubishi ASX 2014",
    "Mitsubishi ASX 2022"
   ],
-  "priority": 339
+  "priority": 339,
+  "egyptRank": null
  },
  {
   "id": "mitsubishi-attrage",
@@ -5684,7 +5923,8 @@
    "Mitsubishi Attrage 2014",
    "Mitsubishi Attrage 2022"
   ],
-  "priority": 340
+  "priority": 340,
+  "egyptRank": 121
  },
  {
   "id": "mitsubishi-xpander",
@@ -5707,7 +5947,8 @@
    "Mitsubishi Xpander 2014",
    "Mitsubishi Xpander 2022"
   ],
-  "priority": 341
+  "priority": 341,
+  "egyptRank": 29
  },
  {
   "id": "suzuki-jimny",
@@ -5730,7 +5971,8 @@
    "Suzuki Jimny 2014",
    "Suzuki Jimny 2022"
   ],
-  "priority": 342
+  "priority": 342,
+  "egyptRank": null
  },
  {
   "id": "suzuki-grand-vitara",
@@ -5756,7 +5998,8 @@
    "Suzuki Grand Vitara 2014",
    "Suzuki Grand Vitara 2022"
   ],
-  "priority": 343
+  "priority": 343,
+  "egyptRank": null
  },
  {
   "id": "suzuki-vitara",
@@ -5779,7 +6022,8 @@
    "Suzuki Vitara 2014",
    "Suzuki Vitara 2022"
   ],
-  "priority": 344
+  "priority": 344,
+  "egyptRank": null
  },
  {
   "id": "suzuki-s-cross",
@@ -5802,7 +6046,8 @@
    "Suzuki S-Cross 2014",
    "Suzuki S-Cross 2022"
   ],
-  "priority": 345
+  "priority": 345,
+  "egyptRank": null
  },
  {
   "id": "suzuki-ertiga",
@@ -5825,7 +6070,8 @@
    "Suzuki Ertiga 2014",
    "Suzuki Ertiga 2022"
   ],
-  "priority": 346
+  "priority": 346,
+  "egyptRank": null
  },
  {
   "id": "suzuki-xl7",
@@ -5848,7 +6094,8 @@
    "Suzuki XL7 2014",
    "Suzuki XL7 2022"
   ],
-  "priority": 347
+  "priority": 347,
+  "egyptRank": null
  },
  {
   "id": "suzuki-ignis",
@@ -5871,7 +6118,8 @@
    "Suzuki Ignis 2014",
    "Suzuki Ignis 2022"
   ],
-  "priority": 348
+  "priority": 348,
+  "egyptRank": null
  },
  {
   "id": "suzuki-fronx",
@@ -5894,7 +6142,8 @@
    "Suzuki Fronx 2014",
    "Suzuki Fronx 2022"
   ],
-  "priority": 349
+  "priority": 349,
+  "egyptRank": null
  },
  {
   "id": "suzuki-alto",
@@ -5917,7 +6166,8 @@
    "Suzuki Alto 2014",
    "Suzuki Alto 2022"
   ],
-  "priority": 350
+  "priority": 350,
+  "egyptRank": 40
  },
  {
   "id": "hyundai-accent",
@@ -5940,7 +6190,8 @@
    "Hyundai Accent 2014",
    "Hyundai Accent 2022"
   ],
-  "priority": 351
+  "priority": 351,
+  "egyptRank": 89
  },
  {
   "id": "hyundai-sonata",
@@ -5963,7 +6214,8 @@
    "Hyundai Sonata 2014",
    "Hyundai Sonata 2022"
   ],
-  "priority": 352
+  "priority": 352,
+  "egyptRank": null
  },
  {
   "id": "hyundai-i20",
@@ -5986,7 +6238,8 @@
    "Hyundai i20 2014",
    "Hyundai i20 2022"
   ],
-  "priority": 353
+  "priority": 353,
+  "egyptRank": null
  },
  {
   "id": "hyundai-i10",
@@ -6009,7 +6262,8 @@
    "Hyundai i10 2014",
    "Hyundai i10 2022"
   ],
-  "priority": 354
+  "priority": 354,
+  "egyptRank": 147
  },
  {
   "id": "hyundai-palisade",
@@ -6032,7 +6286,8 @@
    "Hyundai Palisade 2014",
    "Hyundai Palisade 2022"
   ],
-  "priority": 355
+  "priority": 355,
+  "egyptRank": null
  },
  {
   "id": "hyundai-i30",
@@ -6055,7 +6310,8 @@
    "Hyundai i30 2014",
    "Hyundai i30 2022"
   ],
-  "priority": 356
+  "priority": 356,
+  "egyptRank": null
  },
  {
   "id": "hyundai-kona",
@@ -6078,7 +6334,8 @@
    "Hyundai Kona 2014",
    "Hyundai Kona 2022"
   ],
-  "priority": 357
+  "priority": 357,
+  "egyptRank": null
  },
  {
   "id": "hyundai-venue",
@@ -6101,7 +6358,8 @@
    "Hyundai Venue 2014",
    "Hyundai Venue 2022"
   ],
-  "priority": 358
+  "priority": 358,
+  "egyptRank": null
  },
  {
   "id": "hyundai-verna",
@@ -6124,7 +6382,8 @@
    "Hyundai Verna 2014",
    "Hyundai Verna 2022"
   ],
-  "priority": 359
+  "priority": 359,
+  "egyptRank": 65
  },
  {
   "id": "hyundai-ioniq-5",
@@ -6150,7 +6409,8 @@
    "Hyundai Ioniq 5 2014",
    "Hyundai Ioniq 5 2022"
   ],
-  "priority": 360
+  "priority": 360,
+  "egyptRank": null
  },
  {
   "id": "hyundai-ioniq-6",
@@ -6176,7 +6436,8 @@
    "Hyundai Ioniq 6 2014",
    "Hyundai Ioniq 6 2022"
   ],
-  "priority": 361
+  "priority": 361,
+  "egyptRank": null
  },
  {
   "id": "hyundai-staria",
@@ -6199,7 +6460,8 @@
    "Hyundai Staria 2014",
    "Hyundai Staria 2022"
   ],
-  "priority": 362
+  "priority": 362,
+  "egyptRank": null
  },
  {
   "id": "hyundai-veloster",
@@ -6222,7 +6484,8 @@
    "Hyundai Veloster 2014",
    "Hyundai Veloster 2022"
   ],
-  "priority": 363
+  "priority": 363,
+  "egyptRank": null
  },
  {
   "id": "genesis-g70",
@@ -6245,7 +6508,8 @@
    "Genesis G70 2014",
    "Genesis G70 2022"
   ],
-  "priority": 364
+  "priority": 364,
+  "egyptRank": null
  },
  {
   "id": "genesis-g80",
@@ -6268,7 +6532,8 @@
    "Genesis G80 2014",
    "Genesis G80 2022"
   ],
-  "priority": 365
+  "priority": 365,
+  "egyptRank": null
  },
  {
   "id": "genesis-g90",
@@ -6291,7 +6556,8 @@
    "Genesis G90 2014",
    "Genesis G90 2022"
   ],
-  "priority": 366
+  "priority": 366,
+  "egyptRank": null
  },
  {
   "id": "genesis-gv70",
@@ -6314,7 +6580,8 @@
    "Genesis GV70 2014",
    "Genesis GV70 2022"
   ],
-  "priority": 367
+  "priority": 367,
+  "egyptRank": null
  },
  {
   "id": "genesis-gv80",
@@ -6337,7 +6604,8 @@
    "Genesis GV80 2014",
    "Genesis GV80 2022"
   ],
-  "priority": 368
+  "priority": 368,
+  "egyptRank": null
  },
  {
   "id": "kia-sorento",
@@ -6360,7 +6628,8 @@
    "Kia Sorento 2014",
    "Kia Sorento 2022"
   ],
-  "priority": 369
+  "priority": 369,
+  "egyptRank": 95
  },
  {
   "id": "kia-soul",
@@ -6383,7 +6652,8 @@
    "Kia Soul 2014",
    "Kia Soul 2022"
   ],
-  "priority": 370
+  "priority": 370,
+  "egyptRank": 136
  },
  {
   "id": "kia-carnival",
@@ -6406,7 +6676,8 @@
    "Kia Carnival 2014",
    "Kia Carnival 2022"
   ],
-  "priority": 371
+  "priority": 371,
+  "egyptRank": 135
  },
  {
   "id": "kia-k5",
@@ -6429,7 +6700,8 @@
    "Kia K5 2014",
    "Kia K5 2022"
   ],
-  "priority": 372
+  "priority": 372,
+  "egyptRank": null
  },
  {
   "id": "kia-stinger",
@@ -6452,7 +6724,8 @@
    "Kia Stinger 2014",
    "Kia Stinger 2022"
   ],
-  "priority": 373
+  "priority": 373,
+  "egyptRank": null
  },
  {
   "id": "kia-niro",
@@ -6475,7 +6748,8 @@
    "Kia Niro 2014",
    "Kia Niro 2022"
   ],
-  "priority": 374
+  "priority": 374,
+  "egyptRank": null
  },
  {
   "id": "kia-telluride",
@@ -6498,7 +6772,8 @@
    "Kia Telluride 2014",
    "Kia Telluride 2022"
   ],
-  "priority": 375
+  "priority": 375,
+  "egyptRank": null
  },
  {
   "id": "kia-ev9",
@@ -6521,7 +6796,8 @@
    "Kia EV9 2014",
    "Kia EV9 2022"
   ],
-  "priority": 376
+  "priority": 376,
+  "egyptRank": null
  },
  {
   "id": "kia-ev6",
@@ -6544,7 +6820,8 @@
    "Kia EV6 2014",
    "Kia EV6 2022"
   ],
-  "priority": 377
+  "priority": 377,
+  "egyptRank": null
  },
  {
   "id": "kia-picanto",
@@ -6567,7 +6844,8 @@
    "Kia Picanto 2014",
    "Kia Picanto 2022"
   ],
-  "priority": 378
+  "priority": 378,
+  "egyptRank": 75
  },
  {
   "id": "kia-rio",
@@ -6590,7 +6868,8 @@
    "Kia Rio 2014",
    "Kia Rio 2022"
   ],
-  "priority": 379
+  "priority": 379,
+  "egyptRank": 76
  },
  {
   "id": "kia-sonet",
@@ -6613,7 +6892,8 @@
    "Kia Sonet 2014",
    "Kia Sonet 2022"
   ],
-  "priority": 380
+  "priority": 380,
+  "egyptRank": null
  },
  {
   "id": "kia-pegas",
@@ -6636,7 +6916,8 @@
    "Kia Pegas 2014",
    "Kia Pegas 2022"
   ],
-  "priority": 381
+  "priority": 381,
+  "egyptRank": 227
  },
  {
   "id": "kia-carens",
@@ -6659,7 +6940,8 @@
    "Kia Carens 2014",
    "Kia Carens 2022"
   ],
-  "priority": 382
+  "priority": 382,
+  "egyptRank": 102
  },
  {
   "id": "kia-forte",
@@ -6682,7 +6964,8 @@
    "Kia Forte 2014",
    "Kia Forte 2022"
   ],
-  "priority": 383
+  "priority": 383,
+  "egyptRank": null
  },
  {
   "id": "kia-mohave",
@@ -6705,7 +6988,8 @@
    "Kia Mohave 2014",
    "Kia Mohave 2022"
   ],
-  "priority": 384
+  "priority": 384,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-corvette",
@@ -6729,7 +7013,8 @@
    "Chevrolet Corvette 2014",
    "Chevrolet Corvette 2022"
   ],
-  "priority": 385
+  "priority": 385,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-camaro",
@@ -6753,7 +7038,8 @@
    "Chevrolet Camaro 2014",
    "Chevrolet Camaro 2022"
   ],
-  "priority": 386
+  "priority": 386,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-tahoe",
@@ -6777,7 +7063,8 @@
    "Chevrolet Tahoe 2014",
    "Chevrolet Tahoe 2022"
   ],
-  "priority": 387
+  "priority": 387,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-suburban",
@@ -6801,7 +7088,8 @@
    "Chevrolet Suburban 2014",
    "Chevrolet Suburban 2022"
   ],
-  "priority": 388
+  "priority": 388,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-blazer",
@@ -6825,7 +7113,8 @@
    "Chevrolet Blazer 2014",
    "Chevrolet Blazer 2022"
   ],
-  "priority": 389
+  "priority": 389,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-trax",
@@ -6849,7 +7138,8 @@
    "Chevrolet Trax 2014",
    "Chevrolet Trax 2022"
   ],
-  "priority": 390
+  "priority": 390,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-traverse",
@@ -6873,7 +7163,8 @@
    "Chevrolet Traverse 2014",
    "Chevrolet Traverse 2022"
   ],
-  "priority": 391
+  "priority": 391,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-malibu",
@@ -6897,7 +7188,8 @@
    "Chevrolet Malibu 2014",
    "Chevrolet Malibu 2022"
   ],
-  "priority": 392
+  "priority": 392,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-captiva",
@@ -6921,7 +7213,8 @@
    "Chevrolet Captiva 2014",
    "Chevrolet Captiva 2022"
   ],
-  "priority": 393
+  "priority": 393,
+  "egyptRank": 26
  },
  {
   "id": "chevrolet-bolt",
@@ -6945,7 +7238,8 @@
    "Chevrolet Bolt 2014",
    "Chevrolet Bolt 2022"
   ],
-  "priority": 394
+  "priority": 394,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-colorado",
@@ -6969,7 +7263,8 @@
    "Chevrolet Colorado 2014",
    "Chevrolet Colorado 2022"
   ],
-  "priority": 395
+  "priority": 395,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-chevelle",
@@ -6993,7 +7288,8 @@
    "Chevrolet Chevelle 2014",
    "Chevrolet Chevelle 2022"
   ],
-  "priority": 396
+  "priority": 396,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-bel-air",
@@ -7020,7 +7316,8 @@
    "Chevrolet Bel Air 2014",
    "Chevrolet Bel Air 2022"
   ],
-  "priority": 397
+  "priority": 397,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-el-camino",
@@ -7047,7 +7344,8 @@
    "Chevrolet El Camino 2014",
    "Chevrolet El Camino 2022"
   ],
-  "priority": 398
+  "priority": 398,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-nova",
@@ -7071,7 +7369,8 @@
    "Chevrolet Nova 2014",
    "Chevrolet Nova 2022"
   ],
-  "priority": 399
+  "priority": 399,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-monte-carlo",
@@ -7098,7 +7397,8 @@
    "Chevrolet Monte Carlo 2014",
    "Chevrolet Monte Carlo 2022"
   ],
-  "priority": 400
+  "priority": 400,
+  "egyptRank": null
  },
  {
   "id": "ford-mustang",
@@ -7121,7 +7421,8 @@
    "Ford Mustang 2014",
    "Ford Mustang 2022"
   ],
-  "priority": 401
+  "priority": 401,
+  "egyptRank": null
  },
  {
   "id": "ford-f-150-raptor",
@@ -7147,7 +7448,8 @@
    "Ford F-150 Raptor 2014",
    "Ford F-150 Raptor 2022"
   ],
-  "priority": 402
+  "priority": 402,
+  "egyptRank": null
  },
  {
   "id": "ford-ranger-raptor",
@@ -7173,7 +7475,8 @@
    "Ford Ranger Raptor 2014",
    "Ford Ranger Raptor 2022"
   ],
-  "priority": 403
+  "priority": 403,
+  "egyptRank": null
  },
  {
   "id": "ford-bronco",
@@ -7196,7 +7499,8 @@
    "Ford Bronco 2014",
    "Ford Bronco 2022"
   ],
-  "priority": 404
+  "priority": 404,
+  "egyptRank": null
  },
  {
   "id": "ford-bronco-sport",
@@ -7222,7 +7526,8 @@
    "Ford Bronco Sport 2014",
    "Ford Bronco Sport 2022"
   ],
-  "priority": 405
+  "priority": 405,
+  "egyptRank": null
  },
  {
   "id": "ford-explorer",
@@ -7245,7 +7550,8 @@
    "Ford Explorer 2014",
    "Ford Explorer 2022"
   ],
-  "priority": 406
+  "priority": 406,
+  "egyptRank": null
  },
  {
   "id": "ford-escape",
@@ -7268,7 +7574,8 @@
    "Ford Escape 2014",
    "Ford Escape 2022"
   ],
-  "priority": 407
+  "priority": 407,
+  "egyptRank": null
  },
  {
   "id": "ford-everest",
@@ -7291,7 +7598,8 @@
    "Ford Everest 2014",
    "Ford Everest 2022"
   ],
-  "priority": 408
+  "priority": 408,
+  "egyptRank": null
  },
  {
   "id": "ford-edge",
@@ -7314,7 +7622,8 @@
    "Ford Edge 2014",
    "Ford Edge 2022"
   ],
-  "priority": 409
+  "priority": 409,
+  "egyptRank": null
  },
  {
   "id": "ford-expedition",
@@ -7337,7 +7646,8 @@
    "Ford Expedition 2014",
    "Ford Expedition 2022"
   ],
-  "priority": 410
+  "priority": 410,
+  "egyptRank": null
  },
  {
   "id": "ford-maverick",
@@ -7360,7 +7670,8 @@
    "Ford Maverick 2014",
    "Ford Maverick 2022"
   ],
-  "priority": 411
+  "priority": 411,
+  "egyptRank": null
  },
  {
   "id": "ford-focus",
@@ -7383,7 +7694,8 @@
    "Ford Focus 2014",
    "Ford Focus 2022"
   ],
-  "priority": 412
+  "priority": 412,
+  "egyptRank": 94
  },
  {
   "id": "ford-taurus",
@@ -7406,7 +7718,8 @@
    "Ford Taurus 2014",
    "Ford Taurus 2022"
   ],
-  "priority": 413
+  "priority": 413,
+  "egyptRank": null
  },
  {
   "id": "ford-fusion",
@@ -7429,7 +7742,8 @@
    "Ford Fusion 2014",
    "Ford Fusion 2022"
   ],
-  "priority": 414
+  "priority": 414,
+  "egyptRank": 199
  },
  {
   "id": "ford-puma",
@@ -7452,7 +7766,8 @@
    "Ford Puma 2014",
    "Ford Puma 2022"
   ],
-  "priority": 415
+  "priority": 415,
+  "egyptRank": null
  },
  {
   "id": "ford-gt",
@@ -7475,7 +7790,8 @@
    "Ford GT 2014",
    "Ford GT 2022"
   ],
-  "priority": 416
+  "priority": 416,
+  "egyptRank": null
  },
  {
   "id": "ford-gt40",
@@ -7498,7 +7814,8 @@
    "Ford GT40 2014",
    "Ford GT40 2022"
   ],
-  "priority": 417
+  "priority": 417,
+  "egyptRank": null
  },
  {
   "id": "ford-thunderbird",
@@ -7521,7 +7838,8 @@
    "Ford Thunderbird 2014",
    "Ford Thunderbird 2022"
   ],
-  "priority": 418
+  "priority": 418,
+  "egyptRank": null
  },
  {
   "id": "dodge-charger",
@@ -7544,7 +7862,8 @@
    "Dodge Charger 2014",
    "Dodge Charger 2022"
   ],
-  "priority": 419
+  "priority": 419,
+  "egyptRank": null
  },
  {
   "id": "dodge-durango",
@@ -7567,7 +7886,8 @@
    "Dodge Durango 2014",
    "Dodge Durango 2022"
   ],
-  "priority": 420
+  "priority": 420,
+  "egyptRank": null
  },
  {
   "id": "dodge-challenger",
@@ -7590,7 +7910,8 @@
    "Dodge Challenger 2014",
    "Dodge Challenger 2022"
   ],
-  "priority": 421
+  "priority": 421,
+  "egyptRank": null
  },
  {
   "id": "dodge-viper",
@@ -7613,7 +7934,8 @@
    "Dodge Viper 2014",
    "Dodge Viper 2022"
   ],
-  "priority": 422
+  "priority": 422,
+  "egyptRank": null
  },
  {
   "id": "ram-trx",
@@ -7636,7 +7958,8 @@
    "Ram TRX 2014",
    "Ram TRX 2022"
   ],
-  "priority": 423
+  "priority": 423,
+  "egyptRank": null
  },
  {
   "id": "ram-2500",
@@ -7659,7 +7982,8 @@
    "Ram 2500 2014",
    "Ram 2500 2022"
   ],
-  "priority": 424
+  "priority": 424,
+  "egyptRank": null
  },
  {
   "id": "jeep-gladiator",
@@ -7682,7 +8006,8 @@
    "Jeep Gladiator 2014",
    "Jeep Gladiator 2022"
   ],
-  "priority": 425
+  "priority": 425,
+  "egyptRank": null
  },
  {
   "id": "jeep-cherokee",
@@ -7705,7 +8030,8 @@
    "Jeep Cherokee 2014",
    "Jeep Cherokee 2022"
   ],
-  "priority": 426
+  "priority": 426,
+  "egyptRank": 110
  },
  {
   "id": "jeep-renegade",
@@ -7728,7 +8054,8 @@
    "Jeep Renegade 2014",
    "Jeep Renegade 2022"
   ],
-  "priority": 427
+  "priority": 427,
+  "egyptRank": 123
  },
  {
   "id": "jeep-wagoneer",
@@ -7751,7 +8078,8 @@
    "Jeep Wagoneer 2014",
    "Jeep Wagoneer 2022"
   ],
-  "priority": 428
+  "priority": 428,
+  "egyptRank": null
  },
  {
   "id": "cadillac-ct5",
@@ -7774,7 +8102,8 @@
    "Cadillac CT5 2014",
    "Cadillac CT5 2022"
   ],
-  "priority": 429
+  "priority": 429,
+  "egyptRank": null
  },
  {
   "id": "jeep-commander",
@@ -7797,7 +8126,8 @@
    "Jeep Commander 2014",
    "Jeep Commander 2022"
   ],
-  "priority": 430
+  "priority": 430,
+  "egyptRank": null
  },
  {
   "id": "cadillac-escalade",
@@ -7820,7 +8150,8 @@
    "Cadillac Escalade 2014",
    "Cadillac Escalade 2022"
   ],
-  "priority": 431
+  "priority": 431,
+  "egyptRank": null
  },
  {
   "id": "gmc-yukon",
@@ -7843,7 +8174,8 @@
    "GMC Yukon 2014",
    "GMC Yukon 2022"
   ],
-  "priority": 432
+  "priority": 432,
+  "egyptRank": null
  },
  {
   "id": "gmc-acadia",
@@ -7866,7 +8198,8 @@
    "GMC Acadia 2014",
    "GMC Acadia 2022"
   ],
-  "priority": 433
+  "priority": 433,
+  "egyptRank": null
  },
  {
   "id": "gmc-sierra",
@@ -7889,7 +8222,8 @@
    "GMC Sierra 2014",
    "GMC Sierra 2022"
   ],
-  "priority": 434
+  "priority": 434,
+  "egyptRank": null
  },
  {
   "id": "gmc-hummer-ev",
@@ -7915,7 +8249,8 @@
    "GMC Hummer EV 2014",
    "GMC Hummer EV 2022"
   ],
-  "priority": 435
+  "priority": 435,
+  "egyptRank": 221
  },
  {
   "id": "gmc-canyon",
@@ -7938,7 +8273,8 @@
    "GMC Canyon 2014",
    "GMC Canyon 2022"
   ],
-  "priority": 436
+  "priority": 436,
+  "egyptRank": null
  },
  {
   "id": "lincoln-navigator",
@@ -7961,7 +8297,8 @@
    "Lincoln Navigator 2014",
    "Lincoln Navigator 2022"
   ],
-  "priority": 437
+  "priority": 437,
+  "egyptRank": null
  },
  {
   "id": "tesla-model-s",
@@ -7987,7 +8324,8 @@
    "Tesla Model S 2014",
    "Tesla Model S 2022"
   ],
-  "priority": 438
+  "priority": 438,
+  "egyptRank": null
  },
  {
   "id": "tesla-model-x",
@@ -8013,7 +8351,8 @@
    "Tesla Model X 2014",
    "Tesla Model X 2022"
   ],
-  "priority": 439
+  "priority": 439,
+  "egyptRank": null
  },
  {
   "id": "tesla-cybertruck",
@@ -8036,7 +8375,8 @@
    "Tesla Cybertruck 2014",
    "Tesla Cybertruck 2022"
   ],
-  "priority": 440
+  "priority": 440,
+  "egyptRank": null
  },
  {
   "id": "rivian-r1t",
@@ -8059,7 +8399,8 @@
    "Rivian R1T 2014",
    "Rivian R1T 2022"
   ],
-  "priority": 441
+  "priority": 441,
+  "egyptRank": null
  },
  {
   "id": "lucid-air",
@@ -8082,7 +8423,8 @@
    "Lucid Air 2014",
    "Lucid Air 2022"
   ],
-  "priority": 442
+  "priority": 442,
+  "egyptRank": null
  },
  {
   "id": "polestar-2",
@@ -8105,7 +8447,8 @@
    "Polestar 2 2014",
    "Polestar 2 2022"
   ],
-  "priority": 443
+  "priority": 443,
+  "egyptRank": null
  },
  {
   "id": "polestar-3",
@@ -8128,7 +8471,8 @@
    "Polestar 3 2014",
    "Polestar 3 2022"
   ],
-  "priority": 444
+  "priority": 444,
+  "egyptRank": null
  },
  {
   "id": "bmw-1-series",
@@ -8154,7 +8498,8 @@
    "BMW 1 Series 2014",
    "BMW 1 Series 2022"
   ],
-  "priority": 445
+  "priority": 445,
+  "egyptRank": null
  },
  {
   "id": "bmw-2-series",
@@ -8180,7 +8525,8 @@
    "BMW 2 Series 2014",
    "BMW 2 Series 2022"
   ],
-  "priority": 446
+  "priority": 446,
+  "egyptRank": null
  },
  {
   "id": "bmw-4-series",
@@ -8206,7 +8552,8 @@
    "BMW 4 Series 2014",
    "BMW 4 Series 2022"
   ],
-  "priority": 447
+  "priority": 447,
+  "egyptRank": null
  },
  {
   "id": "bmw-5-series",
@@ -8232,7 +8579,8 @@
    "BMW 5 Series 2014",
    "BMW 5 Series 2022"
   ],
-  "priority": 448
+  "priority": 448,
+  "egyptRank": null
  },
  {
   "id": "bmw-7-series",
@@ -8258,7 +8606,8 @@
    "BMW 7 Series 2014",
    "BMW 7 Series 2022"
   ],
-  "priority": 449
+  "priority": 449,
+  "egyptRank": null
  },
  {
   "id": "bmw-8-series",
@@ -8284,7 +8633,8 @@
    "BMW 8 Series 2014",
    "BMW 8 Series 2022"
   ],
-  "priority": 450
+  "priority": 450,
+  "egyptRank": null
  },
  {
   "id": "bmw-x1",
@@ -8307,7 +8657,8 @@
    "BMW X1 2014",
    "BMW X1 2022"
   ],
-  "priority": 451
+  "priority": 451,
+  "egyptRank": 16
  },
  {
   "id": "bmw-x6",
@@ -8330,7 +8681,8 @@
    "BMW X6 2014",
    "BMW X6 2022"
   ],
-  "priority": 452
+  "priority": 452,
+  "egyptRank": 28
  },
  {
   "id": "bmw-x5",
@@ -8353,7 +8705,8 @@
    "BMW X5 2014",
    "BMW X5 2022"
   ],
-  "priority": 453
+  "priority": 453,
+  "egyptRank": 20
  },
  {
   "id": "bmw-x7",
@@ -8376,7 +8729,8 @@
    "BMW X7 2014",
    "BMW X7 2022"
   ],
-  "priority": 454
+  "priority": 454,
+  "egyptRank": null
  },
  {
   "id": "bmw-xm",
@@ -8399,7 +8753,8 @@
    "BMW XM 2014",
    "BMW XM 2022"
   ],
-  "priority": 455
+  "priority": 455,
+  "egyptRank": null
  },
  {
   "id": "bmw-i3",
@@ -8422,7 +8777,8 @@
    "BMW i3 2014",
    "BMW i3 2022"
   ],
-  "priority": 456
+  "priority": 456,
+  "egyptRank": null
  },
  {
   "id": "bmw-z4",
@@ -8445,7 +8801,8 @@
    "BMW Z4 2014",
    "BMW Z4 2022"
   ],
-  "priority": 457
+  "priority": 457,
+  "egyptRank": null
  },
  {
   "id": "bmw-i4",
@@ -8468,7 +8825,8 @@
    "BMW i4 2014",
    "BMW i4 2022"
   ],
-  "priority": 458
+  "priority": 458,
+  "egyptRank": null
  },
  {
   "id": "bmw-i5",
@@ -8491,7 +8849,8 @@
    "BMW i5 2014",
    "BMW i5 2022"
   ],
-  "priority": 459
+  "priority": 459,
+  "egyptRank": null
  },
  {
   "id": "bmw-i7",
@@ -8514,7 +8873,8 @@
    "BMW i7 2014",
    "BMW i7 2022"
   ],
-  "priority": 460
+  "priority": 460,
+  "egyptRank": null
  },
  {
   "id": "bmw-ix",
@@ -8537,7 +8897,8 @@
    "BMW iX 2014",
    "BMW iX 2022"
   ],
-  "priority": 461
+  "priority": 461,
+  "egyptRank": null
  },
  {
   "id": "bmw-m2",
@@ -8560,7 +8921,8 @@
    "BMW M2 2014",
    "BMW M2 2022"
   ],
-  "priority": 462
+  "priority": 462,
+  "egyptRank": null
  },
  {
   "id": "bmw-m3",
@@ -8583,7 +8945,8 @@
    "BMW M3 2014",
    "BMW M3 2022"
   ],
-  "priority": 463
+  "priority": 463,
+  "egyptRank": null
  },
  {
   "id": "bmw-m4",
@@ -8606,7 +8969,8 @@
    "BMW M4 2014",
    "BMW M4 2022"
   ],
-  "priority": 464
+  "priority": 464,
+  "egyptRank": null
  },
  {
   "id": "bmw-m5",
@@ -8629,7 +8993,8 @@
    "BMW M5 2014",
    "BMW M5 2022"
   ],
-  "priority": 465
+  "priority": 465,
+  "egyptRank": null
  },
  {
   "id": "bmw-m8",
@@ -8652,7 +9017,8 @@
    "BMW M8 2014",
    "BMW M8 2022"
   ],
-  "priority": 466
+  "priority": 466,
+  "egyptRank": null
  },
  {
   "id": "bmw-2002",
@@ -8675,7 +9041,8 @@
    "BMW 2002 2014",
    "BMW 2002 2022"
   ],
-  "priority": 467
+  "priority": 467,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-e-class",
@@ -8699,7 +9066,8 @@
    "Mercedes-Benz E-Class 2014",
    "Mercedes-Benz E-Class 2022"
   ],
-  "priority": 468
+  "priority": 468,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-s-class",
@@ -8723,7 +9091,8 @@
    "Mercedes-Benz S-Class 2014",
    "Mercedes-Benz S-Class 2022"
   ],
-  "priority": 469
+  "priority": 469,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-cls",
@@ -8747,7 +9116,8 @@
    "Mercedes-Benz CLS 2014",
    "Mercedes-Benz CLS 2022"
   ],
-  "priority": 470
+  "priority": 470,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-gla",
@@ -8771,7 +9141,8 @@
    "Mercedes-Benz GLA 2014",
    "Mercedes-Benz GLA 2022"
   ],
-  "priority": 471
+  "priority": 471,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-gle",
@@ -8795,7 +9166,8 @@
    "Mercedes-Benz GLE 2014",
    "Mercedes-Benz GLE 2022"
   ],
-  "priority": 472
+  "priority": 472,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-g-class",
@@ -8819,7 +9191,8 @@
    "Mercedes-Benz G-Class 2014",
    "Mercedes-Benz G-Class 2022"
   ],
-  "priority": 473
+  "priority": 473,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-gls",
@@ -8843,7 +9216,8 @@
    "Mercedes-Benz GLS 2014",
    "Mercedes-Benz GLS 2022"
   ],
-  "priority": 474
+  "priority": 474,
+  "egyptRank": 32
  },
  {
   "id": "mercedes-benz-eqb",
@@ -8867,7 +9241,8 @@
    "Mercedes-Benz EQB 2014",
    "Mercedes-Benz EQB 2022"
   ],
-  "priority": 475
+  "priority": 475,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-eqe",
@@ -8891,7 +9266,8 @@
    "Mercedes-Benz EQE 2014",
    "Mercedes-Benz EQE 2022"
   ],
-  "priority": 476
+  "priority": 476,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-eqs",
@@ -8915,7 +9291,8 @@
    "Mercedes-Benz EQS 2014",
    "Mercedes-Benz EQS 2022"
   ],
-  "priority": 477
+  "priority": 477,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-sl",
@@ -8939,7 +9316,8 @@
    "Mercedes-Benz SL 2014",
    "Mercedes-Benz SL 2022"
   ],
-  "priority": 478
+  "priority": 478,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-amg-gt",
@@ -8966,7 +9344,8 @@
    "Mercedes-Benz AMG GT 2014",
    "Mercedes-Benz AMG GT 2022"
   ],
-  "priority": 479
+  "priority": 479,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-300sl",
@@ -8990,7 +9369,8 @@
    "Mercedes-Benz 300SL 2014",
    "Mercedes-Benz 300SL 2022"
   ],
-  "priority": 480
+  "priority": 480,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-190e",
@@ -9014,7 +9394,8 @@
    "Mercedes-Benz 190E 2014",
    "Mercedes-Benz 190E 2022"
   ],
-  "priority": 481
+  "priority": 481,
+  "egyptRank": null
  },
  {
   "id": "audi-a3",
@@ -9037,7 +9418,8 @@
    "Audi A3 2014",
    "Audi A3 2022"
   ],
-  "priority": 482
+  "priority": 482,
+  "egyptRank": 25
  },
  {
   "id": "audi-a1",
@@ -9060,7 +9442,8 @@
    "Audi A1 2014",
    "Audi A1 2022"
   ],
-  "priority": 483
+  "priority": 483,
+  "egyptRank": 228
  },
  {
   "id": "audi-a5",
@@ -9083,7 +9466,8 @@
    "Audi A5 2014",
    "Audi A5 2022"
   ],
-  "priority": 484
+  "priority": 484,
+  "egyptRank": 54
  },
  {
   "id": "audi-a7",
@@ -9106,7 +9490,8 @@
    "Audi A7 2014",
    "Audi A7 2022"
   ],
-  "priority": 485
+  "priority": 485,
+  "egyptRank": null
  },
  {
   "id": "audi-a6",
@@ -9129,7 +9514,8 @@
    "Audi A6 2014",
    "Audi A6 2022"
   ],
-  "priority": 486
+  "priority": 486,
+  "egyptRank": null
  },
  {
   "id": "audi-a8",
@@ -9152,7 +9538,8 @@
    "Audi A8 2014",
    "Audi A8 2022"
   ],
-  "priority": 487
+  "priority": 487,
+  "egyptRank": null
  },
  {
   "id": "audi-q3",
@@ -9175,7 +9562,8 @@
    "Audi Q3 2014",
    "Audi Q3 2022"
   ],
-  "priority": 488
+  "priority": 488,
+  "egyptRank": 21
  },
  {
   "id": "audi-q2",
@@ -9198,7 +9586,8 @@
    "Audi Q2 2014",
    "Audi Q2 2022"
   ],
-  "priority": 489
+  "priority": 489,
+  "egyptRank": null
  },
  {
   "id": "audi-q7",
@@ -9221,7 +9610,8 @@
    "Audi Q7 2014",
    "Audi Q7 2022"
   ],
-  "priority": 490
+  "priority": 490,
+  "egyptRank": 35
  },
  {
   "id": "audi-q8",
@@ -9244,7 +9634,8 @@
    "Audi Q8 2014",
    "Audi Q8 2022"
   ],
-  "priority": 491
+  "priority": 491,
+  "egyptRank": 66
  },
  {
   "id": "audi-tt",
@@ -9267,7 +9658,8 @@
    "Audi TT 2014",
    "Audi TT 2022"
   ],
-  "priority": 492
+  "priority": 492,
+  "egyptRank": null
  },
  {
   "id": "audi-rs3",
@@ -9290,7 +9682,8 @@
    "Audi RS3 2014",
    "Audi RS3 2022"
   ],
-  "priority": 493
+  "priority": 493,
+  "egyptRank": null
  },
  {
   "id": "audi-r8",
@@ -9313,7 +9706,8 @@
    "Audi R8 2014",
    "Audi R8 2022"
   ],
-  "priority": 494
+  "priority": 494,
+  "egyptRank": null
  },
  {
   "id": "audi-rs6",
@@ -9336,7 +9730,8 @@
    "Audi RS6 2014",
    "Audi RS6 2022"
   ],
-  "priority": 495
+  "priority": 495,
+  "egyptRank": null
  },
  {
   "id": "audi-e-tron",
@@ -9359,7 +9754,8 @@
    "Audi e-tron 2014",
    "Audi e-tron 2022"
   ],
-  "priority": 496
+  "priority": 496,
+  "egyptRank": null
  },
  {
   "id": "audi-e-tron-gt",
@@ -9385,7 +9781,8 @@
    "Audi e-tron GT 2014",
    "Audi e-tron GT 2022"
   ],
-  "priority": 497
+  "priority": 497,
+  "egyptRank": null
  },
  {
   "id": "audi-q4-e-tron",
@@ -9411,7 +9808,8 @@
    "Audi Q4 e-tron 2014",
    "Audi Q4 e-tron 2022"
   ],
-  "priority": 498
+  "priority": 498,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-golf-r",
@@ -9438,7 +9836,8 @@
    "Volkswagen Golf R 2014",
    "Volkswagen Golf R 2022"
   ],
-  "priority": 499
+  "priority": 499,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-golf-gti",
@@ -9465,7 +9864,8 @@
    "Volkswagen Golf GTI 2014",
    "Volkswagen Golf GTI 2022"
   ],
-  "priority": 500
+  "priority": 500,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-arteon",
@@ -9489,7 +9889,8 @@
    "Volkswagen Arteon 2014",
    "Volkswagen Arteon 2022"
   ],
-  "priority": 501
+  "priority": 501,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-touareg",
@@ -9513,7 +9914,8 @@
    "Volkswagen Touareg 2014",
    "Volkswagen Touareg 2022"
   ],
-  "priority": 502
+  "priority": 502,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-jetta",
@@ -9537,7 +9939,8 @@
    "Volkswagen Jetta 2014",
    "Volkswagen Jetta 2022"
   ],
-  "priority": 503
+  "priority": 503,
+  "egyptRank": 133
  },
  {
   "id": "volkswagen-id-3",
@@ -9561,7 +9964,8 @@
    "Volkswagen ID.3 2014",
    "Volkswagen ID.3 2022"
   ],
-  "priority": 504
+  "priority": 504,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-id-6",
@@ -9585,7 +9989,8 @@
    "Volkswagen ID.6 2014",
    "Volkswagen ID.6 2022"
   ],
-  "priority": 505
+  "priority": 505,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-id-buzz",
@@ -9609,7 +10014,8 @@
    "Volkswagen ID.Buzz 2014",
    "Volkswagen ID.Buzz 2022"
   ],
-  "priority": 506
+  "priority": 506,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-amarok",
@@ -9633,7 +10039,8 @@
    "Volkswagen Amarok 2014",
    "Volkswagen Amarok 2022"
   ],
-  "priority": 507
+  "priority": 507,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-phaeton",
@@ -9657,7 +10064,8 @@
    "Volkswagen Phaeton 2014",
    "Volkswagen Phaeton 2022"
   ],
-  "priority": 508
+  "priority": 508,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-scirocco",
@@ -9681,7 +10089,8 @@
    "Volkswagen Scirocco 2014",
    "Volkswagen Scirocco 2022"
   ],
-  "priority": 509
+  "priority": 509,
+  "egyptRank": null
  },
  {
   "id": "volvo-850",
@@ -9704,7 +10113,8 @@
    "Volvo 850 2014",
    "Volvo 850 2022"
   ],
-  "priority": 510
+  "priority": 510,
+  "egyptRank": null
  },
  {
   "id": "volvo-s60",
@@ -9727,7 +10137,8 @@
    "Volvo S60 2014",
    "Volvo S60 2022"
   ],
-  "priority": 511
+  "priority": 511,
+  "egyptRank": null
  },
  {
   "id": "volvo-s90",
@@ -9750,7 +10161,8 @@
    "Volvo S90 2014",
    "Volvo S90 2022"
   ],
-  "priority": 512
+  "priority": 512,
+  "egyptRank": null
  },
  {
   "id": "volvo-v60",
@@ -9773,7 +10185,8 @@
    "Volvo V60 2014",
    "Volvo V60 2022"
   ],
-  "priority": 513
+  "priority": 513,
+  "egyptRank": null
  },
  {
   "id": "volvo-xc40",
@@ -9796,7 +10209,8 @@
    "Volvo XC40 2014",
    "Volvo XC40 2022"
   ],
-  "priority": 514
+  "priority": 514,
+  "egyptRank": null
  },
  {
   "id": "volvo-xc60",
@@ -9819,7 +10233,8 @@
    "Volvo XC60 2014",
    "Volvo XC60 2022"
   ],
-  "priority": 515
+  "priority": 515,
+  "egyptRank": null
  },
  {
   "id": "volvo-xc90",
@@ -9842,7 +10257,8 @@
    "Volvo XC90 2014",
    "Volvo XC90 2022"
   ],
-  "priority": 516
+  "priority": 516,
+  "egyptRank": null
  },
  {
   "id": "volvo-c40",
@@ -9865,7 +10281,8 @@
    "Volvo C40 2014",
    "Volvo C40 2022"
   ],
-  "priority": 517
+  "priority": 517,
+  "egyptRank": null
  },
  {
   "id": "volvo-ex30",
@@ -9888,7 +10305,8 @@
    "Volvo EX30 2014",
    "Volvo EX30 2022"
   ],
-  "priority": 518
+  "priority": 518,
+  "egyptRank": null
  },
  {
   "id": "saab-900",
@@ -9911,7 +10329,8 @@
    "Saab 900 2014",
    "Saab 900 2022"
   ],
-  "priority": 519
+  "priority": 519,
+  "egyptRank": null
  },
  {
   "id": "saab-9-3",
@@ -9934,7 +10353,8 @@
    "Saab 9-3 2014",
    "Saab 9-3 2022"
   ],
-  "priority": 520
+  "priority": 520,
+  "egyptRank": 235
  },
  {
   "id": "peugeot-205",
@@ -9957,7 +10377,8 @@
    "Peugeot 205 2014",
    "Peugeot 205 2022"
   ],
-  "priority": 521
+  "priority": 521,
+  "egyptRank": null
  },
  {
   "id": "peugeot-308",
@@ -9980,7 +10401,8 @@
    "Peugeot 308 2014",
    "Peugeot 308 2022"
   ],
-  "priority": 522
+  "priority": 522,
+  "egyptRank": null
  },
  {
   "id": "peugeot-508",
@@ -10003,7 +10425,8 @@
    "Peugeot 508 2014",
    "Peugeot 508 2022"
   ],
-  "priority": 523
+  "priority": 523,
+  "egyptRank": 126
  },
  {
   "id": "peugeot-3008",
@@ -10026,7 +10449,8 @@
    "Peugeot 3008 2014",
    "Peugeot 3008 2022"
   ],
-  "priority": 524
+  "priority": 524,
+  "egyptRank": 5
  },
  {
   "id": "peugeot-5008",
@@ -10049,7 +10473,8 @@
    "Peugeot 5008 2014",
    "Peugeot 5008 2022"
   ],
-  "priority": 525
+  "priority": 525,
+  "egyptRank": 17
  },
  {
   "id": "citroen-c1",
@@ -10062,7 +10487,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "c1"
@@ -10073,7 +10498,8 @@
    "Citroen C1 2014",
    "Citroen C1 2022"
   ],
-  "priority": 526
+  "priority": 526,
+  "egyptRank": null
  },
  {
   "id": "citroen-c4",
@@ -10086,7 +10512,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "c4"
@@ -10097,7 +10523,8 @@
    "Citroen C4 2014",
    "Citroen C4 2022"
   ],
-  "priority": 527
+  "priority": 527,
+  "egyptRank": 159
  },
  {
   "id": "citroen-c5-aircross",
@@ -10110,7 +10537,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "c5"
@@ -10124,7 +10551,8 @@
    "Citroen C5 Aircross 2014",
    "Citroen C5 Aircross 2022"
   ],
-  "priority": 528
+  "priority": 528,
+  "egyptRank": 153
  },
  {
   "id": "citroen-ds3",
@@ -10137,7 +10565,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "ds3"
@@ -10148,7 +10576,8 @@
    "Citroen DS3 2014",
    "Citroen DS3 2022"
   ],
-  "priority": 529
+  "priority": 529,
+  "egyptRank": null
  },
  {
   "id": "citroen-ami",
@@ -10161,7 +10590,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "ami"
@@ -10172,7 +10601,8 @@
    "Citroen Ami 2014",
    "Citroen Ami 2022"
   ],
-  "priority": 530
+  "priority": 530,
+  "egyptRank": null
  },
  {
   "id": "renault-megane",
@@ -10195,7 +10625,8 @@
    "Renault Megane 2014",
    "Renault Megane 2022"
   ],
-  "priority": 531
+  "priority": 531,
+  "egyptRank": 3
  },
  {
   "id": "renault-kadjar",
@@ -10218,7 +10649,8 @@
    "Renault Kadjar 2014",
    "Renault Kadjar 2022"
   ],
-  "priority": 532
+  "priority": 532,
+  "egyptRank": 86
  },
  {
   "id": "renault-koleos",
@@ -10241,7 +10673,8 @@
    "Renault Koleos 2014",
    "Renault Koleos 2022"
   ],
-  "priority": 533
+  "priority": 533,
+  "egyptRank": null
  },
  {
   "id": "renault-talisman",
@@ -10264,7 +10697,8 @@
    "Renault Talisman 2014",
    "Renault Talisman 2022"
   ],
-  "priority": 534
+  "priority": 534,
+  "egyptRank": null
  },
  {
   "id": "renault-zoe",
@@ -10287,7 +10721,8 @@
    "Renault Zoe 2014",
    "Renault Zoe 2022"
   ],
-  "priority": 535
+  "priority": 535,
+  "egyptRank": null
  },
  {
   "id": "renault-twingo",
@@ -10310,7 +10745,8 @@
    "Renault Twingo 2014",
    "Renault Twingo 2022"
   ],
-  "priority": 536
+  "priority": 536,
+  "egyptRank": null
  },
  {
   "id": "renault-scenic",
@@ -10333,7 +10769,8 @@
    "Renault Scenic 2014",
    "Renault Scenic 2022"
   ],
-  "priority": 537
+  "priority": 537,
+  "egyptRank": null
  },
  {
   "id": "renault-espace",
@@ -10356,7 +10793,8 @@
    "Renault Espace 2014",
    "Renault Espace 2022"
   ],
-  "priority": 538
+  "priority": 538,
+  "egyptRank": null
  },
  {
   "id": "renault-austral",
@@ -10379,7 +10817,8 @@
    "Renault Austral 2014",
    "Renault Austral 2022"
   ],
-  "priority": 539
+  "priority": 539,
+  "egyptRank": 67
  },
  {
   "id": "renault-arkana",
@@ -10402,7 +10841,8 @@
    "Renault Arkana 2014",
    "Renault Arkana 2022"
   ],
-  "priority": 540
+  "priority": 540,
+  "egyptRank": null
  },
  {
   "id": "renault-logan",
@@ -10425,7 +10865,8 @@
    "Renault Logan 2014",
    "Renault Logan 2022"
   ],
-  "priority": 541
+  "priority": 541,
+  "egyptRank": 45
  },
  {
   "id": "renault-duster",
@@ -10448,7 +10889,8 @@
    "Renault Duster 2014",
    "Renault Duster 2022"
   ],
-  "priority": 542
+  "priority": 542,
+  "egyptRank": 6
  },
  {
   "id": "fiat-500",
@@ -10471,7 +10913,8 @@
    "Fiat 500 2014",
    "Fiat 500 2022"
   ],
-  "priority": 543
+  "priority": 543,
+  "egyptRank": null
  },
  {
   "id": "fiat-500x",
@@ -10494,7 +10937,8 @@
    "Fiat 500X 2014",
    "Fiat 500X 2022"
   ],
-  "priority": 544
+  "priority": 544,
+  "egyptRank": 34
  },
  {
   "id": "fiat-tipo",
@@ -10517,7 +10961,8 @@
    "Fiat Tipo 2014",
    "Fiat Tipo 2022"
   ],
-  "priority": 545
+  "priority": 545,
+  "egyptRank": 8
  },
  {
   "id": "fiat-panda",
@@ -10540,7 +10985,8 @@
    "Fiat Panda 2014",
    "Fiat Panda 2022"
   ],
-  "priority": 546
+  "priority": 546,
+  "egyptRank": null
  },
  {
   "id": "fiat-punto",
@@ -10563,7 +11009,8 @@
    "Fiat Punto 2014",
    "Fiat Punto 2022"
   ],
-  "priority": 547
+  "priority": 547,
+  "egyptRank": null
  },
  {
   "id": "fiat-124-spider",
@@ -10589,7 +11036,8 @@
    "Fiat 124 Spider 2014",
    "Fiat 124 Spider 2022"
   ],
-  "priority": 548
+  "priority": 548,
+  "egyptRank": null
  },
  {
   "id": "fiat-doblo",
@@ -10612,7 +11060,8 @@
    "Fiat Doblo 2014",
    "Fiat Doblo 2022"
   ],
-  "priority": 549
+  "priority": 549,
+  "egyptRank": null
  },
  {
   "id": "alfa-romeo-giulia",
@@ -10636,7 +11085,8 @@
    "Alfa Romeo Giulia 2014",
    "Alfa Romeo Giulia 2022"
   ],
-  "priority": 550
+  "priority": 550,
+  "egyptRank": null
  },
  {
   "id": "alfa-romeo-stelvio",
@@ -10660,7 +11110,8 @@
    "Alfa Romeo Stelvio 2014",
    "Alfa Romeo Stelvio 2022"
   ],
-  "priority": 551
+  "priority": 551,
+  "egyptRank": null
  },
  {
   "id": "alfa-romeo-giulietta",
@@ -10684,7 +11135,8 @@
    "Alfa Romeo Giulietta 2014",
    "Alfa Romeo Giulietta 2022"
   ],
-  "priority": 552
+  "priority": 552,
+  "egyptRank": null
  },
  {
   "id": "alfa-romeo-mito",
@@ -10708,7 +11160,8 @@
    "Alfa Romeo MiTo 2014",
    "Alfa Romeo MiTo 2022"
   ],
-  "priority": 553
+  "priority": 553,
+  "egyptRank": null
  },
  {
   "id": "alfa-romeo-156",
@@ -10732,7 +11185,8 @@
    "Alfa Romeo 156 2014",
    "Alfa Romeo 156 2022"
   ],
-  "priority": 554
+  "priority": 554,
+  "egyptRank": null
  },
  {
   "id": "alfa-romeo-4c",
@@ -10756,7 +11210,8 @@
    "Alfa Romeo 4C 2014",
    "Alfa Romeo 4C 2022"
   ],
-  "priority": 555
+  "priority": 555,
+  "egyptRank": null
  },
  {
   "id": "alfa-romeo-159",
@@ -10780,7 +11235,8 @@
    "Alfa Romeo 159 2014",
    "Alfa Romeo 159 2022"
   ],
-  "priority": 556
+  "priority": 556,
+  "egyptRank": null
  },
  {
   "id": "alfa-romeo-brera",
@@ -10804,7 +11260,8 @@
    "Alfa Romeo Brera 2014",
    "Alfa Romeo Brera 2022"
   ],
-  "priority": 557
+  "priority": 557,
+  "egyptRank": null
  },
  {
   "id": "alfa-romeo-tonale",
@@ -10828,7 +11285,8 @@
    "Alfa Romeo Tonale 2014",
    "Alfa Romeo Tonale 2022"
   ],
-  "priority": 558
+  "priority": 558,
+  "egyptRank": null
  },
  {
   "id": "lancia-delta-integrale",
@@ -10854,7 +11312,8 @@
    "Lancia Delta Integrale 2014",
    "Lancia Delta Integrale 2022"
   ],
-  "priority": 559
+  "priority": 559,
+  "egyptRank": null
  },
  {
   "id": "lancia-stratos",
@@ -10877,7 +11336,8 @@
    "Lancia Stratos 2014",
    "Lancia Stratos 2022"
   ],
-  "priority": 560
+  "priority": 560,
+  "egyptRank": null
  },
  {
   "id": "seat-leon",
@@ -10900,7 +11360,8 @@
    "Seat Leon 2014",
    "Seat Leon 2022"
   ],
-  "priority": 561
+  "priority": 561,
+  "egyptRank": 27
  },
  {
   "id": "seat-arona",
@@ -10923,7 +11384,8 @@
    "Seat Arona 2014",
    "Seat Arona 2022"
   ],
-  "priority": 562
+  "priority": 562,
+  "egyptRank": 38
  },
  {
   "id": "seat-ateca",
@@ -10946,7 +11408,8 @@
    "Seat Ateca 2014",
    "Seat Ateca 2022"
   ],
-  "priority": 563
+  "priority": 563,
+  "egyptRank": 50
  },
  {
   "id": "cupra-formentor",
@@ -10969,7 +11432,8 @@
    "Cupra Formentor 2014",
    "Cupra Formentor 2022"
   ],
-  "priority": 564
+  "priority": 564,
+  "egyptRank": 109
  },
  {
   "id": "cupra-born",
@@ -10992,7 +11456,8 @@
    "Cupra Born 2014",
    "Cupra Born 2022"
   ],
-  "priority": 565
+  "priority": 565,
+  "egyptRank": null
  },
  {
   "id": "skoda-superb",
@@ -11005,7 +11470,7 @@
   "must": [
    [
     "skoda",
-    "\u0161koda"
+    "škoda"
    ],
    [
     "superb"
@@ -11016,7 +11481,8 @@
    "Skoda Superb 2014",
    "Skoda Superb 2022"
   ],
-  "priority": 566
+  "priority": 566,
+  "egyptRank": 33
  },
  {
   "id": "skoda-fabia",
@@ -11029,7 +11495,7 @@
   "must": [
    [
     "skoda",
-    "\u0161koda"
+    "škoda"
    ],
    [
     "fabia"
@@ -11040,7 +11506,8 @@
    "Skoda Fabia 2014",
    "Skoda Fabia 2022"
   ],
-  "priority": 567
+  "priority": 567,
+  "egyptRank": null
  },
  {
   "id": "byd-qin",
@@ -11063,7 +11530,8 @@
    "BYD Qin 2014",
    "BYD Qin 2022"
   ],
-  "priority": 568
+  "priority": 568,
+  "egyptRank": null
  },
  {
   "id": "gac-aion-s",
@@ -11089,7 +11557,8 @@
    "GAC Aion S 2014",
    "GAC Aion S 2022"
   ],
-  "priority": 569
+  "priority": 569,
+  "egyptRank": null
  },
  {
   "id": "li-auto-l7",
@@ -11115,7 +11584,8 @@
    "Li Auto L7 2014",
    "Li Auto L7 2022"
   ],
-  "priority": 570
+  "priority": 570,
+  "egyptRank": null
  },
  {
   "id": "li-auto-l9",
@@ -11141,7 +11611,8 @@
    "Li Auto L9 2014",
    "Li Auto L9 2022"
   ],
-  "priority": 571
+  "priority": 571,
+  "egyptRank": null
  },
  {
   "id": "tata-nexon",
@@ -11164,7 +11635,8 @@
    "Tata Nexon 2014",
    "Tata Nexon 2022"
   ],
-  "priority": 572
+  "priority": 572,
+  "egyptRank": null
  },
  {
   "id": "byd-tang",
@@ -11187,7 +11659,8 @@
    "BYD Tang 2014",
    "BYD Tang 2022"
   ],
-  "priority": 573
+  "priority": 573,
+  "egyptRank": null
  },
  {
   "id": "fiat-cronos",
@@ -11210,7 +11683,8 @@
    "Fiat Cronos 2014",
    "Fiat Cronos 2022"
   ],
-  "priority": 574
+  "priority": 574,
+  "egyptRank": null
  },
  {
   "id": "chevrolet-optra",
@@ -11234,7 +11708,8 @@
    "Chevrolet Optra 2014",
    "Chevrolet Optra 2022"
   ],
-  "priority": 575
+  "priority": 575,
+  "egyptRank": 4
  },
  {
   "id": "chery-tiggo-4-pro",
@@ -11263,7 +11738,8 @@
    "Chery Tiggo 4 Pro 2014",
    "Chery Tiggo 4 Pro 2022"
   ],
-  "priority": 576
+  "priority": 576,
+  "egyptRank": 44
  },
  {
   "id": "mg-mg5",
@@ -11286,7 +11762,8 @@
    "MG MG5 2014",
    "MG MG5 2022"
   ],
-  "priority": 577
+  "priority": 577,
+  "egyptRank": null
  },
  {
   "id": "toyota-land-cruiser-70",
@@ -11315,7 +11792,8 @@
    "Toyota Land Cruiser 70 2014",
    "Toyota Land Cruiser 70 2022"
   ],
-  "priority": 578
+  "priority": 578,
+  "egyptRank": null
  },
  {
   "id": "honda-br-v",
@@ -11338,7 +11816,8 @@
    "Honda BR-V 2014",
    "Honda BR-V 2022"
   ],
-  "priority": 579
+  "priority": 579,
+  "egyptRank": null
  },
  {
   "id": "mazda-mazda6",
@@ -11361,7 +11840,8 @@
    "Mazda Mazda6 2014",
    "Mazda Mazda6 2022"
   ],
-  "priority": 580
+  "priority": 580,
+  "egyptRank": null
  },
  {
   "id": "mazda-cx-90",
@@ -11384,7 +11864,8 @@
    "Mazda CX-90 2014",
    "Mazda CX-90 2022"
   ],
-  "priority": 581
+  "priority": 581,
+  "egyptRank": null
  },
  {
   "id": "suzuki-celerio",
@@ -11407,7 +11888,8 @@
    "Suzuki Celerio 2014",
    "Suzuki Celerio 2022"
   ],
-  "priority": 582
+  "priority": 582,
+  "egyptRank": null
  },
  {
   "id": "ford-mondeo",
@@ -11430,7 +11912,8 @@
    "Ford Mondeo 2014",
    "Ford Mondeo 2022"
   ],
-  "priority": 583
+  "priority": 583,
+  "egyptRank": null
  },
  {
   "id": "dodge-hornet",
@@ -11453,7 +11936,8 @@
    "Dodge Hornet 2014",
    "Dodge Hornet 2022"
   ],
-  "priority": 584
+  "priority": 584,
+  "egyptRank": null
  },
  {
   "id": "cadillac-lyriq",
@@ -11476,7 +11960,8 @@
    "Cadillac Lyriq 2014",
    "Cadillac Lyriq 2022"
   ],
-  "priority": 585
+  "priority": 585,
+  "egyptRank": null
  },
  {
   "id": "cadillac-xt5",
@@ -11499,7 +11984,8 @@
    "Cadillac XT5 2014",
    "Cadillac XT5 2022"
   ],
-  "priority": 586
+  "priority": 586,
+  "egyptRank": null
  },
  {
   "id": "lincoln-aviator",
@@ -11522,7 +12008,8 @@
    "Lincoln Aviator 2014",
    "Lincoln Aviator 2022"
   ],
-  "priority": 587
+  "priority": 587,
+  "egyptRank": null
  },
  {
   "id": "lincoln-corsair",
@@ -11545,7 +12032,8 @@
    "Lincoln Corsair 2014",
    "Lincoln Corsair 2022"
   ],
-  "priority": 588
+  "priority": 588,
+  "egyptRank": null
  },
  {
   "id": "rivian-r1s",
@@ -11568,7 +12056,8 @@
    "Rivian R1S 2014",
    "Rivian R1S 2022"
   ],
-  "priority": 589
+  "priority": 589,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-a-class",
@@ -11592,7 +12081,8 @@
    "Mercedes-Benz A-Class 2014",
    "Mercedes-Benz A-Class 2022"
   ],
-  "priority": 590
+  "priority": 590,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-cla",
@@ -11616,7 +12106,8 @@
    "Mercedes-Benz CLA 2014",
    "Mercedes-Benz CLA 2022"
   ],
-  "priority": 591
+  "priority": 591,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-glb",
@@ -11640,7 +12131,8 @@
    "Mercedes-Benz GLB 2014",
    "Mercedes-Benz GLB 2022"
   ],
-  "priority": 592
+  "priority": 592,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-eqa",
@@ -11664,7 +12156,8 @@
    "Mercedes-Benz EQA 2014",
    "Mercedes-Benz EQA 2022"
   ],
-  "priority": 593
+  "priority": 593,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-taos",
@@ -11688,7 +12181,8 @@
    "Volkswagen Taos 2014",
    "Volkswagen Taos 2022"
   ],
-  "priority": 594
+  "priority": 594,
+  "egyptRank": null
  },
  {
   "id": "volvo-ex90",
@@ -11711,7 +12205,8 @@
    "Volvo EX90 2014",
    "Volvo EX90 2022"
   ],
-  "priority": 595
+  "priority": 595,
+  "egyptRank": null
  },
  {
   "id": "peugeot-301",
@@ -11734,7 +12229,8 @@
    "Peugeot 301 2014",
    "Peugeot 301 2022"
   ],
-  "priority": 596
+  "priority": 596,
+  "egyptRank": 92
  },
  {
   "id": "citroen-berlingo",
@@ -11747,7 +12243,7 @@
   "must": [
    [
     "citroen",
-    "citro\u00ebn"
+    "citroën"
    ],
    [
     "berlingo"
@@ -11758,7 +12254,8 @@
    "Citroen Berlingo 2014",
    "Citroen Berlingo 2022"
   ],
-  "priority": 597
+  "priority": 597,
+  "egyptRank": null
  },
  {
   "id": "dacia-spring",
@@ -11781,7 +12278,8 @@
    "Dacia Spring 2014",
    "Dacia Spring 2022"
   ],
-  "priority": 598
+  "priority": 598,
+  "egyptRank": null
  },
  {
   "id": "renault-jogger",
@@ -11804,7 +12302,8 @@
    "Renault Jogger 2014",
    "Renault Jogger 2022"
   ],
-  "priority": 599
+  "priority": 599,
+  "egyptRank": null
  },
  {
   "id": "lancia-ypsilon",
@@ -11827,7 +12326,8 @@
    "Lancia Ypsilon 2014",
    "Lancia Ypsilon 2022"
   ],
-  "priority": 600
+  "priority": 600,
+  "egyptRank": null
  },
  {
   "id": "fiat-128",
@@ -11850,7 +12350,8 @@
    "Fiat 128",
    "Fiat 128"
   ],
-  "priority": 1000
+  "priority": 1000,
+  "egyptRank": null
  },
  {
   "id": "lada-2107",
@@ -11874,7 +12375,8 @@
    "Lada 2107",
    "Lada 2107"
   ],
-  "priority": 1001
+  "priority": 1001,
+  "egyptRank": 183
  },
  {
   "id": "fiat-127",
@@ -11897,7 +12399,8 @@
    "Fiat 127",
    "Fiat 127"
   ],
-  "priority": 1002
+  "priority": 1002,
+  "egyptRank": null
  },
  {
   "id": "volkswagen-golf-mk2",
@@ -11923,7 +12426,8 @@
   "priority": 1003,
   "prefer": [
    "mk2"
-  ]
+  ],
+  "egyptRank": null
  },
  {
   "id": "honda-civic-ek",
@@ -11949,7 +12453,8 @@
   "priority": 1004,
   "prefer": [
    "ek"
-  ]
+  ],
+  "egyptRank": 114
  },
  {
   "id": "honda-civic-eg",
@@ -11975,7 +12480,8 @@
   "priority": 1005,
   "prefer": [
    "eg"
-  ]
+  ],
+  "egyptRank": 114
  },
  {
   "id": "toyota-corolla-ae92",
@@ -12001,7 +12507,8 @@
   "priority": 1007,
   "prefer": [
    "ae92"
-  ]
+  ],
+  "egyptRank": 2
  },
  {
   "id": "toyota-corolla-ae101",
@@ -12027,7 +12534,8 @@
   "priority": 1008,
   "prefer": [
    "ae101"
-  ]
+  ],
+  "egyptRank": 2
  },
  {
   "id": "fiat-131",
@@ -12050,7 +12558,8 @@
    "Fiat 131",
    "Fiat 131"
   ],
-  "priority": 1009
+  "priority": 1009,
+  "egyptRank": null
  },
  {
   "id": "opel-kadett-e",
@@ -12076,7 +12585,8 @@
   "priority": 1010,
   "prefer": [
    "kadett e"
-  ]
+  ],
+  "egyptRank": null
  },
  {
   "id": "opel-astra-f",
@@ -12102,7 +12612,8 @@
   "priority": 1011,
   "prefer": [
    "astra f"
-  ]
+  ],
+  "egyptRank": 53
  },
  {
   "id": "bmw-e30",
@@ -12125,7 +12636,8 @@
    "BMW E30",
    "BMW E30"
   ],
-  "priority": 1012
+  "priority": 1012,
+  "egyptRank": null
  },
  {
   "id": "bmw-e36",
@@ -12148,7 +12660,8 @@
    "BMW E36",
    "BMW E36"
   ],
-  "priority": 1013
+  "priority": 1013,
+  "egyptRank": null
  },
  {
   "id": "nissan-sunny-b13",
@@ -12174,7 +12687,8 @@
   "priority": 1015,
   "prefer": [
    "b13"
-  ]
+  ],
+  "egyptRank": 1
  },
  {
   "id": "nissan-sunny-b14",
@@ -12200,7 +12714,8 @@
   "priority": 1016,
   "prefer": [
    "b14"
-  ]
+  ],
+  "egyptRank": 1
  },
  {
   "id": "renault-12",
@@ -12223,7 +12738,8 @@
    "Renault 12",
    "Renault 12"
   ],
-  "priority": 1017
+  "priority": 1017,
+  "egyptRank": null
  },
  {
   "id": "peugeot-504",
@@ -12246,7 +12762,8 @@
    "Peugeot 504",
    "Peugeot 504"
   ],
-  "priority": 1018
+  "priority": 1018,
+  "egyptRank": null
  },
  {
   "id": "ford-escort-mk5",
@@ -12272,7 +12789,8 @@
   "priority": 1019,
   "prefer": [
    "mk5"
-  ]
+  ],
+  "egyptRank": null
  },
  {
   "id": "fiat-tempra",
@@ -12295,7 +12813,8 @@
    "Fiat Tempra",
    "Fiat Tempra"
   ],
-  "priority": 1020
+  "priority": 1020,
+  "egyptRank": null
  },
  {
   "id": "fiat-punto-mk1",
@@ -12321,7 +12840,8 @@
   "priority": 1021,
   "prefer": [
    "mk1"
-  ]
+  ],
+  "egyptRank": null
  },
  {
   "id": "daewoo-lanos",
@@ -12344,7 +12864,8 @@
    "Daewoo Lanos",
    "Daewoo Lanos"
   ],
-  "priority": 1022
+  "priority": 1022,
+  "egyptRank": 93
  },
  {
   "id": "hyundai-accent-x3",
@@ -12370,7 +12891,8 @@
   "priority": 1023,
   "prefer": [
    "x3"
-  ]
+  ],
+  "egyptRank": 89
  },
  {
   "id": "kia-pride",
@@ -12393,7 +12915,8 @@
    "Kia Pride",
    "Kia Pride"
   ],
-  "priority": 1024
+  "priority": 1024,
+  "egyptRank": 158
  },
  {
   "id": "proton-wira",
@@ -12416,7 +12939,8 @@
    "Proton Wira",
    "Proton Wira"
   ],
-  "priority": 1025
+  "priority": 1025,
+  "egyptRank": null
  },
  {
   "id": "skoda-felicia",
@@ -12429,7 +12953,7 @@
   "must": [
    [
     "skoda",
-    "\u0161koda"
+    "škoda"
    ],
    [
     "felicia"
@@ -12440,7 +12964,8 @@
    "Skoda Felicia",
    "Skoda Felicia"
   ],
-  "priority": 1026
+  "priority": 1026,
+  "egyptRank": null
  },
  {
   "id": "seat-ibiza-mk2",
@@ -12466,7 +12991,8 @@
   "priority": 1027,
   "prefer": [
    "mk2"
-  ]
+  ],
+  "egyptRank": 10
  },
  {
   "id": "suzuki-swift-mk2",
@@ -12492,7 +13018,8 @@
   "priority": 1028,
   "prefer": [
    "mk2"
-  ]
+  ],
+  "egyptRank": 31
  },
  {
   "id": "mitsubishi-colt",
@@ -12515,7 +13042,8 @@
    "Mitsubishi Colt",
    "Mitsubishi Colt"
   ],
-  "priority": 1029
+  "priority": 1029,
+  "egyptRank": null
  },
  {
   "id": "honda-civic-ef",
@@ -12541,7 +13069,8 @@
   "priority": 1030,
   "prefer": [
    "ef"
-  ]
+  ],
+  "egyptRank": 114
  },
  {
   "id": "toyota-corolla-ae111",
@@ -12567,7 +13096,8 @@
   "priority": 1031,
   "prefer": [
    "ae111"
-  ]
+  ],
+  "egyptRank": 2
  },
  {
   "id": "volkswagen-golf-mk1",
@@ -12593,7 +13123,8 @@
   "priority": 1032,
   "prefer": [
    "mk1"
-  ]
+  ],
+  "egyptRank": null
  },
  {
   "id": "renault-9",
@@ -12616,7 +13147,8 @@
    "Renault 9",
    "Renault 9"
   ],
-  "priority": 1033
+  "priority": 1033,
+  "egyptRank": null
  },
  {
   "id": "mercedes-benz-w123",
@@ -12640,6 +13172,7 @@
    "Mercedes-Benz",
    "Mercedes-Benz W123"
   ],
-  "priority": 1034
+  "priority": 1034,
+  "egyptRank": null
  }
 ]

@@ -401,7 +401,7 @@ async function stageB(m) {
         // candidate for a later cycle instead of burning it. Four misses over separate cycles
         // and it is treated as genuinely gone.
         const transient = /5\d\d|timeout|fetch failed|ECONN|socket/i.test(info.error || '');
-        if (transient && (m.transientMiss = (m.transientMiss || 0) + 1) < 4) { save(); return 'timeout'; }
+        if (transient && (m.transientMiss = (m.transientMiss || 0) + 1) < 4) { m.skipUntil = Date.now() + 15 * 60000; save(); return 'skipped'; }
         m.rejected.push({ uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); logReject(m, { uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); m.tried.push(c.uid); save(); continue;
       }
       let d;
@@ -418,7 +418,7 @@ async function stageB(m) {
       if (!d.error) noteDownloadOk();
       if (d.error) {
         const transient = /get 5\d\d|timeout|fetch failed|ECONN|socket/i.test(d.error || '');
-        if (transient && (m.transientMiss = (m.transientMiss || 0) + 1) < 4) { save(); return 'timeout'; }
+        if (transient && (m.transientMiss = (m.transientMiss || 0) + 1) < 4) { m.skipUntil = Date.now() + 15 * 60000; save(); return 'skipped'; }
         m.rejected.push({ uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); logReject(m, { uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); m.tried.push(c.uid); save(); await sleep(2000); continue;
       }
       await sleep(1200);
@@ -556,7 +556,7 @@ if (STAGE === 'A') {
   }
 } else {
   const todo = Object.values(state.models)
-    .filter((m) => m.status === 'pending' && (!ONLY || m.carId === ONLY))
+    .filter((m) => m.status === 'pending' && (!ONLY || m.carId === ONLY) && !(m.skipUntil && m.skipUntil > Date.now()))
     .sort((a, b) => (a.prio ?? 1000 + a.rank) - (b.prio ?? 1000 + b.rank) || (a.generation === 'old' ? -1 : 1));
   for (let i = 0; i < todo.length; i++) {
     const m = todo[i];
@@ -564,6 +564,7 @@ if (STAGE === 'A') {
     // prefetch disabled: it doubles the burst rate on an endpoint that throttles per account
     const r = await stageB(m);
     if (r === 'timeout') break;
+    if (r === 'skipped') continue;
     done++;
   }
 }

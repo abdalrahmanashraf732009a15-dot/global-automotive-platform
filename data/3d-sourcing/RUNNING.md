@@ -125,3 +125,10 @@ After render: the contact-sheet audit.
   re-run it, it will re-reject slots that have since been re-sourced.
 - `lods.mjs` weight-rejects a slot (over the 8 MB compressed cap at the lowest quality) by setting status `rejected`
   and pushing to `m.rejected`, without a rejectLog entry. Counts stay consistent; rejectLog is not the full picture.
+
+## 2026-12-17 20:32 — Sketchfab API outage
+- /v3/search and /v3/models/<uid> both return 504, including for a model already downloaded, so this is the
+  service, not the models. Downloads and searches are impossible until it recovers.
+- pipeline.mjs now treats 5xx/timeout download-info and download errors as transient: the candidate is kept
+  (m.transientMiss, 4 strikes across cycles before it is called gone) and the slot is skipped for 15 minutes
+  instead of the run ending. `node reopen-transient.mjs` reopens slots closed by an earlier 5xx.

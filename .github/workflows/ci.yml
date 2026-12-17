@@ -212,6 +212,14 @@ jobs:
       # it reads the database, never the run manifests, which are git-ignored.
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
+      # The Egyptian catalogue's models layer, into the database this job just built. The source
+      # manifest is the evidence: the validator refuses page text, HTML or a price in the tree, a
+      # model with no source, an anchor that does not resolve inside the snapshot its manifest
+      # describes, or a source the registry does not hold. Then the importer runs twice (the
+      # second run must insert nothing) and the rows are read back: source_id set, unverified,
+      # draft, and no generation hanging off a model that this package does not create.
+      - name: Egypt catalogue (sources, evidence, import)
+        run: pnpm validate:egypt-catalogue --import-check
       # Order 054 decision 4: the provenance the 0024/0026 pair writes is checked in CI, not
       # only by hand. validate-all.ts reads the columns and the provenance rows of the database
       # this job just built; it needs no manifests. --min-vpic 0 because this database has not

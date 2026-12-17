@@ -1,0 +1,107 @@
+{
+  "brand": "MG",
+  "manufacturer": "MG",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "All-New MG ZS",
+      "slug": "mg-all-new-mg-zs",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 88
+      }
+    },
+    {
+      "name": "G50 Plus",
+      "slug": "mg-g50-plus",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 68
+      }
+    },
+    {
+      "name": "HS",
+      "slug": "mg-hs",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 108
+      }
+    },
+    {
+      "name": "MG Cyberster",
+      "slug": "mg-mg-cyberster",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 40
+      }
+    },
+    {
+      "name": "MG GT",
+      "slug": "mg-mg-gt",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 98
+      }
+    },
+    {
+      "name": "MG One",
+      "slug": "mg-mg-one",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 30
+      }
+    },
+    {
+      "name": "MG RX9",
+      "slug": "mg-mg-rx9",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 78
+      }
+    },
+    {
+      "name": "MG7",
+      "slug": "mg-mg7",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 48
+      }
+    },
+    {
+      "name": "New MG5",
+      "slug": "mg-new-mg5",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 58
+      }
+    },
+    {
+      "name": "RX5 Plus",
+      "slug": "mg-rx5-plus",
+      "body_style": null,
+      "source_id": "mg-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 20
+      }
+    }
+  ]
+}

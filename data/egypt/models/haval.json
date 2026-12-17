@@ -1,0 +1,57 @@
+{
+  "brand": "Haval",
+  "manufacturer": "Haval",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "H6 HEV",
+      "slug": "haval-h6-hev",
+      "body_style": null,
+      "source_id": "haval-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 24
+      }
+    },
+    {
+      "name": "H7 HEV",
+      "slug": "haval-h7-hev",
+      "body_style": null,
+      "source_id": "haval-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 18
+      }
+    },
+    {
+      "name": "Jolion Facelift",
+      "slug": "haval-jolion-facelift",
+      "body_style": null,
+      "source_id": "haval-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 30
+      }
+    },
+    {
+      "name": "New H6",
+      "slug": "haval-new-h6",
+      "body_style": null,
+      "source_id": "haval-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 36
+      }
+    },
+    {
+      "name": "V7",
+      "slug": "haval-v7",
+      "body_style": null,
+      "source_id": "haval-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 12
+      }
+    }
+  ]
+}

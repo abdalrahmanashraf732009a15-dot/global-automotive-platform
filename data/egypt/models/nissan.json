@@ -1,0 +1,97 @@
+{
+  "brand": "Nissan",
+  "manufacturer": "Nissan",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "ALL-NEW PATROL",
+      "slug": "nissan-all-new-patrol",
+      "body_style": null,
+      "source_id": "nissan-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 44
+      }
+    },
+    {
+      "name": "MAGNITE",
+      "slug": "nissan-magnite",
+      "body_style": null,
+      "source_id": "nissan-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 29
+      }
+    },
+    {
+      "name": "NAVARA DOUBLE CAB",
+      "slug": "nissan-navara-double-cab",
+      "body_style": null,
+      "source_id": "nissan-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 54
+      }
+    },
+    {
+      "name": "NAVARA SINGLE CAB",
+      "slug": "nissan-navara-single-cab",
+      "body_style": null,
+      "source_id": "nissan-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 49
+      }
+    },
+    {
+      "name": "NEW JUKE",
+      "slug": "nissan-new-juke",
+      "body_style": null,
+      "source_id": "nissan-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 34
+      }
+    },
+    {
+      "name": "NEW QASHQAI",
+      "slug": "nissan-new-qashqai",
+      "body_style": null,
+      "source_id": "nissan-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 39
+      }
+    },
+    {
+      "name": "SENTRA",
+      "slug": "nissan-sentra",
+      "body_style": null,
+      "source_id": "nissan-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 19
+      }
+    },
+    {
+      "name": "SUNNY",
+      "slug": "nissan-sunny",
+      "body_style": null,
+      "source_id": "nissan-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 14
+      }
+    },
+    {
+      "name": "X-TRAIL e-POWER",
+      "slug": "nissan-x-trail-e-power",
+      "body_style": null,
+      "source_id": "nissan-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 24
+      }
+    }
+  ]
+}

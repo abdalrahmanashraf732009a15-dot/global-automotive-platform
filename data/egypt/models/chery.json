@@ -1,0 +1,57 @@
+{
+  "brand": "Chery",
+  "manufacturer": "Chery",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Arrizo 5",
+      "slug": "chery-arrizo-5",
+      "body_style": null,
+      "source_id": "chery-arrizo-5-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 114
+      }
+    },
+    {
+      "name": "Arrizo 6 GT",
+      "slug": "chery-arrizo-6-gt",
+      "body_style": null,
+      "source_id": "chery-arrizo-6-gt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 112
+      }
+    },
+    {
+      "name": "Arrizo 8",
+      "slug": "chery-arrizo-8",
+      "body_style": null,
+      "source_id": "chery-arrizo-8-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 112
+      }
+    },
+    {
+      "name": "Tiggo 7 Pro Max",
+      "slug": "chery-tiggo-7-pro-max",
+      "body_style": null,
+      "source_id": "chery-tiggo-7-pro-max-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 114
+      }
+    },
+    {
+      "name": "Tiggo 8",
+      "slug": "chery-tiggo-8",
+      "body_style": null,
+      "source_id": "chery-tiggo-8-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 112
+      }
+    }
+  ]
+}

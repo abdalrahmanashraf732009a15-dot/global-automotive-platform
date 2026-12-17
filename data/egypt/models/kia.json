@@ -1,0 +1,117 @@
+{
+  "brand": "Kia",
+  "manufacturer": "Kia",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "EV3",
+      "slug": "kia-ev3",
+      "body_style": null,
+      "source_id": "kia-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 72
+      }
+    },
+    {
+      "name": "EV5",
+      "slug": "kia-ev5",
+      "body_style": null,
+      "source_id": "kia-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 80
+      }
+    },
+    {
+      "name": "EV6",
+      "slug": "kia-ev6",
+      "body_style": null,
+      "source_id": "kia-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 88
+      }
+    },
+    {
+      "name": "EV9",
+      "slug": "kia-ev9",
+      "body_style": null,
+      "source_id": "kia-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 96
+      }
+    },
+    {
+      "name": "PV5 Cargo",
+      "slug": "kia-pv5-cargo",
+      "body_style": null,
+      "source_id": "kia-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 112
+      }
+    },
+    {
+      "name": "PV5 Passenger",
+      "slug": "kia-pv5-passenger",
+      "body_style": null,
+      "source_id": "kia-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 104
+      }
+    },
+    {
+      "name": "The Carnival",
+      "slug": "kia-the-carnival",
+      "body_style": null,
+      "source_id": "kia-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 40
+      }
+    },
+    {
+      "name": "The K4",
+      "slug": "kia-the-k4",
+      "body_style": null,
+      "source_id": "kia-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 12
+      }
+    },
+    {
+      "name": "The Seltos",
+      "slug": "kia-the-seltos",
+      "body_style": null,
+      "source_id": "kia-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 56
+      }
+    },
+    {
+      "name": "The Sorento",
+      "slug": "kia-the-sorento",
+      "body_style": null,
+      "source_id": "kia-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 48
+      }
+    },
+    {
+      "name": "The Sportage",
+      "slug": "kia-the-sportage",
+      "body_style": null,
+      "source_id": "kia-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 32
+      }
+    }
+  ]
+}

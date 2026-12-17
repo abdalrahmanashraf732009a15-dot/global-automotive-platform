@@ -1,0 +1,77 @@
+{
+  "brand": "BYD",
+  "manufacturer": "BYD",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "ATTO 2",
+      "slug": "byd-atto-2",
+      "body_style": null,
+      "source_id": "byd-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 56
+      }
+    },
+    {
+      "name": "ATTO 3",
+      "slug": "byd-atto-3",
+      "body_style": null,
+      "source_id": "byd-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 62
+      }
+    },
+    {
+      "name": "ATTO 8",
+      "slug": "byd-atto-8",
+      "body_style": null,
+      "source_id": "byd-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 50
+      }
+    },
+    {
+      "name": "DOLPHIN",
+      "slug": "byd-dolphin",
+      "body_style": null,
+      "source_id": "byd-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 68
+      }
+    },
+    {
+      "name": "DOLPHIN SURF",
+      "slug": "byd-dolphin-surf",
+      "body_style": null,
+      "source_id": "byd-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 32
+      }
+    },
+    {
+      "name": "SEALION 6",
+      "slug": "byd-sealion-6",
+      "body_style": null,
+      "source_id": "byd-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 44
+      }
+    },
+    {
+      "name": "SEALION 6 EV",
+      "slug": "byd-sealion-6-ev",
+      "body_style": null,
+      "source_id": "byd-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 38
+      }
+    }
+  ]
+}

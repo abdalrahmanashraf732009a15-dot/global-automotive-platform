@@ -1,0 +1,127 @@
+{
+  "brand": "Hyundai",
+  "manufacturer": "Hyundai",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "ELANTRA AD",
+      "slug": "hyundai-elantra-ad",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 58
+      }
+    },
+    {
+      "name": "I30 FB",
+      "slug": "hyundai-i30-fb",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 26
+      }
+    },
+    {
+      "name": "i30 HB",
+      "slug": "hyundai-i30-hb",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 30
+      }
+    },
+    {
+      "name": "I30 Station Wagon",
+      "slug": "hyundai-i30-station-wagon",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 18
+      }
+    },
+    {
+      "name": "IONIQ 5 FL",
+      "slug": "hyundai-ioniq-5-fl",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 50
+      }
+    },
+    {
+      "name": "IONIQ 5 N",
+      "slug": "hyundai-ioniq-5-n",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 34
+      }
+    },
+    {
+      "name": "IONIQ 6",
+      "slug": "hyundai-ioniq-6",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 42
+      }
+    },
+    {
+      "name": "IONIQ 9",
+      "slug": "hyundai-ioniq-9",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 22
+      }
+    },
+    {
+      "name": "Santa Fe",
+      "slug": "hyundai-santa-fe",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 46
+      }
+    },
+    {
+      "name": "Staria",
+      "slug": "hyundai-staria",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 38
+      }
+    },
+    {
+      "name": "TUCSON",
+      "slug": "hyundai-tucson",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 54
+      }
+    },
+    {
+      "name": "Venue",
+      "slug": "hyundai-venue",
+      "body_style": null,
+      "source_id": "hyundai-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 14
+      }
+    }
+  ]
+}

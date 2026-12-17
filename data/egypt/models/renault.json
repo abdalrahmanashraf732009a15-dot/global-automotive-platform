@@ -1,0 +1,67 @@
+{
+  "brand": "Renault",
+  "manufacturer": "Renault",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Austral",
+      "slug": "renault-austral",
+      "body_style": null,
+      "source_id": "renault-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 34
+      }
+    },
+    {
+      "name": "Boreal",
+      "slug": "renault-boreal",
+      "body_style": null,
+      "source_id": "renault-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 12
+      }
+    },
+    {
+      "name": "Duster",
+      "slug": "renault-duster",
+      "body_style": null,
+      "source_id": "renault-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 20
+      }
+    },
+    {
+      "name": "Kardian",
+      "slug": "renault-kardian",
+      "body_style": null,
+      "source_id": "renault-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 26
+      }
+    },
+    {
+      "name": "Megane",
+      "slug": "renault-megane",
+      "body_style": null,
+      "source_id": "renault-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 42
+      }
+    },
+    {
+      "name": "Taliant",
+      "slug": "renault-taliant",
+      "body_style": null,
+      "source_id": "renault-egypt-eg",
+      "evidence": {
+        "kind": "heading",
+        "line": 50
+      }
+    }
+  ]
+}

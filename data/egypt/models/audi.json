@@ -1,0 +1,67 @@
+{
+  "brand": "Audi",
+  "manufacturer": "Audi",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "A3",
+      "slug": "audi-a3",
+      "body_style": null,
+      "source_id": "audi-egypt-eg",
+      "evidence": {
+        "kind": "line",
+        "line": 18
+      }
+    },
+    {
+      "name": "A5",
+      "slug": "audi-a5",
+      "body_style": null,
+      "source_id": "audi-egypt-eg",
+      "evidence": {
+        "kind": "line",
+        "line": 24
+      }
+    },
+    {
+      "name": "A6",
+      "slug": "audi-a6",
+      "body_style": null,
+      "source_id": "audi-egypt-eg",
+      "evidence": {
+        "kind": "line",
+        "line": 12
+      }
+    },
+    {
+      "name": "Q3",
+      "slug": "audi-q3",
+      "body_style": null,
+      "source_id": "audi-egypt-eg",
+      "evidence": {
+        "kind": "line",
+        "line": 30
+      }
+    },
+    {
+      "name": "Q7",
+      "slug": "audi-q7",
+      "body_style": null,
+      "source_id": "audi-egypt-eg",
+      "evidence": {
+        "kind": "line",
+        "line": 36
+      }
+    },
+    {
+      "name": "Q8",
+      "slug": "audi-q8",
+      "body_style": null,
+      "source_id": "audi-egypt-eg",
+      "evidence": {
+        "kind": "line",
+        "line": 42
+      }
+    }
+  ]
+}

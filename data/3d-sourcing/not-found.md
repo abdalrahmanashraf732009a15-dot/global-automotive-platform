@@ -1,6 +1,6 @@
 # 3D catalogue: not found
 
-102 models accepted across 88 cars. 253 cars are closed with no accepted model (nothing left to try); 292 slots are still open on other cars.
+104 models accepted across 89 cars. 253 cars are closed with no accepted model (nothing left to try); 290 slots are still open on other cars.
 
 Free-pool ceiling measured over the whole list of 533 cars: 382 cars have at least one usable free candidate (textured, under 60 MB, dated); 98 have candidates but none usable; 53 have none at all.
 

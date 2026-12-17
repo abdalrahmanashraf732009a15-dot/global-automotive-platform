@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 102,
+ "count": 104,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -23828,6 +23828,1256 @@
       ]
      },
      "sha256": "35f87cffa9dd954cf810f9a4dffbd27fc186091c68c082a0f2787ed56541df46"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-testarossa--new",
+   "kind": "vehicle",
+   "car": "Ferrari Testarossa",
+   "tier": "main",
+   "generation": "new",
+   "years": "2026-2026",
+   "generationSource": "source page: \"2026_ferrari_849_testarossa The 2026 Ferrari 849 Testarossa is Ferrari's flagship plug-in hybrid sports car launched in 2026 that revives the iconic Testarossa \"",
+   "render": "renders/ferrari-testarossa--new_hero.jpg",
+   "interiorRender": "renders/ferrari-testarossa--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/e12c1af80f8a4072b246a1da2e9073b1",
+   "sha256": "6e72f481aa83f2d024a54f92f64bde27bb3e9c4b185202aba86d6d1193ae13bb",
+   "full": {
+    "file": "ferrari-testarossa--new.full.glb",
+    "bytes": 23556372,
+    "sha256": "6e72f481aa83f2d024a54f92f64bde27bb3e9c4b185202aba86d6d1193ae13bb"
+   },
+   "attribution": "\"2026_ferrari_849_testarossa\" (https://sketchfab.com/models/e12c1af80f8a4072b246a1da2e9073b1) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "e12c1af80f8a4072b246a1da2e9073b1",
+    "url": "https://sketchfab.com/models/e12c1af80f8a4072b246a1da2e9073b1",
+    "author": "tangwang920",
+    "name": "2026_ferrari_849_testarossa",
+    "bytes": 23556372,
+    "triangles": 466693,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ferrari-testarossa--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-testarossa--new.high.glb",
+     "bytes": 5630536,
+     "triangles": 233084,
+     "sourceTriangles": 466693,
+     "primitives": 30,
+     "nodes": [
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      },
+      {
+       "name": "Object_102",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_108",
+       "role": "other"
+      },
+      {
+       "name": "Object_111",
+       "role": "other"
+      },
+      {
+       "name": "Object_114",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_122",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_134",
+       "role": "other"
+      },
+      {
+       "name": "Object_137",
+       "role": "other"
+      },
+      {
+       "name": "Object_140",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_150",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.098,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       1.098,
+       1.162,
+       2.25
+      ],
+      "size": [
+       2.197,
+       1.161,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.581,
+       0
+      ]
+     },
+     "sha256": "3a50db20a340f2a77b2d92a439380028863eabab46dfc47a31f8863c9bb56b10"
+    },
+    {
+     "level": 1,
+     "file": "ferrari-testarossa--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-testarossa--new.medium.glb",
+     "bytes": 2537456,
+     "triangles": 70509,
+     "sourceTriangles": 233084,
+     "primitives": 30,
+     "nodes": [
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      },
+      {
+       "name": "Object_102",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_108",
+       "role": "other"
+      },
+      {
+       "name": "Object_111",
+       "role": "other"
+      },
+      {
+       "name": "Object_114",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_122",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_134",
+       "role": "other"
+      },
+      {
+       "name": "Object_137",
+       "role": "other"
+      },
+      {
+       "name": "Object_140",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_150",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.098,
+       0.002,
+       -2.249
+      ],
+      "max": [
+       1.098,
+       1.161,
+       2.249
+      ],
+      "size": [
+       2.195,
+       1.159,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.582,
+       0
+      ]
+     },
+     "sha256": "9782267df0637b47b782250a96907d8eb40ac235cae0ac2b435e2a5369757dbd"
+    },
+    {
+     "level": 2,
+     "file": "ferrari-testarossa--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-testarossa--new.low.glb",
+     "bytes": 892132,
+     "triangles": 17312,
+     "sourceTriangles": 70509,
+     "primitives": 27,
+     "nodes": [
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      },
+      {
+       "name": "Object_102",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_108",
+       "role": "other"
+      },
+      {
+       "name": "Object_111",
+       "role": "other"
+      },
+      {
+       "name": "Object_114",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_122",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_134",
+       "role": "other"
+      },
+      {
+       "name": "Object_137",
+       "role": "other"
+      },
+      {
+       "name": "Object_140",
+       "role": "other"
+      },
+      {
+       "name": "Object_144",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_150",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.098,
+       0.017,
+       -2.241
+      ],
+      "max": [
+       1.098,
+       1.059,
+       2.226
+      ],
+      "size": [
+       2.195,
+       1.042,
+       4.467
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.538,
+       -0.008
+      ]
+     },
+     "sha256": "6cc3a63625be1cab93014e4dd7ab2be5666b093694f3491c10cbfb3a0116236f"
+    }
+   ]
+  },
+  {
+   "id": "lamborghini-revuelto--single",
+   "kind": "vehicle",
+   "car": "Lamborghini Revuelto",
+   "tier": "main",
+   "generation": "V12",
+   "years": "2024-2024",
+   "generationSource": "source page: \"2024 Lamborghini Revuelto (REVAMP) The Lamborghini Revuelto is a high-performance electrified vehicle (HPEV) hybrid super sports car that succeeds the Aventador\"",
+   "render": "renders/lamborghini-revuelto--single_hero.jpg",
+   "interiorRender": "renders/lamborghini-revuelto--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/45d7944e7e53432981a9b1155c07fcd5",
+   "sha256": "cbbab2c98d4bcb585b455a5a588bb5406e6394d25c83ba25989684c10d394ced",
+   "full": {
+    "file": "lamborghini-revuelto--single.full.glb",
+    "bytes": 56163148,
+    "sha256": "cbbab2c98d4bcb585b455a5a588bb5406e6394d25c83ba25989684c10d394ced"
+   },
+   "attribution": "\"2024 Lamborghini Revuelto (REVAMP)\" (https://sketchfab.com/models/45d7944e7e53432981a9b1155c07fcd5) by HYPRIMPS3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "45d7944e7e53432981a9b1155c07fcd5",
+    "url": "https://sketchfab.com/models/45d7944e7e53432981a9b1155c07fcd5",
+    "author": "HYPRIMPS3D",
+    "name": "2024 Lamborghini Revuelto (REVAMP)",
+    "bytes": 57718372,
+    "triangles": 944262,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "lamborghini-revuelto--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-revuelto--single.high.glb",
+     "bytes": 7495040,
+     "triangles": 263978,
+     "sourceTriangles": 944262,
+     "primitives": 58,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_77",
+       "role": "other"
+      },
+      {
+       "name": "Object_83",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_115",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_127",
+       "role": "other"
+      },
+      {
+       "name": "Object_137",
+       "role": "other"
+      },
+      {
+       "name": "Object_139",
+       "role": "other"
+      },
+      {
+       "name": "Object_141",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_149",
+       "role": "other"
+      },
+      {
+       "name": "Object_151",
+       "role": "other"
+      },
+      {
+       "name": "Object_153",
+       "role": "other"
+      },
+      {
+       "name": "Object_155",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_159",
+       "role": "other"
+      },
+      {
+       "name": "Object_161",
+       "role": "other"
+      },
+      {
+       "name": "Object_165",
+       "role": "other"
+      },
+      {
+       "name": "Object_171",
+       "role": "other"
+      },
+      {
+       "name": "Object_357",
+       "role": "other"
+      },
+      {
+       "name": "Object_359",
+       "role": "other"
+      },
+      {
+       "name": "Object_496",
+       "role": "other"
+      },
+      {
+       "name": "Object_566",
+       "role": "other"
+      },
+      {
+       "name": "Object_586",
+       "role": "other"
+      },
+      {
+       "name": "Object_600",
+       "role": "other"
+      },
+      {
+       "name": "Object_602",
+       "role": "other"
+      },
+      {
+       "name": "Object_604",
+       "role": "other"
+      },
+      {
+       "name": "Object_610",
+       "role": "other"
+      },
+      {
+       "name": "Object_612",
+       "role": "other"
+      },
+      {
+       "name": "Object_614",
+       "role": "other"
+      },
+      {
+       "name": "Object_719",
+       "role": "other"
+      },
+      {
+       "name": "Object_721",
+       "role": "other"
+      },
+      {
+       "name": "Object_727",
+       "role": "other"
+      },
+      {
+       "name": "Object_731",
+       "role": "other"
+      },
+      {
+       "name": "Object_737",
+       "role": "other"
+      },
+      {
+       "name": "Object_747",
+       "role": "other"
+      },
+      {
+       "name": "Object_771",
+       "role": "other"
+      },
+      {
+       "name": "Object_789",
+       "role": "other"
+      },
+      {
+       "name": "Object_803",
+       "role": "other"
+      },
+      {
+       "name": "Object_805",
+       "role": "other"
+      },
+      {
+       "name": "Object_809",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.033,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.033,
+       1.057,
+       2.25
+      ],
+      "size": [
+       2.066,
+       1.057,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.528,
+       0
+      ]
+     },
+     "sha256": "197ef85060ef02ab3d6371c3c71901ddda9ac3393a7dd15bea6454d75c28f496"
+    },
+    {
+     "level": 1,
+     "file": "lamborghini-revuelto--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-revuelto--single.medium.glb",
+     "bytes": 3743080,
+     "triangles": 93585,
+     "sourceTriangles": 263978,
+     "primitives": 55,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_77",
+       "role": "other"
+      },
+      {
+       "name": "Object_83",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_115",
+       "role": "other"
+      },
+      {
+       "name": "Object_117",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_127",
+       "role": "other"
+      },
+      {
+       "name": "Object_137",
+       "role": "other"
+      },
+      {
+       "name": "Object_141",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_149",
+       "role": "other"
+      },
+      {
+       "name": "Object_151",
+       "role": "other"
+      },
+      {
+       "name": "Object_153",
+       "role": "other"
+      },
+      {
+       "name": "Object_155",
+       "role": "other"
+      },
+      {
+       "name": "Object_157",
+       "role": "other"
+      },
+      {
+       "name": "Object_159",
+       "role": "other"
+      },
+      {
+       "name": "Object_161",
+       "role": "other"
+      },
+      {
+       "name": "Object_165",
+       "role": "other"
+      },
+      {
+       "name": "Object_171",
+       "role": "other"
+      },
+      {
+       "name": "Object_357",
+       "role": "other"
+      },
+      {
+       "name": "Object_359",
+       "role": "other"
+      },
+      {
+       "name": "Object_496",
+       "role": "other"
+      },
+      {
+       "name": "Object_566",
+       "role": "other"
+      },
+      {
+       "name": "Object_586",
+       "role": "other"
+      },
+      {
+       "name": "Object_600",
+       "role": "other"
+      },
+      {
+       "name": "Object_602",
+       "role": "other"
+      },
+      {
+       "name": "Object_604",
+       "role": "other"
+      },
+      {
+       "name": "Object_610",
+       "role": "other"
+      },
+      {
+       "name": "Object_612",
+       "role": "other"
+      },
+      {
+       "name": "Object_614",
+       "role": "other"
+      },
+      {
+       "name": "Object_719",
+       "role": "other"
+      },
+      {
+       "name": "Object_721",
+       "role": "other"
+      },
+      {
+       "name": "Object_727",
+       "role": "other"
+      },
+      {
+       "name": "Object_731",
+       "role": "other"
+      },
+      {
+       "name": "Object_737",
+       "role": "other"
+      },
+      {
+       "name": "Object_747",
+       "role": "other"
+      },
+      {
+       "name": "Object_771",
+       "role": "other"
+      },
+      {
+       "name": "Object_789",
+       "role": "other"
+      },
+      {
+       "name": "Object_803",
+       "role": "other"
+      },
+      {
+       "name": "Object_805",
+       "role": "other"
+      },
+      {
+       "name": "Object_809",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.032,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       1.032,
+       1.056,
+       2.25
+      ],
+      "size": [
+       2.065,
+       1.055,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.528,
+       0
+      ]
+     },
+     "sha256": "ccefe3ff31add8b919dea99899a7f2c45da692f2db82ea649cc7ce4962beab7b"
+    },
+    {
+     "level": 2,
+     "file": "lamborghini-revuelto--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-revuelto--single.low.glb",
+     "bytes": 2192428,
+     "triangles": 55103,
+     "sourceTriangles": 93585,
+     "primitives": 40,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_77",
+       "role": "other"
+      },
+      {
+       "name": "Object_83",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_141",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_151",
+       "role": "other"
+      },
+      {
+       "name": "Object_159",
+       "role": "other"
+      },
+      {
+       "name": "Object_161",
+       "role": "other"
+      },
+      {
+       "name": "Object_165",
+       "role": "other"
+      },
+      {
+       "name": "Object_171",
+       "role": "other"
+      },
+      {
+       "name": "Object_357",
+       "role": "other"
+      },
+      {
+       "name": "Object_359",
+       "role": "other"
+      },
+      {
+       "name": "Object_566",
+       "role": "other"
+      },
+      {
+       "name": "Object_586",
+       "role": "other"
+      },
+      {
+       "name": "Object_600",
+       "role": "other"
+      },
+      {
+       "name": "Object_604",
+       "role": "other"
+      },
+      {
+       "name": "Object_610",
+       "role": "other"
+      },
+      {
+       "name": "Object_612",
+       "role": "other"
+      },
+      {
+       "name": "Object_614",
+       "role": "other"
+      },
+      {
+       "name": "Object_719",
+       "role": "other"
+      },
+      {
+       "name": "Object_721",
+       "role": "other"
+      },
+      {
+       "name": "Object_727",
+       "role": "other"
+      },
+      {
+       "name": "Object_731",
+       "role": "other"
+      },
+      {
+       "name": "Object_737",
+       "role": "other"
+      },
+      {
+       "name": "Object_747",
+       "role": "other"
+      },
+      {
+       "name": "Object_771",
+       "role": "other"
+      },
+      {
+       "name": "Object_789",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.031,
+       0.033,
+       -2.239
+      ],
+      "max": [
+       1.032,
+       1.027,
+       2.236
+      ],
+      "size": [
+       2.063,
+       0.994,
+       4.476
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.53,
+       -0.001
+      ]
+     },
+     "sha256": "751a0b7ab88b0783ca6e503dcfd3b6faff7a3ddac67257c26df30f40d20288f1"
     }
    ]
   },

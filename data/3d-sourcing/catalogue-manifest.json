@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 104,
+ "count": 105,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -25078,6 +25078,479 @@
       ]
      },
      "sha256": "751a0b7ab88b0783ca6e503dcfd3b6faff7a3ddac67257c26df30f40d20288f1"
+    }
+   ]
+  },
+  {
+   "id": "lamborghini-urus--old",
+   "kind": "vehicle",
+   "car": "Lamborghini Urus",
+   "tier": "main",
+   "generation": "old",
+   "years": "2019-2019",
+   "generationSource": "source page: \"2019_lamborghini_urus_performante (1) The 2019 Lamborghini Urus is a high-performance luxury SUV with a twin-turbo 4.0-liter V8 engine producing 641 horsepower,\"",
+   "render": "renders/lamborghini-urus--old_hero.jpg",
+   "interiorRender": "renders/lamborghini-urus--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/945379c30a674b77a3ebc31ae249669c",
+   "sha256": "c74313d89cdbd31123ff6e6e607962ecc1d671eca6bc0a1eb3b1349ef726350e",
+   "full": {
+    "file": "lamborghini-urus--old.full.glb",
+    "bytes": 9675548,
+    "sha256": "c74313d89cdbd31123ff6e6e607962ecc1d671eca6bc0a1eb3b1349ef726350e"
+   },
+   "attribution": "\"2019_lamborghini_urus_performante (1)\" (https://sketchfab.com/models/945379c30a674b77a3ebc31ae249669c) by akamujoshua, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "945379c30a674b77a3ebc31ae249669c",
+    "url": "https://sketchfab.com/models/945379c30a674b77a3ebc31ae249669c",
+    "author": "akamujoshua",
+    "name": "2019_lamborghini_urus_performante (1)",
+    "bytes": 9675548,
+    "triangles": 241939,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "lamborghini-urus--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-urus--old.high.glb",
+     "bytes": 2719344,
+     "triangles": 120863,
+     "sourceTriangles": 241939,
+     "primitives": 28,
+     "nodes": [
+      {
+       "name": "Object_0",
+       "role": "other"
+      },
+      {
+       "name": "Object_1",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.975,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.975,
+       1.471,
+       2.25
+      ],
+      "size": [
+       1.951,
+       1.471,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.735,
+       0
+      ]
+     },
+     "sha256": "4580e61b41f0a1bdde19e408584c2d2d98681954456259191d3438f0a1337599"
+    },
+    {
+     "level": 1,
+     "file": "lamborghini-urus--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-urus--old.medium.glb",
+     "bytes": 1327908,
+     "triangles": 42379,
+     "sourceTriangles": 120863,
+     "primitives": 28,
+     "nodes": [
+      {
+       "name": "Object_0",
+       "role": "other"
+      },
+      {
+       "name": "Object_1",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.975,
+       0.022,
+       -2.248
+      ],
+      "max": [
+       0.975,
+       1.471,
+       2.25
+      ],
+      "size": [
+       1.951,
+       1.449,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.746,
+       0.001
+      ]
+     },
+     "sha256": "1282dedc8083e3cec23c1c310ec5dd0a0ed6b6fdc49f1e0daaf6404b270c58e5"
+    },
+    {
+     "level": 2,
+     "file": "lamborghini-urus--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-urus--old.low.glb",
+     "bytes": 1008808,
+     "triangles": 29946,
+     "sourceTriangles": 42379,
+     "primitives": 26,
+     "nodes": [
+      {
+       "name": "Object_0",
+       "role": "other"
+      },
+      {
+       "name": "Object_1",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.975,
+       0,
+       -2.249
+      ],
+      "max": [
+       0.975,
+       1.442,
+       2.249
+      ],
+      "size": [
+       1.951,
+       1.442,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.721,
+       0
+      ]
+     },
+     "sha256": "0b76295e3541a56f9561250ef0f08a2b6f49cc1cedc25e5a12205103e086504d"
     }
    ]
   },

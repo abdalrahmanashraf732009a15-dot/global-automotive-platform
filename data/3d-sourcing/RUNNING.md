@@ -78,3 +78,11 @@ Working dir: `/home/sandbox/work/3d` (workspace box). Repo clone: `/home/sandbox
   `node fixscale.mjs` wraps any LOD whose longest side is not 4.5 m in one node carrying the correction.
 - Order of a full rebuild: node lods.mjs -> copy models/*.glb into stage/public/models -> node stage/scripts/gen-asset-manifest.mjs
   -> node fixscale.mjs -> regenerate the generator manifest -> node manifest.mjs -> report/notfound/stats.
+
+## Open item: duplicate generation within one car (next run)
+6 cars now carry 2+ accepted slots. Two are legitimate (Chevrolet Silverado GMT900 vs T1; Skoda Octavia 2009 vs 2019). Four are the same generation twice and one of each pair must be reopened:
+- toyota-fortuner--old (AN50/AN60 2013) vs toyota-fortuner--old-a (SW4 2015) - SW4 is the same body.
+- porsche-cayenne--new (2022 Turbo GT) vs porsche-cayenne--gen3 (2022 Turbo GT) - same model, different uid.
+- porsche-macan--single (Macan I facelift 2022 GTS) vs porsche-macan--single-a (2020 Macan) - same generation.
+- mitsubishi-eclipse-cross--single (GK facelift) vs --single-a (2024 GLX) - same generation.
+Rule to apply: for one carId, keep the slot whose source states the more specific generation (chassis code in title/desc) and reopen the other with the reason "duplicate generation: same generation as <kept slot>".

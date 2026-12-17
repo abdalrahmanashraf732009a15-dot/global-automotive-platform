@@ -1,8 +1,8 @@
 # Not found / rejected
 
-Generated 2026-12-17T10:31:35.562Z
+Generated 2026-12-17T10:41:41.798Z
 
-138 rows
+143 rows
 
 ## Alfa Romeo 156 — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
@@ -26,6 +26,12 @@ Generated 2026-12-17T10:31:35.562Z
 - reason: no textured model within the 60 MB cap (1 geometry-only, 0 over the cap)
 - screened out before download: 1 geometry-only, 0 over the 60 MB cap
 - pages reviewed: https://sketchfab.com/search?type=models&q=Audi%20Q2&downloadable=true&sort_by=-likeCount
+
+## Audi Q3 — single (2014-2014)
+- reason: over the 8 MB compressed cap even at the lowest quality (32.6 MB)
+- candidates tried:
+  - 2014 Audi Q3: over the 8 MB compressed cap even at the lowest quality (32.6 MB)
+- pages reviewed: https://sketchfab.com/models/d95e025603c9449997be95048d10af68
 
 ## Audi Q4 e-tron — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
@@ -66,6 +72,18 @@ Generated 2026-12-17T10:31:35.562Z
   - 2026 BMW X3: over the 60 MB raw cap (78 MB)
   - 2024 BMW X3 M40i: generation mismatch: source is G08 LCI M40i (2021-2024) - المصدر G08 M40i وهو نفس جيل الـ2020 المقبول، والصف الجديد عايز G45
 - pages reviewed: https://sketchfab.com/models/73212a0045524ca0804b82b813847a94 , https://sketchfab.com/models/e8ed970ecc75468ebc0e2f34c42d9648
+
+## BMW X5 — old (2009-2009)
+- reason: over the 8 MB compressed cap even at the lowest quality (13.1 MB)
+- candidates tried:
+  - 2009 BMW X5 XDrive 4.8i: over the 8 MB compressed cap even at the lowest quality (13.1 MB)
+- pages reviewed: https://sketchfab.com/models/08b867223842444baaf88bd442991c5f
+
+## BMW X5 — new (2020-2020)
+- reason: over the 8 MB compressed cap even at the lowest quality (9.2 MB)
+- candidates tried:
+  - 2020 BMW X5 M Competition: over the 8 MB compressed cap even at the lowest quality (9.2 MB)
+- pages reviewed: https://sketchfab.com/models/9b211d525797457e988c903f67d0b753
 
 ## BYD Han — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
@@ -469,6 +487,12 @@ Generated 2026-12-17T10:31:35.562Z
 - reason: generation ambiguous: 5 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Porsche%20959&downloadable=true&sort_by=-likeCount
 
+## Porsche Cayenne — old (2002-2002)
+- reason: all 1 tried candidates failed the four rules
+- candidates tried:
+  - Porsche Cayenne MK1 2002-2010: no interior visible through the glass (mean 0.93, std 0.035)
+- pages reviewed: https://sketchfab.com/models/b88a3f72f26b4b7dab502145fe3ebe74
+
 ## Renault 12 — - 
 - reason: generation ambiguous: 2 candidates, none states its model year in the source name
 - screened out before download: 5 geometry-only, 2 over the 60 MB cap
@@ -596,6 +620,12 @@ Generated 2026-12-17T10:31:35.562Z
 ## Toyota Crown — - 
 - reason: generation ambiguous: 5 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Toyota%20Crown&downloadable=true&sort_by=-likeCount
+
+## Toyota Fortuner — new (2019-2022)
+- reason: over the 8 MB compressed cap even at the lowest quality (8.3 MB)
+- candidates tried:
+  - 2019 Toyota Fortuner: over the 8 MB compressed cap even at the lowest quality (8.3 MB)
+- pages reviewed: https://sketchfab.com/models/3d9701bc2610466198f2cea996bd0fdc , https://sketchfab.com/models/e5956757c58146d2a00921aa17b7750f , https://sketchfab.com/models/d2fcf47de2114a88b529fb7b0c507d1b , https://sketchfab.com/models/32abd6b558a449bd928be5680c9a6a6f
 
 ## Toyota Land Cruiser 70 — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab

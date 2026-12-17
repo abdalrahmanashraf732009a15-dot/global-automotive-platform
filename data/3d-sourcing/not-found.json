@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T10:31:35.562Z",
- "count": 138,
+ "generated_at": "2026-12-17T10:41:41.798Z",
+ "count": 143,
  "rows": [
   {
    "car": "Ford F-Series",
@@ -183,6 +183,27 @@
     "https://sketchfab.com/search?type=models&q=Isuzu%20D-Max&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Toyota Fortuner",
+   "generation": "new",
+   "years": "2019-2022",
+   "status": "rejected",
+   "reason": "over the 8 MB compressed cap even at the lowest quality (8.3 MB)",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/3d9701bc2610466198f2cea996bd0fdc",
+    "https://sketchfab.com/models/e5956757c58146d2a00921aa17b7750f",
+    "https://sketchfab.com/models/d2fcf47de2114a88b529fb7b0c507d1b",
+    "https://sketchfab.com/models/32abd6b558a449bd928be5680c9a6a6f"
+   ],
+   "models": [
+    {
+     "name": "2019 Toyota Fortuner",
+     "reason": "over the 8 MB compressed cap even at the lowest quality (8.3 MB)",
+     "weight": true
+    }
+   ]
   },
   {
    "car": "Mitsubishi L200",
@@ -454,6 +475,24 @@
     {
      "name": "Seat Ibiza",
      "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    }
+   ]
+  },
+  {
+   "car": "Porsche Cayenne",
+   "generation": "old",
+   "years": "2002-2002",
+   "status": "rejected",
+   "reason": "all 1 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/b88a3f72f26b4b7dab502145fe3ebe74"
+   ],
+   "models": [
+    {
+     "name": "Porsche Cayenne MK1 2002-2010",
+     "reason": "no interior visible through the glass (mean 0.93, std 0.035)",
      "weight": false
     }
    ]
@@ -963,6 +1002,42 @@
    "models": []
   },
   {
+   "car": "BMW X5",
+   "generation": "old",
+   "years": "2009-2009",
+   "status": "rejected",
+   "reason": "over the 8 MB compressed cap even at the lowest quality (13.1 MB)",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/08b867223842444baaf88bd442991c5f"
+   ],
+   "models": [
+    {
+     "name": "2009 BMW X5 XDrive 4.8i",
+     "reason": "over the 8 MB compressed cap even at the lowest quality (13.1 MB)",
+     "weight": true
+    }
+   ]
+  },
+  {
+   "car": "BMW X5",
+   "generation": "new",
+   "years": "2020-2020",
+   "status": "rejected",
+   "reason": "over the 8 MB compressed cap even at the lowest quality (9.2 MB)",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/9b211d525797457e988c903f67d0b753"
+   ],
+   "models": [
+    {
+     "name": "2020 BMW X5 M Competition",
+     "reason": "over the 8 MB compressed cap even at the lowest quality (9.2 MB)",
+     "weight": true
+    }
+   ]
+  },
+  {
    "car": "BMW i5",
    "generation": "-",
    "years": "-",
@@ -1042,6 +1117,24 @@
     "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20300SL&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Audi Q3",
+   "generation": "single",
+   "years": "2014-2014",
+   "status": "rejected",
+   "reason": "over the 8 MB compressed cap even at the lowest quality (32.6 MB)",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/d95e025603c9449997be95048d10af68"
+   ],
+   "models": [
+    {
+     "name": "2014 Audi Q3",
+     "reason": "over the 8 MB compressed cap even at the lowest quality (32.6 MB)",
+     "weight": true
+    }
+   ]
   },
   {
    "car": "Audi Q2",

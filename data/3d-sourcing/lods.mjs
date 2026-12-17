@@ -113,6 +113,12 @@ async function build(src, outDir, name) {
       const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder, 'meshopt.decoder': MeshoptDecoder });
       const doc = await io.read(input);
       const before = tris(doc);
+      // the simplifier only handles triangle lists: drop point/line primitives first
+      for (const mesh of doc.getRoot().listMeshes()) {
+        for (const prim of mesh.listPrimitives()) {
+          if (prim.getMode() !== 4) mesh.removePrimitive(prim);
+        }
+      }
       await doc.transform(dedup(), flatten(), join(), weld());
       if (level === 0) scaleModel(doc);   // lower levels are built from an already-scaled LOD
       await doc.transform(center({ pivot: 'below' }),

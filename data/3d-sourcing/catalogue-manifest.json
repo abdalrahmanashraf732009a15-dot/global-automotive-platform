@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 52,
+ "count": 53,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -19701,6 +19701,417 @@
       ]
      },
      "sha256": "3e5e756202601c5f5f48a065e57872af33694ba63a0f56a89e7e1df88316e992"
+    }
+   ]
+  },
+  {
+   "id": "volkswagen-jetta--single",
+   "kind": "vehicle",
+   "car": "Volkswagen Jetta",
+   "make": "volkswagen",
+   "model": "Jetta",
+   "tier": "main",
+   "generation": "verified-2019",
+   "years": "2019-2019",
+   "generationSource": "source page: \"2019 Volkswagen Jetta The 2019 Volkswagen Jetta is an entry-level compact family car launched by FAW-Volkswagen. Focusing on ultimate reliability and affordable\"",
+   "render": "renders/volkswagen-jetta--single_hero.jpg",
+   "interiorRender": "renders/volkswagen-jetta--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/6105aed8d2064c83bb268f145a66c6fa",
+   "sha256": "984826c20731165c854f5114cc6e2d2f793b233c1afce52df57fcc7e9a92763f",
+   "full": {
+    "file": "volkswagen-jetta--single.full.glb",
+    "bytes": 24115972,
+    "sha256": "984826c20731165c854f5114cc6e2d2f793b233c1afce52df57fcc7e9a92763f"
+   },
+   "attribution": "\"2019 Volkswagen Jetta\" (https://sketchfab.com/models/6105aed8d2064c83bb268f145a66c6fa) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "6105aed8d2064c83bb268f145a66c6fa",
+    "url": "https://sketchfab.com/models/6105aed8d2064c83bb268f145a66c6fa",
+    "author": "tangwang920",
+    "name": "2019 Volkswagen Jetta",
+    "bytes": 24949732,
+    "triangles": 376518,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "volkswagen-jetta--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/volkswagen-jetta--single.high.glb",
+     "bytes": 5325756,
+     "triangles": 191554,
+     "sourceTriangles": 376518,
+     "primitives": 22,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_137",
+       "role": "other"
+      },
+      {
+       "name": "Object_146",
+       "role": "other"
+      },
+      {
+       "name": "Object_149",
+       "role": "other"
+      },
+      {
+       "name": "Object_151",
+       "role": "other"
+      },
+      {
+       "name": "Object_186",
+       "role": "other"
+      },
+      {
+       "name": "Object_189",
+       "role": "other"
+      },
+      {
+       "name": "Object_227",
+       "role": "other"
+      },
+      {
+       "name": "Object_230",
+       "role": "other"
+      },
+      {
+       "name": "Object_239",
+       "role": "other"
+      },
+      {
+       "name": "Object_253",
+       "role": "other"
+      },
+      {
+       "name": "Object_265",
+       "role": "other"
+      },
+      {
+       "name": "Object_267",
+       "role": "other"
+      },
+      {
+       "name": "Object_282",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.987,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.988,
+       1.358,
+       2.25
+      ],
+      "size": [
+       1.975,
+       1.358,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.679,
+       0
+      ]
+     },
+     "sha256": "70d60ae4270738485f6396f56289cb1d4454d63c19790501436f1578eda2e98e"
+    },
+    {
+     "level": 1,
+     "file": "volkswagen-jetta--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/volkswagen-jetta--single.medium.glb",
+     "bytes": 2567180,
+     "triangles": 71340,
+     "sourceTriangles": 191554,
+     "primitives": 22,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_137",
+       "role": "other"
+      },
+      {
+       "name": "Object_146",
+       "role": "other"
+      },
+      {
+       "name": "Object_149",
+       "role": "other"
+      },
+      {
+       "name": "Object_151",
+       "role": "other"
+      },
+      {
+       "name": "Object_186",
+       "role": "other"
+      },
+      {
+       "name": "Object_189",
+       "role": "other"
+      },
+      {
+       "name": "Object_227",
+       "role": "other"
+      },
+      {
+       "name": "Object_230",
+       "role": "other"
+      },
+      {
+       "name": "Object_239",
+       "role": "other"
+      },
+      {
+       "name": "Object_253",
+       "role": "other"
+      },
+      {
+       "name": "Object_265",
+       "role": "other"
+      },
+      {
+       "name": "Object_267",
+       "role": "other"
+      },
+      {
+       "name": "Object_282",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.987,
+       0.08,
+       -2.25
+      ],
+      "max": [
+       0.987,
+       1.358,
+       2.25
+      ],
+      "size": [
+       1.975,
+       1.277,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.719,
+       0
+      ]
+     },
+     "sha256": "9e4b24c591efff50061bd21ab271d49074c6b88c97dc7640ba1c8764ac9ab2cf"
+    },
+    {
+     "level": 2,
+     "file": "volkswagen-jetta--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/volkswagen-jetta--single.low.glb",
+     "bytes": 1585116,
+     "triangles": 35234,
+     "sourceTriangles": 71340,
+     "primitives": 22,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_137",
+       "role": "other"
+      },
+      {
+       "name": "Object_146",
+       "role": "other"
+      },
+      {
+       "name": "Object_149",
+       "role": "other"
+      },
+      {
+       "name": "Object_151",
+       "role": "other"
+      },
+      {
+       "name": "Object_186",
+       "role": "other"
+      },
+      {
+       "name": "Object_189",
+       "role": "other"
+      },
+      {
+       "name": "Object_227",
+       "role": "other"
+      },
+      {
+       "name": "Object_230",
+       "role": "other"
+      },
+      {
+       "name": "Object_239",
+       "role": "other"
+      },
+      {
+       "name": "Object_253",
+       "role": "other"
+      },
+      {
+       "name": "Object_265",
+       "role": "other"
+      },
+      {
+       "name": "Object_267",
+       "role": "other"
+      },
+      {
+       "name": "Object_282",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.987,
+       0,
+       -2.233
+      ],
+      "max": [
+       0.987,
+       1.255,
+       2.238
+      ],
+      "size": [
+       1.975,
+       1.255,
+       4.471
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.627,
+       0.002
+      ]
+     },
+     "sha256": "12fcbd4fa9bbe07af8fc366d3ff07d06f7085db8bdf472fef6174bdf7ab48a4a"
     }
    ]
   },

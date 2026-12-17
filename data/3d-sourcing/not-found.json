@@ -1951,6 +1951,32 @@
   "search": "https://sketchfab.com/search?type=models&q=Ford%20Focus&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Jeep Renegade",
+  "id": "jeep-renegade",
+  "tier": "main",
+  "rank": 327,
+  "egyptRank": 123,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 11,
+   "textured": 8,
+   "dated": 8,
+   "underCap": 10
+  },
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2021 Jeep Renegade",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (14.1 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Jeep%20Renegade&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Jeep Wagoneer",
   "id": "jeep-wagoneer",
   "tier": "main",

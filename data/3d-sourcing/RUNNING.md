@@ -106,3 +106,12 @@ The name, generation and geometry gates cannot see a rally wing, a livery, green
 mesh that renders as a box. Every batch of new accepts gets a contact sheet of the hero renders and a
 visual pass before the manifest is pushed; anything that is not a stock car is rejected with the reason
 in rejectLog and the slot reopened. Observed rate: roughly one in three new accepts fails this pass.
+
+## Gates now live (all before a download call except the render audit)
+name mismatch for numeric model names (Peugeot 2008 vs "2008 Peugeot 307"); modification/game-rip words
+in the source text (tuned, widebody, livery, forza, gta...); generation gate (chassis code in the row must
+appear on the source page, or the source year must sit inside the slot window, no slack for windows <= 3
+years); long-wheelbase bodies; duplicate generation within one car (source years within 4 years of an
+accepted slot); rigged/animated models; flat scene / non-car-shaped bounding box; component names.
+After download: texture count, triangle floor, livery names in the mesh, render stats, 8 MB shipped cap.
+After render: the contact-sheet audit.

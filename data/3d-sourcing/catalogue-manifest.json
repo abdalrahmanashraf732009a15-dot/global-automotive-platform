@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 43,
+ "count": 46,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -12761,6 +12761,466 @@
    ]
   },
   {
+   "id": "suzuki-alto--single",
+   "kind": "vehicle",
+   "car": "Suzuki Alto",
+   "tier": "main",
+   "generation": "single",
+   "years": "2000-2020",
+   "generationSource": "source page: \"2020 Maruti Suzuki Alto 800 **NoAI: This model may not be used in datasets for, in the development of, or as inputs to generative AI programs.** 2020 Maruti Suz\"",
+   "render": "renders/suzuki-alto--single_hero.jpg",
+   "interiorRender": "renders/suzuki-alto--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/dad66ee4a05a4f51bd0b9bf64ba6d4ef",
+   "sha256": "977074d6e7b5390279ec1091fb39cae2c12e5505e4b1e976c601d7befd06908a",
+   "full": {
+    "file": "suzuki-alto--single.full.glb",
+    "bytes": 24191540,
+    "sha256": "977074d6e7b5390279ec1091fb39cae2c12e5505e4b1e976c601d7befd06908a"
+   },
+   "attribution": "\"2020 Maruti Suzuki Alto 800\" (https://sketchfab.com/models/dad66ee4a05a4f51bd0b9bf64ba6d4ef) by BHP3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "dad66ee4a05a4f51bd0b9bf64ba6d4ef",
+    "url": "https://sketchfab.com/models/dad66ee4a05a4f51bd0b9bf64ba6d4ef",
+    "author": "BHP3D",
+    "name": "2020 Maruti Suzuki Alto 800",
+    "bytes": 24191540,
+    "triangles": 633954,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "suzuki-alto--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/suzuki-alto--single.high.glb",
+     "bytes": 6415396,
+     "triangles": 315860,
+     "sourceTriangles": 633954,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "chassis_chassis.3_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_chassis.2_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_primary_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_glass.001_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_dash.4_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_third_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_chass.1_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_mate.2_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_seat1.1_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_seat1.2_0",
+       "role": "other"
+      },
+      {
+       "name": "dash_dash.5_0",
+       "role": "other"
+      },
+      {
+       "name": "dash_dash.3_0",
+       "role": "other"
+      },
+      {
+       "name": "mate_mate.9_0",
+       "role": "other"
+      },
+      {
+       "name": "mate_mate.4_0",
+       "role": "other"
+      },
+      {
+       "name": "mate_mate.8_0",
+       "role": "other"
+      },
+      {
+       "name": "dore_dore2.1_0",
+       "role": "other"
+      },
+      {
+       "name": "steering_steering.3_0",
+       "role": "other"
+      },
+      {
+       "name": "steering_steering.1_0",
+       "role": "other"
+      },
+      {
+       "name": "LIGHT_left front light_0",
+       "role": "other"
+      },
+      {
+       "name": "glass_glass.002_0",
+       "role": "glass"
+      },
+      {
+       "name": "glass_glass.3_0",
+       "role": "glass"
+      },
+      {
+       "name": "wheel_wheel.4_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_wheel.5_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_wheel.2_0",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.149,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.149,
+       1.987,
+       2.25
+      ],
+      "size": [
+       2.298,
+       1.987,
+       4.5
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       -0.003,
+       0.334,
+       0.105
+      ],
+      "focus": [
+       0,
+       0.993,
+       0
+      ]
+     },
+     "sha256": "69e9571d6a313f8bf18e2a6b2bb9c0d02145481c355b648654bfa1111bf327cd"
+    },
+    {
+     "level": 1,
+     "file": "suzuki-alto--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/suzuki-alto--single.medium.glb",
+     "bytes": 2711064,
+     "triangles": 95024,
+     "sourceTriangles": 315860,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "chassis_chassis.3_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_chassis.2_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_primary_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_glass.001_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_dash.4_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_third_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_chass.1_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_mate.2_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_seat1.1_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_seat1.2_0",
+       "role": "other"
+      },
+      {
+       "name": "dash_dash.5_0",
+       "role": "other"
+      },
+      {
+       "name": "dash_dash.3_0",
+       "role": "other"
+      },
+      {
+       "name": "mate_mate.9_0",
+       "role": "other"
+      },
+      {
+       "name": "mate_mate.4_0",
+       "role": "other"
+      },
+      {
+       "name": "mate_mate.8_0",
+       "role": "other"
+      },
+      {
+       "name": "dore_dore2.1_0",
+       "role": "other"
+      },
+      {
+       "name": "steering_steering.3_0",
+       "role": "other"
+      },
+      {
+       "name": "steering_steering.1_0",
+       "role": "other"
+      },
+      {
+       "name": "LIGHT_left front light_0",
+       "role": "other"
+      },
+      {
+       "name": "glass_glass.002_0",
+       "role": "glass"
+      },
+      {
+       "name": "glass_glass.3_0",
+       "role": "glass"
+      },
+      {
+       "name": "wheel_wheel.4_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_wheel.5_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_wheel.2_0",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.147,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.147,
+       1.985,
+       2.249
+      ],
+      "size": [
+       2.295,
+       1.985,
+       4.499
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       -0.003,
+       0.334,
+       0.105
+      ],
+      "focus": [
+       0,
+       0.993,
+       -0.001
+      ]
+     },
+     "sha256": "ecbdde8ed60ca70e5e9bbb19791a39652acbf5a08748912600cb3f5ad81140b8"
+    },
+    {
+     "level": 2,
+     "file": "suzuki-alto--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/suzuki-alto--single.low.glb",
+     "bytes": 1269100,
+     "triangles": 32390,
+     "sourceTriangles": 95024,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "chassis_chassis.3_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_chassis.2_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_primary_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_glass.001_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_dash.4_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_third_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_chass.1_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_mate.2_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_seat1.1_0",
+       "role": "other"
+      },
+      {
+       "name": "chassis_seat1.2_0",
+       "role": "other"
+      },
+      {
+       "name": "dash_dash.5_0",
+       "role": "other"
+      },
+      {
+       "name": "dash_dash.3_0",
+       "role": "other"
+      },
+      {
+       "name": "mate_mate.9_0",
+       "role": "other"
+      },
+      {
+       "name": "mate_mate.4_0",
+       "role": "other"
+      },
+      {
+       "name": "mate_mate.8_0",
+       "role": "other"
+      },
+      {
+       "name": "dore_dore2.1_0",
+       "role": "other"
+      },
+      {
+       "name": "steering_steering.3_0",
+       "role": "other"
+      },
+      {
+       "name": "steering_steering.1_0",
+       "role": "other"
+      },
+      {
+       "name": "LIGHT_left front light_0",
+       "role": "other"
+      },
+      {
+       "name": "glass_glass.002_0",
+       "role": "glass"
+      },
+      {
+       "name": "glass_glass.3_0",
+       "role": "glass"
+      },
+      {
+       "name": "wheel_wheel.4_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_wheel.5_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_wheel.2_0",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.118,
+       0.021,
+       -2.249
+      ],
+      "max": [
+       1.124,
+       1.981,
+       2.245
+      ],
+      "size": [
+       2.242,
+       1.96,
+       4.495
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       -0.003,
+       0.334,
+       0.106
+      ],
+      "focus": [
+       0.003,
+       1.001,
+       -0.002
+      ]
+     },
+     "sha256": "6777f5f18d88e2da3d90a2212e359f93f7f60756e790700f80683820d5f32599"
+    }
+   ]
+  },
+  {
    "id": "kia-sorento--new",
    "kind": "vehicle",
    "car": "Kia Sorento",
@@ -19531,6 +19991,584 @@
       ]
      },
      "sha256": "dbf36857754c389cf80faec4dc3ff3377efd54cca0c83b744cd54947265b6866"
+    }
+   ]
+  },
+  {
+   "id": "skoda-superb--old",
+   "kind": "vehicle",
+   "car": "Skoda Superb",
+   "tier": "main",
+   "generation": "MK1",
+   "years": "2001-2008",
+   "generationSource": "source page: \"Skoda Superb MK1 2001 − 2008  \"",
+   "render": "renders/skoda-superb--old_hero.jpg",
+   "interiorRender": "renders/skoda-superb--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/1e40a5b9063847cf876ea4eb62c08e19",
+   "sha256": "bc9668c2b2efe3477456f1ac6d3a97e8d7ff76b5a5ff6b55741557f5d47937e3",
+   "full": {
+    "file": "skoda-superb--old.full.glb",
+    "bytes": 4378980,
+    "sha256": "bc9668c2b2efe3477456f1ac6d3a97e8d7ff76b5a5ff6b55741557f5d47937e3"
+   },
+   "attribution": "\"Skoda Superb MK1 2001 − 2008\" (https://sketchfab.com/models/1e40a5b9063847cf876ea4eb62c08e19) by szymonpasterczyk, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "1e40a5b9063847cf876ea4eb62c08e19",
+    "url": "https://sketchfab.com/models/1e40a5b9063847cf876ea4eb62c08e19",
+    "author": "szymonpasterczyk",
+    "name": "Skoda Superb MK1 2001 − 2008",
+    "bytes": 6822160,
+    "triangles": 97530,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "skoda-superb--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-superb--old.high.glb",
+     "bytes": 985440,
+     "triangles": 48749,
+     "sourceTriangles": 97530,
+     "primitives": 10,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      },
+      {
+       "name": "Object_109",
+       "role": "other"
+      },
+      {
+       "name": "Object_111",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.879,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.879,
+       1.608,
+       2.25
+      ],
+      "size": [
+       1.758,
+       1.608,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.804,
+       0
+      ]
+     },
+     "sha256": "b951588931e50c0dbc3aed0b52c3654d662fb299bd830bd09da80e443e00befc"
+    },
+    {
+     "level": 1,
+     "file": "skoda-superb--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-superb--old.medium.glb",
+     "bytes": 373704,
+     "triangles": 14598,
+     "sourceTriangles": 48749,
+     "primitives": 10,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      },
+      {
+       "name": "Object_109",
+       "role": "other"
+      },
+      {
+       "name": "Object_111",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.877,
+       0.004,
+       -2.25
+      ],
+      "max": [
+       0.877,
+       1.595,
+       2.249
+      ],
+      "size": [
+       1.753,
+       1.591,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.799,
+       -0.001
+      ]
+     },
+     "sha256": "6f84801a4d005c7b97cd85e12f8ae28f56ed9e70a4ce82afa872d76e94904756"
+    },
+    {
+     "level": 2,
+     "file": "skoda-superb--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-superb--old.low.glb",
+     "bytes": 96496,
+     "triangles": 2344,
+     "sourceTriangles": 14598,
+     "primitives": 10,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      },
+      {
+       "name": "Object_109",
+       "role": "other"
+      },
+      {
+       "name": "Object_111",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.894,
+       0.063,
+       -2.244
+      ],
+      "max": [
+       0.896,
+       1.449,
+       2.256
+      ],
+      "size": [
+       1.79,
+       1.386,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.001,
+       0.756,
+       0.006
+      ]
+     },
+     "sha256": "7a49a7fb3d58f90df2a5a1f13177ab441ba50b3d13c12d67805d85773d2cca17"
+    }
+   ]
+  },
+  {
+   "id": "skoda-superb--new",
+   "kind": "vehicle",
+   "car": "Skoda Superb",
+   "tier": "main",
+   "generation": "PL45",
+   "years": "2001-2015",
+   "generationSource": "source page: \"2009 Skoda Superb **NoAI: This model may not be used in datasets for, in the development of, or as inputs to generative AI programs.** 2009 Skoda Superb exporte\"",
+   "render": "renders/skoda-superb--new_hero.jpg",
+   "interiorRender": "renders/skoda-superb--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/53dfe733a62a4a419a7e50ae1f58b54f",
+   "sha256": "7f078f5bed38c35c8c7b96af123ec30b654d1166ae265a8a9aa04628ef3af55a",
+   "full": {
+    "file": "skoda-superb--new.full.glb",
+    "bytes": 23628196,
+    "sha256": "7f078f5bed38c35c8c7b96af123ec30b654d1166ae265a8a9aa04628ef3af55a"
+   },
+   "attribution": "\"2009 Skoda Superb\" (https://sketchfab.com/models/53dfe733a62a4a419a7e50ae1f58b54f) by BHP3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "53dfe733a62a4a419a7e50ae1f58b54f",
+    "url": "https://sketchfab.com/models/53dfe733a62a4a419a7e50ae1f58b54f",
+    "author": "BHP3D",
+    "name": "2009 Skoda Superb",
+    "bytes": 23628196,
+    "triangles": 593699,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "skoda-superb--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-superb--new.high.glb",
+     "bytes": 5005884,
+     "triangles": 297357,
+     "sourceTriangles": 593699,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "visut_primary_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.1_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.3_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.2_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.4_0",
+       "role": "other"
+      },
+      {
+       "name": "door_rf_ok_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_primary_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_bump_front_ok.1_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.3_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.1_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.0_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.2_0",
+       "role": "other"
+      },
+      {
+       "name": "GLASS_glass.001_0",
+       "role": "glass"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.905,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.905,
+       1.362,
+       2.25
+      ],
+      "size": [
+       1.81,
+       1.362,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.681,
+       0
+      ]
+     },
+     "sha256": "8f07f3eabaabae09bb29423461f38d89c96a09e3f22a8dea2b878372277e4a8e"
+    },
+    {
+     "level": 1,
+     "file": "skoda-superb--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-superb--new.medium.glb",
+     "bytes": 2231224,
+     "triangles": 97572,
+     "sourceTriangles": 297357,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "visut_primary_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.1_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.3_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.2_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.4_0",
+       "role": "other"
+      },
+      {
+       "name": "door_rf_ok_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_primary_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_bump_front_ok.1_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.3_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.1_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.0_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.2_0",
+       "role": "other"
+      },
+      {
+       "name": "GLASS_glass.001_0",
+       "role": "glass"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.905,
+       0,
+       -2.249
+      ],
+      "max": [
+       0.905,
+       1.362,
+       2.25
+      ],
+      "size": [
+       1.81,
+       1.361,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.681,
+       0.001
+      ]
+     },
+     "sha256": "d2b7f02498c1e328c14d7d8660d000690afa0d69a90b54074e7a26d0c4e32111"
+    },
+    {
+     "level": 2,
+     "file": "skoda-superb--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/skoda-superb--new.low.glb",
+     "bytes": 1401888,
+     "triangles": 42506,
+     "sourceTriangles": 97572,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "visut_primary_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.1_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.3_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.2_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.4_0",
+       "role": "other"
+      },
+      {
+       "name": "door_rf_ok_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_primary_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_bump_front_ok.1_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_glass_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.3_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.1_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.0_0",
+       "role": "other"
+      },
+      {
+       "name": "IVIRZIVIR_IVIRZIVIR.2_0",
+       "role": "other"
+      },
+      {
+       "name": "GLASS_glass.001_0",
+       "role": "glass"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.904,
+       0,
+       -2.249
+      ],
+      "max": [
+       0.905,
+       1.361,
+       2.249
+      ],
+      "size": [
+       1.809,
+       1.361,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.681,
+       0
+      ]
+     },
+     "sha256": "a83d2e5d5a9309d7a110e1b416a7229d83a7f8113e58d036e4574459e626fcca"
     }
    ]
   },

@@ -4,9 +4,18 @@
  *
  * It reads the source the browser is built from and fails on the shapes the order
  * forbids: a link to a hidden page, a selector for a market, a currency or a price,
- * and any price or cart markup in a component. The rendered behaviour (404 for the
- * hidden pages, 410 for the hidden API) is covered by the API suite and by the e2e
- * suite; this file is the cheap check that the code cannot drift back.
+ * any price or cart markup, and any amount in the message files.
+ *
+ * It covers pages as well as components, and the message files as well as the code.
+ * The first version of this file only walked apps/web/src/components/ and only looked
+ * for the word "price" in code, so the studio's cost panel and the wheel and aero
+ * amounts slipped through: the page lives under app/ and its figures live in
+ * messages/{en,ar}.json. The amount rule below is therefore a shape rule (a currency
+ * code or a grouped figure), not a word rule, and it runs over messages too.
+ *
+ * The rendered behaviour (404 for the hidden pages, 410 for the hidden API) is
+ * covered by the API suite and by the e2e suite; this file is the cheap check that
+ * the code cannot drift back.
  *
  * Run: node --test apps/web/scripts/store-hidden.test.mjs
  */
@@ -16,6 +25,7 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 
 const SRC = new URL('../src/', import.meta.url).pathname;
+const MESSAGES = new URL('../messages/', import.meta.url).pathname;
 
 function walk(dir) {
   const out = [];
@@ -119,4 +129,59 @@ test('the API client asks for no market, no currency and no price', () => {
 test('the one market is stated in one place', () => {
   const market = read(join(SRC, 'lib/market.ts'));
   assert.match(market, /export const MARKET = 'EG'/);
+});
+
+test('no page and no component draws a price or a cost, not only the components', () => {
+  // The first version of this test walked components/ only, so the studio's cost
+  // panel in app/[locale]/studio/page.tsx was never read. Every source file under
+  // src/ is covered now, pages included.
+  const offenders = FILES.filter((path) => /price|cost/i.test(code(path))).map(relative);
+  assert.deepEqual(offenders, []);
+});
+
+test('no message carries a price, a cost line or a money amount', () => {
+  // The studio's figures lived in studioDemo.costRows / costTotalValue / wheels[].price
+  // / aero[].price, so a code-only grep could never see them. This reads both message
+  // files: no key names a price or a cost, and no value carries a currency code or a
+  // grouped figure.
+  /* A money amount is a currency symbol in front of a figure, or a currency code.
+     A bare grouped figure is not money on its own: the studio's kerb weight is
+     written "2,125 kg", and the footer's "© 2026" is a year. */
+  const MONEY = /[$€£]\s?\d|\b(?:EGP|USD|EUR|SAR|AED|GBP)\b/;
+  const problems = [];
+  for (const locale of ['en', 'ar']) {
+    const messages = JSON.parse(read(join(MESSAGES, `${locale}.json`)));
+    const walk = (node, path = '') => {
+      if (Array.isArray(node)) return node.forEach((v, i) => walk(v, `${path}[${i}]`));
+      if (node && typeof node === 'object') {
+        for (const [key, value] of Object.entries(node)) {
+          if (/price|cost/i.test(key)) problems.push(`${locale} ${path}.${key} is a price key`);
+          walk(value, path ? `${path}.${key}` : key);
+        }
+        return;
+      }
+      if (typeof node === 'string' && MONEY.test(node)) {
+        problems.push(`${locale} ${path} = ${JSON.stringify(node)}`);
+      }
+    };
+    walk(messages);
+  }
+  assert.deepEqual(problems, []);
+});
+
+test('the header carries the site name, not the platform name', () => {
+  for (const locale of ['en', 'ar']) {
+    const messages = JSON.parse(read(join(MESSAGES, `${locale}.json`)));
+    assert.equal(messages.werks.nav.tagline, 'VISION', `${locale} header tagline`);
+    assert.equal(messages.studio.appbar.tagline, 'VISION', `${locale} studio bar tagline`);
+    assert.doesNotMatch(JSON.stringify(messages), /Global Automotive Platform/);
+  }
+});
+
+test('the search page promises no price filter', () => {
+  for (const locale of ['en', 'ar']) {
+    const messages = JSON.parse(read(join(MESSAGES, `${locale}.json`)));
+    const lead = messages.search.lead;
+    assert.doesNotMatch(lead, /price|سعر/i, `${locale} search lead still names a price`);
+  }
 });

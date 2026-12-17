@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 89,
+ "count": 93,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -16657,6 +16657,475 @@
    ]
   },
   {
+   "id": "porsche-panamera--gen3",
+   "kind": "vehicle",
+   "car": "Porsche Panamera",
+   "tier": "main",
+   "generation": "gen3",
+   "years": "2021-2021",
+   "generationSource": "source page: \"2021 Porsche Panamera Turbo S Sport Turismo The 2021 Porsche Panamera Turbo S Sport Turismo is the ultimate performance flagship shooting brake version of the P\"",
+   "render": "renders/porsche-panamera--gen3_hero.jpg",
+   "interiorRender": "renders/porsche-panamera--gen3_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/721bc7fe884e403e8d40c06384f64cb7",
+   "sha256": "9e3b3e9d4c412709f19767f39c774cdd5eda1fce642b9d4d755c8eb48a13c7cb",
+   "full": {
+    "file": "porsche-panamera--gen3.full.glb",
+    "bytes": 16856740,
+    "sha256": "9e3b3e9d4c412709f19767f39c774cdd5eda1fce642b9d4d755c8eb48a13c7cb"
+   },
+   "attribution": "\"2021 Porsche Panamera Turbo S Sport Turismo\" (https://sketchfab.com/models/721bc7fe884e403e8d40c06384f64cb7) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "721bc7fe884e403e8d40c06384f64cb7",
+    "url": "https://sketchfab.com/models/721bc7fe884e403e8d40c06384f64cb7",
+    "author": "tangwang920",
+    "name": "2021 Porsche Panamera Turbo S Sport Turismo",
+    "bytes": 16856740,
+    "triangles": 241824,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "porsche-panamera--gen3.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-panamera--gen3.high.glb",
+     "bytes": 3832776,
+     "triangles": 120855,
+     "sourceTriangles": 241824,
+     "primitives": 28,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_74",
+       "role": "other"
+      },
+      {
+       "name": "Object_77",
+       "role": "other"
+      },
+      {
+       "name": "Object_82",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_1831",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.964,
+       0,
+       -2.248
+      ],
+      "max": [
+       0.964,
+       1.266,
+       2.248
+      ],
+      "size": [
+       1.928,
+       1.266,
+       4.496
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.633,
+       0
+      ]
+     },
+     "sha256": "eb46f67b5c000c934a537cc658442793c11764612de06b16a96feaaa806c1e61"
+    },
+    {
+     "level": 1,
+     "file": "porsche-panamera--gen3.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-panamera--gen3.medium.glb",
+     "bytes": 1673064,
+     "triangles": 36448,
+     "sourceTriangles": 120855,
+     "primitives": 28,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_74",
+       "role": "other"
+      },
+      {
+       "name": "Object_77",
+       "role": "other"
+      },
+      {
+       "name": "Object_82",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_1831",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.964,
+       0.002,
+       -2.248
+      ],
+      "max": [
+       0.962,
+       1.264,
+       2.247
+      ],
+      "size": [
+       1.927,
+       1.262,
+       4.495
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.633,
+       -0.001
+      ]
+     },
+     "sha256": "64037b01ddfc64a25e2847d170aa8c13e630336d6122fb04906401f483de4e35"
+    },
+    {
+     "level": 2,
+     "file": "porsche-panamera--gen3.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-panamera--gen3.low.glb",
+     "bytes": 959024,
+     "triangles": 16965,
+     "sourceTriangles": 36448,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_56",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_68",
+       "role": "other"
+      },
+      {
+       "name": "Object_74",
+       "role": "other"
+      },
+      {
+       "name": "Object_77",
+       "role": "other"
+      },
+      {
+       "name": "Object_82",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_94",
+       "role": "other"
+      },
+      {
+       "name": "Object_1831",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.961,
+       0,
+       -2.241
+      ],
+      "max": [
+       0.955,
+       1.262,
+       2.237
+      ],
+      "size": [
+       1.916,
+       1.262,
+       4.478
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.003,
+       0.631,
+       -0.002
+      ]
+     },
+     "sha256": "eb0a369435b90afd3ba0e69f85ccb08168aad17000bab9fc807852fa0ebfc9de"
+    }
+   ]
+  },
+  {
    "id": "porsche-cayenne--new",
    "kind": "vehicle",
    "car": "Porsche Cayenne",
@@ -18112,6 +18581,1469 @@
       ]
      },
      "sha256": "9649e4e0770a159970377a5c967b9108615f648d25bdfe4c231a0133fb4c2288"
+    }
+   ]
+  },
+  {
+   "id": "porsche-918-spyder--single",
+   "kind": "vehicle",
+   "car": "Porsche 918 Spyder",
+   "tier": "main",
+   "generation": "single",
+   "years": "2015-2015",
+   "generationSource": "source page: \"2015 Porsche 918 Spyder  \"",
+   "render": "renders/porsche-918-spyder--single_hero.jpg",
+   "interiorRender": "renders/porsche-918-spyder--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/e98b813802aa4658a54953ca8fa0d604",
+   "sha256": "9a2abec1d1bdf4f595508f81d3f02c6b6bb1eac5bf1c44d962aa239ccbbe83be",
+   "full": {
+    "file": "porsche-918-spyder--single.full.glb",
+    "bytes": 14404772,
+    "sha256": "9a2abec1d1bdf4f595508f81d3f02c6b6bb1eac5bf1c44d962aa239ccbbe83be"
+   },
+   "attribution": "\"2015 Porsche 918 Spyder\" (https://sketchfab.com/models/e98b813802aa4658a54953ca8fa0d604) by supercarmodels, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "e98b813802aa4658a54953ca8fa0d604",
+    "url": "https://sketchfab.com/models/e98b813802aa4658a54953ca8fa0d604",
+    "author": "supercarmodels",
+    "name": "2015 Porsche 918 Spyder",
+    "bytes": 14404772,
+    "triangles": 259671,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "porsche-918-spyder--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-918-spyder--single.high.glb",
+     "bytes": 3859888,
+     "triangles": 129787,
+     "sourceTriangles": 259671,
+     "primitives": 43,
+     "nodes": [
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_91",
+       "role": "other"
+      },
+      {
+       "name": "Object_97",
+       "role": "other"
+      },
+      {
+       "name": "Object_298",
+       "role": "other"
+      },
+      {
+       "name": "Object_574",
+       "role": "other"
+      },
+      {
+       "name": "Object_592",
+       "role": "other"
+      },
+      {
+       "name": "Object_598",
+       "role": "other"
+      },
+      {
+       "name": "Object_616",
+       "role": "other"
+      },
+      {
+       "name": "Object_619",
+       "role": "other"
+      },
+      {
+       "name": "Object_655",
+       "role": "other"
+      },
+      {
+       "name": "Object_667",
+       "role": "other"
+      },
+      {
+       "name": "Object_673",
+       "role": "other"
+      },
+      {
+       "name": "Object_706",
+       "role": "other"
+      },
+      {
+       "name": "Object_730",
+       "role": "other"
+      },
+      {
+       "name": "Object_751",
+       "role": "other"
+      },
+      {
+       "name": "Object_760",
+       "role": "other"
+      },
+      {
+       "name": "Object_775",
+       "role": "other"
+      },
+      {
+       "name": "Object_811",
+       "role": "other"
+      },
+      {
+       "name": "Object_841",
+       "role": "other"
+      },
+      {
+       "name": "Object_844",
+       "role": "other"
+      },
+      {
+       "name": "Object_868",
+       "role": "other"
+      },
+      {
+       "name": "Object_874",
+       "role": "other"
+      },
+      {
+       "name": "Object_904",
+       "role": "other"
+      },
+      {
+       "name": "Object_928",
+       "role": "other"
+      },
+      {
+       "name": "Object_931",
+       "role": "other"
+      },
+      {
+       "name": "Object_950",
+       "role": "other"
+      },
+      {
+       "name": "Object_956",
+       "role": "other"
+      },
+      {
+       "name": "Object_962",
+       "role": "other"
+      },
+      {
+       "name": "Object_965",
+       "role": "other"
+      },
+      {
+       "name": "Object_1026",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.996,
+       0,
+       -2.25
+      ],
+      "max": [
+       0.996,
+       1.143,
+       2.25
+      ],
+      "size": [
+       1.991,
+       1.143,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.572,
+       0
+      ]
+     },
+     "sha256": "8daaf834812a73bca342b731bdcd0fa0778bc5b43f11618e0daa425af7e09b54"
+    },
+    {
+     "level": 1,
+     "file": "porsche-918-spyder--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-918-spyder--single.medium.glb",
+     "bytes": 1787600,
+     "triangles": 42195,
+     "sourceTriangles": 129787,
+     "primitives": 43,
+     "nodes": [
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_91",
+       "role": "other"
+      },
+      {
+       "name": "Object_97",
+       "role": "other"
+      },
+      {
+       "name": "Object_298",
+       "role": "other"
+      },
+      {
+       "name": "Object_574",
+       "role": "other"
+      },
+      {
+       "name": "Object_592",
+       "role": "other"
+      },
+      {
+       "name": "Object_598",
+       "role": "other"
+      },
+      {
+       "name": "Object_616",
+       "role": "other"
+      },
+      {
+       "name": "Object_619",
+       "role": "other"
+      },
+      {
+       "name": "Object_655",
+       "role": "other"
+      },
+      {
+       "name": "Object_667",
+       "role": "other"
+      },
+      {
+       "name": "Object_673",
+       "role": "other"
+      },
+      {
+       "name": "Object_706",
+       "role": "other"
+      },
+      {
+       "name": "Object_730",
+       "role": "other"
+      },
+      {
+       "name": "Object_751",
+       "role": "other"
+      },
+      {
+       "name": "Object_760",
+       "role": "other"
+      },
+      {
+       "name": "Object_775",
+       "role": "other"
+      },
+      {
+       "name": "Object_811",
+       "role": "other"
+      },
+      {
+       "name": "Object_841",
+       "role": "other"
+      },
+      {
+       "name": "Object_844",
+       "role": "other"
+      },
+      {
+       "name": "Object_868",
+       "role": "other"
+      },
+      {
+       "name": "Object_874",
+       "role": "other"
+      },
+      {
+       "name": "Object_904",
+       "role": "other"
+      },
+      {
+       "name": "Object_928",
+       "role": "other"
+      },
+      {
+       "name": "Object_931",
+       "role": "other"
+      },
+      {
+       "name": "Object_950",
+       "role": "other"
+      },
+      {
+       "name": "Object_956",
+       "role": "other"
+      },
+      {
+       "name": "Object_962",
+       "role": "other"
+      },
+      {
+       "name": "Object_965",
+       "role": "other"
+      },
+      {
+       "name": "Object_1026",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.995,
+       0.001,
+       -2.248
+      ],
+      "max": [
+       0.995,
+       1.143,
+       2.25
+      ],
+      "size": [
+       1.99,
+       1.141,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.572,
+       0.001
+      ]
+     },
+     "sha256": "a4619dd8ab739bae8ced27dfd711882fba93507185e03b6443fa7a93eb81c95d"
+    },
+    {
+     "level": 2,
+     "file": "porsche-918-spyder--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-918-spyder--single.low.glb",
+     "bytes": 987800,
+     "triangles": 17814,
+     "sourceTriangles": 42195,
+     "primitives": 42,
+     "nodes": [
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_91",
+       "role": "other"
+      },
+      {
+       "name": "Object_97",
+       "role": "other"
+      },
+      {
+       "name": "Object_298",
+       "role": "other"
+      },
+      {
+       "name": "Object_574",
+       "role": "other"
+      },
+      {
+       "name": "Object_592",
+       "role": "other"
+      },
+      {
+       "name": "Object_598",
+       "role": "other"
+      },
+      {
+       "name": "Object_616",
+       "role": "other"
+      },
+      {
+       "name": "Object_619",
+       "role": "other"
+      },
+      {
+       "name": "Object_655",
+       "role": "other"
+      },
+      {
+       "name": "Object_667",
+       "role": "other"
+      },
+      {
+       "name": "Object_673",
+       "role": "other"
+      },
+      {
+       "name": "Object_706",
+       "role": "other"
+      },
+      {
+       "name": "Object_730",
+       "role": "other"
+      },
+      {
+       "name": "Object_751",
+       "role": "other"
+      },
+      {
+       "name": "Object_760",
+       "role": "other"
+      },
+      {
+       "name": "Object_775",
+       "role": "other"
+      },
+      {
+       "name": "Object_841",
+       "role": "other"
+      },
+      {
+       "name": "Object_844",
+       "role": "other"
+      },
+      {
+       "name": "Object_868",
+       "role": "other"
+      },
+      {
+       "name": "Object_874",
+       "role": "other"
+      },
+      {
+       "name": "Object_904",
+       "role": "other"
+      },
+      {
+       "name": "Object_928",
+       "role": "other"
+      },
+      {
+       "name": "Object_931",
+       "role": "other"
+      },
+      {
+       "name": "Object_950",
+       "role": "other"
+      },
+      {
+       "name": "Object_956",
+       "role": "other"
+      },
+      {
+       "name": "Object_962",
+       "role": "other"
+      },
+      {
+       "name": "Object_965",
+       "role": "other"
+      },
+      {
+       "name": "Object_1026",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.937,
+       0.028,
+       -2.234
+      ],
+      "max": [
+       0.981,
+       1.119,
+       2.248
+      ],
+      "size": [
+       1.919,
+       1.091,
+       4.482
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.022,
+       0.573,
+       0.007
+      ]
+     },
+     "sha256": "be01b752d5d8df93533e6e6d360e753f5233fdbf798720bbea5a8c09984ca877"
+    }
+   ]
+  },
+  {
+   "id": "porsche-carrera-gt--single",
+   "kind": "vehicle",
+   "car": "Porsche Carrera GT",
+   "tier": "main",
+   "generation": "single",
+   "years": "2004-2004",
+   "generationSource": "source page: \"2004_porsche_carrera_gt  porsche gt carrier 2004\"",
+   "render": "renders/porsche-carrera-gt--single_hero.jpg",
+   "interiorRender": "renders/porsche-carrera-gt--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/14ec85ebd11a4411bbe6cd723ae4ce6b",
+   "sha256": "91ff28d2ad00b4badfc8faeeec2156229fefebe9f39432466b17a7a799e424a9",
+   "full": {
+    "file": "porsche-carrera-gt--single.full.glb",
+    "bytes": 19047680,
+    "sha256": "91ff28d2ad00b4badfc8faeeec2156229fefebe9f39432466b17a7a799e424a9"
+   },
+   "attribution": "\"2004_porsche_carrera_gt\" (https://sketchfab.com/models/14ec85ebd11a4411bbe6cd723ae4ce6b) by huntrixhalo, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "14ec85ebd11a4411bbe6cd723ae4ce6b",
+    "url": "https://sketchfab.com/models/14ec85ebd11a4411bbe6cd723ae4ce6b",
+    "author": "huntrixhalo",
+    "name": "2004_porsche_carrera_gt",
+    "bytes": 19047680,
+    "triangles": 225217,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "porsche-carrera-gt--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-carrera-gt--single.high.glb",
+     "bytes": 4308768,
+     "triangles": 112573,
+     "sourceTriangles": 225217,
+     "primitives": 26,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      },
+      {
+       "name": "Object_104",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      },
+      {
+       "name": "Object_110",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_127",
+       "role": "other"
+      },
+      {
+       "name": "Object_133",
+       "role": "other"
+      },
+      {
+       "name": "Object_2335",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.976,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       0.976,
+       1.136,
+       2.25
+      ],
+      "size": [
+       1.952,
+       1.134,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.569,
+       0
+      ]
+     },
+     "sha256": "cae9a11569b5fea5d193414aaa3efcde3552dc3617db142b67615c6772ed4801"
+    },
+    {
+     "level": 1,
+     "file": "porsche-carrera-gt--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-carrera-gt--single.medium.glb",
+     "bytes": 1984620,
+     "triangles": 35389,
+     "sourceTriangles": 112573,
+     "primitives": 26,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      },
+      {
+       "name": "Object_104",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      },
+      {
+       "name": "Object_110",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_127",
+       "role": "other"
+      },
+      {
+       "name": "Object_133",
+       "role": "other"
+      },
+      {
+       "name": "Object_2335",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.972,
+       0.007,
+       -2.25
+      ],
+      "max": [
+       0.973,
+       1.127,
+       2.246
+      ],
+      "size": [
+       1.944,
+       1.12,
+       4.496
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.001,
+       0.567,
+       -0.002
+      ]
+     },
+     "sha256": "913ce36b03dbd7c7790008a97c46368cff4a529bd4cb1f5a7935214aa2996792"
+    },
+    {
+     "level": 2,
+     "file": "porsche-carrera-gt--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/porsche-carrera-gt--single.low.glb",
+     "bytes": 1235984,
+     "triangles": 19882,
+     "sourceTriangles": 35389,
+     "primitives": 22,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_90",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      },
+      {
+       "name": "Object_113",
+       "role": "other"
+      },
+      {
+       "name": "Object_116",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_127",
+       "role": "other"
+      },
+      {
+       "name": "Object_133",
+       "role": "other"
+      },
+      {
+       "name": "Object_2335",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.922,
+       0,
+       -2.245
+      ],
+      "max": [
+       0.921,
+       1.12,
+       2.244
+      ],
+      "size": [
+       1.843,
+       1.12,
+       4.489
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.56,
+       0
+      ]
+     },
+     "sha256": "39ecd1adb755c29580613511d262291917c62cb567c7c1d5649c63cc07a470fb"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-488-gtb--single",
+   "kind": "vehicle",
+   "car": "Ferrari 488 GTB",
+   "tier": "main",
+   "generation": "single",
+   "years": "2016-2016",
+   "generationSource": "source page: \"2016 Ferrari 488 GTB The 2016 Ferrari 488 GTB is a benchmark mid-engine supercar from Ferrari's 3.9T twin-turbo V8 era. As the successor to the 458 Italia, it c\"",
+   "render": "renders/ferrari-488-gtb--single_hero.jpg",
+   "interiorRender": "renders/ferrari-488-gtb--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/6ba24a73f3544957af9e117a4f492b37",
+   "sha256": "d7365d292f1f01d8fe0d5087c3d97c1e1991b971513154a48298766c4d6cafdc",
+   "full": {
+    "file": "ferrari-488-gtb--single.full.glb",
+    "bytes": 10503768,
+    "sha256": "d7365d292f1f01d8fe0d5087c3d97c1e1991b971513154a48298766c4d6cafdc"
+   },
+   "attribution": "\"2016 Ferrari 488 GTB\" (https://sketchfab.com/models/6ba24a73f3544957af9e117a4f492b37) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "6ba24a73f3544957af9e117a4f492b37",
+    "url": "https://sketchfab.com/models/6ba24a73f3544957af9e117a4f492b37",
+    "author": "tangwang920",
+    "name": "2016 Ferrari 488 GTB",
+    "bytes": 10503768,
+    "triangles": 94086,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ferrari-488-gtb--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-488-gtb--single.high.glb",
+     "bytes": 2018600,
+     "triangles": 47058,
+     "sourceTriangles": 94086,
+     "primitives": 19,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_76",
+       "role": "other"
+      },
+      {
+       "name": "Object_79",
+       "role": "other"
+      },
+      {
+       "name": "Object_82",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_92",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.11,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.11,
+       1.211,
+       2.249
+      ],
+      "size": [
+       2.219,
+       1.211,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.605,
+       0
+      ]
+     },
+     "sha256": "fbc31a503d97b2052986f81745ac24c3bb0b3abe1171a6744793d145eae44fc0"
+    },
+    {
+     "level": 1,
+     "file": "ferrari-488-gtb--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-488-gtb--single.medium.glb",
+     "bytes": 913372,
+     "triangles": 16809,
+     "sourceTriangles": 47058,
+     "primitives": 19,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_76",
+       "role": "other"
+      },
+      {
+       "name": "Object_79",
+       "role": "other"
+      },
+      {
+       "name": "Object_82",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_92",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.107,
+       0.003,
+       -2.235
+      ],
+      "max": [
+       1.109,
+       1.211,
+       2.25
+      ],
+      "size": [
+       2.217,
+       1.208,
+       4.485
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.001,
+       0.607,
+       0.007
+      ]
+     },
+     "sha256": "de1b04d2c23c70838548344d7b34558f666c54c046495c9d80e2069eeb0c7916"
+    },
+    {
+     "level": 2,
+     "file": "ferrari-488-gtb--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-488-gtb--single.low.glb",
+     "bytes": 526324,
+     "triangles": 9272,
+     "sourceTriangles": 16809,
+     "primitives": 17,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_76",
+       "role": "other"
+      },
+      {
+       "name": "Object_79",
+       "role": "other"
+      },
+      {
+       "name": "Object_82",
+       "role": "other"
+      },
+      {
+       "name": "Object_92",
+       "role": "other"
+      },
+      {
+       "name": "Object_96",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.986,
+       0.022,
+       -2.237
+      ],
+      "max": [
+       1.092,
+       1.168,
+       2.217
+      ],
+      "size": [
+       2.078,
+       1.145,
+       4.455
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.053,
+       0.595,
+       -0.01
+      ]
+     },
+     "sha256": "bcccec681072c8261e20d86d1d1a592bbdb8dbb5a3ad2f47b6417742a5f48843"
     }
    ]
   },

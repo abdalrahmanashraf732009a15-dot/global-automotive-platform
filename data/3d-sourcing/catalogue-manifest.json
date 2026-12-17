@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 93,
+ "count": 96,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -20044,6 +20044,1280 @@
       ]
      },
      "sha256": "bcccec681072c8261e20d86d1d1a592bbdb8dbb5a3ad2f47b6417742a5f48843"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-f8-tributo--single",
+   "kind": "vehicle",
+   "car": "Ferrari F8 Tributo",
+   "tier": "main",
+   "generation": "single",
+   "years": "2020-2020",
+   "generationSource": "source page: \"2020 Ferrari F8 Tributo No Same Car Not Same Car Toyota I am car ferrari ford\"",
+   "render": "renders/ferrari-f8-tributo--single_hero.jpg",
+   "interiorRender": "renders/ferrari-f8-tributo--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/56d8720a5c684938b2db317e986efebc",
+   "sha256": "a3ab08c777d8bb472be1b5b1074d3b7a5b9c3a16103816f5e13f3b1b9a785396",
+   "full": {
+    "file": "ferrari-f8-tributo--single.full.glb",
+    "bytes": 13974172,
+    "sha256": "a3ab08c777d8bb472be1b5b1074d3b7a5b9c3a16103816f5e13f3b1b9a785396"
+   },
+   "attribution": "\"2020 Ferrari F8 Tributo\" (https://sketchfab.com/models/56d8720a5c684938b2db317e986efebc) by homicivan53, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "56d8720a5c684938b2db317e986efebc",
+    "url": "https://sketchfab.com/models/56d8720a5c684938b2db317e986efebc",
+    "author": "homicivan53",
+    "name": "2020 Ferrari F8 Tributo",
+    "bytes": 13974172,
+    "triangles": 193695,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ferrari-f8-tributo--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-f8-tributo--single.high.glb",
+     "bytes": 3565876,
+     "triangles": 96798,
+     "sourceTriangles": 193695,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_1342",
+       "role": "other"
+      },
+      {
+       "name": "Object_1638",
+       "role": "other"
+      },
+      {
+       "name": "Object_1640",
+       "role": "other"
+      },
+      {
+       "name": "Object_1643",
+       "role": "other"
+      },
+      {
+       "name": "Object_1646",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.101,
+       0,
+       -2.248
+      ],
+      "max": [
+       1.101,
+       1.17,
+       2.248
+      ],
+      "size": [
+       2.203,
+       1.17,
+       4.496
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.585,
+       0
+      ]
+     },
+     "sha256": "2c895efb6bce1cd7654af37be5419e6eb072ae986b71e4c56f4012f7d3ee813d"
+    },
+    {
+     "level": 1,
+     "file": "ferrari-f8-tributo--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-f8-tributo--single.medium.glb",
+     "bytes": 1722640,
+     "triangles": 32109,
+     "sourceTriangles": 96798,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_1342",
+       "role": "other"
+      },
+      {
+       "name": "Object_1638",
+       "role": "other"
+      },
+      {
+       "name": "Object_1640",
+       "role": "other"
+      },
+      {
+       "name": "Object_1643",
+       "role": "other"
+      },
+      {
+       "name": "Object_1646",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.08,
+       0.004,
+       -2.244
+      ],
+      "max": [
+       1.09,
+       1.166,
+       2.246
+      ],
+      "size": [
+       2.17,
+       1.162,
+       4.49
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.005,
+       0.585,
+       0.001
+      ]
+     },
+     "sha256": "5e30e62db52ddf60d1d255c341dd9df7ffdd7f2075847272658658b5840266e8"
+    },
+    {
+     "level": 2,
+     "file": "ferrari-f8-tributo--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-f8-tributo--single.low.glb",
+     "bytes": 1251764,
+     "triangles": 21720,
+     "sourceTriangles": 32109,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_1342",
+       "role": "other"
+      },
+      {
+       "name": "Object_1638",
+       "role": "other"
+      },
+      {
+       "name": "Object_1640",
+       "role": "other"
+      },
+      {
+       "name": "Object_1643",
+       "role": "other"
+      },
+      {
+       "name": "Object_1646",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.082,
+       0.011,
+       -2.245
+      ],
+      "max": [
+       1.056,
+       1.162,
+       2.238
+      ],
+      "size": [
+       2.138,
+       1.151,
+       4.483
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.013,
+       0.586,
+       -0.004
+      ]
+     },
+     "sha256": "03bb02d05ed5bfbb45d2e6957fe47ee43a000f8cf4cb6b2c19018dcfffe939e1"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-296-gtb--single",
+   "kind": "vehicle",
+   "car": "Ferrari 296 GTB",
+   "tier": "main",
+   "generation": "single",
+   "years": "2022-2022",
+   "generationSource": "source page: \"2022 Ferrari 296 GTB The 2022 Ferrari 296 GTB is the first mass-produced road-legal supercar in the history of the Ferrari brand to be equipped with a V6 plug-i\"",
+   "render": "renders/ferrari-296-gtb--single_hero.jpg",
+   "interiorRender": "renders/ferrari-296-gtb--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/c5a48523361440bf8460951f510bb5c4",
+   "sha256": "978e8a6411f08f08cd892d311f3eb35b72f7b16cbb6f4d63376c30f9a8713c0c",
+   "full": {
+    "file": "ferrari-296-gtb--single.full.glb",
+    "bytes": 19451692,
+    "sha256": "978e8a6411f08f08cd892d311f3eb35b72f7b16cbb6f4d63376c30f9a8713c0c"
+   },
+   "attribution": "\"2022 Ferrari 296 GTB\" (https://sketchfab.com/models/c5a48523361440bf8460951f510bb5c4) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "c5a48523361440bf8460951f510bb5c4",
+    "url": "https://sketchfab.com/models/c5a48523361440bf8460951f510bb5c4",
+    "author": "tangwang920",
+    "name": "2022 Ferrari 296 GTB",
+    "bytes": 19451692,
+    "triangles": 251139,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ferrari-296-gtb--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-296-gtb--single.high.glb",
+     "bytes": 4427792,
+     "triangles": 125541,
+     "sourceTriangles": 251139,
+     "primitives": 26,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_1890",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.141,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.14,
+       1.197,
+       2.25
+      ],
+      "size": [
+       2.281,
+       1.197,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.599,
+       0
+      ]
+     },
+     "sha256": "6fef08eaa0dc97187b2acd22dbb453a032650cfe4e7b26f6531f9b36edc45a4a"
+    },
+    {
+     "level": 1,
+     "file": "ferrari-296-gtb--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-296-gtb--single.medium.glb",
+     "bytes": 2041344,
+     "triangles": 40672,
+     "sourceTriangles": 125541,
+     "primitives": 26,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_1890",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.139,
+       0.003,
+       -2.249
+      ],
+      "max": [
+       1.139,
+       1.192,
+       2.248
+      ],
+      "size": [
+       2.279,
+       1.189,
+       4.497
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.597,
+       -0.001
+      ]
+     },
+     "sha256": "0c0425ed752710a7c5ccbb28a3e29dddfb3b9eb18cd44d26759cda945ae2e5de"
+    },
+    {
+     "level": 2,
+     "file": "ferrari-296-gtb--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-296-gtb--single.low.glb",
+     "bytes": 1165516,
+     "triangles": 20497,
+     "sourceTriangles": 40672,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_84",
+       "role": "other"
+      },
+      {
+       "name": "Object_1890",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.136,
+       0,
+       -2.239
+      ],
+      "max": [
+       1.136,
+       1.165,
+       2.226
+      ],
+      "size": [
+       2.273,
+       1.165,
+       4.465
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.583,
+       -0.007
+      ]
+     },
+     "sha256": "50c7f4a23fdbd8d3e418cd86350a47d086c385527e5690075b00a1d1c7082316"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-roma--single",
+   "kind": "vehicle",
+   "car": "Ferrari Roma",
+   "tier": "main",
+   "generation": "single",
+   "years": "2019-2020",
+   "generationSource": "source page: \"2020 Ferrari Roma Repositorio de modelos 3D de Ddiaz Design ![](https://es.gizmodo.com/app/uploads/2019/11/uhec10fq1klt3fy3ryel.jpg) The latest coupé from Maran\"",
+   "render": "renders/ferrari-roma--single_hero.jpg",
+   "interiorRender": "renders/ferrari-roma--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/cbc0c13c0fb54fc8bbfa79a9ff99e3aa",
+   "sha256": "4e95d02702e130f32f19a02b8251d219e3e42695673a5a8a39400a15811ef5c6",
+   "full": {
+    "file": "ferrari-roma--single.full.glb",
+    "bytes": 16257384,
+    "sha256": "4e95d02702e130f32f19a02b8251d219e3e42695673a5a8a39400a15811ef5c6"
+   },
+   "attribution": "\"2020 Ferrari Roma\" (https://sketchfab.com/models/cbc0c13c0fb54fc8bbfa79a9ff99e3aa) by ddiaz-design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "cbc0c13c0fb54fc8bbfa79a9ff99e3aa",
+    "url": "https://sketchfab.com/models/cbc0c13c0fb54fc8bbfa79a9ff99e3aa",
+    "author": "ddiaz-design",
+    "name": "2020 Ferrari Roma",
+    "bytes": 16257384,
+    "triangles": 241354,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ferrari-roma--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-roma--single.high.glb",
+     "bytes": 3872852,
+     "triangles": 120646,
+     "sourceTriangles": 241354,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Badge_Geo_lodA_Ferrari_RomaRewardRecycled_2020BadgeA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Base_Geo_lodA_Ferrari_RomaRewardRecycled_2020Base_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Carbon2_Geo_lodA_Ferrari_RomaRewardRecycled_2020Carbon2_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_Ferrari_RomaRewardRecycled_2020Coloured_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_CHROME_0",
+       "role": "other"
+      },
+      {
+       "name": "Engine_Geo_lodA_Ferrari_RomaRewardRecycled_2020EngineA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille1_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille2_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille2A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille3_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille3A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille4_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille4A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille5_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille5A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille6_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille6A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "InteriorTillingColourZone_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorTillingColourZoneA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "InteriorTilling_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorTillingA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "Interior_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "Light_Geo_lodA_Ferrari_RomaRewardRecycled_2020LightA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "ManufacturerPlate_Geo_lodA_Ferrari_RomaRewardRecycled_2020ManufacturerPlateA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "SeatBelt_Geo_lodA_Ferrari_RomaRewardRecycled_2020SeatBelt_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "WindowInside_Geo_lodA_Ferrari_RomaRewardRecycled_2020Window_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Window_Geo_lodA_RED_GLASS_0",
+       "role": "other"
+      },
+      {
+       "name": "body:Paint_Geo_lodABody_lodA_Ferrari_RomaRewardRecycled_2020Paint_Material_0",
+       "role": "body"
+      },
+      {
+       "name": "polySurface1_Ferrari_RomaRewardRecycled_2020_Wheel1A_3D_3DWheel2A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface851_Ferrari_RomaRewardRecycled_2020_CallipersCalliperGloss_Material_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.018,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.018,
+       1.233,
+       2.248
+      ],
+      "size": [
+       2.036,
+       1.233,
+       4.498
+      ]
+     },
+     "anchors": {
+      "interior": [
+       0,
+       0.695,
+       -0.708
+      ],
+      "focus": [
+       0,
+       0.617,
+       -0.001
+      ]
+     },
+     "sha256": "014c31dd28f5b701f813e308b412e338d6bd0a8c605cf1b2e748ba0d955bee93"
+    },
+    {
+     "level": 1,
+     "file": "ferrari-roma--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-roma--single.medium.glb",
+     "bytes": 1691040,
+     "triangles": 36807,
+     "sourceTriangles": 120646,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Badge_Geo_lodA_Ferrari_RomaRewardRecycled_2020BadgeA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Base_Geo_lodA_Ferrari_RomaRewardRecycled_2020Base_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Carbon2_Geo_lodA_Ferrari_RomaRewardRecycled_2020Carbon2_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_Ferrari_RomaRewardRecycled_2020Coloured_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_CHROME_0",
+       "role": "other"
+      },
+      {
+       "name": "Engine_Geo_lodA_Ferrari_RomaRewardRecycled_2020EngineA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille1_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille2_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille2A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille3_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille3A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille4_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille4A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille5_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille5A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille6_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille6A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "InteriorTillingColourZone_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorTillingColourZoneA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "InteriorTilling_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorTillingA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "Interior_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "Light_Geo_lodA_Ferrari_RomaRewardRecycled_2020LightA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "ManufacturerPlate_Geo_lodA_Ferrari_RomaRewardRecycled_2020ManufacturerPlateA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "SeatBelt_Geo_lodA_Ferrari_RomaRewardRecycled_2020SeatBelt_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "WindowInside_Geo_lodA_Ferrari_RomaRewardRecycled_2020Window_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Window_Geo_lodA_RED_GLASS_0",
+       "role": "other"
+      },
+      {
+       "name": "body:Paint_Geo_lodABody_lodA_Ferrari_RomaRewardRecycled_2020Paint_Material_0",
+       "role": "body"
+      },
+      {
+       "name": "polySurface1_Ferrari_RomaRewardRecycled_2020_Wheel1A_3D_3DWheel2A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface851_Ferrari_RomaRewardRecycled_2020_CallipersCalliperGloss_Material_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.018,
+       0.026,
+       -2.249
+      ],
+      "max": [
+       1.018,
+       1.232,
+       2.249
+      ],
+      "size": [
+       2.036,
+       1.206,
+       4.498
+      ]
+     },
+     "anchors": {
+      "interior": [
+       0,
+       0.695,
+       -0.707
+      ],
+      "focus": [
+       0,
+       0.629,
+       0
+      ]
+     },
+     "sha256": "cd551829dc5488156654ade579b94aba24fce9bcf6a2f4d5b3e64ee1df7ed398"
+    },
+    {
+     "level": 2,
+     "file": "ferrari-roma--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-roma--single.low.glb",
+     "bytes": 915344,
+     "triangles": 14677,
+     "sourceTriangles": 36807,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Badge_Geo_lodA_Ferrari_RomaRewardRecycled_2020BadgeA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Base_Geo_lodA_Ferrari_RomaRewardRecycled_2020Base_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Carbon2_Geo_lodA_Ferrari_RomaRewardRecycled_2020Carbon2_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_Ferrari_RomaRewardRecycled_2020Coloured_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_CHROME_0",
+       "role": "other"
+      },
+      {
+       "name": "Engine_Geo_lodA_Ferrari_RomaRewardRecycled_2020EngineA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille1_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille2_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille2A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille3_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille3A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille4_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille4A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille5_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille5A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille6_Geo_lodA_Ferrari_RomaRewardRecycled_2020Grille6A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "InteriorTillingColourZone_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorTillingColourZoneA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "InteriorTilling_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorTillingA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "Interior_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "Light_Geo_lodA_Ferrari_RomaRewardRecycled_2020LightA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "ManufacturerPlate_Geo_lodA_Ferrari_RomaRewardRecycled_2020ManufacturerPlateA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "SeatBelt_Geo_lodA_Ferrari_RomaRewardRecycled_2020SeatBelt_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "WindowInside_Geo_lodA_Ferrari_RomaRewardRecycled_2020Window_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Window_Geo_lodA_RED_GLASS_0",
+       "role": "other"
+      },
+      {
+       "name": "body:Paint_Geo_lodABody_lodA_Ferrari_RomaRewardRecycled_2020Paint_Material_0",
+       "role": "body"
+      },
+      {
+       "name": "polySurface1_Ferrari_RomaRewardRecycled_2020_Wheel1A_3D_3DWheel2A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "polySurface851_Ferrari_RomaRewardRecycled_2020_CallipersCalliperGloss_Material_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.004,
+       0,
+       -2.244
+      ],
+      "max": [
+       1.004,
+       1.148,
+       2.241
+      ],
+      "size": [
+       2.009,
+       1.148,
+       4.485
+      ]
+     },
+     "anchors": {
+      "interior": [
+       0,
+       0.653,
+       -0.53
+      ],
+      "focus": [
+       0,
+       0.574,
+       -0.001
+      ]
+     },
+     "sha256": "2e0b85582009ef067ab06bc8afdef82ca787ba2667d0079fc7fe4d51e2f87a26"
     }
    ]
   },

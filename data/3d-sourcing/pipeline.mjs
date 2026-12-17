@@ -300,7 +300,7 @@ const acceptedUids = new Set(Object.values(state.models).filter((x) => x.status 
 
 const COMPONENT = /(\bbattery\b|\binterior\b|\bdashboard\b|cut-?away|\bsectioned\b|\bchassis\b|\bengine\b|\bmotor\b|\bgearbox\b|\bsuspension\b|body ?in ?white|\bmock-?up\b|\bblueprint\b|\bwheels?\b|\brims?\b|\btyres?\b|\btires?\b|\bbumper\b|\bgrille?\b)/i;
 const SCAN = /(photo ?scan|raw ?scan|3d ?scan|photogrammetr|lidar|reality ?capture|drone capture|rusty|rusted|abandoned|junkyard|barn ?find|derelict|wreck)/i;
-const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby\b|\babarth\b|\bjcw\b|\bsti\b|\bwrx\b|\braptor\b|hellcat|redeye|trackhawk|\btrx\b|spoon|brabus|\bgt[23]\b|\brs[3-7]\b|rally|race ?spec|tuned|modified|custom|widebody|body ?kit|stanced|lowered|offroad|off-road|lifted|roll ?cage|roll ?bar|safari|overland|monster ?truck|\bkit\b|rocket ?bunny|stance|tuned|swap|evolution|\bevo\b)/i;
+const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby\b|\babarth\b|\bjcw\b|\bsti\b|\bwrx\b|\braptor\b|dtm|hellcat|redeye|trackhawk|\btrx\b|spoon|brabus|\bgt[23]\b|\brs[3-7]\b|rally|race ?spec|tuned|modified|custom|widebody|body ?kit|stanced|lowered|offroad|off-road|lifted|roll ?cage|roll ?bar|safari|overland|monster ?truck|\bkit\b|rocket ?bunny|stance|tuned|swap|evolution|\bevo\b)/i;
 
 function variantOf(name, carName) {
   const hit = name.match(VARIANT);

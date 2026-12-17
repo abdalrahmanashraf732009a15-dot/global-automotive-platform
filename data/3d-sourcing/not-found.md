@@ -1,8 +1,8 @@
 # Not found / rejected
 
-Generated 2026-12-17T11:32:36.724Z
+Generated 2026-12-17T11:38:28.247Z
 
-157 rows
+161 rows
 
 ## Alfa Romeo 156 — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
@@ -51,6 +51,16 @@ Generated 2026-12-17T11:32:36.724Z
 ## Audi Q4 e-tron — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Audi%20Q4%20e-tron&downloadable=true&sort_by=-likeCount
+
+## Audi Q7 — single (2015-2015)
+- reason: all 5 tried candidates failed the four rules
+- candidates tried:
+  - Audi Q7 (Red): geometry only: 6 textures, 0 textured materials
+  - Audi Q7 V12: generation mismatch: source is Q7 4L V12 (2008-2012) - المصدر الجيل الأول 4L V12 والصف عايز 2015+ (4M)
+  - 2015 Audi Q7: low-poly toy, 57667 triangles (under 80000)
+  - Audi Q7: generation ambiguous: the source page states no model year and no generation/chassis code
+  - Audi Q7: generation ambiguous: the source page states no model year and no generation/chassis code
+- pages reviewed: https://sketchfab.com/models/55736f8c390844c1abba418c3cdfe7dd , https://sketchfab.com/models/0e5e9dae93c9456d896daa4bbe77eea2 , https://sketchfab.com/models/d4a18a7aa15f4a34a2cb159e593d948f , https://sketchfab.com/models/ac988ab9307e4e999f00ac3550c431d5 , https://sketchfab.com/models/e2857117cbf34dca8cc75c0433f79e1e
 
 ## Bentley Bentayga — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
@@ -524,6 +534,12 @@ Generated 2026-12-17T11:32:36.724Z
 - reason: no free, licence-passing, name-matching model on Sketchfab
 - pages reviewed: https://sketchfab.com/search?type=models&q=Nissan%20X-Trail&downloadable=true&sort_by=-likeCount
 
+## Opel Astra F — single (1996-1996)
+- reason: all 1 tried candidates failed the four rules
+- candidates tried:
+  - Opel Astra F 1996 Estate: geometry only: 99 textures, 0 textured materials
+- pages reviewed: https://sketchfab.com/models/c46cbd8563314225a655878bbe5ad37e
+
 ## Opel Kadett E — - 
 - reason: no textured model within the 60 MB cap (3 geometry-only, 0 over the cap)
 - screened out before download: 3 geometry-only, 0 over the 60 MB cap
@@ -638,6 +654,13 @@ Generated 2026-12-17T11:32:36.724Z
   - Seat Leon Cupra R: generation ambiguous: the source page states no model year and no generation/chassis code
 - pages reviewed: https://sketchfab.com/models/15aa95f7983640d3931ead1bc8af4a78 , https://sketchfab.com/models/5cb23e1e5a0e44e3bc3e20ad511329a0
 
+## Skoda Superb — gen3 (2017-2018)
+- reason: all 2 tried candidates failed the four rules
+- candidates tried:
+  - Skoda_Superb_2018_–_3D_Model_For_Cinema_4D_C4d_&: multi-vehicle pack or collection, not a single car
+  - Skoda Superb 2017: duplicate generation: skoda-superb--single already holds this generation (2017 Skoda Superb, 2015-2023)
+- pages reviewed: https://sketchfab.com/models/50f2317cc6724b8cbc19729e570201bf , https://sketchfab.com/models/c00b3e7017f849208a372acc62dc6add
+
 ## Subaru Crosstrek — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Subaru%20Crosstrek&downloadable=true&sort_by=-likeCount
@@ -645,6 +668,17 @@ Generated 2026-12-17T11:32:36.724Z
 ## Subaru WRX STI — - 
 - reason: generation ambiguous: 1 candidates, none states its model year in the source name
 - pages reviewed: https://sketchfab.com/search?type=models&q=Subaru%20WRX%20STI&downloadable=true&sort_by=-likeCount
+
+## Suzuki Alto — old (2011-2011)
+- reason: all 6 tried candidates failed the four rules
+- candidates tried:
+  - Suzuki Alto 2011: geometry only: 0 textures, 0 textured materials
+  - Suzuki Alto K10: geometry only: 0 textures, 0 textured materials
+  - Stylized Suzuki Alto Works: low-poly toy, 6245 triangles (under 80000)
+  - Suzuki Alto Works (HA36S): low-poly toy, 20629 triangles (under 80000)
+  - Suzuki Alto: generation mismatch: source is مش متحدد (-) - لا سنة ولا جيل في المصدر
+  - Retro Anime Suzuki Alto: generation ambiguous: the source page states no model year and no generation/chassis code
+- pages reviewed: https://sketchfab.com/models/ef0571fb71d54919b4e9208bf68ba87d , https://sketchfab.com/models/3a0603ad76c24637821693bd6dc48d8c , https://sketchfab.com/models/467f2e28ff334919879841216766903b , https://sketchfab.com/models/00edb1d4d89c428d9e0cf6be818a29ca , https://sketchfab.com/models/cbb00e2ea6ed4d9ca5686d6594bcaefa , https://sketchfab.com/models/519e0cac626440dcaacf904619352ca4 , https://sketchfab.com/models/3f81d762ab98455c8755b867b021e722 , https://sketchfab.com/models/ead52856775d4a1892eb12fe4e1373fe
 
 ## Suzuki Celerio — - 
 - reason: no free, licence-passing, name-matching model on Sketchfab

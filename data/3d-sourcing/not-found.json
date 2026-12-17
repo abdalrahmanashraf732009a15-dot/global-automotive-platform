@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-17T11:32:36.724Z",
- "count": 157,
+ "generated_at": "2026-12-17T11:38:28.247Z",
+ "count": 161,
  "rows": [
   {
    "car": "Ford F-Series",
@@ -993,6 +993,56 @@
    "models": []
   },
   {
+   "car": "Suzuki Alto",
+   "generation": "old",
+   "years": "2011-2011",
+   "status": "rejected",
+   "reason": "all 6 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/ef0571fb71d54919b4e9208bf68ba87d",
+    "https://sketchfab.com/models/3a0603ad76c24637821693bd6dc48d8c",
+    "https://sketchfab.com/models/467f2e28ff334919879841216766903b",
+    "https://sketchfab.com/models/00edb1d4d89c428d9e0cf6be818a29ca",
+    "https://sketchfab.com/models/cbb00e2ea6ed4d9ca5686d6594bcaefa",
+    "https://sketchfab.com/models/519e0cac626440dcaacf904619352ca4",
+    "https://sketchfab.com/models/3f81d762ab98455c8755b867b021e722",
+    "https://sketchfab.com/models/ead52856775d4a1892eb12fe4e1373fe"
+   ],
+   "models": [
+    {
+     "name": "Suzuki Alto 2011",
+     "reason": "geometry only: 0 textures, 0 textured materials",
+     "weight": false
+    },
+    {
+     "name": "Suzuki Alto K10",
+     "reason": "geometry only: 0 textures, 0 textured materials",
+     "weight": false
+    },
+    {
+     "name": "Stylized Suzuki Alto Works",
+     "reason": "low-poly toy, 6245 triangles (under 80000)",
+     "weight": false
+    },
+    {
+     "name": "Suzuki Alto Works (HA36S)",
+     "reason": "low-poly toy, 20629 triangles (under 80000)",
+     "weight": false
+    },
+    {
+     "name": "Suzuki Alto",
+     "reason": "generation mismatch: source is مش متحدد (-) - لا سنة ولا جيل في المصدر",
+     "weight": false
+    },
+    {
+     "name": "Retro Anime Suzuki Alto",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    }
+   ]
+  },
+  {
    "car": "Hyundai Ioniq 6",
    "generation": "-",
    "years": "-",
@@ -1483,6 +1533,48 @@
    "models": []
   },
   {
+   "car": "Audi Q7",
+   "generation": "single",
+   "years": "2015-2015",
+   "status": "rejected",
+   "reason": "all 5 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/55736f8c390844c1abba418c3cdfe7dd",
+    "https://sketchfab.com/models/0e5e9dae93c9456d896daa4bbe77eea2",
+    "https://sketchfab.com/models/d4a18a7aa15f4a34a2cb159e593d948f",
+    "https://sketchfab.com/models/ac988ab9307e4e999f00ac3550c431d5",
+    "https://sketchfab.com/models/e2857117cbf34dca8cc75c0433f79e1e"
+   ],
+   "models": [
+    {
+     "name": "Audi Q7 (Red)",
+     "reason": "geometry only: 6 textures, 0 textured materials",
+     "weight": false
+    },
+    {
+     "name": "Audi Q7 V12",
+     "reason": "generation mismatch: source is Q7 4L V12 (2008-2012) - المصدر الجيل الأول 4L V12 والصف عايز 2015+ (4M)",
+     "weight": false
+    },
+    {
+     "name": "2015 Audi Q7",
+     "reason": "low-poly toy, 57667 triangles (under 80000)",
+     "weight": false
+    },
+    {
+     "name": "Audi Q7",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    },
+    {
+     "name": "Audi Q7",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+     "weight": false
+    }
+   ]
+  },
+  {
    "car": "Audi e-tron",
    "generation": "-",
    "years": "-",
@@ -1815,6 +1907,30 @@
     "https://sketchfab.com/search?type=models&q=Seat%20Arona&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Skoda Superb",
+   "generation": "gen3",
+   "years": "2017-2018",
+   "status": "rejected",
+   "reason": "all 2 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/50f2317cc6724b8cbc19729e570201bf",
+    "https://sketchfab.com/models/c00b3e7017f849208a372acc62dc6add"
+   ],
+   "models": [
+    {
+     "name": "Skoda_Superb_2018_–_3D_Model_For_Cinema_4D_C4d_&",
+     "reason": "multi-vehicle pack or collection, not a single car",
+     "weight": false
+    },
+    {
+     "name": "Skoda Superb 2017",
+     "reason": "duplicate generation: skoda-superb--single already holds this generation (2017 Skoda Superb, 2015-2023)",
+     "weight": false
+    }
+   ]
   },
   {
    "car": "BYD Qin",
@@ -2316,6 +2432,24 @@
     "https://sketchfab.com/search?type=models&q=Opel%20Kadett%20E&downloadable=true&sort_by=-likeCount"
    ],
    "models": []
+  },
+  {
+   "car": "Opel Astra F",
+   "generation": "single",
+   "years": "1996-1996",
+   "status": "rejected",
+   "reason": "all 1 tried candidates failed the four rules",
+   "detail": null,
+   "reviewed": [
+    "https://sketchfab.com/models/c46cbd8563314225a655878bbe5ad37e"
+   ],
+   "models": [
+    {
+     "name": "Opel Astra F 1996 Estate",
+     "reason": "geometry only: 99 textures, 0 textured materials",
+     "weight": false
+    }
+   ]
   },
   {
    "car": "BMW E36",

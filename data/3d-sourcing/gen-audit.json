@@ -1,0 +1,582 @@
+{
+ "toyota-corolla--single": {
+  "uid": "9a435c41ed0b46b1aff9735f65105479",
+  "title": "Toyota Corolla Hybrid 2023",
+  "published": "2025-10-06",
+  "created": "2025-10-06",
+  "tags": [],
+  "desc": ""
+ },
+ "toyota-rav4--old": {
+  "uid": "1e751cec81cb46868512e4f1f6ec2ac5",
+  "title": "Toyota RAV4 EV",
+  "published": "2026-12-02",
+  "created": "2026-12-02",
+  "tags": [],
+  "desc": ""
+ },
+ "chevrolet-silverado--new": {
+  "uid": "6a0be94fec824513bffe48df57d0b17a",
+  "title": "2020 Chevrolet Silverado 1500 RST",
+  "published": "2024-10-28",
+  "created": "2024-10-28",
+  "tags": [
+   "truck",
+   "chevrolet",
+   "silverado",
+   "rst",
+   "2020",
+   "1500",
+   "pickup-truck",
+   "chevrolet-silverado"
+  ],
+  "desc": "Repositorio de modelos 3D de Ddiaz Design ![](https://smartcdn.gprod.postmedia.digital/driving/wp-content/uploads/2020/12/2020-Chevrolet-Silverado-1500-RST-14.jpg?quality=90&strip=all&w=1200&h=675&type=webp&sig=oEuJzEWU7cE6kuHaJxhUww) Specced the right way, however, the 2020 Chevrolet Silverado RST Rally Edition fills the void with a big-displacement engine and slick styling that makes it look the part of its predecessors. It also manages to undo some of the ugly that’s saddled the Silverado in recent years. Instagram del proyecto: https://www.instagram.com/ddiaz.design/ Paypal Donations: https://paypal.me/sergiodd Based on a Chevrolet 3d model Credits: https://vk.com/album-84830094_26511056"
+ },
+ "chevrolet-silverado--old": {
+  "uid": "148de42d1db64a3db068fdf1c911d00a",
+  "title": "free_2010_chevrolet_silverado_z71_4x4",
+  "published": "2026-04-14",
+  "created": "2026-04-13",
+  "tags": [],
+  "desc": ""
+ },
+ "hyundai-tucson--new": {
+  "uid": "bbe9c80f1fa547ee96d14658ad5a826a",
+  "title": "2025 Hyundai Tucson L Turbo Hybrid",
+  "published": "2026-10-20",
+  "created": "2026-10-20",
+  "tags": [],
+  "desc": "The 2025 Hyundai Tucson L Turbo Hybrid is a compact SUV with an extended wheelbase and flagship hybrid configuration launched by Beijing Hyundai in the Chinese domestic market, and it also represents the latest production implementation of Hyundai's Smartstream hybrid technology."
+ },
+ "toyota-camry--new": {
+  "uid": "236a5a6e2fa6420fbdf641f4800cd544",
+  "title": "Toyota Camry 2020",
+  "published": "2025-05-05",
+  "created": "2025-05-05",
+  "tags": [],
+  "desc": "Toyota Camry 2020"
+ },
+ "toyota-hilux--single": {
+  "uid": "09bfce9141874544adf34f1792bf7202",
+  "title": "Toyota Hilux 2022 (Left Hand drive)",
+  "published": "2025-03-14",
+  "created": "2025-03-14",
+  "tags": [
+   "toyota",
+   "Hilux",
+   "4x4offroad"
+  ],
+  "desc": ""
+ },
+ "volkswagen-tiguan--single": {
+  "uid": "1d7d043003df486aa66f83f566553634",
+  "title": "2022 Volkswagen Tiguan L",
+  "published": "2026-10-08",
+  "created": "2026-10-08",
+  "tags": [],
+  "desc": "The 2022 Volkswagen Tiguan L is a benchmark mid-size family SUV launched by SAIC Volkswagen, featuring spacious interiors, high practicality, and the solid driving and handling texture characteristic of German vehicles."
+ },
+ "toyota-corolla-cross--single": {
+  "uid": "cfcaebfa5e5a4170b6f2db8db7ca3436",
+  "title": "2021_toyota_corolla_cross",
+  "published": "2026-09-17",
+  "created": "2026-09-17",
+  "tags": [],
+  "desc": "The 2021 Toyota Corolla Cross is a compact family SUV built on the TNGA-C platform."
+ },
+ "tesla-model-3--single": {
+  "uid": "5af35a4772f240039a6e58c58998555b",
+  "title": "Tesla model 3",
+  "published": "2023-12-17",
+  "created": "2023-12-17",
+  "tags": [
+   "lamborghini",
+   "x",
+   "tesla",
+   "huyndai",
+   "bugatti",
+   "honda",
+   "model-x",
+   "elon-musk"
+  ],
+  "desc": "Model 3 has a drag coefficient of just .24 Cd, the lowest of any production SUV on the planet. Refined aerodynamic elements work together with new wheels and tires to help you travel farther, with sharper handling and better ride comfort."
+ },
+ "ford-ranger--new": {
+  "uid": "e93ac097ee9a46a4a9decca9aceed03c",
+  "title": "Ford Ranger Next-Gen 2023 Sport",
+  "published": "2024-07-18",
+  "created": "2024-07-18",
+  "tags": [
+   "3dmodels",
+   "ford",
+   "cars",
+   "pickup",
+   "ranger",
+   "pickup-truck",
+   "vehicle",
+   "free"
+  ],
+  "desc": "Ford Ranger Next-Gen 2023 Sport Model From Ford Thailand Website You can follow me in another platform by the link below https://www.facebook.com/ArmgarageTH"
+ },
+ "toyota-yaris--old": {
+  "uid": "a2d9efa3bd4c46258ee5c4115a75be68",
+  "title": "toyota yaris sedan",
+  "published": "2026-09-27",
+  "created": "2026-09-27",
+  "tags": [
+   "sedan",
+   "toyota",
+   "yaris",
+   "car"
+  ],
+  "desc": "This car is a re-upload of my previous model"
+ },
+ "volkswagen-passat--new": {
+  "uid": "5a3398aea23a4beaa60e228738f525e8",
+  "title": "Volkswagen Passat (2022)",
+  "published": "2026-09-15",
+  "created": "2026-09-15",
+  "tags": [
+   "sedan",
+   "german",
+   "sports",
+   "volkswagen",
+   "passat",
+   "car",
+   "interior",
+   "airbags"
+  ],
+  "desc": ""
+ },
+ "volkswagen-polo--old": {
+  "uid": "bab77902c638427bb85e68b6762a481f",
+  "title": "2016 Volkswagen Polo",
+  "published": "2024-01-23",
+  "created": "2024-01-23",
+  "tags": [
+   "wheel",
+   "5",
+   "high",
+   "suv",
+   "360",
+   "exterior",
+   "sedan",
+   "medium",
+   "vw",
+   "gta",
+   "mid",
+   "volkswagen"
+  ],
+  "desc": "**NoAI: This model may not be used in datasets for, in the development of, or as inputs to generative AI programs.** 2016 Volkswagen Polo exported from a GTA SA mod. Credits: TURN10, CHI47, Arkivz, danious, IZ_Modding: model, textures, mod etc. BHP3D (Me): exporting, model edits etc. About car: The Volkswagen Polo is a supermini car (B-segment) produced by the German car manufacturer Volkswagen since 1975. It is sold in Europe and other markets worldwide in hatchback, saloon, and estate variants throughout its production run. As of 2018, six separate generations of the Polo have been produced, usually identified by a \"Series\" or \"Mark\" number. Volkswagen vehicles built on different platforms"
+ },
+ "bmw-x3--new": {
+  "uid": "e8ed970ecc75468ebc0e2f34c42d9648",
+  "title": "2024 BMW X3 M40i",
+  "published": "2026-10-12",
+  "created": "2026-10-12",
+  "tags": [],
+  "desc": "The 2024 BMW X3 M40i is a flagship performance mid-size SUV developed under BMW M Performance, and also the imported six-cylinder top-tier trim of the G08 generation X3."
+ },
+ "bmw-x3--old": {
+  "uid": "5142078aebec406688e19401985050ec",
+  "title": "2020 BMW X3",
+  "published": "2026-01-12",
+  "created": "2026-01-12",
+  "tags": [
+   "bmw",
+   "m",
+   "x",
+   "b",
+   "x3",
+   "3",
+   "w",
+   "2020",
+   "car",
+   "free"
+  ],
+  "desc": "2020 BMW X3 ![](https://mediapool.bmwgroup.com/cache/P9/202008/P90395769/P90395769-the-bmw-x3-xdrive30e-08-2020-600px.jpg) Free"
+ },
+ "suzuki-swift--single": {
+  "uid": "95451c00cb2d48778f67d798167e7237",
+  "title": "2022 Maruti Suzuki Swift Dzire",
+  "published": "2024-03-03",
+  "created": "2024-03-03",
+  "tags": [
+   "wheel",
+   "swift",
+   "beast",
+   "indian",
+   "high",
+   "360",
+   "exterior",
+   "sedan",
+   "export",
+   "medium",
+   "cream",
+   "oxford"
+  ],
+  "desc": "**NoAI: This model may not be used in datasets for, in the development of, or as inputs to generative AI programs.** 2022 Maruti Suzuki Swift Dzire exported from a GTA SA mod. Credits: MODDING BEAST: model, textures etc. And BHP3D (Me): exporting, edits etc. About car: The Suzuki Dzire (stylized DZire, previously knows as the Suzuki Swift Dzire), known as the Suzuki Swift Sedan in Colombia and Guatemala, is a subcompact notchback sedan made by Suzuki mainly for the Indian market since 2008. It was developed as a sedan variation of the Swift hatchback. The Dzire was launched in 2008 and was based on the first generation Swift hatchback. It was introduced as a subcompact sedan for the Indian m"
+ },
+ "toyota-fortuner--old": {
+  "uid": "36ce3020b059457fa0b20fd45e0db8ae",
+  "title": "2013 Toyota Fortuner",
+  "published": "2026-09-13",
+  "created": "2026-09-13",
+  "tags": [],
+  "desc": ""
+ },
+ "jeep-grand-cherokee--old": {
+  "uid": "828acfccf2b14f09a3669e6f7ed0b520",
+  "title": "Jeep grand Cherokee",
+  "published": "2023-05-07",
+  "created": "2023-05-07",
+  "tags": [],
+  "desc": ""
+ },
+ "porsche-cayenne--new": {
+  "uid": "3f3fa4493ecc4826823f0cb27f638908",
+  "title": "2022 Porsche Cayenne Turbo GT",
+  "published": "2026-01-21",
+  "created": "2026-01-21",
+  "tags": [
+   "porsche"
+  ],
+  "desc": "fireworks Car"
+ },
+ "porsche-macan--single": {
+  "uid": "fd100155ace34882bdfdea9f2ad9b1d4",
+  "title": "2022 Porsche Macan GTS",
+  "published": "2026-10-29",
+  "created": "2026-10-29",
+  "tags": [],
+  "desc": "The 2022 Porsche Macan GTS is the top-performance variant of the Macan model line. Equipped with a 2.9T twin-turbocharged V6 engine, it stands as a benchmark mid-size luxury performance SUV that balances hardcore sporty handling with premium daily practicality."
+ },
+ "nissan-qashqai--old": {
+  "uid": "1dfd912e906a47ea8a2e261772b80498",
+  "title": "2018 Nissan Qashqai",
+  "published": "2026-10-21",
+  "created": "2026-10-21",
+  "tags": [],
+  "desc": "The 2018 Nissan Qashqai is the mid-cycle facelift version of the second-generation J11 generation."
+ },
+ "toyota-gr-yaris--single": {
+  "uid": "721482e4ac044f41942815ac98eb7924",
+  "title": "2021_toyota_gr_yaris",
+  "published": "2026-09-20",
+  "created": "2026-09-20",
+  "tags": [],
+  "desc": "The 2021 Toyota GR Yaris is a genuine homologation special model developed by Toyota Gazoo Racing in compliance with the competition regulations of the FIA World Rally Championship (WRC)."
+ },
+ "honda-civic-type-r--old": {
+  "uid": "b9604dd71c6546ec842702682019492a",
+  "title": "Honda Civic Type R -98 (Free Asset)",
+  "published": "2022-03-15",
+  "created": "2022-03-15",
+  "tags": [
+   "vehicles",
+   "transportation",
+   "ford",
+   "cars",
+   "sedan",
+   "traffic",
+   "retro",
+   "road",
+   "hatchback",
+   "r",
+   "type",
+   "honda"
+  ],
+  "desc": "For a short film project I needed a Honda Civic from 1998. This model is a retextured and remodelled version of the Widebody Honda Civic Type R made by @Louweee___ If you like it and want to say thank you for my work put into this model, please subscribe to my Youtube channel https://www.youtube.com/c/tiedtkeio where I upload tutorials and videos about Blender, Maya and Unreal Engine 5 - that’s helps me a lot. Also, if you like this model please consider giving it a like. 🙂⭐️ Remade by tiedtke. Thank you!"
+ },
+ "honda-civic-type-r--new": {
+  "uid": "2d190ebe466143cd8417b1b76e685458",
+  "title": "2022 Honda Civic Type R",
+  "published": "2026-01-16",
+  "created": "2026-01-16",
+  "tags": [
+   "honda"
+  ],
+  "desc": "YouTube 현대자동차 (hyundai korea) · 6:35 돌아온 씽씽이 | ep.2 내 머리 속의 와이퍼 | 현대자동차 Hyundai Okay"
+ },
+ "mitsubishi-lancer-evolution--single": {
+  "uid": "47d771b570034691843574b3aed06fdb",
+  "title": "2015_mitsubishi_lancer_evolution",
+  "published": "2026-09-20",
+  "created": "2026-09-20",
+  "tags": [],
+  "desc": "The 2015 Mitsubishi Lancer Evolution is the final concluding version of the 10th-generation EVO. Its most iconic Final Edition is a limited-run swan-song model developed by Mitsubishi to pay tribute to its legendary WRC rally car, with only 1,600 units made available for sale exclusively in the U.S. market."
+ },
+ "mitsubishi-eclipse-cross--single": {
+  "uid": "0e8fa443b40b42f1a9f728430d26736f",
+  "title": "Mitsubishi Eclipse Cross Facelift",
+  "published": "2025-10-29",
+  "created": "2025-10-29",
+  "tags": [],
+  "desc": ""
+ },
+ "suzuki-alto--old": {
+  "uid": "cbb00e2ea6ed4d9ca5686d6594bcaefa",
+  "title": "Suzuki Alto",
+  "published": "2025-09-20",
+  "created": "2025-09-20",
+  "tags": [],
+  "desc": ""
+ },
+ "suzuki-alto--new": {
+  "uid": "e45dbd5e86df4090abf1651e74447e1f",
+  "title": "2016 Maruti Suzuki Alto K10",
+  "published": "2024-11-14",
+  "created": "2024-11-14",
+  "tags": [
+   "land",
+   "5",
+   "orange",
+   "assets",
+   "japan",
+   "indian",
+   "high",
+   "360",
+   "exterior",
+   "export",
+   "road",
+   "medium"
+  ],
+  "desc": "**NoAI: This model may not be used in datasets for, in the development of, or as inputs to generative AI programs.** 2016 Maruti Suzuki Alto K10 exported from GTA SA mods. Credits: Interior of Alto 800: RAY GAMER X, Alto K10 model: Abner3D and Nico3D and BHP3D: Various model, texture edits and interior extraction from Alto 800. About the car: The Maruti Suzuki Alto is a city car manufactured and marketed by Suzuki through its subsidiary Maruti Suzuki primarily for the Indian market since 2000. The first-generation model was essentially the Indian version of the fifth-generation Suzuki Alto kei car (with larger engine options). The second generation was made as a standalone model, which was b"
+ },
+ "hyundai-accent--single": {
+  "uid": "1bb16e95f0cc4cc782dbaaa9808b8008",
+  "title": "car hyundai accent",
+  "published": "2026-02-11",
+  "created": "2026-02-11",
+  "tags": [
+   "vehicles",
+   "cars",
+   "hyundai",
+   "accent",
+   "vehicle",
+   "car"
+  ],
+  "desc": "cars , car , hyundai accent , sonata , elentra made new car hillo im hussain very good working wait ... last part"
+ },
+ "kia-sorento--new": {
+  "uid": "340ded1d34c149a095b3281a1232494a",
+  "title": "2022 Kia Sorento PHEV Executive Line",
+  "published": "2026-05-16",
+  "created": "2026-05-16",
+  "tags": [
+   "detailed",
+   "kia",
+   "vehicle",
+   "car",
+   "sorento"
+  ],
+  "desc": "Detailed Model of a 2022 Kia Sorento PHEV Executive Line. Includes interior and full textures. ![](https://media.ed.edmunds-media.com/kia/sorento-plug-in-hybrid/2022/oem/2022_kia_sorento-plug-in-hybrid_4dr-suv_sx-prestige_fq_oem_1_1600.jpg)"
+ },
+ "kia-soul--old": {
+  "uid": "6d8db9c8156c4fbc9804014c11211b61",
+  "title": "Kia Soul EV",
+  "published": "2026-11-24",
+  "created": "2026-11-24",
+  "tags": [],
+  "desc": ""
+ },
+ "kia-carnival--old": {
+  "uid": "855c464351f244cbaafa8269a5d472df",
+  "title": "Kia Carnival 2011",
+  "published": "2024-09-09",
+  "created": "2024-09-09",
+  "tags": [],
+  "desc": "Imported form Omakss The Kia Carnival is a minivan manufactured by Kia since 1998[1]. It is marketed globally under various nameplates, prominently as the Kia Sedona."
+ },
+ "kia-picanto--new": {
+  "uid": "15ba97d8505e4738a56d253aa088c7e3",
+  "title": "2024 Kia Picanto GT- Line",
+  "published": "2026-10-10",
+  "created": "2026-10-10",
+  "tags": [],
+  "desc": "The 2024 Kia Picanto GT-Line is the sporty top-tier trim in Kia’s micro car line-up, and also an exceptionally cost-effective performance-oriented option in the global A00-class urban commuter vehicle market."
+ },
+ "chevrolet-captiva--single": {
+  "uid": "808a6ae1778c466fab6da5f0a43d5a31",
+  "title": "Chevrolet Captiva All Terr.",
+  "published": "2024-05-22",
+  "created": "2024-05-22",
+  "tags": [
+   "chevrolet",
+   "4wd"
+  ],
+  "desc": "Captiva 4x4"
+ },
+ "jeep-cherokee--new": {
+  "uid": "59719bd4ba35498ca785fa294cbe4d35",
+  "title": "2019 Jeep Cherokee",
+  "published": "2026-08-17",
+  "created": "2026-08-17",
+  "tags": [],
+  "desc": ""
+ },
+ "bmw-x6--new": {
+  "uid": "68c905e5d2d14e5da8b92793a968b2c2",
+  "title": "BMW X6 2020",
+  "published": "2025-05-06",
+  "created": "2025-05-06",
+  "tags": [],
+  "desc": "BMW X6 2020"
+ },
+ "bmw-x5--single": {
+  "uid": "1dfdb422f05d44b287e332bec4311c50",
+  "title": "BMW X5 E53 RESTYLING | High Quality",
+  "published": "2024-07-06",
+  "created": "2024-07-06",
+  "tags": [
+   "bmw",
+   "x5",
+   "e53",
+   "bmwx5",
+   "bmwx5e53",
+   "bmwe53",
+   "bmwrestyling"
+  ],
+  "desc": "BMW x5 e53 restyling by takeover team"
+ },
+ "mercedes-benz-gls--single": {
+  "uid": "c6ecabd605d143b1991792ec0ea385ac",
+  "title": "2020 Mercedes Benz GLS 580",
+  "published": "2023-09-19",
+  "created": "2023-09-19",
+  "tags": [
+   "suv",
+   "luxury",
+   "noai"
+  ],
+  "desc": "Enjoy the luxurious Mercedes Benz GLS 580. In my opinion one of the most interesting SUV i've seen as a 3D model Follow for more :)"
+ },
+ "audi-q7--single": {
+  "uid": "0e5e9dae93c9456d896daa4bbe77eea2",
+  "title": "Audi Q7 V12",
+  "published": "2025-08-31",
+  "created": "2025-08-31",
+  "tags": [
+   "audi",
+   "germany",
+   "v12",
+   "q7",
+   "audiq7",
+   "v12engine",
+   "3d",
+   "vehicle",
+   "pbr",
+   "car",
+   "free",
+   "resinnnn"
+  ],
+  "desc": "Audi Q7 V12, free 3d model with textures ;)"
+ },
+ "peugeot-508--single": {
+  "uid": "50dd711f191e46058a95affd47bcec72",
+  "title": "Peugeot 508 RXH",
+  "published": "2026-12-06",
+  "created": "2026-12-06",
+  "tags": [],
+  "desc": ""
+ },
+ "peugeot-5008--single": {
+  "uid": "df5ed7bebc9d489eb5a15571e33569ef",
+  "title": "Peugeot 5008 III (2024)",
+  "published": "2026-11-11",
+  "created": "2026-11-11",
+  "tags": [
+   "peugeot",
+   "electric-car",
+   "car",
+   "5008",
+   "tigrapex"
+  ],
+  "desc": "AI-generated 3D model of the Peugeot 5008 III (2024), created from photographs and finished by Tigrapex: real-world scale, separate wheels. It is not a scan and not a manufacturer model. Used in the Tigrapex 3D car comparator: https://tigrapex.com/en/car/peugeot/e-5008/peugeot-e5008-73 Photo credit: Alexander-93, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Peugeot_5008_C_Automesse_Ludwigsburg_2024_IMG_1452.jpg Modèle 3D généré par IA à partir de photos, retouché par Tigrapex : à l'échelle réelle, roues séparées. Ce n'est ni un scan ni un modèle constructeur. Utilisé dans le comparateur de voitures en 3D Tigrapex : https://tigrapex.com/fr/voiture/peugeot/e-5008/peugeot-e5008-73"
+ },
+ "renault-megane--single": {
+  "uid": "50740e1ed4ff4dfd8a246fccb7729f0f",
+  "title": "Renault Megane 2 Phase 2 Privilege Rouge Vif",
+  "published": "2026-07-19",
+  "created": "2026-07-19",
+  "tags": [
+   "2006",
+   "megane",
+   "renault",
+   "venezuela",
+   "megane2"
+  ],
+  "desc": "this is possibly the best free 3d model of this gorgeous car you can get. Its a memory recreation of one I saw in the streets I liked, since Rouge Vif is an uncommon color for this car in this country."
+ },
+ "renault-kadjar--single": {
+  "uid": "53c5d59768854b2084814aed7b405699",
+  "title": "Renault_Kadjar_2018",
+  "published": "2026-05-09",
+  "created": "2026-05-09",
+  "tags": [],
+  "desc": ""
+ },
+ "renault-austral--single": {
+  "uid": "53bbbc593b724f5bb542589ffc367d3a",
+  "title": "Renault Austral (2022-2025)",
+  "published": "2026-11-11",
+  "created": "2026-11-11",
+  "tags": [
+   "renault",
+   "austral",
+   "car",
+   "tigrapex"
+  ],
+  "desc": "AI-generated 3D model of the Renault Austral (2022-2025), created from photographs and finished by Tigrapex: real-world scale, separate wheels. It is not a scan and not a manufacturer model. Used in the Tigrapex 3D car comparator: https://tigrapex.com/en/car/renault/austral/renault-austral-etech-200 Photo credit: Damian B Oh, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:Renault_Austral_CMF-CD_Arctic_White_(1).jpg Modèle 3D généré par IA à partir de photos, retouché par Tigrapex : à l'échelle réelle, roues séparées. Ce n'est ni un scan ni un modèle constructeur. Utilisé dans le comparateur de voitures en 3D Tigrapex : https://tigrapex.com/fr/voiture/renault/austral/renault-austral-et"
+ },
+ "cupra-formentor--single": {
+  "uid": "4b5c2f83602f46da83c3600fb8d111f4",
+  "title": "Cupra Formentor restylé (2025)",
+  "published": "2026-11-11",
+  "created": "2026-11-11",
+  "tags": [
+   "cupra",
+   "formentor",
+   "car",
+   "tigrapex"
+  ],
+  "desc": "AI-generated 3D model of the Cupra Formentor restylé (2025), created from photographs and finished by Tigrapex: real-world scale, separate wheels. It is not a scan and not a manufacturer model. Used in the Tigrapex 3D car comparator: https://tigrapex.com/en/car/cupra/formentor/cupra-formentor-ehybrid-204 Photo credit: © M 93, CC BY-SA 3.0 de, https://commons.wikimedia.org/wiki/File:Cupra_Formentor_(Facelift)_%E2%80%93_f_01012025.jpg Modèle 3D généré par IA à partir de photos, retouché par Tigrapex : à l'échelle réelle, roues séparées. Ce n'est ni un scan ni un modèle constructeur. Utilisé dans le comparateur de voitures en 3D Tigrapex : https://tigrapex.com/fr/voiture/cupra/formentor/cupra-f"
+ },
+ "skoda-superb--single": {
+  "uid": "2da5059c3068448b9541eafb930a45a0",
+  "title": "2017 Skoda Superb",
+  "published": "2024-05-29",
+  "created": "2024-05-29",
+  "tags": [
+   "wheel",
+   "green",
+   "world",
+   "wheels",
+   "indian",
+   "high",
+   "360",
+   "exterior",
+   "platform",
+   "sedan",
+   "export",
+   "german"
+  ],
+  "desc": "**NoAI: This model may not be used in datasets for, in the development of, or as inputs to generative AI programs.** 2017 Skoda Superb exported from a GTA SA mod. Credits: Diamond Studio & MTA: model, textures. And BHP3D (Me): exporting and edits. About car: The Škoda Superb is a mid-size/large family car (D-segment) that has been produced by the Czech car manufacturer Škoda Auto since 2001. The first generation of the modern Superb, produced from 2001 to 2008, was based on the VW B5 PL45+ platform. The second generation Superb used the B6 A6/PQ46 and was introduced in 2008. The third, and current, generation using the MQB platform, entered production in 2015. Taken from Wikipedia."
+ },
+ "toyota-corolla-ae92--iconic": {
+  "uid": "66dcbaf822ae47468655a604a83af703",
+  "title": "Toyota Corolla Levin AE92 GT APEX Kouki",
+  "published": "2022-10-05",
+  "created": "2022-10-05",
+  "tags": [
+   "japan",
+   "toyota",
+   "coupe",
+   "jdm",
+   "90s",
+   "vehicle",
+   "car"
+  ],
+  "desc": "Toyota Corolla Levin AE92 GT APEX Kouki Moddeled by Nix_Dektara"
+ }
+}

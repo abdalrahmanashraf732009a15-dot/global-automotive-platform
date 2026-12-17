@@ -34,6 +34,18 @@ export function inspectGlb(file) {
       if (n) tris += n / 3;
     }
   }
+  // world-ish bounds from POSITION accessor min/max: cheap sanity check for scenes, planes and exploded meshes
+  let bb = null;
+  for (const mesh of j.meshes || []) {
+    for (const prim of mesh.primitives || []) {
+      const a = acc[prim.attributes?.POSITION];
+      if (!a || !a.min || !a.max) continue;
+      if (!bb) bb = { min: [...a.min], max: [...a.max] };
+      else for (let k = 0; k < 3; k++) { bb.min[k] = Math.min(bb.min[k], a.min[k]); bb.max[k] = Math.max(bb.max[k], a.max[k]); }
+    }
+  }
+  const dims = bb ? [bb.max[0] - bb.min[0], bb.max[1] - bb.min[1], bb.max[2] - bb.min[2]].sort((x, y) => y - x) : null;
+
   const names = [];
   for (const n of j.nodes || []) if (n.name) names.push(n.name);
   for (const m of j.meshes || []) if (m.name) names.push(m.name);
@@ -47,6 +59,9 @@ export function inspectGlb(file) {
     tris: Math.round(tris),
     meshes: (j.meshes || []).length,
     nodes: (j.nodes || []).length,
+    animations: (j.animations || []).length,
+    skins: (j.skins || []).length,
+    dims,
     interiorNames: INTERIOR.test(joined),
     liveryNames: LIVERY.test(joined),
     sample: names.slice(0, 6).join(' | ').slice(0, 160),

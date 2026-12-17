@@ -3,7 +3,7 @@ set -e
 R=/home/sandbox/repo
 D=$R/data/3d-sourcing
 mkdir -p $D/tools/lib $D/tools/render
-cp /home/sandbox/work/3d/{cars.json,state.json,pipeline.mjs,build-cars.mjs,cycle.sh,push.sh,RUNNING.md,lods.mjs,manifest.mjs,report.mjs,upload.mjs,notfound.mjs,stats.mjs,prioritise.mjs,fixscale.mjs,throttle-observations.md,catalogue-manifest.json,report.json,not-found.json,not-found.md,stats.json,egypt-demand.json} $D/ 2>/dev/null || true
+cp /home/sandbox/work/3d/{gen-audit.json,generation-fix.json,gen-audit.mjs,apply-gen.mjs,visual-audit.mjs,cars.json,state.json,pipeline.mjs,build-cars.mjs,cycle.sh,push.sh,RUNNING.md,lods.mjs,manifest.mjs,report.mjs,upload.mjs,notfound.mjs,stats.mjs,prioritise.mjs,fixscale.mjs,throttle-observations.md,catalogue-manifest.json,report.json,not-found.json,not-found.md,stats.json,egypt-demand.json} $D/ 2>/dev/null || true
 mkdir -p $D/renders && cp /home/sandbox/work/3d/out/*_hero.jpg /home/sandbox/work/3d/out/*_inside.jpg $D/renders/ 2>/dev/null || true
 cp /home/sandbox/work/3d/lib/*.mjs $D/tools/lib/
 cp /home/sandbox/work/3d/render/{page.html,render.mjs} $D/tools/render/

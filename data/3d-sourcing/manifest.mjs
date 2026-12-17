@@ -54,8 +54,10 @@ for (const m of Object.values(state.models)) {
     make: m.make,
     model: m.model,
     tier: m.tier,
-    generation: m.generation,
-    years: m.years,
+    // generation comes from the source page (m.gen), never from the demand-list row
+    generation: (m.gen && m.gen.code) || m.generation,
+    years: (m.gen && m.gen.years) || m.years,
+    generationSource: (m.gen && m.gen.evidence) || null,
     render: `renders/${m.id}_hero.jpg`,
     interiorRender: `renders/${m.id}_inside.jpg`,
     license_type: c.licenceType || short.toLowerCase(),

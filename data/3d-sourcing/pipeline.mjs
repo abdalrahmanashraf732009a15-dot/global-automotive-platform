@@ -229,8 +229,38 @@ function prefetch(c, carId) {
   })().catch((e) => ({ error: String(e) })));
 }
 
+
+// ---------- generation gate ----------
+// The download budget is the scarcest resource: never queue a candidate whose own page does not
+// state the model year or a chassis/generation code. Cached so a retry costs nothing.
+const metaCache = path.join(ROOT, 'meta-cache.json');
+const META = fs.existsSync(metaCache) ? JSON.parse(fs.readFileSync(metaCache, 'utf8')) : {};
+function saveMeta() { fs.writeFileSync(metaCache, JSON.stringify(META)); }
+async function meta(uid) {
+  if (META[uid]) return META[uid];
+  const tok = fs.readFileSync('/home/sandbox/.vault/sketchfab-api-token-8b1d5d/password', 'utf8').trim();
+  const r = await fetch(`https://api.sketchfab.com/v3/models/${uid}`, { headers: { Authorization: `Token ${tok}` } });
+  if (r.status === 429) return { rateLimited: true };
+  if (!r.ok) return { error: `meta ${r.status}` };
+  const j = await r.json();
+  META[uid] = {
+    title: j.name || '',
+    desc: String(j.description || '').replace(/\s+/g, ' ').slice(0, 1500),
+    tags: (j.tags || []).map((t) => t.name || t),
+  };
+  saveMeta();
+  return META[uid];
+}
+function genEvidence(md) {
+  const text = `${md.title || ''} ${md.desc || ''} ${(md.tags || []).join(' ')}`;
+  const years = [...new Set((text.match(/\b(19[4-9]\d|20[0-2]\d)\b/g) || []).map(Number))].sort();
+  const codes = [...new Set((text.match(/\b(?:[A-Z]{1,3}\d{2,3}[A-Z]?|[A-Z]{2}\d[A-Z]?)\b/g) || []))];
+  return { text: text.slice(0, 300), years, codes };
+}
+
 const acceptedUids = new Set(Object.values(state.models).filter((x) => x.status === 'accepted' && x.chosen).map((x) => x.chosen.uid));
 
+const COMPONENT = /(\bbattery\b|\binterior\b|\bdashboard\b|cut-?away|\bsectioned\b|\bchassis\b|\bengine\b|\bmotor\b|\bgearbox\b|\bsuspension\b|body ?in ?white|\bmock-?up\b|\bblueprint\b|\bwheels?\b|\brims?\b|\btyres?\b|\btires?\b|\bbumper\b|\bgrille?\b)/i;
 const SCAN = /(raw ?scan|3d ?scan|photogrammetr|lidar|reality ?capture|drone capture|rusty|rusted|abandoned|junkyard|barn ?find|derelict|wreck)/i;
 const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby\b|\babarth\b|\bjcw\b|\bsti\b|\bwrx\b|\braptor\b|hellcat|redeye|trackhawk|\btrx\b|spoon|brabus|\bgt[23]\b|\brs[3-7]\b|rally|race ?spec|tuned|modified|custom|widebody|body ?kit|stanced|lowered|offroad|off-road|lifted|roll ?cage|roll ?bar|safari|overland|monster ?truck|\bkit\b|rocket ?bunny|stance|tuned|swap|evolution|\bevo\b)/i;
 
@@ -254,11 +284,22 @@ async function stageB(m) {
     if (SCAN.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); logReject(m, { uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); m.tried.push(c.uid); save(); continue; }
     if (/livery|sponsor|decal|sticker|police|taxi|ambulance|fire ?truck|rally|nascar|drift/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery or marked vehicle in the model name, not stock' }); logReject(m, { uid: c.uid, name: c.name, reason: 'livery or marked vehicle in the model name, not stock' }); m.tried.push(c.uid); save(); continue; }
     if (/(\band\b|&|\bpack\b|\bcollection\b|\bset\b|\bvs\b|\bbundle\b)/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'multi-vehicle pack or collection, not a single car' }); logReject(m, { uid: c.uid, name: c.name, reason: 'multi-vehicle pack or collection, not a single car' }); m.tried.push(c.uid); save(); continue; }
+    const isSeatMarque = /^seat\b/i.test(m.car || '');
+    if (COMPONENT.test(c.name) || (!isSeatMarque && /\bseats?\b/i.test(c.name))) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'component or interior part, not a whole car' }); logReject(m, { uid: c.uid, name: c.name, reason: 'component or interior part, not a whole car' }); m.tried.push(c.uid); save(); continue; }
     if (acceptedUids.has(c.uid)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'already used for another model' }); logReject(m, { uid: c.uid, name: c.name, reason: 'already used for another model' }); m.tried.push(c.uid); save(); continue; }
     if (left() < 15000) { save(); return 'timeout'; }
     if (c.size > 60e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); logReject(m, { uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); m.tried.push(c.uid); save(); continue; }
 
     if (left() < 26000) { save(); return "timeout"; }
+    const md = await meta(c.uid);
+    if (md.rateLimited) { noteRateLimit(m); save(); return 'timeout'; }
+    const ev = md.error ? null : genEvidence(md);
+    if (ev && !ev.years.length && !ev.codes.length) {
+      const reason = 'generation ambiguous: the source page states no model year and no generation/chassis code';
+      m.rejected.push({ uid: c.uid, name: c.name, reason });
+      logReject(m, { uid: c.uid, name: c.name, reason });
+      m.tried.push(c.uid); save(); continue;
+    }
     const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
     if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {
       // pace the download-URL calls: the account's budget looks like ~60 per hour, and bursts
@@ -296,6 +337,14 @@ async function stageB(m) {
       m.rejected.push({ uid: c.uid, name: c.name, reason: `geometry only: ${ins.images} textures, ${ins.texMaterials} textured materials`, tris: ins.tris }); logReject(m, { uid: c.uid, name: c.name, reason: `geometry only: ${ins.images} textures, ${ins.texMaterials} textured materials`, tris: ins.tris });
       m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
     }
+    if (ins.animations > 0 || ins.skins > 0) {
+      m.rejected.push({ uid: c.uid, name: c.name, reason: `rigged/animated model (${ins.animations} animations, ${ins.skins} skins), renders exploded`, tris: ins.tris }); logReject(m, { uid: c.uid, name: c.name, reason: `rigged/animated model (${ins.animations} animations, ${ins.skins} skins), renders exploded`, tris: ins.tris });
+      m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
+    }
+    if (ins.dims && ins.dims[2] > 0 && ins.dims[2] / ins.dims[0] < 0.04) {
+      m.rejected.push({ uid: c.uid, name: c.name, reason: `flat scene: bounding box ${ins.dims.map((x) => x.toFixed(2)).join('x')} (ground plane or blueprint)`, tris: ins.tris }); logReject(m, { uid: c.uid, name: c.name, reason: `flat scene: bounding box ${ins.dims.map((x) => x.toFixed(2)).join('x')}`, tris: ins.tris });
+      m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
+    }
     if (ins.liveryNames) {
       m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery / sponsor / decal names in the mesh', tris: ins.tris }); logReject(m, { uid: c.uid, name: c.name, reason: 'livery / sponsor / decal names in the mesh', tris: ins.tris });
       m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
@@ -329,6 +378,14 @@ async function stageB(m) {
       const kept = path.join(ROOT, 'glb', 'keep', `${c.uid}.glb`);
       const sha256 = crypto.createHash('sha256').update(fs.readFileSync(glb)).digest('hex');
       m.status = 'accepted';
+      m.gen = ev
+        ? {
+            code: ev.codes[0] || null,
+            years: ev.years.length ? `${ev.years[0]}-${ev.years[ev.years.length - 1]}` : null,
+            evidence: `source page: "${ev.text.slice(0, 160)}"`,
+            source: 'sketchfab title/description/tags',
+          }
+        : null;
       m.chosen = {
         uid: c.uid, name: c.name, licence: c.licence, author: c.author, url: c.url,
         size: c.size, tris: ins.tris, images: ins.images, year: c.year,

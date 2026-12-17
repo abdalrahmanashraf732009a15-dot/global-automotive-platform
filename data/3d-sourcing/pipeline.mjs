@@ -165,8 +165,8 @@ function decide(ins, r) {
   if (!r || r.error) return { ok: false, reason: `render failed: ${String(r && r.error).slice(0, 120)}` };
   const h = r.hero || {}, i = r.inside || {};
   if (h.whiteFlat > 0.55) return { ok: false, reason: `flat white shell in the render (whiteFlat ${h.whiteFlat})` };
-  if ((h.hueBuckets || 0) < 3 && (h.meanSat || 0) < 0.09)
-    return { ok: false, reason: `almost no colour in the render (sat ${h.meanSat}, hues ${h.hueBuckets})` };
+  if ((h.hueBuckets || 0) < 2 && (h.meanSat || 0) < 0.04)
+    return { ok: false, reason: `flat greyscale render (sat ${h.meanSat}, hues ${h.hueBuckets})` };
   if ((i.std || 0) < 0.05 || (i.mean || 0) < 0.05)
     return { ok: false, reason: `no interior visible through the glass (mean ${i.mean}, std ${i.std})` };
   return { ok: true };

@@ -140,70 +140,100 @@
       ],
       "equipment": [
         {
-          "value": "Airbags: 2",
+          "value": "شاشة ثلاثية محيطة 30 بوصة",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Airbags: 2"
+          "retrieved_at": "2026-12-17",
+          "evidence": "30'' Wrap Around Triple Screen — Yes"
         },
         {
-          "value": "Blind Spot Detection: No",
+          "value": "شاشة معلومات 10.25 بوصة",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Blind Spot Detection: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Infotainment Touch Screen — 10.25 Inch"
         },
         {
-          "value": "Door Opening Warning: No",
+          "value": "شاشة عدادات افتراضية 12.3 بوصة",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Door Opening Warning: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Virtual Cockpit — Virtual 12.3 Inch"
         },
         {
-          "value": "Infotainment Touch Screen: 10.25 Inch",
+          "value": "شاحن لاسلكي — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Infotainment Touch Screen: 10.25 Inch"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Wireless Charger — No"
         },
         {
-          "value": "Virtual Cockpit: 12.3 Inch",
+          "value": "Apple CarPlay وAndroid Auto",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Virtual Cockpit: 12.3 Inch"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Mobile Mirroring — Apple Carplay & Android Auto"
         },
         {
-          "value": "Wireless Charger: No",
+          "value": "سقف بانورامي — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Wireless Charger: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Adjustable Panoramic Sunroof — No"
         },
         {
-          "value": "Leather Seats: No",
+          "value": "مقاعد جلد — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Leather Seats: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Leather Seats — No"
         },
         {
-          "value": "360 View Camera: No",
+          "value": "كاميرا محيطية 360 — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "360 View Camera: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "360 View Camera — No"
         },
         {
-          "value": "6 Ways Power Adjustable Driver Seats: No",
+          "value": "مقعد سائق كهربائي 6 اتجاهات — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "6 Ways Power Adjustable Driver Seats: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "6 Ways Power Adjustable Driver Seats — No"
         },
         {
-          "value": "Auto Dimming Rear View Mirror: No",
+          "value": "مرآة داخلية ذاتية التعتيم — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Auto Dimming Rear View Mirror: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Auto Dimming Rear View Mirror — No"
         },
         {
-          "value": "Cruise Control: Yes",
+          "value": "مراقبة النقطة العمياء — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Cruise Control: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Blind Spot Detection — No"
+        },
+        {
+          "value": "تحذير فتح الأبواب — غير متاح",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Door Opening Warning — No"
+        },
+        {
+          "value": "تحذير تغيير الحارة — غير متاح",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Lane Change Warning — No"
+        },
+        {
+          "value": "تنبيه المرور الخلفي — غير متاح",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Rear Cross Traffic Alert — No"
+        },
+        {
+          "value": "عدد الوسائد الهوائية 2",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Airbags — 2"
+        },
+        {
+          "value": "مثبت سرعة",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Cruise Control — Yes"
         }
       ]
     },
@@ -327,76 +357,88 @@
       ],
       "equipment": [
         {
-          "value": "Airbags: 6",
+          "value": "شاشة معلومات 12.3 بوصة",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Airbags: 6"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Infotainment Touch Screen — 12.3 Inch"
         },
         {
-          "value": "Blind Spot Detection: Yes",
+          "value": "شاشة عدادات افتراضية 12.3 بوصة",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Blind Spot Detection: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Virtual Cockpit — Virtual 12.3 Inch"
         },
         {
-          "value": "Door Opening Warning: Yes",
+          "value": "شاحن لاسلكي",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Door Opening Warning: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Wireless Charger — Yes"
         },
         {
-          "value": "Infotainment Touch Screen: 12.3 Inch",
+          "value": "Apple CarPlay وAndroid Auto",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Infotainment Touch Screen: 12.3 Inch"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Mobile Mirroring — Apple Carplay & Android Auto"
         },
         {
-          "value": "Virtual Cockpit: 12.3 Inch",
+          "value": "مقاعد جلد",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Virtual Cockpit: 12.3 Inch"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Leather Seats — Yes"
         },
         {
-          "value": "30-inch Wrap Around Triple Screen: Yes",
+          "value": "كاميرا محيطية 360",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "30-inch Wrap Around Triple Screen: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "360 View Camera — Yes"
         },
         {
-          "value": "Wireless Charger: Yes",
+          "value": "مقعد سائق كهربائي 6 اتجاهات",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Wireless Charger: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "6 Ways Power Adjustable Driver Seats — Yes"
         },
         {
-          "value": "Leather Seats: Yes",
+          "value": "مرآة داخلية ذاتية التعتيم",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Leather Seats: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Auto Dimming Rear View Mirror — Yes"
         },
         {
-          "value": "360 View Camera: Yes",
+          "value": "مراقبة النقطة العمياء",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "360 View Camera: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Blind Spot Detection — Yes"
         },
         {
-          "value": "6 Ways Power Adjustable Driver Seats: Yes",
+          "value": "تحذير فتح الأبواب",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "6 Ways Power Adjustable Driver Seats: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Door Opening Warning — Yes"
         },
         {
-          "value": "Auto Dimming Rear View Mirror: Yes",
+          "value": "تحذير تغيير الحارة — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Auto Dimming Rear View Mirror: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Lane Change Warning — No"
         },
         {
-          "value": "Cruise Control: Adaptive",
+          "value": "تنبيه المرور الخلفي — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Cruise Control: Adaptive"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Rear Cross Traffic Alert — No"
+        },
+        {
+          "value": "عدد الوسائد الهوائية 6",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Airbags — 6"
+        },
+        {
+          "value": "مثبت سرعة تكيفي",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-one/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Cruise Control — Adaptive"
         }
       ]
     }

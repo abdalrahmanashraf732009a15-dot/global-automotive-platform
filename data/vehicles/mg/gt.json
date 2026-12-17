@@ -187,10 +187,76 @@
       ],
       "equipment": [
         {
-          "value": "شاشة 12.3 بوصة، Apple CarPlay وAndroid Auto، تشغيل بلا مفتاح، عجلة متعددة الوظائف. بدون مراقبة النقطة العمياء (No)",
+          "value": "عجلة قيادة متعددة الوظائف",
           "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
-          "retrieved_at": "2026-12-13",
-          "evidence": "MG Egypt model page compare panel for this grade"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Multifunction Steering — Yes"
+        },
+        {
+          "value": "شاشة معلومات 12.3 بوصة",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Infotainment Touch Screen — 12.3 Inch"
+        },
+        {
+          "value": "Apple CarPlay وAndroid Auto",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Mobile Mirroring — Apple Carplay & Android Auto"
+        },
+        {
+          "value": "زر تشغيل وإيقاف المحرك بدون مفتاح",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Keyless Engine Start/Stop Button — Yes"
+        },
+        {
+          "value": "كاميرا محيطية 360",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "360 View Camera — Yes"
+        },
+        {
+          "value": "مقاعد جلد",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Leather Seats — Yes"
+        },
+        {
+          "value": "عجلة قيادة جلد",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Leather Steering Wheel — Yes"
+        },
+        {
+          "value": "حساسات ركن خلفية",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Rear Parking Sensors — Yes"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX خلفي",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Rear ISOFIX Child Fitting — Yes"
+        },
+        {
+          "value": "مانع تشغيل المحرك ضد السرقة",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Engine Immobilizer — Yes"
+        },
+        {
+          "value": "ABS وEBD",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "ABS + EBD — Yes"
+        },
+        {
+          "value": "ESP",
+          "source_url": "https://www.mgmotor.com.eg/model/mg-gt/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "ESP — Yes"
         }
       ]
     },

@@ -140,58 +140,106 @@
       ],
       "equipment": [
         {
-          "value": "Airbags: 4",
+          "value": "عجلة قيادة متعددة الوظائف",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Airbags: 4"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Multifunction Steering — Yes"
         },
         {
-          "value": "Wireless Charger: No",
+          "value": "شاشة معلومات 14.1 بوصة",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Wireless Charger: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Infotainment Touch Screen — 14.1 Inch"
         },
         {
-          "value": "Virtual Cockpit: No",
+          "value": "Apple CarPlay وAndroid Auto",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Virtual Cockpit: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Mobile Mirroring — Apple Carplay & Android Auto"
         },
         {
-          "value": "360 View Camera: No",
+          "value": "شاحن لاسلكي — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "360 View Camera: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Wireless Charger — No"
         },
         {
-          "value": "6 Ways Power Adjustable Driver Seats: No",
+          "value": "شاشة عدادات افتراضية — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "6 Ways Power Adjustable Driver Seats: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Virtual Cockpit — No"
         },
         {
-          "value": "Auto Dimming Rear View Mirror: No",
+          "value": "كاميرا محيطية 360 — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Auto Dimming Rear View Mirror: No"
+          "retrieved_at": "2026-12-17",
+          "evidence": "360 View Camera — No"
         },
         {
-          "value": "Infotainment Touch Screen: 14.1 Inch",
+          "value": "مقعد سائق كهربائي 6 اتجاهات — غير متاح",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Infotainment Touch Screen: 14.1 Inch"
+          "retrieved_at": "2026-12-17",
+          "evidence": "6 Ways Power Adjustable Driver Seats — No"
         },
         {
-          "value": "Electrical Sunroof: Panoramic",
+          "value": "مثبت سرعة",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Electrical Sunroof: Panoramic"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Cruise Control — Yes"
         },
         {
-          "value": "Dual Zone Automatic AC: Yes",
+          "value": "تكييف أوتوماتيكي مزدوج المناطق",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Dual Zone Automatic AC: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Dual Zone Automatic AC — Yes"
+        },
+        {
+          "value": "سقف بانورامي كهربائي",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Electrical Sunroof — Panoramic"
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم — غير متاح",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Auto Dimming Rear View Mirror — No"
+        },
+        {
+          "value": "عدد الوسائد الهوائية 4",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Airbags — 4"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX خلفي",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Rear ISOFIX Child Fitting — Yes"
+        },
+        {
+          "value": "مانع تشغيل المحرك ضد السرقة",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Engine Immobilizer — Yes"
+        },
+        {
+          "value": "ABS وEBD",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "ABS + EBD — Yes"
+        },
+        {
+          "value": "ESP",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "ESP — Yes"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Auto Hold",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Electric Park Brake + Auto Hold — Yes"
         }
       ]
     },
@@ -315,58 +363,106 @@
       ],
       "equipment": [
         {
-          "value": "Airbags: 6",
+          "value": "عجلة قيادة متعددة الوظائف",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Airbags: 6"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Multifunction Steering — Yes"
         },
         {
-          "value": "Wireless Charger: Yes",
+          "value": "شاشة معلومات 14.1 بوصة",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Wireless Charger: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Infotainment Touch Screen — 14.1 Inch"
         },
         {
-          "value": "Virtual Cockpit: 12.3 Inch",
+          "value": "Apple CarPlay وAndroid Auto",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Virtual Cockpit: 12.3 Inch"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Mobile Mirroring — Apple Carplay & Android Auto"
         },
         {
-          "value": "360 View Camera: Yes",
+          "value": "شاحن لاسلكي",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "360 View Camera: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Wireless Charger — Yes"
         },
         {
-          "value": "6 Ways Power Adjustable Driver Seats: Yes",
+          "value": "شاشة عدادات افتراضية 12.3 بوصة",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "6 Ways Power Adjustable Driver Seats: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Virtual Cockpit — Virtual 12.3 Inch"
         },
         {
-          "value": "Auto Dimming Rear View Mirror: Yes",
+          "value": "كاميرا محيطية 360",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Auto Dimming Rear View Mirror: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "360 View Camera — Yes"
         },
         {
-          "value": "Infotainment Touch Screen: 14.1 Inch",
+          "value": "مقعد سائق كهربائي 6 اتجاهات",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Infotainment Touch Screen: 14.1 Inch"
+          "retrieved_at": "2026-12-17",
+          "evidence": "6 Ways Power Adjustable Driver Seats — Yes"
         },
         {
-          "value": "Electrical Sunroof: Panoramic",
+          "value": "مثبت سرعة",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Electrical Sunroof: Panoramic"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Cruise Control — Yes"
         },
         {
-          "value": "Dual Zone Automatic AC: Yes",
+          "value": "تكييف أوتوماتيكي مزدوج المناطق",
           "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
-          "retrieved_at": "2026-12-12",
-          "evidence": "Dual Zone Automatic AC: Yes"
+          "retrieved_at": "2026-12-17",
+          "evidence": "Dual Zone Automatic AC — Yes"
+        },
+        {
+          "value": "سقف بانورامي كهربائي",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Electrical Sunroof — Panoramic"
+        },
+        {
+          "value": "مرآة داخلية ذاتية التعتيم",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Auto Dimming Rear View Mirror — Yes"
+        },
+        {
+          "value": "عدد الوسائد الهوائية 6",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Airbags — 6"
+        },
+        {
+          "value": "تثبيت مقعد طفل ISOFIX خلفي",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Rear ISOFIX Child Fitting — Yes"
+        },
+        {
+          "value": "مانع تشغيل المحرك ضد السرقة",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Engine Immobilizer — Yes"
+        },
+        {
+          "value": "ABS وEBD",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "ABS + EBD — Yes"
+        },
+        {
+          "value": "ESP",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "ESP — Yes"
+        },
+        {
+          "value": "فرامل انتظار كهربائية مع Auto Hold",
+          "source_url": "https://www.mgmotor.com.eg/model/rx5-plus/",
+          "retrieved_at": "2026-12-17",
+          "evidence": "Electric Park Brake + Auto Hold — Yes"
         }
       ]
     }

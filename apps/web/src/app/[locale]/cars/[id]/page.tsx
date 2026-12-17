@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { preload } from 'react-dom';
-import { getAllVehicles, getVehicleById, type VehicleDetail } from '@/lib/catalog';
+import { getAllVehicles, getVehicleById, queryVehicles, type VehicleDetail } from '@/lib/catalog';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
 import { FEATURES } from '@/lib/features';
@@ -242,9 +242,17 @@ export default async function Car({ params }: P) {
   ).filter(([, value]) => value) as [string, string][];
 
   /* Similar vehicles come from the catalogue the buyer just browsed: same body
-     style, never the car being read. */
-  const similar = (await getAllVehicles())
-    .filter((r) => r.id !== car.id && (car.bodyKey ? r.bodyStyle === car.bodyKey : true))
+     style, never the car being read. Asked of the API as a filtered, four-row
+     query rather than by pulling the whole catalogue into every car page: the
+     build prerenders one page per car, and paging the catalogue from each of them
+     spent the API's rate limit on work the filter does in one call. */
+  const similar = (
+    await queryVehicles({
+      body: car.bodyKey ? car.bodyKey.toLowerCase() : undefined,
+      take: 4,
+    })
+  ).items
+    .filter((r) => r.id !== car.id)
     .slice(0, 3);
 
   const ld = {

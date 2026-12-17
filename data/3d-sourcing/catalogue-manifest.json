@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 42,
+ "count": 43,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -7795,6 +7795,438 @@
       ]
      },
      "sha256": "4786db9732b3ff2af6467b6152f64841da611e787794c5febe9376d3c56c3402"
+    }
+   ]
+  },
+  {
+   "id": "toyota-fortuner--old-a",
+   "kind": "vehicle",
+   "car": "Toyota Fortuner",
+   "tier": "main",
+   "generation": "SW4",
+   "years": "2004-2015",
+   "generationSource": "source page: \"2015 Toyota Fortuner **NoAI: This model may not be used in datasets for, in the development of, or as inputs to generative AI programs.** 2015 Toyota Fortuner e\"",
+   "render": "renders/toyota-fortuner--old-a_hero.jpg",
+   "interiorRender": "renders/toyota-fortuner--old-a_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/663a6ab1ca4248acb3d0468cb23ad52b",
+   "sha256": "c6453aeff37fa4203f7e81fd2b5d7a710996db178e60c15a6d1ee00f4f67da8a",
+   "full": {
+    "file": "toyota-fortuner--old-a.full.glb",
+    "bytes": 14028200,
+    "sha256": "c6453aeff37fa4203f7e81fd2b5d7a710996db178e60c15a6d1ee00f4f67da8a"
+   },
+   "attribution": "\"2015 Toyota Fortuner\" (https://sketchfab.com/models/663a6ab1ca4248acb3d0468cb23ad52b) by BHP3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "663a6ab1ca4248acb3d0468cb23ad52b",
+    "url": "https://sketchfab.com/models/663a6ab1ca4248acb3d0468cb23ad52b",
+    "author": "BHP3D",
+    "name": "2015 Toyota Fortuner",
+    "bytes": 14028200,
+    "triangles": 378263,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "toyota-fortuner--old-a.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-fortuner--old-a.high.glb",
+     "bytes": 3796960,
+     "triangles": 188953,
+     "sourceTriangles": 378263,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Farol_left front light.002_0",
+       "role": "other"
+      },
+      {
+       "name": "Farol_Farol.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Farol_Farol.4_0",
+       "role": "other"
+      },
+      {
+       "name": "Farol_Farol.2_0",
+       "role": "other"
+      },
+      {
+       "name": "Lanternas_Lanternas.1_0",
+       "role": "other"
+      },
+      {
+       "name": "Lanternas_Lanternas.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Bancos_Bancos.2_0",
+       "role": "other"
+      },
+      {
+       "name": "Bancos_Bancos.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_Farol.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_Lanternas.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_Painel.2_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_interior_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_Detalhes.0_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_primary.002_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_Painel.4_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lr_ok_glass.002_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.0_0",
+       "role": "other"
+      },
+      {
+       "name": "windscreen_glass.003_0",
+       "role": "other"
+      },
+      {
+       "name": "Exterior_Exterior.1_0",
+       "role": "other"
+      },
+      {
+       "name": "boot_ok.002_glass.003_0",
+       "role": "other"
+      },
+      {
+       "name": "boot_ok.003_glass.004_0",
+       "role": "other"
+      },
+      {
+       "name": "wheel_wheel.006_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_wheel.005_0",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.041,
+       0.007,
+       -2.25
+      ],
+      "max": [
+       1.041,
+       1.912,
+       2.25
+      ],
+      "size": [
+       2.082,
+       1.905,
+       4.5
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       -0.005,
+       0.375,
+       -0.065
+      ],
+      "focus": [
+       0,
+       0.959,
+       0
+      ]
+     },
+     "sha256": "726484872d4bdf7624653d0d2b1bb60c1c215ec7c006584cf236466cfd6e6c7d"
+    },
+    {
+     "level": 1,
+     "file": "toyota-fortuner--old-a.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-fortuner--old-a.medium.glb",
+     "bytes": 1526480,
+     "triangles": 56578,
+     "sourceTriangles": 188953,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Farol_left front light.002_0",
+       "role": "other"
+      },
+      {
+       "name": "Farol_Farol.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Farol_Farol.4_0",
+       "role": "other"
+      },
+      {
+       "name": "Farol_Farol.2_0",
+       "role": "other"
+      },
+      {
+       "name": "Lanternas_Lanternas.1_0",
+       "role": "other"
+      },
+      {
+       "name": "Lanternas_Lanternas.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Bancos_Bancos.2_0",
+       "role": "other"
+      },
+      {
+       "name": "Bancos_Bancos.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_Farol.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_Lanternas.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_Painel.2_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_interior_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_Detalhes.0_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_primary.002_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_Painel.4_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lr_ok_glass.002_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.0_0",
+       "role": "other"
+      },
+      {
+       "name": "windscreen_glass.003_0",
+       "role": "other"
+      },
+      {
+       "name": "Exterior_Exterior.1_0",
+       "role": "other"
+      },
+      {
+       "name": "boot_ok.002_glass.003_0",
+       "role": "other"
+      },
+      {
+       "name": "boot_ok.003_glass.004_0",
+       "role": "other"
+      },
+      {
+       "name": "wheel_wheel.006_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_wheel.005_0",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.041,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.04,
+       1.905,
+       2.25
+      ],
+      "size": [
+       2.081,
+       1.905,
+       4.5
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       -0.005,
+       0.362,
+       -0.065
+      ],
+      "focus": [
+       0,
+       0.952,
+       0
+      ]
+     },
+     "sha256": "e8380572f74f89c1f3671e2dcdf89dab593dc632e5970f02a6284b51cd269eaf"
+    },
+    {
+     "level": 2,
+     "file": "toyota-fortuner--old-a.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-fortuner--old-a.low.glb",
+     "bytes": 451344,
+     "triangles": 11131,
+     "sourceTriangles": 56578,
+     "primitives": 22,
+     "nodes": [
+      {
+       "name": "Farol_left front light.002_0",
+       "role": "other"
+      },
+      {
+       "name": "Farol_Farol.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Farol_Farol.4_0",
+       "role": "other"
+      },
+      {
+       "name": "Farol_Farol.2_0",
+       "role": "other"
+      },
+      {
+       "name": "Lanternas_Lanternas.1_0",
+       "role": "other"
+      },
+      {
+       "name": "Lanternas_Lanternas.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Bancos_Bancos.2_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_Farol.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_Lanternas.3_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_Painel.2_0",
+       "role": "other"
+      },
+      {
+       "name": "Painel_interior_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_Detalhes.0_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_primary.002_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lf_ok_Painel.4_0",
+       "role": "other"
+      },
+      {
+       "name": "door_lr_ok_glass.002_0",
+       "role": "other"
+      },
+      {
+       "name": "bump_front_ok_bump_front_ok.0_0",
+       "role": "other"
+      },
+      {
+       "name": "windscreen_glass.003_0",
+       "role": "other"
+      },
+      {
+       "name": "Exterior_Exterior.1_0",
+       "role": "other"
+      },
+      {
+       "name": "boot_ok.002_glass.003_0",
+       "role": "other"
+      },
+      {
+       "name": "boot_ok.003_glass.004_0",
+       "role": "other"
+      },
+      {
+       "name": "wheel_wheel.006_0",
+       "role": "wheel"
+      },
+      {
+       "name": "wheel_wheel.005_0",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.04,
+       0.027,
+       -2.242
+      ],
+      "max": [
+       1.04,
+       1.9,
+       2.25
+      ],
+      "size": [
+       2.08,
+       1.873,
+       4.492
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       -0.005,
+       0.375,
+       -0.07
+      ],
+      "focus": [
+       0,
+       0.964,
+       0.004
+      ]
+     },
+     "sha256": "e4a785c0f548abcd49d98145dcb140020859054314cf3599f0212362b8bb96a2"
     }
    ]
   },

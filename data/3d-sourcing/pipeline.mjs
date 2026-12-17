@@ -16,6 +16,12 @@ const STATE_PATH = path.join(ROOT, 'state.json');
 const state = fs.existsSync(STATE_PATH) ? JSON.parse(fs.readFileSync(STATE_PATH, 'utf8')) : { cars: {}, models: {} };
 state.cars = state.cars || {}; state.models = state.models || {};
 const LADDER_MIN = [15, 30, 60, 120];
+function logReject(m, r) {
+  state.rejectLog = state.rejectLog || [];
+  state.rejectLog.push({ car: m.car, slot: m.id, name: r.name, reason: r.reason, weight: !!r.weight, at: new Date().toISOString() });
+  if (state.rejectLog.length > 4000) state.rejectLog = state.rejectLog.slice(-4000);
+}
+
 function noteRateLimit(m) {
   const t = state.throttle || { step: 0, history: [] };
   t.step = Math.min((t.step || 0) + 1, LADDER_MIN.length);
@@ -244,13 +250,13 @@ async function stageB(m) {
   for (const c of ordered) {
     if (m.tried.includes(c.uid)) continue;
     if (m.tried.length >= 6) break;
-    if (variantOf(c.name, m.car)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'performance or modified variant, not the stock car' }); m.tried.push(c.uid); save(); continue; }
-    if (SCAN.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); m.tried.push(c.uid); save(); continue; }
-    if (/livery|sponsor|decal|sticker|police|taxi|ambulance|fire ?truck|rally|nascar|drift/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery or marked vehicle in the model name, not stock' }); m.tried.push(c.uid); save(); continue; }
-    if (/(\band\b|&|\bpack\b|\bcollection\b|\bset\b|\bvs\b|\bbundle\b)/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'multi-vehicle pack or collection, not a single car' }); m.tried.push(c.uid); save(); continue; }
-    if (acceptedUids.has(c.uid)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'already used for another model' }); m.tried.push(c.uid); save(); continue; }
+    if (variantOf(c.name, m.car)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'performance or modified variant, not the stock car' }); logReject(m, { uid: c.uid, name: c.name, reason: 'performance or modified variant, not the stock car' }); m.tried.push(c.uid); save(); continue; }
+    if (SCAN.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); logReject(m, { uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); m.tried.push(c.uid); save(); continue; }
+    if (/livery|sponsor|decal|sticker|police|taxi|ambulance|fire ?truck|rally|nascar|drift/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery or marked vehicle in the model name, not stock' }); logReject(m, { uid: c.uid, name: c.name, reason: 'livery or marked vehicle in the model name, not stock' }); m.tried.push(c.uid); save(); continue; }
+    if (/(\band\b|&|\bpack\b|\bcollection\b|\bset\b|\bvs\b|\bbundle\b)/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'multi-vehicle pack or collection, not a single car' }); logReject(m, { uid: c.uid, name: c.name, reason: 'multi-vehicle pack or collection, not a single car' }); m.tried.push(c.uid); save(); continue; }
+    if (acceptedUids.has(c.uid)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'already used for another model' }); logReject(m, { uid: c.uid, name: c.name, reason: 'already used for another model' }); m.tried.push(c.uid); save(); continue; }
     if (left() < 15000) { save(); return 'timeout'; }
-    if (c.size > 60e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); m.tried.push(c.uid); save(); continue; }
+    if (c.size > 60e6) { m.rejected.push({ uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); logReject(m, { uid: c.uid, name: c.name, reason: `over the 60 MB raw cap (${(c.size / 1e6).toFixed(0)} MB)`, weight: true }); m.tried.push(c.uid); save(); continue; }
 
     if (left() < 26000) { save(); return "timeout"; }
     const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
@@ -263,7 +269,7 @@ async function stageB(m) {
       const info = await downloadInfo(c.uid);
       m.attempts = (m.attempts || 0) + 1;
       if (info.rateLimited) { noteRateLimit(m); save(); return 'timeout'; }
-      if (!info.glb || !info.glb.url) { m.rejected.push({ uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); m.tried.push(c.uid); save(); continue; }
+      if (!info.glb || !info.glb.url) { m.rejected.push({ uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); logReject(m, { uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); m.tried.push(c.uid); save(); continue; }
       let d;
       if (dl.has(c.uid)) { d = await dl.get(c.uid); } else { d = await fetchTo(info.glb.url, glb); }
       if (d.error && /40[13]/.test(d.error)) {
@@ -276,22 +282,22 @@ async function stageB(m) {
       }
       if (d.error && /40[13]/.test(d.error)) { m.awaitingFreshUrl = true; noteRateLimit(m); save(); return 'timeout'; }
       if (!d.error) noteDownloadOk();
-      if (d.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); m.tried.push(c.uid); save(); await sleep(2000); continue; }
+      if (d.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); logReject(m, { uid: c.uid, name: c.name, reason: `download failed: ${d.error}` }); m.tried.push(c.uid); save(); await sleep(2000); continue; }
       await sleep(1200);
     }
     if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {
       if (d && /rate limited|no glb archive/i.test(d.error || '')) { noteRateLimit(m); save(); return 'timeout'; }
-      m.rejected.push({ uid: c.uid, name: c.name, reason: `download produced no file (${(d && d.error) || 'unknown'})` });
+      m.rejected.push({ uid: c.uid, name: c.name, reason: `download produced no file (${(d && d.error) || 'unknown'})` }); logReject(m, { uid: c.uid, name: c.name, reason: `download produced no file (${(d && d.error) || 'unknown'})` });
       m.tried.push(c.uid); save(); continue;
     }
     const ins = inspectGlb(glb);
-    if (ins.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `bad glb: ${ins.error}` }); m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue; }
+    if (ins.error) { m.rejected.push({ uid: c.uid, name: c.name, reason: `bad glb: ${ins.error}` }); logReject(m, { uid: c.uid, name: c.name, reason: `bad glb: ${ins.error}` }); m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue; }
     if (!ins.images || !ins.texMaterials) {
-      m.rejected.push({ uid: c.uid, name: c.name, reason: `geometry only: ${ins.images} textures, ${ins.texMaterials} textured materials`, tris: ins.tris });
+      m.rejected.push({ uid: c.uid, name: c.name, reason: `geometry only: ${ins.images} textures, ${ins.texMaterials} textured materials`, tris: ins.tris }); logReject(m, { uid: c.uid, name: c.name, reason: `geometry only: ${ins.images} textures, ${ins.texMaterials} textured materials`, tris: ins.tris });
       m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
     }
     if (ins.liveryNames) {
-      m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery / sponsor / decal names in the mesh', tris: ins.tris });
+      m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery / sponsor / decal names in the mesh', tris: ins.tris }); logReject(m, { uid: c.uid, name: c.name, reason: 'livery / sponsor / decal names in the mesh', tris: ins.tris });
       m.tried.push(c.uid); fs.rmSync(glb, { force: true }); save(); continue;
     }
     if (left() < 28000) { save(); return "timeout"; }
@@ -340,7 +346,7 @@ async function stageB(m) {
       log(m.id, 'ACCEPTED', c.name, (c.size / 1e6).toFixed(1) + 'MB', ins.tris + 'tris');
       return 'done';
     }
-    m.rejected.push({ uid: c.uid, name: c.name, reason: verdict.reason, tris: ins.tris, stats: { hero: r && r.hero, inside: r && r.inside } });
+    m.rejected.push({ uid: c.uid, name: c.name, reason: verdict.reason, tris: ins.tris, stats: { hero: r && r.hero, inside: r && r.inside } }); logReject(m, { uid: c.uid, name: c.name, reason: verdict.reason, tris: ins.tris, stats: { hero: r && r.hero, inside: r && r.inside } });
     m.tried.push(c.uid);
     fs.rmSync(glb, { force: true });
     save();

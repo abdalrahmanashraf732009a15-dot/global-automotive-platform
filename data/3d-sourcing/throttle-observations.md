@@ -19,3 +19,10 @@ Facts that narrow it down:
 
 Reading: a per-account quota over a multi-hour window, of the order of a few hundred download-URL calls, not a
 short rate limit. At 25-40 s per model that is ~50-70 models per open window.
+
+## Updated 11:35 EET
+- 08:05 the endpoint closed again, 15 minutes after the previous burst ended.
+- 08:20, 08:50 and 09:53 probes all refused; the ladder is at the two-hour cap, next probe 12:00.
+- Between 05:00 and 06:05 (EET) the endpoint served ~60 downloads in an hour; after that it refused for 4 hours.
+- Since 09:55 downloads are paced at one call per 55 s rather than bursts, to test whether staying under the
+  hourly budget keeps the window open instead of spending it in 20 minutes and buying hours of refusal.

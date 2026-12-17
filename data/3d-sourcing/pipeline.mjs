@@ -243,7 +243,11 @@ async function stageB(m) {
     if (left() < 26000) { save(); return "timeout"; }
     const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
     if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {
-      await sleep(2000);
+      // pace the download-URL calls: the account's budget looks like ~60 per hour, and bursts
+      // that spend it in 20 minutes buy two hours of refusal. One a minute keeps it usable.
+      const since = Date.now() - (state.lastDownloadCallAt || 0);
+      if (since < 55000) await sleep(55000 - since);
+      state.lastDownloadCallAt = Date.now();
       const info = await downloadInfo(c.uid);
       m.attempts = (m.attempts || 0) + 1;
       if (info.rateLimited) { noteRateLimit(m); save(); return 'timeout'; }

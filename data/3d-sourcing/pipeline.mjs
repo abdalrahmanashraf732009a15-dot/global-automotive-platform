@@ -179,7 +179,7 @@ async function stageA(car) {
 }
 
 // ---------- stage B ----------
-const MIN_TRIS = 30000; // below this a car renders as a blocky toy, which the realism rule rejects
+const MIN_TRIS = 80000; // below this a car renders as a blocky toy, which the realism rule rejects
 
 function decide(ins, r) {
   if (ins.tris < MIN_TRIS) return { ok: false, reason: `low-poly toy, ${ins.tris} triangles (under ${MIN_TRIS})` };
@@ -209,7 +209,7 @@ function prefetch(c, carId) {
 const acceptedUids = new Set(Object.values(state.models).filter((x) => x.status === 'accepted' && x.chosen).map((x) => x.chosen.uid));
 
 const SCAN = /(raw ?scan|3d ?scan|photogrammetr|lidar|reality ?capture|drone capture|rusty|rusted|abandoned|junkyard|barn ?find|derelict|wreck)/i;
-const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby\b|\babarth\b|\bjcw\b|\bsti\b|\bwrx\b|\braptor\b|hellcat|redeye|trackhawk|\btrx\b|spoon|brabus|\bgt[23]\b|\brs[3-7]\b|rally|race ?spec|tuned|modified|custom|widebody|body ?kit|stanced|lowered)/i;
+const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby\b|\babarth\b|\bjcw\b|\bsti\b|\bwrx\b|\braptor\b|hellcat|redeye|trackhawk|\btrx\b|spoon|brabus|\bgt[23]\b|\brs[3-7]\b|rally|race ?spec|tuned|modified|custom|widebody|body ?kit|stanced|lowered|offroad|off-road|lifted|roll ?cage|roll ?bar|safari|overland|monster ?truck)/i;
 
 async function stageB(m) {
   m.rejected = m.rejected || [];

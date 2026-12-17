@@ -213,7 +213,7 @@ function prefetch(c, carId) {
 const acceptedUids = new Set(Object.values(state.models).filter((x) => x.status === 'accepted' && x.chosen).map((x) => x.chosen.uid));
 
 const SCAN = /(raw ?scan|3d ?scan|photogrammetr|lidar|reality ?capture|drone capture|rusty|rusted|abandoned|junkyard|barn ?find|derelict|wreck)/i;
-const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby\b|\babarth\b|\bjcw\b|\bsti\b|\bwrx\b|\braptor\b|hellcat|redeye|trackhawk|\btrx\b|spoon|brabus|\bgt[23]\b|\brs[3-7]\b|rally|race ?spec|tuned|modified|custom|widebody|body ?kit|stanced|lowered|offroad|off-road|lifted|roll ?cage|roll ?bar|safari|overland|monster ?truck)/i;
+const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby\b|\babarth\b|\bjcw\b|\bsti\b|\bwrx\b|\braptor\b|hellcat|redeye|trackhawk|\btrx\b|spoon|brabus|\bgt[23]\b|\brs[3-7]\b|rally|race ?spec|tuned|modified|custom|widebody|body ?kit|stanced|lowered|offroad|off-road|lifted|roll ?cage|roll ?bar|safari|overland|monster ?truck|\bkit\b|rocket ?bunny|stance|tuned|swap)/i;
 
 async function stageB(m) {
   m.rejected = m.rejected || [];

@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 101,
+ "count": 102,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -23435,6 +23435,399 @@
       ]
      },
      "sha256": "81cd40c671f9aa38ea53cce8b9ba3d7aa9cb4c2df20fe69e88a8241c442eaab8"
+    }
+   ]
+  },
+  {
+   "id": "ferrari-testarossa--old",
+   "kind": "vehicle",
+   "car": "Ferrari Testarossa",
+   "tier": "main",
+   "generation": "F110",
+   "years": "1984-1984",
+   "generationSource": "source page: \"1984 Ferrari Testarossa (Type F110) The 1984 Ferrari Testarossa (Type F110) is an iconic classic supercar of the 1980s designed by Pininfarina. It is also the l\"",
+   "render": "renders/ferrari-testarossa--old_hero.jpg",
+   "interiorRender": "renders/ferrari-testarossa--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/473d925c63fa47ae8d9d92b7967627f4",
+   "sha256": "9bd5d02211fd6b11e5388fad3ea8c2e9947cc513e186180658275cae43ba322f",
+   "full": {
+    "file": "ferrari-testarossa--old.full.glb",
+    "bytes": 8338084,
+    "sha256": "9bd5d02211fd6b11e5388fad3ea8c2e9947cc513e186180658275cae43ba322f"
+   },
+   "attribution": "\"1984 Ferrari Testarossa (Type F110)\" (https://sketchfab.com/models/473d925c63fa47ae8d9d92b7967627f4) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "473d925c63fa47ae8d9d92b7967627f4",
+    "url": "https://sketchfab.com/models/473d925c63fa47ae8d9d92b7967627f4",
+    "author": "tangwang920",
+    "name": "1984 Ferrari Testarossa (Type F110)",
+    "bytes": 8338084,
+    "triangles": 115109,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "ferrari-testarossa--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-testarossa--old.high.glb",
+     "bytes": 2190412,
+     "triangles": 57511,
+     "sourceTriangles": 115109,
+     "primitives": 21,
+     "nodes": [
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_757",
+       "role": "other"
+      },
+      {
+       "name": "Object_850",
+       "role": "other"
+      },
+      {
+       "name": "Object_862",
+       "role": "other"
+      },
+      {
+       "name": "Object_865",
+       "role": "other"
+      },
+      {
+       "name": "Object_1312",
+       "role": "other"
+      },
+      {
+       "name": "Object_1315",
+       "role": "other"
+      },
+      {
+       "name": "Object_1321",
+       "role": "other"
+      },
+      {
+       "name": "Object_1323",
+       "role": "other"
+      },
+      {
+       "name": "Object_1325",
+       "role": "other"
+      },
+      {
+       "name": "Object_1327",
+       "role": "other"
+      },
+      {
+       "name": "Object_1384",
+       "role": "other"
+      },
+      {
+       "name": "Object_1387",
+       "role": "other"
+      },
+      {
+       "name": "Object_1390",
+       "role": "other"
+      },
+      {
+       "name": "Object_1393",
+       "role": "other"
+      },
+      {
+       "name": "Object_1396",
+       "role": "other"
+      },
+      {
+       "name": "Object_1399",
+       "role": "other"
+      },
+      {
+       "name": "Object_1402",
+       "role": "other"
+      },
+      {
+       "name": "Object_1414",
+       "role": "other"
+      },
+      {
+       "name": "Object_1417",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.994,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       0.994,
+       1.145,
+       2.25
+      ],
+      "size": [
+       1.987,
+       1.144,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.573,
+       0
+      ]
+     },
+     "sha256": "596bc0948f29870379bd67cfaa07d87320bc7d57e016809b0144779562a9b812"
+    },
+    {
+     "level": 1,
+     "file": "ferrari-testarossa--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-testarossa--old.medium.glb",
+     "bytes": 1212332,
+     "triangles": 25410,
+     "sourceTriangles": 57511,
+     "primitives": 21,
+     "nodes": [
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_757",
+       "role": "other"
+      },
+      {
+       "name": "Object_850",
+       "role": "other"
+      },
+      {
+       "name": "Object_862",
+       "role": "other"
+      },
+      {
+       "name": "Object_865",
+       "role": "other"
+      },
+      {
+       "name": "Object_1312",
+       "role": "other"
+      },
+      {
+       "name": "Object_1315",
+       "role": "other"
+      },
+      {
+       "name": "Object_1321",
+       "role": "other"
+      },
+      {
+       "name": "Object_1323",
+       "role": "other"
+      },
+      {
+       "name": "Object_1325",
+       "role": "other"
+      },
+      {
+       "name": "Object_1327",
+       "role": "other"
+      },
+      {
+       "name": "Object_1384",
+       "role": "other"
+      },
+      {
+       "name": "Object_1387",
+       "role": "other"
+      },
+      {
+       "name": "Object_1390",
+       "role": "other"
+      },
+      {
+       "name": "Object_1393",
+       "role": "other"
+      },
+      {
+       "name": "Object_1396",
+       "role": "other"
+      },
+      {
+       "name": "Object_1399",
+       "role": "other"
+      },
+      {
+       "name": "Object_1402",
+       "role": "other"
+      },
+      {
+       "name": "Object_1414",
+       "role": "other"
+      },
+      {
+       "name": "Object_1417",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.992,
+       0.006,
+       -2.247
+      ],
+      "max": [
+       0.994,
+       1.142,
+       2.25
+      ],
+      "size": [
+       1.985,
+       1.135,
+       4.497
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.001,
+       0.574,
+       0.002
+      ]
+     },
+     "sha256": "78c43462ae223a062ad12f59d0198a1e3121c45c3a8938f90ed715c25e71910a"
+    },
+    {
+     "level": 2,
+     "file": "ferrari-testarossa--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/ferrari-testarossa--old.low.glb",
+     "bytes": 949688,
+     "triangles": 19515,
+     "sourceTriangles": 25410,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_757",
+       "role": "other"
+      },
+      {
+       "name": "Object_850",
+       "role": "other"
+      },
+      {
+       "name": "Object_862",
+       "role": "other"
+      },
+      {
+       "name": "Object_865",
+       "role": "other"
+      },
+      {
+       "name": "Object_1312",
+       "role": "other"
+      },
+      {
+       "name": "Object_1315",
+       "role": "other"
+      },
+      {
+       "name": "Object_1321",
+       "role": "other"
+      },
+      {
+       "name": "Object_1323",
+       "role": "other"
+      },
+      {
+       "name": "Object_1325",
+       "role": "other"
+      },
+      {
+       "name": "Object_1327",
+       "role": "other"
+      },
+      {
+       "name": "Object_1384",
+       "role": "other"
+      },
+      {
+       "name": "Object_1387",
+       "role": "other"
+      },
+      {
+       "name": "Object_1390",
+       "role": "other"
+      },
+      {
+       "name": "Object_1393",
+       "role": "other"
+      },
+      {
+       "name": "Object_1396",
+       "role": "other"
+      },
+      {
+       "name": "Object_1399",
+       "role": "other"
+      },
+      {
+       "name": "Object_1402",
+       "role": "other"
+      },
+      {
+       "name": "Object_1414",
+       "role": "other"
+      },
+      {
+       "name": "Object_1417",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.974,
+       0.018,
+       -2.237
+      ],
+      "max": [
+       0.975,
+       1.124,
+       2.248
+      ],
+      "size": [
+       1.949,
+       1.106,
+       4.486
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.571,
+       0.006
+      ]
+     },
+     "sha256": "35f87cffa9dd954cf810f9a4dffbd27fc186091c68c082a0f2787ed56541df46"
     }
    ]
   },

@@ -1536,6 +1536,66 @@
   "search": "https://sketchfab.com/search?type=models&q=Citroen%202CV&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Fiat Uno",
+  "id": "fiat-uno",
+  "tier": "main",
+  "rank": 103,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 18,
+   "textured": 10,
+   "dated": 5,
+   "underCap": 17
+  },
+  "examined": 1,
+  "breakdown": {
+   "other": 1
+  },
+  "sample": [
+   {
+    "name": "Fiat Uno 2001",
+    "reason": "not car-shaped: bounding box 4.3x4.1x2.7 (length/width 1.04)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Fiat%20Uno&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Lincoln Town Car",
+  "id": "lincoln-town-car",
+  "tier": "main",
+  "rank": 104,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 17,
+   "textured": 15,
+   "dated": 13,
+   "underCap": 17
+  },
+  "examined": 3,
+  "breakdown": {
+   "other": 3
+  },
+  "sample": [
+   {
+    "name": "Lincoln Town Car MK1 1980-1989",
+    "reason": "wireframe/line geometry in the model (12 non-triangle primitives), renders with a mesh overlay"
+   },
+   {
+    "name": "Lincoln Town Car Presidential Limousine 1989",
+    "reason": "limousine conversion (Presidential Limousine), not the stock sedan"
+   },
+   {
+    "name": "2003 Lincoln Town Car",
+    "reason": "wireframe/line geometry in the model (101 non-triangle primitives), renders with a mesh overlay"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Lincoln%20Town%20Car&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Mazda 323",
   "id": "mazda-323",
   "tier": "main",
@@ -1604,6 +1664,32 @@
    }
   ],
   "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20Lancer&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Smart Fortwo",
+  "id": "smart-fortwo",
+  "tier": "main",
+  "rank": 110,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 15,
+   "textured": 5,
+   "dated": 8,
+   "underCap": 13
+  },
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2010 Smart ForTwo",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (12.7 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Smart%20Fortwo&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Volvo 240",

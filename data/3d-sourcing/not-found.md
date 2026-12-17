@@ -1,6 +1,6 @@
 # 3D catalogue: not found
 
-84 models accepted across 72 cars. 246 cars are closed with no accepted model (nothing left to try); 322 slots are still open on other cars.
+84 models accepted across 72 cars. 249 cars are closed with no accepted model (nothing left to try); 317 slots are still open on other cars.
 
 Free-pool ceiling measured over the whole list of 533 cars: 382 cars have at least one usable free candidate (textured, under 60 MB, dated); 98 have candidates but none usable; 53 have none at all.
 
@@ -70,187 +70,190 @@ Free-pool ceiling measured over the whole list of 533 cars: 382 cars have at lea
 | 62 | Chevrolet Impala | main | 26 (17 textured, 22 dated) | 1 | every candidate failed the four rules |
 | 63 | Hindustan Ambassador | main | 4 (2 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
 | 64 | Citroen 2CV | main | 8 (7 textured, 2 dated) | 1 | every candidate failed the four rules |
-| 65 | Mazda 323 | main | 13 (9 textured, 8 dated) | 6 | every candidate failed the four rules |
-| 66 | Mitsubishi Lancer | main | 23 (19 textured, 13 dated) | 6 | every candidate failed the four rules |
-| 67 | Volvo 240 | main | 9 (1 textured, 3 dated) | 0 | candidate filtered before any download (1 textured, 3 dated, 6 under the cap) |
-| 68 | Pontiac Grand Am | main | 1 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
-| 69 | Porsche 959 | main | 10 (8 textured, 1 dated) | 0 | candidate filtered before any download (8 textured, 1 dated, 7 under the cap) |
-| 70 | Lamborghini Huracan | main | 4 (4 textured, 1 dated) | 0 | candidate filtered before any download (4 textured, 1 dated, 4 under the cap) |
-| 71 | McLaren 570S | main | 12 (9 textured, 2 dated) | 0 | candidate filtered before any download (9 textured, 2 dated, 11 under the cap) |
-| 72 | Bentley Bentayga | main | 3 (2 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 73 | Rolls-Royce Ghost | main | 12 (4 textured, 1 dated) | 0 | candidate filtered before any download (4 textured, 1 dated, 12 under the cap) |
-| 74 | Rolls-Royce Cullinan | main | 6 (3 textured, 1 dated) | 0 | candidate filtered before any download (3 textured, 1 dated, 6 under the cap) |
-| 75 | Nissan 370Z | main | 9 (8 textured, 3 dated) | 0 | candidate filtered before any download (8 textured, 3 dated, 9 under the cap) |
-| 76 | Nissan 350Z | main | 10 (6 textured, 1 dated) | 0 | candidate filtered before any download (6 textured, 1 dated, 9 under the cap) |
-| 77 | Nissan X-Trail | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 78 | Nissan Leaf | main | 12 (6 textured, 6 dated) | 0 | candidate filtered before any download (6 textured, 6 dated, 10 under the cap) |
-| 79 | Nissan Juke | main | 12 (5 textured, 6 dated) | 0 | candidate filtered before any download (5 textured, 6 dated, 11 under the cap) |
-| 80 | Nissan Micra | main | 15 (9 textured, 4 dated) | 0 | candidate filtered before any download (9 textured, 4 dated, 12 under the cap) |
-| 81 | Nissan Tiida | main | 5 (4 textured, 3 dated) | 0 | candidate filtered before any download (4 textured, 3 dated, 3 under the cap) |
-| 82 | Nissan 240Z | main | 7 (6 textured, 1 dated) | 0 | candidate filtered before any download (6 textured, 1 dated, 5 under the cap) |
-| 83 | Toyota Sequoia | main | 3 (1 textured, 2 dated) | 0 | candidate filtered before any download (1 textured, 2 dated, 2 under the cap) |
-| 84 | Toyota Crown | main | 16 (7 textured, 7 dated) | 0 | candidate filtered before any download (7 textured, 7 dated, 15 under the cap) |
-| 85 | Toyota Avalon | main | 5 (3 textured, 5 dated) | 0 | candidate filtered before any download (3 textured, 5 dated, 2 under the cap) |
-| 86 | Toyota Mirai | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 87 | Toyota Raize | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 88 | Toyota Rush | main | 2 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
-| 89 | Toyota 2000GT | main | 4 (1 textured, 4 dated) | 0 | candidate filtered before any download (1 textured, 4 dated, 4 under the cap) |
-| 90 | Honda CR-Z | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 91 | Honda ZR-V | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 92 | Honda Amaze | main | 2 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
-| 93 | Mazda MX-5 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 94 | Mazda RX-7 | main | 2 (2 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 95 | Mazda RX-8 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 96 | Mazda Mazda3 | main | 1 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
-| 97 | Mazda CX-3 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 98 | Mazda CX-30 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 99 | Mazda CX-50 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 100 | Mazda CX-60 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 101 | Mazda BT-50 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 102 | Subaru WRX STI | main | 3 (3 textured, 1 dated) | 0 | candidate filtered before any download (3 textured, 1 dated, 2 under the cap) |
-| 103 | Subaru Crosstrek | main | 6 (5 textured, 2 dated) | 0 | candidate filtered before any download (5 textured, 2 dated, 3 under the cap) |
-| 104 | Mitsubishi Pajero Sport | main | 7 (5 textured, 6 dated) | 4 | every candidate failed the four rules |
-| 105 | Mitsubishi Pajero | main | 21 (10 textured, 12 dated) | 5 | every candidate failed the four rules |
-| 106 | Mitsubishi Attrage | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 107 | Mitsubishi Xpander | main | 2 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 1 under the cap) |
-| 108 | Suzuki Grand Vitara | main | 8 (4 textured, 5 dated) | 0 | candidate filtered before any download (4 textured, 5 dated, 7 under the cap) |
-| 109 | Suzuki S-Cross | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 110 | Suzuki XL7 | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 111 | Suzuki Fronx | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
-| 112 | Hyundai i10 | main | 14 (10 textured, 9 dated) | 1 | every candidate failed the four rules |
-| 113 | Hyundai i30 | main | 15 (4 textured, 10 dated) | 0 | candidate filtered before any download (4 textured, 10 dated, 14 under the cap) |
-| 114 | Hyundai Venue | main | 1 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 0 under the cap) |
-| 115 | Hyundai Verna | main | 2 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 1 under the cap) |
-| 116 | Hyundai Ioniq 6 | main | 6 (2 textured, 2 dated) | 0 | candidate filtered before any download (2 textured, 2 dated, 5 under the cap) |
-| 117 | Genesis G70 | main | 7 (4 textured, 2 dated) | 0 | candidate filtered before any download (4 textured, 2 dated, 5 under the cap) |
-| 118 | Genesis G80 | main | 2 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 0 under the cap) |
-| 119 | Genesis G90 | main | 1 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 0 under the cap) |
-| 120 | Genesis GV70 | main | 2 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 121 | Kia Pegas | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 122 | Kia Carens | main | 4 (4 textured, 4 dated) | 0 | candidate filtered before any download (4 textured, 4 dated, 0 under the cap) |
-| 123 | Kia Forte | main | 9 (7 textured, 6 dated) | 0 | candidate filtered before any download (7 textured, 6 dated, 4 under the cap) |
-| 124 | Kia Mohave | main | 4 (3 textured, 4 dated) | 0 | candidate filtered before any download (3 textured, 4 dated, 1 under the cap) |
-| 125 | Chevrolet Captiva | main | 7 (3 textured, 5 dated) | 5 | every candidate failed the four rules |
-| 126 | Chevrolet Bolt | main | 2 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 127 | Chevrolet El Camino | main | 7 (4 textured, 4 dated) | 0 | candidate filtered before any download (4 textured, 4 dated, 6 under the cap) |
-| 128 | Ford F-150 Raptor | main | 1 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 0 under the cap) |
-| 129 | Ford Ranger Raptor | main | 8 (2 textured, 7 dated) | 0 | candidate filtered before any download (2 textured, 7 dated, 8 under the cap) |
-| 130 | Ford Maverick | main | 2 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 0 under the cap) |
-| 131 | Ford Focus | main | 8 (5 textured, 2 dated) | 7 | every candidate failed the four rules |
-| 132 | Ford Fusion | main | 13 (8 textured, 7 dated) | 2 | every candidate failed the four rules |
-| 133 | Jeep Renegade | main | 11 (8 textured, 8 dated) | 1 | every candidate failed the four rules |
-| 134 | Jeep Wagoneer | main | 4 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 2 under the cap) |
-| 135 | GMC Canyon | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
-| 136 | Tesla Cybertruck | main | 13 (10 textured, 1 dated) | 0 | candidate filtered before any download (10 textured, 1 dated, 10 under the cap) |
-| 137 | Rivian R1T | main | 2 (2 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 138 | Lucid Air | main | 8 (2 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 139 | Polestar 3 | main | 1 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 1 under the cap) |
-| 140 | BMW 1 Series | main | 6 (4 textured, 2 dated) | 0 | candidate filtered before any download (4 textured, 2 dated, 6 under the cap) |
-| 141 | BMW 4 Series | main | 5 (0 textured, 3 dated) | 0 | every candidate is geometry only (no textures) |
-| 142 | BMW 8 Series | main | 6 (0 textured, 2 dated) | 0 | every candidate is geometry only (no textures) |
-| 143 | BMW X1 | main | 12 (4 textured, 7 dated) | 0 | candidate filtered before any download (4 textured, 7 dated, 9 under the cap) |
-| 144 | BMW i5 | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
-| 145 | Mercedes-Benz E-Class | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 146 | Mercedes-Benz S-Class | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 147 | Mercedes-Benz G-Class | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 148 | Mercedes-Benz EQE | main | 3 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 149 | Mercedes-Benz 300SL | main | 8 (3 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 150 | Audi A1 | main | 10 (6 textured, 5 dated) | 2 | every candidate failed the four rules |
-| 151 | Audi A5 | main | 15 (9 textured, 8 dated) | 3 | every candidate failed the four rules |
-| 152 | Audi Q3 | main | 8 (3 textured, 1 dated) | 1 | every candidate failed the four rules |
-| 153 | Audi Q2 | main | 1 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
-| 154 | Audi Q7 | main | 17 (6 textured, 5 dated) | 5 | every candidate failed the four rules |
-| 155 | Audi Q8 | main | 8 (5 textured, 5 dated) | 1 | every candidate failed the four rules |
-| 156 | Audi TT | main | 7 (3 textured, 5 dated) | 0 | candidate filtered before any download (3 textured, 5 dated, 5 under the cap) |
-| 157 | Audi e-tron | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 158 | Audi e-tron GT | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 159 | Audi Q4 e-tron | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 160 | Volkswagen ID.3 | main | 2 (2 textured, 2 dated) | 0 | candidate filtered before any download (2 textured, 2 dated, 2 under the cap) |
-| 161 | Volkswagen ID.Buzz | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
-| 162 | Volkswagen Phaeton | main | 2 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
-| 163 | Volvo 850 | main | 7 (3 textured, 5 dated) | 0 | candidate filtered before any download (3 textured, 5 dated, 6 under the cap) |
-| 164 | Volvo S90 | main | 4 (3 textured, 1 dated) | 0 | candidate filtered before any download (3 textured, 1 dated, 2 under the cap) |
-| 165 | Volvo XC40 | main | 2 (1 textured, 2 dated) | 0 | candidate filtered before any download (1 textured, 2 dated, 2 under the cap) |
-| 166 | Volvo EX30 | main | 2 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 167 | Saab 900 | main | 4 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 4 under the cap) |
-| 168 | Saab 9-3 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 169 | Peugeot 3008 | main | 7 (5 textured, 1 dated) | 0 | candidate filtered before any download (5 textured, 1 dated, 5 under the cap) |
-| 170 | Citroen C5 Aircross | main | 3 (1 textured, 1 dated) | 1 | every candidate failed the four rules |
-| 171 | Citroen Ami | main | 3 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 172 | Renault Megane | main | 18 (7 textured, 6 dated) | 6 | every candidate failed the four rules |
-| 173 | Renault Talisman | main | 2 (1 textured, 2 dated) | 0 | candidate filtered before any download (1 textured, 2 dated, 2 under the cap) |
-| 174 | Renault Zoe | main | 7 (4 textured, 1 dated) | 0 | candidate filtered before any download (4 textured, 1 dated, 6 under the cap) |
-| 175 | Renault Twingo | main | 7 (5 textured, 1 dated) | 0 | candidate filtered before any download (5 textured, 1 dated, 4 under the cap) |
-| 176 | Renault Logan | main | 8 (2 textured, 3 dated) | 0 | candidate filtered before any download (2 textured, 3 dated, 7 under the cap) |
-| 177 | Fiat 500 | main | 12 (10 textured, 3 dated) | 0 | candidate filtered before any download (10 textured, 3 dated, 9 under the cap) |
-| 178 | Fiat 500X | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
-| 179 | Fiat Tipo | main | 9 (0 textured, 2 dated) | 0 | every candidate is geometry only (no textures) |
-| 180 | Fiat Panda | main | 18 (7 textured, 8 dated) | 0 | candidate filtered before any download (7 textured, 8 dated, 18 under the cap) |
-| 181 | Fiat 124 Spider | main | 1 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
-| 182 | Fiat Doblo | main | 8 (1 textured, 7 dated) | 0 | candidate filtered before any download (1 textured, 7 dated, 8 under the cap) |
-| 183 | Alfa Romeo MiTo | main | 5 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 5 under the cap) |
-| 184 | Alfa Romeo 156 | main | 12 (5 textured, 7 dated) | 0 | candidate filtered before any download (5 textured, 7 dated, 11 under the cap) |
-| 185 | Alfa Romeo 159 | main | 4 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 2 under the cap) |
-| 186 | Seat Arona | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
-| 187 | Seat Ateca | main | 2 (1 textured, 2 dated) | 0 | candidate filtered before any download (1 textured, 2 dated, 2 under the cap) |
-| 188 | BYD Qin | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 189 | GAC Aion S | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 190 | Li Auto L7 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 191 | Li Auto L9 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 192 | Tata Nexon | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 193 | BYD Tang | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 194 | Fiat Cronos | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 195 | Chevrolet Optra | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 196 | Chery Tiggo 4 Pro | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 197 | MG MG5 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 198 | Toyota Land Cruiser 70 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 199 | Honda BR-V | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 200 | Mazda Mazda6 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 201 | Mazda CX-90 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 202 | Suzuki Celerio | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 203 | Ford Mondeo | main | 2 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 2 under the cap) |
-| 204 | Dodge Hornet | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 205 | Cadillac Lyriq | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 206 | Cadillac XT5 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 207 | Lincoln Aviator | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 208 | Lincoln Corsair | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 209 | Rivian R1S | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 210 | Mercedes-Benz A-Class | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 211 | Mercedes-Benz GLB | main | 4 (0 textured, 4 dated) | 0 | every candidate is geometry only (no textures) |
-| 212 | Mercedes-Benz EQA | main | 2 (0 textured, 2 dated) | 0 | every candidate is geometry only (no textures) |
-| 213 | Volkswagen Taos | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 214 | Volvo EX90 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 215 | Peugeot 301 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 216 | Citroen Berlingo | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 217 | Dacia Spring | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 218 | Renault Jogger | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 219 | Lancia Ypsilon | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 220 | Fiat 128 | enthusiast | 1 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
-| 221 | Lada 2107 | enthusiast | 15 (14 textured, 1 dated) | 0 | candidate filtered before any download (14 textured, 1 dated, 15 under the cap) |
-| 222 | Fiat 127 | enthusiast | 3 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 2 under the cap) |
-| 223 | Honda Civic EK | enthusiast | 9 (7 textured, 4 dated) | 2 | every candidate failed the four rules |
-| 224 | Honda Civic EG | enthusiast | 13 (9 textured, 6 dated) | 1 | every candidate failed the four rules |
-| 225 | Toyota Corolla AE101 | enthusiast | 10 (7 textured, 3 dated) | 2 | every candidate failed the four rules |
-| 226 | Fiat 131 | enthusiast | 3 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 3 under the cap) |
-| 227 | Opel Kadett E | enthusiast | 4 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
-| 228 | Opel Astra F | enthusiast | 2 (1 textured, 2 dated) | 1 | every candidate failed the four rules |
-| 229 | BMW E36 | enthusiast | 7 (6 textured, 2 dated) | 0 | candidate filtered before any download (6 textured, 2 dated, 7 under the cap) |
-| 230 | Nissan Sunny B13 | enthusiast | 10 (7 textured, 3 dated) | 0 | candidate filtered before any download (7 textured, 3 dated, 6 under the cap) |
-| 231 | Nissan Sunny B14 | enthusiast | 10 (7 textured, 3 dated) | 0 | candidate filtered before any download (7 textured, 3 dated, 6 under the cap) |
-| 232 | Renault 12 | enthusiast | 10 (5 textured, 1 dated) | 0 | candidate filtered before any download (5 textured, 1 dated, 8 under the cap) |
-| 233 | Peugeot 504 | enthusiast | 9 (3 textured, 2 dated) | 0 | candidate filtered before any download (3 textured, 2 dated, 7 under the cap) |
-| 234 | Fiat Tempra | enthusiast | 2 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 2 under the cap) |
-| 235 | Daewoo Lanos | enthusiast | 6 (4 textured, 2 dated) | 0 | candidate filtered before any download (4 textured, 2 dated, 6 under the cap) |
-| 236 | Hyundai Accent X3 | enthusiast | 14 (8 textured, 10 dated) | 5 | every candidate failed the four rules |
-| 237 | Kia Pride | enthusiast | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
-| 238 | Proton Wira | enthusiast | 3 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 3 under the cap) |
-| 239 | Skoda Felicia | enthusiast | 2 (2 textured, 2 dated) | 0 | candidate filtered before any download (2 textured, 2 dated, 2 under the cap) |
-| 240 | Seat Ibiza Mk2 | enthusiast | 12 (7 textured, 7 dated) | 1 | every candidate failed the four rules |
-| 241 | Suzuki Swift Mk2 | enthusiast | 13 (10 textured, 6 dated) | 3 | every candidate failed the four rules |
-| 242 | Mitsubishi Colt | enthusiast | 13 (3 textured, 9 dated) | 0 | candidate filtered before any download (3 textured, 9 dated, 11 under the cap) |
-| 243 | Honda Civic EF | enthusiast | 8 (6 textured, 3 dated) | 1 | every candidate failed the four rules |
-| 244 | Toyota Corolla AE111 | enthusiast | 10 (7 textured, 3 dated) | 2 | every candidate failed the four rules |
-| 245 | Renault 9 | enthusiast | 3 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
-| 246 | Mercedes-Benz W123 | enthusiast | 6 (3 textured, 1 dated) | 0 | candidate filtered before any download (3 textured, 1 dated, 5 under the cap) |
+| 65 | Fiat Uno | main | 18 (10 textured, 5 dated) | 1 | every candidate failed the four rules |
+| 66 | Lincoln Town Car | main | 17 (15 textured, 13 dated) | 3 | every candidate failed the four rules |
+| 67 | Mazda 323 | main | 13 (9 textured, 8 dated) | 6 | every candidate failed the four rules |
+| 68 | Mitsubishi Lancer | main | 23 (19 textured, 13 dated) | 6 | every candidate failed the four rules |
+| 69 | Smart Fortwo | main | 15 (5 textured, 8 dated) | 1 | every candidate failed the four rules |
+| 70 | Volvo 240 | main | 9 (1 textured, 3 dated) | 0 | candidate filtered before any download (1 textured, 3 dated, 6 under the cap) |
+| 71 | Pontiac Grand Am | main | 1 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
+| 72 | Porsche 959 | main | 10 (8 textured, 1 dated) | 0 | candidate filtered before any download (8 textured, 1 dated, 7 under the cap) |
+| 73 | Lamborghini Huracan | main | 4 (4 textured, 1 dated) | 0 | candidate filtered before any download (4 textured, 1 dated, 4 under the cap) |
+| 74 | McLaren 570S | main | 12 (9 textured, 2 dated) | 0 | candidate filtered before any download (9 textured, 2 dated, 11 under the cap) |
+| 75 | Bentley Bentayga | main | 3 (2 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 76 | Rolls-Royce Ghost | main | 12 (4 textured, 1 dated) | 0 | candidate filtered before any download (4 textured, 1 dated, 12 under the cap) |
+| 77 | Rolls-Royce Cullinan | main | 6 (3 textured, 1 dated) | 0 | candidate filtered before any download (3 textured, 1 dated, 6 under the cap) |
+| 78 | Nissan 370Z | main | 9 (8 textured, 3 dated) | 0 | candidate filtered before any download (8 textured, 3 dated, 9 under the cap) |
+| 79 | Nissan 350Z | main | 10 (6 textured, 1 dated) | 0 | candidate filtered before any download (6 textured, 1 dated, 9 under the cap) |
+| 80 | Nissan X-Trail | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 81 | Nissan Leaf | main | 12 (6 textured, 6 dated) | 0 | candidate filtered before any download (6 textured, 6 dated, 10 under the cap) |
+| 82 | Nissan Juke | main | 12 (5 textured, 6 dated) | 0 | candidate filtered before any download (5 textured, 6 dated, 11 under the cap) |
+| 83 | Nissan Micra | main | 15 (9 textured, 4 dated) | 0 | candidate filtered before any download (9 textured, 4 dated, 12 under the cap) |
+| 84 | Nissan Tiida | main | 5 (4 textured, 3 dated) | 0 | candidate filtered before any download (4 textured, 3 dated, 3 under the cap) |
+| 85 | Nissan 240Z | main | 7 (6 textured, 1 dated) | 0 | candidate filtered before any download (6 textured, 1 dated, 5 under the cap) |
+| 86 | Toyota Sequoia | main | 3 (1 textured, 2 dated) | 0 | candidate filtered before any download (1 textured, 2 dated, 2 under the cap) |
+| 87 | Toyota Crown | main | 16 (7 textured, 7 dated) | 0 | candidate filtered before any download (7 textured, 7 dated, 15 under the cap) |
+| 88 | Toyota Avalon | main | 5 (3 textured, 5 dated) | 0 | candidate filtered before any download (3 textured, 5 dated, 2 under the cap) |
+| 89 | Toyota Mirai | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 90 | Toyota Raize | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 91 | Toyota Rush | main | 2 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
+| 92 | Toyota 2000GT | main | 4 (1 textured, 4 dated) | 0 | candidate filtered before any download (1 textured, 4 dated, 4 under the cap) |
+| 93 | Honda CR-Z | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 94 | Honda ZR-V | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 95 | Honda Amaze | main | 2 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
+| 96 | Mazda MX-5 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 97 | Mazda RX-7 | main | 2 (2 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 98 | Mazda RX-8 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 99 | Mazda Mazda3 | main | 1 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
+| 100 | Mazda CX-3 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 101 | Mazda CX-30 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 102 | Mazda CX-50 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 103 | Mazda CX-60 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 104 | Mazda BT-50 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 105 | Subaru WRX STI | main | 3 (3 textured, 1 dated) | 0 | candidate filtered before any download (3 textured, 1 dated, 2 under the cap) |
+| 106 | Subaru Crosstrek | main | 6 (5 textured, 2 dated) | 0 | candidate filtered before any download (5 textured, 2 dated, 3 under the cap) |
+| 107 | Mitsubishi Pajero Sport | main | 7 (5 textured, 6 dated) | 4 | every candidate failed the four rules |
+| 108 | Mitsubishi Pajero | main | 21 (10 textured, 12 dated) | 5 | every candidate failed the four rules |
+| 109 | Mitsubishi Attrage | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 110 | Mitsubishi Xpander | main | 2 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 1 under the cap) |
+| 111 | Suzuki Grand Vitara | main | 8 (4 textured, 5 dated) | 0 | candidate filtered before any download (4 textured, 5 dated, 7 under the cap) |
+| 112 | Suzuki S-Cross | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 113 | Suzuki XL7 | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 114 | Suzuki Fronx | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
+| 115 | Hyundai i10 | main | 14 (10 textured, 9 dated) | 1 | every candidate failed the four rules |
+| 116 | Hyundai i30 | main | 15 (4 textured, 10 dated) | 0 | candidate filtered before any download (4 textured, 10 dated, 14 under the cap) |
+| 117 | Hyundai Venue | main | 1 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 0 under the cap) |
+| 118 | Hyundai Verna | main | 2 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 1 under the cap) |
+| 119 | Hyundai Ioniq 6 | main | 6 (2 textured, 2 dated) | 0 | candidate filtered before any download (2 textured, 2 dated, 5 under the cap) |
+| 120 | Genesis G70 | main | 7 (4 textured, 2 dated) | 0 | candidate filtered before any download (4 textured, 2 dated, 5 under the cap) |
+| 121 | Genesis G80 | main | 2 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 0 under the cap) |
+| 122 | Genesis G90 | main | 1 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 0 under the cap) |
+| 123 | Genesis GV70 | main | 2 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 124 | Kia Pegas | main | 1 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 125 | Kia Carens | main | 4 (4 textured, 4 dated) | 0 | candidate filtered before any download (4 textured, 4 dated, 0 under the cap) |
+| 126 | Kia Forte | main | 9 (7 textured, 6 dated) | 0 | candidate filtered before any download (7 textured, 6 dated, 4 under the cap) |
+| 127 | Kia Mohave | main | 4 (3 textured, 4 dated) | 0 | candidate filtered before any download (3 textured, 4 dated, 1 under the cap) |
+| 128 | Chevrolet Captiva | main | 7 (3 textured, 5 dated) | 5 | every candidate failed the four rules |
+| 129 | Chevrolet Bolt | main | 2 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 130 | Chevrolet El Camino | main | 7 (4 textured, 4 dated) | 0 | candidate filtered before any download (4 textured, 4 dated, 6 under the cap) |
+| 131 | Ford F-150 Raptor | main | 1 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 0 under the cap) |
+| 132 | Ford Ranger Raptor | main | 8 (2 textured, 7 dated) | 0 | candidate filtered before any download (2 textured, 7 dated, 8 under the cap) |
+| 133 | Ford Maverick | main | 2 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 0 under the cap) |
+| 134 | Ford Focus | main | 8 (5 textured, 2 dated) | 7 | every candidate failed the four rules |
+| 135 | Ford Fusion | main | 13 (8 textured, 7 dated) | 2 | every candidate failed the four rules |
+| 136 | Jeep Renegade | main | 11 (8 textured, 8 dated) | 1 | every candidate failed the four rules |
+| 137 | Jeep Wagoneer | main | 4 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 2 under the cap) |
+| 138 | GMC Canyon | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
+| 139 | Tesla Cybertruck | main | 13 (10 textured, 1 dated) | 0 | candidate filtered before any download (10 textured, 1 dated, 10 under the cap) |
+| 140 | Rivian R1T | main | 2 (2 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 141 | Lucid Air | main | 8 (2 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 142 | Polestar 3 | main | 1 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 1 under the cap) |
+| 143 | BMW 1 Series | main | 6 (4 textured, 2 dated) | 0 | candidate filtered before any download (4 textured, 2 dated, 6 under the cap) |
+| 144 | BMW 4 Series | main | 5 (0 textured, 3 dated) | 0 | every candidate is geometry only (no textures) |
+| 145 | BMW 8 Series | main | 6 (0 textured, 2 dated) | 0 | every candidate is geometry only (no textures) |
+| 146 | BMW X1 | main | 12 (4 textured, 7 dated) | 0 | candidate filtered before any download (4 textured, 7 dated, 9 under the cap) |
+| 147 | BMW i5 | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
+| 148 | Mercedes-Benz E-Class | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 149 | Mercedes-Benz S-Class | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 150 | Mercedes-Benz G-Class | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 151 | Mercedes-Benz EQE | main | 3 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 152 | Mercedes-Benz 300SL | main | 8 (3 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 153 | Audi A1 | main | 10 (6 textured, 5 dated) | 2 | every candidate failed the four rules |
+| 154 | Audi A5 | main | 15 (9 textured, 8 dated) | 3 | every candidate failed the four rules |
+| 155 | Audi Q3 | main | 8 (3 textured, 1 dated) | 1 | every candidate failed the four rules |
+| 156 | Audi Q2 | main | 1 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
+| 157 | Audi Q7 | main | 17 (6 textured, 5 dated) | 5 | every candidate failed the four rules |
+| 158 | Audi Q8 | main | 8 (5 textured, 5 dated) | 1 | every candidate failed the four rules |
+| 159 | Audi TT | main | 7 (3 textured, 5 dated) | 0 | candidate filtered before any download (3 textured, 5 dated, 5 under the cap) |
+| 160 | Audi e-tron | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 161 | Audi e-tron GT | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 162 | Audi Q4 e-tron | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 163 | Volkswagen ID.3 | main | 2 (2 textured, 2 dated) | 0 | candidate filtered before any download (2 textured, 2 dated, 2 under the cap) |
+| 164 | Volkswagen ID.Buzz | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
+| 165 | Volkswagen Phaeton | main | 2 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
+| 166 | Volvo 850 | main | 7 (3 textured, 5 dated) | 0 | candidate filtered before any download (3 textured, 5 dated, 6 under the cap) |
+| 167 | Volvo S90 | main | 4 (3 textured, 1 dated) | 0 | candidate filtered before any download (3 textured, 1 dated, 2 under the cap) |
+| 168 | Volvo XC40 | main | 2 (1 textured, 2 dated) | 0 | candidate filtered before any download (1 textured, 2 dated, 2 under the cap) |
+| 169 | Volvo EX30 | main | 2 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 170 | Saab 900 | main | 4 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 4 under the cap) |
+| 171 | Saab 9-3 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 172 | Peugeot 3008 | main | 7 (5 textured, 1 dated) | 0 | candidate filtered before any download (5 textured, 1 dated, 5 under the cap) |
+| 173 | Citroen C5 Aircross | main | 3 (1 textured, 1 dated) | 1 | every candidate failed the four rules |
+| 174 | Citroen Ami | main | 3 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 175 | Renault Megane | main | 18 (7 textured, 6 dated) | 6 | every candidate failed the four rules |
+| 176 | Renault Talisman | main | 2 (1 textured, 2 dated) | 0 | candidate filtered before any download (1 textured, 2 dated, 2 under the cap) |
+| 177 | Renault Zoe | main | 7 (4 textured, 1 dated) | 0 | candidate filtered before any download (4 textured, 1 dated, 6 under the cap) |
+| 178 | Renault Twingo | main | 7 (5 textured, 1 dated) | 0 | candidate filtered before any download (5 textured, 1 dated, 4 under the cap) |
+| 179 | Renault Logan | main | 8 (2 textured, 3 dated) | 0 | candidate filtered before any download (2 textured, 3 dated, 7 under the cap) |
+| 180 | Fiat 500 | main | 12 (10 textured, 3 dated) | 0 | candidate filtered before any download (10 textured, 3 dated, 9 under the cap) |
+| 181 | Fiat 500X | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
+| 182 | Fiat Tipo | main | 9 (0 textured, 2 dated) | 0 | every candidate is geometry only (no textures) |
+| 183 | Fiat Panda | main | 18 (7 textured, 8 dated) | 0 | candidate filtered before any download (7 textured, 8 dated, 18 under the cap) |
+| 184 | Fiat 124 Spider | main | 1 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
+| 185 | Fiat Doblo | main | 8 (1 textured, 7 dated) | 0 | candidate filtered before any download (1 textured, 7 dated, 8 under the cap) |
+| 186 | Alfa Romeo MiTo | main | 5 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 5 under the cap) |
+| 187 | Alfa Romeo 156 | main | 12 (5 textured, 7 dated) | 0 | candidate filtered before any download (5 textured, 7 dated, 11 under the cap) |
+| 188 | Alfa Romeo 159 | main | 4 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 2 under the cap) |
+| 189 | Seat Arona | main | 1 (0 textured, 1 dated) | 0 | every candidate is geometry only (no textures) |
+| 190 | Seat Ateca | main | 2 (1 textured, 2 dated) | 0 | candidate filtered before any download (1 textured, 2 dated, 2 under the cap) |
+| 191 | BYD Qin | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 192 | GAC Aion S | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 193 | Li Auto L7 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 194 | Li Auto L9 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 195 | Tata Nexon | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 196 | BYD Tang | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 197 | Fiat Cronos | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 198 | Chevrolet Optra | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 199 | Chery Tiggo 4 Pro | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 200 | MG MG5 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 201 | Toyota Land Cruiser 70 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 202 | Honda BR-V | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 203 | Mazda Mazda6 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 204 | Mazda CX-90 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 205 | Suzuki Celerio | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 206 | Ford Mondeo | main | 2 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 2 under the cap) |
+| 207 | Dodge Hornet | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 208 | Cadillac Lyriq | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 209 | Cadillac XT5 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 210 | Lincoln Aviator | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 211 | Lincoln Corsair | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 212 | Rivian R1S | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 213 | Mercedes-Benz A-Class | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 214 | Mercedes-Benz GLB | main | 4 (0 textured, 4 dated) | 0 | every candidate is geometry only (no textures) |
+| 215 | Mercedes-Benz EQA | main | 2 (0 textured, 2 dated) | 0 | every candidate is geometry only (no textures) |
+| 216 | Volkswagen Taos | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 217 | Volvo EX90 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 218 | Peugeot 301 | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 219 | Citroen Berlingo | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 220 | Dacia Spring | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 221 | Renault Jogger | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 222 | Lancia Ypsilon | main | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 223 | Fiat 128 | enthusiast | 1 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
+| 224 | Lada 2107 | enthusiast | 15 (14 textured, 1 dated) | 0 | candidate filtered before any download (14 textured, 1 dated, 15 under the cap) |
+| 225 | Fiat 127 | enthusiast | 3 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 2 under the cap) |
+| 226 | Honda Civic EK | enthusiast | 9 (7 textured, 4 dated) | 2 | every candidate failed the four rules |
+| 227 | Honda Civic EG | enthusiast | 13 (9 textured, 6 dated) | 1 | every candidate failed the four rules |
+| 228 | Toyota Corolla AE101 | enthusiast | 10 (7 textured, 3 dated) | 2 | every candidate failed the four rules |
+| 229 | Fiat 131 | enthusiast | 3 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 3 under the cap) |
+| 230 | Opel Kadett E | enthusiast | 4 (0 textured, 0 dated) | 0 | every candidate is geometry only (no textures) |
+| 231 | Opel Astra F | enthusiast | 2 (1 textured, 2 dated) | 1 | every candidate failed the four rules |
+| 232 | BMW E36 | enthusiast | 7 (6 textured, 2 dated) | 0 | candidate filtered before any download (6 textured, 2 dated, 7 under the cap) |
+| 233 | Nissan Sunny B13 | enthusiast | 10 (7 textured, 3 dated) | 0 | candidate filtered before any download (7 textured, 3 dated, 6 under the cap) |
+| 234 | Nissan Sunny B14 | enthusiast | 10 (7 textured, 3 dated) | 0 | candidate filtered before any download (7 textured, 3 dated, 6 under the cap) |
+| 235 | Renault 12 | enthusiast | 10 (5 textured, 1 dated) | 0 | candidate filtered before any download (5 textured, 1 dated, 8 under the cap) |
+| 236 | Peugeot 504 | enthusiast | 9 (3 textured, 2 dated) | 0 | candidate filtered before any download (3 textured, 2 dated, 7 under the cap) |
+| 237 | Fiat Tempra | enthusiast | 2 (1 textured, 1 dated) | 0 | candidate filtered before any download (1 textured, 1 dated, 2 under the cap) |
+| 238 | Daewoo Lanos | enthusiast | 6 (4 textured, 2 dated) | 0 | candidate filtered before any download (4 textured, 2 dated, 6 under the cap) |
+| 239 | Hyundai Accent X3 | enthusiast | 14 (8 textured, 10 dated) | 5 | every candidate failed the four rules |
+| 240 | Kia Pride | enthusiast | 0 (0 textured, 0 dated) | 0 | no free, licence-passing, name-matching model on Sketchfab |
+| 241 | Proton Wira | enthusiast | 3 (2 textured, 1 dated) | 0 | candidate filtered before any download (2 textured, 1 dated, 3 under the cap) |
+| 242 | Skoda Felicia | enthusiast | 2 (2 textured, 2 dated) | 0 | candidate filtered before any download (2 textured, 2 dated, 2 under the cap) |
+| 243 | Seat Ibiza Mk2 | enthusiast | 12 (7 textured, 7 dated) | 1 | every candidate failed the four rules |
+| 244 | Suzuki Swift Mk2 | enthusiast | 13 (10 textured, 6 dated) | 3 | every candidate failed the four rules |
+| 245 | Mitsubishi Colt | enthusiast | 13 (3 textured, 9 dated) | 0 | candidate filtered before any download (3 textured, 9 dated, 11 under the cap) |
+| 246 | Honda Civic EF | enthusiast | 8 (6 textured, 3 dated) | 1 | every candidate failed the four rules |
+| 247 | Toyota Corolla AE111 | enthusiast | 10 (7 textured, 3 dated) | 2 | every candidate failed the four rules |
+| 248 | Renault 9 | enthusiast | 3 (1 textured, 0 dated) | 0 | every candidate is undated, so its generation cannot be verified |
+| 249 | Mercedes-Benz W123 | enthusiast | 6 (3 textured, 1 dated) | 0 | candidate filtered before any download (3 textured, 1 dated, 5 under the cap) |
 
 Rejection detail per car is in not-found.json (breakdown by reason and the model names reviewed).

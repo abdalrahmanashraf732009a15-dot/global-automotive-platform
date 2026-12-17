@@ -25,7 +25,7 @@ export async function search(q, count = 24) {
 export async function downloadInfo(uid) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const r = await fetch(`https://api.sketchfab.com/v3/models/${uid}/download`, { headers: H() });
-    if (r.status === 429) { await sleep(25000); continue; }
+    if (r.status === 429) return { rateLimited: true, error: 'download-info 429' };
     if (!r.ok) return { error: `download-info ${r.status}` };
     if (!r.ok) return { error: `download-info ${r.status}` };
     const j = await r.json();

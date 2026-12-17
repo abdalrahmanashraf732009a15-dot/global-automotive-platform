@@ -56,11 +56,13 @@ async function stageA(car) {
         const name = r.name || '';
         if (!ALLOWED.has(label)) continue;
         if (!passes(name, car.must)) continue;
+        const arc = (r.archives && r.archives.glb) || {};
         seen.set(r.uid, {
           uid: r.uid, name, licence: label, faces: r.faceCount || 0,
           url: `https://sketchfab.com/models/${r.uid}`,
           author: (r.user && r.user.username) || '',
           year: yearOf(name),
+          size: arc.size || 0, textures: arc.textureCount || 0, texRes: arc.textureMaxResolution || 0,
         });
       }
       await sleep(500);
@@ -77,22 +79,9 @@ async function stageA(car) {
     return 'done';
   }
 
-  // sizes for the most promising candidates (highest face count first, capped)
-  st.sizes = st.sizes || {};
-  const target = st.candidates.slice().sort((a, b) => b.faces - a.faces).slice(0, 10);
-  st.target = target.map((c) => c.uid);
-  const need = target.filter((c) => st.sizes[c.uid] === undefined);
-  for (const c of need) {
-    if (left() < 12000) { save(); return 'timeout'; }
-    const info = await downloadInfo(c.uid);
-    if (info.rateLimited) { st.rateLimitedAt = new Date().toISOString(); state.cooldownUntil = Date.now() + 600000; save(); return 'timeout'; }
-    st.sizes[c.uid] = info.glb ? { size: info.glb.size, url: info.glb.url } : { error: info.error || 'no glb' };
-    save();
-    await sleep(900);
-  }
+  st.target = st.candidates.map((c) => c.uid);
 
-  let withSize = st.candidates.filter((c) => (st.target || []).includes(c.uid))
-    .map((c) => ({ ...c, size: (st.sizes[c.uid] || {}).size || 0 }))
+  let withSize = st.candidates
     .filter((c) => c.size > 0 && c.size <= 130e6)
     .sort((a, b) => b.size - a.size);
   // scope: model years 2010-2027 for the main tier (undated models stay eligible)
@@ -178,9 +167,12 @@ function prefetch(c, carId) {
   if (!c || dl.has(c.uid)) return;
   const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
   if (fs.existsSync(glb) && fs.statSync(glb).size > 1000) return;
-  const info = (state.cars[carId] || {}).sizes && state.cars[carId].sizes[c.uid];
-  if (!info || !info.url) return;
-  dl.set(c.uid, fetchTo(info.url, glb).catch((e) => ({ error: String(e) })));
+  dl.set(c.uid, (async () => {
+    const info = await downloadInfo(c.uid);
+    if (info.rateLimited) { state.cooldownUntil = Date.now() + 600000; return { error: 'rate limited' }; }
+    if (!info.glb || !info.glb.url) return { error: 'no glb archive' };
+    return fetchTo(info.glb.url, glb);
+  })().catch((e) => ({ error: String(e) })));
 }
 
 const acceptedUids = new Set(Object.values(state.models).filter((x) => x.status === 'accepted' && x.chosen).map((x) => x.chosen.uid));
@@ -206,8 +198,9 @@ async function stageB(m) {
     if (left() < 26000) { save(); return "timeout"; }
     const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
     if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {
-      let info = state.cars[m.carId].sizes[c.uid];
-      if (!info || !info.url) { m.tried.push(c.uid); save(); continue; }
+      const info = await downloadInfo(c.uid);
+      if (info.rateLimited) { state.cooldownUntil = Date.now() + 600000; save(); return 'timeout'; }
+      if (!info.glb || !info.glb.url) { m.rejected.push({ uid: c.uid, name: c.name, reason: `no glb archive (${info.error || 'none'})` }); m.tried.push(c.uid); save(); continue; }
       let d;
       if (dl.has(c.uid)) { d = await dl.get(c.uid); } else { d = await fetchTo(info.url, glb); }
       if (d.error && /40[13]/.test(d.error)) {
@@ -215,7 +208,6 @@ async function stageB(m) {
         const fresh = await downloadInfo(c.uid);
         if (fresh.rateLimited) { state.cooldownUntil = Date.now() + 600000; save(); return 'timeout'; }
         if (fresh.glb && fresh.glb.url) {
-          state.cars[m.carId].sizes[c.uid] = { size: fresh.glb.size, url: fresh.glb.url };
           d = await fetchTo(fresh.glb.url, glb);
         }
       }
@@ -300,10 +292,6 @@ if (STAGE === 'A') {
     const st = state.cars[c.id];
     return !st || st.status === 'pending' || (st.status === 'searched' && !st.modelIds);
   };
-  if (state.cooldownUntil && Date.now() < state.cooldownUntil) {
-    console.log(JSON.stringify({ stage: 'A', skipped: 'sketchfab download endpoint rate-limited', until: new Date(state.cooldownUntil).toISOString() }));
-    process.exit(0);
-  }
   const todo = CARS.filter((c) => (!ONLY || c.id === ONLY) && resumable(c))
     .sort((a, b) => a.priority - b.priority);
   for (const car of todo) {

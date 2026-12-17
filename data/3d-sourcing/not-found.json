@@ -292,6 +292,41 @@
   "search": "https://sketchfab.com/search?type=models&q=Opel%20Corsa&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Renault Captur",
+  "id": "renault-captur",
+  "tier": "main",
+  "rank": 64,
+  "egyptRank": 185,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 7,
+   "textured": 3,
+   "dated": 5,
+   "underCap": 7
+  },
+  "examined": 3,
+  "breakdown": {
+   "other": 1,
+   "over the raw size cap": 2
+  },
+  "sample": [
+   {
+    "name": "Renault Captur MK1 2013-2019",
+    "reason": "no interior visible through the glass (mean 0.885, std 0.045)"
+   },
+   {
+    "name": "2018 Renault Captur",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (25.1 MB)"
+   },
+   {
+    "name": "2025 Renault Captur",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (22.2 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Renault%20Captur&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Volkswagen T-Roc",
   "id": "volkswagen-t-roc",
   "tier": "main",

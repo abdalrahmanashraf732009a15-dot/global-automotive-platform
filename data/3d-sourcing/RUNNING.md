@@ -33,3 +33,12 @@ Working dir: `/home/sandbox/work/3d` (workspace box). Repo clone: `/home/sandbox
 - LODs are meshopt-compressed, centred with the wheels on y=0, textures as WebP (2048/1024/512).
 - Verified: toyota-camry--new.low.glb (17.7k tris, 1.0 MB) still renders as a correct Camry with interior.
 - Hosting: Hugging Face public dataset repo; CATALOGUE_BASE_URL env var sets the manifest baseUrl.
+
+## Order 064 constraints (applied)
+- Licence order: CC0, then CC BY, then CC BY-SA only when nothing better passes; share-alike recorded per model.
+- Caps: 60 MB raw per file, 8 MB per shipped GLB after compression; over-cap = weight rejection (reason recorded).
+- Every accepted record: license_type, license_url, attribution, source_url, sha256 (of the source GLB), plus per-file sha256.
+- report.mjs -> report.json: accepted/rejected per marque, rejection reasons, licence table.
+- Hugging Face: upload.mjs pushes models/ + renders/ to a public dataset repo over git; needs the write token.
+- Known limit: some meshes resist meshoptimizer simplification (e.g. the Sportage QL, the RAV4 new). Their LOD0 stays
+  above 8 MB and they are weight-rejected, even though they passed the four rules. Recorded as weight rejections.

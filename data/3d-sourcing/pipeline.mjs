@@ -258,10 +258,47 @@ function genEvidence(md) {
   return { text: text.slice(0, 300), years, codes };
 }
 
+
+// A car row that names a generation (AE92, E70, W201, Mk2, 128) may only take a model whose own page
+// states that same generation. A row without a code falls back to the slot's model-year window.
+function carCodes(carName) {
+  const out = new Set();
+  for (const t of String(carName || '').match(/\b[A-Za-z]{1,3}\d{1,4}[A-Za-z]?\b/g) || []) out.add(t.toUpperCase());
+  for (const t of String(carName || '').match(/\b\d{3,4}\b/g) || []) out.add(t);
+  return [...out];
+}
+function genGate(m, car, ev) {
+  const text = String(ev.text || '').toLowerCase();
+  const codes = carCodes(car.car);
+  const tail = String(car.car || '').match(/^(.*\S)\s+([1-9])$/);
+  if (tail) {
+    const d = tail[2];
+    const roman = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'][Number(d)];
+    const base = tail[1].trim().toLowerCase().replace(/[^a-z0-9 ]/g, '');
+    const esc = base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (new RegExp(`\\bmk\\s?${d}\\b|\\b${roman}\\b|${esc}\\s*${d}\\b`, 'i').test(text)) codes.push(`Mk${d}`);
+  }
+  if (codes.length) {
+    const hit = codes.some((c) => text.includes(c.toLowerCase()));
+    if (!hit) {
+      return { ok: false, why: `generation mismatch: the source page states ${(ev.codes || []).slice(0, 4).join('/') || 'no code'} and ${(ev.years || []).join('/') || 'no year'}, the row needs ${codes.join('/')}` };
+    }
+  }
+  const ym = String(m.years || '').match(/(\d{4})\s*-\s*(\d{4})/);
+  if (!codes.length && ym) {
+    const lo = Number(ym[1]); const hi = Number(ym[2]);
+    if (hi - lo <= 12 && ev.years && ev.years.length) {
+      const inside = ev.years.some((y) => y >= lo - 1 && y <= hi + 1);
+      if (!inside) return { ok: false, why: `generation mismatch: source year(s) ${ev.years.join('/')} outside the row window ${lo}-${hi}` };
+    }
+  }
+  return { ok: true };
+}
+
 const acceptedUids = new Set(Object.values(state.models).filter((x) => x.status === 'accepted' && x.chosen).map((x) => x.chosen.uid));
 
 const COMPONENT = /(\bbattery\b|\binterior\b|\bdashboard\b|cut-?away|\bsectioned\b|\bchassis\b|\bengine\b|\bmotor\b|\bgearbox\b|\bsuspension\b|body ?in ?white|\bmock-?up\b|\bblueprint\b|\bwheels?\b|\brims?\b|\btyres?\b|\btires?\b|\bbumper\b|\bgrille?\b)/i;
-const SCAN = /(raw ?scan|3d ?scan|photogrammetr|lidar|reality ?capture|drone capture|rusty|rusted|abandoned|junkyard|barn ?find|derelict|wreck)/i;
+const SCAN = /(photo ?scan|raw ?scan|3d ?scan|photogrammetr|lidar|reality ?capture|drone capture|rusty|rusted|abandoned|junkyard|barn ?find|derelict|wreck)/i;
 const VARIANT = /(\bamg\b|type ?r\b|\bgr\b|\bm[2-8]\b|\bnismo\b|\btrd\b|\bshelby\b|\babarth\b|\bjcw\b|\bsti\b|\bwrx\b|\braptor\b|hellcat|redeye|trackhawk|\btrx\b|spoon|brabus|\bgt[23]\b|\brs[3-7]\b|rally|race ?spec|tuned|modified|custom|widebody|body ?kit|stanced|lowered|offroad|off-road|lifted|roll ?cage|roll ?bar|safari|overland|monster ?truck|\bkit\b|rocket ?bunny|stance|tuned|swap|evolution|\bevo\b)/i;
 
 function variantOf(name, carName) {
@@ -299,6 +336,20 @@ async function stageB(m) {
       m.rejected.push({ uid: c.uid, name: c.name, reason });
       logReject(m, { uid: c.uid, name: c.name, reason });
       m.tried.push(c.uid); save(); continue;
+    }
+    if (ev && /(tiguan l\b|tucson l\b|long wheelbase|\blwb\b)/i.test(ev.text)) {
+      const reason = 'long-wheelbase version (LWB), not the body sold in Egypt';
+      m.rejected.push({ uid: c.uid, name: c.name, reason });
+      logReject(m, { uid: c.uid, name: c.name, reason });
+      m.tried.push(c.uid); save(); continue;
+    }
+    if (ev) {
+      const g = genGate(m, { car: m.car }, ev);
+      if (!g.ok) {
+        m.rejected.push({ uid: c.uid, name: c.name, reason: g.why });
+        logReject(m, { uid: c.uid, name: c.name, reason: g.why });
+        m.tried.push(c.uid); save(); continue;
+      }
     }
     const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
     if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {

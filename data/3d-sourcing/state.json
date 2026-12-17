@@ -72896,12 +72896,19 @@
      "name": "2022 Volkswagen Tiguan L",
      "reason": "generation mismatch: source is AD1 (Tiguan L) (2016-2023) - نسخة LWB (Tiguan L / Tucson L) مش العربية اللي بتتباع في مصر",
      "tris": 811914
+    },
+    {
+     "uid": "cbab7c2ec1c549bebb6bebf1fed6cbb9",
+     "name": "2022 Volkswagen Tiguan L 430 PHEV",
+     "reason": "long-wheelbase version (Tiguan L 430 PHEV), not the body sold in Egypt",
+     "tris": 729652
     }
    ],
    "tried": [
     "fd2a936a964e4731881180e91cd9fc29",
     "381fa512d4d74188acd6a72a1d847b90",
-    "1d7d043003df486aa66f83f566553634"
+    "1d7d043003df486aa66f83f566553634",
+    "cbab7c2ec1c549bebb6bebf1fed6cbb9"
    ],
    "renders": false,
    "lodsError": "[EXT_meshopt_compression] Please install extension dependency, \"meshopt.decoder\".",
@@ -75622,9 +75629,11 @@
    ]
   },
   "skoda-octavia--old": {
-   "tried": [],
+   "tried": [
+    "9b9f212d14b34d44bebf9fbb22afa54a"
+   ],
    "rejected": [],
-   "attempts": 0,
+   "attempts": 1,
    "id": "skoda-octavia--old",
    "carId": "skoda-octavia",
    "car": "Skoda Octavia",
@@ -75634,7 +75643,7 @@
    "prio": 13,
    "generation": "old",
    "years": "2005-2009",
-   "status": "pending",
+   "status": "accepted",
    "candidates": [
     {
      "uid": "c31169ccfd354b6c9b6f09964c113ae3",
@@ -75656,7 +75665,49 @@
      "year": 2009,
      "faces": 484346
     }
-   ]
+   ],
+   "gen": {
+    "code": null,
+    "years": "2009-2009",
+    "evidence": "source page: \"2009 Skoda Octavia Combi 2009 Skoda Octavia Combi ![](https://car-images.bauersecure.com/wp-images/13140/1skodaoctaviafacelift.jpg) Free skoda combi 2009 octavi\"",
+    "source": "sketchfab title/description/tags"
+   },
+   "chosen": {
+    "uid": "9b9f212d14b34d44bebf9fbb22afa54a",
+    "name": "2009 Skoda Octavia Combi",
+    "licence": "CC Attribution",
+    "author": "tonielpro520",
+    "url": "https://sketchfab.com/models/9b9f212d14b34d44bebf9fbb22afa54a",
+    "size": 17442696,
+    "tris": 484346,
+    "images": 1,
+    "year": 2009,
+    "hero": "skoda-octavia--old_hero.jpg",
+    "inside": "skoda-octavia--old_inside.jpg",
+    "sha256": "4c979cc53c7c17d90cfbc6dd9b3d84ef2ac1bdac5fcd7363bdfa121e82967012",
+    "sourceBytes": 17442696,
+    "licenceType": "cc-by",
+    "shareAlike": false,
+    "stats": {
+     "hero": {
+      "meanSat": 0.107,
+      "whiteFlat": 0.173,
+      "darkFrac": 0.15,
+      "hueBuckets": 8
+     },
+     "inside": {
+      "mean": 0.669,
+      "std": 0.153,
+      "sat": 0.129
+     },
+     "dims": [
+      1.983,
+      1.713,
+      4.5
+     ]
+    }
+   },
+   "renders": true
   },
   "skoda-octavia--new": {
    "tried": [],
@@ -76608,7 +76659,7 @@
    "rank": 84,
    "generation": "old",
    "years": "2012-2015",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "949a34f3ab174c899b2596bd53403b6f",
@@ -76727,18 +76778,89 @@
      "name": "Jeep grand Cherokee",
      "reason": "generation mismatch: source is مش متحدد (-) - لا سنة ولا كود شاسيه في العنوان أو الوصف أو التاجات",
      "tris": 363057
+    },
+    {
+     "uid": "0ea0927a3b134199bbad73f99c6b92e7",
+     "name": "2015 Jeep Grand Cherokee Photoscan",
+     "reason": "low-poly toy, 73544 triangles (under 80000)",
+     "tris": 73544,
+     "stats": {
+      "hero": {
+       "meanSat": 0.054,
+       "whiteFlat": 0.308,
+       "darkFrac": 0.153,
+       "hueBuckets": 23
+      },
+      "inside": {
+       "mean": 0.598,
+       "std": 0.257,
+       "sat": 0.096
+      }
+     }
+    },
+    {
+     "uid": "74686a75e26146a19337724a7e1d458a",
+     "name": "2013 Jeep Grand Cherokee SRT8",
+     "reason": "livery / sponsor / decal names in the mesh",
+     "tris": 15657
+    },
+    {
+     "uid": "c7ccebb64741489899dd0a6ebb0cba4c",
+     "name": "2012 Jeep Grand Cherokee SRT8",
+     "reason": "livery / sponsor / decal names in the mesh",
+     "tris": 16339
+    },
+    {
+     "uid": "00ab3bd2d08942a7ae80b7eaf5c8cfc6",
+     "name": "2013 Jeep Grand Cherokee SRT8",
+     "reason": "low-poly toy, 31180 triangles (under 80000)",
+     "tris": 31180,
+     "stats": {
+      "hero": {
+       "meanSat": 0.046,
+       "whiteFlat": 0.161,
+       "darkFrac": 0.209,
+       "hueBuckets": 16
+      },
+      "inside": {
+       "mean": 0.266,
+       "std": 0.107,
+       "sat": 0.037
+      }
+     }
+    },
+    {
+     "uid": "949a34f3ab174c899b2596bd53403b6f",
+     "name": "Jeep Grand Cherokee Trackhawk",
+     "reason": "performance or modified variant, not the stock car"
     }
    ],
    "tried": [
-    "828acfccf2b14f09a3669e6f7ed0b520"
+    "828acfccf2b14f09a3669e6f7ed0b520",
+    "0ea0927a3b134199bbad73f99c6b92e7",
+    "74686a75e26146a19337724a7e1d458a",
+    "c7ccebb64741489899dd0a6ebb0cba4c",
+    "00ab3bd2d08942a7ae80b7eaf5c8cfc6",
+    "949a34f3ab174c899b2596bd53403b6f"
    ],
-   "attempts": 1,
-   "renders": false
+   "attempts": 5,
+   "renders": false,
+   "reason": "all 6 tried candidates failed the four rules"
   },
   "jeep-grand-cherokee--old-a": {
-   "tried": [],
-   "rejected": [],
-   "attempts": 0,
+   "tried": [
+    "bbf5052a1c994a53977379b2636f1115",
+    "e248793739cd407498937b9a4c10200d"
+   ],
+   "rejected": [
+    {
+     "uid": "bbf5052a1c994a53977379b2636f1115",
+     "name": "Jeep Grand Cherokee SRT8 WK 2008",
+     "reason": "geometry only: 2 textures, 0 textured materials",
+     "tris": 257951
+    }
+   ],
+   "attempts": 2,
    "id": "jeep-grand-cherokee--old-a",
    "carId": "jeep-grand-cherokee",
    "car": "Jeep Grand Cherokee",
@@ -76748,7 +76870,7 @@
    "prio": 11,
    "generation": "old",
    "years": "2008-2009",
-   "status": "pending",
+   "status": "accepted",
    "candidates": [
     {
      "uid": "e248793739cd407498937b9a4c10200d",
@@ -76770,11 +76892,73 @@
      "year": 2008,
      "faces": 258305
     }
-   ]
+   ],
+   "gen": {
+    "code": null,
+    "years": "2009-2009",
+    "evidence": "source page: \"2009 Jeep Grand Cherokee SRT-8 The 2009 Jeep Grand Cherokee SRT-8 is the first-generation flagship performance SUV developed by the Jeep SRT Performance Divisio\"",
+    "source": "sketchfab title/description/tags"
+   },
+   "chosen": {
+    "uid": "e248793739cd407498937b9a4c10200d",
+    "name": "2009 Jeep Grand Cherokee SRT-8",
+    "licence": "CC Attribution",
+    "author": "tangwang920",
+    "url": "https://sketchfab.com/models/e248793739cd407498937b9a4c10200d",
+    "size": 10835172,
+    "tris": 182795,
+    "images": 13,
+    "year": 2009,
+    "hero": "jeep-grand-cherokee--old-a_hero.jpg",
+    "inside": "jeep-grand-cherokee--old-a_inside.jpg",
+    "sha256": "5b01fe51af7af11eaa9267397b34d21acbdab1d5f3df3556c98cf1cc5afe3725",
+    "sourceBytes": 10485292,
+    "licenceType": "cc-by",
+    "shareAlike": false,
+    "stats": {
+     "hero": {
+      "meanSat": 0.044,
+      "whiteFlat": 0.302,
+      "darkFrac": 0.172,
+      "hueBuckets": 13
+     },
+     "inside": {
+      "mean": 0.522,
+      "std": 0.307,
+      "sat": 0.032
+     },
+     "dims": [
+      2.079,
+      1.856,
+      4.5
+     ]
+    }
+   },
+   "renders": true
   },
   "jeep-grand-cherokee--new": {
-   "tried": [],
-   "rejected": [],
+   "tried": [
+    "a26dc75d23bd473fb384bb7d2b0d619f",
+    "1591078d7746440193f74c3c79e911a0",
+    "be99dc6d45c34bf0ac6e7072050f2fa0"
+   ],
+   "rejected": [
+    {
+     "uid": "a26dc75d23bd473fb384bb7d2b0d619f",
+     "name": "2019 Jeep Grand Cherokee TrackHawk",
+     "reason": "performance or modified variant, not the stock car"
+    },
+    {
+     "uid": "1591078d7746440193f74c3c79e911a0",
+     "name": "2018_jeep_grand_cherokee_trackhawk",
+     "reason": "performance or modified variant, not the stock car"
+    },
+    {
+     "uid": "be99dc6d45c34bf0ac6e7072050f2fa0",
+     "name": "2018-jeep-grand-cherokee-trackhawk",
+     "reason": "performance or modified variant, not the stock car"
+    }
+   ],
    "attempts": 0,
    "id": "jeep-grand-cherokee--new",
    "carId": "jeep-grand-cherokee",
@@ -76785,7 +76969,7 @@
    "prio": 11,
    "generation": "new",
    "years": "2018-2019",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "a26dc75d23bd473fb384bb7d2b0d619f",
@@ -76817,7 +77001,8 @@
      "year": 2018,
      "faces": 227518
     }
-   ]
+   ],
+   "reason": "all 3 tried candidates failed the four rules"
   },
   "peugeot-2008--old": {
    "tried": [],
@@ -77181,7 +77366,7 @@
    "rank": 93,
    "generation": "single",
    "years": "2018-2018",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "1b1485367c8540918b9474a66c969651",
@@ -77288,6 +77473,25 @@
      "name": "Nissan Sunny n13 motor",
      "reason": "broken geometry: mesh renders exploded/tangled",
      "tris": 267399
+    },
+    {
+     "uid": "47ddb2004dfe4d4ebeca59fc2200ad39",
+     "name": "VEHICLE - NISSAN DATSUN SUNNY TRUCK (B20)",
+     "reason": "low-poly toy, 5738 triangles (under 80000)",
+     "tris": 5738,
+     "stats": {
+      "hero": {
+       "meanSat": 0.101,
+       "whiteFlat": 0.205,
+       "darkFrac": 0.167,
+       "hueBuckets": 6
+      },
+      "inside": {
+       "mean": 0.69,
+       "std": 0.223,
+       "sat": 0.114
+      }
+     }
     }
    ],
    "tried": [
@@ -77295,9 +77499,12 @@
     "8e37af53572145de88664edd9b146452",
     "748eba8bcf5a4c9bb3fcb0132d5edaa9",
     "e62ceff139834f8b9e0e24d24211efad",
-    "2b1c1ac6f00744f9884cd9a4d96901d3"
+    "2b1c1ac6f00744f9884cd9a4d96901d3",
+    "47ddb2004dfe4d4ebeca59fc2200ad39"
    ],
-   "renders": false
+   "renders": false,
+   "attempts": 1,
+   "reason": "all 6 tried candidates failed the four rules"
   },
   "ford-fiesta--single": {
    "tried": [],
@@ -77902,7 +78109,7 @@
    "rank": 109,
    "generation": "single",
    "years": "2022-2022",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "5c572786b0d344ba9e1979bfc59415f4",
@@ -77973,18 +78180,45 @@
      "name": "Seat Ibiza Mk2",
      "reason": "modified: body kit, blacked hood, aftermarket wheels",
      "tris": 386027
+    },
+    {
+     "uid": "42ba67a869314512b716589ff397a67f",
+     "name": "Seat Ibiza Cupra",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code"
+    },
+    {
+     "uid": "5de2b3264f9d45c6a10219f930bfc5d4",
+     "name": "Seat Ibiza Cupra",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code"
+    },
+    {
+     "uid": "831e29eab966463bbb43a40ca9ef87b0",
+     "name": "Seat Ibiza headlight",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code"
+    },
+    {
+     "uid": "3cca9404a94d4c89ac109014bbd7d495",
+     "name": "Seat Ibiza",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code"
     }
    ],
    "tried": [
     "5c572786b0d344ba9e1979bfc59415f4",
-    "fb0f07322c974db394ce69bb6b088d53"
+    "fb0f07322c974db394ce69bb6b088d53",
+    "42ba67a869314512b716589ff397a67f",
+    "5de2b3264f9d45c6a10219f930bfc5d4",
+    "831e29eab966463bbb43a40ca9ef87b0",
+    "3cca9404a94d4c89ac109014bbd7d495"
    ],
-   "renders": false
+   "renders": false,
+   "reason": "all 6 tried candidates failed the four rules"
   },
   "seat-ibiza--single-a": {
-   "tried": [],
+   "tried": [
+    "9192eb32bbf9468fad06ac222f6ae61a"
+   ],
    "rejected": [],
-   "attempts": 0,
+   "attempts": 1,
    "id": "seat-ibiza--single-a",
    "carId": "seat-ibiza",
    "car": "Seat Ibiza",
@@ -77994,7 +78228,7 @@
    "prio": 10,
    "generation": "single",
    "years": "2006-2006",
-   "status": "pending",
+   "status": "accepted",
    "candidates": [
     {
      "uid": "9192eb32bbf9468fad06ac222f6ae61a",
@@ -78006,7 +78240,49 @@
      "year": 2006,
      "faces": 118483
     }
-   ]
+   ],
+   "gen": {
+    "code": "MK3",
+    "years": "2006-2006",
+    "evidence": "source page: \"Seat Ibiza MK3 Cupra 2006  \"",
+    "source": "sketchfab title/description/tags"
+   },
+   "chosen": {
+    "uid": "9192eb32bbf9468fad06ac222f6ae61a",
+    "name": "Seat Ibiza MK3 Cupra 2006",
+    "licence": "CC Attribution",
+    "author": "szymonpasterczyk",
+    "url": "https://sketchfab.com/models/9192eb32bbf9468fad06ac222f6ae61a",
+    "size": 8021712,
+    "tris": 118399,
+    "images": 16,
+    "year": 2006,
+    "hero": "seat-ibiza--single-a_hero.jpg",
+    "inside": "seat-ibiza--single-a_inside.jpg",
+    "sha256": "410bf0bb63fd864e7ef6c2a929ee36c5615d88aa3c8652bf15926bb7bd033caf",
+    "sourceBytes": 8003296,
+    "licenceType": "cc-by",
+    "shareAlike": false,
+    "stats": {
+     "hero": {
+      "meanSat": 0.149,
+      "whiteFlat": 0.156,
+      "darkFrac": 0.182,
+      "hueBuckets": 18
+     },
+     "inside": {
+      "mean": 0.32,
+      "std": 0.236,
+      "sat": 0.091
+     },
+     "dims": [
+      2.027,
+      1.969,
+      4.5
+     ]
+    }
+   },
+   "renders": true
   },
   "smart-fortwo--single": {
    "tried": [],
@@ -94786,7 +95062,7 @@
    "rank": 431,
    "generation": "single",
    "years": "2018-2018",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "50740e1ed4ff4dfd8a246fccb7729f0f",
@@ -94860,12 +95136,59 @@
      "name": "Renault Megane 2 Phase 2 Privilege Rouge Vif",
      "reason": "generation mismatch: source is Megane II Phase 2 (2002-2008) - المصدر ميجان 2 فيز 2 (التاج بيقول 2006) والصف عايز الميجان الحالية",
      "tris": 470200
+    },
+    {
+     "uid": "016abc8e1f44453b935c6430e350a909",
+     "name": "Renault Megane Estate",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code"
+    },
+    {
+     "uid": "9bce63693bc2458ab8b3a9170f1718f7",
+     "name": "2018 Renault Megane R.S. Trophy 300",
+     "reason": "livery / sponsor / decal names in the mesh",
+     "tris": 58653
+    },
+    {
+     "uid": "07be4c5f006441a4bccd6d3e0caae418",
+     "name": "Renault Megane R.S. Trophy MK1",
+     "reason": "low-poly toy, 27268 triangles (under 80000)",
+     "tris": 27268,
+     "stats": {
+      "hero": {
+       "meanSat": 0.061,
+       "whiteFlat": 0.158,
+       "darkFrac": 0.154,
+       "hueBuckets": 14
+      },
+      "inside": {
+       "mean": 0.537,
+       "std": 0.187,
+       "sat": 0.189
+      }
+     }
+    },
+    {
+     "uid": "50e6848e840441c4ba79354d80a483c6",
+     "name": "Renault Megane E-Tech Electric Facelift",
+     "reason": "generation mismatch: source year(s) 2026 outside the row window 2018-2018"
+    },
+    {
+     "uid": "79157fd9f60c42138807d2c42c60228c",
+     "name": "Renault Megane I (PS 1 Low-poly)",
+     "reason": "generation ambiguous: the source page states no model year and no generation/chassis code"
     }
    ],
    "tried": [
-    "50740e1ed4ff4dfd8a246fccb7729f0f"
+    "50740e1ed4ff4dfd8a246fccb7729f0f",
+    "016abc8e1f44453b935c6430e350a909",
+    "9bce63693bc2458ab8b3a9170f1718f7",
+    "07be4c5f006441a4bccd6d3e0caae418",
+    "50e6848e840441c4ba79354d80a483c6",
+    "79157fd9f60c42138807d2c42c60228c"
    ],
-   "renders": false
+   "renders": false,
+   "attempts": 2,
+   "reason": "all 6 tried candidates failed the four rules"
   },
   "renault-kadjar--single": {
    "id": "renault-kadjar--single",
@@ -95214,7 +95537,7 @@
    "rank": 442,
    "generation": "single",
    "years": "2015-2015",
-   "status": "pending",
+   "status": "accepted",
    "candidates": [
     {
      "uid": "9a3a71d04a4d48038498900dd62c4fd5",
@@ -95291,14 +95614,64 @@
    "tried": [
     "9a3a71d04a4d48038498900dd62c4fd5",
     "a253d913f99d4611860e8dd955c476d7",
-    "a413a943ae2b44b5843caa1dde48eb24"
+    "a413a943ae2b44b5843caa1dde48eb24",
+    "70085280588b440f8e9d6fcff9211c42"
    ],
    "attempts": 2,
-   "renders": false
+   "renders": true,
+   "gen": {
+    "code": null,
+    "years": "2015-2015",
+    "evidence": "source page: \"Renault Duster 2015 simplemente descargué un .skp y lo modifiqué para que se pareciera más. renault 2015 duster dacia dacia-duster renault-duster\"",
+    "source": "sketchfab title/description/tags"
+   },
+   "chosen": {
+    "uid": "70085280588b440f8e9d6fcff9211c42",
+    "name": "Renault Duster 2015",
+    "licence": "CC Attribution",
+    "author": "no_lo_seXD",
+    "url": "https://sketchfab.com/models/70085280588b440f8e9d6fcff9211c42",
+    "size": 10757384,
+    "tris": 154511,
+    "images": 12,
+    "year": 2015,
+    "hero": "renault-duster--single_hero.jpg",
+    "inside": "renault-duster--single_inside.jpg",
+    "sha256": "7dd051ddc51ac196a4a25af0a50a7c84c9194dc2226b234cb3cef3c47ac6afed",
+    "sourceBytes": 10757384,
+    "licenceType": "cc-by",
+    "shareAlike": false,
+    "stats": {
+     "hero": {
+      "meanSat": 0.053,
+      "whiteFlat": 0.049,
+      "darkFrac": 0.278,
+      "hueBuckets": 5
+     },
+     "inside": {
+      "mean": 0.462,
+      "std": 0.332,
+      "sat": 0.033
+     },
+     "dims": [
+      4.5,
+      2.648,
+      3.684
+     ]
+    }
+   }
   },
   "renault-duster--single-a": {
-   "tried": [],
-   "rejected": [],
+   "tried": [
+    "70085280588b440f8e9d6fcff9211c42"
+   ],
+   "rejected": [
+    {
+     "uid": "70085280588b440f8e9d6fcff9211c42",
+     "name": "Renault Duster 2015",
+     "reason": "already used for another model"
+    }
+   ],
    "attempts": 0,
    "id": "renault-duster--single-a",
    "carId": "renault-duster",
@@ -95309,7 +95682,7 @@
    "prio": 6,
    "generation": "single",
    "years": "2015-2015",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "70085280588b440f8e9d6fcff9211c42",
@@ -95321,7 +95694,8 @@
      "year": 2015,
      "faces": 154511
     }
-   ]
+   ],
+   "reason": "all 1 tried candidates failed the four rules"
   },
   "fiat-punto--single": {
    "tried": [],
@@ -96501,9 +96875,24 @@
    }
   },
   "toyota-corolla-ae92--single": {
-   "tried": [],
-   "rejected": [],
-   "attempts": 0,
+   "tried": [
+    "c4d66d21968c41da89114e2300578bc5",
+    "d87af59849814c5cb35a0c233f2c2f19"
+   ],
+   "rejected": [
+    {
+     "uid": "c4d66d21968c41da89114e2300578bc5",
+     "name": "Toyota corolla e70 (1980)",
+     "reason": "generation mismatch: source is a Corolla E70 (1980), the row needs AE92",
+     "tris": 165182
+    },
+    {
+     "uid": "d87af59849814c5cb35a0c233f2c2f19",
+     "name": "toyota-corolla-e170-2017",
+     "reason": "generation mismatch: the source page states no code and 2017, the row needs AE92"
+    }
+   ],
+   "attempts": 1,
    "id": "toyota-corolla-ae92--single",
    "carId": "toyota-corolla-ae92",
    "car": "Toyota Corolla AE92",
@@ -96513,7 +96902,7 @@
    "prio": 2,
    "generation": "single",
    "years": "1980-2017",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "d87af59849814c5cb35a0c233f2c2f19",
@@ -96535,12 +96924,29 @@
      "year": 1980,
      "faces": 165221
     }
-   ]
+   ],
+   "renders": false,
+   "reason": "all 2 tried candidates failed the four rules"
   },
   "toyota-corolla-ae101--single": {
-   "tried": [],
-   "rejected": [],
-   "attempts": 0,
+   "tried": [
+    "c4d66d21968c41da89114e2300578bc5",
+    "d87af59849814c5cb35a0c233f2c2f19"
+   ],
+   "rejected": [
+    {
+     "uid": "c4d66d21968c41da89114e2300578bc5",
+     "name": "Toyota corolla e70 (1980)",
+     "reason": "already used for another model"
+    },
+    {
+     "uid": "d87af59849814c5cb35a0c233f2c2f19",
+     "name": "toyota-corolla-e170-2017",
+     "reason": "generation mismatch: source is a Corolla E170 (2017), the row needs AE101",
+     "tris": 755890
+    }
+   ],
+   "attempts": 1,
    "id": "toyota-corolla-ae101--single",
    "carId": "toyota-corolla-ae101",
    "car": "Toyota Corolla AE101",
@@ -96550,7 +96956,7 @@
    "prio": 2,
    "generation": "single",
    "years": "1980-2017",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "d87af59849814c5cb35a0c233f2c2f19",
@@ -96572,7 +96978,9 @@
      "year": 1980,
      "faces": 165221
     }
-   ]
+   ],
+   "renders": false,
+   "reason": "all 2 tried candidates failed the four rules"
   },
   "opel-astra-f--single": {
    "tried": [],
@@ -96770,8 +97178,16 @@
    ]
   },
   "seat-ibiza-mk2--single": {
-   "tried": [],
-   "rejected": [],
+   "tried": [
+    "9192eb32bbf9468fad06ac222f6ae61a"
+   ],
+   "rejected": [
+    {
+     "uid": "9192eb32bbf9468fad06ac222f6ae61a",
+     "name": "Seat Ibiza MK3 Cupra 2006",
+     "reason": "already used for another model"
+    }
+   ],
    "attempts": 0,
    "id": "seat-ibiza-mk2--single",
    "carId": "seat-ibiza-mk2",
@@ -96782,7 +97198,7 @@
    "prio": 10,
    "generation": "single",
    "years": "2006-2006",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "9192eb32bbf9468fad06ac222f6ae61a",
@@ -96794,7 +97210,8 @@
      "year": 2006,
      "faces": 118483
     }
-   ]
+   ],
+   "reason": "all 1 tried candidates failed the four rules"
   },
   "suzuki-swift-mk2--single": {
    "tried": [],
@@ -96871,8 +97288,22 @@
    ]
   },
   "toyota-corolla-ae111--single": {
-   "tried": [],
-   "rejected": [],
+   "tried": [
+    "c4d66d21968c41da89114e2300578bc5",
+    "d87af59849814c5cb35a0c233f2c2f19"
+   ],
+   "rejected": [
+    {
+     "uid": "c4d66d21968c41da89114e2300578bc5",
+     "name": "Toyota corolla e70 (1980)",
+     "reason": "already used for another model"
+    },
+    {
+     "uid": "d87af59849814c5cb35a0c233f2c2f19",
+     "name": "toyota-corolla-e170-2017",
+     "reason": "already used for another model"
+    }
+   ],
    "attempts": 0,
    "id": "toyota-corolla-ae111--single",
    "carId": "toyota-corolla-ae111",
@@ -96883,7 +97314,7 @@
    "prio": 2,
    "generation": "single",
    "years": "1980-2017",
-   "status": "pending",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "d87af59849814c5cb35a0c233f2c2f19",
@@ -96905,7 +97336,8 @@
      "year": 1980,
      "faces": 165221
     }
-   ]
+   ],
+   "reason": "all 2 tried candidates failed the four rules"
   },
   "volkswagen-golf-mk1--single": {
    "tried": [],
@@ -96937,8 +97369,8 @@
  },
  "cooldownUntil": 1797474354686,
  "throttle": {
-  "step": 4,
-  "nextProbeAt": 1797501709221,
+  "step": 0,
+  "nextProbeAt": 0,
   "last429": "2026-12-17T08:01:49Z",
   "history": [
    "2026-12-17T06:21:39.061Z",
@@ -96947,9 +97379,9 @@
    "2026-12-17T06:53:27Z",
    "2026-12-17T08:01:49Z"
   ],
-  "lastOk": "2026-12-17T08:00:35.204Z"
+  "lastOk": "2026-12-17T10:09:45.618Z"
  },
- "lastDownloadCallAt": 1797494485983,
+ "lastDownloadCallAt": 1797502922761,
  "rejectLog": [
   {
    "car": "MG ZS",
@@ -97150,6 +97582,230 @@
    "reason": "generation mismatch: source is NX4 (Tucson L) (2020-2026) - نسخة LWB (Tiguan L / Tucson L) مش العربية اللي بتتباع في مصر",
    "weight": false,
    "at": "2026-12-17T09:38:34.246Z"
+  },
+  {
+   "car": "Nissan Sunny",
+   "slot": "nissan-sunny--single",
+   "name": "VEHICLE - NISSAN DATSUN SUNNY TRUCK (B20)",
+   "reason": "low-poly toy, 5738 triangles (under 80000)",
+   "weight": false,
+   "at": "2026-12-17T10:09:46.824Z"
+  },
+  {
+   "car": "Toyota Corolla AE101",
+   "slot": "toyota-corolla-ae101--single",
+   "name": "Toyota corolla e70 (1980)",
+   "reason": "already used for another model",
+   "weight": false,
+   "at": "2026-12-17T10:10:46.538Z"
+  },
+  {
+   "car": "Toyota Corolla AE111",
+   "slot": "toyota-corolla-ae111--single",
+   "name": "Toyota corolla e70 (1980)",
+   "reason": "already used for another model",
+   "weight": false,
+   "at": "2026-12-17T10:11:39.029Z"
+  },
+  {
+   "car": "Toyota Corolla AE111",
+   "slot": "toyota-corolla-ae111--single",
+   "name": "toyota-corolla-e170-2017",
+   "reason": "already used for another model",
+   "weight": false,
+   "at": "2026-12-17T10:11:39.036Z"
+  },
+  {
+   "car": "Renault Megane",
+   "slot": "renault-megane--single",
+   "name": "Renault Megane Estate",
+   "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+   "weight": false,
+   "at": "2026-12-17T10:11:39.461Z"
+  },
+  {
+   "car": "Toyota Corolla AE92",
+   "slot": "toyota-corolla-ae92--single",
+   "name": "Toyota corolla e70 (1980)",
+   "reason": "generation mismatch: source is a Corolla E70 (1980), the row needs AE92",
+   "weight": false,
+   "at": "2026-12-17T10:13:44.799Z"
+  },
+  {
+   "car": "Toyota Corolla AE101",
+   "slot": "toyota-corolla-ae101--single",
+   "name": "toyota-corolla-e170-2017",
+   "reason": "generation mismatch: source is a Corolla E170 (2017), the row needs AE101",
+   "weight": false,
+   "at": "2026-12-17T10:13:44.802Z"
+  },
+  {
+   "car": "Toyota Corolla AE92",
+   "slot": "toyota-corolla-ae92--single",
+   "name": "toyota-corolla-e170-2017",
+   "reason": "generation mismatch: the source page states no code and 2017, the row needs AE92",
+   "weight": false,
+   "at": "2026-12-17T10:13:47.730Z"
+  },
+  {
+   "car": "Renault Megane",
+   "slot": "renault-megane--single",
+   "name": "2018 Renault Megane R.S. Trophy 300",
+   "reason": "livery / sponsor / decal names in the mesh",
+   "weight": false,
+   "at": "2026-12-17T10:13:51.308Z"
+  },
+  {
+   "car": "Renault Megane",
+   "slot": "renault-megane--single",
+   "name": "Renault Megane R.S. Trophy MK1",
+   "reason": "low-poly toy, 27268 triangles (under 80000)",
+   "weight": false,
+   "at": "2026-12-17T10:15:02.643Z"
+  },
+  {
+   "car": "Renault Megane",
+   "slot": "renault-megane--single",
+   "name": "Renault Megane E-Tech Electric Facelift",
+   "reason": "generation mismatch: source year(s) 2026 outside the row window 2018-2018",
+   "weight": false,
+   "at": "2026-12-17T10:15:02.875Z"
+  },
+  {
+   "car": "Renault Megane",
+   "slot": "renault-megane--single",
+   "name": "Renault Megane I (PS 1 Low-poly)",
+   "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+   "weight": false,
+   "at": "2026-12-17T10:15:03.118Z"
+  },
+  {
+   "car": "Renault Duster",
+   "slot": "renault-duster--single-a",
+   "name": "Renault Duster 2015",
+   "reason": "already used for another model",
+   "weight": false,
+   "at": "2026-12-17T10:15:19.340Z"
+  },
+  {
+   "car": "Seat Ibiza",
+   "slot": "seat-ibiza--single",
+   "name": "Seat Ibiza Cupra",
+   "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+   "weight": false,
+   "at": "2026-12-17T10:15:19.606Z"
+  },
+  {
+   "car": "Seat Ibiza",
+   "slot": "seat-ibiza--single",
+   "name": "Seat Ibiza Cupra",
+   "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+   "weight": false,
+   "at": "2026-12-17T10:15:20.108Z"
+  },
+  {
+   "car": "Seat Ibiza",
+   "slot": "seat-ibiza--single",
+   "name": "Seat Ibiza headlight",
+   "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+   "weight": false,
+   "at": "2026-12-17T10:15:20.353Z"
+  },
+  {
+   "car": "Seat Ibiza",
+   "slot": "seat-ibiza--single",
+   "name": "Seat Ibiza",
+   "reason": "generation ambiguous: the source page states no model year and no generation/chassis code",
+   "weight": false,
+   "at": "2026-12-17T10:15:20.827Z"
+  },
+  {
+   "car": "Seat Ibiza Mk2",
+   "slot": "seat-ibiza-mk2--single",
+   "name": "Seat Ibiza MK3 Cupra 2006",
+   "reason": "already used for another model",
+   "weight": false,
+   "at": "2026-12-17T10:15:51.797Z"
+  },
+  {
+   "car": "Jeep Grand Cherokee",
+   "slot": "jeep-grand-cherokee--old-a",
+   "name": "Jeep Grand Cherokee SRT8 WK 2008",
+   "reason": "geometry only: 2 textures, 0 textured materials",
+   "weight": false,
+   "at": "2026-12-17T10:16:36.292Z"
+  },
+  {
+   "car": "Jeep Grand Cherokee",
+   "slot": "jeep-grand-cherokee--old",
+   "name": "2015 Jeep Grand Cherokee Photoscan",
+   "reason": "low-poly toy, 73544 triangles (under 80000)",
+   "weight": false,
+   "at": "2026-12-17T10:18:25.985Z"
+  },
+  {
+   "car": "Jeep Grand Cherokee",
+   "slot": "jeep-grand-cherokee--old",
+   "name": "2013 Jeep Grand Cherokee SRT8",
+   "reason": "livery / sponsor / decal names in the mesh",
+   "weight": false,
+   "at": "2026-12-17T10:19:21.221Z"
+  },
+  {
+   "car": "Jeep Grand Cherokee",
+   "slot": "jeep-grand-cherokee--old",
+   "name": "2012 Jeep Grand Cherokee SRT8",
+   "reason": "livery / sponsor / decal names in the mesh",
+   "weight": false,
+   "at": "2026-12-17T10:20:17.099Z"
+  },
+  {
+   "car": "Jeep Grand Cherokee",
+   "slot": "jeep-grand-cherokee--old",
+   "name": "2013 Jeep Grand Cherokee SRT8",
+   "reason": "low-poly toy, 31180 triangles (under 80000)",
+   "weight": false,
+   "at": "2026-12-17T10:21:23.330Z"
+  },
+  {
+   "car": "Jeep Grand Cherokee",
+   "slot": "jeep-grand-cherokee--old",
+   "name": "Jeep Grand Cherokee Trackhawk",
+   "reason": "performance or modified variant, not the stock car",
+   "weight": false,
+   "at": "2026-12-17T10:21:23.341Z"
+  },
+  {
+   "car": "Jeep Grand Cherokee",
+   "slot": "jeep-grand-cherokee--new",
+   "name": "2019 Jeep Grand Cherokee TrackHawk",
+   "reason": "performance or modified variant, not the stock car",
+   "weight": false,
+   "at": "2026-12-17T10:21:23.361Z"
+  },
+  {
+   "car": "Jeep Grand Cherokee",
+   "slot": "jeep-grand-cherokee--new",
+   "name": "2018_jeep_grand_cherokee_trackhawk",
+   "reason": "performance or modified variant, not the stock car",
+   "weight": false,
+   "at": "2026-12-17T10:21:23.370Z"
+  },
+  {
+   "car": "Jeep Grand Cherokee",
+   "slot": "jeep-grand-cherokee--new",
+   "name": "2018-jeep-grand-cherokee-trackhawk",
+   "reason": "performance or modified variant, not the stock car",
+   "weight": false,
+   "at": "2026-12-17T10:21:23.379Z"
+  },
+  {
+   "car": "Volkswagen Tiguan",
+   "slot": "volkswagen-tiguan--single",
+   "name": "2022 Volkswagen Tiguan L 430 PHEV",
+   "reason": "long-wheelbase version (Tiguan L 430 PHEV), not the body sold in Egypt",
+   "weight": false,
+   "at": "2026-12-17T10:22:57.147Z"
   }
  ]
 }

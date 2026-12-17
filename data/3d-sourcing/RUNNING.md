@@ -138,3 +138,6 @@ After render: the contact-sheet audit.
 - The splitter cuts at the largest year gap between candidates; for rows whose two generations are both present in the
   same decade this can hand the newer generation to the older slot. Before the catalogue ships, re-check every
   two-slot row's `years` against the real generation, the same way the 48-model table was checked.
+- porsche-911: the splitter put 2019-2020 in the `old` slot and 2023-2024 in `new`, i.e. both inside the 992 generation.
+  Windows corrected by hand to old 2012-2018 (991) / new 2019-2025 (992). `porsche-911--new` still needs a stage-A
+  re-search under the corrected window (`node pipeline.mjs --stage A --only porsche-911` after resetting the car status).

@@ -81218,7 +81218,8 @@
   },
   "porsche-911--old": {
    "tried": [
-    "7d3b9ae0f8014d58a9e8547b5c29aef9"
+    "7d3b9ae0f8014d58a9e8547b5c29aef9",
+    "ee69c474a1cc4085944cde4cb7ae87db"
    ],
    "rejected": [
     {
@@ -81227,9 +81228,16 @@
      "reason": "generation mismatch: the model is a 992 (2019+, current generation), the old slot expects the 991; the slot's own window (2019-2020) is mis-split",
      "tris": 346700,
      "weight": false
+    },
+    {
+     "uid": "ee69c474a1cc4085944cde4cb7ae87db",
+     "name": "Porsche 911 C4S 2020 Aerokit",
+     "reason": "generation mismatch: 992 (2019+) does not belong in the 991 slot (2012-2018); also an Aerokit aero package",
+     "tris": 323216,
+     "weight": false
     }
    ],
-   "attempts": 1,
+   "attempts": 2,
    "id": "porsche-911--old",
    "carId": "porsche-911",
    "car": "Porsche 911",
@@ -81238,7 +81246,7 @@
    "egyptRank": null,
    "prio": 1116,
    "generation": "old",
-   "years": "2019-2020",
+   "years": "2012-2018",
    "status": "pending",
    "candidates": [
     {
@@ -81263,17 +81271,38 @@
     }
    ],
    "gen": {
-    "code": "GM25",
-    "years": "1948-2024",
-    "evidence": "source page: \"2019 Porsche 911 Carrera S Cabriolet (992) Repositorio de modelos 3D de Ddiaz Design ![](https://cdn.elferspot.com/wp-content/uploads/2024/04/30/porsche-99porsc\"",
+    "code": null,
+    "years": "2020-2020",
+    "evidence": "source page: \"Porsche 911 C4S 2020 Aerokit Porsche 911 C4S 2020 Aerokit Please Like and share my work⭐️ It's free. Thank you. porsche cars car sport aerokit\"",
     "source": "sketchfab title/description/tags"
    },
    "renders": false
   },
   "porsche-911--new": {
-   "tried": [],
-   "rejected": [],
-   "attempts": 0,
+   "tried": [
+    "f39f7c539a3440428c22a3da2f52af43",
+    "371d129f13264723aa870255f0b3f663",
+    "09ccead93fb34944bde812d4b4684eff"
+   ],
+   "rejected": [
+    {
+     "uid": "f39f7c539a3440428c22a3da2f52af43",
+     "name": "2024 Porsche 911 S/T",
+     "reason": "rigged/animated model (0 animations, 1 skins), renders exploded",
+     "tris": 257587
+    },
+    {
+     "uid": "371d129f13264723aa870255f0b3f663",
+     "name": "2023 Porsche 911 GT3 R Rennsport (992)",
+     "reason": "performance or modified variant, not the stock car"
+    },
+    {
+     "uid": "09ccead93fb34944bde812d4b4684eff",
+     "name": "2024 Manthey Racing Porsche 911 GT3 RS (REVAMP)",
+     "reason": "performance or modified variant, not the stock car"
+    }
+   ],
+   "attempts": 1,
    "id": "porsche-911--new",
    "carId": "porsche-911",
    "car": "Porsche 911",
@@ -81282,8 +81311,8 @@
    "egyptRank": null,
    "prio": 1116,
    "generation": "new",
-   "years": "2023-2024",
-   "status": "pending",
+   "years": "2019-2025",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "f39f7c539a3440428c22a3da2f52af43",
@@ -81315,7 +81344,8 @@
      "year": 2023,
      "faces": 501432
     }
-   ]
+   ],
+   "reason": "all 3 tried candidates failed the four rules"
   },
   "porsche-718-cayman--single": {
    "tried": [],
@@ -105729,7 +105759,7 @@
   ],
   "lastOk": "2026-12-17T10:09:45.618Z"
  },
- "lastDownloadCallAt": 1797535890027,
+ "lastDownloadCallAt": 1797539034966,
  "rejectLog": [
   {
    "car": "MG ZS",
@@ -107738,6 +107768,38 @@
    "reason": "generation mismatch: the model is a 992 (2019+, current generation), the old slot expects the 991; the slot's own window (2019-2020) is mis-split",
    "weight": false,
    "at": "2026-12-17T19:32:23.027Z"
+  },
+  {
+   "car": "Porsche 911",
+   "slot": "porsche-911--new",
+   "name": "2024 Porsche 911 S/T",
+   "reason": "rigged/animated model (0 animations, 1 skins), renders exploded",
+   "weight": false,
+   "at": "2026-12-17T20:23:58.626Z"
+  },
+  {
+   "car": "Porsche 911",
+   "slot": "porsche-911--new",
+   "name": "2023 Porsche 911 GT3 R Rennsport (992)",
+   "reason": "performance or modified variant, not the stock car",
+   "weight": false,
+   "at": "2026-12-17T20:23:58.635Z"
+  },
+  {
+   "car": "Porsche 911",
+   "slot": "porsche-911--new",
+   "name": "2024 Manthey Racing Porsche 911 GT3 RS (REVAMP)",
+   "reason": "performance or modified variant, not the stock car",
+   "weight": false,
+   "at": "2026-12-17T20:23:58.642Z"
+  },
+  {
+   "car": "Porsche 911",
+   "slot": "porsche-911--old",
+   "name": "Porsche 911 C4S 2020 Aerokit",
+   "reason": "generation mismatch: 992 (2019+) does not belong in the 991 slot (2012-2018); also an Aerokit aero package",
+   "weight": false,
+   "at": "2026-12-17T20:24:10.731Z"
   }
  ]
 }

@@ -99,7 +99,10 @@ async function build(src, outDir, name) {
   const rows = [];
   for (const level of [0, 1, 2]) {
     let best = null;
-    for (const cfg of PLAN[level]) {
+    const srcBytes = fs.statSync(src).size;
+    // start at the quality that usually lands under the cap, so big models skip a wasted pass
+    const startIdx = level === 0 ? (srcBytes > 45e6 ? 1 : 0) : 0;
+    for (const cfg of PLAN[level].slice(startIdx)) {
       const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
       const doc = await io.read(src);
       const before = tris(doc);

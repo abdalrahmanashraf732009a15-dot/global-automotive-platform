@@ -1406,6 +1406,41 @@
   "search": "https://sketchfab.com/search?type=models&q=Subaru%20Crosstrek&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Mitsubishi Pajero Sport",
+  "id": "mitsubishi-pajero-sport",
+  "tier": "main",
+  "rank": 236,
+  "egyptRank": 145,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 7,
+   "textured": 5,
+   "dated": 6,
+   "underCap": 7
+  },
+  "examined": 4,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 3,
+   "other": 1
+  },
+  "sample": [
+   {
+    "name": "2000 Mitsubishi Pajero Sport Tuned",
+    "reason": "performance or modified variant, not the stock car"
+   },
+   {
+    "name": "Mitsubishi Pajero Montero Sport GT 2016",
+    "reason": "not car-shaped: bounding box 11.8x11.4x3.4 (length/width 1.04)"
+   },
+   {
+    "name": "2017 Mitsubishi Pajero Sport MRX tuned",
+    "reason": "performance or modified variant, not the stock car"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20Pajero%20Sport&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Mitsubishi Attrage",
   "id": "mitsubishi-attrage",
   "tier": "main",

@@ -5,14 +5,14 @@ models for the 500 most popular cars, judged against the owner's four-part bar.
 
 ## Numbers (real, from this run)
 
-| | |
-|---|---|
-| Cars in the list | 500 |
+|                                                                          |     |
+| ------------------------------------------------------------------------ | --- |
+| Cars in the list                                                         | 500 |
 | Cars with at least one free, name-matching, downloadable Sketchfab model | 467 |
-| Cars with **no** free matching model at all | 33 |
-| Candidates screened visually (model render) | 119 |
-| … that look stock and realistic | 52 |
-| … rejected as toys / low-poly / modified | 67 |
+| Cars with **no** free matching model at all                              | 33  |
+| Candidates screened visually (model render)                              | 119 |
+| … that look stock and realistic                                          | 52  |
+| … rejected as toys / low-poly / modified                                 | 67  |
 
 Nothing in this file has been accepted as production-ready: the visual screen used the model's own
 Sketchfab render, not a render of the downloaded GLB, and interior presence is still `unverified`

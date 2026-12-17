@@ -36,25 +36,49 @@ const NAMES = { 0: 'high', 1: 'medium', 2: 'low' };
 const tris = (doc) => doc.getRoot().listMeshes().flatMap((m) => m.listPrimitives())
   .reduce((a, p) => a + (p.getIndices()?.getCount() ?? p.getAttribute('POSITION').getCount()) / 3, 0);
 
-// real-world scale: the studio manifest declares metres, so the longest side of the car becomes 4.5 m
-function scaleToMetres(doc, targetLen = 4.5) {
-  const prims = doc.getRoot().listMeshes().flatMap((m) => m.listPrimitives());
+// Uniformly scale the whole model to 4.5 m and turn it to +Z forward.
+// Scaling every node translation, node scale and every POSITION accessor by the same factor is
+// correct whatever the hierarchy, so nothing depends on flatten() baking transforms.
+function worldExtent(doc) {
   let min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
-  for (const p of prims) {
-    const acc = p.getAttribute('POSITION'); if (!acc) continue;
-    const a = acc.getMin([]), b = acc.getMax([]);
-    for (let i = 0; i < 3; i++) { min[i] = Math.min(min[i], a[i]); max[i] = Math.max(max[i], b[i]); }
+  const scene = doc.getRoot().listScenes()[0];
+  for (const node of scene.listChildren()) {
+    const stack = [node];
+    while (stack.length) {
+      const n = stack.pop();
+      for (const child of n.listChildren()) stack.push(child);
+      const mesh = n.getMesh();
+      if (!mesh) continue;
+      const m = n.getWorldMatrix();
+      for (const p of mesh.listPrimitives()) {
+        const acc = p.getAttribute('POSITION'); if (!acc) continue;
+        const a = acc.getMin([]), b = acc.getMax([]);
+        for (let i = 0; i < 8; i++) {
+          const v = [i & 1 ? b[0] : a[0], i & 2 ? b[1] : a[1], i & 4 ? b[2] : a[2], 1];
+          const w = [0, 0, 0, 0];
+          for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) w[r] += m[c * 4 + r] * v[c];
+          for (let k = 0; k < 3; k++) { min[k] = Math.min(min[k], w[k]); max[k] = Math.max(max[k], w[k]); }
+        }
+      }
+    }
   }
-  const len = Math.max(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
+  return [max[0] - min[0], max[1] - min[1], max[2] - min[2]];
+}
+
+function scaleModel(doc, targetLen = 4.5) {
+  const ext = worldExtent(doc);
+  const len = Math.max(...ext);
   if (!Number.isFinite(len) || len <= 0) return null;
   const s = targetLen / len;
-  for (const p of prims) {
-    const acc = p.getAttribute('POSITION'); if (!acc) continue;
-    const arr = acc.getArray(); if (!arr) continue;
-    for (let i = 0; i < arr.length; i++) arr[i] *= s;
-    acc.setArray(arr);
+  for (const n of doc.getRoot().listNodes()) {
+    const t = n.getTranslation();
+    if (t) n.setTranslation([t[0] * s, t[1] * s, t[2] * s]);
+    const sc = n.getScale();
+    if (sc) n.setScale([sc[0] * s, sc[1] * s, sc[2] * s]);
   }
-  return s;
+  // node transforms only: the geometry and its accessor min/max stay untouched, and both the
+  // studio's generator and three.js resolve world bounds through the node matrices.
+  return { scale: s, sourceExtent: ext };
 }
 
 async function build(src, outDir, name) {
@@ -65,9 +89,8 @@ async function build(src, outDir, name) {
       const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
       const doc = await io.read(src);
       const before = tris(doc);
-      const steps = [dedup(), flatten(), join(), weld()];
-      await doc.transform(...steps);
-      scaleToMetres(doc);
+      await doc.transform(dedup(), flatten(), join(), weld());
+      scaleModel(doc);
       await doc.transform(center({ pivot: 'below' }),
         simplify({ simplifier: MeshoptSimplifier, ratio: cfg.ratio, error: cfg.error }),
         resample(), prune(),

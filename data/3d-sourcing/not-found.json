@@ -421,6 +421,84 @@
   "search": "https://sketchfab.com/search?type=models&q=Geely%20Xingyue%20L&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "BYD Atto 3",
+  "id": "byd-atto-3",
+  "tier": "main",
+  "rank": 36,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 3,
+   "textured": 2,
+   "dated": 2,
+   "underCap": 3
+  },
+  "examined": 1,
+  "breakdown": {
+   "source is a different generation than the row": 1
+  },
+  "sample": [
+   {
+    "name": "2024 BYD Atto 3",
+    "reason": "generation mismatch: the source page states no code and 2024, the row needs Mk3"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=BYD%20Atto%203&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Chery Tiggo 7",
+  "id": "chery-tiggo-7",
+  "tier": "main",
+  "rank": 37,
+  "egyptRank": 143,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 7,
+   "textured": 2,
+   "dated": 4,
+   "underCap": 7
+  },
+  "examined": 1,
+  "breakdown": {
+   "source is a different generation than the row": 1
+  },
+  "sample": [
+   {
+    "name": "2023 Chery Tiggo 7 Pro 290T Cobalt Design",
+    "reason": "generation mismatch: the source page states no code and 2023, the row needs Mk7"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Chery%20Tiggo%207&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Honda HR-V",
+  "id": "honda-hr-v",
+  "tier": "main",
+  "rank": 38,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 2,
+   "textured": 1,
+   "dated": 1,
+   "underCap": 2
+  },
+  "examined": 1,
+  "breakdown": {
+   "other": 1
+  },
+  "sample": [
+   {
+    "name": "Honda HRV 2025 car",
+    "reason": "wireframe/line geometry in the model (8 non-triangle primitives), renders with a mesh overlay"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20HR-V&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Chery Tiggo 8",
   "id": "chery-tiggo-8",
   "tier": "main",
@@ -533,6 +611,115 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=Mercedes-Benz%20GLC&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Audi Q5",
+  "id": "audi-q5",
+  "tier": "main",
+  "rank": 48,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 8,
+   "textured": 4,
+   "dated": 5,
+   "underCap": 7
+  },
+  "examined": 1,
+  "breakdown": {
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "2022 Audi Q5 Sportback",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (29.0 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Audi%20Q5&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Toyota Land Cruiser Prado",
+  "id": "toyota-land-cruiser-prado",
+  "tier": "main",
+  "rank": 49,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 10,
+   "textured": 2,
+   "dated": 7,
+   "underCap": 6
+  },
+  "examined": 1,
+  "breakdown": {
+   "geometry only, no textures": 1
+  },
+  "sample": [
+   {
+    "name": "Toyota Land Cruiser Prado 5-Door J150 2009",
+    "reason": "geometry only: 5 textures, 0 textured materials"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Toyota%20Land%20Cruiser%20Prado&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Mitsubishi Outlander",
+  "id": "mitsubishi-outlander",
+  "tier": "main",
+  "rank": 50,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 9,
+   "textured": 4,
+   "dated": 5,
+   "underCap": 8
+  },
+  "examined": 1,
+  "breakdown": {
+   "other": 1
+  },
+  "sample": [
+   {
+    "name": "2026 Mitsubishi Outlander ES",
+    "reason": "rigged/animated model (5 animations, 0 skins), renders exploded"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Mitsubishi%20Outlander&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Subaru Forester",
+  "id": "subaru-forester",
+  "tier": "main",
+  "rank": 51,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 22,
+   "textured": 14,
+   "dated": 12,
+   "underCap": 19
+  },
+  "examined": 2,
+  "breakdown": {
+   "over the raw size cap": 1,
+   "scan or non-stock subject": 1
+  },
+  "sample": [
+   {
+    "name": "2020 Subaru Forester",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (30.6 MB)"
+   },
+   {
+    "name": "3D Scanned Subaru Forester (2024) [Free]",
+    "reason": "photogrammetry scan / rusty or abandoned subject, not a stock 3D model"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Subaru%20Forester&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Maruti Suzuki Wagon R",

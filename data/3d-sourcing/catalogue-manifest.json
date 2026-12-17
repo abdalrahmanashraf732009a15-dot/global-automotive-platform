@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 67,
+ "count": 72,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -10547,39 +10547,39 @@
      ],
      "bounds": {
       "min": [
-       -0.9,
+       -0.921,
        0,
-       -2.183
+       -2.234
       ],
       "max": [
-       0.9,
-       1.342,
-       2.213
+       0.921,
+       1.374,
+       2.265
       ],
       "size": [
-       1.8,
-       1.342,
-       4.396
+       1.843,
+       1.374,
+       4.5
       ]
      },
      "anchors": {
       "wheel_wheel": [
        0,
-       0.309,
-       0.12
+       0.317,
+       0.123
       ],
       "interior": [
        0,
-       0.63,
-       0.511
+       0.645,
+       0.523
       ],
       "focus": [
        0,
-       0.671,
+       0.687,
        0.015
       ]
      },
-     "sha256": "10109a508af83b3da6343a4256177aca4f7c3398f23872ea53a9c554c262a774"
+     "sha256": "a40dfb380f68260e561c4ace27e8510a49deb4ebe1bd2b91744e8f66351362ec"
     }
    ]
   },
@@ -21006,29 +21006,29 @@
      ],
      "bounds": {
       "min": [
-       -0.937,
+       -1.04,
        0.001,
-       -2.027
+       -2.25
       ],
       "max": [
-       0.937,
-       1.539,
-       2.027
+       1.04,
+       1.707,
+       2.25
       ],
       "size": [
-       1.874,
-       1.538,
-       4.055
+       2.08,
+       1.706,
+       4.5
       ]
      },
      "anchors": {
       "focus": [
        0,
-       0.77,
+       0.854,
        0
       ]
      },
-     "sha256": "247ecabee107c4c341a051e5f0d88b69c1dcdf2d069876a65977131222b6df63"
+     "sha256": "9c1fcce37857673bb80b2a1eb834d3277fe1af6c9d6db58f1ed218fd9df0976e"
     },
     {
      "level": 1,
@@ -21318,29 +21318,29 @@
      ],
      "bounds": {
       "min": [
-       -0.937,
+       -1.047,
        0.002,
-       -2.027
+       -2.266
       ],
       "max": [
-       0.937,
-       1.514,
-       1.998
+       1.047,
+       1.693,
+       2.234
       ],
       "size": [
-       1.874,
-       1.512,
-       4.025
+       2.095,
+       1.69,
+       4.501
       ]
      },
      "anchors": {
       "focus": [
        0,
-       0.758,
-       -0.015
+       0.847,
+       -0.016
       ]
      },
-     "sha256": "b88ffa2848c0ff4eb77ee259f48d0e14b1d15a563bbf2208919a64c667ccb0bb"
+     "sha256": "89a41bc0d6c4fb3377e3f42a0a5d6170e08d1f51560c83c7f2198c3171c79734"
     },
     {
      "level": 2,
@@ -21562,29 +21562,29 @@
      ],
      "bounds": {
       "min": [
-       -0.937,
+       -1.048,
        0.006,
-       -2.013
+       -2.251
       ],
       "max": [
-       0.937,
-       1.511,
-       2.011
+       1.048,
+       1.69,
+       2.249
       ],
       "size": [
-       1.874,
-       1.506,
-       4.024
+       2.095,
+       1.684,
+       4.5
       ]
      },
      "anchors": {
       "focus": [
        0,
-       0.758,
+       0.848,
        -0.001
       ]
      },
-     "sha256": "2c4c43b8595908aa5f17d3a836a0d633dc71d312a497fe0033d7b0da7dbdaf95"
+     "sha256": "6e950a2a4d0c01e946903ce23c0d7ff8d5ad5344561824622d0d4e4b2c4e2ac0"
     }
    ]
   },
@@ -29921,6 +29921,2441 @@
       ]
      },
      "sha256": "3e4b2d5e323bd79ac0c359a4aa1bb294fc1e868894a10b24f577a6c8c5be8089"
+    }
+   ]
+  },
+  {
+   "id": "toyota-sienna--old",
+   "kind": "vehicle",
+   "car": "Toyota Sienna",
+   "make": "toyota",
+   "model": "Sienna",
+   "tier": "main",
+   "generation": "old",
+   "years": "2016-2016",
+   "generationSource": "source page: \"2016 Toyota Sienna XLE #minivan #realisticinterior #Toyota #minivan #sienna #xle #v6car \"",
+   "render": "renders/toyota-sienna--old_hero.jpg",
+   "interiorRender": "renders/toyota-sienna--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/9abb627585a745e1abf5fd5dbe149fac",
+   "sha256": "6229ff5975ab2507faed22873ffbfa107b0d391574eefbf73e674da54b21e61c",
+   "full": {
+    "file": "toyota-sienna--old.full.glb",
+    "bytes": 34712424,
+    "sha256": "6229ff5975ab2507faed22873ffbfa107b0d391574eefbf73e674da54b21e61c"
+   },
+   "attribution": "\"2016 Toyota Sienna XLE\" (https://sketchfab.com/models/9abb627585a745e1abf5fd5dbe149fac) by FUNNY797, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "9abb627585a745e1abf5fd5dbe149fac",
+    "url": "https://sketchfab.com/models/9abb627585a745e1abf5fd5dbe149fac",
+    "author": "FUNNY797",
+    "name": "2016 Toyota Sienna XLE",
+    "bytes": 34712424,
+    "triangles": 384641,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "toyota-sienna--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-sienna--old.high.glb",
+     "bytes": 7418844,
+     "triangles": 207710,
+     "sourceTriangles": 384641,
+     "primitives": 49,
+     "nodes": [
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_89",
+       "role": "other"
+      },
+      {
+       "name": "Object_91",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_95",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_103",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_135",
+       "role": "other"
+      },
+      {
+       "name": "Object_139",
+       "role": "other"
+      },
+      {
+       "name": "Object_141",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_145",
+       "role": "other"
+      },
+      {
+       "name": "Object_171",
+       "role": "other"
+      },
+      {
+       "name": "Object_179",
+       "role": "other"
+      },
+      {
+       "name": "Object_187",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.014,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.014,
+       1.598,
+       2.25
+      ],
+      "size": [
+       2.029,
+       1.598,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.799,
+       0
+      ]
+     },
+     "sha256": "ffcc26aeecf11db59f13ef7b86aff71bb8fcae9df5277bbd4638f5193046321a"
+    },
+    {
+     "level": 1,
+     "file": "toyota-sienna--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-sienna--old.medium.glb",
+     "bytes": 4242044,
+     "triangles": 78199,
+     "sourceTriangles": 207710,
+     "primitives": 49,
+     "nodes": [
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_89",
+       "role": "other"
+      },
+      {
+       "name": "Object_91",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_95",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_103",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_135",
+       "role": "other"
+      },
+      {
+       "name": "Object_139",
+       "role": "other"
+      },
+      {
+       "name": "Object_141",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_145",
+       "role": "other"
+      },
+      {
+       "name": "Object_171",
+       "role": "other"
+      },
+      {
+       "name": "Object_179",
+       "role": "other"
+      },
+      {
+       "name": "Object_187",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.006,
+       0,
+       -2.249
+      ],
+      "max": [
+       1.006,
+       1.541,
+       2.25
+      ],
+      "size": [
+       2.012,
+       1.541,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.771,
+       0
+      ]
+     },
+     "sha256": "f90f720cdb8828024aaf3403e958b9efb5bdbc01cdda72572d47dab1c9e402d8"
+    },
+    {
+     "level": 2,
+     "file": "toyota-sienna--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-sienna--old.low.glb",
+     "bytes": 3232124,
+     "triangles": 68738,
+     "sourceTriangles": 78199,
+     "primitives": 42,
+     "nodes": [
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_67",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_89",
+       "role": "other"
+      },
+      {
+       "name": "Object_91",
+       "role": "other"
+      },
+      {
+       "name": "Object_93",
+       "role": "other"
+      },
+      {
+       "name": "Object_95",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_135",
+       "role": "other"
+      },
+      {
+       "name": "Object_139",
+       "role": "other"
+      },
+      {
+       "name": "Object_141",
+       "role": "other"
+      },
+      {
+       "name": "Object_143",
+       "role": "other"
+      },
+      {
+       "name": "Object_145",
+       "role": "other"
+      },
+      {
+       "name": "Object_171",
+       "role": "other"
+      },
+      {
+       "name": "Object_179",
+       "role": "other"
+      },
+      {
+       "name": "Object_187",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.923,
+       0,
+       -2.225
+      ],
+      "max": [
+       0.923,
+       1.523,
+       2.241
+      ],
+      "size": [
+       1.847,
+       1.523,
+       4.466
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.762,
+       0.008
+      ]
+     },
+     "sha256": "92b7450e1cbc8087a4a3550ef595bbc47be44bb25eae191d95ae0fc28ea16564"
+    }
+   ]
+  },
+  {
+   "id": "toyota-sienna--new",
+   "kind": "vehicle",
+   "car": "Toyota Sienna",
+   "make": "toyota",
+   "model": "Sienna",
+   "tier": "main",
+   "generation": "new",
+   "years": "2022-2022",
+   "generationSource": "source page: \"2022 Toyota Sienna XLE AWD Early 4th gen Sienna with a detailed interior minivan toyota realistic sienna allwheeldrive 7seats detailed_interior\"",
+   "render": "renders/toyota-sienna--new_hero.jpg",
+   "interiorRender": "renders/toyota-sienna--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/02203105b05c49ab8fbcd4f1740c288b",
+   "sha256": "b3657af5bff83da86284404a6e5ca6a32b2c29e396f4341633e61e75dd3b7241",
+   "full": {
+    "file": "toyota-sienna--new.full.glb",
+    "bytes": 19145584,
+    "sha256": "b3657af5bff83da86284404a6e5ca6a32b2c29e396f4341633e61e75dd3b7241"
+   },
+   "attribution": "\"2022 Toyota Sienna XLE AWD\" (https://sketchfab.com/models/02203105b05c49ab8fbcd4f1740c288b) by FUNNY797, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "02203105b05c49ab8fbcd4f1740c288b",
+    "url": "https://sketchfab.com/models/02203105b05c49ab8fbcd4f1740c288b",
+    "author": "FUNNY797",
+    "name": "2022 Toyota Sienna XLE AWD",
+    "bytes": 20018220,
+    "triangles": 337876,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "toyota-sienna--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-sienna--new.high.glb",
+     "bytes": 4588372,
+     "triangles": 168984,
+     "sourceTriangles": 337876,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_103",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.001,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.001,
+       1.548,
+       2.25
+      ],
+      "size": [
+       2.003,
+       1.548,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.774,
+       0
+      ]
+     },
+     "sha256": "f95a48b21d9215c7324d006ce91a431699afe3bdfe4e7fbbfe8ace93ebd9837c"
+    },
+    {
+     "level": 1,
+     "file": "toyota-sienna--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-sienna--new.medium.glb",
+     "bytes": 1770288,
+     "triangles": 50692,
+     "sourceTriangles": 168984,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_103",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.001,
+       0,
+       -2.249
+      ],
+      "max": [
+       1.001,
+       1.548,
+       2.25
+      ],
+      "size": [
+       2.002,
+       1.548,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.774,
+       0
+      ]
+     },
+     "sha256": "b4416d4878f4fd5f4a1783a1012f400855111ec7da76bd12f4a28b6d7bc21316"
+    },
+    {
+     "level": 2,
+     "file": "toyota-sienna--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/toyota-sienna--new.low.glb",
+     "bytes": 453592,
+     "triangles": 7220,
+     "sourceTriangles": 50692,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_65",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_75",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_85",
+       "role": "other"
+      },
+      {
+       "name": "Object_87",
+       "role": "other"
+      },
+      {
+       "name": "Object_99",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_103",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -0.994,
+       0,
+       -2.247
+      ],
+      "max": [
+       0.998,
+       1.543,
+       2.25
+      ],
+      "size": [
+       1.992,
+       1.543,
+       4.497
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.002,
+       0.772,
+       0.001
+      ]
+     },
+     "sha256": "082ded67aa4dbc1ca79a2112ffc254a9fb2f740fd81651aadea11e889b86deb0"
+    }
+   ]
+  },
+  {
+   "id": "haval-h6--single",
+   "kind": "vehicle",
+   "car": "Haval H6",
+   "make": "haval",
+   "model": "H6",
+   "tier": "main",
+   "generation": "single",
+   "years": "2024-2024",
+   "generationSource": "source page: \"HAVAL H6 HEV 2024 GWM - GREAT WALL MOTORS greatwall gwm\"",
+   "render": "renders/haval-h6--single_hero.jpg",
+   "interiorRender": "renders/haval-h6--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/5f4841ba0ea344b0b78f1938c6f3dd37",
+   "sha256": "44dd521db2a3dd78ce13a9c911be97003111f7b6f19d480259a0d9e0a1f180f1",
+   "full": {
+    "file": "haval-h6--single.full.glb",
+    "bytes": 17314884,
+    "sha256": "44dd521db2a3dd78ce13a9c911be97003111f7b6f19d480259a0d9e0a1f180f1"
+   },
+   "attribution": "\"HAVAL H6 HEV 2024\" (https://sketchfab.com/models/5f4841ba0ea344b0b78f1938c6f3dd37) by -garagista1753d1, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "5f4841ba0ea344b0b78f1938c6f3dd37",
+    "url": "https://sketchfab.com/models/5f4841ba0ea344b0b78f1938c6f3dd37",
+    "author": "-garagista1753d1",
+    "name": "HAVAL H6 HEV 2024",
+    "bytes": 18438532,
+    "triangles": 470336,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "haval-h6--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/haval-h6--single.high.glb",
+     "bytes": 4586360,
+     "triangles": 233346,
+     "sourceTriangles": 470336,
+     "primitives": 18,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_97",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_100",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_102",
+       "role": "other"
+      },
+      {
+       "name": "Object_104",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      },
+      {
+       "name": "Object_108",
+       "role": "other"
+      },
+      {
+       "name": "Object_112",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_121",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_129",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_151",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.043,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       1.043,
+       1.622,
+       2.25
+      ],
+      "size": [
+       2.085,
+       1.621,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.811,
+       0
+      ]
+     },
+     "sha256": "d8f00cc125b4136b5e86f00d706d12d37e4f660a2a1bf6b63a55743f496906e9"
+    },
+    {
+     "level": 1,
+     "file": "haval-h6--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/haval-h6--single.medium.glb",
+     "bytes": 1659740,
+     "triangles": 71609,
+     "sourceTriangles": 233346,
+     "primitives": 18,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_97",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_100",
+       "role": "other"
+      },
+      {
+       "name": "Object_101",
+       "role": "other"
+      },
+      {
+       "name": "Object_102",
+       "role": "other"
+      },
+      {
+       "name": "Object_104",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      },
+      {
+       "name": "Object_108",
+       "role": "other"
+      },
+      {
+       "name": "Object_112",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_121",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_129",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_151",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.041,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.043,
+       1.62,
+       2.25
+      ],
+      "size": [
+       2.083,
+       1.62,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.001,
+       0.81,
+       0
+      ]
+     },
+     "sha256": "cd7ca2052a13f25977b9882ae377bf8ebfcb288362706445b15f6cb6ae0b466e"
+    },
+    {
+     "level": 2,
+     "file": "haval-h6--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/haval-h6--single.low.glb",
+     "bytes": 654440,
+     "triangles": 24991,
+     "sourceTriangles": 71609,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_97",
+       "role": "other"
+      },
+      {
+       "name": "Object_98",
+       "role": "other"
+      },
+      {
+       "name": "Object_100",
+       "role": "other"
+      },
+      {
+       "name": "Object_104",
+       "role": "other"
+      },
+      {
+       "name": "Object_105",
+       "role": "other"
+      },
+      {
+       "name": "Object_107",
+       "role": "other"
+      },
+      {
+       "name": "Object_108",
+       "role": "other"
+      },
+      {
+       "name": "Object_112",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_121",
+       "role": "other"
+      },
+      {
+       "name": "Object_128",
+       "role": "other"
+      },
+      {
+       "name": "Object_129",
+       "role": "other"
+      },
+      {
+       "name": "Object_147",
+       "role": "other"
+      },
+      {
+       "name": "Object_151",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.036,
+       0.004,
+       -2.25
+      ],
+      "max": [
+       1.034,
+       1.599,
+       2.247
+      ],
+      "size": [
+       2.07,
+       1.595,
+       4.497
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.802,
+       -0.001
+      ]
+     },
+     "sha256": "1f7381c8face580d94c2d65d3a0dc1aafabfb002e8d062bced677a44e4c3b28e"
+    }
+   ]
+  },
+  {
+   "id": "audi-a4--old",
+   "kind": "vehicle",
+   "car": "Audi A4",
+   "make": "audi",
+   "model": "A4",
+   "tier": "main",
+   "generation": "old",
+   "years": "2010-2010",
+   "generationSource": "source page: \"2010 Audi A4 Allroad (B8)  \"",
+   "render": "renders/audi-a4--old_hero.jpg",
+   "interiorRender": "renders/audi-a4--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/101fe36c91244631b2ce6c012520e85e",
+   "sha256": "b772120db5eb95698b5539f8da6e20e8e5ad48361a140f393e5302a3cbcdb4f5",
+   "full": {
+    "file": "audi-a4--old.full.glb",
+    "bytes": 29673664,
+    "sha256": "b772120db5eb95698b5539f8da6e20e8e5ad48361a140f393e5302a3cbcdb4f5"
+   },
+   "attribution": "\"2010 Audi A4 Allroad (B8)\" (https://sketchfab.com/models/101fe36c91244631b2ce6c012520e85e) by supercarmodels, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "101fe36c91244631b2ce6c012520e85e",
+    "url": "https://sketchfab.com/models/101fe36c91244631b2ce6c012520e85e",
+    "author": "supercarmodels",
+    "name": "2010 Audi A4 Allroad (B8)",
+    "bytes": 29673664,
+    "triangles": 720782,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "audi-a4--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/audi-a4--old.high.glb",
+     "bytes": 5943680,
+     "triangles": 215195,
+     "sourceTriangles": 720782,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.41,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.41,
+       1.439,
+       2.25
+      ],
+      "size": [
+       2.82,
+       1.439,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.72,
+       0
+      ]
+     },
+     "sha256": "d17d79f0c591b06e8a6dfa46b296e3b4868d4304f3145b5567483fa66385c9aa"
+    },
+    {
+     "level": 1,
+     "file": "audi-a4--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/audi-a4--old.medium.glb",
+     "bytes": 3759368,
+     "triangles": 86601,
+     "sourceTriangles": 215195,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.41,
+       0,
+       -2.249
+      ],
+      "max": [
+       1.409,
+       1.437,
+       2.247
+      ],
+      "size": [
+       2.819,
+       1.437,
+       4.497
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.719,
+       -0.001
+      ]
+     },
+     "sha256": "0f22336980cae267d37de6c515b3c46508d210f6039b970c2c9ecfc5b114431c"
+    },
+    {
+     "level": 2,
+     "file": "audi-a4--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/audi-a4--old.low.glb",
+     "bytes": 3552756,
+     "triangles": 80651,
+     "sourceTriangles": 86601,
+     "primitives": 25,
+     "nodes": [
+      {
+       "name": "Object_2",
+       "role": "other"
+      },
+      {
+       "name": "Object_3",
+       "role": "other"
+      },
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_73",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.409,
+       0,
+       -2.244
+      ],
+      "max": [
+       1.4,
+       1.437,
+       2.242
+      ],
+      "size": [
+       2.809,
+       1.437,
+       4.487
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.005,
+       0.719,
+       -0.001
+      ]
+     },
+     "sha256": "c0c1b9f1bf1a44d298ed1d96ac0d987b59248a06735d50499882d1ec8000b7ad"
+    }
+   ]
+  },
+  {
+   "id": "audi-a4--new",
+   "kind": "vehicle",
+   "car": "Audi A4",
+   "make": "audi",
+   "model": "A4",
+   "tier": "main",
+   "generation": "new",
+   "years": "2015-2022",
+   "generationSource": "source page: \"Audi A4 B9 2015-2022  \"",
+   "render": "renders/audi-a4--new_hero.jpg",
+   "interiorRender": "renders/audi-a4--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/60bb579ccc474effa132342b4f1cab47",
+   "sha256": "c9c4342011cefbad7a22be831eeb6e5b6478dda8cfa13f1d405c5c10c21755c8",
+   "full": {
+    "file": "audi-a4--new.full.glb",
+    "bytes": 30508424,
+    "sha256": "c9c4342011cefbad7a22be831eeb6e5b6478dda8cfa13f1d405c5c10c21755c8"
+   },
+   "attribution": "\"Audi A4 B9 2015-2022\" (https://sketchfab.com/models/60bb579ccc474effa132342b4f1cab47) by szymonpasterczyk, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "60bb579ccc474effa132342b4f1cab47",
+    "url": "https://sketchfab.com/models/60bb579ccc474effa132342b4f1cab47",
+    "author": "szymonpasterczyk",
+    "name": "Audi A4 B9 2015-2022",
+    "bytes": 30508424,
+    "triangles": 748392,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "audi-a4--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/audi-a4--new.high.glb",
+     "bytes": 7453280,
+     "triangles": 373783,
+     "sourceTriangles": 748392,
+     "primitives": 30,
+     "nodes": [
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_118",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_124",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_132",
+       "role": "other"
+      },
+      {
+       "name": "Object_133",
+       "role": "other"
+      },
+      {
+       "name": "Object_148",
+       "role": "other"
+      },
+      {
+       "name": "Object_163",
+       "role": "other"
+      },
+      {
+       "name": "Object_178",
+       "role": "other"
+      },
+      {
+       "name": "Object_183",
+       "role": "other"
+      },
+      {
+       "name": "Object_292",
+       "role": "other"
+      },
+      {
+       "name": "Object_301",
+       "role": "other"
+      },
+      {
+       "name": "Object_307",
+       "role": "other"
+      },
+      {
+       "name": "Object_366",
+       "role": "other"
+      },
+      {
+       "name": "Object_378",
+       "role": "other"
+      },
+      {
+       "name": "Object_401",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -2.25,
+       0,
+       -1.754
+      ],
+      "max": [
+       2.25,
+       4.404,
+       1.754
+      ],
+      "size": [
+       4.5,
+       4.404,
+       3.508
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       2.202,
+       0
+      ]
+     },
+     "sha256": "5541bef80033eb1e8ab97b6340a8c0822a36b207c3862cb3a79698467664de82"
+    },
+    {
+     "level": 1,
+     "file": "audi-a4--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/audi-a4--new.medium.glb",
+     "bytes": 3088720,
+     "triangles": 113654,
+     "sourceTriangles": 373783,
+     "primitives": 30,
+     "nodes": [
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_118",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_124",
+       "role": "other"
+      },
+      {
+       "name": "Object_125",
+       "role": "other"
+      },
+      {
+       "name": "Object_132",
+       "role": "other"
+      },
+      {
+       "name": "Object_133",
+       "role": "other"
+      },
+      {
+       "name": "Object_148",
+       "role": "other"
+      },
+      {
+       "name": "Object_163",
+       "role": "other"
+      },
+      {
+       "name": "Object_178",
+       "role": "other"
+      },
+      {
+       "name": "Object_183",
+       "role": "other"
+      },
+      {
+       "name": "Object_292",
+       "role": "other"
+      },
+      {
+       "name": "Object_301",
+       "role": "other"
+      },
+      {
+       "name": "Object_307",
+       "role": "other"
+      },
+      {
+       "name": "Object_366",
+       "role": "other"
+      },
+      {
+       "name": "Object_378",
+       "role": "other"
+      },
+      {
+       "name": "Object_401",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -2.25,
+       0.001,
+       -1.754
+      ],
+      "max": [
+       2.25,
+       4.404,
+       1.754
+      ],
+      "size": [
+       4.5,
+       4.403,
+       3.508
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       2.203,
+       0
+      ]
+     },
+     "sha256": "29d9ca03903c2443b228066d6ce468d313e6184a1317b0e7724ef27aed7deb07"
+    },
+    {
+     "level": 2,
+     "file": "audi-a4--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/audi-a4--new.low.glb",
+     "bytes": 2049244,
+     "triangles": 66617,
+     "sourceTriangles": 113654,
+     "primitives": 29,
+     "nodes": [
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_118",
+       "role": "other"
+      },
+      {
+       "name": "Object_119",
+       "role": "other"
+      },
+      {
+       "name": "Object_120",
+       "role": "other"
+      },
+      {
+       "name": "Object_124",
+       "role": "other"
+      },
+      {
+       "name": "Object_132",
+       "role": "other"
+      },
+      {
+       "name": "Object_133",
+       "role": "other"
+      },
+      {
+       "name": "Object_148",
+       "role": "other"
+      },
+      {
+       "name": "Object_163",
+       "role": "other"
+      },
+      {
+       "name": "Object_178",
+       "role": "other"
+      },
+      {
+       "name": "Object_183",
+       "role": "other"
+      },
+      {
+       "name": "Object_292",
+       "role": "other"
+      },
+      {
+       "name": "Object_301",
+       "role": "other"
+      },
+      {
+       "name": "Object_307",
+       "role": "other"
+      },
+      {
+       "name": "Object_366",
+       "role": "other"
+      },
+      {
+       "name": "Object_378",
+       "role": "other"
+      },
+      {
+       "name": "Object_401",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.973,
+       0,
+       -1.793
+      ],
+      "max": [
+       2.298,
+       4.5,
+       1.793
+      ],
+      "size": [
+       4.272,
+       4.5,
+       3.587
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.162,
+       2.25,
+       0
+      ]
+     },
+     "sha256": "82ef9db2dba86c9257b3877c38edfec4812c1a7c2ef54b09a7a01dfad0a2ed73"
     }
    ]
   }

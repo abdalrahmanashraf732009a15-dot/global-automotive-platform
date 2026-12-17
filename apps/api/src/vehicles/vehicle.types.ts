@@ -23,6 +23,13 @@ export class VehicleSummary {
   })
   trim!: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) bodyStyle!: string | null;
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description:
+      'The model classification the record states (sedan, suv, luxury...). Null when it states none.',
+  })
+  segment?: string | null;
   @ApiProperty({ description: 'Level stored in the database (1 to 5)' })
   storedContentLevel!: number;
   @ApiProperty({
@@ -35,6 +42,12 @@ export class VehicleSummary {
      schema, and a null here means the record does not carry that figure: the
      client draws nothing in its place rather than a zero. */
   @ApiPropertyOptional({ type: Number, nullable: true }) displacementCc?: number | null;
+  @ApiPropertyOptional({
+    type: String,
+    nullable: true,
+    description: 'The engine name the record states. Null when it names none.',
+  })
+  engineName?: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) fuelType?: string | null;
   @ApiPropertyOptional({ type: Number, nullable: true }) cylinders?: number | null;
   @ApiPropertyOptional({ type: Number, nullable: true }) powerHp?: number | null;
@@ -52,6 +65,24 @@ export class VehicleSummary {
     description: 'Seconds, 0-100 km/h, as the source record states it',
   })
   acceleration0To100?: number | null;
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    description: 'Seats the record states. Null when it states none.',
+  })
+  seats?: number | null;
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    description: 'Doors the record states. Null when it states none.',
+  })
+  doors?: number | null;
+  @ApiPropertyOptional({
+    type: Number,
+    nullable: true,
+    description: 'Top speed in km/h as the record states it. Null when it states none.',
+  })
+  topSpeedKmh?: number | null;
   /* The primary published image whose licence is approved, as the media table's
      storage key. Null when the car has no such image: the card then draws its
      placeholder, and no unlicensed picture is served. */

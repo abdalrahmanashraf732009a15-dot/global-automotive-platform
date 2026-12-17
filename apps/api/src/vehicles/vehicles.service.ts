@@ -80,12 +80,12 @@ JOIN markets mk ON mk.id = py.market_id`;
 
 const SUMMARY_COLUMNS = `
 vc.id, b.name AS make, b.slug AS make_slug, vm.name AS model, vm.slug AS model_slug,
-py.model_year AS year, t.name AS trim, vm.body_style,
+py.model_year AS year, t.name AS trim, vm.body_style, vm.segment,
 vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status,
-e.displacement_cc, e.fuel_type, e.cylinders,
+e.name AS engine_name, e.displacement_cc, e.fuel_type, e.cylinders,
 ec.power_hp, ec.power_kw, ec.torque_nm,
 tr.type AS trans_type, tr.gears, dt.name AS drive_name,
-vc.acceleration_0_100_s,
+vc.acceleration_0_100_s, vc.seats, vc.doors, vc.top_speed_kmh,
 img.storage_key AS image_key, img.alt_text AS image_alt, img.license_type AS image_license_type`;
 
 /* The joins the summary columns read. They hang off vehicle_configurations, whose
@@ -168,8 +168,15 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   year: ProductionYears['model_year'];
   trim: Trims['name'];
   body_style: VehicleModels['body_style'];
+  /* The model's own classification, which the markets page's category control
+     lists. It has been NULL since 0001; the figures migration's import fills it
+     (order 062). */
+  segment: VehicleModels['segment'];
   stored_level: Selectable<VehicleConfigurations>['content_level'];
   effective_level: Selectable<VehicleConfigurations>['content_level'];
+  /* The engine's own name, which the card's chip and the car page's sub-line
+     print. Null when the record names none. */
+  engine_name: Engines['name'];
   /* The figures the catalogue card prints. Each is nullable in the schema, and a
      null is passed through as null: the card draws what the record carries and
      nothing else. */
@@ -183,6 +190,12 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   gears: Transmissions['gears'];
   drive_name: Drivetrains['name'];
   acceleration_0_100_s: Selectable<VehicleConfigurations>['acceleration_0_100_s'];
+  /* Seats, doors and top speed, restored by 0030: the snapshot printed them and
+     the import used to drop them, so moving the site onto the database lost
+     them. Null means the record states none. */
+  seats: Selectable<VehicleConfigurations>['seats'];
+  doors: Selectable<VehicleConfigurations>['doors'];
+  top_speed_kmh: Selectable<VehicleConfigurations>['top_speed_kmh'];
   /* The one licensed picture, as the storage key the media table holds, or null. */
   image_key: MediaAssets['storage_key'] | null;
   image_alt: MediaAssets['alt_text'] | null;
@@ -201,9 +214,11 @@ function toSummary(r: SummaryRow): VehicleSummary {
     year: r.year,
     trim: r.trim,
     bodyStyle: r.body_style,
+    segment: r.segment,
     storedContentLevel: r.stored_level,
     contentLevel: r.effective_level,
     verificationStatus: r.verification_status,
+    engineName: r.engine_name,
     displacementCc: r.displacement_cc,
     fuelType: r.fuel_type,
     cylinders: r.cylinders,
@@ -214,6 +229,9 @@ function toSummary(r: SummaryRow): VehicleSummary {
     transmissionGears: r.gears,
     drivetrainName: r.drive_name,
     acceleration0To100: num(r.acceleration_0_100_s),
+    seats: r.seats,
+    doors: r.doors,
+    topSpeedKmh: r.top_speed_kmh,
     imageKey: r.image_key,
     imageAlt: r.image_alt,
     imageIllustrative: r.image_license_type === 'project_generated',

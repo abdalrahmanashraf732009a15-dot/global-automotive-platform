@@ -8,6 +8,7 @@ import { Latin } from '@/components/werks/Mixed';
 import { filterVehicles, getAllVehicles } from '@/lib/catalog';
 import { carPhoto } from '@/lib/car-photos';
 import { FEATURES } from '@/lib/features';
+import { MARKET } from '@/lib/market';
 import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 
@@ -100,7 +101,9 @@ export default async function Page({
     make: c.make,
     model: c.model,
     year: c.year,
-    market: c.market,
+    /* One market is published (order 060 WP55), so every row carries it. */
+    market: MARKET,
+    /* The model's own classification, which the category control lists. */
     segment: c.segment ?? null,
     powerHp: c.powerHp ?? null,
     image: c.imageKey ?? null,

@@ -4,7 +4,6 @@ import { getAllVehicles, type VehicleSummary } from '@/lib/catalog';
 import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
-import { MARKET } from '@/lib/market';
 import { ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -98,9 +97,9 @@ function pickFeatured(cars: CarRow[], slots: number): CarRow[] {
         (!uniqueMarque || !marques.has(c.make)) &&
         (!uniqueShape || !bodies.has(bodyKey(c))),
     );
-    /* Within a shape the row prefers the Egyptian record, but never at the cost
-       of the variety: a shape only another market holds is still taken. */
-    const hit = pool.find((c) => c.market === MARKET) ?? pool[0];
+    /* The row takes the first record of the shape: one market is published
+       (order 060 WP55), so there is no second record to prefer. */
+    const hit = pool[0];
     if (!hit) return false;
     chosen.push(hit);
     marques.add(hit.make);
@@ -160,9 +159,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     powerHp: car.powerHp ?? null,
     zeroToHundred: car.acceleration0To100 ?? null,
     drive: car.drivetrainName ?? null,
-    /* The list endpoint carries no engine name; the card's second chip falls
-       through to the drive or the fuel rather than showing a made-up one. */
-    engine: null,
+    /* The engine name the record states, which the chip prefers over the fuel
+       when the car has no 0-100 time (0030 restores the field). */
+    engine: car.engineName ?? null,
     fuel: car.fuelType ?? null,
   }));
 

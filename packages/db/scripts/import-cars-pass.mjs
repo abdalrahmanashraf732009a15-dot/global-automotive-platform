@@ -64,15 +64,25 @@ async function brand(name, manufacturerId) {
     [manufacturerId, name, s],
   );
 }
-async function model(brandId, name, bodyStyle) {
+async function model(brandId, name, bodyStyle, segment) {
   const s = slug(name);
-  return id(
+  const created = await id(
     `WITH ins AS (
-       INSERT INTO vehicle_models (brand_id, name, slug, body_style) VALUES ($1, $2, $3, $4)
+       INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment) VALUES ($1, $2, $3, $4, $5)
        ON CONFLICT (slug) DO NOTHING RETURNING id)
      SELECT id FROM ins UNION ALL SELECT id FROM vehicle_models WHERE slug = $3 LIMIT 1`,
-    [brandId, name, s, bodyStyle],
+    [brandId, name, s, bodyStyle, segment],
   );
+  /* A model that was already there keeps the segment it has; one that never had
+     one takes the record's own classification, which is the only place the
+     catalogue ever carried it (0030). */
+  if (segment) {
+    await client.query('UPDATE vehicle_models SET segment = $2 WHERE id = $1 AND segment IS NULL', [
+      created,
+      trunc(segment, 40),
+    ]);
+  }
+  return created;
 }
 async function generation(modelId, code, startYear) {
   /* start_year is nullable since 0007: a record without a year passes null. */
@@ -187,6 +197,56 @@ async function drivetrain(r) {
   ]);
 }
 
+/* The figures 0030 restores: the three the snapshot printed and the import used
+   to drop. The row that holds them names the document they came from, and the
+   document's own line about each figure goes in the source's notes, so a number
+   can be checked without opening the file. */
+const FIGURE_FIELDS = ['top_speed_kmh', 'seats', 'doors'];
+
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url.slice(0, 200);
+  }
+}
+
+/* One data source per cited document, with the licence reading the project
+   requires of every source (order 010 §0.6: a source names a licence or a
+   recorded proprietary source). Nothing here grants reuse: the row records that
+   only the printed number is stored. */
+async function figureSource(r) {
+  const field = FIGURE_FIELDS.find((f) => r[f] != null && r.sources?.[f]);
+  if (!field) return null;
+  const url = String(r.sources[field]).slice(0, 500);
+  const existing = await client.query('SELECT id FROM data_sources WHERE url = $1 LIMIT 1', [url]);
+  if (existing.rows[0]) return existing.rows[0].id;
+  const quotes = FIGURE_FIELDS.filter((f) => r[f] != null && r.sources?.[f] === r.sources[field])
+    .map((f) => `${f}: ${r.evidence?.[f] ?? r[f]}`)
+    .join('; ');
+  const licence = await id(
+    `INSERT INTO asset_licenses
+       (license_type, source_url, source_name, commercial_use_allowed, modification_allowed,
+        attribution_required, redistribution_allowed, verification_status, notes)
+     VALUES ('proprietary-source', $1, $2, false, false, false, false, 'unverified', $3) RETURNING id`,
+    [
+      url,
+      hostOf(url),
+      'Manufacturer document cited for a catalogue figure. Only the printed number is stored; no text, image or logo is reused.',
+    ],
+  );
+  return id(
+    `INSERT INTO data_sources (name, url, retrieved_at, notes, license_id)
+     VALUES ($1, $2, NULL, $3, $4) RETURNING id`,
+    [
+      hostOf(url),
+      url,
+      `proprietary-source. The snapshot records the page and its line, not a fetch date. Evidence: ${quotes}`,
+      licence,
+    ],
+  );
+}
+
 /* A configuration that is already there is reused, so a second run over the same
    database changes nothing instead of failing on uq_vehicle_config. */
 async function configuration(tr, ec, tx, dt, r) {
@@ -196,14 +256,46 @@ async function configuration(tr, ec, tx, dt, r) {
      LIMIT 1`,
     [tr, ec, tx, dt],
   );
-  if (existing.rows[0]) return { id: existing.rows[0].id, created: false };
   const { price, cur, type } = priceOf(r);
+  const seats = r.seats ?? null;
+  const doors = r.doors ?? null;
+  const topSpeed = r.top_speed_kmh ?? null;
+  if (existing.rows[0]) {
+    /* A re-run fills a figure the row is missing and never overwrites one it has,
+       so importing twice cannot change a value someone has since checked. */
+    if (seats != null || doors != null || topSpeed != null) {
+      await client.query(
+        `UPDATE vehicle_configurations
+            SET seats = COALESCE(seats, $2),
+                doors = COALESCE(doors, $3),
+                top_speed_kmh = COALESCE(top_speed_kmh, $4)
+          WHERE id = $1`,
+        [existing.rows[0].id, seats, doors, topSpeed],
+      );
+    }
+    return { id: existing.rows[0].id, created: false };
+  }
+  const sourceId = await figureSource(r);
   const row = await client.query(
     `INSERT INTO vehicle_configurations
        (trim_id, engine_configuration_id, transmission_id, drivetrain_id,
-        price_amount, price_currency, price_type, acceleration_0_100_s)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
-    [tr, ec, tx, dt, price, cur, type, r.acceleration_0_100_s ?? null],
+        price_amount, price_currency, price_type, acceleration_0_100_s,
+        seats, doors, top_speed_kmh, source_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING id`,
+    [
+      tr,
+      ec,
+      tx,
+      dt,
+      price,
+      cur,
+      type,
+      r.acceleration_0_100_s ?? null,
+      seats,
+      doors,
+      topSpeed,
+      sourceId,
+    ],
   );
   return { id: row.rows[0].id, created: true };
 }
@@ -357,7 +449,12 @@ for (const r of rows) {
   try {
     const mf = await manufacturer(r.make);
     const br = await brand(r.make, mf);
-    const md = await model(br, r.model, r.body_type_canonical ?? r.body_type ?? null);
+    const md = await model(
+      br,
+      r.model,
+      r.body_type_canonical ?? r.body_type ?? null,
+      r.segment ?? null,
+    );
     const gen = await generation(
       md,
       shortCode(`gen-${r.model}-${r.year ?? 'unknown'}`, 30),

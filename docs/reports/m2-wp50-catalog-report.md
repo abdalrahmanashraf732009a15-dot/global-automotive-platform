@@ -1,8 +1,8 @@
 # WP50 — the catalogue reads the database, in one place
 
-Order 058/060. Branch `feat/m2-wp50-catalog-db`, off `feat/vision-phase-a`
-(`612812c3aa171d3e6465d0ae778e7c24c87c89a4`). Pull request against
-`feat/vision-phase-a`, never `main`.
+Order 058/060, revised by order 062. Branch `feat/m2-wp50-catalog-db`, rebased onto
+`feat/vision-phase-a` (`812afb673fb98a6385dc5cf81ba524094fa3e82a`). Pull request
+against `feat/vision-phase-a`, never `main`.
 
 ## The bug this closes
 
@@ -55,27 +55,52 @@ reads it.
 
 ## Tests
 
-`apps/web/tests/catalog.test.ts` (five tests, run against a live API):
+`apps/web/tests/catalog.test.ts` (six tests, run against a live API):
 
 1. the API returns a real list — non-empty, unique ids, every row with id, make, model and market;
 2. an unknown id returns `null`;
 3. a search returns results (searching for the make of the first vehicle in the catalogue);
 4. nothing under `apps/web/src` reads `cars-pass.json` (the snapshot itself is data, not a reader);
-5. the client rejects when the API is down — the no-fallback rule as a test.
+5. the client rejects when the API is down — the no-fallback rule as a test;
+6. the five figures the snapshot carried reach the API per field, and a figure a
+   record does not state stays null instead of becoming a zero.
 
 The web build job runs them after the API is up, so the "real list" is the seeded
 database, not a fixture.
 
-## Fields the database does not carry
+## What moving to the database lost, and how it is restored
 
-Moving to the API lost nothing that existed, but four things the snapshot held are
-not in the API's records today, and the pages now say so rather than filling them in:
+Moving the pages onto the API lost four figures, and this package's first version
+said it had lost nothing. It had: the importer
+(`packages/db/scripts/import-cars-pass.mjs`) never wrote seats, doors, top speed or
+the engine's name, and the API never selected the model's segment, so the moment
+every page read the database instead of the snapshot those values were gone from
+the product. Of the 152 records in the snapshot, 144 state seats, 125 state doors,
+120 state a top speed, all 152 name an engine and all 152 carry a segment.
 
-- **segment** — the markets page's category control has no options until the
-  catalogue carries a segment; the page prints its own "no matches" line if one is forced.
-- **engine name, top speed, seats, doors** — the car page prints its
-  "not published by the manufacturer" line for the first, and draws no tile for
-  the rest, which is the rule the page already followed for missing figures.
+Order 062 sent it back, and the fix is data, not wording:
+
+- **`0030_vehicle_figures.sql`** adds `seats`, `doors` and `top_speed_kmh` to
+  `vehicle_configurations`, beside the acceleration and the price a configuration
+  already carries, each with a range check that allows NULL (a record that states
+  no figure stays NULL; nothing defaults one).
+- **The importer writes them** from the snapshot, and names the document each
+  figure came from: a `data_sources` row per cited URL, with a
+  `proprietary-source` licence reading (order 010 §0.6) and the document's own line
+  about each figure in its notes, and `vehicle_configurations.source_id` pointing
+  at it. A re-run fills a figure a row is missing and never overwrites one it has.
+- **`vehicle_models.segment` is filled** from the same record. The column has
+  existed since 0001 and had always been NULL, which is why the markets page's
+  category control had no options.
+- **The API returns all five** (`segment`, `engineName`, `seats`, `doors`,
+  `topSpeedKmh`) on the list and the detail, so no page has to reach past it.
+- **The pages print them again**: the car page's seats, doors and top-speed rows
+  and tile, the home band's engine chip, and the markets category control, which
+  now lists the segments the catalogue holds.
+- **The web build job imports the catalogue** (`pnpm db:import:catalogue`) after
+  seeding, so the API under test carries the real catalogue rather than the five
+  curated seed cars, and `catalog.test.ts` fails if the figures or the segment are
+  missing or if a figure comes back as a zero instead of null.
 
 ## Rendering
 
@@ -96,16 +121,19 @@ out dynamic rather than failing the build. With an API serving records, `/ar`,
 API's rows (checked against a stand-in API server, since this machine has no
 Postgres).
 
-`node --import tsx --test apps/web/tests/catalog.test.ts` — 5/5 against a stand-in
-API server here. The hosted run on the pull request is the record for the five
-tests against the real seeded database, and for the jobs that need services
-(Database, API, compose, web build). The file-walking test also runs in the
-quality job, which needs no services.
+`node --import tsx --test apps/web/tests/catalog.test.ts` — the five tests that do
+not need a database pass here against a stand-in API server; the figures test needs
+the imported catalogue and runs in the web build job. The hosted run on the pull
+request is the record for the six tests against the real seeded and imported
+database, and for the jobs that need services (Database, API, compose, web build).
+The file-walking test also runs in the quality job, which needs no services.
 
 ## What this package does not do
 
 - No price or market logic: the price and market rules on every page are the ones
   that were already there, moved onto the API's field names, not rewritten.
-- No merge, no deploy, no change to the shared database, no migration.
+- No merge, no deploy, no change to the shared database, no migration run anywhere
+  but CI. `0030` and the import are the operator's to run:
+  `pnpm db:migrate:deploy && pnpm db:import:catalogue`.
 - No renaming of any CI job, including the Database job whose name carries the
   constraint-test count.

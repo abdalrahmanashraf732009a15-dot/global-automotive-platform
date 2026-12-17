@@ -18,7 +18,12 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
-import { getAllVehicles, getVehicleById, searchVehicles } from '../src/lib/catalog';
+import {
+  getAllVehicles,
+  getVehicleById,
+  searchVehicles,
+  type VehicleSummary,
+} from '../src/lib/catalog';
 
 const SRC = fileURLToPath(new URL('../src', import.meta.url));
 /** The snapshot itself, kept in the repository for the record. It is data, not a
@@ -28,12 +33,58 @@ const SNAPSHOT = join(SRC, 'data', 'cars-pass.json');
 test('the API returns a real catalogue list', async () => {
   const vehicles = await getAllVehicles();
   assert.ok(vehicles.length > 0, 'the API answered with an empty catalogue');
+  /* The seed alone holds five cars; the catalogue itself is imported from the
+     snapshot the site used to read (pnpm db:import:catalogue). A list of five is
+     a database with no catalogue in it. */
+  assert.ok(vehicles.length > 5, `the catalogue holds only ${vehicles.length} vehicles`);
   const ids = new Set(vehicles.map((v) => v.id));
   assert.equal(ids.size, vehicles.length, 'the list returns the same vehicle twice');
   for (const v of vehicles) {
     assert.ok(v.id, 'a vehicle came back without an id');
     assert.ok(v.make && v.model, `vehicle ${v.id} came back without a make or a model`);
     assert.ok(v.market, `vehicle ${v.id} came back without a market`);
+  }
+});
+
+test('the figures the catalogue carried reach the API, per field', async () => {
+  /* Order 062: seats, doors, top speed, the engine's name and the model's segment
+     were in the snapshot, the import dropped them, and moving the site onto the
+     database lost them. This is the guard: the API has to carry all five, and a
+     figure a record does not state has to stay null rather than become a zero. */
+  const vehicles = await getAllVehicles();
+  const carries = (pick: (v: VehicleSummary) => unknown) =>
+    vehicles.some((v) => pick(v) != null && pick(v) !== '');
+  assert.ok(
+    carries((v) => v.seats),
+    'no vehicle carries a seat count',
+  );
+  assert.ok(
+    carries((v) => v.doors),
+    'no vehicle carries a door count',
+  );
+  assert.ok(
+    carries((v) => v.topSpeedKmh),
+    'no vehicle carries a top speed',
+  );
+  assert.ok(
+    carries((v) => v.engineName),
+    'no vehicle carries an engine name',
+  );
+  assert.ok(
+    carries((v) => v.segment),
+    'no vehicle carries a segment',
+  );
+  for (const v of vehicles) {
+    for (const [field, value] of [
+      ['seats', v.seats],
+      ['doors', v.doors],
+      ['topSpeedKmh', v.topSpeedKmh],
+    ] as const) {
+      assert.ok(
+        value == null || (Number.isInteger(value) && value > 0),
+        `vehicle ${v.id} carries ${field} = ${String(value)}`,
+      );
+    }
   }
 });
 

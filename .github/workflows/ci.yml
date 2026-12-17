@@ -308,6 +308,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
+      # The catalogue itself, from the snapshot the site used to read: without it
+      # the API holds only the five curated seed cars, so the pages, the markets
+      # categories and the catalogue tests have nothing to read (order 062).
+      - name: Import the catalogue snapshot into the database
+        run: pnpm db:import:catalogue
       - run: pnpm --filter @gap/api build
       - name: Start API and wait for health
         run: |

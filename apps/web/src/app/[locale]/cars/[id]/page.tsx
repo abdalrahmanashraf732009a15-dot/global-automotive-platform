@@ -134,15 +134,15 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
     fuel: v.fuelType ?? null,
     drivetrain: v.drivetrainName ?? null,
     transmission: v.transmissionType ?? null,
-    /* The record this page reads carries no seat or door count, so both stay
-       null and the row prints the manufacturer's "not published" line instead of
-       a number nobody stated. */
-    seats: null,
-    doors: null,
+    /* Seats, doors and top speed are the record's own figures (0030): null when
+       the record states none, and the page says so per field rather than
+       dropping the row. */
+    seats: v.seats ?? null,
+    doors: v.doors ?? null,
     powerHp: v.powerHp ?? num(engine.powerHp),
     torqueNm: v.torqueNm ?? num(engine.torqueNm),
     zeroTo100: v.acceleration0To100 ?? null,
-    topSpeed: null,
+    topSpeed: v.topSpeedKmh ?? null,
     weightKg: num(dims.curbWeightKg),
     dims: {
       lengthMm: num(dims.lengthMm),

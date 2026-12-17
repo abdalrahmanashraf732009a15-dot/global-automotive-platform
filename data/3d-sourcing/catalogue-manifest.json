@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 61,
+ "count": 63,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -27723,6 +27723,636 @@
       ]
      },
      "sha256": "da26fd87bb17236b4e17469d5bcb3fc68f8f692e6f57349968d45a26ea53249e"
+    }
+   ]
+  },
+  {
+   "id": "kia-sportage--old",
+   "kind": "vehicle",
+   "car": "Kia Sportage",
+   "make": "kia",
+   "model": "Sportage",
+   "tier": "main",
+   "generation": "old",
+   "years": "2011-2014",
+   "generationSource": "source page: \"Kia Sportage (SL 2011-2014) Kia Sportage (SL 2011-2014) kia farhad guli batifa batufa sport\"",
+   "render": "renders/kia-sportage--old_hero.jpg",
+   "interiorRender": "renders/kia-sportage--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/f15205a444fb42f7a2ebf6765a36026a",
+   "sha256": "ec500e4703ccf66b3f451db1554f74e182e79278ffd1198bc70bd10c149de57a",
+   "full": {
+    "file": "kia-sportage--old.full.glb",
+    "bytes": 4029812,
+    "sha256": "ec500e4703ccf66b3f451db1554f74e182e79278ffd1198bc70bd10c149de57a"
+   },
+   "attribution": "\"Kia Sportage (SL 2011-2014)\" (https://sketchfab.com/models/f15205a444fb42f7a2ebf6765a36026a) by farhad.Guli, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "f15205a444fb42f7a2ebf6765a36026a",
+    "url": "https://sketchfab.com/models/f15205a444fb42f7a2ebf6765a36026a",
+    "author": "farhad.Guli",
+    "name": "Kia Sportage (SL 2011-2014)",
+    "bytes": 4029812,
+    "triangles": 88748,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "kia-sportage--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/kia-sportage--old.high.glb",
+     "bytes": 1247244,
+     "triangles": 45282,
+     "sourceTriangles": 88748,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.051,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.051,
+       1.796,
+       2.25
+      ],
+      "size": [
+       2.103,
+       1.796,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.898,
+       0
+      ]
+     },
+     "sha256": "aeb0d43844490e1a14f0cd555c1236b52762ca671fb0547d4aeb9eeb51d14443"
+    },
+    {
+     "level": 1,
+     "file": "kia-sportage--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/kia-sportage--old.medium.glb",
+     "bytes": 867828,
+     "triangles": 28318,
+     "sourceTriangles": 45282,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.051,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.051,
+       1.796,
+       2.25
+      ],
+      "size": [
+       2.103,
+       1.796,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.898,
+       0
+      ]
+     },
+     "sha256": "274a9eb92f558436fa0ffae91e4612c11dd074c9943453b6506bc85994456a05"
+    },
+    {
+     "level": 2,
+     "file": "kia-sportage--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/kia-sportage--old.low.glb",
+     "bytes": 833648,
+     "triangles": 26920,
+     "sourceTriangles": 28318,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      },
+      {
+       "name": "Material2",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.051,
+       0,
+       -2.235
+      ],
+      "max": [
+       1.051,
+       1.796,
+       2.25
+      ],
+      "size": [
+       2.103,
+       1.796,
+       4.485
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.898,
+       0.008
+      ]
+     },
+     "sha256": "fd3982278139b0e9b6fdf1783b7171a8b7b6a278efc2aa0c5e3fd02cf4a73e52"
+    }
+   ]
+  },
+  {
+   "id": "wuling-hongguang-mini-ev--single",
+   "kind": "vehicle",
+   "car": "Wuling Hongguang Mini EV",
+   "make": "wuling",
+   "model": "Hongguang Mini EV",
+   "tier": "main",
+   "generation": "single",
+   "years": "2020-2020",
+   "generationSource": "source page: \"2020 Wuling Hongguang Mini EV The 2020 Wuling Hongguang MINI EV is the \"people's commuter vehicle\" officially launched by SAIC-GM-Wuling in July 2020. It is als\"",
+   "render": "renders/wuling-hongguang-mini-ev--single_hero.jpg",
+   "interiorRender": "renders/wuling-hongguang-mini-ev--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/d80877acc62d4387a1ed680cf35d54b2",
+   "sha256": "3da1346d47771e3bea65009415bdd901c32b5a3d2f521b1fe5dedd36a1358678",
+   "full": {
+    "file": "wuling-hongguang-mini-ev--single.full.glb",
+    "bytes": 6274028,
+    "sha256": "3da1346d47771e3bea65009415bdd901c32b5a3d2f521b1fe5dedd36a1358678"
+   },
+   "attribution": "\"2020 Wuling Hongguang Mini EV\" (https://sketchfab.com/models/d80877acc62d4387a1ed680cf35d54b2) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "d80877acc62d4387a1ed680cf35d54b2",
+    "url": "https://sketchfab.com/models/d80877acc62d4387a1ed680cf35d54b2",
+    "author": "tangwang920",
+    "name": "2020 Wuling Hongguang Mini EV",
+    "bytes": 6274028,
+    "triangles": 89221,
+    "retrievedAt": "2026-12-17"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "wuling-hongguang-mini-ev--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/wuling-hongguang-mini-ev--single.high.glb",
+     "bytes": 1435920,
+     "triangles": 44654,
+     "sourceTriangles": 89221,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.439,
+       0.001,
+       -2.25
+      ],
+      "max": [
+       1.439,
+       2.749,
+       2.249
+      ],
+      "size": [
+       2.879,
+       2.748,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       1.375,
+       0
+      ]
+     },
+     "sha256": "1f439d493732ca4d0bdc9033048d65ffe8f8ca4e20de97ce21760d4627084eef"
+    },
+    {
+     "level": 1,
+     "file": "wuling-hongguang-mini-ev--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/wuling-hongguang-mini-ev--single.medium.glb",
+     "bytes": 810528,
+     "triangles": 17155,
+     "sourceTriangles": 44654,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.416,
+       0.003,
+       -2.243
+      ],
+      "max": [
+       1.248,
+       2.744,
+       2.241
+      ],
+      "size": [
+       2.664,
+       2.74,
+       4.484
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.084,
+       1.373,
+       -0.001
+      ]
+     },
+     "sha256": "7f249e6def95e0dbbacc14bd0a288c48a315a587f1bde0d9a7071d54955175f0"
+    },
+    {
+     "level": 2,
+     "file": "wuling-hongguang-mini-ev--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/wuling-hongguang-mini-ev--single.low.glb",
+     "bytes": 571528,
+     "triangles": 11804,
+     "sourceTriangles": 17155,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_50",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_78",
+       "role": "other"
+      },
+      {
+       "name": "Object_81",
+       "role": "other"
+      },
+      {
+       "name": "Object_106",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.093,
+       0.051,
+       -2.218
+      ],
+      "max": [
+       1.256,
+       2.74,
+       2.2
+      ],
+      "size": [
+       2.348,
+       2.69,
+       4.418
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.081,
+       1.395,
+       -0.009
+      ]
+     },
+     "sha256": "abd83868434cd36a2ea01ac6c8925a6241ccd3cda8fc77c4f58daa830d2dcfeb"
     }
    ]
   }

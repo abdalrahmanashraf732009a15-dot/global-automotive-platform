@@ -109,6 +109,164 @@
   "search": "https://sketchfab.com/search?type=models&q=BYD%20Song%20Plus&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Nissan Sentra",
+  "id": "nissan-sentra",
+  "tier": "main",
+  "rank": 14,
+  "egyptRank": 9,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 13,
+   "textured": 11,
+   "dated": 11,
+   "underCap": 10
+  },
+  "examined": 2,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 1,
+   "livery, sponsor marks or race car": 1
+  },
+  "sample": [
+   {
+    "name": "2017 Nissan Sentra",
+    "reason": "modified or game-rip subject in the source page text (\"beamng\")"
+   },
+   {
+    "name": "Nissan Sentra B17 MK7 2016-2020",
+    "reason": "livery / sponsor / decal names in the mesh"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Nissan%20Sentra&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Honda Civic",
+  "id": "honda-civic",
+  "tier": "main",
+  "rank": 16,
+  "egyptRank": 114,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 18,
+   "textured": 13,
+   "dated": 9,
+   "underCap": 17
+  },
+  "examined": 2,
+  "breakdown": {
+   "modified or performance variant, not the stock car": 2
+  },
+  "sample": [
+   {
+    "name": "Honda Civic TypeR FK8 Vaho 2018 | www.vecarz.com",
+    "reason": "performance or modified variant, not the stock car"
+   },
+   {
+    "name": "Custom Honda Civic Type-R (2024)",
+    "reason": "performance or modified variant, not the stock car"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Honda%20Civic&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Ram 1500",
+  "id": "ram-1500",
+  "tier": "main",
+  "rank": 17,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 28,
+   "textured": 19,
+   "dated": 16,
+   "underCap": 22
+  },
+  "examined": 6,
+  "breakdown": {
+   "other": 2,
+   "modified or performance variant, not the stock car": 4
+  },
+  "sample": [
+   {
+    "name": "2012 Dodge Ram 1500 4x4 Crew Cab",
+    "reason": "renders with a wireframe mesh overlay on the body"
+   },
+   {
+    "name": "2013+ Dodge+ Ram+1500+4X4+ Crew+ Cab",
+    "reason": "wireframe/line geometry in the model (35 non-triangle primitives), renders with a mesh overlay"
+   },
+   {
+    "name": "MY 2022 RAM 1500 TRX",
+    "reason": "performance or modified variant, not the stock car"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Ram%201500&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Volkswagen Golf",
+  "id": "volkswagen-golf",
+  "tier": "main",
+  "rank": 19,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 23,
+   "textured": 20,
+   "dated": 8,
+   "underCap": 21
+  },
+  "examined": 1,
+  "breakdown": {
+   "other": 1
+  },
+  "sample": [
+   {
+    "name": "2025 Volkswagen Golf Gti MK8.5",
+    "reason": "not car-shaped: bounding box 503.7x502.8x221.2 (length/width 1.00)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Volkswagen%20Golf&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "Hyundai Elantra",
+  "id": "hyundai-elantra",
+  "tier": "main",
+  "rank": 20,
+  "egyptRank": 48,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 20,
+   "textured": 16,
+   "dated": 18,
+   "underCap": 11
+  },
+  "examined": 3,
+  "breakdown": {
+   "geometry only, no textures": 1,
+   "other": 1,
+   "over the raw size cap": 1
+  },
+  "sample": [
+   {
+    "name": "Hyundai Elantra MK5 2010-2018",
+    "reason": "geometry only: 2 textures, 0 textured materials"
+   },
+   {
+    "name": "HYUNDAI+ELANTRA+MD+-+2015",
+    "reason": "wrong subject: the model is a showroom billboard scene with a tiny car"
+   },
+   {
+    "name": "2022 Hyundai Elantra N",
+    "reason": "over the 8 MB compressed cap even at the lowest quality (31.2 MB)"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Hyundai%20Elantra&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "Toyota Yaris",
   "id": "toyota-yaris",
   "tier": "main",

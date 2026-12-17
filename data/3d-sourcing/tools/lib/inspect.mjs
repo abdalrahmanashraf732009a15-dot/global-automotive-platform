@@ -46,6 +46,9 @@ export function inspectGlb(file) {
   }
   const dims = bb ? [bb.max[0] - bb.min[0], bb.max[1] - bb.min[1], bb.max[2] - bb.min[2]].sort((x, y) => y - x) : null;
 
+  let nonTri = 0;
+  for (const mesh of j.meshes || []) for (const prim of mesh.primitives || []) if ((prim.mode ?? 4) !== 4) nonTri++;
+
   const names = [];
   for (const n of j.nodes || []) if (n.name) names.push(n.name);
   for (const m of j.meshes || []) if (m.name) names.push(m.name);
@@ -62,6 +65,7 @@ export function inspectGlb(file) {
     animations: (j.animations || []).length,
     skins: (j.skins || []).length,
     dims,
+    nonTri,
     interiorNames: INTERIOR.test(joined),
     liveryNames: LIVERY.test(joined),
     sample: names.slice(0, 6).join(' | ').slice(0, 160),

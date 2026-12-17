@@ -72,9 +72,14 @@ npm i three@0.160.0 puppeteer-core@21     # Chrome itself is already at /usr/bin
 `page.html` — the importmap **must be relative**, absolute `/node_modules/...` does not resolve over `file://`:
 
 ```html
-<script type="importmap">{"imports":{
-  "three":"./node_modules/three/build/three.module.js",
-  "three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="importmap">
+  {
+    "imports": {
+      "three": "./node_modules/three/build/three.module.js",
+      "three/addons/": "./node_modules/three/examples/jsm/"
+    }
+  }
+</script>
 ```
 
 Load with `new GLTFLoader().loadAsync(url)`, frame the camera from `new THREE.Box3().setFromObject(root)`, and
@@ -83,9 +88,18 @@ Load with `new GLTFLoader().loadAsync(url)`, frame the camera from `new THREE.Bo
 `render.mjs` launches:
 
 ```js
-puppeteer.launch({executablePath:'/usr/bin/google-chrome', headless:'new',
-  args:['--no-sandbox','--disable-dev-shm-usage','--allow-file-access-from-files',
-        '--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader']})
+puppeteer.launch({
+  executablePath: '/usr/bin/google-chrome',
+  headless: 'new',
+  args: [
+    '--no-sandbox',
+    '--disable-dev-shm-usage',
+    '--allow-file-access-from-files',
+    '--enable-unsafe-swiftshader',
+    '--use-gl=angle',
+    '--use-angle=swiftshader',
+  ],
+});
 ```
 
 then `page.goto('file:///tmp/render/page.html')`, `page.evaluate(u => window.loadModel(u), 'file://'+glbPath)`,
@@ -93,6 +107,7 @@ and three shots: front 3/4 (az 35°, el 18°), side (az 90°, el 8°), and an in
 75° fov, looking forward). Budget ~2 s per model on one CPU core; SwiftShader is software rendering.
 
 Three gotchas that cost time:
+
 - `--allow-file-access-from-files` is required or the GLTFLoader fetch of a `file://` URL is blocked.
 - The importmap must be relative (above), otherwise the module graph silently never loads and `window.ready` never appears.
 - The inside view needs its own light inside the cabin; the default hemisphere light leaves the interior black.

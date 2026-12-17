@@ -31,12 +31,12 @@ Everything below was run from the agent sandbox. Nothing here is a proposal: the
 
 ## Already passed (rendered, verified, sent)
 
-| Car | Generation | Model | Licence | Size | Tris | URL |
-|---|---|---|---|---|---|---|
-| Nissan Sunny | N17 (2012-2019) | 2015 Nissan Versa Sedan 1.6 | CC BY | 30.2 MB | 840,742 | https://sketchfab.com/models/78c52a26fc9a417282917857504b477d |
-| Toyota Corolla | E170 (2014-2019) | toyota-corolla-e170-2017 | CC BY-SA | 35.9 MB | 755,890 | https://sketchfab.com/models/d87af59849814c5cb35a0c233f2c2f19 |
-| Kia Sportage | QL (2016-2021) | 2018 Kia Sportage | CC BY | 53.7 MB | 563,696 | https://sketchfab.com/models/8f794775950041d7a9ae867e40646a33 |
-| Kia Sportage | NQ5 (2022-2026) | Kia sportage GT line 2023 | CC BY | 25.7 MB | 584,900 | https://sketchfab.com/models/fa9c34bf1bed4350a80759fe4fa54490 |
+| Car            | Generation       | Model                       | Licence  | Size    | Tris    | URL                                                           |
+| -------------- | ---------------- | --------------------------- | -------- | ------- | ------- | ------------------------------------------------------------- |
+| Nissan Sunny   | N17 (2012-2019)  | 2015 Nissan Versa Sedan 1.6 | CC BY    | 30.2 MB | 840,742 | https://sketchfab.com/models/78c52a26fc9a417282917857504b477d |
+| Toyota Corolla | E170 (2014-2019) | toyota-corolla-e170-2017    | CC BY-SA | 35.9 MB | 755,890 | https://sketchfab.com/models/d87af59849814c5cb35a0c233f2c2f19 |
+| Kia Sportage   | QL (2016-2021)   | 2018 Kia Sportage           | CC BY    | 53.7 MB | 563,696 | https://sketchfab.com/models/8f794775950041d7a9ae867e40646a33 |
+| Kia Sportage   | NQ5 (2022-2026)  | Kia sportage GT line 2023   | CC BY    | 25.7 MB | 584,900 | https://sketchfab.com/models/fa9c34bf1bed4350a80759fe4fa54490 |
 
 Renders for all four are in `/downloads/3d/` and `/tmp/render/out/`.
 

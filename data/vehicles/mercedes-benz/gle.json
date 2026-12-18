@@ -34,7 +34,7 @@
           "value": 2026,
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
           "retrieved_at": "2026-12-05",
-          "evidence": "column header 'GLE 450 4MATIC - MY26'",
+          "evidence": "column header 'GLE 450 4MATIC - MY26",
           "hand_entered": true,
           "page": null,
           "page_label": "The technical data of the GLE / All technical data (Super)"
@@ -88,7 +88,7 @@
           "value": "engine",
           "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
           "retrieved_at": "2026-12-05",
-          "evidence": "the 381 hp figure is the engine output; the +20 hp in the same cell is the mild-hybrid boost",
+          "evidence": "the 381 hp figure",
           "hand_entered": true,
           "page": null,
           "page_label": "The technical data of the GLE / All technical data (Super)"

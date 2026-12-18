@@ -5,7 +5,7 @@
     "toyota": {
       "operator": "Abdul Latif Jameel (ALJ)",
       "source_type": "distributor",
-      "evidence": "page titles read \"Toyota Camry 2025 Full Specs | Toyota KSA - ALJ\", \"Toyota Hilux 2027| Toyota Saudi Arabia - ALJ\", \"Innova 2024 | Toyota Saudi Arabia Abdul Latif Jameel\""
+      "evidence": "page titles read \"Toyota Camry 2025 Full Specs | Toyota KSA - ALJ\", \"Toyota Hilux 2027| Toyota Saudi Arabia - ALJ\", \"Innova 2024 | Toyota…"
     },
     "lexus": {
       "operator": "Abdul Latif Jameel (ALJ)",
@@ -14,7 +14,7 @@
     }
   },
   "brand_own_sites": {
-    "evidence": "no importer or distributor is named anywhere in the fetched page text for chery-eg.com, chevroletarabia.com, mgmotor.com.eg, mitsubishi-motors.com.sa, nissan-saudiarabia.com or nissan.com.eg",
+    "evidence": "no importer or distributor",
     "makes": ["chery", "chevrolet", "mg", "mitsubishi", "nissan"]
   }
 }

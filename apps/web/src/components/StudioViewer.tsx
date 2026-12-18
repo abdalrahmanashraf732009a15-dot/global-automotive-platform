@@ -32,15 +32,78 @@ declare global {
 }
 
 type Quality = 'auto' | 'low' | 'medium' | 'high';
-/** A model the viewer can load: the two Stage 02 placeholders and the two procedural test vehicles. */
-type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001';
+/**
+ * A model the viewer can load: the Stage 02 placeholders, the procedural test
+ * vehicles, and any id in the asset manifest (the catalogue ships 101 of them).
+ */
+type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001' | (string & {});
 type Wheels = 'original' | 'aero' | 'spoke';
 type Env = 'studio' | 'outdoor';
 
+// 6 paints: 4 gloss, 1 metallic, 1 matte. Applied to every material materialRole() calls paint.
+/* A catalogue car is a decimated mesh: its panels are large flat facets, and a
+   mirror-like clearcoat turns each facet into a hard white highlight that reads as
+   unpainted bodywork. The clearcoat is kept (paint should look like paint) but
+   softened, and the environment reflection is dialled back, so a facet reflects a
+   gradient instead of a white block. */
+const PAINT_ENV = 0.45;
+/* Reflection strength follows the mesh, not the paint. A high LOD's curved panels
+   carry a highlight as a gradient; the same paint on a decimated LOD turns each big
+   facet into a flat white block. So the lighter the LOD, the flatter the finish:
+   roughness up, environment reflection down. General rule, no per-car tuning. */
+const LOD_GLOSS = [
+  { rough: 1.0, env: PAINT_ENV },
+  { rough: 1.15, env: 0.34 },
+  { rough: 1.4, env: 0.22 },
+];
 // The body finishes, from lib/3d/studio-config: the configurator's swatches and the
 // paint applied here are the same table, so a swatch cannot promise a colour the
 // renderer does not have.
 const PAINTS = BODY_PAINTS;
+
+/* What a material IS, decided from the material itself rather than from its name.
+ *
+ * The name is a hint and nothing more. An exported LOD calls its panels whatever the
+ * modeller typed: the Corolla's shell is "body", its door skins are "grey" and
+ * "steel2", a bumper strip is "material". Matching the name for /body/ painted one
+ * material and left the rest their original colour, which is what read as white
+ * patches on a painted car.
+ *
+ *   glass   transparent, or named like glass: rendered see-through, never painted
+ *   skip    lights, rubber, brakes, plates, chrome, interior trim (by name); and by
+ *           property anything emissive, textured, near-black (tyres, seals) or
+ *           near-white (lamp lenses)
+ *   paint   everything else that is an opaque, untextured, mid-tone surface
+ */
+const GLASS_NAME = /glass|windscreen|windshield|window|screen|optic/i;
+const LAMP_NAME = /light|lamp|emissive/i;
+const NEVER_PAINT =
+  /(?:^|[^a-z])(?:shadow|ground|plane|floor|tyre|tire|rubber|brake|disc|caliper|plate|badge|logo|decal|chrome|interior|seat|leather|dash|stitch|fabric|carpet)/;
+const ALWAYS_PAINT = /body|paint|shell/;
+
+export type MaterialRole = 'paint' | 'glass' | 'lamp' | 'skip';
+
+export function materialRole(mat: import('three').Material): MaterialRole {
+  const n = (mat.name || '').toLowerCase();
+  const std = mat as import('three').MeshStandardMaterial;
+  if (LAMP_NAME.test(n)) return 'lamp';
+  if (GLASS_NAME.test(n)) return 'glass';
+  if (NEVER_PAINT.test(n)) return 'skip';
+  if (std.transparent || (std.opacity ?? 1) < 0.99) return 'glass';
+  if (ALWAYS_PAINT.test(n)) return 'paint';
+  /* A textured surface is real geometry with its detail in the map, and the paint
+     colour multiplies that map. Leaving it out is what kept the white slivers along
+     the door shut lines on a painted car. */
+  if (std.map) return 'paint';
+  const c = std.color;
+  if (!c) return 'skip';
+  /* Only near-black is excluded, and that is the tyre/seal case. A light surface is
+     NOT a reason to skip: white bodywork is paint too, and the X5 exports a panel
+     material literally named WHITE that stayed white on a red car until this bound
+     went away. Lamps are already excluded by name, above. */
+  const luma = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  return luma >= 0.02 ? 'paint' : 'skip';
+}
 
 // Textures a material can hold; dispose() on a material does NOT free them.
 const MATERIAL_TEXTURE_KEYS = [
@@ -156,7 +219,12 @@ type MeasureData = {
 
 export default function StudioViewer({ labels, chrome = true }: Props) {
   const mount = useRef<HTMLDivElement>(null);
-  const [model, setModel] = useState<ModelId>('coupe');
+  /* ?model=<manifest id> opens the studio on a catalogue car: the catalogue grid links
+     straight here, and an id the manifest does not know falls back to the test coupe. */
+  const [model, setModel] = useState<ModelId>(() => {
+    if (typeof window === 'undefined') return 'coupe';
+    return new URLSearchParams(window.location.search).get('model') || 'coupe';
+  });
   /* The credit for the model on screen, from the licence register (order 068 §6): a model
      whose licence asks for attribution shows it beside the model, and a model with no
      register record shows nothing rather than an invented credit. */
@@ -233,6 +301,9 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     model?: string;
     glbBytes: number;
     effLod: number;
+    /* The LOD the geometry on screen was built from. It trails effLod while a
+       switch is loading, and it is what the triangle count belongs to. */
+    loadedLod: number;
     tff: number;
     frameTimes: number[];
     measureDone: boolean;
@@ -250,6 +321,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     loadMs: 0,
     glbBytes: 0,
     effLod: 0,
+    loadedLod: 0,
     tff: 0,
     frameTimes: [],
     measureDone: false,
@@ -434,6 +506,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
           window.__studio = {
             model: R.current.model ?? model,
             lod: R.current.effLod,
+            loadedLod: R.current.loadedLod,
             loadMs: R.current.loadMs,
             ttfMs: R.current.tff,
             triangles: Math.round(R.current.tris),
@@ -449,7 +522,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
             inFlight: R.current.inFlight,
           };
           setStats(
-            `${R.current.model ?? model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
+            `${R.current.model ?? model} ${['High', 'Medium', 'Low'][R.current.loadedLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
           );
         }
         /* One fit as soon as both the canvas and the model's bounds exist: the
@@ -610,19 +683,18 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       if (window.__studio) window.__studio.inFlight = R.current.inFlight;
       const t0 = performance.now();
       const LOD_NAMES = ['high', 'medium', 'low'] as const;
-      /* The manifest owns where a model lives: an absolute url, or a file under its
-         baseUrl, or - when the manifest does not describe this model - the local
-         convention the committed models use. No host is assumed here. */
-      let url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
-      try {
-        const manifest = await loadAssetManifest();
-        const vehicle = findVehicle(manifest, model);
-        const level = effLod === 1 || effLod === 2 ? effLod : 0;
-        const entry = vehicle ? lodFor(vehicle, level) : undefined;
-        if (entry) url = assetUrl(entry, manifest);
-      } catch {
-        /* no manifest, or it does not describe this model: keep the local path */
-      }
+      /* The manifest is the authority on where a file lives: a catalogue hosted on a
+         dataset repo carries a baseUrl and the LOD loads from there, while a model the
+         app ships itself resolves to /models. An entry that carries an absolute `url`
+         wins over both (order 073 merge). */
+      const manifest = await loadAssetManifest().catch(() => null);
+      const vehicle = manifest ? findVehicle(manifest, model) : undefined;
+      const lodEntry = vehicle
+        ? lodFor(vehicle, (effLod === 0 || effLod === 1 ? effLod : 2) as 0 | 1 | 2)
+        : undefined;
+      const url = lodEntry
+        ? assetUrl(lodEntry, manifest ?? undefined)
+        : `/models/${model}.${LOD_NAMES[effLod]}.glb`;
       let loaded;
       try {
         setLoadError(null);
@@ -650,12 +722,25 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       R.current.glbBytes = loaded.bytes;
       R.current.effLod = effLod;
       const car = new THREE.Group();
+      /* A source file whose own axes are not glTF's Y-up arrives on its side or on its
+         back. The correction is data in the manifest, applied here before anything is
+         measured, so the fit, the shadows and the wheels all use the upright box. The
+         imported file is never edited. */
+      const fix = vehicle?.rotationFix;
+      if (fix) {
+        gltf.scene.rotation.set(
+          THREE.MathUtils.degToRad(fix.x ?? 0),
+          THREE.MathUtils.degToRad(fix.y ?? 0),
+          THREE.MathUtils.degToRad(fix.z ?? 0),
+        );
+        gltf.scene.updateMatrixWorld(true);
+      }
       car.add(gltf.scene);
-      const box = new THREE.Box3().setFromObject(gltf.scene);
+      const box = new THREE.Box3().setFromObject(gltf.scene, true);
       const size = box.getSize(new THREE.Vector3());
       const s = 4.6 / Math.max(size.x, size.z);
       car.scale.setScalar(s);
-      const b2 = new THREE.Box3().setFromObject(car);
+      const b2 = new THREE.Box3().setFromObject(car, true);
       const c = b2.getCenter(new THREE.Vector3());
       car.position.set(-c.x, -b2.min.y, -c.z);
       let tris = 0;
@@ -677,26 +762,52 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
           if (/interior/.test(n) || /interior/.test(meshName)) interiorMats.push(mat);
           if (/shadow/.test(n)) {
             m.visible = false; // baked shadow quad replaced by real shadows
-          } else if (/body/.test(n) && !/glass|optics/.test(n)) {
-            // normalise to MeshPhysicalMaterial so clearcoat always works
-            let phys = mat as import('three').MeshPhysicalMaterial;
-            if (!(phys as unknown as { isMeshPhysicalMaterial?: boolean }).isMeshPhysicalMaterial) {
-              const std = mat as import('three').MeshStandardMaterial;
-              phys = new THREE.MeshPhysicalMaterial({
-                color: std.color.clone(),
-                map: std.map ?? null,
-                metalness: std.metalness,
-                roughness: std.roughness,
-                metalnessMap: std.metalnessMap ?? null,
-                roughnessMap: std.roughnessMap ?? null,
-                aoMap: std.aoMap ?? null,
-              });
-              phys.name = mat.name;
-              m.material = phys;
-              mat.dispose(); // replaced standard material no longer needed
-            }
-            paintMats.push(phys);
+            continue;
           }
+          const role = materialRole(mat);
+          /* These exports bake the lighting into emissive: the Corolla's shell carries
+             emissive #949494 over a #707070 base, which is why unpainted panels glow
+             pale grey and read as white. A lamp keeps its emissive; everything else
+             has it cleared, so the render shows the paint colour and not the bake. */
+          if (role !== 'lamp') {
+            const std = mat as import('three').MeshStandardMaterial;
+            if (std.emissive && std.emissive.getHex() !== 0x000000) {
+              std.emissive.setHex(0x000000);
+              std.needsUpdate = true;
+            }
+          }
+          if (role === 'glass') {
+            /* Opaque glass is what makes an exported car look broken: the windows
+               read as white panels. One rule for every model, no per-car tuning. */
+            const g = mat as import('three').MeshStandardMaterial;
+            g.transparent = true;
+            g.opacity = 0.34;
+            g.depthWrite = false;
+            g.roughness = 0.06;
+            g.metalness = 0;
+            g.needsUpdate = true;
+            continue;
+          }
+          if (role !== 'paint') continue;
+          // normalise to MeshPhysicalMaterial so clearcoat always works
+          let phys = mat as import('three').MeshPhysicalMaterial;
+          if (!(phys as unknown as { isMeshPhysicalMaterial?: boolean }).isMeshPhysicalMaterial) {
+            const std = mat as import('three').MeshStandardMaterial;
+            phys = new THREE.MeshPhysicalMaterial({
+              color: std.color.clone(),
+              map: std.map ?? null,
+              metalness: std.metalness,
+              roughness: std.roughness,
+              metalnessMap: std.metalnessMap ?? null,
+              roughnessMap: std.roughnessMap ?? null,
+              aoMap: std.aoMap ?? null,
+            });
+            phys.name = mat.name;
+            if (Array.isArray(m.material)) m.material[mats.indexOf(mat)] = phys;
+            else m.material = phys;
+            mat.dispose(); // replaced standard material no longer needed
+          }
+          paintMats.push(phys);
         }
         const namedLikeWheel =
           /^(wh_|wheel_)/i.test(m.name) || /^(wh_|wheel_)/i.test(o.parent?.name ?? '');
@@ -708,6 +819,10 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
         }
       });
       R.current.tris = tris;
+      /* The count above belongs to the file that actually loaded, which is not always
+         the level the viewer asked for: a LOD held back as unavailable falls back to a
+         better one, and the stats line has to name the one on screen. */
+      R.current.loadedLod = lodEntry ? lodEntry.level : effLod;
       R.current.paintMats = paintMats;
       R.current.origWheelNodes = wheelNodes;
       R.current.interiorMats = interiorMats;
@@ -736,7 +851,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       car.traverse((o) => {
         const m = o as import('three').Mesh;
         if (!m.isMesh || !m.geometry) return;
-        const bb = new THREE.Box3().setFromObject(m);
+        const bb = new THREE.Box3().setFromObject(m, true);
         const size = bb.getSize(new THREE.Vector3());
         const kept =
           shown(m) && size.y >= 0.2 && !/shadow|ground|plane|floor|body_shell/i.test(m.name);
@@ -761,6 +876,28 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       }
       fitRef.current();
       scene.add(car);
+      if (debug) {
+        const roles = new Map<string, string>();
+        car.traverse((o) => {
+          const mm = o as import('three').Mesh;
+          if (!mm.isMesh) return;
+          const arr = Array.isArray(mm.material) ? mm.material : [mm.material];
+          for (const x of arr) {
+            const nm = x.name || '(unnamed)';
+            if (!roles.has(nm)) roles.set(nm, materialRole(x));
+          }
+        });
+        console.log('MATROLES', JSON.stringify([...roles.entries()]));
+        console.log('PAINTMATS', JSON.stringify(paintMats.map((x) => x.name)));
+        (window as unknown as { __studioDebug?: unknown }).__studioDebug = {
+          THREE,
+          car,
+          scene,
+          camera: R.current.camera,
+          renderer: R.current.renderer,
+          paintMats: R.current.paintMats,
+        };
+      }
       R.current.loads += 1;
       R.current.inFlight = Math.max(0, R.current.inFlight - 1);
       if (window.__studio) {
@@ -777,12 +914,14 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
   // ---------- paint ----------
   useEffect(() => {
     const p = PAINTS[paint];
+    const gloss = LOD_GLOSS[R.current.effLod ?? 0] ?? LOD_GLOSS[0];
     for (const m of R.current.paintMats) {
       m.color.set(p.color);
       m.metalness = p.metal;
-      m.roughness = p.rough;
+      m.roughness = Math.min(1, p.rough * gloss.rough);
       m.clearcoat = p.cc;
       m.clearcoatRoughness = p.ccRough;
+      m.envMapIntensity = gloss.env;
       m.needsUpdate = true;
     }
   }, [paint, busy]);
@@ -1309,6 +1448,11 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
                 value={model}
                 onChange={(e) => setModel(e.target.value as ModelId)}
               >
+                {/* A catalogue id from ?model= is not one of the four built-in entries, so it
+                    gets its own option and the select shows the car that is actually loaded. */}
+                {!['coupe', 'suv', 'test_sport_001', 'test_suv_001'].includes(model) ? (
+                  <option value={model}>{model}</option>
+                ) : null}
                 <option value="coupe">{labels.coupe}</option>
                 <option value="suv">{labels.suv}</option>
                 <option value="test_sport_001">{labels.testSport}</option>

@@ -79,22 +79,22 @@
     },
     "mitsubishi/L200": {
       "model_year": 2026,
-      "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026",
+      "evidence": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026",
       "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/"
     },
     "mitsubishi/Montero Sport": {
       "model_year": 2025,
-      "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025",
+      "evidence": "Montero Sport 3.0L Petrol 4WD 8AT ML 2025",
       "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/"
     },
     "mitsubishi/Outlander": {
       "model_year": 2027,
-      "evidence": "### Outlander 2.5L 2WD LL 7S 2027",
+      "evidence": "Outlander 2.5L 2WD LL 7S 2027",
       "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/"
     },
     "mitsubishi/Xpander": {
       "model_year": 2026,
-      "evidence": "### Xpander 1.5L Automatic, 7-Seater, HL, 2026",
+      "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026",
       "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/"
     }
   },

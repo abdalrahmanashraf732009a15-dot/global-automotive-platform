@@ -25,7 +25,7 @@
           "value": "BMW TwinPower Turbo engine",
           "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
           "retrieved_at": "2026-12-05",
-          "evidence": "section heading over the engine rows: 'BMW TwinPower Turbo engine5'",
+          "evidence": "section heading over the engine rows: 'BMW TwinPower Turbo engine5",
           "hand_entered": true,
           "page": 22,
           "page_label": "42 | 43"
@@ -61,7 +61,7 @@
           "value": "engine",
           "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
           "retrieved_at": "2026-12-05",
-          "evidence": "the output row is engine output; the mild-hybrid row below it reads '-' for this column",
+          "evidence": "the output row",
           "hand_entered": true,
           "page": 22,
           "page_label": "42 | 43"
@@ -88,7 +88,7 @@
           "value": "none",
           "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
           "retrieved_at": "2026-12-05",
-          "evidence": "With mild hybrid technology: '-'",
+          "evidence": "With mild hybrid technology: '-",
           "hand_entered": true,
           "page": 22,
           "page_label": "42 | 43"
@@ -106,7 +106,7 @@
           "value": "Saloon",
           "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
           "retrieved_at": "2026-12-05",
-          "evidence": "page heading over the technical data table: 'Series Saloon' (the model number 3 is set separately in the heading)",
+          "evidence": "page heading over the technical data table: 'Series Saloon' (the",
           "hand_entered": true,
           "page": 22,
           "page_label": "42 | 43"

@@ -110,7 +110,10 @@ test('every record in the licence tables names a type its scope allows', () => {
   for (const file of ['3d-models.json', 'fonts.json', 'images.json']) {
     const table = JSON.parse(readFileSync(join(ROOT, 'docs/licenses', file), 'utf8'));
     for (const asset of table.assets ?? []) {
-      const verdict = checkLicenseType(asset.licenseType, scopeOfFiles(asset.files));
+      /* `remoteFiles` scope a record the repository does not host (the catalogue serves its
+         models from a dataset repo) without claiming they are on disk. */
+      const scope = scopeOfFiles([...(asset.files ?? []), ...(asset.remoteFiles ?? [])]);
+      const verdict = checkLicenseType(asset.licenseType, scope);
       assert.equal(verdict.ok, true, `${file} ${asset.id}: ${verdict.reason}`);
     }
   }
@@ -185,4 +188,27 @@ test('the policy agrees with the WP16 image validator about what is refused', ()
   assert.equal(wp16Allowed.has('public domain'), true);
   assert.equal(wp16Key('PUBLIC-DOMAIN'), 'public domain');
   assert.notEqual(wp16Key('PUBLIC-DOMAIN'), wp16Key('CC0-1.0'));
+});
+
+test('every 3D model record states its scope, so the validator does not read it as a picture', () => {
+  /* The models are served from the dataset repo, so a record lists `remoteFiles` and not
+     `files`. Reading only `files` left every one of them scoped as media, where CC-BY-SA is
+     refused — three models failed the sweep for a licence the 3D policy allows (order 088). */
+  const table = JSON.parse(readFileSync(join(ROOT, 'docs/licenses/3d-models.json'), 'utf8'));
+  const models = table.assets.filter((asset) =>
+    [...(asset.files ?? []), ...(asset.remoteFiles ?? [])].some((file) =>
+      String(file).toLowerCase().endsWith('.glb'),
+    ),
+  );
+  assert.ok(models.length > 0, 'the table carries 3D models');
+  for (const asset of models) {
+    assert.equal(asset.license_scope, '3d', `${asset.id} must state its scope`);
+  }
+
+  const fonts = table.assets.filter((asset) => asset.id.startsWith('font-'));
+  assert.ok(fonts.length > 0, 'the table also carries fonts');
+  for (const asset of fonts) {
+    assert.equal(asset.license_scope, undefined, `${asset.id} must not claim the 3D scope`);
+    assert.equal(scopeOfFiles(asset.files ?? asset.remoteFiles ?? []), 'fonts');
+  }
 });

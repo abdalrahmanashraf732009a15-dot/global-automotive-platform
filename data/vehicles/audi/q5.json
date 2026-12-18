@@ -25,7 +25,7 @@
           "value": "SUV",
           "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
           "retrieved_at": "2026-12-05",
-          "evidence": "the brochure titles the vehicle 'The all-new Audi Q5' and shows it as an SUV; no body-style row is printed",
+          "evidence": "the brochure titles the vehicle 'The all-new Audi Q5' and shows it as",
           "hand_entered": true,
           "page": 5,
           "page_label": "Technical specifications"

@@ -50,3 +50,33 @@ export function manifestDrift(onDisk, committed) {
   }
   return problems;
 }
+
+/**
+ * What a mesh node IS, decided from its name (order 083, item 5).
+ *
+ * The first version matched `/^interior/`, so a node called `Int_`, `Seat_`, `COCKPIT_` or
+ * `MI_Dashboard` fell through to `other`: the interior geometry was in the file and the
+ * manifest said the model had none. That is how nine models were recorded as "no interior"
+ * with the camera outside. A prefix is not a vocabulary; exporters name these nodes from
+ * the modeller's own habit.
+ *
+ * The order matters: `interior_glass` is glass and `wheel_interior` is a wheel, because the
+ * part wins over the place.
+ */
+export function roleOf(name) {
+  const n = String(name ?? '');
+  if (/^body/i.test(n)) return 'body';
+  if (/^glass/i.test(n)) return 'glass';
+  if (/^(wh_|wheel)/i.test(n)) return 'wheel';
+  if (/^shadow/i.test(n)) return 'shadow';
+  if (/^details/i.test(n)) return 'details';
+  /* A token anywhere, and a number may follow it: `int1_0` and `Int_0` are the same node
+     from two exporters. */
+  if (/(^|[_.\-])(int\d*|seat\d*|dash\d*)([_.\-]|$)/i.test(n)) return 'interior';
+  /* A word anywhere, no separator required: `MI_Dashboard1_0` has the dashboard in the
+     middle of the name and a digit on its tail, and it is still the dashboard. */
+  /* `seat` stays a substring on purpose: a seatbelt is interior furniture, and the names
+     that carry it are long exporter strings (`SeatBelt_Geo_lodA_...`). */
+  if (/interior|cockpit|dashboard|steering|seat/i.test(n)) return 'interior';
+  return 'other';
+}

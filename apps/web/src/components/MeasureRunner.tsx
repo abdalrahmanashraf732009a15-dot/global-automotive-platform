@@ -225,11 +225,11 @@ export default function MeasureRunner({ labels }: { labels: Labels }) {
         const loadMs = Math.round(performance.now() - t0);
         const car = new THREE.Group();
         car.add(gltf.scene);
-        const box = new THREE.Box3().setFromObject(gltf.scene);
+        const box = new THREE.Box3().setFromObject(gltf.scene, true);
         const size = box.getSize(new THREE.Vector3());
         const s = 4.6 / Math.max(size.x, size.z);
         car.scale.setScalar(s);
-        const b2 = new THREE.Box3().setFromObject(car);
+        const b2 = new THREE.Box3().setFromObject(car, true);
         const c = b2.getCenter(new THREE.Vector3());
         car.position.set(-c.x, -b2.min.y, -c.z);
         let tris = 0;

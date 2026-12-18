@@ -1,0 +1,151 @@
+{
+  "generated_at": "2026-12-17T09:34:18.118Z",
+  "cars": {
+    "total": 533,
+    "searched": 533,
+    "no_candidates": 126
+  },
+  "models": {
+    "total": 530,
+    "accepted": 59,
+    "rejected": 0,
+    "pending": 471
+  },
+  "by_marque": {
+    "audi": {
+      "accepted": 2,
+      "rejected": 0,
+      "pending": 0
+    },
+    "bmw": {
+      "accepted": 4,
+      "rejected": 0,
+      "pending": 0
+    },
+    "chevrolet": {
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0
+    },
+    "cupra": {
+      "accepted": 1,
+      "rejected": 0,
+      "pending": 0
+    },
+    "ford": {
+      "accepted": 2,
+      "rejected": 0,
+      "pending": 0
+    },
+    "honda": {
+      "accepted": 2,
+      "rejected": 0,
+      "pending": 0
+    },
+    "hyundai": {
+      "accepted": 2,
+      "rejected": 0,
+      "pending": 0
+    },
+    "jeep": {
+      "accepted": 2,
+      "rejected": 0,
+      "pending": 0
+    },
+    "kia": {
+      "accepted": 6,
+      "rejected": 0,
+      "pending": 0
+    },
+    "mazda": {
+      "accepted": 1,
+      "rejected": 0,
+      "pending": 0
+    },
+    "mercedes-benz": {
+      "accepted": 1,
+      "rejected": 0,
+      "pending": 0
+    },
+    "mg": {
+      "accepted": 1,
+      "rejected": 0,
+      "pending": 0
+    },
+    "mitsubishi": {
+      "accepted": 2,
+      "rejected": 0,
+      "pending": 0
+    },
+    "nissan": {
+      "accepted": 2,
+      "rejected": 0,
+      "pending": 0
+    },
+    "peugeot": {
+      "accepted": 2,
+      "rejected": 0,
+      "pending": 0
+    },
+    "porsche": {
+      "accepted": 2,
+      "rejected": 0,
+      "pending": 0
+    },
+    "renault": {
+      "accepted": 4,
+      "rejected": 0,
+      "pending": 0
+    },
+    "seat": {
+      "accepted": 2,
+      "rejected": 0,
+      "pending": 0
+    },
+    "skoda": {
+      "accepted": 1,
+      "rejected": 0,
+      "pending": 0
+    },
+    "suzuki": {
+      "accepted": 3,
+      "rejected": 0,
+      "pending": 0
+    },
+    "tesla": {
+      "accepted": 1,
+      "rejected": 0,
+      "pending": 0
+    },
+    "toyota": {
+      "accepted": 9,
+      "rejected": 0,
+      "pending": 0
+    },
+    "unknown": {
+      "accepted": 0,
+      "rejected": 0,
+      "pending": 471
+    },
+    "volkswagen": {
+      "accepted": 4,
+      "rejected": 0,
+      "pending": 0
+    }
+  },
+  "rejection_reasons": {
+    "geometry only, no textures": 39,
+    "over the 60 MB raw cap": 19,
+    "other": 12,
+    "no interior visible": 1
+  },
+  "licence_table": {
+    "CC Attribution": 56,
+    "CC Attribution-ShareAlike": 3
+  },
+  "share_alike_accepted": [
+    "peugeot-5008--single",
+    "renault-austral--single",
+    "cupra-formentor--single"
+  ]
+}

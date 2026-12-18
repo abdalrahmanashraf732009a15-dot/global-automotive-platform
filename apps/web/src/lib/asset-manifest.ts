@@ -26,6 +26,10 @@ export interface AssetBounds {
 
 export interface AssetLod {
   level: 0 | 1 | 2;
+  /* Set when the file this entry points at is not the one the catalogue build
+     vouches for, e.g. a rebuilt LOD that has not been published yet: the site is
+     still serving the previous bytes. The studio must not load it. */
+  unavailable?: boolean;
   /** File name resolved under the manifest's baseUrl (or /models/ when there is none). */
   file: string;
   /** Absolute URL for the same file. When present it wins over file + baseUrl. */
@@ -57,10 +61,20 @@ export interface AssetPart {
   anchors: Record<string, Vec3>;
 }
 
+export interface RotationFix {
+  x?: number;
+  y?: number;
+  z?: number;
+}
+
 export interface VehicleAsset {
   id: string;
   kind: 'vehicle';
   lods: AssetLod[];
+  /* Degrees about each axis, applied to the loaded scene before it is measured. Present
+     only for a source file whose own axes are not glTF's Y-up; the file itself is never
+     edited, so the correction is data and can be removed as easily as it was added. */
+  rotationFix?: RotationFix | null;
 }
 
 export type Asset = VehicleAsset | AssetPart;
@@ -68,10 +82,11 @@ export type Asset = VehicleAsset | AssetPart;
 export interface AssetManifest {
   schemaVersion: 1;
   /**
-   * Optional prefix every relative file name resolves under, for assets that are
-   * hosted away from the app (the 1000-model catalogue is too large for the repo).
-   * Absolute per-entry urls win over it, and with no baseUrl the files resolve
-   * under /models/ exactly as before.
+   * Where the asset files live: the optional prefix every relative file name resolves
+   * under, for assets hosted away from the app (the 1000-model catalogue is too large
+   * for the repo). Absent means the app serves them from /models; a catalogue hosted
+   * elsewhere (the dataset repo the 101 cars ship in) sets this to an absolute URL and
+   * every LOD resolves against it. An absolute per-entry `url` wins over it.
    */
   baseUrl?: string;
   units: 'metres';
@@ -83,6 +98,9 @@ export interface AssetManifest {
 interface RawLod {
   level?: number;
   file?: string;
+  /* carried through the parser on purpose: a flag the loader has to see, so it
+     cannot be dropped by the field-by-field rebuild below */
+  unavailable?: boolean;
   url?: string;
   sha256?: string;
   licence?: unknown;
@@ -97,6 +115,7 @@ interface RawLod {
 interface RawAsset {
   id?: string;
   kind?: string;
+  rotationFix?: RotationFix | null;
   lods?: RawLod[];
   file?: string;
   url?: string;
@@ -182,6 +201,7 @@ export function parseAssetManifest(input: unknown): AssetManifest {
         return {
           level: l.level as 0 | 1 | 2,
           file: l.file,
+          ...(l.unavailable === true ? { unavailable: true } : {}),
           url: optionalUrl(l.url, `${lw}.url`),
           sha256: typeof l.sha256 === 'string' ? l.sha256 : undefined,
           licence: l.licence,
@@ -193,7 +213,12 @@ export function parseAssetManifest(input: unknown): AssetManifest {
           anchors: checkAnchors(l.anchors, lw),
         } as AssetLod;
       });
-      return { id: a.id, kind: 'vehicle' as const, lods: lods.sort((x, y) => x.level - y.level) };
+      return {
+        id: a.id,
+        kind: 'vehicle' as const,
+        lods: lods.sort((x, y) => x.level - y.level),
+        ...(a.rotationFix ? { rotationFix: a.rotationFix } : {}),
+      };
     }
     if (a.kind === 'part') {
       if (typeof a.file !== 'string') fail(where, 'part needs a file');
@@ -217,6 +242,8 @@ export function parseAssetManifest(input: unknown): AssetManifest {
 
   return {
     schemaVersion: 1,
+    /* The base URL is part of the contract, not decoration: dropping it here sent every
+       catalogue LOD back to the app's own /models path and 404'd. */
     baseUrl: optionalUrl((m as { baseUrl?: unknown }).baseUrl, 'baseUrl'),
     units: 'metres',
     coordinateSystem: m.coordinateSystem as string,
@@ -240,6 +267,11 @@ export function assetUrl(
   const ref = typeof entry === 'string' ? { file: entry } : entry;
   if (ref.url) return ref.url;
   if (!ref.file) throw new Error('assetUrl: entry has neither a file nor a url');
+  /* The generator writes an absolute location into `file` when the catalogue row carries
+     one (gen-asset-manifest.mjs:187), so an absolute file is already the URL. Prefixing it
+     with /models/ produced `/models/https://…`, which answers 404 on the app's own origin:
+     that is the request the studio made for a catalogue model's high LOD. */
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(ref.file)) return ref.file;
   const base = manifest?.baseUrl;
   if (!base) return `/models/${ref.file}`;
   return `${base.replace(/\/+$/, '')}/${ref.file.replace(/^\/+/, '')}`;
@@ -254,14 +286,31 @@ export function findVehicle(manifest: AssetManifest, id: string): VehicleAsset |
   return a && a.kind === 'vehicle' ? a : undefined;
 }
 
-/** The LOD to load for a level; falls back to the closest level that exists. */
+/**
+ * The LOD to load for a level; falls back to the closest level that exists.
+ * Entries flagged `unavailable` are skipped: their file on the host is not the
+ * one this build vouches for, so loading it would put a broken mesh on screen.
+ * When nothing is flagged the order is exactly as before.
+ */
 export function lodFor(asset: VehicleAsset, level: 0 | 1 | 2): AssetLod {
-  const exact = asset.lods.find((l) => l.level === level);
+  const usable = asset.lods.filter((l) => !l.unavailable);
+  const pool = usable.length ? usable : asset.lods;
+  const exact = pool.find((l) => l.level === level);
   if (exact) return exact;
-  const sorted = [...asset.lods].sort(
-    (a, b) => Math.abs(a.level - level) - Math.abs(b.level - level),
-  );
+  const sorted = [...pool].sort((a, b) => Math.abs(a.level - level) - Math.abs(b.level - level));
   return sorted[0];
+}
+
+/**
+ * Absolute URL for an asset file. The manifest's baseUrl wins when it has one, so a
+ * catalogue served from a dataset repo loads straight from there; a relative file
+ * with no baseUrl stays on the app's own /models path.
+ */
+export function assetFileUrl(manifest: AssetManifest | null | undefined, file: string): string {
+  if (/^https?:\/\//i.test(file)) return file;
+  const base = manifest?.baseUrl;
+  if (base) return `${base.endsWith('/') ? base : `${base}/`}${file.replace(/^\/+/, '')}`;
+  return `/models/${file.replace(/^\/+/, '')}`;
 }
 
 export function anchorOf(lod: AssetLod | AssetPart, key: string): Vec3 | undefined {

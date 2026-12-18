@@ -515,6 +515,14 @@ jobs:
           name: 3d-activation-timing
           path: /tmp/3d-activation.json
           retention-days: 14
+      # Order 083: the catalogue's credit and its model files, rendered by the real app.
+      # The screenshot is the reviewer's evidence that attribution reaches the page.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalogue-credit-083
+          path: docs/evidence/083
+          retention-days: 14
       # The failure page and Playwright's own report only exist on the runner. Uploading
       # them is what makes the next WebKit failure diagnosable instead of a guess.
       - uses: actions/upload-artifact@v4

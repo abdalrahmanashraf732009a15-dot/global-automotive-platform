@@ -219,7 +219,7 @@
               "value": "SUV",
               "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
               "retrieved_at": "2026-12-05",
-              "evidence": "the brochure titles the vehicle 'The all-new Audi Q5' and shows it as an SUV; no body-style row is printed",
+              "evidence": "the brochure titles the vehicle 'The all-new Audi Q5' and shows it as",
               "hand_entered": true,
               "page": 5,
               "page_label": "Technical specifications"
@@ -406,7 +406,7 @@
               "value": "BMW TwinPower Turbo engine",
               "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
               "retrieved_at": "2026-12-05",
-              "evidence": "section heading over the engine rows: 'BMW TwinPower Turbo engine5'",
+              "evidence": "section heading over the engine rows: 'BMW TwinPower Turbo engine5",
               "hand_entered": true,
               "page": 22,
               "page_label": "42 | 43"
@@ -442,7 +442,7 @@
               "value": "engine",
               "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
               "retrieved_at": "2026-12-05",
-              "evidence": "the output row is engine output; the mild-hybrid row below it reads '-' for this column",
+              "evidence": "the output row",
               "hand_entered": true,
               "page": 22,
               "page_label": "42 | 43"
@@ -469,7 +469,7 @@
               "value": "none",
               "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
               "retrieved_at": "2026-12-05",
-              "evidence": "With mild hybrid technology: '-'",
+              "evidence": "With mild hybrid technology: '-",
               "hand_entered": true,
               "page": 22,
               "page_label": "42 | 43"
@@ -487,7 +487,7 @@
               "value": "Saloon",
               "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
               "retrieved_at": "2026-12-05",
-              "evidence": "page heading over the technical data table: 'Series Saloon' (the model number 3 is set separately in the heading)",
+              "evidence": "page heading over the technical data table: 'Series Saloon' (the",
               "hand_entered": true,
               "page": 22,
               "page_label": "42 | 43"
@@ -2766,7 +2766,7 @@
               "value": 2026,
               "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
               "retrieved_at": "2026-12-04",
-              "evidence": "the variant is listed on the page as 'C 180 - MY26'"
+              "evidence": "the variant"
             }
           },
           "unavailable": [
@@ -2855,7 +2855,7 @@
               "value": 2026,
               "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
               "retrieved_at": "2026-12-05",
-              "evidence": "column header 'GLE 450 4MATIC - MY26'",
+              "evidence": "column header 'GLE 450 4MATIC - MY26",
               "hand_entered": true,
               "page": null,
               "page_label": "The technical data of the GLE / All technical data (Super)"
@@ -2909,7 +2909,7 @@
               "value": "engine",
               "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
               "retrieved_at": "2026-12-05",
-              "evidence": "the 381 hp figure is the engine output; the +20 hp in the same cell is the mild-hybrid boost",
+              "evidence": "the 381 hp figure",
               "hand_entered": true,
               "page": null,
               "page_label": "The technical data of the GLE / All technical data (Super)"
@@ -3889,7 +3889,7 @@
               "value": 2026,
               "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
               "retrieved_at": "2026-12-04",
-              "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
+              "evidence": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
             },
             "transmission_code": {
               "value": "6at",
@@ -4029,7 +4029,7 @@
               "value": 2026,
               "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
               "retrieved_at": "2026-12-04",
-              "evidence": "### Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
+              "evidence": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026"
             },
             "transmission_code": {
               "value": "6at",
@@ -4084,20 +4084,20 @@
         "price_min": {
           "value": 113011,
           "currency": "SAR",
-          "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "trim": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "price_max": {
           "value": 121061,
           "currency": "SAR",
-          "evidence": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "trim": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "price_currency": {
           "value": "SAR",
-          "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "trims_priced": 3
@@ -4140,7 +4140,7 @@
           "price_min": 113011,
           "price_max": 121061,
           "price_currency": "SAR",
-          "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+          "evidence": ""
         }
       }
     },
@@ -4231,7 +4231,7 @@
               "value": 2025,
               "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
               "retrieved_at": "2026-12-04",
-              "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
+              "evidence": "Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
             },
             "transmission_code": {
               "value": "8at",
@@ -4385,7 +4385,7 @@
               "value": 2025,
               "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
               "retrieved_at": "2026-12-04",
-              "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
+              "evidence": "Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
             },
             "transmission_code": {
               "value": "8at",
@@ -4524,7 +4524,7 @@
               "value": 2025,
               "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
               "retrieved_at": "2026-12-04",
-              "evidence": "### Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
+              "evidence": "Montero Sport 3.0L Petrol 4WD 8AT ML 2025"
             },
             "transmission_code": {
               "value": "8at",
@@ -4583,20 +4583,20 @@
         "price_min": {
           "value": 136861,
           "currency": "SAR",
-          "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "trim": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "price_max": {
           "value": 185161,
           "currency": "SAR",
-          "evidence": "Montero Sport 2.4L Diesel 4WD 8AT Premium A 185,161 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "trim": "Montero Sport 2.4L Diesel 4WD 8AT Premium A",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "price_currency": {
           "value": "SAR",
-          "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "trims_priced": 8
@@ -4663,7 +4663,7 @@
           "price_min": 136861,
           "price_max": 185161,
           "price_currency": "SAR",
-          "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Montero Sport 2.4L Diesel 4WD 8AT Premium A 185,161 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+          "evidence": ""
         }
       },
       "corrections": [
@@ -4775,7 +4775,7 @@
               "value": 2027,
               "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
               "retrieved_at": "2026-12-04",
-              "evidence": "### Outlander 2.5L 2WD LL 7S 2027"
+              "evidence": "Outlander 2.5L 2WD LL 7S 2027"
             },
             "transmission_code": {
               "value": "cvt",
@@ -4849,20 +4849,20 @@
         "price_min": {
           "value": 108006,
           "currency": "SAR",
-          "evidence": "Outlander 2.5L 2WD LL 5S 2027 A 108,006 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "trim": "Outlander 2.5L 2WD LL 5S 2027 A",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "price_max": {
           "value": 161011,
           "currency": "SAR",
-          "evidence": "Outlander 2.5L 4WD 7S (BLACK SAM) 2027 A 161,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "trim": "Outlander 2.5L 4WD 7S (BLACK SAM) 2027 A",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "price_currency": {
           "value": "SAR",
-          "evidence": "Outlander 2.5L 2WD LL 5S 2027 A 108,006 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "trims_priced": 6
@@ -4893,7 +4893,7 @@
           "price_min": 108006,
           "price_max": 161011,
           "price_currency": "SAR",
-          "evidence": "Outlander 2.5L 2WD LL 5S 2027 A 108,006 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Outlander 2.5L 4WD 7S (BLACK SAM) 2027 A 161,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+          "evidence": ""
         }
       }
     },
@@ -4971,7 +4971,7 @@
               "value": 2026,
               "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
               "retrieved_at": "2026-12-04",
-              "evidence": "### Xpander 1.5L Automatic, 7-Seater, HL, 2026"
+              "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026"
             },
             "transmission_code": {
               "value": "4at",
@@ -5024,20 +5024,20 @@
         "price_min": {
           "value": 88456,
           "currency": "SAR",
-          "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "trim": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "price_max": {
           "value": 88456,
           "currency": "SAR",
-          "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "trim": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "price_currency": {
           "value": "SAR",
-          "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
+          "evidence": "",
           "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
         },
         "trims_priced": 1
@@ -5068,7 +5068,7 @@
           "price_min": 88456,
           "price_max": 88456,
           "price_currency": "SAR",
-          "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
+          "evidence": ""
         }
       }
     },

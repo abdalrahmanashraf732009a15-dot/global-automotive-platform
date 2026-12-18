@@ -71,7 +71,6 @@
       "url": "https://media.sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8/thumbnails/01351b0d74c84a928b275574ae9bbfc3/031164eea5c24cd88ec2d5abb0bc07bd.jpeg",
       "httpStatus": 200,
       "bytes": 62100,
-      "ocrText": "di : i\n\\\n\\ »\n“=",
       "verdict": "valid:studio",
       "verdictStrictClay": "rejected:clay",
       "strictClayNote": "strict clay rule: saturation 1.92 is under 2.0",

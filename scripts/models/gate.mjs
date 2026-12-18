@@ -32,8 +32,16 @@
  */
 import { blockedBrand } from './brand.mjs';
 import { licenceVerdict, attributionText } from './licence.mjs';
-import { scoreCandidate } from './score.mjs';
+import {
+  CATALOGUE_COMPONENTS,
+  COVERAGE_FLOOR,
+  REQUIRED_COMPONENTS,
+  TOTAL_WEIGHT,
+  scoreCandidate,
+} from './score.mjs';
 
+/** The threshold is a percentage of what could be measured, not an absolute sum: a component
+ *  nobody collected is not in the denominator (order 084, decision 1). */
 export const SCORE_THRESHOLD = 70;
 export const GENERATION_TOLERANCE_YEARS = 5;
 
@@ -225,7 +233,8 @@ export function meshDefects(inspection) {
  * @param {object} [input.review]     a recorded visual review {watermark, mesh, interior, stock, realistic, reviewedAt, reviewer}
  * @param {number|null} [input.targetYear] the catalogue row's year, when one exists
  * @returns {{status: 'accepted'|'pending-review'|'rejected', reasons: {code: string, detail: string}[],
- *   score: number, breakdown: object, licence: object, attribution: string|null,
+ *   score: number, ratio: number, max: number, unmeasured: string[], studioTier: string,
+ *   breakdown: object, licence: object, attribution: string|null,
  *   generation: object, defects: string[]}}
  */
 export function evaluate({ metadata, licence, inspection, review, targetYear = null }) {
@@ -257,10 +266,6 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     });
   }
 
-  if (inspection && !inspection.hasInterior) {
-    reasons.push({ code: 'interior', detail: 'no interior mesh found in the file' });
-  }
-
   const generation = generationWindow({
     modelYear: metadata?.modelYear ?? null,
     targetYear,
@@ -269,13 +274,42 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     reasons.push({ code: 'generation', detail: generation.reason });
   }
 
-  const { score, breakdown } = scoreCandidate({
+  /* `genericBody` is passed through as it arrives: Boolean(undefined) is false, which would
+     report an unmeasured brand risk as a measured zero. */
+  /* Judged on the ratio of what was measured. Interior is excluded from acceptance: it
+     classifies the studio tier below (order 084, decision 2). */
+  const scored = scoreCandidate({
     licence: licenceResult,
     inspection,
-    metadata: { ...metadata, genericBody: Boolean(metadata?.genericBody) },
+    metadata,
+    include: CATALOGUE_COMPONENTS,
   });
-  if (score < SCORE_THRESHOLD) {
-    reasons.push({ code: 'score', detail: `score ${score} is below ${SCORE_THRESHOLD}` });
+  const { score, ratio, max, coverage, counted, breakdown, unmeasured } = scored;
+  const notMeasured = unmeasured.length ? `; not measured: ${unmeasured.join('; ')}` : '';
+  /* Three different things, and the verdict names all three:
+     - measured: the components this row was actually measured against, interior included;
+     - required: the components a row must have before any judgement is possible;
+     - scored:   the measured components whose points count toward the ratio.
+     A component can be measured and scored without being required: an interior is. */
+  const missingRequired = REQUIRED_COMPONENTS.filter((name) => breakdown[name] === undefined);
+  /* Two separate judgements, and they must not be confused: a row measured against too little
+     of the rubric has no score to judge, and saying "rejected" for it would read as a verdict
+     on the car. */
+  if (missingRequired.length > 0) {
+    reasons.push({
+      code: 'insufficient-data',
+      detail: `not enough data: no ${missingRequired.join(', ')} measured; the score needs ${REQUIRED_COMPONENTS.join(', ')}`,
+    });
+  } else if (coverage < COVERAGE_FLOOR) {
+    reasons.push({
+      code: 'insufficient-data',
+      detail: `not enough data: coverage ${Math.round(coverage * 100)}% of ${TOTAL_WEIGHT} (measured weight ${max}), below ${Math.round(COVERAGE_FLOOR * 100)}%${notMeasured}`,
+    });
+  } else if (ratio < SCORE_THRESHOLD) {
+    reasons.push({
+      code: 'score',
+      detail: `score ${ratio}% of the ${max} measured (absolute ${score}), below ${SCORE_THRESHOLD}%; coverage ${Math.round(coverage * 100)}%${notMeasured}`,
+    });
   }
 
   /* A review is only evidence for the file it looked at, so it is keyed by the hash. */
@@ -295,9 +329,6 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     if (review.mesh !== 'clean') {
       reasons.push({ code: 'mesh', detail: `visual review: mesh ${review.mesh}` });
     }
-    if (review.interior !== 'present') {
-      reasons.push({ code: 'interior', detail: `visual review: interior ${review.interior}` });
-    }
     /* Order 068 §1 (18 Dec 2026): the owner's two gates are execution, not description. The
        reviewer records the judgement in the review itself, and this is where it is read:
        - a review that records the car as modified or as a toy has judged it out, and that is a
@@ -316,14 +347,41 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     }
   }
 
-  const hardFailures = reasons.filter((r) => r.code !== 'visual-review');
-  const status = hardFailures.length ? 'rejected' : reasons.length ? 'pending-review' : 'accepted';
+  /* `insufficient-data` is not a rejection: it says the row was not measured enough to judge.
+     A hard failure anywhere still rejects, whatever the coverage. */
+  const hardFailures = reasons.filter(
+    (r) => r.code !== 'visual-review' && r.code !== 'insufficient-data',
+  );
+  const status = hardFailures.length
+    ? 'rejected'
+    : reasons.some((r) => r.code === 'insufficient-data')
+      ? 'insufficient-data'
+      : reasons.length
+        ? 'pending-review'
+        : 'accepted';
+
+  /* A model with an interior is a full studio model; one without is an exterior model. The
+     tier follows the file, never the listing, so a row cannot claim an interior it lacks. */
+  const studioTier = inspection?.hasInterior ? 'full' : 'exterior';
 
   return {
     status,
     reasons,
+    /* Absolute score, the weight it was measured against, the normalised percentage, and how
+       much of the 94-point rubric that weight represents. */
+    absolute: score,
+    measuredWeight: max,
+    normalized: ratio,
+    coverage,
+    measured: counted,
+    required: REQUIRED_COMPONENTS,
+    scored: counted,
     score,
-    breakdown,
+    ratio,
+    max,
+    unmeasured,
+    studioTier,
+    breakdown: scored.breakdown,
     licence: licenceResult,
     attribution: licenceResult.ok
       ? attributionText({

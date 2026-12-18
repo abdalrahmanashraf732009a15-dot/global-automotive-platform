@@ -91628,7 +91628,7 @@
    "rank": 251,
    "generation": "single",
    "years": "2013-2025",
-   "status": "accepted",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "d6e5783fc1d748a0bc8ca0b56d30841a",
@@ -91834,7 +91834,9 @@
     "file": "hyundai-accent--single.full.glb",
     "bytes": 16772896,
     "sha256": "d94e2f3cb285ead05000be51a36746260f84aa67859b9ceab34efa479cd2f901"
-   }
+   },
+   "rejectReason": "a crude axis-aligned block-out hull is welded into the scene: a component of 12 triangles enclosing 37% of the car volume plus a second one at 18%, so the render shows slabs standing on the roof and hood (confirmed by render)",
+   "rejectedAt": "2026-12-18T03:55:00.000Z"
   },
   "hyundai-accent--old": {
    "tried": [
@@ -93902,7 +93904,7 @@
    "prio": 76,
    "generation": "old",
    "years": "2015-2015",
-   "status": "accepted",
+   "status": "rejected",
    "candidates": [
     {
      "uid": "a96709757b8f453fa8809c1931e93d41",
@@ -93999,7 +94001,9 @@
     "file": "kia-rio--old-a.full.glb",
     "bytes": 6039392,
     "sha256": "d1546a100276fca5f6c3c36070942b4270dbd869b3c881a78fdffe01247a0b3c"
-   }
+   },
+   "rejectReason": "same defect: two axis-aligned block-out boxes (12 triangles each, 25% and 14% of the car volume) sit on top of the detailed body and show as white slabs over the roof and hood (confirmed by render)",
+   "rejectedAt": "2026-12-18T03:55:00.000Z"
   },
   "kia-rio--new": {
    "tried": [
@@ -110637,6 +110641,22 @@
    "weight": false,
    "manual": true,
    "at": "2026-12-18T00:32:49.691Z"
+  },
+  {
+   "car": "Hyundai Accent",
+   "slot": "hyundai-accent--single",
+   "name": "Hyundai Accent 2025",
+   "reason": "mesh integrity: a crude axis-aligned block-out hull is welded into the scene: a component of 12 triangles enclosing 37% of the car volume plus a second one at 18%, so the render shows slabs standing on the roof and hood (confirmed by render)",
+   "weight": false,
+   "at": "2026-12-18T03:55:00.000Z"
+  },
+  {
+   "car": "Kia Rio",
+   "slot": "kia-rio--old-a",
+   "name": "KIA Rio 2015 Hatchback",
+   "reason": "mesh integrity: same defect: two axis-aligned block-out boxes (12 triangles each, 25% and 14% of the car volume) sit on top of the detailed body and show as white slabs over the roof and hood (confirmed by render)",
+   "weight": false,
+   "at": "2026-12-18T03:55:00.000Z"
   }
  ]
 }

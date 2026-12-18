@@ -132,6 +132,30 @@ describe('ErrorTracker', () => {
     expect(metrics.render()).toContain('error_reports_total{result="delivered"} 1');
   });
 
+  it('delivers a span id made only of digits instead of masking it as a card', async () => {
+    const fetchImpl = jest.fn().mockResolvedValue({ ok: true, status: 200 });
+    const { instance } = tracker(DSN, fetchImpl as unknown as typeof fetch);
+    // 16 hex characters, all of them digits: the shape that used to arrive at
+    // Sentry as [card] and break the trace.
+    const trace = {
+      requestId: 'req-9',
+      traceId: '12345678901234567890123456789012',
+      spanId: '3577221546520622',
+      continued: false,
+    };
+    instance.capture(new Error('boom'), { source: 'http_5xx', requestId: 'req-9', trace });
+    await new Promise((resolve) => setImmediate(resolve));
+
+    const [, init] = fetchImpl.mock.calls[0] as [string, { body: string }];
+    const event = JSON.parse(String(init.body).split('\n')[2]);
+    expect(event.contexts.trace).toEqual({
+      type: 'trace',
+      trace_id: trace.traceId,
+      span_id: trace.spanId,
+    });
+    expect(event.tags.trace_id).toBe(trace.traceId);
+  });
+
   it('reports a failed delivery without failing the request', async () => {
     const fetchImpl = jest.fn().mockRejectedValue(new Error('offline at 203.0.113.5'));
     const { instance, metrics, log } = tracker(DSN, fetchImpl as unknown as typeof fetch);

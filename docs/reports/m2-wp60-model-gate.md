@@ -336,3 +336,36 @@ The same rule read against the 113-model catalogue manifest: before this change 
 was rejected - the Jeep Compass whose title says "Lowpoly" at 334,688 triangles. Under the
 new rule that tag no longer rejects, and the count is 0 of 113 on metadata alone. The
 visual review is what will decide the heavy ones, which is where that judgement belongs.
+
+## A production bug found by a red CI run: the PII scrubber ate trace ids (18 Dec 2026)
+
+The API tests on `1b4bf82` failed one test: `ErrorTracker` › "sends a scrubbed Sentry
+envelope when a DSN is configured", at the assertion on `event.contexts.trace`, expected
+`span_id: "3577221546520622"` and received `span_id: "[card]"`.
+
+It was not a test flake. The PII scrubber (`apps/api/src/monitoring/pii.ts`) redacts any
+16-digit run as a card number. A W3C span id is 16 hex characters, so a span id whose
+characters are all digits - about one in 1900 - was rewritten to `[card]` on its way to
+the error tracker. In production that means roughly one error report in 1900 arrived at
+Sentry with its span id destroyed, breaking the link between the report and its trace. The
+test was the only place it showed up, because a test is the only place that compares the
+delivered id against the id it sent.
+
+What changed, and what did not:
+
+- `scrubDeep` now takes the field name of the value it is scrubbing. A value under
+  `trace_id` / `traceid` / `span_id` / `spanid` / `parent_span_id` / `parentspanid` that is
+  itself shaped like a trace id (16 or 32 hex characters) is passed through untouched.
+- The exemption is narrow: it is a trace-id field holding a trace-id shape, nothing more.
+  A card number in an error message is still `[card]`, and a value under `span_id` that is
+  not trace-id shaped is still scrubbed. Everything else in the event is scrubbed as
+  before.
+- The card rule itself is unchanged: it is correct to mask a 16-digit run.
+- The rule and its reason are written at the exemption in `pii.ts`, not only here.
+
+Three tests pin it: `pii.spec.ts` keeps an all-digit `span_id` and `trace_id` inside
+`contexts.trace` and `tags` while still masking a card in the message, and confirms the
+exemption does not cover a non-trace-id value under a trace field name; `error-tracker.spec.ts`
+sends an error with `spanId: "3577221546520622"` and asserts the delivered envelope carries
+it unchanged. The test that failed now uses fixed ids, so its own input can no longer be
+card-shaped.

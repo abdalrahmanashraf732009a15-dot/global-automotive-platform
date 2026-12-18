@@ -151,11 +151,19 @@ BEGIN
   RETURN NEW;
 END $$;
 
--- The single-argument versions from 0018 go now that nothing depends on them: the
--- constraint and both approval functions above call the scope-aware ones, so a
--- caller cannot reach the old allow-list by leaving the scope out.
-DROP FUNCTION license_type_is_refused(text);
-DROP FUNCTION license_type_is_allowed(text);
+-- The single-argument helpers stay, as the 2D rule: an unqualified call means "judge this
+-- type the way an image is judged", which is what every caller of the 0018 pair means and
+-- what the licence sweep in packages/db/tests compares against the policy module. They are
+-- wrappers over the scope-aware functions, so there is still one place that decides.
+CREATE OR REPLACE FUNCTION license_type_is_allowed(t text) RETURNS boolean
+LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
+  SELECT public.license_type_is_allowed(t, '2d')
+$$;
+
+CREATE OR REPLACE FUNCTION license_type_is_refused(t text) RETURNS boolean
+LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
+  SELECT public.license_type_is_refused_for(t, '2d')
+$$;
 
 ALTER TABLE asset_licenses ADD CONSTRAINT ck_license_type_refused
   CHECK (NOT public.license_type_is_refused_for(license_type, license_scope));

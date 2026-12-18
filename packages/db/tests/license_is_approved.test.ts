@@ -263,6 +263,20 @@ test('order 068: a licence only backs the kind it is scoped for', async () => {
   );
 });
 
+test('the single-argument helpers are the 2D rule, so a bare call still refuses ShareAlike', async () => {
+  const row = await client.query<{ allowed: boolean; refused: boolean }>(
+    `SELECT license_type_is_allowed('CC-BY-SA-4.0') AS allowed,
+            license_type_is_refused('CC-BY-SA-4.0') AS refused`,
+  );
+  assert.equal(row.rows[0].allowed, false);
+  assert.equal(row.rows[0].refused, true);
+  // The 3D half answers the other way, which is the whole point of the split.
+  const threeD = await client.query<{ allowed: boolean }>(
+    `SELECT license_type_is_allowed('CC-BY-SA-4.0', '3d') AS allowed`,
+  );
+  assert.equal(threeD.rows[0].allowed, true);
+});
+
 test('the two helper functions agree with the policy module', async () => {
   const { rows } = await client.query<{ type: string; refused: boolean; allowed: boolean }>(
     `SELECT t AS type, license_type_is_refused(t) AS refused, license_type_is_allowed(t) AS allowed

@@ -248,6 +248,7 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
   const ids = {
     evidence: randomUUID(),
     license: randomUUID(),
+    license3d: randomUUID(),
     imageA: randomUUID(),
     imageB: randomUUID(),
     model: randomUUID(),
@@ -315,6 +316,16 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
       ids.license,
       ids.user,
     ]);
+    // Order 068 §4: the fitted 3D model needs a licence scoped for 3D.
+    await db.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, attribution_required, attribution_text, evidence_media_asset_id, license_scope)
+       VALUES ($1,'CC-BY-4.0','https://example.test/fitment-license-3d','Test author',true,true,'Photo by Test author, CC BY 4.0',$2,'3d')`,
+      [ids.license3d, ids.evidence],
+    );
+    await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
+      ids.license3d,
+      ids.user,
+    ]);
     for (const [asset, py, trim, letter] of [
       [ids.imageA, row.py, row.trim, 'a'],
       [ids.imageB, ids.pyB, ids.trimB, 'b'],
@@ -345,7 +356,7 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
     // One licensed model, fitted to generation A with no trim restriction.
     await db.query(
       `INSERT INTO vehicle_3d_models (id, generation_id, name, status, license_id, poly_count) VALUES ($1,$2,'Generation A model','published',$3,250000)`,
-      [ids.model, genA, ids.license],
+      [ids.model, genA, ids.license3d],
     );
 
     // Both records store 5. That is the only way this test can catch the regression it exists

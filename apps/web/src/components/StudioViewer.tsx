@@ -9,7 +9,14 @@ import {
   resolveCamera,
   type CameraPresetCode,
 } from '@/lib/camera-presets';
-import { findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
+import {
+  assetUrl,
+  findVehicle,
+  loadAssetManifest,
+  lodFor,
+  type AssetBounds,
+} from '@/lib/asset-manifest';
+import { creditFor, creditLine } from '@/lib/model-credit';
 import {
   BODY_PAINTS,
   EXPOSURE_DEFAULT,
@@ -150,6 +157,10 @@ type MeasureData = {
 export default function StudioViewer({ labels, chrome = true }: Props) {
   const mount = useRef<HTMLDivElement>(null);
   const [model, setModel] = useState<ModelId>('coupe');
+  /* The credit for the model on screen, from the licence register (order 068 §6): a model
+     whose licence asks for attribution shows it beside the model, and a model with no
+     register record shows nothing rather than an invented credit. */
+  const credit = creditFor(model);
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');
   const [paint, setPaint] = useState(0);
   const [wheels, setWheels] = useState<Wheels>('original');
@@ -599,7 +610,19 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       if (window.__studio) window.__studio.inFlight = R.current.inFlight;
       const t0 = performance.now();
       const LOD_NAMES = ['high', 'medium', 'low'] as const;
-      const url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
+      /* The manifest owns where a model lives: an absolute url, or a file under its
+         baseUrl, or - when the manifest does not describe this model - the local
+         convention the committed models use. No host is assumed here. */
+      let url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
+      try {
+        const manifest = await loadAssetManifest();
+        const vehicle = findVehicle(manifest, model);
+        const level = effLod === 1 || effLod === 2 ? effLod : 0;
+        const entry = vehicle ? lodFor(vehicle, level) : undefined;
+        if (entry) url = assetUrl(entry, manifest);
+      } catch {
+        /* no manifest, or it does not describe this model: keep the local path */
+      }
       let loaded;
       try {
         setLoadError(null);
@@ -1395,6 +1418,18 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
           />
           <p role="status">{glState === 'lost' ? labels.contextLost : labels.webglUnavailable}</p>
         </div>
+      )}
+      {credit && (
+        <p className="studio-model-credit" data-model-credit={credit.id} dir="ltr">
+          {creditLine(credit)} ·{' '}
+          {credit.licenceUrl ? (
+            <a href={credit.licenceUrl} rel="license noopener noreferrer" target="_blank">
+              {credit.licence}
+            </a>
+          ) : (
+            credit.licence
+          )}
+        </p>
       )}
       {measureOn && glState === null && (
         <section

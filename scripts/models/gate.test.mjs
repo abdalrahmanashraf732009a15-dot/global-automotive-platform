@@ -6,9 +6,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { inspectGlb } from './glb.mjs';
-import { blockedBrand } from './brand.mjs';
+import { BLOCKED_BRANDS, blockedBrand } from './brand.mjs';
 import { licenceTypeAllowed, licenceVerdict } from './licence.mjs';
-import { evaluate, generationWindow, meshDefects, SCORE_THRESHOLD } from './gate.mjs';
+import {
+  evaluate,
+  generationWindow,
+  meshDefects,
+  realismVerdict,
+  SCORE_THRESHOLD,
+  stockVerdict,
+} from './gate.mjs';
 import { scoreCandidate } from './score.mjs';
 
 const CC0 = {
@@ -49,6 +56,8 @@ function review(overrides = {}) {
     watermark: 'clear',
     mesh: 'clean',
     interior: 'present',
+    stock: 'stock',
+    realistic: 'realistic',
     reviewedAt: '2026-12-16T12:00:00Z',
     ...overrides,
   };
@@ -69,13 +78,22 @@ function metadata(overrides = {}) {
   };
 }
 
-test('CC0 and CC-BY are the only licences that pass, and the refusal classes are refused', () => {
+test('CC0, CC-BY and CC-BY-SA pass for 3D, and NC/ND are refused', () => {
   assert.equal(licenceVerdict(CC0).ok, true);
   assert.equal(licenceVerdict(CC0).licenseType, 'CC0-1.0');
   assert.equal(licenceVerdict(CCBY).ok, true);
   assert.equal(licenceVerdict(CCBY).attributionRequired, true);
 
-  for (const slug of ['by-sa', 'by-nc', 'by-nd', 'by-nc-sa', 'by-nc-nd']) {
+  // Order 068 §4: ShareAlike is allowed for a model, and the credit is what pays for it.
+  const bySa = licenceVerdict({
+    slug: 'by-sa',
+    url: 'http://creativecommons.org/licenses/by-sa/4.0/',
+  });
+  assert.equal(bySa.ok, true);
+  assert.equal(bySa.licenseType, 'CC-BY-SA-4.0');
+  assert.equal(bySa.attributionRequired, true);
+
+  for (const slug of ['by-nc', 'by-nd', 'by-nc-sa', 'by-nc-nd']) {
     const verdict = licenceVerdict({ slug, url: 'http://creativecommons.org/licenses/by-sa/4.0/' });
     assert.equal(verdict.ok, false, `${slug} must be refused`);
     assert.match(verdict.reason, /refused|allow-list/);
@@ -92,20 +110,34 @@ test('CC0 and CC-BY are the only licences that pass, and the refusal classes are
 test('the cheap pre-download filter asks only the licence class', () => {
   assert.equal(licenceTypeAllowed({ label: 'CC0 Public Domain' }), true);
   assert.equal(licenceTypeAllowed({ label: 'CC Attribution' }), true);
-  assert.equal(licenceTypeAllowed({ label: 'CC Attribution-ShareAlike' }), false);
+  // Order 068 §4: ShareAlike is a class a 3D model may carry, because the credit travels with it.
+  assert.equal(licenceTypeAllowed({ label: 'CC Attribution-ShareAlike' }), true);
   assert.equal(licenceTypeAllowed({ label: 'CC Attribution-NonCommercial' }), false);
   assert.equal(licenceTypeAllowed({ label: 'Standard' }), false);
 });
 
-test('a Mercedes model is refused by title, tag or description', () => {
-  assert.equal(blockedBrand({ title: 'Mercedes Benz Car' }).blocked, true);
-  assert.equal(blockedBrand({ title: 'Car', tags: ['mercedes-benz', 'sedan'] }).blocked, true);
+test('a Mercedes model is no longer refused by brand (decision 064), and the rule is empty', () => {
+  // Decision 064 (18 Dec 2026) lifted the brand block. The credit rule replaces it: the marque
+  // and the author are published beside the model, which is what the viewer does for every model.
+  assert.deepEqual(BLOCKED_BRANDS, []);
+  assert.equal(blockedBrand({ title: 'Mercedes Benz Car' }).blocked, false);
+  assert.equal(blockedBrand({ title: 'Car', tags: ['mercedes-benz', 'sedan'] }).blocked, false);
   assert.equal(
     blockedBrand({ title: 'Car', description: 'based on a Mercedes 190E' }).blocked,
+    false,
+  );
+  // The other gates are untouched: the brand list is empty, the rules are not.
+  const verdict = evaluate({
+    metadata: metadata({ title: 'Mercedes 300SL', tags: ['car', 'bodykit'] }),
+    licence: CC0,
+    inspection: inspection(),
+    review: review(),
+  });
+  assert.equal(verdict.status, 'rejected');
+  assert.equal(
+    verdict.reasons.some((r) => r.code === 'stock'),
     true,
   );
-  assert.equal(blockedBrand({ title: 'Mercedes-Maybach S-Class' }).blocked, true);
-  assert.equal(blockedBrand({ title: 'Generic coupe', tags: ['car'] }).blocked, false);
 });
 
 test('the five-year generation window', () => {
@@ -158,6 +190,60 @@ test('a review of a different file does not carry over', () => {
   assert.match(verdict.reasons[0].detail, /different file/);
 });
 
+test('a review that records the car as modified is a rejection, not a question', () => {
+  const verdict = evaluate({
+    metadata: metadata(),
+    licence: CC0,
+    inspection: inspection(),
+    review: review({ stock: 'modified' }),
+  });
+  assert.equal(verdict.status, 'rejected');
+  assert.equal(
+    verdict.reasons.some((r) => r.code === 'stock'),
+    true,
+  );
+});
+
+test('a review that records the mesh as a toy is a rejection', () => {
+  const verdict = evaluate({
+    metadata: metadata(),
+    licence: CC0,
+    inspection: inspection(),
+    review: review({ realistic: 'toy' }),
+  });
+  assert.equal(verdict.status, 'rejected');
+  assert.equal(
+    verdict.reasons.some((r) => r.code === 'realism'),
+    true,
+  );
+});
+
+test('a review that does not record stock or realistic leaves the model pending, never accepted', () => {
+  // This is the case that catches a gate that only describes the rule: a review with every
+  // older field filled in and no stock/realistic judgement must not be able to accept a model.
+  for (const missing of [{ stock: undefined }, { realistic: undefined }]) {
+    const partial = review();
+    if ('stock' in missing) delete partial.stock;
+    if ('realistic' in missing) delete partial.realistic;
+    const verdict = evaluate({
+      metadata: metadata(),
+      licence: CC0,
+      inspection: inspection(),
+      review: partial,
+    });
+    assert.equal(verdict.status, 'pending-review');
+    assert.equal(
+      verdict.reasons.some((r) => /stock not recorded|realistic not recorded/.test(r.detail)),
+      true,
+    );
+    assert.equal(
+      verdict.reasons.some((r) => r.code === 'stock' || r.code === 'realism'),
+      false,
+      'a missing record is not a judgement against the model',
+    );
+  }
+});
+
 test('a visual review that saw a watermark, a broken mesh or no interior blocks acceptance', () => {
   const watermarked = evaluate({
     metadata: metadata(),
@@ -188,9 +274,8 @@ test('every hard rule rejects on its own', () => {
   const cases = [
     {
       name: 'licence',
-      input: { licence: { slug: 'by-sa', url: 'http://creativecommons.org/licenses/by-sa/4.0/' } },
+      input: { licence: { slug: 'by-nc', url: 'http://creativecommons.org/licenses/by-nc/4.0/' } },
     },
-    { name: 'brand', input: { metadata: metadata({ title: 'Mercedes 300SL' }) } },
     {
       name: 'interior',
       input: { inspection: inspection({ hasInterior: false, interiorNodes: [] }) },
@@ -270,4 +355,166 @@ test('the GLB reader reads a real file the repo already ships', () => {
   assert.ok(facts.triangles > 0);
   assert.match(facts.sha256, /^[0-9a-f]{64}$/);
   assert.ok(facts.nodeNames.length > 0);
+});
+
+test('a widebody or body-kit listing is rejected before any review', () => {
+  const out = evaluate({
+    metadata: {
+      title: 'BMW M4 Widebody Kit',
+      author: 'x',
+      sourceUrl: 'https://example.org/m4',
+      tags: ['car'],
+      likeCount: 500,
+      viewCount: 50000,
+      modelYear: 2018,
+    },
+    licence: CC0,
+    inspection: inspection({ triangles: 120000 }),
+    review: {
+      watermark: 'none',
+      mesh: 'clean',
+      interior: 'present',
+      reviewedAt: '2026-12-18T00:00:00Z',
+      reviewer: 'r',
+      sha256: 'a'.repeat(64),
+    },
+  });
+  assert.equal(out.status, 'rejected');
+  assert.ok(
+    out.reasons.some((r) => r.code === 'stock'),
+    'expected a stock rejection',
+  );
+});
+
+test('a race car with a livery is rejected on stock, whatever it scores', () => {
+  const out = evaluate({
+    metadata: {
+      title: '2024 Porsche 992 GT3 R',
+      author: 'x',
+      sourceUrl: 'https://example.org/gt3',
+      tags: ['racecar', 'livery'],
+      likeCount: 900,
+      viewCount: 90000,
+      modelYear: 2024,
+    },
+    licence: CC0,
+    inspection: inspection({ triangles: 489304 }),
+  });
+  assert.equal(out.status, 'rejected');
+  assert.ok(out.reasons.some((r) => r.code === 'stock'));
+});
+
+test('a 1:24 print mesh is rejected on realism, before the review', () => {
+  const out = evaluate({
+    metadata: {
+      title: 'Renault 12 Toros 1:24',
+      author: 'x',
+      sourceUrl: 'https://example.org/r12',
+      tags: ['3d print', 'stl'],
+      likeCount: 300,
+      viewCount: 40000,
+      modelYear: 1989,
+    },
+    licence: CC0,
+    inspection: inspection({ triangles: 73016 }),
+  });
+  assert.equal(out.status, 'rejected');
+  assert.ok(out.reasons.some((r) => r.code === 'realism'));
+});
+
+test('a low-poly tag is rejected on realism', () => {
+  const out = evaluate({
+    metadata: {
+      title: 'Generic hatchback',
+      author: 'x',
+      sourceUrl: 'https://example.org/h',
+      tags: ['low poly'],
+      likeCount: 100,
+      viewCount: 20000,
+      modelYear: 2015,
+    },
+    licence: CC0,
+    inspection: inspection({ triangles: 9000 }),
+  });
+  assert.equal(out.status, 'rejected');
+  assert.ok(out.reasons.some((r) => r.code === 'realism'));
+});
+
+test('a plain stock car is not touched by the two new gates', () => {
+  const out = evaluate({
+    metadata: {
+      title: 'Toyota Corolla 2019',
+      author: 'x',
+      sourceUrl: 'https://example.org/c',
+      tags: ['car', 'sedan'],
+      likeCount: 400,
+      viewCount: 60000,
+      modelYear: 2019,
+    },
+    licence: CC0,
+    inspection: inspection({ triangles: 120000 }),
+    review: {
+      watermark: 'none',
+      mesh: 'clean',
+      interior: 'present',
+      reviewedAt: '2026-12-18T00:00:00Z',
+      reviewer: 'r',
+      sha256: 'a'.repeat(64),
+    },
+  });
+  assert.ok(
+    !out.reasons.some((r) => r.code === 'stock' || r.code === 'realism'),
+    JSON.stringify(out.reasons),
+  );
+});
+
+test('a factory fast variant is not a modification, but a race variant is', () => {
+  const gt4 = stockVerdict(
+    { title: '2020 Porsche 718 Cayman GT4', tags: [] },
+    { ok: true, nodeNames: [], materialNames: [] },
+  );
+  assert.equal(gt4.ok, true, 'a GT4 is a factory road car, not a modification');
+  const gt3r = stockVerdict(
+    { title: '2024 Porsche 992 GT3 R', tags: [] },
+    { ok: true, nodeNames: [], materialNames: [] },
+  );
+  assert.equal(gt3r.ok, false, 'a GT3 R is a race car');
+  const clubsport = stockVerdict(
+    { title: 'Porsche 718 GT4 RS Clubsport', tags: [] },
+    { ok: true, nodeNames: [], materialNames: [] },
+  );
+  assert.equal(clubsport.ok, false, 'a Clubsport is a race car');
+});
+
+test('a lowpoly tag on a heavy mesh does not reject: the mesh outranks the tag', () => {
+  const v = realismVerdict(
+    { title: 'BMW 3 Series Low Poly', tags: ['low poly'] },
+    { ok: true, triangles: 500000 },
+  );
+  assert.equal(v.ok, true, 'a 500k-triangle mesh is not a toy whatever its tag says');
+});
+
+test('a lowpoly tag on a light mesh rejects', () => {
+  const v = realismVerdict(
+    { title: 'BMW 3 Series Low Poly', tags: ['low poly'] },
+    { ok: true, triangles: 12000 },
+  );
+  assert.equal(v.ok, false, 'a 12k-triangle mesh is a block-out');
+});
+
+test('a print or scale-model marker on a light mesh rejects, and on a heavy one does not', () => {
+  const light = realismVerdict(
+    { title: 'Renault 12 1:24', tags: ['3d print'] },
+    { ok: true, triangles: 73016 },
+  );
+  assert.equal(light.ok, false);
+  const heavy = realismVerdict(
+    { title: 'Renault 12 1:24', tags: ['3d print'] },
+    { ok: true, triangles: 180000 },
+  );
+  assert.equal(
+    heavy.ok,
+    true,
+    'a heavy mesh is judged on itself, and still needs the visual review',
+  );
 });

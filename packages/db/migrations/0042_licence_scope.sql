@@ -41,8 +41,8 @@ UPDATE asset_licenses l
    SET license_scope = '3d'
  WHERE l.license_scope = '2d'
    AND (
-     EXISTS (SELECT 1 FROM assets_3d a         WHERE a.license_id = l.id)
-     OR EXISTS (SELECT 1 FROM vehicle_3d_models v WHERE v.license_id = l.id)
+     EXISTS (SELECT 1 FROM public.assets_3d a         WHERE a.license_id = l.id)
+     OR EXISTS (SELECT 1 FROM public.vehicle_3d_models v WHERE v.license_id = l.id)
    );
 
 -- The allow-list, per scope. 3d adds the ShareAlike class; nothing else changes.
@@ -79,7 +79,7 @@ DO $$
 DECLARE bad integer;
 BEGIN
   SELECT count(*) INTO bad
-    FROM asset_licenses
+    FROM public.asset_licenses
    WHERE public.license_type_is_refused_for(license_type, license_scope);
   IF bad > 0 THEN
     RAISE EXCEPTION 'asset_licenses: % row(s) carry a licence type their scope refuses; decide each row before this migration can apply', bad
@@ -93,7 +93,7 @@ ALTER TABLE asset_licenses DROP CONSTRAINT ck_license_type_refused;
 CREATE OR REPLACE FUNCTION license_is_approved(lid uuid) RETURNS boolean
 LANGUAGE sql STABLE SET search_path = pg_catalog, pg_temp AS $$
   SELECT EXISTS (
-    SELECT 1 FROM asset_licenses l
+    SELECT 1 FROM public.asset_licenses l
     WHERE l.id = lid
       AND l.verification_status = 'verified'
       AND l.commercial_use_allowed IS TRUE
@@ -112,11 +112,11 @@ BEGIN
        NEW.verification_status = 'verified' AND NEW.commercial_use_allowed IS TRUE
        AND NEW.verified_by IS NOT NULL AND NEW.verified_at IS NOT NULL AND NEW.evidence_media_asset_id IS NOT NULL
        AND public.license_type_is_allowed(NEW.license_type, NEW.license_scope)) THEN
-    SELECT EXISTS (SELECT 1 FROM media_assets      WHERE license_id = OLD.id AND status = 'published')
-        OR EXISTS (SELECT 1 FROM assets_3d         WHERE license_id = OLD.id AND status = 'published')
-        OR EXISTS (SELECT 1 FROM vehicle_3d_models WHERE license_id = OLD.id AND status = 'published')
-        OR EXISTS (SELECT 1 FROM vehicle_images    WHERE license_id = OLD.id AND status = 'published')
-        OR EXISTS (SELECT 1 FROM product_images    WHERE license_id = OLD.id AND status = 'published')
+    SELECT EXISTS (SELECT 1 FROM public.media_assets      WHERE license_id = OLD.id AND status = 'published')
+        OR EXISTS (SELECT 1 FROM public.assets_3d         WHERE license_id = OLD.id AND status = 'published')
+        OR EXISTS (SELECT 1 FROM public.vehicle_3d_models WHERE license_id = OLD.id AND status = 'published')
+        OR EXISTS (SELECT 1 FROM public.vehicle_images    WHERE license_id = OLD.id AND status = 'published')
+        OR EXISTS (SELECT 1 FROM public.product_images    WHERE license_id = OLD.id AND status = 'published')
       INTO in_use;
     IF in_use THEN
       RAISE EXCEPTION 'licence % is used by published content: unpublish the content first', OLD.id
@@ -140,7 +140,7 @@ BEGIN
                 ELSE '2d'
               END;
   IF NEW.license_id IS NOT NULL
-     AND NOT EXISTS (SELECT 1 FROM asset_licenses WHERE id = NEW.license_id AND license_scope = required) THEN
+     AND NOT EXISTS (SELECT 1 FROM public.asset_licenses WHERE id = NEW.license_id AND license_scope = required) THEN
     RAISE EXCEPTION '% row needs a % licence, but licence % is not one', TG_TABLE_NAME, required, NEW.license_id
       USING ERRCODE = 'check_violation';
   END IF;
@@ -201,7 +201,7 @@ COMMENT ON CONSTRAINT ck_license_type_refused ON asset_licenses IS
 CREATE OR REPLACE FUNCTION license_is_approved(lid uuid) RETURNS boolean
 LANGUAGE sql STABLE SET search_path = pg_catalog, pg_temp AS $$
   SELECT EXISTS (
-    SELECT 1 FROM asset_licenses l
+    SELECT 1 FROM public.asset_licenses l
     WHERE l.id = lid
       AND l.verification_status = 'verified'
       AND l.commercial_use_allowed IS TRUE
@@ -219,11 +219,11 @@ BEGIN
        NEW.verification_status = 'verified' AND NEW.commercial_use_allowed IS TRUE
        AND NEW.verified_by IS NOT NULL AND NEW.verified_at IS NOT NULL AND NEW.evidence_media_asset_id IS NOT NULL
        AND public.license_type_is_allowed(NEW.license_type)) THEN
-    SELECT EXISTS (SELECT 1 FROM media_assets      WHERE license_id = OLD.id AND status = 'published')
-        OR EXISTS (SELECT 1 FROM assets_3d         WHERE license_id = OLD.id AND status = 'published')
-        OR EXISTS (SELECT 1 FROM vehicle_3d_models WHERE license_id = OLD.id AND status = 'published')
-        OR EXISTS (SELECT 1 FROM vehicle_images    WHERE license_id = OLD.id AND status = 'published')
-        OR EXISTS (SELECT 1 FROM product_images    WHERE license_id = OLD.id AND status = 'published')
+    SELECT EXISTS (SELECT 1 FROM public.media_assets      WHERE license_id = OLD.id AND status = 'published')
+        OR EXISTS (SELECT 1 FROM public.assets_3d         WHERE license_id = OLD.id AND status = 'published')
+        OR EXISTS (SELECT 1 FROM public.vehicle_3d_models WHERE license_id = OLD.id AND status = 'published')
+        OR EXISTS (SELECT 1 FROM public.vehicle_images    WHERE license_id = OLD.id AND status = 'published')
+        OR EXISTS (SELECT 1 FROM public.product_images    WHERE license_id = OLD.id AND status = 'published')
       INTO in_use;
     IF in_use THEN
       RAISE EXCEPTION 'licence % is used by published content: unpublish the content first', OLD.id

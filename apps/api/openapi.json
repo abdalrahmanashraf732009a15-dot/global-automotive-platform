@@ -3293,7 +3293,8 @@
             "name": "market",
             "required": false,
             "in": "query",
-            "description": "Market code, for example \"US\" or \"EU\"",
+            "deprecated": true,
+            "description": "Ignored. The catalogue has one market (Egypt, order 060 WP55) and the service does not read this parameter.",
             "schema": {
               "maxLength": 2,
               "type": "string"
@@ -3303,6 +3304,8 @@
             "name": "price",
             "required": false,
             "in": "query",
+            "deprecated": true,
+            "description": "Ignored. No price is published (order 060 WP56).",
             "schema": {
               "type": "string",
               "enum": [
@@ -3346,7 +3349,8 @@
             "name": "currency",
             "required": false,
             "in": "query",
-            "description": "Price currency code the band is expressed in, for example \"EGP\"",
+            "deprecated": true,
+            "description": "Ignored. No price is published (order 060 WP56).",
             "schema": {
               "maxLength": 3,
               "type": "string"
@@ -3356,7 +3360,8 @@
             "name": "priceMin",
             "required": false,
             "in": "query",
-            "description": "Lowest price_amount to keep, in currency. Requires currency.",
+            "deprecated": true,
+            "description": "Ignored. No price is published (order 060 WP56).",
             "schema": {
               "minimum": 0,
               "type": "number"
@@ -3366,7 +3371,8 @@
             "name": "priceMax",
             "required": false,
             "in": "query",
-            "description": "Highest price_amount to keep, in currency. Requires currency.",
+            "deprecated": true,
+            "description": "Ignored. No price is published (order 060 WP56).",
             "schema": {
               "minimum": 0,
               "type": "number"
@@ -3376,7 +3382,7 @@
             "name": "sort",
             "required": false,
             "in": "query",
-            "description": "Order of the page. \"make\" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero.",
+            "description": "Order of the page. \"make\" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero. The price orders are retired and answer in the catalogue order.",
             "schema": {
               "default": "make",
               "type": "string",
@@ -6273,11 +6279,6 @@
               "null"
             ]
           },
-          "market": {
-            "type": "string",
-            "example": "US",
-            "description": "Market the specification is published for"
-          },
           "storedContentLevel": {
             "type": "number",
             "description": "Level stored in the database (1 to 5)"
@@ -6344,26 +6345,6 @@
               "null"
             ]
           },
-          "priceAmount": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "description": "The figure the source record states, in priceCurrency. Null when it states none."
-          },
-          "priceCurrency": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "priceType": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "starting_price | list_price | price_on_request"
-          },
           "acceleration0To100": {
             "type": [
               "number",
@@ -6424,7 +6405,6 @@
           "modelSlug",
           "year",
           "trim",
-          "market",
           "storedContentLevel",
           "contentLevel",
           "verificationStatus",
@@ -6451,18 +6431,13 @@
           },
           "skip": {
             "type": "number"
-          },
-          "priceFilterIgnored": {
-            "type": "boolean",
-            "description": "True when a price band was asked for and could not be applied, because no vehicle carries a price yet"
           }
         },
         "required": [
           "items",
           "total",
           "take",
-          "skip",
-          "priceFilterIgnored"
+          "skip"
         ]
       },
       "VehicleSource": {
@@ -6527,11 +6502,6 @@
               "null"
             ]
           },
-          "market": {
-            "type": "string",
-            "example": "US",
-            "description": "Market the specification is published for"
-          },
           "storedContentLevel": {
             "type": "number",
             "description": "Level stored in the database (1 to 5)"
@@ -6598,26 +6568,6 @@
               "null"
             ]
           },
-          "priceAmount": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "description": "The figure the source record states, in priceCurrency. Null when it states none."
-          },
-          "priceCurrency": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "priceType": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "starting_price | list_price | price_on_request"
-          },
           "acceleration0To100": {
             "type": [
               "number",
@@ -6647,7 +6597,6 @@
           "modelSlug",
           "year",
           "trim",
-          "market",
           "storedContentLevel",
           "contentLevel",
           "verificationStatus"

@@ -56,14 +56,11 @@ type Labels = {
   print: string;
   copied: string;
   best: string;
-  price: string;
-  priceUnavailable: string;
   garage: string;
   financed: string;
   actionNote: string;
   highlightHint: string;
   byMaker: string;
-  priceOnRequest: string;
   actions: string;
   sections: { identity: string; engine: string; dimensions: string };
   /* Field definitions travel as data, not as functions: this component runs in the
@@ -93,14 +90,11 @@ export function CompareBoard({
   /** The display state the page read from the database (order 027). */
   display?: DisplayState;
 }) {
-  /* Open on the cars that carry a published price: the catalogue's own order
-     starts with rows that have none, and three "price unavailable" columns make
-     the page look empty before a visitor has done anything. */
-  const [picked, setPicked] = useState<string[]>(() => {
-    const priced = items.filter((i) => i.price && !i.price.muted);
-    const pool = priced.length >= 3 ? priced : items;
-    return pool.slice(0, 3).map((i) => i.id);
-  });
+  /* Open on the first cars in the catalogue order. It used to open on the cars
+     that carried a published amount, so three "unavailable" columns did not greet
+     the visitor; nothing is priced any more (order 060 WP56), and the catalogue
+     order is the order the rest of the site prints. */
+  const [picked, setPicked] = useState<string[]>(() => items.slice(0, 3).map((i) => i.id));
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -238,15 +232,6 @@ export function CompareBoard({
                       ? `${labels.byMaker.replace('{make}', c.make)} ${c.year}`
                       : labels.byMaker.replace('{make}', c.make).replace(/,\s*$/, '')}
                   </bdi>
-                </p>
-                <p className="cmp-card-price">
-                  <b>
-                    {c.price == null
-                      ? labels.priceUnavailable
-                      : c.price.muted
-                        ? labels.priceOnRequest
-                        : c.price.text}
-                  </b>
                 </p>
                 <Link className="btn primary cmp-card-cta" href={`/${locale}/cars/${c.id}`}>
                   {labels.view}

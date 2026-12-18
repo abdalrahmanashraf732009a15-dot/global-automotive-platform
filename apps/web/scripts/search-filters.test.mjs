@@ -28,10 +28,7 @@ test('every filter is read from its own parameter', () => {
     body: 'coupe',
     fuel: 'Petrol',
     transmission: 'CVT',
-    currency: 'EGP',
-    priceMin: '400000',
-    priceMax: '900000',
-    sort: 'price-asc',
+    sort: 'year-desc',
     page: '3',
   });
   assert.deepEqual(filters, {
@@ -42,12 +39,16 @@ test('every filter is read from its own parameter', () => {
     body: 'coupe',
     fuel: 'petrol',
     transmission: 'cvt',
-    currency: 'EGP',
-    priceMin: '400000',
-    priceMax: '900000',
-    sort: 'price-asc',
+    sort: 'year-desc',
     page: 3,
   });
+});
+
+test('a retired price order falls back to the catalogue order instead of being refused', () => {
+  // Order 060 WP56: there is no price column to order by. A link that still asks
+  // for one lands on the order the catalogue has always used.
+  assert.equal(parseSearchFilters({ sort: 'price-asc' }).sort, 'make');
+  assert.equal(parseSearchFilters({ sort: 'price-desc' }).sort, 'make');
 });
 
 test('an Arabic query survives parsing exactly as it was typed', () => {
@@ -68,31 +69,28 @@ test('a value the API would refuse is dropped, not forwarded', () => {
     model: 'not a slug',
     year: '24',
     body: 'pickup truck', // a space is not a slug either
-    currency: 'egp',
-    priceMin: '-5',
-    priceMax: '12.5',
     sort: 'cheapest', // not an order the API knows
     page: '0',
   });
   assert.deepEqual(filters, EMPTY_SEARCH);
 });
 
-test('a price band without a currency is dropped, because a band needs a money', () => {
-  // The API refuses priceMin/priceMax without currency: 40,000 EGP and 40,000 EUR
-  // are not the same number. Dropping it here keeps a hand-edited URL from
-  // sending the page to a 400.
-  const filters = parseSearchFilters({ priceMin: '400000', priceMax: '900000' });
-  assert.equal(filters.priceMin, '');
-  assert.equal(filters.priceMax, '');
-  assert.equal(hasActiveFilters(filters), false);
-
-  const withCurrency = parseSearchFilters({
+test('a band, a currency and a market are dropped: one market, and nothing is priced', () => {
+  // Order 060 WP55/WP56: the site publishes one market and no amount, so a band has
+  // nothing to compare, a currency has nothing to name and a market has nothing to
+  // choose. A hand-edited URL that still carries them is read and dropped, so the
+  // page answers with the whole catalogue instead of failing.
+  const filters = parseSearchFilters({
     priceMin: '400000',
     priceMax: '900000',
     currency: 'EGP',
+    market: 'SA',
   });
-  assert.equal(withCurrency.priceMin, '400000');
-  assert.equal(withCurrency.priceMax, '900000');
+  assert.equal('priceMin' in filters, false);
+  assert.equal('priceMax' in filters, false);
+  assert.equal('currency' in filters, false);
+  assert.equal('market' in filters, false);
+  assert.equal(hasActiveFilters(filters), false);
 });
 
 test('an uppercase brand slug is folded to the lowercase the API takes', () => {
@@ -106,8 +104,8 @@ test('a page below one is page one, and a repeated parameter keeps its first val
 });
 
 test('the query string leaves the defaults out and keeps the order', () => {
-  const filters = { ...EMPTY_SEARCH, q: 'civic', make: 'honda', sort: 'price-asc', page: 2 };
-  assert.equal(toSearchParams(filters).toString(), 'q=civic&make=honda&sort=price-asc&page=2');
+  const filters = { ...EMPTY_SEARCH, q: 'civic', make: 'honda', sort: 'power-desc', page: 2 };
+  assert.equal(toSearchParams(filters).toString(), 'q=civic&make=honda&sort=power-desc&page=2');
   assert.equal(toSearchParams(EMPTY_SEARCH).toString(), '');
 });
 
@@ -130,7 +128,7 @@ test('an empty search is not an active one', () => {
   assert.equal(hasActiveFilters({ ...EMPTY_SEARCH, sort: 'power-desc' }), false);
   assert.equal(hasActiveFilters({ ...EMPTY_SEARCH, q: 'civic' }), true);
   assert.equal(hasActiveFilters({ ...EMPTY_SEARCH, make: 'honda' }), true);
-  assert.equal(hasActiveFilters({ ...EMPTY_SEARCH, priceMin: '0' }), true);
+  assert.equal(hasActiveFilters({ ...EMPTY_SEARCH, fuel: 'petrol' }), true);
 });
 
 test('the API request carries numbers as numbers and a skip that matches the page', () => {
@@ -138,26 +136,20 @@ test('the API request carries numbers as numbers and a skip that matches the pag
     ...EMPTY_SEARCH,
     q: 'civic',
     year: '2024',
-    currency: 'EGP',
-    priceMin: '400000',
-    priceMax: '900000',
     sort: 'year-desc',
     page: 3,
   };
   assert.deepEqual(apiQuery(filters), {
     q: 'civic',
     year: 2024,
-    currency: 'EGP',
-    priceMin: 400000,
-    priceMax: 900000,
     sort: 'year-desc',
     take: PAGE_SIZE,
     skip: PAGE_SIZE * 2,
   });
 });
 
-test('the request never carries a band without its currency', () => {
-  const filters = { ...EMPTY_SEARCH, priceMin: '400000', priceMax: '900000' };
+test('the request carries no band, no currency and no market at all', () => {
+  const filters = { ...EMPTY_SEARCH, priceMin: '400000', priceMax: '900000', currency: 'EGP' };
   assert.deepEqual(apiQuery(filters), { sort: 'make', take: PAGE_SIZE, skip: 0 });
 });
 

@@ -4,6 +4,7 @@ import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
+import { MARKET } from '@/lib/market';
 import { ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -39,9 +40,6 @@ type CarRow = {
   acceleration_0_100_s: number | null;
   drivetrain: string | null;
   fuel_type: string | null;
-  price: number | null;
-  price_currency: string | null;
-  price_type: string | null;
   image: string | null;
 };
 
@@ -77,20 +75,6 @@ function topMarques(cars: CarRow[], slots: number): string[] {
  * broken image, and never another car's frame. */
 function photoOf(car: CarRow, display: DisplayState) {
   return carPhoto(car.image, display);
-}
-
-/* The price is the market's own figure with its own currency beside it, exactly
- * as the record publishes it: never converted, never stripped of its currency,
- * never a bare number. A car that asks for a quote says so; a car with no price
- * published keeps the dash. */
-function priceOf(car: CarRow): { text: string; muted: boolean } | null {
-  if (car.price_type === 'price_on_request') return { text: 'price_on_request', muted: true };
-  const priced = car.price_type === 'starting_price' || car.price_type === 'list_price';
-  if (!priced || car.price == null || !car.price_currency) return null;
-  return {
-    text: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(car.price)} ${car.price_currency}`,
-    muted: false,
-  };
 }
 
 /* The four cards the frame draws are deliberately varied: a low sports body, a
@@ -132,10 +116,9 @@ function pickFeatured(cars: CarRow[], slots: number): CarRow[] {
         (!uniqueMarque || !marques.has(c.make)) &&
         (!uniqueShape || !bodies.has(bodyKey(c))),
     );
-    /* Within a shape the row prefers the market the other cards are priced in,
-       but never at the cost of the variety: a shape only another market holds
-       is still taken, and shows its own currency. */
-    const hit = pool.find((c) => c.price_currency === 'EGP') ?? pool[0];
+    /* Within a shape the row prefers the Egyptian record, but never at the cost
+       of the variety: a shape only another market holds is still taken. */
+    const hit = pool.find((c) => c.market === MARKET) ?? pool[0];
     if (!hit) return false;
     chosen.push(hit);
     marques.add(hit.make);
@@ -176,7 +159,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   const brands = topMarques(CARS, 8);
   const bodies = [...new Set(CARS.map((c) => c.body).filter(Boolean))];
-  const markets = [...new Set(CARS.map((c) => c.market).filter(Boolean))];
 
   /* The frame's band is one row of four cards, chosen for variety; the rest of
      the catalogue sits behind View All. */
@@ -190,7 +172,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     drive: car.drivetrain ?? null,
     engine: car.engine?.name ?? null,
     fuel: car.fuel_type ?? null,
-    price: priceOf(car),
   }));
 
   return (
@@ -235,9 +216,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p className="lede">{ui('heroLede')}</p>
 
             {/* The search the frame puts under the copy: one field for what the
-                visitor types, then category, price and region, then the button.
-                It is a plain GET form to /cars, so it works without JavaScript
-                and every filter it offers is one the catalogue can apply. */}
+                visitor types and one for the body, then the button. It is a plain
+                GET form to /cars, so it works without JavaScript and every filter
+                it offers is one the catalogue can apply. It offers no price and no
+                region (order 060 WP55/WP56): the site publishes one market and no
+                amount, so neither control could narrow anything. */}
             <form
               className="hero-search"
               action={`/${locale}/cars`}
@@ -281,26 +264,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                     {bodies.map((b) => (
                       <option key={b} value={b}>
                         {b}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="hs-field">
-                  <span className="sr-only">{ui('searchPrice')}</span>
-                  <select name="price" defaultValue="">
-                    <option value="">{ui('searchPrice')}</option>
-                    <option value="under-50">{ui('priceUnder50')}</option>
-                    <option value="50-100">{ui('price50to100')}</option>
-                    <option value="over-100">{ui('price100plus')}</option>
-                  </select>
-                </label>
-                <label className="hs-field">
-                  <span className="sr-only">{ui('searchRegion')}</span>
-                  <select name="market" defaultValue="">
-                    <option value="">{ui('searchRegion')}</option>
-                    {markets.map((m) => (
-                      <option key={m} value={m}>
-                        {m}
                       </option>
                     ))}
                   </select>
@@ -491,7 +454,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             zeroToHundred: ui('specZeroToHundred'),
             unitSeconds: ui('unitSeconds'),
             dash: ui('notAvailable'),
-            priceOnRequest: ui('priceOnRequest'),
           }}
         />
       ) : null}

@@ -44,15 +44,12 @@
     "brandSearch": "ابحث عن ماركة",
     "yearFrom": "من",
     "yearTo": "إلى",
-    "priceMin": "أقل سعر",
-    "priceMax": "أعلى سعر",
     "yearTitle": "السنة",
-    "priceTitle": "نطاق السعر",
     "bodyTitle": "نوع الجسم / الفئة"
   },
   "search": {
     "title": "بحث متقدم",
-    "lead": "ابحث في الكتالوج بالكلمة أو بالفلاتر: الماركة والموديل والسنة والسعر ونوع الهيكل والوقود وناقل الحركة.",
+    "lead": "ابحث في الكتالوج بالكلمة أو بالفلاتر: الماركة والموديل والسنة ونوع الهيكل والوقود وناقل الحركة.",
     "crumbHome": "الرئيسية",
     "formLabel": "فلاتر البحث",
     "queryLabel": "كلمة البحث",
@@ -63,14 +60,8 @@
     "anyFuel": "كل أنواع الوقود",
     "transmissionLabel": "ناقل الحركة",
     "anyTransmission": "كل النواقل",
-    "priceLabel": "أقل سعر",
-    "priceMin": "مثال: 400000",
-    "priceMaxLabel": "أعلى سعر",
-    "priceMax": "مثال: 900000",
     "currencyLabel": "عملة السعر",
     "anyCurrency": "كل العملات",
-    "sortPriceAsc": "الأرخص أولًا",
-    "sortPriceDesc": "الأغلى أولًا",
     "idleCount": "لم يُطلب بحث بعد.",
     "idleTitle": "ابدأ بكلمة أو بفلتر",
     "idleBody": "اكتب اسم ماركة أو موديل، أو اختر من الفلاتر، ثم اضغط بحث. اللينك بعد البحث يحتفظ بالفلاتر والترتيب والصفحة، فيمكن مشاركته."
@@ -99,7 +90,6 @@
     "compare": "أضف للمقارنة",
     "customize": "خصّصها في استوديو 3⁦D⁩",
     "similar": "سيارات مشابهة",
-    "priceLabel": "السعر",
     "year": "السنة",
     "body": "الشكل",
     "trim": "الفئة",
@@ -118,7 +108,6 @@
     "weight": "الوزن",
     "performance": "الأداء ومجموعة الحركة",
     "railLabel": "السعر والإجراءات",
-    "priceNote": "تُطبَّق الضرائب والرسوم المحلية.",
     "garageNote": "تُفتح مساحتي في مرحلة لاحقة.",
     "compareNote": "إضافة السيارة إلى لوحة المقارنة تُفتح في مرحلة لاحقة.",
     "dealersCta": "اعثر على وكلاء وورش",
@@ -266,21 +255,6 @@
           "value": "غير متوفر"
         }
       ],
-      "costTitle": "التكلفة والدفع",
-      "cost": [
-        {
-          "label": "سعر الأساس",
-          "value": "غير متوفر"
-        },
-        {
-          "label": "التعديلات",
-          "value": "غير متوفر"
-        },
-        {
-          "label": "الإجمالي",
-          "value": "غير متوفر"
-        }
-      ],
       "save": "احفظ في مرآبي",
       "workshop": "ابحث عن ورشة وقطع"
     },
@@ -297,7 +271,7 @@
       "lang": "AR",
       "newProject": "مشروع جديد",
       "example": "بيانات مثال",
-      "tagline": "منصة السيارات العالمية",
+      "tagline": "VISION",
       "community": "المجتمع"
     },
     "stage": {
@@ -740,7 +714,7 @@
       "login": "تسجيل الدخول",
       "signup": "إنشاء حساب",
       "search": "بحث",
-      "tagline": "منصة السيارات العالمية",
+      "tagline": "VISION",
       "community": "المجتمع"
     },
     "langShort": "AR",
@@ -1016,11 +990,9 @@
       "vehiclesTitle": "سيارات متاحة في هذا السوق",
       "allCars": "عرض الكل",
       "missingPhoto": "الصورة غير متاحة بعد",
-      "priceUnavailable": "السعر غير متاح",
       "emptyBody": "لا توجد أسواق منشورة بعد.",
       "availableNow": "الأسواق المتاحة حاليًا",
       "expansionNote": "تغطية الأسواق تتوسع تدريجيًا، وستُضاف أسواق جديدة بعد تجهيز بياناتها والتحقق منها.",
-      "priceOnRequest": "السعر عند الطلب",
       "countryLabel": "الدولة",
       "zoneLabel": "المنطقة",
       "zone_europe": "أوروبا",
@@ -1299,14 +1271,9 @@
     "searchLabel": "ابحث عن سيارة",
     "searchMake": "الماركة",
     "searchBody": "نوع الهيكل",
-    "searchPrice": "السعر",
     "searchSubmit": "بحث",
     "anyMake": "كل الماركات",
     "anyBody": "كل الفئات",
-    "anyPrice": "كل الأسعار",
-    "priceUnder50": "أقل من 50 ألف",
-    "price50to100": "50 إلى 100 ألف",
-    "price100plus": "أكثر من 100 ألف",
     "ctaExplore": "استكشف السيارات",
     "ctaDiscover": "تعرّف على ⁦VISION⁩",
     "statModels": "موديل موثق",
@@ -1321,7 +1288,6 @@
     "featuredLuxury": "فاخرة",
     "featuredSports": "رياضية",
     "viewDetails": "عرض التفاصيل",
-    "priceUnavailable": "السعر غير متاح",
     "noImage": "صورة هذه السيارة غير متاحة بعد",
     "filtersTitle": "الفلاتر",
     "filterYear": "السنة",
@@ -1379,7 +1345,6 @@
     "brandsLead": "مصنّعون عالميون وماركات مخصّصة حصرية",
     "featuredViewAll": "عرض الكل",
     "notAvailable": "غير متوفر",
-    "priceNote": "لا يوجد سعر مسجَّل لأي سيارة بعد، لذلك لا يمكن لفلتر السعر أن يضيّق القائمة.",
     "regionUS": "الولايات المتحدة",
     "regionEU": "أوروبا",
     "unitHp": "حصان",
@@ -1404,8 +1369,7 @@
     "statBrandsValue": "45+",
     "statWorkshopsValue": "250+",
     "statWorkshops": "ورشة",
-    "demoNote": "الأرقام أسفل البحث نصّ عرضي. والسيارات بلا صورة مرخّصة تظهر بمكان فارغ.",
-    "priceOnRequest": "السعر عند الطلب",
+    "demoNote": "الأرقام في الشريط أسفل البحث نصّ عرضي لهذه المعاينة، وصور السيارات رسوم توضيحية وليست صوراً فوتوغرافية.",
     "showMore": "+ عرض المزيد",
     "showLess": "- عرض أقل",
     "search": "بحث"
@@ -1430,7 +1394,6 @@
     "print": "تصدير المقارنة (⁦PDF⁩)",
     "copied": "تم نسخ الرابط",
     "best": "الأفضل",
-    "price": "السعر",
     "actions": "إجراءات",
     "performanceEngine": "الأداء والمحرك",
     "dimensionsWeight": "الأبعاد والوزن",
@@ -1488,19 +1451,6 @@
       "الإضاءة: حزمة نيون سماوي",
       "الداخلية: ألكانتارا وأزرق متباين"
     ],
-    "costTitle": "التكلفة والدفع",
-    "costRows": [
-      {
-        "label": "السيارة الأساسية",
-        "value": "$145,000"
-      },
-      {
-        "label": "التعديلات",
-        "value": "$18,400"
-      }
-    ],
-    "costTotal": "إجمالي البناء",
-    "costTotalValue": "$163,400 USD",
     "saveBuild": "احفظ البناء في مرآبي",
     "findWorkshop": "ابحث عن ورشة واطلب القطع",
     "customTitle": "استوديو التخصيص",
@@ -1538,21 +1488,18 @@
       {
         "name": "V-Spec 21\"",
         "material": "كربون مطروق",
-        "price": "$4,800",
         "on": true,
         "image": "wheel-vspec.webp"
       },
       {
         "name": "Aero Blade 20\"",
         "material": "تيتانيوم",
-        "price": "$3,500",
         "on": false,
         "image": "wheel-aeroblade.webp"
       },
       {
         "name": "Track-X 21\"",
         "material": "خفيف",
-        "price": "$4,200",
         "on": false,
         "image": "wheel-trackx.webp"
       }
@@ -1561,22 +1508,18 @@
     "aero": [
       {
         "name": "سبليتر أمامي كربون",
-        "price": "$2,200",
         "on": true
       },
       {
         "name": "جناح خلفي متحرك (كربون)",
-        "price": "$3,800",
         "on": true
       },
       {
         "name": "جوانب وناشر خلفي",
-        "price": "$2,600",
         "on": true
       },
       {
         "name": "كبوت كربون مهوّى",
-        "price": "$3,100",
         "on": false
       }
     ],

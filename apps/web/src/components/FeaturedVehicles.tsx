@@ -11,9 +11,10 @@ import { VehiclePhoto, type PhotoSlot } from './VehiclePhoto';
  *
  * A card carries four things and no more: the picture, the name, one row of
  * three outlined chips (power, the 0-100 time, then the drive or engine), and a
- * slot at the bottom that holds the price and turns into a full-width button on
- * hover. There is no status chip, no model year, no rating and no by-line: the
- * frame does not draw them, and adding one is designing instead of matching.
+ * full-width button where the slot under it used to hold an amount (order 060
+ * WP56: nothing is priced, so the button takes the slot). There is no status chip,
+ * no model year, no rating and no by-line: the frame does not draw them, and
+ * adding one is designing instead of matching.
  *
  * A figure the record does not hold prints a dash in the same chip, so the row
  * never reflows and nothing is invented to fill it.
@@ -30,23 +31,12 @@ export type FeaturedItem = {
   drive: string | null;
   engine: string | null;
   fuel: string | null;
-  /** Third chip, and the slot under it: the figure with its own currency, or the
-   *  words "Price on request" when the maker publishes no figure. */
-  price: { text: string; muted: boolean } | null;
 };
 
 const TAB_KEYS = ['all', 'supercars', 'suv', 'electric', 'luxury', 'sports'] as const;
 type TabKey = (typeof TAB_KEYS)[number];
 
 const DASH = '—';
-
-/** The figure a chip shows for a price: never the on-request marker, which is a
- *  sentence and belongs to the slot under the card where it fits. */
-function priceChip(item: FeaturedItem): string | null {
-  if (!item.price) return null;
-  if (item.price.text === 'price_on_request') return null;
-  return item.price.text;
-}
 
 /** The second chip: 0-100 when the record holds it, else the drive, the engine or
  *  the fuel, in that order, so it is never a bare dash while something is known. */
@@ -69,15 +59,12 @@ function chipFit(value: string | null | undefined, shown: string): string | null
   return trimmed;
 }
 
-/** The third chip: the price, or the next spec the row has not already shown. */
+/** The third chip: the next spec the row has not already shown. */
 function thirdChip(item: FeaturedItem, labels: Record<string, string>): string {
-  const price = priceChip(item);
-  if (price) return price;
   const shown = specChip(item, labels);
   /* Shortest first, so the three chips stay on one line: a long spec would wrap
-     the row, drop the price slot under it and break the four cards' shared
-     baseline. The chip still carries a real field from the record, never a
-     shortened or invented one. */
+     the row and break the four cards' shared baseline. The chip still carries a
+     real field from the record, never a shortened or invented one. */
   const fits = [item.engine, item.fuel, item.drive]
     .map((v) => chipFit(v, shown))
     .filter((v): v is string => Boolean(v))
@@ -251,16 +238,6 @@ export function FeaturedVehicles({
                     </li>
                   </ul>
                   <div className="vehcard-slot">
-                    <p
-                      className={`vehcard-price${v.price && !v.price.muted ? '' : ' is-dash'}`}
-                      dir="ltr"
-                    >
-                      {!v.price
-                        ? labels.priceOnRequest
-                        : v.price.text === 'price_on_request'
-                          ? labels.priceOnRequest
-                          : v.price.text}
-                    </p>
                     <Link prefetch={false} className="vehcard-cta" href={`/${locale}/cars/${v.id}`}>
                       {labels.viewDetails}
                     </Link>

@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { DealersBrowser } from '@/components/DealersBrowser';
 import { DealerFlow } from '@/components/DealerFlow';
 import { DEALERS } from '@/lib/dealers';
+import { FEATURES } from '@/lib/features';
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
@@ -37,6 +39,10 @@ export async function generateMetadata({
  * drawn, and the count is the number of rows that pass the filters.
  */
 export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  /* Hidden, not deleted (order 060 WP57): with FEATURES.DEALERS off the address
+     answers 404, the dealer records and both components stay in the build for the
+     phase that turns it back on, and no link points here. */
+  if (!FEATURES.DEALERS) notFound();
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('pages.dealers');

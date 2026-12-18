@@ -95,7 +95,10 @@ test.describe('catalogue-3d: the credit and the model files', () => {
       );
       console.log(`local model path for ${sample}: ${direct.status()}`);
 
-      const failures = models.filter((m) => m.status !== 200);
+      /* A 3xx is not a missing file: the dataset host answers 302 to its CDN and the
+       browser follows it, which is how the model loads at all. What this guards is a
+       request that ends in 4xx or 5xx - the 404 the /models/https://… path produced. */
+      const failures = models.filter((m) => m.status >= 400);
       for (const m of models.slice(0, 5)) console.log(`model response ${m.status} ${m.url}`);
       expect(failures, `non-200 model files: ${JSON.stringify(failures)}`).toEqual([]);
     });
@@ -119,7 +122,9 @@ test.describe('catalogue-3d: the credit and the model files', () => {
 
     await shot(page, `studio-${STUDIO_MODEL}`);
 
-    const failures = models.filter((m) => m.status !== 200);
+    /* Same rule as the catalogue half: a redirect is how the dataset host serves the
+       file, and a 4xx/5xx is the failure this guards. */
+    const failures = models.filter((m) => m.status >= 400);
     for (const m of models.slice(0, 5)) console.log(`studio model response ${m.status} ${m.url}`);
     expect(failures, `non-200 model files: ${JSON.stringify(failures)}`).toEqual([]);
   });

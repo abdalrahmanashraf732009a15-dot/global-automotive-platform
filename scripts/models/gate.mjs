@@ -121,6 +121,17 @@ const NOT_REALISTIC = [
 /** Below this a car cannot carry the surface and panel gaps a catalogue card needs. */
 const REALISM_TRIANGLE_FLOOR = 20000;
 
+/**
+ * At or above this, the mesh outranks its tag (owner's rule, 18 Dec 2026).
+ *
+ * Seven models carry a "low poly" tag from their author while the mesh runs from 160k to
+ * 634k triangles: the tag is wrong and the mesh is the truth. So a low-poly, print or
+ * scale-model marker is a hard rejection only while the mesh is also light - under this
+ * ceiling. A heavy mesh is judged on itself, and the visual review still has to happen
+ * before anything is accepted.
+ */
+const REALISM_MARKER_CEILING = 100000;
+
 /** Does the listing or the mesh say the car has been modified? */
 export function stockVerdict(metadata, inspection) {
   const haystacks = [
@@ -141,8 +152,25 @@ export function stockVerdict(metadata, inspection) {
   return { ok: true, reason: null };
 }
 
-/** Does anything say this is not a car that reads as real? */
+/**
+ * Does anything say this is not a car that reads as real?
+ *
+ * The mesh decides, the tag advises (owner's rule, 18 Dec 2026). A file under the triangle
+ * floor is rejected on its own weight. A low-poly, print or scale-model marker is a hard
+ * rejection only while the mesh is under the marker ceiling; a heavy mesh carries its own
+ * evidence and goes to the visual review like any other. A marker with no inspected file
+ * is not a rejection on its own - the review is what settles it.
+ */
 export function realismVerdict(metadata, inspection) {
+  const triangles = inspection?.ok ? (inspection.triangles ?? 0) : 0;
+
+  if (triangles > 0 && triangles < REALISM_TRIANGLE_FLOOR) {
+    return {
+      ok: false,
+      reason: `${triangles} triangles is below the ${REALISM_TRIANGLE_FLOOR} a car needs to read as real`,
+    };
+  }
+
   const haystacks = [
     ['title', metadata?.title ?? ''],
     ['tags', Array.isArray(metadata?.tags) ? metadata.tags.join(' ') : ''],
@@ -150,14 +178,20 @@ export function realismVerdict(metadata, inspection) {
   for (const [where, text] of haystacks) {
     for (const { re, why } of NOT_REALISTIC) {
       const hit = text.match(re);
-      if (hit) return { ok: false, reason: `${why} found in ${where}: "${hit[0]}"` };
+      if (!hit) continue;
+      if (triangles >= REALISM_MARKER_CEILING) {
+        /* The tag says toy, the mesh says otherwise: the mesh wins, and the review decides. */
+        continue;
+      }
+      return {
+        ok: false,
+        reason: `${why} found in ${where}: "${hit[0]}"${
+          triangles > 0
+            ? `, and the mesh is light at ${triangles} triangles`
+            : ' (no file inspected, so the review decides)'
+        }`,
+      };
     }
-  }
-  if (inspection?.ok && inspection.triangles > 0 && inspection.triangles < REALISM_TRIANGLE_FLOOR) {
-    return {
-      ok: false,
-      reason: `${inspection.triangles} triangles is below the ${REALISM_TRIANGLE_FLOOR} a car needs to read as real`,
-    };
   }
   return { ok: true, reason: null };
 }

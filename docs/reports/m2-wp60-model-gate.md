@@ -307,3 +307,32 @@ The manifest still lists six assets - `coupe`, `suv`, `test_sport_001`, `test_su
 `wheel-aero`, `wheel-spoke` - and those are the studio's own geometry, not catalogue models,
 which is why the catalogue count and the manifest's catalogue count are both zero rather
 than the manifest being empty.
+
+## The mesh decides, the tag advises (18 Dec 2026)
+
+The owner found the case the rule was missing: seven models carry a "low poly" tag from
+their author while the mesh itself runs from 160,000 to 634,000 triangles. The tag is wrong
+and the mesh is the truth, so a tag cannot be the verdict.
+
+`realismVerdict` now works in this order:
+
+1. **Weight first.** A file under 20,000 triangles is rejected on its own weight - that is
+   a block-out, not a car.
+2. **Then the marker, but only against a light mesh.** A low-poly, print or scale-model
+   marker (low poly, lowpoly, block-out, voxel, cartoon, toy, 1:24 and friends, STL,
+   printable) is a hard rejection only while the mesh is also under 100,000 triangles. That
+   ceiling is written in the code as `REALISM_MARKER_CEILING`.
+3. **A heavy mesh outranks its tag.** At or above the ceiling the marker is recorded but
+   does not reject: the model goes to the visual review like any other, and the review is
+   still mandatory before acceptance.
+4. **No file, no verdict from a tag.** A marker with no inspected file does not reject on
+   its own; the review decides.
+
+Three tests pin it: a lowpoly tag with 500,000 triangles passes, a lowpoly tag with 12,000
+rejects, and a 1:24 print marker rejects at 73,016 triangles but passes at 180,000. The gate
+suite is 23 tests.
+
+The same rule read against the 113-model catalogue manifest: before this change one model
+was rejected - the Jeep Compass whose title says "Lowpoly" at 334,688 triangles. Under the
+new rule that tag no longer rejects, and the count is 0 of 113 on metadata alone. The
+visual review is what will decide the heavy ones, which is where that judgement belongs.

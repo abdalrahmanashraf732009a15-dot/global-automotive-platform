@@ -407,3 +407,36 @@ test('a factory fast variant is not a modification, but a race variant is', () =
   );
   assert.equal(clubsport.ok, false, 'a Clubsport is a race car');
 });
+
+test('a lowpoly tag on a heavy mesh does not reject: the mesh outranks the tag', () => {
+  const v = realismVerdict(
+    { title: 'BMW 3 Series Low Poly', tags: ['low poly'] },
+    { ok: true, triangles: 500000 },
+  );
+  assert.equal(v.ok, true, 'a 500k-triangle mesh is not a toy whatever its tag says');
+});
+
+test('a lowpoly tag on a light mesh rejects', () => {
+  const v = realismVerdict(
+    { title: 'BMW 3 Series Low Poly', tags: ['low poly'] },
+    { ok: true, triangles: 12000 },
+  );
+  assert.equal(v.ok, false, 'a 12k-triangle mesh is a block-out');
+});
+
+test('a print or scale-model marker on a light mesh rejects, and on a heavy one does not', () => {
+  const light = realismVerdict(
+    { title: 'Renault 12 1:24', tags: ['3d print'] },
+    { ok: true, triangles: 73016 },
+  );
+  assert.equal(light.ok, false);
+  const heavy = realismVerdict(
+    { title: 'Renault 12 1:24', tags: ['3d print'] },
+    { ok: true, triangles: 180000 },
+  );
+  assert.equal(
+    heavy.ok,
+    true,
+    'a heavy mesh is judged on itself, and still needs the visual review',
+  );
+});

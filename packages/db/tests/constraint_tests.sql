@@ -2,8 +2,8 @@
 -- v1.3.1 (test content unchanged since v1.2). Seeds minimal valid data, then proves each constraint REJECTS bad data and accepts good data.
 -- Output: table test_results (name, expected, passed). All rows must show passed = true.
 -- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus the rows two
--- tests insert directly (the partial-index test and the 0026 status-trail test). This file has 156
--- such calls, so 158 rows: grepping for the three helpers finds 156 calls and not 158 rows.
+-- tests insert directly (the partial-index test and the 0026 status-trail test). This file has 160
+-- such calls, so 162 rows: grepping for the three helpers finds 156 calls and not 158 rows.
 
 CREATE TABLE test_results (name text, expected text, passed boolean, reason text);
 
@@ -933,5 +933,19 @@ SELECT '0026: a status change on a manufacturer appends one row to verification_
 FROM verification_audit
 WHERE table_name = 'manufacturers'
   AND record_id = '30000000-0000-0000-0000-000000000011';
+
+-- 0041: the figures a configuration carries are ranges, and NULL still means "the record states none".
+SELECT expect_accept('0041: a configuration states its seats, doors and top speed',
+ $$UPDATE vehicle_configurations SET seats = 5, doors = 4, top_speed_kmh = 231
+   WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
+SELECT expect_reject('0041: a seat count of zero is refused',
+ $$UPDATE vehicle_configurations SET seats = 0
+   WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
+SELECT expect_reject('0041: a door count above six is refused',
+ $$UPDATE vehicle_configurations SET doors = 7
+   WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
+SELECT expect_reject('0041: a top speed of 900 km/h is refused',
+ $$UPDATE vehicle_configurations SET top_speed_kmh = 900
+   WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
 
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

@@ -11,16 +11,15 @@
  *  order, a page below one is page one, and a brand that is not a lowercase slug
  *  is no brand at all. Nothing here invents a value the visitor did not give, and
  *  nothing here fills a gap the record does not carry.
+ *
+ *  There is no price band, no currency and no price order (order 060 WP55/WP56).
+ *  The catalogue publishes one market's records and no amount, so a band would have
+ *  nothing to compare, a currency would have nothing to name, and an order by price
+ *  would sort a column that is not there. A URL that still carries one of them is
+ *  read and dropped here, so the page answers instead of failing.
  */
 
-export const SEARCH_SORTS = [
-  'make',
-  'year-desc',
-  'year-asc',
-  'price-asc',
-  'price-desc',
-  'power-desc',
-] as const;
+export const SEARCH_SORTS = ['make', 'year-desc', 'year-asc', 'power-desc'] as const;
 export type SearchSort = (typeof SEARCH_SORTS)[number];
 
 export interface SearchFilters {
@@ -31,9 +30,6 @@ export interface SearchFilters {
   body: string;
   fuel: string;
   transmission: string;
-  currency: string;
-  priceMin: string;
-  priceMax: string;
   sort: SearchSort;
   page: number;
 }
@@ -49,9 +45,6 @@ export const EMPTY_SEARCH: SearchFilters = {
   body: '',
   fuel: '',
   transmission: '',
-  currency: '',
-  priceMin: '',
-  priceMax: '',
   sort: 'make',
   page: 1,
 };
@@ -61,8 +54,6 @@ export const MAX_QUERY = 64;
 
 const SLUG = /^[a-z0-9-]{1,64}$/;
 const YEAR = /^(19|20)\d{2}$/;
-const CURRENCY = /^[A-Z]{3}$/;
-const AMOUNT = /^\d{1,9}$/;
 const MAX_PAGE = 1000;
 
 type Raw = Record<string, string | string[] | undefined>;
@@ -86,12 +77,6 @@ function matching(value: string | string[] | undefined, pattern: RegExp, max: nu
 export function parseSearchFilters(raw: Raw): SearchFilters {
   const sort = text(raw.sort, 16);
   const page = Number.parseInt(text(raw.page, 6), 10);
-  const currency = matching(raw.currency, CURRENCY, 3);
-  /* A price band is a band inside one currency: amounts are per market in their own
-     money, so "40,000 to 90,000" means nothing until it says which money. The API
-     refuses the band without a currency, and this drops it here for the same
-     reason, so a hand-edited URL can never send the page to a 400. */
-  const band = currency !== '';
   return {
     q: text(raw.q, MAX_QUERY),
     make: slug(raw.make),
@@ -103,9 +88,6 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
        takes them: trimmed, lowercased, at the API's own 32-character limit. */
     fuel: text(raw.fuel, 32).toLowerCase(),
     transmission: text(raw.transmission, 32).toLowerCase(),
-    currency,
-    priceMin: band ? matching(raw.priceMin, AMOUNT, 9) : '',
-    priceMax: band ? matching(raw.priceMax, AMOUNT, 9) : '',
     sort: (SEARCH_SORTS as readonly string[]).includes(sort) ? (sort as SearchSort) : 'make',
     page: Number.isFinite(page) && page >= 1 ? Math.min(page, MAX_PAGE) : 1,
   };
@@ -122,9 +104,6 @@ export function toSearchParams(filters: SearchFilters): URLSearchParams {
   if (filters.body) params.set('body', filters.body);
   if (filters.fuel) params.set('fuel', filters.fuel);
   if (filters.transmission) params.set('transmission', filters.transmission);
-  if (filters.currency) params.set('currency', filters.currency);
-  if (filters.priceMin) params.set('priceMin', filters.priceMin);
-  if (filters.priceMax) params.set('priceMax', filters.priceMax);
   if (filters.sort !== 'make') params.set('sort', filters.sort);
   if (filters.page > 1) params.set('page', String(filters.page));
   return params;
@@ -151,10 +130,7 @@ export function hasActiveFilters(filters: SearchFilters): boolean {
     filters.year ||
     filters.body ||
     filters.fuel ||
-    filters.transmission ||
-    filters.currency ||
-    filters.priceMin ||
-    filters.priceMax,
+    filters.transmission,
   );
 }
 
@@ -168,9 +144,6 @@ export interface VehicleQuery {
   body?: string;
   fuel?: string;
   transmission?: string;
-  currency?: string;
-  priceMin?: number;
-  priceMax?: number;
   sort: SearchSort;
   take: number;
   skip: number;
@@ -185,12 +158,6 @@ export function apiQuery(filters: SearchFilters, take: number = PAGE_SIZE): Vehi
   if (filters.body) query.body = filters.body;
   if (filters.fuel) query.fuel = filters.fuel;
   if (filters.transmission) query.transmission = filters.transmission;
-  if (filters.currency) query.currency = filters.currency;
-  /* The band travels with its currency or not at all: the API refuses it alone. */
-  if (filters.currency) {
-    if (filters.priceMin) query.priceMin = Number(filters.priceMin);
-    if (filters.priceMax) query.priceMax = Number(filters.priceMax);
-  }
   return query;
 }
 

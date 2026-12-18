@@ -8,7 +8,14 @@ import test from 'node:test';
 import { inspectGlb } from './glb.mjs';
 import { blockedBrand } from './brand.mjs';
 import { licenceTypeAllowed, licenceVerdict } from './licence.mjs';
-import { evaluate, generationWindow, meshDefects, SCORE_THRESHOLD } from './gate.mjs';
+import {
+  evaluate,
+  generationWindow,
+  meshDefects,
+  realismVerdict,
+  SCORE_THRESHOLD,
+  stockVerdict,
+} from './gate.mjs';
 import { scoreCandidate } from './score.mjs';
 
 const CC0 = {
@@ -381,4 +388,22 @@ test('a plain stock car is not touched by the two new gates', () => {
     !out.reasons.some((r) => r.code === 'stock' || r.code === 'realism'),
     JSON.stringify(out.reasons),
   );
+});
+
+test('a factory fast variant is not a modification, but a race variant is', () => {
+  const gt4 = stockVerdict(
+    { title: '2020 Porsche 718 Cayman GT4', tags: [] },
+    { ok: true, nodeNames: [], materialNames: [] },
+  );
+  assert.equal(gt4.ok, true, 'a GT4 is a factory road car, not a modification');
+  const gt3r = stockVerdict(
+    { title: '2024 Porsche 992 GT3 R', tags: [] },
+    { ok: true, nodeNames: [], materialNames: [] },
+  );
+  assert.equal(gt3r.ok, false, 'a GT3 R is a race car');
+  const clubsport = stockVerdict(
+    { title: 'Porsche 718 GT4 RS Clubsport', tags: [] },
+    { ok: true, nodeNames: [], materialNames: [] },
+  );
+  assert.equal(clubsport.ok, false, 'a Clubsport is a race car');
 });

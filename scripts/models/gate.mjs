@@ -76,7 +76,8 @@ export function generationWindow({ modelYear, targetYear }) {
  * often shows up only in the geometry.
  *
  * Deliberately narrow: "spoiler" alone is stock on plenty of cars, so only the add-on
- * forms match; "cup" only matches as "cup car"; "sport" never matches at all.
+ * forms match; "sport" never matches at all; and a factory fast variant is not a
+ * modification, so "GT4" on its own passes while "GT3 R" and "GT4 RS Clubsport" do not.
  */
 const MODIFIED = [
   {
@@ -85,7 +86,7 @@ const MODIFIED = [
   },
   { re: /\b(roll ?cage|roll ?bar)\b/i, why: 'roll cage' },
   {
-    re: /\b(gt3|gt4|gte|gt500|lm ?gt|le ?mans|cup car|rally|time attack|drift ?car)\b/i,
+    re: /\b(gt3 ?r|gt4 ?rs|gt4 ?clubsport|clubsport|cup car|lm ?gt|le ?mans|race ?car|racecar|rally|time attack|drift ?car)\b/i,
     why: 'race or competition build',
   },
   { re: /\b(livery|sponsor(?:ed|ship)?|decal set)\b/i, why: 'race livery or sponsor marks' },

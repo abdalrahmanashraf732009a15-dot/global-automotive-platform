@@ -105,10 +105,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "top_speed_kph"
       ],
       "not_recorded": ["electrification", "drivetrain_code"],
       "measurement_definition": {
@@ -211,10 +208,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "top_speed_kph"
       ],
       "not_recorded": ["electrification", "drivetrain_code"],
       "measurement_definition": {
@@ -227,18 +221,5 @@
     }
   ],
   "needs_second_source": [],
-  "field_status": {
-    "price": {
-      "price_source_type": "distributor",
-      "distributor": "Abdul Latif Jameel (ALJ)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-      "status": "no price published on the source page when checked on 2026-12-04",
-      "price_min": null,
-      "price_max": null,
-      "price_currency": null
-    }
-  }
+  "field_status": {}
 }

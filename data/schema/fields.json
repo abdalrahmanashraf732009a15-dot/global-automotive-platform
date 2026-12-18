@@ -30,9 +30,6 @@
     "boot_capacity_l",
     "acceleration_0_100_kph_s",
     "top_speed_kph",
-    "model_year",
-    "price_min",
-    "price_max",
-    "price_currency"
+    "model_year"
   ]
 }

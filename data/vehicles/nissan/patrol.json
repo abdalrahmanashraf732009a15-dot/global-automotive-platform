@@ -154,26 +154,6 @@
             "agrees": true
           }
         },
-        "price_min": {
-          "value": 270999,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR270,999",
-          "unit": "SAR"
-        },
-        "price_max": {
-          "value": 270999,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR270,999",
-          "unit": "SAR"
-        },
-        "price_currency": {
-          "value": "SAR",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR270,999"
-        },
         "model_year": {
           "value": 2026,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -216,12 +196,9 @@
         "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
         "height_mm": "overall height",
         "wheelbase_mm": "wheelbase",
-        "fuel_tank_l": "published tank capacity for that body",
-        "price_min": "published price, lowest figure for that variant (single published price)",
-        "price_max": "published price, highest figure for that variant (single published price)"
+        "fuel_tank_l": "published tank capacity for that body"
       },
       "notes": [
-        "price as published for this grade on starting price: SAR 270,999",
         "merged with the row published as 'SE TITANIUM | SE TITANIUM +': same engine, transmission, drivetrain and dimensions"
       ],
       "trim_list": ["SE T2", "SE TITANIUM | SE TITANIUM +"],
@@ -400,26 +377,6 @@
             "agrees": true
           }
         },
-        "price_min": {
-          "value": 338999,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR338,999",
-          "unit": "SAR"
-        },
-        "price_max": {
-          "value": 338999,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR338,999",
-          "unit": "SAR"
-        },
-        "price_currency": {
-          "value": "SAR",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR338,999"
-        },
         "model_year": {
           "value": 2026,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -462,11 +419,9 @@
         "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
         "height_mm": "overall height",
         "wheelbase_mm": "wheelbase",
-        "fuel_tank_l": "published tank capacity for that body",
-        "price_min": "published price, lowest figure for that variant (single published price)",
-        "price_max": "published price, highest figure for that variant (single published price)"
+        "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": ["price as published for this grade on starting price: SAR 338,999"],
+      "notes": [],
       "trim_list": ["SE PLATINUM CITY"]
     },
     {
@@ -611,26 +566,6 @@
             "agrees": true
           }
         },
-        "price_min": {
-          "value": 307999,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR307,999",
-          "unit": "SAR"
-        },
-        "price_max": {
-          "value": 307999,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR307,999",
-          "unit": "SAR"
-        },
-        "price_currency": {
-          "value": "SAR",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR307,999"
-        },
         "model_year": {
           "value": 2026,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -673,12 +608,9 @@
         "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
         "height_mm": "overall height",
         "wheelbase_mm": "wheelbase",
-        "fuel_tank_l": "published tank capacity for that body",
-        "price_min": "published price, lowest figure for that variant (single published price)",
-        "price_max": "published price, highest figure for that variant (single published price)"
+        "fuel_tank_l": "published tank capacity for that body"
       },
       "notes": [
-        "price as published for this grade on starting price: SAR 307,999",
         "merged with the row published as 'LE T2': same engine, transmission, drivetrain and dimensions",
         "merged with the row published as 'LE TITANIUM | PRO-4X': same engine, transmission, drivetrain and dimensions",
         "merged with the row published as 'LE PLATINUM CITY': same engine, transmission, drivetrain and dimensions"
@@ -859,26 +791,6 @@
             "agrees": true
           }
         },
-        "price_min": {
-          "value": 380999,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR380,999",
-          "unit": "SAR"
-        },
-        "price_max": {
-          "value": 380999,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR380,999",
-          "unit": "SAR"
-        },
-        "price_currency": {
-          "value": "SAR",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR380,999"
-        },
         "model_year": {
           "value": 2026,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -921,11 +833,9 @@
         "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
         "height_mm": "overall height",
         "wheelbase_mm": "wheelbase",
-        "fuel_tank_l": "published tank capacity for that body",
-        "price_min": "published price, lowest figure for that variant (single published price)",
-        "price_max": "published price, highest figure for that variant (single published price)"
+        "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": ["price as published for this grade on starting price: SAR 380,999"],
+      "notes": [],
       "trim_list": ["LE TITANIUM+"]
     },
     {
@@ -1070,26 +980,6 @@
             "agrees": true
           }
         },
-        "price_min": {
-          "value": 450999,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR450,999",
-          "unit": "SAR"
-        },
-        "price_max": {
-          "value": 450999,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR450,999",
-          "unit": "SAR"
-        },
-        "price_currency": {
-          "value": "SAR",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR450,999"
-        },
         "model_year": {
           "value": 2026,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -1132,11 +1022,9 @@
         "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
         "height_mm": "overall height",
         "wheelbase_mm": "wheelbase",
-        "fuel_tank_l": "published tank capacity for that body",
-        "price_min": "published price, lowest figure for that variant (single published price)",
-        "price_max": "published price, highest figure for that variant (single published price)"
+        "fuel_tank_l": "published tank capacity for that body"
       },
-      "notes": ["price as published for this grade on starting price: SAR 450,999"],
+      "notes": [],
       "trim_list": ["NISMO"]
     }
   ],
@@ -1154,18 +1042,5 @@
       "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
     }
   ],
-  "field_status": {
-    "price": {
-      "price_source_type": "official_brand_site",
-      "distributor": "Nissan Saudi Arabia (en.nissan-saudiarabia.com)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-      "status": "no price published on the source page when checked on 2026-12-04",
-      "price_min": null,
-      "price_max": null,
-      "price_currency": null
-    }
-  }
+  "field_status": {}
 }

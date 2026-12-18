@@ -119,10 +119,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "top_speed_kph"
       ],
       "not_recorded": ["electrification"],
       "measurement_definition": {
@@ -267,10 +264,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "top_speed_kph"
       ],
       "not_recorded": ["electrification"],
       "measurement_definition": {
@@ -401,10 +395,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "top_speed_kph"
       ],
       "not_recorded": ["electrification"],
       "measurement_definition": {
@@ -415,28 +406,7 @@
       "notes": ["the page does not name this trim; no grade was invented"]
     }
   ],
-  "model_fields": {
-    "price_min": {
-      "value": 136861,
-      "currency": "SAR",
-      "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-      "trim": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A",
-      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-    },
-    "price_max": {
-      "value": 185161,
-      "currency": "SAR",
-      "evidence": "Montero Sport 2.4L Diesel 4WD 8AT Premium A 185,161 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-      "trim": "Montero Sport 2.4L Diesel 4WD 8AT Premium A",
-      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-    },
-    "price_currency": {
-      "value": "SAR",
-      "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-    },
-    "trims_priced": 8
-  },
+  "model_fields": {},
   "needs_second_source": [
     {
       "variant": "MODEL-LEVEL",
@@ -487,21 +457,7 @@
       "reason": "the same page publishes 70.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model"
     }
   ],
-  "field_status": {
-    "price": {
-      "price_source_type": "official_brand_site",
-      "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
-      "status": "published",
-      "price_min": 136861,
-      "price_max": 185161,
-      "price_currency": "SAR",
-      "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Montero Sport 2.4L Diesel 4WD 8AT Premium A 185,161 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
-    }
-  },
+  "field_status": {},
   "corrections": [
     {
       "field": "fuel_consumption_km_per_l",

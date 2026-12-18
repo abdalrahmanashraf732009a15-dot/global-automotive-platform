@@ -175,10 +175,7 @@
         "torque_rear_nm",
         "drivetrain_code",
         "wheelbase_mm",
-        "fuel_consumption_km_per_l",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "fuel_consumption_km_per_l"
       ],
       "measurement_definition": {
         "electrification": "whether the published powertrain includes an electric motor",

@@ -106,26 +106,6 @@
           "retrieved_at": "2026-12-04",
           "evidence": "Seating capacity 5"
         },
-        "price_min": {
-          "value": 89599,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR89,599",
-          "unit": "SAR"
-        },
-        "price_max": {
-          "value": 89599,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR89,599",
-          "unit": "SAR"
-        },
-        "price_currency": {
-          "value": "SAR",
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "retrieved_at": "2026-12-04",
-          "evidence": "Starting Price ; SAR89,599"
-        },
         "model_year": {
           "value": 2025,
           "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
@@ -169,12 +149,9 @@
         "length_mm": "overall length",
         "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
         "wheelbase_mm": "wheelbase",
-        "fuel_tank_l": "published tank capacity for that body",
-        "price_min": "published price, lowest figure for that variant (single published price)",
-        "price_max": "published price, highest figure for that variant (single published price)"
+        "fuel_tank_l": "published tank capacity for that body"
       },
       "notes": [
-        "price as published for this grade on starting price: SAR 89,599",
         "merged with the row published as 'SV+': same engine, transmission, drivetrain and dimensions",
         "merged with the row published as 'SL': same engine, transmission, drivetrain and dimensions"
       ],
@@ -221,18 +198,5 @@
       "reason": "power_ps is published but power_basis is not, so the figure cannot be compared"
     }
   ],
-  "field_status": {
-    "price": {
-      "price_source_type": "official_brand_site",
-      "distributor": "Nissan Saudi Arabia (en.nissan-saudiarabia.com)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-      "status": "no price published on the source page when checked on 2026-12-04",
-      "price_min": null,
-      "price_max": null,
-      "price_currency": null
-    }
-  }
+  "field_status": {}
 }

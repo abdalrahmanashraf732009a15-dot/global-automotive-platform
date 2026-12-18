@@ -44,7 +44,7 @@ Each model file has `variants[]` (the trims or engine versions the source page l
   The RAV4 hybrid rows used to carry 121 Nm, the rear motor figure, as the engine torque.
 - Every variant carries `measurement_definition`, a plain-language note per field, so two
   numbers measured differently are never compared.
-- `model_year`, `price_min`, `price_max`, `price_currency` are reserved for the commerce pass
+- `model_year` is reserved for the commerce pass; the catalogue carries no price at all
   and are empty wherever the page publishes nothing.
 - Two trims with an identical spec block on the page are collapsed into one row whose name
   lists both trims, instead of padding the variant count with rows that differ in nothing.

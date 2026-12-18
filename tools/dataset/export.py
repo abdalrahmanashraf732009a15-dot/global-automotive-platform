@@ -118,23 +118,14 @@ with open(out / "dataset-fields.csv", "w", newline="", encoding="utf-8-sig") as 
                 f = v["fields"].get(k)
                 if f:
                     w.writerow([m["make"], m["model"], m["market"], v["name"], k, f["value"], f.get("unit", ""), f["source_url"], f["retrieved_at"], f["evidence"]])
-        # D2: a model-level price is a published value too, so it gets its own Fields row with its
-        # own evidence, instead of existing only as a column on the model. The variant column says
-        # MODEL-LEVEL because the page ties the figure to the model, not to a spec block.
-        for k in ("price_min", "price_max"):
-            mf = m.get("model_fields", {}).get(k)
-            if not mf:
-                continue
-            w.writerow([m["make"], m["model"], m["market"], "MODEL-LEVEL", f"model_{k}", mf["value"], mf.get("currency", ""), m["sources"][0]["url"], m["sources"][0]["retrieved_at"], mf.get("evidence", "")])
 
 # 3. one row per variant, one column per field; a blank cell means NOT published on the source page
 with open(out / "dataset-variants.csv", "w", newline="", encoding="utf-8-sig") as fh:
     w = csv.writer(fh)
-    w.writerow(["make", "model", "market", "variant", "trim_list", "source_url", "retrieved_at"] + FIELDS + ["model_price_min", "model_price_max"])
+    w.writerow(["make", "model", "market", "variant", "trim_list", "source_url", "retrieved_at"] + FIELDS)
     for m in models:
         for v in m["variants"]:
-            mf = m.get("model_fields", {})
-            w.writerow([m["make"], m["model"], m["market"], v["name"], "; ".join(v.get("trim_list") or []), m["sources"][0]["url"], m["sources"][0]["retrieved_at"]] + [v["fields"][k]["value"] if k in v["fields"] else "" for k in FIELDS] + [mf.get("price_min", {}).get("value", ""), mf.get("price_max", {}).get("value", "")])
+            w.writerow([m["make"], m["model"], m["market"], v["name"], "; ".join(v.get("trim_list") or []), m["sources"][0]["url"], m["sources"][0]["retrieved_at"]] + [v["fields"][k]["value"] if k in v["fields"] else "" for k in FIELDS])
 
 # 4. coverage
 nv = sum(len(m["variants"]) for m in models)
@@ -279,18 +270,10 @@ try:
     vrows = [
         [m["make"], m["model"], m["market"], v["name"], m["sources"][0]["url"], m["sources"][0]["retrieved_at"]]
         + [v["fields"][k]["value"] if k in v["fields"] else None for k in FIELDS]
-        + [m.get("model_fields", {}).get("price_min", {}).get("value"), m.get("model_fields", {}).get("price_max", {}).get("value")]
         for m in models
         for v in m["variants"]
     ]
-    sheet("Variants", ["make", "model", "market", "variant", "source_url", "retrieved_at"] + FIELDS + ["model_price_min", "model_price_max"], vrows, {"variant": 40, "source_url": 60})
-    mrows = [
-        [m["make"], m["model"], m["market"], mf.get("price_min", {}).get("value"), mf.get("price_max", {}).get("value"), mf.get("price_currency", {}).get("value"), mf.get("trims_priced"), mf.get("price_min", {}).get("note")]
-        for m in models
-        for mf in [m.get("model_fields", {})]
-        if mf
-    ]
-    sheet("Model prices", ["make", "model", "market", "price_min", "price_max", "currency", "trims_priced", "note"], mrows, {"note": 70})
+    sheet("Variants", ["make", "model", "market", "variant", "source_url", "retrieved_at"] + FIELDS, vrows, {"variant": 40, "source_url": 60})
     frows = [
         [m["make"], m["model"], m["market"], v["name"], k, v["fields"][k]["value"], v["fields"][k].get("unit", ""), v["fields"][k]["source_url"], v["fields"][k]["retrieved_at"], v["fields"][k]["evidence"]]
         for m in models

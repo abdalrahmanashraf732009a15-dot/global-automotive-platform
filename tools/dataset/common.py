@@ -47,9 +47,6 @@ FIELDS = [
     "acceleration_0_100_kph_s",
     "top_speed_kph",
     "model_year",
-    "price_min",
-    "price_max",
-    "price_currency",
 ]
 
 # Plain-language definition per field and basis, written into every variant so a reader
@@ -66,8 +63,6 @@ DEFINITION = {
     "height_mm": "overall height",
     "wheelbase_mm": "wheelbase",
     "fuel_tank_l": "published tank capacity for that body",
-    "price_min": "published price, lowest figure for that variant",
-    "price_max": "published price, highest figure for that variant",
     "electrification": "whether the published powertrain includes an electric motor",
     "transmission_code": "controlled value of the published transmission",
     "drivetrain_code": "controlled value of the published drivetrain",

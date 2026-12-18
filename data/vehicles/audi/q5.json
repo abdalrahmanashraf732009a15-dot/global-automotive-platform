@@ -157,10 +157,7 @@
         "boot_capacity_l": "Not listed.",
         "seats": "Not listed.",
         "fuel_tank_l": "Not listed.",
-        "fuel_consumption_km_per_l": "Not listed.",
-        "price_min": "No price in this document.",
-        "price_max": "No price in this document.",
-        "price_currency": "No price in this document."
+        "fuel_consumption_km_per_l": "Not listed."
       },
       "measurement_definition": "Values as printed in the brochure's Technical specifications section, page 5. Single column, so no column mapping was needed; no conversion applied.",
       "notes": "The brochure prints no trim designation (no 40 TFSI or similar) and no dimensions, so the row is recorded under the model name only and the missing fields are listed rather than filled from another source.",

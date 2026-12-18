@@ -89,10 +89,7 @@
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
         "top_speed_kph",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "model_year"
       ],
       "not_recorded": ["electrification", "drivetrain_code"],
       "measurement_definition": {
@@ -115,18 +112,6 @@
       "checked_at": "2026-12-04",
       "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
       "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-    },
-    "price": {
-      "price_source_type": "distributor",
-      "distributor": "Abdul Latif Jameel (ALJ)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-      "status": "no price published on the source page when checked on 2026-12-04",
-      "price_min": null,
-      "price_max": null,
-      "price_currency": null
     }
   },
   "needs_second_source": []

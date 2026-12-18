@@ -152,10 +152,7 @@
             "wheelbase_mm",
             "fuel_consumption_km_per_l",
             "kerb_weight_kg",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "measurement_definition": {
             "power_ps": "engine output",
@@ -178,7 +175,7 @@
           },
           "spec_completeness": {
             "published": 17,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -351,10 +348,7 @@
             "boot_capacity_l": "Not listed.",
             "seats": "Not listed.",
             "fuel_tank_l": "Not listed.",
-            "fuel_consumption_km_per_l": "Not listed.",
-            "price_min": "No price in this document.",
-            "price_max": "No price in this document.",
-            "price_currency": "No price in this document."
+            "fuel_consumption_km_per_l": "Not listed."
           },
           "measurement_definition": "Values as printed in the brochure's Technical specifications section, page 5. Single column, so no column mapping was needed; no conversion applied.",
           "notes": "The brochure prints no trim designation (no 40 TFSI or similar) and no dimensions, so the row is recorded under the model name only and the missing fields are listed rather than filled from another source.",
@@ -365,7 +359,7 @@
           },
           "spec_completeness": {
             "published": 13,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -507,9 +501,6 @@
             "boot_capacity_l": "Not read.",
             "seats": "Not stated in the technical data table.",
             "model_year": "The brochure states no model year for this column.",
-            "price_min": "No price in this document.",
-            "price_max": "No price in this document.",
-            "price_currency": "No price in this document.",
             "displacement_l": "Only cc is printed (Capacity cm3).",
             "power_ps": "Only kW and hp are printed, in the form 135 (184).",
             "torque_front_nm": "Not listed; no per-axle torque row.",
@@ -528,7 +519,7 @@
           },
           "spec_completeness": {
             "published": 10,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -687,10 +678,7 @@
             "fuel_consumption_km_per_l",
             "kerb_weight_kg",
             "boot_capacity_l",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "measurement_definition": {
             "power_hp": "engine output",
@@ -705,7 +693,7 @@
           },
           "spec_completeness": {
             "published": 11,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -834,10 +822,7 @@
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -853,7 +838,7 @@
           },
           "spec_completeness": {
             "published": 11,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -865,18 +850,6 @@
           "checked_at": "2026-12-04",
           "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
           "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-        },
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "Chery Egypt (chery-eg.com)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.chery-eg.com/en/car/tiggo-7-pro",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
         }
       },
       "needs_second_source": [
@@ -963,10 +936,7 @@
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -979,7 +949,7 @@
           "trim_list": ["model-level (page lists no per-trim spec table)"],
           "spec_completeness": {
             "published": 4,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -991,18 +961,6 @@
           "checked_at": "2026-12-04",
           "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
           "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-        },
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "Chevrolet Arabia (chevroletarabia.com)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
         }
       },
       "needs_second_source": [
@@ -1170,10 +1128,7 @@
             "torque_rear_nm",
             "width_with_mirrors_mm",
             "kerb_weight_kg",
-            "acceleration_0_100_kph_s",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "acceleration_0_100_kph_s"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -1200,7 +1155,7 @@
           },
           "spec_completeness": {
             "published": 19,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -1347,10 +1302,7 @@
             "torque_rear_nm",
             "width_with_mirrors_mm",
             "kerb_weight_kg",
-            "acceleration_0_100_kph_s",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "acceleration_0_100_kph_s"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -1366,7 +1318,7 @@
           "trim_list": ["ES 350 Luxury AWD"],
           "spec_completeness": {
             "published": 19,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -1410,20 +1362,7 @@
           "reason": "trim name implies about 3.5 L, the page says 2.5 L"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/es-2026/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "lx",
@@ -1581,10 +1520,7 @@
             "torque_rear_nm",
             "width_with_mirrors_mm",
             "kerb_weight_kg",
-            "acceleration_0_100_kph_s",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "acceleration_0_100_kph_s"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -1634,7 +1570,7 @@
           },
           "spec_completeness": {
             "published": 19,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -1769,10 +1705,7 @@
             "transmission",
             "width_with_mirrors_mm",
             "kerb_weight_kg",
-            "acceleration_0_100_kph_s",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "acceleration_0_100_kph_s"
           ],
           "not_recorded": ["electrification", "transmission_code"],
           "measurement_definition": {
@@ -1788,7 +1721,7 @@
           "trim_list": ["LX 600 FF"],
           "spec_completeness": {
             "published": 17,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -1923,10 +1856,7 @@
             "transmission",
             "width_with_mirrors_mm",
             "kerb_weight_kg",
-            "acceleration_0_100_kph_s",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "acceleration_0_100_kph_s"
           ],
           "not_recorded": ["electrification", "transmission_code"],
           "measurement_definition": {
@@ -1953,7 +1883,7 @@
           },
           "spec_completeness": {
             "published": 17,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -2009,20 +1939,7 @@
           "reason": "the same page publishes 110.0 for LX 600 BB, fuel_tank_l should not differ between rows of one model"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "rx",
@@ -2180,10 +2097,7 @@
             "torque_rear_nm",
             "width_with_mirrors_mm",
             "kerb_weight_kg",
-            "acceleration_0_100_kph_s",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "acceleration_0_100_kph_s"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -2210,7 +2124,7 @@
           },
           "spec_completeness": {
             "published": 19,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -2357,10 +2271,7 @@
             "torque_rear_nm",
             "width_with_mirrors_mm",
             "kerb_weight_kg",
-            "acceleration_0_100_kph_s",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "acceleration_0_100_kph_s"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -2376,7 +2287,7 @@
           "trim_list": ["RX 350h BH"],
           "spec_completeness": {
             "published": 19,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -2511,10 +2422,7 @@
             "transmission",
             "width_with_mirrors_mm",
             "kerb_weight_kg",
-            "acceleration_0_100_kph_s",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "acceleration_0_100_kph_s"
           ],
           "not_recorded": ["electrification", "transmission_code"],
           "measurement_definition": {
@@ -2530,7 +2438,7 @@
           "trim_list": ["RX 500h FH"],
           "spec_completeness": {
             "published": 17,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -2586,20 +2494,7 @@
           "reason": "the same page publishes 67.5 for RX 350 BB, fuel_tank_l should not differ between rows of one model"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "c-class",
@@ -2778,10 +2673,7 @@
             "torque_rear_nm",
             "drivetrain_code",
             "wheelbase_mm",
-            "fuel_consumption_km_per_l",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "fuel_consumption_km_per_l"
           ],
           "measurement_definition": {
             "electrification": "whether the published powertrain includes an electric motor",
@@ -2805,7 +2697,7 @@
           },
           "spec_completeness": {
             "published": 22,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -3050,9 +2942,6 @@
             "torque_front_nm": "Not listed.",
             "torque_rear_nm": "Not listed.",
             "fuel_consumption_km_per_l": "Not listed in this table.",
-            "price_min": "No price is shown in the fetched page text.",
-            "price_max": "No price is shown in the fetched page text.",
-            "price_currency": "No price is shown in the fetched page text.",
             "engine_description": "No engine type or engine code row is printed on the page; only engine size and cylinder count are given."
           },
           "measurement_definition": "Values as printed in the manufacturer's own technical data table on the Egyptian official site. 0-62 mph is recorded as the 0-100 km/h figure because the manufacturer prints the mph label for that measurement; no conversion was applied to the number.",
@@ -3064,7 +2953,7 @@
           },
           "spec_completeness": {
             "published": 22,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -3168,10 +3057,7 @@
             "kerb_weight_kg",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -3185,7 +3071,7 @@
           "trim_list": ["Hybrid"],
           "spec_completeness": {
             "published": 7,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -3266,10 +3152,7 @@
             "kerb_weight_kg",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -3283,7 +3166,7 @@
           "trim_list": ["Luxury"],
           "spec_completeness": {
             "published": 7,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -3295,18 +3178,6 @@
           "checked_at": "2026-12-04",
           "source_url": "https://www.mgmotor.com.eg/model/new-hs",
           "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-        },
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "MG Motor Egypt (mgmotor.com.eg)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.mgmotor.com.eg/model/new-hs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
         }
       },
       "needs_second_source": [
@@ -3444,10 +3315,7 @@
             "fuel_consumption_km_per_l",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -3463,7 +3331,7 @@
           "trim_list": ["Classic", "Comfort", "Luxury"],
           "spec_completeness": {
             "published": 9,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -3475,18 +3343,6 @@
           "checked_at": "2026-12-04",
           "source_url": "https://www.mgmotor.com.eg/model/mg5/",
           "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-        },
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "MG Motor Egypt (mgmotor.com.eg)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.mgmotor.com.eg/model/mg5/",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
         }
       },
       "needs_second_source": [
@@ -3603,10 +3459,7 @@
             "kerb_weight_kg",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -3622,7 +3475,7 @@
           "trim_list": ["Comfort", "Luxury"],
           "spec_completeness": {
             "published": 8,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -3712,10 +3565,7 @@
             "kerb_weight_kg",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -3729,7 +3579,7 @@
           "trim_list": ["Luxury Turbo"],
           "spec_completeness": {
             "published": 8,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -3741,18 +3591,6 @@
           "checked_at": "2026-12-04",
           "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
           "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-        },
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "MG Motor Egypt (mgmotor.com.eg)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.mgmotor.com.eg/model/all-new-zs/",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
         }
       },
       "needs_second_source": [
@@ -3920,10 +3758,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -3937,7 +3772,7 @@
           "notes": ["the page does not name this trim; no grade was invented"],
           "spec_completeness": {
             "published": 16,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -4054,10 +3889,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -4074,34 +3906,13 @@
           ],
           "spec_completeness": {
             "published": 14,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
-      "model_fields": {
-        "price_min": {
-          "value": 113011,
-          "currency": "SAR",
-          "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "trim": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "price_max": {
-          "value": 121061,
-          "currency": "SAR",
-          "evidence": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "trim": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "price_currency": {
-          "value": "SAR",
-          "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "trims_priced": 3
-      },
+      "model_fields": {},
       "needs_second_source": [
         {
           "variant": "MODEL-LEVEL",
@@ -4128,21 +3939,7 @@
           "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-          "status": "published",
-          "price_min": 113011,
-          "price_max": 121061,
-          "price_currency": "SAR",
-          "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "montero-sport",
@@ -4265,10 +4062,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -4308,7 +4102,7 @@
           },
           "spec_completeness": {
             "published": 13,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -4419,10 +4213,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -4454,7 +4245,7 @@
           },
           "spec_completeness": {
             "published": 13,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -4559,10 +4350,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -4573,34 +4361,13 @@
           "notes": ["the page does not name this trim; no grade was invented"],
           "spec_completeness": {
             "published": 12,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
-      "model_fields": {
-        "price_min": {
-          "value": 136861,
-          "currency": "SAR",
-          "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "trim": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "price_max": {
-          "value": 185161,
-          "currency": "SAR",
-          "evidence": "Montero Sport 2.4L Diesel 4WD 8AT Premium A 185,161 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "trim": "Montero Sport 2.4L Diesel 4WD 8AT Premium A",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "price_currency": {
-          "value": "SAR",
-          "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "trims_priced": 8
-      },
+      "model_fields": {},
       "needs_second_source": [
         {
           "variant": "MODEL-LEVEL",
@@ -4651,21 +4418,7 @@
           "reason": "the same page publishes 70.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
-          "status": "published",
-          "price_min": 136861,
-          "price_max": 185161,
-          "price_currency": "SAR",
-          "evidence": "Montero Sport 2.4L Diesel 4WD 8AT LL 2025 A 136,861 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Montero Sport 2.4L Diesel 4WD 8AT Premium A 185,161 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
-        }
-      },
+      "field_status": {},
       "corrections": [
         {
           "field": "fuel_consumption_km_per_l",
@@ -4801,10 +4554,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -4839,34 +4589,13 @@
           },
           "spec_completeness": {
             "published": 13,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
-      "model_fields": {
-        "price_min": {
-          "value": 108006,
-          "currency": "SAR",
-          "evidence": "Outlander 2.5L 2WD LL 5S 2027 A 108,006 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "trim": "Outlander 2.5L 2WD LL 5S 2027 A",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "price_max": {
-          "value": 161011,
-          "currency": "SAR",
-          "evidence": "Outlander 2.5L 4WD 7S (BLACK SAM) 2027 A 161,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "trim": "Outlander 2.5L 4WD 7S (BLACK SAM) 2027 A",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "price_currency": {
-          "value": "SAR",
-          "evidence": "Outlander 2.5L 2WD LL 5S 2027 A 108,006 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "trims_priced": 6
-      },
+      "model_fields": {},
       "needs_second_source": [
         {
           "variant": "MODEL-LEVEL",
@@ -4881,21 +4610,7 @@
           "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
-          "status": "published",
-          "price_min": 108006,
-          "price_max": 161011,
-          "price_currency": "SAR",
-          "evidence": "Outlander 2.5L 2WD LL 5S 2027 A 108,006 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Outlander 2.5L 4WD 7S (BLACK SAM) 2027 A 161,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "xpander",
@@ -5000,10 +4715,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -5014,34 +4726,13 @@
           "notes": ["the page does not name this trim; no grade was invented"],
           "spec_completeness": {
             "published": 10,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
-      "model_fields": {
-        "price_min": {
-          "value": 88456,
-          "currency": "SAR",
-          "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "trim": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "price_max": {
-          "value": 88456,
-          "currency": "SAR",
-          "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "trim": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "price_currency": {
-          "value": "SAR",
-          "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-          "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-        },
-        "trims_priced": 1
-      },
+      "model_fields": {},
       "needs_second_source": [
         {
           "variant": "MODEL-LEVEL",
@@ -5056,21 +4747,7 @@
           "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://mitsubishi-motors.com.sa/en/cars/xpander/",
-          "status": "published",
-          "price_min": 88456,
-          "price_max": 88456,
-          "price_currency": "SAR",
-          "evidence": "Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Xpander 1.5L Automatic, 7-Seater, HL, 2026 A 88,456 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "kicks",
@@ -5180,26 +4857,6 @@
               "retrieved_at": "2026-12-04",
               "evidence": "Seating capacity 5"
             },
-            "price_min": {
-              "value": 89599,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR89,599",
-              "unit": "SAR"
-            },
-            "price_max": {
-              "value": 89599,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR89,599",
-              "unit": "SAR"
-            },
-            "price_currency": {
-              "value": "SAR",
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR89,599"
-            },
             "model_year": {
               "value": 2025,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
@@ -5243,12 +4900,9 @@
             "length_mm": "overall length",
             "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
             "wheelbase_mm": "wheelbase",
-            "fuel_tank_l": "published tank capacity for that body",
-            "price_min": "published price, lowest figure for that variant (single published price)",
-            "price_max": "published price, highest figure for that variant (single published price)"
+            "fuel_tank_l": "published tank capacity for that body"
           },
           "notes": [
-            "price as published for this grade on starting price: SAR 89,599",
             "merged with the row published as 'SV+': same engine, transmission, drivetrain and dimensions",
             "merged with the row published as 'SL': same engine, transmission, drivetrain and dimensions"
           ],
@@ -5265,29 +4919,12 @@
               "dimensions"
             ],
             "identity_wildcard": [],
-            "conflicting_fields": [
-              {
-                "field": "price_min",
-                "kept_value": 89599,
-                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-                "dropped_value": 111399,
-                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-                "dropped_row": "SL"
-              },
-              {
-                "field": "price_max",
-                "kept_value": 89599,
-                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-                "dropped_value": 111399,
-                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-                "dropped_row": "SL"
-              }
-            ],
+            "conflicting_fields": [],
             "trims": ["S", "SL", "SV+"]
           },
           "spec_completeness": {
-            "published": 20,
-            "of": 34,
+            "published": 17,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -5301,20 +4938,7 @@
           "reason": "power_ps is published but power_basis is not, so the figure cannot be compared"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "Nissan Saudi Arabia (en.nissan-saudiarabia.com)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "patrol",
@@ -5472,26 +5096,6 @@
                 "agrees": true
               }
             },
-            "price_min": {
-              "value": 270999,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR270,999",
-              "unit": "SAR"
-            },
-            "price_max": {
-              "value": 270999,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR270,999",
-              "unit": "SAR"
-            },
-            "price_currency": {
-              "value": "SAR",
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR270,999"
-            },
             "model_year": {
               "value": 2026,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -5534,12 +5138,9 @@
             "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
             "height_mm": "overall height",
             "wheelbase_mm": "wheelbase",
-            "fuel_tank_l": "published tank capacity for that body",
-            "price_min": "published price, lowest figure for that variant (single published price)",
-            "price_max": "published price, highest figure for that variant (single published price)"
+            "fuel_tank_l": "published tank capacity for that body"
           },
           "notes": [
-            "price as published for this grade on starting price: SAR 270,999",
             "merged with the row published as 'SE TITANIUM | SE TITANIUM +': same engine, transmission, drivetrain and dimensions"
           ],
           "trim_list": ["SE T2", "SE TITANIUM | SE TITANIUM +"],
@@ -5555,29 +5156,12 @@
               "dimensions"
             ],
             "identity_wildcard": [],
-            "conflicting_fields": [
-              {
-                "field": "price_min",
-                "kept_value": 270999,
-                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-                "dropped_value": 316999,
-                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-                "dropped_row": "SE TITANIUM | SE TITANIUM +"
-              },
-              {
-                "field": "price_max",
-                "kept_value": 270999,
-                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-                "dropped_value": 316999,
-                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-                "dropped_row": "SE TITANIUM | SE TITANIUM +"
-              }
-            ],
+            "conflicting_fields": [],
             "trims": ["SE T2", "SE TITANIUM", "SE TITANIUM +"]
           },
           "spec_completeness": {
-            "published": 22,
-            "of": 34,
+            "published": 19,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -5724,26 +5308,6 @@
                 "agrees": true
               }
             },
-            "price_min": {
-              "value": 338999,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR338,999",
-              "unit": "SAR"
-            },
-            "price_max": {
-              "value": 338999,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR338,999",
-              "unit": "SAR"
-            },
-            "price_currency": {
-              "value": "SAR",
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR338,999"
-            },
             "model_year": {
               "value": 2026,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -5786,15 +5350,13 @@
             "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
             "height_mm": "overall height",
             "wheelbase_mm": "wheelbase",
-            "fuel_tank_l": "published tank capacity for that body",
-            "price_min": "published price, lowest figure for that variant (single published price)",
-            "price_max": "published price, highest figure for that variant (single published price)"
+            "fuel_tank_l": "published tank capacity for that body"
           },
-          "notes": ["price as published for this grade on starting price: SAR 338,999"],
+          "notes": [],
           "trim_list": ["SE PLATINUM CITY"],
           "spec_completeness": {
-            "published": 22,
-            "of": 34,
+            "published": 19,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -5941,26 +5503,6 @@
                 "agrees": true
               }
             },
-            "price_min": {
-              "value": 307999,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR307,999",
-              "unit": "SAR"
-            },
-            "price_max": {
-              "value": 307999,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR307,999",
-              "unit": "SAR"
-            },
-            "price_currency": {
-              "value": "SAR",
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR307,999"
-            },
             "model_year": {
               "value": 2026,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -6003,12 +5545,9 @@
             "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
             "height_mm": "overall height",
             "wheelbase_mm": "wheelbase",
-            "fuel_tank_l": "published tank capacity for that body",
-            "price_min": "published price, lowest figure for that variant (single published price)",
-            "price_max": "published price, highest figure for that variant (single published price)"
+            "fuel_tank_l": "published tank capacity for that body"
           },
           "notes": [
-            "price as published for this grade on starting price: SAR 307,999",
             "merged with the row published as 'LE T2': same engine, transmission, drivetrain and dimensions",
             "merged with the row published as 'LE TITANIUM | PRO-4X': same engine, transmission, drivetrain and dimensions",
             "merged with the row published as 'LE PLATINUM CITY': same engine, transmission, drivetrain and dimensions"
@@ -6026,29 +5565,12 @@
               "dimensions"
             ],
             "identity_wildcard": [],
-            "conflicting_fields": [
-              {
-                "field": "price_min",
-                "kept_value": 307999,
-                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-                "dropped_value": 422999,
-                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-                "dropped_row": "LE PLATINUM CITY"
-              },
-              {
-                "field": "price_max",
-                "kept_value": 307999,
-                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-                "dropped_value": 422999,
-                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-                "dropped_row": "LE PLATINUM CITY"
-              }
-            ],
+            "conflicting_fields": [],
             "trims": ["LE PLATINUM CITY", "LE T1", "LE T2", "LE TITANIUM", "PRO-4X"]
           },
           "spec_completeness": {
-            "published": 22,
-            "of": 34,
+            "published": 19,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -6195,26 +5717,6 @@
                 "agrees": true
               }
             },
-            "price_min": {
-              "value": 380999,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR380,999",
-              "unit": "SAR"
-            },
-            "price_max": {
-              "value": 380999,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR380,999",
-              "unit": "SAR"
-            },
-            "price_currency": {
-              "value": "SAR",
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR380,999"
-            },
             "model_year": {
               "value": 2026,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -6257,15 +5759,13 @@
             "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
             "height_mm": "overall height",
             "wheelbase_mm": "wheelbase",
-            "fuel_tank_l": "published tank capacity for that body",
-            "price_min": "published price, lowest figure for that variant (single published price)",
-            "price_max": "published price, highest figure for that variant (single published price)"
+            "fuel_tank_l": "published tank capacity for that body"
           },
-          "notes": ["price as published for this grade on starting price: SAR 380,999"],
+          "notes": [],
           "trim_list": ["LE TITANIUM+"],
           "spec_completeness": {
-            "published": 22,
-            "of": 34,
+            "published": 19,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -6412,26 +5912,6 @@
                 "agrees": true
               }
             },
-            "price_min": {
-              "value": 450999,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR450,999",
-              "unit": "SAR"
-            },
-            "price_max": {
-              "value": 450999,
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR450,999",
-              "unit": "SAR"
-            },
-            "price_currency": {
-              "value": "SAR",
-              "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting Price ; SAR450,999"
-            },
             "model_year": {
               "value": 2026,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
@@ -6474,15 +5954,13 @@
             "width_with_mirrors_mm": "overall width including mirrors (including mirrors)",
             "height_mm": "overall height",
             "wheelbase_mm": "wheelbase",
-            "fuel_tank_l": "published tank capacity for that body",
-            "price_min": "published price, lowest figure for that variant (single published price)",
-            "price_max": "published price, highest figure for that variant (single published price)"
+            "fuel_tank_l": "published tank capacity for that body"
           },
-          "notes": ["price as published for this grade on starting price: SAR 450,999"],
+          "notes": [],
           "trim_list": ["NISMO"],
           "spec_completeness": {
-            "published": 22,
-            "of": 34,
+            "published": 19,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -6502,20 +5980,7 @@
           "reason": "386.0 is more than 40 percent away from the median 700.0 for this model"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "Nissan Saudi Arabia (en.nissan-saudiarabia.com)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "sentra",
@@ -6646,26 +6111,6 @@
               "evidence": "Luggage volume (litres) 510",
               "unit": "L"
             },
-            "price_min": {
-              "value": 1050000,
-              "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting from ; EGP 1,050,000",
-              "unit": "EGP"
-            },
-            "price_max": {
-              "value": 1050000,
-              "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting from ; EGP 1,050,000",
-              "unit": "EGP"
-            },
-            "price_currency": {
-              "value": "EGP",
-              "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting from ; EGP 1,050,000"
-            },
             "transmission_code": {
               "value": "cvt",
               "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
@@ -6702,18 +6147,16 @@
             "length_mm": "overall length",
             "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
             "height_mm": "overall height",
-            "wheelbase_mm": "wheelbase",
-            "price_min": "published price, lowest figure for that variant (single published price)",
-            "price_max": "published price, highest figure for that variant (single published price)"
+            "wheelbase_mm": "wheelbase"
           },
-          "notes": ["price as published for this grade on starting from: EGP 1,050,000"],
+          "notes": [],
           "unavailable_reason": {
             "model_year": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
           },
           "trim_list": ["Premium"],
           "spec_completeness": {
-            "published": 22,
-            "of": 34,
+            "published": 19,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -6725,18 +6168,6 @@
           "checked_at": "2026-12-04",
           "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
           "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-        },
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "Nissan Egypt (en.nissan.com.eg)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
         }
       },
       "needs_second_source": []
@@ -6896,10 +6327,7 @@
             "fuel_consumption_km_per_l",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -6918,7 +6346,7 @@
           "trim_list": ["SUNNY Base MT"],
           "spec_completeness": {
             "published": 19,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -7038,26 +6466,6 @@
               "evidence": "Luggage volume (litres) 490",
               "unit": "L"
             },
-            "price_min": {
-              "value": 820000,
-              "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting from ; EGP 820,000",
-              "unit": "EGP"
-            },
-            "price_max": {
-              "value": 820000,
-              "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting from ; EGP 820,000",
-              "unit": "EGP"
-            },
-            "price_currency": {
-              "value": "EGP",
-              "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
-              "retrieved_at": "2026-12-04",
-              "evidence": "Starting from ; EGP 820,000"
-            },
             "transmission_code": {
               "value": "4at",
               "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
@@ -7094,12 +6502,9 @@
             "length_mm": "overall length",
             "width_body_mm": "body width, excluding mirrors (excluding mirrors)",
             "height_mm": "overall height",
-            "wheelbase_mm": "wheelbase",
-            "price_min": "published price, lowest figure for that variant (single published price)",
-            "price_max": "published price, highest figure for that variant (single published price)"
+            "wheelbase_mm": "wheelbase"
           },
           "notes": [
-            "price as published for this grade on starting from: EGP 820,000",
             "merged with the row published as 'SUNNY Mid': same engine, transmission, drivetrain and dimensions",
             "merged with the row published as 'SUNNY Super Saloon': same engine, transmission, drivetrain and dimensions"
           ],
@@ -7119,29 +6524,12 @@
               "dimensions"
             ],
             "identity_wildcard": [],
-            "conflicting_fields": [
-              {
-                "field": "price_min",
-                "kept_value": 820000,
-                "kept_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
-                "dropped_value": 898000,
-                "dropped_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
-                "dropped_row": "SUNNY Super Saloon"
-              },
-              {
-                "field": "price_max",
-                "kept_value": 820000,
-                "kept_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
-                "dropped_value": 898000,
-                "dropped_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
-                "dropped_row": "SUNNY Super Saloon"
-              }
-            ],
+            "conflicting_fields": [],
             "trims": ["SUNNY Base AT", "SUNNY Mid", "SUNNY Super Saloon"]
           },
           "spec_completeness": {
-            "published": 22,
-            "of": 34,
+            "published": 19,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -7153,18 +6541,6 @@
           "checked_at": "2026-12-04",
           "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
           "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-        },
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "Nissan Egypt (en.nissan.com.eg)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
         }
       },
       "needs_second_source": []
@@ -7336,10 +6712,7 @@
             "width_body_mm",
             "seats",
             "fuel_consumption_km_per_l",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "measurement_definition": {
             "power_ps": "engine output",
@@ -7357,7 +6730,7 @@
           "trim_list": ["Acenta Premium"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -7369,18 +6742,6 @@
           "checked_at": "2026-12-04",
           "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
           "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-        },
-        "price": {
-          "price_source_type": "official_brand_site",
-          "distributor": "Nissan Egypt (en.nissan.com.eg)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://en.nissan.com.eg/vehicles/new/x-trail/specifications.html",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
         }
       },
       "needs_second_source": [
@@ -7517,10 +6878,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -7537,7 +6895,7 @@
           "trim_list": ["Grande"],
           "spec_completeness": {
             "published": 14,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -7653,10 +7011,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -7673,27 +7028,14 @@
           "trim_list": ["E HEV", "E Plus HEV", "LE HEV", "Lumiere HEV"],
           "spec_completeness": {
             "published": 14,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
       "needs_second_source": [],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/camry/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "corolla-cross",
@@ -7786,10 +7128,7 @@
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -7806,7 +7145,7 @@
           "trim_list": ["Limited HEV", "Limited Plus HEV", "XLE HEV"],
           "spec_completeness": {
             "published": 8,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -7818,18 +7157,6 @@
           "checked_at": "2026-12-04",
           "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
           "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-        },
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corollacross/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
         }
       },
       "needs_second_source": []
@@ -7930,10 +7257,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -7946,7 +7270,7 @@
           "trim_list": ["1.5L XLI", "1.5L XLI Executive"],
           "spec_completeness": {
             "published": 9,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -8033,10 +7357,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -8049,7 +7370,7 @@
           "trim_list": ["1.8L XLI EXECUTIVE HEV M/R", "1.8L XLI Hybrid"],
           "spec_completeness": {
             "published": 9,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -8136,10 +7457,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -8152,7 +7470,7 @@
           "trim_list": ["2.0L GLI MR", "2.0L XLI", "2.0L XLI Executive", "2.0L XLI Executive MR"],
           "spec_completeness": {
             "published": 9,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -8196,20 +7514,7 @@
           "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/corolla/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "fortuner",
@@ -8346,10 +7651,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -8365,7 +7667,7 @@
           "trim_list": ["GX2 4X2", "GX2 4X4"],
           "spec_completeness": {
             "published": 16,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -8491,10 +7793,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -8508,7 +7807,7 @@
           "trim_list": ["GX2 4X4 DSL"],
           "spec_completeness": {
             "published": 16,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -8634,10 +7933,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -8653,7 +7949,7 @@
           "trim_list": ["VX1", "VX3-S"],
           "spec_completeness": {
             "published": 16,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -8779,10 +8075,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -8796,7 +8089,7 @@
           "trim_list": ["VX2-S DSL"],
           "spec_completeness": {
             "published": 16,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -8816,20 +8109,7 @@
           "reason": "6.0 is more than 40 percent away from the median 4.0 for this model"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/fortuner/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "hilux",
@@ -8990,10 +8270,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -9008,7 +8285,7 @@
           "trim_list": ["SC-GL-2.7L-4X4 MT"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -9158,10 +8435,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -9176,7 +8450,7 @@
           "trim_list": ["SC-GL-DSL 2.8L-4X4 MT"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -9326,10 +8600,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -9344,7 +8615,7 @@
           "trim_list": ["SC-GL- DSL 2.8L-4X4 AT"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -9494,10 +8765,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -9512,7 +8780,7 @@
           "trim_list": ["DC-GL 2.7L- 4X4 MT"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -9662,10 +8930,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -9680,7 +8945,7 @@
           "trim_list": ["DC- SGLX -2.7L- 4X4 AT"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -9830,10 +9095,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -9848,7 +9110,7 @@
           "trim_list": ["DC- Premium - 4.0L - 4X4 AT"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -9998,10 +9260,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -10016,7 +9275,7 @@
           "trim_list": ["DC-GL-DSL 2.8L-4X4 MT"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -10166,10 +9425,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -10210,7 +9466,7 @@
           },
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -10360,10 +9616,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -10378,7 +9631,7 @@
           "trim_list": ["DC-SGLX-DSL 2.8L-4X4 AT"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -10428,20 +9681,7 @@
           "reason": "the same page publishes 6.0 for DC-GL 2.7L- 4X4 MT, seats should not differ between rows of one model"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "innova",
@@ -10568,10 +9808,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -10585,7 +9822,7 @@
           "notes": ["the page does not name this trim; no grade was invented"],
           "spec_completeness": {
             "published": 14,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -10701,10 +9938,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -10719,7 +9953,7 @@
           "trim_list": ["GL HEV"],
           "spec_completeness": {
             "published": 14,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -10835,10 +10069,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -10853,27 +10084,14 @@
           "trim_list": ["VIP7 HEV"],
           "spec_completeness": {
             "published": 14,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
       "needs_second_source": [],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/innova/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "land-cruiser-300",
@@ -11018,10 +10236,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -11035,7 +10250,7 @@
           "notes": ["the page does not name this trim; no grade was invented"],
           "spec_completeness": {
             "published": 17,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -11169,10 +10384,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -11190,7 +10402,7 @@
           "trim_list": ["GXR-S", "GXR2", "GXR3", "GXR4", "VX", "VX-R"],
           "spec_completeness": {
             "published": 17,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -11324,10 +10536,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -11342,7 +10551,7 @@
           "trim_list": ["GXR-S HEV MAX"],
           "spec_completeness": {
             "published": 17,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -11356,20 +10565,7 @@
           "reason": "the same page publishes 110.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc300/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "land-cruiser-70-pickup",
@@ -11530,10 +10726,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -11550,7 +10743,7 @@
           "trim_list": ["DLX1 - SC 4x4 AT", "DX - SC 4x4 AT"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -11700,10 +10893,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -11718,7 +10908,7 @@
           "trim_list": ["S-DLX - SC 4x4 AT"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -11868,10 +11058,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -11886,7 +11073,7 @@
           "trim_list": ["S-DLX - DC 4x4 AT"],
           "spec_completeness": {
             "published": 20,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -12025,10 +11212,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -12042,7 +11226,7 @@
           "trim_list": ["DX DSL - SC 4x4 MT"],
           "spec_completeness": {
             "published": 18,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -12181,10 +11365,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -12200,7 +11381,7 @@
           "trim_list": ["DLX2 DSL - SC 4x4 AT", "DX DSL - SC 4x4 AT"],
           "spec_completeness": {
             "published": 18,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -12339,10 +11520,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -12356,7 +11534,7 @@
           "trim_list": ["DLX3 DSL - SC 4x4 MT"],
           "spec_completeness": {
             "published": 18,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -12495,10 +11673,7 @@
             "wheelbase_mm",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -12512,7 +11687,7 @@
           "trim_list": ["S-DLX DSL - SC 4x4 AT"],
           "spec_completeness": {
             "published": 18,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -12586,20 +11761,7 @@
           "reason": "the same page publishes 180.0 for MODEL-LEVEL, fuel_tank_l should not differ between rows of one model"
         }
       ],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "land-cruiser-prado",
@@ -12749,10 +11911,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -12766,7 +11925,7 @@
           "notes": ["the page does not name this trim; no grade was invented"],
           "spec_completeness": {
             "published": 18,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -12905,10 +12064,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -12923,7 +12079,7 @@
           "trim_list": ["TXL-1"],
           "spec_completeness": {
             "published": 18,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -13062,10 +12218,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -13082,7 +12235,7 @@
           "trim_list": ["ADV-2", "ADV-2 C", "ADV-2 DualTone", "ADV-2C DualTone", "TXL-3"],
           "spec_completeness": {
             "published": 18,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -13221,10 +12374,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -13239,7 +12389,7 @@
           "trim_list": ["VXL-3"],
           "spec_completeness": {
             "published": 18,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -13378,10 +12528,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -13396,7 +12543,7 @@
           "trim_list": ["TX-2 DSL"],
           "spec_completeness": {
             "published": 18,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -13535,10 +12682,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification"],
           "measurement_definition": {
@@ -13555,27 +12699,14 @@
           "trim_list": ["ADV-1 DSL", "TXL-2 DSL"],
           "spec_completeness": {
             "published": 18,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
       "needs_second_source": [],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "raize",
@@ -13684,10 +12815,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -13698,7 +12826,7 @@
           "notes": ["the page does not name this trim; no grade was invented"],
           "spec_completeness": {
             "published": 11,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -13796,10 +12924,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -13811,27 +12936,14 @@
           "trim_list": ["Limited"],
           "spec_completeness": {
             "published": 11,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
       "needs_second_source": [],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/raize/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     },
     {
       "id": "rav4",
@@ -13958,10 +13070,7 @@
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -13982,7 +13091,7 @@
           "trim_list": ["LE 4X4", "XLE 4x4"],
           "spec_completeness": {
             "published": 14,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -14098,10 +13207,7 @@
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -14119,7 +13225,7 @@
           "trim_list": ["LE 4X2 HEV"],
           "spec_completeness": {
             "published": 14,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -14241,10 +13347,7 @@
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
             "top_speed_kph",
-            "model_year",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "model_year"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -14265,7 +13368,7 @@
           "trim_list": ["ADV 4x4 HEV", "LE 4X4 HEV", "LTD 4X4 HEV", "XLE 4x4 HEV", "XSE 4x4 HEV"],
           "spec_completeness": {
             "published": 15,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
@@ -14277,18 +13380,6 @@
           "checked_at": "2026-12-04",
           "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
           "reason": "no model-year statement in the page text (title, grade headings or body) when fetched on 2026-12-04"
-        },
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/rav4/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
         }
       },
       "needs_second_source": []
@@ -14418,10 +13509,7 @@
             "kerb_weight_kg",
             "boot_capacity_l",
             "acceleration_0_100_kph_s",
-            "top_speed_kph",
-            "price_min",
-            "price_max",
-            "price_currency"
+            "top_speed_kph"
           ],
           "not_recorded": ["electrification", "drivetrain_code"],
           "measurement_definition": {
@@ -14435,27 +13523,14 @@
           "notes": ["the page does not name this trim; no grade was invented"],
           "spec_completeness": {
             "published": 14,
-            "of": 34,
+            "of": 31,
             "level": "partial",
             "render": "partial records show the published count and the unavailable list, never a full spec table"
           }
         }
       ],
       "needs_second_source": [],
-      "field_status": {
-        "price": {
-          "price_source_type": "distributor",
-          "distributor": "Abdul Latif Jameel (ALJ)",
-          "checked_at": "2026-12-04",
-          "expires_at": "2027-01-18",
-          "review_queue_days": 45,
-          "source_url": "https://www.toyota.com.sa/en/vehicles/yaris/full-specs",
-          "status": "no price published on the source page when checked on 2026-12-04",
-          "price_min": null,
-          "price_max": null,
-          "price_currency": null
-        }
-      }
+      "field_status": {}
     }
   ]
 }

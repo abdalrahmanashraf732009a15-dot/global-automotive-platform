@@ -229,9 +229,6 @@
         "torque_front_nm": "Not listed.",
         "torque_rear_nm": "Not listed.",
         "fuel_consumption_km_per_l": "Not listed in this table.",
-        "price_min": "No price is shown in the fetched page text.",
-        "price_max": "No price is shown in the fetched page text.",
-        "price_currency": "No price is shown in the fetched page text.",
         "engine_description": "No engine type or engine code row is printed on the page; only engine size and cylinder count are given."
       },
       "measurement_definition": "Values as printed in the manufacturer's own technical data table on the Egyptian official site. 0-62 mph is recorded as the 0-100 km/h figure because the manufacturer prints the mph label for that measurement; no conversion was applied to the number.",

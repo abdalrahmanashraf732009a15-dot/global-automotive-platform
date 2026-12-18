@@ -148,10 +148,7 @@
         "wheelbase_mm",
         "fuel_consumption_km_per_l",
         "kerb_weight_kg",
-        "model_year",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "model_year"
       ],
       "measurement_definition": {
         "power_ps": "engine output",

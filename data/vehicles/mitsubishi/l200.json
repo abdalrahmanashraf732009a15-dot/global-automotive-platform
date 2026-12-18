@@ -136,10 +136,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "top_speed_kph"
       ],
       "not_recorded": ["electrification"],
       "measurement_definition": {
@@ -264,10 +261,7 @@
         "kerb_weight_kg",
         "boot_capacity_l",
         "acceleration_0_100_kph_s",
-        "top_speed_kph",
-        "price_min",
-        "price_max",
-        "price_currency"
+        "top_speed_kph"
       ],
       "not_recorded": ["electrification", "drivetrain_code"],
       "measurement_definition": {
@@ -284,28 +278,7 @@
       ]
     }
   ],
-  "model_fields": {
-    "price_min": {
-      "value": 113011,
-      "currency": "SAR",
-      "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-      "trim": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A",
-      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-    },
-    "price_max": {
-      "value": 121061,
-      "currency": "SAR",
-      "evidence": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-      "trim": "Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A",
-      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-    },
-    "price_currency": {
-      "value": "SAR",
-      "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.",
-      "note": "page publishes one price per trim in a table whose order cannot be tied reliably to the spec blocks; the range is recorded at model level and no price is attached to a single variant"
-    },
-    "trims_priced": 3
-  },
+  "model_fields": {},
   "needs_second_source": [
     {
       "variant": "MODEL-LEVEL",
@@ -332,19 +305,5 @@
       "reason": "torque_nm is published but torque_basis is not, so the figure cannot be compared"
     }
   ],
-  "field_status": {
-    "price": {
-      "price_source_type": "official_brand_site",
-      "distributor": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
-      "checked_at": "2026-12-04",
-      "expires_at": "2027-01-18",
-      "review_queue_days": 45,
-      "source_url": "https://mitsubishi-motors.com.sa/en/cars/l200/",
-      "status": "published",
-      "price_min": 113011,
-      "price_max": 121061,
-      "price_currency": "SAR",
-      "evidence": "Double Cab GL (Diesel) 2.4L 2WD 6AT HR (LL) 2026 A 113,011 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance.; Double Cab GLX (Diesel) 2.4L 4WD 6AT (LL) 2026 A 121,061 The price includes tax, fuel efficiency fees, and plate fees, but does not include insurance."
-    }
-  }
+  "field_status": {}
 }

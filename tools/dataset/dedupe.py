@@ -32,7 +32,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from common import format_dataset
+from common import FIELDS, format_dataset
 
 ROOT = Path(__file__).resolve().parents[2]
 PRE_D3_REF = "b894337^"
@@ -215,6 +215,10 @@ def zero_inheritance_problems(live, record, corrections):
     # model that kept a different value is not judged against it
     fixed = {c["field"]: c for c in corrections if c.get("from") == own.get(c["field"])}
     for field, value in sorted(record["absorbed_values"].items()):
+        # A field the schema no longer carries is not inherited: the absorbed row published it at
+        # the time, and the catalogue has since dropped it (the price fields, order 060).
+        if field not in FIELDS:
+            continue
         cell = fields.get(field)
         if cell is None:
             problems.append(f"{record['surviving_row']!r}: the absorbed row published {field}, the surviving row does not")
@@ -431,10 +435,9 @@ def _key_with(v, extra):
 def what_if(pre):
     """Row counts under three readings of the D3 key, so the reviewer can pick one."""
     out = {}
-    for label, extra, keep_price_rows in (
-        ("current key", (), False),
-        ("key also covering seats, boot capacity and fuel consumption", ("seats", "boot_capacity_l", "fuel_consumption_km_per_l"), False),
-        ("current key, but a merge is refused when the two rows publish different prices", (), True),
+    for label, extra in (
+        ("current key", ()),
+        ("key also covering seats, boot capacity and fuel consumption", ("seats", "boot_capacity_l", "fuel_consumption_km_per_l")),
     ):
         total = 0
         per_model = []
@@ -446,10 +449,6 @@ def what_if(pre):
                     k1, k2 = _key_with(keep, extra), _key_with(v, extra)
                     if not (compatible(k1, k2) and any(not _empty(a) and not _empty(b) for a, b in zip(k1, k2))):
                         continue
-                    if keep_price_rows:
-                        p1, p2 = _val(keep, "price_min"), _val(v, "price_min")
-                        if p1 is not None and p2 is not None and p1 != p2:
-                            continue
                     if len(v.get("fields", {})) > len(keep.get("fields", {})):
                         kept[kept.index(keep)] = v
                         keep = v

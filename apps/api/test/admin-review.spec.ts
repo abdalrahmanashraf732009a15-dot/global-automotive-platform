@@ -185,13 +185,13 @@ describe('admin review console (WP12)', () => {
       .expect(200);
   });
 
-  it('the summary lists all eleven tables and their pending counts', async () => {
+  it('the summary lists all twelve tables and their pending counts', async () => {
     const res = await request(app.getHttpServer())
       .get('/admin/summary')
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
-    expect(res.body.review).toHaveLength(11);
+    expect(res.body.review).toHaveLength(12);
     const tables = res.body.review.map((t: { table: string }) => t.table);
     expect(tables).toEqual(
       expect.arrayContaining([
@@ -202,6 +202,7 @@ describe('admin review console (WP12)', () => {
         'vehicle_specifications',
         'vehicle_slot_options',
         'compatibility_records',
+        'vehicle_models',
         'media_assets',
         'vehicle_images',
         'vehicle_3d_models',

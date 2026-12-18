@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { inspectGlb } from './glb.mjs';
-import { blockedBrand } from './brand.mjs';
+import { BLOCKED_BRANDS, blockedBrand } from './brand.mjs';
 import { licenceTypeAllowed, licenceVerdict } from './licence.mjs';
 import {
   evaluate,
@@ -56,6 +56,8 @@ function review(overrides = {}) {
     watermark: 'clear',
     mesh: 'clean',
     interior: 'present',
+    stock: 'stock',
+    realistic: 'realistic',
     reviewedAt: '2026-12-16T12:00:00Z',
     ...overrides,
   };
@@ -76,13 +78,22 @@ function metadata(overrides = {}) {
   };
 }
 
-test('CC0 and CC-BY are the only licences that pass, and the refusal classes are refused', () => {
+test('CC0, CC-BY and CC-BY-SA pass for 3D, and NC/ND are refused', () => {
   assert.equal(licenceVerdict(CC0).ok, true);
   assert.equal(licenceVerdict(CC0).licenseType, 'CC0-1.0');
   assert.equal(licenceVerdict(CCBY).ok, true);
   assert.equal(licenceVerdict(CCBY).attributionRequired, true);
 
-  for (const slug of ['by-sa', 'by-nc', 'by-nd', 'by-nc-sa', 'by-nc-nd']) {
+  // Order 068 §4: ShareAlike is allowed for a model, and the credit is what pays for it.
+  const bySa = licenceVerdict({
+    slug: 'by-sa',
+    url: 'http://creativecommons.org/licenses/by-sa/4.0/',
+  });
+  assert.equal(bySa.ok, true);
+  assert.equal(bySa.licenseType, 'CC-BY-SA-4.0');
+  assert.equal(bySa.attributionRequired, true);
+
+  for (const slug of ['by-nc', 'by-nd', 'by-nc-sa', 'by-nc-nd']) {
     const verdict = licenceVerdict({ slug, url: 'http://creativecommons.org/licenses/by-sa/4.0/' });
     assert.equal(verdict.ok, false, `${slug} must be refused`);
     assert.match(verdict.reason, /refused|allow-list/);
@@ -99,20 +110,34 @@ test('CC0 and CC-BY are the only licences that pass, and the refusal classes are
 test('the cheap pre-download filter asks only the licence class', () => {
   assert.equal(licenceTypeAllowed({ label: 'CC0 Public Domain' }), true);
   assert.equal(licenceTypeAllowed({ label: 'CC Attribution' }), true);
-  assert.equal(licenceTypeAllowed({ label: 'CC Attribution-ShareAlike' }), false);
+  // Order 068 §4: ShareAlike is a class a 3D model may carry, because the credit travels with it.
+  assert.equal(licenceTypeAllowed({ label: 'CC Attribution-ShareAlike' }), true);
   assert.equal(licenceTypeAllowed({ label: 'CC Attribution-NonCommercial' }), false);
   assert.equal(licenceTypeAllowed({ label: 'Standard' }), false);
 });
 
-test('a Mercedes model is refused by title, tag or description', () => {
-  assert.equal(blockedBrand({ title: 'Mercedes Benz Car' }).blocked, true);
-  assert.equal(blockedBrand({ title: 'Car', tags: ['mercedes-benz', 'sedan'] }).blocked, true);
+test('a Mercedes model is no longer refused by brand (decision 064), and the rule is empty', () => {
+  // Decision 064 (18 Dec 2026) lifted the brand block. The credit rule replaces it: the marque
+  // and the author are published beside the model, which is what the viewer does for every model.
+  assert.deepEqual(BLOCKED_BRANDS, []);
+  assert.equal(blockedBrand({ title: 'Mercedes Benz Car' }).blocked, false);
+  assert.equal(blockedBrand({ title: 'Car', tags: ['mercedes-benz', 'sedan'] }).blocked, false);
   assert.equal(
     blockedBrand({ title: 'Car', description: 'based on a Mercedes 190E' }).blocked,
+    false,
+  );
+  // The other gates are untouched: the brand list is empty, the rules are not.
+  const verdict = evaluate({
+    metadata: metadata({ title: 'Mercedes 300SL', tags: ['car', 'bodykit'] }),
+    licence: CC0,
+    inspection: inspection(),
+    review: review(),
+  });
+  assert.equal(verdict.status, 'rejected');
+  assert.equal(
+    verdict.reasons.some((r) => r.code === 'stock'),
     true,
   );
-  assert.equal(blockedBrand({ title: 'Mercedes-Maybach S-Class' }).blocked, true);
-  assert.equal(blockedBrand({ title: 'Generic coupe', tags: ['car'] }).blocked, false);
 });
 
 test('the five-year generation window', () => {
@@ -165,6 +190,60 @@ test('a review of a different file does not carry over', () => {
   assert.match(verdict.reasons[0].detail, /different file/);
 });
 
+test('a review that records the car as modified is a rejection, not a question', () => {
+  const verdict = evaluate({
+    metadata: metadata(),
+    licence: CC0,
+    inspection: inspection(),
+    review: review({ stock: 'modified' }),
+  });
+  assert.equal(verdict.status, 'rejected');
+  assert.equal(
+    verdict.reasons.some((r) => r.code === 'stock'),
+    true,
+  );
+});
+
+test('a review that records the mesh as a toy is a rejection', () => {
+  const verdict = evaluate({
+    metadata: metadata(),
+    licence: CC0,
+    inspection: inspection(),
+    review: review({ realistic: 'toy' }),
+  });
+  assert.equal(verdict.status, 'rejected');
+  assert.equal(
+    verdict.reasons.some((r) => r.code === 'realism'),
+    true,
+  );
+});
+
+test('a review that does not record stock or realistic leaves the model pending, never accepted', () => {
+  // This is the case that catches a gate that only describes the rule: a review with every
+  // older field filled in and no stock/realistic judgement must not be able to accept a model.
+  for (const missing of [{ stock: undefined }, { realistic: undefined }]) {
+    const partial = review();
+    if ('stock' in missing) delete partial.stock;
+    if ('realistic' in missing) delete partial.realistic;
+    const verdict = evaluate({
+      metadata: metadata(),
+      licence: CC0,
+      inspection: inspection(),
+      review: partial,
+    });
+    assert.equal(verdict.status, 'pending-review');
+    assert.equal(
+      verdict.reasons.some((r) => /stock not recorded|realistic not recorded/.test(r.detail)),
+      true,
+    );
+    assert.equal(
+      verdict.reasons.some((r) => r.code === 'stock' || r.code === 'realism'),
+      false,
+      'a missing record is not a judgement against the model',
+    );
+  }
+});
+
 test('a visual review that saw a watermark, a broken mesh or no interior blocks acceptance', () => {
   const watermarked = evaluate({
     metadata: metadata(),
@@ -195,9 +274,8 @@ test('every hard rule rejects on its own', () => {
   const cases = [
     {
       name: 'licence',
-      input: { licence: { slug: 'by-sa', url: 'http://creativecommons.org/licenses/by-sa/4.0/' } },
+      input: { licence: { slug: 'by-nc', url: 'http://creativecommons.org/licenses/by-nc/4.0/' } },
     },
-    { name: 'brand', input: { metadata: metadata({ title: 'Mercedes 300SL' }) } },
     {
       name: 'interior',
       input: { inspection: inspection({ hasInterior: false, interiorNodes: [] }) },

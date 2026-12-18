@@ -15,7 +15,8 @@ export interface PublicLicense {
  * defence; this service means the API never serves an asset on the strength of a status column alone.
  * "Approved" mirrors the SQL function license_is_approved(): verified, commercial use allowed,
  * verified_by and verified_at set, an evidence file attached, and a licence type the platform can
- * honour (Order 018, migration 0018: CC-BY-SA, NC and ND are refused).
+ * honour in that row's own scope (Order 018 for 2D: CC-BY-SA, NC and ND refused; order 068 §4 for
+ * 3D: CC-BY-SA allowed with credit, NC and ND still refused; migration 0028 added the scope).
  */
 @Injectable()
 export class LicensesService {
@@ -30,9 +31,10 @@ export class LicensesService {
       verified_at: Date | null;
       evidence_media_asset_id: string | null;
       license_type: string;
+      license_scope: string | null;
     }>(
       `SELECT verification_status, commercial_use_allowed, verified_by, verified_at,
-              evidence_media_asset_id, license_type
+              evidence_media_asset_id, license_type, license_scope
        FROM asset_licenses WHERE id = $1`,
       [licenseId],
     );
@@ -44,7 +46,7 @@ export class LicensesService {
       r.verified_by !== null &&
       r.verified_at !== null &&
       r.evidence_media_asset_id !== null &&
-      isAllowedLicenseType(r.license_type)
+      isAllowedLicenseType(r.license_type, r.license_scope === '3d' ? '3d' : '2d')
     );
   }
 

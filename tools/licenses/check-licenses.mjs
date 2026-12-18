@@ -1,8 +1,10 @@
 // Licence gate: every asset file under apps/web/public and packages/ui must be
 // listed in a docs/licenses/*.json table (3d-models.json, fonts.json, ...), AND the
-// record must name a licence type the policy allows (tools/licenses/license-policy.json).
-// Listing a file is not enough: Order 018 (2026-12-14) refuses CC-BY-SA everywhere,
-// and a record whose type is missing, refused or unknown fails this gate.
+// record must name a licence type the policy allows (tools/licenses/license-policy-2d.json
+// for images, video and fonts; tools/licenses/license-policy-3d.json for model files).
+// Listing a file is not enough: Order 018 (2026-12-14) refuses CC-BY-SA for 2D, order 068
+// (2026-12-18) allows it for 3D with credit, and a record whose type is missing, refused
+// for its own scope, or unknown fails this gate.
 // Fails otherwise. Asset = model, texture, HDRI, font, image, video. Code and JSON are not assets.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';

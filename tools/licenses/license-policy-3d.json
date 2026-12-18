@@ -1,0 +1,21 @@
+{
+  "note": "The 3D licence policy: every model file the studio serves. Order 068 §4 (2026-12-18) allows CC-BY-SA for 3D, where order 018 refused it everywhere. The reasoning that refuses ShareAlike for an image does not hold for a model the platform republishes: the studio publishes the author, the licence and the licence URL beside the model itself, and the file it serves is that derivative under the same licence, so the ShareAlike condition is met rather than dodged. NC and ND stay refused, because no amount of attribution satisfies them. The 2D half of the policy is license-policy-2d.json and is unchanged: a ShareAlike image is still refused.",
+  "scopes": {
+    "models3d": [
+      "CC0-1.0",
+      "CC-BY-4.0",
+      "CC-BY-SA-4.0",
+      "CC-BY-SA-3.0",
+      "CC-BY-SA-2.0",
+      "PROJECT-GENERATED",
+      "OWNER-GENERATED",
+      "PUBLIC-DOMAIN"
+    ]
+  },
+  "refused": ["CC-BY-NC-4.0", "CC-BY-ND-4.0", "CC-BY-NC-SA-4.0", "CC-BY-NC-ND-4.0"],
+  "refusedClasses": {
+    "non-commercial": "the platform is commercial, so an NC work cannot be used at all",
+    "no-derivatives": "the studio converts, decimates and re-encodes the mesh, which ND forbids"
+  },
+  "creditNote": "A CC-BY-SA model is only usable while the credit travels with it: the author, the licence name and the licence URL are rendered beside the model in the viewer, not only in a collapsed list at the foot of the page. The database side is asset_licenses.license_scope = '3d' (migration 0028), which is what makes license_is_approved() read this allow-list instead of the 2D one."
+}

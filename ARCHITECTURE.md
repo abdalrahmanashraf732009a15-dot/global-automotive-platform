@@ -110,7 +110,7 @@ An upload is re-encoded by the API (`sharp`: WebP at 320, 768 and 1280, metadata
 a derivative, which is why ShareAlike is refused outright. `trg_media_display_guard` and
 `license_is_approved()` refuse `display_status = 'displayed'` without an approved licence and a named
 verifier; the licence types themselves are enforced by migration 0018's check constraint and
-`tools/licenses/license-policy.json`. `pnpm check:licenses`, `pnpm audit:licenses`,
+`tools/licenses/license-policy-2d.json` and `tools/licenses/license-policy-3d.json` (order 068 §4: CC-BY-SA allowed for 3D, refused for 2D). `pnpm check:licenses`, `pnpm audit:licenses`,
 `pnpm validate:licenses` and the licence sweep against the migrated database are the four
 enforcement places.
 

@@ -23,9 +23,13 @@ import { StorageDriver, sha256Hex } from './storage';
  *  `license_is_approved()` with `ck_license_type_refused` (migration 0018), and
  *  `scripts/validate-licenses.ts` (every row in the database).
  *
- *  The list is the media scope of `tools/licenses/license-policy.json`, and
- *  `media-upload.service.spec.ts` fails if the two ever drift apart. Widening it is the owner's
- *  call, and a wider list has to pass the refusal classes in the policy first. */
+ *  The list is the media scope of `tools/licenses/license-policy-2d.json`, and
+ *  `media-upload.service.spec.ts` fails if the two ever drift apart. Order 068 §4 split the
+ *  policy in two: `MODELS_3D_LICENSE_TYPES` below is the 3D half
+ *  (`tools/licenses/license-policy-3d.json`), which allows CC-BY-SA because the studio
+ *  publishes the credit and the licence beside the model. `isAllowedLicenseType` takes the
+ *  scope, so a 2D upload cannot be judged by the 3D list by accident. Widening either list is
+ *  the owner's call, and a wider list has to pass that half's refusal classes first. */
 export const ALLOWED_LICENSE_TYPES = [
   'CC0-1.0',
   'CC-BY-4.0',
@@ -36,14 +40,30 @@ export const ALLOWED_LICENSE_TYPES = [
   'PUBLIC-DOMAIN',
 ] as const;
 
+/** The 3D half of the policy (order 068 §4): CC-BY-SA is allowed here, NC and ND are not. */
+export const MODELS_3D_LICENSE_TYPES = [
+  'CC0-1.0',
+  'CC-BY-4.0',
+  'CC-BY-SA-4.0',
+  'CC-BY-SA-3.0',
+  'CC-BY-SA-2.0',
+  'PROJECT-GENERATED',
+  'OWNER-GENERATED',
+  'PUBLIC-DOMAIN',
+] as const;
+
 /**
  * The allow-list test, normalized the way migration 0018 normalizes the column:
  * 'project_generated' and 'PROJECT-GENERATED' are one type, and so are 'CC-BY-4.0' and
  * 'CC BY 4.0'. The database stores the spelling it is given; the comparison does not care.
+ *
+ * `scope` is the licence row's own scope ('2d' | '3d'), which migration 0028 added: a 2D row
+ * is judged by the 2D list and a 3D row by the 3D one, the same split the SQL function makes.
  */
-export function isAllowedLicenseType(licenseType: string): boolean {
+export function isAllowedLicenseType(licenseType: string, scope: '2d' | '3d' = '2d'): boolean {
   const key = normalizeLicenseType(licenseType);
-  return ALLOWED_LICENSE_TYPES.some((allowed) => normalizeLicenseType(allowed) === key);
+  const list = scope === '3d' ? MODELS_3D_LICENSE_TYPES : ALLOWED_LICENSE_TYPES;
+  return list.some((allowed) => normalizeLicenseType(allowed) === key);
 }
 
 function normalizeLicenseType(value: string): string {

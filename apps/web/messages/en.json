@@ -1721,5 +1721,21 @@
       "copied": "Link copied",
       "count": "{count} designs saved in this browser"
     }
+  },
+  "studioReviews": {
+    "title": "Model reviews",
+    "intro": "Every visual review on file, with the two judgements order 068 made part of the record: whether the car is stock and whether it reads as real. A review that does not record them leaves its model pending, never accepted.",
+    "count": "{count} review(s) on file",
+    "empty": "No visual reviews are on file.",
+    "fieldModel": "Model",
+    "fieldStock": "Stock",
+    "fieldRealistic": "Realistic",
+    "fieldInterior": "Interior",
+    "fieldWatermark": "Watermark",
+    "fieldMesh": "Mesh",
+    "fieldReviewed": "Reviewed",
+    "fieldReviewer": "Reviewer",
+    "fieldNote": "Note",
+    "notRecorded": "not recorded"
   }
 }

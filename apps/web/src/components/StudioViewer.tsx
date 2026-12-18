@@ -16,6 +16,7 @@ import {
   lodFor,
   type AssetBounds,
 } from '@/lib/asset-manifest';
+import { creditFor, creditLine } from '@/lib/model-credit';
 import {
   BODY_PAINTS,
   EXPOSURE_DEFAULT,
@@ -156,6 +157,10 @@ type MeasureData = {
 export default function StudioViewer({ labels, chrome = true }: Props) {
   const mount = useRef<HTMLDivElement>(null);
   const [model, setModel] = useState<ModelId>('coupe');
+  /* The credit for the model on screen, from the licence register (order 068 §6): a model
+     whose licence asks for attribution shows it beside the model, and a model with no
+     register record shows nothing rather than an invented credit. */
+  const credit = creditFor(model);
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');
   const [paint, setPaint] = useState(0);
   const [wheels, setWheels] = useState<Wheels>('original');
@@ -1382,6 +1387,19 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
             tabIndex={0}
             onKeyDown={onCanvasKey}
           />
+          {credit && (
+            <p className="studio-model-credit" data-model-credit={credit.id} dir="ltr">
+              {creditLine(credit)}
+              {credit.licenceUrl ? (
+                <>
+                  {' · '}
+                  <a href={credit.licenceUrl} rel="license noopener noreferrer" target="_blank">
+                    {credit.licence}
+                  </a>
+                </>
+              ) : null}
+            </p>
+          )}
           {chrome && (
             <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
           )}

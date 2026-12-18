@@ -222,7 +222,7 @@ export function meshDefects(inspection) {
  * @param {object} input.metadata     provider metadata (title, author, sourceUrl, tags, counts)
  * @param {object} input.licence      the provider's licence block
  * @param {object} [input.inspection] the GLB facts, when the file was downloaded
- * @param {object} [input.review]     a recorded visual review {watermark, mesh, interior, reviewedAt, reviewer}
+ * @param {object} [input.review]     a recorded visual review {watermark, mesh, interior, stock, realistic, reviewedAt, reviewer}
  * @param {number|null} [input.targetYear] the catalogue row's year, when one exists
  * @returns {{status: 'accepted'|'pending-review'|'rejected', reasons: {code: string, detail: string}[],
  *   score: number, breakdown: object, licence: object, attribution: string|null,
@@ -297,6 +297,22 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     }
     if (review.interior !== 'present') {
       reasons.push({ code: 'interior', detail: `visual review: interior ${review.interior}` });
+    }
+    /* Order 068 §1 (18 Dec 2026): the owner's two gates are execution, not description. The
+       reviewer records the judgement in the review itself, and this is where it is read:
+       - a review that records the car as modified or as a toy has judged it out, and that is a
+         rejection, the same as a modified title or a print-kit tag;
+       - a review that does not record the judgement at all is incomplete, so the model stays
+         pending. Nothing is accepted on a review that does not say these two things. */
+    if (review.stock === undefined) {
+      reasons.push({ code: 'visual-review', detail: 'visual review: stock not recorded' });
+    } else if (review.stock !== 'stock') {
+      reasons.push({ code: 'stock', detail: `visual review: stock ${review.stock}` });
+    }
+    if (review.realistic === undefined) {
+      reasons.push({ code: 'visual-review', detail: 'visual review: realistic not recorded' });
+    } else if (review.realistic !== 'realistic') {
+      reasons.push({ code: 'realism', detail: `visual review: realistic ${review.realistic}` });
     }
   }
 

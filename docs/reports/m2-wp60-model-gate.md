@@ -369,3 +369,79 @@ exemption does not cover a non-trace-id value under a trace field name; `error-t
 sends an error with `spanId: "3577221546520622"` and asserts the delivered envelope carries
 it unchanged. The test that failed now uses fixed ids, so its own input can no longer be
 card-shaped.
+
+## Order 068 (18 Dec 2026): the gates as execution, and the licence split
+
+The order's eight items, and what each one changed. Nothing here is a description of a rule that
+was already there: where the code already did the thing, the line says so and the evidence is the
+test that fails without it.
+
+**1. Stock and realistic are executed, not described.** The review record now carries the two
+judgements as fields (`stock`, `realistic` in `data/models/reviews.json`), and `gate.mjs` reads them
+inside `evaluate()`, after the hash check that binds a review to the file it judged:
+a review that records `modified`, `toy` or `scale-model` is a rejection with code `stock` or
+`realism`; a review that does not record them at all is incomplete and the model stays
+`pending-review`. Nothing is accepted on a review that does not say these two things. Three tests
+pin it in `scripts/models/gate.test.mjs` (modified -> rejected, toy -> rejected, missing -> pending),
+and the missing case asserts the reason is not a judgement against the model.
+The review page is `apps/web/src/app/[locale]/studio/reviews/page.tsx`: it renders the record as it
+stands, and a review with no recorded judgement shows "not recorded" rather than a default.
+
+**2. Zero accepted rows.** `data/models/catalogue.json` holds 0 rows, and `validate-catalogue.mjs`
+passes on it: 0 accepted, 0 pending, and the manifest's catalogue assets are 0. Nothing was changed
+to make that true; it was already true after the 18 Dec rejections.
+
+**3. The 992 GT3 R stays rejected**, on both gates (commit `fcbc18e`), with its reason in the
+rejection log and in the removal record.
+
+**4. The licence policy is split, and the database knows which half applies.**
+`tools/licenses/license-policy-2d.json` keeps order 018 exactly (CC-BY-SA refused for images, video
+and fonts); `tools/licenses/license-policy-3d.json` allows CC-BY-SA for model files, because the
+studio publishes the author, the licence and the licence URL beside the model, so ShareAlike is met
+rather than dodged. NC and ND stay refused in both halves. `license-policy.mjs` now loads both and
+refuses to guess a scope: an unknown scope is an error, and a record's scope comes from its own
+files (a record that lists a `.glb`/`.gltf`/`.bin` is 3D; an HDRI or a texture is still a 2D
+still).
+The database carries the split as `asset_licenses.license_scope` (migration
+`0028_licence_scope.sql`, number reserved in `docs/migrations-numbering.md` in the same change).
+`license_type_is_allowed(type, scope)` and `license_type_is_refused_for(type, scope)` replace the
+single-argument versions, `license_is_approved()` reads the row's own scope, and `license_guard()`
+refuses a licence attached to the wrong kind of asset - a 3D licence cannot back a 2D image, so a
+ShareAlike licence cannot reach one by being marked `3d`. Existing rows default to `2d`, so every
+pre-068 row keeps the verdict it had; the migration marks `3d` only the licences a 3D asset already
+references, which is derived from the data rather than guessed.
+Plan and rollback: the migration carries a written plan and a down section that restores 0018
+exactly (same functions, same constraint, same guard, column dropped). The rollback is exercised by
+`pnpm db:rollback:test`, which migrates up, down and up again and compares a schema fingerprint -
+that runs in the CI job `Database (migrations, 87 constraint tests, rollback, seed)`, whose name is
+unchanged. I could not run it locally: my sandbox has the PostgreSQL client and no server binaries,
+so the CI job is the test of record for this migration.
+Three new database tests assert the split against a real migrated database: a verified 3D
+CC-BY-SA licence is approved, the same type in `2d` is refused by the constraint, NC/ND are refused
+for `3d` too, and the guard refuses both wrong-kind attachments.
+
+**5. Mercedes is off the block-list (decision 064).** `scripts/models/brand.mjs` exports an empty
+`BLOCKED_BRANDS` with the decision and the replacement rule written at it; the credit is what
+replaces the block. The four rejections that the block produced keep their reason and their date in
+`data/models/rejections.json`, with a `note_decision_064` field that says the rule changed and names
+them as the rows to re-evaluate. No row was re-scored, re-dated or deleted.
+
+**6. The credit sits beside the model.** `apps/web/src/lib/model-credit.ts` reads the licence
+register the gate already uses (`docs/licenses/3d-models.json`), and `StudioViewer` renders the line
+directly under the stage for the selected model, at body size (0.875rem) in the page's own
+foreground token so it is as readable in the dark studio theme as in the light one, with the licence
+itself a link. The collapsed credits list stays. A model with no register record renders no credit
+rather than an invented one, and a test fails if any vehicle the viewer can select has no credit.
+The register writes `test-sport-001` while the viewer selects `test_sport_001`, so ids are compared
+with separators removed; a test pins that too.
+
+**7. Formatting.** `prettier --write` on `data/models/reviews.json` and this report; `format:check`
+is part of the CI lint job.
+
+**8. #255 was not touched.**
+
+One honest note about the review record: the three reviews on file were written before the two
+judgements existed, and they say so (`"stock": "not-recorded"`, `"realistic": "not-recorded"`, with a
+sentence in each note). They are reviews of print/scale kits that are already rejected, so nothing
+turns on them, and the gate treats them as incomplete rather than as passes. A new review has to
+record both judgements before its model can be accepted.

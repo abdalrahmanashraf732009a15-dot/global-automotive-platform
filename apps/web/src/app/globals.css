@@ -8551,3 +8551,28 @@ body:has(.car-provenance) .site-foot {
   inline-size: 100%;
   block-size: clamp(320px, 52vh, 560px);
 }
+
+/* The credit beside the model (order 068 §6, 18 Dec 2026).
+   This is a licence obligation, not a caption: it sits directly under the model, at body
+   size rather than fine print, at a contrast that passes WCAG AA on the page background,
+   and the licence itself is a link to its text. A collapsed credits list at the foot of
+   the page is not enough on its own, so this line is not optional chrome. */
+.studio-model-credit {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  /* The page's own foreground token, so the line is as readable in the dark studio theme as
+     in the light one; a fixed grey here failed on the dark stage. */
+  color: var(--gap-fg);
+  text-align: start;
+}
+
+.studio-model-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.studio-model-credit a:hover {
+  color: var(--gap-accent);
+}

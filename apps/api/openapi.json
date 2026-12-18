@@ -3301,21 +3301,6 @@
             }
           },
           {
-            "name": "price",
-            "required": false,
-            "in": "query",
-            "deprecated": true,
-            "description": "Ignored. No price is published (order 060 WP56).",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "under-50",
-                "50-100",
-                "over-100"
-              ]
-            }
-          },
-          {
             "name": "year",
             "required": false,
             "in": "query",
@@ -3346,28 +3331,15 @@
             }
           },
           {
-            "name": "currency",
-            "required": false,
-            "in": "query",
-            "deprecated": true,
-            "description": "Ignored. No price is published (order 060 WP56).",
-            "schema": {
-              "maxLength": 3,
-              "type": "string"
-            }
-          },
-          {
             "name": "sort",
             "required": false,
             "in": "query",
-            "description": "Order of the page. \"make\" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero. The price orders are retired and answer in the catalogue order.",
+            "description": "Order of the page. \"make\" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero.",
             "schema": {
               "default": "make",
               "type": "string",
               "enum": [
                 "make",
-                "price-asc",
-                "price-desc",
                 "year-desc",
                 "year-asc",
                 "power-desc"

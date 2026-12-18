@@ -351,9 +351,10 @@ export class VehiclesService {
             params,
           )
         )[0].n;
-    /* No price in the answer and no price filter (order 060 WP56). A band, a
-       currency or an old band name that arrives on a link is ignored rather than
-       narrowing the list, because the catalogue publishes no amount to compare. */
+    /* No price in the answer and no parameter that names one (order 060 WP56, order
+       069 decision 6). A band, its bounds, a currency or an old band name that arrives
+       on a link is refused by the DTO before it reaches here: the catalogue publishes
+       no amount, and a parameter that names one is not part of this route. */
     return {
       items: rows.map(toSummary),
       total,

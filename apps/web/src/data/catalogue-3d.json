@@ -248,8 +248,8 @@
      "level": 1,
      "file": "chevrolet-silverado--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/chevrolet-silverado--new.medium.glb",
-     "bytes": 2942676,
-     "triangles": 87122,
+     "bytes": 4165168,
+     "triangles": 148649,
      "sourceTriangles": 232390,
      "primitives": 40,
      "nodes": [
@@ -438,14 +438,14 @@
        0
       ]
      },
-     "sha256": "2d39713f5d1687f3da06cf2d181aad5f8a47fc3fc50f229c5b5aac4ac19bdada"
+     "sha256": "0231de7fb69f375eeca55b14ea135b259872c495cf422984f3343e95bfec9dab"
     },
     {
      "level": 2,
      "file": "chevrolet-silverado--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/chevrolet-silverado--new.low.glb",
-     "bytes": 1943396,
-     "triangles": 40056,
+     "bytes": 3474156,
+     "triangles": 101901,
      "sourceTriangles": 87122,
      "primitives": 37,
      "nodes": [
@@ -622,7 +622,7 @@
        0.003
       ]
      },
-     "sha256": "0a8369c602d9eafc7f037c167bd6493d600fbfb254c7e18414fdf0caf5ade810"
+     "sha256": "92547e8f31439e688412fcb0086a1e2de20e4a52816ea608f0837e3af0252682"
     }
    ]
   },
@@ -759,8 +759,8 @@
      "level": 1,
      "file": "chevrolet-silverado--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/chevrolet-silverado--old.medium.glb",
-     "bytes": 2032264,
-     "triangles": 55435,
+     "bytes": 2375464,
+     "triangles": 69061,
      "sourceTriangles": 87157,
      "primitives": 14,
      "nodes": [
@@ -845,14 +845,14 @@
        0.001
       ]
      },
-     "sha256": "6dfb67b188bc19831c2375f9e5ff2bb7a500965e3772720678257e2144e99d83"
+     "sha256": "6d5b55f08a4796d562ec483e17e4f2fd051e01ecb13826c1cd91bdc4559c7875"
     },
     {
      "level": 2,
      "file": "chevrolet-silverado--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/chevrolet-silverado--old.low.glb",
-     "bytes": 1824916,
-     "triangles": 48374,
+     "bytes": 2169532,
+     "triangles": 58417,
      "sourceTriangles": 55435,
      "primitives": 12,
      "nodes": [
@@ -929,7 +929,7 @@
        -0.005
       ]
      },
-     "sha256": "c6161e9c6859479426b0497df2ab9ddae8f8ddbb909e221d2613795e89041f5b"
+     "sha256": "b4d2ebf2b453b783cd86a608bf0242bdadfd870177f23a4797d6b96b78453cb5"
     }
    ]
   },
@@ -1138,8 +1138,8 @@
      "level": 1,
      "file": "hyundai-tucson--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/hyundai-tucson--new.medium.glb",
-     "bytes": 2670560,
-     "triangles": 65145,
+     "bytes": 4120516,
+     "triangles": 124228,
      "sourceTriangles": 202984,
      "primitives": 32,
      "nodes": [
@@ -1296,14 +1296,14 @@
        0
       ]
      },
-     "sha256": "17d64e5996eea48238c3004d2dfc36d1fa4683e9b7302fb4abd040a139f60104"
+     "sha256": "992e859925141be3484b32848d6d08a422f293e6d09949fd358392367b86ed01"
     },
     {
      "level": 2,
      "file": "hyundai-tucson--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/hyundai-tucson--new.low.glb",
-     "bytes": 1543348,
-     "triangles": 30402,
+     "bytes": 3245292,
+     "triangles": 81994,
      "sourceTriangles": 65145,
      "primitives": 30,
      "nodes": [
@@ -1452,7 +1452,7 @@
        -0.002
       ]
      },
-     "sha256": "cb94b00bd893c8ecdfe39f2988cf32d5cf9a0d0465c033d9eb6fd6a51144862d"
+     "sha256": "1ed05a4f0b487ce5526ca5308fa9e40c6d40e4521caa13756c42deb4a762ff60"
     }
    ]
   },
@@ -1549,8 +1549,8 @@
      "level": 1,
      "file": "toyota-camry--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-camry--new.medium.glb",
-     "bytes": 1229772,
-     "triangles": 26404,
+     "bytes": 2117452,
+     "triangles": 52810,
      "sourceTriangles": 88037,
      "primitives": 4,
      "nodes": [
@@ -1595,14 +1595,14 @@
        0
       ]
      },
-     "sha256": "7b936fd5698f9181a80e008578d9f49bee7bbe490fd6367a031628d41cca30be"
+     "sha256": "e8ea2a461676403aadcbd52d051d9a01bbc5592cfddc41285b90e09bcc5c877c"
     },
     {
      "level": 2,
      "file": "toyota-camry--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-camry--new.low.glb",
-     "bytes": 826940,
-     "triangles": 14865,
+     "bytes": 1519680,
+     "triangles": 31006,
      "sourceTriangles": 26404,
      "primitives": 4,
      "nodes": [
@@ -1647,7 +1647,7 @@
        0.001
       ]
      },
-     "sha256": "0d443bd21bfbb0efafd0a286adf784beaa807c2c536407adf6ba02bd4ec02d24"
+     "sha256": "5a8eb4c959eed2e12e78b7add57e213951e315d6d5ca595b53a1c816eabc36c1"
     }
    ]
   },
@@ -1844,8 +1844,8 @@
      "level": 1,
      "file": "toyota-hilux--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-hilux--single.medium.glb",
-     "bytes": 3781168,
-     "triangles": 102722,
+     "bytes": 5387668,
+     "triangles": 172953,
      "sourceTriangles": 277094,
      "primitives": 29,
      "nodes": [
@@ -1990,14 +1990,14 @@
        0
       ]
      },
-     "sha256": "ccc1e0c6821d837789e6242edbad8d1c77f208519a2097b8c40a9539eb056483"
+     "sha256": "557efe1682e1a3f8b48b5505e354e968d5065c48a1af302be5e2a03b695a02f8"
     },
     {
      "level": 2,
      "file": "toyota-hilux--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-hilux--single.low.glb",
-     "bytes": 2835976,
-     "triangles": 74055,
+     "bytes": 4699324,
+     "triangles": 136277,
      "sourceTriangles": 102722,
      "primitives": 27,
      "nodes": [
@@ -2134,7 +2134,7 @@
        0
       ]
      },
-     "sha256": "b006a2d68cf2ee54e93810271dc226436fe0ebb92edebea601ed9f4e54181aec"
+     "sha256": "24cb989fbf9a9618cf6b5615cffec7cba789dfe269ea0b09645276ae9686d9a7"
     }
    ]
   },
@@ -2359,8 +2359,8 @@
      "level": 1,
      "file": "tesla-model-3--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/tesla-model-3--single.medium.glb",
-     "bytes": 2130200,
-     "triangles": 102280,
+     "bytes": 3792976,
+     "triangles": 204050,
      "sourceTriangles": 339934,
      "primitives": 36,
      "nodes": [
@@ -2533,14 +2533,14 @@
        0
       ]
      },
-     "sha256": "110af0941a275123a92c83a6abb039cf6bf67014c4bd6cb50a24d00a7f174830"
+     "sha256": "79fea06c80e4c7c5dbc9bd22b95697a6484c273e1e2584b519c59490af994b5f"
     },
     {
      "level": 2,
      "file": "tesla-model-3--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/tesla-model-3--single.low.glb",
-     "bytes": 531328,
-     "triangles": 14364,
+     "bytes": 2583124,
+     "triangles": 119788,
      "sourceTriangles": 102280,
      "primitives": 34,
      "nodes": [
@@ -2705,7 +2705,7 @@
        0
       ]
      },
-     "sha256": "2c1f3604be0d5217ac26b9e0c98c73205b4296814a603ec21a3cea23c645027a"
+     "sha256": "97cfddfd65650932b6c0191800480841f4bf8431812f9a9a000775a5e5c04917"
     }
    ]
   },
@@ -3282,8 +3282,8 @@
      "level": 1,
      "file": "volkswagen-passat--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/volkswagen-passat--new.medium.glb",
-     "bytes": 2812224,
-     "triangles": 82547,
+     "bytes": 3964160,
+     "triangles": 136331,
      "sourceTriangles": 208854,
      "primitives": 124,
      "nodes": [
@@ -3808,14 +3808,14 @@
        -0.004
       ]
      },
-     "sha256": "c577924ec451ba2c4b5170bcdcd36f3f486325f4298382eb5c75db23f986154c"
+     "sha256": "b48de6da114866c20fab7b938ff682d5b9c339db441df83b35df89ff6f5b2dc6"
     },
     {
      "level": 2,
      "file": "volkswagen-passat--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/volkswagen-passat--new.low.glb",
-     "bytes": 1956568,
-     "triangles": 54550,
+     "bytes": 3425140,
+     "triangles": 107655,
      "sourceTriangles": 82547,
      "primitives": 99,
      "nodes": [
@@ -4240,7 +4240,7 @@
        0
       ]
      },
-     "sha256": "5a8b63a04f973bc06737ae69babc296baf6855ba888f8c22e06a86d64bfbfdd1"
+     "sha256": "23570e0d90c3c51bd60757c1dbf6b21e01011075759df647e1a6f7ecc2b6429c"
     }
    ]
   },
@@ -4499,8 +4499,8 @@
      "level": 1,
      "file": "volkswagen-polo--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/volkswagen-polo--old.medium.glb",
-     "bytes": 1224696,
-     "triangles": 28853,
+     "bytes": 2208364,
+     "triangles": 56252,
      "sourceTriangles": 89575,
      "primitives": 42,
      "nodes": [
@@ -4707,14 +4707,14 @@
        0.004
       ]
      },
-     "sha256": "30de749363fd2d19f9b56f81fe942377a8fd4b248fad08a5b97de762d825bfc4"
+     "sha256": "e8ae73e01b7efde43afd704e25282721097d8df60c075a11a3f5731a3278aafd"
     },
     {
      "level": 2,
      "file": "volkswagen-polo--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/volkswagen-polo--old.low.glb",
-     "bytes": 649244,
-     "triangles": 15229,
+     "bytes": 1952588,
+     "triangles": 42203,
      "sourceTriangles": 28853,
      "primitives": 40,
      "nodes": [
@@ -4913,7 +4913,7 @@
        0.007
       ]
      },
-     "sha256": "e8121717383f5087b7e9453a54f4b710ac9941ab2c52903a0fb64de4111de692"
+     "sha256": "3d96780782e3efbb3583e6b80537e6c3b0a5916aad91b071ad36a8a2356692f6"
     }
    ]
   },
@@ -5074,8 +5074,8 @@
      "level": 1,
      "file": "bmw-x3--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/bmw-x3--old.medium.glb",
-     "bytes": 5326012,
-     "triangles": 73511,
+     "bytes": 5840344,
+     "triangles": 76552,
      "sourceTriangles": 79050,
      "primitives": 20,
      "nodes": [
@@ -5184,14 +5184,14 @@
        0
       ]
      },
-     "sha256": "b98519428a494cc9fd75c436fef6508af6b021cfd6d1c15d0bc3cd6f04b551b4"
+     "sha256": "a5a81229335e1877ea1546330d9790da16979a1018aa328ebfb5eb68050c3f46"
     },
     {
      "level": 2,
      "file": "bmw-x3--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/bmw-x3--old.low.glb",
-     "bytes": 5098780,
-     "triangles": 72615,
+     "bytes": 5816388,
+     "triangles": 75090,
      "sourceTriangles": 73511,
      "primitives": 18,
      "nodes": [
@@ -5292,7 +5292,7 @@
        0
       ]
      },
-     "sha256": "d6afe27684ce4c24192e43da0662135abacd5a507aa31a77e6cefb33b7265c1a"
+     "sha256": "cc25f39d9dffbb4c6f470428782cdfccbfa5087b3bd7e9f3400c1220613a854d"
     }
    ]
   },
@@ -5403,8 +5403,8 @@
      "level": 1,
      "file": "dacia-duster--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/dacia-duster--new.medium.glb",
-     "bytes": 3060124,
-     "triangles": 112843,
+     "bytes": 4482916,
+     "triangles": 185912,
      "sourceTriangles": 310069,
      "primitives": 8,
      "nodes": [
@@ -5465,14 +5465,14 @@
        0
       ]
      },
-     "sha256": "612b629a0db7dd26693e49a26fff24b95bc3448eaf05f603e153bd289a4a2914"
+     "sha256": "cf475ea706e7c0bc298d2e8f53ef5ed0a90e6c665793a237a504cf710314ec95"
     },
     {
      "level": 2,
      "file": "dacia-duster--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/dacia-duster--new.low.glb",
-     "bytes": 2195624,
-     "triangles": 76184,
+     "bytes": 3469692,
+     "triangles": 130144,
      "sourceTriangles": 112843,
      "primitives": 8,
      "nodes": [
@@ -5533,7 +5533,7 @@
        0.01
       ]
      },
-     "sha256": "8ce35d76b669525206bec6e1ede57ac404f997c869051da0dbcb25fcdec72bde"
+     "sha256": "28561d1d6ffcf23c0e3e397f3dfa0c578660244be5afdb257ce3f2c91f6c3522"
     }
    ]
   },
@@ -5676,8 +5676,8 @@
      "level": 1,
      "file": "skoda-octavia--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/skoda-octavia--new.medium.glb",
-     "bytes": 1011616,
-     "triangles": 22551,
+     "bytes": 1787700,
+     "triangles": 41581,
      "sourceTriangles": 65883,
      "primitives": 16,
      "nodes": [
@@ -5770,14 +5770,14 @@
        -0.003
       ]
      },
-     "sha256": "d48725fd2e74142bbe5cc6b683c5e4b2378a2af006845cf4ccf3b533793a12a0"
+     "sha256": "fb9d381791199865500801c8fff6424ca4f1d7f05681d05db6a67759b4f6f89e"
     },
     {
      "level": 2,
      "file": "skoda-octavia--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/skoda-octavia--new.low.glb",
-     "bytes": 667628,
-     "triangles": 14650,
+     "bytes": 1606620,
+     "triangles": 32803,
      "sourceTriangles": 22551,
      "primitives": 16,
      "nodes": [
@@ -5870,7 +5870,7 @@
        0.003
       ]
      },
-     "sha256": "2544bab183f6b3b19251038f9c2997692ca93f0112c6ac95688f6b04d54b29ba"
+     "sha256": "b257c1e3d1369eb976bfb8aea8f531e2e285da75033e9a1a8454c17d1b8ead62"
     }
    ]
   },
@@ -5969,8 +5969,8 @@
      "level": 1,
      "file": "volkswagen-id-4--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/volkswagen-id-4--single.medium.glb",
-     "bytes": 1514044,
-     "triangles": 33517,
+     "bytes": 2602928,
+     "triangles": 67039,
      "sourceTriangles": 111892,
      "primitives": 5,
      "nodes": [
@@ -6019,14 +6019,14 @@
        -0.001
       ]
      },
-     "sha256": "606811a1e75a0168101eb472810d81005a9586cd1bd6fbe041f493763e8199d5"
+     "sha256": "6d4f9d70944a6e181d103c6101d6a572ff58cb5b56e20893edac9302c448161c"
     },
     {
      "level": 2,
      "file": "volkswagen-id-4--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/volkswagen-id-4--single.low.glb",
-     "bytes": 1084672,
-     "triangles": 19182,
+     "bytes": 1933648,
+     "triangles": 41569,
      "sourceTriangles": 33517,
      "primitives": 5,
      "nodes": [
@@ -6075,7 +6075,7 @@
        -0.005
       ]
      },
-     "sha256": "3d41483316d31dc156473678262dcd1bfaa6265a13d93ddc558418395c2d607d"
+     "sha256": "90f2923994e06875ca45a1a57396e0514c87106794c20fbb853e5b4b9658c6ef"
     }
    ]
   },
@@ -6158,8 +6158,8 @@
      "level": 1,
      "file": "byd-seagull--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/byd-seagull--single.medium.glb",
-     "bytes": 1748264,
-     "triangles": 45000,
+     "bytes": 3106792,
+     "triangles": 90000,
      "sourceTriangles": 150000,
      "primitives": 1,
      "nodes": [
@@ -6192,14 +6192,14 @@
        0
       ]
      },
-     "sha256": "6f403a96245fd5d7cc0b0153249334f5966df76f4b9a6cc041f340b099107cd1"
+     "sha256": "303be752d54fd3e5be13d6a388950fe91e88d194c2d39d49fc1fc347ea6710c8"
     },
     {
      "level": 2,
      "file": "byd-seagull--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/byd-seagull--single.low.glb",
-     "bytes": 485100,
-     "triangles": 9198,
+     "bytes": 2097532,
+     "triangles": 52500,
      "sourceTriangles": 45000,
      "primitives": 1,
      "nodes": [
@@ -6232,7 +6232,7 @@
        0.004
       ]
      },
-     "sha256": "947be393a36b6c8adf00a0c70f9a2ea3381d07880492e1e99e2dd9d0eb26670f"
+     "sha256": "4fef184ec4a43ff69c9e33443703c09c142e716df98baab1c669ee9074b647ea"
     }
    ]
   },
@@ -6455,8 +6455,8 @@
      "level": 1,
      "file": "byd-seal--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/byd-seal--single.medium.glb",
-     "bytes": 2443208,
-     "triangles": 60927,
+     "bytes": 2846392,
+     "triangles": 76061,
      "sourceTriangles": 96055,
      "primitives": 36,
      "nodes": [
@@ -6629,14 +6629,14 @@
        0
       ]
      },
-     "sha256": "741bf819175ef4e8747f0787f8c721aa6568b42472af6115960ceea976eefd1a"
+     "sha256": "7b3bcc36c27524656a5456c460afd528a1f6e5856eba1d9097f7cbdabea7c15a"
     },
     {
      "level": 2,
      "file": "byd-seal--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/byd-seal--single.low.glb",
-     "bytes": 1594532,
-     "triangles": 53131,
+     "bytes": 2664428,
+     "triangles": 67293,
      "sourceTriangles": 60927,
      "primitives": 33,
      "nodes": [
@@ -6797,7 +6797,7 @@
        -0.003
       ]
      },
-     "sha256": "4591a0f72a295720184ee1218fb4065a9165bbda54727e24922126012379201c"
+     "sha256": "92caa77222282a5d191ada5ba1e3f7545ef6987065e096b729bebc9c64d7d065"
     }
    ]
   },
@@ -7153,8 +7153,8 @@
      "level": 1,
      "file": "honda-jazz--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/honda-jazz--single.medium.glb",
-     "bytes": 567564,
-     "triangles": 20307,
+     "bytes": 903080,
+     "triangles": 37003,
      "sourceTriangles": 58226,
      "primitives": 29,
      "nodes": [
@@ -7299,14 +7299,14 @@
        -0.003
       ]
      },
-     "sha256": "496bc89925c64308086ee971ca227e808ac301a198a9c746cee56049ca4b4f84"
+     "sha256": "5f88c92604a51cd08ed8b1567fd8c0087a92999c53d69c6809411aaa0338df04"
     },
     {
      "level": 2,
      "file": "honda-jazz--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/honda-jazz--single.low.glb",
-     "bytes": 392100,
-     "triangles": 12618,
+     "bytes": 797848,
+     "triangles": 30105,
      "sourceTriangles": 20307,
      "primitives": 27,
      "nodes": [
@@ -7443,7 +7443,7 @@
        0.005
       ]
      },
-     "sha256": "35f27475a7150d4ff318526821e855cedefe053b02c262ad5962440f2da09360"
+     "sha256": "ecf9462460ab96a2ad1b3b7a6d540bd515b24deb9e08873b47cfa49e474dd261"
     }
    ]
   },
@@ -7526,8 +7526,8 @@
      "level": 1,
      "file": "chevrolet-onix--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/chevrolet-onix--old.medium.glb",
-     "bytes": 2874552,
-     "triangles": 74988,
+     "bytes": 5092084,
+     "triangles": 149976,
      "sourceTriangles": 249962,
      "primitives": 1,
      "nodes": [
@@ -7560,14 +7560,14 @@
        0
       ]
      },
-     "sha256": "884bbc1161dae7ecfad9e7bcd3e7276ff8b50ef3ff7f16508aab21cbdf38acc9"
+     "sha256": "43ae2ce55dbfed1b9658f04decfb9691bc0fa9a88759132f33f349345435413b"
     },
     {
      "level": 2,
      "file": "chevrolet-onix--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/chevrolet-onix--old.low.glb",
-     "bytes": 827648,
-     "triangles": 17246,
+     "bytes": 3413720,
+     "triangles": 87486,
      "sourceTriangles": 74988,
      "primitives": 1,
      "nodes": [
@@ -7600,7 +7600,7 @@
        -0.002
       ]
      },
-     "sha256": "69a9ca4a215c035a97b1899f94641ddb3f08ecef40a6cad28737f9183b82724f"
+     "sha256": "0cabf56f61472fdef1c7cefe59152500c85adfa04b34216c2d56f45585d9b8a8"
     }
    ]
   },
@@ -7707,8 +7707,8 @@
      "level": 1,
      "file": "chevrolet-onix--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/chevrolet-onix--new.medium.glb",
-     "bytes": 1784904,
-     "triangles": 106104,
+     "bytes": 2785548,
+     "triangles": 188254,
      "sourceTriangles": 297752,
      "primitives": 7,
      "nodes": [
@@ -7765,14 +7765,14 @@
        0
       ]
      },
-     "sha256": "2e3e69e51e4442ee6de11d313951155cefb48698fcf5f373f9e0d0593f11b6a8"
+     "sha256": "eda359b3627909d13e16a78b156a576c83163910e0833082a7e03450a7daf2a6"
     },
     {
      "level": 2,
      "file": "chevrolet-onix--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/chevrolet-onix--new.low.glb",
-     "bytes": 766204,
-     "triangles": 32242,
+     "bytes": 2007640,
+     "triangles": 119876,
      "sourceTriangles": 106104,
      "primitives": 7,
      "nodes": [
@@ -7829,7 +7829,7 @@
        0.003
       ]
      },
-     "sha256": "4b04b2a964f9241377efca94aa87e8ac1c7e07ded384b0aeaf17884c27768409"
+     "sha256": "09c6d00aa13aba46d91e0b62f17b5d85e4b2283193a9075f2a653c4eca5e76d2"
     }
    ]
   },
@@ -8010,8 +8010,8 @@
      "level": 1,
      "file": "toyota-fortuner--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-fortuner--old.medium.glb",
-     "bytes": 2539728,
-     "triangles": 80319,
+     "bytes": 4319656,
+     "triangles": 157173,
      "sourceTriangles": 259353,
      "primitives": 24,
      "nodes": [
@@ -8136,14 +8136,14 @@
        0
       ]
      },
-     "sha256": "76fcc6f7da8ee116bc9f73062a8193936fd2a021f87641f4e00edfa59d3dec4c"
+     "sha256": "7a37c5212d85a3a73cd2b01514f741bce314aa74e8f99ddfa9c73eed0aec7eb5"
     },
     {
      "level": 2,
      "file": "toyota-fortuner--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-fortuner--old.low.glb",
-     "bytes": 1064880,
-     "triangles": 22523,
+     "bytes": 2990780,
+     "triangles": 93991,
      "sourceTriangles": 80319,
      "primitives": 24,
      "nodes": [
@@ -8268,7 +8268,7 @@
        0.01
       ]
      },
-     "sha256": "4786db9732b3ff2af6467b6152f64841da611e787794c5febe9376d3c56c3402"
+     "sha256": "8d6e45d565e04dbdaf8d007cad285b33f1f09bd59a3177dde1b386299b70a33c"
     }
    ]
   },
@@ -8447,8 +8447,8 @@
      "level": 1,
      "file": "jeep-grand-cherokee--old-a.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/jeep-grand-cherokee--old-a.medium.glb",
-     "bytes": 1476048,
-     "triangles": 36493,
+     "bytes": 2280920,
+     "triangles": 59216,
      "sourceTriangles": 91404,
      "primitives": 25,
      "nodes": [
@@ -8577,14 +8577,14 @@
        0.004
       ]
      },
-     "sha256": "5b50e720d6610e3a1fdf306d3025ef907389308fa7f2fe84aef8e94331adca6e"
+     "sha256": "283e1263a6405873df47a02ada400a09df6bb3c6259f2d8ec5201f906dd55adf"
     },
     {
      "level": 2,
      "file": "jeep-grand-cherokee--old-a.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/jeep-grand-cherokee--old-a.low.glb",
-     "bytes": 1057756,
-     "triangles": 25002,
+     "bytes": 2073316,
+     "triangles": 47618,
      "sourceTriangles": 36493,
      "primitives": 24,
      "nodes": [
@@ -8709,7 +8709,7 @@
        -0.003
       ]
      },
-     "sha256": "9c445461ee38a3d9508be249ddc1a515ccd15e60f399eedc9cfd3712a99f706f"
+     "sha256": "f71653ce3cb8696e25de54dfe3934642593fcf70a28c48a79c3f8a94b6d56451"
     }
    ]
   },
@@ -8888,8 +8888,8 @@
      "level": 1,
      "file": "citroen-c3--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/citroen-c3--new.medium.glb",
-     "bytes": 2141024,
-     "triangles": 109650,
+     "bytes": 3771276,
+     "triangles": 218680,
      "sourceTriangles": 364130,
      "primitives": 25,
      "nodes": [
@@ -9018,14 +9018,14 @@
        0
       ]
      },
-     "sha256": "5f04d1e269a51bf16d59fcfa001b4df3c940b0f5cc9f73677168bca738f468e3"
+     "sha256": "69cf3f557fb724411eafb8482b0305a4a7de128c38bbd1cafe87409935f665d4"
     },
     {
      "level": 2,
      "file": "citroen-c3--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/citroen-c3--new.low.glb",
-     "bytes": 522840,
-     "triangles": 14936,
+     "bytes": 2558592,
+     "triangles": 129020,
      "sourceTriangles": 109650,
      "primitives": 25,
      "nodes": [
@@ -9154,7 +9154,7 @@
        0
       ]
      },
-     "sha256": "63893b42bcb55565a90152b9362b5247576baddedc606343ca408160cf1e752a"
+     "sha256": "ccd4cefe9c399438f4d07f7007f425a53cdb0704b58b921fd750b0073dee3f67"
     }
    ]
   },
@@ -9634,8 +9634,8 @@
      "level": 1,
      "file": "ford-fiesta--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ford-fiesta--single.medium.glb",
-     "bytes": 1244992,
-     "triangles": 21862,
+     "bytes": 1854660,
+     "triangles": 42671,
      "sourceTriangles": 68371,
      "primitives": 19,
      "nodes": [
@@ -9740,14 +9740,14 @@
        0.001
       ]
      },
-     "sha256": "90d65a9f218c4addb4e8d269c1ac8af24160d7aa1477cdce92fb29d4c2fb34cd"
+     "sha256": "a7ce772c7fd6f9e59ad30ebbe7ac62278681b16dc0d315c50847527926676cc6"
     },
     {
      "level": 2,
      "file": "ford-fiesta--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ford-fiesta--single.low.glb",
-     "bytes": 811432,
-     "triangles": 13627,
+     "bytes": 1654448,
+     "triangles": 34061,
      "sourceTriangles": 21862,
      "primitives": 19,
      "nodes": [
@@ -9852,7 +9852,7 @@
        -0.009
       ]
      },
-     "sha256": "1f569a0e6ed3b30872d9285d62c007bdc526dc7b515e4a48839e32dd3416bd65"
+     "sha256": "6706c279ed68fc23c931bb72db4d9ebfccebecbb356ff33f5411cd61214315a7"
     }
    ]
   },
@@ -9975,8 +9975,8 @@
      "level": 1,
      "file": "jeep-wrangler--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/jeep-wrangler--old.medium.glb",
-     "bytes": 549796,
-     "triangles": 13216,
+     "bytes": 860392,
+     "triangles": 26009,
      "sourceTriangles": 42641,
      "primitives": 11,
      "nodes": [
@@ -10049,14 +10049,14 @@
        -0.002
       ]
      },
-     "sha256": "3d9ff26714134cb063d23df69a9e407aed3e9b1aa7b1fa9480b9017990f62785"
+     "sha256": "239d5aa3e2bd4d2b4f0d36af0b04c76e6c0685c191a7ce2ffb74d155d8f5a79c"
     },
     {
      "level": 2,
      "file": "jeep-wrangler--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/jeep-wrangler--old.low.glb",
-     "bytes": 371332,
-     "triangles": 8044,
+     "bytes": 738544,
+     "triangles": 20029,
      "sourceTriangles": 13216,
      "primitives": 11,
      "nodes": [
@@ -10129,7 +10129,7 @@
        0.014
       ]
      },
-     "sha256": "b42ca175681d40176e979ceefffe2a5823b7d91ff49e8d7b7a88a1336f0d8ab8"
+     "sha256": "999fc6a0e4b95f7cd826d3bb35ac8acc91722888d9f92d29ef06748030481e6a"
     }
    ]
   },
@@ -10308,8 +10308,8 @@
      "level": 1,
      "file": "jeep-wrangler--gen3.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/jeep-wrangler--gen3.medium.glb",
-     "bytes": 3179904,
-     "triangles": 78936,
+     "bytes": 4328824,
+     "triangles": 130647,
      "sourceTriangles": 193111,
      "primitives": 25,
      "nodes": [
@@ -10438,14 +10438,14 @@
        0
       ]
      },
-     "sha256": "fb9e9c8af4e8c455095d6af44f7a88308f16d000200204efe47efa7a23aba4f0"
+     "sha256": "7f7a218bfa7ec5b75304f9d1a19549a6daebd836f79f0d49b03479035a985c3a"
     },
     {
      "level": 2,
      "file": "jeep-wrangler--gen3.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/jeep-wrangler--gen3.low.glb",
-     "bytes": 2257332,
-     "triangles": 53669,
+     "bytes": 3804392,
+     "triangles": 102193,
      "sourceTriangles": 78936,
      "primitives": 18,
      "nodes": [
@@ -10546,7 +10546,7 @@
        0
       ]
      },
-     "sha256": "e5327ff20e2cecd64ae7ca8be2266fb8f2e22c3aed227de29f3ae751d380e4c2"
+     "sha256": "08f636f776a65ecd8e1c02fc7218d05964c9605a7c43cc53c2b4c4b4b4932e8a"
     }
    ]
   },
@@ -10739,8 +10739,8 @@
      "level": 1,
      "file": "proton-saga--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/proton-saga--old.medium.glb",
-     "bytes": 1866676,
-     "triangles": 58648,
+     "bytes": 2775588,
+     "triangles": 106739,
      "sourceTriangles": 169783,
      "primitives": 26,
      "nodes": [
@@ -10883,14 +10883,14 @@
        0
       ]
      },
-     "sha256": "db1330ac2ddbd8460773ff251377e68c67c7507e075fdca910b09372892ab45f"
+     "sha256": "4a35e2546739fe3b8fc8addf17b0bd562cae6ac1f13ffdd4607bcafd813d1078"
     },
     {
      "level": 2,
      "file": "proton-saga--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/proton-saga--old.low.glb",
-     "bytes": 1354848,
-     "triangles": 33905,
+     "bytes": 2423964,
+     "triangles": 83911,
      "sourceTriangles": 58648,
      "primitives": 25,
      "nodes": [
@@ -11029,7 +11029,7 @@
        0.015
       ]
      },
-     "sha256": "a40dfb380f68260e561c4ace27e8510a49deb4ebe1bd2b91744e8f66351362ec"
+     "sha256": "c4cc82114b0945073c5ff95eaad3b0b027947beb4e43e66a0776a29b4e6368da"
     }
    ]
   },
@@ -11306,8 +11306,8 @@
      "level": 1,
      "file": "proton-saga--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/proton-saga--new.medium.glb",
-     "bytes": 1240300,
-     "triangles": 24529,
+     "bytes": 1850328,
+     "triangles": 37058,
      "sourceTriangles": 48066,
      "primitives": 45,
      "nodes": [
@@ -11526,14 +11526,14 @@
        0
       ]
      },
-     "sha256": "960796adf1229847948a37d81d7ef999e6fe4f3c8c5ea4bd55c0e6a954e61bd0"
+     "sha256": "adcb092b53a6c610ce905cba359987be674f650bccb2b0f9ce4cd18e2f6f490a"
     },
     {
      "level": 2,
      "file": "proton-saga--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/proton-saga--new.low.glb",
-     "bytes": 906384,
-     "triangles": 19120,
+     "bytes": 1810096,
+     "triangles": 33614,
      "sourceTriangles": 24529,
      "primitives": 41,
      "nodes": [
@@ -11736,7 +11736,7 @@
        0
       ]
      },
-     "sha256": "f793aef72432638d0a89bf86e6d4f55309d1492cdfdd18de81358f84a99ee919"
+     "sha256": "b020779c0aaf278b6fdf9548235b645b39fc4d6ac269505d641fe929a7a3e928"
     }
    ]
   },
@@ -11899,8 +11899,8 @@
      "level": 1,
      "file": "seat-ibiza--single-a.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/seat-ibiza--single-a.medium.glb",
-     "bytes": 960272,
-     "triangles": 19204,
+     "bytes": 1666832,
+     "triangles": 36370,
      "sourceTriangles": 59432,
      "primitives": 21,
      "nodes": [
@@ -12013,14 +12013,14 @@
        0
       ]
      },
-     "sha256": "a142b4e7c0cfa2a9208100a7f67ecc8fb9c72a240c1822330547ba16d3a31356"
+     "sha256": "770ef0ee95814b76c30f9c82c9b20e5925b0498d194986d605f3f60e9ea11ca8"
     },
     {
      "level": 2,
      "file": "seat-ibiza--single-a.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/seat-ibiza--single-a.low.glb",
-     "bytes": 474040,
-     "triangles": 9465,
+     "bytes": 1593544,
+     "triangles": 31982,
      "sourceTriangles": 19204,
      "primitives": 20,
      "nodes": [
@@ -12129,7 +12129,7 @@
        0.012
       ]
      },
-     "sha256": "a6b1dc9a27e974a6c8bee45808cda7427ad4cdcd25791433d23d30b2ee120852"
+     "sha256": "525dd538d6d1bcf064e221fffa2631931564e74c8bb8059b4468d4dffae0edeb"
     }
    ]
   },
@@ -12385,8 +12385,8 @@
      "level": 1,
      "file": "oldsmobile-cutlass--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/oldsmobile-cutlass--new.medium.glb",
-     "bytes": 619144,
-     "triangles": 15732,
+     "bytes": 1031024,
+     "triangles": 28152,
      "sourceTriangles": 46464,
      "primitives": 5,
      "nodes": [
@@ -12435,14 +12435,14 @@
        0
       ]
      },
-     "sha256": "f0642ba9b594d32876d77d9aeb5545d9057d2046159a7dd1111ae8125a515cf3"
+     "sha256": "9b8a1703a588e0f47cd9c0781665fe73b82c6445a59122182986688e9ee08d9a"
     },
     {
      "level": 2,
      "file": "oldsmobile-cutlass--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/oldsmobile-cutlass--new.low.glb",
-     "bytes": 409612,
-     "triangles": 9012,
+     "bytes": 893836,
+     "triangles": 20604,
      "sourceTriangles": 15732,
      "primitives": 5,
      "nodes": [
@@ -12491,7 +12491,7 @@
        0
       ]
      },
-     "sha256": "3229ea818375f8db25391098e0ba53ae2c417bfbe8e9c458640770af7a30f8d8"
+     "sha256": "1b35760f0dbae106b4231ca7d245c8d4310c6294e4bde51fd5338054431cd9c2"
     }
    ]
   },
@@ -12742,7 +12742,7 @@
      "level": 2,
      "file": "porsche-718-cayman--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/porsche-718-cayman--single.low.glb",
-     "bytes": 689736,
+     "bytes": 689840,
      "triangles": 14217,
      "sourceTriangles": 30337,
      "primitives": 16,
@@ -14292,8 +14292,8 @@
      "level": 1,
      "file": "porsche-cayenne--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/porsche-cayenne--new.medium.glb",
-     "bytes": 1989420,
-     "triangles": 37774,
+     "bytes": 3210816,
+     "triangles": 75956,
      "sourceTriangles": 125436,
      "primitives": 24,
      "nodes": [
@@ -14418,14 +14418,14 @@
        0
       ]
      },
-     "sha256": "39ccda58de8af2c37f823f64d83c716df6f61dd3d5b85dc9a0c56d59044430ba"
+     "sha256": "b2a90613e6f04916dc7d4c892637df0b6c6919f529fa03c1cae29edb0c3e9548"
     },
     {
      "level": 2,
      "file": "porsche-cayenne--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/porsche-cayenne--new.low.glb",
-     "bytes": 1319356,
-     "triangles": 22152,
+     "bytes": 2654908,
+     "triangles": 54702,
      "sourceTriangles": 37774,
      "primitives": 22,
      "nodes": [
@@ -14542,7 +14542,7 @@
        0
       ]
      },
-     "sha256": "331f6d7a6fb11e101ab2ae39d25797b5bf7935541d6a75280643216f5cd1733c"
+     "sha256": "924670fdd2c9922c4d45a5895edc4a97a7e102dd50ee446a83c9daaa693afbd6"
     }
    ]
   },
@@ -14741,8 +14741,8 @@
      "level": 1,
      "file": "porsche-cayenne--new-a.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/porsche-cayenne--new-a.medium.glb",
-     "bytes": 2294228,
-     "triangles": 46550,
+     "bytes": 2801620,
+     "triangles": 67933,
      "sourceTriangles": 97393,
      "primitives": 30,
      "nodes": [
@@ -14891,14 +14891,14 @@
        0
       ]
      },
-     "sha256": "fac6759cb514ffc5147f028d927fb40e4148e87240b6479ed0befd16468a685d"
+     "sha256": "d62a038b28968cb4288b54c09a870dec699ac9f47eaee5d177465ca80c2b0a2e"
     },
     {
      "level": 2,
      "file": "porsche-cayenne--new-a.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/porsche-cayenne--new-a.low.glb",
-     "bytes": 1842120,
-     "triangles": 37559,
+     "bytes": 2681364,
+     "triangles": 60505,
      "sourceTriangles": 46550,
      "primitives": 26,
      "nodes": [
@@ -15031,7 +15031,7 @@
        0
       ]
      },
-     "sha256": "aded5960d0d40d923a0fe193caee5c3ead6c99321ffa7d4fa5db43267ad844a0"
+     "sha256": "7c204b9173d50c62aec26d45023475b06415c0e7537a2b86d7f02eafe528a1a5"
     }
    ]
   },
@@ -15244,8 +15244,8 @@
      "level": 1,
      "file": "porsche-macan--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/porsche-macan--single.medium.glb",
-     "bytes": 2718872,
-     "triangles": 57852,
+     "bytes": 4240960,
+     "triangles": 113443,
      "sourceTriangles": 186777,
      "primitives": 33,
      "nodes": [
@@ -15406,14 +15406,14 @@
        0
       ]
      },
-     "sha256": "39dcec3e56255cf3565ff535729a32024fd5b6f587a00016b567bc28f042e525"
+     "sha256": "df1da3d563070a79720e43fd93bc772a23f0b0a1696e1c942db00d6bab00ad14"
     },
     {
      "level": 2,
      "file": "porsche-macan--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/porsche-macan--single.low.glb",
-     "bytes": 1443264,
-     "triangles": 25349,
+     "bytes": 3404808,
+     "triangles": 75701,
      "sourceTriangles": 57852,
      "primitives": 33,
      "nodes": [
@@ -15574,7 +15574,7 @@
        -0.01
       ]
      },
-     "sha256": "9649e4e0770a159970377a5c967b9108615f648d25bdfe4c231a0133fb4c2288"
+     "sha256": "79a8dd571accf8468df34e5edc727c4b9f5d87acba9ac495d6ed34b74c343643"
     }
    ]
   },
@@ -16827,8 +16827,8 @@
      "level": 1,
      "file": "ferrari-488-gtb--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-488-gtb--single.medium.glb",
-     "bytes": 913372,
-     "triangles": 16809,
+     "bytes": 1629540,
+     "triangles": 31512,
      "sourceTriangles": 47058,
      "primitives": 19,
      "nodes": [
@@ -16933,14 +16933,14 @@
        0.007
       ]
      },
-     "sha256": "de1b04d2c23c70838548344d7b34558f666c54c046495c9d80e2069eeb0c7916"
+     "sha256": "a16a7317294f71bf7b36e9be414c3297c3d70be38db3190cb2386d277dba9f9c"
     },
     {
      "level": 2,
      "file": "ferrari-488-gtb--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-488-gtb--single.low.glb",
-     "bytes": 526324,
-     "triangles": 9272,
+     "bytes": 1484420,
+     "triangles": 25642,
      "sourceTriangles": 16809,
      "primitives": 17,
      "nodes": [
@@ -17037,7 +17037,7 @@
        -0.01
       ]
      },
-     "sha256": "bcccec681072c8261e20d86d1d1a592bbdb8dbb5a3ad2f47b6417742a5f48843"
+     "sha256": "337a4a94e92ecc9c6d63c6c7d7c3977e7eb53bdfa95b3a254fb705e2f4e84543"
     }
    ]
   },
@@ -17196,8 +17196,8 @@
      "level": 1,
      "file": "ferrari-f8-tributo--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-f8-tributo--single.medium.glb",
-     "bytes": 1722640,
-     "triangles": 32109,
+     "bytes": 2684624,
+     "triangles": 60760,
      "sourceTriangles": 96798,
      "primitives": 20,
      "nodes": [
@@ -17306,14 +17306,14 @@
        0.001
       ]
      },
-     "sha256": "5e30e62db52ddf60d1d255c341dd9df7ffdd7f2075847272658658b5840266e8"
+     "sha256": "075985bd9f3653332be256ccfafd29a518aceb8400f74f00923757e63795e5fb"
     },
     {
      "level": 2,
      "file": "ferrari-f8-tributo--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-f8-tributo--single.low.glb",
-     "bytes": 1251764,
-     "triangles": 21720,
+     "bytes": 2366792,
+     "triangles": 48802,
      "sourceTriangles": 32109,
      "primitives": 20,
      "nodes": [
@@ -17422,7 +17422,7 @@
        -0.004
       ]
      },
-     "sha256": "03bb02d05ed5bfbb45d2e6957fe47ee43a000f8cf4cb6b2c19018dcfffe939e1"
+     "sha256": "d3bf6c657ffdcd6f9e04b48c3b63ac5d57df1e5f9184d5d6a68e4ea92b7f7efa"
     }
    ]
   },
@@ -17605,8 +17605,8 @@
      "level": 1,
      "file": "ferrari-296-gtb--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-296-gtb--single.medium.glb",
-     "bytes": 2041344,
-     "triangles": 40672,
+     "bytes": 3274220,
+     "triangles": 78257,
      "sourceTriangles": 125541,
      "primitives": 26,
      "nodes": [
@@ -17739,14 +17739,14 @@
        -0.001
       ]
      },
-     "sha256": "0c0425ed752710a7c5ccbb28a3e29dddfb3b9eb18cd44d26759cda945ae2e5de"
+     "sha256": "171cd5de020cba349440120bf0bddd9f832eb165b7389410e60af771dba7f78f"
     },
     {
      "level": 2,
      "file": "ferrari-296-gtb--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-296-gtb--single.low.glb",
-     "bytes": 1165516,
-     "triangles": 20497,
+     "bytes": 2701260,
+     "triangles": 56763,
      "sourceTriangles": 40672,
      "primitives": 25,
      "nodes": [
@@ -17875,7 +17875,7 @@
        -0.007
       ]
      },
-     "sha256": "50c7f4a23fdbd8d3e418cd86350a47d086c385527e5690075b00a1d1c7082316"
+     "sha256": "36f7ca3cdadd6f6e41f50c46eab5af9a3c3536f8cc9330875937a566ba58eff9"
     }
    ]
   },
@@ -18051,8 +18051,8 @@
      "level": 1,
      "file": "ferrari-roma--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-roma--single.medium.glb",
-     "bytes": 1691040,
-     "triangles": 36807,
+     "bytes": 2884340,
+     "triangles": 75567,
      "sourceTriangles": 120646,
      "primitives": 23,
      "nodes": [
@@ -18178,14 +18178,14 @@
        0
       ]
      },
-     "sha256": "cd551829dc5488156654ade579b94aba24fce9bcf6a2f4d5b3e64ee1df7ed398"
+     "sha256": "314844f8ae3f242f2da6840a45dda2ad5c306e3caacc635aac20395e186ee096"
     },
     {
      "level": 2,
      "file": "ferrari-roma--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-roma--single.low.glb",
-     "bytes": 915344,
-     "triangles": 14677,
+     "bytes": 2394216,
+     "triangles": 53947,
      "sourceTriangles": 36807,
      "primitives": 23,
      "nodes": [
@@ -18311,7 +18311,7 @@
        -0.001
       ]
      },
-     "sha256": "2e0b85582009ef067ab06bc8afdef82ca787ba2667d0079fc7fe4d51e2f87a26"
+     "sha256": "97b4665049393a58d4ef914bb4bb1c7c08b741bc329acf2929e6aac871c66fee"
     }
    ]
   },
@@ -18474,8 +18474,8 @@
      "level": 1,
      "file": "ferrari-sf90-stradale--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-sf90-stradale--single.medium.glb",
-     "bytes": 2166432,
-     "triangles": 46621,
+     "bytes": 3191484,
+     "triangles": 78599,
      "sourceTriangles": 125500,
      "primitives": 21,
      "nodes": [
@@ -18588,14 +18588,14 @@
        0.001
       ]
      },
-     "sha256": "e8162aeb324e81ca8ebe082f1a3c8c15e4fbdc1f1b0983a2d890a3adf2ad7fd1"
+     "sha256": "e52369b3f3a655c97265b2bf977403588ceb0462dac4eaead3536aceaa039c89"
     },
     {
      "level": 2,
      "file": "ferrari-sf90-stradale--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-sf90-stradale--single.low.glb",
-     "bytes": 1782292,
-     "triangles": 37680,
+     "bytes": 2785260,
+     "triangles": 63881,
      "sourceTriangles": 46621,
      "primitives": 20,
      "nodes": [
@@ -18704,7 +18704,7 @@
        0
       ]
      },
-     "sha256": "b0670322fcd6ac2c6291a8e781bc70313557ba048f135b3e179e38e2323874e8"
+     "sha256": "be29192aa4ba51367fd4f1d655592208cae11aef6006c9b0ee4c7ef5bdba52e3"
     }
    ]
   },
@@ -18915,8 +18915,8 @@
      "level": 1,
      "file": "ferrari-458-italia--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-458-italia--single.medium.glb",
-     "bytes": 3419944,
-     "triangles": 111629,
+     "bytes": 5750396,
+     "triangles": 215555,
      "sourceTriangles": 355796,
      "primitives": 33,
      "nodes": [
@@ -19077,14 +19077,14 @@
        0.001
       ]
      },
-     "sha256": "073932ec790c1142c65d166930f33b73b0d0b39f29b22d46bc15b4fcac772c2c"
+     "sha256": "d5d8664bb6f67ef2c3f2ba68344bee96b433a422cf3573cfa235fe327b4d0e68"
     },
     {
      "level": 2,
      "file": "ferrari-458-italia--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-458-italia--single.low.glb",
-     "bytes": 2080400,
-     "triangles": 54281,
+     "bytes": 4411528,
+     "triangles": 137709,
      "sourceTriangles": 111629,
      "primitives": 29,
      "nodes": [
@@ -19229,7 +19229,7 @@
        -0.001
       ]
      },
-     "sha256": "ec990343c1b1753368d04ddd210ce1d3dac8efd788287c79c830aa6932f34efb"
+     "sha256": "32028ca55c3c98163c38f45d00635b49928129cb3dcee369d57c49889a551115"
     }
    ]
   },
@@ -19408,8 +19408,8 @@
      "level": 1,
      "file": "ferrari-laferrari--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-laferrari--single.medium.glb",
-     "bytes": 1343316,
-     "triangles": 27886,
+     "bytes": 2284860,
+     "triangles": 54514,
      "sourceTriangles": 85770,
      "primitives": 25,
      "nodes": [
@@ -19538,14 +19538,14 @@
        -0.001
       ]
      },
-     "sha256": "8f4521d3cb95206363b8d5144e8ff0b8faac6501a333619d9976dc3ba75aee48"
+     "sha256": "6fd3df9c2d623093d770dbf7d85066568844bec95ca9896815bba5f55443f8c5"
     },
     {
      "level": 2,
      "file": "ferrari-laferrari--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-laferrari--single.low.glb",
-     "bytes": 1005264,
-     "triangles": 20445,
+     "bytes": 2202724,
+     "triangles": 50366,
      "sourceTriangles": 27886,
      "primitives": 25,
      "nodes": [
@@ -19674,7 +19674,7 @@
        0
       ]
      },
-     "sha256": "d27ef5e0492a8d9801bd6ddaf8673d38ca16b9d7be57ca8bc5071c2a01bb3da3"
+     "sha256": "94e0059d54370a0ab338b5feb97eac906c2d0bd1f11dfc50b9146a72a4a27729"
     }
    ]
   },
@@ -19829,8 +19829,8 @@
      "level": 1,
      "file": "ferrari-f40--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-f40--single.medium.glb",
-     "bytes": 1132472,
-     "triangles": 24999,
+     "bytes": 1727988,
+     "triangles": 44962,
      "sourceTriangles": 72990,
      "primitives": 19,
      "nodes": [
@@ -19935,14 +19935,14 @@
        -0.001
       ]
      },
-     "sha256": "0724fc24f391d9980176ee6c8612e1b07003cef6ace2b9c1b0a87a86623c2b6d"
+     "sha256": "8e41f11fa2c494a139a200f5ea674e773da503b4932b519a1765b7025abd2890"
     },
     {
      "level": 2,
      "file": "ferrari-f40--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-f40--single.low.glb",
-     "bytes": 728868,
-     "triangles": 15520,
+     "bytes": 1559924,
+     "triangles": 37202,
      "sourceTriangles": 24999,
      "primitives": 19,
      "nodes": [
@@ -20047,7 +20047,7 @@
        0
       ]
      },
-     "sha256": "0e89c1df8d3923d7b3816ef7a9ed4f0b08c1e2c5fe66850702a5e884bbeee7fa"
+     "sha256": "999a117e6ad6502ed586e7974ff339776b858448a073610c02478f066a9a0f11"
     }
    ]
   },
@@ -20206,8 +20206,8 @@
      "level": 1,
      "file": "ferrari-812-superfast--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-812-superfast--single.medium.glb",
-     "bytes": 1319008,
-     "triangles": 21387,
+     "bytes": 2175812,
+     "triangles": 44352,
      "sourceTriangles": 71280,
      "primitives": 20,
      "nodes": [
@@ -20316,14 +20316,14 @@
        0.004
       ]
      },
-     "sha256": "7db246f59ac56e94530794515e307fd4101ee721a9ce32734e1e1b365b2e398c"
+     "sha256": "7f022b798cee0675a54de8903aa5385284942b0b00bea6a22e63abc369ab4ea6"
     },
     {
      "level": 2,
      "file": "ferrari-812-superfast--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-812-superfast--single.low.glb",
-     "bytes": 902788,
-     "triangles": 13578,
+     "bytes": 1945552,
+     "triangles": 36486,
      "sourceTriangles": 21387,
      "primitives": 19,
      "nodes": [
@@ -20428,7 +20428,7 @@
        -0.016
       ]
      },
-     "sha256": "81cd40c671f9aa38ea53cce8b9ba3d7aa9cb4c2df20fe69e88a8241c442eaab8"
+     "sha256": "07d70330f0cb694ff543d928397ae70c7c9c3d65711308147d1c1e6ae8abf973"
     }
    ]
   },
@@ -20591,8 +20591,8 @@
      "level": 1,
      "file": "ferrari-testarossa--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-testarossa--old.medium.glb",
-     "bytes": 1212332,
-     "triangles": 25410,
+     "bytes": 1837496,
+     "triangles": 40209,
      "sourceTriangles": 57511,
      "primitives": 21,
      "nodes": [
@@ -20705,14 +20705,14 @@
        0.002
       ]
      },
-     "sha256": "78c43462ae223a062ad12f59d0198a1e3121c45c3a8938f90ed715c25e71910a"
+     "sha256": "e69c8578fcd16a4cc354fe5409462cfb9fef8a961a81ce9eb266129cb90406d0"
     },
     {
      "level": 2,
      "file": "ferrari-testarossa--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-testarossa--old.low.glb",
-     "bytes": 949688,
-     "triangles": 19515,
+     "bytes": 1731928,
+     "triangles": 34767,
      "sourceTriangles": 25410,
      "primitives": 20,
      "nodes": [
@@ -20821,7 +20821,7 @@
        0.006
       ]
      },
-     "sha256": "35f87cffa9dd954cf810f9a4dffbd27fc186091c68c082a0f2787ed56541df46"
+     "sha256": "2eb8e01d841e130481ff95f31f15a608b138e19ea21713151d167c2868dc8495"
     }
    ]
   },
@@ -21020,8 +21020,8 @@
      "level": 1,
      "file": "ferrari-testarossa--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-testarossa--new.medium.glb",
-     "bytes": 2537456,
-     "triangles": 70509,
+     "bytes": 4123024,
+     "triangles": 141092,
      "sourceTriangles": 233084,
      "primitives": 30,
      "nodes": [
@@ -21170,14 +21170,14 @@
        0
       ]
      },
-     "sha256": "9782267df0637b47b782250a96907d8eb40ac235cae0ac2b435e2a5369757dbd"
+     "sha256": "1886589eb03bbb2f826b69c379bfd8cd5cf801beefff5aead7fb2d94a8a059a3"
     },
     {
      "level": 2,
      "file": "ferrari-testarossa--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ferrari-testarossa--new.low.glb",
-     "bytes": 892132,
-     "triangles": 17312,
+     "bytes": 3181800,
+     "triangles": 87100,
      "sourceTriangles": 70509,
      "primitives": 27,
      "nodes": [
@@ -21314,7 +21314,7 @@
        -0.008
       ]
      },
-     "sha256": "6cc3a63625be1cab93014e4dd7ab2be5666b093694f3491c10cbfb3a0116236f"
+     "sha256": "4446e37906f0dccfc19f0816bc9b26ad92b8f45d455b3a70deb577af1153f136"
     }
    ]
   },
@@ -21625,8 +21625,8 @@
      "level": 1,
      "file": "lamborghini-revuelto--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-revuelto--single.medium.glb",
-     "bytes": 3743080,
-     "triangles": 93585,
+     "bytes": 5532516,
+     "triangles": 163459,
      "sourceTriangles": 263978,
      "primitives": 55,
      "nodes": [
@@ -21875,14 +21875,14 @@
        0
       ]
      },
-     "sha256": "ccefe3ff31add8b919dea99899a7f2c45da692f2db82ea649cc7ce4962beab7b"
+     "sha256": "c2c611d43fc4695f4861eb2667aaf61c721083d1dd2bfa4349afdca1483bef48"
     },
     {
      "level": 2,
      "file": "lamborghini-revuelto--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-revuelto--single.low.glb",
-     "bytes": 2192428,
-     "triangles": 55103,
+     "bytes": 4612228,
+     "triangles": 120717,
      "sourceTriangles": 93585,
      "primitives": 40,
      "nodes": [
@@ -22071,7 +22071,7 @@
        -0.001
       ]
      },
-     "sha256": "751a0b7ab88b0783ca6e503dcfd3b6faff7a3ddac67257c26df30f40d20288f1"
+     "sha256": "0a59e106687047a8abaf76a6cc7cbe32edb7ea648f2ee5683667fdb727e070c0"
     }
    ]
   },
@@ -22262,8 +22262,8 @@
      "level": 1,
      "file": "lamborghini-urus--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-urus--old.medium.glb",
-     "bytes": 1327908,
-     "triangles": 42379,
+     "bytes": 1997000,
+     "triangles": 75261,
      "sourceTriangles": 120863,
      "primitives": 28,
      "nodes": [
@@ -22404,14 +22404,14 @@
        0.001
       ]
      },
-     "sha256": "1282dedc8083e3cec23c1c310ec5dd0a0ed6b6fdc49f1e0daaf6404b270c58e5"
+     "sha256": "8d466aabcdacd67313b04d340bc6aab9254f0de909f91c1daf29671d5f7f4bf8"
     },
     {
      "level": 2,
      "file": "lamborghini-urus--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-urus--old.low.glb",
-     "bytes": 1008808,
-     "triangles": 29946,
+     "bytes": 1802536,
+     "triangles": 62973,
      "sourceTriangles": 42379,
      "primitives": 26,
      "nodes": [
@@ -22544,7 +22544,7 @@
        0
       ]
      },
-     "sha256": "0b76295e3541a56f9561250ef0f08a2b6f49cc1cedc25e5a12205103e086504d"
+     "sha256": "3f2130885f35ca3d82d2861d44d1ad735fa12d55ca797590bdb1b877106db12c"
     }
    ]
   },
@@ -22687,8 +22687,8 @@
      "level": 1,
      "file": "lamborghini-gallardo--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-gallardo--new.medium.glb",
-     "bytes": 907584,
-     "triangles": 17096,
+     "bytes": 1301748,
+     "triangles": 31034,
      "sourceTriangles": 50708,
      "primitives": 16,
      "nodes": [
@@ -22781,14 +22781,14 @@
        0.006
       ]
      },
-     "sha256": "52a5057955e40ba22fb5c49ed174664eaeb347da31966df1fd52451ec91d2947"
+     "sha256": "543b63018e6fd87ee8877c304db4608bda583e51135c95e24c441e4a1f6c6d2f"
     },
     {
      "level": 2,
      "file": "lamborghini-gallardo--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-gallardo--new.low.glb",
-     "bytes": 642156,
-     "triangles": 12896,
+     "bytes": 1180664,
+     "triangles": 24994,
      "sourceTriangles": 17096,
      "primitives": 16,
      "nodes": [
@@ -22881,7 +22881,7 @@
        -0.021
       ]
      },
-     "sha256": "f148c22962bd1af6a343672029cfed05fbea7320626813c721c8f434017169e4"
+     "sha256": "480ad53063ad4442ede5fb57fcdec5ebaaff63129a48f4b267b30659f7f84d6c"
     }
    ]
   },
@@ -23024,8 +23024,8 @@
      "level": 1,
      "file": "lamborghini-countach--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-countach--new.medium.glb",
-     "bytes": 1676148,
-     "triangles": 42828,
+     "bytes": 2797192,
+     "triangles": 85196,
      "sourceTriangles": 141382,
      "primitives": 16,
      "nodes": [
@@ -23118,14 +23118,14 @@
        0.001
       ]
      },
-     "sha256": "7723f0c784a7a59df3894c9d011dd9530016d991d9cd17d9458e9d2a2a7930f6"
+     "sha256": "9914834384055314dafefae3a4a7c0f3c2e4005174bd41a20d08af78ba90ca84"
     },
     {
      "level": 2,
      "file": "lamborghini-countach--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-countach--new.low.glb",
-     "bytes": 873956,
-     "triangles": 18752,
+     "bytes": 2149324,
+     "triangles": 56448,
      "sourceTriangles": 42828,
      "primitives": 15,
      "nodes": [
@@ -23214,7 +23214,7 @@
        -0.012
       ]
      },
-     "sha256": "aca5abcf2ce6c08054498b6b3c941278c7a457f1feb559c6fb045ae889abde7d"
+     "sha256": "5279e136c7e6fe8a6ab39bffc742ac9f5dcf17737a9eadb9ad4199126967994d"
     }
    ]
   },
@@ -23369,8 +23369,8 @@
      "level": 1,
      "file": "lamborghini-murcielago--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-murcielago--single.medium.glb",
-     "bytes": 1120376,
-     "triangles": 23905,
+     "bytes": 1809776,
+     "triangles": 48447,
      "sourceTriangles": 79401,
      "primitives": 19,
      "nodes": [
@@ -23475,14 +23475,14 @@
        0.002
       ]
      },
-     "sha256": "74e8b08d82853697f5af810842081ed0d35435fca9633f2b24054a78f2d79383"
+     "sha256": "ca27f1597e3c385eb72d7f44aebfb91f351bcfa79bee6fa6b27a1d466a74c813"
     },
     {
      "level": 2,
      "file": "lamborghini-murcielago--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-murcielago--single.low.glb",
-     "bytes": 686192,
-     "triangles": 12671,
+     "bytes": 1472688,
+     "triangles": 34087,
      "sourceTriangles": 23905,
      "primitives": 18,
      "nodes": [
@@ -23583,7 +23583,7 @@
        -0.053
       ]
      },
-     "sha256": "7c8eb78a358d06bf5cdd9340487174b25cf4656d8a9b5fe4f864d101ade2cfac"
+     "sha256": "e95c6ca14a655a7f9cc2f58a09b9eb4a9f14f1fd6f848d1625da36c4046d0843"
     }
    ]
   },
@@ -23746,8 +23746,8 @@
      "level": 1,
      "file": "mclaren-artura--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/mclaren-artura--single.medium.glb",
-     "bytes": 1470084,
-     "triangles": 33935,
+     "bytes": 2691020,
+     "triangles": 68817,
      "sourceTriangles": 113184,
      "primitives": 21,
      "nodes": [
@@ -23860,14 +23860,14 @@
        0.001
       ]
      },
-     "sha256": "f165249c677202390e3e28e7979aa763f7d7601305d87f9240d338158943be56"
+     "sha256": "1ab77e418f78ea6e7d62aed8afb2b9649ddb51fb952c2492fd4913f9f189e969"
     },
     {
      "level": 2,
      "file": "mclaren-artura--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/mclaren-artura--single.low.glb",
-     "bytes": 697844,
-     "triangles": 12947,
+     "bytes": 2210896,
+     "triangles": 48819,
      "sourceTriangles": 33935,
      "primitives": 20,
      "nodes": [
@@ -23976,7 +23976,7 @@
        -0.002
       ]
      },
-     "sha256": "e5c8fc54d62db8aa81e49c7702157d6b119c0ad454d274963d7e80939fb163a7"
+     "sha256": "6f0e844d2c4e8409b008aec5808dbd3fb862aa2fcf8ce403ff81cc418d9111c1"
     }
    ]
   },
@@ -24144,8 +24144,8 @@
      "level": 1,
      "file": "mclaren-720s--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/mclaren-720s--single.medium.glb",
-     "bytes": 2025652,
-     "triangles": 45435,
+     "bytes": 3023900,
+     "triangles": 75986,
      "sourceTriangles": 114320,
      "primitives": 21,
      "nodes": [
@@ -24263,14 +24263,14 @@
        -0.001
       ]
      },
-     "sha256": "eb122ec9a42b687340a9641fbb63dab9a3ff607c6856c2bf07b7ce7faa8db4e5"
+     "sha256": "e25548a4d08420d0d03e0761a080dd8e3a30279995d2cdb17832328b7fb76264"
     },
     {
      "level": 2,
      "file": "mclaren-720s--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/mclaren-720s--single.low.glb",
-     "bytes": 1445980,
-     "triangles": 32091,
+     "bytes": 2534384,
+     "triangles": 58338,
      "sourceTriangles": 45435,
      "primitives": 21,
      "nodes": [
@@ -24388,7 +24388,7 @@
        -0.007
       ]
      },
-     "sha256": "5ca0cdb3ed1b1d47f5198dfd5f5a115b983844f651f305d8c2eea71b755f251a"
+     "sha256": "979b6c26fa76f51ea89885cb163674f147f154c6a1a84485181d965dbdc45ac5"
     }
    ]
   },
@@ -24533,8 +24533,8 @@
      "level": 1,
      "file": "nissan-qashqai--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/nissan-qashqai--old.medium.glb",
-     "bytes": 1181960,
-     "triangles": 29413,
+     "bytes": 1782864,
+     "triangles": 49278,
      "sourceTriangles": 77429,
      "primitives": 16,
      "nodes": [
@@ -24627,14 +24627,14 @@
        -0.003
       ]
      },
-     "sha256": "fe3a9289cf4b8d4bba6aff179508a68946f875bd1fa6b9d79f51a7d68c9880a2"
+     "sha256": "28c05b903da2b953aa0a0bb0283c9c42d89f06fc227bb1bd51d1c436b9c54dd9"
     },
     {
      "level": 2,
      "file": "nissan-qashqai--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/nissan-qashqai--old.low.glb",
-     "bytes": 872112,
-     "triangles": 20510,
+     "bytes": 1544744,
+     "triangles": 37092,
      "sourceTriangles": 29413,
      "primitives": 15,
      "nodes": [
@@ -24723,7 +24723,7 @@
        0.003
       ]
      },
-     "sha256": "24888c20fcd345ab05603e3178dfdd5c3b83842770dd5ca7a4ecf817eb6c9e75"
+     "sha256": "57323f1b43f56d7175447f4d4bf3cde6d2d9c5987e8f39496bc9b1171c9bcc77"
     }
    ]
   },
@@ -24916,8 +24916,8 @@
      "level": 1,
      "file": "toyota-gr-yaris--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-gr-yaris--single.medium.glb",
-     "bytes": 2377828,
-     "triangles": 64760,
+     "bytes": 3772040,
+     "triangles": 129889,
      "sourceTriangles": 215524,
      "primitives": 28,
      "nodes": [
@@ -25058,14 +25058,14 @@
        0
       ]
      },
-     "sha256": "798f07db375195072bba649c834811700cd29e06173f77be850235a30dda15cd"
+     "sha256": "847285c010891440ea97311f621f990e894d0714d2facad572888e46c33cb6c1"
     },
     {
      "level": 2,
      "file": "toyota-gr-yaris--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-gr-yaris--single.low.glb",
-     "bytes": 855472,
-     "triangles": 16572,
+     "bytes": 2872384,
+     "triangles": 80393,
      "sourceTriangles": 64760,
      "primitives": 27,
      "nodes": [
@@ -25202,7 +25202,7 @@
        0.001
       ]
      },
-     "sha256": "508a14b24dbfdf00ded12d5cf81db9a4cf1a5e50499fe6bb9509597e39e2f74a"
+     "sha256": "9a4ed5d48da883d855ef1f4aa44c9e9e7386607d6eef676089e0942acc5b22e2"
     }
    ]
   },
@@ -25395,8 +25395,8 @@
      "level": 1,
      "file": "honda-civic-type-r--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/honda-civic-type-r--new.medium.glb",
-     "bytes": 2128532,
-     "triangles": 37754,
+     "bytes": 3397320,
+     "triangles": 74219,
      "sourceTriangles": 118557,
      "primitives": 28,
      "nodes": [
@@ -25537,14 +25537,14 @@
        0
       ]
      },
-     "sha256": "7c6ba1b3cc1db7a59df8ec367ac20eb686675b70eb14c750088ef2062cfec63c"
+     "sha256": "01d094975151c38b5358cda305cca3b3d31930c2715b2e897eefff229a5b3df3"
     },
     {
      "level": 2,
      "file": "honda-civic-type-r--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/honda-civic-type-r--new.low.glb",
-     "bytes": 1401280,
-     "triangles": 22690,
+     "bytes": 2926980,
+     "triangles": 55963,
      "sourceTriangles": 37754,
      "primitives": 27,
      "nodes": [
@@ -25681,7 +25681,7 @@
        -0.008
       ]
      },
-     "sha256": "68aecb2ec331b5bd55e3f3dd0794000d87115a9426ffda5b9da44c1073ee58aa"
+     "sha256": "495e4e259e43ef5fdadc2ea49a35c7f774bc69aaf0573187c65ca64b7ad3a039"
     }
    ]
   },
@@ -25874,8 +25874,8 @@
      "level": 1,
      "file": "mitsubishi-lancer-evolution--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/mitsubishi-lancer-evolution--single.medium.glb",
-     "bytes": 1762500,
-     "triangles": 35068,
+     "bytes": 2617088,
+     "triangles": 68099,
      "sourceTriangles": 112511,
      "primitives": 28,
      "nodes": [
@@ -26016,14 +26016,14 @@
        0
       ]
      },
-     "sha256": "4b8c282d55233be8cce67a95fb7ef4bad793da911fc7e15274fd64b40e96e305"
+     "sha256": "6d6d9ce2631d1758d7429747ea14be1fbb3b1f13e1b5043acded64adb5892f8f"
     },
     {
      "level": 2,
      "file": "mitsubishi-lancer-evolution--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/mitsubishi-lancer-evolution--single.low.glb",
-     "bytes": 893988,
-     "triangles": 16662,
+     "bytes": 2174816,
+     "triangles": 46039,
      "sourceTriangles": 35068,
      "primitives": 25,
      "nodes": [
@@ -26152,7 +26152,7 @@
        0.005
       ]
      },
-     "sha256": "dc459cf5c983e1443a1b1c4b7024b21777bf9595d6484d3013875edff04961ac"
+     "sha256": "dc84e942b34a680b05d60a33a6abdb8cf917f25b804971fb6e1f610d5e1dc3ac"
     }
    ]
   },
@@ -26342,8 +26342,8 @@
      "level": 1,
      "file": "suzuki-alto--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/suzuki-alto--new.medium.glb",
-     "bytes": 3308644,
-     "triangles": 96548,
+     "bytes": 5214320,
+     "triangles": 182573,
      "sourceTriangles": 302567,
      "primitives": 25,
      "nodes": [
@@ -26477,14 +26477,14 @@
        0.001
       ]
      },
-     "sha256": "92247a1f7baa527df7ef0f955fe94d3f2ca88e47603e00315542a607d3516a02"
+     "sha256": "468fb5522787f35f6e676747bfc82b1798b72e5da43ba28297224ef4bbf61ba2"
     },
     {
      "level": 2,
      "file": "suzuki-alto--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/suzuki-alto--new.low.glb",
-     "bytes": 2126380,
-     "triangles": 51556,
+     "bytes": 4080656,
+     "triangles": 116787,
      "sourceTriangles": 96548,
      "primitives": 23,
      "nodes": [
@@ -26610,7 +26610,7 @@
        -0.001
       ]
      },
-     "sha256": "3aa69d80c4bd2c123172e4d01a6af42f370e9ee4ac58bf2c89afebe8f1712e62"
+     "sha256": "bd47cdd8bdcfc5b75b0f6e0627218c08f92f2f053a90248e33ffa20d099d9c1b"
     }
    ]
   },
@@ -26794,8 +26794,8 @@
      "level": 1,
      "file": "suzuki-alto--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/suzuki-alto--single.medium.glb",
-     "bytes": 2711064,
-     "triangles": 95024,
+     "bytes": 4517476,
+     "triangles": 189672,
      "sourceTriangles": 315860,
      "primitives": 25,
      "nodes": [
@@ -26929,14 +26929,14 @@
        -0.001
       ]
      },
-     "sha256": "ecbdde8ed60ca70e5e9bbb19791a39652acbf5a08748912600cb3f5ad81140b8"
+     "sha256": "1e5a92059cfcc91509de2a96f6c66da785ac54b7e922fa524036aff2c8ccf98d"
     },
     {
      "level": 2,
      "file": "suzuki-alto--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/suzuki-alto--single.low.glb",
-     "bytes": 1269100,
-     "triangles": 32390,
+     "bytes": 3236452,
+     "triangles": 112090,
      "sourceTriangles": 95024,
      "primitives": 25,
      "nodes": [
@@ -27070,7 +27070,7 @@
        -0.002
       ]
      },
-     "sha256": "6777f5f18d88e2da3d90a2212e359f93f7f60756e790700f80683820d5f32599"
+     "sha256": "ad70dedf22db4046335644502597f3a6c0502aeb44ea21d1cad279322af7b1ac"
     }
    ]
   },
@@ -27241,8 +27241,8 @@
      "level": 1,
      "file": "hyundai-accent--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/hyundai-accent--old.medium.glb",
-     "bytes": 3667012,
-     "triangles": 107475,
+     "bytes": 4307244,
+     "triangles": 145583,
      "sourceTriangles": 218607,
      "primitives": 23,
      "nodes": [
@@ -27363,14 +27363,14 @@
        0
       ]
      },
-     "sha256": "057ec4f42ed7125ea939d6de3fb43a71d97927dac8091fbb5a1ad5fb4780261e"
+     "sha256": "5970b7970aeec2c5e66cde2dcf97713a9cd931cda782128df0f6b807b13d7a39"
     },
     {
      "level": 2,
      "file": "hyundai-accent--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/hyundai-accent--old.low.glb",
-     "bytes": 3064440,
-     "triangles": 76834,
+     "bytes": 3874716,
+     "triangles": 116173,
      "sourceTriangles": 107475,
      "primitives": 23,
      "nodes": [
@@ -27491,7 +27491,7 @@
        0.001
       ]
      },
-     "sha256": "6cec13915566dca5aba774be984f5243ba4fbc1f03df1cfbe58cf0ed2ad16f52"
+     "sha256": "596ffcc62f2a03e2973d28e9857a90af5084ac22393b7509273982abae206dd3"
     }
    ]
   },
@@ -27752,8 +27752,8 @@
      "level": 1,
      "file": "kia-sorento--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/kia-sorento--new.medium.glb",
-     "bytes": 3901576,
-     "triangles": 106550,
+     "bytes": 4620384,
+     "triangles": 137950,
      "sourceTriangles": 184139,
      "primitives": 45,
      "nodes": [
@@ -27962,14 +27962,14 @@
        0.002
       ]
      },
-     "sha256": "40d1b5bcb8f0c18cf8bd8c4d44d4a5d25efd21911292a8f91c424c61b7d703f2"
+     "sha256": "d92b42d7249094e18521936900ac720b57b36c36068b643d288efba890aa6a29"
     },
     {
      "level": 2,
      "file": "kia-sorento--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/kia-sorento--new.low.glb",
-     "bytes": 3285432,
-     "triangles": 89904,
+     "bytes": 4379388,
+     "triangles": 122594,
      "sourceTriangles": 106550,
      "primitives": 39,
      "nodes": [
@@ -28154,7 +28154,7 @@
        0.002
       ]
      },
-     "sha256": "99487d9be5ad49f3de4c18ade411183c9ddf967d3d6431f04ecf7f817deb6e6f"
+     "sha256": "cf7c3854b0fdc4b7947a630dd5a6d816cada14a99e3b9bb6ae76d68d28d62403"
     }
    ]
   },
@@ -28245,8 +28245,8 @@
      "level": 1,
      "file": "kia-soul--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/kia-soul--single.medium.glb",
-     "bytes": 1630356,
-     "triangles": 31155,
+     "bytes": 2579088,
+     "triangles": 57707,
      "sourceTriangles": 96183,
      "primitives": 3,
      "nodes": [
@@ -28287,14 +28287,14 @@
        -0.001
       ]
      },
-     "sha256": "55d85b3ff1725ada2ca6f135148d71841e6e75c43570371b56b5e01aaa1946c3"
+     "sha256": "57adf24e4385c4a3532af4cc7e3d037f33440127f5559752c8b6fe1c66a036ff"
     },
     {
      "level": 2,
      "file": "kia-soul--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/kia-soul--single.low.glb",
-     "bytes": 1386776,
-     "triangles": 23976,
+     "bytes": 2241100,
+     "triangles": 44709,
      "sourceTriangles": 31155,
      "primitives": 3,
      "nodes": [
@@ -28335,7 +28335,7 @@
        0.004
       ]
      },
-     "sha256": "666d3500aa4e8ba42e06ebe3287c28fc956a5ab0feef7294ca28c7d9a839415a"
+     "sha256": "5f47f43aef25e1ce8d6f5431c3ddf05b0356bcc191818a9c10c235e6fa36141f"
     }
    ]
   },
@@ -28668,8 +28668,8 @@
      "level": 1,
      "file": "kia-picanto--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/kia-picanto--new.medium.glb",
-     "bytes": 3553144,
-     "triangles": 57612,
+     "bytes": 4515728,
+     "triangles": 87305,
      "sourceTriangles": 131118,
      "primitives": 63,
      "nodes": [
@@ -28950,14 +28950,14 @@
        -0.002
       ]
      },
-     "sha256": "ae01e15f131de5a97c5d9a45fb96dc6bdf1890826e4a5a38a41c786aac4a1c68"
+     "sha256": "5bb1d3ec3aa30d5888fd32ae5039e9606ad03b81c64bc46c2ea829b271b03091"
     },
     {
      "level": 2,
      "file": "kia-picanto--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/kia-picanto--new.low.glb",
-     "bytes": 2492564,
-     "triangles": 42231,
+     "bytes": 4167524,
+     "triangles": 72011,
      "sourceTriangles": 57612,
      "primitives": 56,
      "nodes": [
@@ -29210,7 +29210,7 @@
        0.006
       ]
      },
-     "sha256": "9c582c3588807b26c3f2cf0f509c7ebc949a218532799c709e12dce6de78e1ee"
+     "sha256": "765ae1d969aff0df711eb45e21cbc17d3699c81228f2d01486dbb6bf36d885a8"
     }
    ]
   },
@@ -29455,8 +29455,8 @@
      "level": 1,
      "file": "jeep-cherokee--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/jeep-cherokee--new.medium.glb",
-     "bytes": 1095128,
-     "triangles": 20009,
+     "bytes": 2382348,
+     "triangles": 38127,
      "sourceTriangles": 59733,
      "primitives": 41,
      "nodes": [
@@ -29649,14 +29649,14 @@
        0
       ]
      },
-     "sha256": "670940c47e29e2c33c0e239f18afdd49e5046e3a5c59c90c77501dd854ff05d6"
+     "sha256": "4becc63272eba7aeb1fb94c8d90acc4ccf646e637c851e2484b483ef464c7690"
     },
     {
      "level": 2,
      "file": "jeep-cherokee--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/jeep-cherokee--new.low.glb",
-     "bytes": 507300,
-     "triangles": 7541,
+     "bytes": 2209644,
+     "triangles": 27839,
      "sourceTriangles": 20009,
      "primitives": 40,
      "nodes": [
@@ -29845,7 +29845,7 @@
        0.001
       ]
      },
-     "sha256": "773065eaec962b906b194c1b33d2002b07cf6e42647d311488b8688c088c9033"
+     "sha256": "9045aa57d20ae1de052100128ce4a2ef5a888c796b570750e84947ac26fae84b"
     }
    ]
   },
@@ -29942,8 +29942,8 @@
      "level": 1,
      "file": "bmw-x6--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/bmw-x6--new.medium.glb",
-     "bytes": 1401704,
-     "triangles": 31731,
+     "bytes": 2397884,
+     "triangles": 63466,
      "sourceTriangles": 105871,
      "primitives": 4,
      "nodes": [
@@ -29988,14 +29988,14 @@
        0
       ]
      },
-     "sha256": "d0504a13b128eab806a2d6042e1a261a97e2a7f5bdd548f87eb2a4d7f5769ab0"
+     "sha256": "e32c85d6758ffd05ed1a13210ce2e4c53eaffca13b6f88e10ace4f7161b640ab"
     },
     {
      "level": 2,
      "file": "bmw-x6--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/bmw-x6--new.low.glb",
-     "bytes": 1032368,
-     "triangles": 18647,
+     "bytes": 1839608,
+     "triangles": 41602,
      "sourceTriangles": 31731,
      "primitives": 4,
      "nodes": [
@@ -30040,7 +30040,7 @@
        0.004
       ]
      },
-     "sha256": "13585bfd4631b21ef178d2c230a21a3ed47c29a4d4f511bc9a5fc1794b2b570d"
+     "sha256": "430306a4eca1d670e6b5937f47016b42a60ac1473c7915f2509fb865121e25d4"
     }
    ]
   },
@@ -30317,8 +30317,8 @@
      "level": 1,
      "file": "bmw-x5--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/bmw-x5--single.medium.glb",
-     "bytes": 3930976,
-     "triangles": 56636,
+     "bytes": 4783108,
+     "triangles": 83428,
      "sourceTriangles": 108960,
      "primitives": 48,
      "nodes": [
@@ -30539,14 +30539,14 @@
        0.023
       ]
      },
-     "sha256": "0e708de3dfad327fa138a443a300eebdc85616c13f3791a8d5a6c427759c4971"
+     "sha256": "ce0287b4a5ae7993ce35c9fac8883827c20b8f1583d5d67f24120c388187d86c"
     },
     {
      "level": 2,
      "file": "bmw-x5--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/bmw-x5--single.low.glb",
-     "bytes": 3435932,
-     "triangles": 53330,
+     "bytes": 4572516,
+     "triangles": 73728,
      "sourceTriangles": 56636,
      "primitives": 41,
      "nodes": [
@@ -30739,7 +30739,7 @@
        0
       ]
      },
-     "sha256": "f84f0f18a3bbebac93e51cfb6bc4440648087788d59bdb4e0b41628966df99be"
+     "sha256": "bf54cdf5e1b04219ba2901260835f12c5fd0e12ea81a91570a52f5eb57933a9d"
     }
    ]
   },
@@ -31263,8 +31263,8 @@
      "level": 1,
      "file": "cupra-formentor--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/cupra-formentor--single.medium.glb",
-     "bytes": 1303216,
-     "triangles": 31560,
+     "bytes": 1503868,
+     "triangles": 38635,
      "sourceTriangles": 59815,
      "primitives": 8,
      "nodes": [
@@ -31325,14 +31325,14 @@
        0
       ]
      },
-     "sha256": "c382e5247e021aaf7ed9521447b9f51d82b688521c94a7f8f40f1cbdd693fe94"
+     "sha256": "68eed3cb0fc25c12e7e58106b22e7a231d8f46602bc4ab37342df93a9d7f7075"
     },
     {
      "level": 2,
      "file": "cupra-formentor--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/cupra-formentor--single.low.glb",
-     "bytes": 1179536,
-     "triangles": 27290,
+     "bytes": 1456092,
+     "triangles": 35869,
      "sourceTriangles": 31560,
      "primitives": 8,
      "nodes": [
@@ -31393,7 +31393,7 @@
        0
       ]
      },
-     "sha256": "fe0bccfb028798ba3af553bc8f943c31424b7a4569e0f11da3ee9caa28d4db1f"
+     "sha256": "4603d6a22b94a1bab59f87f4c073fc32a389606bf6555d796c3894fa2fb3df8d"
     }
    ]
   },
@@ -31600,8 +31600,8 @@
      "level": 1,
      "file": "skoda-superb--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/skoda-superb--single.medium.glb",
-     "bytes": 728556,
-     "triangles": 24473,
+     "bytes": 1211320,
+     "triangles": 49176,
      "sourceTriangles": 79823,
      "primitives": 29,
      "nodes": [
@@ -31756,14 +31756,14 @@
        -0.001
       ]
      },
-     "sha256": "1cb797be6bb0f12e6a03a6a60fd5116150a79dd65e48a639897d913cf95eb540"
+     "sha256": "3f5367b20c2dbdcb239754d3390645ace4307bbfd0592e16d7a58802b04a21d5"
     },
     {
      "level": 2,
      "file": "skoda-superb--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/skoda-superb--single.low.glb",
-     "bytes": 264368,
-     "triangles": 5294,
+     "bytes": 960944,
+     "triangles": 31994,
      "sourceTriangles": 24473,
      "primitives": 28,
      "nodes": [
@@ -31914,7 +31914,7 @@
        -0.002
       ]
      },
-     "sha256": "dbf36857754c389cf80faec4dc3ff3377efd54cca0c83b744cd54947265b6866"
+     "sha256": "10113d66844f4d7076321faa82237ab54bb1f327381dd5dcf6bbd4ab3413b21f"
     }
    ]
   },
@@ -32049,8 +32049,8 @@
      "level": 1,
      "file": "skoda-superb--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/skoda-superb--new.medium.glb",
-     "bytes": 2231224,
-     "triangles": 97572,
+     "bytes": 3518992,
+     "triangles": 183110,
      "sourceTriangles": 297357,
      "primitives": 14,
      "nodes": [
@@ -32135,14 +32135,14 @@
        0.001
       ]
      },
-     "sha256": "d2b7f02498c1e328c14d7d8660d000690afa0d69a90b54074e7a26d0c4e32111"
+     "sha256": "e88695e749ddb2ebad563e3152d8134d621d5f2186ee9f8d9a2e4bcaf7627f5f"
     },
     {
      "level": 2,
      "file": "skoda-superb--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/skoda-superb--new.low.glb",
-     "bytes": 1401888,
-     "triangles": 42506,
+     "bytes": 2517788,
+     "triangles": 112303,
      "sourceTriangles": 97572,
      "primitives": 14,
      "nodes": [
@@ -32227,7 +32227,7 @@
        0
       ]
      },
-     "sha256": "a83d2e5d5a9309d7a110e1b416a7229d83a7f8113e58d036e4574459e626fcca"
+     "sha256": "a443e89829a3c2ea1600fd253a39ebbc85084f537709483318cef31ffec4f40e"
     }
    ]
   },
@@ -32428,8 +32428,8 @@
      "level": 1,
      "file": "toyota-corolla-ae92--iconic.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-corolla-ae92--iconic.medium.glb",
-     "bytes": 2029904,
-     "triangles": 41398,
+     "bytes": 4097268,
+     "triangles": 75785,
      "sourceTriangles": 125921,
      "primitives": 30,
      "nodes": [
@@ -32578,14 +32578,14 @@
        0
       ]
      },
-     "sha256": "8262c7ed7f43dda235cfb8b06891bf13f262a5ee90dc61365a8d8e50290e02ea"
+     "sha256": "743bc3224c6c5db959e1e8307fd9924bcac68666eb321fbe4623afa372706071"
     },
     {
      "level": 2,
      "file": "toyota-corolla-ae92--iconic.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-corolla-ae92--iconic.low.glb",
-     "bytes": 1212136,
-     "triangles": 23118,
+     "bytes": 3596676,
+     "triangles": 50957,
      "sourceTriangles": 41398,
      "primitives": 25,
      "nodes": [
@@ -32714,7 +32714,7 @@
        -0.011
       ]
      },
-     "sha256": "ef964f1ac2ff7cc7025d42fcd155efd2b55fafd5242f9d42cfb49fb364a764e7"
+     "sha256": "eb12cf56411aa7aa1267f8d83391b455e0dcf24a3999811d69182897821091e2"
     }
    ]
   },
@@ -32807,8 +32807,8 @@
      "level": 1,
      "file": "volkswagen-tiguan--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/volkswagen-tiguan--single.medium.glb",
-     "bytes": 1349444,
-     "triangles": 28028,
+     "bytes": 2330308,
+     "triangles": 56058,
      "sourceTriangles": 93925,
      "primitives": 3,
      "nodes": [
@@ -32849,14 +32849,14 @@
        0.001
       ]
      },
-     "sha256": "e5760797c3cde70364a509524575c943c4c452476e6cd621dcc0a2a917e0cfd1"
+     "sha256": "89f2f87f3610a88de0ed725abbad15fb7fc475fbeee79a4e7046ddd65648a411"
     },
     {
      "level": 2,
      "file": "volkswagen-tiguan--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/volkswagen-tiguan--single.low.glb",
-     "bytes": 1028832,
-     "triangles": 19599,
+     "bytes": 1768828,
+     "triangles": 34748,
      "sourceTriangles": 28028,
      "primitives": 3,
      "nodes": [
@@ -32897,7 +32897,7 @@
        -0.007
       ]
      },
-     "sha256": "da26fd87bb17236b4e17469d5bcb3fc68f8f692e6f57349968d45a26ea53249e"
+     "sha256": "f2a681043a4aa5f2f9b3d29f2c8bd8aa1e0ca230c5b9e556f2f615ed69b6c9bc"
     }
    ]
   },
@@ -33170,8 +33170,8 @@
      "level": 1,
      "file": "chevrolet-equinox--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/chevrolet-equinox--single.medium.glb",
-     "bytes": 3067028,
-     "triangles": 55534,
+     "bytes": 4296352,
+     "triangles": 94953,
      "sourceTriangles": 148029,
      "primitives": 48,
      "nodes": [
@@ -33392,14 +33392,14 @@
        0
       ]
      },
-     "sha256": "c14c0400079375ed0906b6ee8e30322dc3367108132e76a3b72a027a90fc29a3"
+     "sha256": "dcaf3b326f2712889c4b8450297e8ce332e2335064fc14a331757d78e5082aa2"
     },
     {
      "level": 2,
      "file": "chevrolet-equinox--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/chevrolet-equinox--single.low.glb",
-     "bytes": 1845132,
-     "triangles": 22663,
+     "bytes": 3661100,
+     "triangles": 66343,
      "sourceTriangles": 55534,
      "primitives": 48,
      "nodes": [
@@ -33620,7 +33620,7 @@
        0
       ]
      },
-     "sha256": "46b737d6f9747f39dfd37eb0be81ec9aae514f15b469fa5d7996b2d5ebd1212e"
+     "sha256": "62829ce34674a5ebc8b9319f891a5a6f5bddf30f0da6cbadb0858df863f5669a"
     }
    ]
   },
@@ -33813,8 +33813,8 @@
      "level": 1,
      "file": "byd-dolphin--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/byd-dolphin--single.medium.glb",
-     "bytes": 5150004,
-     "triangles": 83716,
+     "bytes": 6150308,
+     "triangles": 110085,
      "sourceTriangles": 149312,
      "primitives": 28,
      "nodes": [
@@ -33955,14 +33955,14 @@
        -0.001
       ]
      },
-     "sha256": "d5e8b2dae1c03dd30dd53e2a7128cf9cf5f744a856ccf5b8e780b49809cbaff5"
+     "sha256": "002d8b5f993bca5caed1b75c5c2f5a1c402ae1e55acd7772d932e4caca27d802"
     },
     {
      "level": 2,
      "file": "byd-dolphin--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/byd-dolphin--single.low.glb",
-     "bytes": 4796452,
-     "triangles": 80996,
+     "bytes": 5795048,
+     "triangles": 100095,
      "sourceTriangles": 83716,
      "primitives": 27,
      "nodes": [
@@ -34099,7 +34099,7 @@
        0
       ]
      },
-     "sha256": "fb18ea5a6ac9b8a372ded86c4a61319c89b61d30e73ce8ceeff65cf604f00bac"
+     "sha256": "544d9c4d1b715ce33512a36feb572b264658c850964b613c57fb5f20db795302"
     }
    ]
   },
@@ -34184,8 +34184,8 @@
      "level": 1,
      "file": "honda-accord--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/honda-accord--single.medium.glb",
-     "bytes": 1020072,
-     "triangles": 51240,
+     "bytes": 1822752,
+     "triangles": 102482,
      "sourceTriangles": 170806,
      "primitives": 1,
      "nodes": [
@@ -34218,14 +34218,14 @@
        0
       ]
      },
-     "sha256": "28c4de3f68e735a37d5eae13c08d6d80611d7a14604eff84aaa93081a7b45397"
+     "sha256": "f7c80559bb1dfa606963b6dba5acaa4ba97fc0595aaa4c7aadf8afe68742702a"
     },
     {
      "level": 2,
      "file": "honda-accord--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/honda-accord--single.low.glb",
-     "bytes": 182648,
-     "triangles": 5124,
+     "bytes": 1196072,
+     "triangles": 59780,
      "sourceTriangles": 51240,
      "primitives": 1,
      "nodes": [
@@ -34258,7 +34258,7 @@
        0.019
       ]
      },
-     "sha256": "3e4b2d5e323bd79ac0c359a4aa1bb294fc1e868894a10b24f577a6c8c5be8089"
+     "sha256": "11522f7aeb82fd55e2bcbb7f6e16d6708b3ff46490bedeee4beb5e29a1dbd0a2"
     }
    ]
   },
@@ -34535,8 +34535,8 @@
      "level": 1,
      "file": "toyota-sienna--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-sienna--old.medium.glb",
-     "bytes": 4242044,
-     "triangles": 78199,
+     "bytes": 6223124,
+     "triangles": 141700,
      "sourceTriangles": 207710,
      "primitives": 49,
      "nodes": [
@@ -34761,14 +34761,14 @@
        0
       ]
      },
-     "sha256": "f90f720cdb8828024aaf3403e958b9efb5bdbc01cdda72572d47dab1c9e402d8"
+     "sha256": "8469270493fac15cfc85e869ca42cc910bfde5bc8f1b9653ee9f6454fe963e29"
     },
     {
      "level": 2,
      "file": "toyota-sienna--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-sienna--old.low.glb",
-     "bytes": 3232124,
-     "triangles": 68738,
+     "bytes": 5575788,
+     "triangles": 109488,
      "sourceTriangles": 78199,
      "primitives": 42,
      "nodes": [
@@ -34965,7 +34965,7 @@
        0.008
       ]
      },
-     "sha256": "92b7450e1cbc8087a4a3550ef595bbc47be44bb25eae191d95ae0fc28ea16564"
+     "sha256": "e259871c4b28e27d2f97cb3518d71b84d89bfdfd26f3c520726f2e1c2148605f"
     }
    ]
   },
@@ -35138,8 +35138,8 @@
      "level": 1,
      "file": "toyota-sienna--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-sienna--new.medium.glb",
-     "bytes": 1770288,
-     "triangles": 50692,
+     "bytes": 3307472,
+     "triangles": 101468,
      "sourceTriangles": 168984,
      "primitives": 23,
      "nodes": [
@@ -35260,14 +35260,14 @@
        0
       ]
      },
-     "sha256": "b4416d4878f4fd5f4a1783a1012f400855111ec7da76bd12f4a28b6d7bc21316"
+     "sha256": "c91fa08931e515ff39e09f0afbd3b0561d8064502f1d48b410c06c0c1f4a980a"
     },
     {
      "level": 2,
      "file": "toyota-sienna--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-sienna--new.low.glb",
-     "bytes": 453592,
-     "triangles": 7220,
+     "bytes": 2488292,
+     "triangles": 59997,
      "sourceTriangles": 50692,
      "primitives": 23,
      "nodes": [
@@ -35388,7 +35388,7 @@
        0.001
       ]
      },
-     "sha256": "082ded67aa4dbc1ca79a2112ffc254a9fb2f740fd81651aadea11e889b86deb0"
+     "sha256": "d96fd6f826583f1f691ee65741a7d48eef4e0e72ef2f976b1bee79fa8ea3fcac"
     }
    ]
   },
@@ -35541,8 +35541,8 @@
      "level": 1,
      "file": "haval-h6--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/haval-h6--single.medium.glb",
-     "bytes": 1659740,
-     "triangles": 71609,
+     "bytes": 3329856,
+     "triangles": 141010,
      "sourceTriangles": 233346,
      "primitives": 18,
      "nodes": [
@@ -35643,14 +35643,14 @@
        0
       ]
      },
-     "sha256": "cd7ca2052a13f25977b9882ae377bf8ebfcb288362706445b15f6cb6ae0b466e"
+     "sha256": "aea588a2c81c53c36abff554d29502df75e38f5d46a3d0afd39a38d67ddf0b3f"
     },
     {
      "level": 2,
      "file": "haval-h6--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/haval-h6--single.low.glb",
-     "bytes": 654440,
-     "triangles": 24991,
+     "bytes": 2505276,
+     "triangles": 86258,
      "sourceTriangles": 71609,
      "primitives": 16,
      "nodes": [
@@ -35743,7 +35743,7 @@
        -0.001
       ]
      },
-     "sha256": "1f7381c8face580d94c2d65d3a0dc1aafabfb002e8d062bced677a44e4c3b28e"
+     "sha256": "06bce469bf7d9e35dc009258448d22d6438785b01292cb8707bc1eca113dc3c5"
     }
    ]
   },
@@ -35862,8 +35862,8 @@
      "level": 1,
      "file": "skoda-superb--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/skoda-superb--old.medium.glb",
-     "bytes": 373704,
-     "triangles": 14598,
+     "bytes": 716860,
+     "triangles": 29295,
      "sourceTriangles": 48749,
      "primitives": 10,
      "nodes": [
@@ -35932,14 +35932,14 @@
        -0.001
       ]
      },
-     "sha256": "6f84801a4d005c7b97cd85e12f8ae28f56ed9e70a4ce82afa872d76e94904756"
+     "sha256": "08f4fae5aa5f35c462f095ee952fbcb4978c8d3842ce93e43b461aca08308a36"
     },
     {
      "level": 2,
      "file": "skoda-superb--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/skoda-superb--old.low.glb",
-     "bytes": 96496,
-     "triangles": 2344,
+     "bytes": 566428,
+     "triangles": 18949,
      "sourceTriangles": 14598,
      "primitives": 10,
      "nodes": [
@@ -36008,7 +36008,7 @@
        0.006
       ]
      },
-     "sha256": "7a49a7fb3d58f90df2a5a1f13177ab441ba50b3d13c12d67805d85773d2cca17"
+     "sha256": "486e0097911191a29bf659a42d93264c4e98556b1617b9b50b519d8ad0bdf478"
     }
    ]
   },
@@ -36109,8 +36109,8 @@
      "level": 1,
      "file": "toyota-highlander--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-highlander--single.medium.glb",
-     "bytes": 1398668,
-     "triangles": 29931,
+     "bytes": 2374052,
+     "triangles": 59867,
      "sourceTriangles": 99787,
      "primitives": 5,
      "nodes": [
@@ -36159,14 +36159,14 @@
        0.001
       ]
      },
-     "sha256": "7f9aeef5a151f9386330727631d169f56db660900a57191621b6ce5297972728"
+     "sha256": "5790652fe2089f4b1918279433f6a86dafe3a55316a62cf873481716666cbca3"
     },
     {
      "level": 2,
      "file": "toyota-highlander--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-highlander--single.low.glb",
-     "bytes": 933524,
-     "triangles": 16287,
+     "bytes": 1704156,
+     "triangles": 34921,
      "sourceTriangles": 29931,
      "primitives": 5,
      "nodes": [
@@ -36215,7 +36215,7 @@
        -0.003
       ]
      },
-     "sha256": "e39253bf6139cabcd2aaa3b35554c6d3ad4b38e1d6c0d1e843a2ab7a1038cf66"
+     "sha256": "a86bcb6dab739005a341ddb2633aa9b3ac08bfd1acdd4c1f4477a62c6fca6bd7"
     }
    ]
   },
@@ -36302,8 +36302,8 @@
      "level": 1,
      "file": "renault-clio--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/renault-clio--single.medium.glb",
-     "bytes": 3776608,
-     "triangles": 124490,
+     "bytes": 5807620,
+     "triangles": 249047,
      "sourceTriangles": 416052,
      "primitives": 2,
      "nodes": [
@@ -36340,14 +36340,14 @@
        0
       ]
      },
-     "sha256": "4fe83c476ff386edef496ecc1f0c8ecc85ff4ee39583253e420dbda055af428f"
+     "sha256": "6cc3029bdd9e6a9f37b1ba8754646e69811bc63e0bfbcd2e8fd5f0c0cafbeb7c"
     },
     {
      "level": 2,
      "file": "renault-clio--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/renault-clio--single.low.glb",
-     "bytes": 3003880,
-     "triangles": 86498,
+     "bytes": 4264572,
+     "triangles": 145262,
      "sourceTriangles": 124490,
      "primitives": 2,
      "nodes": [
@@ -36384,7 +36384,7 @@
        -0.006
       ]
      },
-     "sha256": "9fd53c994fec68cb8bd75fdaccf9fcceb4f0dbb02b5af4ff4b7cbbe226885aee"
+     "sha256": "5e74dd6a9388e366f0b7f025f11532c6200676aa92273a8922a85624ffbc150f"
     }
    ],
    "textured": false,
@@ -36659,8 +36659,8 @@
      "level": 1,
      "file": "toyota-corolla-cross--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-corolla-cross--single.medium.glb",
-     "bytes": 4667012,
-     "triangles": 87880,
+     "bytes": 5701784,
+     "triangles": 118565,
      "sourceTriangles": 172196,
      "primitives": 48,
      "nodes": [
@@ -36881,14 +36881,14 @@
        0.004
       ]
      },
-     "sha256": "60c596ffe7d564f50ec5e28c956b485098515e91ced2358083e95334c9b506e2"
+     "sha256": "5c28fba0642b2bf164764bc126d7d40f662ddc1cbe28b23b06d3245a52c445b0"
     },
     {
      "level": 2,
      "file": "toyota-corolla-cross--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-corolla-cross--single.low.glb",
-     "bytes": 4334824,
-     "triangles": 82525,
+     "bytes": 5468932,
+     "triangles": 111293,
      "sourceTriangles": 87880,
      "primitives": 42,
      "nodes": [
@@ -37085,7 +37085,7 @@
        -0.001
       ]
      },
-     "sha256": "a8924dfef43a2240cdfe08845c683e7cf8c03107df71784163f698ce43fc3e5a"
+     "sha256": "45e8ba357db7ef75596bffd7ae4af8a2d2545d9a597b41b10dd3992dee38496d"
     }
    ],
    "textured": false,
@@ -37240,8 +37240,8 @@
      "level": 1,
      "file": "renault-kadjar--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/renault-kadjar--single.medium.glb",
-     "bytes": 678880,
-     "triangles": 27438,
+     "bytes": 1189832,
+     "triangles": 54905,
      "sourceTriangles": 91519,
      "primitives": 18,
      "nodes": [
@@ -37342,14 +37342,14 @@
        0
       ]
      },
-     "sha256": "6129ecbc75a0ce1f84f697057d5354f2b3a50144e8dc88f0deec42256002da12"
+     "sha256": "b13a5ebe1f55aab08ac75a86052bf8681d204904bd2fb48b24308120bac70516"
     },
     {
      "level": 2,
      "file": "renault-kadjar--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/renault-kadjar--single.low.glb",
-     "bytes": 196512,
-     "triangles": 4834,
+     "bytes": 829304,
+     "triangles": 32377,
      "sourceTriangles": 27438,
      "primitives": 17,
      "nodes": [
@@ -37446,7 +37446,7 @@
        0.003
       ]
      },
-     "sha256": "1f86fbf532afc620f331915dd6576b7da50bd090c1013d12efe07e318d217646"
+     "sha256": "cb19ce1cddc261cda22884488479be33ead40bc619767f4bf22a06b18a0f0b45"
     }
    ],
    "textured": false,
@@ -37593,8 +37593,8 @@
      "level": 1,
      "file": "mercedes-benz-gls--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/mercedes-benz-gls--single.medium.glb",
-     "bytes": 4235152,
-     "triangles": 313555,
+     "bytes": 4255620,
+     "triangles": 314532,
      "sourceTriangles": 316864,
      "primitives": 15,
      "nodes": [
@@ -37683,14 +37683,14 @@
        -0.004
       ]
      },
-     "sha256": "31ba23824d024db3a27509f576f8899a184f2083ea44ad18e75e25dca5adcb2b"
+     "sha256": "4fc8ee187f2d5aa72d58ceac18f56c504f9e53f9312a4ab8dfbb9279c16089e3"
     },
     {
      "level": 2,
      "file": "mercedes-benz-gls--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/mercedes-benz-gls--single.low.glb",
-     "bytes": 4233136,
-     "triangles": 313476,
+     "bytes": 4253848,
+     "triangles": 314402,
      "sourceTriangles": 313555,
      "primitives": 15,
      "nodes": [
@@ -37779,7 +37779,7 @@
        0
       ]
      },
-     "sha256": "824374028ff931bad0c103c046e0c79e71b8e3439cc2d287cbfb9b16b5a3fb89"
+     "sha256": "779b54e3ce15aeca8820f4a76e38f05ac3b03306621f3436a2d7bd0a16e07bb6"
     }
    ],
    "textured": false,
@@ -37918,8 +37918,8 @@
      "level": 1,
      "file": "kia-sportage--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/kia-sportage--old.medium.glb",
-     "bytes": 867828,
-     "triangles": 28318,
+     "bytes": 1090648,
+     "triangles": 37392,
      "sourceTriangles": 45282,
      "primitives": 14,
      "nodes": [
@@ -38004,14 +38004,14 @@
        0
       ]
      },
-     "sha256": "274a9eb92f558436fa0ffae91e4612c11dd074c9943453b6506bc85994456a05"
+     "sha256": "fc82782145cdf6f42edd3726a01dc42d1407467f9b0c76f445eafbdc3f76b883"
     },
     {
      "level": 2,
      "file": "kia-sportage--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/kia-sportage--old.low.glb",
-     "bytes": 833648,
-     "triangles": 26920,
+     "bytes": 1075856,
+     "triangles": 36762,
      "sourceTriangles": 28318,
      "primitives": 14,
      "nodes": [
@@ -38096,7 +38096,7 @@
        0.008
       ]
      },
-     "sha256": "fd3982278139b0e9b6fdf1783b7171a8b7b6a278efc2aa0c5e3fd02cf4a73e52"
+     "sha256": "9e4c3bfc9e9a2cb560fd88f8054830ac013df61ce5df3c735f93b4421723d7f8"
     }
    ],
    "textured": false,
@@ -38237,8 +38237,8 @@
      "level": 1,
      "file": "skoda-octavia--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/skoda-octavia--old.medium.glb",
-     "bytes": 2356004,
-     "triangles": 87250,
+     "bytes": 3339676,
+     "triangles": 145622,
      "sourceTriangles": 241910,
      "primitives": 15,
      "nodes": [
@@ -38327,14 +38327,14 @@
        0
       ]
      },
-     "sha256": "aeede10df30a4d9e225510b4eca40c12846c5e6aeb4ea7aa7a4aa9fe90807284"
+     "sha256": "205a7ab1d26412f5a1d60c0e7ff49dd8a75042cb5e350b03664b568023fcd3ce"
     },
     {
      "level": 2,
      "file": "skoda-octavia--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/skoda-octavia--old.low.glb",
-     "bytes": 1742260,
-     "triangles": 49021,
+     "bytes": 2685984,
+     "triangles": 101550,
      "sourceTriangles": 87250,
      "primitives": 15,
      "nodes": [
@@ -38423,7 +38423,7 @@
        0.002
       ]
      },
-     "sha256": "21917a110f1f2879324c0a837adf4fbefe553bc33e2d14ef5c79309031d27c8b"
+     "sha256": "1ad777af8047638aaedf36cf008e99bc55a0d91a2bf18e78283cead4e5c67c6b"
     }
    ],
    "textured": false,
@@ -38606,8 +38606,8 @@
      "level": 1,
      "file": "kia-carnival--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/kia-carnival--old.medium.glb",
-     "bytes": 1051772,
-     "triangles": 26671,
+     "bytes": 1620064,
+     "triangles": 48613,
      "sourceTriangles": 76673,
      "primitives": 25,
      "nodes": [
@@ -38736,14 +38736,14 @@
        0
       ]
      },
-     "sha256": "cb8aba3b2c3d34ec075aabff2b409d5f3a0df55e53e53ce981d550ccd63c4b8c"
+     "sha256": "5a5b49eae37e2d510a54c8f2ce539721e5563292d6ab102fc564492acca6a617"
     },
     {
      "level": 2,
      "file": "kia-carnival--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/kia-carnival--old.low.glb",
-     "bytes": 928072,
-     "triangles": 22628,
+     "bytes": 1457048,
+     "triangles": 40935,
      "sourceTriangles": 26671,
      "primitives": 25,
      "nodes": [
@@ -38872,7 +38872,7 @@
        0.024
       ]
      },
-     "sha256": "8adea8888d21d66ec4b735604dca0f149d3cfda676a22e9b8b20608bc2d2885e"
+     "sha256": "7c06bed542456aaa6a194f646fece26db31ff3af5a17351535f54b6639e451aa"
     }
    ],
    "textured": false,
@@ -39015,8 +39015,8 @@
      "level": 1,
      "file": "peugeot-508--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/peugeot-508--single.medium.glb",
-     "bytes": 3719184,
-     "triangles": 108311,
+     "bytes": 5561100,
+     "triangles": 213428,
      "sourceTriangles": 311980,
      "primitives": 15,
      "nodes": [
@@ -39105,14 +39105,14 @@
        -0.004
       ]
      },
-     "sha256": "bab2ea3fe46f8de324307204fb93860b89a5a9792c397cd856fe2a776865fc3d"
+     "sha256": "6c1665506e35a3c287bcb5a4a9de55d045392cd8821997b6900604d2fa4ea477"
     },
     {
      "level": 2,
      "file": "peugeot-508--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/peugeot-508--single.low.glb",
-     "bytes": 3341868,
-     "triangles": 90305,
+     "bytes": 4792428,
+     "triangles": 160400,
      "sourceTriangles": 108311,
      "primitives": 13,
      "nodes": [
@@ -39193,7 +39193,7 @@
        -0.007
       ]
      },
-     "sha256": "5e2cb241b0a744815e8f39d01d5e9fc4d7aff5f42d5c42e69cdaf2911208f5af"
+     "sha256": "6f25cca366a35f943e57065514f75e17903d976268d1d396c022607de80420d8"
     }
    ],
    "textured": false,
@@ -39354,8 +39354,8 @@
      "level": 1,
      "file": "dacia-sandero--old.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/dacia-sandero--old.medium.glb",
-     "bytes": 6024204,
-     "triangles": 94191,
+     "bytes": 6030196,
+     "triangles": 94297,
      "sourceTriangles": 94449,
      "primitives": 20,
      "nodes": [
@@ -39464,14 +39464,14 @@
        0
       ]
      },
-     "sha256": "1bb5b435c7e5bde56eb7ec819f8c699548373527e105bcee8ac6458ca56e1649"
+     "sha256": "96a431f1a2fba3113b5df164d57bf0de7c300d9dafd07c25510e2108183d7ff4"
     },
     {
      "level": 2,
      "file": "dacia-sandero--old.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/dacia-sandero--old.low.glb",
-     "bytes": 6015252,
-     "triangles": 94118,
+     "bytes": 6030196,
+     "triangles": 94297,
      "sourceTriangles": 94191,
      "primitives": 20,
      "nodes": [
@@ -39580,7 +39580,7 @@
        0
       ]
      },
-     "sha256": "f2cdba0cf085c2de76bbbb9f0c23ee39d45092beddb5f2891bd1721c3db08824"
+     "sha256": "96a431f1a2fba3113b5df164d57bf0de7c300d9dafd07c25510e2108183d7ff4"
     }
    ],
    "textured": false,
@@ -39695,8 +39695,8 @@
      "level": 1,
      "file": "peugeot-5008--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/peugeot-5008--single.medium.glb",
-     "bytes": 1646808,
-     "triangles": 36212,
+     "bytes": 1909616,
+     "triangles": 43616,
      "sourceTriangles": 61478,
      "primitives": 8,
      "nodes": [
@@ -39757,14 +39757,14 @@
        0.001
       ]
      },
-     "sha256": "b72562a628966950c9ff7b1fd4dd4ba629f37be741776e7f09fc0dc9588d4a63"
+     "sha256": "4e92b80e3874f785e726a23cea13f9b6a361325209b7a3ba5c9e235d371faf9f"
     },
     {
      "level": 2,
      "file": "peugeot-5008--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/peugeot-5008--single.low.glb",
-     "bytes": 1543380,
-     "triangles": 33448,
+     "bytes": 1830548,
+     "triangles": 40146,
      "sourceTriangles": 36212,
      "primitives": 7,
      "nodes": [
@@ -39821,7 +39821,7 @@
        -0.001
       ]
      },
-     "sha256": "7af6968dc5892f6f02b78c419a7096790d45a92e1859e5d90998f30bfa150cac"
+     "sha256": "55c8af7813a2283b60ff44c15fe3c9fda648ef0ef96bd246c84c12735b0fbd50"
     }
    ],
    "textured": false,
@@ -39936,8 +39936,8 @@
      "level": 1,
      "file": "renault-austral--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/renault-austral--single.medium.glb",
-     "bytes": 1631012,
-     "triangles": 38567,
+     "bytes": 1871036,
+     "triangles": 46186,
      "sourceTriangles": 66075,
      "primitives": 8,
      "nodes": [
@@ -39998,14 +39998,14 @@
        -0.002
       ]
      },
-     "sha256": "da521b36e0eee90ae4391aff9bd1b9ef52bc9ed646d8c5e796791e335bc63941"
+     "sha256": "91751e7c0fd7d6add09c1ce575c2835e1aa21ac5308b19ab20e4c5e9d41f4210"
     },
     {
      "level": 2,
      "file": "renault-austral--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/renault-austral--single.low.glb",
-     "bytes": 1514780,
-     "triangles": 34529,
+     "bytes": 1833556,
+     "triangles": 43896,
      "sourceTriangles": 38567,
      "primitives": 7,
      "nodes": [
@@ -40062,7 +40062,7 @@
        0
       ]
      },
-     "sha256": "a2a3bd79f7af6cb5071137a9ffa6f068817124637996a2283264de37f3383766"
+     "sha256": "d20cbf739f8472a224f5830ca4bb3a98b7ddcf81e04105b17c950cac6c01c488"
     }
    ],
    "textured": false,
@@ -40209,8 +40209,8 @@
      "level": 1,
      "file": "toyota-corolla--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-corolla--single.medium.glb",
-     "bytes": 2429336,
-     "triangles": 123184,
+     "bytes": 4207760,
+     "triangles": 243907,
      "sourceTriangles": 404957,
      "primitives": 16,
      "nodes": [
@@ -40303,14 +40303,14 @@
        0.001
       ]
      },
-     "sha256": "e2ff9d40d5b4122d1b4d91e2e7e4bd5c00b32e7792ab640b2d203b5f8e4ede39"
+     "sha256": "e0bb7c45940e174643a1db8bbdacf436af3d4213fa1c4750c2f200ac713553e9"
     },
     {
      "level": 2,
      "file": "toyota-corolla--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-corolla--single.low.glb",
-     "bytes": 1029404,
-     "triangles": 46038,
+     "bytes": 3147280,
+     "triangles": 153607,
      "sourceTriangles": 123184,
      "primitives": 16,
      "nodes": [
@@ -40403,7 +40403,7 @@
        -0.005
       ]
      },
-     "sha256": "15a739d70f5da2d6b69843dd6b16bf0397d094ee860c20654406b4a4af339c7c"
+     "sha256": "04451380e37553361f9ae24bc56d0b5e78dd06dcddefeb7be270b05524ca038b"
     }
    ],
    "textured": false,
@@ -40586,8 +40586,8 @@
      "level": 1,
      "file": "mitsubishi-eclipse-cross--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/mitsubishi-eclipse-cross--single.medium.glb",
-     "bytes": 3199852,
-     "triangles": 90702,
+     "bytes": 4239216,
+     "triangles": 146016,
      "sourceTriangles": 225321,
      "primitives": 25,
      "nodes": [
@@ -40716,14 +40716,14 @@
        0
       ]
      },
-     "sha256": "2abbe832152f582ea056ca7d0dfacf74403960efff916b4a8b13d6ccc39628d7"
+     "sha256": "be88bf7dc13975829468ce593645c1b426fb109f8e41dd19d93b5034679a7714"
     },
     {
      "level": 2,
      "file": "mitsubishi-eclipse-cross--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/mitsubishi-eclipse-cross--single.low.glb",
-     "bytes": 2484564,
-     "triangles": 59516,
+     "bytes": 3491528,
+     "triangles": 102500,
      "sourceTriangles": 90702,
      "primitives": 25,
      "nodes": [
@@ -40852,7 +40852,7 @@
        0
       ]
      },
-     "sha256": "9d4bfe32911d1de1b29d8ba3b6979e715cc636477569b5f3fa6f4f814d0ea74d"
+     "sha256": "62ed40573acd848ccf6ed9e74e88acdf4486d3430daaa4a01e5218e54ccb219f"
     }
    ],
    "textured": false,
@@ -41007,8 +41007,8 @@
      "level": 1,
      "file": "ford-ranger--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ford-ranger--new.medium.glb",
-     "bytes": 3739144,
-     "triangles": 184957,
+     "bytes": 5043724,
+     "triangles": 290953,
      "sourceTriangles": 432054,
      "primitives": 18,
      "nodes": [
@@ -41109,14 +41109,14 @@
        0
       ]
      },
-     "sha256": "c33afaee504c85fe1f0620bb2936664b6d6946af8897a4f573b727b9c31e3c2d"
+     "sha256": "a49419014e31b0b7491b2b86d18e85e945c9e441a42092752ef9ec77886a1f18"
     },
     {
      "level": 2,
      "file": "ford-ranger--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/ford-ranger--new.low.glb",
-     "bytes": 2505844,
-     "triangles": 93663,
+     "bytes": 4073156,
+     "triangles": 202795,
      "sourceTriangles": 184957,
      "primitives": 18,
      "nodes": [
@@ -41217,7 +41217,7 @@
        0.02
       ]
      },
-     "sha256": "2458ca57dee22929925b78bfd86ea13e69d4bf1749b5fade97b3cdf84de30ead"
+     "sha256": "9a2230c7cc34e838cf9d6550f4d1e82a02555c6e263c68159cdf6999857945f6"
     }
    ],
    "textured": false,
@@ -41578,8 +41578,8 @@
      "level": 1,
      "file": "gmc-hummer-ev--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/gmc-hummer-ev--single.medium.glb",
-     "bytes": 4818236,
-     "triangles": 85561,
+     "bytes": 6256216,
+     "triangles": 131124,
      "sourceTriangles": 176542,
      "primitives": 69,
      "nodes": [
@@ -41884,14 +41884,14 @@
        -0.016
       ]
      },
-     "sha256": "89a41bc0d6c4fb3377e3f42a0a5d6170e08d1f51560c83c7f2198c3171c79734"
+     "sha256": "af772b4167876f04d6ac41eafca7c2c1721ca0c0ff87ebc1c587421250297d54"
     },
     {
      "level": 2,
      "file": "gmc-hummer-ev--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/gmc-hummer-ev--single.low.glb",
-     "bytes": 4093912,
-     "triangles": 77030,
+     "bytes": 5800052,
+     "triangles": 112308,
      "sourceTriangles": 85561,
      "primitives": 52,
      "nodes": [
@@ -42128,7 +42128,7 @@
        -0.001
       ]
      },
-     "sha256": "6e950a2a4d0c01e946903ce23c0d7ff8d5ad5344561824622d0d4e4b2c4e2ac0"
+     "sha256": "a7f84f889882c8edbd9c0553fc970a3ccab5c04b19d91428d905b37f525b0498"
     }
    ],
    "textured": false,
@@ -42269,8 +42269,8 @@
      "level": 1,
      "file": "citroen-c4--new.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/citroen-c4--new.medium.glb",
-     "bytes": 6297096,
-     "triangles": 88765,
+     "bytes": 6559748,
+     "triangles": 91489,
      "sourceTriangles": 93587,
      "primitives": 15,
      "nodes": [
@@ -42359,14 +42359,14 @@
        0
       ]
      },
-     "sha256": "5865395fec7657b6e4b0638989ea41fb83bc13c1ef1bd85fda329d9872bc09a7"
+     "sha256": "7eccfa872673b88c3169d22872a59bca0b25940aa768f08a9a422b030ffa0543"
     },
     {
      "level": 2,
      "file": "citroen-c4--new.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/citroen-c4--new.low.glb",
-     "bytes": 6224868,
-     "triangles": 87874,
+     "bytes": 6539640,
+     "triangles": 90187,
      "sourceTriangles": 88765,
      "primitives": 15,
      "nodes": [
@@ -42455,7 +42455,7 @@
        0
       ]
      },
-     "sha256": "dafc0b0ca38a18e4410f128559884fbbf0ebf43c3fbbe432220b28db838e8685"
+     "sha256": "44be6bbd3eedf99cb136296e498322859e2037058e45df307f4bdf4771666d97"
     }
    ],
    "textured": false,
@@ -42604,8 +42604,8 @@
      "level": 1,
      "file": "peugeot-206--single.medium.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/peugeot-206--single.medium.glb",
-     "bytes": 6835132,
-     "triangles": 111606,
+     "bytes": 7314620,
+     "triangles": 112148,
      "sourceTriangles": 112150,
      "primitives": 17,
      "nodes": [
@@ -42702,14 +42702,14 @@
        0
       ]
      },
-     "sha256": "4636387a8ac5edb87271f6647d25ab4db545c4cfde55293caf597e5b76e68a16"
+     "sha256": "14e949d071312cdcfa30bb2cf0634a9b60b98c0b36d26fac9ab0ba852bf409fe"
     },
     {
      "level": 2,
      "file": "peugeot-206--single.low.glb",
      "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/peugeot-206--single.low.glb",
-     "bytes": 6691624,
-     "triangles": 111512,
+     "bytes": 7314620,
+     "triangles": 112148,
      "sourceTriangles": 111606,
      "primitives": 17,
      "nodes": [
@@ -42806,7 +42806,7 @@
        0
       ]
      },
-     "sha256": "843425a106e4907e04d6d19cbf03c95cbb8a92de31a117a472a496161d83c87d"
+     "sha256": "14e949d071312cdcfa30bb2cf0634a9b60b98c0b36d26fac9ab0ba852bf409fe"
     }
    ],
    "textured": false,

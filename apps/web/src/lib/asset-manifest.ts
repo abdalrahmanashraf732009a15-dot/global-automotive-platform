@@ -59,7 +59,7 @@ export interface AssetManifest {
   schemaVersion: 1;
   units: 'metres';
   /* Where the asset files live. Absent means the app serves them from /models;
-     a catalogue hosted elsewhere (the dataset repo the 103 cars ship in) sets this
+     a catalogue hosted elsewhere (the dataset repo the 101 cars ship in) sets this
      to an absolute URL and every LOD resolves against it. */
   baseUrl?: string;
   coordinateSystem: string;

@@ -10,12 +10,14 @@ export async function metrics(file) {
   const root = doc.getRoot();
   // gather world-space triangles
   const tris = [];            // flat array of vertex triples
+  const triOwner = [];        // node/mesh name per triangle
   const verts = [];           // for bbox
   let degenerate = 0, total = 0;
   for (const node of root.listNodes()) {
     const mesh = node.getMesh();
     if (!mesh) continue;
     const world = node.getWorldMatrix();
+    const owner = (node.getName() || mesh.getName() || '?');
     for (const prim of mesh.listPrimitives()) {
       const pos = prim.getAttribute('POSITION');
       if (!pos) continue;
@@ -44,6 +46,7 @@ export async function metrics(file) {
         const area = 0.5*Math.hypot(nx,ny,nz);
         total++;
         if (!(area > 1e-12)) degenerate++;
+        triOwner.push(owner);
         tris.push(ax,ay,az,bx,by,bz,cx,cy,cz);
       }
     }
@@ -65,6 +68,32 @@ export async function metrics(file) {
     }
     union(triIds[t*3], triIds[t*3+1]);
     union(triIds[t*3], triIds[t*3+2]);
+  }
+  /* Connected-component volume. A crude block-out hull welded into the scene (the
+     Accent and Rio case) is a component that encloses a big share of the car with
+     almost no triangles, and it renders as slabs sticking out of the bodywork. */
+  const compStats = new Map();
+  for (let t = 0; t < total; t++) {
+    const r = find(triIds[t*3]);
+    let c = compStats.get(r);
+    if (!c) { c = { vol: 0, tris: 0, axisTris: 0, min: [1e9,1e9,1e9], max: [-1e9,-1e9,-1e9], names: new Set() }; compStats.set(r, c); }
+    const o = t*9;
+    const ax=tris[o],ay=tris[o+1],az=tris[o+2];
+    const bx=tris[o+3],by=tris[o+4],bz=tris[o+5];
+    const cx2=tris[o+6],cy2=tris[o+7],cz2=tris[o+8];
+    c.vol += (ax*(by*cz2-bz*cy2) - ay*(bx*cz2-bz*cx2) + az*(bx*cy2-by*cx2)) / 6;
+    c.tris++;
+    /* an axis-aligned face: a box panel, not a curved body surface */
+    const ux=bx-ax,uy=by-ay,uz=bz-az, vx2=cx2-ax,vy2=cy2-ay,vz2=cz2-az;
+    const nx=uy*vz2-uz*vy2, ny=uz*vx2-ux*vz2, nz=ux*vy2-uy*vx2;
+    const nl=Math.hypot(nx,ny,nz);
+    if (nl > 1e-12 && Math.max(Math.abs(nx),Math.abs(ny),Math.abs(nz))/nl > 0.99) c.axisTris++;
+    for (const [x,y,z] of [[ax,ay,az],[bx,by,bz],[cx2,cy2,cz2]]) {
+      if (x<c.min[0])c.min[0]=x; if (x>c.max[0])c.max[0]=x;
+      if (y<c.min[1])c.min[1]=y; if (y>c.max[1])c.max[1]=y;
+      if (z<c.min[2])c.min[2]=z; if (z>c.max[2])c.max[2]=z;
+    }
+    c.names.add(triOwner[t]);
   }
   const compSize = new Map();
   for (let t = 0; t < total; t++) {
@@ -115,8 +144,30 @@ export async function metrics(file) {
     const nx=uy*vz2-uz*vy2, ny=uz*vx2-ux*vz2, nz=ux*vy2-uy*vx2;
     area += 0.5*Math.hypot(nx,ny,nz);
   }
+  /* A block-out hull welded into the scene (the Accent and Rio case) is a component
+     that spans the WHOLE car in every dimension while carrying almost no triangles,
+     and it is not the detailed body itself. A real part that happens to be boxy (a
+     roof panel, a chassis rail) is thin or short in at least one dimension, and the
+     body shell carries the model's triangle detail. */
+  /* A block-out hull welded into the scene (the Accent and Rio case) is a closed
+     axis-aligned box: every face is flat along x, y or z, and it encloses a big share
+     of the car with a handful of triangles. Real bodywork is curved, so its faces are
+     not axis-aligned; a genuine boxy part (a roof panel, a chassis rail) is far
+     smaller than 8% of the car. */
+  const carVol = Math.max(1e-9, sx*sy*sz);
+  const boxHulls = [];
+  for (const c of compStats.values()) {
+    const vol = Math.abs(c.vol);
+    const share = vol / carVol;
+    const axisRatio = c.tris ? c.axisTris / c.tris : 0;
+    if (share > 0.08 && c.tris < 500 && axisRatio > 0.95) {
+      boxHulls.push({ names: [...c.names].slice(0, 4), share: +share.toFixed(3), tris: c.tris, axis: +axisRatio.toFixed(2) });
+    }
+  }
+  boxHulls.sort((a,b)=>b.share-a.share);
   return {
     file: file.split('/').pop(),
+    boxHulls,
     longEdges: +(longEdges / Math.max(1,edges)).toFixed(4),
     proportions: [sx/Math.max(sz,1e-6), sy/Math.max(sz,1e-6), sz/Math.max(sz,1e-6)].map((v)=>+v.toFixed(2)),
     areaPerDiag2: +(area / (diag*diag)).toFixed(2),

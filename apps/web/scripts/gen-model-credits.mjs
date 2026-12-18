@@ -121,6 +121,8 @@ function main() {
          model file is read as a picture, where CC-BY-SA is refused. These models are served
          from the dataset repo, not from the repository, so they are `remoteFiles`: they scope
          the record as 3D and are not expected on disk. */
+      /* Stated, not inferred: the validator reads this before it looks at the file list. */
+      license_scope: '3d',
       remoteFiles: files,
       ...((a.full?.sha256 ?? a.sha256) ? { sha256: a.full?.sha256 ?? a.sha256 } : {}),
     });

@@ -62,7 +62,14 @@ function validateTables(): Finding[] {
     const table = JSON.parse(readFileSync(join(TABLES_DIR, file), 'utf8'));
     for (const asset of table.assets ?? []) {
       records++;
-      const scope = scopeOfFiles(asset.files);
+      /* A record states its own scope when the files it lists are not on disk: the 3D models
+         are served from the dataset repo and carry `remoteFiles`, so reading only `files`
+         left every one of them scoped as a picture — where CC-BY-SA is refused, although the
+         3D policy allows it (order 088). */
+      const scope =
+        asset.license_scope === '3d'
+          ? 'models3d'
+          : scopeOfFiles(asset.files ?? asset.remoteFiles ?? []);
       const verdict = checkLicenseType(asset.licenseType, scope);
       perType.set(
         asset.licenseType ?? '(none)',

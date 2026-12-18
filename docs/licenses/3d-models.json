@@ -24,7 +24,8 @@
         "apps/web/public/models/coupe.low.glb",
         "apps/web/public/models/poster-coupe.webp"
       ],
-      "notes": "Poster webp is a rendered still of the same model (apps/web/scripts/make-posters.mjs), Stage 03 J6 fallback."
+      "notes": "Poster webp is a rendered still of the same model (apps/web/scripts/make-posters.mjs), Stage 03 J6 fallback.",
+      "license_scope": "3d"
     },
     {
       "id": "suv",
@@ -49,7 +50,8 @@
         "apps/web/public/models/suv.low.glb",
         "apps/web/public/models/poster-suv.webp"
       ],
-      "notes": "Poster webp is a rendered still of the same model (apps/web/scripts/make-posters.mjs), Stage 03 J6 fallback."
+      "notes": "Poster webp is a rendered still of the same model (apps/web/scripts/make-posters.mjs), Stage 03 J6 fallback.",
+      "license_scope": "3d"
     },
     {
       "id": "wheel-aero",
@@ -68,7 +70,8 @@
       "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "self-made",
       "type": "wheel",
-      "files": ["apps/web/public/models/wheel-aero.glb"]
+      "files": ["apps/web/public/models/wheel-aero.glb"],
+      "license_scope": "3d"
     },
     {
       "id": "wheel-spoke",
@@ -87,7 +90,8 @@
       "logoCheck": "VERIFIED 2026-12-03: self-made procedural wheels (tools/3d/build-wheels.mjs), no textures, no imported geometry. No logos by construction. Files renamed *.lod0/1/2.glb to *.high/.medium/.low.glb on 2026-12-03 (P8b); evidence image file names unchanged.",
       "approvalStatus": "self-made",
       "type": "wheel",
-      "files": ["apps/web/public/models/wheel-spoke.glb"]
+      "files": ["apps/web/public/models/wheel-spoke.glb"],
+      "license_scope": "3d"
     },
     {
       "id": "hdri-studio",
@@ -231,7 +235,8 @@
         "apps/web/public/models/test_sport_001.medium.glb",
         "apps/web/public/models/test_sport_001.low.glb"
       ],
-      "notes": "Non-branded placeholder built for the Stage 02 studio spike and the wheel-anchor proof. Not a catalogue vehicle."
+      "notes": "Non-branded placeholder built for the Stage 02 studio spike and the wheel-anchor proof. Not a catalogue vehicle.",
+      "license_scope": "3d"
     },
     {
       "id": "test-suv-001",
@@ -255,7 +260,8 @@
         "apps/web/public/models/test_suv_001.medium.glb",
         "apps/web/public/models/test_suv_001.low.glb"
       ],
-      "notes": "Non-branded placeholder built for the Stage 02 studio spike and the wheel-anchor proof. Not a catalogue vehicle."
+      "notes": "Non-branded placeholder built for the Stage 02 studio spike and the wheel-anchor proof. Not a catalogue vehicle.",
+      "license_scope": "3d"
     },
     {
       "id": "sketchfab-aff16ccc5954483784224bc4d776eccf",
@@ -344,7 +350,8 @@
         "chevrolet-silverado--new.low.glb",
         "chevrolet-silverado--new.full.glb"
       ],
-      "sha256": "994cccbe8432e1402257b8845ce3910294fb7e94c31e2d3ca220ae140ecfd600"
+      "sha256": "994cccbe8432e1402257b8845ce3910294fb7e94c31e2d3ca220ae140ecfd600",
+      "license_scope": "3d"
     },
     {
       "id": "chevrolet-silverado--old",
@@ -364,7 +371,8 @@
         "chevrolet-silverado--old.low.glb",
         "chevrolet-silverado--old.full.glb"
       ],
-      "sha256": "3611267681b0d8ca10ef25a17c27df0de9fb1781d736c39fa65221c1a7c371b0"
+      "sha256": "3611267681b0d8ca10ef25a17c27df0de9fb1781d736c39fa65221c1a7c371b0",
+      "license_scope": "3d"
     },
     {
       "id": "hyundai-tucson--new",
@@ -384,7 +392,8 @@
         "hyundai-tucson--new.low.glb",
         "hyundai-tucson--new.full.glb"
       ],
-      "sha256": "47a5677dd719134b7c4f0584640cdf3d66924e622449965ecd29c482bda17ae3"
+      "sha256": "47a5677dd719134b7c4f0584640cdf3d66924e622449965ecd29c482bda17ae3",
+      "license_scope": "3d"
     },
     {
       "id": "toyota-camry--new",
@@ -404,7 +413,8 @@
         "toyota-camry--new.low.glb",
         "toyota-camry--new.full.glb"
       ],
-      "sha256": "ceef98b58fc0a202fc8b195ddfa6811f948584e29481cfcc703e9a2512c75be0"
+      "sha256": "ceef98b58fc0a202fc8b195ddfa6811f948584e29481cfcc703e9a2512c75be0",
+      "license_scope": "3d"
     },
     {
       "id": "toyota-hilux--single",
@@ -424,7 +434,8 @@
         "toyota-hilux--single.low.glb",
         "toyota-hilux--single.full.glb"
       ],
-      "sha256": "1b6abd01d7681381c71a1fd2090c1574d7a0b1274944a0dde0eac766cf1da520"
+      "sha256": "1b6abd01d7681381c71a1fd2090c1574d7a0b1274944a0dde0eac766cf1da520",
+      "license_scope": "3d"
     },
     {
       "id": "tesla-model-3--single",
@@ -444,7 +455,8 @@
         "tesla-model-3--single.low.glb",
         "tesla-model-3--single.full.glb"
       ],
-      "sha256": "6b4db635cdcd2d87551f3f56da7246d7d66f96455f430c37e131a32761f9c0fa"
+      "sha256": "6b4db635cdcd2d87551f3f56da7246d7d66f96455f430c37e131a32761f9c0fa",
+      "license_scope": "3d"
     },
     {
       "id": "volkswagen-passat--new",
@@ -464,7 +476,8 @@
         "volkswagen-passat--new.low.glb",
         "volkswagen-passat--new.full.glb"
       ],
-      "sha256": "715b89bbb09048be0838d116c42e43de177ac06e17802835c7410164b6f1db30"
+      "sha256": "715b89bbb09048be0838d116c42e43de177ac06e17802835c7410164b6f1db30",
+      "license_scope": "3d"
     },
     {
       "id": "volkswagen-polo--old",
@@ -484,7 +497,8 @@
         "volkswagen-polo--old.low.glb",
         "volkswagen-polo--old.full.glb"
       ],
-      "sha256": "4ba71631e4c6328c1422c0ceff4b664d7bddd5ce64d1658b15405ec2fc2abeb1"
+      "sha256": "4ba71631e4c6328c1422c0ceff4b664d7bddd5ce64d1658b15405ec2fc2abeb1",
+      "license_scope": "3d"
     },
     {
       "id": "bmw-x3--old",
@@ -504,7 +518,8 @@
         "bmw-x3--old.low.glb",
         "bmw-x3--old.full.glb"
       ],
-      "sha256": "8dcdf4ce3fcd628824c8041a413242e5fbd8bb567e155c1c9f8e198e738a9026"
+      "sha256": "8dcdf4ce3fcd628824c8041a413242e5fbd8bb567e155c1c9f8e198e738a9026",
+      "license_scope": "3d"
     },
     {
       "id": "dacia-duster--new",
@@ -524,7 +539,8 @@
         "dacia-duster--new.low.glb",
         "dacia-duster--new.full.glb"
       ],
-      "sha256": "ec1abaea8142aa86991fd260c2b634a88a1cb01d6399f3455c47f8c41d61a141"
+      "sha256": "ec1abaea8142aa86991fd260c2b634a88a1cb01d6399f3455c47f8c41d61a141",
+      "license_scope": "3d"
     },
     {
       "id": "skoda-octavia--new",
@@ -544,7 +560,8 @@
         "skoda-octavia--new.low.glb",
         "skoda-octavia--new.full.glb"
       ],
-      "sha256": "fa6de71689b605e3fc370bad73488b768cf82c72b1bb0d55e58207368c32e5ff"
+      "sha256": "fa6de71689b605e3fc370bad73488b768cf82c72b1bb0d55e58207368c32e5ff",
+      "license_scope": "3d"
     },
     {
       "id": "volkswagen-id-4--single",
@@ -564,7 +581,8 @@
         "volkswagen-id-4--single.low.glb",
         "volkswagen-id-4--single.full.glb"
       ],
-      "sha256": "3883edb9c6cf8831063e4ae1fd639f1d54bc2ee84aa407d0ad21936cb9f06b7c"
+      "sha256": "3883edb9c6cf8831063e4ae1fd639f1d54bc2ee84aa407d0ad21936cb9f06b7c",
+      "license_scope": "3d"
     },
     {
       "id": "byd-seagull--single",
@@ -584,7 +602,8 @@
         "byd-seagull--single.low.glb",
         "byd-seagull--single.full.glb"
       ],
-      "sha256": "55e918bfa590e400169d36e7fdc9ce4998a4330ee0e995b0fbb1a338b83b1163"
+      "sha256": "55e918bfa590e400169d36e7fdc9ce4998a4330ee0e995b0fbb1a338b83b1163",
+      "license_scope": "3d"
     },
     {
       "id": "byd-seal--single",
@@ -604,7 +623,8 @@
         "byd-seal--single.low.glb",
         "byd-seal--single.full.glb"
       ],
-      "sha256": "9972a737eefae9f86ed7a3a15e821e7944ad86bf6d1d149d1f78f43a9c9a9239"
+      "sha256": "9972a737eefae9f86ed7a3a15e821e7944ad86bf6d1d149d1f78f43a9c9a9239",
+      "license_scope": "3d"
     },
     {
       "id": "toyota-c-hr--single",
@@ -624,7 +644,8 @@
         "toyota-c-hr--single.low.glb",
         "toyota-c-hr--single.full.glb"
       ],
-      "sha256": "d963148f7987294b340020cd58a8378c76665cc67b2aeeee0de9576a508f63e6"
+      "sha256": "d963148f7987294b340020cd58a8378c76665cc67b2aeeee0de9576a508f63e6",
+      "license_scope": "3d"
     },
     {
       "id": "honda-jazz--single",
@@ -644,7 +665,8 @@
         "honda-jazz--single.low.glb",
         "honda-jazz--single.full.glb"
       ],
-      "sha256": "9b56fb0c999b7ccd2c4a7195ab06c369973d913ce4ebd44846562cf3d0fd4c8d"
+      "sha256": "9b56fb0c999b7ccd2c4a7195ab06c369973d913ce4ebd44846562cf3d0fd4c8d",
+      "license_scope": "3d"
     },
     {
       "id": "chevrolet-onix--old",
@@ -664,7 +686,8 @@
         "chevrolet-onix--old.low.glb",
         "chevrolet-onix--old.full.glb"
       ],
-      "sha256": "9087a135e9e65d1f1b79b586d6b361efca31077c31d585604fee6f5e332a1ee6"
+      "sha256": "9087a135e9e65d1f1b79b586d6b361efca31077c31d585604fee6f5e332a1ee6",
+      "license_scope": "3d"
     },
     {
       "id": "chevrolet-onix--new",
@@ -684,7 +707,8 @@
         "chevrolet-onix--new.low.glb",
         "chevrolet-onix--new.full.glb"
       ],
-      "sha256": "33593d2157438e85b04130b4cf9d6b9a7b74516d47289142c3884936cc3f9847"
+      "sha256": "33593d2157438e85b04130b4cf9d6b9a7b74516d47289142c3884936cc3f9847",
+      "license_scope": "3d"
     },
     {
       "id": "toyota-fortuner--old",
@@ -704,7 +728,8 @@
         "toyota-fortuner--old.low.glb",
         "toyota-fortuner--old.full.glb"
       ],
-      "sha256": "30c041baf652134754bca137a7d79593a862d643abf7b3f27c834520519713cd"
+      "sha256": "30c041baf652134754bca137a7d79593a862d643abf7b3f27c834520519713cd",
+      "license_scope": "3d"
     },
     {
       "id": "jeep-grand-cherokee--old-a",
@@ -724,7 +749,8 @@
         "jeep-grand-cherokee--old-a.low.glb",
         "jeep-grand-cherokee--old-a.full.glb"
       ],
-      "sha256": "5b01fe51af7af11eaa9267397b34d21acbdab1d5f3df3556c98cf1cc5afe3725"
+      "sha256": "5b01fe51af7af11eaa9267397b34d21acbdab1d5f3df3556c98cf1cc5afe3725",
+      "license_scope": "3d"
     },
     {
       "id": "citroen-c3--new",
@@ -744,7 +770,8 @@
         "citroen-c3--new.low.glb",
         "citroen-c3--new.full.glb"
       ],
-      "sha256": "0e6e52876672569e9bc764ffc2365113369cda82d3caead434af7140d31528d7"
+      "sha256": "0e6e52876672569e9bc764ffc2365113369cda82d3caead434af7140d31528d7",
+      "license_scope": "3d"
     },
     {
       "id": "wuling-hongguang--old",
@@ -764,7 +791,8 @@
         "wuling-hongguang--old.low.glb",
         "wuling-hongguang--old.full.glb"
       ],
-      "sha256": "bb75d7805cc425301b456f62be59ea9a152d786998e2ce28bee21078a8ba8e62"
+      "sha256": "bb75d7805cc425301b456f62be59ea9a152d786998e2ce28bee21078a8ba8e62",
+      "license_scope": "3d"
     },
     {
       "id": "ford-fiesta--single",
@@ -784,7 +812,8 @@
         "ford-fiesta--single.low.glb",
         "ford-fiesta--single.full.glb"
       ],
-      "sha256": "692855c32427a7fd7fe5041476930f542a4ed6049e04e85525c2fb2e2e32bb4c"
+      "sha256": "692855c32427a7fd7fe5041476930f542a4ed6049e04e85525c2fb2e2e32bb4c",
+      "license_scope": "3d"
     },
     {
       "id": "jeep-wrangler--old",
@@ -804,7 +833,8 @@
         "jeep-wrangler--old.low.glb",
         "jeep-wrangler--old.full.glb"
       ],
-      "sha256": "d1bb1964e6de1aa3f219e7bb227be5d1bd9a00e58d2f75cbb1fb441914e146ce"
+      "sha256": "d1bb1964e6de1aa3f219e7bb227be5d1bd9a00e58d2f75cbb1fb441914e146ce",
+      "license_scope": "3d"
     },
     {
       "id": "jeep-wrangler--gen3",
@@ -824,7 +854,8 @@
         "jeep-wrangler--gen3.low.glb",
         "jeep-wrangler--gen3.full.glb"
       ],
-      "sha256": "e2ff8632608f7261794df8cfdcb96b7a8f4fe1c9ba267be13e36a71523079908"
+      "sha256": "e2ff8632608f7261794df8cfdcb96b7a8f4fe1c9ba267be13e36a71523079908",
+      "license_scope": "3d"
     },
     {
       "id": "proton-saga--old",
@@ -844,7 +875,8 @@
         "proton-saga--old.low.glb",
         "proton-saga--old.full.glb"
       ],
-      "sha256": "08ca338dd8ba03448deaa9cf08f25e73eae42d88bc938ff5fe363383dce055bf"
+      "sha256": "08ca338dd8ba03448deaa9cf08f25e73eae42d88bc938ff5fe363383dce055bf",
+      "license_scope": "3d"
     },
     {
       "id": "proton-saga--new",
@@ -864,7 +896,8 @@
         "proton-saga--new.low.glb",
         "proton-saga--new.full.glb"
       ],
-      "sha256": "77f586cd690f1b901febcbc5ea231f8055f20736c648ed7de2d658c88ea56518"
+      "sha256": "77f586cd690f1b901febcbc5ea231f8055f20736c648ed7de2d658c88ea56518",
+      "license_scope": "3d"
     },
     {
       "id": "seat-ibiza--single-a",
@@ -884,7 +917,8 @@
         "seat-ibiza--single-a.low.glb",
         "seat-ibiza--single-a.full.glb"
       ],
-      "sha256": "410bf0bb63fd864e7ef6c2a929ee36c5615d88aa3c8652bf15926bb7bd033caf"
+      "sha256": "410bf0bb63fd864e7ef6c2a929ee36c5615d88aa3c8652bf15926bb7bd033caf",
+      "license_scope": "3d"
     },
     {
       "id": "subaru-legacy--single",
@@ -904,7 +938,8 @@
         "subaru-legacy--single.low.glb",
         "subaru-legacy--single.full.glb"
       ],
-      "sha256": "d22656a8fe758fd99e82d8b46871e157a49b21f75c0d5238ea2687eda29ce1d2"
+      "sha256": "d22656a8fe758fd99e82d8b46871e157a49b21f75c0d5238ea2687eda29ce1d2",
+      "license_scope": "3d"
     },
     {
       "id": "oldsmobile-cutlass--new",
@@ -924,7 +959,8 @@
         "oldsmobile-cutlass--new.low.glb",
         "oldsmobile-cutlass--new.full.glb"
       ],
-      "sha256": "674c1873681477dbe8f23911a6960d7fce950a9a126b309355d065c5c82f4bc6"
+      "sha256": "674c1873681477dbe8f23911a6960d7fce950a9a126b309355d065c5c82f4bc6",
+      "license_scope": "3d"
     },
     {
       "id": "porsche-718-cayman--single",
@@ -944,7 +980,8 @@
         "porsche-718-cayman--single.low.glb",
         "porsche-718-cayman--single.full.glb"
       ],
-      "sha256": "cb6e872957cf46d93711817d4928a1a3442d6b262c45acc4797c70fe823a852f"
+      "sha256": "cb6e872957cf46d93711817d4928a1a3442d6b262c45acc4797c70fe823a852f",
+      "license_scope": "3d"
     },
     {
       "id": "porsche-panamera--old",
@@ -964,7 +1001,8 @@
         "porsche-panamera--old.low.glb",
         "porsche-panamera--old.full.glb"
       ],
-      "sha256": "3929a2b3658c3c24874087665383eb61a6462a4869d533b824f9010ddabc6463"
+      "sha256": "3929a2b3658c3c24874087665383eb61a6462a4869d533b824f9010ddabc6463",
+      "license_scope": "3d"
     },
     {
       "id": "porsche-panamera--new",
@@ -984,7 +1022,8 @@
         "porsche-panamera--new.low.glb",
         "porsche-panamera--new.full.glb"
       ],
-      "sha256": "ed8b9c3bc1c7ab9a93bf5eeb6d9b60e44086f7d074671c18d8af409883e0a348"
+      "sha256": "ed8b9c3bc1c7ab9a93bf5eeb6d9b60e44086f7d074671c18d8af409883e0a348",
+      "license_scope": "3d"
     },
     {
       "id": "porsche-panamera--gen3",
@@ -1004,7 +1043,8 @@
         "porsche-panamera--gen3.low.glb",
         "porsche-panamera--gen3.full.glb"
       ],
-      "sha256": "9e3b3e9d4c412709f19767f39c774cdd5eda1fce642b9d4d755c8eb48a13c7cb"
+      "sha256": "9e3b3e9d4c412709f19767f39c774cdd5eda1fce642b9d4d755c8eb48a13c7cb",
+      "license_scope": "3d"
     },
     {
       "id": "porsche-cayenne--new",
@@ -1024,7 +1064,8 @@
         "porsche-cayenne--new.low.glb",
         "porsche-cayenne--new.full.glb"
       ],
-      "sha256": "f40cbd9f29ca7a0598a9a9e76232accedfee49953d7ad6ae962da01f75318ac6"
+      "sha256": "f40cbd9f29ca7a0598a9a9e76232accedfee49953d7ad6ae962da01f75318ac6",
+      "license_scope": "3d"
     },
     {
       "id": "porsche-cayenne--new-a",
@@ -1044,7 +1085,8 @@
         "porsche-cayenne--new-a.low.glb",
         "porsche-cayenne--new-a.full.glb"
       ],
-      "sha256": "630db9bc7d5756c8149d3b13bf4ec24b7d937d3e8c98b8a24f5d8d00e8f0261b"
+      "sha256": "630db9bc7d5756c8149d3b13bf4ec24b7d937d3e8c98b8a24f5d8d00e8f0261b",
+      "license_scope": "3d"
     },
     {
       "id": "porsche-macan--single",
@@ -1064,7 +1106,8 @@
         "porsche-macan--single.low.glb",
         "porsche-macan--single.full.glb"
       ],
-      "sha256": "aa881e2e4a9379e125d65551a21d10dde1b8e618f5cfafac90c5de0023601a37"
+      "sha256": "aa881e2e4a9379e125d65551a21d10dde1b8e618f5cfafac90c5de0023601a37",
+      "license_scope": "3d"
     },
     {
       "id": "porsche-918-spyder--single",
@@ -1084,7 +1127,8 @@
         "porsche-918-spyder--single.low.glb",
         "porsche-918-spyder--single.full.glb"
       ],
-      "sha256": "9a2abec1d1bdf4f595508f81d3f02c6b6bb1eac5bf1c44d962aa239ccbbe83be"
+      "sha256": "9a2abec1d1bdf4f595508f81d3f02c6b6bb1eac5bf1c44d962aa239ccbbe83be",
+      "license_scope": "3d"
     },
     {
       "id": "porsche-carrera-gt--single",
@@ -1104,7 +1148,8 @@
         "porsche-carrera-gt--single.low.glb",
         "porsche-carrera-gt--single.full.glb"
       ],
-      "sha256": "91ff28d2ad00b4badfc8faeeec2156229fefebe9f39432466b17a7a799e424a9"
+      "sha256": "91ff28d2ad00b4badfc8faeeec2156229fefebe9f39432466b17a7a799e424a9",
+      "license_scope": "3d"
     },
     {
       "id": "ferrari-488-gtb--single",
@@ -1124,7 +1169,8 @@
         "ferrari-488-gtb--single.low.glb",
         "ferrari-488-gtb--single.full.glb"
       ],
-      "sha256": "d7365d292f1f01d8fe0d5087c3d97c1e1991b971513154a48298766c4d6cafdc"
+      "sha256": "d7365d292f1f01d8fe0d5087c3d97c1e1991b971513154a48298766c4d6cafdc",
+      "license_scope": "3d"
     },
     {
       "id": "ferrari-f8-tributo--single",
@@ -1144,7 +1190,8 @@
         "ferrari-f8-tributo--single.low.glb",
         "ferrari-f8-tributo--single.full.glb"
       ],
-      "sha256": "a3ab08c777d8bb472be1b5b1074d3b7a5b9c3a16103816f5e13f3b1b9a785396"
+      "sha256": "a3ab08c777d8bb472be1b5b1074d3b7a5b9c3a16103816f5e13f3b1b9a785396",
+      "license_scope": "3d"
     },
     {
       "id": "ferrari-296-gtb--single",
@@ -1164,7 +1211,8 @@
         "ferrari-296-gtb--single.low.glb",
         "ferrari-296-gtb--single.full.glb"
       ],
-      "sha256": "978e8a6411f08f08cd892d311f3eb35b72f7b16cbb6f4d63376c30f9a8713c0c"
+      "sha256": "978e8a6411f08f08cd892d311f3eb35b72f7b16cbb6f4d63376c30f9a8713c0c",
+      "license_scope": "3d"
     },
     {
       "id": "ferrari-roma--single",
@@ -1184,7 +1232,8 @@
         "ferrari-roma--single.low.glb",
         "ferrari-roma--single.full.glb"
       ],
-      "sha256": "4e95d02702e130f32f19a02b8251d219e3e42695673a5a8a39400a15811ef5c6"
+      "sha256": "4e95d02702e130f32f19a02b8251d219e3e42695673a5a8a39400a15811ef5c6",
+      "license_scope": "3d"
     },
     {
       "id": "ferrari-sf90-stradale--single",
@@ -1204,7 +1253,8 @@
         "ferrari-sf90-stradale--single.low.glb",
         "ferrari-sf90-stradale--single.full.glb"
       ],
-      "sha256": "7d2f16904d50713c83bd0851a3c75190ae02d038763ae2c9897d46300efdf9e1"
+      "sha256": "7d2f16904d50713c83bd0851a3c75190ae02d038763ae2c9897d46300efdf9e1",
+      "license_scope": "3d"
     },
     {
       "id": "ferrari-458-italia--single",
@@ -1224,7 +1274,8 @@
         "ferrari-458-italia--single.low.glb",
         "ferrari-458-italia--single.full.glb"
       ],
-      "sha256": "2b68a0d6caa7045e8cd07fac764e2654d294f70fd733bef688d70ba0328124c4"
+      "sha256": "2b68a0d6caa7045e8cd07fac764e2654d294f70fd733bef688d70ba0328124c4",
+      "license_scope": "3d"
     },
     {
       "id": "ferrari-laferrari--single",
@@ -1244,7 +1295,8 @@
         "ferrari-laferrari--single.low.glb",
         "ferrari-laferrari--single.full.glb"
       ],
-      "sha256": "1276b53bb58d4815380906c6711ecfacad5f65c2382750954dc7de126e660f41"
+      "sha256": "1276b53bb58d4815380906c6711ecfacad5f65c2382750954dc7de126e660f41",
+      "license_scope": "3d"
     },
     {
       "id": "ferrari-f40--single",
@@ -1264,7 +1316,8 @@
         "ferrari-f40--single.low.glb",
         "ferrari-f40--single.full.glb"
       ],
-      "sha256": "2570e0ea5984a6fc64386ca201df0300dc164892833aafeca9349a64dd523348"
+      "sha256": "2570e0ea5984a6fc64386ca201df0300dc164892833aafeca9349a64dd523348",
+      "license_scope": "3d"
     },
     {
       "id": "ferrari-812-superfast--single",
@@ -1284,7 +1337,8 @@
         "ferrari-812-superfast--single.low.glb",
         "ferrari-812-superfast--single.full.glb"
       ],
-      "sha256": "3b63108195092a5ae5836f92f7c1a5c127beb7654f56e80383f98356f8ab13c7"
+      "sha256": "3b63108195092a5ae5836f92f7c1a5c127beb7654f56e80383f98356f8ab13c7",
+      "license_scope": "3d"
     },
     {
       "id": "ferrari-testarossa--old",
@@ -1304,7 +1358,8 @@
         "ferrari-testarossa--old.low.glb",
         "ferrari-testarossa--old.full.glb"
       ],
-      "sha256": "9bd5d02211fd6b11e5388fad3ea8c2e9947cc513e186180658275cae43ba322f"
+      "sha256": "9bd5d02211fd6b11e5388fad3ea8c2e9947cc513e186180658275cae43ba322f",
+      "license_scope": "3d"
     },
     {
       "id": "ferrari-testarossa--new",
@@ -1324,7 +1379,8 @@
         "ferrari-testarossa--new.low.glb",
         "ferrari-testarossa--new.full.glb"
       ],
-      "sha256": "6e72f481aa83f2d024a54f92f64bde27bb3e9c4b185202aba86d6d1193ae13bb"
+      "sha256": "6e72f481aa83f2d024a54f92f64bde27bb3e9c4b185202aba86d6d1193ae13bb",
+      "license_scope": "3d"
     },
     {
       "id": "lamborghini-revuelto--single",
@@ -1344,7 +1400,8 @@
         "lamborghini-revuelto--single.low.glb",
         "lamborghini-revuelto--single.full.glb"
       ],
-      "sha256": "cbbab2c98d4bcb585b455a5a588bb5406e6394d25c83ba25989684c10d394ced"
+      "sha256": "cbbab2c98d4bcb585b455a5a588bb5406e6394d25c83ba25989684c10d394ced",
+      "license_scope": "3d"
     },
     {
       "id": "lamborghini-urus--old",
@@ -1364,7 +1421,8 @@
         "lamborghini-urus--old.low.glb",
         "lamborghini-urus--old.full.glb"
       ],
-      "sha256": "c74313d89cdbd31123ff6e6e607962ecc1d671eca6bc0a1eb3b1349ef726350e"
+      "sha256": "c74313d89cdbd31123ff6e6e607962ecc1d671eca6bc0a1eb3b1349ef726350e",
+      "license_scope": "3d"
     },
     {
       "id": "lamborghini-gallardo--new",
@@ -1384,7 +1442,8 @@
         "lamborghini-gallardo--new.low.glb",
         "lamborghini-gallardo--new.full.glb"
       ],
-      "sha256": "0a45a2136cc5843800b50d727369a1a62728aeee7cfaea36d1df156bb4a5589c"
+      "sha256": "0a45a2136cc5843800b50d727369a1a62728aeee7cfaea36d1df156bb4a5589c",
+      "license_scope": "3d"
     },
     {
       "id": "lamborghini-countach--new",
@@ -1404,7 +1463,8 @@
         "lamborghini-countach--new.low.glb",
         "lamborghini-countach--new.full.glb"
       ],
-      "sha256": "09c677ca4346e5e7eabed3b92b5d239d190e530737975fd80ceccdd928972367"
+      "sha256": "09c677ca4346e5e7eabed3b92b5d239d190e530737975fd80ceccdd928972367",
+      "license_scope": "3d"
     },
     {
       "id": "lamborghini-murcielago--single",
@@ -1424,7 +1484,8 @@
         "lamborghini-murcielago--single.low.glb",
         "lamborghini-murcielago--single.full.glb"
       ],
-      "sha256": "941c542961a70dd440efac67adf9072c5f7dcd059dd8facbb35db9242a51ea34"
+      "sha256": "941c542961a70dd440efac67adf9072c5f7dcd059dd8facbb35db9242a51ea34",
+      "license_scope": "3d"
     },
     {
       "id": "mclaren-artura--single",
@@ -1444,7 +1505,8 @@
         "mclaren-artura--single.low.glb",
         "mclaren-artura--single.full.glb"
       ],
-      "sha256": "b3dd0c31f6e1f19ba91f21a0ef18828461d61dfdd4dca0aa890a0629101f11d3"
+      "sha256": "b3dd0c31f6e1f19ba91f21a0ef18828461d61dfdd4dca0aa890a0629101f11d3",
+      "license_scope": "3d"
     },
     {
       "id": "mclaren-720s--single",
@@ -1464,7 +1526,8 @@
         "mclaren-720s--single.low.glb",
         "mclaren-720s--single.full.glb"
       ],
-      "sha256": "4f2ac25b6fe1e1c257071d7575efcb59cddeb928126e8a1e45e9c228ed494a52"
+      "sha256": "4f2ac25b6fe1e1c257071d7575efcb59cddeb928126e8a1e45e9c228ed494a52",
+      "license_scope": "3d"
     },
     {
       "id": "nissan-qashqai--old",
@@ -1484,7 +1547,8 @@
         "nissan-qashqai--old.low.glb",
         "nissan-qashqai--old.full.glb"
       ],
-      "sha256": "172996d3a56be2a5cee7f64f211c35d5562c9f80e94a5980f59705cde6680387"
+      "sha256": "172996d3a56be2a5cee7f64f211c35d5562c9f80e94a5980f59705cde6680387",
+      "license_scope": "3d"
     },
     {
       "id": "toyota-gr-yaris--single",
@@ -1504,7 +1568,8 @@
         "toyota-gr-yaris--single.low.glb",
         "toyota-gr-yaris--single.full.glb"
       ],
-      "sha256": "adcf30e22200ab9a11a863f24798ea17bcf43f607a0f2fa9a9b2fab9ef7f3d0a"
+      "sha256": "adcf30e22200ab9a11a863f24798ea17bcf43f607a0f2fa9a9b2fab9ef7f3d0a",
+      "license_scope": "3d"
     },
     {
       "id": "honda-civic-type-r--new",
@@ -1524,7 +1589,8 @@
         "honda-civic-type-r--new.low.glb",
         "honda-civic-type-r--new.full.glb"
       ],
-      "sha256": "e1f7eb092653709b69311e5a7aa7873be7b63b197bc880caaddc2e16401e779d"
+      "sha256": "e1f7eb092653709b69311e5a7aa7873be7b63b197bc880caaddc2e16401e779d",
+      "license_scope": "3d"
     },
     {
       "id": "mitsubishi-lancer-evolution--single",
@@ -1544,7 +1610,8 @@
         "mitsubishi-lancer-evolution--single.low.glb",
         "mitsubishi-lancer-evolution--single.full.glb"
       ],
-      "sha256": "e64c54cb002535e2daf2b06f34058504c8ec7d23cf8f827aeb8fb5a55fcd1b2e"
+      "sha256": "e64c54cb002535e2daf2b06f34058504c8ec7d23cf8f827aeb8fb5a55fcd1b2e",
+      "license_scope": "3d"
     },
     {
       "id": "suzuki-alto--new",
@@ -1564,7 +1631,8 @@
         "suzuki-alto--new.low.glb",
         "suzuki-alto--new.full.glb"
       ],
-      "sha256": "1253e0a9abb88aa21d46d1ea82edb7f845bc345fe14c29f1634f41eda77d7e13"
+      "sha256": "1253e0a9abb88aa21d46d1ea82edb7f845bc345fe14c29f1634f41eda77d7e13",
+      "license_scope": "3d"
     },
     {
       "id": "suzuki-alto--single",
@@ -1584,7 +1652,8 @@
         "suzuki-alto--single.low.glb",
         "suzuki-alto--single.full.glb"
       ],
-      "sha256": "977074d6e7b5390279ec1091fb39cae2c12e5505e4b1e976c601d7befd06908a"
+      "sha256": "977074d6e7b5390279ec1091fb39cae2c12e5505e4b1e976c601d7befd06908a",
+      "license_scope": "3d"
     },
     {
       "id": "hyundai-accent--old",
@@ -1604,7 +1673,8 @@
         "hyundai-accent--old.low.glb",
         "hyundai-accent--old.full.glb"
       ],
-      "sha256": "1940cbfca35a5dcbba26dfca62a1869748978c358184035651aca6c70973eae1"
+      "sha256": "1940cbfca35a5dcbba26dfca62a1869748978c358184035651aca6c70973eae1",
+      "license_scope": "3d"
     },
     {
       "id": "kia-sorento--new",
@@ -1624,7 +1694,8 @@
         "kia-sorento--new.low.glb",
         "kia-sorento--new.full.glb"
       ],
-      "sha256": "656869f42e2b59a2d4baeffbcc22984c957121f5a85ff8b8d36dd6f4ed84a882"
+      "sha256": "656869f42e2b59a2d4baeffbcc22984c957121f5a85ff8b8d36dd6f4ed84a882",
+      "license_scope": "3d"
     },
     {
       "id": "kia-soul--single",
@@ -1644,7 +1715,8 @@
         "kia-soul--single.low.glb",
         "kia-soul--single.full.glb"
       ],
-      "sha256": "3ccac7629ad3fb7587569b4b590bec89a644fb8f9335e114037d2e05abcd64c4"
+      "sha256": "3ccac7629ad3fb7587569b4b590bec89a644fb8f9335e114037d2e05abcd64c4",
+      "license_scope": "3d"
     },
     {
       "id": "kia-picanto--new",
@@ -1664,7 +1736,8 @@
         "kia-picanto--new.low.glb",
         "kia-picanto--new.full.glb"
       ],
-      "sha256": "30a4582b74993936a98b299077a238ecdfaf7306dad0b3c4cc37d10eddb44515"
+      "sha256": "30a4582b74993936a98b299077a238ecdfaf7306dad0b3c4cc37d10eddb44515",
+      "license_scope": "3d"
     },
     {
       "id": "jeep-cherokee--new",
@@ -1684,7 +1757,8 @@
         "jeep-cherokee--new.low.glb",
         "jeep-cherokee--new.full.glb"
       ],
-      "sha256": "ad3d6bf85e01ca283cfc31204bd5b1b0bfceb93d0a4671604c5cbb7bf608e5a0"
+      "sha256": "ad3d6bf85e01ca283cfc31204bd5b1b0bfceb93d0a4671604c5cbb7bf608e5a0",
+      "license_scope": "3d"
     },
     {
       "id": "bmw-x6--new",
@@ -1704,7 +1778,8 @@
         "bmw-x6--new.low.glb",
         "bmw-x6--new.full.glb"
       ],
-      "sha256": "38fdd29f3ce25a2c679d338c274e2b32ff91328cba6901ff4583764a7794569c"
+      "sha256": "38fdd29f3ce25a2c679d338c274e2b32ff91328cba6901ff4583764a7794569c",
+      "license_scope": "3d"
     },
     {
       "id": "bmw-x5--single",
@@ -1724,7 +1799,8 @@
         "bmw-x5--single.low.glb",
         "bmw-x5--single.full.glb"
       ],
-      "sha256": "55d57fa7a472831abb770909e33c0cd4ddaa7b600c5ff26acb58377c531bf5a8"
+      "sha256": "55d57fa7a472831abb770909e33c0cd4ddaa7b600c5ff26acb58377c531bf5a8",
+      "license_scope": "3d"
     },
     {
       "id": "volkswagen-jetta--single",
@@ -1744,7 +1820,8 @@
         "volkswagen-jetta--single.low.glb",
         "volkswagen-jetta--single.full.glb"
       ],
-      "sha256": "984826c20731165c854f5114cc6e2d2f793b233c1afce52df57fcc7e9a92763f"
+      "sha256": "984826c20731165c854f5114cc6e2d2f793b233c1afce52df57fcc7e9a92763f",
+      "license_scope": "3d"
     },
     {
       "id": "cupra-formentor--single",
@@ -1764,7 +1841,8 @@
         "cupra-formentor--single.low.glb",
         "cupra-formentor--single.full.glb"
       ],
-      "sha256": "bdd76ee5f833f7dbd007f80418462eda0fcd4db9351d8421fd4c7e94a1ac8a82"
+      "sha256": "bdd76ee5f833f7dbd007f80418462eda0fcd4db9351d8421fd4c7e94a1ac8a82",
+      "license_scope": "3d"
     },
     {
       "id": "skoda-superb--single",
@@ -1784,7 +1862,8 @@
         "skoda-superb--single.low.glb",
         "skoda-superb--single.full.glb"
       ],
-      "sha256": "6cbdb0e5b9db3dee808637582737bd1e3b14d04eeb9d61913202b57875ca9c65"
+      "sha256": "6cbdb0e5b9db3dee808637582737bd1e3b14d04eeb9d61913202b57875ca9c65",
+      "license_scope": "3d"
     },
     {
       "id": "skoda-superb--new",
@@ -1804,7 +1883,8 @@
         "skoda-superb--new.low.glb",
         "skoda-superb--new.full.glb"
       ],
-      "sha256": "7f078f5bed38c35c8c7b96af123ec30b654d1166ae265a8a9aa04628ef3af55a"
+      "sha256": "7f078f5bed38c35c8c7b96af123ec30b654d1166ae265a8a9aa04628ef3af55a",
+      "license_scope": "3d"
     },
     {
       "id": "toyota-corolla-ae92--iconic",
@@ -1824,7 +1904,8 @@
         "toyota-corolla-ae92--iconic.low.glb",
         "toyota-corolla-ae92--iconic.full.glb"
       ],
-      "sha256": "4959257cc0d27ea4f02a270755243f5f22f0ec37357b969bd40c5ad80bdd35fb"
+      "sha256": "4959257cc0d27ea4f02a270755243f5f22f0ec37357b969bd40c5ad80bdd35fb",
+      "license_scope": "3d"
     },
     {
       "id": "volkswagen-tiguan--single",
@@ -1844,7 +1925,8 @@
         "volkswagen-tiguan--single.low.glb",
         "volkswagen-tiguan--single.full.glb"
       ],
-      "sha256": "1a8692579c63d79aa24681e7f280a2246dd01171381b7fe62455f5b9a2db4d5a"
+      "sha256": "1a8692579c63d79aa24681e7f280a2246dd01171381b7fe62455f5b9a2db4d5a",
+      "license_scope": "3d"
     },
     {
       "id": "chevrolet-equinox--single",
@@ -1864,7 +1946,8 @@
         "chevrolet-equinox--single.low.glb",
         "chevrolet-equinox--single.full.glb"
       ],
-      "sha256": "c386fb5e697822ee7e67525c4ac7626fcd2f9753f58d3b88c66ac383d55ca8a8"
+      "sha256": "c386fb5e697822ee7e67525c4ac7626fcd2f9753f58d3b88c66ac383d55ca8a8",
+      "license_scope": "3d"
     },
     {
       "id": "byd-dolphin--single",
@@ -1884,7 +1967,8 @@
         "byd-dolphin--single.low.glb",
         "byd-dolphin--single.full.glb"
       ],
-      "sha256": "dca5de84a84a317b886f77ac4935899e4bc5b780216580567f406f103a5188bc"
+      "sha256": "dca5de84a84a317b886f77ac4935899e4bc5b780216580567f406f103a5188bc",
+      "license_scope": "3d"
     },
     {
       "id": "honda-accord--single",
@@ -1904,7 +1988,8 @@
         "honda-accord--single.low.glb",
         "honda-accord--single.full.glb"
       ],
-      "sha256": "c89ce1b5fd9cd1a60cef820ff1d355726aeaf1996a1d43366e12aeb9a53035ec"
+      "sha256": "c89ce1b5fd9cd1a60cef820ff1d355726aeaf1996a1d43366e12aeb9a53035ec",
+      "license_scope": "3d"
     },
     {
       "id": "toyota-sienna--old",
@@ -1924,7 +2009,8 @@
         "toyota-sienna--old.low.glb",
         "toyota-sienna--old.full.glb"
       ],
-      "sha256": "6229ff5975ab2507faed22873ffbfa107b0d391574eefbf73e674da54b21e61c"
+      "sha256": "6229ff5975ab2507faed22873ffbfa107b0d391574eefbf73e674da54b21e61c",
+      "license_scope": "3d"
     },
     {
       "id": "toyota-sienna--new",
@@ -1944,7 +2030,8 @@
         "toyota-sienna--new.low.glb",
         "toyota-sienna--new.full.glb"
       ],
-      "sha256": "b3657af5bff83da86284404a6e5ca6a32b2c29e396f4341633e61e75dd3b7241"
+      "sha256": "b3657af5bff83da86284404a6e5ca6a32b2c29e396f4341633e61e75dd3b7241",
+      "license_scope": "3d"
     },
     {
       "id": "haval-h6--single",
@@ -1964,7 +2051,8 @@
         "haval-h6--single.low.glb",
         "haval-h6--single.full.glb"
       ],
-      "sha256": "44dd521db2a3dd78ce13a9c911be97003111f7b6f19d480259a0d9e0a1f180f1"
+      "sha256": "44dd521db2a3dd78ce13a9c911be97003111f7b6f19d480259a0d9e0a1f180f1",
+      "license_scope": "3d"
     },
     {
       "id": "skoda-superb--old",
@@ -1984,7 +2072,8 @@
         "skoda-superb--old.low.glb",
         "skoda-superb--old.full.glb"
       ],
-      "sha256": "bc9668c2b2efe3477456f1ac6d3a97e8d7ff76b5a5ff6b55741557f5d47937e3"
+      "sha256": "bc9668c2b2efe3477456f1ac6d3a97e8d7ff76b5a5ff6b55741557f5d47937e3",
+      "license_scope": "3d"
     },
     {
       "id": "toyota-highlander--single",
@@ -2004,7 +2093,8 @@
         "toyota-highlander--single.low.glb",
         "toyota-highlander--single.full.glb"
       ],
-      "sha256": "c8b2eb4068887241f0e37c7103cb15343f7a95a6693af9ff8f3fdfcaefe43978"
+      "sha256": "c8b2eb4068887241f0e37c7103cb15343f7a95a6693af9ff8f3fdfcaefe43978",
+      "license_scope": "3d"
     },
     {
       "id": "renault-clio--single",
@@ -2024,7 +2114,8 @@
         "renault-clio--single.low.glb",
         "renault-clio--single.full.glb"
       ],
-      "sha256": "557737b75c571c3e5337553ac3b7ee3f4ca63344f920c2dfd02d6a2ecad0e9c5"
+      "sha256": "557737b75c571c3e5337553ac3b7ee3f4ca63344f920c2dfd02d6a2ecad0e9c5",
+      "license_scope": "3d"
     },
     {
       "id": "toyota-corolla-cross--single",
@@ -2044,7 +2135,8 @@
         "toyota-corolla-cross--single.low.glb",
         "toyota-corolla-cross--single.full.glb"
       ],
-      "sha256": "df6828715c0334956837f9999a9de7c8ddb70ffb6da2806dbf7f55d5a14242f0"
+      "sha256": "df6828715c0334956837f9999a9de7c8ddb70ffb6da2806dbf7f55d5a14242f0",
+      "license_scope": "3d"
     },
     {
       "id": "renault-kadjar--single",
@@ -2064,7 +2156,8 @@
         "renault-kadjar--single.low.glb",
         "renault-kadjar--single.full.glb"
       ],
-      "sha256": "04b96bcb9a36ae4e9a58543b5b91fd6eaa5cd5b60f0efcfcef896f6e4dd59278"
+      "sha256": "04b96bcb9a36ae4e9a58543b5b91fd6eaa5cd5b60f0efcfcef896f6e4dd59278",
+      "license_scope": "3d"
     },
     {
       "id": "mercedes-benz-gls--single",
@@ -2084,7 +2177,8 @@
         "mercedes-benz-gls--single.low.glb",
         "mercedes-benz-gls--single.full.glb"
       ],
-      "sha256": "c0419a2e1b13da0d09e0b962358f0428acfddd68f208d15915016c780bd770d8"
+      "sha256": "c0419a2e1b13da0d09e0b962358f0428acfddd68f208d15915016c780bd770d8",
+      "license_scope": "3d"
     },
     {
       "id": "kia-sportage--old",
@@ -2104,7 +2198,8 @@
         "kia-sportage--old.low.glb",
         "kia-sportage--old.full.glb"
       ],
-      "sha256": "ec500e4703ccf66b3f451db1554f74e182e79278ffd1198bc70bd10c149de57a"
+      "sha256": "ec500e4703ccf66b3f451db1554f74e182e79278ffd1198bc70bd10c149de57a",
+      "license_scope": "3d"
     },
     {
       "id": "skoda-octavia--old",
@@ -2124,7 +2219,8 @@
         "skoda-octavia--old.low.glb",
         "skoda-octavia--old.full.glb"
       ],
-      "sha256": "4c979cc53c7c17d90cfbc6dd9b3d84ef2ac1bdac5fcd7363bdfa121e82967012"
+      "sha256": "4c979cc53c7c17d90cfbc6dd9b3d84ef2ac1bdac5fcd7363bdfa121e82967012",
+      "license_scope": "3d"
     },
     {
       "id": "kia-carnival--old",
@@ -2144,7 +2240,8 @@
         "kia-carnival--old.low.glb",
         "kia-carnival--old.full.glb"
       ],
-      "sha256": "e0842ee01367996938836571db68c754bb8aad96ef0a486cbdc4a2ff5067745c"
+      "sha256": "e0842ee01367996938836571db68c754bb8aad96ef0a486cbdc4a2ff5067745c",
+      "license_scope": "3d"
     },
     {
       "id": "peugeot-508--single",
@@ -2164,7 +2261,8 @@
         "peugeot-508--single.low.glb",
         "peugeot-508--single.full.glb"
       ],
-      "sha256": "38c03c21aa383fa4ec732d1fef02eccea6000ff5fdf6aa32272fe485b958d5b9"
+      "sha256": "38c03c21aa383fa4ec732d1fef02eccea6000ff5fdf6aa32272fe485b958d5b9",
+      "license_scope": "3d"
     },
     {
       "id": "dacia-sandero--old",
@@ -2184,7 +2282,8 @@
         "dacia-sandero--old.low.glb",
         "dacia-sandero--old.full.glb"
       ],
-      "sha256": "edb9f49ba6651525c7d7c63e73f003a1f9f67e2b9319d5f0f4ed918fb5e61a62"
+      "sha256": "edb9f49ba6651525c7d7c63e73f003a1f9f67e2b9319d5f0f4ed918fb5e61a62",
+      "license_scope": "3d"
     },
     {
       "id": "peugeot-5008--single",
@@ -2204,7 +2303,8 @@
         "peugeot-5008--single.low.glb",
         "peugeot-5008--single.full.glb"
       ],
-      "sha256": "cba9f435677d81502e08b612327543ef6a8aa571ef355734e241003953af602a"
+      "sha256": "cba9f435677d81502e08b612327543ef6a8aa571ef355734e241003953af602a",
+      "license_scope": "3d"
     },
     {
       "id": "renault-austral--single",
@@ -2224,7 +2324,8 @@
         "renault-austral--single.low.glb",
         "renault-austral--single.full.glb"
       ],
-      "sha256": "c69e639430f78926155eb0944fc83b99f5c9b29e7ca906b761ba5de7650fb757"
+      "sha256": "c69e639430f78926155eb0944fc83b99f5c9b29e7ca906b761ba5de7650fb757",
+      "license_scope": "3d"
     },
     {
       "id": "toyota-corolla--single",
@@ -2244,7 +2345,8 @@
         "toyota-corolla--single.low.glb",
         "toyota-corolla--single.full.glb"
       ],
-      "sha256": "6ced84ff0abd4ef94268233eaf1a0c21b8f8691f8fb2ec7127df98207dfe4e74"
+      "sha256": "6ced84ff0abd4ef94268233eaf1a0c21b8f8691f8fb2ec7127df98207dfe4e74",
+      "license_scope": "3d"
     },
     {
       "id": "mitsubishi-eclipse-cross--single",
@@ -2264,7 +2366,8 @@
         "mitsubishi-eclipse-cross--single.low.glb",
         "mitsubishi-eclipse-cross--single.full.glb"
       ],
-      "sha256": "4ca6037424fb0ec9c280b8eaa0bdd9f1887edd65e0fa1df0feff5365f5e20aee"
+      "sha256": "4ca6037424fb0ec9c280b8eaa0bdd9f1887edd65e0fa1df0feff5365f5e20aee",
+      "license_scope": "3d"
     },
     {
       "id": "ford-ranger--new",
@@ -2284,7 +2387,8 @@
         "ford-ranger--new.low.glb",
         "ford-ranger--new.full.glb"
       ],
-      "sha256": "65a35dd9232f2e8cbfc3ab0f911f411e5a878e3eb9117d9a40228e5ef814adc8"
+      "sha256": "65a35dd9232f2e8cbfc3ab0f911f411e5a878e3eb9117d9a40228e5ef814adc8",
+      "license_scope": "3d"
     },
     {
       "id": "gmc-hummer-ev--single",
@@ -2304,7 +2408,8 @@
         "gmc-hummer-ev--single.low.glb",
         "gmc-hummer-ev--single.full.glb"
       ],
-      "sha256": "23ad96edfd62da4888f62ab909e15dc971a4ffd0aaa2423bf50fcf08e9d7541e"
+      "sha256": "23ad96edfd62da4888f62ab909e15dc971a4ffd0aaa2423bf50fcf08e9d7541e",
+      "license_scope": "3d"
     },
     {
       "id": "citroen-c4--new",
@@ -2324,7 +2429,8 @@
         "citroen-c4--new.low.glb",
         "citroen-c4--new.full.glb"
       ],
-      "sha256": "0b6b679719bbd7eed852ff90d0af00aa59e465cf7ed8e7467bc50a4eb579f4e4"
+      "sha256": "0b6b679719bbd7eed852ff90d0af00aa59e465cf7ed8e7467bc50a4eb579f4e4",
+      "license_scope": "3d"
     },
     {
       "id": "peugeot-206--single",
@@ -2344,7 +2450,8 @@
         "peugeot-206--single.low.glb",
         "peugeot-206--single.full.glb"
       ],
-      "sha256": "1441fefb7b5dfda02c378ba7201d0a1492a6329f6722ff6fd48b8663c43b4c51"
+      "sha256": "1441fefb7b5dfda02c378ba7201d0a1492a6329f6722ff6fd48b8663c43b4c51",
+      "license_scope": "3d"
     }
   ],
   "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL).",

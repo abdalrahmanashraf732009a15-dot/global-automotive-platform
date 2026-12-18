@@ -76,11 +76,11 @@ export async function queryVehicles(filters: VehicleFilters = {}): Promise<Vehic
  * This is not a second source of truth: it applies the same rules the API's
  * filters apply to a list that came from the API a moment ago, for the places a
  * page has to narrow in the request it is already rendering (the markets page's
- * country, currency and text controls). A page that can ask the API instead
- * should; nothing here invents a value or fills a missing one in.
+ * country and text controls). A page that can ask the API instead should; nothing
+ * here invents a value or fills a missing one in.
  *
- * A price band is expressed in one currency, exactly as the API treats it, so a
- * band with no currency is not applied rather than compared across currencies.
+ * There is no price and no market filter (order 060 WP55/WP56): the API answers
+ * with neither, so a control for either could only narrow nothing.
  */
 export function filterVehicles(
   vehicles: VehicleSummary[],
@@ -92,10 +92,7 @@ export function filterVehicles(
   const body = lower(filters.body);
   const fuel = lower(filters.fuel);
   const transmission = lower(filters.transmission);
-  const market = (filters.market ?? '').trim().toUpperCase();
-  const currency = (filters.currency ?? '').trim().toUpperCase();
   const q = lower(filters.q);
-  const band = filters.priceMin != null || filters.priceMax != null;
 
   const kept = vehicles.filter((v) => {
     if (make && lower(v.makeSlug) !== make && lower(v.make) !== make) return false;
@@ -104,13 +101,7 @@ export function filterVehicles(
     if (fuel && lower(v.fuelType) !== fuel) return false;
     if (transmission && lower(v.transmissionType) !== transmission) return false;
     if (filters.year != null && v.year !== filters.year) return false;
-    if (market && v.market !== market) return false;
-    if (currency && (v.priceCurrency ?? '').toUpperCase() !== currency) return false;
     if (q && !`${v.make} ${v.model} ${v.trim ?? ''}`.toLowerCase().includes(q)) return false;
-    if (band && currency && v.priceAmount != null) {
-      if (filters.priceMin != null && v.priceAmount < filters.priceMin) return false;
-      if (filters.priceMax != null && v.priceAmount > filters.priceMax) return false;
-    }
     return true;
   });
 
@@ -121,12 +112,6 @@ export function filterVehicles(
       break;
     case 'year-asc':
       sorted.sort((a, b) => (a.year ?? 0) - (b.year ?? 0));
-      break;
-    case 'price-asc':
-      sorted.sort((a, b) => (a.priceAmount ?? Infinity) - (b.priceAmount ?? Infinity));
-      break;
-    case 'price-desc':
-      sorted.sort((a, b) => (b.priceAmount ?? -Infinity) - (a.priceAmount ?? -Infinity));
       break;
     case 'power-desc':
       sorted.sort((a, b) => (b.powerHp ?? -Infinity) - (a.powerHp ?? -Infinity));

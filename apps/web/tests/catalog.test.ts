@@ -43,7 +43,8 @@ test('the API returns a real catalogue list', async () => {
   for (const v of vehicles) {
     assert.ok(v.id, 'a vehicle came back without an id');
     assert.ok(v.make && v.model, `vehicle ${v.id} came back without a make or a model`);
-    assert.ok(v.market, `vehicle ${v.id} came back without a market`);
+    /* No market is asserted: the API answers one catalogue for one market (order
+       060 WP55) and carries no market field at all. */
   }
 });
 

@@ -1065,7 +1065,7 @@ export interface VehicleConfigurations {
   content_level: Generated<number>;
   created_at: Generated<Timestamp>;
   /**
-   * Doors the record states. NULL means the record states none (0038).
+   * Doors the record states. NULL means the record states none (0041).
    */
   doors: number | null;
   drivetrain_id: string;
@@ -1082,12 +1082,12 @@ export interface VehicleConfigurations {
    */
   price_type: string | null;
   /**
-   * Seats the record states. NULL means the record states none, never "five by default" (0038).
+   * Seats the record states. NULL means the record states none, never "five by default" (0041).
    */
   seats: number | null;
   source_id: string | null;
   /**
-   * Top speed in km/h as the source states it. NULL means the record states none (0038).
+   * Top speed in km/h as the source states it. NULL means the record states none (0041).
    */
   top_speed_kmh: number | null;
   transmission_id: string;

@@ -152,7 +152,7 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
     fuel: v.fuelType ?? null,
     drivetrain: v.drivetrainName ?? null,
     transmission: v.transmissionType ?? null,
-    /* Seats, doors and top speed are the record's own figures (0038): null when
+    /* Seats, doors and top speed are the record's own figures (0041): null when
        the record states none, and the page says so per field rather than
        dropping the row. */
     seats: v.seats ?? null,

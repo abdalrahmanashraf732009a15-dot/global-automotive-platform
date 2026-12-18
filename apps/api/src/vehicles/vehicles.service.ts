@@ -169,7 +169,7 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   trim: Trims['name'];
   body_style: VehicleModels['body_style'];
   /* The model's own classification, which the markets page's category control
-     lists. It has been NULL since 0001; 0038's import fills it (order 062). */
+     lists. It has been NULL since 0001; 0041's import fills it (order 062). */
   segment: VehicleModels['segment'];
   stored_level: Selectable<VehicleConfigurations>['content_level'];
   effective_level: Selectable<VehicleConfigurations>['content_level'];
@@ -189,7 +189,7 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   gears: Transmissions['gears'];
   drive_name: Drivetrains['name'];
   acceleration_0_100_s: Selectable<VehicleConfigurations>['acceleration_0_100_s'];
-  /* Seats, doors and top speed, restored by 0038: the snapshot printed them and
+  /* Seats, doors and top speed, restored by 0041: the snapshot printed them and
      the import used to drop them, so moving the site onto the database lost
      them. Null means the record states none. */
   seats: Selectable<VehicleConfigurations>['seats'];

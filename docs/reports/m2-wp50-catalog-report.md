@@ -39,10 +39,11 @@ which is the failure this package exists to remove.
   the static-params list come from `getAllVehicles()`.
 - `search/page.tsx` — facets from `getAllVehicles()`, results from `queryVehicles(apiQuery(filters))`.
 - `cars/compare/page.tsx` — rows built with the existing `toCatalogueItem`, from `getAllVehicles()`.
-- `[locale]/page.tsx` (home) — the hero counts, the brand row, the body and market
-  selects and the featured band all read one `getAllVehicles()` result for the request.
-- `markets/page.tsx` — rows from `getAllVehicles()`; the country, currency and text
-  controls now go through `filterVehicles`.
+- `[locale]/page.tsx` (home) — the hero counts, the brand row, the body select and
+  the featured band all read one `getAllVehicles()` result for the request.
+- `markets/page.tsx` — rows from `getAllVehicles()`; the country and text controls
+  now go through `filterVehicles`. (The page answers 404 while `FEATURES.MARKETS` is
+  off, which is the state order 060 WP55 left it in.)
 - `FeaturedVehicles` and `CompareBoard` take their rows from the pages above, which
   now hand them API records; neither component reads a file, and neither gained a
   data path of its own.
@@ -57,7 +58,7 @@ reads it.
 
 `apps/web/tests/catalog.test.ts` (six tests, run against a live API):
 
-1. the API returns a real list — non-empty, unique ids, every row with id, make, model and market;
+1. the API returns a real list — non-empty, unique ids, every row with id, make and model;
 2. an unknown id returns `null`;
 3. a search returns results (searching for the make of the first vehicle in the catalogue);
 4. nothing under `apps/web/src` reads `cars-pass.json` (the snapshot itself is data, not a reader);
@@ -80,7 +81,7 @@ the product. Of the 152 records in the snapshot, 144 state seats, 125 state door
 
 Order 062 sent it back, and the fix is data, not wording:
 
-- **`0038_vehicle_figures.sql`** adds `seats`, `doors` and `top_speed_kmh` to
+- **`0041_vehicle_figures.sql`** adds `seats`, `doors` and `top_speed_kmh` to
   `vehicle_configurations`, beside the acceleration and the price a configuration
   already carries, each with a range check that allows NULL (a record that states
   no figure stays NULL; nothing defaults one).
@@ -167,10 +168,12 @@ The file-walking test also runs in the quality job, which needs no services.
 
 ## What this package does not do
 
-- No price or market logic: the price and market rules on every page are the ones
-  that were already there, moved onto the API's field names, not rewritten.
+- No price or market logic: the site publishes one market and no amount (order 060
+  WP55/WP56), the API answers with neither, and nothing in this package adds a price,
+  a currency or a market filter back. `filterVehicles` narrows on the fields the API
+  does answer.
 - No merge, no deploy, no change to the shared database, no migration run anywhere
-  but CI. `0038` and the import are the operator's to run:
+  but CI. `0041` and the import are the operator's to run:
   `pnpm db:migrate:deploy && pnpm db:import:catalogue`.
 - No renaming of any CI job, including the Database job whose name carries the
   constraint-test count.

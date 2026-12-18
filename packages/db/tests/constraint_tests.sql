@@ -934,17 +934,17 @@ FROM verification_audit
 WHERE table_name = 'manufacturers'
   AND record_id = '30000000-0000-0000-0000-000000000011';
 
--- 0038: the figures a configuration carries are ranges, and NULL still means "the record states none".
-SELECT expect_accept('0038: a configuration states its seats, doors and top speed',
+-- 0041: the figures a configuration carries are ranges, and NULL still means "the record states none".
+SELECT expect_accept('0041: a configuration states its seats, doors and top speed',
  $$UPDATE vehicle_configurations SET seats = 5, doors = 4, top_speed_kmh = 231
    WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
-SELECT expect_reject('0038: a seat count of zero is refused',
+SELECT expect_reject('0041: a seat count of zero is refused',
  $$UPDATE vehicle_configurations SET seats = 0
    WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
-SELECT expect_reject('0038: a door count above six is refused',
+SELECT expect_reject('0041: a door count above six is refused',
  $$UPDATE vehicle_configurations SET doors = 7
    WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
-SELECT expect_reject('0038: a top speed of 900 km/h is refused',
+SELECT expect_reject('0041: a top speed of 900 km/h is refused',
  $$UPDATE vehicle_configurations SET top_speed_kmh = 900
    WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
 

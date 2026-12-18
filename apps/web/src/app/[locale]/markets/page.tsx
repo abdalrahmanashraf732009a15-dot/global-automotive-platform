@@ -103,7 +103,7 @@ export default async function Page({
     year: c.year,
     /* One market is published (order 060 WP55), so every row carries it. */
     market: MARKET,
-    /* The model's own classification, which the category control lists (0038). */
+    /* The model's own classification, which the category control lists (0041). */
     segment: c.segment ?? null,
     powerHp: c.powerHp ?? null,
     image: c.imageKey ?? null,
@@ -138,12 +138,7 @@ export default async function Page({
   /* The country and text controls narrow the list the page already holds, through
      the catalogue client's own filter, so that rule is written once. A category is
      applied on top because the client's filter does not carry one. */
-  const narrowed = new Set(
-    filterVehicles(vehicles, {
-      market: active || undefined,
-      q: q || undefined,
-    }).map((v) => v.id),
-  );
+  const narrowed = new Set(filterVehicles(vehicles, { q: q || undefined }).map((v) => v.id));
   const featured = inMarket.filter(
     (v) => narrowed.has(v.id) && (!category || v.segment === category),
   );
@@ -351,31 +346,31 @@ export default async function Page({
             </div>
             <ul className="mrow">
               {[...featured].slice(0, 4).map((v) => (
-                  <li key={v.id}>
-                    <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
-                      <VehiclePhoto
-                        assetId={ASSET_CARS}
-                        displayed={isDisplayed(display, ASSET_CARS)}
-                        photo={v.photo}
-                        alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
-                        make={v.make}
-                        model={v.model}
-                        missingLabel={t('missingPhoto')}
-                      />
-                      <span className="mrow-body">
-                        <b>
-                          {v.make} {v.model}
-                        </b>
-                        {v.year ? <small dir="ltr">{v.year}</small> : null}
-                        {v.powerHp != null ? (
-                          <small dir="ltr">
-                            {v.powerHp} {ui('unitHp')}
-                          </small>
-                        ) : null}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                <li key={v.id}>
+                  <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
+                    <VehiclePhoto
+                      assetId={ASSET_CARS}
+                      displayed={isDisplayed(display, ASSET_CARS)}
+                      photo={v.photo}
+                      alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
+                      make={v.make}
+                      model={v.model}
+                      missingLabel={t('missingPhoto')}
+                    />
+                    <span className="mrow-body">
+                      <b>
+                        {v.make} {v.model}
+                      </b>
+                      {v.year ? <small dir="ltr">{v.year}</small> : null}
+                      {v.powerHp != null ? (
+                        <small dir="ltr">
+                          {v.powerHp} {ui('unitHp')}
+                        </small>
+                      ) : null}
+                    </span>
+                  </Link>
+                </li>
+              ))}
             </ul>
             {featured.length === 0 ? <p className="note">{t('noMatches')}</p> : null}
           </section>

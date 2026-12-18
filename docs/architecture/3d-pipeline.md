@@ -193,7 +193,7 @@ made it the rule for every asset, and four places apply it.
 4. `scripts/validate-licenses.ts` (`pnpm validate:licenses`): the sweep over every licence row and
    over what published content sits on.
 
-The one policy file is `tools/licenses/license-policy.json`. The reasoning, the allow-lists and the
+The 3D half of the policy is `tools/licenses/license-policy-3d.json` (order 068 §4: CC-BY-SA is allowed for model files with credit; the 2D half, `license-policy-2d.json`, still refuses it). The reasoning, the allow-lists and the
 fonts exception are written once in [image-licensing.md](image-licensing.md#9-sharealike-is-refused-everywhere-order-018-2026-12-14)
 and in [ADR-0018](../adr/ADR-0018-cc-by-sa-refused.md).
 

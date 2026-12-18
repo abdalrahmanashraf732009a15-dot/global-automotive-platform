@@ -233,8 +233,10 @@ node --experimental-strip-types scripts/3d/licenses-check.ts
 ```
 
 The target is one model for each of the **nine brands the database carries**: BMW, Audi, Toyota,
-Honda, Nissan, Hyundai, Kia, Chevrolet and Lexus. Mercedes-Benz is excluded because its 3D rights were
-refused, and a brand outside those nine is never searched for a selection. If a brand has no model
+Honda, Nissan, Hyundai, Kia, Chevrolet and Lexus. Mercedes-Benz was excluded by order 056 because its 3D
+rights were refused; decision 064 (18 Dec 2026) lifted that block, so a Mercedes model is now judged by the
+same gates as any other and carries its credit. A brand outside those nine is still never searched for a
+selection. If a brand has no model
 that clears the gates, the report records the gap with the numbers rather than filling it; the M2
 expansion brands are Mazda, Subaru and Volvo.
 

@@ -8,6 +8,8 @@
  *   no watermark                             the GLB's own names + a recorded visual review
  *   no mesh defects                          glb.mjs facts, judged here
  *   interior verified                        glb.mjs facts, judged here
+ *   stock, not a race or tuned car            a recorded visual review (owner's rule, 17 Dec 2026)
+ *   realistic, not a hobby or print mesh      a recorded visual review (owner's rule, 17 Dec 2026)
  *   generation within five years             generationWindow() below
  *   score 70 or above                        score.mjs
  *   license_type + license_url on every row  required by evaluate() before anything else
@@ -16,6 +18,11 @@
  *
  *   accepted        every check passed, including a visual review recorded against the
  *                   file's hash. This is the only status that may be attached to a car.
+ *
+ * Stock and realism are the owner's two additions of 17 Dec 2026: no race livery, body
+ * kit, aftermarket wheels, sponsor marks or tuned variant, and nothing that reads as a
+ * hobby or 3D-print mesh. No script decides them - the recorded visual review does - and
+ * a model that fails either is a rejection however well it scores.
  *   pending-review  every check that can be automated passed, and the model is waiting
  *                   for the eyes that no script replaces (watermark and realism).
  *   rejected        something failed, and the reasons say what.
@@ -60,6 +67,135 @@ export function generationWindow({ modelYear, targetYear }) {
   return { ok: true, status: 'within-window', reason: null, gap };
 }
 
+/**
+ * Markers that mean the car is not stock (owner's rule, 18 Dec 2026).
+ *
+ * The owner's point was that this has to be enforced, not described: a modified car is
+ * rejected automatically, before any human review, with no exception. These patterns run
+ * over the listing's title and tags and over the mesh's own node names, because a body kit
+ * often shows up only in the geometry.
+ *
+ * Deliberately narrow: "spoiler" alone is stock on plenty of cars, so only the add-on
+ * forms match; "sport" never matches at all; and a factory fast variant is not a
+ * modification, so "GT4" on its own passes while "GT3 R" and "GT4 RS Clubsport" do not.
+ */
+const MODIFIED = [
+  {
+    re: /\b(wide[- ]?body|body ?kit|aero ?kit|splitter kit|spoiler kit)\b/i,
+    why: 'body kit or aero add-ons',
+  },
+  { re: /\b(roll ?cage|roll ?bar)\b/i, why: 'roll cage' },
+  {
+    re: /\b(gt3 ?r|gt4 ?rs|gt4 ?clubsport|clubsport|cup car|lm ?gt|le ?mans|race ?car|racecar|rally|time attack|drift ?car)\b/i,
+    why: 'race or competition build',
+  },
+  { re: /\b(livery|sponsor(?:ed|ship)?|decal set)\b/i, why: 'race livery or sponsor marks' },
+  {
+    re: /\b(tuned|tuning|stance|slammed|bagged|modified build|custom build|restomod)\b/i,
+    why: 'modified build',
+  },
+  { re: /\b(rwb|liberty walk|brabus|mansory|amg black series)\b/i, why: 'tuner build' },
+  { re: /\b(big ?wing|rear wing kit|wing kit)\b/i, why: 'aftermarket wing' },
+];
+
+/**
+ * Markers that mean the file is a hobby, print or block-out mesh rather than a car.
+ *
+ * The owner rejected the first three models as "toys, not real cars". That judgement was
+ * right and it was arrived at by eye, so the rule here catches the cases a script can
+ * catch with confidence - print and scale-model kits, low-poly and toy meshes, and files
+ * too light to carry panel gaps - and leaves the rest to the recorded visual review,
+ * which cannot be skipped.
+ */
+const NOT_REALISTIC = [
+  {
+    re: /\b(1:\d{1,3}|scale model|model kit|3d print(?:able)?|stl)\b/i,
+    why: 'print or scale-model mesh',
+  },
+  {
+    re: /\b(low[- ]?poly|lowpoly|block ?out|voxel|cartoon|toon|toy)\b/i,
+    why: 'low-poly or toy mesh',
+  },
+];
+
+/** Below this a car cannot carry the surface and panel gaps a catalogue card needs. */
+const REALISM_TRIANGLE_FLOOR = 20000;
+
+/**
+ * At or above this, the mesh outranks its tag (owner's rule, 18 Dec 2026).
+ *
+ * Seven models carry a "low poly" tag from their author while the mesh runs from 160k to
+ * 634k triangles: the tag is wrong and the mesh is the truth. So a low-poly, print or
+ * scale-model marker is a hard rejection only while the mesh is also light - under this
+ * ceiling. A heavy mesh is judged on itself, and the visual review still has to happen
+ * before anything is accepted.
+ */
+const REALISM_MARKER_CEILING = 100000;
+
+/** Does the listing or the mesh say the car has been modified? */
+export function stockVerdict(metadata, inspection) {
+  const haystacks = [
+    ['title', metadata?.title ?? ''],
+    ['tags', Array.isArray(metadata?.tags) ? metadata.tags.join(' ') : ''],
+    ['mesh node names', Array.isArray(inspection?.nodeNames) ? inspection.nodeNames.join(' ') : ''],
+    [
+      'material names',
+      Array.isArray(inspection?.materialNames) ? inspection.materialNames.join(' ') : '',
+    ],
+  ];
+  for (const [where, text] of haystacks) {
+    for (const { re, why } of MODIFIED) {
+      const hit = text.match(re);
+      if (hit) return { ok: false, reason: `${why} found in ${where}: "${hit[0]}"` };
+    }
+  }
+  return { ok: true, reason: null };
+}
+
+/**
+ * Does anything say this is not a car that reads as real?
+ *
+ * The mesh decides, the tag advises (owner's rule, 18 Dec 2026). A file under the triangle
+ * floor is rejected on its own weight. A low-poly, print or scale-model marker is a hard
+ * rejection only while the mesh is under the marker ceiling; a heavy mesh carries its own
+ * evidence and goes to the visual review like any other. A marker with no inspected file
+ * is not a rejection on its own - the review is what settles it.
+ */
+export function realismVerdict(metadata, inspection) {
+  const triangles = inspection?.ok ? (inspection.triangles ?? 0) : 0;
+
+  if (triangles > 0 && triangles < REALISM_TRIANGLE_FLOOR) {
+    return {
+      ok: false,
+      reason: `${triangles} triangles is below the ${REALISM_TRIANGLE_FLOOR} a car needs to read as real`,
+    };
+  }
+
+  const haystacks = [
+    ['title', metadata?.title ?? ''],
+    ['tags', Array.isArray(metadata?.tags) ? metadata.tags.join(' ') : ''],
+  ];
+  for (const [where, text] of haystacks) {
+    for (const { re, why } of NOT_REALISTIC) {
+      const hit = text.match(re);
+      if (!hit) continue;
+      if (triangles >= REALISM_MARKER_CEILING) {
+        /* The tag says toy, the mesh says otherwise: the mesh wins, and the review decides. */
+        continue;
+      }
+      return {
+        ok: false,
+        reason: `${why} found in ${where}: "${hit[0]}"${
+          triangles > 0
+            ? `, and the mesh is light at ${triangles} triangles`
+            : ' (no file inspected, so the review decides)'
+        }`,
+      };
+    }
+  }
+  return { ok: true, reason: null };
+}
+
 /** Mesh defects the reader can see from the JSON chunk. */
 export function meshDefects(inspection) {
   const defects = [];
@@ -86,7 +222,7 @@ export function meshDefects(inspection) {
  * @param {object} input.metadata     provider metadata (title, author, sourceUrl, tags, counts)
  * @param {object} input.licence      the provider's licence block
  * @param {object} [input.inspection] the GLB facts, when the file was downloaded
- * @param {object} [input.review]     a recorded visual review {watermark, mesh, interior, reviewedAt, reviewer}
+ * @param {object} [input.review]     a recorded visual review {watermark, mesh, interior, stock, realistic, reviewedAt, reviewer}
  * @param {number|null} [input.targetYear] the catalogue row's year, when one exists
  * @returns {{status: 'accepted'|'pending-review'|'rejected', reasons: {code: string, detail: string}[],
  *   score: number, breakdown: object, licence: object, attribution: string|null,
@@ -97,6 +233,14 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
 
   const licenceResult = licenceVerdict(licence);
   if (!licenceResult.ok) reasons.push({ code: 'licence', detail: licenceResult.reason });
+
+  /* The owner's two hard gates (18 Dec 2026): enforced here, before the score and before
+     any review, so no score and no reviewer can carry a modified or toy car through. */
+  const stock = stockVerdict(metadata, inspection);
+  if (!stock.ok) reasons.push({ code: 'stock', detail: stock.reason });
+
+  const realism = realismVerdict(metadata, inspection);
+  if (!realism.ok) reasons.push({ code: 'realism', detail: realism.reason });
 
   const brand = blockedBrand(metadata);
   if (brand.blocked) {
@@ -153,6 +297,22 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     }
     if (review.interior !== 'present') {
       reasons.push({ code: 'interior', detail: `visual review: interior ${review.interior}` });
+    }
+    /* Order 068 §1 (18 Dec 2026): the owner's two gates are execution, not description. The
+       reviewer records the judgement in the review itself, and this is where it is read:
+       - a review that records the car as modified or as a toy has judged it out, and that is a
+         rejection, the same as a modified title or a print-kit tag;
+       - a review that does not record the judgement at all is incomplete, so the model stays
+         pending. Nothing is accepted on a review that does not say these two things. */
+    if (review.stock === undefined) {
+      reasons.push({ code: 'visual-review', detail: 'visual review: stock not recorded' });
+    } else if (review.stock !== 'stock') {
+      reasons.push({ code: 'stock', detail: `visual review: stock ${review.stock}` });
+    }
+    if (review.realistic === undefined) {
+      reasons.push({ code: 'visual-review', detail: 'visual review: realistic not recorded' });
+    } else if (review.realistic !== 'realistic') {
+      reasons.push({ code: 'realism', detail: `visual review: realistic ${review.realistic}` });
     }
   }
 

@@ -4,9 +4,12 @@
  * Order 018 refuses CC-BY-SA everywhere: any change to a CC-BY-SA work - a crop, a resize, the
  * WebP re-encode, a LOD reduction - is a derivative, and ShareAlike forces the same licence onto
  * that derivative, which a commercial platform cannot accept. The non-commercial (NC) and
- * no-derivative (ND) classes are refused for the same reason. One policy,
- * tools/licenses/license-policy.json, and four places that apply it: the upload service, the
- * asset-file gate, migration 0018 (license_is_approved + ck_license_type_refused) and this sweep.
+ * no-derivative (ND) classes are refused for the same reason. Order 068 §4 (2026-12-18) split the
+ * policy in two: tools/licenses/license-policy-2d.json keeps order 018 exactly, and
+ * tools/licenses/license-policy-3d.json allows CC-BY-SA for model files, because the studio
+ * publishes the credit and the licence beside the model. Four places apply it: the upload
+ * service, the asset-file gate, migration 0018 as amended by 0028 (license_is_approved +
+ * ck_license_type_refused + license_scope) and this sweep.
  *
  * Usage:
  *   node --import tsx scripts/validate-licenses.ts              the licence tables (no database)
@@ -18,7 +21,14 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import pg from 'pg';
-import { checkLicenseType, scopeOfFiles, POLICY } from '../tools/licenses/license-policy.mjs';
+import {
+  checkLicenseType,
+  refusalClasses,
+  policyFor,
+  scopeOfFiles,
+  POLICY_2D,
+  POLICY_3D,
+} from '../tools/licenses/license-policy.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const TABLES_DIR = join(ROOT, 'docs/licenses');
@@ -30,11 +40,17 @@ interface Finding {
 }
 
 function printPolicy(): void {
-  console.log('Licence policy (tools/licenses/license-policy.json):');
-  for (const [scope, list] of Object.entries(POLICY.scopes as Record<string, string[]>)) {
-    console.log(`  ${scope}: ${list.join(', ')}`);
+  const files: [string, typeof POLICY_2D][] = [
+    ['tools/licenses/license-policy-2d.json', POLICY_2D],
+    ['tools/licenses/license-policy-3d.json', POLICY_3D],
+  ];
+  for (const [file, policy] of files) {
+    console.log(`Licence policy (${file}):`);
+    for (const [scope, list] of Object.entries(policy.scopes as Record<string, string[]>)) {
+      console.log(`  ${scope}: ${list.join(', ')}`);
+    }
+    console.log(`  refused classes: ${Object.keys(policy.refusedClasses ?? {}).join(', ')}`);
   }
-  console.log(`  refused classes: ${Object.keys(POLICY.refusedClasses).join(', ')}`);
 }
 
 /** The records in docs/licenses/*.json: every one names a type its scope allows. */
@@ -74,35 +90,39 @@ async function validateDatabase(): Promise<Finding[]> {
   try {
     const types = await client.query<{
       license_type: string;
+      license_scope: string;
       rows: number;
       verified: number;
       approved: number;
     }>(
       `SELECT license_type,
+              coalesce(license_scope, '2d') AS license_scope,
               count(*)::int AS rows,
               count(*) FILTER (WHERE verification_status = 'verified')::int AS verified,
               count(*) FILTER (WHERE license_is_approved(id))::int AS approved
          FROM asset_licenses
-        GROUP BY 1
-        ORDER BY 1`,
+        GROUP BY 1, 2
+        ORDER BY 1, 2`,
     );
-    console.log(`\nasset_licenses: ${types.rows.length} licence types in use`);
-    console.log('  type | rows | verified | approved');
+    console.log(`\nasset_licenses: ${types.rows.length} licence type/scope combinations in use`);
+    console.log('  type | scope | rows | verified | approved');
     for (const row of types.rows) {
-      console.log(`  ${row.license_type} | ${row.rows} | ${row.verified} | ${row.approved}`);
-      const verdict = checkLicenseType(row.license_type, 'media');
-      // A data source's own licence ('proprietary-source', 'per-file') is not a media licence and
-      // is never approved; it is reported, not failed. A refused class is a failure wherever it is.
-      const classes = POLICY.refused.some(
-        (refused: string) =>
-          refused.toLowerCase().replace(/[^a-z0-9]+/g, '') ===
-          row.license_type.toLowerCase().replace(/[^a-z0-9]+/g, ''),
+      const scope = row.license_scope === '3d' ? 'models3d' : 'media';
+      console.log(
+        `  ${row.license_type} | ${row.license_scope} | ${row.rows} | ${row.verified} | ${row.approved}`,
       );
+      const verdict = checkLicenseType(row.license_type, scope);
+      // A data source's own licence ('proprietary-source', 'per-file') is not a media licence and
+      // is never approved; it is reported, not failed. A class this scope refuses is a failure
+      // wherever it is, and a class the scope allows (CC-BY-SA for 3D) is not.
+      const refusedHere = Object.keys(policyFor(scope).refusedClasses ?? {});
+      const classes =
+        refusalClasses(row.license_type).filter((c) => refusedHere.includes(c)).length > 0;
       if (classes) {
         findings.push({
           where: `asset_licenses.license_type = ${row.license_type}`,
           problem:
-            'a refused licence type is stored; migration 0018 refuses new rows of this class',
+            'a licence type this scope refuses is stored; ck_license_type_refused refuses new rows of this class',
         });
       }
       if (row.approved > 0 && !verdict.ok) {
@@ -115,34 +135,39 @@ async function validateDatabase(): Promise<Finding[]> {
 
     const published = await client.query<{
       license_type: string;
+      license_scope: string;
       table_name: string;
       rows: number;
     }>(
-      `SELECT l.license_type, 'media_assets' AS table_name, count(*)::int AS rows
+      `SELECT l.license_type, coalesce(l.license_scope, '2d') AS license_scope,
+              'media_assets' AS table_name, count(*)::int AS rows
          FROM media_assets m JOIN asset_licenses l ON l.id = m.license_id
+        WHERE m.status = 'published' GROUP BY 1, 2, 3
+       UNION ALL
+       SELECT l.license_type, coalesce(l.license_scope, '2d'), 'vehicle_images', count(*)::int
+         FROM vehicle_images m JOIN asset_licenses l ON l.id = m.license_id
         WHERE m.status = 'published' GROUP BY 1, 2
        UNION ALL
-       SELECT l.license_type, 'vehicle_images', count(*)::int
-         FROM vehicle_images m JOIN asset_licenses l ON l.id = m.license_id
-        WHERE m.status = 'published' GROUP BY 1
-       UNION ALL
-       SELECT l.license_type, 'vehicle_3d_models', count(*)::int
+       SELECT l.license_type, coalesce(l.license_scope, '2d'), 'vehicle_3d_models', count(*)::int
          FROM vehicle_3d_models m JOIN asset_licenses l ON l.id = m.license_id
-        WHERE m.status = 'published' GROUP BY 1
+        WHERE m.status = 'published' GROUP BY 1, 2
        UNION ALL
-       SELECT l.license_type, 'assets_3d', count(*)::int
+       SELECT l.license_type, coalesce(l.license_scope, '2d'), 'assets_3d', count(*)::int
          FROM assets_3d m JOIN asset_licenses l ON l.id = m.license_id
-        WHERE m.status = 'published' GROUP BY 1
+        WHERE m.status = 'published' GROUP BY 1, 2
        UNION ALL
-       SELECT l.license_type, 'product_images', count(*)::int
+       SELECT l.license_type, coalesce(l.license_scope, '2d'), 'product_images', count(*)::int
          FROM product_images m JOIN asset_licenses l ON l.id = m.license_id
-        WHERE m.status = 'published' GROUP BY 1
-       ORDER BY 1, 2`,
+        WHERE m.status = 'published' GROUP BY 1, 2
+       ORDER BY 1, 2, 3`,
     );
     console.log(`\npublished content by licence type: ${published.rows.length} combination(s)`);
     for (const row of published.rows) {
-      console.log(`  ${row.table_name} | ${row.license_type} | ${row.rows}`);
-      const verdict = checkLicenseType(row.license_type, 'media');
+      console.log(`  ${row.table_name} | ${row.license_type} | ${row.license_scope} | ${row.rows}`);
+      const verdict = checkLicenseType(
+        row.license_type,
+        row.license_scope === '3d' ? 'models3d' : 'media',
+      );
       if (!verdict.ok) {
         findings.push({
           where: `published ${row.table_name} rows on ${row.license_type}`,

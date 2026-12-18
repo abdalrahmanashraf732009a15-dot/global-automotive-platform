@@ -272,7 +272,6 @@
       "lang": "AR",
       "newProject": "مشروع جديد",
       "example": "بيانات مثال",
-      "tagline": "VISION",
       "community": "المجتمع"
     },
     "stage": {
@@ -716,7 +715,6 @@
       "login": "تسجيل الدخول",
       "signup": "إنشاء حساب",
       "search": "بحث",
-      "tagline": "VISION",
       "community": "المجتمع"
     },
     "langShort": "AR",
@@ -1658,5 +1656,21 @@
       "copied": "تم نسخ الرابط",
       "count": "⁦{count}⁩ تصميمًا محفوظًا في هذا المتصفح"
     }
+  },
+  "studioReviews": {
+    "title": "مراجعات الموديلات",
+    "intro": "كل مراجعة بصرية مسجّلة، ومعاها الحكمان اللي أمر 068 خلّاهم جزء من السجل: هل العربية ⁦stock⁩، وهل شكلها حقيقي. المراجعة اللي مش بتسجّلهم بتسيب موديلها معلّق، مش مقبول.",
+    "count": "⁦{count}⁩ مراجعة مسجّلة",
+    "empty": "مفيش أي مراجعة بصرية مسجّلة.",
+    "fieldModel": "الموديل",
+    "fieldStock": "⁦Stock⁩",
+    "fieldRealistic": "حقيقي",
+    "fieldInterior": "الداخلية",
+    "fieldWatermark": "العلامة المائية",
+    "fieldMesh": "المجسّم",
+    "fieldReviewed": "تاريخ المراجعة",
+    "fieldReviewer": "المراجع",
+    "fieldNote": "ملاحظة",
+    "notRecorded": "مش مسجّل"
   }
 }

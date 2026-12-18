@@ -54,7 +54,7 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
         items={items}
         display={display}
         labels={{
-          selected: t('selectedTemplate'),
+          selected: t.raw('selectedTemplate') as string,
           highlight: t('highlight'),
           clear: t('clear'),
           empty: t('empty'),
@@ -70,7 +70,7 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
           financed: t('financed'),
           actionNote: t('actionNote'),
           highlightHint: t('highlightHint'),
-          byMaker: t('byMaker'),
+          byMaker: t.raw('byMaker') as string,
           actions: t('actions'),
           sections: {
             identity: t('identity'),

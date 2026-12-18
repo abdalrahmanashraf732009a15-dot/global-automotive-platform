@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import manifest from '@/data/catalogue-3d.json';
 
@@ -44,15 +44,15 @@ export async function generateMetadata({
 export default async function Catalogue3DPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: 'catalogue3d' });
   const byCar = new Map<string, number>();
   for (const a of assets) byCar.set(a.car ?? a.id, (byCar.get(a.car ?? a.id) ?? 0) + 1);
 
   return (
     <main className="wrap" style={{ padding: '32px 0 64px' }}>
-      <h1 style={{ margin: '0 0 6px', fontSize: 28 }}>3D catalogue</h1>
+      <h1 style={{ margin: '0 0 6px', fontSize: 28 }}>{t('title')}</h1>
       <p style={{ margin: '0 0 24px', opacity: 0.75 }}>
-        {assets.length} models across {byCar.size} cars · three LOD tiers each · every model free
-        (CC BY / CC BY-SA)
+        {t('summary', { models: assets.length, cars: byCar.size })}
       </p>
       <ul
         style={{
@@ -88,8 +88,8 @@ export default async function Catalogue3DPage({ params }: { params: Promise<{ lo
                 <span style={{ fontSize: 13, opacity: 0.7 }}>
                   {[a.years, a.generation].filter(Boolean).join(' · ')}
                 </span>
-                <span style={{ display: 'block', fontSize: 12, opacity: 0.55, marginTop: 4 }}>
-                  {a.license_type?.toUpperCase()} · open in studio →
+                <span style={{ display: 'block', fontSize: 12, opacity: 0.8, marginTop: 4 }}>
+                  {a.license_type?.toUpperCase()} · {t('openInStudio')}
                 </span>
               </div>
             </Link>

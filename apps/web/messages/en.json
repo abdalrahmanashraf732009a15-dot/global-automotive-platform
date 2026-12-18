@@ -1664,5 +1664,10 @@
       "copied": "Link copied",
       "count": "{count} designs saved in this browser"
     }
+  },
+  "catalogue3d": {
+    "title": "3D catalogue",
+    "summary": "{models} models across {cars} cars · three LOD tiers each · every model free (CC BY / CC BY-SA)",
+    "openInStudio": "open in studio →"
   }
 }

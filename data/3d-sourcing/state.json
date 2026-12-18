@@ -72702,7 +72702,7 @@
       "generation": "verified-2022",
       "years": "2022-2022",
       "status": "rejected",
-      "rejectReason": "triangle count 277,094 at the high LOD — above the 250,000 real-time ceiling (medium 102,722, low 74,055) (owner decision 096: the catalogue is the 72 the gate passes)",
+      "rejectReason": "no interior mesh in the published file (0 of 20 interior) and a total score of 38, below the 70 threshold; the 277,094-triangle high LOD sits in the 250,000-500,000 band, which takes geometry to 12 of 20 — a scoring band, not a refusal (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "04ae6d8e07e84f55a9e1d7e3261be171",
@@ -73059,7 +73059,7 @@
       "generation": "single",
       "years": "2018-2024",
       "status": "rejected",
-      "rejectReason": "triangle count 339,934 at the high LOD — above the 250,000 real-time ceiling (medium 102,280, low 14,364) (owner decision 096: the catalogue is the 72 the gate passes)",
+      "rejectReason": "no interior mesh in the published file (0 of 20 interior) and a total score of 38, below the 70 threshold; the 339,934-triangle high LOD sits in the 250,000-500,000 band, which takes geometry to 12 of 20 — a scoring band, not a refusal (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "5af35a4772f240039a6e58c58998555b",
@@ -74708,7 +74708,7 @@
       "generation": "new",
       "years": "2021-2021",
       "status": "rejected",
-      "rejectReason": "triangle count 310,069 at the high LOD — above the 250,000 real-time ceiling (medium 112,843, low 76,184) (owner decision 096: the catalogue is the 72 the gate passes)",
+      "rejectReason": "no interior mesh in the published file (0 of 20 interior) and a total score of 38, below the 70 threshold; the 310,069-triangle high LOD sits in the 250,000-500,000 band, which takes geometry to 12 of 20 — a scoring band, not a refusal (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "a39e5e2fe34f45399e080f1491162898",
@@ -76156,7 +76156,7 @@
       "generation": "new",
       "years": "2024-2024",
       "status": "rejected",
-      "rejectReason": "triangle count 297,752 at the high LOD — above the 250,000 real-time ceiling (medium 106,104, low 32,242) (owner decision 096: the catalogue is the 72 the gate passes)",
+      "rejectReason": "no interior mesh in the published file (0 of 20 interior) and a total score of 38, below the 70 threshold; the 297,752-triangle high LOD sits in the 250,000-500,000 band, which takes geometry to 12 of 20 — a scoring band, not a refusal (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "bcc8987606db4088b039e55fe70fa379",
@@ -76298,7 +76298,7 @@
       "generation": "verified-2013",
       "years": "2013-2013",
       "status": "rejected",
-      "rejectReason": "triangle count 259,353 at the high LOD — above the 250,000 real-time ceiling (medium 80,319, low 22,523) (owner decision 096: the catalogue is the 72 the gate passes)",
+      "rejectReason": "no interior mesh in the published file (0 of 20 interior) and a total score of 38, below the 70 threshold; the 259,353-triangle high LOD sits in the 250,000-500,000 band, which takes geometry to 12 of 20 — a scoring band, not a refusal (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "2c1678caef27456ba1b0cc14680c656d",
@@ -77525,7 +77525,7 @@
       "generation": "new",
       "years": "2025-2025",
       "status": "rejected",
-      "rejectReason": "triangle count 364,130 at the high LOD — above the 250,000 real-time ceiling (medium 109,650, low 14,936) (owner decision 096: the catalogue is the 72 the gate passes)",
+      "rejectReason": "no interior mesh in the published file (0 of 20 interior) and a total score of 38, below the 70 threshold; the 364,130-triangle high LOD sits in the 250,000-500,000 band, which takes geometry to 12 of 20 — a scoring band, not a refusal (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "a3c6ca57f0294992be496d7c62e120fa",
@@ -82276,7 +82276,7 @@
       "generation": "single",
       "years": "2011-2011",
       "status": "rejected",
-      "rejectReason": "triangle count 355,796 at the high LOD — above the 250,000 real-time ceiling (medium 111,629, low 54,281) (owner decision 096: the catalogue is the 72 the gate passes)",
+      "rejectReason": "no interior mesh in the published file (0 of 20 interior) and a total score of 38, below the 70 threshold; the 355,796-triangle high LOD sits in the 250,000-500,000 band, which takes geometry to 12 of 20 — a scoring band, not a refusal (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "bb6c7fa565c04ec59cd9d0e0a4d0098c",
@@ -83050,7 +83050,7 @@
       "generation": "single",
       "years": "2023-2027",
       "status": "rejected",
-      "rejectReason": "triangle count 263,978 at the high LOD — above the 250,000 real-time ceiling (medium 93,585, low 55,103) (owner decision 096: the catalogue is the 72 the gate passes)",
+      "rejectReason": "no interior mesh in the published file (0 of 20 interior) and a total score of 38, below the 70 threshold; the 263,978-triangle high LOD sits in the 250,000-500,000 band, which takes geometry to 12 of 20 — a scoring band, not a refusal (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "ab2c18de082e414394597a8fb9314012",
@@ -102134,7 +102134,7 @@
       "generation": "new",
       "years": "2008-2009",
       "status": "rejected",
-      "rejectReason": "triangle count 297,357 at the high LOD — above the 250,000 real-time ceiling (medium 97,572, low 42,506) (owner decision 096: the catalogue is the 72 the gate passes)",
+      "rejectReason": "no interior mesh in the published file (0 of 20 interior) and a total score of 38, below the 70 threshold; the 297,357-triangle high LOD sits in the 250,000-500,000 band, which takes geometry to 12 of 20 — a scoring band, not a refusal (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "53dfe733a62a4a419a7e50ae1f58b54f",

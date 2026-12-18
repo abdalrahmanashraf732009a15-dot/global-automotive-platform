@@ -68,11 +68,11 @@ flips any accepted row in neither to `rejected` with a reason and the date it wa
 
 Applied to the eight rows this report named, so the numbers now agree:
 
-| | before | after |
-| --- | --- | --- |
-| accepted | 109 | 101 |
-| rejected | 148 | 156 |
-| published catalogue | 101 | 101 |
+|                     | before | after |
+| ------------------- | ------ | ----- |
+| accepted            | 109    | 101   |
+| rejected            | 148    | 156   |
+| published catalogue | 101    | 101   |
 
 `--check` exits non-zero while a row is out of step, so a pipeline can fail on the drift
 instead of a reader finding it. `--write` applies the flip. The script's formatter reproduces

@@ -14,30 +14,57 @@ GET  http://localhost:4000/health            # operational, unversioned
 
 ## What moved, and what did not
 
-| Surface                         | Path                                      | Versioned              |
-| ------------------------------- | ----------------------------------------- | ---------------------- |
-| Client API                      | `/api/v1/...`                             | yes                    |
-| The pre-versioning API          | `/api/...` answers `308` to `/api/v1/...` | no (a permanent alias) |
-| Swagger UI and the document     | `/api/docs`, `/api/docs-json`             | no                     |
-| Health (liveness and readiness) | `/health`, `/health/live`                 | no                     |
-| Prometheus metrics              | `/metrics`                                | no                     |
+| Surface                         | Path                                 | Behavior                      |
+| ------------------------------- | ------------------------------------ | ----------------------------- |
+| Supported client API (`v1`)     | `/api/v1/...`                        | Active; contract `1.0.0`      |
+| Historical root path            | `/vehicles`, `/auth/login`, etc.     | `308` to `/api/v1/...`        |
+| Unversioned API alias           | `/api`, `/api/<route>`               | `308` to `/api/v1...`         |
+| Unsupported explicit version    | `/api/v2/...`, `/api/v1.1/...`, etc. | `400 UNSUPPORTED_API_VERSION` |
+| Swagger UI and contract         | `/api/docs`, `/api/docs-json`        | Unversioned                   |
+| Health (liveness and readiness) | `/health`, `/health/live`            | Unversioned                   |
+| Prometheus metrics              | `/metrics`                           | Unversioned                   |
 
-The three unversioned groups are unversioned for one reason: the deployment polls them.
-`/health` is the container healthcheck and the load balancer's probe, `/metrics` is what
-Prometheus scrapes (`ops/monitoring/prometheus.yml`), and `/api/docs` documents every
-version at once so it cannot belong to one. Their paths are named in
-`apps/api/src/config/api-version.ts` so the exclusion is a decision, not an oversight.
+The client route families under `/api/v1` are `accounts`, `admin`, `auth`, `builds`,
+`contact`, `currencies`, `media`, `push`, `search`, `studio`, `users`, `vdv`, and
+`vehicles`. The [OpenAPI contract](../../apps/api/openapi.json) lists each operation,
+method, and canonical path. The operational and documentation paths stay where they are
+so existing probes, scrapers, and readers can continue to use them.
 
-### The legacy alias
+### Legacy aliases
 
-`/api/<route>` answers **308 Permanent Redirect** to `/api/v1/<route>`, keeping the query
-string, and 308 rather than 301/302 so a client that follows it re-sends the body with the
-same method: a `POST /api/auth/login` must not become a `GET`. The redirect runs before
-every other middleware, so a legacy request is not counted against the rate limit, logged
-as a request to a route the app serves, or refused by CORS: it is answered immediately.
+Historical root paths (e.g. `/vehicles?take=5`) and unversioned `/api/*` aliases
+(e.g. `/api/vehicles?take=5`) answer **308 Permanent Redirect** to
+`/api/v1/vehicles?take=5`. A client that follows 308 preserves the HTTP method and body,
+including on login `POST`. An allowed browser origin can preflight the old path before it
+receives the redirect. The canonical destination still applies normal CORS, rate limit,
+authentication, and CSRF rules.
 
-The alias is permanent and is not itself deprecated. It exists so a client written against
-the pre-versioning paths keeps working; new clients should call `/api/v1` directly.
+Both aliases are pinned to `v1` and must not silently move callers to a new major. New
+clients should call `/api/v1` directly. Cookies issued before WP63 with `Path=/auth`
+are not sent by browsers to `/api/v1/auth`. If an existing session still has only that
+cookie when the route moves, the client needs to sign in again to get a refresh cookie
+scoped to the canonical auth path.
+
+### Unsupported versions
+
+The first segment after `/api/` is reserved for versions when it starts with `v` and a
+number (case-insensitive, after URL decoding). Only the canonical `v1` spelling is
+supported. An unsupported explicit version returns **400 Bad Request** immediately,
+without a redirect or fallback. For example, `GET /api/v2/vehicles` returns:
+
+```json
+{
+  "statusCode": 400,
+  "code": "UNSUPPORTED_API_VERSION",
+  "message": "Unsupported API version. Use /api/v1 for supported routes.",
+  "requestId": "01JEXAMPLE0000000000000000",
+  "timestamp": "2026-12-18T18:00:00.000Z"
+}
+```
+
+A missing resource in a supported version (e.g. `/api/v1/not-a-route`) still returns
+`404 NOT_FOUND`. There are no deprecated or retired versions today; `410 Gone` below is
+reserved for a formerly supported version after its announced sunset.
 
 ## What a version is
 
@@ -120,17 +147,20 @@ learns why it stopped working instead of concluding the resource vanished.
    `apps/api/package.json` in the same commit (the contract suite fails if they differ).
 2. Add the new URL version to `apps/api/src/config/api-version.ts` and mount the new
    controllers under it; keep the old version's controllers mounted unchanged.
-3. Point the legacy `/api/*` alias at the newest version, and keep the previous version
-   reachable at its own path for the whole support window.
+3. Keep the legacy aliases on `v1` while it is supported. On retirement, apply the
+   documented sunset response rather than silently switching a legacy caller to a new major.
 4. Regenerate `apps/api/openapi.json`, run the contract, breaking and versioning suites.
 5. Add the deprecation headers to the previous version, update this page and
    `CHANGELOG.md`, and send the owner the notice to forward.
 
 ## The versioning tests
 
-`apps/api/test/api-versioning.spec.ts` proves the three claims this page makes:
+`apps/api/test/api-versioning.spec.ts` checks that:
 
-- the real routes answer under `/api/v1` and the document says so;
-- a legacy path answers `308` to the same route under the version, query string and method
-  included, while `/api/docs`, `/health` and `/metrics` are not redirected;
-- the URL major and the contract's major are the same number.
+- a canonical `/api/v1` route answers and is listed in the OpenAPI contract;
+- an unsupported version returns `400 UNSUPPORTED_API_VERSION` without redirecting;
+- both kinds of legacy paths keep the query on `GET` and the method and body on `POST`
+  after following `308`;
+- operational and Swagger paths still answer without versioning, and missing routes
+  inside `v1` still return `404`;
+- the URL major and OpenAPI contract major agree.

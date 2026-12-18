@@ -3,9 +3,7 @@
  * legacy surface that redirects into it.
  *
  * Until this change the API's routes sat at the root (`/vehicles`, `/auth/login`). A
- * version cannot be added to a path later without either breaking every client or
- * pretending the old path was always versioned, so the surface moves once, now, while the
- * only clients are this repository's own web tier and its test suites.
+ * versioned path is now canonical; legacy paths still point to the same contract.
  *
  * Two routes stay outside the version, and the reason is operational rather than cosmetic:
  * `/health` is what a load balancer and the container healthcheck poll, and `/metrics` is
@@ -25,41 +23,66 @@ export const API_URL_VERSION = 'v1';
 /** The segment the versioned surface lives under, without slashes: `api/v1`. */
 export const API_PREFIX = `api/${API_URL_VERSION}`;
 
-/** The pre-versioning segment, which now redirects. */
-export const LEGACY_API_PREFIX = 'api';
+/** Keep unversioned callers on their original contract when a future major ships. */
+const LEGACY_TARGET_PREFIX = 'api/v1';
 
 /** Routes served outside the versioned surface, by path without a leading slash. */
 export const UNVERSIONED_ROUTES: readonly string[] = ['health', 'health/live', 'metrics'];
 
-/** The documentation routes under `/api`, which are not versioned and not redirected. */
-const DOCS_SEGMENTS: readonly string[] = ['docs'];
+/** Root-level route families served before WP63, from the pre-versioned controllers. */
+const LEGACY_ROOT_SEGMENTS: ReadonlySet<string> = new Set([
+  'accounts',
+  'admin',
+  'auth',
+  'builds',
+  'contact',
+  'currencies',
+  'media',
+  'push',
+  'search',
+  'studio',
+  'users',
+  'vdv',
+  'vehicles',
+]);
+
+/** A first segment beginning with `v` and a digit is reserved for explicit versions. */
+function versionSegment(segment: string): boolean {
+  try {
+    return /^v[0-9]/i.test(decodeURIComponent(segment));
+  } catch {
+    return /^v[0-9]/i.test(segment);
+  }
+}
+
+/** Recognize unknown versions before any legacy alias can redirect them into v1. */
+export function isUnsupportedApiVersion(originalUrl: string): boolean {
+  const [path] = originalUrl.split('?', 1);
+  const [, namespace, segment] = path.split('/', 3);
+  return (
+    path.startsWith('/') &&
+    namespace?.toLowerCase() === 'api' &&
+    Boolean(segment && segment !== API_URL_VERSION && versionSegment(segment))
+  );
+}
 
 /**
- * Where a legacy request must be sent, or `null` when it is not a legacy request.
- *
- * Pure and exported so the rule can be tested without an HTTP server: the redirect is the
- * one place a mistake would silently send a client to the wrong route.
- *
- * - `/api/<route>` becomes `/api/v1/<route>`, query string included.
- * - `/api` becomes `/api/v1`.
- * - `/api/v1...` is already versioned: no redirect, or every request would loop.
- * - `/api/docs...` is documentation, not the API: no redirect.
+ * Redirect the old root paths and the unversioned `/api/*` alias to v1, query intact.
+ * Explicit versions (supported or not), Swagger and operational routes never redirect.
  */
 export function legacyRedirectTarget(originalUrl: string): string | null {
-  if (!originalUrl.startsWith(`/${LEGACY_API_PREFIX}`)) return null;
+  if (!originalUrl.startsWith('/')) return null;
   const queryAt = originalUrl.indexOf('?');
   const path = queryAt === -1 ? originalUrl : originalUrl.slice(0, queryAt);
   const query = queryAt === -1 ? '' : originalUrl.slice(queryAt);
-  if (path === `/${LEGACY_API_PREFIX}` || path === `/${LEGACY_API_PREFIX}/`)
-    return `/${API_PREFIX}${query}`;
-  if (!path.startsWith(`/${LEGACY_API_PREFIX}/`)) return null;
-  const rest = path.slice(LEGACY_API_PREFIX.length + 2);
-  const [segment] = rest.split('/');
-  if (segment === 'v1') return null;
-  // `docs` covers /api/docs, /api/docs-json and /api/docs-yaml: the documentation of every
-  // version, which cannot belong to one of them.
-  if (DOCS_SEGMENTS.some((docs) => segment.startsWith(docs))) return null;
-  return `/${API_PREFIX}/${rest}${query}`;
+  const [, namespace, segment] = path.split('/', 3);
+  if (namespace.toLowerCase() === 'api') {
+    if (!segment) return path.length <= 5 ? `/${LEGACY_TARGET_PREFIX}${query}` : null;
+    if (versionSegment(segment) || segment.toLowerCase().startsWith('docs')) return null;
+    return `/${LEGACY_TARGET_PREFIX}${path.slice('/api'.length)}${query}`;
+  }
+  if (!LEGACY_ROOT_SEGMENTS.has(namespace.toLowerCase())) return null;
+  return `/${LEGACY_TARGET_PREFIX}${path}${query}`;
 }
 
 /**

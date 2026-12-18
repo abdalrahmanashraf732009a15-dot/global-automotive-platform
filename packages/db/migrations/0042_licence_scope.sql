@@ -144,7 +144,7 @@ BEGIN
     RAISE EXCEPTION '% row needs a % licence, but licence % is not one', TG_TABLE_NAME, required, NEW.license_id
       USING ERRCODE = 'check_violation';
   END IF;
-  IF NEW.status = 'published' AND NOT license_is_approved(NEW.license_id) THEN
+  IF NEW.status = 'published' AND NOT public.license_is_approved(NEW.license_id) THEN
     RAISE EXCEPTION '% row cannot be published: licence % is missing or not approved', TG_TABLE_NAME, NEW.license_id
       USING ERRCODE = 'check_violation';
   END IF;
@@ -236,7 +236,7 @@ END $$;
 CREATE OR REPLACE FUNCTION license_guard() RETURNS trigger
 LANGUAGE plpgsql SET search_path = pg_catalog, pg_temp AS $$
 BEGIN
-  IF NEW.status = 'published' AND NOT license_is_approved(NEW.license_id) THEN
+  IF NEW.status = 'published' AND NOT public.license_is_approved(NEW.license_id) THEN
     RAISE EXCEPTION '% row cannot be published: licence % is missing or not approved', TG_TABLE_NAME, NEW.license_id
       USING ERRCODE = 'check_violation';
   END IF;

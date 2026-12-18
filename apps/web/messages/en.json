@@ -272,8 +272,7 @@
       "lang": "EN",
       "newProject": "New Project",
       "example": "Example data",
-      "community": "Community",
-      "tagline": "VISION"
+      "community": "Community"
     },
     "stage": {
       "zoomIn": "Zoom in",
@@ -715,8 +714,7 @@
       "login": "Log In",
       "signup": "Sign Up",
       "search": "Search",
-      "community": "Community",
-      "tagline": "VISION"
+      "community": "Community"
     },
     "langShort": "EN",
     "langLabel": "Switch to Arabic",

@@ -445,3 +445,10 @@ judgements existed, and they say so (`"stock": "not-recorded"`, `"realistic": "n
 sentence in each note). They are reviews of print/scale kits that are already rejected, so nothing
 turns on them, and the gate treats them as incomplete rather than as passes. A new review has to
 record both judgements before its model can be accepted.
+
+**Where the platform name still lives (order 068 §15).** The order refuses "Global Automotive
+Platform" in the header and the footer. Both are now VISION only: the header lockup renders the
+mark with no tagline element, and the footer carries none. The string remains in places the order
+does not name, and they are left as they are so a reviewer is not surprised by them: `README.md`,
+`apps/api/openapi.json` (the API title), the DBML/schema documents, and the archived CI and
+Lighthouse logs under `docs/evidence/`. None of them is rendered on a page.

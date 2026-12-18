@@ -7,7 +7,7 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 
 const GLASS_NAME = /glass|windscreen|windshield|window|screen|optic/i;
 const LAMP_NAME = /light|lamp|emissive/i;
-const NEVER = /\b(?:shadow|ground|plane|floor|tyre|tire|rubber|brake|disc|caliper|plate|badge|logo|decal|chrome|interior|seat|leather|dash|stitch|fabric|carpet)/;
+const NEVER = /(?:^|[^a-z])(?:shadow|ground|plane|floor|tyre|tire|rubber|brake|disc|caliper|plate|badge|logo|decal|chrome|interior|seat|leather|dash|stitch|fabric|carpet)/;
 const ALWAYS = /body|paint|shell/;
 
 function role(name, base, alphaMode, alpha, emissive, map) {

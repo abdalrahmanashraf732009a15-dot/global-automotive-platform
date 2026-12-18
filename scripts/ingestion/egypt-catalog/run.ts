@@ -128,7 +128,7 @@ export async function run(): Promise<BrandRun[]> {
   const results: BrandRun[] = [];
   const robotsCache = new Map<string, { text: string | null; error?: string }>();
   mkdirSync(join(CACHE, 'candidates'), { recursive: true });
-  const archive = process.env.EGYPT_SNAPSHOT_ARCHIVE;
+  const archive = snapshotArchive();
   if (!archive) {
     console.error(
       'run: set EGYPT_SNAPSHOT_ARCHIVE to a directory outside this repository. Page text does ' +
@@ -300,6 +300,11 @@ export async function run(): Promise<BrandRun[]> {
   return results;
 }
 
+/** The directory the page text goes to. Never the repository: order 066. */
+function snapshotArchive(): string | undefined {
+  return process.env.EGYPT_SNAPSHOT_ARCHIVE;
+}
+
 async function main(): Promise<void> {
   const results = await run();
   for (const row of results) {
@@ -324,7 +329,12 @@ async function main(): Promise<void> {
       `${results.filter((r) => r.outcome === 'failed').length} failed, ` +
       `${results.filter((r) => r.outcome === 'not-attempted').length} with no page`,
   );
-  console.log(`snapshots: ${readdirSync(archive).length} files in ${archive} (outside the tree)`);
+  const archive = snapshotArchive();
+  console.log(
+    archive
+      ? `snapshots: ${readdirSync(archive).length} files in ${archive} (outside the tree)`
+      : 'snapshots: none written — EGYPT_SNAPSHOT_ARCHIVE is not set',
+  );
 }
 
 if (process.argv[1] && process.argv[1].endsWith('run.ts')) {

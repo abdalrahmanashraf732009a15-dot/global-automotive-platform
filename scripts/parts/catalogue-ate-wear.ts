@@ -452,6 +452,14 @@ export function wearClaims(rows: readonly WearRow[]): FeedClaim[] {
       sourceKey: ATE_WEAR_PARTS.key,
       sourceUrl: pageUrl(row.printedPage),
       fetchedAt: ATE_WEAR_PARTS.retrievedAt,
+      ...(dated && year < row.modelYearFrom
+        ? {
+            year_conflict: true as const,
+            year_conflict_reason:
+              `the row prints ${year}, the model series starts ${row.modelYearFrom}` +
+              ` (printed page ${row.printedPage})`,
+          }
+        : {}),
     } satisfies FeedClaim;
   });
   built.sort(

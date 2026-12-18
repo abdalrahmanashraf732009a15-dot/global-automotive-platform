@@ -96,6 +96,23 @@ describe('reading the ATE wear-parts catalogue', () => {
     );
   });
 
+  it('flags a claim whose row year starts before the model series, instead of moving the year', () => {
+    // Same rows, but the header says the series starts in 2020 and the rows print 2015 and 2016.
+    // The catalogue states both, so the claim keeps the year the row prints and carries the conflict.
+    const claims = wearClaims(parseWear(onPage(page.replace('(12-)', '(20-)'))).rows);
+    assert.deepEqual(
+      claims.map((claim) => [claim.sku, claim.modelYear, claim.year_conflict === true]),
+      [
+        ['ATE-13.0460-7294.2', 2015, true],
+        ['ATE-24.0110-0356.1', 2016, true],
+      ],
+    );
+    assert.match(
+      claims[0]!.year_conflict_reason ?? '',
+      /the row prints 2015, the model series starts 2020 \(printed page \d+\)/,
+    );
+  });
+
   it('reads a make printed on its own line, and counts a make it does not know', () => {
     const parsed = parseWear(
       onPage(

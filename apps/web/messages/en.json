@@ -298,7 +298,6 @@
       "lang": "EN",
       "newProject": "New Project",
       "example": "Example data",
-      "tagline": "Global Automotive Platform",
       "community": "Community"
     },
     "stage": {
@@ -741,7 +740,6 @@
       "login": "Log In",
       "signup": "Sign Up",
       "search": "Search",
-      "tagline": "Global Automotive Platform",
       "community": "Community"
     },
     "langShort": "EN",

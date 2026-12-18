@@ -97,7 +97,6 @@ type Messages = {
       login: string;
       signup: string;
       search: string;
-      tagline: string;
       menu: string;
     };
     langShort: string;
@@ -171,9 +170,11 @@ export default async function LocaleLayout({
           <header className="top">
             <div className="wrap inner">
               <Link prefetch={false} className="brand" href={`/${locale}`}>
+                {/* Order 068 §15: the lockup is the VISION mark and nothing else. The
+                    "Global Automotive Platform" subtitle that sat here is removed, not
+                    restyled: the order names the header and the footer. */}
                 <span className="brand-lock">
                   <BrandMark />
-                  <span className="brand-tag">{w.nav.tagline}</span>
                 </span>
                 <span className="sr-only"> — {m.brand}</span>
               </Link>

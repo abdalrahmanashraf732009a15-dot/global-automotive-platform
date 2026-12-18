@@ -1,0 +1,87 @@
+{
+  "brand": "Genesis",
+  "manufacturer": "Hyundai",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "GV60",
+      "slug": "genesis-gv60",
+      "body_style": null,
+      "source_id": "genesis-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 509
+    },
+    {
+      "name": "G80",
+      "slug": "genesis-g80",
+      "body_style": null,
+      "source_id": "genesis-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 513
+    },
+    {
+      "name": "GV70",
+      "slug": "genesis-gv70",
+      "body_style": null,
+      "source_id": "genesis-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 517
+    },
+    {
+      "name": "ELECTRIFIED G80",
+      "slug": "genesis-electrified-g80",
+      "body_style": null,
+      "source_id": "genesis-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 351
+    },
+    {
+      "name": "G70",
+      "slug": "genesis-g70",
+      "body_style": null,
+      "source_id": "genesis-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 1
+    },
+    {
+      "name": "G90",
+      "slug": "genesis-g90",
+      "body_style": null,
+      "source_id": "genesis-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 1
+    },
+    {
+      "name": "G70 SHOOTING BRAKE",
+      "slug": "genesis-g70-shooting-brake",
+      "body_style": null,
+      "source_id": "genesis-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 73
+    },
+    {
+      "name": "GV80",
+      "slug": "genesis-gv80",
+      "body_style": null,
+      "source_id": "genesis-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 1
+    },
+    {
+      "name": "ELECTRIFIED GV70",
+      "slug": "genesis-electrified-gv70",
+      "body_style": null,
+      "source_id": "genesis-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 358
+    },
+    {
+      "name": "GV80 Coupe",
+      "slug": "genesis-gv80-coupe",
+      "body_style": null,
+      "source_id": "genesis-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 99
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "brand": "BAIC",
+  "manufacturer": "BAIC",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "BJ30",
+      "slug": "baic-bj30",
+      "body_style": null,
+      "source_id": "baic-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 42
+    },
+    {
+      "name": "BJ60",
+      "slug": "baic-bj60",
+      "body_style": null,
+      "source_id": "baic-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 44
+    },
+    {
+      "name": "BJ80",
+      "slug": "baic-bj80",
+      "body_style": null,
+      "source_id": "baic-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 46
+    },
+    {
+      "name": "BJ40 PLUS",
+      "slug": "baic-bj40-plus",
+      "body_style": null,
+      "source_id": "baic-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 48
+    },
+    {
+      "name": "ALL NEW X7",
+      "slug": "baic-all-new-x7",
+      "body_style": null,
+      "source_id": "baic-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 51
+    },
+    {
+      "name": "X55 II",
+      "slug": "baic-x55-ii",
+      "body_style": null,
+      "source_id": "baic-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 53
+    },
+    {
+      "name": "X55e",
+      "slug": "baic-x55e",
+      "body_style": null,
+      "source_id": "baic-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 55
+    },
+    {
+      "name": "U5 PLUS",
+      "slug": "baic-u5-plus",
+      "body_style": null,
+      "source_id": "baic-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 58
+    },
+    {
+      "name": "EU5",
+      "slug": "baic-eu5",
+      "body_style": null,
+      "source_id": "baic-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 61
+    },
+    {
+      "name": "X35",
+      "slug": "baic-x35",
+      "body_style": null,
+      "source_id": "baic-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 77
+    }
+  ]
+}

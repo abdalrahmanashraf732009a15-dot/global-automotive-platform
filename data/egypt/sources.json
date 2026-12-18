@@ -1,0 +1,1668 @@
+{
+  "retrieved_at": "2026-12-16",
+  "market": {
+    "code": "EG",
+    "name": "Egypt"
+  },
+  "sources": [
+    {
+      "id": "alfa-romeo-eg",
+      "brand": "Alfa Romeo",
+      "manufacturer": "Stellantis",
+      "url": "https://www.alfaromeo.com.eg/",
+      "page_title": "home",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "c27133170afa60b58385d5ec29c518504016eb342b74d3d808c661d1cba1d582",
+        "bytes": 1548,
+        "lines": 102,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "audi-eg",
+      "brand": "Audi",
+      "manufacturer": "Volkswagen Group",
+      "url": "https://www.audi-eg.com/en/models/",
+      "page_title": "Models > Home",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "1c3c3e94b61c29f12471e0699316ae16accb6db857f68c119e44d5d9ed813ddd",
+        "bytes": 2096,
+        "lines": 44,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "baic-eg",
+      "brand": "BAIC",
+      "manufacturer": "BAIC",
+      "url": "https://www.baic-egypt.com/",
+      "page_title": "BAIC EGYPT",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "6840c5db12a4fc4880b4b0c3e6d090d9a3a368aa6d1d156bf679369e600d18aa",
+        "bytes": 5307,
+        "lines": 595,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "bestune-eg",
+      "brand": "Bestune",
+      "manufacturer": "FAW",
+      "url": "https://www.bestune-egypt.com/",
+      "page_title": "BESTUNE VEHICLE",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "2db8955644290d9e143534a71a6fb79cf910f3ee8fb85e0cdc75f603162c4dda",
+        "bytes": 544,
+        "lines": 26,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "bmw-eg",
+      "brand": "BMW",
+      "manufacturer": "BMW",
+      "url": "https://www.bmw-egypt.com/en/all-models.html",
+      "page_title": "Discover all BMW models | BMW-egypt.com",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "363d218d9cb9dbba4b55e28dcedbfe94965517eecba5d505ae8691855b5609b3",
+        "bytes": 38973,
+        "lines": 230,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "byd-eg",
+      "brand": "BYD",
+      "manufacturer": "BYD",
+      "url": "https://www.byd-egypt.com/",
+      "page_title": "Electric Cars, Sedans and SUVs I BYD Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "cd02daaa9910ff0fb31c8073952a5c1f7326d0cb3f99c53b06b2bb2384663a4d",
+        "bytes": 3491,
+        "lines": 180,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "cadillac-eg",
+      "brand": "Cadillac",
+      "manufacturer": "General Motors",
+      "url": "https://www.cadillacarabia.com/eg-en/",
+      "page_title": "Luxury Cadillac Sedans, SUVs, & Electric Cars | Cadillac Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "52073232c3268b5e9a26e4ee2d92f865780f6c7c949820008bf2a72a2e4ebaa6",
+        "bytes": 514,
+        "lines": 8,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "changan-eg",
+      "brand": "Changan",
+      "manufacturer": "Changan",
+      "url": "https://changan.com.eg/en/landing/",
+      "page_title": "Changan Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "f977dc61a657e0dbe1e9c2895b1ebebb7040f040474ea165a6cc67b34dc92645",
+        "bytes": 3224,
+        "lines": 120,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "chery-arrizo-5-eg",
+      "brand": "Chery",
+      "manufacturer": "Chery",
+      "url": "https://www.chery-eg.com/en/car/arrizo-5",
+      "page_title": "Arrizo 5 | Chery Egypt | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "1efd4abecdfd03630593e4f68bc7b76d4f1579e8ec8d5aab1dfa3daf68f79c4f",
+        "bytes": 6380,
+        "lines": 170,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "chery-arrizo-6-gt-eg",
+      "brand": "Chery",
+      "manufacturer": "Chery",
+      "url": "https://www.chery-eg.com/en/car/arrizo-6-gt",
+      "page_title": "Arrizo 6 GT | Chery Egypt | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "651d8fe8f201bf0ca22310565f2a5ce514cc81e2514b91c4736a1da90ea2b5ee",
+        "bytes": 6766,
+        "lines": 182,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "chery-arrizo-8-eg",
+      "brand": "Chery",
+      "manufacturer": "Chery",
+      "url": "https://www.chery-eg.com/en/car/arrizo-8",
+      "page_title": "Arrizo 8 | Chery Egypt | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "a2d40b62ef8edaea0fd8e811a653171bd38e057c54582887ee98eda2621d9704",
+        "bytes": 7141,
+        "lines": 188,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "chery-tiggo-4-pro-eg",
+      "brand": "Chery",
+      "manufacturer": "Chery",
+      "url": "https://www.chery-eg.com/en/car/tiggo-4-pro",
+      "page_title": "Tiggo 4 Pro | Chery Egypt | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "a82453380f9fc5740630125580f9db3a77d1d63e00862cc4ef62741f8995ab53",
+        "bytes": 5074,
+        "lines": 136,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "chery-tiggo-7-pro-max-eg",
+      "brand": "Chery",
+      "manufacturer": "Chery",
+      "url": "https://www.chery-eg.com/en/car/tiggo-7-pro-max",
+      "page_title": "Tiggo 7 Pro Max | Chery Egypt | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "6acfb8c8f397601671e50cf3543fd10e7f537bd6fd8ed0c85207c03b3f35eae6",
+        "bytes": 6779,
+        "lines": 200,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "chery-tiggo-8-eg",
+      "brand": "Chery",
+      "manufacturer": "Chery",
+      "url": "https://www.chery-eg.com/en/car/tiggo-8",
+      "page_title": "Tiggo 8 | Chery Egypt | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "39e8c855f325056cd3587cbb1c65f7d8ebd49a947f040830e5b5df36e2a58ee1",
+        "bytes": 5848,
+        "lines": 210,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "chevrolet-eg",
+      "brand": "Chevrolet",
+      "manufacturer": "General Motors",
+      "url": "https://www.chevroletarabia.com/eg-en/cars.html",
+      "page_title": "Chevrolet 2026 Latest Cars, Vans & Trucks | Chevrolet Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "d7d4f9498341da32c5ec07ccf57bf916d1308b8cb72746bfa3195d04b91b1dd4",
+        "bytes": 6066,
+        "lines": 80,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "chrysler-eg",
+      "brand": "Chrysler",
+      "manufacturer": "Stellantis",
+      "url": "http://www.chryslergroupegypt.com/",
+      "page_title": "DaimlerChrysler Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "1a06a36d2b145177230891562d2c2dc73e68144cacef28dd30afe3aa589a89ed",
+        "bytes": 170,
+        "lines": 2,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "citroen-eg",
+      "brand": "Citroen",
+      "manufacturer": "Stellantis",
+      "url": "https://www.citroen-eg.com/",
+      "page_title": "index",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "538aa70abad3b187ca3dda9e5db36fa6318a83579b7d1dcbf6ff650b4d25ee2f",
+        "bytes": 184,
+        "lines": 23,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "dfsk-eg",
+      "brand": "DFSK",
+      "manufacturer": "Seres",
+      "url": "https://www.dfskegypt.com/models",
+      "page_title": "DFSK Models in Egypt - El Tarek Automotive Lineup | DFSK Egypt - El Tarek Automotive",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "1c174def98b965ef218b93cedab3ac867923bd74554b802389aacc6ed8f135b1",
+        "bytes": 967,
+        "lines": 47,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "dodge-eg",
+      "brand": "Dodge",
+      "manufacturer": "Stellantis",
+      "url": "http://www.dodge.com.eg/",
+      "page_title": "Official Chrysler Egypt site - Autos, Cars, Minivans, SUVs, Convertibles, Sedans, Crossovers",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "d2b2ae1003d1e5efdedc83c5ebf9d52df3567aeb392df0d9314dfe4619c05104",
+        "bytes": 592,
+        "lines": 17,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "dongfeng-eg",
+      "brand": "Dongfeng",
+      "manufacturer": "Dongfeng",
+      "url": "https://dongfeng-egypt.com/",
+      "page_title": "DONGFENG Egypt — Intelligent EV, REEV & ICE Vehicles",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "035760907b9b70260af47b1492e2e61fd45488bf11f3d07e148846c80020ee4a",
+        "bytes": 3221,
+        "lines": 113,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "exeed-eg",
+      "brand": "Exeed",
+      "manufacturer": "Chery",
+      "url": "https://digital.exeedegypt.com/",
+      "page_title": "EXEED",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "be135f89e3be714a476d3c5e41b9b85722f5afb1c872a645a67ab3ec922ec173",
+        "bytes": 3308,
+        "lines": 140,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "fiat-eg",
+      "brand": "Fiat",
+      "manufacturer": "Stellantis",
+      "url": "https://www.fiat.com.eg/en/",
+      "page_title": "Fiat Egypt Official Website - New cars, promotions and mobility",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "23390927868762775d24320ac953cca88fc26f7139f6c580128259cfd48a9a9d",
+        "bytes": 8521,
+        "lines": 48,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "ford-eg",
+      "brand": "Ford",
+      "manufacturer": "Ford",
+      "url": "https://www.fordegypt.com/",
+      "page_title": "",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "5e47d8772168b7b10768aee0265d35f94d2c7a48440745e6b3d63e0ee1a28000",
+        "bytes": 183,
+        "lines": 33,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "forthing-eg",
+      "brand": "Forthing",
+      "manufacturer": "Dongfeng",
+      "url": "https://forthing-egypt.com/",
+      "page_title": "Forthing Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "87cd2820af72cdf28be31396e08edfe1eeee4fd0d0838d80ce3b166695991821",
+        "bytes": 1981,
+        "lines": 143,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "gac-eg",
+      "brand": "GAC",
+      "manufacturer": "GAC",
+      "url": "https://gacmotoreg.com/",
+      "page_title": "GAC Cars in Egypt by Jameel Motors | GAC Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "af316847c9c7efc1ea673a2c96ba0955173899a5a6f485e67a9391e961fc63de",
+        "bytes": 3070,
+        "lines": 225,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "gac-empow-eg",
+      "brand": "GAC",
+      "manufacturer": "GAC",
+      "url": "https://gacmotoreg.com/models/empow",
+      "page_title": "GAC EMPOW 2027 | GAC Motor Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "446bda1c0a036c7664026bf5ff66014f82d4d1ce03ba9bf23dd3689383175d84",
+        "bytes": 5605,
+        "lines": 270,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "gac-emzoom-eg",
+      "brand": "GAC",
+      "manufacturer": "GAC",
+      "url": "https://gacmotoreg.com/models/emzoom",
+      "page_title": "GAC EMZOOM 2027 | GAC Motor Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "44b15722fb67c844bbb1b4833e7d02a0f2d1e07ca027845e8d08578d734cab81",
+        "bytes": 5280,
+        "lines": 261,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "gac-gs4-max-eg",
+      "brand": "GAC",
+      "manufacturer": "GAC",
+      "url": "https://gacmotoreg.com/models/gs4-max",
+      "page_title": "GAC GS4 MAX 2027 | GAC Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "2d06429374ba742b295c546b2867baefbab149aef7de069380f4054bd9dba997",
+        "bytes": 5900,
+        "lines": 270,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "geely-eg",
+      "brand": "Geely",
+      "manufacturer": "Geely",
+      "url": "https://www.geely.com.eg/",
+      "page_title": "Premium Vehicle by Geely | Comfort, Tech, Lasting Value",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "91028f816eab35288e1bf13cce9d88aadf76bdcf9c138a8ded7d2b7fddd2ce8c",
+        "bytes": 4972,
+        "lines": 140,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "genesis-eg",
+      "brand": "Genesis",
+      "manufacturer": "Hyundai",
+      "url": "https://www.genesis.com/eg/en/main.html",
+      "page_title": "GENESIS G70, G80, GV70, GV80, G90 | GENESIS Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "bcc14ba47c412982b061580a512ec813776843d8a06e6fe765ad8263a0e9eb6d",
+        "bytes": 17574,
+        "lines": 797,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "gmc-eg",
+      "brand": "GMC",
+      "manufacturer": "General Motors",
+      "url": "https://gmc-eg.com/en/",
+      "page_title": "Global Mining Company | GMC",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "5257e3fce7a559c6ab9b90aad77214b7fd38ea75a8912d007b9d542ebeb91483",
+        "bytes": 4572,
+        "lines": 79,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "haval-eg",
+      "brand": "Haval",
+      "manufacturer": "Great Wall Motor",
+      "url": "https://greatwall.eg/en/",
+      "page_title": "Haval Egypt | SUV Cars | GB Auto",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "463138ae591f983231b0a3c14aa1e0bb722481f56694dc5b12e5c57a5097aafa",
+        "bytes": 2370,
+        "lines": 100,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "honda-crv-eg",
+      "brand": "Honda",
+      "manufacturer": "Honda",
+      "url": "https://hondaegypt.com.eg/cars/crv/4",
+      "page_title": "Honda CRV | Official Honda Egypt Website",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "78930a12685c90b5fd738ca579cbaeb2c86fed8a030d0d92cd35e99be4e955cb",
+        "bytes": 1386,
+        "lines": 97,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "honda-zr-v-eg",
+      "brand": "Honda",
+      "manufacturer": "Honda",
+      "url": "https://hondaegypt.com.eg/cars/zr-v/23",
+      "page_title": "Honda ZR-V | Official Honda Egypt Website",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "30985d89ff8b8bf6147ba3ec5fa21b6dd31332d7dd75d445027855119bb272bf",
+        "bytes": 1416,
+        "lines": 96,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "hongqi-eg",
+      "brand": "Hongqi",
+      "manufacturer": "FAW",
+      "url": "https://hongqi-eg.com/en/home/",
+      "page_title": "",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "a0bcb2bd5385119084f1aff28d56ad81da271f854f65501284288e3a6fe06d16",
+        "bytes": 1134,
+        "lines": 101,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "hyundai-eg",
+      "brand": "Hyundai",
+      "manufacturer": "Hyundai",
+      "url": "https://hyundai-egypt.net/hyundai-models/",
+      "page_title": "Models - Hyundai",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "c21b1f322fd32c22c6d606f7baca549b8614b0eaabefc5a97580d417658015ae",
+        "bytes": 1337,
+        "lines": 96,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "jac-eg",
+      "brand": "JAC",
+      "manufacturer": "JAC",
+      "url": "https://jac-egypt.com/",
+      "page_title": "JAC",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "640cb848701b81c4cd16a590b97606093e1242bfed6e7df44e63f741484c0578",
+        "bytes": 3792,
+        "lines": 112,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "jaecoo-eg",
+      "brand": "JAECOO",
+      "manufacturer": "Chery",
+      "url": "https://omodajaecooeg.com/",
+      "page_title": "OMODA & JAECOO Egypt | JAECOO SUVs, Showrooms & Test Drives",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "22d88f58dfa717df6e6f6cb80cfc811c7694abd2316b593c8f1b35ed8b74c289",
+        "bytes": 5679,
+        "lines": 209,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "jaguar-eg",
+      "brand": "Jaguar",
+      "manufacturer": "JLR",
+      "url": "https://www.jaguar-egypt.com/en/jaguar-range/overview",
+      "page_title": "Jaguar Luxury Sport Cars and SUV Models | Jaguar MENA | Jaguar Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "d19f94b0c9c41c65de7086ec3ad8941b7412142aab3e9a887459ad93048e9e52",
+        "bytes": 7632,
+        "lines": 401,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "jeep-eg",
+      "brand": "Jeep",
+      "manufacturer": "Stellantis",
+      "url": "https://www.jeep.com/eg/en/",
+      "page_title": "Jeep® SUVs & Crossovers - Official Jeep Site",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "a134a406d27086f1855463e06d5299db524f20f8045d8fd2c310c00867f3e950",
+        "bytes": 780,
+        "lines": 24,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "jetour-dashing-eg",
+      "brand": "Jetour",
+      "manufacturer": "Chery",
+      "url": "https://jetouregypt.com/models/dashing/",
+      "page_title": "Jetour Egypt | Vehicle Models",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "c23814b1ca19c370cbefba6349a659a83567861eced260b6d6960bf631f1ef01",
+        "bytes": 2767,
+        "lines": 134,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "jetour-eg",
+      "brand": "Jetour",
+      "manufacturer": "Chery",
+      "url": "https://www.jetouregypt.com/",
+      "page_title": "Jetour Egypt | Home Page",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "7b000da178cb961b04ec5ae1e803f8c52281367514200fc145cd5bd29b3464d9",
+        "bytes": 921,
+        "lines": 69,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "jetour-x70-eg",
+      "brand": "Jetour",
+      "manufacturer": "Chery",
+      "url": "https://jetouregypt.com/models/x70/",
+      "page_title": "Jetour Egypt | Vehicle Models",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "97f0321ecad3104c3b7bd40830ae56dc76e0ff2cff869d325eb0b9d1335373a0",
+        "bytes": 2575,
+        "lines": 132,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "jetour-x70plus-eg",
+      "brand": "Jetour",
+      "manufacturer": "Chery",
+      "url": "https://jetouregypt.com/models/x70plus/",
+      "page_title": "Jeotur Egypt | x70 plus",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "f6a225df89e88fc11f9cfa411c0de2367d3db204873df59f77b95aec938f06e5",
+        "bytes": 1731,
+        "lines": 172,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "kaiyi-eg",
+      "brand": "Kaiyi",
+      "manufacturer": "Kaiyi",
+      "url": "https://kaiyimotorsegypt.com/",
+      "page_title": "Home - Kaiyi Motors Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "dce9d18086852cdc6db304588cf20c13a544b08319215e40730c80431be0a2a1",
+        "bytes": 12826,
+        "lines": 492,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "kgm-eg",
+      "brand": "KGM",
+      "manufacturer": "KG Mobility",
+      "url": "https://www.kgmegypt.com/",
+      "page_title": "KGM Egypt, Tivoli Vehicles 4x4 | KGMegypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "d32625f72cc152d22ee1575c3a1d78f7378e5d57b337eacb68885554926eed41",
+        "bytes": 6790,
+        "lines": 169,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "kia-eg",
+      "brand": "Kia",
+      "manufacturer": "Kia",
+      "url": "https://www.kia.com.eg/",
+      "page_title": "Kia Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "7777b39b3d723b8d65fb21fb216b3a8dfd71f83210aa11c643fb3cdfd9ee8901",
+        "bytes": 4450,
+        "lines": 299,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "land-rover-eg",
+      "brand": "Land Rover",
+      "manufacturer": "JLR",
+      "url": "https://www.landrover-egypt.com/en/our-vehicles",
+      "page_title": "Explore Our Cars | Land Rover Models | Land Rover Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "35e9eafe12096b3bbb357959949167cd8101b4380eb2ccf63a53e6b570fc2e2e",
+        "bytes": 14675,
+        "lines": 700,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "lexus-eg",
+      "brand": "Lexus",
+      "manufacturer": "Toyota",
+      "url": "https://www.lexus.com.eg/en",
+      "page_title": "Lexus",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "62c3a7ac55e7c00a5a8500267dd8d89fba6c9aa74341b2a5349f136f2be68eb8",
+        "bytes": 946,
+        "lines": 32,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "mercedes-benz-saloon-eg",
+      "brand": "Mercedes-Benz",
+      "manufacturer": "Mercedes-Benz",
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon.html",
+      "page_title": "Saloon cars | Mercedes-Benz",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "ecafdecddcc9c9591b6152ae832f09597f7adcc039d02752339f5a4a1717e312",
+        "bytes": 5428,
+        "lines": 110,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "mercedes-benz-suv-eg",
+      "brand": "Mercedes-Benz",
+      "manufacturer": "Mercedes-Benz",
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv.html",
+      "page_title": "SUV cars | Mercedes-Benz",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "94fb878cebdfcaa0eab7a3b80043f593260844f4f09df2bf9fb54fbd4cde0ead",
+        "bytes": 8012,
+        "lines": 186,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "mg-eg",
+      "brand": "MG",
+      "manufacturer": "SAIC",
+      "url": "https://www.mgmotor.com.eg/buying-guide/",
+      "page_title": "Buying Guide | MG Motors in Egypt - MG",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "627282bbc405acf91f971c4c11944ce13ce0b124a448ff44b7a44695392cb487",
+        "bytes": 3947,
+        "lines": 323,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "mitsubishi-eg",
+      "brand": "Mitsubishi",
+      "manufacturer": "Mitsubishi",
+      "url": "https://www.mitsubishimotors-eg.com/en/cars",
+      "page_title": "New Cars | Explore Our Range | Mitsubishi Motors Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "225edf2fa7b4ea8263cfddfd301409faa8489fbad4810529812dff99d9219ca9",
+        "bytes": 2555,
+        "lines": 135,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "nissan-eg",
+      "brand": "Nissan",
+      "manufacturer": "Nissan",
+      "url": "https://en.nissan.com.eg/vehicles/new.html",
+      "page_title": "New Vehicles & Latest Models prices | Nissan Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "90be557344279141886e1e1cf15e688346f0ebbc7d1375b08933bcb5c119596f",
+        "bytes": 3948,
+        "lines": 188,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "omoda-eg",
+      "brand": "OMODA",
+      "manufacturer": "Chery",
+      "url": "https://omodajaecooeg.com/",
+      "page_title": "OMODA & JAECOO Egypt | JAECOO SUVs, Showrooms & Test Drives",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "22d88f58dfa717df6e6f6cb80cfc811c7694abd2316b593c8f1b35ed8b74c289",
+        "bytes": 5679,
+        "lines": 209,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "peugeot-eg",
+      "brand": "Peugeot",
+      "manufacturer": "Stellantis",
+      "url": "https://www.peugeot-eg.com/en/help-me-choose/peugeot-range.html",
+      "page_title": "Peugeot Range",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "4e677a1502e3448ff46c2ef07747d2bffc4be2b8a4f250b871c600e5c93762a8",
+        "bytes": 5505,
+        "lines": 247,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "porsche-eg",
+      "brand": "Porsche",
+      "manufacturer": "Volkswagen Group",
+      "url": "https://www.porsche.com/middle-east/_egypt_/models/",
+      "page_title": "Model Overview and Configurator | Porsche Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "a5cee307e847add04e91ce6ead45d6411fc2e7ac092311145f8968a49ade51eb",
+        "bytes": 29979,
+        "lines": 1002,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "renault-eg",
+      "brand": "Renault",
+      "manufacturer": "Renault Group",
+      "url": "https://www.renault.com.eg/",
+      "page_title": "Best French cars in Egypt | Renault Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "40562af966f80ea451c30c411b6d8173ce7e0f297fd1271d478387c351988552",
+        "bytes": 1518,
+        "lines": 92,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "seat-eg",
+      "brand": "Seat",
+      "manufacturer": "Volkswagen Group",
+      "url": "https://www.seat.eg/seat-cars/new-cars-vehicles",
+      "page_title": "SEAT model range overview – Discover all our new cars here | SEAT",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "2c48b04237186144f07ff04013bec7e545094782536e49fb3c2f370f6802ae81",
+        "bytes": 11599,
+        "lines": 167,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "skoda-eg",
+      "brand": "Skoda",
+      "manufacturer": "Volkswagen Group",
+      "url": "https://www.skoda-egypt.com/",
+      "page_title": "Homepage",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "d0542e2ea2fe914b13df91e916773ef5457abd58aabc64efb4215ef6ac1e7dc3",
+        "bytes": 3667,
+        "lines": 75,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "soueast-eg",
+      "brand": "SOUEAST",
+      "manufacturer": "Soueast",
+      "url": "https://www.soueast-egypt.com/",
+      "page_title": "Soueast Egypt | Official Cars Website",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "4461045dfee9ea4874ee2a8b21929ad93d2a9f0d17fbb7261abd32175c776f06",
+        "bytes": 5864,
+        "lines": 111,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "suzuki-eg",
+      "brand": "Suzuki",
+      "manufacturer": "Suzuki",
+      "url": "https://suzukiegypt.net/passenger/",
+      "page_title": "Passenger – Suzuki Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "574c710ffd050b63b3e3fe854d20b5f421c3f6fae08370d9c5029271c3462eb3",
+        "bytes": 2711,
+        "lines": 232,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "swm-eg",
+      "brand": "SWM",
+      "manufacturer": "Shineray",
+      "url": "https://shinerayegypt.com/?lang=en",
+      "page_title": "Home | Shinary",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "7c494753e81539b1854e59cc4a883cb8892cb0c8c67d15e78fb7c0d087d716f8",
+        "bytes": 3343,
+        "lines": 174,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-ace-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-ace",
+      "page_title": "Toyota HiAce | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "a41ba89a440e86efe3ebbe0b34d131e2fdfb85c84be73fefd08ca3ae464f1c93",
+        "bytes": 242,
+        "lines": 26,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-b-z-4-x-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-b-z-4-x",
+      "page_title": "",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "8f7100807667958baf4ab9ffb4a6e2b71763dbad255edfc59658ba79ccaaa695",
+        "bytes": 191,
+        "lines": 25,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-camry-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-camry",
+      "page_title": "Toyota Camry",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "4d2e1820c4934678ba39f111d35c6ab73dfc604650dd25a09aa16a3a7b888309",
+        "bytes": 214,
+        "lines": 26,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-coaster-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-coaster",
+      "page_title": "Toyota Coaster | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "a03b0ad51246654de7fff387af058bc5049a2e0a40fb02fb0f5dd6922aae6149",
+        "bytes": 250,
+        "lines": 26,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-corolla-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/corolla",
+      "page_title": "Toyota Corolla 2026",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "ae1a69a59b7a6a67b2c29b73e0134e18e61b54816e9054909a903d19adb50e73",
+        "bytes": 223,
+        "lines": 26,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-corolla-hybrid-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-corolla-hybrid",
+      "page_title": "Toyota Corolla Hybrid | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "ced6f3de5134078348b360647a778aeb764a2e2d76438264c880e48d34ee2e65",
+        "bytes": 271,
+        "lines": 26,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-fortuner-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-fortuner",
+      "page_title": "2026Toyota Fortuner | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "f425c3f70d0215a5fc548950021ffc79850bf827f1f0e62aea520ae119c6c578",
+        "bytes": 261,
+        "lines": 26,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-hiace-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-hiace",
+      "page_title": "Toyota HiACE | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "30fce4b5964739fe452edc7e7901f2cdfd63d88a01cc8093222c92281662599f",
+        "bytes": 244,
+        "lines": 26,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-hilux-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-hilux",
+      "page_title": "Toyota Hilux | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "31d7ef7ddeed6db936bcf93f05815b45abc110fdeb05d3fc177fcabeab589a6c",
+        "bytes": 244,
+        "lines": 26,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-landcruiser-prado-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-landcruiser-prado",
+      "page_title": "Land Cruiser Prado - Reach the unreachable | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "1ece97d558e7bdc5f3fcc9a4fa8ec3ea7453cf3005ad78c6483154ea7d560e39",
+        "bytes": 316,
+        "lines": 26,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-rav4-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/toyota-rav4",
+      "page_title": "Toyota RAV4 | Toyota Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "77171e604d9c909934786d4ff8cc6e6e9cce73498f27843fc9c84b38404aeef1",
+        "bytes": 241,
+        "lines": 26,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "toyota-urban-cruiser-eg",
+      "brand": "Toyota",
+      "manufacturer": "Toyota",
+      "url": "https://toyota.com.eg/en/models/urban-cruiser",
+      "page_title": "",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "f16c217bf16806bcd2758e3a7b0186161179dc3d94bc6f4171a13bf8a4ba0bd0",
+        "bytes": 190,
+        "lines": 25,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "volkswagen-eg",
+      "brand": "Volkswagen",
+      "manufacturer": "Volkswagen Group",
+      "url": "https://www.vw-eg.com/Volkswage-car-models/",
+      "page_title": "Volkswagen | Car Models",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "a8996c572487f0805a9732739f40d3295106ace7c267a08a3027d4b1fe10f93e",
+        "bytes": 1249,
+        "lines": 52,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "volvo-eg",
+      "brand": "Volvo",
+      "manufacturer": "Geely Holding",
+      "url": "https://www.volvocars.com/en-eg/",
+      "page_title": "Egypt | Volvo Cars",
+      "retrieved_at": "2026-12-16",
+      "transport": "agent-fetch",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "eb378a9bcda30a508999041a656a201b9dbca20b2ca07bfc9b0f782eb91d5fcb",
+        "bytes": 1979,
+        "lines": 43,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "xpeng-eg",
+      "brand": "XPeng",
+      "manufacturer": "XPeng",
+      "url": "https://www.xpeng.com/region/eg",
+      "page_title": "XPENG - Official Website | XPENG Motors – XPENG",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "0a19d5fba7995955b93818eef295c5110196b310b87c476a66c2ea1e83519f0e",
+        "bytes": 1159,
+        "lines": 57,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    },
+    {
+      "id": "zeekr-eg",
+      "brand": "ZEEKR",
+      "manufacturer": "Geely",
+      "url": "https://www.zeekrlife.com/en-eg/",
+      "page_title": "ZEEKR Official Website | ZEEKR Egypt",
+      "retrieved_at": "2026-12-16",
+      "transport": "direct-http",
+      "terms": {
+        "reading": "proprietary-source",
+        "checked_at": "2026-12-16",
+        "note": "The page is a dealer or manufacturer publication with no licence granting reuse. Only the model name the page prints and the fact that the model is sold in Egypt are recorded; no text, image or logo is copied. Same licence reading as the seed sources (packages/db/seed/vehicles.json)."
+      },
+      "evidence": {
+        "sha256": "35057198b70b9fceb69885b4298f461ea57ed51f27707872d7ea4c6ed8ed36e9",
+        "bytes": 1692,
+        "lines": 119,
+        "media_type": "text/plain",
+        "note": "The page text this row was read from is kept outside the repository. The hash identifies the exact file that was read; it is not in the tree."
+      }
+    }
+  ]
+}

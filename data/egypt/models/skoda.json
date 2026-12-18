@@ -1,0 +1,31 @@
+{
+  "brand": "Skoda",
+  "manufacturer": "Volkswagen Group",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "OCTAVIA",
+      "slug": "skoda-octavia",
+      "body_style": null,
+      "source_id": "skoda-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 23
+    },
+    {
+      "name": "Kodiaq",
+      "slug": "skoda-kodiaq",
+      "body_style": null,
+      "source_id": "skoda-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 36
+    },
+    {
+      "name": "Superb",
+      "slug": "skoda-superb",
+      "body_style": null,
+      "source_id": "skoda-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 60
+    }
+  ]
+}

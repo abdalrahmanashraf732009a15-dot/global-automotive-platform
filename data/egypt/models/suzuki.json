@@ -1,0 +1,111 @@
+{
+  "brand": "Suzuki",
+  "manufacturer": "Suzuki",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Fronx",
+      "slug": "suzuki-fronx",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 132
+    },
+    {
+      "name": "Dzire",
+      "slug": "suzuki-dzire",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 133
+    },
+    {
+      "name": "Alto",
+      "slug": "suzuki-alto",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 134
+    },
+    {
+      "name": "Grand Vitara",
+      "slug": "suzuki-grand-vitara",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 135
+    },
+    {
+      "name": "S-Presso",
+      "slug": "suzuki-s-presso",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 136
+    },
+    {
+      "name": "Jimny",
+      "slug": "suzuki-jimny",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 137
+    },
+    {
+      "name": "Ertiga",
+      "slug": "suzuki-ertiga",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 138
+    },
+    {
+      "name": "Baleno",
+      "slug": "suzuki-baleno",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 139
+    },
+    {
+      "name": "Swift",
+      "slug": "suzuki-swift",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 140
+    },
+    {
+      "name": "New Carry",
+      "slug": "suzuki-new-carry",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 81
+    },
+    {
+      "name": "Super Carry",
+      "slug": "suzuki-super-carry",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 82
+    },
+    {
+      "name": "Carry Pick up",
+      "slug": "suzuki-carry-pick-up",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 83
+    },
+    {
+      "name": "Carry Microbus",
+      "slug": "suzuki-carry-microbus",
+      "body_style": null,
+      "source_id": "suzuki-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 84
+    }
+  ]
+}

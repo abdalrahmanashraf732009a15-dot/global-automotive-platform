@@ -1,0 +1,55 @@
+{
+  "brand": "Dongfeng",
+  "manufacturer": "Dongfeng",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "SHINE",
+      "slug": "dongfeng-shine",
+      "body_style": null,
+      "source_id": "dongfeng-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 54
+    },
+    {
+      "name": "MAGE",
+      "slug": "dongfeng-mage",
+      "body_style": null,
+      "source_id": "dongfeng-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 27
+    },
+    {
+      "name": "MAGE EV",
+      "slug": "dongfeng-mage-ev",
+      "body_style": null,
+      "source_id": "dongfeng-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 27
+    },
+    {
+      "name": "BOX",
+      "slug": "dongfeng-box",
+      "body_style": null,
+      "source_id": "dongfeng-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 27
+    },
+    {
+      "name": "007",
+      "slug": "dongfeng-007",
+      "body_style": null,
+      "source_id": "dongfeng-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 27
+    },
+    {
+      "name": "008",
+      "slug": "dongfeng-008",
+      "body_style": null,
+      "source_id": "dongfeng-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 27
+    }
+  ]
+}

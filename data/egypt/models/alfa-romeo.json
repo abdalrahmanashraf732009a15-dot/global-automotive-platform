@@ -1,0 +1,47 @@
+{
+  "brand": "Alfa Romeo",
+  "manufacturer": "Stellantis",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "TONALE",
+      "slug": "alfa-romeo-tonale",
+      "body_style": null,
+      "source_id": "alfa-romeo-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 49
+    },
+    {
+      "name": "STELVIO",
+      "slug": "alfa-romeo-stelvio",
+      "body_style": null,
+      "source_id": "alfa-romeo-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 22
+    },
+    {
+      "name": "GIULIA",
+      "slug": "alfa-romeo-giulia",
+      "body_style": null,
+      "source_id": "alfa-romeo-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 24
+    },
+    {
+      "name": "STELVIO QUADRIFOGLIO",
+      "slug": "alfa-romeo-stelvio-quadrifoglio",
+      "body_style": null,
+      "source_id": "alfa-romeo-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 26
+    },
+    {
+      "name": "GIULIA QUADRIFOGLIO",
+      "slug": "alfa-romeo-giulia-quadrifoglio",
+      "body_style": null,
+      "source_id": "alfa-romeo-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 28
+    }
+  ]
+}

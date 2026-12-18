@@ -29,3 +29,6 @@ apps/web/test-results/
 # a repository artifact. The validator reads them only with --offline.
 data/ingestion-manifests/
 
+
+# Candidate lists from scripts/ingestion/egypt-catalog (a run artefact, not a repository file)
+.cache/

@@ -25,6 +25,7 @@ describe('admin review console (WP12)', () => {
 
   const ids = {
     licence: randomUUID(),
+    licence3d: randomUUID(),
     evidence: randomUUID(),
     unapprovedLicence: randomUUID(),
     image: randomUUID(),
@@ -78,10 +79,22 @@ describe('admin review console (WP12)', () => {
       ids.licence,
       adminId,
     ]);
+    // A 3D licence (order 068 §4): license_guard() refuses a 2d licence on a 3D row, so the
+    // model below needs one that is scoped for it.
+    await p.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed,
+                                   attribution_required, attribution_text, evidence_media_asset_id, license_scope)
+       VALUES ($1,'CC-BY-4.0','https://example.test/licence3d','WP12 fixture',true,true,'WP12 fixture',$2,'3d')`,
+      [ids.licence3d, ids.evidence],
+    );
+    await p.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'WP12 fixture')`, [
+      ids.licence3d,
+      adminId,
+    ]);
     // A licence nobody approved, for the refusal paths.
     await p.query(
-      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed)
-       VALUES ($1,'Pexels','https://example.test/pending','WP12 pending',true)`,
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, license_scope)
+       VALUES ($1,'Pexels','https://example.test/pending','WP12 pending',true,'3d')`,
       [ids.unapprovedLicence],
     );
     await p.query(
@@ -119,7 +132,7 @@ describe('admin review console (WP12)', () => {
     // The licence goes before the picture it names as evidence: clearing that
     // column on a verified licence is what ck_license_verified_fields refuses.
     await p.query('DELETE FROM asset_licenses WHERE id = ANY($1::uuid[])', [
-      [ids.licence, ids.unapprovedLicence],
+      [ids.licence, ids.licence3d, ids.unapprovedLicence],
     ]);
     await p.query('DELETE FROM media_assets WHERE id = ANY($1::uuid[])', [
       [ids.image, ids.imageNoLicence, ids.evidence],
@@ -444,7 +457,7 @@ describe('admin review console (WP12)', () => {
     expect(notApproved.body.code).toBe('LICENCE_NOT_APPROVED');
     await p.query('UPDATE vehicle_3d_models SET license_id = $2 WHERE id = $1', [
       ids.model,
-      ids.licence,
+      ids.licence3d,
     ]);
     const ok = await request(app.getHttpServer())
       .patch(`/admin/3d/${ids.model}`)

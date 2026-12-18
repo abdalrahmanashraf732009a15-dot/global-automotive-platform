@@ -7,6 +7,8 @@ import crypto from 'node:crypto';
 
 const ROOT = '/home/sandbox/work/3d';
 const BASE_URL = process.env.CATALOGUE_BASE_URL || 'https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/';
+// renders sit beside models/ in the same dataset repo
+const RENDERS_BASE_URL = process.env.CATALOGUE_RENDERS_URL || BASE_URL.replace(/models\/$/, 'renders/');
 const state = JSON.parse(fs.readFileSync(path.join(ROOT, 'state.json'), 'utf8'));
 
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
@@ -58,8 +60,8 @@ for (const m of Object.values(state.models)) {
     generation: (m.gen && m.gen.code) || m.generation,
     years: (m.gen && m.gen.years) || m.years,
     generationSource: (m.gen && m.gen.evidence) || null,
-    render: `renders/${m.id}_hero.jpg`,
-    interiorRender: `renders/${m.id}_inside.jpg`,
+    render: `${RENDERS_BASE_URL}${m.id}_hero.jpg`,
+    interiorRender: `${RENDERS_BASE_URL}${m.id}_inside.jpg`,
     license_type: c.licenceType || short.toLowerCase(),
     license_url: lic.url || 'https://creativecommons.org/licenses/by/4.0/',
     license_label: c.licence,

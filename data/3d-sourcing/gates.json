@@ -1,0 +1,2310 @@
+[
+ {
+  "slot": "chevrolet-silverado--old",
+  "car": "Chevrolet Silverado",
+  "name": "free_2010_chevrolet_silverado_z71_4x4",
+  "tags": [],
+  "triangles": 166423,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "toyota-camry--new",
+  "car": "Toyota Camry",
+  "name": "Toyota Camry 2020",
+  "tags": [],
+  "triangles": 176591,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "toyota-corolla--single",
+  "car": "Toyota Corolla",
+  "name": "Toyota Corolla Hybrid 2023",
+  "tags": [],
+  "triangles": 1460434,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "hyundai-tucson--new",
+  "car": "Hyundai Tucson",
+  "name": "2025 Hyundai Tucson Plug- In Hybrid",
+  "tags": [],
+  "triangles": 406226,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "toyota-corolla-cross--single",
+  "car": "Toyota Corolla Cross",
+  "name": "2021_toyota_corolla_cross",
+  "tags": [],
+  "triangles": 597221,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "toyota-hilux--single",
+  "car": "Toyota Hilux",
+  "name": "Toyota Hilux 2022 (Left Hand drive)",
+  "tags": [
+   "toyota",
+   "Hilux",
+   "4x4offroad"
+  ],
+  "triangles": 979795,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ford-ranger--new",
+  "car": "Ford Ranger",
+  "name": "Ford Ranger Next-Gen 2023 Sport",
+  "tags": [
+   "3dmodels",
+   "ford",
+   "cars",
+   "pickup",
+   "ranger",
+   "pickup-truck",
+   "vehicle",
+   "free"
+  ],
+  "triangles": 792791,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "volkswagen-passat--new",
+  "car": "Volkswagen Passat",
+  "name": "Volkswagen Passat (2022)",
+  "tags": [
+   "sedan",
+   "german",
+   "sports",
+   "volkswagen",
+   "passat",
+   "car",
+   "interior",
+   "airbags"
+  ],
+  "triangles": 416381,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "chevrolet-silverado--new",
+  "car": "Chevrolet Silverado",
+  "name": "2020 Chevrolet Silverado 1500 RST",
+  "tags": [
+   "truck",
+   "chevrolet",
+   "silverado",
+   "rst",
+   "2020",
+   "1500",
+   "pickup-truck",
+   "chevrolet-silverado"
+  ],
+  "triangles": 472163,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "tesla-model-3--single",
+  "car": "Tesla Model 3",
+  "name": "Tesla model 3",
+  "tags": [
+   "lamborghini",
+   "x",
+   "tesla",
+   "huyndai",
+   "bugatti",
+   "honda",
+   "model-x",
+   "elon-musk"
+  ],
+  "triangles": 684315,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "renault-clio--single",
+  "car": "Renault Clio",
+  "name": "Renault Clio RS Line 2020",
+  "tags": [],
+  "triangles": 1548355,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "dacia-duster--new",
+  "car": "Dacia Duster",
+  "name": "Dacia Duster 2021-ITA Scene1",
+  "tags": [],
+  "triangles": 1137010,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "volkswagen-polo--old",
+  "car": "Volkswagen Polo",
+  "name": "2016 Volkswagen Polo",
+  "tags": [
+   "wheel",
+   "5",
+   "high",
+   "suv",
+   "360",
+   "exterior",
+   "sedan",
+   "medium",
+   "vw",
+   "gta",
+   "mid",
+   "volkswagen",
+   "hatchback",
+   "ready",
+   "hq",
+   "fbx",
+   "realistic",
+   "models",
+   "engine",
+   "sa",
+   "Smooth",
+   "Polo",
+   "Lapis",
+   "quality",
+   "Alloy",
+   "spare",
+   "hatch",
+   "vento",
+   "gtasa",
+   "lapiz",
+   "game",
+   "vehicle",
+   "pbr",
+   "low",
+   "poly",
+   "model",
+   "car",
+   "blue",
+   "polygon",
+   "interior",
+   "gameready",
+   "noai1"
+  ],
+  "triangles": 179345,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "bmw-x3--old",
+  "car": "BMW X3",
+  "name": "2020 BMW X3",
+  "tags": [
+   "bmw",
+   "m",
+   "x",
+   "b",
+   "x3",
+   "3",
+   "w",
+   "2020",
+   "car",
+   "free"
+  ],
+  "triangles": 86427,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "skoda-octavia--old",
+  "car": "Skoda Octavia",
+  "name": "2009 Skoda Octavia Combi",
+  "tags": [
+   "skoda",
+   "combi",
+   "2009",
+   "octavia",
+   "car",
+   "free"
+  ],
+  "triangles": 484346,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "dacia-sandero--old",
+  "car": "Dacia Sandero",
+  "name": "2000 Dacia Sandero",
+  "tags": [
+   "renault",
+   "2000",
+   "dacia",
+   "car",
+   "free",
+   "sandero"
+  ],
+  "triangles": 102365,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "skoda-octavia--new",
+  "car": "Skoda Octavia",
+  "name": "2019 Skoda Octavia TSI 280",
+  "tags": [],
+  "triangles": 132520,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "volkswagen-id-4--single",
+  "car": "Volkswagen ID.4",
+  "name": "Volkswagen ID.4 2021",
+  "tags": [],
+  "triangles": 224854,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "byd-seagull--single",
+  "car": "BYD Seagull",
+  "name": "BYD Seagull (2025)",
+  "tags": [
+   "seagull",
+   "ia",
+   "2025",
+   "byd",
+   "tencent",
+   "createdwithai"
+  ],
+  "triangles": 300000,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "byd-seal--single",
+  "car": "BYD Seal",
+  "name": "2025 BYD Seal 6 DM-i Touring",
+  "tags": [],
+  "triangles": 292128,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "toyota-c-hr--single",
+  "car": "Toyota C-HR",
+  "name": "Toyota Chr 2024",
+  "tags": [
+   "crossover",
+   "assetstore",
+   "vehicledesign",
+   "lowpoly",
+   "3dmodel",
+   "toyotachr",
+   "aigenerated",
+   "minimalist3d",
+   "hunyuan3d",
+   "urbancrossover",
+   "coupesuv",
+   "hybridsuv",
+   "modern3d",
+   "toyota3d",
+   "chr2024"
+  ],
+  "triangles": 499570,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "chevrolet-onix--old",
+  "car": "Chevrolet Onix",
+  "name": "Chevrolet Onix sedan 2012",
+  "tags": [
+   "indiedev",
+   "lowpolyart",
+   "retrogaming",
+   "mobilegames",
+   "lowpoly",
+   "3dmodel",
+   "aigenerated",
+   "3dhunyuan",
+   "chevroletonix",
+   "chevroletprisma",
+   "compactsedan"
+  ],
+  "triangles": 499926,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "honda-jazz--single",
+  "car": "Honda Jazz",
+  "name": "Honda Jazz 2016",
+  "tags": [],
+  "triangles": 117624,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "chevrolet-onix--new",
+  "car": "Chevrolet Onix",
+  "name": "Chevrolet Onix 2024",
+  "tags": [
+   "chevrolet"
+  ],
+  "triangles": 574163,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "toyota-fortuner--old",
+  "car": "Toyota Fortuner",
+  "name": "2013 Toyota Fortuner",
+  "tags": [],
+  "triangles": 926746,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "wuling-hongguang--old",
+  "car": "Wuling Hongguang",
+  "name": "Wuling Hongguang S 2015",
+  "tags": [],
+  "triangles": 382457,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "jeep-grand-cherokee--old-a",
+  "car": "Jeep Grand Cherokee",
+  "name": "2009 Jeep Grand Cherokee SRT-8",
+  "tags": [],
+  "triangles": 182795,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ford-fiesta--single",
+  "car": "Ford Fiesta",
+  "name": "2014 Ford Fiesta ST",
+  "tags": [],
+  "triangles": 136778,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "jeep-wrangler--old",
+  "car": "Jeep Wrangler",
+  "name": "2007 Jeep Wrangler Rubicon",
+  "tags": [
+   "off-road"
+  ],
+  "triangles": 85314,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "peugeot-206--single",
+  "car": "Peugeot 206",
+  "name": "2000 Peugeot 206",
+  "tags": [
+   "peugeot",
+   "2000",
+   "6",
+   "0",
+   "2",
+   "2002",
+   "206",
+   "car",
+   "free"
+  ],
+  "triangles": 115247,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "jeep-wrangler--gen3",
+  "car": "Jeep Wrangler",
+  "name": "2023-jeep-wrangler-rubicon-392-20th-anniversary",
+  "tags": [],
+  "triangles": 368012,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "citroen-c3--new",
+  "car": "Citroen C3",
+  "name": "2025 Citroën C3",
+  "tags": [
+   "citroen",
+   "c",
+   "3",
+   "C3",
+   "2025",
+   "car",
+   "free"
+  ],
+  "triangles": 729389,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "seat-ibiza--single-a",
+  "car": "Seat Ibiza",
+  "name": "Seat Ibiza MK3 Cupra 2006",
+  "tags": [],
+  "triangles": 118399,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "proton-saga--old",
+  "car": "Proton Saga",
+  "name": "1985 Proton Saga",
+  "tags": [
+   "sedan",
+   "proton",
+   "saga;",
+   "malaysia",
+   "1985",
+   "vehicle",
+   "car"
+  ],
+  "triangles": 340236,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "proton-saga--new",
+  "car": "Proton Saga",
+  "name": "1992 Proton Saga Iswara",
+  "tags": [
+   "sedan",
+   "proton",
+   "saga;",
+   "1992",
+   "malaysia",
+   "vehicle",
+   "car",
+   "iswara"
+  ],
+  "triangles": 91306,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "subaru-legacy--single",
+  "car": "Subaru Legacy",
+  "name": "2014 Subaru Legacy",
+  "tags": [
+   "sedan",
+   "jdm",
+   "awd",
+   "lowpoly3d",
+   "gamereadyasset",
+   "vehiclemodel",
+   "3dgraphics",
+   "aigenerated",
+   "minimalist3d",
+   "3dhunyuan",
+   "subarulegacy",
+   "legacy2014"
+  ],
+  "triangles": 497424,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "oldsmobile-cutlass--new",
+  "car": "Oldsmobile Cutlass",
+  "name": "1975 Oldsmobile Cutlass Sedan",
+  "tags": [],
+  "triangles": 93032,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "porsche-panamera--old",
+  "car": "Porsche Panamera",
+  "name": "2010 Porsche Panamera Turbo",
+  "tags": [
+   "unity",
+   "unity3d",
+   "porsche-panamera"
+  ],
+  "triangles": 112480,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "porsche-718-cayman--single",
+  "car": "Porsche 718 Cayman",
+  "name": "2020 Porsche 718 Cayman GT4",
+  "tags": [],
+  "triangles": 199186,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "porsche-panamera--new",
+  "car": "Porsche Panamera",
+  "name": "2017 Porsche Panamera Turbo",
+  "tags": [],
+  "triangles": 99486,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "porsche-cayenne--new",
+  "car": "Porsche Cayenne",
+  "name": "2022 Porsche Cayenne Turbo GT",
+  "tags": [
+   "porsche"
+  ],
+  "triangles": 250917,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "porsche-cayenne--new-a",
+  "car": "Porsche Cayenne",
+  "name": "2009 Porsche Cayenne Turbo S",
+  "tags": [],
+  "triangles": 176901,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "porsche-macan--single",
+  "car": "Porsche Macan",
+  "name": "2022 Porsche Macan GTS",
+  "tags": [],
+  "triangles": 373640,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "porsche-918-spyder--single",
+  "car": "Porsche 918 Spyder",
+  "name": "2015 Porsche 918 Spyder",
+  "tags": [],
+  "triangles": 259671,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "porsche-carrera-gt--single",
+  "car": "Porsche Carrera GT",
+  "name": "2004_porsche_carrera_gt",
+  "tags": [
+   "porsche",
+   "gt",
+   "carrier",
+   "2004"
+  ],
+  "triangles": 225217,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ferrari-488-gtb--single",
+  "car": "Ferrari 488 GTB",
+  "name": "2016 Ferrari 488 GTB",
+  "tags": [],
+  "triangles": 94086,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ferrari-sf90-stradale--single",
+  "car": "Ferrari SF90 Stradale",
+  "name": "2020 Ferrari SF90 Stradale",
+  "tags": [
+   "ferrari",
+   "tesla"
+  ],
+  "triangles": 250185,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ferrari-296-gtb--single",
+  "car": "Ferrari 296 GTB",
+  "name": "2022 Ferrari 296 GTB",
+  "tags": [],
+  "triangles": 251139,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "porsche-panamera--gen3",
+  "car": "Porsche Panamera",
+  "name": "2021 Porsche Panamera Turbo S Sport Turismo",
+  "tags": [],
+  "triangles": 241824,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ferrari-roma--single",
+  "car": "Ferrari Roma",
+  "name": "2020 Ferrari Roma",
+  "tags": [
+   "ferrari",
+   "roma",
+   "csr2",
+   "ferraridesign",
+   "ferrari-roma"
+  ],
+  "triangles": 241354,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ferrari-laferrari--single",
+  "car": "Ferrari LaFerrari",
+  "name": "2013 Ferrari laferrari",
+  "tags": [],
+  "triangles": 170739,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ferrari-458-italia--single",
+  "car": "Ferrari 458 Italia",
+  "name": "2011_ferrari_458_italia",
+  "tags": [],
+  "triangles": 712989,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ferrari-f40--single",
+  "car": "Ferrari F40",
+  "name": "1987 Ferrari F40",
+  "tags": [
+   "ferrari",
+   "1987",
+   "f40",
+   "pininfarina",
+   "csr2",
+   "ferrari-f40",
+   "ferraridesign"
+  ],
+  "triangles": 145760,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ferrari-812-superfast--single",
+  "car": "Ferrari 812 Superfast",
+  "name": "2018_ferrari_812_superfast",
+  "tags": [],
+  "triangles": 142577,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ferrari-testarossa--new",
+  "car": "Ferrari Testarossa",
+  "name": "2026_ferrari_849_testarossa",
+  "tags": [],
+  "triangles": 466693,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "lamborghini-urus--old",
+  "car": "Lamborghini Urus",
+  "name": "2019_lamborghini_urus_performante (1)",
+  "tags": [
+   "model",
+   "sketchfab"
+  ],
+  "triangles": 241939,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ferrari-f8-tributo--single",
+  "car": "Ferrari F8 Tributo",
+  "name": "2020 Ferrari F8 Tributo",
+  "tags": [
+   "ferrari",
+   "ford"
+  ],
+  "triangles": 193695,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "ferrari-testarossa--old",
+  "car": "Ferrari Testarossa",
+  "name": "1984 Ferrari Testarossa (Type F110)",
+  "tags": [],
+  "triangles": 115109,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "lamborghini-gallardo--old",
+  "car": "Lamborghini Gallardo",
+  "name": "Free Lamborghini Gallardo 2004",
+  "tags": [
+   "lamborghini",
+   "gallardo",
+   "2004"
+  ],
+  "triangles": 82146,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "lamborghini-gallardo--new",
+  "car": "Lamborghini Gallardo",
+  "name": "2009 Lamborghini Gallardo LP560-4 Spyder",
+  "tags": [
+   "lamborghini",
+   "gallardo",
+   "spyder",
+   "lamborghini-gallardo",
+   "need-for-speed-mobile",
+   "gallardo-lp560-4"
+  ],
+  "triangles": 101422,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "lamborghini-revuelto--single",
+  "car": "Lamborghini Revuelto",
+  "name": "2024 Lamborghini Revuelto (REVAMP)",
+  "tags": [
+   "lamborghini",
+   "revuelto"
+  ],
+  "triangles": 944262,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "lamborghini-murcielago--single",
+  "car": "Lamborghini Murcielago",
+  "name": "2010_lamborghini_murcielago_lp670-4_superveloce",
+  "tags": [],
+  "triangles": 158951,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "lamborghini-countach--new",
+  "car": "Lamborghini Countach",
+  "name": "2022_lamborghini_countach_lpi_800-4",
+  "tags": [],
+  "triangles": 282849,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "mclaren-artura--single",
+  "car": "McLaren Artura",
+  "name": "2023 Mclaren Artura",
+  "tags": [
+   "mclaren",
+   "tractor"
+  ],
+  "triangles": 226464,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "nissan-qashqai--old",
+  "car": "Nissan Qashqai",
+  "name": "2018 Nissan Qashqai",
+  "tags": [],
+  "triangles": 154932,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "lamborghini-diablo--single",
+  "car": "Lamborghini Diablo",
+  "name": "Lamborghini Diablo SV 1998",
+  "tags": [
+   "lamborghini",
+   "sportcar",
+   "vehicle",
+   "car"
+  ],
+  "triangles": 234223,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "toyota-gr-yaris--single",
+  "car": "Toyota GR Yaris",
+  "name": "2021_toyota_gr_yaris",
+  "tags": [],
+  "triangles": 431232,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "honda-civic-type-r--new",
+  "car": "Honda Civic Type R",
+  "name": "2022 Honda Civic Type R",
+  "tags": [
+   "honda"
+  ],
+  "triangles": 237181,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "mitsubishi-eclipse-cross--single",
+  "car": "Mitsubishi Eclipse Cross",
+  "name": "Mitsubishi Eclipse Cross Facelift",
+  "tags": [],
+  "triangles": 1559676,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "suzuki-alto--new",
+  "car": "Suzuki Alto",
+  "name": "2016 Maruti Suzuki Alto K10",
+  "tags": [
+   "land",
+   "5",
+   "orange",
+   "assets",
+   "japan",
+   "indian",
+   "high",
+   "360",
+   "exterior",
+   "export",
+   "road",
+   "medium",
+   "gta",
+   "mid",
+   "hatchback",
+   "ready",
+   "india",
+   "view",
+   "hq",
+   "realistic",
+   "sa",
+   "LQ",
+   "tango",
+   "Alto",
+   "quality",
+   "suzuki",
+   "2016",
+   "800",
+   "k10",
+   "kei",
+   "maruti",
+   "asset",
+   "game",
+   "vehicle",
+   "pbr",
+   "low",
+   "poly",
+   "model",
+   "car",
+   "interior",
+   "gameready",
+   "noai1"
+  ],
+  "triangles": 604350,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "mclaren-720s--single",
+  "car": "McLaren 720S",
+  "name": "2019 McLaren 720S Spider",
+  "tags": [
+   "spider",
+   "mclaren",
+   "720s",
+   "csr2",
+   "mclaren-720s",
+   "720s-spider"
+  ],
+  "triangles": 228695,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "suzuki-alto--single",
+  "car": "Suzuki Alto",
+  "name": "2020 Maruti Suzuki Alto 800",
+  "tags": [
+   "red",
+   "land",
+   "assets",
+   "japan",
+   "indian",
+   "high",
+   "small",
+   "exterior",
+   "export",
+   "road",
+   "medium",
+   "global",
+   "gta",
+   "mid",
+   "hatchback",
+   "ready",
+   "india",
+   "hq",
+   "realistic",
+   "sa",
+   "LQ",
+   "Alto",
+   "quality",
+   "suzuki",
+   "2020",
+   "800",
+   "k10",
+   "uptown",
+   "kei",
+   "maruti",
+   "asset",
+   "game",
+   "vehicle",
+   "pbr",
+   "low",
+   "poly",
+   "car",
+   "interior",
+   "gameready",
+   "noai1",
+   "bhp3d"
+  ],
+  "triangles": 633954,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "mitsubishi-lancer-evolution--single",
+  "car": "Mitsubishi Lancer Evolution",
+  "name": "2015_mitsubishi_lancer_evolution",
+  "tags": [],
+  "triangles": 225046,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "kia-sorento--new",
+  "car": "Kia Sorento",
+  "name": "2022 Kia Sorento PHEV Executive Line",
+  "tags": [
+   "detailed",
+   "kia",
+   "vehicle",
+   "car",
+   "sorento"
+  ],
+  "triangles": 651233,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "hyundai-accent--old",
+  "car": "Hyundai Accent",
+  "name": "Hyundai Accent (TaGAZ) 2004",
+  "tags": [
+   "automobile",
+   "vehicles",
+   "automotive",
+   "carmodel",
+   "hyndai",
+   "vehicle",
+   "car"
+  ],
+  "triangles": 770621,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "kia-carnival--old",
+  "car": "Kia Carnival",
+  "name": "Kia Carnival 2011",
+  "tags": [],
+  "triangles": 153373,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "kia-soul--single",
+  "car": "Kia Soul",
+  "name": "2022 Kia Soul GT-Line",
+  "tags": [
+   "detailed",
+   "soul",
+   "kia",
+   "vehicle",
+   "car",
+   "kiasoul"
+  ],
+  "triangles": 194030,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "hyundai-accent--single",
+  "car": "Hyundai Accent",
+  "name": "Hyundai Accent 2015 Hatchback",
+  "tags": [],
+  "triangles": 307500,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "kia-picanto--new",
+  "car": "Kia Picanto",
+  "name": "2024 Kia Picanto GT- Line",
+  "tags": [],
+  "triangles": 457597,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "kia-rio--old-a",
+  "car": "Kia Rio",
+  "name": "KIA Rio 2015 Hatchback",
+  "tags": [],
+  "triangles": 136700,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "gmc-hummer-ev--single",
+  "car": "GMC Hummer EV",
+  "name": "2024_gmc_hummer_ev_suv",
+  "tags": [],
+  "triangles": 627073,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "jeep-cherokee--new",
+  "car": "Jeep Cherokee",
+  "name": "2019 Jeep Cherokee",
+  "tags": [],
+  "triangles": 119151,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "bmw-x6--new",
+  "car": "BMW X6",
+  "name": "BMW X6 2020",
+  "tags": [],
+  "triangles": 212720,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "bmw-x5--single",
+  "car": "BMW X5",
+  "name": "BMW X5 E53 RESTYLING | High Quality",
+  "tags": [
+   "bmw",
+   "x5",
+   "e53",
+   "bmwx5",
+   "bmwx5e53",
+   "bmwe53",
+   "bmwrestyling"
+  ],
+  "triangles": 209596,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "mercedes-benz-gls--single",
+  "car": "Mercedes-Benz GLS",
+  "name": "2020 Mercedes Benz GLS 580",
+  "tags": [
+   "suv",
+   "luxury",
+   "noai"
+  ],
+  "triangles": 361236,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "audi-a3--new",
+  "car": "Audi A3",
+  "name": "Audi A3 2022",
+  "tags": [
+   "audi",
+   "motor",
+   "a3",
+   "engine",
+   "car"
+  ],
+  "triangles": 84702,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "peugeot-508--single",
+  "car": "Peugeot 508",
+  "name": "Peugeot 508 RXH",
+  "tags": [],
+  "triangles": 1123641,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "volkswagen-jetta--single",
+  "car": "Volkswagen Jetta",
+  "name": "2019 Volkswagen Jetta",
+  "tags": [],
+  "triangles": 376518,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "citroen-c4--new",
+  "car": "Citroen C4",
+  "name": "2018 Citroën C4 Lounge",
+  "tags": [
+   "citroen",
+   "lounge",
+   "c4",
+   "2018",
+   "car",
+   "free"
+  ],
+  "triangles": 100285,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "peugeot-5008--single",
+  "car": "Peugeot 5008",
+  "name": "Peugeot 5008 III (2024)",
+  "tags": [
+   "peugeot",
+   "electric-car",
+   "car",
+   "5008",
+   "tigrapex"
+  ],
+  "triangles": 123475,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "renault-kadjar--single",
+  "car": "Renault Kadjar",
+  "name": "Renault_Kadjar_2018",
+  "tags": [],
+  "triangles": 183114,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "renault-austral--single",
+  "car": "Renault Austral",
+  "name": "Renault Austral (2022-2025)",
+  "tags": [
+   "renault",
+   "austral",
+   "car",
+   "tigrapex"
+  ],
+  "triangles": 133057,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "renault-duster--single",
+  "car": "Renault Duster",
+  "name": "Renault Duster 2015",
+  "tags": [
+   "renault",
+   "2015",
+   "duster",
+   "dacia",
+   "dacia-duster",
+   "renault-duster"
+  ],
+  "triangles": 154511,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "seat-leon--single-a",
+  "car": "Seat Leon",
+  "name": "2003 Seat Leon Cupra R",
+  "tags": [],
+  "triangles": 258158,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "cupra-formentor--single",
+  "car": "Cupra Formentor",
+  "name": "Cupra Formentor restylé (2025)",
+  "tags": [
+   "cupra",
+   "formentor",
+   "car",
+   "tigrapex"
+  ],
+  "triangles": 120255,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "skoda-superb--single",
+  "car": "Skoda Superb",
+  "name": "2017 Skoda Superb",
+  "tags": [
+   "wheel",
+   "green",
+   "world",
+   "wheels",
+   "indian",
+   "high",
+   "360",
+   "exterior",
+   "platform",
+   "sedan",
+   "export",
+   "german",
+   "transport",
+   "road",
+   "medium",
+   "gta",
+   "mid",
+   "volkswagen",
+   "ready",
+   "india",
+   "view",
+   "rims",
+   "water",
+   "engine",
+   "sa",
+   "rip",
+   "Czech",
+   "Superb",
+   "skoda",
+   "czechoslovakia",
+   "Alloy",
+   "2017",
+   "waterworld",
+   "game",
+   "vehicle",
+   "low",
+   "poly",
+   "car",
+   "interior",
+   "gameready",
+   "noai1",
+   "mqb"
+  ],
+  "triangles": 159630,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "skoda-superb--old",
+  "car": "Skoda Superb",
+  "name": "Skoda Superb MK1 2001 − 2008",
+  "tags": [],
+  "triangles": 97530,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "skoda-superb--new",
+  "car": "Skoda Superb",
+  "name": "2009 Skoda Superb",
+  "tags": [
+   "wheel",
+   "wheels",
+   "indian",
+   "high",
+   "360",
+   "exterior",
+   "sedan",
+   "traffic",
+   "luxury",
+   "transport",
+   "urban",
+   "medium",
+   "gta",
+   "mid",
+   "volkswagen",
+   "hatchback",
+   "ready",
+   "india",
+   "view",
+   "2008",
+   "rims",
+   "realistic",
+   "sa",
+   "Superb",
+   "skoda",
+   "combi",
+   "2009",
+   "rosso",
+   "Alloy",
+   "cheap",
+   "game",
+   "vehicle",
+   "pbr",
+   "low",
+   "poly",
+   "car",
+   "city",
+   "concept",
+   "interior",
+   "gameready",
+   "noai1",
+   "brunello"
+  ],
+  "triangles": 593699,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "volkswagen-tiguan--single",
+  "car": "Volkswagen Tiguan",
+  "name": "Volkswagen Tiguan 2020",
+  "tags": [],
+  "triangles": 192580,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "toyota-corolla-ae92--iconic",
+  "car": "Toyota Corolla AE92",
+  "name": "Toyota Corolla Levin AE92 GT APEX Kouki",
+  "tags": [
+   "japan",
+   "toyota",
+   "coupe",
+   "jdm",
+   "90s",
+   "vehicle",
+   "car"
+  ],
+  "triangles": 253556,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "kia-sportage--old",
+  "car": "Kia Sportage",
+  "name": "Kia Sportage (SL 2011-2014)",
+  "tags": [
+   "kia",
+   "farhad",
+   "guli",
+   "batifa",
+   "batufa",
+   "sport"
+  ],
+  "triangles": 88748,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "wuling-hongguang-mini-ev--single",
+  "car": "Wuling Hongguang Mini EV",
+  "name": "2020 Wuling Hongguang Mini EV",
+  "tags": [],
+  "triangles": 89221,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "chevrolet-equinox--single",
+  "car": "Chevrolet Equinox",
+  "name": "2018 Chevrolet Equinox Premier",
+  "tags": [],
+  "triangles": 296126,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "toyota-highlander--single",
+  "car": "Toyota Highlander",
+  "name": "Toyota Highlander 2020",
+  "tags": [],
+  "triangles": 200288,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "byd-dolphin--single",
+  "car": "BYD Dolphin",
+  "name": "2021 BYD Dolphin EV",
+  "tags": [],
+  "triangles": 434095,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "toyota-sienna--old",
+  "car": "Toyota Sienna",
+  "name": "2016 Toyota Sienna XLE",
+  "tags": [],
+  "triangles": 384641,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "toyota-sienna--new",
+  "car": "Toyota Sienna",
+  "name": "2022 Toyota Sienna XLE AWD",
+  "tags": [
+   "minivan",
+   "toyota",
+   "realistic",
+   "sienna",
+   "allwheeldrive",
+   "7seats",
+   "detailed_interior"
+  ],
+  "triangles": 337876,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "haval-h6--single",
+  "car": "Haval H6",
+  "name": "HAVAL H6 HEV 2024",
+  "tags": [
+   "greatwall",
+   "gwm"
+  ],
+  "triangles": 470336,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "audi-a4--old",
+  "car": "Audi A4",
+  "name": "2010 Audi A4 Allroad (B8)",
+  "tags": [],
+  "triangles": 720782,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "audi-a4--new",
+  "car": "Audi A4",
+  "name": "Audi A4 B9 2015-2022",
+  "tags": [],
+  "triangles": 748392,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ },
+ {
+  "slot": "honda-accord--single",
+  "car": "Honda Accord",
+  "name": "2018 Honda Accord",
+  "tags": [
+   "lidar",
+   "artec",
+   "artec-space-spider",
+   "artec-ray",
+   "3d-coat"
+  ],
+  "triangles": 341726,
+  "stock": {
+   "ok": true,
+   "reason": null
+  },
+  "realism": {
+   "ok": true,
+   "reason": null
+  },
+  "pass": true
+ }
+]

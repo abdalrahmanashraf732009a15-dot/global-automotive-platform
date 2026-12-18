@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 113,
+ "count": 111,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -21,8 +21,8 @@
    "generation": "E210",
    "years": "2018-2025",
    "generationSource": "العنوان بيقول 2023، والكورولا 2023 هي E210 (2018-2025)",
-   "render": "renders/toyota-corolla--single_hero.jpg",
-   "interiorRender": "renders/toyota-corolla--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -360,8 +360,8 @@
    "generation": "T1",
    "years": "2019-2026",
    "generationSource": "العنوان: 2020 Silverado 1500 RST",
-   "render": "renders/chevrolet-silverado--new_hero.jpg",
-   "interiorRender": "renders/chevrolet-silverado--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-silverado--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-silverado--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -975,8 +975,8 @@
    "generation": "GMT900",
    "years": "2007-2013",
    "generationSource": "العنوان: 2010 Silverado Z71",
-   "render": "renders/chevrolet-silverado--old_hero.jpg",
-   "interiorRender": "renders/chevrolet-silverado--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-silverado--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-silverado--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -1282,8 +1282,8 @@
    "generation": "verified-2025",
    "years": "2025-2025",
    "generationSource": "source page: \"2025 Hyundai Tucson Plug- In Hybrid The 2025 Hyundai Tucson Plug-In Hybrid is a compact plug-in hybrid SUV launched by the Hyundai brand. \"",
-   "render": "renders/hyundai-tucson--new_hero.jpg",
-   "interiorRender": "renders/hyundai-tucson--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/hyundai-tucson--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/hyundai-tucson--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -1805,8 +1805,8 @@
    "generation": "XV70",
    "years": "2018-2024",
    "generationSource": "العنوان: Camry 2020",
-   "render": "renders/toyota-camry--new_hero.jpg",
-   "interiorRender": "renders/toyota-camry--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-camry--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-camry--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -2000,8 +2000,8 @@
    "generation": "AN120 facelift",
    "years": "2020-2025",
    "generationSource": "العنوان: Hilux 2022",
-   "render": "renders/toyota-hilux--single_hero.jpg",
-   "interiorRender": "renders/toyota-hilux--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-hilux--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-hilux--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -2487,8 +2487,8 @@
    "generation": "XG10",
    "years": "2021-2026",
    "generationSource": "العنوان والوصف بيقولوا 2021 Corolla Cross",
-   "render": "renders/toyota-corolla-cross--single_hero.jpg",
-   "interiorRender": "renders/toyota-corolla-cross--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla-cross--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla-cross--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -3186,8 +3186,8 @@
    "generation": "Model 3 (جيل واحد)",
    "years": "2017-2023",
    "generationSource": "مفيش غير جيل واحد للموديل 3، والعنوان مش بيحدد سنة",
-   "render": "renders/tesla-model-3--single_hero.jpg",
-   "interiorRender": "renders/tesla-model-3--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/tesla-model-3--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/tesla-model-3--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -3757,8 +3757,8 @@
    "generation": "Next-Gen T6.2",
    "years": "2022-2026",
    "generationSource": "العنوان: Ranger Next-Gen 2023",
-   "render": "renders/ford-ranger--new_hero.jpg",
-   "interiorRender": "renders/ford-ranger--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ford-ranger--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ford-ranger--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -4120,8 +4120,8 @@
    "generation": "B8.5",
    "years": "2019-2023",
    "generationSource": "العنوان: Passat (2022)",
-   "render": "renders/volkswagen-passat--new_hero.jpg",
-   "interiorRender": "renders/volkswagen-passat--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-passat--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-passat--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -5655,8 +5655,8 @@
    "generation": "Polo V facelift (6C)",
    "years": "2014-2017",
    "generationSource": "العنوان: 2016 Polo",
-   "render": "renders/volkswagen-polo--old_hero.jpg",
-   "interiorRender": "renders/volkswagen-polo--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-polo--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-polo--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -6328,8 +6328,8 @@
    "generation": "G01",
    "years": "2017-2024",
    "generationSource": "العنوان 2020 X3 والوصف بيذكر xDrive30e",
-   "render": "renders/bmw-x3--old_hero.jpg",
-   "interiorRender": "renders/bmw-x3--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x3--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x3--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -6705,8 +6705,8 @@
    "generation": "single",
    "years": "2020-2020",
    "generationSource": "source page: \"Renault Clio RS Line 2020  \"",
-   "render": "renders/renault-clio--single_hero.jpg",
-   "interiorRender": "renders/renault-clio--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-clio--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-clio--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -6874,8 +6874,8 @@
    "generation": "Sandero I",
    "years": "2008-2012",
    "generationSource": "render shows the Sandero I body; the source title year (2000) predates the model, so the production years are used",
-   "render": "renders/dacia-sandero--old_hero.jpg",
-   "interiorRender": "renders/dacia-sandero--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/dacia-sandero--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/dacia-sandero--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -7259,8 +7259,8 @@
    "generation": "new",
    "years": "2021-2021",
    "generationSource": "source page: \"Dacia Duster 2021-ITA Scene1  \"",
-   "render": "renders/dacia-duster--new_hero.jpg",
-   "interiorRender": "renders/dacia-duster--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/dacia-duster--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/dacia-duster--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -7500,8 +7500,8 @@
    "generation": "old",
    "years": "2009-2009",
    "generationSource": "source page: \"2009 Skoda Octavia Combi 2009 Skoda Octavia Combi ![](https://car-images.bauersecure.com/wp-images/13140/1skodaoctaviafacelift.jpg) Free skoda combi 2009 octavi\"",
-   "render": "renders/skoda-octavia--old_hero.jpg",
-   "interiorRender": "renders/skoda-octavia--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-octavia--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-octavia--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -7825,8 +7825,8 @@
    "generation": "EA211",
    "years": "2019-2019",
    "generationSource": "source page: \"2019 Skoda Octavia TSI 280 The 2019 Skoda Octavia TSI 280 is the top-spec performance compact family car built on the Volkswagen MQB platform. As the flagship p\"",
-   "render": "renders/skoda-octavia--new_hero.jpg",
-   "interiorRender": "renders/skoda-octavia--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-octavia--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-octavia--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -8162,8 +8162,8 @@
    "generation": "single",
    "years": "2021-2021",
    "generationSource": "source page: \"Volkswagen ID.4 2021 Volkswagen ID.4 2021 \"",
-   "render": "renders/volkswagen-id-4--single_hero.jpg",
-   "interiorRender": "renders/volkswagen-id-4--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-id-4--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-id-4--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -8367,8 +8367,8 @@
    "generation": "single",
    "years": "2025-2025",
    "generationSource": "source page: \"BYD Seagull (2025) BYD Seagull (2025) iA webapp https://3d.hunyuan.tencent.com/ Tencent Hunyuan 3D multi view: front-right, riht-front, left-rear, rear-left ref\"",
-   "render": "renders/byd-seagull--single_hero.jpg",
-   "interiorRender": "renders/byd-seagull--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/byd-seagull--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/byd-seagull--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -8524,8 +8524,8 @@
    "generation": "single",
    "years": "2025-2025",
    "generationSource": "source page: \"2025 BYD Seal 6 DM-i Touring The 2025 BYD Seal 6 DM-i Touring is a plug-in hybrid station wagon launched by BYD for the global market. As the brand's first mid-\"",
-   "render": "renders/byd-seal--single_hero.jpg",
-   "interiorRender": "renders/byd-seal--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/byd-seal--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/byd-seal--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -9089,8 +9089,8 @@
    "generation": "single",
    "years": "2024-2024",
    "generationSource": "source page: \"Toyota Chr 2024 This is a premium low-poly 3D model of the 2024 Toyota C-HR, the ultimate icon of mid-2020s subcompact crossover sophistication, pioneering vers\"",
-   "render": "renders/toyota-c-hr--single_hero.jpg",
-   "interiorRender": "renders/toyota-c-hr--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-c-hr--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-c-hr--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -9246,8 +9246,8 @@
    "generation": "single",
    "years": "2016-2016",
    "generationSource": "source page: \"Honda Jazz 2016  \"",
-   "render": "renders/honda-jazz--single_hero.jpg",
-   "interiorRender": "renders/honda-jazz--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/honda-jazz--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/honda-jazz--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -9735,8 +9735,8 @@
    "generation": "old",
    "years": "2012-2012",
    "generationSource": "source page: \"Chevrolet Onix sedan 2012 This is a low-poly 3D model of the popular 2012 Chevrolet Onix sedan (Prisma). What makes this model unique is that it was generated u\"",
-   "render": "renders/chevrolet-onix--old_hero.jpg",
-   "interiorRender": "renders/chevrolet-onix--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-onix--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-onix--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -9892,8 +9892,8 @@
    "generation": "new",
    "years": "2024-2024",
    "generationSource": "source page: \"Chevrolet Onix 2024  chevrolet\"",
-   "render": "renders/chevrolet-onix--new_hero.jpg",
-   "interiorRender": "renders/chevrolet-onix--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-onix--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-onix--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -10123,8 +10123,8 @@
    "generation": "AN50/AN60",
    "years": "2004-2015",
    "generationSource": "العنوان: 2013 Fortuner",
-   "render": "renders/toyota-fortuner--old_hero.jpg",
-   "interiorRender": "renders/toyota-fortuner--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-fortuner--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-fortuner--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -10553,383 +10553,6 @@
    ]
   },
   {
-   "id": "jeep-compass--single",
-   "kind": "vehicle",
-   "car": "Jeep Compass",
-   "tier": "main",
-   "generation": "single",
-   "years": "2022-2022",
-   "generationSource": "source page: \"Jeep Compass 2022 Lowpoly  cars suv jeep jeep-compass car-vehicle usa car suv-vehicle\"",
-   "render": "renders/jeep-compass--single_hero.jpg",
-   "interiorRender": "renders/jeep-compass--single_inside.jpg",
-   "license_type": "cc-by",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_label": "CC Attribution",
-   "license_commercial_use": true,
-   "license_attribution_required": true,
-   "license_share_alike": false,
-   "source_url": "https://sketchfab.com/models/e4087350c4d84d8391de09b405c96488",
-   "sha256": "9837df4e2a9b24c150872e93297abcf0dc3bb5225f99b4a933dd76105f985101",
-   "full": {
-    "file": "jeep-compass--single.full.glb",
-    "bytes": 14697996,
-    "sha256": "9837df4e2a9b24c150872e93297abcf0dc3bb5225f99b4a933dd76105f985101"
-   },
-   "attribution": "\"Jeep Compass 2022 Lowpoly\" (https://sketchfab.com/models/e4087350c4d84d8391de09b405c96488) by Davidson741, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
-   "source": {
-    "provider": "Sketchfab",
-    "uid": "e4087350c4d84d8391de09b405c96488",
-    "url": "https://sketchfab.com/models/e4087350c4d84d8391de09b405c96488",
-    "author": "Davidson741",
-    "name": "Jeep Compass 2022 Lowpoly",
-    "bytes": 15996620,
-    "triangles": 334688,
-    "retrievedAt": "2026-12-18"
-   },
-   "lods": [
-    {
-     "level": 0,
-     "file": "jeep-compass--single.high.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/jeep-compass--single.high.glb",
-     "bytes": 4269488,
-     "triangles": 173911,
-     "sourceTriangles": 334688,
-     "primitives": 20,
-     "nodes": [
-      {
-       "name": "Object_2",
-       "role": "other"
-      },
-      {
-       "name": "Object_3",
-       "role": "other"
-      },
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_16",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_18",
-       "role": "other"
-      },
-      {
-       "name": "Object_20",
-       "role": "other"
-      },
-      {
-       "name": "Object_25",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_33",
-       "role": "other"
-      },
-      {
-       "name": "Object_34",
-       "role": "other"
-      },
-      {
-       "name": "Object_36",
-       "role": "other"
-      },
-      {
-       "name": "Object_37",
-       "role": "other"
-      },
-      {
-       "name": "Object_38",
-       "role": "other"
-      },
-      {
-       "name": "Object_39",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.037,
-       0,
-       -2.25
-      ],
-      "max": [
-       1.037,
-       1.698,
-       2.25
-      ],
-      "size": [
-       2.075,
-       1.698,
-       4.5
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       0.849,
-       0
-      ]
-     },
-     "sha256": "b45acd02fa2c4ee80216db5a45e1608be3b5937f074108688ee2c7bd6a1cb502"
-    },
-    {
-     "level": 1,
-     "file": "jeep-compass--single.medium.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/jeep-compass--single.medium.glb",
-     "bytes": 2452196,
-     "triangles": 81559,
-     "sourceTriangles": 173911,
-     "primitives": 20,
-     "nodes": [
-      {
-       "name": "Object_2",
-       "role": "other"
-      },
-      {
-       "name": "Object_3",
-       "role": "other"
-      },
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_16",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_18",
-       "role": "other"
-      },
-      {
-       "name": "Object_20",
-       "role": "other"
-      },
-      {
-       "name": "Object_25",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_33",
-       "role": "other"
-      },
-      {
-       "name": "Object_34",
-       "role": "other"
-      },
-      {
-       "name": "Object_36",
-       "role": "other"
-      },
-      {
-       "name": "Object_37",
-       "role": "other"
-      },
-      {
-       "name": "Object_38",
-       "role": "other"
-      },
-      {
-       "name": "Object_39",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.037,
-       0,
-       -2.242
-      ],
-      "max": [
-       1.037,
-       1.697,
-       2.25
-      ],
-      "size": [
-       2.075,
-       1.697,
-       4.492
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       0.849,
-       0.004
-      ]
-     },
-     "sha256": "1085d83d74230a5794144dd0df696284d96439b8810a1b8f718d5c1ca4f03d38"
-    },
-    {
-     "level": 2,
-     "file": "jeep-compass--single.low.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/jeep-compass--single.low.glb",
-     "bytes": 2043060,
-     "triangles": 65613,
-     "sourceTriangles": 81559,
-     "primitives": 18,
-     "nodes": [
-      {
-       "name": "Object_2",
-       "role": "other"
-      },
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_18",
-       "role": "other"
-      },
-      {
-       "name": "Object_20",
-       "role": "other"
-      },
-      {
-       "name": "Object_25",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_33",
-       "role": "other"
-      },
-      {
-       "name": "Object_34",
-       "role": "other"
-      },
-      {
-       "name": "Object_36",
-       "role": "other"
-      },
-      {
-       "name": "Object_37",
-       "role": "other"
-      },
-      {
-       "name": "Object_38",
-       "role": "other"
-      },
-      {
-       "name": "Object_39",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.037,
-       0,
-       -2.237
-      ],
-      "max": [
-       1.033,
-       1.681,
-       2.246
-      ],
-      "size": [
-       2.07,
-       1.681,
-       4.483
-      ]
-     },
-     "anchors": {
-      "focus": [
-       -0.002,
-       0.84,
-       0.004
-      ]
-     },
-     "sha256": "2238b9869f7069c66b18efccddbe2ac57e78bc42f4fda2ffe6a26da20c422b7d"
-    }
-   ]
-  },
-  {
    "id": "jeep-grand-cherokee--old-a",
    "kind": "vehicle",
    "car": "Jeep Grand Cherokee",
@@ -10937,8 +10560,8 @@
    "generation": "old",
    "years": "2009-2009",
    "generationSource": "source page: \"2009 Jeep Grand Cherokee SRT-8 The 2009 Jeep Grand Cherokee SRT-8 is the first-generation flagship performance SUV developed by the Jeep SRT Performance Divisio\"",
-   "render": "renders/jeep-grand-cherokee--old-a_hero.jpg",
-   "interiorRender": "renders/jeep-grand-cherokee--old-a_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/jeep-grand-cherokee--old-a_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/jeep-grand-cherokee--old-a_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -11378,8 +11001,8 @@
    "generation": "new",
    "years": "2025-2025",
    "generationSource": "source page: \"2025 Citroën C3 2025 Citroën C3 ![](https://www.autonocion.com/wp-content/uploads/2025/03/citroen-c3-van1.jpg) Free citroen c 3 C3 2025 car free\"",
-   "render": "renders/citroen-c3--new_hero.jpg",
-   "interiorRender": "renders/citroen-c3--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/citroen-c3--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/citroen-c3--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -11823,8 +11446,8 @@
    "generation": "old",
    "years": "2015-2015",
    "generationSource": "source page: \"Wuling Hongguang S 2015  \"",
-   "render": "renders/wuling-hongguang--old_hero.jpg",
-   "interiorRender": "renders/wuling-hongguang--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/wuling-hongguang--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/wuling-hongguang--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -12148,8 +11771,8 @@
    "generation": "single",
    "years": "2014-2014",
    "generationSource": "source page: \"2014 Ford Fiesta ST The 2014 Ford Fiesta ST is Ford's first entry-level hot hatch launched for the North American market, focused on delivering the driving plea\"",
-   "render": "renders/ford-fiesta--single_hero.jpg",
-   "interiorRender": "renders/ford-fiesta--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ford-fiesta--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ford-fiesta--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -12521,8 +12144,8 @@
    "generation": "old",
    "years": "2007-2007",
    "generationSource": "source page: \"2007 Jeep Wrangler Rubicon this Is Off-road off-road\"",
-   "render": "renders/jeep-wrangler--old_hero.jpg",
-   "interiorRender": "renders/jeep-wrangler--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/jeep-wrangler--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/jeep-wrangler--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -12798,8 +12421,8 @@
    "generation": "gen3",
    "years": "2023-2023",
    "generationSource": "source page: \"2023-jeep-wrangler-rubicon-392-20th-anniversary The 2023 Jeep Wrangler Rubicon 392 20th Anniversary is a limited-edition flagship model launched by Jeep to comm\"",
-   "render": "renders/jeep-wrangler--gen3_hero.jpg",
-   "interiorRender": "renders/jeep-wrangler--gen3_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/jeep-wrangler--gen3_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/jeep-wrangler--gen3_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -13215,8 +12838,8 @@
    "generation": "single",
    "years": "2000-2002",
    "generationSource": "source page: \"2000 Peugeot 206 2000-2002 Peugeot 206 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/2002_Peugeot_206_LX_1.4_Front.jpg/1200px-2002_Peugeot_206_L\"",
-   "render": "renders/peugeot-206--single_hero.jpg",
-   "interiorRender": "renders/peugeot-206--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/peugeot-206--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/peugeot-206--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -13564,8 +13187,8 @@
    "generation": "old",
    "years": "1985-1985",
    "generationSource": "source page: \"1985 Proton Saga  sedan proton saga; malaysia 1985 vehicle car\"",
-   "render": "renders/proton-saga--old_hero.jpg",
-   "interiorRender": "renders/proton-saga--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/proton-saga--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/proton-saga--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -14047,8 +13670,8 @@
    "generation": "new",
    "years": "1992-1992",
    "generationSource": "source page: \"1992 Proton Saga Iswara  sedan proton saga; 1992 malaysia vehicle car iswara\"",
-   "render": "renders/proton-saga--new_hero.jpg",
-   "interiorRender": "renders/proton-saga--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/proton-saga--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/proton-saga--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -14754,8 +14377,8 @@
    "generation": "MK3",
    "years": "2006-2006",
    "generationSource": "source page: \"Seat Ibiza MK3 Cupra 2006  \"",
-   "render": "renders/seat-ibiza--single-a_hero.jpg",
-   "interiorRender": "renders/seat-ibiza--single-a_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/seat-ibiza--single-a_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/seat-ibiza--single-a_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -15147,8 +14770,8 @@
    "generation": "single",
    "years": "2014-2014",
    "generationSource": "source page: \"2014 Subaru Legacy This is a premium low-poly 3D model of the Subaru Legacy 2014, the ultimate icon of mid-2010s mid-size sedan sophistication, pioneering confi\"",
-   "render": "renders/subaru-legacy--single_hero.jpg",
-   "interiorRender": "renders/subaru-legacy--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/subaru-legacy--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/subaru-legacy--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -15304,8 +14927,8 @@
    "generation": "new",
    "years": "1975-1975",
    "generationSource": "source page: \"1975 Oldsmobile Cutlass Sedan  \"",
-   "render": "renders/oldsmobile-cutlass--new_hero.jpg",
-   "interiorRender": "renders/oldsmobile-cutlass--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/oldsmobile-cutlass--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/oldsmobile-cutlass--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -15509,8 +15132,8 @@
    "generation": "GT4",
    "years": "2020-2020",
    "generationSource": "source page: \"2020 Porsche 718 Cayman GT4 The 2020 Porsche 718 Cayman GT4 is the flagship mid-engine rear-wheel-drive performance sports car of the Porsche 718 generation. Eq\"",
-   "render": "renders/porsche-718-cayman--single_hero.jpg",
-   "interiorRender": "renders/porsche-718-cayman--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-718-cayman--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-718-cayman--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -15854,8 +15477,8 @@
    "generation": "old",
    "years": "2010-2010",
    "generationSource": "source page: \"2010 Porsche Panamera Turbo 4.8 L twin-turbocharged V8 500 hp 7-speed PDK dual-clutch automatic Model from Roblox Studio unity unity3d porsche-panamera\"",
-   "render": "renders/porsche-panamera--old_hero.jpg",
-   "interiorRender": "renders/porsche-panamera--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-panamera--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-panamera--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -16215,8 +15838,8 @@
    "generation": "new",
    "years": "2017-2017",
    "generationSource": "source page: \"2017 Porsche Panamera Turbo The 2017 Porsche Panamera Turbo is the pioneering flagship model of the second-generation Panamera (Generation G2). It thoroughly re\"",
-   "render": "renders/porsche-panamera--new_hero.jpg",
-   "interiorRender": "renders/porsche-panamera--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-panamera--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-panamera--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -16664,8 +16287,8 @@
    "generation": "gen3",
    "years": "2021-2021",
    "generationSource": "source page: \"2021 Porsche Panamera Turbo S Sport Turismo The 2021 Porsche Panamera Turbo S Sport Turismo is the ultimate performance flagship shooting brake version of the P\"",
-   "render": "renders/porsche-panamera--gen3_hero.jpg",
-   "interiorRender": "renders/porsche-panamera--gen3_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-panamera--gen3_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-panamera--gen3_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -17135,8 +16758,8 @@
    "generation": "PO536 facelift",
    "years": "2018-2023",
    "generationSource": "العنوان: 2022 Cayenne Turbo GT",
-   "render": "renders/porsche-cayenne--new_hero.jpg",
-   "interiorRender": "renders/porsche-cayenne--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-cayenne--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-cayenne--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -17560,8 +17183,8 @@
    "generation": "new",
    "years": "2009-2009",
    "generationSource": "source page: \"2009 Porsche Cayenne Turbo S  \"",
-   "render": "renders/porsche-cayenne--new-a_hero.jpg",
-   "interiorRender": "renders/porsche-cayenne--new-a_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-cayenne--new-a_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-cayenne--new-a_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -18051,8 +17674,8 @@
    "generation": "Macan I facelift",
    "years": "2021-2024",
    "generationSource": "العنوان: 2022 Macan GTS",
-   "render": "renders/porsche-macan--single_hero.jpg",
-   "interiorRender": "renders/porsche-macan--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-macan--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-macan--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -18592,8 +18215,8 @@
    "generation": "single",
    "years": "2015-2015",
    "generationSource": "source page: \"2015 Porsche 918 Spyder  \"",
-   "render": "renders/porsche-918-spyder--single_hero.jpg",
-   "interiorRender": "renders/porsche-918-spyder--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-918-spyder--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-918-spyder--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -19249,8 +18872,8 @@
    "generation": "single",
    "years": "2004-2004",
    "generationSource": "source page: \"2004_porsche_carrera_gt  porsche gt carrier 2004\"",
-   "render": "renders/porsche-carrera-gt--single_hero.jpg",
-   "interiorRender": "renders/porsche-carrera-gt--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-carrera-gt--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-carrera-gt--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -19690,8 +19313,8 @@
    "generation": "single",
    "years": "2016-2016",
    "generationSource": "source page: \"2016 Ferrari 488 GTB The 2016 Ferrari 488 GTB is a benchmark mid-engine supercar from Ferrari's 3.9T twin-turbo V8 era. As the successor to the 458 Italia, it c\"",
-   "render": "renders/ferrari-488-gtb--single_hero.jpg",
-   "interiorRender": "renders/ferrari-488-gtb--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-488-gtb--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-488-gtb--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -20055,8 +19678,8 @@
    "generation": "single",
    "years": "2020-2020",
    "generationSource": "source page: \"2020 Ferrari F8 Tributo No Same Car Not Same Car Toyota I am car ferrari ford\"",
-   "render": "renders/ferrari-f8-tributo--single_hero.jpg",
-   "interiorRender": "renders/ferrari-f8-tributo--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-f8-tributo--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-f8-tributo--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -20440,8 +20063,8 @@
    "generation": "single",
    "years": "2022-2022",
    "generationSource": "source page: \"2022 Ferrari 296 GTB The 2022 Ferrari 296 GTB is the first mass-produced road-legal supercar in the history of the Ferrari brand to be equipped with a V6 plug-i\"",
-   "render": "renders/ferrari-296-gtb--single_hero.jpg",
-   "interiorRender": "renders/ferrari-296-gtb--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-296-gtb--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-296-gtb--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -20893,8 +20516,8 @@
    "generation": "single",
    "years": "2019-2020",
    "generationSource": "source page: \"2020 Ferrari Roma Repositorio de modelos 3D de Ddiaz Design ![](https://es.gizmodo.com/app/uploads/2019/11/uhec10fq1klt3fy3ryel.jpg) The latest coupé from Maran\"",
-   "render": "renders/ferrari-roma--single_hero.jpg",
-   "interiorRender": "renders/ferrari-roma--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-roma--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-roma--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -21329,8 +20952,8 @@
    "generation": "SF90",
    "years": "2020-2020",
    "generationSource": "source page: \"2020 Ferrari SF90 Stradale Xpeng China ferrari tesla\"",
-   "render": "renders/ferrari-sf90-stradale--single_hero.jpg",
-   "interiorRender": "renders/ferrari-sf90-stradale--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-sf90-stradale--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-sf90-stradale--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -21722,8 +21345,8 @@
    "generation": "F430",
    "years": "2011-2011",
    "generationSource": "source page: \"2011_ferrari_458_italia The 2011 Ferrari 458 Italia is the flagship mid-engine supercar that succeeded the Ferrari F430. Penned by Pininfarina, it is the brand'\"",
-   "render": "renders/ferrari-458-italia--single_hero.jpg",
-   "interiorRender": "renders/ferrari-458-italia--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-458-italia--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-458-italia--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -22247,8 +21870,8 @@
    "generation": "single",
    "years": "2013-2013",
    "generationSource": "source page: \"2013 Ferrari laferrari  \"",
-   "render": "renders/ferrari-laferrari--single_hero.jpg",
-   "interiorRender": "renders/ferrari-laferrari--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-laferrari--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-laferrari--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -22692,8 +22315,8 @@
    "generation": "F40",
    "years": "1987-1992",
    "generationSource": "source page: \"1987 Ferrari F40 Repositorio de modelos 3D de Ddiaz Design ![](https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Ferrari_F40_11.jpg/1200px-Ferrari_F40_1\"",
-   "render": "renders/ferrari-f40--single_hero.jpg",
-   "interiorRender": "renders/ferrari-f40--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-f40--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-f40--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -23065,8 +22688,8 @@
    "generation": "V12",
    "years": "2018-2018",
    "generationSource": "source page: \"2018_ferrari_812_superfast The 2018 Ferrari 812 Superfast is the magnum opus of Ferrari's front-mounted V12 flagship sports cars, and it is also the first produ\"",
-   "render": "renders/ferrari-812-superfast--single_hero.jpg",
-   "interiorRender": "renders/ferrari-812-superfast--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-812-superfast--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-812-superfast--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -23446,8 +23069,8 @@
    "generation": "F110",
    "years": "1984-1984",
    "generationSource": "source page: \"1984 Ferrari Testarossa (Type F110) The 1984 Ferrari Testarossa (Type F110) is an iconic classic supercar of the 1980s designed by Pininfarina. It is also the l\"",
-   "render": "renders/ferrari-testarossa--old_hero.jpg",
-   "interiorRender": "renders/ferrari-testarossa--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-testarossa--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-testarossa--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -23839,8 +23462,8 @@
    "generation": "new",
    "years": "2026-2026",
    "generationSource": "source page: \"2026_ferrari_849_testarossa The 2026 Ferrari 849 Testarossa is Ferrari's flagship plug-in hybrid sports car launched in 2026 that revives the iconic Testarossa \"",
-   "render": "renders/ferrari-testarossa--new_hero.jpg",
-   "interiorRender": "renders/ferrari-testarossa--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-testarossa--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-testarossa--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -24332,8 +23955,8 @@
    "generation": "V12",
    "years": "2024-2024",
    "generationSource": "source page: \"2024 Lamborghini Revuelto (REVAMP) The Lamborghini Revuelto is a high-performance electrified vehicle (HPEV) hybrid super sports car that succeeds the Aventador\"",
-   "render": "renders/lamborghini-revuelto--single_hero.jpg",
-   "interiorRender": "renders/lamborghini-revuelto--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-revuelto--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-revuelto--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -25089,8 +24712,8 @@
    "generation": "old",
    "years": "2019-2019",
    "generationSource": "source page: \"2019_lamborghini_urus_performante (1) The 2019 Lamborghini Urus is a high-performance luxury SUV with a twin-turbo 4.0-liter V8 engine producing 641 horsepower,\"",
-   "render": "renders/lamborghini-urus--old_hero.jpg",
-   "interiorRender": "renders/lamborghini-urus--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-urus--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-urus--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -25562,8 +25185,8 @@
    "generation": "old",
    "years": "2004-2004",
    "generationSource": "source page: \"Free Lamborghini Gallardo 2004 **Lamborghini Gallardo 2004** You can use this model in your projects, commercial or personal. Attribution is not required but is\"",
-   "render": "renders/lamborghini-gallardo--old_hero.jpg",
-   "interiorRender": "renders/lamborghini-gallardo--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-gallardo--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-gallardo--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -26015,8 +25638,8 @@
    "generation": "LP560",
    "years": "2009-2014",
    "generationSource": "source page: \"2009 Lamborghini Gallardo LP560-4 Spyder Repositorio de modelos 3D de Ddiaz Design ![](https://noticias.coches.com/wp-content/uploads/2014/07/lamborghini_gallar\"",
-   "render": "renders/lamborghini-gallardo--new_hero.jpg",
-   "interiorRender": "renders/lamborghini-gallardo--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-gallardo--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-gallardo--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -26345,819 +25968,6 @@
    ]
   },
   {
-   "id": "lamborghini-countach--old",
-   "kind": "vehicle",
-   "car": "Lamborghini Countach",
-   "tier": "main",
-   "generation": "LP500",
-   "years": "1970-1990",
-   "generationSource": "source page: \"1988 Lamborghini Countach The Lamborghini Countach is a rear mid-engine, rear-wheel-drive sports car produced by the Italian automobile manufacturer Lamborghini\"",
-   "render": "renders/lamborghini-countach--old_hero.jpg",
-   "interiorRender": "renders/lamborghini-countach--old_inside.jpg",
-   "license_type": "cc-by",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_label": "CC Attribution",
-   "license_commercial_use": true,
-   "license_attribution_required": true,
-   "license_share_alike": false,
-   "source_url": "https://sketchfab.com/models/6ecbd718252143b1a83875357d003592",
-   "sha256": "6474d966c36acef0d069f706aca0c6f61690dec269eebbcecb6ce43419d89e8c",
-   "full": {
-    "file": "lamborghini-countach--old.full.glb",
-    "bytes": 13363536,
-    "sha256": "6474d966c36acef0d069f706aca0c6f61690dec269eebbcecb6ce43419d89e8c"
-   },
-   "attribution": "\"1988 Lamborghini Countach\" (https://sketchfab.com/models/6ecbd718252143b1a83875357d003592) by Tyler_Dave, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
-   "source": {
-    "provider": "Sketchfab",
-    "uid": "6ecbd718252143b1a83875357d003592",
-    "url": "https://sketchfab.com/models/6ecbd718252143b1a83875357d003592",
-    "author": "Tyler_Dave",
-    "name": "1988 Lamborghini Countach",
-    "bytes": 13363536,
-    "triangles": 203055,
-    "retrievedAt": "2026-12-18"
-   },
-   "lods": [
-    {
-     "level": 0,
-     "file": "lamborghini-countach--old.high.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-countach--old.high.glb",
-     "bytes": 3387992,
-     "triangles": 103606,
-     "sourceTriangles": 203055,
-     "primitives": 57,
-     "nodes": [
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_15",
-       "role": "other"
-      },
-      {
-       "name": "Object_16",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_18",
-       "role": "other"
-      },
-      {
-       "name": "Object_19",
-       "role": "other"
-      },
-      {
-       "name": "Object_20",
-       "role": "other"
-      },
-      {
-       "name": "Object_21",
-       "role": "other"
-      },
-      {
-       "name": "Object_22",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_24",
-       "role": "other"
-      },
-      {
-       "name": "Object_25",
-       "role": "other"
-      },
-      {
-       "name": "Object_26",
-       "role": "other"
-      },
-      {
-       "name": "Object_27",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_29",
-       "role": "other"
-      },
-      {
-       "name": "Object_30",
-       "role": "other"
-      },
-      {
-       "name": "Object_31",
-       "role": "other"
-      },
-      {
-       "name": "Object_32",
-       "role": "other"
-      },
-      {
-       "name": "Object_33",
-       "role": "other"
-      },
-      {
-       "name": "Object_34",
-       "role": "other"
-      },
-      {
-       "name": "Object_35",
-       "role": "other"
-      },
-      {
-       "name": "Object_36",
-       "role": "other"
-      },
-      {
-       "name": "Object_37",
-       "role": "other"
-      },
-      {
-       "name": "Object_38",
-       "role": "other"
-      },
-      {
-       "name": "Object_39",
-       "role": "other"
-      },
-      {
-       "name": "Object_40",
-       "role": "other"
-      },
-      {
-       "name": "Object_41",
-       "role": "other"
-      },
-      {
-       "name": "Object_42",
-       "role": "other"
-      },
-      {
-       "name": "Object_43",
-       "role": "other"
-      },
-      {
-       "name": "Object_44",
-       "role": "other"
-      },
-      {
-       "name": "Object_45",
-       "role": "other"
-      },
-      {
-       "name": "Object_46",
-       "role": "other"
-      },
-      {
-       "name": "Object_47",
-       "role": "other"
-      },
-      {
-       "name": "Object_49",
-       "role": "other"
-      },
-      {
-       "name": "Object_51",
-       "role": "other"
-      },
-      {
-       "name": "Object_52",
-       "role": "other"
-      },
-      {
-       "name": "Object_53",
-       "role": "other"
-      },
-      {
-       "name": "Object_54",
-       "role": "other"
-      },
-      {
-       "name": "Object_55",
-       "role": "other"
-      },
-      {
-       "name": "Object_57",
-       "role": "other"
-      },
-      {
-       "name": "Object_58",
-       "role": "other"
-      },
-      {
-       "name": "Object_59",
-       "role": "other"
-      },
-      {
-       "name": "Object_60",
-       "role": "other"
-      },
-      {
-       "name": "Object_61",
-       "role": "other"
-      },
-      {
-       "name": "Object_62",
-       "role": "other"
-      },
-      {
-       "name": "Object_63",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.133,
-       0,
-       -2.25
-      ],
-      "max": [
-       1.133,
-       1.146,
-       2.25
-      ],
-      "size": [
-       2.266,
-       1.146,
-       4.5
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       0.573,
-       0
-      ]
-     },
-     "sha256": "f81110d0fefd96a92a8fb2197f2b79f7c80272bbf9343aef2f8b72aebe4ea228"
-    },
-    {
-     "level": 1,
-     "file": "lamborghini-countach--old.medium.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-countach--old.medium.glb",
-     "bytes": 1588896,
-     "triangles": 36145,
-     "sourceTriangles": 103606,
-     "primitives": 57,
-     "nodes": [
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_15",
-       "role": "other"
-      },
-      {
-       "name": "Object_16",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_18",
-       "role": "other"
-      },
-      {
-       "name": "Object_19",
-       "role": "other"
-      },
-      {
-       "name": "Object_20",
-       "role": "other"
-      },
-      {
-       "name": "Object_21",
-       "role": "other"
-      },
-      {
-       "name": "Object_22",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_24",
-       "role": "other"
-      },
-      {
-       "name": "Object_25",
-       "role": "other"
-      },
-      {
-       "name": "Object_26",
-       "role": "other"
-      },
-      {
-       "name": "Object_27",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_29",
-       "role": "other"
-      },
-      {
-       "name": "Object_30",
-       "role": "other"
-      },
-      {
-       "name": "Object_31",
-       "role": "other"
-      },
-      {
-       "name": "Object_32",
-       "role": "other"
-      },
-      {
-       "name": "Object_33",
-       "role": "other"
-      },
-      {
-       "name": "Object_34",
-       "role": "other"
-      },
-      {
-       "name": "Object_35",
-       "role": "other"
-      },
-      {
-       "name": "Object_36",
-       "role": "other"
-      },
-      {
-       "name": "Object_37",
-       "role": "other"
-      },
-      {
-       "name": "Object_38",
-       "role": "other"
-      },
-      {
-       "name": "Object_39",
-       "role": "other"
-      },
-      {
-       "name": "Object_40",
-       "role": "other"
-      },
-      {
-       "name": "Object_41",
-       "role": "other"
-      },
-      {
-       "name": "Object_42",
-       "role": "other"
-      },
-      {
-       "name": "Object_43",
-       "role": "other"
-      },
-      {
-       "name": "Object_44",
-       "role": "other"
-      },
-      {
-       "name": "Object_45",
-       "role": "other"
-      },
-      {
-       "name": "Object_46",
-       "role": "other"
-      },
-      {
-       "name": "Object_47",
-       "role": "other"
-      },
-      {
-       "name": "Object_49",
-       "role": "other"
-      },
-      {
-       "name": "Object_51",
-       "role": "other"
-      },
-      {
-       "name": "Object_52",
-       "role": "other"
-      },
-      {
-       "name": "Object_53",
-       "role": "other"
-      },
-      {
-       "name": "Object_54",
-       "role": "other"
-      },
-      {
-       "name": "Object_55",
-       "role": "other"
-      },
-      {
-       "name": "Object_57",
-       "role": "other"
-      },
-      {
-       "name": "Object_58",
-       "role": "other"
-      },
-      {
-       "name": "Object_59",
-       "role": "other"
-      },
-      {
-       "name": "Object_60",
-       "role": "other"
-      },
-      {
-       "name": "Object_61",
-       "role": "other"
-      },
-      {
-       "name": "Object_62",
-       "role": "other"
-      },
-      {
-       "name": "Object_63",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.133,
-       0.007,
-       -2.25
-      ],
-      "max": [
-       1.132,
-       1.143,
-       2.25
-      ],
-      "size": [
-       2.265,
-       1.136,
-       4.5
-      ]
-     },
-     "anchors": {
-      "focus": [
-       -0.001,
-       0.575,
-       0
-      ]
-     },
-     "sha256": "0b641a6d8429c94f6721a15b43d3f1e827968276fb7a61646179218d4d6729cf"
-    },
-    {
-     "level": 2,
-     "file": "lamborghini-countach--old.low.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-countach--old.low.glb",
-     "bytes": 758856,
-     "triangles": 14956,
-     "sourceTriangles": 36145,
-     "primitives": 53,
-     "nodes": [
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_15",
-       "role": "other"
-      },
-      {
-       "name": "Object_16",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_18",
-       "role": "other"
-      },
-      {
-       "name": "Object_19",
-       "role": "other"
-      },
-      {
-       "name": "Object_20",
-       "role": "other"
-      },
-      {
-       "name": "Object_21",
-       "role": "other"
-      },
-      {
-       "name": "Object_22",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_24",
-       "role": "other"
-      },
-      {
-       "name": "Object_26",
-       "role": "other"
-      },
-      {
-       "name": "Object_27",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_29",
-       "role": "other"
-      },
-      {
-       "name": "Object_30",
-       "role": "other"
-      },
-      {
-       "name": "Object_31",
-       "role": "other"
-      },
-      {
-       "name": "Object_33",
-       "role": "other"
-      },
-      {
-       "name": "Object_34",
-       "role": "other"
-      },
-      {
-       "name": "Object_35",
-       "role": "other"
-      },
-      {
-       "name": "Object_36",
-       "role": "other"
-      },
-      {
-       "name": "Object_37",
-       "role": "other"
-      },
-      {
-       "name": "Object_38",
-       "role": "other"
-      },
-      {
-       "name": "Object_39",
-       "role": "other"
-      },
-      {
-       "name": "Object_40",
-       "role": "other"
-      },
-      {
-       "name": "Object_41",
-       "role": "other"
-      },
-      {
-       "name": "Object_42",
-       "role": "other"
-      },
-      {
-       "name": "Object_43",
-       "role": "other"
-      },
-      {
-       "name": "Object_44",
-       "role": "other"
-      },
-      {
-       "name": "Object_45",
-       "role": "other"
-      },
-      {
-       "name": "Object_46",
-       "role": "other"
-      },
-      {
-       "name": "Object_47",
-       "role": "other"
-      },
-      {
-       "name": "Object_49",
-       "role": "other"
-      },
-      {
-       "name": "Object_51",
-       "role": "other"
-      },
-      {
-       "name": "Object_52",
-       "role": "other"
-      },
-      {
-       "name": "Object_53",
-       "role": "other"
-      },
-      {
-       "name": "Object_54",
-       "role": "other"
-      },
-      {
-       "name": "Object_55",
-       "role": "other"
-      },
-      {
-       "name": "Object_57",
-       "role": "other"
-      },
-      {
-       "name": "Object_58",
-       "role": "other"
-      },
-      {
-       "name": "Object_59",
-       "role": "other"
-      },
-      {
-       "name": "Object_61",
-       "role": "other"
-      },
-      {
-       "name": "Object_63",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.115,
-       0.015,
-       -2.248
-      ],
-      "max": [
-       1.121,
-       1.136,
-       2.25
-      ],
-      "size": [
-       2.236,
-       1.121,
-       4.498
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0.003,
-       0.576,
-       0.001
-      ]
-     },
-     "sha256": "8c123a646e8b3222534f9afd8989d195f45c11865ecbdbf31d724e0b9f90ed5d"
-    }
-   ]
-  },
-  {
    "id": "lamborghini-countach--new",
    "kind": "vehicle",
    "car": "Lamborghini Countach",
@@ -27165,8 +25975,8 @@
    "generation": "new",
    "years": "2022-2022",
    "generationSource": "source page: \"2022_lamborghini_countach_lpi_800-4 The 2022 Lamborghini Countach LPI 800-4 is a limited-edition hybrid supercar launched by Lamborghini to commemorate the 50th\"",
-   "render": "renders/lamborghini-countach--new_hero.jpg",
-   "interiorRender": "renders/lamborghini-countach--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-countach--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-countach--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -27498,8 +26308,8 @@
    "generation": "LP670",
    "years": "2010-2010",
    "generationSource": "source page: \"2010_lamborghini_murcielago_lp670-4_superveloce The 2010 Lamborghini Murcielago LP670-4 SuperVeloce is the final flagship swansong variant of the Murcielago mod\"",
-   "render": "renders/lamborghini-murcielago--single_hero.jpg",
-   "interiorRender": "renders/lamborghini-murcielago--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-murcielago--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-murcielago--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -27867,8 +26677,8 @@
    "generation": "single",
    "years": "1998-1998",
    "generationSource": "source page: \"Lamborghini Diablo SV 1998 1. Lamborghini Diablo SV 1998 high poly 2. Availability of the salon:✅ 3. Engine availability:❌ lamborghini sportcar vehicle car\"",
-   "render": "renders/lamborghini-diablo--single_hero.jpg",
-   "interiorRender": "renders/lamborghini-diablo--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-diablo--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-diablo--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -28195,8 +27005,8 @@
    "generation": "single",
    "years": "2023-2026",
    "generationSource": "source page: \"2023 Mclaren Artura 2026 Kaput mclaren tractor\"",
-   "render": "renders/mclaren-artura--single_hero.jpg",
-   "interiorRender": "renders/mclaren-artura--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mclaren-artura--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mclaren-artura--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -28588,8 +27398,8 @@
    "generation": "single",
    "years": "2019-2019",
    "generationSource": "source page: \"2019 McLaren 720S Spider Repositorio de modelos 3D de Ddiaz Design McLaren Automotive, the British manufacturer of luxury, high-performance sportscars and super\"",
-   "render": "renders/mclaren-720s--single_hero.jpg",
-   "interiorRender": "renders/mclaren-720s--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mclaren-720s--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mclaren-720s--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -29002,8 +27812,8 @@
    "generation": "J11 facelift",
    "years": "2017-2021",
    "generationSource": "الوصف: الفيس ليفت بتاع الجيل التاني J11",
-   "render": "renders/nissan-qashqai--old_hero.jpg",
-   "interiorRender": "renders/nissan-qashqai--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/nissan-qashqai--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/nissan-qashqai--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -29337,8 +28147,8 @@
    "generation": "GXPA16",
    "years": "2020-2024",
    "generationSource": "العنوان والوصف: 2021 GR Yaris",
-   "render": "renders/toyota-gr-yaris--single_hero.jpg",
-   "interiorRender": "renders/toyota-gr-yaris--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-gr-yaris--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-gr-yaris--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -29816,8 +28626,8 @@
    "generation": "FL5",
    "years": "2022-2026",
    "generationSource": "العنوان: 2022 Civic Type R",
-   "render": "renders/honda-civic-type-r--new_hero.jpg",
-   "interiorRender": "renders/honda-civic-type-r--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/honda-civic-type-r--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/honda-civic-type-r--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -30295,8 +29105,8 @@
    "generation": "Evo X",
    "years": "2007-2016",
    "generationSource": "الوصف: آخر إصدار من الجيل العاشر EVO",
-   "render": "renders/mitsubishi-lancer-evolution--single_hero.jpg",
-   "interiorRender": "renders/mitsubishi-lancer-evolution--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mitsubishi-lancer-evolution--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mitsubishi-lancer-evolution--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -30766,8 +29576,8 @@
    "generation": "GK facelift",
    "years": "2021-2026",
    "generationSource": "العنوان: Eclipse Cross Facelift (جيل واحد بس موجود)",
-   "render": "renders/mitsubishi-eclipse-cross--single_hero.jpg",
-   "interiorRender": "renders/mitsubishi-eclipse-cross--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mitsubishi-eclipse-cross--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mitsubishi-eclipse-cross--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -31213,8 +30023,8 @@
    "generation": "Alto K10",
    "years": "2014-2019",
    "generationSource": "العنوان: 2016 Alto K10",
-   "render": "renders/suzuki-alto--new_hero.jpg",
-   "interiorRender": "renders/suzuki-alto--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/suzuki-alto--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/suzuki-alto--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -31669,8 +30479,8 @@
    "generation": "single",
    "years": "2000-2020",
    "generationSource": "source page: \"2020 Maruti Suzuki Alto 800 **NoAI: This model may not be used in datasets for, in the development of, or as inputs to generative AI programs.** 2020 Maruti Suz\"",
-   "render": "renders/suzuki-alto--single_hero.jpg",
-   "interiorRender": "renders/suzuki-alto--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/suzuki-alto--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/suzuki-alto--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -32131,8 +30941,8 @@
    "generation": "single",
    "years": "2015-2015",
    "generationSource": "source page: \"Hyundai Accent 2015 Hatchback  \"",
-   "render": "renders/hyundai-accent--single_hero.jpg",
-   "interiorRender": "renders/hyundai-accent--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/hyundai-accent--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/hyundai-accent--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -32531,8 +31341,8 @@
    "generation": "old",
    "years": "2004-2004",
    "generationSource": "source page: \"Hyundai Accent (TaGAZ) 2004 3D model Hyundai Accent - this is a popular model of the budget segment. more - https://www.instagram.com/panderlaike_designer/ 3D-м\"",
-   "render": "renders/hyundai-accent--old_hero.jpg",
-   "interiorRender": "renders/hyundai-accent--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/hyundai-accent--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/hyundai-accent--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -32954,8 +31764,8 @@
    "generation": "MQ4",
    "years": "2020-2026",
    "generationSource": "العنوان: 2022 Sorento PHEV",
-   "render": "renders/kia-sorento--new_hero.jpg",
-   "interiorRender": "renders/kia-sorento--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-sorento--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-sorento--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -33615,8 +32425,8 @@
    "generation": "single",
    "years": "2022-2022",
    "generationSource": "source page: \"2022 Kia Soul GT-Line Detailed exterior with full materials. Interior quality left to be desired. ![https://media.ed.edmunds-media.com/kia/soul/2022/oem/2022_ki\"",
-   "render": "renders/kia-soul--single_hero.jpg",
-   "interiorRender": "renders/kia-soul--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-soul--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-soul--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -33798,8 +32608,8 @@
    "generation": "VQ",
    "years": "2006-2014",
    "generationSource": "العنوان: Carnival 2011",
-   "render": "renders/kia-carnival--old_hero.jpg",
-   "interiorRender": "renders/kia-carnival--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-carnival--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-carnival--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -34245,8 +33055,8 @@
    "generation": "JA facelift",
    "years": "2023-2026",
    "generationSource": "العنوان: 2024 Picanto GT-Line",
-   "render": "renders/kia-picanto--new_hero.jpg",
-   "interiorRender": "renders/kia-picanto--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-picanto--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-picanto--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -35118,8 +33928,8 @@
    "generation": "old",
    "years": "2015-2015",
    "generationSource": "source page: \"KIA Rio 2015 Hatchback  \"",
-   "render": "renders/kia-rio--old-a_hero.jpg",
-   "interiorRender": "renders/kia-rio--old-a_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-rio--old-a_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-rio--old-a_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -35904,8 +34714,8 @@
    "generation": "KL facelift",
    "years": "2019-2023",
    "generationSource": "العنوان: 2019 Cherokee",
-   "render": "renders/jeep-cherokee--new_hero.jpg",
-   "interiorRender": "renders/jeep-cherokee--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/jeep-cherokee--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/jeep-cherokee--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -36537,8 +35347,8 @@
    "generation": "single",
    "years": "2024-2024",
    "generationSource": "source page: \"2024_gmc_hummer_ev_suv The 2024 GMC Hummer EV SUV is an all-electric hardcore off-road flagship SUV developed by General Motors on the Ultium platform. With its\"",
-   "render": "renders/gmc-hummer-ev--single_hero.jpg",
-   "interiorRender": "renders/gmc-hummer-ev--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/gmc-hummer-ev--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/gmc-hummer-ev--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -37448,8 +36258,8 @@
    "generation": "G06",
    "years": "2019-2026",
    "generationSource": "العنوان: BMW X6 2020",
-   "render": "renders/bmw-x6--new_hero.jpg",
-   "interiorRender": "renders/bmw-x6--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x6--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x6--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -37643,8 +36453,8 @@
    "generation": "E53",
    "years": "1999-2006",
    "generationSource": "الكود E53 في العنوان",
-   "render": "renders/bmw-x5--single_hero.jpg",
-   "interiorRender": "renders/bmw-x5--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x5--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x5--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -38342,8 +37152,8 @@
    "generation": "X167",
    "years": "2019-2026",
    "generationSource": "العنوان: 2020 GLS 580",
-   "render": "renders/mercedes-benz-gls--single_hero.jpg",
-   "interiorRender": "renders/mercedes-benz-gls--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mercedes-benz-gls--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mercedes-benz-gls--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -38671,8 +37481,8 @@
    "generation": "new",
    "years": "2022-2022",
    "generationSource": "source page: \"Audi A3 2022 Audi A3 2022 motor audi motor a3 engine car\"",
-   "render": "renders/audi-a3--new_hero.jpg",
-   "interiorRender": "renders/audi-a3--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a3--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a3--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -38830,8 +37640,8 @@
    "generation": "verified-2019",
    "years": "2019-2019",
    "generationSource": "source page: \"2019 Volkswagen Jetta The 2019 Volkswagen Jetta is an entry-level compact family car launched by FAW-Volkswagen. Focusing on ultimate reliability and affordable\"",
-   "render": "renders/volkswagen-jetta--single_hero.jpg",
-   "interiorRender": "renders/volkswagen-jetta--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-jetta--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-jetta--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -39241,8 +38051,8 @@
    "generation": "508 I RXH",
    "years": "2011-2018",
    "generationSource": "العنوان: 508 RXH (الجيل الأول هايبرد ستейшн)",
-   "render": "renders/peugeot-508--single_hero.jpg",
-   "interiorRender": "renders/peugeot-508--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/peugeot-508--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/peugeot-508--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -39560,8 +38370,8 @@
    "generation": "5008 III",
    "years": "2024-2026",
    "generationSource": "العنوان: 5008 III (2024)",
-   "render": "renders/peugeot-5008--single_hero.jpg",
-   "interiorRender": "renders/peugeot-5008--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/peugeot-5008--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/peugeot-5008--single_inside.jpg",
    "license_type": "cc-by-sa",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "license_label": "CC Attribution-ShareAlike",
@@ -39797,8 +38607,8 @@
    "generation": "new",
    "years": "2018-2018",
    "generationSource": "source page: \"2018 Citroën C4 Lounge 2018 Citroën C4 Lounge ![](https://stellantis3.dam-broadcast.com/medias/domain12808/media101810/543142-7rmxkln1wn-whr.jpg) Free citroen l\"",
-   "render": "renders/citroen-c4--new_hero.jpg",
-   "interiorRender": "renders/citroen-c4--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/citroen-c4--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/citroen-c4--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -40124,8 +38934,8 @@
    "generation": "Kadjar",
    "years": "2015-2022",
    "generationSource": "العنوان: Kadjar 2018",
-   "render": "renders/renault-kadjar--single_hero.jpg",
-   "interiorRender": "renders/renault-kadjar--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-kadjar--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-kadjar--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -40483,8 +39293,8 @@
    "generation": "Austral",
    "years": "2022-2026",
    "generationSource": "العنوان: Austral (2022-2025)",
-   "render": "renders/renault-austral--single_hero.jpg",
-   "interiorRender": "renders/renault-austral--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-austral--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-austral--single_inside.jpg",
    "license_type": "cc-by-sa",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "license_label": "CC Attribution-ShareAlike",
@@ -40722,8 +39532,8 @@
    "generation": "single",
    "years": "2015-2015",
    "generationSource": "source page: \"Renault Duster 2015 simplemente descargué un .skp y lo modifiqué para que se pareciera más. renault 2015 duster dacia dacia-duster renault-duster\"",
-   "render": "renders/renault-duster--single_hero.jpg",
-   "interiorRender": "renders/renault-duster--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-duster--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-duster--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -41283,8 +40093,8 @@
    "generation": "single",
    "years": "2003-2003",
    "generationSource": "source page: \"2003 Seat Leon Cupra R  \"",
-   "render": "renders/seat-leon--single-a_hero.jpg",
-   "interiorRender": "renders/seat-leon--single-a_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/seat-leon--single-a_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/seat-leon--single-a_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -41574,8 +40384,8 @@
    "generation": "Formentor facelift",
    "years": "2024-2026",
    "generationSource": "العنوان: Formentor restylé 2025",
-   "render": "renders/cupra-formentor--single_hero.jpg",
-   "interiorRender": "renders/cupra-formentor--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/cupra-formentor--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/cupra-formentor--single_inside.jpg",
    "license_type": "cc-by-sa",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "license_label": "CC Attribution-ShareAlike",
@@ -41817,8 +40627,8 @@
    "generation": "B8",
    "years": "2015-2023",
    "generationSource": "العنوان: 2017 Superb",
-   "render": "renders/skoda-superb--single_hero.jpg",
-   "interiorRender": "renders/skoda-superb--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-superb--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-superb--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -42336,8 +41146,8 @@
    "generation": "MK1",
    "years": "2001-2008",
    "generationSource": "source page: \"Skoda Superb MK1 2001 − 2008  \"",
-   "render": "renders/skoda-superb--old_hero.jpg",
-   "interiorRender": "renders/skoda-superb--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-superb--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-superb--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -42601,8 +41411,8 @@
    "generation": "PL45",
    "years": "2001-2015",
    "generationSource": "source page: \"2009 Skoda Superb **NoAI: This model may not be used in datasets for, in the development of, or as inputs to generative AI programs.** 2009 Skoda Superb exporte\"",
-   "render": "renders/skoda-superb--new_hero.jpg",
-   "interiorRender": "renders/skoda-superb--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-superb--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-superb--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -42916,8 +41726,8 @@
    "generation": "AE92",
    "years": "1987-1991",
    "generationSource": "الكود في العنوان نفسه",
-   "render": "renders/toyota-corolla-ae92--iconic_hero.jpg",
-   "interiorRender": "renders/toyota-corolla-ae92--iconic_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla-ae92--iconic_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla-ae92--iconic_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -43403,8 +42213,8 @@
    "generation": "single",
    "years": "2020-2020",
    "generationSource": "source page: \"Volkswagen Tiguan 2020 Volkswagen Tiguan 2020 \"",
-   "render": "renders/volkswagen-tiguan--single_hero.jpg",
-   "interiorRender": "renders/volkswagen-tiguan--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-tiguan--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-tiguan--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -43586,8 +42396,8 @@
    "generation": "old",
    "years": "2011-2014",
    "generationSource": "source page: \"Kia Sportage (SL 2011-2014) Kia Sportage (SL 2011-2014) kia farhad guli batifa batufa sport\"",
-   "render": "renders/kia-sportage--old_hero.jpg",
-   "interiorRender": "renders/kia-sportage--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-sportage--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-sportage--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -43901,8 +42711,8 @@
    "generation": "single",
    "years": "2020-2020",
    "generationSource": "source page: \"2020 Wuling Hongguang Mini EV The 2020 Wuling Hongguang MINI EV is the \"people's commuter vehicle\" officially launched by SAIC-GM-Wuling in July 2020. It is als\"",
-   "render": "renders/wuling-hongguang-mini-ev--single_hero.jpg",
-   "interiorRender": "renders/wuling-hongguang-mini-ev--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/wuling-hongguang-mini-ev--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/wuling-hongguang-mini-ev--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -44216,8 +43026,8 @@
    "generation": "single",
    "years": "2017-2018",
    "generationSource": "source page: \"2018 Chevrolet Equinox Premier The 2018 Chevrolet Equinox Premier is the range-topping flagship trim of this generation of the Equinox, which made its official \"",
-   "render": "renders/chevrolet-equinox--single_hero.jpg",
-   "interiorRender": "renders/chevrolet-equinox--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-equinox--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-equinox--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -44939,8 +43749,8 @@
    "generation": "single",
    "years": "2020-2020",
    "generationSource": "source page: \"Toyota Highlander 2020 Toyota Highlander 2020 \"",
-   "render": "renders/toyota-highlander--single_hero.jpg",
-   "interiorRender": "renders/toyota-highlander--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-highlander--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-highlander--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -45146,8 +43956,8 @@
    "generation": "single",
    "years": "2021-2021",
    "generationSource": "source page: \"2021 BYD Dolphin EV The 2021 BYD Dolphin EV is the first model of BYD's Ocean Series, as well as the world's first mass-produced all-electric compact vehicle bu\"",
-   "render": "renders/byd-dolphin--single_hero.jpg",
-   "interiorRender": "renders/byd-dolphin--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/byd-dolphin--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/byd-dolphin--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -45625,8 +44435,8 @@
    "generation": "single",
    "years": "2018-2018",
    "generationSource": "source page: \"2018 Honda Accord 3D Scanned with Artec Ray prototype unit. Color capture was not enabled so manually painted by hand in Autodesk Mudbox. lidar artec artec-spac\"",
-   "render": "renders/honda-accord--single_hero.jpg",
-   "interiorRender": "renders/honda-accord--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/honda-accord--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/honda-accord--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -45784,8 +44594,8 @@
    "generation": "old",
    "years": "2016-2016",
    "generationSource": "source page: \"2016 Toyota Sienna XLE #minivan #realisticinterior #Toyota #minivan #sienna #xle #v6car \"",
-   "render": "renders/toyota-sienna--old_hero.jpg",
-   "interiorRender": "renders/toyota-sienna--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-sienna--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-sienna--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -46491,8 +45301,8 @@
    "generation": "new",
    "years": "2022-2022",
    "generationSource": "source page: \"2022 Toyota Sienna XLE AWD Early 4th gen Sienna with a detailed interior minivan toyota realistic sienna allwheeldrive 7seats detailed_interior\"",
-   "render": "renders/toyota-sienna--new_hero.jpg",
-   "interiorRender": "renders/toyota-sienna--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-sienna--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-sienna--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -46914,8 +45724,8 @@
    "generation": "single",
    "years": "2024-2024",
    "generationSource": "source page: \"HAVAL H6 HEV 2024 GWM - GREAT WALL MOTORS greatwall gwm\"",
-   "render": "renders/haval-h6--single_hero.jpg",
-   "interiorRender": "renders/haval-h6--single_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/haval-h6--single_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/haval-h6--single_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -47269,8 +46079,8 @@
    "generation": "old",
    "years": "2010-2010",
    "generationSource": "source page: \"2010 Audi A4 Allroad (B8)  \"",
-   "render": "renders/audi-a4--old_hero.jpg",
-   "interiorRender": "renders/audi-a4--old_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a4--old_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a4--old_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",
@@ -47716,8 +46526,8 @@
    "generation": "new",
    "years": "2015-2022",
    "generationSource": "source page: \"Audi A4 B9 2015-2022  \"",
-   "render": "renders/audi-a4--new_hero.jpg",
-   "interiorRender": "renders/audi-a4--new_inside.jpg",
+   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a4--new_hero.jpg",
+   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a4--new_inside.jpg",
    "license_type": "cc-by",
    "license_url": "https://creativecommons.org/licenses/by/4.0/",
    "license_label": "CC Attribution",

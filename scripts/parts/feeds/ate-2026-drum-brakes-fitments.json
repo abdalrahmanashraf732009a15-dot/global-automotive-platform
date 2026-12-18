@@ -567,7 +567,9 @@
     "note": "Application: Bremsbackensatz, 1.0, 44 kW, fitted model year 2012 to 2019, the model series 2014 to 2020, platform 121, 122, BL1, BL2. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 934.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=934",
-    "fetchedAt": "2026-12-16"
+    "fetchedAt": "2026-12-16",
+    "year_conflict": true,
+    "year_conflict_reason": "the row prints 2012, the model series starts 2014 (printed page 934)"
   },
   {
     "sku": "ATE-03.0137-0268.2",
@@ -9267,7 +9269,9 @@
     "note": "Application: Bremsbackensatz, Feststellbremse, 1.6 CVTC, 86 kW, fitted model year 2012 to the row prints no end year, the model series 2014 to still in production at the print date, platform C13. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 691.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=691",
-    "fetchedAt": "2026-12-16"
+    "fetchedAt": "2026-12-16",
+    "year_conflict": true,
+    "year_conflict_reason": "the row prints 2012, the model series starts 2014 (printed page 691)"
   },
   {
     "sku": "ATE-03.0137-3012.2",
@@ -10557,7 +10561,9 @@
     "note": "Application: Bremsbackensatz, Feststellbremse, 3.5 AWD, 195 kW, fitted model year 2011 to 2013, the model series 2012 to still in production at the print date, platform L50. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 571.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=571",
-    "fetchedAt": "2026-12-16"
+    "fetchedAt": "2026-12-16",
+    "year_conflict": true,
+    "year_conflict_reason": "the row prints 2011, the model series starts 2012 (printed page 571)"
   },
   {
     "sku": "ATE-03.0137-3041.2",
@@ -13477,7 +13483,9 @@
     "note": "Application: Bremsbackensatz, 1.0, 44 kW, fitted model year 2012 to 2019, the model series 2014 to 2020, platform 121, 122, BL1, BL2. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 934.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=934",
-    "fetchedAt": "2026-12-16"
+    "fetchedAt": "2026-12-16",
+    "year_conflict": true,
+    "year_conflict_reason": "the row prints 2012, the model series starts 2014 (printed page 934)"
   },
   {
     "sku": "ATE-03.0520-4817.3",
@@ -18597,7 +18605,9 @@
     "note": "Application: Bremstrommel, 1.0, 44 kW, fitted model year 2012 to 2019, the model series 2014 to 2020, platform 121, 122, BL1, BL2. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 934.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=934",
-    "fetchedAt": "2026-12-16"
+    "fetchedAt": "2026-12-16",
+    "year_conflict": true,
+    "year_conflict_reason": "the row prints 2012, the model series starts 2014 (printed page 934)"
   },
   {
     "sku": "ATE-24.0220-0032.1",

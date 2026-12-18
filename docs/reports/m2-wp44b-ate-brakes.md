@@ -85,3 +85,57 @@ the branch's migrations and constraint suite stay green.
 have a single real row for before: `brake-shoe` (348) and `brake-drum` (92). The fitment claims are
 still blocked from becoming `compatibility_records` for the same reason as NGK's: the vehicle
 catalogue holds five models with a generation each, and these claims name 590 model series.
+
+## The numbers, after the header fix (order 068)
+
+Order 068 asked for 2,159 claims, 870 series, 45 makes and 513 pages. Those are the figures from
+**before** the `Ë` fix, and the feed does not reproduce them — nor should it. The run below is the
+catalogue as it is read now, from the same PDF (`catalogue-ate-drum-brakes-trommelbremsen-2026.pdf`,
+987 pages, `pdftotext -layout`), with `parseAte` unchanged except for the two rules this order asked
+for.
+
+| Measure             | Order 068 |  Read now | Why they differ                                                                                                  |
+| ------------------- | --------: | --------: | ---------------------------------------------------------------------------------------------------------------- |
+| Claims              |     2,159 | **2,261** | `CITROËN` now reads as a header, so 149 rows that were silently given to the model above are claimed for Citroën |
+| Series (vehicles)   |       870 |   **913** | the same 149 rows bring Citroën's series with them                                                               |
+| Makes               |        45 |    **46** | `CITROËN` is the forty-sixth                                                                                     |
+| Printed pages cited |       513 |   **523** | 496 pages for every other make plus 27 for Citroën (416–443), no overlap                                         |
+| Pages in the PDF    |       513 |   **987** | 513 was never the PDF's page count; one of the 987 pages has no extractable text                                 |
+
+Application rows parsed: **14,356**. Unmatched header-shaped lines: **0**. Rows with no model header
+above them: **0**. The fix holds across the whole catalogue, not a sample.
+
+The one figure that is not fully explained is 513 → 523: the Citroën block accounts for 27 pages and
+everything else for 496, and those two add up to 523 with no overlap, but nothing in this tree says
+which ten pages the older figure counted differently. It is stated as unexplained rather than
+rounded into agreement.
+
+### Rows whose year starts before their series (14)
+
+The catalogue prints two windows per row: the years the part fits, and the years the model series
+ran. Fourteen rows print a fitment year earlier than their series. They are **kept as printed and
+flagged**, not corrected and not dropped — moving the year would invent a fact the page does not
+state:
+
+```json
+"year_conflict": true,
+"year_conflict_reason": "the row prints 2012, the model series starts 2014 (printed page 934)"
+```
+
+They collapse to **ten claims** after the feed's own `sku|brand|model` dedupe. Every flagged row, by
+the page it is printed on: 571 (INFINITI JX, 2011 vs 2012, two part numbers), 670 (EVO VIII FQ-400,
+2003 vs 2004; EVO X FQ440, 2008 vs 2014), 691 (NISSAN PULSAR, 2012 vs 2014, two part numbers), 934
+(VW LOAD UP!, 2012 vs 2014, three part numbers). Two application rows print no row year at all and
+are dated by their series; they are not flagged because there is nothing to compare.
+
+### The Citroën block and the Chrysler rows
+
+Printed pages 416–463 carry `CITROËN`, `DACIA`, `DAEWOO` and `DAIHATSU`. The Citroën rows in the feed
+sit on pages 416–443 and are all attributed to `CITROËN`; nothing on those pages is filed under
+Chrysler any more.
+
+The sixteen `CHRYSLER` rows are on printed pages **413–415**, and they are the catalogue's own
+Chrysler pages: 300C, 300C Touring, CROSSFIRE, CROSSFIRE Roadster, PT CRUISER (and Cabriolet, Combi
+Van), SEBRING (and Cabriolet), VOYAGER / GRAND VOYAGER IV, VOYAGER IV and YPSILON. The Chrysler
+Ypsilon on page 415 is not the mis-attribution: Chrysler sold the Lancia Ypsilon rebadged, and the
+catalogue lists Lancia's own Ypsilon separately on pages 599–600.

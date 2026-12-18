@@ -330,6 +330,14 @@ export function ateClaims(rows: readonly AteRow[]): AteClaims {
       sourceKey: ATE_DRUM_BRAKES.key,
       sourceUrl: pageUrl(row.printedPage),
       fetchedAt: ATE_DRUM_BRAKES.retrievedAt,
+      ...(row.engineYearFrom !== null && row.engineYearFrom < row.modelYearFrom
+        ? {
+            year_conflict: true as const,
+            year_conflict_reason:
+              `the row prints ${row.engineYearFrom}, the model series starts ${row.modelYearFrom}` +
+              ` (printed page ${row.printedPage})`,
+          }
+        : {}),
     } satisfies FeedClaim;
   });
   built.sort(

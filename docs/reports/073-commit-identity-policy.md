@@ -7,7 +7,7 @@ order 073 settled about commit authorship and about the branches it named.
 
 | Identity                                                   | What it is                                                                         | Where it appears                                                                                               |
 | ---------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| **Instinct Agent** / **Instinct** (`agent@instinct.local`) | the project's official agents — the workers that write the commits on a branch     | the `author` and `committer` of every commit pushed to a feature branch                                        |
+| **Instinct Agent** / **Instinct** (`agent@instinct.com`) | the project's official agents — the workers that write the commits on a branch     | the `author` and `committer` of every commit pushed to a feature branch                                        |
 | **GitHub web-flow** (`noreply@github.com`)                 | the identity GitHub itself uses when it creates a merge commit                     | the `committer` of a merge commit made through the pull-request merge API; the `author` is the owner's account |
 | the owner's account (`abdalrahmanashraf732009a15-dot`)     | the repository owner, and the identity the merge API records as the merge's author | merge commits, and any commit the owner writes directly                                                        |
 
@@ -29,7 +29,7 @@ exception.
 
 ## The rules, stated once
 
-1. Commits are authored by **Instinct Agent** (`agent@instinct.local`).
+1. Commits are authored by **Instinct Agent** (`agent@instinct.com`).
 2. Merge commits created through the pull-request API carry **GitHub web-flow** as committer.
 3. **No commit carries a sandbox or machine-local identity.**
 4. **No history rewrite**: no `git filter-branch`, no interactive rebase that rewrites pushed

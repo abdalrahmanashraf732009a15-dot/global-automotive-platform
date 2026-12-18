@@ -2960,8 +2960,15 @@ svg {
    so the page body never scrolls sideways. In RTL the scroll starts at the
    right edge by itself, because the container follows the writing direction. */
 .admin-table-scroll {
+  /* `contain: inline-size` is what actually holds the line: without it the box was
+     still sized by its content on the two pages whose tables carry the widest rows
+     (the review queue and the images table), so the document grew to 451-471px at a
+     390px viewport while the other four admin pages stayed at 390. With it the
+     container's inline size never depends on the table, and the table scrolls inside. */
+  width: 100%;
   max-width: 100%;
   min-width: 0;
+  contain: inline-size;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   margin: var(--gap-space-4) 0;

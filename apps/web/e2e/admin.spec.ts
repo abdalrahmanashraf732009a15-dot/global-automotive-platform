@@ -65,42 +65,6 @@ async function axeClean(page: Page, label: string) {
 async function shot(page: Page, name: string, locale: string, width: number) {
   await page.setViewportSize({ width, height: 900 });
   await page.waitForTimeout(400);
-  if (width <= 760) {
-    /* TEMPORARY DIAGNOSTIC (the 390px overflow). Hides one element at a time and
-       re-reads the document width: the element whose removal brings the page back
-       to the viewport is the one that widens it. Removed with the fix. */
-    const diag = await page.evaluate(() => {
-      const d = document.documentElement;
-      const vw = d.clientWidth;
-      const before = d.scrollWidth;
-      const culprits: string[] = [];
-      if (before > vw) {
-        for (const el of [...document.querySelectorAll('body *')] as HTMLElement[]) {
-          const prev = el.style.display;
-          el.style.display = 'none';
-          const after = d.scrollWidth;
-          el.style.display = prev;
-          if (after <= vw) {
-            const cls = typeof el.className === 'string' ? el.className.trim() : '';
-            const parent = el.parentElement;
-            const pcls =
-              parent && typeof parent.className === 'string' ? parent.className.trim() : '';
-            culprits.push(
-              el.tagName.toLowerCase() +
-                (cls ? '.' + cls.split(/\s+/).join('.') : '') +
-                (parent
-                  ? ' < ' +
-                    parent.tagName.toLowerCase() +
-                    (pcls ? '.' + pcls.split(/\s+/).join('.') : '')
-                  : ''),
-            );
-          }
-        }
-      }
-      return { vw, sw: before, culprits: culprits.slice(0, 10) };
-    });
-    console.log(`WIDTH DIAG ${name}-${locale}-${width} ${JSON.stringify(diag)}`);
-  }
   mkdirSync(SHOTS, { recursive: true });
   await page.screenshot({ path: `${SHOTS}/${name}-${locale}-${width}.png`, fullPage: true });
 }

@@ -78,7 +78,9 @@ test.describe('catalogue-3d: the credit and the model files', () => {
         expect(text).toContain('·');
         console.log(`credit ${i + 1}: ${text.replace(/\s+/g, ' ')}`);
       }
-      const licenceLinks = credits.locator('a[rel="license"]');
+      // `rel` is a token list: the card writes `rel="license noopener noreferrer"`,
+      // so an exact-match selector finds nothing. `~=` matches the token.
+      const licenceLinks = credits.locator('a[rel~="license"]');
       expect(await licenceLinks.count()).toBeGreaterThan(0);
 
       await shot(page, `catalogue-3d-${locale}`);

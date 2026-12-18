@@ -145,8 +145,10 @@ function main() {
 
   const text = `${JSON.stringify(next, null, 2)}\n`;
   if (check) {
-    const current = readFileSync(REGISTER, 'utf8');
-    if (current !== text) {
+    /* Compare the records, not the bytes: the file is formatted by prettier, and a
+       formatting difference is not drift. */
+    const current = JSON.parse(readFileSync(REGISTER, 'utf8'));
+    if (JSON.stringify(current) !== JSON.stringify(next)) {
       console.error(
         `gen-model-credits: the register is out of date — ${generated.length} catalogue models, ` +
           `${preserved.length} preserved records. Run it without --check.`,

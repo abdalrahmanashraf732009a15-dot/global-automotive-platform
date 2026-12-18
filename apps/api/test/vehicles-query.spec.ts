@@ -151,16 +151,22 @@ describe('GET /vehicles query contract', () => {
     expect(none.items).toEqual([]);
   });
 
-  it('a price band and a currency are accepted and ignored, even on a record that states a price', async () => {
+  it('the retired price band is refused, and a currency is still accepted and ignored', async () => {
     const all = (await get('?take=100').expect(200)).body;
-    /* Order 060 WP56: nothing is priced, so a band narrows nothing. The parameters
-       stay accepted so an old link answers instead of failing, and their shapes are
-       still checked. */
-    expect((await get('?priceMin=1&currency=EGP&take=100').expect(200)).body.total).toBe(all.total);
-    expect((await get('?priceMax=100000000&currency=EGP&take=100').expect(200)).body.total).toBe(
-      all.total,
+    /* Order 060 WP56 removed the amount; order 069 decision 6 removed the band
+       parameters themselves, so a link that still carries one is refused instead of
+       being answered with a page it never asked for. The currency stays accepted and
+       ignored, and its shape is still checked. */
+    expect((await get('?priceMin=1&currency=EGP&take=100').expect(400)).body.code).toBe(
+      'VALIDATION_FAILED',
     );
-    expect((await get('?priceMin=400000&take=100').expect(200)).body.total).toBe(all.total);
+    expect((await get('?priceMax=100000000&currency=EGP&take=100').expect(400)).body.code).toBe(
+      'VALIDATION_FAILED',
+    );
+    expect((await get('?priceMin=400000&take=100').expect(400)).body.code).toBe(
+      'VALIDATION_FAILED',
+    );
+    expect((await get('?currency=EGP&take=100').expect(200)).body.total).toBe(all.total);
     expect((await get('?currency=egp').expect(400)).body.code).toBe('VALIDATION_FAILED');
 
     /* A row that does carry an amount in the database is still not published: the
@@ -183,7 +189,7 @@ describe('GET /vehicles query contract', () => {
       [id],
     );
     try {
-      const priced = (await get('?priceMin=400000&currency=EGP&take=100').expect(200)).body;
+      const priced = (await get('?currency=EGP&take=100').expect(200)).body;
       expect(priced.total).toBe(all.total);
       const civicRow = priced.items.find((i: { id: string }) => i.id === id);
       expect(civicRow).toBeDefined();

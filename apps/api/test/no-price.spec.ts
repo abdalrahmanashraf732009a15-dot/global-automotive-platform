@@ -49,13 +49,10 @@ describe('No price anywhere in the catalogue response', () => {
     for (const key of PRICE_KEYS) expect(one).not.toHaveProperty(key);
   });
 
-  it('a price band narrows nothing, because there is nothing to compare', async () => {
-    const all = (await get('?take=100').expect(200)).body;
-    const banded = (await get('?priceMin=0&priceMax=1&currency=EGP&take=100').expect(200)).body;
-    expect(banded.total).toBe(all.total);
-    expect(banded.items.map((i: { id: string }) => i.id)).toEqual(
-      all.items.map((i: { id: string }) => i.id),
-    );
+  it('a price band is refused now that its parameters are gone (order 069 decision 6)', async () => {
+    for (const query of ['?priceMin=0', '?priceMax=1', '?priceMin=0&priceMax=1&currency=EGP']) {
+      expect((await get(query).expect(400)).body.code).toBe('VALIDATION_FAILED');
+    }
   });
 
   it('a retired price order answers in the catalogue order instead of being refused', async () => {
@@ -66,7 +63,7 @@ describe('No price anywhere in the catalogue response', () => {
     }
   });
 
-  it('the shapes of the ignored parameters are still checked', async () => {
+  it('the shapes of the parameters that remain are still checked', async () => {
     expect((await get('?currency=egp').expect(400)).body.code).toBe('VALIDATION_FAILED');
     expect((await get('?price=cheap').expect(400)).body.code).toBe('VALIDATION_FAILED');
     expect((await get('?priceMin=-1').expect(400)).body.code).toBe('VALIDATION_FAILED');
@@ -99,9 +96,9 @@ describe('No price anywhere in the catalogue response', () => {
       const one = await request(app.getHttpServer()).get(`/vehicles/${id}`).expect(200);
       for (const key of PRICE_KEYS) expect(one.body).not.toHaveProperty(key);
 
-      // A price that exists is not a filter either: the band still narrows nothing.
-      expect((await get('?priceMin=1&currency=EGP&take=100').expect(200)).body.total).toBe(
-        list.total,
+      // A price that exists is still not a filter: the band parameter is refused, not read.
+      expect((await get('?priceMin=1&currency=EGP&take=100').expect(400)).body.code).toBe(
+        'VALIDATION_FAILED',
       );
     } finally {
       await db.query(

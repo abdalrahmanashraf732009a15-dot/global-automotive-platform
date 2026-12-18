@@ -52,10 +52,12 @@ export class ListVehiclesDto {
   @Matches(/^[A-Z]{2}$/, { message: 'market must be a two-letter ISO country or region code' })
   market?: string;
 
-  /* No price filter (order 060 WP56). A price band, a currency and the old band
-     names are accepted from an old link and ignored: the catalogue publishes no
-     amount, so there is nothing to compare one with. They are not read by the
-     service, and no response carries a price. */
+  /* No price filter (order 060 WP56), and the band parameters are gone altogether
+     (order 069 decision 6): a name that says "price" has no place in this API, and a
+     band that can never narrow anything is not a filter. The old band names and the
+     currency stay accepted from a bookmarked link and are ignored — the catalogue
+     publishes no amount, so there is nothing to compare one with, and no response
+     carries a price. */
   @ApiPropertyOptional({
     deprecated: true,
     description: 'Ignored. No price is published (order 060 WP56).',
@@ -105,30 +107,6 @@ export class ListVehiclesDto {
   @IsString()
   @Matches(/^[A-Z]{3}$/, { message: 'currency must be a three-letter uppercase code' })
   currency?: string;
-
-  @ApiPropertyOptional({
-    deprecated: true,
-    minimum: 0,
-    description: 'Ignored. No price is published (order 060 WP56).',
-  })
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(0)
-  @Max(1_000_000_000)
-  priceMin?: number;
-
-  @ApiPropertyOptional({
-    deprecated: true,
-    minimum: 0,
-    description: 'Ignored. No price is published (order 060 WP56).',
-  })
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(0)
-  @Max(1_000_000_000)
-  priceMax?: number;
 
   /* The price orders are gone (order 060 WP56) and an old link that carries one is
      answered in the catalogue order instead of being refused: a sort is not a

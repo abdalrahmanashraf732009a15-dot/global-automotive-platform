@@ -3357,28 +3357,6 @@
             }
           },
           {
-            "name": "priceMin",
-            "required": false,
-            "in": "query",
-            "deprecated": true,
-            "description": "Ignored. No price is published (order 060 WP56).",
-            "schema": {
-              "minimum": 0,
-              "type": "number"
-            }
-          },
-          {
-            "name": "priceMax",
-            "required": false,
-            "in": "query",
-            "deprecated": true,
-            "description": "Ignored. No price is published (order 060 WP56).",
-            "schema": {
-              "minimum": 0,
-              "type": "number"
-            }
-          },
-          {
             "name": "sort",
             "required": false,
             "in": "query",

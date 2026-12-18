@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 
 /**
  * The 3D catalogue's credit and its files (order 083, items 1 and 2).
@@ -26,7 +27,7 @@ mkdirSync(SHOTS, { recursive: true });
 
 /** The published catalogue, so a test never asks for a model that has been withdrawn. */
 const CATALOGUE: string[] = JSON.parse(
-  readFileSync(new URL('../src/data/catalogue-3d.json', import.meta.url), 'utf8'),
+  readFileSync(join(__dirname, '../src/data/catalogue-3d.json'), 'utf8'),
 )
   .assets.filter((a: { kind?: string }) => a.kind === 'vehicle')
   .map((a: { id: string }) => a.id);

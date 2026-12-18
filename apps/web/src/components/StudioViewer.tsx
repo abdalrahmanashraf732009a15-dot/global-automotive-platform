@@ -776,8 +776,10 @@ export default function StudioViewer({ labels }: Props) {
         }
       });
       R.current.tris = tris;
-      /* the count above belongs to this LOD, so the label must name this one */
-      R.current.loadedLod = effLod;
+      /* The count above belongs to the file that actually loaded, which is not always
+         the level the viewer asked for: a LOD held back as unavailable falls back to a
+         better one, and the stats line has to name the one on screen. */
+      R.current.loadedLod = lodEntry ? lodEntry.level : effLod;
       R.current.paintMats = paintMats;
       R.current.origWheelNodes = wheelNodes;
       R.current.car = car;

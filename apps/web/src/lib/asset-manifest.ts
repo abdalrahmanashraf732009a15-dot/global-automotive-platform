@@ -74,6 +74,9 @@ export interface AssetManifest {
 interface RawLod {
   level?: number;
   file?: string;
+  /* carried through the parser on purpose: a flag the loader has to see, so it
+     cannot be dropped by the field-by-field rebuild below */
+  unavailable?: boolean;
   bytes?: number;
   triangles?: number;
   primitives?: number;
@@ -156,6 +159,7 @@ export function parseAssetManifest(input: unknown): AssetManifest {
         return {
           level: l.level as 0 | 1 | 2,
           file: l.file,
+          ...(l.unavailable === true ? { unavailable: true } : {}),
           bytes: Number(l.bytes ?? 0),
           triangles: Number(l.triangles ?? 0),
           primitives: Number(l.primitives ?? 0),

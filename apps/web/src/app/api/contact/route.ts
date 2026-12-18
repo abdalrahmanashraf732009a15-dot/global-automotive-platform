@@ -1,8 +1,9 @@
 import { NextResponse } from 'next/server';
+import { apiBase } from '@/lib/api-base';
 import { clientAddress } from '@/lib/client-ip';
 import { csrfOk } from '@/lib/server-auth';
 
-const base = () => process.env.API_URL ?? 'http://localhost:4000';
+const base = apiBase;
 
 /**
  * Server-side proxy for the public contact form. The browser posts to this origin, so

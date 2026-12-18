@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, pool } from './helpers';
+import { createApp, pool, v1 } from './helpers';
 
 /**
  * No price is published (order 060 WP56).
@@ -25,7 +25,7 @@ describe('No price anywhere in the catalogue response', () => {
     await app.close();
   });
 
-  const get = (query = '') => request(app.getHttpServer()).get(`/vehicles${query}`);
+  const get = (query = '') => request(app.getHttpServer()).get(v1(`/vehicles${query}`));
   const PRICE_KEYS = ['priceAmount', 'priceCurrency', 'priceType'];
 
   it('the list answers with no price field on any row', async () => {
@@ -44,7 +44,9 @@ describe('No price anywhere in the catalogue response', () => {
   it('the detail answers with no price field either', async () => {
     const list = (await get('?take=1').expect(200)).body;
     const one = (
-      await request(app.getHttpServer()).get(`/vehicles/${list.items[0].id}`).expect(200)
+      await request(app.getHttpServer())
+        .get(v1(`/vehicles/${list.items[0].id}`))
+        .expect(200)
     ).body;
     for (const key of PRICE_KEYS) expect(one).not.toHaveProperty(key);
   });
@@ -96,7 +98,9 @@ describe('No price anywhere in the catalogue response', () => {
       expect(civic).toBeDefined();
       for (const key of PRICE_KEYS) expect(civic).not.toHaveProperty(key);
 
-      const one = await request(app.getHttpServer()).get(`/vehicles/${id}`).expect(200);
+      const one = await request(app.getHttpServer())
+        .get(v1(`/vehicles/${id}`))
+        .expect(200);
       for (const key of PRICE_KEYS) expect(one.body).not.toHaveProperty(key);
 
       // A price that exists is not a filter either: the band still narrows nothing.
@@ -114,7 +118,7 @@ describe('No price anywhere in the catalogue response', () => {
   });
 
   it('the search route has no price parameter: it is refused, not silently applied', async () => {
-    const refused = await request(app.getHttpServer()).get('/search?q=honda&minPrice=100');
+    const refused = await request(app.getHttpServer()).get(v1('/search?q=honda&minPrice=100'));
     expect(refused.status).toBe(400);
     expect(refused.body.code).toBe('VALIDATION_FAILED');
   });

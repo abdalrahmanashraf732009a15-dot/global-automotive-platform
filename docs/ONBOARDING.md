@@ -161,7 +161,7 @@ Expected: the API logs a startup line, and:
 curl -s localhost:4000/health
 # {"status":"ok","database":"up","build":"dev","uptimeSeconds":6}
 curl -s -o /dev/null -w '%{http_code}\n' localhost:4000/api/docs  # 200, Swagger UI
-curl -s -o /dev/null -w '%{http_code}\n' localhost:4000/vehicles  # 200
+curl -s -o /dev/null -w '%{http_code}\n' localhost:4000/api/v1/vehicles  # 200
 ```
 
 Without Redis the first public request logs `rate_limit_store_error` with `"policy":"open"` (sign-in

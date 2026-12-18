@@ -31,6 +31,7 @@
 import { join } from 'node:path';
 import { connect, type DbClient } from '../parts/provenance.js';
 import { MIN_CONFIDENCE, buildEvidenceIndex, loadCatalogueInput } from './review-rules.js';
+import { verificationAllowed } from './verification-policy.js';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 
@@ -259,6 +260,34 @@ export async function verifyReview(
       unauditedVerified === 0
         ? `${GUARDED_TABLES.length} guarded tables checked, none has an unattributed verified row`
         : `unattributed verified rows — ${perTable.join(', ')}`,
+  });
+
+  /* Order 073 decision 2: the reviewer has to be a person. ADR-0022's bootstrap actor
+     may approve `asset_licenses` and nothing else, so a row it approved anywhere else is
+     refused here even though the database let the approval through. */
+  const refusedReviews: string[] = [];
+  let reviewersChecked = 0;
+  for (const table of GUARDED_TABLES) {
+    const rows = await client.query<{ email: string | null; count: string }>(
+      `SELECT coalesce(u.email, '') AS email, count(*)::text AS count
+         FROM public.${table} t
+         LEFT JOIN users u ON u.id = t.verified_by
+        WHERE t.verification_status = 'verified'
+        GROUP BY 1`,
+    );
+    for (const row of rows.rows) {
+      reviewersChecked += Number(row.count);
+      const verdict = verificationAllowed(table, row.email);
+      if (!verdict.allowed) refusedReviews.push(`${verdict.reason} — ${row.count} row(s)`);
+    }
+  }
+  checks.push({
+    name: 'every verified row was approved by a person, or by the bootstrap actor on asset_licenses only',
+    passed: refusedReviews.length === 0,
+    detail:
+      refusedReviews.length === 0
+        ? `${reviewersChecked} verified row(s) across ${GUARDED_TABLES.length} guarded tables, every reviewer allowed`
+        : refusedReviews.join('; '),
   });
 
   const guard = await proveGuard(client);

@@ -19,6 +19,12 @@
  * first, and validates the table again after writing, so "I wrote 10 rows" is a
  * claim it checks rather than a claim it makes.
  *
+ * **Manual script, not in CI (order 073, decision 4).** No workflow runs it and no
+ * `package.json` script names it: it is invoked by hand, and `approveCenters` runs only
+ * with `--approve --actor <reviewer user id>` — without an actor it refuses and writes
+ * nothing. A run with `--approve` approves the 10 rows in `VERIFIED_CENTERS` through
+ * `fn_approve_verified`, so it is a reviewer's tool, not a pipeline step.
+ *
  * `--dry-run` validates the list with no database. CI runs that, and the tests,
  * which is how the rules stay enforced on a machine with no PostgreSQL.
  */

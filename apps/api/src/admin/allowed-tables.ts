@@ -1,6 +1,7 @@
 /**
- * The eleven tables the admin review console acts on (WP12, order 042), and the
- * rule that applies to each one.
+ * The twelve tables the admin review console acts on (WP12, order 042; the twelfth
+ * is `vehicle_models`, added by order 073 so the catalogue's 301 models can be
+ * reviewed by a person), and the rule that applies to each one.
  *
  * Two kinds of row are reviewable here:
  *  - verification rows carry verification_status. They are approved only through
@@ -24,6 +25,7 @@ export const REVIEW_TABLES = [
   'vehicle_specifications',
   'vehicle_slot_options',
   'compatibility_records',
+  'vehicle_models',
   'media_assets',
   'vehicle_images',
   'vehicle_3d_models',
@@ -116,6 +118,12 @@ export const REVIEW_TABLE_SPECS: readonly ReviewTableSpec[] = [
     'compatibility_records',
     `(SELECT p.name FROM products p WHERE p.id = t.product_id)`,
   ),
+  /* The catalogue's own rows (order 073): the model a visitor reads, labelled by its
+     brand and its name as the page prints them. */
+  verification(
+    'vehicle_models',
+    `(SELECT b.name FROM brands b WHERE b.id = t.brand_id) || ' ' || t.name`,
+  ),
   {
     table: 'media_assets',
     kind: 'display',
@@ -159,7 +167,7 @@ export function reviewTableSpec(table: ReviewTable): ReviewTableSpec {
   return spec;
 }
 
-/** The seven tables fn_approve_verified() accepts, in the order the queue lists them. */
+/** The eight tables fn_approve_verified() accepts, in the order the queue lists them. */
 export const VERIFICATION_TABLES: readonly ReviewTable[] = REVIEW_TABLE_SPECS.filter(
   (spec) => spec.kind === 'verification',
 ).map((spec) => spec.table);

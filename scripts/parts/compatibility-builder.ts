@@ -16,6 +16,11 @@
  * Usage:
  *   tsx scripts/parts/compatibility-builder.ts --claims claims.json --dry-run
  *   tsx scripts/parts/compatibility-builder.ts --claims claims.json
+ *
+ * **Manual script, not in CI (order 073, decision 4).** No workflow runs it, and the
+ * builder itself never approves: `approveFitment` is exported for a reviewer's own run,
+ * takes the reviewer's `users.id` as `actorId`, refuses an empty reason, and has no
+ * caller in this repository. Nothing here can move a fitment to `verified` on its own.
  */
 import { readFileSync } from 'node:fs';
 import {

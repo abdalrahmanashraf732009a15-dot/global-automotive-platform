@@ -107,6 +107,16 @@ export interface SentryEvent {
   sdk: { name: string; version: string };
 }
 
+export interface FetchResponse {
+  ok: boolean;
+  status: number;
+}
+
+// The API's Node-only TypeScript lib does not declare the DOM RequestInfo alias.
+type RequestInfo = string | URL | Request;
+
+export type FetchLike = (input: RequestInfo | URL, init?: RequestInit) => Promise<FetchResponse>;
+
 export interface ErrorTrackerOptions {
   dsn: string | null;
   release: string;
@@ -114,7 +124,7 @@ export interface ErrorTrackerOptions {
   metrics: MetricsRegistry;
   logger: Logger;
   /** Injected so tests can assert the envelope without a network. */
-  fetchImpl?: typeof fetch;
+  fetchImpl?: FetchLike;
   timeoutMs?: number;
 }
 
@@ -122,7 +132,7 @@ export class ErrorTracker {
   private readonly target: SentryTarget | null;
   private readonly events: Counter;
   private readonly reports: Counter;
-  private readonly fetchImpl: typeof fetch;
+  private readonly fetchImpl: FetchLike;
   private readonly timeoutMs: number;
 
   constructor(private readonly options: ErrorTrackerOptions) {
@@ -137,7 +147,7 @@ export class ErrorTracker {
       'Attempts to deliver a captured error to a Sentry-compatible endpoint, by result.',
       ['result'],
     );
-    this.fetchImpl = options.fetchImpl ?? globalThis.fetch;
+    this.fetchImpl = options.fetchImpl ?? (globalThis.fetch as unknown as FetchLike);
     this.timeoutMs = options.timeoutMs ?? 3000;
   }
 

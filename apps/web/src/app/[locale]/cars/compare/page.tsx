@@ -8,7 +8,7 @@ import { displayState } from '@/lib/image-display-db';
 import PageShell from '@/components/PageShell';
 
 /* The same catalogue record the grid and the car pages read, so a car carries the
-   same figures and the same price here as it does on Explore Cars. */
+   same figures here as it does on Explore Cars. */
 type CarRow = {
   id: string;
   make: string;
@@ -20,16 +20,12 @@ type CarRow = {
   year: number | null;
   body_type: string | null;
   segment: string | null;
-  market: string;
   fuel_type: string | null;
   transmission: string | null;
   image: string | null;
   power_hp: number | null;
   torque_nm: number | null;
   acceleration_0_100_s: number | null;
-  price: number | null;
-  price_currency: string | null;
-  price_type: string | null;
   engine: { displacement_cc?: number | null; cylinders?: number | null } | null;
   dimensions_mm: {
     length?: number | null;
@@ -76,11 +72,9 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
     trim: c.trim,
     year: c.year,
     bodyStyle: c.body_type,
-    market: c.market,
     segment: c.segment,
     fuelType: c.fuel_type,
     transmission: c.transmission,
-    priceValue: c.price,
     image: c.image,
     photo: carPhoto(c.image, display),
     powerHp: c.power_hp,
@@ -92,17 +86,6 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
     heightMm: c.dimensions_mm?.height ?? null,
     wheelbaseMm: c.dimensions_mm?.wheelbase ?? null,
     zeroToHundred: c.acceleration_0_100_s,
-    price:
-      c.price_type === 'price_on_request'
-        ? { text: 'price_on_request', muted: true }
-        : (c.price_type === 'starting_price' || c.price_type === 'list_price') &&
-            c.price != null &&
-            c.price_currency
-          ? {
-              text: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(c.price)} ${c.price_currency}`,
-              muted: false,
-            }
-          : null,
   }));
 
   return (
@@ -131,14 +114,11 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
           print: t('print'),
           copied: t('copied'),
           best: t('best'),
-          price: t('price'),
-          priceUnavailable: ui('priceUnavailable'),
           garage: t2('addGarage'),
           financed: t('financed'),
           actionNote: t('actionNote'),
           highlightHint: t('highlightHint'),
           byMaker: t('byMaker'),
-          priceOnRequest: ui('priceOnRequest'),
           actions: t('actions'),
           sections: {
             identity: t('identity'),

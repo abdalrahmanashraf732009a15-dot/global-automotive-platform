@@ -28,7 +28,7 @@ CC-BY-SA row that a person had verified and given evidence to became publishable
 
 ## Decision
 
-1. One policy file, `tools/licenses/license-policy.json`, with two scopes. The `media` scope allows
+1. One policy file, `tools/licenses/license-policy-2d.json`, with two scopes (amended by order 068: the 3D half is now `license-policy-3d.json`, see the amendment below). The `media` scope allows
    `CC0-1.0`, `CC-BY-4.0`, `Pexels`, `Unsplash`, `PROJECT-GENERATED`, `OWNER-GENERATED`,
    `PUBLIC-DOMAIN`. The `fonts` scope allows `OFL-1.1`. ShareAlike, non-commercial and
    no-derivative classes are refused in both scopes, and so is anything unrecognised or missing.
@@ -67,6 +67,18 @@ asset-file gate, and the database allow-list covers the media scope only. This i
 the order's literal list, taken because the alternative was to delete the self-hosted fonts, and it
 is the owner's to confirm or reject.
 
+## Amendment: order 068 §4 (2026-12-18) allows CC-BY-SA for 3D
+
+The decision above stands for 2D: an image the platform crops or re-encodes cannot promise the
+ShareAlike licence on the page that carries its own terms. Order 068 §4 separates the case of a 3D
+model the platform republishes: the credit, the licence name and the licence URL are rendered beside
+the model in the viewer, and the file the studio serves is that derivative under the same licence, so
+ShareAlike is met rather than dodged. CC-BY-SA is therefore allowed for model files
+(`tools/licenses/license-policy-3d.json`) and stays refused for images, video and fonts
+(`license-policy-2d.json`). NC and ND stay refused in both halves. The database carries the split as
+`asset_licenses.license_scope` (migration 0042), and `license_guard()` refuses a licence whose scope
+does not match the table it is attached to, so a 3D licence cannot back a 2D image.
+
 ## Consequences
 
 - A CC-BY-SA image or model cannot enter the repository, the database, or a published page, and the
@@ -82,7 +94,7 @@ is the owner's to confirm or reject.
 
 ## Evidence
 
-- `tools/licenses/license-policy.json`, `tools/licenses/license-policy.mjs` — the policy and the
+- `tools/licenses/license-policy-2d.json`, `tools/licenses/license-policy-3d.json`, `tools/licenses/license-policy.mjs` — the policy and the
   verdict function.
 - `tools/licenses/license-check.spec.ts` — the gate's tests, including the WP16 compatibility check.
 - `apps/api/src/media/media-upload.service.spec.ts` — the endpoint's list bound to the policy file,

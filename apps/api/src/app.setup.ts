@@ -9,6 +9,7 @@ import { buildLogger, httpLogger } from './common/logger';
 import { requestIdMiddleware } from './common/request-id';
 import { ErrorTracker } from './monitoring/error-tracker';
 import { MetricsRegistry } from './monitoring/metrics.registry';
+import { hiddenSurfaceMiddleware } from './common/hidden-surface.middleware';
 import { traceMiddleware } from './monitoring/trace-context';
 import { mountSwagger } from './openapi/swagger';
 import {
@@ -79,6 +80,10 @@ export function configureApp(
     });
   });
   app.use(cookieParser());
+  /* The hidden surfaces answer 410 before any router sees them (order 060 WP57).
+     Registered with the other express middleware, which configureApp mounts before
+     app.init() mounts the module routers. */
+  app.use(hiddenSurfaceMiddleware());
   /* CORS is not configured here: SecurityModule's CorsAllowlistMiddleware owns it, so
      the allowlist that answers a request and the allowlist that refuses one are the
      same list (docs/security/owasp-checklist.md, A05). */

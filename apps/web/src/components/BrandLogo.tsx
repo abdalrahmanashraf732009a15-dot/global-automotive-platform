@@ -1,5 +1,8 @@
-'use client';
-
+/**
+ * A server component: the mark is vector art the page prints once, with no state
+ * and no event of its own, so its paths belong in the server render rather than in
+ * the route's first-load JavaScript (order 068).
+ */
 import { BRAND_MARKS } from './brand-marks';
 
 /**

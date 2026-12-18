@@ -12,14 +12,16 @@ export interface VehicleSummary {
   /** The trim name the record publishes. Null when the record names none. */
   trim: string | null;
   bodyStyle: string | null;
-  /** The market the specification is published for, e.g. "US" or "EU". */
-  market: string;
+  /** The model classification the record states (sedan, suv, luxury...), or null. */
+  segment?: string | null;
   contentLevel: number;
   verificationStatus: string;
   /* The figures the catalogue card prints. Nullable all the way down: the record
      either carries the figure or it does not, and the card draws nothing in its
      place rather than a zero. */
   displacementCc?: number | null;
+  /** The engine name the record states, or null when it names none. */
+  engineName?: string | null;
   fuelType?: string | null;
   cylinders?: number | null;
   powerHp?: number | null;
@@ -28,10 +30,11 @@ export interface VehicleSummary {
   transmissionType?: string | null;
   transmissionGears?: number | null;
   drivetrainName?: string | null;
-  priceAmount?: number | null;
-  priceCurrency?: string | null;
-  priceType?: string | null;
   acceleration0To100?: number | null;
+  /** Seats, doors and top speed as the record states them; null when it states none. */
+  seats?: number | null;
+  doors?: number | null;
+  topSpeedKmh?: number | null;
   /** The primary licensed image's storage key, or null when the car has none. */
   imageKey?: string | null;
   imageAlt?: string | null;
@@ -102,14 +105,6 @@ export interface VehicleFilters {
   transmission?: string;
   /** Model year, exact. */
   year?: number;
-  /** Two-letter market code, e.g. "US" or "EU". */
-  market?: string;
-  /** Price band. Amounts are per market in their own currency, so the API reports the band as ignored. */
-  price?: string;
-  /** Currency the amount band is expressed in, so the band compares like with like. */
-  currency?: string;
-  priceMin?: number;
-  priceMax?: number;
   /** Page order: "make" (catalogue order) or one of the figure orders. */
   sort?: string;
   /** Page size, 1-100. */
@@ -119,8 +114,6 @@ export interface VehicleFilters {
 export interface VehicleListResult {
   items: VehicleSummary[];
   total: number;
-  /** True when a price band was asked for and could not be applied. */
-  priceFilterIgnored?: boolean;
 }
 /** Every vehicle the API lists, paged at the endpoint's own limit of 100. The
  *  catalogue page prints all of them, so it asks for all of them instead of
@@ -135,7 +128,7 @@ export async function listAllVehicles(): Promise<VehicleListResult> {
     items.push(...next.items);
     total = next.total;
   }
-  return { items, total, priceFilterIgnored: first.priceFilterIgnored };
+  return { items, total };
 }
 
 export async function listVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {

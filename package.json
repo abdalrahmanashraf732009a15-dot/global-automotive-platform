@@ -19,6 +19,7 @@
     "typecheck": "pnpm -r --if-present typecheck && pnpm --filter @gap/db exec tsc -p ../../scripts/ingestion/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/images/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/company/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/backup/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/translation/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/ci/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/parts/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/service-centers/tsconfig.json && pnpm --filter @gap/db exec tsc -p ../../scripts/a11y/tsconfig.json",
     "db:migrate:deploy": "pnpm --filter @gap/db migrate:up",
     "db:seed": "pnpm --filter @gap/db seed",
+    "db:import:catalogue": "node packages/db/scripts/import-cars-pass.mjs",
     "test:db": "pnpm --filter @gap/db test:constraints",
     "db:rollback:test": "pnpm --filter @gap/db test:rollback",
     "test": "pnpm -r --if-present test && pnpm test:ingestion && pnpm test:images && pnpm test:company && pnpm test:backup && pnpm test:translation && pnpm test:parts && pnpm test:centers",

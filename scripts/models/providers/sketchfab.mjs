@@ -17,11 +17,22 @@ function auth(token) {
   return { Authorization: `Token ${token}` };
 }
 
-async function getJson(url, token, { timeoutMs = 30000 } = {}) {
+/**
+ * One JSON GET, with the one retry that matters.
+ *
+ * The Data API answers 429 when a batch runs faster than its budget: measured on
+ * 2026-12-16, a 26-model batch lost 87 detail/download calls to it. A single paced retry
+ * turns those into models instead of rejections; anything else is raised as it is.
+ */
+async function getJson(url, token, { timeoutMs = 30000, attempt = 0 } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(url, { headers: auth(token), signal: controller.signal });
+    if (response.status === 429 && attempt < 2) {
+      await new Promise((resolve) => setTimeout(resolve, 1500 * (attempt + 1)));
+      return await getJson(url, token, { timeoutMs, attempt: attempt + 1 });
+    }
     if (!response.ok) {
       throw new Error(`${response.status} ${response.statusText} for ${url.replace(/\?.*$/, '')}`);
     }

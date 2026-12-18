@@ -41,6 +41,15 @@ type Paint = {
    softened, and the environment reflection is dialled back, so a facet reflects a
    gradient instead of a white block. */
 const PAINT_ENV = 0.45;
+/* Reflection strength follows the mesh, not the paint. A high LOD's curved panels
+   carry a highlight as a gradient; the same paint on a decimated LOD turns each big
+   facet into a flat white block. So the lighter the LOD, the flatter the finish:
+   roughness up, environment reflection down. General rule, no per-car tuning. */
+const LOD_GLOSS = [
+  { rough: 1.0, env: PAINT_ENV },
+  { rough: 1.15, env: 0.34 },
+  { rough: 1.4, env: 0.22 },
+];
 const PAINTS: Paint[] = [
   { key: 'red', color: '#B00020', metal: 0.1, rough: 0.42, cc: 0.5, ccRough: 0.2 },
   { key: 'blue', color: '#144EA6', metal: 0.1, rough: 0.42, cc: 0.5, ccRough: 0.2 },
@@ -852,13 +861,14 @@ export default function StudioViewer({ labels }: Props) {
   // ---------- paint ----------
   useEffect(() => {
     const p = PAINTS[paint];
+    const gloss = LOD_GLOSS[R.current.effLod ?? 0] ?? LOD_GLOSS[0];
     for (const m of R.current.paintMats) {
       m.color.set(p.color);
       m.metalness = p.metal;
-      m.roughness = p.rough;
+      m.roughness = Math.min(1, p.rough * gloss.rough);
       m.clearcoat = p.cc;
       m.clearcoatRoughness = p.ccRough;
-      m.envMapIntensity = PAINT_ENV;
+      m.envMapIntensity = gloss.env;
       m.needsUpdate = true;
     }
   }, [paint, busy]);

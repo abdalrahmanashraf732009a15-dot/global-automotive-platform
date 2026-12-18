@@ -68,11 +68,12 @@ test('a complete row reaches the gate with every field it reads, and is judged o
   const verdict = evaluate(input);
   /* Order 084, decision 1: the gate judges the ratio of what was measured, and reports the
      absolute beside it. This row earns 51 of 80 measurable — 64% — so it is short of 70%. */
-  /* Everything is measured, including the interior: 71 of 94, 76%, coverage 100%. */
-  assert.equal(verdict.normalized, 76);
-  assert.equal(verdict.measuredWeight, 94);
+  /* Measured: licence, geometry, metadata, interior and source trust — 84 of 94, 89%
+     coverage. Brand risk is neutral here (a named marque), so it is out of both sides. */
+  assert.equal(verdict.normalized, 85);
+  assert.equal(verdict.measuredWeight, 84);
   assert.equal(verdict.absolute, 71);
-  assert.equal(verdict.coverage, 1);
+  assert.equal(verdict.coverage, 0.894);
   assert.equal(verdict.studioTier, 'full');
   assert.equal(verdict.status, 'accepted');
 });
@@ -141,9 +142,9 @@ test('an unmeasured component leaves the denominator instead of scoring zero', (
   /* Licence 14 + geometry 20 + metadata 15 + brandRisk 10 are measurable; source trust is not,
      so the weight is 59 of 94 — 63% coverage, below the 70% floor. The row is not rejected: it
      was not measured enough to judge, and the status says that instead. */
-  assert.equal(verdict.measuredWeight, 79);
-  assert.equal(verdict.coverage, 0.84);
-  assert.equal(verdict.normalized, 87);
+  assert.equal(verdict.measuredWeight, 69);
+  assert.equal(verdict.coverage, 0.734);
+  assert.equal(verdict.normalized, 100);
   assert.ok(
     verdict.unmeasured.some((u) => u.startsWith('sourceTrust')),
     `source trust must be named as unmeasured: ${JSON.stringify(verdict.unmeasured)}`,
@@ -160,7 +161,8 @@ test('a row that did measure its source is refused for its score when the score 
       viewCount: 0,
       staffPicked: false,
       genericBody: false,
-      inspection: { ...inspection, triangles: 400000 },
+      /* Over the triangle ceiling and no interior: 41 of the 84 measurable. */
+      inspection: { ...inspection, triangles: 400000, hasInterior: false },
     }),
   );
   const verdict = evaluate(input);

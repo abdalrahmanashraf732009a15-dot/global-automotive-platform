@@ -114,10 +114,13 @@ export function scoreCandidate({
     unmeasured.push('sourceTrust (no likes, views or staff-picked flag on the row)');
   }
 
-  if (metadata?.genericBody === undefined) {
-    unmeasured.push('brandRisk (the row does not say whether the body is generic)');
+  /* Only a generic body is a judgement the rubric can score: it earns the 10. A named marque is
+     the normal case for a real car and the credit rule already covers it, so it is neutral —
+     out of the numerator and out of the denominator, not a zero (order 093/094). */
+  if (metadata?.genericBody === true) {
+    breakdown.brandRisk = 10;
   } else {
-    breakdown.brandRisk = metadata?.genericBody ? 10 : 0;
+    unmeasured.push('brandRisk (no generic body: a named marque is neutral, not a penalty)');
   }
 
   /* A proportion of what could have been earned from the components that were measured. The

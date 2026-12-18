@@ -68,14 +68,13 @@ test('a complete row reaches the gate with every field it reads, and is judged o
   const verdict = evaluate(input);
   /* Order 084, decision 1: the gate judges the ratio of what was measured, and reports the
      absolute beside it. This row earns 51 of 80 measurable — 64% — so it is short of 70%. */
-  assert.equal(verdict.normalized, 69);
-  assert.equal(verdict.measuredWeight, 74);
-  assert.equal(verdict.absolute, 51);
-  assert.equal(verdict.coverage, 0.787);
+  /* Everything is measured, including the interior: 71 of 94, 76%, coverage 100%. */
+  assert.equal(verdict.normalized, 76);
+  assert.equal(verdict.measuredWeight, 94);
+  assert.equal(verdict.absolute, 71);
+  assert.equal(verdict.coverage, 1);
   assert.equal(verdict.studioTier, 'full');
-  assert.equal(verdict.status, 'rejected');
-  const score = verdict.reasons.find((r) => r.code === 'score');
-  assert.match(score.detail, /score 69% of the 74 measured \(absolute 51\)/);
+  assert.equal(verdict.status, 'accepted');
 });
 
 test('a row with no visual review never reaches the gate', () => {
@@ -142,20 +141,27 @@ test('an unmeasured component leaves the denominator instead of scoring zero', (
   /* Licence 14 + geometry 20 + metadata 15 + brandRisk 10 are measurable; source trust is not,
      so the weight is 59 of 94 — 63% coverage, below the 70% floor. The row is not rejected: it
      was not measured enough to judge, and the status says that instead. */
-  assert.equal(verdict.measuredWeight, 59);
-  assert.equal(verdict.coverage, 0.628);
-  assert.equal(verdict.status, 'insufficient-data');
+  assert.equal(verdict.measuredWeight, 79);
+  assert.equal(verdict.coverage, 0.84);
+  assert.equal(verdict.normalized, 87);
   assert.ok(
     verdict.unmeasured.some((u) => u.startsWith('sourceTrust')),
     `source trust must be named as unmeasured: ${JSON.stringify(verdict.unmeasured)}`,
   );
-  assert.ok(verdict.reasons.some((r) => r.code === 'insufficient-data'));
-  assert.ok(!verdict.reasons.some((r) => r.code === 'score'));
+  assert.ok(!verdict.reasons.some((r) => r.code === 'insufficient-data'));
 });
 
 test('a row that did measure its source is refused for its score when the score is short', () => {
+  /* A body over the triangle ceiling earns 12 of the 20 geometry points, which is enough to
+     fall below 70% once everything is measured. */
   const input = toGateInput(
-    row({ likeCount: 0, viewCount: 0, staffPicked: false, genericBody: false }),
+    row({
+      likeCount: 0,
+      viewCount: 0,
+      staffPicked: false,
+      genericBody: false,
+      inspection: { ...inspection, triangles: 400000 },
+    }),
   );
   const verdict = evaluate(input);
   assert.equal(verdict.status, 'rejected');

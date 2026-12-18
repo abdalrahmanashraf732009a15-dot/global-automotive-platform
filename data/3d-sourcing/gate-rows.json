@@ -145,7 +145,33 @@
           "score: score 69 is below 70"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "212a7411a01fc3c822a05f3b2606e04905e88e69ac57838dfb81f1b0179e89da",
+        "bytes": 5380580,
+        "triangles": 232390,
+        "meshCount": 40,
+        "materialCount": 35,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2019,
+      "sourceUrl": "https://sketchfab.com/models/6a0be94fec824513bffe48df57d0b17a",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "chevrolet-silverado--old": {
       "tags": ["chevrolet", "main", "2007-2013", "GMT900"],
@@ -174,7 +200,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "a6509e2ef3a2796ef34225b37e782b729f26a984d0943c2ae900f9079bfb527a",
+        "bytes": 2674480,
+        "triangles": 87157,
+        "meshCount": 14,
+        "materialCount": 14,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2007,
+      "sourceUrl": "https://sketchfab.com/models/148de42d1db64a3db068fdf1c911d00a",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "hyundai-tucson--new": {
       "tags": ["hyundai", "main", "2025-2025", "verified-2025"],
@@ -203,7 +255,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "e87bd43c43cec62be4fd2b9d4cdd5157bdcd0f04e64433c2a25fa820d191c67c",
+        "bytes": 5675740,
+        "triangles": 202984,
+        "meshCount": 32,
+        "materialCount": 32,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2025,
+      "sourceUrl": "https://sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "toyota-camry--new": {
       "tags": ["toyota", "main", "2018-2024", "XV70"],
@@ -232,7 +310,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "2feaf08c1d0a80d2fefde0ae5fdd46c6bb6649d0f70fedaaebc76ff118da2c6f",
+        "bytes": 2960340,
+        "triangles": 88037,
+        "meshCount": 4,
+        "materialCount": 4,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2018,
+      "sourceUrl": "https://sketchfab.com/models/236a5a6e2fa6420fbdf641f4800cd544",
+      "brandRiskMeasured": {
+        "measured": true,
+        "value": "named-marque",
+        "evidence": "Toyota Saudi Arabia (toyota.com.sa)"
+      }
     },
     "toyota-hilux--single": {
       "tags": ["toyota", "main", "2020-2025", "AN120 facelift"],
@@ -261,7 +365,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "e4bc2189c06f0b5392482b85e031754b616c52fde4146af4a1216a2362dfb237",
+        "bytes": 7217764,
+        "triangles": 277094,
+        "meshCount": 29,
+        "materialCount": 28,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2020,
+      "sourceUrl": "https://sketchfab.com/models/09bfce9141874544adf34f1792bf7202",
+      "brandRiskMeasured": {
+        "measured": true,
+        "value": "named-marque",
+        "evidence": "Toyota Saudi Arabia (toyota.com.sa)"
+      }
     },
     "tesla-model-3--single": {
       "tags": ["tesla", "main", "2017-2023", "Model 3 (جيل واحد)"],
@@ -290,7 +420,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "7b471b0cb37fedc10963e35b6341a8e5df80a518ba6ef2c36a8b704c861ec0c6",
+        "bytes": 5583924,
+        "triangles": 339934,
+        "meshCount": 36,
+        "materialCount": 36,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2017,
+      "sourceUrl": "https://sketchfab.com/models/5af35a4772f240039a6e58c58998555b",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "volkswagen-passat--new": {
       "tags": ["volkswagen", "main", "2019-2023", "B8.5"],
@@ -318,7 +474,33 @@
           "score: score 69 is below 70"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "81589037ed69bd375a2e9d743c8c956b5ccadab53bf4b9a9c6496aad4672d135",
+        "bytes": 5187260,
+        "triangles": 208854,
+        "meshCount": 124,
+        "materialCount": 34,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 8
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2019,
+      "sourceUrl": "https://sketchfab.com/models/5a3398aea23a4beaa60e228738f525e8",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "volkswagen-polo--old": {
       "tags": ["volkswagen", "main", "2014-2017", "Polo V facelift (6C)"],
@@ -343,7 +525,33 @@
         "score": 69,
         "reasons": ["score: score 69 is below 70"]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "59cc87060f51e4b2a3812db4b585e6b4ed474cd12e661dc82a664da57eada67a",
+        "bytes": 2768416,
+        "triangles": 89575,
+        "meshCount": 42,
+        "materialCount": 36,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2014,
+      "sourceUrl": "https://sketchfab.com/models/bab77902c638427bb85e68b6762a481f",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "bmw-x3--old": {
       "tags": ["bmw", "main", "2017-2024", "G01"],
@@ -373,7 +581,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "fa32e2547173e5738b9dbc26bd025009bc5b34b754f643daaaa105cd488aecf2",
+        "bytes": 5878636,
+        "triangles": 79050,
+        "meshCount": 20,
+        "materialCount": 20,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2017,
+      "sourceUrl": "https://sketchfab.com/models/5142078aebec406688e19401985050ec",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "dacia-duster--new": {
       "tags": ["dacia", "main", "2021-2021", "new"],
@@ -402,7 +636,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "b2c304955b1799f968a9ee833440db6614e9c87b6a4800e144e2cadd0e60a405",
+        "bytes": 6545732,
+        "triangles": 310069,
+        "meshCount": 8,
+        "materialCount": 8,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2021,
+      "sourceUrl": "https://sketchfab.com/models/a39e5e2fe34f45399e080f1491162898",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "skoda-octavia--new": {
       "tags": ["skoda", "main", "2019-2019", "EA211"],
@@ -431,7 +691,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "64edd00bc34448e9c68e0ade3988cedb0e6a58b5062a0ba437f9155843a20727",
+        "bytes": 2244912,
+        "triangles": 65883,
+        "meshCount": 16,
+        "materialCount": 15,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2019,
+      "sourceUrl": "https://sketchfab.com/models/a9be7fdcc7e645489db7a34fb6e1c3d0",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "volkswagen-id-4--single": {
       "tags": ["volkswagen", "main", "2021-2021"],
@@ -460,7 +746,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "33dafdffe678e6c372a99ca8422b2e7094daa1ed1d042a80c7a406be421ead6b",
+        "bytes": 3631512,
+        "triangles": 111892,
+        "meshCount": 5,
+        "materialCount": 5,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2021,
+      "sourceUrl": "https://sketchfab.com/models/502c1a0c911b4dfbaae57a7b25ec890f",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "byd-seagull--single": {
       "tags": ["byd", "main", "2025-2025"],
@@ -489,7 +801,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "85e3c63f6cab8c3f5fa7f00ad9f57047c776c88d5952b0c164126b8eec449b95",
+        "bytes": 4375224,
+        "triangles": 150000,
+        "meshCount": 1,
+        "materialCount": 1,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2025,
+      "sourceUrl": "https://sketchfab.com/models/a215ce29514d4730891f12baf24f36fe",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "byd-seal--single": {
       "tags": ["byd", "main", "2025-2025"],
@@ -519,7 +857,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "bf1fd354cf9ce2b03c8a7e144bd28dac1e16e2bb903de7bdd0de910ec2a4c473",
+        "bytes": 3236412,
+        "triangles": 96055,
+        "meshCount": 36,
+        "materialCount": 36,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2025,
+      "sourceUrl": "https://sketchfab.com/models/6b03726721fe443e82cbddf048880fa2",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "toyota-c-hr--single": {
       "tags": ["toyota", "main", "2024-2024"],
@@ -548,7 +912,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "9ca0edfc67b71fa438385a512aa3598f289dcf25415743b856eec9bb64906f37",
+        "bytes": 7184704,
+        "triangles": 249784,
+        "meshCount": 1,
+        "materialCount": 1,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2024,
+      "sourceUrl": "https://sketchfab.com/models/4e4f64fb6e7d432f84344bea83238f1d",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "honda-jazz--single": {
       "tags": ["honda", "main", "2016-2016"],
@@ -577,7 +967,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "7e5f59626412169969df0125b89cd73695e04f2a025f76d27769940d4671da84",
+        "bytes": 1243660,
+        "triangles": 58226,
+        "meshCount": 30,
+        "materialCount": 30,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2016,
+      "sourceUrl": "https://sketchfab.com/models/795c9d1e12d9410c83caf0301271febc",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "chevrolet-onix--old": {
       "tags": ["chevrolet", "main", "2012-2012", "old"],
@@ -606,7 +1022,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "3bcc98d9c19f946dd856c107b51d331c5577bbeedcedee8b49263917f83e5888",
+        "bytes": 7159144,
+        "triangles": 249962,
+        "meshCount": 1,
+        "materialCount": 1,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2012,
+      "sourceUrl": "https://sketchfab.com/models/1a535cb0e42a4009bd704e79e9fb6b87",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "chevrolet-onix--new": {
       "tags": ["chevrolet", "main", "2024-2024", "new"],
@@ -635,7 +1077,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "86ab97645d7d91c93b2f336a664b6de46c6697849f6b72896678dc8fc2adee02",
+        "bytes": 3975820,
+        "triangles": 297752,
+        "meshCount": 7,
+        "materialCount": 7,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2024,
+      "sourceUrl": "https://sketchfab.com/models/bcc8987606db4088b039e55fe70fa379",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "toyota-fortuner--old": {
       "tags": ["toyota", "main", "2004-2015", "AN50/AN60"],
@@ -664,7 +1132,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "646367e671cb59976e3236d7d58c49e026d42ebc1c5ed0a5ccc6dd6f55849cb2",
+        "bytes": 6321804,
+        "triangles": 259353,
+        "meshCount": 25,
+        "materialCount": 25,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2004,
+      "sourceUrl": "https://sketchfab.com/models/36ce3020b059457fa0b20fd45e0db8ae",
+      "brandRiskMeasured": {
+        "measured": true,
+        "value": "named-marque",
+        "evidence": "Toyota Saudi Arabia (toyota.com.sa)"
+      }
     },
     "jeep-grand-cherokee--old-a": {
       "tags": ["jeep", "main", "2009-2009", "old"],
@@ -693,7 +1187,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "8c8919bf05a5247b527953f55abc16b8cb397b43367533d8442b94b4ba70bf1f",
+        "bytes": 2857268,
+        "triangles": 91404,
+        "meshCount": 25,
+        "materialCount": 25,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2009,
+      "sourceUrl": "https://sketchfab.com/models/e248793739cd407498937b9a4c10200d",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "citroen-c3--new": {
       "tags": ["citroen", "main", "2025-2025", "new"],
@@ -722,7 +1242,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "8cef8d16de9ee6c9606b710d8a4ed579b9375d4216c2d4da770db67b08cd5592",
+        "bytes": 5628964,
+        "triangles": 364130,
+        "meshCount": 25,
+        "materialCount": 25,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2025,
+      "sourceUrl": "https://sketchfab.com/models/a3c6ca57f0294992be496d7c62e120fa",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "wuling-hongguang--old": {
       "tags": ["wuling", "main", "2015-2015", "old"],
@@ -751,7 +1297,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "93ce2807703192ddb8f7ffaa4817024f8c02c846751baf287e0efae202001c70",
+        "bytes": 4106788,
+        "triangles": 191108,
+        "meshCount": 15,
+        "materialCount": 15,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2015,
+      "sourceUrl": "https://sketchfab.com/models/4929f48478de465bb78e0fbdf4591735",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ford-fiesta--single": {
       "tags": ["ford", "main", "2014-2014"],
@@ -780,7 +1352,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "9ec9d40c9a2b52f2c258e1b05b38e24b8ba3cfc2685321b66eb649263705847f",
+        "bytes": 2395448,
+        "triangles": 68371,
+        "meshCount": 19,
+        "materialCount": 19,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2014,
+      "sourceUrl": "https://sketchfab.com/models/b75493742339401d9f4e557caad7e73d",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "jeep-wrangler--old": {
       "tags": ["jeep", "main", "2007-2007", "old"],
@@ -809,7 +1407,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "49cd59c5493b932b7bb4396fe3183c6a7b8d7ea07188f204f21410436a89e2ae",
+        "bytes": 1178548,
+        "triangles": 42641,
+        "meshCount": 11,
+        "materialCount": 11,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2007,
+      "sourceUrl": "https://sketchfab.com/models/e8ad5a9f0489416599c50781e08bf70c",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "jeep-wrangler--gen3": {
       "tags": ["jeep", "main", "2023-2023", "gen3"],
@@ -837,7 +1461,33 @@
           "score: score 69 is below 70"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "3cce0b04408b2f20457bbbf5354296d5c0763d4d1fc3ba62c249d56068622c86",
+        "bytes": 5354908,
+        "triangles": 193111,
+        "meshCount": 25,
+        "materialCount": 24,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2023,
+      "sourceUrl": "https://sketchfab.com/models/b2ed6d03b2944c35a19f55ba5dce8f82",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "proton-saga--old": {
       "tags": ["proton", "main", "1985-1985", "old"],
@@ -862,7 +1512,33 @@
         "score": 69,
         "reasons": ["score: score 69 is below 70"]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "ec1ba6105dc267f50319abb5323ac89beb025a892278156c5dfad02b40cfb98b",
+        "bytes": 3822028,
+        "triangles": 169783,
+        "meshCount": 26,
+        "materialCount": 26,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 1985,
+      "sourceUrl": "https://sketchfab.com/models/ef040eae5c8a4556bba71a698113a72f",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "proton-saga--new": {
       "tags": ["proton", "main", "1992-1992", "new"],
@@ -890,7 +1566,33 @@
           "score: score 69 is below 70"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "415904d1b6e6a3c164d1f466d3a41a7b4d8054c7181613af3a77896afa16d691",
+        "bytes": 2017896,
+        "triangles": 48066,
+        "meshCount": 47,
+        "materialCount": 43,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 1992,
+      "sourceUrl": "https://sketchfab.com/models/2dde0733acf9465dbc772c12c0d77e09",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "seat-ibiza--single-a": {
       "tags": ["seat", "main", "2006-2006", "MK3"],
@@ -920,7 +1622,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "f45c7def63671d3bc001d36756bfe1c2281adf6d4ae372e31b5301c11a097608",
+        "bytes": 2018300,
+        "triangles": 59432,
+        "meshCount": 21,
+        "materialCount": 20,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2006,
+      "sourceUrl": "https://sketchfab.com/models/9192eb32bbf9468fad06ac222f6ae61a",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "subaru-legacy--single": {
       "tags": ["subaru", "main", "2014-2014"],
@@ -949,7 +1677,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "5a0f4971d1191b104d44d0e620c7b478e7c5fb0a2be194a3853cce577ce51579",
+        "bytes": 7091200,
+        "triangles": 248711,
+        "meshCount": 1,
+        "materialCount": 1,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2014,
+      "sourceUrl": "https://sketchfab.com/models/3eb8706eb5c84b08a8112221317bb75f",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "oldsmobile-cutlass--new": {
       "tags": ["oldsmobile", "main", "1975-1975", "new"],
@@ -978,7 +1732,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "0a4e1102b0dde43369462e2957ad6d8fd1dbf06fd96f78128355c2346c4b8d68",
+        "bytes": 1361904,
+        "triangles": 46464,
+        "meshCount": 5,
+        "materialCount": 5,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 1975,
+      "sourceUrl": "https://sketchfab.com/models/b1c0aed2244f4f4a801d29412ecf3342",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "porsche-718-cayman--single": {
       "tags": ["porsche", "main", "2020-2020", "GT4"],
@@ -1007,7 +1787,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "5fb8656acae11d961d4e68ededdbd1842531140c41d2f718f39be04e59a46bf9",
+        "bytes": 2869056,
+        "triangles": 99552,
+        "meshCount": 17,
+        "materialCount": 17,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2020,
+      "sourceUrl": "https://sketchfab.com/models/7e7c296ca6c24aab9b807d1c51d27922",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "porsche-panamera--old": {
       "tags": ["porsche", "main", "2010-2010", "old"],
@@ -1036,7 +1842,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "9351593b67c41ead247a080a9aa82b94fc94730b8b20cd0c38e8c8639fd51f56",
+        "bytes": 2196728,
+        "triangles": 61758,
+        "meshCount": 18,
+        "materialCount": 18,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2010,
+      "sourceUrl": "https://sketchfab.com/models/bf9186606d40493fb72274ff40f4269d",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "porsche-panamera--new": {
       "tags": ["porsche", "main", "2017-2017", "new"],
@@ -1065,7 +1897,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "48ce8db02d89b5af33395e92ddb26a8c810c1add14127dafabc26780e9da2b75",
+        "bytes": 2785500,
+        "triangles": 50080,
+        "meshCount": 26,
+        "materialCount": 26,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2017,
+      "sourceUrl": "https://sketchfab.com/models/e88ff109d5214519b856d3ccf6e88924",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "porsche-panamera--gen3": {
       "tags": ["porsche", "main", "2021-2021", "gen3"],
@@ -1094,7 +1952,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "eb46f67b5c000c934a537cc658442793c11764612de06b16a96feaaa806c1e61",
+        "bytes": 3832776,
+        "triangles": 120855,
+        "meshCount": 28,
+        "materialCount": 28,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2021,
+      "sourceUrl": "https://sketchfab.com/models/721bc7fe884e403e8d40c06384f64cb7",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "porsche-cayenne--new": {
       "tags": ["porsche", "main", "2018-2023", "PO536 facelift"],
@@ -1123,7 +2007,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "838543bfc711d0630f9c513851a7fc4e0f53e2299e849d4918026d865020b49b",
+        "bytes": 4406452,
+        "triangles": 125436,
+        "meshCount": 24,
+        "materialCount": 24,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2018,
+      "sourceUrl": "https://sketchfab.com/models/3f3fa4493ecc4826823f0cb27f638908",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "porsche-cayenne--new-a": {
       "tags": ["porsche", "main", "2009-2009", "new"],
@@ -1152,7 +2062,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "c36abdbdfab13b4c7764638ca0edb7a866981d99656f2c9002dc5652ccdabd15",
+        "bytes": 3375296,
+        "triangles": 97393,
+        "meshCount": 30,
+        "materialCount": 30,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2009,
+      "sourceUrl": "https://sketchfab.com/models/09c6832d4e4447c8b3992d7c51adbd8c",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "porsche-macan--single": {
       "tags": ["porsche", "main", "2021-2024", "Macan I facelift"],
@@ -1182,7 +2118,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "7fc25e9e5c8a92a57a172b990a1e52a15478e1504488fc7f0d22a0f65d8f0609",
+        "bytes": 5734112,
+        "triangles": 186777,
+        "meshCount": 33,
+        "materialCount": 33,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2021,
+      "sourceUrl": "https://sketchfab.com/models/fd100155ace34882bdfdea9f2ad9b1d4",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "porsche-918-spyder--single": {
       "tags": ["porsche", "main", "2015-2015"],
@@ -1212,7 +2174,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "8daaf834812a73bca342b731bdcd0fa0778bc5b43f11618e0daa425af7e09b54",
+        "bytes": 3859888,
+        "triangles": 129787,
+        "meshCount": 43,
+        "materialCount": 43,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2015,
+      "sourceUrl": "https://sketchfab.com/models/e98b813802aa4658a54953ca8fa0d604",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "porsche-carrera-gt--single": {
       "tags": ["porsche", "main", "2004-2004"],
@@ -1241,7 +2229,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "cae9a11569b5fea5d193414aaa3efcde3552dc3617db142b67615c6772ed4801",
+        "bytes": 4308768,
+        "triangles": 112573,
+        "meshCount": 26,
+        "materialCount": 24,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2004,
+      "sourceUrl": "https://sketchfab.com/models/14ec85ebd11a4411bbe6cd723ae4ce6b",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ferrari-488-gtb--single": {
       "tags": ["ferrari", "main", "2016-2016"],
@@ -1270,7 +2284,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "fbc31a503d97b2052986f81745ac24c3bb0b3abe1171a6744793d145eae44fc0",
+        "bytes": 2018600,
+        "triangles": 47058,
+        "meshCount": 19,
+        "materialCount": 19,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2016,
+      "sourceUrl": "https://sketchfab.com/models/6ba24a73f3544957af9e117a4f492b37",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ferrari-f8-tributo--single": {
       "tags": ["ferrari", "main", "2020-2020"],
@@ -1299,7 +2339,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "2c895efb6bce1cd7654af37be5419e6eb072ae986b71e4c56f4012f7d3ee813d",
+        "bytes": 3565876,
+        "triangles": 96798,
+        "meshCount": 20,
+        "materialCount": 19,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2020,
+      "sourceUrl": "https://sketchfab.com/models/56d8720a5c684938b2db317e986efebc",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ferrari-296-gtb--single": {
       "tags": ["ferrari", "main", "2022-2022"],
@@ -1328,7 +2394,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "6fef08eaa0dc97187b2acd22dbb453a032650cfe4e7b26f6531f9b36edc45a4a",
+        "bytes": 4427792,
+        "triangles": 125541,
+        "meshCount": 26,
+        "materialCount": 25,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2022,
+      "sourceUrl": "https://sketchfab.com/models/c5a48523361440bf8460951f510bb5c4",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ferrari-roma--single": {
       "tags": ["ferrari", "main", "2019-2020"],
@@ -1353,7 +2445,33 @@
         "score": 69,
         "reasons": ["score: score 69 is below 70"]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "014c31dd28f5b701f813e308b412e338d6bd0a8c605cf1b2e748ba0d955bee93",
+        "bytes": 3872852,
+        "triangles": 120646,
+        "meshCount": 23,
+        "materialCount": 23,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2019,
+      "sourceUrl": "https://sketchfab.com/models/cbc0c13c0fb54fc8bbfa79a9ff99e3aa",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ferrari-sf90-stradale--single": {
       "tags": ["ferrari", "main", "2020-2020", "SF90"],
@@ -1382,7 +2500,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "5a84c742b74560909fe2d1bf11ffb8320da026560181ccd9e3bfe1435aaccbd6",
+        "bytes": 4338396,
+        "triangles": 125500,
+        "meshCount": 21,
+        "materialCount": 21,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2020,
+      "sourceUrl": "https://sketchfab.com/models/44b4539409cd4b94bf4d52a1f1616bbd",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ferrari-458-italia--single": {
       "tags": ["ferrari", "main", "2011-2011", "F430"],
@@ -1411,7 +2555,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "b98d4ca6b50577ac0fb8f921167d1d6f69b5c35ae0c22abd99cf363ed4e6a515",
+        "bytes": 7987604,
+        "triangles": 355796,
+        "meshCount": 33,
+        "materialCount": 33,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2011,
+      "sourceUrl": "https://sketchfab.com/models/6a9572dc08204545b0b36dba44a4c41f",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ferrari-laferrari--single": {
       "tags": ["ferrari", "main", "2013-2013"],
@@ -1440,7 +2610,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "c1981102406120fa6cf937294b0b18aa4534368d01e4adb669c75348ad4f0a14",
+        "bytes": 2882100,
+        "triangles": 85770,
+        "meshCount": 25,
+        "materialCount": 25,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2013,
+      "sourceUrl": "https://sketchfab.com/models/3fe5c7894c1141249b2401952372dfe7",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ferrari-f40--single": {
       "tags": ["ferrari", "main", "1987-1992", "F40"],
@@ -1465,7 +2661,33 @@
         "score": 69,
         "reasons": ["score: score 69 is below 70"]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "b260a001b8582e3b43b198c789147c150fb2efb572c15d1cb3045479e39ceec8",
+        "bytes": 2319076,
+        "triangles": 72990,
+        "meshCount": 19,
+        "materialCount": 19,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 1987,
+      "sourceUrl": "https://sketchfab.com/models/80b0cdeb364b4223a006f3be12f16dc4",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ferrari-812-superfast--single": {
       "tags": ["ferrari", "main", "2018-2018", "V12"],
@@ -1494,7 +2716,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "b7115399ebe8c77569db0c976a197e59ba50dc9a032527cee00054fd51c5d380",
+        "bytes": 2912392,
+        "triangles": 71280,
+        "meshCount": 20,
+        "materialCount": 20,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2018,
+      "sourceUrl": "https://sketchfab.com/models/98652e975cdb4772aaf4e3dba9ffe712",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ferrari-testarossa--old": {
       "tags": ["ferrari", "main", "1984-1984", "F110"],
@@ -1523,7 +2771,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "596bc0948f29870379bd67cfaa07d87320bc7d57e016809b0144779562a9b812",
+        "bytes": 2190412,
+        "triangles": 57511,
+        "meshCount": 21,
+        "materialCount": 21,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 1984,
+      "sourceUrl": "https://sketchfab.com/models/473d925c63fa47ae8d9d92b7967627f4",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "ferrari-testarossa--new": {
       "tags": ["ferrari", "main", "2026-2026", "new"],
@@ -1552,7 +2826,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "3a50db20a340f2a77b2d92a439380028863eabab46dfc47a31f8863c9bb56b10",
+        "bytes": 5630536,
+        "triangles": 233084,
+        "meshCount": 30,
+        "materialCount": 30,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2026,
+      "sourceUrl": "https://sketchfab.com/models/e12c1af80f8a4072b246a1da2e9073b1",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "lamborghini-revuelto--single": {
       "tags": ["lamborghini", "main", "2024-2024", "V12"],
@@ -1581,7 +2881,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "197ef85060ef02ab3d6371c3c71901ddda9ac3393a7dd15bea6454d75c28f496",
+        "bytes": 7495040,
+        "triangles": 263978,
+        "meshCount": 58,
+        "materialCount": 47,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2024,
+      "sourceUrl": "https://sketchfab.com/models/45d7944e7e53432981a9b1155c07fcd5",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "lamborghini-urus--old": {
       "tags": ["lamborghini", "main", "2019-2019", "old"],
@@ -1610,7 +2936,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "4580e61b41f0a1bdde19e408584c2d2d98681954456259191d3438f0a1337599",
+        "bytes": 2719344,
+        "triangles": 120863,
+        "meshCount": 28,
+        "materialCount": 28,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2019,
+      "sourceUrl": "https://sketchfab.com/models/945379c30a674b77a3ebc31ae249669c",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "lamborghini-gallardo--new": {
       "tags": ["lamborghini", "main", "2009-2014", "LP560"],
@@ -1635,7 +2987,33 @@
         "score": 69,
         "reasons": ["score: score 69 is below 70"]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "c3cb2a288a4493f871a8e24261a07c5167a376a17878ff2576cd6a9ed1ee6243",
+        "bytes": 1697520,
+        "triangles": 50708,
+        "meshCount": 16,
+        "materialCount": 16,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2009,
+      "sourceUrl": "https://sketchfab.com/models/73e19a0eb9364e18837e59a4970a93a4",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "lamborghini-countach--new": {
       "tags": ["lamborghini", "main", "2022-2022", "new"],
@@ -1664,7 +3042,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "5c67cc879eaf977cd2bca29a733a961d6bae80b59192e2c2a3c8cb1e0e50d486",
+        "bytes": 3935544,
+        "triangles": 141382,
+        "meshCount": 16,
+        "materialCount": 16,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2022,
+      "sourceUrl": "https://sketchfab.com/models/0f5fcac0569f4208893a0a11fd81914c",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "lamborghini-murcielago--single": {
       "tags": ["lamborghini", "main", "2010-2010", "LP670"],
@@ -1693,7 +3097,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "fa38ce01d1da1baceeb9b66f19798cebd43caff078390c60c8ec3b24297ee59d",
+        "bytes": 2465764,
+        "triangles": 79401,
+        "meshCount": 19,
+        "materialCount": 19,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2010,
+      "sourceUrl": "https://sketchfab.com/models/de93604bfee44113b9aae80b91f2027b",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "mclaren-artura--single": {
       "tags": ["mclaren", "main", "2023-2026"],
@@ -1722,7 +3152,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "dc82919e32aae67652ea026511db902f3e11faaff62fcbd90fc95f8cd073c616",
+        "bytes": 3675240,
+        "triangles": 113184,
+        "meshCount": 21,
+        "materialCount": 21,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2023,
+      "sourceUrl": "https://sketchfab.com/models/5ceed0af4bcf4573ba804ea6542638b6",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "mclaren-720s--single": {
       "tags": ["mclaren", "main", "2019-2019"],
@@ -1747,7 +3203,33 @@
         "score": 69,
         "reasons": ["score: score 69 is below 70"]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "4d56a0966f5a625c6f8fcd36818d5f36419ff6894d3dd8dc03c0ba2b2d407640",
+        "bytes": 3959244,
+        "triangles": 114320,
+        "meshCount": 21,
+        "materialCount": 21,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2019,
+      "sourceUrl": "https://sketchfab.com/models/d598b285dbc4408591c98aaf80648074",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "nissan-qashqai--old": {
       "tags": ["nissan", "main", "2017-2021", "J11 facelift"],
@@ -1776,7 +3258,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "32087fbe0c26fdb78809e507a79d3cdd5259e6f9360ad9fea84628a22b831527",
+        "bytes": 2290000,
+        "triangles": 77429,
+        "meshCount": 16,
+        "materialCount": 16,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2017,
+      "sourceUrl": "https://sketchfab.com/models/1dfd912e906a47ea8a2e261772b80498",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "toyota-gr-yaris--single": {
       "tags": ["toyota", "main", "2020-2024", "GXPA16"],
@@ -1805,7 +3313,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "be2895b8f903da4353b5f3525ded2f035276adf1e12d5b93ed67575a37cb6265",
+        "bytes": 5237652,
+        "triangles": 215524,
+        "meshCount": 28,
+        "materialCount": 27,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2020,
+      "sourceUrl": "https://sketchfab.com/models/721482e4ac044f41942815ac98eb7924",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "honda-civic-type-r--new": {
       "tags": ["honda", "main", "2022-2026", "FL5"],
@@ -1834,7 +3368,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "ee297c0a12ed941b6a2d3a48cbf1c2a135c8b8b06af8c409294126fad711cf89",
+        "bytes": 4494320,
+        "triangles": 118557,
+        "meshCount": 28,
+        "materialCount": 27,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2022,
+      "sourceUrl": "https://sketchfab.com/models/2d190ebe466143cd8417b1b76e685458",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "mitsubishi-lancer-evolution--single": {
       "tags": ["mitsubishi", "main", "2007-2016", "Evo X"],
@@ -1863,7 +3423,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "a61535769e1e9888fb5d2a0c7db5e426dbeda827f931c9c0d990d75b275a26d2",
+        "bytes": 3478224,
+        "triangles": 112511,
+        "meshCount": 28,
+        "materialCount": 28,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2007,
+      "sourceUrl": "https://sketchfab.com/models/47d771b570034691843574b3aed06fdb",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "suzuki-alto--new": {
       "tags": ["suzuki", "main", "2014-2019", "Alto K10"],
@@ -1888,7 +3474,33 @@
         "score": 61,
         "reasons": ["score: score 61 is below 70"]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "551353e812b6765b12ce587066add271a78247c084dcf66aed3c55ef9b3815f2",
+        "bytes": 7176364,
+        "triangles": 302567,
+        "meshCount": 26,
+        "materialCount": 26,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2014,
+      "sourceUrl": "https://sketchfab.com/models/e45dbd5e86df4090abf1651e74447e1f",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "suzuki-alto--single": {
       "tags": ["suzuki", "main", "2000-2020"],
@@ -1913,7 +3525,33 @@
         "score": 61,
         "reasons": ["score: score 61 is below 70"]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "69e9571d6a313f8bf18e2a6b2bb9c0d02145481c355b648654bfa1111bf327cd",
+        "bytes": 6415396,
+        "triangles": 315860,
+        "meshCount": 25,
+        "materialCount": 25,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2000,
+      "sourceUrl": "https://sketchfab.com/models/dad66ee4a05a4f51bd0b9bf64ba6d4ef",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "hyundai-accent--old": {
       "tags": ["hyundai", "main", "2004-2004", "old"],
@@ -1942,7 +3580,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "bb48ef38ef7f87977fda1b52b13ead2ba2cb5dd173b5315cd10ea6056580483d",
+        "bytes": 5689032,
+        "triangles": 218607,
+        "meshCount": 23,
+        "materialCount": 15,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2004,
+      "sourceUrl": "https://sketchfab.com/models/b00b5faebc314e54aef423e46230e963",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "kia-soul--single": {
       "tags": ["kia", "main", "2022-2022"],
@@ -1971,7 +3635,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "9f04e9a8a99eb90309987891d19c7abb04011f06cbcad1aad65ef39566cdfc4c",
+        "bytes": 3545828,
+        "triangles": 96183,
+        "meshCount": 3,
+        "materialCount": 3,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2022,
+      "sourceUrl": "https://sketchfab.com/models/b53651656ba24582a3777c790e74741c",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "jeep-cherokee--new": {
       "tags": ["jeep", "main", "2019-2023", "KL facelift"],
@@ -2000,7 +3690,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "316de4a5ee9e490774fb9c0b5e7482cc30344195b12be86bec2d7dd10c232c72",
+        "bytes": 2756328,
+        "triangles": 59733,
+        "meshCount": 41,
+        "materialCount": 41,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2019,
+      "sourceUrl": "https://sketchfab.com/models/59719bd4ba35498ca785fa294cbe4d35",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "bmw-x6--new": {
       "tags": ["bmw", "main", "2019-2026", "G06"],
@@ -2029,7 +3745,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "dd093cc5a8f319a0b9a5760814e9604d852360d53dbc521634c24a7af64e9d0f",
+        "bytes": 3386708,
+        "triangles": 105871,
+        "meshCount": 4,
+        "materialCount": 4,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2019,
+      "sourceUrl": "https://sketchfab.com/models/68c905e5d2d14e5da8b92793a968b2c2",
+      "brandRiskMeasured": {
+        "measured": true,
+        "value": "named-marque",
+        "evidence": "BMW Saudi Arabia (bmw-saudiarabia.com)"
+      }
     },
     "bmw-x5--single": {
       "tags": ["bmw", "main", "1999-2006", "E53"],
@@ -2057,7 +3799,33 @@
           "score: score 69 is below 70"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "adcb471b41c76de8fb0a5db34c117882594bc75b854bc9fbcf34d9ca7a1e508b",
+        "bytes": 5306572,
+        "triangles": 108960,
+        "meshCount": 49,
+        "materialCount": 49,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 1999,
+      "sourceUrl": "https://sketchfab.com/models/1dfdb422f05d44b287e332bec4311c50",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "volkswagen-jetta--single": {
       "tags": ["volkswagen", "main", "2019-2019", "verified-2019"],
@@ -2086,7 +3854,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "70d60ae4270738485f6396f56289cb1d4454d63c19790501436f1578eda2e98e",
+        "bytes": 5325756,
+        "triangles": 191554,
+        "meshCount": 22,
+        "materialCount": 21,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2019,
+      "sourceUrl": "https://sketchfab.com/models/6105aed8d2064c83bb268f145a66c6fa",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "cupra-formentor--single": {
       "tags": ["cupra", "main", "2024-2026", "Formentor facelift"],
@@ -2115,7 +3909,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "24208b5c370ef67cbbf59c29f963484d83c302d7826fee68d50fd83611e123ca",
+        "bytes": 1929912,
+        "triangles": 59815,
+        "meshCount": 8,
+        "materialCount": 8,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by-sa",
+        "label": "CC Attribution-ShareAlike",
+        "url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": true
+      },
+      "modelYear": 2024,
+      "sourceUrl": "https://sketchfab.com/models/4b5c2f83602f46da83c3600fb8d111f4",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "skoda-superb--single": {
       "tags": ["skoda", "main", "2015-2023", "B8"],
@@ -2140,7 +3960,33 @@
         "score": 69,
         "reasons": ["score: score 69 is below 70"]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "e90f411ab8f0a97578ebf7c7c26439575c2a1ea131a668f27e20c018e278a963",
+        "bytes": 1629060,
+        "triangles": 79823,
+        "meshCount": 29,
+        "materialCount": 29,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2015,
+      "sourceUrl": "https://sketchfab.com/models/2da5059c3068448b9541eafb930a45a0",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "skoda-superb--new": {
       "tags": ["skoda", "main", "2001-2015", "PL45"],
@@ -2169,7 +4015,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "8f07f3eabaabae09bb29423461f38d89c96a09e3f22a8dea2b878372277e4a8e",
+        "bytes": 5005884,
+        "triangles": 297357,
+        "meshCount": 14,
+        "materialCount": 11,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2001,
+      "sourceUrl": "https://sketchfab.com/models/53dfe733a62a4a419a7e50ae1f58b54f",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "toyota-corolla-ae92--iconic": {
       "tags": ["toyota", "enthusiast", "1987-1991", "AE92"],
@@ -2194,7 +4066,33 @@
         "score": 69,
         "reasons": ["score: score 69 is below 70"]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "7a78f31c1e26d4fa0172a7902afb6f9d4bee22056cd642997f1c98c991749996",
+        "bytes": 5073604,
+        "triangles": 125921,
+        "meshCount": 30,
+        "materialCount": 30,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 1987,
+      "sourceUrl": "https://sketchfab.com/models/66dcbaf822ae47468655a604a83af703",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "volkswagen-tiguan--single": {
       "tags": ["volkswagen", "main", "2020-2020"],
@@ -2223,7 +4121,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "8543937e2bf3b21021711b4f44262ed56e0d4af93943c40a897e8e54f116f829",
+        "bytes": 3213500,
+        "triangles": 93925,
+        "meshCount": 3,
+        "materialCount": 3,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2020,
+      "sourceUrl": "https://sketchfab.com/models/fc46a721e21440a2a641750007942a13",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "chevrolet-equinox--single": {
       "tags": ["chevrolet", "main", "2017-2018"],
@@ -2252,7 +4176,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "c45d7b2f4d0eddcd308bbd28fe0f9ab3fe974ebbff99daa9b2fcb79300979756",
+        "bytes": 5519248,
+        "triangles": 148029,
+        "meshCount": 48,
+        "materialCount": 42,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2017,
+      "sourceUrl": "https://sketchfab.com/models/f71a75f282fb4f77a2f8c0b615326c40",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "honda-accord--single": {
       "tags": ["honda", "main", "2018-2018"],
@@ -2281,7 +4231,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "b87b8aa1687824cca8ffecd326c1fc891683e73a339c15b2eefa6dfde22fe23a",
+        "bytes": 2738652,
+        "triangles": 170806,
+        "meshCount": 1,
+        "materialCount": 1,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2018,
+      "sourceUrl": "https://sketchfab.com/models/54c227442c4b42dfbaa25e474ad9d736",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "toyota-sienna--old": {
       "tags": ["toyota", "main", "2016-2016", "old"],
@@ -2311,7 +4287,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "ffcc26aeecf11db59f13ef7b86aff71bb8fcae9df5277bbd4638f5193046321a",
+        "bytes": 7418844,
+        "triangles": 207710,
+        "meshCount": 49,
+        "materialCount": 49,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2016,
+      "sourceUrl": "https://sketchfab.com/models/9abb627585a745e1abf5fd5dbe149fac",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "toyota-sienna--new": {
       "tags": ["toyota", "main", "2022-2022", "new"],
@@ -2340,7 +4342,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "f95a48b21d9215c7324d006ce91a431699afe3bdfe4e7fbbfe8ace93ebd9837c",
+        "bytes": 4588372,
+        "triangles": 168984,
+        "meshCount": 23,
+        "materialCount": 23,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2022,
+      "sourceUrl": "https://sketchfab.com/models/02203105b05c49ab8fbcd4f1740c288b",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "haval-h6--single": {
       "tags": ["haval", "main", "2024-2024"],
@@ -2369,7 +4397,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "d8f00cc125b4136b5e86f00d706d12d37e4f660a2a1bf6b63a55743f496906e9",
+        "bytes": 4586360,
+        "triangles": 233346,
+        "meshCount": 18,
+        "materialCount": 18,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2024,
+      "sourceUrl": "https://sketchfab.com/models/5f4841ba0ea344b0b78f1938c6f3dd37",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "skoda-superb--old": {
       "tags": ["skoda", "main", "2001-2008", "MK1"],
@@ -2398,7 +4452,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "b951588931e50c0dbc3aed0b52c3654d662fb299bd830bd09da80e443e00befc",
+        "bytes": 985440,
+        "triangles": 48749,
+        "meshCount": 10,
+        "materialCount": 9,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2001,
+      "sourceUrl": "https://sketchfab.com/models/1e40a5b9063847cf876ea4eb62c08e19",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     },
     "toyota-highlander--single": {
       "tags": ["toyota", "main", "2020-2020"],
@@ -2427,7 +4507,33 @@
           "interior: visual review: interior absent"
         ]
       },
-      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads"
+      "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
+      "inspection": {
+        "ok": true,
+        "sha256": "5e7c869b3bce51b79b7a92cce367906c608eacd1b0b04cf8ef9651966500f59b",
+        "bytes": 3302744,
+        "triangles": 99787,
+        "meshCount": 5,
+        "materialCount": 5,
+        "imageCount": 0,
+        "emptyPrimitives": 0,
+        "animations": 0
+      },
+      "licence": {
+        "slug": "cc-by",
+        "label": "CC Attribution",
+        "url": "https://creativecommons.org/licenses/by/4.0/",
+        "commercialUse": true,
+        "attributionRequired": true,
+        "shareAlike": false
+      },
+      "modelYear": 2020,
+      "sourceUrl": "https://sketchfab.com/models/ff144d062f244a3ebfae71bc2a41564b",
+      "brandRiskMeasured": {
+        "measured": false,
+        "value": null,
+        "note": "no source outside the row names the manufacturer, so the gate's brand rule cannot be computed for this row without assuming it"
+      }
     }
   },
   "upload": {

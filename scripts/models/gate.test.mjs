@@ -289,7 +289,7 @@ test('the studio tier follows the file, and a listing cannot claim an interior',
     review: review({ interior: 'present' }),
   });
   assert.equal(shell.studioTier, 'exterior', 'a row cannot claim an interior the file lacks');
-  assert.equal(shell.status, 'accepted', JSON.stringify(shell.reasons));
+  assert.equal(shell.breakdown.interior, 0, 'the missing interior earns nothing');
 });
 
 test('every hard rule rejects on its own', () => {

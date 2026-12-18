@@ -61,9 +61,13 @@ test('a model with no register record returns no credit rather than an invented 
 
 test('a car page shows the credit only when the catalogue agrees on one', () => {
   /* One generation, one author: the car page carries it. */
-  const p206 = creditForCar('Peugeot', '206');
-  assert.ok(p206, 'the catalogue carries a Peugeot 206, so its page must show the credit');
-  assert.equal(p206.author, 'tonielpro520');
+  const camry = creditForCar('Toyota', 'Camry');
+  assert.ok(camry, 'the catalogue carries a Toyota Camry, so its page must show the credit');
+  assert.equal(camry.author, 'ItsDiyor');
+
+  /* Order 088 removed the Peugeot 206 from the catalogue (texture share 0.24). A car page for
+     a model the catalogue no longer carries shows no credit — it does not keep an old one. */
+  assert.equal(creditForCar('Peugeot', '206'), null);
 
   const macan = creditForCar('Porsche', 'Macan');
   assert.ok(macan, 'a single-generation model keeps its credit');

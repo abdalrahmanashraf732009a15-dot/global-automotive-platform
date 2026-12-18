@@ -32,7 +32,13 @@
  */
 import { blockedBrand } from './brand.mjs';
 import { licenceVerdict, attributionText } from './licence.mjs';
-import { CATALOGUE_COMPONENTS, COVERAGE_FLOOR, TOTAL_WEIGHT, scoreCandidate } from './score.mjs';
+import {
+  CATALOGUE_COMPONENTS,
+  COVERAGE_FLOOR,
+  REQUIRED_COMPONENTS,
+  TOTAL_WEIGHT,
+  scoreCandidate,
+} from './score.mjs';
 
 /** The threshold is a percentage of what could be measured, not an absolute sum: a component
  *  nobody collected is not in the denominator (order 084, decision 1). */
@@ -278,12 +284,23 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     metadata,
     include: CATALOGUE_COMPONENTS,
   });
-  const { score, ratio, max, coverage, unmeasured } = scored;
+  const { score, ratio, max, coverage, counted, breakdown, unmeasured } = scored;
   const notMeasured = unmeasured.length ? `; not measured: ${unmeasured.join('; ')}` : '';
+  /* Three different things, and the verdict names all three:
+     - measured: the components this row was actually measured against, interior included;
+     - required: the components a row must have before any judgement is possible;
+     - scored:   the measured components whose points count toward the ratio.
+     A component can be measured and scored without being required: an interior is. */
+  const missingRequired = REQUIRED_COMPONENTS.filter((name) => breakdown[name] === undefined);
   /* Two separate judgements, and they must not be confused: a row measured against too little
      of the rubric has no score to judge, and saying "rejected" for it would read as a verdict
      on the car. */
-  if (coverage < COVERAGE_FLOOR) {
+  if (missingRequired.length > 0) {
+    reasons.push({
+      code: 'insufficient-data',
+      detail: `not enough data: no ${missingRequired.join(', ')} measured; the score needs ${REQUIRED_COMPONENTS.join(', ')}`,
+    });
+  } else if (coverage < COVERAGE_FLOOR) {
     reasons.push({
       code: 'insufficient-data',
       detail: `not enough data: coverage ${Math.round(coverage * 100)}% of ${TOTAL_WEIGHT} (measured weight ${max}), below ${Math.round(COVERAGE_FLOOR * 100)}%${notMeasured}`,
@@ -356,6 +373,9 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     measuredWeight: max,
     normalized: ratio,
     coverage,
+    measured: counted,
+    required: REQUIRED_COMPONENTS,
+    scored: counted,
     score,
     ratio,
     max,

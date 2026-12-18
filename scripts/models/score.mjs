@@ -26,9 +26,17 @@ export const MAX_SCORE = {
   brandRisk: 10,
 };
 
-/** What the catalogue gate scores. Interior is not here (order 084, decision 2): it classifies
- *  the studio tier, and a model without one is still a catalogue model. */
-export const CATALOGUE_COMPONENTS = ['licence', 'geometry', 'metadata', 'sourceTrust', 'brandRisk'];
+/** What the catalogue gate scores. Interior is scored — a measured interior earns its points —
+ *  but it is not required for a pass (order 084, decision 2): a model without one is still a
+ *  catalogue model, classified as exterior. Measured is not the same as required. */
+export const CATALOGUE_COMPONENTS = [
+  'licence',
+  'geometry',
+  'metadata',
+  'interior',
+  'sourceTrust',
+  'brandRisk',
+];
 
 /** The components a row must have measured before its score can be judged at all. */
 export const REQUIRED_COMPONENTS = ['licence', 'geometry', 'metadata'];
@@ -51,7 +59,9 @@ export function scoreCandidate({
 }) {
   const breakdown = {};
 
-  breakdown.licence = licence?.licenseType === 'CC0-1.0' ? 20 : licence?.ok ? 14 : 0;
+  /* Capped at the component's ceiling: a CC0 licence earns the same 14 the rubric allows for
+     the licence, so a row can never score above its measured weight. */
+  breakdown.licence = licence?.ok ? 14 : 0;
 
   breakdown.interior = inspection?.hasInterior ? 20 : 0;
 

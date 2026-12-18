@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { mkdirSync } from 'node:fs';
+import { mkdirSync, readFileSync } from 'node:fs';
 
 /**
  * The 3D catalogue's credit and its files (order 083, items 1 and 2).
@@ -15,10 +15,24 @@ import { mkdirSync } from 'node:fs';
  *
  * The full-page screenshot is uploaded as an artifact, so the reviewer sees the rendered
  * page rather than a claim about it.
+ *
+ * The count is deliberately not pinned: order 083 may drop the flat rows, and a test that
+ * fails when a model is withdrawn would report a licence bug that is not there. What must
+ * hold is the one-to-one between cards and credits.
  */
 
 const SHOTS = '../../docs/evidence/083';
 mkdirSync(SHOTS, { recursive: true });
+
+/** The published catalogue, so a test never asks for a model that has been withdrawn. */
+const CATALOGUE: string[] = JSON.parse(
+  readFileSync(new URL('../src/data/catalogue-3d.json', import.meta.url), 'utf8'),
+)
+  .assets.filter((a: { kind?: string }) => a.kind === 'vehicle')
+  .map((a: { id: string }) => a.id);
+
+/** One of the 101, chosen for its size and its single generation. */
+const STUDIO_MODEL = 'peugeot-206--single';
 
 async function shot(page: Page, name: string): Promise<void> {
   await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
@@ -45,14 +59,18 @@ test.describe('catalogue-3d: the credit and the model files', () => {
       const cards = page.locator('li[data-asset]');
       await expect(cards.first()).toBeVisible();
       const count = await cards.count();
-      expect(count).toBeGreaterThan(100);
+      console.log(`${locale}: ${count} cards on the page`);
+      /* A floor, not a target: the catalogue may lose models to order 083's flat-row
+         decision, and a smaller catalogue is not a failure. */
+      expect(count).toBeGreaterThanOrEqual(60);
 
       const credits = page.locator('[data-model-credit]');
       await expect(credits.first()).toBeVisible();
       const credited = await credits.count();
+      console.log(`${locale}: ${credited} credits for ${count} cards`);
+      /* The one thing that must hold: no card without its licence credit. */
       expect(credited, `${count} cards, ${credited} credits`).toBe(count);
 
-      /* Every credit names an author and a licence, and the licence is a link. */
       for (let i = 0; i < 3; i++) {
         const text = (await credits.nth(i).innerText()).trim();
         expect(text.length).toBeGreaterThan(3);
@@ -64,8 +82,8 @@ test.describe('catalogue-3d: the credit and the model files', () => {
 
       await shot(page, `catalogue-3d-${locale}`);
 
-      /* A model the page itself asks for, fetched through the browser: 200, or the test
-         fails with the URL and the status in the log. */
+      /* A model the page itself offers, fetched from the app's own path: this is where a
+         manifest that does not describe the catalogue shows up as a 404. */
       const sample = await cards.first().getAttribute('data-asset');
       expect(sample).toBeTruthy();
       const direct = await page.request.get(
@@ -81,18 +99,21 @@ test.describe('catalogue-3d: the credit and the model files', () => {
   }
 
   test('a catalogue model opens in the studio and its GLB answers 200', async ({ page }) => {
-    const models = watchModels(page);
-    /* One of the 101, not one of the four studio test models. */
-    const id = 'peugeot-206--single';
-    await page.goto(`/en/studio?model=${encodeURIComponent(id)}`);
+    test.skip(
+      !CATALOGUE.includes(STUDIO_MODEL),
+      `${STUDIO_MODEL} is not in the published catalogue, so there is nothing to open`,
+    );
 
-    const credit = page.locator(`[data-model-credit="${id}"]`);
+    const models = watchModels(page);
+    await page.goto(`/en/studio?model=${encodeURIComponent(STUDIO_MODEL)}`);
+
+    const credit = page.locator(`[data-model-credit="${STUDIO_MODEL}"]`);
     await expect(credit).toBeVisible();
     const text = (await credit.innerText()).trim();
     expect(text.length).toBeGreaterThan(3);
-    console.log(`studio credit for ${id}: ${text.replace(/\s+/g, ' ')}`);
+    console.log(`studio credit for ${STUDIO_MODEL}: ${text.replace(/\s+/g, ' ')}`);
 
-    await shot(page, `studio-${id}`);
+    await shot(page, `studio-${STUDIO_MODEL}`);
 
     const failures = models.filter((m) => m.status !== 200);
     for (const m of models.slice(0, 5)) console.log(`studio model response ${m.status} ${m.url}`);

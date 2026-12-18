@@ -66,6 +66,9 @@ export interface AssetLicenses {
   created_at: Generated<Timestamp>;
   evidence_media_asset_id: string | null;
   id: Generated<string>;
+  /**
+   * Order 068: which allow-list this licence is judged by. 2d refuses CC-BY-SA (order 018); 3d allows it, because the platform publishes the credit and the licence beside the model. Default 2d keeps every pre-068 row on the verdict it already had.
+   */
   license_scope: Generated<string>;
   license_type: string;
   modification_allowed: boolean | null;

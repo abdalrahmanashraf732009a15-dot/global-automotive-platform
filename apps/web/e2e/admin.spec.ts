@@ -171,10 +171,12 @@ test('admin review console: every section renders in AR and EN and passes axe', 
     await shot(page, `wp12-${tab}`, 'ar', 1280);
   }
 
-  // The review tab offers all eleven tables, and nothing on it reports a failed load.
+  /* The review tab offers every table /admin/summary reports, and nothing on it reports a
+     failed load. Twelve, not eleven: order 073 put vehicle_models in the console, and the
+     select is built from the summary response, so the count follows the API. */
   await page.goto('/ar/admin?tab=review');
   await page.waitForTimeout(800);
-  await expect(page.locator('.admin-toolbar select').first().locator('option')).toHaveCount(11);
+  await expect(page.locator('.admin-toolbar select').first().locator('option')).toHaveCount(12);
   await expect(page.locator('.gap-alert[data-tone="error"]')).toHaveCount(0);
 
   // English, at phone width: the same tabs, the other direction.

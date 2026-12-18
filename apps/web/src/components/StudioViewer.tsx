@@ -280,6 +280,9 @@ export default function StudioViewer({ labels }: Props) {
     model?: string;
     glbBytes: number;
     effLod: number;
+    /* The LOD the geometry on screen was built from. It trails effLod while a
+       switch is loading, and it is what the triangle count belongs to. */
+    loadedLod: number;
     tff: number;
     frameTimes: number[];
     measureDone: boolean;
@@ -296,6 +299,7 @@ export default function StudioViewer({ labels }: Props) {
     loadMs: 0,
     glbBytes: 0,
     effLod: 0,
+    loadedLod: 0,
     tff: 0,
     frameTimes: [],
     measureDone: false,
@@ -480,6 +484,7 @@ export default function StudioViewer({ labels }: Props) {
           window.__studio = {
             model: R.current.model ?? model,
             lod: R.current.effLod,
+            loadedLod: R.current.loadedLod,
             loadMs: R.current.loadMs,
             ttfMs: R.current.tff,
             triangles: Math.round(R.current.tris),
@@ -495,7 +500,7 @@ export default function StudioViewer({ labels }: Props) {
             inFlight: R.current.inFlight,
           };
           setStats(
-            `${R.current.model ?? model} ${['High', 'Medium', 'Low'][R.current.effLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
+            `${R.current.model ?? model} ${['High', 'Medium', 'Low'][R.current.loadedLod]}: ${Math.round(R.current.tris).toLocaleString()} tris, load ${R.current.loadMs} ms, ${fps} fps`,
           );
         }
         /* One fit as soon as both the canvas and the model's bounds exist: the
@@ -771,6 +776,8 @@ export default function StudioViewer({ labels }: Props) {
         }
       });
       R.current.tris = tris;
+      /* the count above belongs to this LOD, so the label must name this one */
+      R.current.loadedLod = effLod;
       R.current.paintMats = paintMats;
       R.current.origWheelNodes = wheelNodes;
       R.current.car = car;

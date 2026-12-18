@@ -716,6 +716,19 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       R.current.glbBytes = loaded.bytes;
       R.current.effLod = effLod;
       const car = new THREE.Group();
+      /* A source file whose own axes are not glTF's Y-up arrives on its side or on its
+         back. The correction is data in the manifest, applied here before anything is
+         measured, so the fit, the shadows and the wheels all use the upright box. The
+         imported file is never edited. */
+      const fix = vehicle?.rotationFix;
+      if (fix) {
+        gltf.scene.rotation.set(
+          THREE.MathUtils.degToRad(fix.x ?? 0),
+          THREE.MathUtils.degToRad(fix.y ?? 0),
+          THREE.MathUtils.degToRad(fix.z ?? 0),
+        );
+        gltf.scene.updateMatrixWorld(true);
+      }
       car.add(gltf.scene);
       const box = new THREE.Box3().setFromObject(gltf.scene, true);
       const size = box.getSize(new THREE.Vector3());

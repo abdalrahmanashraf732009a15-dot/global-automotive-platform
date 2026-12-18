@@ -193,7 +193,9 @@ describe('GET /vehicles query contract', () => {
       expect(civicRow).not.toHaveProperty('priceCurrency');
       expect(civicRow).not.toHaveProperty('priceType');
 
-      const one = await request(app.getHttpServer()).get(`/vehicles/${id}`).expect(200);
+      const one = await request(app.getHttpServer())
+        .get(v1(`/vehicles/${id}`))
+        .expect(200);
       expect(one.body).not.toHaveProperty('priceAmount');
       expect(one.body).not.toHaveProperty('priceCurrency');
       expect(one.body).not.toHaveProperty('priceType');

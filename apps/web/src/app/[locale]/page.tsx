@@ -2,21 +2,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { getAllVehicles, type VehicleSummary } from '@/lib/catalog';
 import workshops from '../../data/workshops.json';
-import nextDynamic from 'next/dynamic';
-import type { FeaturedItem } from '@/components/FeaturedVehicles';
+import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
 import { ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
-
-/* The featured band is the one interactive block on this page: it holds a tab
- * state and swaps its four cards without a round trip. It is imported as its own
- * chunk so the hero, the brand row and the links under them do not wait on it:
- * the band is still rendered on the server, so the markup a visitor and a crawler
- * get is the same as before, and only the tab's JavaScript arrives separately. */
-const FeaturedVehicles = nextDynamic(() =>
-  import('@/components/FeaturedVehicles').then((m) => m.FeaturedVehicles),
-);
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.

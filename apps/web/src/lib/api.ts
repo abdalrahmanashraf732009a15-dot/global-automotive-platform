@@ -11,12 +11,16 @@ export interface VehicleSummary {
   /** The trim name the record publishes. Null when the record names none. */
   trim: string | null;
   bodyStyle: string | null;
+  /** The model classification the record states (sedan, suv, luxury...), or null. */
+  segment?: string | null;
   contentLevel: number;
   verificationStatus: string;
   /* The figures the catalogue card prints. Nullable all the way down: the record
      either carries the figure or it does not, and the card draws nothing in its
      place rather than a zero. */
   displacementCc?: number | null;
+  /** The engine name the record states, or null when it names none. */
+  engineName?: string | null;
   fuelType?: string | null;
   cylinders?: number | null;
   powerHp?: number | null;
@@ -26,6 +30,10 @@ export interface VehicleSummary {
   transmissionGears?: number | null;
   drivetrainName?: string | null;
   acceleration0To100?: number | null;
+  /** Seats, doors and top speed as the record states them; null when it states none. */
+  seats?: number | null;
+  doors?: number | null;
+  topSpeedKmh?: number | null;
   /** The primary licensed image's storage key, or null when the car has none. */
   imageKey?: string | null;
   imageAlt?: string | null;

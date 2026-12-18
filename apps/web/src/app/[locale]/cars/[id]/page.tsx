@@ -3,47 +3,20 @@ import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { preload } from 'react-dom';
-import { getVehicle, listVehicles } from '@/lib/api';
+import { getAllVehicles, getVehicleById, queryVehicles, type VehicleDetail } from '@/lib/catalog';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
 import { FEATURES } from '@/lib/features';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
-import { carPhoto } from '@/lib/car-photos';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
-import { CATALOGUE as catalogue } from '@/lib/catalogue';
 
-/* A car page can be reached from the catalogue band, whose rows carry their own
- * picture key, and from the API catalogue, whose cars carry a make/model/year.
- * Both go through one resolver: the catalogue key first, then the API entry, and
- * nothing at all when neither holds a file, which draws the placeholder tile. */
-const PASS_ROWS = (catalogue as unknown as { cars: PassRow[] }).cars;
-
-type PassRow = {
-  id: string;
-  make: string;
-  model: string;
-  year: number | null;
-  trim: string | null;
-  body_type: string | null;
-  body: string | null;
-  fuel_type: string | null;
-  drivetrain: string | null;
-  transmission: string | null;
-  seats: number | null;
-  doors: number | null;
-  power_hp: number | null;
-  torque_nm: number | null;
-  acceleration_0_100_s: number | null;
-  top_speed_kmh: number | null;
-  weight_kg: number | null;
-  dimensions_mm: Record<string, number | null> | null;
-  segment: string | null;
-  image: string | null;
-  sources: Record<string, string> | null;
-};
+/* One car page, one source: the API's record for this id. The page used to draw
+ * the static snapshot's row when that file held the id and the API's record
+ * otherwise, which is how one car could print one year, one trim and one price on
+ * the grid and another on its own page. */
 
 type P = { params: Promise<{ locale: string; id: string }> };
 
@@ -85,14 +58,32 @@ function FactIcon({ name }: { name: keyof typeof FACT_ICONS | string }) {
 // Lighthouse and crawlers do not count). CI builds the web app with the API
 // already running; unknown ids still render on demand (dynamicParams default).
 export const revalidate = 60;
+
+/**
+ * How many car pages the build prerenders, per locale.
+ *
+ * Every prerendered car page asks the API for its record and its similar row, and
+ * `next build` renders pages in parallel workers that do not share a fetch cache,
+ * so the same page costs its requests once per worker. Asking for the whole
+ * catalogue spent the API's own server bucket (WP51, 1000 requests a minute per
+ * source IP) and the build died at page 144 of 288 on a 429. The catalogue is
+ * heading for 300+ models, so prerendering all of it does not scale either way.
+ *
+ * The first page of the catalogue is prerendered and the rest are rendered on
+ * demand and cached for 60 s by `revalidate` above: the same HTML, built when
+ * someone asks for it instead of all at once. This is not a cache of the data:
+ * every request still goes to the API.
+ */
+const PRERENDERED_CARS = 12;
+
 export async function generateStaticParams() {
   let fromApi: string[] = [];
   try {
-    fromApi = (await listVehicles()).items.map((v) => v.id);
+    fromApi = (await getAllVehicles()).map((v) => v.id);
   } catch {
     fromApi = [];
   }
-  const ids = [...new Set([...PASS_ROWS.map((r) => r.id), ...fromApi])];
+  const ids = [...new Set(fromApi)].slice(0, PRERENDERED_CARS);
   return ids.flatMap((id) => [
     { locale: 'ar', id },
     { locale: 'en', id },
@@ -101,17 +92,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, id } = await params;
-  const row = PASS_ROWS.find((r) => r.id === id);
-  if (row) {
-    return {
-      title: `${row.make} ${row.model}`,
-      alternates: {
-        canonical: `/${locale}/cars/${id}`,
-        languages: { ar: `/ar/cars/${id}`, en: `/en/cars/${id}` },
-      },
-    };
-  }
-  const v = await getVehicle(id);
+  const v = await getVehicleById(id);
   if (!v) return {};
   return {
     title: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
@@ -125,10 +106,9 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   };
 }
 
-/* The page draws one shape from two sources. Explore Cars links the catalogue's
-   ids, so the catalogue is what a visitor arriving from the grid gets; an id the
-   API holds and the catalogue does not still answers, because the API page and its
-   links predate the catalogue. */
+/* The one shape this page draws, built from the API's record for the id. Every
+   figure is nullable because every figure is nullable in the record: a value the
+   catalogue does not carry stays null and the page says so, never a zero. */
 type View = {
   id: string;
   make: string;
@@ -146,52 +126,54 @@ type View = {
   zeroTo100: number | null;
   topSpeed: number | null;
   weightKg: number | null;
-  dims: Record<string, number | null>;
-  /* Either a catalogue picture or a licensed photograph of the car itself: the slot is the
-     same, the record behind it differs. */
-  photo: ReturnType<typeof carPhoto> | ReturnType<typeof vehiclePhoto>;
+  dims: {
+    lengthMm: number | null;
+    widthMm: number | null;
+    heightMm: number | null;
+    wheelbaseMm: number | null;
+  };
+  photo: ReturnType<typeof vehiclePhoto>;
   alt: string;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
   bodyKey: string | null;
 };
 
-function hostOf(url: string) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return url;
-  }
-}
-
-function fromRow(row: PassRow, display: DisplayState): View {
+function fromDetail(v: VehicleDetail, display: DisplayState): View {
+  const engine = (v.engine ?? {}) as Record<string, unknown>;
+  const dims = (v.dimensions ?? {}) as Record<string, unknown>;
+  const num = (value: unknown) => (typeof value === 'number' ? value : null);
   return {
-    id: row.id,
-    make: row.make,
-    model: row.model,
-    year: row.year,
-    trim: row.trim,
-    body: row.body ?? row.body_type,
-    fuel: row.fuel_type,
-    drivetrain: row.drivetrain,
-    transmission: row.transmission,
-    seats: row.seats,
-    doors: row.doors,
-    powerHp: row.power_hp,
-    torqueNm: row.torque_nm,
-    zeroTo100: row.acceleration_0_100_s,
-    topSpeed: row.top_speed_kmh,
-    weightKg: row.weight_kg,
-    dims: row.dimensions_mm ?? {},
-    photo: carPhoto(row.image, display),
-    alt: `${row.make} ${row.model}`.trim(),
-    /* The catalogue cites a page per field, so the same page repeats. Listing the
-       distinct pages by host keeps the list readable and the URL stays the link. */
-    sources: [...new Set(Object.values(row.sources ?? {}).filter(Boolean))].map((url) => ({
-      name: hostOf(url),
-      url,
-      retrievedAt: null,
-    })),
-    bodyKey: row.body_type,
+    id: v.id,
+    make: v.make,
+    model: v.model,
+    year: v.year ?? null,
+    trim: v.trim,
+    body: v.bodyStyle,
+    fuel: v.fuelType ?? null,
+    drivetrain: v.drivetrainName ?? null,
+    transmission: v.transmissionType ?? null,
+    /* Seats, doors and top speed are the record's own figures (0041): null when
+       the record states none, and the page says so per field rather than
+       dropping the row. */
+    seats: v.seats ?? null,
+    doors: v.doors ?? null,
+    powerHp: v.powerHp ?? num(engine.powerHp),
+    torqueNm: v.torqueNm ?? num(engine.torqueNm),
+    zeroTo100: v.acceleration0To100 ?? null,
+    topSpeed: v.topSpeedKmh ?? null,
+    weightKg: num(dims.curbWeightKg),
+    dims: {
+      lengthMm: num(dims.lengthMm),
+      widthMm: num(dims.widthMm),
+      heightMm: num(dims.heightMm),
+      wheelbaseMm: num(dims.wheelbaseMm),
+    },
+    photo: vehiclePhoto(v, display),
+    alt: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
+    /* The API cites each source with its own URL and retrieval date, so the list
+       is already distinct pages; nothing is derived from a field map any more. */
+    sources: v.sources,
+    bodyKey: v.bodyStyle,
   };
 }
 
@@ -202,38 +184,9 @@ export default async function Car({ params }: P) {
   const ui = await getTranslations('ui');
 
   const display = await displayState();
-  const row = PASS_ROWS.find((r) => r.id === id);
-  let view: View | null = row ? fromRow(row, display) : null;
-  if (!view) {
-    const v = await getVehicle(id);
-    if (!v) notFound();
-    const e = (v.engine ?? {}) as Record<string, number | string | null>;
-    const num = (x: unknown) => (typeof x === 'number' ? x : null);
-    view = {
-      id: v.id,
-      make: v.make,
-      model: v.model,
-      year: v.year ?? null,
-      trim: v.trim,
-      body: v.bodyStyle,
-      fuel: null,
-      drivetrain: null,
-      transmission: null,
-      seats: null,
-      doors: null,
-      powerHp: num(e.powerHp),
-      torqueNm: num(e.torqueNm),
-      zeroTo100: null,
-      topSpeed: null,
-      weightKg: null,
-      dims: (v.dimensions ?? {}) as Record<string, number | null>,
-      photo: vehiclePhoto(v, display),
-      alt: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
-      sources: v.sources,
-      bodyKey: v.bodyStyle,
-    };
-  }
-  const car = view;
+  const v = await getVehicleById(id);
+  if (!v) notFound();
+  const car = fromDetail(v, display);
 
   /* No price is printed (order 060 WP56): the rail opens with the car's own
      figures and the actions below it, and there is no amount anywhere on the page. */
@@ -297,20 +250,28 @@ export default async function Car({ params }: P) {
 
   const dims = (
     [
-      [t('length'), car.dims.length == null ? null : `${car.dims.length} mm`],
-      [t('width'), car.dims.width == null ? null : `${car.dims.width} mm`],
-      [t('height'), car.dims.height == null ? null : `${car.dims.height} mm`],
-      [t('wheelbase'), car.dims.wheelbase == null ? null : `${car.dims.wheelbase} mm`],
+      [t('length'), car.dims.lengthMm == null ? null : `${car.dims.lengthMm} mm`],
+      [t('width'), car.dims.widthMm == null ? null : `${car.dims.widthMm} mm`],
+      [t('height'), car.dims.heightMm == null ? null : `${car.dims.heightMm} mm`],
+      [t('wheelbase'), car.dims.wheelbaseMm == null ? null : `${car.dims.wheelbaseMm} mm`],
       [t('weight'), car.weightKg == null ? null : `${car.weightKg} kg`],
       [t('seats'), car.seats == null ? null : String(car.seats)],
     ] as [string, string | null][]
   ).filter(([, value]) => value) as [string, string][];
 
   /* Similar vehicles come from the catalogue the buyer just browsed: same body
-     style, never the car being read. */
-  const similar = PASS_ROWS.filter(
-    (r) => r.id !== car.id && (car.bodyKey ? r.body_type === car.bodyKey : true),
-  ).slice(0, 3);
+     style, never the car being read. Asked of the API as a filtered, four-row
+     query rather than by pulling the whole catalogue into every car page: the
+     build prerenders one page per car, and paging the catalogue from each of them
+     spent the API's rate limit on work the filter does in one call. */
+  const similar = (
+    await queryVehicles({
+      body: car.bodyKey ? car.bodyKey.toLowerCase() : undefined,
+      take: 4,
+    })
+  ).items
+    .filter((r) => r.id !== car.id)
+    .slice(0, 3);
 
   const ld = {
     '@context': 'https://schema.org',
@@ -476,7 +437,7 @@ export default async function Car({ params }: P) {
                     <VehiclePhoto
                       assetId={ASSET_CARS}
                       displayed={isDisplayed(display, ASSET_CARS)}
-                      photo={carPhoto(x.image, display)}
+                      photo={vehiclePhoto(x, display)}
                       alt={`${x.make} ${x.model}`}
                       make={x.make}
                       model={x.model}
@@ -491,8 +452,8 @@ export default async function Car({ params }: P) {
                     </b>
                     <span className="car-sim-meta">
                       {[
-                        x.power_hp != null ? `${x.power_hp} ${ui('unitHp')}` : null,
-                        x.body_type ? (ui(`body_${x.body_type}` as 'body_sedan') as string) : null,
+                        x.powerHp != null ? `${x.powerHp} ${ui('unitHp')}` : null,
+                        x.bodyStyle ? (ui(`body_${x.bodyStyle}` as 'body_sedan') as string) : null,
                       ]
                         .filter(Boolean)
                         .join(' · ')}

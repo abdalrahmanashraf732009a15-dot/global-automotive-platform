@@ -67,6 +67,12 @@ INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercia
  VALUES ('20000000-0000-0000-0000-000000000001','CC-BY-4.0','https://example.test/l','Test source',true,'10000000-0000-0000-0000-000000000001');
 SELECT fn_approve_verified('asset_licenses','20000000-0000-0000-0000-000000000001',90,
  '00000000-0000-0000-0000-000000000001','constraint-test fixture');
+-- a 3d licence, for the rows that back a 3D asset (order 068 §4: license_scope decides
+-- which allow-list applies, and license_guard() refuses a licence attached to the wrong kind)
+INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, evidence_media_asset_id, license_scope)
+ VALUES ('20000000-0000-0000-0000-000000000003','CC-BY-4.0','https://example.test/l3','Test source',true,'10000000-0000-0000-0000-000000000001','3d');
+SELECT fn_approve_verified('asset_licenses','20000000-0000-0000-0000-000000000003',90,
+ '00000000-0000-0000-0000-000000000001','constraint-test fixture');
 -- unverified licence
 INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed)
  VALUES ('20000000-0000-0000-0000-000000000002','TEST-LICENSE','https://example.test/l2','Unverified source',true);
@@ -209,7 +215,7 @@ SELECT expect_reject('publish assets_3d (part model) with unverified licence',
  $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000002'$$);
 
 -- positive path: approve licence, publish model, then level 4 is allowed
-UPDATE vehicle_3d_models SET status='published', license_id='20000000-0000-0000-0000-000000000001', poly_count=120000 WHERE id='60000000-0000-0000-0000-000000000001';
+UPDATE vehicle_3d_models SET status='published', license_id='20000000-0000-0000-0000-000000000003', poly_count=120000 WHERE id='60000000-0000-0000-0000-000000000001';
 SELECT expect_accept('content_level 4 allowed with approved photo and published 3D model + approved licence',
  $$UPDATE vehicle_configurations SET content_level = 4$$);
 SELECT expect_reject('licence revocation blocked while published content uses it',

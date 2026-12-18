@@ -267,6 +267,11 @@ export function assetUrl(
   const ref = typeof entry === 'string' ? { file: entry } : entry;
   if (ref.url) return ref.url;
   if (!ref.file) throw new Error('assetUrl: entry has neither a file nor a url');
+  /* The generator writes an absolute location into `file` when the catalogue row carries
+     one (gen-asset-manifest.mjs:187), so an absolute file is already the URL. Prefixing it
+     with /models/ produced `/models/https://…`, which answers 404 on the app's own origin:
+     that is the request the studio made for a catalogue model's high LOD. */
+  if (/^[a-z][a-z0-9+.-]*:\/\//i.test(ref.file)) return ref.file;
   const base = manifest?.baseUrl;
   if (!base) return `/models/${ref.file}`;
   return `${base.replace(/\/+$/, '')}/${ref.file.replace(/^\/+/, '')}`;

@@ -164,24 +164,26 @@ async function DashboardTab({ locale }: { locale: string }) {
       </div>
       <h2>{t('dashboard.reviewTitle' as never)}</h2>
       {summary ? (
-        <table className="admin-table" tabIndex={0}>
-          <thead>
-            <tr>
-              <th scope="col">{t('audit.colTable' as never)}</th>
-              <th scope="col">{t('dashboard.pendingLabel' as never)}</th>
-              <th scope="col">{t('review.total' as never)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {summary.review.map((row) => (
-              <tr key={row.table}>
-                <td>{t(`review.tables.${row.table}` as never)}</td>
-                <td>{row.pending}</td>
-                <td>{row.total}</td>
+        <div className="admin-table-scroll">
+          <table className="admin-table" tabIndex={0}>
+            <thead>
+              <tr>
+                <th scope="col">{t('audit.colTable' as never)}</th>
+                <th scope="col">{t('dashboard.pendingLabel' as never)}</th>
+                <th scope="col">{t('review.total' as never)}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {summary.review.map((row) => (
+                <tr key={row.table}>
+                  <td>{t(`review.tables.${row.table}` as never)}</td>
+                  <td>{row.pending}</td>
+                  <td>{row.total}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : (
         <p className="gap-alert" data-tone="error" role="alert">
           {t('common.loadError' as never)}

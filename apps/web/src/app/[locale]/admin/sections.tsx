@@ -175,83 +175,85 @@ export async function ReviewSection({ locale, search }: { locale: string; search
       ) : queue.items.length === 0 ? (
         <p>{t('common.empty' as never)}</p>
       ) : (
-        <table className="admin-table" tabIndex={0}>
-          <thead>
-            <tr>
-              <th scope="col">{t('review.colLabel' as never)}</th>
-              <th scope="col">{t('review.colStatus' as never)}</th>
-              <th scope="col">{t('review.colLicence' as never)}</th>
-              <th scope="col">{t('review.colUpdated' as never)}</th>
-              <th scope="col">{t('review.colActions' as never)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {queue.items.map((row) => (
-              <tr key={row.id}>
-                <td className="admin-cell-wrap">{row.label ?? row.id}</td>
-                <td>
-                  <span
-                    className="gap-badge"
-                    data-tone={row.status === 'verified' ? 'verified' : 'neutral'}
-                  >
-                    {t(`statuses.${row.status}` as never)}
-                  </span>
-                </td>
-                <td>
-                  <LicenceCell licence={row.licence} />
-                </td>
-                <td>{row.updated_at.slice(0, 10)}</td>
-                <td>
-                  <form action={reviewAction} className="admin-row-form">
-                    <input type="hidden" name="locale" value={locale} />
-                    <input type="hidden" name="table" value={table} />
-                    <input type="hidden" name="id" value={row.id} />
-                    <label className="sr-only" htmlFor={`reason-${row.id}`}>
-                      {t('review.reason' as never)}
-                    </label>
-                    <input
-                      className="gap-input"
-                      id={`reason-${row.id}`}
-                      name="reason"
-                      required
-                      minLength={3}
-                      maxLength={500}
-                      placeholder={t('review.reasonHint' as never)}
-                    />
-                    {spec?.kind === 'verification' ? (
-                      <>
-                        <label className="sr-only" htmlFor={`confidence-${row.id}`}>
-                          {t('review.confidence' as never)}
-                        </label>
-                        <input
-                          className="gap-input admin-input-narrow"
-                          id={`confidence-${row.id}`}
-                          name="confidence"
-                          type="number"
-                          min={90}
-                          max={100}
-                          defaultValue={100}
-                        />
-                      </>
-                    ) : null}
-                    <button className="gap-btn" name="action" value="approve" type="submit">
-                      {t('review.approve' as never)}
-                    </button>
-                    <button
-                      className="gap-btn"
-                      data-variant="secondary"
-                      name="action"
-                      value="reject"
-                      type="submit"
-                    >
-                      {t('review.reject' as never)}
-                    </button>
-                  </form>
-                </td>
+        <div className="admin-table-scroll">
+          <table className="admin-table" tabIndex={0}>
+            <thead>
+              <tr>
+                <th scope="col">{t('review.colLabel' as never)}</th>
+                <th scope="col">{t('review.colStatus' as never)}</th>
+                <th scope="col">{t('review.colLicence' as never)}</th>
+                <th scope="col">{t('review.colUpdated' as never)}</th>
+                <th scope="col">{t('review.colActions' as never)}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {queue.items.map((row) => (
+                <tr key={row.id}>
+                  <td className="admin-cell-wrap">{row.label ?? row.id}</td>
+                  <td>
+                    <span
+                      className="gap-badge"
+                      data-tone={row.status === 'verified' ? 'verified' : 'neutral'}
+                    >
+                      {t(`statuses.${row.status}` as never)}
+                    </span>
+                  </td>
+                  <td>
+                    <LicenceCell licence={row.licence} />
+                  </td>
+                  <td>{row.updated_at.slice(0, 10)}</td>
+                  <td>
+                    <form action={reviewAction} className="admin-row-form">
+                      <input type="hidden" name="locale" value={locale} />
+                      <input type="hidden" name="table" value={table} />
+                      <input type="hidden" name="id" value={row.id} />
+                      <label className="sr-only" htmlFor={`reason-${row.id}`}>
+                        {t('review.reason' as never)}
+                      </label>
+                      <input
+                        className="gap-input"
+                        id={`reason-${row.id}`}
+                        name="reason"
+                        required
+                        minLength={3}
+                        maxLength={500}
+                        placeholder={t('review.reasonHint' as never)}
+                      />
+                      {spec?.kind === 'verification' ? (
+                        <>
+                          <label className="sr-only" htmlFor={`confidence-${row.id}`}>
+                            {t('review.confidence' as never)}
+                          </label>
+                          <input
+                            className="gap-input admin-input-narrow"
+                            id={`confidence-${row.id}`}
+                            name="confidence"
+                            type="number"
+                            min={90}
+                            max={100}
+                            defaultValue={100}
+                          />
+                        </>
+                      ) : null}
+                      <button className="gap-btn" name="action" value="approve" type="submit">
+                        {t('review.approve' as never)}
+                      </button>
+                      <button
+                        className="gap-btn"
+                        data-variant="secondary"
+                        name="action"
+                        value="reject"
+                        type="submit"
+                      >
+                        {t('review.reject' as never)}
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       <Pager
         label={t('common.pager' as never)}
@@ -433,38 +435,40 @@ export async function AuditSection({ locale, search }: { locale: string; search:
         ) : trail.items.length === 0 ? (
           <p>{t('audit.empty' as never)}</p>
         ) : (
-          <table className="admin-table" tabIndex={0}>
-            <thead>
-              <tr>
-                <th scope="col">{t('audit.colTable' as never)}</th>
-                <th scope="col">{t('audit.colRecord' as never)}</th>
-                <th scope="col">{t('audit.colOld' as never)}</th>
-                <th scope="col">{t('audit.colNew' as never)}</th>
-                <th scope="col">{t('audit.colConfidence' as never)}</th>
-                <th scope="col">{t('audit.colReviewer' as never)}</th>
-                <th scope="col">{t('audit.colReason' as never)}</th>
-                <th scope="col">{t('audit.colAt' as never)}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {trail.items.map((row) => (
-                <tr key={row.id}>
-                  <td>{t(`review.tables.${row.table_name}` as never)}</td>
-                  <td dir="ltr" className="admin-cell-id">
-                    {row.record_id}
-                  </td>
-                  <td>{row.old_status ? t(`statuses.${row.old_status}` as never) : '—'}</td>
-                  <td>{t(`statuses.${row.new_status}` as never)}</td>
-                  <td>{row.confidence_level ?? '—'}</td>
-                  <td dir="ltr" className="admin-cell-id">
-                    {row.reviewer ?? '—'}
-                  </td>
-                  <td className="admin-cell-wrap">{row.reason ?? '—'}</td>
-                  <td>{row.at.slice(0, 10)}</td>
+          <div className="admin-table-scroll">
+            <table className="admin-table" tabIndex={0}>
+              <thead>
+                <tr>
+                  <th scope="col">{t('audit.colTable' as never)}</th>
+                  <th scope="col">{t('audit.colRecord' as never)}</th>
+                  <th scope="col">{t('audit.colOld' as never)}</th>
+                  <th scope="col">{t('audit.colNew' as never)}</th>
+                  <th scope="col">{t('audit.colConfidence' as never)}</th>
+                  <th scope="col">{t('audit.colReviewer' as never)}</th>
+                  <th scope="col">{t('audit.colReason' as never)}</th>
+                  <th scope="col">{t('audit.colAt' as never)}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {trail.items.map((row) => (
+                  <tr key={row.id}>
+                    <td>{t(`review.tables.${row.table_name}` as never)}</td>
+                    <td dir="ltr" className="admin-cell-id">
+                      {row.record_id}
+                    </td>
+                    <td>{row.old_status ? t(`statuses.${row.old_status}` as never) : '—'}</td>
+                    <td>{t(`statuses.${row.new_status}` as never)}</td>
+                    <td>{row.confidence_level ?? '—'}</td>
+                    <td dir="ltr" className="admin-cell-id">
+                      {row.reviewer ?? '—'}
+                    </td>
+                    <td className="admin-cell-wrap">{row.reason ?? '—'}</td>
+                    <td>{row.at.slice(0, 10)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )
       ) : !actions ? (
         <p className="gap-alert" data-tone="error">
@@ -473,31 +477,33 @@ export async function AuditSection({ locale, search }: { locale: string; search:
       ) : actions.items.length === 0 ? (
         <p>{t('audit.empty' as never)}</p>
       ) : (
-        <table className="admin-table" tabIndex={0}>
-          <thead>
-            <tr>
-              <th scope="col">{t('audit.colAction' as never)}</th>
-              <th scope="col">{t('audit.colEntity' as never)}</th>
-              <th scope="col">{t('audit.colActor' as never)}</th>
-              <th scope="col">{t('audit.colAt' as never)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {actions.items.map((row) => (
-              <tr key={row.id}>
-                <td dir="ltr">{row.action}</td>
-                <td>
-                  <span dir="ltr">{row.entity_type}</span> ·{' '}
-                  <span dir="ltr">{row.entity_id ?? '—'}</span>
-                </td>
-                <td dir="ltr" className="admin-cell-id">
-                  {row.actor_user_id ?? '—'}
-                </td>
-                <td>{row.created_at.slice(0, 10)}</td>
+        <div className="admin-table-scroll">
+          <table className="admin-table" tabIndex={0}>
+            <thead>
+              <tr>
+                <th scope="col">{t('audit.colAction' as never)}</th>
+                <th scope="col">{t('audit.colEntity' as never)}</th>
+                <th scope="col">{t('audit.colActor' as never)}</th>
+                <th scope="col">{t('audit.colAt' as never)}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {actions.items.map((row) => (
+                <tr key={row.id}>
+                  <td dir="ltr">{row.action}</td>
+                  <td>
+                    <span dir="ltr">{row.entity_type}</span> ·{' '}
+                    <span dir="ltr">{row.entity_id ?? '—'}</span>
+                  </td>
+                  <td dir="ltr" className="admin-cell-id">
+                    {row.actor_user_id ?? '—'}
+                  </td>
+                  <td>{row.created_at.slice(0, 10)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       <Pager
         label={t('common.pager' as never)}
@@ -561,55 +567,57 @@ export async function ManufacturersSection({ locale, search }: { locale: string;
       ) : data.items.length === 0 ? (
         <p>{t('common.empty' as never)}</p>
       ) : (
-        <table className="admin-table" tabIndex={0}>
-          <thead>
-            <tr>
-              <th scope="col">{t('manufacturers.colName' as never)}</th>
-              <th scope="col">{t('manufacturers.colCountry' as never)}</th>
-              <th scope="col">{t('manufacturers.colWebsite' as never)}</th>
-              <th scope="col">{t('manufacturers.colBrands' as never)}</th>
-              <th scope="col">{t('manufacturers.colModels' as never)}</th>
-              <th scope="col">{t('manufacturers.colStatus' as never)}</th>
-              <th scope="col">{t('common.actions' as never)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.items.map((row) => (
-              <tr key={row.id}>
-                <td>{row.name}</td>
-                <td dir="ltr">{row.country_code ?? '—'}</td>
-                <td dir="ltr" className="admin-cell-wrap">
-                  {row.website ?? '—'}
-                </td>
-                <td>{row.brands}</td>
-                <td>{row.models}</td>
-                <td>
-                  <span className="gap-badge" data-tone={row.is_active ? 'verified' : 'warning'}>
-                    {row.is_active
-                      ? t('manufacturers.active' as never)
-                      : t('manufacturers.inactive' as never)}
-                  </span>
-                </td>
-                <td>
-                  <form action={companyStatusAction} className="admin-row-form">
-                    <input type="hidden" name="locale" value={locale} />
-                    <input type="hidden" name="id" value={row.id} />
-                    <input
-                      type="hidden"
-                      name="is_active"
-                      value={row.is_active ? 'false' : 'true'}
-                    />
-                    <button className="gap-btn" data-variant="secondary" type="submit">
-                      {row.is_active
-                        ? t('manufacturers.deactivate' as never)
-                        : t('manufacturers.activate' as never)}
-                    </button>
-                  </form>
-                </td>
+        <div className="admin-table-scroll">
+          <table className="admin-table" tabIndex={0}>
+            <thead>
+              <tr>
+                <th scope="col">{t('manufacturers.colName' as never)}</th>
+                <th scope="col">{t('manufacturers.colCountry' as never)}</th>
+                <th scope="col">{t('manufacturers.colWebsite' as never)}</th>
+                <th scope="col">{t('manufacturers.colBrands' as never)}</th>
+                <th scope="col">{t('manufacturers.colModels' as never)}</th>
+                <th scope="col">{t('manufacturers.colStatus' as never)}</th>
+                <th scope="col">{t('common.actions' as never)}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.items.map((row) => (
+                <tr key={row.id}>
+                  <td>{row.name}</td>
+                  <td dir="ltr">{row.country_code ?? '—'}</td>
+                  <td dir="ltr" className="admin-cell-wrap">
+                    {row.website ?? '—'}
+                  </td>
+                  <td>{row.brands}</td>
+                  <td>{row.models}</td>
+                  <td>
+                    <span className="gap-badge" data-tone={row.is_active ? 'verified' : 'warning'}>
+                      {row.is_active
+                        ? t('manufacturers.active' as never)
+                        : t('manufacturers.inactive' as never)}
+                    </span>
+                  </td>
+                  <td>
+                    <form action={companyStatusAction} className="admin-row-form">
+                      <input type="hidden" name="locale" value={locale} />
+                      <input type="hidden" name="id" value={row.id} />
+                      <input
+                        type="hidden"
+                        name="is_active"
+                        value={row.is_active ? 'false' : 'true'}
+                      />
+                      <button className="gap-btn" data-variant="secondary" type="submit">
+                        {row.is_active
+                          ? t('manufacturers.deactivate' as never)
+                          : t('manufacturers.activate' as never)}
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       <Pager
         label={t('common.pager' as never)}
@@ -675,68 +683,72 @@ export async function ImagesSection({ locale, search }: { locale: string; search
       ) : data.items.length === 0 ? (
         <p>{t('common.empty' as never)}</p>
       ) : (
-        <table className="admin-table" tabIndex={0}>
-          <thead>
-            <tr>
-              <th scope="col">{t('images.colFile' as never)}</th>
-              <th scope="col">{t('images.colDimensions' as never)}</th>
-              <th scope="col">{t('images.colLicence' as never)}</th>
-              <th scope="col">{t('images.colDisplay' as never)}</th>
-              <th scope="col">{t('common.actions' as never)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.items.map((row) => {
-              const shown = row.display_status === 'displayed';
-              return (
-                <tr key={row.id}>
-                  <td dir="ltr" className="admin-cell-wrap">
-                    {row.alt_text ?? row.storage_key}
-                  </td>
-                  <td dir="ltr">{row.width && row.height ? `${row.width}×${row.height}` : '—'}</td>
-                  <td>
-                    <LicenceCell licence={row.licence} />
-                  </td>
-                  <td>
-                    <span className="gap-badge" data-tone={shown ? 'verified' : 'neutral'}>
-                      {shown ? t('images.displayed' as never) : t('images.notDisplayed' as never)}
-                    </span>
-                  </td>
-                  <td>
-                    <form action={imageDisplayAction} className="admin-row-form">
-                      <input type="hidden" name="locale" value={locale} />
-                      <input type="hidden" name="id" value={row.id} />
-                      <input
-                        type="hidden"
-                        name="display_status"
-                        value={shown ? 'not_displayed' : 'displayed'}
-                      />
-                      {shown ? null : (
-                        <>
-                          <label className="sr-only" htmlFor={`display-reason-${row.id}`}>
-                            {t('images.reason' as never)}
-                          </label>
-                          <input
-                            className="gap-input"
-                            id={`display-reason-${row.id}`}
-                            name="reason"
-                            required
-                            minLength={3}
-                            maxLength={500}
-                            placeholder={t('images.reasonHint' as never)}
-                          />
-                        </>
-                      )}
-                      <button className="gap-btn" data-variant="secondary" type="submit">
-                        {shown ? t('images.hide' as never) : t('images.show' as never)}
-                      </button>
-                    </form>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="admin-table-scroll">
+          <table className="admin-table" tabIndex={0}>
+            <thead>
+              <tr>
+                <th scope="col">{t('images.colFile' as never)}</th>
+                <th scope="col">{t('images.colDimensions' as never)}</th>
+                <th scope="col">{t('images.colLicence' as never)}</th>
+                <th scope="col">{t('images.colDisplay' as never)}</th>
+                <th scope="col">{t('common.actions' as never)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.items.map((row) => {
+                const shown = row.display_status === 'displayed';
+                return (
+                  <tr key={row.id}>
+                    <td dir="ltr" className="admin-cell-wrap">
+                      {row.alt_text ?? row.storage_key}
+                    </td>
+                    <td dir="ltr">
+                      {row.width && row.height ? `${row.width}×${row.height}` : '—'}
+                    </td>
+                    <td>
+                      <LicenceCell licence={row.licence} />
+                    </td>
+                    <td>
+                      <span className="gap-badge" data-tone={shown ? 'verified' : 'neutral'}>
+                        {shown ? t('images.displayed' as never) : t('images.notDisplayed' as never)}
+                      </span>
+                    </td>
+                    <td>
+                      <form action={imageDisplayAction} className="admin-row-form">
+                        <input type="hidden" name="locale" value={locale} />
+                        <input type="hidden" name="id" value={row.id} />
+                        <input
+                          type="hidden"
+                          name="display_status"
+                          value={shown ? 'not_displayed' : 'displayed'}
+                        />
+                        {shown ? null : (
+                          <>
+                            <label className="sr-only" htmlFor={`display-reason-${row.id}`}>
+                              {t('images.reason' as never)}
+                            </label>
+                            <input
+                              className="gap-input"
+                              id={`display-reason-${row.id}`}
+                              name="reason"
+                              required
+                              minLength={3}
+                              maxLength={500}
+                              placeholder={t('images.reasonHint' as never)}
+                            />
+                          </>
+                        )}
+                        <button className="gap-btn" data-variant="secondary" type="submit">
+                          {shown ? t('images.hide' as never) : t('images.show' as never)}
+                        </button>
+                      </form>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
       <Pager label={t('common.pager' as never)} page={page} total={data?.total ?? 0} tab="images" />
     </>
@@ -799,58 +811,60 @@ export async function Models3dSection({ locale, search }: { locale: string; sear
       ) : data.items.length === 0 ? (
         <p>{t('common.empty' as never)}</p>
       ) : (
-        <table className="admin-table" tabIndex={0}>
-          <thead>
-            <tr>
-              <th scope="col">{t('models3d.colName' as never)}</th>
-              <th scope="col">{t('models3d.colVehicle' as never)}</th>
-              <th scope="col">{t('models3d.colVersion' as never)}</th>
-              <th scope="col">{t('models3d.colStatus' as never)}</th>
-              <th scope="col">{t('models3d.colPolygons' as never)}</th>
-              <th scope="col">{t('models3d.colLicence' as never)}</th>
-              <th scope="col">{t('models3d.colAssets' as never)}</th>
-              <th scope="col">{t('common.actions' as never)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.items.map((row) => {
-              const published = row.status === 'published';
-              return (
-                <tr key={row.id}>
-                  <td>{row.name}</td>
-                  <td className="admin-cell-wrap">{row.vehicle ?? '—'}</td>
-                  <td dir="ltr">{row.version}</td>
-                  <td>
-                    <span className="gap-badge" data-tone={published ? 'verified' : 'neutral'}>
-                      {t(`statuses.${row.status}` as never)}
-                    </span>
-                  </td>
-                  <td dir="ltr">{row.poly_count ?? '—'}</td>
-                  <td>
-                    <LicenceCell licence={row.licence} />
-                  </td>
-                  <td>{row.assets}</td>
-                  <td>
-                    <form action={modelStatusAction} className="admin-row-form">
-                      <input type="hidden" name="locale" value={locale} />
-                      <input type="hidden" name="id" value={row.id} />
-                      <input
-                        type="hidden"
-                        name="status"
-                        value={published ? 'archived' : 'published'}
-                      />
-                      <button className="gap-btn" data-variant="secondary" type="submit">
-                        {published
-                          ? t('models3d.archive' as never)
-                          : t('models3d.publish' as never)}
-                      </button>
-                    </form>
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
+        <div className="admin-table-scroll">
+          <table className="admin-table" tabIndex={0}>
+            <thead>
+              <tr>
+                <th scope="col">{t('models3d.colName' as never)}</th>
+                <th scope="col">{t('models3d.colVehicle' as never)}</th>
+                <th scope="col">{t('models3d.colVersion' as never)}</th>
+                <th scope="col">{t('models3d.colStatus' as never)}</th>
+                <th scope="col">{t('models3d.colPolygons' as never)}</th>
+                <th scope="col">{t('models3d.colLicence' as never)}</th>
+                <th scope="col">{t('models3d.colAssets' as never)}</th>
+                <th scope="col">{t('common.actions' as never)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.items.map((row) => {
+                const published = row.status === 'published';
+                return (
+                  <tr key={row.id}>
+                    <td>{row.name}</td>
+                    <td className="admin-cell-wrap">{row.vehicle ?? '—'}</td>
+                    <td dir="ltr">{row.version}</td>
+                    <td>
+                      <span className="gap-badge" data-tone={published ? 'verified' : 'neutral'}>
+                        {t(`statuses.${row.status}` as never)}
+                      </span>
+                    </td>
+                    <td dir="ltr">{row.poly_count ?? '—'}</td>
+                    <td>
+                      <LicenceCell licence={row.licence} />
+                    </td>
+                    <td>{row.assets}</td>
+                    <td>
+                      <form action={modelStatusAction} className="admin-row-form">
+                        <input type="hidden" name="locale" value={locale} />
+                        <input type="hidden" name="id" value={row.id} />
+                        <input
+                          type="hidden"
+                          name="status"
+                          value={published ? 'archived' : 'published'}
+                        />
+                        <button className="gap-btn" data-variant="secondary" type="submit">
+                          {published
+                            ? t('models3d.archive' as never)
+                            : t('models3d.publish' as never)}
+                        </button>
+                      </form>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       )}
       <Pager label={t('common.pager' as never)} page={page} total={data?.total ?? 0} tab="3d" />
     </>

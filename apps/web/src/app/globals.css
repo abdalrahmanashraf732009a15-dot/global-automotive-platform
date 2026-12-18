@@ -2955,11 +2955,30 @@ svg {
   color: var(--gap-fg);
   resize: vertical;
 }
+/* A phone cannot show five columns at 390px without squeezing each one to a
+   letter. The table keeps a readable width and scrolls inside this container,
+   so the page body never scrolls sideways. In RTL the scroll starts at the
+   right edge by itself, because the container follows the writing direction. */
+.admin-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  margin: var(--gap-space-4) 0;
+  border-radius: var(--gap-radius-sm);
+}
+.admin-table-scroll:focus-visible {
+  outline: 2px solid var(--gap-focus);
+  outline-offset: 2px;
+}
 .admin-table {
   width: 100%;
+  min-width: 640px;
   border-collapse: collapse;
   margin: var(--gap-space-4) 0;
   font-size: var(--gap-text-sm);
+}
+.admin-table-scroll > .admin-table {
+  margin: 0;
 }
 .admin-table th,
 .admin-table td {
@@ -8187,6 +8206,7 @@ body:has(.car-provenance) .site-foot {
 }
 .quality-table {
   width: 100%;
+  min-width: 640px;
   border-collapse: collapse;
   font: 400 var(--gap-text-sm) var(--gap-font-ui);
 }

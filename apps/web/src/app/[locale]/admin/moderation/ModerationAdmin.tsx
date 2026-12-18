@@ -124,46 +124,48 @@ export function ModerationAdmin() {
       {data.items.length === 0 ? (
         <p>{t('empty' as never)}</p>
       ) : (
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>{t('colType' as never)}</th>
-              <th>{t('colContent' as never)}</th>
-              <th>{t('colStatus' as never)}</th>
-              <th>{t('colCreated' as never)}</th>
-              <th>{t('colActions' as never)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.items.map((i) => (
-              <tr key={`${i.type}-${i.id}`}>
-                <td>{i.type === 'post' ? t('typePost' as never) : t('typeComment' as never)}</td>
-                <td>{i.title ?? i.body?.slice(0, 80)}</td>
-                <td>
-                  <Badge tone={i.status === 'published' ? 'verified' : 'warning'}>
-                    {t(`status.${i.status}` as never)}
-                  </Badge>
-                </td>
-                <td>{new Date(i.created_at).toLocaleDateString()}</td>
-                <td>
-                  {nextStates(i.status).map((next) => (
-                    <Button
-                      key={next}
-                      variant="secondary"
-                      onClick={() => {
-                        setAction({ item: i, next });
-                        setReason('');
-                        setActionError(null);
-                      }}
-                    >
-                      {t(`action.${next}` as never)}
-                    </Button>
-                  ))}
-                </td>
+        <div className="admin-table-scroll">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>{t('colType' as never)}</th>
+                <th>{t('colContent' as never)}</th>
+                <th>{t('colStatus' as never)}</th>
+                <th>{t('colCreated' as never)}</th>
+                <th>{t('colActions' as never)}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.items.map((i) => (
+                <tr key={`${i.type}-${i.id}`}>
+                  <td>{i.type === 'post' ? t('typePost' as never) : t('typeComment' as never)}</td>
+                  <td>{i.title ?? i.body?.slice(0, 80)}</td>
+                  <td>
+                    <Badge tone={i.status === 'published' ? 'verified' : 'warning'}>
+                      {t(`status.${i.status}` as never)}
+                    </Badge>
+                  </td>
+                  <td>{new Date(i.created_at).toLocaleDateString()}</td>
+                  <td>
+                    {nextStates(i.status).map((next) => (
+                      <Button
+                        key={next}
+                        variant="secondary"
+                        onClick={() => {
+                          setAction({ item: i, next });
+                          setReason('');
+                          setActionError(null);
+                        }}
+                      >
+                        {t(`action.${next}` as never)}
+                      </Button>
+                    ))}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       <div className="admin-pager">
         <Button variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>

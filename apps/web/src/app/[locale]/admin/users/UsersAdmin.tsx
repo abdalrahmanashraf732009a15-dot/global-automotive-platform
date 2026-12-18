@@ -148,36 +148,42 @@ export function UsersAdmin() {
       {data.items.length === 0 ? (
         <p>{t('empty' as never)}</p>
       ) : (
-        <table className="admin-table">
-          <thead>
-            <tr>
-              <th>{t('colEmail' as never)}</th>
-              <th>{t('colStatus' as never)}</th>
-              <th>{t('colRoles' as never)}</th>
-              <th>{t('colCreated' as never)}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {data.items.map((u) => (
-              <tr key={u.id}>
-                <td>
-                  <button type="button" className="gap-link" onClick={() => void openDetail(u.id)}>
-                    {u.email}
-                  </button>
-                </td>
-                <td>{u.status}</td>
-                <td>
-                  {u.roles.map((r) => (
-                    <Badge key={r} tone={r === 'admin' ? 'warning' : 'neutral'}>
-                      {r}
-                    </Badge>
-                  ))}
-                </td>
-                <td>{new Date(u.created_at).toLocaleDateString()}</td>
+        <div className="admin-table-scroll">
+          <table className="admin-table">
+            <thead>
+              <tr>
+                <th>{t('colEmail' as never)}</th>
+                <th>{t('colStatus' as never)}</th>
+                <th>{t('colRoles' as never)}</th>
+                <th>{t('colCreated' as never)}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {data.items.map((u) => (
+                <tr key={u.id}>
+                  <td>
+                    <button
+                      type="button"
+                      className="gap-link"
+                      onClick={() => void openDetail(u.id)}
+                    >
+                      {u.email}
+                    </button>
+                  </td>
+                  <td>{u.status}</td>
+                  <td>
+                    {u.roles.map((r) => (
+                      <Badge key={r} tone={r === 'admin' ? 'warning' : 'neutral'}>
+                        {r}
+                      </Badge>
+                    ))}
+                  </td>
+                  <td>{new Date(u.created_at).toLocaleDateString()}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
       <div className="admin-pager">
         <Button variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>

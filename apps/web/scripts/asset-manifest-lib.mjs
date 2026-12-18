@@ -50,3 +50,28 @@ export function manifestDrift(onDisk, committed) {
   }
   return problems;
 }
+
+/**
+ * What a mesh node IS, decided from its name (order 083, item 5).
+ *
+ * The first version matched `/^interior/`, so a node called `Int_`, `Seat_`, `COCKPIT_` or
+ * `MI_Dashboard` fell through to `other`: the interior geometry was in the file and the
+ * manifest said the model had none. That is how nine models were recorded as "no interior"
+ * with the camera outside. A prefix is not a vocabulary; exporters name these nodes from
+ * the modeller's own habit.
+ *
+ * The order matters: `interior_glass` is glass and `wheel_interior` is a wheel, because the
+ * part wins over the place.
+ */
+export function roleOf(name) {
+  const n = String(name ?? '');
+  if (/^body/i.test(n)) return 'body';
+  if (/^glass/i.test(n)) return 'glass';
+  if (/^(wh_|wheel)/i.test(n)) return 'wheel';
+  if (/^shadow/i.test(n)) return 'shadow';
+  if (/^details/i.test(n)) return 'details';
+  if (/^(interior|int[_.\-]|cockpit|dash|dashboard|seat|steering)/i.test(n)) return 'interior';
+  if (/(^|[_.\-])(interior|cockpit|dashboard|seats?|steering_?wheel)([_.\-]|$)/i.test(n))
+    return 'interior';
+  return 'other';
+}

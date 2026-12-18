@@ -20,15 +20,16 @@ export const BLOCKED_BRANDS = [];
 
 /**
  * @param {{title?: string, tags?: string[], description?: string}} candidate
+ * @param {{id: string, pattern: RegExp}[]} [rules] the list to test, defaulting to the policy's own
  * @returns {{blocked: boolean, brand: string|null, where: string|null}}
  */
-export function blockedBrand(candidate) {
+export function blockedBrand(candidate, rules = BLOCKED_BRANDS) {
   const fields = [
     ['title', candidate?.title ?? ''],
     ['tags', Array.isArray(candidate?.tags) ? candidate.tags.join(' ') : ''],
     ['description', candidate?.description ?? ''],
   ];
-  for (const rule of BLOCKED_BRANDS) {
+  for (const rule of rules) {
     for (const [where, text] of fields) {
       if (text && rule.pattern.test(text)) return { blocked: true, brand: rule.id, where };
     }

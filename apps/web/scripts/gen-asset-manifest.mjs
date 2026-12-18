@@ -14,7 +14,7 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { MeshoptDecoder } from 'meshoptimizer';
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { manifestDrift } from './asset-manifest-lib.mjs';
+import { manifestDrift, roleOf } from './asset-manifest-lib.mjs';
 
 const MODELS_DIR = new URL('../public/models/', import.meta.url).pathname;
 const OUT = join(MODELS_DIR, 'asset_manifest.json');
@@ -23,16 +23,6 @@ const LOD_LEVEL = { low: 2, medium: 1, high: 0 };
 const io = new NodeIO()
   .registerExtensions(ALL_EXTENSIONS)
   .registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
-
-function roleOf(name) {
-  if (/^body/i.test(name)) return 'body';
-  if (/^glass/i.test(name)) return 'glass';
-  if (/^interior/i.test(name)) return 'interior';
-  if (/^details/i.test(name)) return 'details';
-  if (/^shadow/i.test(name)) return 'shadow';
-  if (/^(wh_|wheel)/i.test(name)) return 'wheel';
-  return 'other';
-}
 
 // World-space AABB of every primitive under one node, with the node's matrix chain.
 function nodeWorldBounds(node, parentMatrix) {

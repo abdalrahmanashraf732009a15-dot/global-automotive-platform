@@ -53,6 +53,13 @@ report names the rows that rest on one signal.
 
 ## The top-50 enrichment, and the rule that goes with it
 
+**Status: deferred by an organisational decision (18 Dec 2026).** The owner's instruction is
+that the queue comes down and no new work starts, so none of the three passes described below has
+been run and no re-rank has happened. This is not "done": every rank in this report still rests on
+the signals it had when it was built, with Google Trends and social reach null. The method
+below is the one to run when the hold is lifted, and the enthusiast tier's next pass (the same
+three-pass method on the seven unevidenced candidates) is on the same hold.
+
 The owner's ask is what young Egyptians love and modify, which volume does not measure. For
 ranks 1-50 only, three passes, in this order, and no re-rank until all three are done:
 

@@ -66,25 +66,38 @@ async function shot(page: Page, name: string, locale: string, width: number) {
   await page.setViewportSize({ width, height: 900 });
   await page.waitForTimeout(400);
   if (width <= 760) {
-    /* TEMPORARY DIAGNOSTIC (order: the 390px overflow). Prints the document width
-       and every element whose right edge passes the viewport, so the widening box
-       is named instead of guessed. Removed with the fix. */
+    /* TEMPORARY DIAGNOSTIC (the 390px overflow). Hides one element at a time and
+       re-reads the document width: the element whose removal brings the page back
+       to the viewport is the one that widens it. Removed with the fix. */
     const diag = await page.evaluate(() => {
-      const vw = document.documentElement.clientWidth;
-      const offenders = [...document.querySelectorAll('*')]
-        .map((el) => {
-          const cls = typeof el.className === 'string' ? el.className.trim() : '';
-          const box = el.getBoundingClientRect();
-          return {
-            t: el.tagName.toLowerCase() + (cls ? '.' + cls.split(/\s+/).join('.') : ''),
-            right: Math.round(box.right),
-            width: Math.round(box.width),
-          };
-        })
-        .filter((o) => o.right > vw + 1)
-        .sort((a, b) => b.right - a.right)
-        .slice(0, 12);
-      return { vw, sw: document.documentElement.scrollWidth, offenders };
+      const d = document.documentElement;
+      const vw = d.clientWidth;
+      const before = d.scrollWidth;
+      const culprits: string[] = [];
+      if (before > vw) {
+        for (const el of [...document.querySelectorAll('body *')] as HTMLElement[]) {
+          const prev = el.style.display;
+          el.style.display = 'none';
+          const after = d.scrollWidth;
+          el.style.display = prev;
+          if (after <= vw) {
+            const cls = typeof el.className === 'string' ? el.className.trim() : '';
+            const parent = el.parentElement;
+            const pcls =
+              parent && typeof parent.className === 'string' ? parent.className.trim() : '';
+            culprits.push(
+              el.tagName.toLowerCase() +
+                (cls ? '.' + cls.split(/\s+/).join('.') : '') +
+                (parent
+                  ? ' < ' +
+                    parent.tagName.toLowerCase() +
+                    (pcls ? '.' + pcls.split(/\s+/).join('.') : '')
+                  : ''),
+            );
+          }
+        }
+      }
+      return { vw, sw: before, culprits: culprits.slice(0, 10) };
     });
     console.log(`WIDTH DIAG ${name}-${locale}-${width} ${JSON.stringify(diag)}`);
   }

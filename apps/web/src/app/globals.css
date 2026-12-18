@@ -2961,6 +2961,7 @@ svg {
    right edge by itself, because the container follows the writing direction. */
 .admin-table-scroll {
   max-width: 100%;
+  min-width: 0;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   margin: var(--gap-space-4) 0;
@@ -3059,9 +3060,14 @@ svg {
     overflow-x: auto;
     gap: var(--gap-space-2);
   }
+  /* The sideways scroll lives in .admin-table-scroll, not on the table. This
+     rule used to set `display: block; overflow-x: auto` on the table itself,
+     which turned it into a block box: the columns squeezed to one character
+     per line and the page still scrolled sideways (measured on the full-page
+     screenshots at a 390px viewport: the review page 451px, the images page
+     457px, both unchanged by the wrapper alone). Keeping the table a table and
+     letting the wrapper scroll is what makes the columns readable. */
   .admin-table {
-    display: block;
-    overflow-x: auto;
     white-space: nowrap;
   }
   .admin-cell-wrap {

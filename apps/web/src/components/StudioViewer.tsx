@@ -34,7 +34,7 @@ type Paint = {
   cc: number;
   ccRough: number;
 };
-// 6 paints: 4 gloss, 1 metallic, 1 matte. Applied to the body paint material only.
+// 6 paints: 4 gloss, 1 metallic, 1 matte. Applied to every material materialRole() calls paint.
 const PAINTS: Paint[] = [
   { key: 'red', color: '#B00020', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
   { key: 'blue', color: '#144EA6', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
@@ -43,6 +43,46 @@ const PAINTS: Paint[] = [
   { key: 'silver', color: '#C8C8CC', metal: 1.0, rough: 0.3, cc: 0.6, ccRough: 0.15 },
   { key: 'matte', color: '#151517', metal: 0.0, rough: 0.85, cc: 0, ccRough: 0.5 },
 ];
+
+/* What a material IS, decided from the material itself rather than from its name.
+ *
+ * The name is a hint and nothing more. An exported LOD calls its panels whatever the
+ * modeller typed: the Corolla's shell is "body", its door skins are "grey" and
+ * "steel2", a bumper strip is "material". Matching the name for /body/ painted one
+ * material and left the rest their original colour, which is what read as white
+ * patches on a painted car.
+ *
+ *   glass   transparent, or named like glass: rendered see-through, never painted
+ *   skip    lights, rubber, brakes, plates, chrome, interior trim (by name); and by
+ *           property anything emissive, textured, near-black (tyres, seals) or
+ *           near-white (lamp lenses)
+ *   paint   everything else that is an opaque, untextured, mid-tone surface
+ */
+const GLASS_NAME = /glass|windscreen|windshield|window|screen|optic/i;
+const LAMP_NAME = /light|lamp|emissive/i;
+const NEVER_PAINT =
+  /shadow|ground|plane|floor|tyre|tire|rubber|brake|disc|caliper|plate|badge|logo|decal|chrome|interior|seat|leather|dash|stitch|fabric|carpet/;
+const ALWAYS_PAINT = /body|paint|shell/;
+
+export type MaterialRole = 'paint' | 'glass' | 'lamp' | 'skip';
+
+export function materialRole(mat: import('three').Material): MaterialRole {
+  const n = (mat.name || '').toLowerCase();
+  const std = mat as import('three').MeshStandardMaterial;
+  if (LAMP_NAME.test(n)) return 'lamp';
+  if (GLASS_NAME.test(n)) return 'glass';
+  if (NEVER_PAINT.test(n)) return 'skip';
+  if (std.transparent || (std.opacity ?? 1) < 0.99) return 'glass';
+  if (ALWAYS_PAINT.test(n)) return 'paint';
+  /* A textured surface is real geometry with its detail in the map, and the paint
+     colour multiplies that map. Leaving it out is what kept the white slivers along
+     the door shut lines on a painted car. */
+  if (std.map) return 'paint';
+  const c = std.color;
+  if (!c) return 'skip';
+  const luma = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  return luma >= 0.02 && luma <= 0.9 ? 'paint' : 'skip';
+}
 
 // Textures a material can hold; dispose() on a material does NOT free them.
 const MATERIAL_TEXTURE_KEYS = [
@@ -651,30 +691,56 @@ export default function StudioViewer({ labels }: Props) {
           (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
         m.castShadow = true;
         const mats = Array.isArray(m.material) ? m.material : [m.material];
-        for (const mat of mats) {
-          const n = (mat.name || '').toLowerCase();
-          if (/shadow/.test(n)) {
+        for (let mi = 0; mi < mats.length; mi++) {
+          const mat = mats[mi];
+          if (/shadow/.test((mat.name || '').toLowerCase())) {
             m.visible = false; // baked shadow quad replaced by real shadows
-          } else if (/body/.test(n) && !/glass|optics/.test(n)) {
-            // normalise to MeshPhysicalMaterial so clearcoat always works
-            let phys = mat as import('three').MeshPhysicalMaterial;
-            if (!(phys as unknown as { isMeshPhysicalMaterial?: boolean }).isMeshPhysicalMaterial) {
-              const std = mat as import('three').MeshStandardMaterial;
-              phys = new THREE.MeshPhysicalMaterial({
-                color: std.color.clone(),
-                map: std.map ?? null,
-                metalness: std.metalness,
-                roughness: std.roughness,
-                metalnessMap: std.metalnessMap ?? null,
-                roughnessMap: std.roughnessMap ?? null,
-                aoMap: std.aoMap ?? null,
-              });
-              phys.name = mat.name;
-              m.material = phys;
-              mat.dispose(); // replaced standard material no longer needed
-            }
-            paintMats.push(phys);
+            continue;
           }
+          const role = materialRole(mat);
+          /* These exports bake the lighting into emissive: the Corolla's shell carries
+             emissive #949494 over a #707070 base, which is why unpainted panels glow
+             pale grey and read as white. A lamp keeps its emissive; everything else
+             has it cleared, so the render shows the paint colour and not the bake. */
+          if (role !== 'lamp') {
+            const std = mat as import('three').MeshStandardMaterial;
+            if (std.emissive && std.emissive.getHex() !== 0x000000) {
+              std.emissive.setHex(0x000000);
+              std.needsUpdate = true;
+            }
+          }
+          if (role === 'glass') {
+            /* Opaque glass is what makes an exported car look broken: the windows
+               read as white panels. One rule for every model, no per-car tuning. */
+            const g = mat as import('three').MeshStandardMaterial;
+            g.transparent = true;
+            g.opacity = 0.34;
+            g.depthWrite = false;
+            g.roughness = 0.06;
+            g.metalness = 0;
+            g.needsUpdate = true;
+            continue;
+          }
+          if (role !== 'paint') continue;
+          // normalise to MeshPhysicalMaterial so clearcoat always works
+          let phys = mat as import('three').MeshPhysicalMaterial;
+          if (!(phys as unknown as { isMeshPhysicalMaterial?: boolean }).isMeshPhysicalMaterial) {
+            const std = mat as import('three').MeshStandardMaterial;
+            phys = new THREE.MeshPhysicalMaterial({
+              color: std.color.clone(),
+              map: std.map ?? null,
+              metalness: std.metalness,
+              roughness: std.roughness,
+              metalnessMap: std.metalnessMap ?? null,
+              roughnessMap: std.roughnessMap ?? null,
+              aoMap: std.aoMap ?? null,
+            });
+            phys.name = mat.name;
+            if (Array.isArray(m.material)) m.material[mi] = phys;
+            else m.material = phys;
+            mat.dispose(); // replaced standard material no longer needed
+          }
+          paintMats.push(phys);
         }
         const namedLikeWheel =
           /^(wh_|wheel_)/i.test(m.name) || /^(wh_|wheel_)/i.test(o.parent?.name ?? '');
@@ -738,6 +804,26 @@ export default function StudioViewer({ labels }: Props) {
       }
       fitRef.current();
       scene.add(car);
+      if (debug) {
+        const roles = new Map<string, string>();
+        car.traverse((o) => {
+          const mm = o as import('three').Mesh;
+          if (!mm.isMesh) return;
+          const arr = Array.isArray(mm.material) ? mm.material : [mm.material];
+          for (const x of arr) {
+            const nm = x.name || '(unnamed)';
+            if (!roles.has(nm)) roles.set(nm, materialRole(x));
+          }
+        });
+        console.log('MATROLES', JSON.stringify([...roles.entries()]));
+        console.log('PAINTMATS', JSON.stringify(paintMats.map((x) => x.name)));
+        (window as unknown as { __studioDebug?: unknown }).__studioDebug = {
+          THREE,
+          car,
+          scene,
+          paintMats: R.current.paintMats,
+        };
+      }
       R.current.loads += 1;
       R.current.inFlight = Math.max(0, R.current.inFlight - 1);
       if (window.__studio) {

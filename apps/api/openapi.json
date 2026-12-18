@@ -6502,6 +6502,12 @@
               "null"
             ]
           },
+          "segment": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "storedContentLevel": {
             "type": "number",
             "description": "Level stored in the database (1 to 5)"

@@ -23,6 +23,7 @@ export class VehicleSummary {
   })
   trim!: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) bodyStyle!: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true }) segment?: string | null;
   @ApiProperty({ description: 'Level stored in the database (1 to 5)' })
   storedContentLevel!: number;
   @ApiProperty({

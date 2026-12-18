@@ -46,7 +46,7 @@ export function toCatalogueItem(v: VehicleSummary, display: DisplayState): Catal
     trim: v.trim,
     year: v.year,
     bodyStyle: v.bodyStyle,
-    segment: null,
+    segment: v.segment ?? null,
     fuelType: v.fuelType ?? null,
     transmission: v.transmissionType ?? null,
     image: v.imageKey ?? null,

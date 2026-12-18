@@ -80,7 +80,7 @@ JOIN markets mk ON mk.id = py.market_id`;
 
 const SUMMARY_COLUMNS = `
 vc.id, b.name AS make, b.slug AS make_slug, vm.name AS model, vm.slug AS model_slug,
-py.model_year AS year, t.name AS trim, vm.body_style,
+py.model_year AS year, t.name AS trim, vm.body_style, vm.segment,
 vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status,
 e.displacement_cc, e.fuel_type, e.cylinders,
 ec.power_hp, ec.power_kw, ec.torque_nm,
@@ -168,6 +168,7 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   year: ProductionYears['model_year'];
   trim: Trims['name'];
   body_style: VehicleModels['body_style'];
+  segment: VehicleModels['segment'];
   stored_level: Selectable<VehicleConfigurations>['content_level'];
   effective_level: Selectable<VehicleConfigurations>['content_level'];
   /* The figures the catalogue card prints. Each is nullable in the schema, and a
@@ -198,6 +199,7 @@ function toSummary(r: SummaryRow): VehicleSummary {
     year: r.year,
     trim: r.trim,
     bodyStyle: r.body_style,
+    segment: r.segment ?? null,
     storedContentLevel: r.stored_level,
     contentLevel: r.effective_level,
     verificationStatus: r.verification_status,

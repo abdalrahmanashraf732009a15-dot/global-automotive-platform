@@ -76,7 +76,7 @@ const PAINTS: Paint[] = [
 const GLASS_NAME = /glass|windscreen|windshield|window|screen|optic/i;
 const LAMP_NAME = /light|lamp|emissive/i;
 const NEVER_PAINT =
-  /shadow|ground|plane|floor|tyre|tire|rubber|brake|disc|caliper|plate|badge|logo|decal|chrome|interior|seat|leather|dash|stitch|fabric|carpet/;
+  /\b(?:shadow|ground|plane|floor|tyre|tire|rubber|brake|disc|caliper|plate|badge|logo|decal|chrome|interior|seat|leather|dash|stitch|fabric|carpet)/;
 const ALWAYS_PAINT = /body|paint|shell/;
 
 export type MaterialRole = 'paint' | 'glass' | 'lamp' | 'skip';

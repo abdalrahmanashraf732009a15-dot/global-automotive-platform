@@ -1894,6 +1894,37 @@
   "search": "https://sketchfab.com/search?type=models&q=Lamborghini%20Huracan&downloadable=true&sort_by=-likeCount"
  },
  {
+  "car": "Lamborghini Aventador",
+  "id": "lamborghini-aventador",
+  "tier": "main",
+  "rank": 139,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 9,
+   "textured": 9,
+   "dated": 3,
+   "underCap": 9
+  },
+  "examined": 2,
+  "breakdown": {
+   "livery, sponsor marks or race car": 1,
+   "modified or performance variant, not the stock car": 1
+  },
+  "sample": [
+   {
+    "name": "2019 Lamborghini Aventador SVJ 63",
+    "reason": "livery: '63' racing numbers on doors and hood (SVJ 63 edition)"
+   },
+   {
+    "name": "2018 | Lamborghini Aventador K.S Edition",
+    "reason": "modified or game-rip subject in the source page text (\"Need For Speed\")"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=Lamborghini%20Aventador&downloadable=true&sort_by=-likeCount"
+ },
+ {
   "car": "McLaren 570S",
   "id": "mclaren-570s",
   "tier": "main",
@@ -1911,6 +1942,37 @@
   "breakdown": {},
   "sample": [],
   "search": "https://sketchfab.com/search?type=models&q=McLaren%20570S&downloadable=true&sort_by=-likeCount"
+ },
+ {
+  "car": "McLaren F1",
+  "id": "mclaren-f1",
+  "tier": "main",
+  "rank": 147,
+  "egyptRank": null,
+  "status": "not found",
+  "reason": "every candidate failed the four rules",
+  "pool": {
+   "total": 7,
+   "textured": 7,
+   "dated": 5,
+   "underCap": 4
+  },
+  "examined": 2,
+  "breakdown": {
+   "other": 1,
+   "livery, sponsor marks or race car": 1
+  },
+  "sample": [
+   {
+    "name": "1993 McLaren F1",
+    "reason": "render failed: spawnSync node ETIMEDOUT"
+   },
+   {
+    "name": "F1 2021 McLaren MCL35M",
+    "reason": "modified or game-rip subject in the source page text (\"livery\")"
+   }
+  ],
+  "search": "https://sketchfab.com/search?type=models&q=McLaren%20F1&downloadable=true&sort_by=-likeCount"
  },
  {
   "car": "Bentley Bentayga",

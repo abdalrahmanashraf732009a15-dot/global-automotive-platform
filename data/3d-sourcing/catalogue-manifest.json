@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 105,
+ "count": 113,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -45,7 +45,7 @@
     "name": "Toyota Corolla Hybrid 2023",
     "bytes": 48433280,
     "triangles": 1460434,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -384,7 +384,7 @@
     "name": "2020 Chevrolet Silverado 1500 RST",
     "bytes": 31537384,
     "triangles": 472163,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -999,7 +999,7 @@
     "name": "free_2010_chevrolet_silverado_z71_4x4",
     "bytes": 11775848,
     "triangles": 166423,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -1306,7 +1306,7 @@
     "name": "2025 Hyundai Tucson Plug- In Hybrid",
     "bytes": 22631316,
     "triangles": 406226,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -1829,7 +1829,7 @@
     "name": "Toyota Camry 2020",
     "bytes": 14050228,
     "triangles": 176591,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -2024,7 +2024,7 @@
     "name": "Toyota Hilux 2022 (Left Hand drive)",
     "bytes": 41727852,
     "triangles": 979795,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -2511,7 +2511,7 @@
     "name": "2021_toyota_corolla_cross",
     "bytes": 41329804,
     "triangles": 597221,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -3210,7 +3210,7 @@
     "name": "Tesla model 3",
     "bytes": 22858264,
     "triangles": 684315,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -3781,7 +3781,7 @@
     "name": "Ford Ranger Next-Gen 2023 Sport",
     "bytes": 27191100,
     "triangles": 792791,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -4144,7 +4144,7 @@
     "name": "Volkswagen Passat (2022)",
     "bytes": 23265908,
     "triangles": 416381,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -5679,7 +5679,7 @@
     "name": "2016 Volkswagen Polo",
     "bytes": 14771152,
     "triangles": 179345,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -6352,7 +6352,7 @@
     "name": "2020 BMW X3",
     "bytes": 10697716,
     "triangles": 86427,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -6729,7 +6729,7 @@
     "name": "Renault Clio RS Line 2020",
     "bytes": 55627284,
     "triangles": 1548355,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -6898,7 +6898,7 @@
     "name": "2000 Dacia Sandero",
     "bytes": 11311848,
     "triangles": 102365,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -7283,7 +7283,7 @@
     "name": "Dacia Duster 2021-ITA Scene1",
     "bytes": 41693876,
     "triangles": 1137010,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -7524,7 +7524,7 @@
     "name": "2009 Skoda Octavia Combi",
     "bytes": 17442696,
     "triangles": 484346,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -7849,7 +7849,7 @@
     "name": "2019 Skoda Octavia TSI 280",
     "bytes": 8318964,
     "triangles": 132520,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -8186,7 +8186,7 @@
     "name": "Volkswagen ID.4 2021",
     "bytes": 20851108,
     "triangles": 224854,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -8391,7 +8391,7 @@
     "name": "BYD Seagull (2025)",
     "bytes": 42384380,
     "triangles": 300000,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -8548,7 +8548,7 @@
     "name": "2025 BYD Seal 6 DM-i Touring",
     "bytes": 51812920,
     "triangles": 292128,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -9113,7 +9113,7 @@
     "name": "Toyota Chr 2024",
     "bytes": 45152360,
     "triangles": 499570,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -9270,7 +9270,7 @@
     "name": "Honda Jazz 2016",
     "bytes": 6267196,
     "triangles": 117624,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -9759,7 +9759,7 @@
     "name": "Chevrolet Onix sedan 2012",
     "bytes": 48908588,
     "triangles": 499926,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -9916,7 +9916,7 @@
     "name": "Chevrolet Onix 2024",
     "bytes": 21699088,
     "triangles": 574163,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -10147,7 +10147,7 @@
     "name": "2013 Toyota Fortuner",
     "bytes": 43337988,
     "triangles": 926746,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -10584,7 +10584,7 @@
     "name": "Jeep Compass 2022 Lowpoly",
     "bytes": 15996620,
     "triangles": 334688,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -10961,7 +10961,7 @@
     "name": "2009 Jeep Grand Cherokee SRT-8",
     "bytes": 10835172,
     "triangles": 182795,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -11402,7 +11402,7 @@
     "name": "2025 Citroën C3",
     "bytes": 28761724,
     "triangles": 729389,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -11847,7 +11847,7 @@
     "name": "Wuling Hongguang S 2015",
     "bytes": 14330480,
     "triangles": 382457,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -12172,7 +12172,7 @@
     "name": "2014 Ford Fiesta ST",
     "bytes": 11469756,
     "triangles": 136778,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -12545,7 +12545,7 @@
     "name": "2007 Jeep Wrangler Rubicon",
     "bytes": 5644824,
     "triangles": 85314,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -12822,7 +12822,7 @@
     "name": "2023-jeep-wrangler-rubicon-392-20th-anniversary",
     "bytes": 18785360,
     "triangles": 368012,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -13239,7 +13239,7 @@
     "name": "2000 Peugeot 206",
     "bytes": 12065536,
     "triangles": 115247,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -13588,7 +13588,7 @@
     "name": "1985 Proton Saga",
     "bytes": 16557212,
     "triangles": 340236,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -14071,7 +14071,7 @@
     "name": "1992 Proton Saga Iswara",
     "bytes": 10997144,
     "triangles": 91306,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -14778,7 +14778,7 @@
     "name": "Seat Ibiza MK3 Cupra 2006",
     "bytes": 8021712,
     "triangles": 118399,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -15171,7 +15171,7 @@
     "name": "2014 Subaru Legacy",
     "bytes": 50762244,
     "triangles": 497424,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -15328,7 +15328,7 @@
     "name": "1975 Oldsmobile Cutlass Sedan",
     "bytes": 14374444,
     "triangles": 93032,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -15533,7 +15533,7 @@
     "name": "2020 Porsche 718 Cayman GT4",
     "bytes": 13274524,
     "triangles": 199186,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -15878,7 +15878,7 @@
     "name": "2010 Porsche Panamera Turbo",
     "bytes": 7180268,
     "triangles": 112480,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -16239,7 +16239,7 @@
     "name": "2017 Porsche Panamera Turbo",
     "bytes": 13110952,
     "triangles": 99486,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -16688,7 +16688,7 @@
     "name": "2021 Porsche Panamera Turbo S Sport Turismo",
     "bytes": 16856740,
     "triangles": 241824,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -17159,7 +17159,7 @@
     "name": "2022 Porsche Cayenne Turbo GT",
     "bytes": 19540696,
     "triangles": 250917,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -17584,7 +17584,7 @@
     "name": "2009 Porsche Cayenne Turbo S",
     "bytes": 10500180,
     "triangles": 176901,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -18075,7 +18075,7 @@
     "name": "2022 Porsche Macan GTS",
     "bytes": 22873932,
     "triangles": 373640,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -18616,7 +18616,7 @@
     "name": "2015 Porsche 918 Spyder",
     "bytes": 14404772,
     "triangles": 259671,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -19273,7 +19273,7 @@
     "name": "2004_porsche_carrera_gt",
     "bytes": 19047680,
     "triangles": 225217,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -19714,7 +19714,7 @@
     "name": "2016 Ferrari 488 GTB",
     "bytes": 10503768,
     "triangles": 94086,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -20079,7 +20079,7 @@
     "name": "2020 Ferrari F8 Tributo",
     "bytes": 13974172,
     "triangles": 193695,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -20464,7 +20464,7 @@
     "name": "2022 Ferrari 296 GTB",
     "bytes": 19451692,
     "triangles": 251139,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -20917,7 +20917,7 @@
     "name": "2020 Ferrari Roma",
     "bytes": 16257384,
     "triangles": 241354,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -21353,7 +21353,7 @@
     "name": "2020 Ferrari SF90 Stradale",
     "bytes": 19501184,
     "triangles": 250185,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -21746,7 +21746,7 @@
     "name": "2011_ferrari_458_italia",
     "bytes": 35292716,
     "triangles": 712989,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -22271,7 +22271,7 @@
     "name": "2013 Ferrari laferrari",
     "bytes": 13553940,
     "triangles": 170739,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -22716,7 +22716,7 @@
     "name": "1987 Ferrari F40",
     "bytes": 9440392,
     "triangles": 145760,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -23089,7 +23089,7 @@
     "name": "2018_ferrari_812_superfast",
     "bytes": 11314884,
     "triangles": 142577,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -23470,7 +23470,7 @@
     "name": "1984 Ferrari Testarossa (Type F110)",
     "bytes": 8338084,
     "triangles": 115109,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -23863,7 +23863,7 @@
     "name": "2026_ferrari_849_testarossa",
     "bytes": 23556372,
     "triangles": 466693,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -24356,7 +24356,7 @@
     "name": "2024 Lamborghini Revuelto (REVAMP)",
     "bytes": 57718372,
     "triangles": 944262,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -25113,7 +25113,7 @@
     "name": "2019_lamborghini_urus_performante (1)",
     "bytes": 9675548,
     "triangles": 241939,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -25555,6 +25555,3444 @@
    ]
   },
   {
+   "id": "lamborghini-gallardo--old",
+   "kind": "vehicle",
+   "car": "Lamborghini Gallardo",
+   "tier": "main",
+   "generation": "old",
+   "years": "2004-2004",
+   "generationSource": "source page: \"Free Lamborghini Gallardo 2004 **Lamborghini Gallardo 2004** You can use this model in your projects, commercial or personal. Attribution is not required but is\"",
+   "render": "renders/lamborghini-gallardo--old_hero.jpg",
+   "interiorRender": "renders/lamborghini-gallardo--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/e6a7d7e98f4c46ca841eb930184b0f09",
+   "sha256": "8f249dffc5ffbdf03044ee22829b8fdf1a6b71bcf5160a2b4e13fba605919e57",
+   "full": {
+    "file": "lamborghini-gallardo--old.full.glb",
+    "bytes": 6665604,
+    "sha256": "8f249dffc5ffbdf03044ee22829b8fdf1a6b71bcf5160a2b4e13fba605919e57"
+   },
+   "attribution": "\"Free Lamborghini Gallardo 2004\" (https://sketchfab.com/models/e6a7d7e98f4c46ca841eb930184b0f09) by ALIEEEN, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "e6a7d7e98f4c46ca841eb930184b0f09",
+    "url": "https://sketchfab.com/models/e6a7d7e98f4c46ca841eb930184b0f09",
+    "author": "ALIEEEN",
+    "name": "Free Lamborghini Gallardo 2004",
+    "bytes": 7907972,
+    "triangles": 82146,
+    "retrievedAt": "2026-12-18"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "lamborghini-gallardo--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-gallardo--old.high.glb",
+     "bytes": 1379420,
+     "triangles": 41063,
+     "sourceTriangles": 82146,
+     "primitives": 27,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.091,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.091,
+       1.213,
+       2.25
+      ],
+      "size": [
+       2.183,
+       1.213,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.606,
+       0
+      ]
+     },
+     "sha256": "6c27f78964187575a852c49ee0a6a772c24454c33bafecfc1c69b9687c850816"
+    },
+    {
+     "level": 1,
+     "file": "lamborghini-gallardo--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-gallardo--old.medium.glb",
+     "bytes": 471040,
+     "triangles": 12312,
+     "sourceTriangles": 41063,
+     "primitives": 27,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_66",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.091,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.091,
+       1.21,
+       2.249
+      ],
+      "size": [
+       2.183,
+       1.21,
+       4.499
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.605,
+       -0.001
+      ]
+     },
+     "sha256": "f161de8768e1fe5ee4f3f73b134aaad8e761d0d6a5383b141720e5aa177dd98c"
+    },
+    {
+     "level": 2,
+     "file": "lamborghini-gallardo--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-gallardo--old.low.glb",
+     "bytes": 137684,
+     "triangles": 2367,
+     "sourceTriangles": 12312,
+     "primitives": 23,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_64",
+       "role": "other"
+      },
+      {
+       "name": "Object_71",
+       "role": "other"
+      },
+      {
+       "name": "Object_72",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.091,
+       0.001,
+       -2.207
+      ],
+      "max": [
+       1.091,
+       1.183,
+       2.237
+      ],
+      "size": [
+       2.183,
+       1.183,
+       4.444
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.592,
+       0.015
+      ]
+     },
+     "sha256": "ed3348e5fb1749b5200b27d203d25f7f36353dacded37d34d26d30cabb1aa906"
+    }
+   ]
+  },
+  {
+   "id": "lamborghini-gallardo--new",
+   "kind": "vehicle",
+   "car": "Lamborghini Gallardo",
+   "tier": "main",
+   "generation": "LP560",
+   "years": "2009-2014",
+   "generationSource": "source page: \"2009 Lamborghini Gallardo LP560-4 Spyder Repositorio de modelos 3D de Ddiaz Design ![](https://noticias.coches.com/wp-content/uploads/2014/07/lamborghini_gallar\"",
+   "render": "renders/lamborghini-gallardo--new_hero.jpg",
+   "interiorRender": "renders/lamborghini-gallardo--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/73e19a0eb9364e18837e59a4970a93a4",
+   "sha256": "0a45a2136cc5843800b50d727369a1a62728aeee7cfaea36d1df156bb4a5589c",
+   "full": {
+    "file": "lamborghini-gallardo--new.full.glb",
+    "bytes": 7398452,
+    "sha256": "0a45a2136cc5843800b50d727369a1a62728aeee7cfaea36d1df156bb4a5589c"
+   },
+   "attribution": "\"2009 Lamborghini Gallardo LP560-4 Spyder\" (https://sketchfab.com/models/73e19a0eb9364e18837e59a4970a93a4) by ddiaz-design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "73e19a0eb9364e18837e59a4970a93a4",
+    "url": "https://sketchfab.com/models/73e19a0eb9364e18837e59a4970a93a4",
+    "author": "ddiaz-design",
+    "name": "2009 Lamborghini Gallardo LP560-4 Spyder",
+    "bytes": 7398452,
+    "triangles": 101422,
+    "retrievedAt": "2026-12-18"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "lamborghini-gallardo--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-gallardo--new.high.glb",
+     "bytes": 1697520,
+     "triangles": 50708,
+     "sourceTriangles": 101422,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "M:ANC_Softholder_216_M:MAT_SoftTop1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:D_Body_29_M:MAT_Gallardo_Base1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Root_Lamborghini_Gallardo_001_SM_Root_Lamborghini_Gallardo_MAT_Tyre_0001_M:MAT_Tyre_0002_0",
+       "role": "other"
+      },
+      {
+       "name": "M:ANC_Door_L_19_M:MAT_Details_MAT1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Interior_0000_001_SM_Interior_0000_MAT_Gallardo_Base_006_M:MAT_Lights1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:D_Body_33_M:MAT_Details_EXT1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_RearKit_0000_001_SM_RearKit_0000_MAT_Gallardo_Base_006_M:MAT_Glass_004_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Brake_FL_0000_001_SM_Brake_FL_0000_MAT_Tire_Brake_M:MAT_Tire_Brake1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Interior_0000_001_SM_Interior_0000_MAT_Gallardo_Base_005_M:MAT_Details_INT1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Engine_0000_001_SM_Engine_0000_MAT_Gallardo_Base_003_M:MAT_Details_Engine1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_RearKit_0000_001_SM_RearKit_0000_MAT_Gallardo_Base_010_M:MAT_Details_Grid_01_002_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Disk_L_0000_001_SM_Disk_L_0000_MAT_Tire_Disk_M:MAT_Tire_Disk_002_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_RearKit_0000_001_SM_RearKit_0000_MAT_Gallardo_Base_012_M:MAT_Car_Paint_03_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Hub_R_0000_001_SM_Hub_R_0000_MAT_Tire_Hub_001_M:MAT_Tire_Hub1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_FrontKit_0000_001_SM_FrontKit_0000_MAT_Gallardo_Base_007_M:MAT_Details_Chassis_0001_002_0",
+       "role": "other"
+      },
+      {
+       "name": "Gall:M_Tire_Highcar_lamborghini_gallardolp5604_2013_undercover_Mesh_lod0_neuma_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.118,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.118,
+       1.213,
+       2.25
+      ],
+      "size": [
+       2.236,
+       1.213,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.607,
+       0
+      ]
+     },
+     "sha256": "c3cb2a288a4493f871a8e24261a07c5167a376a17878ff2576cd6a9ed1ee6243"
+    },
+    {
+     "level": 1,
+     "file": "lamborghini-gallardo--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-gallardo--new.medium.glb",
+     "bytes": 907584,
+     "triangles": 17096,
+     "sourceTriangles": 50708,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "M:ANC_Softholder_216_M:MAT_SoftTop1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:D_Body_29_M:MAT_Gallardo_Base1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Root_Lamborghini_Gallardo_001_SM_Root_Lamborghini_Gallardo_MAT_Tyre_0001_M:MAT_Tyre_0002_0",
+       "role": "other"
+      },
+      {
+       "name": "M:ANC_Door_L_19_M:MAT_Details_MAT1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Interior_0000_001_SM_Interior_0000_MAT_Gallardo_Base_006_M:MAT_Lights1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:D_Body_33_M:MAT_Details_EXT1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_RearKit_0000_001_SM_RearKit_0000_MAT_Gallardo_Base_006_M:MAT_Glass_004_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Brake_FL_0000_001_SM_Brake_FL_0000_MAT_Tire_Brake_M:MAT_Tire_Brake1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Interior_0000_001_SM_Interior_0000_MAT_Gallardo_Base_005_M:MAT_Details_INT1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Engine_0000_001_SM_Engine_0000_MAT_Gallardo_Base_003_M:MAT_Details_Engine1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_RearKit_0000_001_SM_RearKit_0000_MAT_Gallardo_Base_010_M:MAT_Details_Grid_01_002_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Disk_L_0000_001_SM_Disk_L_0000_MAT_Tire_Disk_M:MAT_Tire_Disk_002_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_RearKit_0000_001_SM_RearKit_0000_MAT_Gallardo_Base_012_M:MAT_Car_Paint_03_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Hub_R_0000_001_SM_Hub_R_0000_MAT_Tire_Hub_001_M:MAT_Tire_Hub1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_FrontKit_0000_001_SM_FrontKit_0000_MAT_Gallardo_Base_007_M:MAT_Details_Chassis_0001_002_0",
+       "role": "other"
+      },
+      {
+       "name": "Gall:M_Tire_Highcar_lamborghini_gallardolp5604_2013_undercover_Mesh_lod0_neuma_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.118,
+       0,
+       -2.234
+      ],
+      "max": [
+       1.118,
+       1.213,
+       2.246
+      ],
+      "size": [
+       2.236,
+       1.213,
+       4.479
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.607,
+       0.006
+      ]
+     },
+     "sha256": "52a5057955e40ba22fb5c49ed174664eaeb347da31966df1fd52451ec91d2947"
+    },
+    {
+     "level": 2,
+     "file": "lamborghini-gallardo--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-gallardo--new.low.glb",
+     "bytes": 642156,
+     "triangles": 12896,
+     "sourceTriangles": 17096,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "M:ANC_Softholder_216_M:MAT_SoftTop1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:D_Body_29_M:MAT_Gallardo_Base1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Root_Lamborghini_Gallardo_001_SM_Root_Lamborghini_Gallardo_MAT_Tyre_0001_M:MAT_Tyre_0002_0",
+       "role": "other"
+      },
+      {
+       "name": "M:ANC_Door_L_19_M:MAT_Details_MAT1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Interior_0000_001_SM_Interior_0000_MAT_Gallardo_Base_006_M:MAT_Lights1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:D_Body_33_M:MAT_Details_EXT1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_RearKit_0000_001_SM_RearKit_0000_MAT_Gallardo_Base_006_M:MAT_Glass_004_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Brake_FL_0000_001_SM_Brake_FL_0000_MAT_Tire_Brake_M:MAT_Tire_Brake1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Interior_0000_001_SM_Interior_0000_MAT_Gallardo_Base_005_M:MAT_Details_INT1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Engine_0000_001_SM_Engine_0000_MAT_Gallardo_Base_003_M:MAT_Details_Engine1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_RearKit_0000_001_SM_RearKit_0000_MAT_Gallardo_Base_010_M:MAT_Details_Grid_01_002_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Disk_L_0000_001_SM_Disk_L_0000_MAT_Tire_Disk_M:MAT_Tire_Disk_002_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_RearKit_0000_001_SM_RearKit_0000_MAT_Gallardo_Base_012_M:MAT_Car_Paint_03_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_Hub_R_0000_001_SM_Hub_R_0000_MAT_Tire_Hub_001_M:MAT_Tire_Hub1_0",
+       "role": "other"
+      },
+      {
+       "name": "M:SM_FrontKit_0000_001_SM_FrontKit_0000_MAT_Gallardo_Base_007_M:MAT_Details_Chassis_0001_002_0",
+       "role": "other"
+      },
+      {
+       "name": "Gall:M_Tire_Highcar_lamborghini_gallardolp5604_2013_undercover_Mesh_lod0_neuma_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.081,
+       0.013,
+       -2.23
+      ],
+      "max": [
+       1.08,
+       1.213,
+       2.189
+      ],
+      "size": [
+       2.161,
+       1.2,
+       4.419
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.613,
+       -0.021
+      ]
+     },
+     "sha256": "f148c22962bd1af6a343672029cfed05fbea7320626813c721c8f434017169e4"
+    }
+   ]
+  },
+  {
+   "id": "lamborghini-countach--old",
+   "kind": "vehicle",
+   "car": "Lamborghini Countach",
+   "tier": "main",
+   "generation": "LP500",
+   "years": "1970-1990",
+   "generationSource": "source page: \"1988 Lamborghini Countach The Lamborghini Countach is a rear mid-engine, rear-wheel-drive sports car produced by the Italian automobile manufacturer Lamborghini\"",
+   "render": "renders/lamborghini-countach--old_hero.jpg",
+   "interiorRender": "renders/lamborghini-countach--old_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/6ecbd718252143b1a83875357d003592",
+   "sha256": "6474d966c36acef0d069f706aca0c6f61690dec269eebbcecb6ce43419d89e8c",
+   "full": {
+    "file": "lamborghini-countach--old.full.glb",
+    "bytes": 13363536,
+    "sha256": "6474d966c36acef0d069f706aca0c6f61690dec269eebbcecb6ce43419d89e8c"
+   },
+   "attribution": "\"1988 Lamborghini Countach\" (https://sketchfab.com/models/6ecbd718252143b1a83875357d003592) by Tyler_Dave, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "6ecbd718252143b1a83875357d003592",
+    "url": "https://sketchfab.com/models/6ecbd718252143b1a83875357d003592",
+    "author": "Tyler_Dave",
+    "name": "1988 Lamborghini Countach",
+    "bytes": 13363536,
+    "triangles": 203055,
+    "retrievedAt": "2026-12-18"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "lamborghini-countach--old.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-countach--old.high.glb",
+     "bytes": 3387992,
+     "triangles": 103606,
+     "sourceTriangles": 203055,
+     "primitives": 57,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.133,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.133,
+       1.146,
+       2.25
+      ],
+      "size": [
+       2.266,
+       1.146,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.573,
+       0
+      ]
+     },
+     "sha256": "f81110d0fefd96a92a8fb2197f2b79f7c80272bbf9343aef2f8b72aebe4ea228"
+    },
+    {
+     "level": 1,
+     "file": "lamborghini-countach--old.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-countach--old.medium.glb",
+     "bytes": 1588896,
+     "triangles": 36145,
+     "sourceTriangles": 103606,
+     "primitives": 57,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_25",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_62",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.133,
+       0.007,
+       -2.25
+      ],
+      "max": [
+       1.132,
+       1.143,
+       2.25
+      ],
+      "size": [
+       2.265,
+       1.136,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.001,
+       0.575,
+       0
+      ]
+     },
+     "sha256": "0b641a6d8429c94f6721a15b43d3f1e827968276fb7a61646179218d4d6729cf"
+    },
+    {
+     "level": 2,
+     "file": "lamborghini-countach--old.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-countach--old.low.glb",
+     "bytes": 758856,
+     "triangles": 14956,
+     "sourceTriangles": 36145,
+     "primitives": 53,
+     "nodes": [
+      {
+       "name": "Object_4",
+       "role": "other"
+      },
+      {
+       "name": "Object_5",
+       "role": "other"
+      },
+      {
+       "name": "Object_6",
+       "role": "other"
+      },
+      {
+       "name": "Object_7",
+       "role": "other"
+      },
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_10",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_13",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_16",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_19",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_22",
+       "role": "other"
+      },
+      {
+       "name": "Object_23",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_28",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_31",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_34",
+       "role": "other"
+      },
+      {
+       "name": "Object_35",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_38",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_40",
+       "role": "other"
+      },
+      {
+       "name": "Object_41",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_44",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_47",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_52",
+       "role": "other"
+      },
+      {
+       "name": "Object_53",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_58",
+       "role": "other"
+      },
+      {
+       "name": "Object_59",
+       "role": "other"
+      },
+      {
+       "name": "Object_61",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.115,
+       0.015,
+       -2.248
+      ],
+      "max": [
+       1.121,
+       1.136,
+       2.25
+      ],
+      "size": [
+       2.236,
+       1.121,
+       4.498
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.003,
+       0.576,
+       0.001
+      ]
+     },
+     "sha256": "8c123a646e8b3222534f9afd8989d195f45c11865ecbdbf31d724e0b9f90ed5d"
+    }
+   ]
+  },
+  {
+   "id": "lamborghini-countach--new",
+   "kind": "vehicle",
+   "car": "Lamborghini Countach",
+   "tier": "main",
+   "generation": "new",
+   "years": "2022-2022",
+   "generationSource": "source page: \"2022_lamborghini_countach_lpi_800-4 The 2022 Lamborghini Countach LPI 800-4 is a limited-edition hybrid supercar launched by Lamborghini to commemorate the 50th\"",
+   "render": "renders/lamborghini-countach--new_hero.jpg",
+   "interiorRender": "renders/lamborghini-countach--new_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/0f5fcac0569f4208893a0a11fd81914c",
+   "sha256": "09c677ca4346e5e7eabed3b92b5d239d190e530737975fd80ceccdd928972367",
+   "full": {
+    "file": "lamborghini-countach--new.full.glb",
+    "bytes": 20237844,
+    "sha256": "09c677ca4346e5e7eabed3b92b5d239d190e530737975fd80ceccdd928972367"
+   },
+   "attribution": "\"2022_lamborghini_countach_lpi_800-4\" (https://sketchfab.com/models/0f5fcac0569f4208893a0a11fd81914c) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "0f5fcac0569f4208893a0a11fd81914c",
+    "url": "https://sketchfab.com/models/0f5fcac0569f4208893a0a11fd81914c",
+    "author": "tangwang920",
+    "name": "2022_lamborghini_countach_lpi_800-4",
+    "bytes": 20237844,
+    "triangles": 282849,
+    "retrievedAt": "2026-12-18"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "lamborghini-countach--new.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-countach--new.high.glb",
+     "bytes": 3935544,
+     "triangles": 141382,
+     "sourceTriangles": 282849,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_2893",
+       "role": "other"
+      },
+      {
+       "name": "Object_2900",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.051,
+       0,
+       -2.246
+      ],
+      "max": [
+       1.051,
+       1.059,
+       2.246
+      ],
+      "size": [
+       2.101,
+       1.059,
+       4.492
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.53,
+       0
+      ]
+     },
+     "sha256": "5c67cc879eaf977cd2bca29a733a961d6bae80b59192e2c2a3c8cb1e0e50d486"
+    },
+    {
+     "level": 1,
+     "file": "lamborghini-countach--new.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-countach--new.medium.glb",
+     "bytes": 1676148,
+     "triangles": 42828,
+     "sourceTriangles": 141382,
+     "primitives": 16,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_2893",
+       "role": "other"
+      },
+      {
+       "name": "Object_2900",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.051,
+       0.006,
+       -2.244
+      ],
+      "max": [
+       1.051,
+       1.058,
+       2.245
+      ],
+      "size": [
+       2.101,
+       1.053,
+       4.489
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.532,
+       0.001
+      ]
+     },
+     "sha256": "7723f0c784a7a59df3894c9d011dd9530016d991d9cd17d9458e9d2a2a7930f6"
+    },
+    {
+     "level": 2,
+     "file": "lamborghini-countach--new.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-countach--new.low.glb",
+     "bytes": 873956,
+     "triangles": 18752,
+     "sourceTriangles": 42828,
+     "primitives": 15,
+     "nodes": [
+      {
+       "name": "Object_8",
+       "role": "other"
+      },
+      {
+       "name": "Object_11",
+       "role": "other"
+      },
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_20",
+       "role": "other"
+      },
+      {
+       "name": "Object_26",
+       "role": "other"
+      },
+      {
+       "name": "Object_29",
+       "role": "other"
+      },
+      {
+       "name": "Object_32",
+       "role": "other"
+      },
+      {
+       "name": "Object_37",
+       "role": "other"
+      },
+      {
+       "name": "Object_43",
+       "role": "other"
+      },
+      {
+       "name": "Object_46",
+       "role": "other"
+      },
+      {
+       "name": "Object_49",
+       "role": "other"
+      },
+      {
+       "name": "Object_55",
+       "role": "other"
+      },
+      {
+       "name": "Object_88",
+       "role": "other"
+      },
+      {
+       "name": "Object_2900",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.049,
+       0.016,
+       -2.239
+      ],
+      "max": [
+       1.049,
+       1.041,
+       2.214
+      ],
+      "size": [
+       2.099,
+       1.025,
+       4.453
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.528,
+       -0.012
+      ]
+     },
+     "sha256": "aca5abcf2ce6c08054498b6b3c941278c7a457f1feb559c6fb045ae889abde7d"
+    }
+   ]
+  },
+  {
+   "id": "lamborghini-murcielago--single",
+   "kind": "vehicle",
+   "car": "Lamborghini Murcielago",
+   "tier": "main",
+   "generation": "LP670",
+   "years": "2010-2010",
+   "generationSource": "source page: \"2010_lamborghini_murcielago_lp670-4_superveloce The 2010 Lamborghini Murcielago LP670-4 SuperVeloce is the final flagship swansong variant of the Murcielago mod\"",
+   "render": "renders/lamborghini-murcielago--single_hero.jpg",
+   "interiorRender": "renders/lamborghini-murcielago--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/de93604bfee44113b9aae80b91f2027b",
+   "sha256": "941c542961a70dd440efac67adf9072c5f7dcd059dd8facbb35db9242a51ea34",
+   "full": {
+    "file": "lamborghini-murcielago--single.full.glb",
+    "bytes": 12046472,
+    "sha256": "941c542961a70dd440efac67adf9072c5f7dcd059dd8facbb35db9242a51ea34"
+   },
+   "attribution": "\"2010_lamborghini_murcielago_lp670-4_superveloce\" (https://sketchfab.com/models/de93604bfee44113b9aae80b91f2027b) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "de93604bfee44113b9aae80b91f2027b",
+    "url": "https://sketchfab.com/models/de93604bfee44113b9aae80b91f2027b",
+    "author": "tangwang920",
+    "name": "2010_lamborghini_murcielago_lp670-4_superveloce",
+    "bytes": 12046472,
+    "triangles": 158951,
+    "retrievedAt": "2026-12-18"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "lamborghini-murcielago--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-murcielago--single.high.glb",
+     "bytes": 2465764,
+     "triangles": 79401,
+     "sourceTriangles": 158951,
+     "primitives": 19,
+     "nodes": [
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_1400",
+       "role": "other"
+      },
+      {
+       "name": "Object_2525",
+       "role": "other"
+      },
+      {
+       "name": "Object_2528",
+       "role": "other"
+      },
+      {
+       "name": "Object_2531",
+       "role": "other"
+      },
+      {
+       "name": "Object_2534",
+       "role": "other"
+      },
+      {
+       "name": "Object_2537",
+       "role": "other"
+      },
+      {
+       "name": "Object_2540",
+       "role": "other"
+      },
+      {
+       "name": "Object_2546",
+       "role": "other"
+      },
+      {
+       "name": "Object_2548",
+       "role": "other"
+      },
+      {
+       "name": "Object_2551",
+       "role": "other"
+      },
+      {
+       "name": "Object_2554",
+       "role": "other"
+      },
+      {
+       "name": "Object_2557",
+       "role": "other"
+      },
+      {
+       "name": "Object_2560",
+       "role": "other"
+      },
+      {
+       "name": "Object_2563",
+       "role": "other"
+      },
+      {
+       "name": "Object_2566",
+       "role": "other"
+      },
+      {
+       "name": "Object_2568",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.055,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.055,
+       1.073,
+       2.25
+      ],
+      "size": [
+       2.11,
+       1.073,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.537,
+       0
+      ]
+     },
+     "sha256": "fa38ce01d1da1baceeb9b66f19798cebd43caff078390c60c8ec3b24297ee59d"
+    },
+    {
+     "level": 1,
+     "file": "lamborghini-murcielago--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-murcielago--single.medium.glb",
+     "bytes": 1120376,
+     "triangles": 23905,
+     "sourceTriangles": 79401,
+     "primitives": 19,
+     "nodes": [
+      {
+       "name": "Object_14",
+       "role": "other"
+      },
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_1400",
+       "role": "other"
+      },
+      {
+       "name": "Object_2525",
+       "role": "other"
+      },
+      {
+       "name": "Object_2528",
+       "role": "other"
+      },
+      {
+       "name": "Object_2531",
+       "role": "other"
+      },
+      {
+       "name": "Object_2534",
+       "role": "other"
+      },
+      {
+       "name": "Object_2537",
+       "role": "other"
+      },
+      {
+       "name": "Object_2540",
+       "role": "other"
+      },
+      {
+       "name": "Object_2546",
+       "role": "other"
+      },
+      {
+       "name": "Object_2548",
+       "role": "other"
+      },
+      {
+       "name": "Object_2551",
+       "role": "other"
+      },
+      {
+       "name": "Object_2554",
+       "role": "other"
+      },
+      {
+       "name": "Object_2557",
+       "role": "other"
+      },
+      {
+       "name": "Object_2560",
+       "role": "other"
+      },
+      {
+       "name": "Object_2563",
+       "role": "other"
+      },
+      {
+       "name": "Object_2566",
+       "role": "other"
+      },
+      {
+       "name": "Object_2568",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.054,
+       0.006,
+       -2.242
+      ],
+      "max": [
+       1.05,
+       1.073,
+       2.246
+      ],
+      "size": [
+       2.105,
+       1.067,
+       4.487
+      ]
+     },
+     "anchors": {
+      "focus": [
+       -0.002,
+       0.54,
+       0.002
+      ]
+     },
+     "sha256": "74e8b08d82853697f5af810842081ed0d35435fca9633f2b24054a78f2d79383"
+    },
+    {
+     "level": 2,
+     "file": "lamborghini-murcielago--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-murcielago--single.low.glb",
+     "bytes": 686192,
+     "triangles": 12671,
+     "sourceTriangles": 23905,
+     "primitives": 18,
+     "nodes": [
+      {
+       "name": "Object_17",
+       "role": "other"
+      },
+      {
+       "name": "Object_86",
+       "role": "other"
+      },
+      {
+       "name": "Object_1400",
+       "role": "other"
+      },
+      {
+       "name": "Object_2525",
+       "role": "other"
+      },
+      {
+       "name": "Object_2528",
+       "role": "other"
+      },
+      {
+       "name": "Object_2531",
+       "role": "other"
+      },
+      {
+       "name": "Object_2534",
+       "role": "other"
+      },
+      {
+       "name": "Object_2537",
+       "role": "other"
+      },
+      {
+       "name": "Object_2540",
+       "role": "other"
+      },
+      {
+       "name": "Object_2546",
+       "role": "other"
+      },
+      {
+       "name": "Object_2548",
+       "role": "other"
+      },
+      {
+       "name": "Object_2551",
+       "role": "other"
+      },
+      {
+       "name": "Object_2554",
+       "role": "other"
+      },
+      {
+       "name": "Object_2557",
+       "role": "other"
+      },
+      {
+       "name": "Object_2560",
+       "role": "other"
+      },
+      {
+       "name": "Object_2563",
+       "role": "other"
+      },
+      {
+       "name": "Object_2566",
+       "role": "other"
+      },
+      {
+       "name": "Object_2568",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.061,
+       0.011,
+       -2.303
+      ],
+      "max": [
+       1.065,
+       1.089,
+       2.197
+      ],
+      "size": [
+       2.126,
+       1.079,
+       4.5
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.002,
+       0.55,
+       -0.053
+      ]
+     },
+     "sha256": "7c8eb78a358d06bf5cdd9340487174b25cf4656d8a9b5fe4f864d101ade2cfac"
+    }
+   ]
+  },
+  {
+   "id": "lamborghini-diablo--single",
+   "kind": "vehicle",
+   "car": "Lamborghini Diablo",
+   "tier": "main",
+   "generation": "single",
+   "years": "1998-1998",
+   "generationSource": "source page: \"Lamborghini Diablo SV 1998 1. Lamborghini Diablo SV 1998 high poly 2. Availability of the salon:✅ 3. Engine availability:❌ lamborghini sportcar vehicle car\"",
+   "render": "renders/lamborghini-diablo--single_hero.jpg",
+   "interiorRender": "renders/lamborghini-diablo--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/ebbd0d5fab0f4d088a8af10b4b94ac54",
+   "sha256": "3431ae2c45e2aac0ef8aeba828c80c6102f832bd9beb09ac228d6994ac4ba0c0",
+   "full": {
+    "file": "lamborghini-diablo--single.full.glb",
+    "bytes": 16537032,
+    "sha256": "3431ae2c45e2aac0ef8aeba828c80c6102f832bd9beb09ac228d6994ac4ba0c0"
+   },
+   "attribution": "\"Lamborghini Diablo SV 1998\" (https://sketchfab.com/models/ebbd0d5fab0f4d088a8af10b4b94ac54) by Samantha_Smith, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "ebbd0d5fab0f4d088a8af10b4b94ac54",
+    "url": "https://sketchfab.com/models/ebbd0d5fab0f4d088a8af10b4b94ac54",
+    "author": "Samantha_Smith",
+    "name": "Lamborghini Diablo SV 1998",
+    "bytes": 30922880,
+    "triangles": 234223,
+    "retrievedAt": "2026-12-18"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "lamborghini-diablo--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-diablo--single.high.glb",
+     "bytes": 3891704,
+     "triangles": 117703,
+     "sourceTriangles": 234223,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "chassis_chassis_0",
+       "role": "other"
+      },
+      {
+       "name": "dials_dials_0",
+       "role": "other"
+      },
+      {
+       "name": "door_dside_f_door_dside_f_0",
+       "role": "other"
+      },
+      {
+       "name": "bodyshell_bodyshell_0",
+       "role": "body"
+      },
+      {
+       "name": "bodyshell_2_bodyshell_2_0",
+       "role": "body"
+      },
+      {
+       "name": "indicator_lf_indicator_lf.001_0",
+       "role": "other"
+      },
+      {
+       "name": "reversinglight_r_indicator_lf_0",
+       "role": "other"
+      },
+      {
+       "name": "window_rr_window_rr_0",
+       "role": "other"
+      },
+      {
+       "name": "brakelight_l_brakelight_l_0",
+       "role": "other"
+      },
+      {
+       "name": "Headlight_Headlight_0",
+       "role": "other"
+      },
+      {
+       "name": "headlight_l_6_0",
+       "role": "other"
+      },
+      {
+       "name": "steeringwheel_steeringwheel_0",
+       "role": "other"
+      },
+      {
+       "name": "steeringwheel.001_12_0",
+       "role": "other"
+      },
+      {
+       "name": "wheel_lr.004_wheel_lr.001_0",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.683,
+       0,
+       -2.25
+      ],
+      "max": [
+       1.683,
+       1.086,
+       2.25
+      ],
+      "size": [
+       3.366,
+       1.086,
+       4.5
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       -0.005,
+       0.335,
+       -0.033
+      ],
+      "focus": [
+       0,
+       0.543,
+       0
+      ]
+     },
+     "sha256": "384fd0506b13648c6e31f4a0d6f5e31a48f66ac0295946958f63d9f16cec92b6"
+    },
+    {
+     "level": 1,
+     "file": "lamborghini-diablo--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-diablo--single.medium.glb",
+     "bytes": 1648960,
+     "triangles": 37614,
+     "sourceTriangles": 117703,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "chassis_chassis_0",
+       "role": "other"
+      },
+      {
+       "name": "dials_dials_0",
+       "role": "other"
+      },
+      {
+       "name": "door_dside_f_door_dside_f_0",
+       "role": "other"
+      },
+      {
+       "name": "bodyshell_bodyshell_0",
+       "role": "body"
+      },
+      {
+       "name": "bodyshell_2_bodyshell_2_0",
+       "role": "body"
+      },
+      {
+       "name": "indicator_lf_indicator_lf.001_0",
+       "role": "other"
+      },
+      {
+       "name": "reversinglight_r_indicator_lf_0",
+       "role": "other"
+      },
+      {
+       "name": "window_rr_window_rr_0",
+       "role": "other"
+      },
+      {
+       "name": "brakelight_l_brakelight_l_0",
+       "role": "other"
+      },
+      {
+       "name": "Headlight_Headlight_0",
+       "role": "other"
+      },
+      {
+       "name": "headlight_l_6_0",
+       "role": "other"
+      },
+      {
+       "name": "steeringwheel_steeringwheel_0",
+       "role": "other"
+      },
+      {
+       "name": "steeringwheel.001_12_0",
+       "role": "other"
+      },
+      {
+       "name": "wheel_lr.004_wheel_lr.001_0",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.683,
+       0.07,
+       -2.251
+      ],
+      "max": [
+       1.683,
+       1.086,
+       2.249
+      ],
+      "size": [
+       3.366,
+       1.017,
+       4.5
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       -0.006,
+       0.336,
+       -0.032
+      ],
+      "focus": [
+       0,
+       0.578,
+       -0.001
+      ]
+     },
+     "sha256": "e398576670f2f7150b3edfc5069a075d7f9e3e504a30e0c37123e4ef4a567195"
+    },
+    {
+     "level": 2,
+     "file": "lamborghini-diablo--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/lamborghini-diablo--single.low.glb",
+     "bytes": 930188,
+     "triangles": 16627,
+     "sourceTriangles": 37614,
+     "primitives": 14,
+     "nodes": [
+      {
+       "name": "chassis_chassis_0",
+       "role": "other"
+      },
+      {
+       "name": "dials_dials_0",
+       "role": "other"
+      },
+      {
+       "name": "door_dside_f_door_dside_f_0",
+       "role": "other"
+      },
+      {
+       "name": "bodyshell_bodyshell_0",
+       "role": "body"
+      },
+      {
+       "name": "bodyshell_2_bodyshell_2_0",
+       "role": "body"
+      },
+      {
+       "name": "indicator_lf_indicator_lf.001_0",
+       "role": "other"
+      },
+      {
+       "name": "reversinglight_r_indicator_lf_0",
+       "role": "other"
+      },
+      {
+       "name": "window_rr_window_rr_0",
+       "role": "other"
+      },
+      {
+       "name": "brakelight_l_brakelight_l_0",
+       "role": "other"
+      },
+      {
+       "name": "Headlight_Headlight_0",
+       "role": "other"
+      },
+      {
+       "name": "headlight_l_6_0",
+       "role": "other"
+      },
+      {
+       "name": "steeringwheel_steeringwheel_0",
+       "role": "other"
+      },
+      {
+       "name": "steeringwheel.001_12_0",
+       "role": "other"
+      },
+      {
+       "name": "wheel_lr.004_wheel_lr.001_0",
+       "role": "wheel"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.681,
+       0.009,
+       -2.247
+      ],
+      "max": [
+       1.68,
+       1.006,
+       2.253
+      ],
+      "size": [
+       3.361,
+       0.997,
+       4.5
+      ]
+     },
+     "anchors": {
+      "wheel_wheel": [
+       -0.006,
+       0.267,
+       -0.031
+      ],
+      "focus": [
+       0,
+       0.507,
+       0.003
+      ]
+     },
+     "sha256": "8dbdecd2a379605a43049f4f16c7c01942f7810cb86bdb15e7ae1b3cd00cf745"
+    }
+   ]
+  },
+  {
+   "id": "mclaren-artura--single",
+   "kind": "vehicle",
+   "car": "McLaren Artura",
+   "tier": "main",
+   "generation": "single",
+   "years": "2023-2026",
+   "generationSource": "source page: \"2023 Mclaren Artura 2026 Kaput mclaren tractor\"",
+   "render": "renders/mclaren-artura--single_hero.jpg",
+   "interiorRender": "renders/mclaren-artura--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/5ceed0af4bcf4573ba804ea6542638b6",
+   "sha256": "b3dd0c31f6e1f19ba91f21a0ef18828461d61dfdd4dca0aa890a0629101f11d3",
+   "full": {
+    "file": "mclaren-artura--single.full.glb",
+    "bytes": 16811488,
+    "sha256": "b3dd0c31f6e1f19ba91f21a0ef18828461d61dfdd4dca0aa890a0629101f11d3"
+   },
+   "attribution": "\"2023 Mclaren Artura\" (https://sketchfab.com/models/5ceed0af4bcf4573ba804ea6542638b6) by homicivan53, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "5ceed0af4bcf4573ba804ea6542638b6",
+    "url": "https://sketchfab.com/models/5ceed0af4bcf4573ba804ea6542638b6",
+    "author": "homicivan53",
+    "name": "2023 Mclaren Artura",
+    "bytes": 16811488,
+    "triangles": 226464,
+    "retrievedAt": "2026-12-18"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "mclaren-artura--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mclaren-artura--single.high.glb",
+     "bytes": 3675240,
+     "triangles": 113184,
+     "sourceTriangles": 226464,
+     "primitives": 21,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_2058",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.03,
+       0,
+       -2.244
+      ],
+      "max": [
+       1.03,
+       1.184,
+       2.244
+      ],
+      "size": [
+       2.06,
+       1.184,
+       4.488
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.592,
+       0
+      ]
+     },
+     "sha256": "dc82919e32aae67652ea026511db902f3e11faaff62fcbd90fc95f8cd073c616"
+    },
+    {
+     "level": 1,
+     "file": "mclaren-artura--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mclaren-artura--single.medium.glb",
+     "bytes": 1470084,
+     "triangles": 33935,
+     "sourceTriangles": 113184,
+     "primitives": 21,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_27",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_2058",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.03,
+       0.002,
+       -2.241
+      ],
+      "max": [
+       1.03,
+       1.182,
+       2.244
+      ],
+      "size": [
+       2.059,
+       1.181,
+       4.485
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0,
+       0.592,
+       0.001
+      ]
+     },
+     "sha256": "f165249c677202390e3e28e7979aa763f7d7601305d87f9240d338158943be56"
+    },
+    {
+     "level": 2,
+     "file": "mclaren-artura--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mclaren-artura--single.low.glb",
+     "bytes": 697844,
+     "triangles": 12947,
+     "sourceTriangles": 33935,
+     "primitives": 20,
+     "nodes": [
+      {
+       "name": "Object_9",
+       "role": "other"
+      },
+      {
+       "name": "Object_12",
+       "role": "other"
+      },
+      {
+       "name": "Object_15",
+       "role": "other"
+      },
+      {
+       "name": "Object_18",
+       "role": "other"
+      },
+      {
+       "name": "Object_21",
+       "role": "other"
+      },
+      {
+       "name": "Object_24",
+       "role": "other"
+      },
+      {
+       "name": "Object_30",
+       "role": "other"
+      },
+      {
+       "name": "Object_33",
+       "role": "other"
+      },
+      {
+       "name": "Object_36",
+       "role": "other"
+      },
+      {
+       "name": "Object_39",
+       "role": "other"
+      },
+      {
+       "name": "Object_42",
+       "role": "other"
+      },
+      {
+       "name": "Object_45",
+       "role": "other"
+      },
+      {
+       "name": "Object_48",
+       "role": "other"
+      },
+      {
+       "name": "Object_51",
+       "role": "other"
+      },
+      {
+       "name": "Object_54",
+       "role": "other"
+      },
+      {
+       "name": "Object_57",
+       "role": "other"
+      },
+      {
+       "name": "Object_60",
+       "role": "other"
+      },
+      {
+       "name": "Object_63",
+       "role": "other"
+      },
+      {
+       "name": "Object_69",
+       "role": "other"
+      },
+      {
+       "name": "Object_2058",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.017,
+       0.017,
+       -2.243
+      ],
+      "max": [
+       1.024,
+       1.171,
+       2.24
+      ],
+      "size": [
+       2.04,
+       1.155,
+       4.482
+      ]
+     },
+     "anchors": {
+      "focus": [
+       0.004,
+       0.594,
+       -0.002
+      ]
+     },
+     "sha256": "e5c8fc54d62db8aa81e49c7702157d6b119c0ad454d274963d7e80939fb163a7"
+    }
+   ]
+  },
+  {
+   "id": "mclaren-720s--single",
+   "kind": "vehicle",
+   "car": "McLaren 720S",
+   "tier": "main",
+   "generation": "single",
+   "years": "2019-2019",
+   "generationSource": "source page: \"2019 McLaren 720S Spider Repositorio de modelos 3D de Ddiaz Design McLaren Automotive, the British manufacturer of luxury, high-performance sportscars and super\"",
+   "render": "renders/mclaren-720s--single_hero.jpg",
+   "interiorRender": "renders/mclaren-720s--single_inside.jpg",
+   "license_type": "cc-by",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "license_label": "CC Attribution",
+   "license_commercial_use": true,
+   "license_attribution_required": true,
+   "license_share_alike": false,
+   "source_url": "https://sketchfab.com/models/d598b285dbc4408591c98aaf80648074",
+   "sha256": "4f2ac25b6fe1e1c257071d7575efcb59cddeb928126e8a1e45e9c228ed494a52",
+   "full": {
+    "file": "mclaren-720s--single.full.glb",
+    "bytes": 16114820,
+    "sha256": "4f2ac25b6fe1e1c257071d7575efcb59cddeb928126e8a1e45e9c228ed494a52"
+   },
+   "attribution": "\"2019 McLaren 720S Spider\" (https://sketchfab.com/models/d598b285dbc4408591c98aaf80648074) by ddiaz-design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "source": {
+    "provider": "Sketchfab",
+    "uid": "d598b285dbc4408591c98aaf80648074",
+    "url": "https://sketchfab.com/models/d598b285dbc4408591c98aaf80648074",
+    "author": "ddiaz-design",
+    "name": "2019 McLaren 720S Spider",
+    "bytes": 16114820,
+    "triangles": 228695,
+    "retrievedAt": "2026-12-18"
+   },
+   "lods": [
+    {
+     "level": 0,
+     "file": "mclaren-720s--single.high.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mclaren-720s--single.high.glb",
+     "bytes": 3959244,
+     "triangles": 114320,
+     "sourceTriangles": 228695,
+     "primitives": 21,
+     "nodes": [
+      {
+       "name": "polySurface1_McLaren_720SSpiderRewardRecycled_2019_Wheel1A_3D_3DWheel1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Badge_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019BadgeA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Base_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Base_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Carbon1_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Carbon1_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Coloured_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Engine_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019EngineA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille1_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille2_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille2A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille3_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille3A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille4_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille4A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille5_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille5A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Interior_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019InteriorA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "LicensePlate_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019LicensePlateDefaultA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Light_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019LightA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "LightEmissive_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019LightEmissiveA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "ManufacturerPlate_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019ManufacturerPlateA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Paint_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Paint_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "SeatBelt_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019SeatBelt_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Window_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Window_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "WindowInside_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019WindowInside_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "breaks:S:CalliperParking_Rear_R_breaks:S:CalliperGloss_Material1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.064,
+       0,
+       -2.245
+      ],
+      "max": [
+       1.064,
+       1.151,
+       2.245
+      ],
+      "size": [
+       2.128,
+       1.151,
+       4.491
+      ]
+     },
+     "anchors": {
+      "interior": [
+       0,
+       0.629,
+       0.178
+      ],
+      "focus": [
+       0,
+       0.575,
+       0
+      ]
+     },
+     "sha256": "4d56a0966f5a625c6f8fcd36818d5f36419ff6894d3dd8dc03c0ba2b2d407640"
+    },
+    {
+     "level": 1,
+     "file": "mclaren-720s--single.medium.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mclaren-720s--single.medium.glb",
+     "bytes": 2025652,
+     "triangles": 45435,
+     "sourceTriangles": 114320,
+     "primitives": 21,
+     "nodes": [
+      {
+       "name": "polySurface1_McLaren_720SSpiderRewardRecycled_2019_Wheel1A_3D_3DWheel1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Badge_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019BadgeA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Base_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Base_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Carbon1_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Carbon1_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Coloured_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Engine_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019EngineA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille1_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille2_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille2A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille3_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille3A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille4_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille4A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille5_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille5A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Interior_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019InteriorA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "LicensePlate_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019LicensePlateDefaultA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Light_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019LightA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "LightEmissive_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019LightEmissiveA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "ManufacturerPlate_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019ManufacturerPlateA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Paint_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Paint_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "SeatBelt_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019SeatBelt_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Window_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Window_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "WindowInside_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019WindowInside_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "breaks:S:CalliperParking_Rear_R_breaks:S:CalliperGloss_Material1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.06,
+       0.005,
+       -2.245
+      ],
+      "max": [
+       1.06,
+       1.149,
+       2.243
+      ],
+      "size": [
+       2.12,
+       1.143,
+       4.489
+      ]
+     },
+     "anchors": {
+      "interior": [
+       0,
+       0.627,
+       0.18
+      ],
+      "focus": [
+       0,
+       0.577,
+       -0.001
+      ]
+     },
+     "sha256": "eb122ec9a42b687340a9641fbb63dab9a3ff607c6856c2bf07b7ce7faa8db4e5"
+    },
+    {
+     "level": 2,
+     "file": "mclaren-720s--single.low.glb",
+     "url": "https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/mclaren-720s--single.low.glb",
+     "bytes": 1445980,
+     "triangles": 32091,
+     "sourceTriangles": 45435,
+     "primitives": 21,
+     "nodes": [
+      {
+       "name": "polySurface1_McLaren_720SSpiderRewardRecycled_2019_Wheel1A_3D_3DWheel1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Badge_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019BadgeA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Base_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Base_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Carbon1_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Carbon1_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Coloured_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Coloured_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Engine_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019EngineA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille1_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille1A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille2_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille2A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille3_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille3A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille4_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille4A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Grille5_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Grille5A_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Interior_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019InteriorA_Material_0",
+       "role": "interior"
+      },
+      {
+       "name": "LicensePlate_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019LicensePlateDefaultA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Light_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019LightA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "LightEmissive_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019LightEmissiveA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "ManufacturerPlate_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019ManufacturerPlateA_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Paint_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Paint_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "SeatBelt_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019SeatBelt_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "Window_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019Window_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "WindowInside_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019WindowInside_Material_0",
+       "role": "other"
+      },
+      {
+       "name": "breaks:S:CalliperParking_Rear_R_breaks:S:CalliperGloss_Material1_0",
+       "role": "other"
+      }
+     ],
+     "bounds": {
+      "min": [
+       -1.056,
+       0.016,
+       -2.241
+      ],
+      "max": [
+       1.046,
+       1.138,
+       2.228
+      ],
+      "size": [
+       2.102,
+       1.122,
+       4.469
+      ]
+     },
+     "anchors": {
+      "interior": [
+       0,
+       0.623,
+       -0.03
+      ],
+      "focus": [
+       -0.005,
+       0.577,
+       -0.007
+      ]
+     },
+     "sha256": "5ca0cdb3ed1b1d47f5198dfd5f5a115b983844f651f305d8c2eea71b755f251a"
+    }
+   ]
+  },
+  {
    "id": "nissan-qashqai--old",
    "kind": "vehicle",
    "car": "Nissan Qashqai",
@@ -25588,7 +29026,7 @@
     "name": "2018 Nissan Qashqai",
     "bytes": 8506656,
     "triangles": 154932,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -25923,7 +29361,7 @@
     "name": "2021_toyota_gr_yaris",
     "bytes": 20847756,
     "triangles": 431232,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -26402,7 +29840,7 @@
     "name": "2022 Honda Civic Type R",
     "bytes": 18844812,
     "triangles": 237181,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -26881,7 +30319,7 @@
     "name": "2015_mitsubishi_lancer_evolution",
     "bytes": 13843456,
     "triangles": 225046,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -27352,7 +30790,7 @@
     "name": "Mitsubishi Eclipse Cross Facelift",
     "bytes": 56867436,
     "triangles": 1559676,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -27799,7 +31237,7 @@
     "name": "2016 Maruti Suzuki Alto K10",
     "bytes": 27588556,
     "triangles": 604350,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -28255,7 +31693,7 @@
     "name": "2020 Maruti Suzuki Alto 800",
     "bytes": 24191540,
     "triangles": 633954,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -28717,7 +32155,7 @@
     "name": "Hyundai Accent 2015 Hatchback",
     "bytes": 16772896,
     "triangles": 307500,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -29117,7 +32555,7 @@
     "name": "Hyundai Accent (TaGAZ) 2004",
     "bytes": 32062308,
     "triangles": 770621,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -29540,7 +32978,7 @@
     "name": "2022 Kia Sorento PHEV Executive Line",
     "bytes": 32165680,
     "triangles": 651233,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -30201,7 +33639,7 @@
     "name": "2022 Kia Soul GT-Line",
     "bytes": 20153104,
     "triangles": 194030,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -30384,7 +33822,7 @@
     "name": "Kia Carnival 2011",
     "bytes": 11844624,
     "triangles": 153373,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -30831,7 +34269,7 @@
     "name": "2024 Kia Picanto GT- Line",
     "bytes": 47125020,
     "triangles": 457597,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -31704,7 +35142,7 @@
     "name": "KIA Rio 2015 Hatchback",
     "bytes": 6039392,
     "triangles": 136700,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -32490,7 +35928,7 @@
     "name": "2019 Jeep Cherokee",
     "bytes": 12598008,
     "triangles": 119151,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -33123,7 +36561,7 @@
     "name": "2024_gmc_hummer_ev_suv",
     "bytes": 43251068,
     "triangles": 627073,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -34034,7 +37472,7 @@
     "name": "BMW X6 2020",
     "bytes": 20214308,
     "triangles": 212720,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -34229,7 +37667,7 @@
     "name": "BMW X5 E53 RESTYLING | High Quality",
     "bytes": 30235428,
     "triangles": 209596,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -34928,7 +38366,7 @@
     "name": "2020 Mercedes Benz GLS 580",
     "bytes": 14184000,
     "triangles": 361236,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -35257,7 +38695,7 @@
     "name": "Audi A3 2022",
     "bytes": 6394472,
     "triangles": 84702,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -35416,7 +38854,7 @@
     "name": "2019 Volkswagen Jetta",
     "bytes": 24949732,
     "triangles": 376518,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -35827,7 +39265,7 @@
     "name": "Peugeot 508 RXH",
     "bytes": 40797064,
     "triangles": 1123641,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -36146,7 +39584,7 @@
     "name": "Peugeot 5008 III (2024)",
     "bytes": 6614368,
     "triangles": 123475,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -36383,7 +39821,7 @@
     "name": "2018 Citroën C4 Lounge",
     "bytes": 11270276,
     "triangles": 100285,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -36710,7 +40148,7 @@
     "name": "Renault_Kadjar_2018",
     "bytes": 6169308,
     "triangles": 183114,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -37069,7 +40507,7 @@
     "name": "Renault Austral (2022-2025)",
     "bytes": 6843220,
     "triangles": 133057,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -37308,7 +40746,7 @@
     "name": "Renault Duster 2015",
     "bytes": 10757384,
     "triangles": 154511,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -37869,7 +41307,7 @@
     "name": "2003 Seat Leon Cupra R",
     "bytes": 14286420,
     "triangles": 258158,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -38160,7 +41598,7 @@
     "name": "Cupra Formentor restylé (2025)",
     "bytes": 5844652,
     "triangles": 120255,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -38403,7 +41841,7 @@
     "name": "2017 Skoda Superb",
     "bytes": 7333164,
     "triangles": 159630,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -38922,7 +42360,7 @@
     "name": "Skoda Superb MK1 2001 − 2008",
     "bytes": 6822160,
     "triangles": 97530,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -39187,7 +42625,7 @@
     "name": "2009 Skoda Superb",
     "bytes": 23628196,
     "triangles": 593699,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -39502,7 +42940,7 @@
     "name": "Toyota Corolla Levin AE92 GT APEX Kouki",
     "bytes": 33811612,
     "triangles": 253556,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -39989,7 +43427,7 @@
     "name": "Volkswagen Tiguan 2020",
     "bytes": 18561724,
     "triangles": 192580,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -40172,7 +43610,7 @@
     "name": "Kia Sportage (SL 2011-2014)",
     "bytes": 4029812,
     "triangles": 88748,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -40487,7 +43925,7 @@
     "name": "2020 Wuling Hongguang Mini EV",
     "bytes": 6274028,
     "triangles": 89221,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -40802,7 +44240,7 @@
     "name": "2018 Chevrolet Equinox Premier",
     "bytes": 33663768,
     "triangles": 296126,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -41525,7 +44963,7 @@
     "name": "Toyota Highlander 2020",
     "bytes": 20460640,
     "triangles": 200288,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -41732,7 +45170,7 @@
     "name": "2021 BYD Dolphin EV",
     "bytes": 34246344,
     "triangles": 434095,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -42211,7 +45649,7 @@
     "name": "2018 Honda Accord",
     "bytes": 15654236,
     "triangles": 341726,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -42370,7 +45808,7 @@
     "name": "2016 Toyota Sienna XLE",
     "bytes": 34712424,
     "triangles": 384641,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -43077,7 +46515,7 @@
     "name": "2022 Toyota Sienna XLE AWD",
     "bytes": 20018220,
     "triangles": 337876,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -43500,7 +46938,7 @@
     "name": "HAVAL H6 HEV 2024",
     "bytes": 18438532,
     "triangles": 470336,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -43855,7 +47293,7 @@
     "name": "2010 Audi A4 Allroad (B8)",
     "bytes": 29673664,
     "triangles": 720782,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {
@@ -44302,7 +47740,7 @@
     "name": "Audi A4 B9 2015-2022",
     "bytes": 30508424,
     "triangles": 748392,
-    "retrievedAt": "2026-12-17"
+    "retrievedAt": "2026-12-18"
    },
    "lods": [
     {

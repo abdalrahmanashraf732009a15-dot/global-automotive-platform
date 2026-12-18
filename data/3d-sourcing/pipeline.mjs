@@ -343,6 +343,14 @@ async function stageB(m) {
     if (SCAN.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); logReject(m, { uid: c.uid, name: c.name, reason: 'photogrammetry scan / rusty or abandoned subject, not a stock 3D model' }); m.tried.push(c.uid); save(); continue; }
     if (/livery|sponsor|decal|sticker|police|taxi|ambulance|fire ?truck|rally|nascar|drift|limousine|hearse|stretch(ed)?\b|armou?red/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'livery or marked vehicle in the model name, not stock' }); logReject(m, { uid: c.uid, name: c.name, reason: 'livery or marked vehicle in the model name, not stock' }); m.tried.push(c.uid); save(); continue; }
     if (/(\band\b|&|\bpack\b|\bcollection\b|\bset\b|\bvs\b|\bbundle\b)/i.test(c.name)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'multi-vehicle pack or collection, not a single car' }); logReject(m, { uid: c.uid, name: c.name, reason: 'multi-vehicle pack or collection, not a single car' }); m.tried.push(c.uid); save(); continue; }
+    // a race-class token in the model name is a variant unless the row itself is that car
+    // (so "Porsche 911 GT3" stays, "McLaren 720S GT3X" does not)
+    const RACE = /\b(gt3x?|gt4|gt2|gte|gtr|gt ?r|lm|cup|trophy|silhouette|trans ?am|dtm|nascar|rally|wrc|time attack|super trofeo)\b/i;
+    if (RACE.test(c.name) && !RACE.test(m.car || '')) {
+      m.rejected.push({ uid: c.uid, name: c.name, reason: 'race version (race-class aero and livery), not the road car' });
+      logReject(m, { uid: c.uid, name: c.name, reason: 'race version (race-class aero and livery), not the road car' });
+      m.tried.push(c.uid); save(); continue;
+    }
     const isSeatMarque = /^seat\b/i.test(m.car || '');
     if (COMPONENT.test(c.name) || (!isSeatMarque && /\bseats?\b/i.test(c.name))) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'component or interior part, not a whole car' }); logReject(m, { uid: c.uid, name: c.name, reason: 'component or interior part, not a whole car' }); m.tried.push(c.uid); save(); continue; }
     if (acceptedUids.has(c.uid)) { m.rejected.push({ uid: c.uid, name: c.name, reason: 'already used for another model' }); logReject(m, { uid: c.uid, name: c.name, reason: 'already used for another model' }); m.tried.push(c.uid); save(); continue; }

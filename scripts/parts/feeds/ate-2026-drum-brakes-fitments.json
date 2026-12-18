@@ -141,10 +141,20 @@
   },
   {
     "sku": "ATE-03.0137-0196.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "SAXO",
     "modelYear": 2001,
-    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2004, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2004, the model series 1996 to 2004, platform S0, S1. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0196.2",
+    "brand": "CITROËN",
+    "model": "SAXO Hatchback van",
+    "modelYear": 2001,
+    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2003, the model series 1997 to 2003, platform S3_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
     "fetchedAt": "2026-12-16"
@@ -941,12 +951,42 @@
   },
   {
     "sku": "ATE-03.0137-0312.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "SAXO",
     "modelYear": 2001,
-    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2004, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2004, the model series 1996 to 2004, platform S0, S1. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0312.2",
+    "brand": "CITROËN",
+    "model": "SAXO Hatchback van",
+    "modelYear": 2001,
+    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2003, the model series 1997 to 2003, platform S3_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0312.2",
+    "brand": "CITROËN",
+    "model": "XSARA",
+    "modelYear": 2003,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2003 to 2005, the model series 1997 to 2005, platform N1. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0312.2",
+    "brand": "CITROËN",
+    "model": "XSARA Coupe",
+    "modelYear": 2003,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2003 to 2005, the model series 1998 to 2005, platform N0. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 443.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=443",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -1071,10 +1111,20 @@
   },
   {
     "sku": "ATE-03.0137-0314.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "JUMPY I Kasten",
     "modelYear": 2001,
-    "note": "Application: Bremsbackensatz, 2.0 HDi 110, 80 kW, fitted model year 2001 to 2006, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 439.",
+    "note": "Application: Bremsbackensatz, 2.0 HDi 110, 80 kW, fitted model year 2001 to 2006, the model series 1994 to 2006, platform BS_, BT_, BY_, BZ_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 439.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=439",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0314.2",
+    "brand": "CITROËN",
+    "model": "JUMPY I Pritsche/Fahrgestell",
+    "modelYear": 2003,
+    "note": "Application: Bremsbackensatz, 2.0, 100 kW, fitted model year 2003 to 2006, the model series 1999 to 2006, platform BU_, BV_, BW_, BX_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 439.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=439",
     "fetchedAt": "2026-12-16"
@@ -1381,10 +1431,30 @@
   },
   {
     "sku": "ATE-03.0137-0334.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "JUMPY II",
     "modelYear": 2007,
-    "note": "Application: Bremsbackensatz, 1.6 HDi 90 16V, 66 kW, fitted model year 2007 to 2016, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 440.",
+    "note": "Application: Bremsbackensatz, 1.6 HDi 90 16V, 66 kW, fitted model year 2007 to 2016, the model series 2007 to 2016, platform VF7. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 440.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=440",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0334.2",
+    "brand": "CITROËN",
+    "model": "JUMPY II Kasten",
+    "modelYear": 2007,
+    "note": "Application: Bremsbackensatz, 1.6 HDi 90 16V, 66 kW, fitted model year 2007 to 2016, the model series 2007 to 2016. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 440.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=440",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0334.2",
+    "brand": "CITROËN",
+    "model": "JUMPY II Pritsche/Fahrgestell",
+    "modelYear": 2007,
+    "note": "Application: Bremsbackensatz, 1.6 HDi 90 16V, 66 kW, fitted model year 2007 to 2016, the model series 2006 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 440.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=440",
     "fetchedAt": "2026-12-16"
@@ -1571,12 +1641,32 @@
   },
   {
     "sku": "ATE-03.0137-0341.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "BERLINGO / BERLINGO FIRST Großraumlimousine (MF_, GJK_, GFK_",
     "modelYear": 2002,
-    "note": "Application: Bremsbackensatz, 1.4, 53 kW, fitted model year 2002 to 2005, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 416.",
+    "note": "Application: Bremsbackensatz, 1.4, 53 kW, fitted model year 2002 to 2005, the model series 1996 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 416.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=416",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0341.2",
+    "brand": "CITROËN",
+    "model": "BERLINGO / BERLINGO FIRST Kasten/Großraumlimousine",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 1.4 bivalent, 48 kW, fitted model year 2002 to 2011, the model series 1996 to 2011, platform M_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 417.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=417",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0341.2",
+    "brand": "CITROËN",
+    "model": "XSARA PICASSO",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 1.6, 67 kW, fitted model year 2002 to 2005, the model series 1999 to 2012, platform N68. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 443.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=443",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -2141,10 +2231,10 @@
   },
   {
     "sku": "ATE-03.0137-0370.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "XSARA Break",
     "modelYear": 2003,
-    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2003 to 2005, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 443.",
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2003 to 2005, the model series 1997 to 2010, platform N2. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 443.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=443",
     "fetchedAt": "2026-12-16"
@@ -3571,12 +3661,42 @@
   },
   {
     "sku": "ATE-03.0137-0426.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C2",
     "modelYear": 2003,
-    "note": "Application: Bremsbackensatz, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
+    "note": "Application: Bremsbackensatz, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2003 to 2017, platform JM_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=419",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0426.2",
+    "brand": "CITROËN",
+    "model": "C2 ENTERPRISE",
+    "modelYear": 2003,
+    "note": "Application: Bremsbackensatz, 1.1, 44 kW, fitted model year 2003 to 2009, the model series 2003 to 2009, platform JG_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 420.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=420",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0426.2",
+    "brand": "CITROËN",
+    "model": "C3 I",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 1.1 i, 44 kW, fitted model year 2002 to 2009, the model series 2002 to 2013, platform FC_, FN_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 421.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=421",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0426.2",
+    "brand": "CITROËN",
+    "model": "C3 Pluriel",
+    "modelYear": 2003,
+    "note": "Application: Bremsbackensatz, 1.4, 54 kW, fitted model year 2003 to the row prints no end year, the model series 2003 to still in production at the print date, platform HB_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 425.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=425",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -3661,12 +3781,42 @@
   },
   {
     "sku": "ATE-03.0137-0432.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "JUMPER I Kasten",
     "modelYear": 2001,
-    "note": "Application: Bremsbackensatz, 2.0 HDI, 62 kW, fitted model year 2001 to 2002, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 432.",
+    "note": "Application: Bremsbackensatz, 2.0 HDI, 62 kW, fitted model year 2001 to 2002, the model series 1994 to 2002, platform 230L. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 432.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=432",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0432.2",
+    "brand": "CITROËN",
+    "model": "JUMPER II Bus",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 2.0, 81 kW, fitted model year 2002 to 2006, the model series 2002 to still in production at the print date, platform 244, Z_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 433.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=433",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0432.2",
+    "brand": "CITROËN",
+    "model": "JUMPER II Kasten",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 2.0, 81 kW, fitted model year 2002 to 2006, the model series 2002 to still in production at the print date, platform 244. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 434.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=434",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0432.2",
+    "brand": "CITROËN",
+    "model": "JUMPER II Pritsche/Fahrgestell",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 2.0 HDi, 62 kW, fitted model year 2002 to 2006, the model series 2002 to still in production at the print date, platform 244. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 435.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=435",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -3881,12 +4031,42 @@
   },
   {
     "sku": "ATE-03.0137-0439.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C2",
     "modelYear": 2003,
-    "note": "Application: Bremsbackensatz, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
+    "note": "Application: Bremsbackensatz, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2003 to 2017, platform JM_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=419",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0439.2",
+    "brand": "CITROËN",
+    "model": "C2 ENTERPRISE",
+    "modelYear": 2003,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2003 to 2009, the model series 2003 to 2009, platform JG_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 420.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=420",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0439.2",
+    "brand": "CITROËN",
+    "model": "C3 I",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2002 to 2011, the model series 2002 to 2013, platform FC_, FN_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 421.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=421",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0439.2",
+    "brand": "CITROËN",
+    "model": "C3 Pluriel",
+    "modelYear": 2004,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2004 to the row prints no end year, the model series 2003 to still in production at the print date, platform HB_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 425.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=425",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -4791,12 +4971,22 @@
   },
   {
     "sku": "ATE-03.0137-0466.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C1",
     "modelYear": 2005,
-    "note": "Application: Bremsbackensatz, 1.0, 50 kW, fitted model year 2005 to 2014, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 418.",
+    "note": "Application: Bremsbackensatz, 1.0, 50 kW, fitted model year 2005 to 2014, the model series 2005 to 2014, platform PM_, PN_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 418.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=418",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0466.2",
+    "brand": "CITROËN",
+    "model": "C1 II",
+    "modelYear": 2014,
+    "note": "Application: Bremsbackensatz, 1.0 VTi 68, 51 kW, fitted model year 2014 to 2018, the model series 2014 to 2021, platform PA_, PS_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=419",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -5287,6 +5477,26 @@
     "note": "Application: Bremsbackensatz, 0.9 Twinair, 63 kW, fitted model year 2011 to 2018, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 415.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=415",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0479.2",
+    "brand": "CITROËN",
+    "model": "NEMO Großraumlimousine",
+    "modelYear": 2009,
+    "note": "Application: Bremsbackensatz, 1.4, 54 kW, fitted model year 2009 to the row prints no end year, the model series 2009 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=441",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0479.2",
+    "brand": "CITROËN",
+    "model": "NEMO Kasten/Großraumlimousine",
+    "modelYear": 2008,
+    "note": "Application: Bremsbackensatz, 1.4, 54 kW, fitted model year 2008 to the row prints no end year, the model series 2008 to still in production at the print date, platform AA_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=441",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -5801,12 +6011,42 @@
   },
   {
     "sku": "ATE-03.0137-0491.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C3 II",
     "modelYear": 2014,
-    "note": "Application: Bremsbackensatz, 1.2 THP 110, 81 kW, fitted model year 2014 to 2016, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 422.",
+    "note": "Application: Bremsbackensatz, 1.2 THP 110, 81 kW, fitted model year 2014 to 2016, the model series 2009 to still in production at the print date, platform SC_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 422.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=422",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0491.2",
+    "brand": "CITROËN",
+    "model": "C3 II Kasten/Schrägheck",
+    "modelYear": 2015,
+    "note": "Application: Bremsbackensatz, 1.6 BlueHDi, 55 kW, fitted model year 2015 to 2016, the model series 2010 to still in production at the print date, platform SC_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 423.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=423",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0491.2",
+    "brand": "CITROËN",
+    "model": "DS3",
+    "modelYear": 2014,
+    "note": "Application: Bremsbackensatz, 1.2 THP 110, 81 kW, fitted model year 2014 to 2015, the model series 2009 to 2016, platform SA_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 431.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=431",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0491.2",
+    "brand": "CITROËN",
+    "model": "DS3 Cabriolet",
+    "modelYear": 2013,
+    "note": "Application: Bremsbackensatz, 1.6 BlueHDi 115, 85 kW, fitted model year 2013 to 2015, the model series 2013 to 2015. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 432.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=432",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -5911,10 +6151,20 @@
   },
   {
     "sku": "ATE-03.0137-0493.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "NEMO Großraumlimousine",
     "modelYear": 2010,
-    "note": "Application: Bremsbackensatz, 1.3 HDi 75, 55 kW, fitted model year 2010 to the row prints no end year, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
+    "note": "Application: Bremsbackensatz, 1.3 HDi 75, 55 kW, fitted model year 2010 to the row prints no end year, the model series 2009 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=441",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0493.2",
+    "brand": "CITROËN",
+    "model": "NEMO Kasten/Großraumlimousine",
+    "modelYear": 2016,
+    "note": "Application: Bremsbackensatz, 1.3 BlueHDi 80, 59 kW, fitted model year 2016 to the row prints no end year, the model series 2008 to still in production at the print date, platform AA_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=441",
     "fetchedAt": "2026-12-16"
@@ -6571,12 +6821,102 @@
   },
   {
     "sku": "ATE-03.0137-0504.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C-ELYSEE",
+    "modelYear": 2018,
+    "note": "Application: Bremsbackensatz, 1.2 PureTech 82, 61 kW, fitted model year 2018 to the row prints no end year, the model series 2012 to still in production at the print date, platform DD_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 430.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=430",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0504.2",
+    "brand": "CITROËN",
+    "model": "C3 II",
     "modelYear": 2012,
-    "note": "Application: Bremsbackensatz, 1.0 VTi 68, 50 kW, fitted model year 2012 to 2016, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 422.",
+    "note": "Application: Bremsbackensatz, 1.0 VTi 68, 50 kW, fitted model year 2012 to 2016, the model series 2009 to still in production at the print date, platform SC_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 422.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=422",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0504.2",
+    "brand": "CITROËN",
+    "model": "C3 II Kasten/Schrägheck",
+    "modelYear": 2010,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2010 to 2016, the model series 2010 to still in production at the print date, platform SC_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 423.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=423",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0504.2",
+    "brand": "CITROËN",
+    "model": "C3 III",
+    "modelYear": 2018,
+    "note": "Application: Bremsbackensatz, 1.2 PureTech 82, 61 kW, fitted model year 2018 to the row prints no end year, the model series 2016 to still in production at the print date, platform SX. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=424",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0504.2",
+    "brand": "CITROËN",
+    "model": "C3 III Van",
+    "modelYear": 2016,
+    "note": "Application: Bremsbackensatz, 1.2 VTi, 60 kW, fitted model year 2016 to the row prints no end year, the model series 2016 to still in production at the print date, platform SX_, SY_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=424",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0504.2",
+    "brand": "CITROËN",
+    "model": "C3 ORIGIN III",
+    "modelYear": 2024,
+    "note": "Application: Bremsbackensatz, 1.2 PURETECH 110, 81 kW, fitted model year 2024 to the row prints no end year, the model series 2024 to still in production at the print date, platform SX. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 425.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=425",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0504.2",
+    "brand": "CITROËN",
+    "model": "C4 CACTUS",
+    "modelYear": 2017,
+    "note": "Application: Bremsbackensatz, 1.2 PureTech 130, 96 kW, fitted model year 2017 to the row prints no end year, the model series 2014 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 427.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=427",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0504.2",
+    "brand": "CITROËN",
+    "model": "C4 CACTUS Van",
+    "modelYear": 2019,
+    "note": "Application: Bremsbackensatz, BlueHDi 100, 73 kW, fitted model year 2019 to the row prints no end year, the model series 2014 to still in production at the print date, platform 0B_, 0P_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 427.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=427",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0504.2",
+    "brand": "CITROËN",
+    "model": "DS3",
+    "modelYear": 2015,
+    "note": "Application: Bremsbackensatz, 1.6 BlueHDi 75, 55 kW, fitted model year 2015 to 2015, the model series 2009 to 2016, platform SA_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 431.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=431",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0504.2",
+    "brand": "CITROËN",
+    "model": "DS3 Cabriolet",
+    "modelYear": 2013,
+    "note": "Application: Bremsbackensatz, 1.2 VTi 82, 60 kW, fitted model year 2013 to 2015, the model series 2013 to 2015. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 432.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=432",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -7531,10 +7871,10 @@
   },
   {
     "sku": "ATE-03.0137-0525.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C-ZERO",
     "modelYear": 2010,
-    "note": "Application: Bremsbackensatz, C-Zero, 35 kW, fitted model year 2010 to the row prints no end year, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 430.",
+    "note": "Application: Bremsbackensatz, C-Zero, 35 kW, fitted model year 2010 to the row prints no end year, the model series 2010 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 430.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=430",
     "fetchedAt": "2026-12-16"
@@ -8161,12 +8501,42 @@
   },
   {
     "sku": "ATE-03.0137-0542.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C-ELYSEE",
+    "modelYear": 2018,
+    "note": "Application: Bremsbackensatz, 1.5 BlueHDi 100, 75 kW, fitted model year 2018 to the row prints no end year, the model series 2012 to still in production at the print date, platform DD_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 430.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=430",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0542.2",
+    "brand": "CITROËN",
+    "model": "C3 III",
     "modelYear": 2016,
-    "note": "Application: Bremsbackensatz, 1.2 VTi 82, 60 kW, fitted model year 2016 to the row prints no end year, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
+    "note": "Application: Bremsbackensatz, 1.2 VTi 82, 60 kW, fitted model year 2016 to the row prints no end year, the model series 2016 to still in production at the print date, platform SX. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=424",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0542.2",
+    "brand": "CITROËN",
+    "model": "C3 III Van",
+    "modelYear": 2019,
+    "note": "Application: Bremsbackensatz, PureTech 110, 81 kW, fitted model year 2019 to the row prints no end year, the model series 2016 to still in production at the print date, platform SX_, SY_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=424",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-0542.2",
+    "brand": "CITROËN",
+    "model": "C3 ORIGIN III",
+    "modelYear": 2024,
+    "note": "Application: Bremsbackensatz, 1.2 PURETECH 82, 61 kW, fitted model year 2024 to the row prints no end year, the model series 2024 to still in production at the print date, platform SX. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 425.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=425",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -9021,12 +9391,32 @@
   },
   {
     "sku": "ATE-03.0137-3015.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C-CROSSER",
     "modelYear": 2007,
-    "note": "Application: Bremsbackensatz, Feststellbremse, 2.2 HDi, 115 kW, fitted model year 2007 to 2012, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 429.",
+    "note": "Application: Bremsbackensatz, Feststellbremse, 2.2 HDi, 115 kW, fitted model year 2007 to 2012, the model series 2007 to 2012, platform VU_, VV_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 429.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=429",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-3015.2",
+    "brand": "CITROËN",
+    "model": "C-CROSSER ENTERPRISE",
+    "modelYear": 2009,
+    "note": "Application: Bremsbackensatz, Feststellbremse, 2.2 HDi, 115 kW, fitted model year 2009 to the row prints no end year, the model series 2009 to still in production at the print date, platform VU_, VV_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 429.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=429",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-3015.2",
+    "brand": "CITROËN",
+    "model": "C-CROSSER Van",
+    "modelYear": 2007,
+    "note": "Application: Bremsbackensatz, Feststellbremse, 2.2 HDi, 115 kW, fitted model year 2007 to 2012, the model series 2007 to 2012, platform VU_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 430.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=430",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -9401,10 +9791,20 @@
   },
   {
     "sku": "ATE-03.0137-3023.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C-CROSSER",
+    "modelYear": 2010,
+    "note": "Application: Bremsbackensatz, Feststellbremse, 2.0, 108 kW, fitted model year 2010 to 2012, the model series 2007 to 2012, platform VU_, VV_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 429.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=429",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-3023.2",
+    "brand": "CITROËN",
+    "model": "C4 AIRCROSS",
     "modelYear": 2012,
-    "note": "Application: Bremsbackensatz, Feststellbremse, 1.6, 86 kW, fitted model year 2012 to the row prints no end year, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 426.",
+    "note": "Application: Bremsbackensatz, Feststellbremse, 1.6, 86 kW, fitted model year 2012 to the row prints no end year, the model series 2010 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 426.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=426",
     "fetchedAt": "2026-12-16"
@@ -11111,12 +11511,32 @@
   },
   {
     "sku": "ATE-03.0137-4002.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "JUMPER II Bus",
     "modelYear": 2003,
-    "note": "Application: Bremsbackensatz, Feststellbremse, 2.0 bivalent, 81 kW, fitted model year 2003 to 2006, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 433.",
+    "note": "Application: Bremsbackensatz, Feststellbremse, 2.0 bivalent, 81 kW, fitted model year 2003 to 2006, the model series 2002 to still in production at the print date, platform 244, Z_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 433.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=433",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-4002.2",
+    "brand": "CITROËN",
+    "model": "JUMPER II Kasten",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, Feststellbremse, 2.0, 81 kW, fitted model year 2002 to 2006, the model series 2002 to still in production at the print date, platform 244. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 434.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=434",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-4002.2",
+    "brand": "CITROËN",
+    "model": "JUMPER II Pritsche/Fahrgestell",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, Feststellbremse, 2.0 HDi, 62 kW, fitted model year 2002 to 2006, the model series 2002 to still in production at the print date, platform 244. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 435.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=435",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -11341,12 +11761,32 @@
   },
   {
     "sku": "ATE-03.0137-4004.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "JUMPER III Bus",
     "modelYear": 2015,
-    "note": "Application: Bremsbackensatz, Feststellbremse, 2.0 BlueHDi 110, 81 kW, fitted model year 2015 to 2019, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 436.",
+    "note": "Application: Bremsbackensatz, Feststellbremse, 2.0 BlueHDi 110, 81 kW, fitted model year 2015 to 2019, the model series 2006 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 436.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=436",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-4004.2",
+    "brand": "CITROËN",
+    "model": "JUMPER III Kasten",
+    "modelYear": 2015,
+    "note": "Application: Bremsbackensatz, Feststellbremse, 2.0 BlueHDi 110, 81 kW, fitted model year 2015 to 2019, the model series 2006 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 437.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=437",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0137-4004.2",
+    "brand": "CITROËN",
+    "model": "JUMPER III Pritsche/Fahrgestell",
+    "modelYear": 2015,
+    "note": "Application: Bremsbackensatz, Feststellbremse, 2.0 BlueHDi 110, 81 kW, fitted model year 2015 to 2019, the model series 2006 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 438.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=438",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -12031,12 +12471,42 @@
   },
   {
     "sku": "ATE-03.0520-0326.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "JUMPER I Kasten",
     "modelYear": 2001,
-    "note": "Application: Bremsbackensatz, 2.0 HDI, 62 kW, fitted model year 2001 to 2002, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 432.",
+    "note": "Application: Bremsbackensatz, 2.0 HDI, 62 kW, fitted model year 2001 to 2002, the model series 1994 to 2002, platform 230L. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 432.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=432",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-0326.3",
+    "brand": "CITROËN",
+    "model": "JUMPER II Bus",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 2.0 HDi, 62 kW, fitted model year 2002 to 2006, the model series 2002 to still in production at the print date, platform 244, Z_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 433.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=433",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-0326.3",
+    "brand": "CITROËN",
+    "model": "JUMPER II Kasten",
+    "modelYear": 2003,
+    "note": "Application: Bremsbackensatz, 2.0 bivalent, 81 kW, fitted model year 2003 to 2006, the model series 2002 to still in production at the print date, platform 244. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 434.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=434",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-0326.3",
+    "brand": "CITROËN",
+    "model": "JUMPER II Pritsche/Fahrgestell",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 2.2 HDi, 74 kW, fitted model year 2002 to 2006, the model series 2002 to still in production at the print date, platform 244. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 435.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=435",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -12421,12 +12891,22 @@
   },
   {
     "sku": "ATE-03.0520-2619.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "JUMPY I Kasten",
     "modelYear": 2001,
-    "note": "Application: Bremsbackensatz, 2.0 HDi 110, 80 kW, fitted model year 2001 to 2006, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 439.",
+    "note": "Application: Bremsbackensatz, 2.0 HDi 110, 80 kW, fitted model year 2001 to 2006, the model series 1994 to 2006, platform BS_, BT_, BY_, BZ_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 439.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=439",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-2619.3",
+    "brand": "CITROËN",
+    "model": "JUMPY I Pritsche/Fahrgestell",
+    "modelYear": 2003,
+    "note": "Application: Bremsbackensatz, 2.0 HDi 110 16V, 80 kW, fitted model year 2003 to 2006, the model series 1999 to 2006, platform BU_, BV_, BW_, BX_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 440.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=440",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -12671,10 +13151,10 @@
   },
   {
     "sku": "ATE-03.0520-4117.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C1",
     "modelYear": 2005,
-    "note": "Application: Bremsbackensatz, 1.0, 50 kW, fitted model year 2005 to 2014, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 418.",
+    "note": "Application: Bremsbackensatz, 1.0, 50 kW, fitted model year 2005 to 2014, the model series 2005 to 2014, platform PM_, PN_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 418.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=418",
     "fetchedAt": "2026-12-16"
@@ -13441,10 +13921,10 @@
   },
   {
     "sku": "ATE-03.0520-5217.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C1 II",
     "modelYear": 2014,
-    "note": "Application: Bremsbackensatz, 1.2 VTi 82, 60 kW, fitted model year 2014 to 2018, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
+    "note": "Application: Bremsbackensatz, 1.2 VTi 82, 60 kW, fitted model year 2014 to 2018, the model series 2014 to 2021, platform PA_, PS_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=419",
     "fetchedAt": "2026-12-16"
@@ -13731,10 +14211,20 @@
   },
   {
     "sku": "ATE-03.0520-5720.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "SAXO",
     "modelYear": 2001,
-    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2004, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2004, the model series 1996 to 2004, platform S0, S1. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-5720.3",
+    "brand": "CITROËN",
+    "model": "SAXO Hatchback van",
+    "modelYear": 2001,
+    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2003, the model series 1997 to 2003, platform S3_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
     "fetchedAt": "2026-12-16"
@@ -13771,10 +14261,10 @@
   },
   {
     "sku": "ATE-03.0520-5822.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "XSARA Break",
     "modelYear": 2003,
-    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2003 to 2005, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 443.",
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2003 to 2005, the model series 1997 to 2010, platform N2. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 443.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=443",
     "fetchedAt": "2026-12-16"
@@ -13941,12 +14431,42 @@
   },
   {
     "sku": "ATE-03.0520-6119.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C2",
     "modelYear": 2003,
-    "note": "Application: Bremsbackensatz, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
+    "note": "Application: Bremsbackensatz, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2003 to 2017, platform JM_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=419",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-6119.3",
+    "brand": "CITROËN",
+    "model": "C2 ENTERPRISE",
+    "modelYear": 2003,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2003 to 2009, the model series 2003 to 2009, platform JG_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 420.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=420",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-6119.3",
+    "brand": "CITROËN",
+    "model": "C3 I",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 1.4 i, 54 kW, fitted model year 2002 to 2010, the model series 2002 to 2013, platform FC_, FN_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 421.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=421",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-6119.3",
+    "brand": "CITROËN",
+    "model": "C3 Pluriel",
+    "modelYear": 2004,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2004 to the row prints no end year, the model series 2003 to still in production at the print date, platform HB_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 425.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=425",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -14051,12 +14571,32 @@
   },
   {
     "sku": "ATE-03.0520-6322.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "BERLINGO / BERLINGO FIRST Großraumlimousine (MF_, GJK_, GFK_",
     "modelYear": 2002,
-    "note": "Application: Bremsbackensatz, 1.4, 53 kW, fitted model year 2002 to 2005, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 416.",
+    "note": "Application: Bremsbackensatz, 1.4, 53 kW, fitted model year 2002 to 2005, the model series 1996 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 416.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=416",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-6322.3",
+    "brand": "CITROËN",
+    "model": "BERLINGO / BERLINGO FIRST Kasten/Großraumlimousine",
+    "modelYear": 2005,
+    "note": "Application: Bremsbackensatz, 1.6 HDI 75, 55 kW, fitted model year 2005 to 2011, the model series 1996 to 2011, platform M_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 417.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=417",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-6322.3",
+    "brand": "CITROËN",
+    "model": "XSARA PICASSO",
+    "modelYear": 2001,
+    "note": "Application: Bremsbackensatz, 1.6 Chrono, 74 kW, fitted model year 2001 to 2004, the model series 1999 to 2012, platform N68. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 443.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=443",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -14191,10 +14731,20 @@
   },
   {
     "sku": "ATE-03.0520-6420.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "SAXO",
     "modelYear": 2001,
-    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2004, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2004, the model series 1996 to 2004, platform S0, S1. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-6420.3",
+    "brand": "CITROËN",
+    "model": "SAXO Hatchback van",
+    "modelYear": 2001,
+    "note": "Application: Bremsbackensatz, 1.5 D, 43 kW, fitted model year 2001 to 2003, the model series 1997 to 2003, platform S3_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
     "fetchedAt": "2026-12-16"
@@ -14631,10 +15181,30 @@
   },
   {
     "sku": "ATE-03.0520-7122.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "JUMPY II",
     "modelYear": 2007,
-    "note": "Application: Bremsbackensatz, 1.6 HDi 90 8V, 66 kW, fitted model year 2007 to 2016, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 440.",
+    "note": "Application: Bremsbackensatz, 1.6 HDi 90 8V, 66 kW, fitted model year 2007 to 2016, the model series 2007 to 2016, platform VF7. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 440.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=440",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-7122.3",
+    "brand": "CITROËN",
+    "model": "JUMPY II Kasten",
+    "modelYear": 2007,
+    "note": "Application: Bremsbackensatz, 1.6 HDi 90 8V, 66 kW, fitted model year 2007 to 2016, the model series 2007 to 2016. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 440.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=440",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-7122.3",
+    "brand": "CITROËN",
+    "model": "JUMPY II Pritsche/Fahrgestell",
+    "modelYear": 2007,
+    "note": "Application: Bremsbackensatz, 1.6 HDi 90 8V, 66 kW, fitted model year 2007 to 2016, the model series 2006 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 440.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=440",
     "fetchedAt": "2026-12-16"
@@ -15191,12 +15761,42 @@
   },
   {
     "sku": "ATE-03.0520-7620.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C2",
     "modelYear": 2003,
-    "note": "Application: Bremsbackensatz, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
+    "note": "Application: Bremsbackensatz, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2003 to 2017, platform JM_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=419",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-7620.3",
+    "brand": "CITROËN",
+    "model": "C2 ENTERPRISE",
+    "modelYear": 2003,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2003 to 2009, the model series 2003 to 2009, platform JG_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 420.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=420",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-7620.3",
+    "brand": "CITROËN",
+    "model": "C3 I",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 1.4 i, 54 kW, fitted model year 2002 to 2010, the model series 2002 to 2013, platform FC_, FN_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 421.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=421",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-7620.3",
+    "brand": "CITROËN",
+    "model": "C3 Pluriel",
+    "modelYear": 2004,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2004 to the row prints no end year, the model series 2003 to still in production at the print date, platform HB_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 425.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=425",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -16151,12 +16751,42 @@
   },
   {
     "sku": "ATE-03.0520-8520.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C2",
     "modelYear": 2003,
-    "note": "Application: Bremsbackensatz, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
+    "note": "Application: Bremsbackensatz, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2003 to 2017, platform JM_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=419",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-8520.3",
+    "brand": "CITROËN",
+    "model": "C2 ENTERPRISE",
+    "modelYear": 2003,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2003 to 2009, the model series 2003 to 2009, platform JG_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 420.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=420",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-8520.3",
+    "brand": "CITROËN",
+    "model": "C3 I",
+    "modelYear": 2002,
+    "note": "Application: Bremsbackensatz, 1.4 i, 54 kW, fitted model year 2002 to 2010, the model series 2002 to 2013, platform FC_, FN_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 421.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=421",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-8520.3",
+    "brand": "CITROËN",
+    "model": "C3 Pluriel",
+    "modelYear": 2004,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2004 to the row prints no end year, the model series 2003 to still in production at the print date, platform HB_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 425.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=425",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -16301,10 +16931,20 @@
   },
   {
     "sku": "ATE-03.0520-9220.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "NEMO Großraumlimousine",
     "modelYear": 2009,
-    "note": "Application: Bremsbackensatz, 1.4, 54 kW, fitted model year 2009 to the row prints no end year, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
+    "note": "Application: Bremsbackensatz, 1.4, 54 kW, fitted model year 2009 to the row prints no end year, the model series 2009 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=441",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9220.3",
+    "brand": "CITROËN",
+    "model": "NEMO Kasten/Großraumlimousine",
+    "modelYear": 2008,
+    "note": "Application: Bremsbackensatz, 1.4, 54 kW, fitted model year 2008 to the row prints no end year, the model series 2008 to still in production at the print date, platform AA_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=441",
     "fetchedAt": "2026-12-16"
@@ -16431,12 +17071,42 @@
   },
   {
     "sku": "ATE-03.0520-9420.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C3 II",
     "modelYear": 2015,
-    "note": "Application: Bremsbackensatz, 1.6 BlueHDi 75, 55 kW, fitted model year 2015 to 2016, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 422.",
+    "note": "Application: Bremsbackensatz, 1.6 BlueHDi 75, 55 kW, fitted model year 2015 to 2016, the model series 2009 to still in production at the print date, platform SC_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 422.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=422",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9420.3",
+    "brand": "CITROËN",
+    "model": "C3 II Kasten/Schrägheck",
+    "modelYear": 2015,
+    "note": "Application: Bremsbackensatz, 1.6 BlueHDi, 55 kW, fitted model year 2015 to 2016, the model series 2010 to still in production at the print date, platform SC_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 423.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=423",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9420.3",
+    "brand": "CITROËN",
+    "model": "DS3",
+    "modelYear": 2015,
+    "note": "Application: Bremsbackensatz, 1.6 BlueHDi 75, 55 kW, fitted model year 2015 to 2015, the model series 2009 to 2016, platform SA_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 431.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=431",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9420.3",
+    "brand": "CITROËN",
+    "model": "DS3 Cabriolet",
+    "modelYear": 2013,
+    "note": "Application: Bremsbackensatz, 1.6 BlueHDi 115, 85 kW, fitted model year 2013 to 2015, the model series 2013 to 2015. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 432.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=432",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -16581,12 +17251,62 @@
   },
   {
     "sku": "ATE-03.0520-9620.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C3 II",
     "modelYear": 2012,
-    "note": "Application: Bremsbackensatz, 1.2 VTi 82, 60 kW, fitted model year 2012 to 2016, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 422.",
+    "note": "Application: Bremsbackensatz, 1.2 VTi 82, 60 kW, fitted model year 2012 to 2016, the model series 2009 to still in production at the print date, platform SC_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 422.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=422",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9620.3",
+    "brand": "CITROËN",
+    "model": "C3 II Kasten/Schrägheck",
+    "modelYear": 2010,
+    "note": "Application: Bremsbackensatz, 1.4 HDi, 50 kW, fitted model year 2010 to 2016, the model series 2010 to still in production at the print date, platform SC_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 423.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=423",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9620.3",
+    "brand": "CITROËN",
+    "model": "C4 CACTUS",
+    "modelYear": 2014,
+    "note": "Application: Bremsbackensatz, 1.2 VTi 75 / PureTech 75, 55 kW, fitted model year 2014 to the row prints no end year, the model series 2014 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 427.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=427",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9620.3",
+    "brand": "CITROËN",
+    "model": "C4 CACTUS Van",
+    "modelYear": 2019,
+    "note": "Application: Bremsbackensatz, PureTech 130, 96 kW, fitted model year 2019 to the row prints no end year, the model series 2014 to still in production at the print date, platform 0B_, 0P_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 427.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=427",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9620.3",
+    "brand": "CITROËN",
+    "model": "DS3",
+    "modelYear": 2015,
+    "note": "Application: Bremsbackensatz, 1.6 BlueHDi 75, 55 kW, fitted model year 2015 to 2015, the model series 2009 to 2016, platform SA_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 431.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=431",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9620.3",
+    "brand": "CITROËN",
+    "model": "DS3 Cabriolet",
+    "modelYear": 2013,
+    "note": "Application: Bremsbackensatz, 1.2 VTi 82, 60 kW, fitted model year 2013 to 2015, the model series 2013 to 2015. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 432.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=432",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -16611,12 +17331,52 @@
   },
   {
     "sku": "ATE-03.0520-9720.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C-ELYSEE",
     "modelYear": 2018,
-    "note": "Application: Bremsbackensatz, 1.2 PureTech 82 LPG, 61 kW, fitted model year 2018 to the row prints no end year, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
+    "note": "Application: Bremsbackensatz, 1.5 BlueHDi 100, 75 kW, fitted model year 2018 to the row prints no end year, the model series 2012 to still in production at the print date, platform DD_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 430.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=430",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9720.3",
+    "brand": "CITROËN",
+    "model": "C3 III",
+    "modelYear": 2018,
+    "note": "Application: Bremsbackensatz, 1.2 PureTech 82 LPG, 61 kW, fitted model year 2018 to the row prints no end year, the model series 2016 to still in production at the print date, platform SX. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=424",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9720.3",
+    "brand": "CITROËN",
+    "model": "C3 III Van",
+    "modelYear": 2019,
+    "note": "Application: Bremsbackensatz, BlueHDi 100, 73 kW, fitted model year 2019 to the row prints no end year, the model series 2016 to still in production at the print date, platform SX_, SY_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=424",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9720.3",
+    "brand": "CITROËN",
+    "model": "C4 CACTUS",
+    "modelYear": 2014,
+    "note": "Application: Bremsbackensatz, 1.2 VTi 82, 60 kW, fitted model year 2014 to the row prints no end year, the model series 2014 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 427.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=427",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0520-9720.3",
+    "brand": "CITROËN",
+    "model": "C4 CACTUS Van",
+    "modelYear": 2019,
+    "note": "Application: Bremsbackensatz, BlueHDi 100, 73 kW, fitted model year 2019 to the row prints no end year, the model series 2014 to still in production at the print date, platform 0B_, 0P_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 427.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=427",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -16681,10 +17441,20 @@
   },
   {
     "sku": "ATE-03.0521-0120.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "NEMO Großraumlimousine",
     "modelYear": 2010,
-    "note": "Application: Bremsbackensatz, 1.3 HDi 75, 55 kW, fitted model year 2010 to the row prints no end year, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
+    "note": "Application: Bremsbackensatz, 1.3 HDi 75, 55 kW, fitted model year 2010 to the row prints no end year, the model series 2009 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=441",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0521-0120.3",
+    "brand": "CITROËN",
+    "model": "NEMO Kasten/Großraumlimousine",
+    "modelYear": 2010,
+    "note": "Application: Bremsbackensatz, 1.3 HDi 75, 55 kW, fitted model year 2010 to the row prints no end year, the model series 2008 to still in production at the print date, platform AA_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=441",
     "fetchedAt": "2026-12-16"
@@ -16871,10 +17641,30 @@
   },
   {
     "sku": "ATE-03.0521-0720.3",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C-ELYSEE",
+    "modelYear": 2018,
+    "note": "Application: Bremsbackensatz, 1.5 BlueHDi 100, 75 kW, fitted model year 2018 to the row prints no end year, the model series 2012 to still in production at the print date, platform DD_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 430.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=430",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0521-0720.3",
+    "brand": "CITROËN",
+    "model": "C3 III",
     "modelYear": 2016,
-    "note": "Application: Bremsbackensatz, 1.2 VTi 82 LPG, 60 kW, fitted model year 2016 to the row prints no end year, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
+    "note": "Application: Bremsbackensatz, 1.2 VTi 82 LPG, 60 kW, fitted model year 2016 to the row prints no end year, the model series 2016 to still in production at the print date, platform SX. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=424",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-03.0521-0720.3",
+    "brand": "CITROËN",
+    "model": "C3 III Van",
+    "modelYear": 2019,
+    "note": "Application: Bremsbackensatz, PureTech 82, 61 kW, fitted model year 2019 to the row prints no end year, the model series 2016 to still in production at the print date, platform SX_, SY_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=424",
     "fetchedAt": "2026-12-16"
@@ -17081,10 +17871,20 @@
   },
   {
     "sku": "ATE-24.0218-0020.1",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "SAXO",
     "modelYear": 2001,
-    "note": "Application: Bremstrommel, 1.5 D, 43 kW, fitted model year 2001 to 2004, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "note": "Application: Bremstrommel, 1.5 D, 43 kW, fitted model year 2001 to 2004, the model series 1996 to 2004, platform S0, S1. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0218-0020.1",
+    "brand": "CITROËN",
+    "model": "SAXO Hatchback van",
+    "modelYear": 2001,
+    "note": "Application: Bremstrommel, 1.5 D, 43 kW, fitted model year 2001 to 2003, the model series 1997 to 2003, platform S3_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
     "fetchedAt": "2026-12-16"
@@ -18241,12 +19041,22 @@
   },
   {
     "sku": "ATE-24.0220-0046.1",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C1",
     "modelYear": 2005,
-    "note": "Application: Bremstrommel, 1.0, 50 kW, fitted model year 2005 to 2014, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 418.",
+    "note": "Application: Bremstrommel, 1.0, 50 kW, fitted model year 2005 to 2014, the model series 2005 to 2014, platform PM_, PN_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 418.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=418",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0220-0046.1",
+    "brand": "CITROËN",
+    "model": "C1 II",
+    "modelYear": 2014,
+    "note": "Application: Bremstrommel, 1.0 VTi 68, 51 kW, fitted model year 2014 to 2018, the model series 2014 to 2021, platform PA_, PS_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=419",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -18711,12 +19521,22 @@
   },
   {
     "sku": "ATE-24.0220-3014.1",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "XSARA",
     "modelYear": 2003,
-    "note": "Application: Bremstrommel, 1.4 HDi, 50 kW, fitted model year 2003 to 2005, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
+    "note": "Application: Bremstrommel, 1.4 HDi, 50 kW, fitted model year 2003 to 2005, the model series 1997 to 2005, platform N1. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 442.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=442",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0220-3014.1",
+    "brand": "CITROËN",
+    "model": "XSARA Coupe",
+    "modelYear": 2003,
+    "note": "Application: Bremstrommel, 1.4 HDi, 50 kW, fitted model year 2003 to 2005, the model series 1998 to 2005, platform N0. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 443.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=443",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -18881,12 +19701,62 @@
   },
   {
     "sku": "ATE-24.0220-3029.1",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C2",
     "modelYear": 2003,
-    "note": "Application: Bremstrommel, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
+    "note": "Application: Bremstrommel, 1.1, 44 kW, fitted model year 2003 to 2012, the model series 2003 to 2017, platform JM_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 419.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=419",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0220-3029.1",
+    "brand": "CITROËN",
+    "model": "C2 ENTERPRISE",
+    "modelYear": 2003,
+    "note": "Application: Bremstrommel, 1.1, 44 kW, fitted model year 2003 to 2009, the model series 2003 to 2009, platform JG_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 420.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=420",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0220-3029.1",
+    "brand": "CITROËN",
+    "model": "C3 I",
+    "modelYear": 2002,
+    "note": "Application: Bremstrommel, 1.1 i, 44 kW, fitted model year 2002 to 2009, the model series 2002 to 2013, platform FC_, FN_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 421.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=421",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0220-3029.1",
+    "brand": "CITROËN",
+    "model": "C3 II",
+    "modelYear": 2009,
+    "note": "Application: Bremstrommel, 1.4 HDi 70, 50 kW, fitted model year 2009 to 2016, the model series 2009 to still in production at the print date, platform SC_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 422.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=422",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0220-3029.1",
+    "brand": "CITROËN",
+    "model": "C3 II Kasten/Schrägheck",
+    "modelYear": 2010,
+    "note": "Application: Bremstrommel, 1.4 HDi, 50 kW, fitted model year 2010 to 2016, the model series 2010 to still in production at the print date, platform SC_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 423.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=423",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0220-3029.1",
+    "brand": "CITROËN",
+    "model": "C3 Pluriel",
+    "modelYear": 2003,
+    "note": "Application: Bremstrommel, 1.4, 54 kW, fitted model year 2003 to the row prints no end year, the model series 2003 to still in production at the print date, platform HB_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 425.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=425",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -19701,12 +20571,32 @@
   },
   {
     "sku": "ATE-24.0220-3729.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C2 ENTERPRISE",
     "modelYear": 2003,
-    "note": "Application: Bremstrommel, 1.4 HDi, 50 kW, fitted model year 2003 to 2009, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 420.",
+    "note": "Application: Bremstrommel, 1.4 HDi, 50 kW, fitted model year 2003 to 2009, the model series 2003 to 2009, platform JG_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 420.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=420",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0220-3729.2",
+    "brand": "CITROËN",
+    "model": "C3 I",
+    "modelYear": 2002,
+    "note": "Application: Bremstrommel, 1.4 HDi, 50 kW, fitted model year 2002 to 2011, the model series 2002 to 2013, platform FC_, FN_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 421.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=421",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0220-3729.2",
+    "brand": "CITROËN",
+    "model": "C3 Pluriel",
+    "modelYear": 2004,
+    "note": "Application: Bremstrommel, 1.4 HDi, 50 kW, fitted model year 2004 to the row prints no end year, the model series 2003 to still in production at the print date, platform HB_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 425.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=425",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -19921,12 +20811,42 @@
   },
   {
     "sku": "ATE-24.0222-8017.1",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "BERLINGO / BERLINGO FIRST Großraumlimousine (MF_, GJK_, GFK_",
     "modelYear": 2002,
-    "note": "Application: Bremstrommel, 1.4, 53 kW, fitted model year 2002 to 2005, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 416.",
+    "note": "Application: Bremstrommel, 1.4, 53 kW, fitted model year 2002 to 2005, the model series 1996 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 416.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=416",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0222-8017.1",
+    "brand": "CITROËN",
+    "model": "BERLINGO / BERLINGO FIRST Kasten/Großraumlimousine",
+    "modelYear": 2002,
+    "note": "Application: Bremstrommel, 1.4 bivalent, 48 kW, fitted model year 2002 to 2011, the model series 1996 to 2011, platform M_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 417.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=417",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0222-8017.1",
+    "brand": "CITROËN",
+    "model": "XSARA Break",
+    "modelYear": 2003,
+    "note": "Application: Bremstrommel, 1.4 HDi, 50 kW, fitted model year 2003 to 2005, the model series 1997 to 2010, platform N2. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 443.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=443",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0222-8017.1",
+    "brand": "CITROËN",
+    "model": "XSARA PICASSO",
+    "modelYear": 2002,
+    "note": "Application: Bremstrommel, 1.6, 67 kW, fitted model year 2002 to 2005, the model series 1999 to 2012, platform N68. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 443.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=443",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -19981,10 +20901,20 @@
   },
   {
     "sku": "ATE-24.0222-8018.1",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "NEMO Großraumlimousine",
     "modelYear": 2010,
-    "note": "Application: Bremstrommel, 1.3 HDi 75, 55 kW, fitted model year 2010 to the row prints no end year, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
+    "note": "Application: Bremstrommel, 1.3 HDi 75, 55 kW, fitted model year 2010 to the row prints no end year, the model series 2009 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=441",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0222-8018.1",
+    "brand": "CITROËN",
+    "model": "NEMO Kasten/Großraumlimousine",
+    "modelYear": 2016,
+    "note": "Application: Bremstrommel, 1.3 BlueHDi 80, 59 kW, fitted model year 2016 to the row prints no end year, the model series 2008 to still in production at the print date, platform AA_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 441.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=441",
     "fetchedAt": "2026-12-16"
@@ -20721,12 +21651,62 @@
   },
   {
     "sku": "ATE-24.0222-9701.2",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "C-ELYSEE",
+    "modelYear": 2018,
+    "note": "Application: Bremstrommel, 1.2 PureTech 82, 61 kW, fitted model year 2018 to the row prints no end year, the model series 2012 to still in production at the print date, platform DD_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 430.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=430",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0222-9701.2",
+    "brand": "CITROËN",
+    "model": "C3 II",
     "modelYear": 2014,
-    "note": "Application: Bremstrommel, 1.2 THP 110, 81 kW, fitted model year 2014 to 2016, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 422.",
+    "note": "Application: Bremstrommel, 1.2 THP 110, 81 kW, fitted model year 2014 to 2016, the model series 2009 to still in production at the print date, platform SC_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 422.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=422",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0222-9701.2",
+    "brand": "CITROËN",
+    "model": "C3 III",
+    "modelYear": 2018,
+    "note": "Application: Bremstrommel, 1.2 PureTech 82, 61 kW, fitted model year 2018 to the row prints no end year, the model series 2016 to still in production at the print date, platform SX. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=424",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0222-9701.2",
+    "brand": "CITROËN",
+    "model": "C3 III Van",
+    "modelYear": 2016,
+    "note": "Application: Bremstrommel, 1.2 VTi, 60 kW, fitted model year 2016 to the row prints no end year, the model series 2016 to still in production at the print date, platform SX_, SY_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 424.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=424",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0222-9701.2",
+    "brand": "CITROËN",
+    "model": "DS3",
+    "modelYear": 2014,
+    "note": "Application: Bremstrommel, 1.2 THP 110, 81 kW, fitted model year 2014 to 2015, the model series 2009 to 2016, platform SA_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 431.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=431",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0222-9701.2",
+    "brand": "CITROËN",
+    "model": "DS3 Cabriolet",
+    "modelYear": 2013,
+    "note": "Application: Bremstrommel, 1.6 BlueHDi 115, 85 kW, fitted model year 2013 to 2015, the model series 2013 to 2015. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 432.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=432",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -21191,12 +22171,42 @@
   },
   {
     "sku": "ATE-24.0225-4002.1",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "JUMPER I Kasten",
     "modelYear": 2001,
-    "note": "Application: Bremstrommel, 2.0 HDI, 62 kW, fitted model year 2001 to 2002, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 432.",
+    "note": "Application: Bremstrommel, 2.0 HDI, 62 kW, fitted model year 2001 to 2002, the model series 1994 to 2002, platform 230L. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 432.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=432",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0225-4002.1",
+    "brand": "CITROËN",
+    "model": "JUMPER II Bus",
+    "modelYear": 2002,
+    "note": "Application: Bremstrommel, 2.0, 81 kW, fitted model year 2002 to 2006, the model series 2002 to still in production at the print date, platform 244, Z_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 433.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=433",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0225-4002.1",
+    "brand": "CITROËN",
+    "model": "JUMPER II Kasten",
+    "modelYear": 2002,
+    "note": "Application: Bremstrommel, 2.0, 81 kW, fitted model year 2002 to 2006, the model series 2002 to still in production at the print date, platform 244. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 434.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=434",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0225-4002.1",
+    "brand": "CITROËN",
+    "model": "JUMPER II Pritsche/Fahrgestell",
+    "modelYear": 2002,
+    "note": "Application: Bremstrommel, 2.0 HDi, 62 kW, fitted model year 2002 to 2006, the model series 2002 to still in production at the print date, platform 244. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 435.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=435",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -21341,10 +22351,20 @@
   },
   {
     "sku": "ATE-24.0225-5003.1",
-    "brand": "CHRYSLER",
-    "model": "YPSILON",
+    "brand": "CITROËN",
+    "model": "JUMPY I Kasten",
     "modelYear": 2001,
-    "note": "Application: Bremstrommel, 2.0 HDi 110, 80 kW, fitted model year 2001 to 2006, the model series 2011 to still in production at the print date. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 439.",
+    "note": "Application: Bremstrommel, 2.0 HDi 110, 80 kW, fitted model year 2001 to 2006, the model series 1994 to 2006, platform BS_, BT_, BY_, BZ_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 439.",
+    "sourceKey": "ate-drum-brakes-2026",
+    "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=439",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0225-5003.1",
+    "brand": "CITROËN",
+    "model": "JUMPY I Pritsche/Fahrgestell",
+    "modelYear": 2003,
+    "note": "Application: Bremstrommel, 2.0, 100 kW, fitted model year 2003 to 2006, the model series 1999 to 2006, platform BU_, BV_, BW_, BX_. Read from the ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental), printed page 439.",
     "sourceKey": "ate-drum-brakes-2026",
     "sourceUrl": "https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf#page=439",
     "fetchedAt": "2026-12-16"

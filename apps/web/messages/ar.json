@@ -1659,8 +1659,8 @@
     }
   },
   "catalogue3d": {
-    "title": "كتالوج 3D",
-    "summary": "⁦{models}⁩ موديل من ⁦{cars}⁩ عربية · ثلاث درجات LOD لكل موديل · كل موديل مجاني (CC BY / CC BY-SA)",
+    "title": "كتالوج ⁦3D⁩",
+    "summary": "⁦{models}⁩ موديل من ⁦{cars}⁩ عربية · ثلاث درجات ⁦LOD⁩ لكل موديل · كل موديل مجاني (⁦CC BY / CC BY-SA⁩)",
     "openInStudio": "افتح في الاستوديو ←"
   }
 }

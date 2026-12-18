@@ -88,6 +88,8 @@ export interface AteRow {
 
 export interface AteParse {
   rows: AteRow[];
+  /** Header-shaped lines HEADER could not read: the run refuses to write while any exist. */
+  unmatchedHeaders: { printedPage: number; line: string }[];
   /** Rows with no model header above them: no make, so nothing is claimed for them. */
   unlinked: number;
   /** Application rows in total, including the ones no category covers. */
@@ -104,7 +106,18 @@ const normalise = (text: string): string => text.split(BACKSPACE).join(' ');
  * then read as the model above: a wrong vehicle, not just a wrong year.
  */
 const HEADER =
-  /^([A-ZÄÖÜ][A-ZÄÖÜ0-9 .&/+-]{1,40}?) - (.+?) (\d{2})\/(\d{2})\s*→\s*(?:(\d{2})\/(\d{2}))?\s*$/;
+  /^(\p{Lu}[\p{Lu}0-9 .&/+-]{1,40}?) - (.+?) (\d{2})\/(\d{2})\s*→\s*(?:(\d{2})\/(\d{2}))?\s*$/u;
+
+/**
+ * A line shaped like a header, used only to catch one that HEADER did not read.
+ *
+ * The catalogue prints makes with letters the old character class did not have —
+ * `CITROËN` — and an unread header is not a small thing: its rows are given to the
+ * model above it, so the feed claims a fitment for the wrong vehicle and nothing
+ * says so. A near-miss now stops the run instead of passing quietly.
+ */
+const HEADER_LIKE =
+  /^(\p{Lu}[\p{Lu} .&/+\u2013\u2014-]{1,40}?)\s[-\u2013\u2014]\s[^\n]*\d{2}\/\d{2}\s*→\s*\d{0,2}\/?\d{0,2}\s*$/u;
 const PART = /\b(\d{2}\.\d{4}-\d{4}\.\d)\s+(\d{6})\b/;
 const COMPONENT = /^[A-ZÄÖÜ][A-Za-zÄÖÜäöüß ,./&()-]{3,60}$/;
 /** `1.4  114 07/07→06/10` — the variant, the kW and the years the row prints. */
@@ -118,6 +131,7 @@ const twoDigitsToYear = (value: string): number => {
 export function parseAte(text: string): AteParse {
   const pages = normalise(text).split('\f');
   const rows: AteRow[] = [];
+  const unmatchedHeaders: { printedPage: number; line: string }[] = [];
   let total = 0;
   let unlinked = 0;
   let brand: string | null = null;
@@ -145,7 +159,10 @@ export function parseAte(text: string): AteParse {
     for (const raw of page.split('\n')) {
       const line = raw.replace(/\s+$/, '');
       if (!line.trim()) continue;
-      const header = HEADER.exec(line.trim());
+      const trimmed = line.trim();
+      const header = HEADER.exec(trimmed);
+      if (!header && HEADER_LIKE.test(trimmed))
+        unmatchedHeaders.push({ printedPage, line: trimmed });
       if (header) {
         brand = header[1]!.trim();
         const series = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(header[2]!.trim());
@@ -207,7 +224,7 @@ export function parseAte(text: string): AteParse {
     }
   });
 
-  return { rows, unlinked, total };
+  return { rows, unlinked, total, unmatchedHeaders };
 }
 
 const pageUrl = (page: number): string => `${ATE_DRUM_BRAKES.url}#page=${page}`;
@@ -313,6 +330,14 @@ export function ateClaims(rows: readonly AteRow[]): AteClaims {
       sourceKey: ATE_DRUM_BRAKES.key,
       sourceUrl: pageUrl(row.printedPage),
       fetchedAt: ATE_DRUM_BRAKES.retrievedAt,
+      ...(row.engineYearFrom !== null && row.engineYearFrom < row.modelYearFrom
+        ? {
+            year_conflict: true as const,
+            year_conflict_reason:
+              `the row prints ${row.engineYearFrom}, the model series starts ${row.modelYearFrom}` +
+              ` (printed page ${row.printedPage})`,
+          }
+        : {}),
     } satisfies FeedClaim;
   });
   built.sort(
@@ -369,6 +394,16 @@ function main(): void {
     return;
   }
   const parsed = parseAte(readFileSync(path, 'utf8'));
+  if (parsed.unmatchedHeaders.length) {
+    console.error(
+      `${parsed.unmatchedHeaders.length} header-shaped line(s) the parser could not read. ` +
+        'Their rows would be given to the model above them, so nothing is written:',
+    );
+    for (const header of parsed.unmatchedHeaders.slice(0, 20))
+      console.error(`  printed page ${header.printedPage}: ${header.line}`);
+    process.exitCode = 1;
+    return;
+  }
   const products = ateProducts(parsed.rows);
   const { claims, withoutCategory, merged } = ateClaims(parsed.rows);
   const summary = summariseAte(parsed);

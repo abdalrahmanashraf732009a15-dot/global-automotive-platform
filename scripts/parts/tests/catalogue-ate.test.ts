@@ -117,6 +117,38 @@ describe('reading the ATE drum-brake catalogue', () => {
     assert.equal(parsed.rows[0]!.engineYearFrom, 2001);
   });
 
+  it('reads a make with a diaeresis, which the old character class dropped', () => {
+    const parsed = parseAte(
+      onPage(
+        [
+          ' CITROËN - C3 I (SC_) 04/10→09/13',
+          '          Bremstrommel',
+          '1.4                       54 04/10→09/13            03.0137-0445.2 650445 Ø 294 x 47',
+        ].join('\n'),
+      ),
+    );
+    assert.equal(parsed.unmatchedHeaders.length, 0);
+    assert.equal(parsed.rows[0]!.brand, 'CITROËN');
+    assert.equal(parsed.rows[0]!.model, 'C3 I');
+  });
+
+  it('refuses a header-shaped line it cannot read, instead of giving its rows to the model above', () => {
+    // An en dash where the catalogue prints a hyphen: the header does not parse, and
+    // silently filing these rows under BMW is the failure this guard exists to stop.
+    const parsed = parseAte(
+      onPage(
+        [
+          ' BMW - 3 (E46) 04/98→12/05',
+          '          Bremstrommel',
+          ' CITROËN \u2013 C3 I (SC_) 04/10→09/13',
+          '1.4                       54 04/10→09/13            03.0137-0445.2 650445 Ø 294 x 47',
+        ].join('\n'),
+      ),
+    );
+    assert.equal(parsed.unmatchedHeaders.length, 1);
+    assert.match(parsed.unmatchedHeaders[0]!.line, /CITRO/);
+  });
+
   it('reports what it left out rather than dropping it silently', () => {
     const summary = summariseAte(parseAte(onPage(page)));
     assert.deepEqual(summary, {

@@ -9,7 +9,13 @@ import {
   resolveCamera,
   type CameraPresetCode,
 } from '@/lib/camera-presets';
-import { assetFileUrl, findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
+import {
+  assetFileUrl,
+  findVehicle,
+  loadAssetManifest,
+  lodFor,
+  type AssetBounds,
+} from '@/lib/asset-manifest';
 
 declare global {
   interface Window {
@@ -666,7 +672,9 @@ export default function StudioViewer({ labels }: Props) {
          app ships itself resolves to /models. */
       const manifest = await loadAssetManifest().catch(() => null);
       const vehicle = manifest ? findVehicle(manifest, model) : undefined;
-      const lodEntry = vehicle ? lodFor(vehicle, (effLod === 0 || effLod === 1 ? effLod : 2) as 0 | 1 | 2) : undefined;
+      const lodEntry = vehicle
+        ? lodFor(vehicle, (effLod === 0 || effLod === 1 ? effLod : 2) as 0 | 1 | 2)
+        : undefined;
       const url = lodEntry
         ? assetFileUrl(manifest, lodEntry.file)
         : `/models/${model}.${LOD_NAMES[effLod]}.glb`;

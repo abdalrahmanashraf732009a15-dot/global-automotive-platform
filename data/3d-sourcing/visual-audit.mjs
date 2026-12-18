@@ -18,18 +18,41 @@ fs.mkdirSync('glb/reject', { recursive: true });
 const done = [];
 for (const [id, reason] of REJ) {
   const m = state.models[id];
-  if (!m || m.status !== 'accepted') { done.push([id, 'skip']); continue; }
+  if (!m || m.status !== 'accepted') {
+    done.push([id, 'skip']);
+    continue;
+  }
   const uid = m.chosen.uid;
   m.rejected = m.rejected || [];
   m.rejected.push({ uid, name: m.chosen.name, reason, tris: m.chosen.tris });
-  m.tried = m.tried || []; if (!m.tried.includes(uid)) m.tried.push(uid);
+  m.tried = m.tried || [];
+  if (!m.tried.includes(uid)) m.tried.push(uid);
   state.rejectLog = state.rejectLog || [];
-  state.rejectLog.push({ car: m.car, slot: m.id, name: m.chosen.name, reason, weight: false, at: new Date().toISOString() });
-  for (const lod of ['high', 'medium', 'low']) fs.rmSync(`models/${id}.${lod}.glb`, { force: true });
-  if (fs.existsSync(`glb/keep/${uid}.glb`)) fs.renameSync(`glb/keep/${uid}.glb`, `glb/reject/${uid}.glb`);
-  m.status = 'pending'; delete m.chosen; delete m.full; delete m.lods; m.renders = false;
+  state.rejectLog.push({
+    car: m.car,
+    slot: m.id,
+    name: m.chosen.name,
+    reason,
+    weight: false,
+    at: new Date().toISOString(),
+  });
+  for (const lod of ['high', 'medium', 'low'])
+    fs.rmSync(`models/${id}.${lod}.glb`, { force: true });
+  if (fs.existsSync(`glb/keep/${uid}.glb`))
+    fs.renameSync(`glb/keep/${uid}.glb`, `glb/reject/${uid}.glb`);
+  m.status = 'pending';
+  delete m.chosen;
+  delete m.full;
+  delete m.lods;
+  m.renders = false;
   done.push([id, 'rejected->pending']);
 }
 fs.writeFileSync('state.json', JSON.stringify(state, null, 1));
 const acc = Object.values(state.models).filter((m) => m.status === 'accepted').length;
-console.log(JSON.stringify({ done, accepted: acc, pending: Object.values(state.models).filter((m) => m.status === 'pending').length }));
+console.log(
+  JSON.stringify({
+    done,
+    accepted: acc,
+    pending: Object.values(state.models).filter((m) => m.status === 'pending').length,
+  }),
+);

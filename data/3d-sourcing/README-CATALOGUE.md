@@ -4,18 +4,18 @@ Everything here is produced by the sourcing pipeline in `tools/` and is meant to
 
 ## The files
 
-| file | what it is |
-|---|---|
-| `catalogue-manifest.json` | The deliverable. One entry per accepted model: car, make, tier, generation, years, licence, attribution, source URL, sha256, render paths, and three LOD files with their own sha256, triangle counts, mesh node roles, bounds and anchors. |
-| `renders/<id>_hero.jpg` | The studio render of the actual downloaded GLB (1600x1000, Poly Haven studio HDRI, contact shadow, reflective floor). This is the image the grid shows. |
-| `renders/<id>_inside.jpg` | The cabin shot through the glass, the proof for the interior rule. |
-| `not-found.json` / `not-found.md` | Every car or generation that produced no compliant model, with the reason and the model pages reviewed. |
-| `stats.json` | Counts: cars, slots, candidates screened, pass rate, seconds per model. |
-| `report.json` | Accepted and rejected per marque, rejection reasons, licence table. |
-| `throttle-observations.md` | What the Sketchfab download endpoint does under load, with the evidence. |
-| `state.json` | The resumable state: every car, every generation slot, every candidate, every rejection. |
-| `cars.json` | The target list: 500 cars plus the pre-2010 enthusiast tier, with the Egypt demand rank where one exists. |
-| `tools/` | The pipeline: `pipeline.mjs` (search, download, verify, render), `lods.mjs`, `fixscale.mjs`, `manifest.mjs`, `render/`. |
+| file                              | what it is                                                                                                                                                                                                                                  |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `catalogue-manifest.json`         | The deliverable. One entry per accepted model: car, make, tier, generation, years, licence, attribution, source URL, sha256, render paths, and three LOD files with their own sha256, triangle counts, mesh node roles, bounds and anchors. |
+| `renders/<id>_hero.jpg`           | The studio render of the actual downloaded GLB (1600x1000, Poly Haven studio HDRI, contact shadow, reflective floor). This is the image the grid shows.                                                                                     |
+| `renders/<id>_inside.jpg`         | The cabin shot through the glass, the proof for the interior rule.                                                                                                                                                                          |
+| `not-found.json` / `not-found.md` | Every car or generation that produced no compliant model, with the reason and the model pages reviewed.                                                                                                                                     |
+| `stats.json`                      | Counts: cars, slots, candidates screened, pass rate, seconds per model.                                                                                                                                                                     |
+| `report.json`                     | Accepted and rejected per marque, rejection reasons, licence table.                                                                                                                                                                         |
+| `throttle-observations.md`        | What the Sketchfab download endpoint does under load, with the evidence.                                                                                                                                                                    |
+| `state.json`                      | The resumable state: every car, every generation slot, every candidate, every rejection.                                                                                                                                                    |
+| `cars.json`                       | The target list: 500 cars plus the pre-2010 enthusiast tier, with the Egypt demand rank where one exists.                                                                                                                                   |
+| `tools/`                          | The pipeline: `pipeline.mjs` (search, download, verify, render), `lods.mjs`, `fixscale.mjs`, `manifest.mjs`, `render/`.                                                                                                                     |
 
 ## The contract the studio reads
 

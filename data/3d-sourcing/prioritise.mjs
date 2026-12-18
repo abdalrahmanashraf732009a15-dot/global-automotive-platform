@@ -1,7 +1,11 @@
 // Egypt-first ordering for the download queue: the ranked Egypt demand list decides who goes first.
 import fs from 'node:fs';
 const egypt = JSON.parse(fs.readFileSync('/home/sandbox/work/3d/egypt-demand.json', 'utf8')).models;
-const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const norm = (s) =>
+  String(s || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
 const egRank = new Map();
 for (const m of egypt) {
   const key = `${norm(m.make)}|${norm(m.model)}`;
@@ -26,6 +30,17 @@ for (const m of Object.values(state.models)) {
 fs.writeFileSync('/home/sandbox/work/3d/state.json', JSON.stringify(state));
 const cars = JSON.parse(fs.readFileSync('/home/sandbox/work/3d/cars.json', 'utf8'));
 let carMatch = 0;
-for (const c of cars) { const r = lookup(c.car); c.egyptRank = r; if (r) carMatch++; }
+for (const c of cars) {
+  const r = lookup(c.car);
+  c.egyptRank = r;
+  if (r) carMatch++;
+}
 fs.writeFileSync('/home/sandbox/work/3d/cars.json', JSON.stringify(cars, null, 1));
-console.log(JSON.stringify({ egypt_rows: egypt.length, models_matched: matched, cars_matched: carMatch, cars: cars.length }));
+console.log(
+  JSON.stringify({
+    egypt_rows: egypt.length,
+    models_matched: matched,
+    cars_matched: carMatch,
+    cars: cars.length,
+  }),
+);

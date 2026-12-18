@@ -4,7 +4,11 @@ import fs from 'node:fs';
 import { metrics } from './integrity.mjs';
 
 const [dir, listFile, lod, outfile] = process.argv.slice(2);
-const ids = fs.readFileSync(listFile, 'utf8').split('\n').map((s) => s.trim()).filter(Boolean);
+const ids = fs
+  .readFileSync(listFile, 'utf8')
+  .split('\n')
+  .map((s) => s.trim())
+  .filter(Boolean);
 const rows = [];
 for (const id of ids) {
   const file = `${dir}/${id}.${lod}.glb`;
@@ -27,5 +31,12 @@ for (const id of ids) {
 }
 if (outfile) fs.writeFileSync(outfile, JSON.stringify(rows, null, 1));
 const failed = rows.filter((r) => !r.pass);
-console.log(JSON.stringify({ lod, checked: rows.length, pass: rows.length - failed.length, fail: failed.length,
-  failedIds: failed.map((r) => ({ id: r.id, fails: r.fails, boxHulls: r.boxHulls ?? [] })) }));
+console.log(
+  JSON.stringify({
+    lod,
+    checked: rows.length,
+    pass: rows.length - failed.length,
+    fail: failed.length,
+    failedIds: failed.map((r) => ({ id: r.id, fails: r.fails, boxHulls: r.boxHulls ?? [] })),
+  }),
+);

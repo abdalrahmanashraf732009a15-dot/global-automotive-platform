@@ -5,7 +5,8 @@ const ROOT = '/home/sandbox/work/3d';
 const s = JSON.parse(fs.readFileSync(`${ROOT}/state.json`, 'utf8'));
 const cars = JSON.parse(fs.readFileSync(`${ROOT}/cars.json`, 'utf8'));
 const byId = new Map(cars.map((c) => [c.id, c]));
-const searchUrl = (car) => `https://sketchfab.com/search?type=models&q=${encodeURIComponent(car)}&downloadable=true&sort_by=-likeCount`;
+const searchUrl = (car) =>
+  `https://sketchfab.com/search?type=models&q=${encodeURIComponent(car)}&downloadable=true&sort_by=-likeCount`;
 
 const bucket = (r) => {
   if (/generation ambiguous/i.test(r)) return 'no model year or generation code on the source page';
@@ -18,7 +19,8 @@ const bucket = (r) => {
   if (/low-poly|triangles/i.test(r)) return 'too low-poly to look real';
   if (/livery|sponsor|decal/i.test(r)) return 'livery, sponsor marks or race car';
   if (/race|dtm/i.test(r)) return 'race car, not the stock car';
-  if (/modified|variant|performance/i.test(r)) return 'modified or performance variant, not the stock car';
+  if (/modified|variant|performance/i.test(r))
+    return 'modified or performance variant, not the stock car';
   if (/download|rate|no glb/i.test(r)) return 'download failed or no glb archive';
   if (/photogrammetr|scan|rusty/i.test(r)) return 'scan or non-stock subject';
   return 'other';
@@ -53,18 +55,33 @@ for (const c of Object.values(s.cars)) {
   if (!cands.length) reason = 'no free, licence-passing, name-matching model on Sketchfab';
   else if (!pool.textured) reason = 'every candidate is geometry only (no textures)';
   else if (!pool.dated) reason = 'every candidate is undated, so its generation cannot be verified';
-  else if (!examined) reason = `candidate filtered before any download (${pool.textured} textured, ${pool.dated} dated, ${pool.underCap} under the cap)`;
+  else if (!examined)
+    reason = `candidate filtered before any download (${pool.textured} textured, ${pool.dated} dated, ${pool.underCap} under the cap)`;
   else reason = 'every candidate failed the four rules';
   rows.push({
-    car: c.car, id: c.id, tier: c.tier, rank: car.rank || null, egyptRank: car.egyptRank || null,
-    status: 'not found', reason, pool, examined, breakdown, sample, search: searchUrl(c.car),
+    car: c.car,
+    id: c.id,
+    tier: c.tier,
+    rank: car.rank || null,
+    egyptRank: car.egyptRank || null,
+    status: 'not found',
+    reason,
+    pool,
+    examined,
+    breakdown,
+    sample,
+    search: searchUrl(c.car),
   });
 }
 rows.sort((a, b) => (a.rank || 9999) - (b.rank || 9999));
 fs.writeFileSync(`${ROOT}/not-found.json`, JSON.stringify(rows, null, 1));
 
 const acc = Object.values(s.models).filter((m) => m.status === 'accepted').length;
-const carsAcc = new Set(Object.values(s.models).filter((m) => m.status === 'accepted').map((m) => m.carId)).size;
+const carsAcc = new Set(
+  Object.values(s.models)
+    .filter((m) => m.status === 'accepted')
+    .map((m) => m.carId),
+).size;
 const pendingSlots = Object.values(s.models).filter((m) => m.status === 'pending').length;
 let md = `# 3D catalogue: not found\n\n`;
 md += `${acc} models accepted across ${carsAcc} cars. ${rows.length} cars are closed with no accepted model (nothing left to try); ${pendingSlots} slots are still open on other cars.\n\n`;

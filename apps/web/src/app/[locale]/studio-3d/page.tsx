@@ -80,11 +80,7 @@ export async function generateMetadata({
   return { title: '3D configurator', robots: { index: false, follow: false } };
 }
 
-export default async function Studio3DPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function Studio3DPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   return (

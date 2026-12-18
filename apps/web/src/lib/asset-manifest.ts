@@ -26,6 +26,10 @@ export interface AssetBounds {
 
 export interface AssetLod {
   level: 0 | 1 | 2;
+  /* Set when the file this entry points at is not the one the catalogue build
+     vouches for, e.g. a rebuilt LOD that has not been published yet: the site is
+     still serving the previous bytes. The studio must not load it. */
+  unavailable?: boolean;
   file: string;
   bytes: number;
   triangles: number;
@@ -205,11 +209,18 @@ export function findVehicle(manifest: AssetManifest, id: string): VehicleAsset |
   return a && a.kind === 'vehicle' ? a : undefined;
 }
 
-/** The LOD to load for a level; falls back to the closest level that exists. */
+/**
+ * The LOD to load for a level; falls back to the closest level that exists.
+ * Entries flagged `unavailable` are skipped: their file on the host is not the
+ * one this build vouches for, so loading it would put a broken mesh on screen.
+ * When nothing is flagged the order is exactly as before.
+ */
 export function lodFor(asset: VehicleAsset, level: 0 | 1 | 2): AssetLod {
-  const exact = asset.lods.find((l) => l.level === level);
+  const usable = asset.lods.filter((l) => !l.unavailable);
+  const pool = usable.length ? usable : asset.lods;
+  const exact = pool.find((l) => l.level === level);
   if (exact) return exact;
-  const sorted = [...asset.lods].sort(
+  const sorted = [...pool].sort(
     (a, b) => Math.abs(a.level - level) - Math.abs(b.level - level),
   );
   return sorted[0];

@@ -178,14 +178,29 @@ for (const file of files) {
   }
 }
 
-/* Catalogue models ship from the dataset repo, not from public/models, so their
-   geometry is recorded beside this script and merged here. Keeping it in the
-   generator's output means `node gen-asset-manifest.mjs` stays deterministic:
-   CI regenerates the manifest and expects no diff. */
-const CATALOGUE = new URL('./catalogue-lods.json', import.meta.url);
+/* Catalogue models ship from the dataset repo, not from public/models. Their entries are
+   derived from the catalogue itself (`src/data/catalogue-3d.json`) rather than kept in a
+   second copy here: one source of truth means a model that is not in the catalogue, such
+   as a rejected candidate, cannot appear in the runtime manifest by any route. */
+const CATALOGUE = new URL('../src/data/catalogue-3d.json', import.meta.url);
 let catalogueAssets = [];
 try {
-  catalogueAssets = JSON.parse(readFileSync(CATALOGUE, 'utf8')).assets ?? [];
+  const catalogue = JSON.parse(readFileSync(CATALOGUE, 'utf8'));
+  catalogueAssets = (catalogue.assets ?? []).map((a) => ({
+    id: a.id,
+    kind: 'vehicle',
+    lods: (a.lods ?? []).map((l) => ({
+      level: l.level,
+      file: l.url ?? `${catalogue.baseUrl ?? ''}${l.file}`,
+      bytes: l.bytes,
+      triangles: l.triangles,
+      primitives: l.primitives,
+      nodes: l.nodes,
+      bounds: l.bounds,
+      anchors: l.anchors,
+      ...(l.unavailable === true ? { unavailable: true } : {}),
+    })),
+  }));
 } catch {
   catalogueAssets = [];
 }

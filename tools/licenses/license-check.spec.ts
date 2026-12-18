@@ -110,7 +110,10 @@ test('every record in the licence tables names a type its scope allows', () => {
   for (const file of ['3d-models.json', 'fonts.json', 'images.json']) {
     const table = JSON.parse(readFileSync(join(ROOT, 'docs/licenses', file), 'utf8'));
     for (const asset of table.assets ?? []) {
-      const verdict = checkLicenseType(asset.licenseType, scopeOfFiles(asset.files));
+      /* `remoteFiles` scope a record the repository does not host (the catalogue serves its
+         models from a dataset repo) without claiming they are on disk. */
+      const scope = scopeOfFiles([...(asset.files ?? []), ...(asset.remoteFiles ?? [])]);
+      const verdict = checkLicenseType(asset.licenseType, scope);
       assert.equal(verdict.ok, true, `${file} ${asset.id}: ${verdict.reason}`);
     }
   }

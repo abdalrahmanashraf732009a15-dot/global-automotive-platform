@@ -55,7 +55,13 @@ for (const t of TABLES) {
   const tableName = relative(ROOT, t);
   for (const a of table.assets ?? []) {
     recordsChecked++;
-    const verdict = checkLicenseType(a.licenseType, scopeOfFiles(a.files));
+    /* A record may list files the repository does not hold: the catalogue serves its models
+       from a dataset repo, so those names are `remoteFiles` — they decide the scope (a model
+       is not a picture) but they are not on disk to stat. */
+    const verdict = checkLicenseType(
+      a.licenseType,
+      scopeOfFiles([...(a.files ?? []), ...(a.remoteFiles ?? [])]),
+    );
     if (!verdict.ok) licenceProblems.push(`${tableName} ${a.id}: ${verdict.reason}`);
     for (const f of a.files ?? []) listed.set(f, a.id);
   }

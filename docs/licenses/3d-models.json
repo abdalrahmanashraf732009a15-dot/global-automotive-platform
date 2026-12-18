@@ -1,5 +1,5 @@
 {
-  "note": "Licence records for 3D assets used in the Stage 02 spike. Only CC0, CC-BY or self-made assets are allowed. Retrieved through the Sketchfab API on 2026-12-03; licence text taken from the license.txt inside each download and from the model page API field.",
+  "note": "Licence records for every 3D asset the studio serves. The 101 catalogue cars are generated from apps/web/src/data/catalogue-3d.json by `node apps/web/scripts/gen-model-credits.mjs` (order 073); the studio's own models, wheels, HDRIs, fonts and the sketchfab spares are hand-recorded and preserved. Allowed types are CC0, CC-BY and CC-BY-SA (tools/licenses/license-policy-3d.json).",
   "assets": [
     {
       "id": "coupe",
@@ -325,6 +325,2026 @@
       "sha256": "7422d25be3456006ae7b9f172a8e17abf4ba20e5a127364f944a2c3786ef0128",
       "files": [],
       "notes": "Sourced and gated by scripts/models/run-batch.mjs (WP60). The generation window stays open until the model is attached to a catalogue row. REMOVED 2026-12-17: owner rejected as not realistic; GLB deleted from the repo, record retained."
+    },
+    {
+      "id": "chevrolet-silverado--new",
+      "title": "2020 Chevrolet Silverado 1500 RST",
+      "author": "ddiaz-design",
+      "authorUrl": "https://sketchfab.com/ddiaz-design",
+      "sourceUrl": "https://sketchfab.com/models/6a0be94fec824513bffe48df57d0b17a",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2020 Chevrolet Silverado 1500 RST\" (https://sketchfab.com/models/6a0be94fec824513bffe48df57d0b17a) by ddiaz-design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "chevrolet-silverado--new.high.glb",
+        "chevrolet-silverado--new.medium.glb",
+        "chevrolet-silverado--new.low.glb",
+        "chevrolet-silverado--new.full.glb"
+      ],
+      "sha256": "994cccbe8432e1402257b8845ce3910294fb7e94c31e2d3ca220ae140ecfd600"
+    },
+    {
+      "id": "chevrolet-silverado--old",
+      "title": "free_2010_chevrolet_silverado_z71_4x4",
+      "author": "watsonmalik459",
+      "authorUrl": "https://sketchfab.com/watsonmalik459",
+      "sourceUrl": "https://sketchfab.com/models/148de42d1db64a3db068fdf1c911d00a",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"free_2010_chevrolet_silverado_z71_4x4\" (https://sketchfab.com/models/148de42d1db64a3db068fdf1c911d00a) by watsonmalik459, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "chevrolet-silverado--old.high.glb",
+        "chevrolet-silverado--old.medium.glb",
+        "chevrolet-silverado--old.low.glb",
+        "chevrolet-silverado--old.full.glb"
+      ],
+      "sha256": "3611267681b0d8ca10ef25a17c27df0de9fb1781d736c39fa65221c1a7c371b0"
+    },
+    {
+      "id": "hyundai-tucson--new",
+      "title": "2025 Hyundai Tucson Plug- In Hybrid",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2025 Hyundai Tucson Plug- In Hybrid\" (https://sketchfab.com/models/d475600c7ede4ff1ad2c2e7315c869b8) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "hyundai-tucson--new.high.glb",
+        "hyundai-tucson--new.medium.glb",
+        "hyundai-tucson--new.low.glb",
+        "hyundai-tucson--new.full.glb"
+      ],
+      "sha256": "47a5677dd719134b7c4f0584640cdf3d66924e622449965ecd29c482bda17ae3"
+    },
+    {
+      "id": "toyota-camry--new",
+      "title": "Toyota Camry 2020",
+      "author": "ItsDiyor",
+      "authorUrl": "https://sketchfab.com/ItsDiyor",
+      "sourceUrl": "https://sketchfab.com/models/236a5a6e2fa6420fbdf641f4800cd544",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Toyota Camry 2020\" (https://sketchfab.com/models/236a5a6e2fa6420fbdf641f4800cd544) by ItsDiyor, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "toyota-camry--new.high.glb",
+        "toyota-camry--new.medium.glb",
+        "toyota-camry--new.low.glb",
+        "toyota-camry--new.full.glb"
+      ],
+      "sha256": "ceef98b58fc0a202fc8b195ddfa6811f948584e29481cfcc703e9a2512c75be0"
+    },
+    {
+      "id": "toyota-hilux--single",
+      "title": "Toyota Hilux 2022 (Left Hand drive)",
+      "author": "julianbarretoramirez19",
+      "authorUrl": "https://sketchfab.com/julianbarretoramirez19",
+      "sourceUrl": "https://sketchfab.com/models/09bfce9141874544adf34f1792bf7202",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Toyota Hilux 2022 (Left Hand drive)\" (https://sketchfab.com/models/09bfce9141874544adf34f1792bf7202) by julianbarretoramirez19, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "toyota-hilux--single.high.glb",
+        "toyota-hilux--single.medium.glb",
+        "toyota-hilux--single.low.glb",
+        "toyota-hilux--single.full.glb"
+      ],
+      "sha256": "1b6abd01d7681381c71a1fd2090c1574d7a0b1274944a0dde0eac766cf1da520"
+    },
+    {
+      "id": "tesla-model-3--single",
+      "title": "Tesla model 3",
+      "author": "dannzjs",
+      "authorUrl": "https://sketchfab.com/dannzjs",
+      "sourceUrl": "https://sketchfab.com/models/5af35a4772f240039a6e58c58998555b",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Tesla model 3\" (https://sketchfab.com/models/5af35a4772f240039a6e58c58998555b) by dannzjs, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "tesla-model-3--single.high.glb",
+        "tesla-model-3--single.medium.glb",
+        "tesla-model-3--single.low.glb",
+        "tesla-model-3--single.full.glb"
+      ],
+      "sha256": "6b4db635cdcd2d87551f3f56da7246d7d66f96455f430c37e131a32761f9c0fa"
+    },
+    {
+      "id": "volkswagen-passat--new",
+      "title": "Volkswagen Passat (2022)",
+      "author": "geyges",
+      "authorUrl": "https://sketchfab.com/geyges",
+      "sourceUrl": "https://sketchfab.com/models/5a3398aea23a4beaa60e228738f525e8",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Volkswagen Passat (2022)\" (https://sketchfab.com/models/5a3398aea23a4beaa60e228738f525e8) by geyges, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "volkswagen-passat--new.high.glb",
+        "volkswagen-passat--new.medium.glb",
+        "volkswagen-passat--new.low.glb",
+        "volkswagen-passat--new.full.glb"
+      ],
+      "sha256": "715b89bbb09048be0838d116c42e43de177ac06e17802835c7410164b6f1db30"
+    },
+    {
+      "id": "volkswagen-polo--old",
+      "title": "2016 Volkswagen Polo",
+      "author": "BHP3D",
+      "authorUrl": "https://sketchfab.com/BHP3D",
+      "sourceUrl": "https://sketchfab.com/models/bab77902c638427bb85e68b6762a481f",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2016 Volkswagen Polo\" (https://sketchfab.com/models/bab77902c638427bb85e68b6762a481f) by BHP3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "volkswagen-polo--old.high.glb",
+        "volkswagen-polo--old.medium.glb",
+        "volkswagen-polo--old.low.glb",
+        "volkswagen-polo--old.full.glb"
+      ],
+      "sha256": "4ba71631e4c6328c1422c0ceff4b664d7bddd5ce64d1658b15405ec2fc2abeb1"
+    },
+    {
+      "id": "bmw-x3--old",
+      "title": "2020 BMW X3",
+      "author": "tonielpro520",
+      "authorUrl": "https://sketchfab.com/tonielpro520",
+      "sourceUrl": "https://sketchfab.com/models/5142078aebec406688e19401985050ec",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2020 BMW X3\" (https://sketchfab.com/models/5142078aebec406688e19401985050ec) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "bmw-x3--old.high.glb",
+        "bmw-x3--old.medium.glb",
+        "bmw-x3--old.low.glb",
+        "bmw-x3--old.full.glb"
+      ],
+      "sha256": "8dcdf4ce3fcd628824c8041a413242e5fbd8bb567e155c1c9f8e198e738a9026"
+    },
+    {
+      "id": "dacia-duster--new",
+      "title": "Dacia Duster 2021-ITA Scene1",
+      "author": "playmode280513",
+      "authorUrl": "https://sketchfab.com/playmode280513",
+      "sourceUrl": "https://sketchfab.com/models/a39e5e2fe34f45399e080f1491162898",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Dacia Duster 2021-ITA Scene1\" (https://sketchfab.com/models/a39e5e2fe34f45399e080f1491162898) by playmode280513, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "dacia-duster--new.high.glb",
+        "dacia-duster--new.medium.glb",
+        "dacia-duster--new.low.glb",
+        "dacia-duster--new.full.glb"
+      ],
+      "sha256": "ec1abaea8142aa86991fd260c2b634a88a1cb01d6399f3455c47f8c41d61a141"
+    },
+    {
+      "id": "skoda-octavia--new",
+      "title": "2019 Skoda Octavia TSI 280",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/a9be7fdcc7e645489db7a34fb6e1c3d0",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2019 Skoda Octavia TSI 280\" (https://sketchfab.com/models/a9be7fdcc7e645489db7a34fb6e1c3d0) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "skoda-octavia--new.high.glb",
+        "skoda-octavia--new.medium.glb",
+        "skoda-octavia--new.low.glb",
+        "skoda-octavia--new.full.glb"
+      ],
+      "sha256": "fa6de71689b605e3fc370bad73488b768cf82c72b1bb0d55e58207368c32e5ff"
+    },
+    {
+      "id": "volkswagen-id-4--single",
+      "title": "Volkswagen ID.4 2021",
+      "author": "ItsDiyor",
+      "authorUrl": "https://sketchfab.com/ItsDiyor",
+      "sourceUrl": "https://sketchfab.com/models/502c1a0c911b4dfbaae57a7b25ec890f",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Volkswagen ID.4 2021\" (https://sketchfab.com/models/502c1a0c911b4dfbaae57a7b25ec890f) by ItsDiyor, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "volkswagen-id-4--single.high.glb",
+        "volkswagen-id-4--single.medium.glb",
+        "volkswagen-id-4--single.low.glb",
+        "volkswagen-id-4--single.full.glb"
+      ],
+      "sha256": "3883edb9c6cf8831063e4ae1fd639f1d54bc2ee84aa407d0ad21936cb9f06b7c"
+    },
+    {
+      "id": "byd-seagull--single",
+      "title": "BYD Seagull (2025)",
+      "author": "MimmoLagonigro",
+      "authorUrl": "https://sketchfab.com/MimmoLagonigro",
+      "sourceUrl": "https://sketchfab.com/models/a215ce29514d4730891f12baf24f36fe",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"BYD Seagull (2025)\" (https://sketchfab.com/models/a215ce29514d4730891f12baf24f36fe) by MimmoLagonigro, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "byd-seagull--single.high.glb",
+        "byd-seagull--single.medium.glb",
+        "byd-seagull--single.low.glb",
+        "byd-seagull--single.full.glb"
+      ],
+      "sha256": "55e918bfa590e400169d36e7fdc9ce4998a4330ee0e995b0fbb1a338b83b1163"
+    },
+    {
+      "id": "byd-seal--single",
+      "title": "2025 BYD Seal 6 DM-i Touring",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/6b03726721fe443e82cbddf048880fa2",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2025 BYD Seal 6 DM-i Touring\" (https://sketchfab.com/models/6b03726721fe443e82cbddf048880fa2) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "byd-seal--single.high.glb",
+        "byd-seal--single.medium.glb",
+        "byd-seal--single.low.glb",
+        "byd-seal--single.full.glb"
+      ],
+      "sha256": "9972a737eefae9f86ed7a3a15e821e7944ad86bf6d1d149d1f78f43a9c9a9239"
+    },
+    {
+      "id": "toyota-c-hr--single",
+      "title": "Toyota Chr 2024",
+      "author": "teenlin3",
+      "authorUrl": "https://sketchfab.com/teenlin3",
+      "sourceUrl": "https://sketchfab.com/models/4e4f64fb6e7d432f84344bea83238f1d",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Toyota Chr 2024\" (https://sketchfab.com/models/4e4f64fb6e7d432f84344bea83238f1d) by teenlin3, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "toyota-c-hr--single.high.glb",
+        "toyota-c-hr--single.medium.glb",
+        "toyota-c-hr--single.low.glb",
+        "toyota-c-hr--single.full.glb"
+      ],
+      "sha256": "d963148f7987294b340020cd58a8378c76665cc67b2aeeee0de9576a508f63e6"
+    },
+    {
+      "id": "honda-jazz--single",
+      "title": "Honda Jazz 2016",
+      "author": "playmode280513",
+      "authorUrl": "https://sketchfab.com/playmode280513",
+      "sourceUrl": "https://sketchfab.com/models/795c9d1e12d9410c83caf0301271febc",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Honda Jazz 2016\" (https://sketchfab.com/models/795c9d1e12d9410c83caf0301271febc) by playmode280513, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "honda-jazz--single.high.glb",
+        "honda-jazz--single.medium.glb",
+        "honda-jazz--single.low.glb",
+        "honda-jazz--single.full.glb"
+      ],
+      "sha256": "9b56fb0c999b7ccd2c4a7195ab06c369973d913ce4ebd44846562cf3d0fd4c8d"
+    },
+    {
+      "id": "chevrolet-onix--old",
+      "title": "Chevrolet Onix sedan 2012",
+      "author": "teenlin3",
+      "authorUrl": "https://sketchfab.com/teenlin3",
+      "sourceUrl": "https://sketchfab.com/models/1a535cb0e42a4009bd704e79e9fb6b87",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Chevrolet Onix sedan 2012\" (https://sketchfab.com/models/1a535cb0e42a4009bd704e79e9fb6b87) by teenlin3, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "chevrolet-onix--old.high.glb",
+        "chevrolet-onix--old.medium.glb",
+        "chevrolet-onix--old.low.glb",
+        "chevrolet-onix--old.full.glb"
+      ],
+      "sha256": "9087a135e9e65d1f1b79b586d6b361efca31077c31d585604fee6f5e332a1ee6"
+    },
+    {
+      "id": "chevrolet-onix--new",
+      "title": "Chevrolet Onix 2024",
+      "author": "Uzbek3D",
+      "authorUrl": "https://sketchfab.com/Uzbek3D",
+      "sourceUrl": "https://sketchfab.com/models/bcc8987606db4088b039e55fe70fa379",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Chevrolet Onix 2024\" (https://sketchfab.com/models/bcc8987606db4088b039e55fe70fa379) by Uzbek3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "chevrolet-onix--new.high.glb",
+        "chevrolet-onix--new.medium.glb",
+        "chevrolet-onix--new.low.glb",
+        "chevrolet-onix--new.full.glb"
+      ],
+      "sha256": "33593d2157438e85b04130b4cf9d6b9a7b74516d47289142c3884936cc3f9847"
+    },
+    {
+      "id": "toyota-fortuner--old",
+      "title": "2013 Toyota Fortuner",
+      "author": "Tyler_Dave",
+      "authorUrl": "https://sketchfab.com/Tyler_Dave",
+      "sourceUrl": "https://sketchfab.com/models/36ce3020b059457fa0b20fd45e0db8ae",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2013 Toyota Fortuner\" (https://sketchfab.com/models/36ce3020b059457fa0b20fd45e0db8ae) by Tyler_Dave, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "toyota-fortuner--old.high.glb",
+        "toyota-fortuner--old.medium.glb",
+        "toyota-fortuner--old.low.glb",
+        "toyota-fortuner--old.full.glb"
+      ],
+      "sha256": "30c041baf652134754bca137a7d79593a862d643abf7b3f27c834520519713cd"
+    },
+    {
+      "id": "jeep-grand-cherokee--old-a",
+      "title": "2009 Jeep Grand Cherokee SRT-8",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/e248793739cd407498937b9a4c10200d",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2009 Jeep Grand Cherokee SRT-8\" (https://sketchfab.com/models/e248793739cd407498937b9a4c10200d) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "jeep-grand-cherokee--old-a.high.glb",
+        "jeep-grand-cherokee--old-a.medium.glb",
+        "jeep-grand-cherokee--old-a.low.glb",
+        "jeep-grand-cherokee--old-a.full.glb"
+      ],
+      "sha256": "5b01fe51af7af11eaa9267397b34d21acbdab1d5f3df3556c98cf1cc5afe3725"
+    },
+    {
+      "id": "citroen-c3--new",
+      "title": "2025 Citroën C3",
+      "author": "tonielpro520",
+      "authorUrl": "https://sketchfab.com/tonielpro520",
+      "sourceUrl": "https://sketchfab.com/models/a3c6ca57f0294992be496d7c62e120fa",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2025 Citroën C3\" (https://sketchfab.com/models/a3c6ca57f0294992be496d7c62e120fa) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "citroen-c3--new.high.glb",
+        "citroen-c3--new.medium.glb",
+        "citroen-c3--new.low.glb",
+        "citroen-c3--new.full.glb"
+      ],
+      "sha256": "0e6e52876672569e9bc764ffc2365113369cda82d3caead434af7140d31528d7"
+    },
+    {
+      "id": "wuling-hongguang--old",
+      "title": "Wuling Hongguang S 2015",
+      "author": "playmode280513",
+      "authorUrl": "https://sketchfab.com/playmode280513",
+      "sourceUrl": "https://sketchfab.com/models/4929f48478de465bb78e0fbdf4591735",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Wuling Hongguang S 2015\" (https://sketchfab.com/models/4929f48478de465bb78e0fbdf4591735) by playmode280513, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "wuling-hongguang--old.high.glb",
+        "wuling-hongguang--old.medium.glb",
+        "wuling-hongguang--old.low.glb",
+        "wuling-hongguang--old.full.glb"
+      ],
+      "sha256": "bb75d7805cc425301b456f62be59ea9a152d786998e2ce28bee21078a8ba8e62"
+    },
+    {
+      "id": "ford-fiesta--single",
+      "title": "2014 Ford Fiesta ST",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/b75493742339401d9f4e557caad7e73d",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2014 Ford Fiesta ST\" (https://sketchfab.com/models/b75493742339401d9f4e557caad7e73d) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ford-fiesta--single.high.glb",
+        "ford-fiesta--single.medium.glb",
+        "ford-fiesta--single.low.glb",
+        "ford-fiesta--single.full.glb"
+      ],
+      "sha256": "692855c32427a7fd7fe5041476930f542a4ed6049e04e85525c2fb2e2e32bb4c"
+    },
+    {
+      "id": "jeep-wrangler--old",
+      "title": "2007 Jeep Wrangler Rubicon",
+      "author": "homicivan53",
+      "authorUrl": "https://sketchfab.com/homicivan53",
+      "sourceUrl": "https://sketchfab.com/models/e8ad5a9f0489416599c50781e08bf70c",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2007 Jeep Wrangler Rubicon\" (https://sketchfab.com/models/e8ad5a9f0489416599c50781e08bf70c) by homicivan53, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "jeep-wrangler--old.high.glb",
+        "jeep-wrangler--old.medium.glb",
+        "jeep-wrangler--old.low.glb",
+        "jeep-wrangler--old.full.glb"
+      ],
+      "sha256": "d1bb1964e6de1aa3f219e7bb227be5d1bd9a00e58d2f75cbb1fb441914e146ce"
+    },
+    {
+      "id": "jeep-wrangler--gen3",
+      "title": "2023-jeep-wrangler-rubicon-392-20th-anniversary",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/b2ed6d03b2944c35a19f55ba5dce8f82",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2023-jeep-wrangler-rubicon-392-20th-anniversary\" (https://sketchfab.com/models/b2ed6d03b2944c35a19f55ba5dce8f82) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "jeep-wrangler--gen3.high.glb",
+        "jeep-wrangler--gen3.medium.glb",
+        "jeep-wrangler--gen3.low.glb",
+        "jeep-wrangler--gen3.full.glb"
+      ],
+      "sha256": "e2ff8632608f7261794df8cfdcb96b7a8f4fe1c9ba267be13e36a71523079908"
+    },
+    {
+      "id": "proton-saga--old",
+      "title": "1985 Proton Saga",
+      "author": "zairiqzairiqpixarcarsbfdi",
+      "authorUrl": "https://sketchfab.com/zairiqzairiqpixarcarsbfdi",
+      "sourceUrl": "https://sketchfab.com/models/ef040eae5c8a4556bba71a698113a72f",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"1985 Proton Saga\" (https://sketchfab.com/models/ef040eae5c8a4556bba71a698113a72f) by zairiqzairiqpixarcarsbfdi, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "proton-saga--old.high.glb",
+        "proton-saga--old.medium.glb",
+        "proton-saga--old.low.glb",
+        "proton-saga--old.full.glb"
+      ],
+      "sha256": "08ca338dd8ba03448deaa9cf08f25e73eae42d88bc938ff5fe363383dce055bf"
+    },
+    {
+      "id": "proton-saga--new",
+      "title": "1992 Proton Saga Iswara",
+      "author": "zairiqzairiqpixarcarsbfdi",
+      "authorUrl": "https://sketchfab.com/zairiqzairiqpixarcarsbfdi",
+      "sourceUrl": "https://sketchfab.com/models/2dde0733acf9465dbc772c12c0d77e09",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"1992 Proton Saga Iswara\" (https://sketchfab.com/models/2dde0733acf9465dbc772c12c0d77e09) by zairiqzairiqpixarcarsbfdi, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "proton-saga--new.high.glb",
+        "proton-saga--new.medium.glb",
+        "proton-saga--new.low.glb",
+        "proton-saga--new.full.glb"
+      ],
+      "sha256": "77f586cd690f1b901febcbc5ea231f8055f20736c648ed7de2d658c88ea56518"
+    },
+    {
+      "id": "seat-ibiza--single-a",
+      "title": "Seat Ibiza MK3 Cupra 2006",
+      "author": "szymonpasterczyk",
+      "authorUrl": "https://sketchfab.com/szymonpasterczyk",
+      "sourceUrl": "https://sketchfab.com/models/9192eb32bbf9468fad06ac222f6ae61a",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Seat Ibiza MK3 Cupra 2006\" (https://sketchfab.com/models/9192eb32bbf9468fad06ac222f6ae61a) by szymonpasterczyk, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "seat-ibiza--single-a.high.glb",
+        "seat-ibiza--single-a.medium.glb",
+        "seat-ibiza--single-a.low.glb",
+        "seat-ibiza--single-a.full.glb"
+      ],
+      "sha256": "410bf0bb63fd864e7ef6c2a929ee36c5615d88aa3c8652bf15926bb7bd033caf"
+    },
+    {
+      "id": "subaru-legacy--single",
+      "title": "2014 Subaru Legacy",
+      "author": "teenlin3",
+      "authorUrl": "https://sketchfab.com/teenlin3",
+      "sourceUrl": "https://sketchfab.com/models/3eb8706eb5c84b08a8112221317bb75f",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2014 Subaru Legacy\" (https://sketchfab.com/models/3eb8706eb5c84b08a8112221317bb75f) by teenlin3, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "subaru-legacy--single.high.glb",
+        "subaru-legacy--single.medium.glb",
+        "subaru-legacy--single.low.glb",
+        "subaru-legacy--single.full.glb"
+      ],
+      "sha256": "d22656a8fe758fd99e82d8b46871e157a49b21f75c0d5238ea2687eda29ce1d2"
+    },
+    {
+      "id": "oldsmobile-cutlass--new",
+      "title": "1975 Oldsmobile Cutlass Sedan",
+      "author": "supercarmodels",
+      "authorUrl": "https://sketchfab.com/supercarmodels",
+      "sourceUrl": "https://sketchfab.com/models/b1c0aed2244f4f4a801d29412ecf3342",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"1975 Oldsmobile Cutlass Sedan\" (https://sketchfab.com/models/b1c0aed2244f4f4a801d29412ecf3342) by supercarmodels, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "oldsmobile-cutlass--new.high.glb",
+        "oldsmobile-cutlass--new.medium.glb",
+        "oldsmobile-cutlass--new.low.glb",
+        "oldsmobile-cutlass--new.full.glb"
+      ],
+      "sha256": "674c1873681477dbe8f23911a6960d7fce950a9a126b309355d065c5c82f4bc6"
+    },
+    {
+      "id": "porsche-718-cayman--single",
+      "title": "2020 Porsche 718 Cayman GT4",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/7e7c296ca6c24aab9b807d1c51d27922",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2020 Porsche 718 Cayman GT4\" (https://sketchfab.com/models/7e7c296ca6c24aab9b807d1c51d27922) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "porsche-718-cayman--single.high.glb",
+        "porsche-718-cayman--single.medium.glb",
+        "porsche-718-cayman--single.low.glb",
+        "porsche-718-cayman--single.full.glb"
+      ],
+      "sha256": "cb6e872957cf46d93711817d4928a1a3442d6b262c45acc4797c70fe823a852f"
+    },
+    {
+      "id": "porsche-panamera--old",
+      "title": "2010 Porsche Panamera Turbo",
+      "author": "adrianaflak09",
+      "authorUrl": "https://sketchfab.com/adrianaflak09",
+      "sourceUrl": "https://sketchfab.com/models/bf9186606d40493fb72274ff40f4269d",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2010 Porsche Panamera Turbo\" (https://sketchfab.com/models/bf9186606d40493fb72274ff40f4269d) by adrianaflak09, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "porsche-panamera--old.high.glb",
+        "porsche-panamera--old.medium.glb",
+        "porsche-panamera--old.low.glb",
+        "porsche-panamera--old.full.glb"
+      ],
+      "sha256": "3929a2b3658c3c24874087665383eb61a6462a4869d533b824f9010ddabc6463"
+    },
+    {
+      "id": "porsche-panamera--new",
+      "title": "2017 Porsche Panamera Turbo",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/e88ff109d5214519b856d3ccf6e88924",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2017 Porsche Panamera Turbo\" (https://sketchfab.com/models/e88ff109d5214519b856d3ccf6e88924) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "porsche-panamera--new.high.glb",
+        "porsche-panamera--new.medium.glb",
+        "porsche-panamera--new.low.glb",
+        "porsche-panamera--new.full.glb"
+      ],
+      "sha256": "ed8b9c3bc1c7ab9a93bf5eeb6d9b60e44086f7d074671c18d8af409883e0a348"
+    },
+    {
+      "id": "porsche-panamera--gen3",
+      "title": "2021 Porsche Panamera Turbo S Sport Turismo",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/721bc7fe884e403e8d40c06384f64cb7",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2021 Porsche Panamera Turbo S Sport Turismo\" (https://sketchfab.com/models/721bc7fe884e403e8d40c06384f64cb7) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "porsche-panamera--gen3.high.glb",
+        "porsche-panamera--gen3.medium.glb",
+        "porsche-panamera--gen3.low.glb",
+        "porsche-panamera--gen3.full.glb"
+      ],
+      "sha256": "9e3b3e9d4c412709f19767f39c774cdd5eda1fce642b9d4d755c8eb48a13c7cb"
+    },
+    {
+      "id": "porsche-cayenne--new",
+      "title": "2022 Porsche Cayenne Turbo GT",
+      "author": "homicivan53",
+      "authorUrl": "https://sketchfab.com/homicivan53",
+      "sourceUrl": "https://sketchfab.com/models/3f3fa4493ecc4826823f0cb27f638908",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2022 Porsche Cayenne Turbo GT\" (https://sketchfab.com/models/3f3fa4493ecc4826823f0cb27f638908) by homicivan53, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "porsche-cayenne--new.high.glb",
+        "porsche-cayenne--new.medium.glb",
+        "porsche-cayenne--new.low.glb",
+        "porsche-cayenne--new.full.glb"
+      ],
+      "sha256": "f40cbd9f29ca7a0598a9a9e76232accedfee49953d7ad6ae962da01f75318ac6"
+    },
+    {
+      "id": "porsche-cayenne--new-a",
+      "title": "2009 Porsche Cayenne Turbo S",
+      "author": "supercarmodels",
+      "authorUrl": "https://sketchfab.com/supercarmodels",
+      "sourceUrl": "https://sketchfab.com/models/09c6832d4e4447c8b3992d7c51adbd8c",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2009 Porsche Cayenne Turbo S\" (https://sketchfab.com/models/09c6832d4e4447c8b3992d7c51adbd8c) by supercarmodels, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "porsche-cayenne--new-a.high.glb",
+        "porsche-cayenne--new-a.medium.glb",
+        "porsche-cayenne--new-a.low.glb",
+        "porsche-cayenne--new-a.full.glb"
+      ],
+      "sha256": "630db9bc7d5756c8149d3b13bf4ec24b7d937d3e8c98b8a24f5d8d00e8f0261b"
+    },
+    {
+      "id": "porsche-macan--single",
+      "title": "2022 Porsche Macan GTS",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/fd100155ace34882bdfdea9f2ad9b1d4",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2022 Porsche Macan GTS\" (https://sketchfab.com/models/fd100155ace34882bdfdea9f2ad9b1d4) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "porsche-macan--single.high.glb",
+        "porsche-macan--single.medium.glb",
+        "porsche-macan--single.low.glb",
+        "porsche-macan--single.full.glb"
+      ],
+      "sha256": "aa881e2e4a9379e125d65551a21d10dde1b8e618f5cfafac90c5de0023601a37"
+    },
+    {
+      "id": "porsche-918-spyder--single",
+      "title": "2015 Porsche 918 Spyder",
+      "author": "supercarmodels",
+      "authorUrl": "https://sketchfab.com/supercarmodels",
+      "sourceUrl": "https://sketchfab.com/models/e98b813802aa4658a54953ca8fa0d604",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2015 Porsche 918 Spyder\" (https://sketchfab.com/models/e98b813802aa4658a54953ca8fa0d604) by supercarmodels, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "porsche-918-spyder--single.high.glb",
+        "porsche-918-spyder--single.medium.glb",
+        "porsche-918-spyder--single.low.glb",
+        "porsche-918-spyder--single.full.glb"
+      ],
+      "sha256": "9a2abec1d1bdf4f595508f81d3f02c6b6bb1eac5bf1c44d962aa239ccbbe83be"
+    },
+    {
+      "id": "porsche-carrera-gt--single",
+      "title": "2004_porsche_carrera_gt",
+      "author": "huntrixhalo",
+      "authorUrl": "https://sketchfab.com/huntrixhalo",
+      "sourceUrl": "https://sketchfab.com/models/14ec85ebd11a4411bbe6cd723ae4ce6b",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2004_porsche_carrera_gt\" (https://sketchfab.com/models/14ec85ebd11a4411bbe6cd723ae4ce6b) by huntrixhalo, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "porsche-carrera-gt--single.high.glb",
+        "porsche-carrera-gt--single.medium.glb",
+        "porsche-carrera-gt--single.low.glb",
+        "porsche-carrera-gt--single.full.glb"
+      ],
+      "sha256": "91ff28d2ad00b4badfc8faeeec2156229fefebe9f39432466b17a7a799e424a9"
+    },
+    {
+      "id": "ferrari-488-gtb--single",
+      "title": "2016 Ferrari 488 GTB",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/6ba24a73f3544957af9e117a4f492b37",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2016 Ferrari 488 GTB\" (https://sketchfab.com/models/6ba24a73f3544957af9e117a4f492b37) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ferrari-488-gtb--single.high.glb",
+        "ferrari-488-gtb--single.medium.glb",
+        "ferrari-488-gtb--single.low.glb",
+        "ferrari-488-gtb--single.full.glb"
+      ],
+      "sha256": "d7365d292f1f01d8fe0d5087c3d97c1e1991b971513154a48298766c4d6cafdc"
+    },
+    {
+      "id": "ferrari-f8-tributo--single",
+      "title": "2020 Ferrari F8 Tributo",
+      "author": "homicivan53",
+      "authorUrl": "https://sketchfab.com/homicivan53",
+      "sourceUrl": "https://sketchfab.com/models/56d8720a5c684938b2db317e986efebc",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2020 Ferrari F8 Tributo\" (https://sketchfab.com/models/56d8720a5c684938b2db317e986efebc) by homicivan53, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ferrari-f8-tributo--single.high.glb",
+        "ferrari-f8-tributo--single.medium.glb",
+        "ferrari-f8-tributo--single.low.glb",
+        "ferrari-f8-tributo--single.full.glb"
+      ],
+      "sha256": "a3ab08c777d8bb472be1b5b1074d3b7a5b9c3a16103816f5e13f3b1b9a785396"
+    },
+    {
+      "id": "ferrari-296-gtb--single",
+      "title": "2022 Ferrari 296 GTB",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/c5a48523361440bf8460951f510bb5c4",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2022 Ferrari 296 GTB\" (https://sketchfab.com/models/c5a48523361440bf8460951f510bb5c4) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ferrari-296-gtb--single.high.glb",
+        "ferrari-296-gtb--single.medium.glb",
+        "ferrari-296-gtb--single.low.glb",
+        "ferrari-296-gtb--single.full.glb"
+      ],
+      "sha256": "978e8a6411f08f08cd892d311f3eb35b72f7b16cbb6f4d63376c30f9a8713c0c"
+    },
+    {
+      "id": "ferrari-roma--single",
+      "title": "2020 Ferrari Roma",
+      "author": "ddiaz-design",
+      "authorUrl": "https://sketchfab.com/ddiaz-design",
+      "sourceUrl": "https://sketchfab.com/models/cbc0c13c0fb54fc8bbfa79a9ff99e3aa",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2020 Ferrari Roma\" (https://sketchfab.com/models/cbc0c13c0fb54fc8bbfa79a9ff99e3aa) by ddiaz-design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ferrari-roma--single.high.glb",
+        "ferrari-roma--single.medium.glb",
+        "ferrari-roma--single.low.glb",
+        "ferrari-roma--single.full.glb"
+      ],
+      "sha256": "4e95d02702e130f32f19a02b8251d219e3e42695673a5a8a39400a15811ef5c6"
+    },
+    {
+      "id": "ferrari-sf90-stradale--single",
+      "title": "2020 Ferrari SF90 Stradale",
+      "author": "homicivan53",
+      "authorUrl": "https://sketchfab.com/homicivan53",
+      "sourceUrl": "https://sketchfab.com/models/44b4539409cd4b94bf4d52a1f1616bbd",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2020 Ferrari SF90 Stradale\" (https://sketchfab.com/models/44b4539409cd4b94bf4d52a1f1616bbd) by homicivan53, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ferrari-sf90-stradale--single.high.glb",
+        "ferrari-sf90-stradale--single.medium.glb",
+        "ferrari-sf90-stradale--single.low.glb",
+        "ferrari-sf90-stradale--single.full.glb"
+      ],
+      "sha256": "7d2f16904d50713c83bd0851a3c75190ae02d038763ae2c9897d46300efdf9e1"
+    },
+    {
+      "id": "ferrari-458-italia--single",
+      "title": "2011_ferrari_458_italia",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/6a9572dc08204545b0b36dba44a4c41f",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2011_ferrari_458_italia\" (https://sketchfab.com/models/6a9572dc08204545b0b36dba44a4c41f) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ferrari-458-italia--single.high.glb",
+        "ferrari-458-italia--single.medium.glb",
+        "ferrari-458-italia--single.low.glb",
+        "ferrari-458-italia--single.full.glb"
+      ],
+      "sha256": "2b68a0d6caa7045e8cd07fac764e2654d294f70fd733bef688d70ba0328124c4"
+    },
+    {
+      "id": "ferrari-laferrari--single",
+      "title": "2013 Ferrari laferrari",
+      "author": "9810264190",
+      "authorUrl": "https://sketchfab.com/9810264190",
+      "sourceUrl": "https://sketchfab.com/models/3fe5c7894c1141249b2401952372dfe7",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2013 Ferrari laferrari\" (https://sketchfab.com/models/3fe5c7894c1141249b2401952372dfe7) by 9810264190, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ferrari-laferrari--single.high.glb",
+        "ferrari-laferrari--single.medium.glb",
+        "ferrari-laferrari--single.low.glb",
+        "ferrari-laferrari--single.full.glb"
+      ],
+      "sha256": "1276b53bb58d4815380906c6711ecfacad5f65c2382750954dc7de126e660f41"
+    },
+    {
+      "id": "ferrari-f40--single",
+      "title": "1987 Ferrari F40",
+      "author": "ddiaz-design",
+      "authorUrl": "https://sketchfab.com/ddiaz-design",
+      "sourceUrl": "https://sketchfab.com/models/80b0cdeb364b4223a006f3be12f16dc4",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"1987 Ferrari F40\" (https://sketchfab.com/models/80b0cdeb364b4223a006f3be12f16dc4) by ddiaz-design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ferrari-f40--single.high.glb",
+        "ferrari-f40--single.medium.glb",
+        "ferrari-f40--single.low.glb",
+        "ferrari-f40--single.full.glb"
+      ],
+      "sha256": "2570e0ea5984a6fc64386ca201df0300dc164892833aafeca9349a64dd523348"
+    },
+    {
+      "id": "ferrari-812-superfast--single",
+      "title": "2018_ferrari_812_superfast",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/98652e975cdb4772aaf4e3dba9ffe712",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2018_ferrari_812_superfast\" (https://sketchfab.com/models/98652e975cdb4772aaf4e3dba9ffe712) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ferrari-812-superfast--single.high.glb",
+        "ferrari-812-superfast--single.medium.glb",
+        "ferrari-812-superfast--single.low.glb",
+        "ferrari-812-superfast--single.full.glb"
+      ],
+      "sha256": "3b63108195092a5ae5836f92f7c1a5c127beb7654f56e80383f98356f8ab13c7"
+    },
+    {
+      "id": "ferrari-testarossa--old",
+      "title": "1984 Ferrari Testarossa (Type F110)",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/473d925c63fa47ae8d9d92b7967627f4",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"1984 Ferrari Testarossa (Type F110)\" (https://sketchfab.com/models/473d925c63fa47ae8d9d92b7967627f4) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ferrari-testarossa--old.high.glb",
+        "ferrari-testarossa--old.medium.glb",
+        "ferrari-testarossa--old.low.glb",
+        "ferrari-testarossa--old.full.glb"
+      ],
+      "sha256": "9bd5d02211fd6b11e5388fad3ea8c2e9947cc513e186180658275cae43ba322f"
+    },
+    {
+      "id": "ferrari-testarossa--new",
+      "title": "2026_ferrari_849_testarossa",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/e12c1af80f8a4072b246a1da2e9073b1",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2026_ferrari_849_testarossa\" (https://sketchfab.com/models/e12c1af80f8a4072b246a1da2e9073b1) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ferrari-testarossa--new.high.glb",
+        "ferrari-testarossa--new.medium.glb",
+        "ferrari-testarossa--new.low.glb",
+        "ferrari-testarossa--new.full.glb"
+      ],
+      "sha256": "6e72f481aa83f2d024a54f92f64bde27bb3e9c4b185202aba86d6d1193ae13bb"
+    },
+    {
+      "id": "lamborghini-revuelto--single",
+      "title": "2024 Lamborghini Revuelto (REVAMP)",
+      "author": "HYPRIMPS3D",
+      "authorUrl": "https://sketchfab.com/HYPRIMPS3D",
+      "sourceUrl": "https://sketchfab.com/models/45d7944e7e53432981a9b1155c07fcd5",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2024 Lamborghini Revuelto (REVAMP)\" (https://sketchfab.com/models/45d7944e7e53432981a9b1155c07fcd5) by HYPRIMPS3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "lamborghini-revuelto--single.high.glb",
+        "lamborghini-revuelto--single.medium.glb",
+        "lamborghini-revuelto--single.low.glb",
+        "lamborghini-revuelto--single.full.glb"
+      ],
+      "sha256": "cbbab2c98d4bcb585b455a5a588bb5406e6394d25c83ba25989684c10d394ced"
+    },
+    {
+      "id": "lamborghini-urus--old",
+      "title": "2019_lamborghini_urus_performante (1)",
+      "author": "akamujoshua",
+      "authorUrl": "https://sketchfab.com/akamujoshua",
+      "sourceUrl": "https://sketchfab.com/models/945379c30a674b77a3ebc31ae249669c",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2019_lamborghini_urus_performante (1)\" (https://sketchfab.com/models/945379c30a674b77a3ebc31ae249669c) by akamujoshua, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "lamborghini-urus--old.high.glb",
+        "lamborghini-urus--old.medium.glb",
+        "lamborghini-urus--old.low.glb",
+        "lamborghini-urus--old.full.glb"
+      ],
+      "sha256": "c74313d89cdbd31123ff6e6e607962ecc1d671eca6bc0a1eb3b1349ef726350e"
+    },
+    {
+      "id": "lamborghini-gallardo--new",
+      "title": "2009 Lamborghini Gallardo LP560-4 Spyder",
+      "author": "ddiaz-design",
+      "authorUrl": "https://sketchfab.com/ddiaz-design",
+      "sourceUrl": "https://sketchfab.com/models/73e19a0eb9364e18837e59a4970a93a4",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2009 Lamborghini Gallardo LP560-4 Spyder\" (https://sketchfab.com/models/73e19a0eb9364e18837e59a4970a93a4) by ddiaz-design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "lamborghini-gallardo--new.high.glb",
+        "lamborghini-gallardo--new.medium.glb",
+        "lamborghini-gallardo--new.low.glb",
+        "lamborghini-gallardo--new.full.glb"
+      ],
+      "sha256": "0a45a2136cc5843800b50d727369a1a62728aeee7cfaea36d1df156bb4a5589c"
+    },
+    {
+      "id": "lamborghini-countach--new",
+      "title": "2022_lamborghini_countach_lpi_800-4",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/0f5fcac0569f4208893a0a11fd81914c",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2022_lamborghini_countach_lpi_800-4\" (https://sketchfab.com/models/0f5fcac0569f4208893a0a11fd81914c) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "lamborghini-countach--new.high.glb",
+        "lamborghini-countach--new.medium.glb",
+        "lamborghini-countach--new.low.glb",
+        "lamborghini-countach--new.full.glb"
+      ],
+      "sha256": "09c677ca4346e5e7eabed3b92b5d239d190e530737975fd80ceccdd928972367"
+    },
+    {
+      "id": "lamborghini-murcielago--single",
+      "title": "2010_lamborghini_murcielago_lp670-4_superveloce",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/de93604bfee44113b9aae80b91f2027b",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2010_lamborghini_murcielago_lp670-4_superveloce\" (https://sketchfab.com/models/de93604bfee44113b9aae80b91f2027b) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "lamborghini-murcielago--single.high.glb",
+        "lamborghini-murcielago--single.medium.glb",
+        "lamborghini-murcielago--single.low.glb",
+        "lamborghini-murcielago--single.full.glb"
+      ],
+      "sha256": "941c542961a70dd440efac67adf9072c5f7dcd059dd8facbb35db9242a51ea34"
+    },
+    {
+      "id": "mclaren-artura--single",
+      "title": "2023 Mclaren Artura",
+      "author": "homicivan53",
+      "authorUrl": "https://sketchfab.com/homicivan53",
+      "sourceUrl": "https://sketchfab.com/models/5ceed0af4bcf4573ba804ea6542638b6",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2023 Mclaren Artura\" (https://sketchfab.com/models/5ceed0af4bcf4573ba804ea6542638b6) by homicivan53, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "mclaren-artura--single.high.glb",
+        "mclaren-artura--single.medium.glb",
+        "mclaren-artura--single.low.glb",
+        "mclaren-artura--single.full.glb"
+      ],
+      "sha256": "b3dd0c31f6e1f19ba91f21a0ef18828461d61dfdd4dca0aa890a0629101f11d3"
+    },
+    {
+      "id": "mclaren-720s--single",
+      "title": "2019 McLaren 720S Spider",
+      "author": "ddiaz-design",
+      "authorUrl": "https://sketchfab.com/ddiaz-design",
+      "sourceUrl": "https://sketchfab.com/models/d598b285dbc4408591c98aaf80648074",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2019 McLaren 720S Spider\" (https://sketchfab.com/models/d598b285dbc4408591c98aaf80648074) by ddiaz-design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "mclaren-720s--single.high.glb",
+        "mclaren-720s--single.medium.glb",
+        "mclaren-720s--single.low.glb",
+        "mclaren-720s--single.full.glb"
+      ],
+      "sha256": "4f2ac25b6fe1e1c257071d7575efcb59cddeb928126e8a1e45e9c228ed494a52"
+    },
+    {
+      "id": "nissan-qashqai--old",
+      "title": "2018 Nissan Qashqai",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/1dfd912e906a47ea8a2e261772b80498",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2018 Nissan Qashqai\" (https://sketchfab.com/models/1dfd912e906a47ea8a2e261772b80498) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "nissan-qashqai--old.high.glb",
+        "nissan-qashqai--old.medium.glb",
+        "nissan-qashqai--old.low.glb",
+        "nissan-qashqai--old.full.glb"
+      ],
+      "sha256": "172996d3a56be2a5cee7f64f211c35d5562c9f80e94a5980f59705cde6680387"
+    },
+    {
+      "id": "toyota-gr-yaris--single",
+      "title": "2021_toyota_gr_yaris",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/721482e4ac044f41942815ac98eb7924",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2021_toyota_gr_yaris\" (https://sketchfab.com/models/721482e4ac044f41942815ac98eb7924) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "toyota-gr-yaris--single.high.glb",
+        "toyota-gr-yaris--single.medium.glb",
+        "toyota-gr-yaris--single.low.glb",
+        "toyota-gr-yaris--single.full.glb"
+      ],
+      "sha256": "adcf30e22200ab9a11a863f24798ea17bcf43f607a0f2fa9a9b2fab9ef7f3d0a"
+    },
+    {
+      "id": "honda-civic-type-r--new",
+      "title": "2022 Honda Civic Type R",
+      "author": "homicivan53",
+      "authorUrl": "https://sketchfab.com/homicivan53",
+      "sourceUrl": "https://sketchfab.com/models/2d190ebe466143cd8417b1b76e685458",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2022 Honda Civic Type R\" (https://sketchfab.com/models/2d190ebe466143cd8417b1b76e685458) by homicivan53, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "honda-civic-type-r--new.high.glb",
+        "honda-civic-type-r--new.medium.glb",
+        "honda-civic-type-r--new.low.glb",
+        "honda-civic-type-r--new.full.glb"
+      ],
+      "sha256": "e1f7eb092653709b69311e5a7aa7873be7b63b197bc880caaddc2e16401e779d"
+    },
+    {
+      "id": "mitsubishi-lancer-evolution--single",
+      "title": "2015_mitsubishi_lancer_evolution",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/47d771b570034691843574b3aed06fdb",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2015_mitsubishi_lancer_evolution\" (https://sketchfab.com/models/47d771b570034691843574b3aed06fdb) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "mitsubishi-lancer-evolution--single.high.glb",
+        "mitsubishi-lancer-evolution--single.medium.glb",
+        "mitsubishi-lancer-evolution--single.low.glb",
+        "mitsubishi-lancer-evolution--single.full.glb"
+      ],
+      "sha256": "e64c54cb002535e2daf2b06f34058504c8ec7d23cf8f827aeb8fb5a55fcd1b2e"
+    },
+    {
+      "id": "suzuki-alto--new",
+      "title": "2016 Maruti Suzuki Alto K10",
+      "author": "BHP3D",
+      "authorUrl": "https://sketchfab.com/BHP3D",
+      "sourceUrl": "https://sketchfab.com/models/e45dbd5e86df4090abf1651e74447e1f",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2016 Maruti Suzuki Alto K10\" (https://sketchfab.com/models/e45dbd5e86df4090abf1651e74447e1f) by BHP3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "suzuki-alto--new.high.glb",
+        "suzuki-alto--new.medium.glb",
+        "suzuki-alto--new.low.glb",
+        "suzuki-alto--new.full.glb"
+      ],
+      "sha256": "1253e0a9abb88aa21d46d1ea82edb7f845bc345fe14c29f1634f41eda77d7e13"
+    },
+    {
+      "id": "suzuki-alto--single",
+      "title": "2020 Maruti Suzuki Alto 800",
+      "author": "BHP3D",
+      "authorUrl": "https://sketchfab.com/BHP3D",
+      "sourceUrl": "https://sketchfab.com/models/dad66ee4a05a4f51bd0b9bf64ba6d4ef",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2020 Maruti Suzuki Alto 800\" (https://sketchfab.com/models/dad66ee4a05a4f51bd0b9bf64ba6d4ef) by BHP3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "suzuki-alto--single.high.glb",
+        "suzuki-alto--single.medium.glb",
+        "suzuki-alto--single.low.glb",
+        "suzuki-alto--single.full.glb"
+      ],
+      "sha256": "977074d6e7b5390279ec1091fb39cae2c12e5505e4b1e976c601d7befd06908a"
+    },
+    {
+      "id": "hyundai-accent--old",
+      "title": "Hyundai Accent (TaGAZ) 2004",
+      "author": "panderlaike_design",
+      "authorUrl": "https://sketchfab.com/panderlaike_design",
+      "sourceUrl": "https://sketchfab.com/models/b00b5faebc314e54aef423e46230e963",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Hyundai Accent (TaGAZ) 2004\" (https://sketchfab.com/models/b00b5faebc314e54aef423e46230e963) by panderlaike_design, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "hyundai-accent--old.high.glb",
+        "hyundai-accent--old.medium.glb",
+        "hyundai-accent--old.low.glb",
+        "hyundai-accent--old.full.glb"
+      ],
+      "sha256": "1940cbfca35a5dcbba26dfca62a1869748978c358184035651aca6c70973eae1"
+    },
+    {
+      "id": "kia-sorento--new",
+      "title": "2022 Kia Sorento PHEV Executive Line",
+      "author": "twr422",
+      "authorUrl": "https://sketchfab.com/twr422",
+      "sourceUrl": "https://sketchfab.com/models/340ded1d34c149a095b3281a1232494a",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2022 Kia Sorento PHEV Executive Line\" (https://sketchfab.com/models/340ded1d34c149a095b3281a1232494a) by twr422, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "kia-sorento--new.high.glb",
+        "kia-sorento--new.medium.glb",
+        "kia-sorento--new.low.glb",
+        "kia-sorento--new.full.glb"
+      ],
+      "sha256": "656869f42e2b59a2d4baeffbcc22984c957121f5a85ff8b8d36dd6f4ed84a882"
+    },
+    {
+      "id": "kia-soul--single",
+      "title": "2022 Kia Soul GT-Line",
+      "author": "twr422",
+      "authorUrl": "https://sketchfab.com/twr422",
+      "sourceUrl": "https://sketchfab.com/models/b53651656ba24582a3777c790e74741c",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2022 Kia Soul GT-Line\" (https://sketchfab.com/models/b53651656ba24582a3777c790e74741c) by twr422, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "kia-soul--single.high.glb",
+        "kia-soul--single.medium.glb",
+        "kia-soul--single.low.glb",
+        "kia-soul--single.full.glb"
+      ],
+      "sha256": "3ccac7629ad3fb7587569b4b590bec89a644fb8f9335e114037d2e05abcd64c4"
+    },
+    {
+      "id": "kia-picanto--new",
+      "title": "2024 Kia Picanto GT- Line",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/15ba97d8505e4738a56d253aa088c7e3",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2024 Kia Picanto GT- Line\" (https://sketchfab.com/models/15ba97d8505e4738a56d253aa088c7e3) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "kia-picanto--new.high.glb",
+        "kia-picanto--new.medium.glb",
+        "kia-picanto--new.low.glb",
+        "kia-picanto--new.full.glb"
+      ],
+      "sha256": "30a4582b74993936a98b299077a238ecdfaf7306dad0b3c4cc37d10eddb44515"
+    },
+    {
+      "id": "jeep-cherokee--new",
+      "title": "2019 Jeep Cherokee",
+      "author": "watsonmalik459",
+      "authorUrl": "https://sketchfab.com/watsonmalik459",
+      "sourceUrl": "https://sketchfab.com/models/59719bd4ba35498ca785fa294cbe4d35",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2019 Jeep Cherokee\" (https://sketchfab.com/models/59719bd4ba35498ca785fa294cbe4d35) by watsonmalik459, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "jeep-cherokee--new.high.glb",
+        "jeep-cherokee--new.medium.glb",
+        "jeep-cherokee--new.low.glb",
+        "jeep-cherokee--new.full.glb"
+      ],
+      "sha256": "ad3d6bf85e01ca283cfc31204bd5b1b0bfceb93d0a4671604c5cbb7bf608e5a0"
+    },
+    {
+      "id": "bmw-x6--new",
+      "title": "BMW X6 2020",
+      "author": "ItsDiyor",
+      "authorUrl": "https://sketchfab.com/ItsDiyor",
+      "sourceUrl": "https://sketchfab.com/models/68c905e5d2d14e5da8b92793a968b2c2",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"BMW X6 2020\" (https://sketchfab.com/models/68c905e5d2d14e5da8b92793a968b2c2) by ItsDiyor, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "bmw-x6--new.high.glb",
+        "bmw-x6--new.medium.glb",
+        "bmw-x6--new.low.glb",
+        "bmw-x6--new.full.glb"
+      ],
+      "sha256": "38fdd29f3ce25a2c679d338c274e2b32ff91328cba6901ff4583764a7794569c"
+    },
+    {
+      "id": "bmw-x5--single",
+      "title": "BMW X5 E53 RESTYLING | High Quality",
+      "author": "takeoverteam",
+      "authorUrl": "https://sketchfab.com/takeoverteam",
+      "sourceUrl": "https://sketchfab.com/models/1dfdb422f05d44b287e332bec4311c50",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"BMW X5 E53 RESTYLING | High Quality\" (https://sketchfab.com/models/1dfdb422f05d44b287e332bec4311c50) by takeoverteam, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "bmw-x5--single.high.glb",
+        "bmw-x5--single.medium.glb",
+        "bmw-x5--single.low.glb",
+        "bmw-x5--single.full.glb"
+      ],
+      "sha256": "55d57fa7a472831abb770909e33c0cd4ddaa7b600c5ff26acb58377c531bf5a8"
+    },
+    {
+      "id": "volkswagen-jetta--single",
+      "title": "2019 Volkswagen Jetta",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/6105aed8d2064c83bb268f145a66c6fa",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2019 Volkswagen Jetta\" (https://sketchfab.com/models/6105aed8d2064c83bb268f145a66c6fa) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "volkswagen-jetta--single.high.glb",
+        "volkswagen-jetta--single.medium.glb",
+        "volkswagen-jetta--single.low.glb",
+        "volkswagen-jetta--single.full.glb"
+      ],
+      "sha256": "984826c20731165c854f5114cc6e2d2f793b233c1afce52df57fcc7e9a92763f"
+    },
+    {
+      "id": "cupra-formentor--single",
+      "title": "Cupra Formentor restylé (2025)",
+      "author": "Teegrane",
+      "authorUrl": "https://sketchfab.com/Teegrane",
+      "sourceUrl": "https://sketchfab.com/models/4b5c2f83602f46da83c3600fb8d111f4",
+      "license": "CC-BY-SA-4.0",
+      "licenseType": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Cupra Formentor restylé (2025)\" (https://sketchfab.com/models/4b5c2f83602f46da83c3600fb8d111f4) by Teegrane, licensed CC Attribution-ShareAlike (https://creativecommons.org/licenses/by-sa/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "cupra-formentor--single.high.glb",
+        "cupra-formentor--single.medium.glb",
+        "cupra-formentor--single.low.glb",
+        "cupra-formentor--single.full.glb"
+      ],
+      "sha256": "bdd76ee5f833f7dbd007f80418462eda0fcd4db9351d8421fd4c7e94a1ac8a82"
+    },
+    {
+      "id": "skoda-superb--single",
+      "title": "2017 Skoda Superb",
+      "author": "BHP3D",
+      "authorUrl": "https://sketchfab.com/BHP3D",
+      "sourceUrl": "https://sketchfab.com/models/2da5059c3068448b9541eafb930a45a0",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2017 Skoda Superb\" (https://sketchfab.com/models/2da5059c3068448b9541eafb930a45a0) by BHP3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "skoda-superb--single.high.glb",
+        "skoda-superb--single.medium.glb",
+        "skoda-superb--single.low.glb",
+        "skoda-superb--single.full.glb"
+      ],
+      "sha256": "6cbdb0e5b9db3dee808637582737bd1e3b14d04eeb9d61913202b57875ca9c65"
+    },
+    {
+      "id": "skoda-superb--new",
+      "title": "2009 Skoda Superb",
+      "author": "BHP3D",
+      "authorUrl": "https://sketchfab.com/BHP3D",
+      "sourceUrl": "https://sketchfab.com/models/53dfe733a62a4a419a7e50ae1f58b54f",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2009 Skoda Superb\" (https://sketchfab.com/models/53dfe733a62a4a419a7e50ae1f58b54f) by BHP3D, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "skoda-superb--new.high.glb",
+        "skoda-superb--new.medium.glb",
+        "skoda-superb--new.low.glb",
+        "skoda-superb--new.full.glb"
+      ],
+      "sha256": "7f078f5bed38c35c8c7b96af123ec30b654d1166ae265a8a9aa04628ef3af55a"
+    },
+    {
+      "id": "toyota-corolla-ae92--iconic",
+      "title": "Toyota Corolla Levin AE92 GT APEX Kouki",
+      "author": "Nix_Dektara",
+      "authorUrl": "https://sketchfab.com/Nix_Dektara",
+      "sourceUrl": "https://sketchfab.com/models/66dcbaf822ae47468655a604a83af703",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Toyota Corolla Levin AE92 GT APEX Kouki\" (https://sketchfab.com/models/66dcbaf822ae47468655a604a83af703) by Nix_Dektara, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "toyota-corolla-ae92--iconic.high.glb",
+        "toyota-corolla-ae92--iconic.medium.glb",
+        "toyota-corolla-ae92--iconic.low.glb",
+        "toyota-corolla-ae92--iconic.full.glb"
+      ],
+      "sha256": "4959257cc0d27ea4f02a270755243f5f22f0ec37357b969bd40c5ad80bdd35fb"
+    },
+    {
+      "id": "volkswagen-tiguan--single",
+      "title": "Volkswagen Tiguan 2020",
+      "author": "ItsDiyor",
+      "authorUrl": "https://sketchfab.com/ItsDiyor",
+      "sourceUrl": "https://sketchfab.com/models/fc46a721e21440a2a641750007942a13",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Volkswagen Tiguan 2020\" (https://sketchfab.com/models/fc46a721e21440a2a641750007942a13) by ItsDiyor, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "volkswagen-tiguan--single.high.glb",
+        "volkswagen-tiguan--single.medium.glb",
+        "volkswagen-tiguan--single.low.glb",
+        "volkswagen-tiguan--single.full.glb"
+      ],
+      "sha256": "1a8692579c63d79aa24681e7f280a2246dd01171381b7fe62455f5b9a2db4d5a"
+    },
+    {
+      "id": "chevrolet-equinox--single",
+      "title": "2018 Chevrolet Equinox Premier",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/f71a75f282fb4f77a2f8c0b615326c40",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2018 Chevrolet Equinox Premier\" (https://sketchfab.com/models/f71a75f282fb4f77a2f8c0b615326c40) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "chevrolet-equinox--single.high.glb",
+        "chevrolet-equinox--single.medium.glb",
+        "chevrolet-equinox--single.low.glb",
+        "chevrolet-equinox--single.full.glb"
+      ],
+      "sha256": "c386fb5e697822ee7e67525c4ac7626fcd2f9753f58d3b88c66ac383d55ca8a8"
+    },
+    {
+      "id": "byd-dolphin--single",
+      "title": "2021 BYD Dolphin EV",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/3e5b4885b72e4fc9ba9620d93a04264b",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2021 BYD Dolphin EV\" (https://sketchfab.com/models/3e5b4885b72e4fc9ba9620d93a04264b) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "byd-dolphin--single.high.glb",
+        "byd-dolphin--single.medium.glb",
+        "byd-dolphin--single.low.glb",
+        "byd-dolphin--single.full.glb"
+      ],
+      "sha256": "dca5de84a84a317b886f77ac4935899e4bc5b780216580567f406f103a5188bc"
+    },
+    {
+      "id": "honda-accord--single",
+      "title": "2018 Honda Accord",
+      "author": "roflowhale",
+      "authorUrl": "https://sketchfab.com/roflowhale",
+      "sourceUrl": "https://sketchfab.com/models/54c227442c4b42dfbaa25e474ad9d736",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2018 Honda Accord\" (https://sketchfab.com/models/54c227442c4b42dfbaa25e474ad9d736) by roflowhale, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "honda-accord--single.high.glb",
+        "honda-accord--single.medium.glb",
+        "honda-accord--single.low.glb",
+        "honda-accord--single.full.glb"
+      ],
+      "sha256": "c89ce1b5fd9cd1a60cef820ff1d355726aeaf1996a1d43366e12aeb9a53035ec"
+    },
+    {
+      "id": "toyota-sienna--old",
+      "title": "2016 Toyota Sienna XLE",
+      "author": "FUNNY797",
+      "authorUrl": "https://sketchfab.com/FUNNY797",
+      "sourceUrl": "https://sketchfab.com/models/9abb627585a745e1abf5fd5dbe149fac",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2016 Toyota Sienna XLE\" (https://sketchfab.com/models/9abb627585a745e1abf5fd5dbe149fac) by FUNNY797, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "toyota-sienna--old.high.glb",
+        "toyota-sienna--old.medium.glb",
+        "toyota-sienna--old.low.glb",
+        "toyota-sienna--old.full.glb"
+      ],
+      "sha256": "6229ff5975ab2507faed22873ffbfa107b0d391574eefbf73e674da54b21e61c"
+    },
+    {
+      "id": "toyota-sienna--new",
+      "title": "2022 Toyota Sienna XLE AWD",
+      "author": "FUNNY797",
+      "authorUrl": "https://sketchfab.com/FUNNY797",
+      "sourceUrl": "https://sketchfab.com/models/02203105b05c49ab8fbcd4f1740c288b",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2022 Toyota Sienna XLE AWD\" (https://sketchfab.com/models/02203105b05c49ab8fbcd4f1740c288b) by FUNNY797, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "toyota-sienna--new.high.glb",
+        "toyota-sienna--new.medium.glb",
+        "toyota-sienna--new.low.glb",
+        "toyota-sienna--new.full.glb"
+      ],
+      "sha256": "b3657af5bff83da86284404a6e5ca6a32b2c29e396f4341633e61e75dd3b7241"
+    },
+    {
+      "id": "haval-h6--single",
+      "title": "HAVAL H6 HEV 2024",
+      "author": "-garagista1753d1",
+      "authorUrl": "https://sketchfab.com/-garagista1753d1",
+      "sourceUrl": "https://sketchfab.com/models/5f4841ba0ea344b0b78f1938c6f3dd37",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"HAVAL H6 HEV 2024\" (https://sketchfab.com/models/5f4841ba0ea344b0b78f1938c6f3dd37) by -garagista1753d1, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "haval-h6--single.high.glb",
+        "haval-h6--single.medium.glb",
+        "haval-h6--single.low.glb",
+        "haval-h6--single.full.glb"
+      ],
+      "sha256": "44dd521db2a3dd78ce13a9c911be97003111f7b6f19d480259a0d9e0a1f180f1"
+    },
+    {
+      "id": "skoda-superb--old",
+      "title": "Skoda Superb MK1 2001 − 2008",
+      "author": "szymonpasterczyk",
+      "authorUrl": "https://sketchfab.com/szymonpasterczyk",
+      "sourceUrl": "https://sketchfab.com/models/1e40a5b9063847cf876ea4eb62c08e19",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Skoda Superb MK1 2001 − 2008\" (https://sketchfab.com/models/1e40a5b9063847cf876ea4eb62c08e19) by szymonpasterczyk, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "skoda-superb--old.high.glb",
+        "skoda-superb--old.medium.glb",
+        "skoda-superb--old.low.glb",
+        "skoda-superb--old.full.glb"
+      ],
+      "sha256": "bc9668c2b2efe3477456f1ac6d3a97e8d7ff76b5a5ff6b55741557f5d47937e3"
+    },
+    {
+      "id": "toyota-highlander--single",
+      "title": "Toyota Highlander 2020",
+      "author": "ItsDiyor",
+      "authorUrl": "https://sketchfab.com/ItsDiyor",
+      "sourceUrl": "https://sketchfab.com/models/ff144d062f244a3ebfae71bc2a41564b",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Toyota Highlander 2020\" (https://sketchfab.com/models/ff144d062f244a3ebfae71bc2a41564b) by ItsDiyor, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "toyota-highlander--single.high.glb",
+        "toyota-highlander--single.medium.glb",
+        "toyota-highlander--single.low.glb",
+        "toyota-highlander--single.full.glb"
+      ],
+      "sha256": "c8b2eb4068887241f0e37c7103cb15343f7a95a6693af9ff8f3fdfcaefe43978"
+    },
+    {
+      "id": "renault-clio--single",
+      "title": "Renault Clio RS Line 2020",
+      "author": "niev",
+      "authorUrl": "https://sketchfab.com/niev",
+      "sourceUrl": "https://sketchfab.com/models/2f280af8bd504371ac57d5d7d727c095",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Renault Clio RS Line 2020\" (https://sketchfab.com/models/2f280af8bd504371ac57d5d7d727c095) by niev, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "renault-clio--single.high.glb",
+        "renault-clio--single.medium.glb",
+        "renault-clio--single.low.glb",
+        "renault-clio--single.full.glb"
+      ],
+      "sha256": "557737b75c571c3e5337553ac3b7ee3f4ca63344f920c2dfd02d6a2ecad0e9c5"
+    },
+    {
+      "id": "toyota-corolla-cross--single",
+      "title": "2021_toyota_corolla_cross",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/cfcaebfa5e5a4170b6f2db8db7ca3436",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2021_toyota_corolla_cross\" (https://sketchfab.com/models/cfcaebfa5e5a4170b6f2db8db7ca3436) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "toyota-corolla-cross--single.high.glb",
+        "toyota-corolla-cross--single.medium.glb",
+        "toyota-corolla-cross--single.low.glb",
+        "toyota-corolla-cross--single.full.glb"
+      ],
+      "sha256": "df6828715c0334956837f9999a9de7c8ddb70ffb6da2806dbf7f55d5a14242f0"
+    },
+    {
+      "id": "renault-kadjar--single",
+      "title": "Renault_Kadjar_2018",
+      "author": "franklinogrt",
+      "authorUrl": "https://sketchfab.com/franklinogrt",
+      "sourceUrl": "https://sketchfab.com/models/53c5d59768854b2084814aed7b405699",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Renault_Kadjar_2018\" (https://sketchfab.com/models/53c5d59768854b2084814aed7b405699) by franklinogrt, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "renault-kadjar--single.high.glb",
+        "renault-kadjar--single.medium.glb",
+        "renault-kadjar--single.low.glb",
+        "renault-kadjar--single.full.glb"
+      ],
+      "sha256": "04b96bcb9a36ae4e9a58543b5b91fd6eaa5cd5b60f0efcfcef896f6e4dd59278"
+    },
+    {
+      "id": "mercedes-benz-gls--single",
+      "title": "2020 Mercedes Benz GLS 580",
+      "author": "LDawesome",
+      "authorUrl": "https://sketchfab.com/LDawesome",
+      "sourceUrl": "https://sketchfab.com/models/c6ecabd605d143b1991792ec0ea385ac",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2020 Mercedes Benz GLS 580\" (https://sketchfab.com/models/c6ecabd605d143b1991792ec0ea385ac) by LDawesome, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "mercedes-benz-gls--single.high.glb",
+        "mercedes-benz-gls--single.medium.glb",
+        "mercedes-benz-gls--single.low.glb",
+        "mercedes-benz-gls--single.full.glb"
+      ],
+      "sha256": "c0419a2e1b13da0d09e0b962358f0428acfddd68f208d15915016c780bd770d8"
+    },
+    {
+      "id": "kia-sportage--old",
+      "title": "Kia Sportage (SL 2011-2014)",
+      "author": "farhad.Guli",
+      "authorUrl": "https://sketchfab.com/farhad.Guli",
+      "sourceUrl": "https://sketchfab.com/models/f15205a444fb42f7a2ebf6765a36026a",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Kia Sportage (SL 2011-2014)\" (https://sketchfab.com/models/f15205a444fb42f7a2ebf6765a36026a) by farhad.Guli, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "kia-sportage--old.high.glb",
+        "kia-sportage--old.medium.glb",
+        "kia-sportage--old.low.glb",
+        "kia-sportage--old.full.glb"
+      ],
+      "sha256": "ec500e4703ccf66b3f451db1554f74e182e79278ffd1198bc70bd10c149de57a"
+    },
+    {
+      "id": "skoda-octavia--old",
+      "title": "2009 Skoda Octavia Combi",
+      "author": "tonielpro520",
+      "authorUrl": "https://sketchfab.com/tonielpro520",
+      "sourceUrl": "https://sketchfab.com/models/9b9f212d14b34d44bebf9fbb22afa54a",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2009 Skoda Octavia Combi\" (https://sketchfab.com/models/9b9f212d14b34d44bebf9fbb22afa54a) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "skoda-octavia--old.high.glb",
+        "skoda-octavia--old.medium.glb",
+        "skoda-octavia--old.low.glb",
+        "skoda-octavia--old.full.glb"
+      ],
+      "sha256": "4c979cc53c7c17d90cfbc6dd9b3d84ef2ac1bdac5fcd7363bdfa121e82967012"
+    },
+    {
+      "id": "kia-carnival--old",
+      "title": "Kia Carnival 2011",
+      "author": "Doz3",
+      "authorUrl": "https://sketchfab.com/Doz3",
+      "sourceUrl": "https://sketchfab.com/models/855c464351f244cbaafa8269a5d472df",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Kia Carnival 2011\" (https://sketchfab.com/models/855c464351f244cbaafa8269a5d472df) by Doz3, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "kia-carnival--old.high.glb",
+        "kia-carnival--old.medium.glb",
+        "kia-carnival--old.low.glb",
+        "kia-carnival--old.full.glb"
+      ],
+      "sha256": "e0842ee01367996938836571db68c754bb8aad96ef0a486cbdc4a2ff5067745c"
+    },
+    {
+      "id": "peugeot-508--single",
+      "title": "Peugeot 508 RXH",
+      "author": "niev",
+      "authorUrl": "https://sketchfab.com/niev",
+      "sourceUrl": "https://sketchfab.com/models/50dd711f191e46058a95affd47bcec72",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Peugeot 508 RXH\" (https://sketchfab.com/models/50dd711f191e46058a95affd47bcec72) by niev, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "peugeot-508--single.high.glb",
+        "peugeot-508--single.medium.glb",
+        "peugeot-508--single.low.glb",
+        "peugeot-508--single.full.glb"
+      ],
+      "sha256": "38c03c21aa383fa4ec732d1fef02eccea6000ff5fdf6aa32272fe485b958d5b9"
+    },
+    {
+      "id": "dacia-sandero--old",
+      "title": "2000 Dacia Sandero",
+      "author": "tonielpro520",
+      "authorUrl": "https://sketchfab.com/tonielpro520",
+      "sourceUrl": "https://sketchfab.com/models/313c05fa917f451eae848dd361404a85",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2000 Dacia Sandero\" (https://sketchfab.com/models/313c05fa917f451eae848dd361404a85) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "dacia-sandero--old.high.glb",
+        "dacia-sandero--old.medium.glb",
+        "dacia-sandero--old.low.glb",
+        "dacia-sandero--old.full.glb"
+      ],
+      "sha256": "edb9f49ba6651525c7d7c63e73f003a1f9f67e2b9319d5f0f4ed918fb5e61a62"
+    },
+    {
+      "id": "peugeot-5008--single",
+      "title": "Peugeot 5008 III (2024)",
+      "author": "Teegrane",
+      "authorUrl": "https://sketchfab.com/Teegrane",
+      "sourceUrl": "https://sketchfab.com/models/df5ed7bebc9d489eb5a15571e33569ef",
+      "license": "CC-BY-SA-4.0",
+      "licenseType": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Peugeot 5008 III (2024)\" (https://sketchfab.com/models/df5ed7bebc9d489eb5a15571e33569ef) by Teegrane, licensed CC Attribution-ShareAlike (https://creativecommons.org/licenses/by-sa/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "peugeot-5008--single.high.glb",
+        "peugeot-5008--single.medium.glb",
+        "peugeot-5008--single.low.glb",
+        "peugeot-5008--single.full.glb"
+      ],
+      "sha256": "cba9f435677d81502e08b612327543ef6a8aa571ef355734e241003953af602a"
+    },
+    {
+      "id": "renault-austral--single",
+      "title": "Renault Austral (2022-2025)",
+      "author": "Teegrane",
+      "authorUrl": "https://sketchfab.com/Teegrane",
+      "sourceUrl": "https://sketchfab.com/models/53bbbc593b724f5bb542589ffc367d3a",
+      "license": "CC-BY-SA-4.0",
+      "licenseType": "CC-BY-SA-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Renault Austral (2022-2025)\" (https://sketchfab.com/models/53bbbc593b724f5bb542589ffc367d3a) by Teegrane, licensed CC Attribution-ShareAlike (https://creativecommons.org/licenses/by-sa/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "renault-austral--single.high.glb",
+        "renault-austral--single.medium.glb",
+        "renault-austral--single.low.glb",
+        "renault-austral--single.full.glb"
+      ],
+      "sha256": "c69e639430f78926155eb0944fc83b99f5c9b29e7ca906b761ba5de7650fb757"
+    },
+    {
+      "id": "toyota-corolla--single",
+      "title": "Toyota Corolla Hybrid 2023",
+      "author": "niev",
+      "authorUrl": "https://sketchfab.com/niev",
+      "sourceUrl": "https://sketchfab.com/models/9a435c41ed0b46b1aff9735f65105479",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Toyota Corolla Hybrid 2023\" (https://sketchfab.com/models/9a435c41ed0b46b1aff9735f65105479) by niev, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "toyota-corolla--single.high.glb",
+        "toyota-corolla--single.medium.glb",
+        "toyota-corolla--single.low.glb",
+        "toyota-corolla--single.full.glb"
+      ],
+      "sha256": "6ced84ff0abd4ef94268233eaf1a0c21b8f8691f8fb2ec7127df98207dfe4e74"
+    },
+    {
+      "id": "mitsubishi-eclipse-cross--single",
+      "title": "Mitsubishi Eclipse Cross Facelift",
+      "author": "niev",
+      "authorUrl": "https://sketchfab.com/niev",
+      "sourceUrl": "https://sketchfab.com/models/0e8fa443b40b42f1a9f728430d26736f",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Mitsubishi Eclipse Cross Facelift\" (https://sketchfab.com/models/0e8fa443b40b42f1a9f728430d26736f) by niev, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "mitsubishi-eclipse-cross--single.high.glb",
+        "mitsubishi-eclipse-cross--single.medium.glb",
+        "mitsubishi-eclipse-cross--single.low.glb",
+        "mitsubishi-eclipse-cross--single.full.glb"
+      ],
+      "sha256": "4ca6037424fb0ec9c280b8eaa0bdd9f1887edd65e0fa1df0feff5365f5e20aee"
+    },
+    {
+      "id": "ford-ranger--new",
+      "title": "Ford Ranger Next-Gen 2023 Sport",
+      "author": "Asadawut.Kaewma",
+      "authorUrl": "https://sketchfab.com/Asadawut.Kaewma",
+      "sourceUrl": "https://sketchfab.com/models/e93ac097ee9a46a4a9decca9aceed03c",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"Ford Ranger Next-Gen 2023 Sport\" (https://sketchfab.com/models/e93ac097ee9a46a4a9decca9aceed03c) by Asadawut.Kaewma, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "ford-ranger--new.high.glb",
+        "ford-ranger--new.medium.glb",
+        "ford-ranger--new.low.glb",
+        "ford-ranger--new.full.glb"
+      ],
+      "sha256": "65a35dd9232f2e8cbfc3ab0f911f411e5a878e3eb9117d9a40228e5ef814adc8"
+    },
+    {
+      "id": "gmc-hummer-ev--single",
+      "title": "2024_gmc_hummer_ev_suv",
+      "author": "tangwang920",
+      "authorUrl": "https://sketchfab.com/tangwang920",
+      "sourceUrl": "https://sketchfab.com/models/396e31bc56914955bb5996477ded4c17",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2024_gmc_hummer_ev_suv\" (https://sketchfab.com/models/396e31bc56914955bb5996477ded4c17) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "gmc-hummer-ev--single.high.glb",
+        "gmc-hummer-ev--single.medium.glb",
+        "gmc-hummer-ev--single.low.glb",
+        "gmc-hummer-ev--single.full.glb"
+      ],
+      "sha256": "23ad96edfd62da4888f62ab909e15dc971a4ffd0aaa2423bf50fcf08e9d7541e"
+    },
+    {
+      "id": "citroen-c4--new",
+      "title": "2018 Citroën C4 Lounge",
+      "author": "tonielpro520",
+      "authorUrl": "https://sketchfab.com/tonielpro520",
+      "sourceUrl": "https://sketchfab.com/models/e330880f272449709c36050a393e1574",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2018 Citroën C4 Lounge\" (https://sketchfab.com/models/e330880f272449709c36050a393e1574) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "citroen-c4--new.high.glb",
+        "citroen-c4--new.medium.glb",
+        "citroen-c4--new.low.glb",
+        "citroen-c4--new.full.glb"
+      ],
+      "sha256": "0b6b679719bbd7eed852ff90d0af00aa59e465cf7ed8e7467bc50a4eb579f4e4"
+    },
+    {
+      "id": "peugeot-206--single",
+      "title": "2000 Peugeot 206",
+      "author": "tonielpro520",
+      "authorUrl": "https://sketchfab.com/tonielpro520",
+      "sourceUrl": "https://sketchfab.com/models/513b76a9909049f49327c0b83bc5b56b",
+      "license": "CC-BY-4.0",
+      "licenseType": "CC-BY-4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "\"2000 Peugeot 206\" (https://sketchfab.com/models/513b76a9909049f49327c0b83bc5b56b) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+      "remoteFiles": [
+        "peugeot-206--single.high.glb",
+        "peugeot-206--single.medium.glb",
+        "peugeot-206--single.low.glb",
+        "peugeot-206--single.full.glb"
+      ],
+      "sha256": "1441fefb7b5dfda02c378ba7201d0a1492a6329f6722ff6fd48b8663c43b4c51"
     }
   ],
   "font_subset_note": "Files in apps/web/public/fonts are SUBSETS (glyph-subsetted with fonttools pyftsubset, 2026-12-03) covering the exact text rendered by the app in Arabic + Latin: Inter 350→67 KB, Cairo 178→104 KB, Space Grotesk 49→30 KB. OFL 1.1 explicitly permits modification; none of these fonts declare a Reserved Font Name, so subsetting and redistribution under the same licence is allowed. Original full fonts: google/fonts GitHub repo (OFL).",

@@ -1,4 +1,10 @@
 {
+  "partsCategories": {
+    "brake-caliper": { "name": "Brake calipers", "nameSource": "translated" },
+    "brake-hose": { "name": "Brake hoses", "nameSource": "translated" },
+    "brake-master-cylinder": { "name": "Brake master cylinders", "nameSource": "wikipedia" },
+    "brake-booster": { "name": "Brake boosters", "nameSource": "translated" }
+  },
   "brand": "VISION",
   "country": {
     "EG": "Egypt"

@@ -1,4 +1,10 @@
 {
+  "partsCategories": {
+    "brake-caliper": { "name": "ملقط الفرامل", "nameSource": "translated" },
+    "brake-hose": { "name": "خرطوم الفرامل", "nameSource": "translated" },
+    "brake-master-cylinder": { "name": "مضخة الفرامل", "nameSource": "wikipedia" },
+    "brake-booster": { "name": "معزز الفرامل", "nameSource": "translated" }
+  },
   "brand": "VISION",
   "country": {
     "EG": "مصر"

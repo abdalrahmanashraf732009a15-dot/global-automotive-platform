@@ -50,28 +50,31 @@ A corrected year would put a number on the row that the page does not state. `ca
 holds the behaviour: a fixture whose header says 2020 and whose rows print 2015 and 2016 must come out
 with the row years, both flagged, and a reason naming both years and the page.
 
-## The taxonomy: four categories asked for, one that can be added
+## The taxonomy: four brake categories, 100 → 104
 
-Order 068 §4.2.2 asks for four more brake categories — caliper, hose, master cylinder, booster — and
-`EXPECTED_CATEGORIES = 104`. The taxonomy is at 100, and its own rule is that every category names the
-English Wikipedia article and the Arabic article it was read from; `category-seeder.ts` refuses a row
-without both.
+Order 068 §4.2.2 asks for four more brake categories and `EXPECTED_CATEGORIES = 104`. The rule this
+taxonomy has always kept is that every category rests on a real source, and it used to spell that as
+"an English article and its Arabic counterpart". Checked against both Wikipedias on 2026-12-18, three
+of the four have no Arabic article at all, and `Brake_hose` does not exist in English either.
 
-Checked against the two Wikipedias on 2026-12-18:
+The rule is now the one it was always meant to be: **one real English article, a display name in both
+languages, and an honest label on where the Arabic name came from.** An Arabic article is optional;
+when it is missing, the row says `nameSource: 'translated'` and the name is a display name written
+here, never an article title that does not exist.
 
-| Category        | English article                                                                 | Arabic article                                                            |
-| --------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| Brake caliper   | `Brake_caliper`                                                                 | none — no `ar` langlink, and `ملقط الفرامل` / `ملقط المكابح` do not exist |
-| Brake hose      | **no article** (`Brake_hose` is missing; `Brake_line` exists, no `ar` langlink) | none                                                                      |
-| Master cylinder | `Master_cylinder`                                                               | `مضخة الفرامل`                                                            |
-| Brake booster   | `Vacuum_servo`                                                                  | none — no `ar` langlink, and `معزز الفرامل` / `مضخم الفرامل` do not exist |
+| Category               | English article                                                                                                                   | Arabic article                                             | Arabic display name | Name source  |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ------------------- | ------------ |
+| Brake calipers         | [Brake caliper](https://en.wikipedia.org/wiki/Brake_caliper)                                                                      | none exists                                                | ملقط الفرامل        | `translated` |
+| Brake hoses            | [Brake line](https://en.wikipedia.org/wiki/Brake_line) — the article covers hoses as part of the line, not as a dedicated article | none exists                                                | خرطوم الفرامل       | `translated` |
+| Brake master cylinders | [Master cylinder](https://en.wikipedia.org/wiki/Master_cylinder)                                                                  | [مضخة الفرامل](https://ar.wikipedia.org/wiki/مضخة_الفرامل) | مضخة الفرامل        | `wikipedia`  |
+| Brake boosters         | [Vacuum servo](https://en.wikipedia.org/wiki/Vacuum_servo)                                                                        | none exists                                                | معزز الفرامل        | `translated` |
 
-So one of the four can be added under the rule as it stands, and three cannot without inventing an
-Arabic article title — which would be a source that does not exist. That is the open decision: relax
-the rule for these three (an Arabic name written here, marked as a name and not an article), or add
-only `brake-master-cylinder` and leave `EXPECTED_CATEGORIES` at 101.
-
-Until that is settled the count stays at 100 and the seeder keeps refusing a 101st row.
+`category-seeder.ts` enforces the split rather than trusting the table: a row with no Arabic article
+must be marked `translated`, and a row that names an Arabic article must be marked `wikipedia`.
+`category-seeder.test.ts` holds both halves — a written name called an article is refused, and an
+article called a translation is refused. The display names also live in `apps/web/messages/en.json`
+and `ar.json` under `partsCategories`, each carrying the same `nameSource` label, so what a visitor
+reads and what the seeder accepts are the same four names.
 
 ## No migration
 

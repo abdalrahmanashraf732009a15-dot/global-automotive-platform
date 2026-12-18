@@ -1,15 +1,17 @@
 /**
  * The 3D model licence gate (order 056, WP46).
  *
- * One rule, from the order: CC0, or CC-BY with attribution. CC-BY-SA, CC-BY-NC and
- * CC-BY-ND are refused, and a model with no licence URL is refused because a row that
- * does not say where its licence comes from cannot be checked later.
+ * One rule, from the orders: CC0, CC-BY with attribution, or CC-BY-SA with attribution
+ * (order 068 §4 allows ShareAlike for 3D, because the credit and the licence are published
+ * beside the model). CC-BY-NC and CC-BY-ND are refused, and a model with no licence URL is
+ * refused because a row that does not say where its licence comes from cannot be checked
+ * later.
  *
  * The classes themselves are not re-implemented here. `tools/licenses/license-policy.mjs`
- * already refuses share-alike, non-commercial and no-derivatives everywhere (order 018),
- * and it is what the image pipeline and the database allow-list use. This module maps a
- * provider's licence into a policy type and asks the policy, so the studio cannot end up
- * with a looser rule than the rest of the project.
+ * owns both halves of the policy (license-policy-2d.json, license-policy-3d.json) and is
+ * what the image pipeline, the 3D pipeline and the database allow-list all ask. This module
+ * maps a provider's licence into a policy type and asks the 3D half, so the studio cannot
+ * end up with a looser rule than the rest of the project.
  */
 import {
   POLICY,
@@ -50,7 +52,7 @@ export function licenseTypeFromProvider(slug, label) {
      when the policy allows it, so the validator and the pipeline agree on one vocabulary. */
   if (slug) {
     const normalized = normalizeLicenseType(slug);
-    const asPolicyType = (POLICY.scopes.media ?? []).find(
+    const asPolicyType = (POLICY.scopes.models3d ?? []).find(
       (type) => normalizeLicenseType(type) === normalized,
     );
     if (asPolicyType) return asPolicyType;
@@ -75,7 +77,7 @@ export function licenseTypeFromProvider(slug, label) {
 export function licenceTypeAllowed(licence) {
   const licenseType = licenseTypeFromProvider(licence?.slug, licence?.label);
   if (!licenseType) return false;
-  return checkLicenseType(licenseType, 'media').ok;
+  return checkLicenseType(licenseType, 'models3d').ok;
 }
 
 /**
@@ -107,7 +109,7 @@ export function licenceVerdict(licence) {
       reason: 'no licence URL on the record',
     };
   }
-  const policy = checkLicenseType(licenseType, 'media');
+  const policy = checkLicenseType(licenseType, 'models3d');
   if (!policy.ok) {
     return {
       ok: false,

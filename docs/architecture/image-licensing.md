@@ -246,7 +246,7 @@ same reason: the platform is commercial, and the studio and the pipeline modify 
 
 ### The policy, in one file
 
-`tools/licenses/license-policy.json` holds the two allow-lists and the refused classes.
+`tools/licenses/license-policy-2d.json` holds the 2D allow-lists and the refused classes (order 068 §4 split the policy; the 3D half is `license-policy-3d.json` and allows CC-BY-SA for model files).
 `tools/licenses/license-policy.mjs` normalizes a type (`project_generated` and `PROJECT-GENERATED`
 are one type) and returns the verdict with the reason.
 
@@ -295,7 +295,7 @@ policies stay one policy.
 - `docs/reports/ASSET-RIGHTS-AUDIT.md` — the read-only audit that found gaps 1–3 and the logo-check
   limitation (textures inspected, geometry not).
 - `apps/api/src/licenses/licenses.service.ts` — the API read of licence state.
-- `tools/licenses/license-policy.json`, `tools/licenses/license-policy.mjs` — the allow-lists, the
+- `tools/licenses/license-policy-2d.json`, `tools/licenses/license-policy-3d.json`, `tools/licenses/license-policy.mjs` — the allow-lists, the
   refused classes, and the verdict function the gate and the sweep share.
 - `packages/db/migrations/0018_cc_by_sa_rejected.sql` — `license_is_approved()`,
   `ck_license_type_refused`, and the down migration.

@@ -169,11 +169,20 @@ test('no message carries a price, a cost line or a money amount', () => {
   assert.deepEqual(problems, []);
 });
 
-test('the header carries the site name, not the platform name', () => {
+test('neither the header nor the footer carries the platform name', () => {
+  // Order 068 §15. The lockup is the VISION mark alone: a tagline that repeats the site
+  // name prints "VISION" twice, and a tagline carrying the platform name breaks the order,
+  // so the element is gone and this test asserts the absence rather than a string.
+  const layout = read(new URL('../src/app/[locale]/layout.tsx', import.meta.url).pathname);
+  assert.doesNotMatch(layout, /brand-tag/, 'the header lockup still renders a tagline');
   for (const locale of ['en', 'ar']) {
     const messages = JSON.parse(read(join(MESSAGES, `${locale}.json`)));
-    assert.equal(messages.werks.nav.tagline, 'VISION', `${locale} header tagline`);
-    assert.equal(messages.studio.appbar.tagline, 'VISION', `${locale} studio bar tagline`);
+    assert.equal(messages.werks.nav.tagline, undefined, `${locale}: header tagline is back`);
+    assert.equal(
+      messages.studio.appbar.tagline,
+      undefined,
+      `${locale}: studio bar tagline is back`,
+    );
     assert.doesNotMatch(JSON.stringify(messages), /Global Automotive Platform/);
   }
 });

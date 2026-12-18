@@ -10,46 +10,44 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 
 ## Reserved numbers
 
-| Number                               | Work package | What it adds                          | State                                        |
-| ------------------------------------ | ------------ | ------------------------------------- | -------------------------------------------- |
-| 0013                                 | WP14         | currencies                            | in use                                       |
-| 0014                                 | WP15         | contact_users                         | in use                                       |
-| 0015                                 | WP17         | outreach                              | in use                                       |
-| 0016                                 | WP22         | translations                          | in use                                       |
-| 0017                                 | —            | —                                     | reserved (D12/D18, owner approval)           |
-| 0018                                 | —            | CC-BY-SA enforcement                  | in use (`0018_cc_by_sa_rejected.sql`)        |
-| 0019                                 | —            | image cleanup                         | in use (`0019_image_cleanup.sql`)            |
-| 0020                                 | —            | —                                     | reserved (D12/D18, owner approval)           |
-| 0021                                 | —            | —                                     | reserved (D12/D18, owner approval)           |
-| 0022                                 | WP21         | parts and service centres             | approved (order 042)                         |
-| 0023                                 | WP21         | verification for the WP21 tables      | approved (order 046)                         |
-| 0024                                 | 046 §6       | manufacturers provenance              | in use (`0024_manufacturers_provenance.sql`) |
-| 0025                                 | WP28         | push_tokens, notification_preferences | in use (`0025_push_notifications.sql`)       |
-| 0026                                 | 048          | manufacturers source required         | approved (order 048)                         |
-| 0027                                 | 056 §WP42    | legacy seed rows back to unverified   | in use (`0027_seed_backfill.sql`)            |
-| 0028                                 | WP44         | parts expansion                       | in use (`0028_parts_expansion.sql`)          |
-| 0028                                 | WP44         | fitment provenance and dedupe         | in use (`0028_parts_expansion.sql`)          |
-| 0029                                 | 058 WP59     | AI images marked not displayed        | in use (`0029_ai_images_not_displayed.sql`)  |
-| 0030                                 | WP61         | parts for the Egypt catalogue         | reserved, held by #243                       |
-| 0031                                 | WP46         | vehicle model provenance              | reserved, held by #235                       |
-| 0032                                 | WP58         | vehicle model provenance (300 models) | dropped on rebase                            |
-| 0033                                 | WP66         | garage                                | reserved                                     |
-| 0034                                 | WP67         | favourites                            | reserved                                     |
-| 0035                                 | WP68         | notifications                         | reserved                                     |
-| 0036                                 | WP69         | preferences                           | reserved                                     |
-| 0037                                 | WP82         | variants                              | reserved                                     |
-| 0038                                 | —            | released (WP50 moved to 0041)         | reserved, unused (order 068)                 |
-| 0039                                 | —            | held by #250                          | reserved, held by #250                       |
-| 0040                                 | —            | held by #252                          | reserved, held by #252                       |
-| 0041                                 | WP50         | seats, doors, top speed on the config | in use (`0041_vehicle_figures.sql`)          |
-| In one line, as the orders state it: |
+| Number | Work package  | What it adds                                          | State                                        |
+| ------ | ------------- | ----------------------------------------------------- | -------------------------------------------- |
+| 0013   | WP14          | currencies                                            | in use                                       |
+| 0014   | WP15          | contact_users                                         | in use                                       |
+| 0015   | WP17          | outreach                                              | in use                                       |
+| 0016   | WP22          | translations                                          | in use                                       |
+| 0017   | —             | —                                                     | reserved (D12/D18, owner approval)           |
+| 0018   | —             | CC-BY-SA enforcement                                  | in use (`0018_cc_by_sa_rejected.sql`)        |
+| 0019   | —             | image cleanup                                         | in use (`0019_image_cleanup.sql`)            |
+| 0020   | —             | —                                                     | reserved (D12/D18, owner approval)           |
+| 0021   | —             | —                                                     | reserved (D12/D18, owner approval)           |
+| 0022   | WP21          | parts and service centres                             | approved (order 042)                         |
+| 0023   | WP21          | verification for the WP21 tables                      | approved (order 046)                         |
+| 0024   | 046 §6        | manufacturers provenance                              | in use (`0024_manufacturers_provenance.sql`) |
+| 0025   | WP28          | push_tokens, notification_preferences                 | in use (`0025_push_notifications.sql`)       |
+| 0026   | 048           | manufacturers source required                         | approved (order 048)                         |
+| 0027   | 056 §WP42     | legacy seed rows back to unverified                   | in use (`0027_seed_backfill.sql`)            |
+| 0028   | WP44          | parts expansion                                       | in use (`0028_parts_expansion.sql`)          |
+| 0028   | WP44          | fitment provenance and dedupe                         | in use (`0028_parts_expansion.sql`)          |
+| 0029   | WP59          | AI images marked not displayed                        | in use (`0029_ai_images_not_displayed.sql`)  |
+| 0030   | WP61          | parts for the Egypt catalogue                         | reserved, held by #243                       |
+| 0031   | WP46          | vehicle model provenance                              | reserved, held by #235                       |
+| 0032   | WP58          | vehicle model provenance (300 models)                 | dropped on rebase                            |
+| 0033   | WP66          | garage                                                | reserved                                     |
+| 0034   | WP67          | favourites                                            | reserved                                     |
+| 0035   | WP68          | notifications                                         | reserved                                     |
+| 0036   | WP69          | preferences                                           | reserved                                     |
+| 0037   | WP82          | variants                                              | reserved                                     |
+| 0038   | —             | released (WP50 moved to 0041)                         | reserved, unused (order 068)                 |
+| 0039   | —             | held by #250                                          | reserved, held by #250                       |
+| 0040   | —             | held by #252                                          | reserved, held by #252                       |
+| 0041   | WP50          | seats, doors, top speed on the config                 | in use (`0041_vehicle_figures.sql`)          |
+| 0042   | 068 §4 / #242 | asset_licenses.license_scope: the 2D/3D licence split | in use (`0042_licence_scope.sql`, order 068) |
+
+In one line, as the orders state it:
 
 ```
-<<<<<<< HEAD
-0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use) · 0026 = manufacturers source required (order 048) · 0027 = M1-debt backfill (in use) · 0028 = WP44 fitment provenance · 0029 = WP59 real images (order 058, in use)
-=======
-0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use) · 0026 = manufacturers source required (order 048) · 0027 = M1-debt backfill (in use) · 0028 = WP44 parts expansion (in use) · 0029 = WP59 images (#246) · 0030 = WP61 parts (#243) · 0031 = WP46 provenance (#235) · 0032 = WP58 provenance (dropped on rebase) · 0033 = WP66 garage · 0034 = WP67 favourites · 0035 = WP68 notifications · 0036 = WP69 preferences · 0037 = WP82 variants · 0038 = released, unused (order 068) · 0039 = #250 · 0040 = #252 · 0041 = WP50 vehicle figures (in use)
->>>>>>> origin/feat/vision-phase-a
+0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use) · 0026 = manufacturers source required (order 048) · 0027 = M1-debt backfill (in use) · 0028 = WP44 parts expansion (in use) · 0029 = WP59 images (#246, in use) · 0030 = WP61 parts (#243) · 0031 = WP46 provenance (#235) · 0032 = WP58 provenance (dropped on rebase) · 0033 = WP66 garage · 0034 = WP67 favourites · 0035 = WP68 notifications · 0036 = WP69 preferences · 0037 = WP82 variants · 0038 = released, unused (order 068) · 0039 = #250 · 0040 = #252 · 0041 = WP50 vehicle figures (in use) · 0042 = #242, 068 §4 licence scope (in use)
 ```
 
 `0018` and `0019` are in the list because the files exist on `feat/vision-phase-a`: the CC-BY-SA
@@ -59,11 +57,6 @@ manufacturers provenance, claimed by order 046 §6 before it was written and now
 `feat/vision-phase-a`. `0025` is WP28's push notifications, claimed in the
 order that asked for the work (042/044) and written as `0025_push_notifications.sql`; `0020` is also
 held by `feat/password-reset`, which will renumber to a reserved-and-approved number when it merges.
-
-`0029` is WP59's, reserved by order 058 before the file was written: it quarantines the
-AI-generated picture assets and refuses their display in the guard. `0028` went to WP44's parts
-expansion, which merged into `feat/vision-phase-a` first, so this package takes the number the
-order reserved for it and renumbers nothing.
 
 `0027` is the next free number after `0026`: order 056 (WP42) took it for the M1-debt backfill
 rather than reusing a number another open branch holds. A branch that later wants a number above

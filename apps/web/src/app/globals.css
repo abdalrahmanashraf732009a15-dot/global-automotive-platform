@@ -3748,6 +3748,14 @@ input {
 .studio-dark h2 {
   color: var(--gap-fg-inverse);
 }
+/* The lockup's descriptor takes the dim foreground, which is measured against the light
+   pages. On the studio's dark surface that grey falls under 4.5:1 (axe flagged it at 8.5px
+   uppercase), so it takes the inverse foreground at reduced opacity instead: the same
+   visual weight, measured against the surface it actually sits on. */
+.studio-dark .brand-tag {
+  color: var(--gap-fg-inverse);
+  opacity: 0.78;
+}
 .studio-dark h1 {
   font-family: var(--w-font-display);
   font-size: clamp(26px, 3vw, 38px);

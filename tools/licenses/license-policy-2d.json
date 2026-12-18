@@ -26,5 +26,5 @@
     "non-commercial": "the platform is commercial, so an NC work cannot be used at all",
     "no-derivatives": "the studio and the image pipeline modify the work, which ND forbids"
   },
-  "fontsNote": "The fonts scope is OFL-1.1 only. The repo self-hosts OFL fonts (docs/licenses/fonts.json), and Order 018's list is about images and 3D; OFL is not share-alike for the pages that render the font. The database allow-list (license_is_approved, migration 0018 as amended by 0028) covers the media scope only, because a font never becomes a media_assets row. Widening or narrowing the fonts scope is the owner's call."
+  "fontsNote": "The fonts scope is OFL-1.1 only. The repo self-hosts OFL fonts (docs/licenses/fonts.json), and Order 018's list is about images and 3D; OFL is not share-alike for the pages that render the font. The database allow-list (license_is_approved, migration 0018 as amended by 0042) covers the media scope only, because a font never becomes a media_assets row. Widening or narrowing the fonts scope is the owner's call."
 }

@@ -16,7 +16,7 @@ export interface PublicLicense {
  * "Approved" mirrors the SQL function license_is_approved(): verified, commercial use allowed,
  * verified_by and verified_at set, an evidence file attached, and a licence type the platform can
  * honour in that row's own scope (Order 018 for 2D: CC-BY-SA, NC and ND refused; order 068 §4 for
- * 3D: CC-BY-SA allowed with credit, NC and ND still refused; migration 0028 added the scope).
+ * 3D: CC-BY-SA allowed with credit, NC and ND still refused; migration 0042 added the scope).
  */
 @Injectable()
 export class LicensesService {

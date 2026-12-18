@@ -403,7 +403,7 @@ refuses to guess a scope: an unknown scope is an error, and a record's scope com
 files (a record that lists a `.glb`/`.gltf`/`.bin` is 3D; an HDRI or a texture is still a 2D
 still).
 The database carries the split as `asset_licenses.license_scope` (migration
-`0028_licence_scope.sql`, number reserved in `docs/migrations-numbering.md` in the same change).
+`0042_licence_scope.sql`, number reserved in `docs/migrations-numbering.md` in the same change).
 `license_type_is_allowed(type, scope)` and `license_type_is_refused_for(type, scope)` replace the
 single-argument versions, `license_is_approved()` reads the row's own scope, and `license_guard()`
 refuses a licence attached to the wrong kind of asset - a 3D licence cannot back a 2D image, so a

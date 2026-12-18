@@ -57,7 +57,9 @@ export function creditFor(modelId: string): ModelCredit | null {
   };
 }
 
-/** The short form the viewer shows beside the model: title, author, licence. */
+/** The short form the viewer shows beside the model: the work and the author. The licence
+ * follows as its own element, because it is a link to the licence text and must not be
+ * printed twice. */
 export function creditLine(credit: ModelCredit): string {
-  return `${credit.title} · ${credit.author} · ${credit.licence}`;
+  return `${credit.title} · ${credit.author}`;
 }

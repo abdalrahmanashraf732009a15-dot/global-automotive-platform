@@ -1387,19 +1387,6 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
             tabIndex={0}
             onKeyDown={onCanvasKey}
           />
-          {credit && (
-            <p className="studio-model-credit" data-model-credit={credit.id} dir="ltr">
-              {creditLine(credit)}
-              {credit.licenceUrl ? (
-                <>
-                  {' · '}
-                  <a href={credit.licenceUrl} rel="license noopener noreferrer" target="_blank">
-                    {credit.licence}
-                  </a>
-                </>
-              ) : null}
-            </p>
-          )}
           {chrome && (
             <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
           )}
@@ -1431,6 +1418,18 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
           />
           <p role="status">{glState === 'lost' ? labels.contextLost : labels.webglUnavailable}</p>
         </div>
+      )}
+      {credit && (
+        <p className="studio-model-credit" data-model-credit={credit.id} dir="ltr">
+          {creditLine(credit)} ·{' '}
+          {credit.licenceUrl ? (
+            <a href={credit.licenceUrl} rel="license noopener noreferrer" target="_blank">
+              {credit.licence}
+            </a>
+          ) : (
+            credit.licence
+          )}
+        </p>
       )}
       {measureOn && glState === null && (
         <section

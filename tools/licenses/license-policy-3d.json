@@ -17,5 +17,5 @@
     "non-commercial": "the platform is commercial, so an NC work cannot be used at all",
     "no-derivatives": "the studio converts, decimates and re-encodes the mesh, which ND forbids"
   },
-  "creditNote": "A CC-BY-SA model is only usable while the credit travels with it: the author, the licence name and the licence URL are rendered beside the model in the viewer, not only in a collapsed list at the foot of the page. The database side is asset_licenses.license_scope = '3d' (migration 0028), which is what makes license_is_approved() read this allow-list instead of the 2D one."
+  "creditNote": "A CC-BY-SA model is only usable while the credit travels with it: the author, the licence name and the licence URL are rendered beside the model in the viewer, not only in a collapsed list at the foot of the page. The database side is asset_licenses.license_scope = '3d' (migration 0042), which is what makes license_is_approved() read this allow-list instead of the 2D one."
 }

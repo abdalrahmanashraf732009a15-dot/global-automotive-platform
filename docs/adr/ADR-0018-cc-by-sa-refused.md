@@ -76,7 +76,7 @@ the model in the viewer, and the file the studio serves is that derivative under
 ShareAlike is met rather than dodged. CC-BY-SA is therefore allowed for model files
 (`tools/licenses/license-policy-3d.json`) and stays refused for images, video and fonts
 (`license-policy-2d.json`). NC and ND stay refused in both halves. The database carries the split as
-`asset_licenses.license_scope` (migration 0028), and `license_guard()` refuses a licence whose scope
+`asset_licenses.license_scope` (migration 0042), and `license_guard()` refuses a licence whose scope
 does not match the table it is attached to, so a 3D licence cannot back a 2D image.
 
 ## Consequences

@@ -8561,9 +8561,10 @@ body:has(.car-provenance) .site-foot {
   margin: 8px 0 0;
   font-size: 0.875rem;
   line-height: 1.5;
-  /* The page's own foreground token, so the line is as readable in the dark studio theme as
-     in the light one; a fixed grey here failed on the dark stage. */
-  color: var(--gap-fg);
+  /* Inherited on purpose: the studio's dark theme sets the container's colour to its inverse
+     foreground, so a fixed token here would be dark ink on the dark surface. Inheriting keeps
+     the credit at the same contrast as the page's own body text in both themes. */
+  color: inherit;
   text-align: start;
 }
 

@@ -4,7 +4,7 @@
  * Order 018 (2026-12-14): CC-BY-SA is refused for 2D. Any change to a CC-BY-SA image is a
  * derivative, and ShareAlike forces the same licence onto it, which a commercial platform cannot
  * accept; the non-commercial and no-derivative classes are refused for the same reason. Order 068
- * §4 (2026-12-18) split the policy: a 3D licence (license_scope = '3d', migration 0028) may carry
+ * §4 (2026-12-18) split the policy: a 3D licence (license_scope = '3d', migration 0042) may carry
  * CC-BY-SA, because the credit and the licence are published beside the model, and license_guard()
  * refuses a licence whose scope does not match the table it is attached to.
  *

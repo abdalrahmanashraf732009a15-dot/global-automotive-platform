@@ -57,7 +57,7 @@ export const MODELS_3D_LICENSE_TYPES = [
  * 'project_generated' and 'PROJECT-GENERATED' are one type, and so are 'CC-BY-4.0' and
  * 'CC BY 4.0'. The database stores the spelling it is given; the comparison does not care.
  *
- * `scope` is the licence row's own scope ('2d' | '3d'), which migration 0028 added: a 2D row
+ * `scope` is the licence row's own scope ('2d' | '3d'), which migration 0042 added: a 2D row
  * is judged by the 2D list and a 3D row by the 3D one, the same split the SQL function makes.
  */
 export function isAllowedLicenseType(licenseType: string, scope: '2d' | '3d' = '2d'): boolean {

@@ -693,11 +693,11 @@ export default function StudioViewer({ labels }: Props) {
       R.current.effLod = effLod;
       const car = new THREE.Group();
       car.add(gltf.scene);
-      const box = new THREE.Box3().setFromObject(gltf.scene);
+      const box = new THREE.Box3().setFromObject(gltf.scene, true);
       const size = box.getSize(new THREE.Vector3());
       const s = 4.6 / Math.max(size.x, size.z);
       car.scale.setScalar(s);
-      const b2 = new THREE.Box3().setFromObject(car);
+      const b2 = new THREE.Box3().setFromObject(car, true);
       const c = b2.getCenter(new THREE.Vector3());
       car.position.set(-c.x, -b2.min.y, -c.z);
       let tris = 0;
@@ -798,7 +798,7 @@ export default function StudioViewer({ labels }: Props) {
       car.traverse((o) => {
         const m = o as import('three').Mesh;
         if (!m.isMesh || !m.geometry) return;
-        const bb = new THREE.Box3().setFromObject(m);
+        const bb = new THREE.Box3().setFromObject(m, true);
         const size = bb.getSize(new THREE.Vector3());
         const kept =
           shown(m) && size.y >= 0.2 && !/shadow|ground|plane|floor|body_shell/i.test(m.name);

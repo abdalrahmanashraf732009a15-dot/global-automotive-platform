@@ -67,6 +67,100 @@ export function generationWindow({ modelYear, targetYear }) {
   return { ok: true, status: 'within-window', reason: null, gap };
 }
 
+/**
+ * Markers that mean the car is not stock (owner's rule, 18 Dec 2026).
+ *
+ * The owner's point was that this has to be enforced, not described: a modified car is
+ * rejected automatically, before any human review, with no exception. These patterns run
+ * over the listing's title and tags and over the mesh's own node names, because a body kit
+ * often shows up only in the geometry.
+ *
+ * Deliberately narrow: "spoiler" alone is stock on plenty of cars, so only the add-on
+ * forms match; "cup" only matches as "cup car"; "sport" never matches at all.
+ */
+const MODIFIED = [
+  {
+    re: /\b(wide[- ]?body|body ?kit|aero ?kit|splitter kit|spoiler kit)\b/i,
+    why: 'body kit or aero add-ons',
+  },
+  { re: /\b(roll ?cage|roll ?bar)\b/i, why: 'roll cage' },
+  {
+    re: /\b(gt3|gt4|gte|gt500|lm ?gt|le ?mans|cup car|rally|time attack|drift ?car)\b/i,
+    why: 'race or competition build',
+  },
+  { re: /\b(livery|sponsor(?:ed|ship)?|decal set)\b/i, why: 'race livery or sponsor marks' },
+  {
+    re: /\b(tuned|tuning|stance|slammed|bagged|modified build|custom build|restomod)\b/i,
+    why: 'modified build',
+  },
+  { re: /\b(rwb|liberty walk|brabus|mansory|amg black series)\b/i, why: 'tuner build' },
+  { re: /\b(big ?wing|rear wing kit|wing kit)\b/i, why: 'aftermarket wing' },
+];
+
+/**
+ * Markers that mean the file is a hobby, print or block-out mesh rather than a car.
+ *
+ * The owner rejected the first three models as "toys, not real cars". That judgement was
+ * right and it was arrived at by eye, so the rule here catches the cases a script can
+ * catch with confidence - print and scale-model kits, low-poly and toy meshes, and files
+ * too light to carry panel gaps - and leaves the rest to the recorded visual review,
+ * which cannot be skipped.
+ */
+const NOT_REALISTIC = [
+  {
+    re: /\b(1:\d{1,3}|scale model|model kit|3d print(?:able)?|stl)\b/i,
+    why: 'print or scale-model mesh',
+  },
+  {
+    re: /\b(low[- ]?poly|lowpoly|block ?out|voxel|cartoon|toon|toy)\b/i,
+    why: 'low-poly or toy mesh',
+  },
+];
+
+/** Below this a car cannot carry the surface and panel gaps a catalogue card needs. */
+const REALISM_TRIANGLE_FLOOR = 20000;
+
+/** Does the listing or the mesh say the car has been modified? */
+export function stockVerdict(metadata, inspection) {
+  const haystacks = [
+    ['title', metadata?.title ?? ''],
+    ['tags', Array.isArray(metadata?.tags) ? metadata.tags.join(' ') : ''],
+    ['mesh node names', Array.isArray(inspection?.nodeNames) ? inspection.nodeNames.join(' ') : ''],
+    [
+      'material names',
+      Array.isArray(inspection?.materialNames) ? inspection.materialNames.join(' ') : '',
+    ],
+  ];
+  for (const [where, text] of haystacks) {
+    for (const { re, why } of MODIFIED) {
+      const hit = text.match(re);
+      if (hit) return { ok: false, reason: `${why} found in ${where}: "${hit[0]}"` };
+    }
+  }
+  return { ok: true, reason: null };
+}
+
+/** Does anything say this is not a car that reads as real? */
+export function realismVerdict(metadata, inspection) {
+  const haystacks = [
+    ['title', metadata?.title ?? ''],
+    ['tags', Array.isArray(metadata?.tags) ? metadata.tags.join(' ') : ''],
+  ];
+  for (const [where, text] of haystacks) {
+    for (const { re, why } of NOT_REALISTIC) {
+      const hit = text.match(re);
+      if (hit) return { ok: false, reason: `${why} found in ${where}: "${hit[0]}"` };
+    }
+  }
+  if (inspection?.ok && inspection.triangles > 0 && inspection.triangles < REALISM_TRIANGLE_FLOOR) {
+    return {
+      ok: false,
+      reason: `${inspection.triangles} triangles is below the ${REALISM_TRIANGLE_FLOOR} a car needs to read as real`,
+    };
+  }
+  return { ok: true, reason: null };
+}
+
 /** Mesh defects the reader can see from the JSON chunk. */
 export function meshDefects(inspection) {
   const defects = [];
@@ -104,6 +198,14 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
 
   const licenceResult = licenceVerdict(licence);
   if (!licenceResult.ok) reasons.push({ code: 'licence', detail: licenceResult.reason });
+
+  /* The owner's two hard gates (18 Dec 2026): enforced here, before the score and before
+     any review, so no score and no reviewer can carry a modified or toy car through. */
+  const stock = stockVerdict(metadata, inspection);
+  if (!stock.ok) reasons.push({ code: 'stock', detail: stock.reason });
+
+  const realism = realismVerdict(metadata, inspection);
+  if (!realism.ok) reasons.push({ code: 'realism', detail: realism.reason });
 
   const brand = blockedBrand(metadata);
   if (brand.blocked) {

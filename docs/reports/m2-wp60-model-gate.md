@@ -264,3 +264,46 @@ recorded here and in `data/models/rejections.json`.
 
 The models that will actually ship come from the 1000-model catalogue work, with LODs and
 size caps. This branch is the studio and the pipeline; it is not where models land.
+
+## Enforced, not described (18 Dec 2026)
+
+The owner's order: the stock and realistic gates have to run, not be written down. They now
+do, inside `scripts/models/gate.mjs`, before the score and before any human review:
+
+- `stockVerdict` rejects a listing or a mesh that names a body kit, widebody, aero or
+  splitter kit, roll cage, race or competition build (GT3, GT4, LM, Le Mans, cup car, rally,
+  time attack, drift car), a race livery or sponsor marks, a tuned/stance/bagged/restomod
+  build, a tuner house (RWB, Liberty Walk, Brabus, Mansory, AMG Black Series) or an
+  aftermarket wing. It reads the title, the tags, the mesh node names and the material
+  names, because a body kit often shows up only in the geometry.
+- `realismVerdict` rejects print and scale-model kits (1:24 and friends, STL, printable),
+  low-poly, block-out, voxel, cartoon and toy meshes, and any file under 20,000 triangles.
+- Both are hard failures: a rejected status that no score and no reviewer can lift. Five
+  tests in `gate.test.mjs` cover them, including the two shapes the owner rejected by hand
+  (a widebody listing and a 1:24 print mesh) and one that a plain stock car is untouched.
+
+The patterns are deliberately narrow: "spoiler" alone is stock on plenty of cars, so only
+the add-on forms match, and "sport" never matches at all.
+
+## The count, and where it comes from (18 Dec 2026)
+
+The 2024 Porsche 992 GT3 R is permanently rejected: it fails stock (a race car with a
+sponsor livery) and realistic (pre-modified, not a car the owner can build himself). The
+earlier approval rested on our report saying the checks had passed; that was wrong, and an
+approval given on wrong information is not an approval. Its catalogue row is gone and the
+rejection, with both codes and the owner's decision, is in `data/models/rejections.json`.
+
+Counts, and they match each other:
+
+| Where                                                         | Count |
+| ------------------------------------------------------------- | ----- |
+| `data/models/catalogue.json` rows                             | 0     |
+| of those, accepted                                            | 0     |
+| of those, pending review                                      | 0     |
+| rejections with a recorded reason                             | 31    |
+| `apps/web/public/models/asset_manifest.json` catalogue assets | 0     |
+
+The manifest still lists six assets - `coupe`, `suv`, `test_sport_001`, `test_suv_001`,
+`wheel-aero`, `wheel-spoke` - and those are the studio's own geometry, not catalogue models,
+which is why the catalogue count and the manifest's catalogue count are both zero rather
+than the manifest being empty.

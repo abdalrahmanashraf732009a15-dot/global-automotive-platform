@@ -271,3 +271,114 @@ test('the GLB reader reads a real file the repo already ships', () => {
   assert.match(facts.sha256, /^[0-9a-f]{64}$/);
   assert.ok(facts.nodeNames.length > 0);
 });
+
+test('a widebody or body-kit listing is rejected before any review', () => {
+  const out = evaluate({
+    metadata: {
+      title: 'BMW M4 Widebody Kit',
+      author: 'x',
+      sourceUrl: 'https://example.org/m4',
+      tags: ['car'],
+      likeCount: 500,
+      viewCount: 50000,
+      modelYear: 2018,
+    },
+    licence: CC0,
+    inspection: inspection({ triangles: 120000 }),
+    review: {
+      watermark: 'none',
+      mesh: 'clean',
+      interior: 'present',
+      reviewedAt: '2026-12-18T00:00:00Z',
+      reviewer: 'r',
+      sha256: 'a'.repeat(64),
+    },
+  });
+  assert.equal(out.status, 'rejected');
+  assert.ok(
+    out.reasons.some((r) => r.code === 'stock'),
+    'expected a stock rejection',
+  );
+});
+
+test('a race car with a livery is rejected on stock, whatever it scores', () => {
+  const out = evaluate({
+    metadata: {
+      title: '2024 Porsche 992 GT3 R',
+      author: 'x',
+      sourceUrl: 'https://example.org/gt3',
+      tags: ['racecar', 'livery'],
+      likeCount: 900,
+      viewCount: 90000,
+      modelYear: 2024,
+    },
+    licence: CC0,
+    inspection: inspection({ triangles: 489304 }),
+  });
+  assert.equal(out.status, 'rejected');
+  assert.ok(out.reasons.some((r) => r.code === 'stock'));
+});
+
+test('a 1:24 print mesh is rejected on realism, before the review', () => {
+  const out = evaluate({
+    metadata: {
+      title: 'Renault 12 Toros 1:24',
+      author: 'x',
+      sourceUrl: 'https://example.org/r12',
+      tags: ['3d print', 'stl'],
+      likeCount: 300,
+      viewCount: 40000,
+      modelYear: 1989,
+    },
+    licence: CC0,
+    inspection: inspection({ triangles: 73016 }),
+  });
+  assert.equal(out.status, 'rejected');
+  assert.ok(out.reasons.some((r) => r.code === 'realism'));
+});
+
+test('a low-poly tag is rejected on realism', () => {
+  const out = evaluate({
+    metadata: {
+      title: 'Generic hatchback',
+      author: 'x',
+      sourceUrl: 'https://example.org/h',
+      tags: ['low poly'],
+      likeCount: 100,
+      viewCount: 20000,
+      modelYear: 2015,
+    },
+    licence: CC0,
+    inspection: inspection({ triangles: 9000 }),
+  });
+  assert.equal(out.status, 'rejected');
+  assert.ok(out.reasons.some((r) => r.code === 'realism'));
+});
+
+test('a plain stock car is not touched by the two new gates', () => {
+  const out = evaluate({
+    metadata: {
+      title: 'Toyota Corolla 2019',
+      author: 'x',
+      sourceUrl: 'https://example.org/c',
+      tags: ['car', 'sedan'],
+      likeCount: 400,
+      viewCount: 60000,
+      modelYear: 2019,
+    },
+    licence: CC0,
+    inspection: inspection({ triangles: 120000 }),
+    review: {
+      watermark: 'none',
+      mesh: 'clean',
+      interior: 'present',
+      reviewedAt: '2026-12-18T00:00:00Z',
+      reviewer: 'r',
+      sha256: 'a'.repeat(64),
+    },
+  });
+  assert.ok(
+    !out.reasons.some((r) => r.code === 'stock' || r.code === 'realism'),
+    JSON.stringify(out.reasons),
+  );
+});

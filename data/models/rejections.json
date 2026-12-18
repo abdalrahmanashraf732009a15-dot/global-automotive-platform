@@ -1724,6 +1724,28 @@
           "detail": "owner, 17 Dec 2026: \"they look like toys, not real cars\"; 1:24 hobby/print mesh. File removed from the repo, re-downloadable from source_url. Triangles 49676, sha256 7422d25be3456006."
         }
       ]
+    },
+    {
+      "uid": "b76c9b2ae2d548c3869426eac4ab8a19",
+      "title": "2024 Porsche 992 GT3 R",
+      "source_url": "https://sketchfab.com/3d-models/2024-porsche-992-gt3-r-b76c9b2ae2d548c3869426eac4ab8a19",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "stock",
+          "detail": "race car with a sponsor livery"
+        },
+        {
+          "code": "realism",
+          "detail": "pre-modified race car, not a car the owner can build himself"
+        },
+        {
+          "code": "owner-decision",
+          "detail": "permanently rejected by the owner on 18 Dec 2026: fails stock (a race car with a sponsor livery) and realistic (pre-modified, not a car the owner can modify himself). An earlier approval was based on our report saying the checks had passed; that information was wrong, and an approval given on wrong information is not an approval."
+        }
+      ]
     }
   ]
 }

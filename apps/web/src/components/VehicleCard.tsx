@@ -98,17 +98,6 @@ export function VehicleCard({
           </li>
         </ul>
         <div className="vc-buy">
-          <p className={v.price?.muted ? 'vc-price is-muted' : 'vc-price'}>
-            {v.price == null ? (
-              ui('priceUnavailable')
-            ) : v.price.muted ? (
-              ui('priceOnRequest')
-            ) : (
-              /* An amount with its own currency code: one LTR run, so Arabic does
-                 not print "EUR 32,650". */
-              <bdi dir="ltr">{v.price.text}</bdi>
-            )}
-          </p>
           <Link className="btn primary vc-cta" href={`/${locale}/cars/${v.id}`}>
             {ui('viewDetails')}
           </Link>

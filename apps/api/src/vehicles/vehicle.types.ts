@@ -23,8 +23,7 @@ export class VehicleSummary {
   })
   trim!: string | null;
   @ApiPropertyOptional({ type: String, nullable: true }) bodyStyle!: string | null;
-  @ApiProperty({ example: 'US', description: 'Market the specification is published for' })
-  market!: string;
+  @ApiPropertyOptional({ type: String, nullable: true }) segment?: string | null;
   @ApiProperty({ description: 'Level stored in the database (1 to 5)' })
   storedContentLevel!: number;
   @ApiProperty({
@@ -45,19 +44,9 @@ export class VehicleSummary {
   @ApiPropertyOptional({ type: String, nullable: true }) transmissionType?: string | null;
   @ApiPropertyOptional({ type: Number, nullable: true }) transmissionGears?: number | null;
   @ApiPropertyOptional({ type: String, nullable: true }) drivetrainName?: string | null;
-  @ApiPropertyOptional({
-    type: Number,
-    nullable: true,
-    description: 'The figure the source record states, in priceCurrency. Null when it states none.',
-  })
-  priceAmount?: number | null;
-  @ApiPropertyOptional({ type: String, nullable: true }) priceCurrency?: string | null;
-  @ApiPropertyOptional({
-    type: String,
-    nullable: true,
-    description: 'starting_price | list_price | price_on_request',
-  })
-  priceType?: string | null;
+  /* No price is published (order 060 WP56). The amount stays in the database for
+     the later commercial phase; it is not part of this response, so a client cannot
+     render one and a page cannot leak one. */
   @ApiPropertyOptional({
     type: Number,
     nullable: true,
@@ -114,9 +103,4 @@ export class VehicleList {
   @ApiProperty() total!: number;
   @ApiProperty() take!: number;
   @ApiProperty() skip!: number;
-  @ApiProperty({
-    description:
-      'True when a price band was asked for and could not be applied, because no vehicle carries a price yet',
-  })
-  priceFilterIgnored!: boolean;
 }

@@ -57,13 +57,17 @@ describe('vehicles', () => {
   it('GET /vehicles/:id returns detail, sources and empty media', async () => {
     const list = (await get('/vehicles?make=ford').expect(200)).body;
     const res = await get(`/vehicles/${list.items[0].id}`).expect(200);
+    /* The response no longer carries a market (order 060 WP55: the catalogue has
+       one) nor a price (WP56). The record's own market is still in the database;
+       it is not something the API answers with. */
     expect(res.body).toMatchObject({
       make: 'Ford',
       model: 'Mustang',
       year: 2024,
-      market: 'EU',
       contentLevel: 1,
     });
+    expect(res.body).not.toHaveProperty('market');
+    expect(res.body).not.toHaveProperty('priceAmount');
     expect(res.body.engine).toMatchObject({ displacementCc: 5038, torqueNm: 540, cylinders: 8 });
     expect(res.body.dimensions).toMatchObject({
       wheelbaseMm: 2719,

@@ -3,7 +3,7 @@
 --
 -- The hole this closes.
 --
--- `0032` (WP58) gave `vehicle_models` the same provenance columns the seven fact
+-- `0031` (WP58) gave `vehicle_models` the same provenance columns the seven fact
 -- tables carry: `source_id`, `verification_status`, `verified_by`, `verified_at`,
 -- and the check that a verified row names a reviewer and a date. It did not give
 -- the table the guard. `vdv_require_approval` (0012) is attached to seven tables
@@ -28,7 +28,7 @@
 --      UPDATE that writes `verified` is refused with SQLSTATE 42501 unless the
 --      approval context for this backend, this table and this row exists.
 --
--- The audit trail needs no work here: `0032` already attaches
+-- The audit trail needs no work here: `0031` already attaches
 -- `verification_status_audit`, so every level change lands in `verification_audit`
 -- with the reviewer, the reason and the confidence that were in force at the time.
 --
@@ -46,7 +46,7 @@
 --     guarded by 0012 and already in the allowed list. The review pass reaches them
 --     through the same function; this migration does not touch them.
 --
--- Measured on PostgreSQL 19 with 0001-0032, the seed and the Egyptian catalogue
+-- Measured on PostgreSQL 19 with 0001-0031, the seed and the Egyptian catalogue
 -- import applied, before writing this:
 --
 --   vehicle_models rows: 301, all `unverified`, 0 verified
@@ -69,7 +69,7 @@
 -- leaves every row at the level it held and keeps every audit row that was written.
 -- A model already promoted stays promoted — the guard stops new unattributed
 -- claims, it does not retract old ones — and the check that a verified row names
--- its reviewer (`ck_vehicle_models_verified_fields`, 0032) still holds.
+-- its reviewer (`ck_vehicle_models_verified_fields`, 0031) still holds.
 -- ---------------------------------------------------------------------------
 
 -- ---------- 1. fn_approve_verified learns `vehicle_models` ----------
@@ -129,8 +129,8 @@ END $$;
 REVOKE ALL ON FUNCTION public.fn_approve_verified(text, uuid, integer, uuid, text) FROM PUBLIC;
 
 -- ---------- 2. the guard on `vehicle_models` ----------
--- The audit trigger is 0032's (`trg_vehicle_models_verification_status_audit`); the
--- guard is this one. A database that ran 0032 already has the trail, so only the
+-- The audit trigger is 0031's (`trg_vehicle_models_verification_status_audit`); the
+-- guard is this one. A database that ran 0031 already has the trail, so only the
 -- half that refuses an unattributed claim is added here.
 CREATE TRIGGER trg_vdv_require_approval
   BEFORE INSERT OR UPDATE ON public.vehicle_models

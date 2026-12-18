@@ -20,7 +20,7 @@ declare global {
 type Quality = 'auto' | 'low' | 'medium' | 'high';
 /**
  * A model the viewer can load: the Stage 02 placeholders, the procedural test
- * vehicles, and any id in the asset manifest (the catalogue ships 113 of them).
+ * vehicles, and any id in the asset manifest (the catalogue ships 103 of them).
  */
 type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001' | (string & {});
 type Wheels = 'original' | 'aero' | 'spoke';

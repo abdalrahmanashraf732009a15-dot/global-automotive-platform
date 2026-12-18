@@ -1,0 +1,11 @@
+image: 72b04d8695464c159564bf11d152a38a
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'iN\n\nSS'
+attempt region=full scale=1.00 psm=6 -> 'Yo.\n, is\nw= = if Z'
+attempt region=bottom-band scale=1.00 psm=11 -> '<\n\n~\n\n=\n\n7\n\n>\n\n———'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '>'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'iN\n\nSS Yo.\n, is\nw= = if Z <\n\n~\n\n=\n\n7\n\n>\n\n——— >'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

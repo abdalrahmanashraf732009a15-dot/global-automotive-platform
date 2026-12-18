@@ -1,0 +1,11 @@
+image: b3306f377c694fb0925996411bd1c6d5
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '» iim Sa\n\n— a\n\n7),\n\nPOLIS\n\n2\n\n00\n\nWY\n\nuw'
+attempt region=full scale=1.00 psm=6 -> '. a aaa\n4 —_— ee ;'
+attempt region=bottom-band scale=1.00 psm=11 -> ') aa\n\nx\n\niy'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '4 ——E——————i 5 Ls uf\nx7 i\n‘ s —'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '| = nei = — x , = ,'
+joined ocr text: '» iim Sa\n\n— a\n\n7),\n\nPOLIS\n\n2\n\n00\n\nWY\n\nuw . a aaa\n4 —_— ee ; ) aa\n\nx\n\niy 4 ——E——————i 5 Ls uf\nx7 i\n‘ s — | = nei = — x , = ,'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

@@ -1,0 +1,11 @@
+image: 944e9bde4701454aaec4a1b261af9f49
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> "y 6 fn\n\n= i\n\nST\n\n'\n\na!\n\n<—\n\nion."
+attempt region=full scale=1.00 psm=6 -> 'MT ;\n— ~~ y F my\nS_ y  :\n? Ya yn'
+attempt region=bottom-band scale=1.00 psm=11 -> '-\n\nPe\n\nST\n\na!\n\n2\n\na'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: "y 6 fn\n\n= i\n\nST\n\n'\n\na!\n\n<—\n\nion. MT ;\n— ~~ y F my\nS_ y  :\n? Ya yn -\n\nPe\n\nST\n\na!\n\n2\n\na"
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

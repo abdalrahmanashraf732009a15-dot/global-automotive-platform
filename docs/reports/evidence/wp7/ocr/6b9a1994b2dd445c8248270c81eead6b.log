@@ -1,0 +1,11 @@
+image: 6b9a1994b2dd445c8248270c81eead6b
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'ae\n\n—\n\n= —)\n\n|'
+attempt region=full scale=1.00 psm=6 -> 'i\né 7!\n. — : = mr /\nJ ne )'
+attempt region=bottom-band scale=1.00 psm=11 -> 'Be\n\n|'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'Wn A“\n} 1) Vp y4 7\nhd A y —'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '| Gi//-'
+joined ocr text: 'ae\n\n—\n\n= —)\n\n| i\né 7!\n. — : = mr /\nJ ne ) Be\n\n| Wn A“\n} 1) Vp y4 7\nhd A y — | Gi//-'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

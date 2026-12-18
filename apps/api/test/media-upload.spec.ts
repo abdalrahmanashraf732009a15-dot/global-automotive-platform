@@ -292,10 +292,10 @@ describe('media upload with licence evidence', () => {
     const adminUser = await p.query<{ id: string }>(
       `SELECT id FROM users WHERE email = 'j4-admin@example.test'`,
     );
-    await p.query(
-      `UPDATE asset_licenses SET verification_status = 'verified', verified_by = $2, verified_at = now() WHERE id = $1`,
-      [licenseId, adminUser.rows[0].id],
-    );
+    await p.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
+      licenseId,
+      adminUser.rows[0].id,
+    ]);
     await p.query(`UPDATE media_assets SET status = 'published' WHERE id = $1`, [mediaAssetId]);
     await p.query(`UPDATE vehicle_images SET status = 'published' WHERE media_asset_id = $1`, [
       mediaAssetId,
@@ -343,7 +343,7 @@ describe('media upload with licence evidence', () => {
       .attach('evidence', pdfEvidence(), 'licence.pdf')
       .field('vehicleConfigurationId', vcfgId)
       .field('viewType', 'interior')
-      .field('licenseType', 'CC-BY-SA-4.0')
+      .field('licenseType', 'CC-BY-4.0')
       .field('sourceUrl', 'https://example.test/lic')
       .field('sourceName', 'Test')
       .field('commercialUseAllowed', 'true')
@@ -353,7 +353,28 @@ describe('media upload with licence evidence', () => {
       .set('Authorization', `Bearer ${adminTok}`)
       .set('X-Forwarded-For', fwd())
       .expect(200);
-    expect(lic.body.license_type).toBe('CC-BY-SA-4.0');
+    expect(lic.body.license_type).toBe('CC-BY-4.0');
     expect(lic.body.id).toBe(res.body.licenseId);
+  });
+
+  // Order 018 (2026-12-14): a CC-BY-SA work may not be used at all, because every change to it
+  // is a derivative that ShareAlike would force the whole platform under. The upload is refused
+  // before anything is stored.
+  it('refuses CC-BY-SA-4.0 at upload (Order 018)', async () => {
+    const res = await uploadReq(adminTok)
+      .attach('file', await solidPng(), 'car.png')
+      .attach('evidence', pdfEvidence(), 'licence.pdf')
+      .field('vehicleConfigurationId', vcfgId)
+      .field('viewType', 'exterior')
+      .field('licenseType', 'CC-BY-SA-4.0')
+      .field('sourceUrl', 'https://example.test/order-018-refused')
+      .field('sourceName', 'Test')
+      .field('commercialUseAllowed', 'true')
+      .expect(400);
+    expect(res.body.code).toBe('UNKNOWN_LICENSE_TYPE');
+    const rows = await p.query(`SELECT 1 FROM asset_licenses WHERE source_url = $1`, [
+      'https://example.test/order-018-refused',
+    ]);
+    expect(rows.rowCount).toBe(0);
   });
 });

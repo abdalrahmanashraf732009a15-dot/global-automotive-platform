@@ -1,0 +1,11 @@
+image: b9896db53df445d8a497d1fd296694f3
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '\\'
+attempt region=full scale=1.00 psm=6 -> "/\nmy\n==\nj \\'\nSac\n= ‘oes ee\na |"
+attempt region=bottom-band scale=1.00 psm=11 -> '~'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'b'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'b'
+joined ocr text: "\\ /\nmy\n==\nj \\'\nSac\n= ‘oes ee\na | ~ b b"
+plate rule: None
+verdict: rejected:placeholder
+notes: flat image (std 9.26, edge 1.17)

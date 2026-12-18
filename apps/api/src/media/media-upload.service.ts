@@ -13,16 +13,47 @@ import { Db } from '../db/db.module';
 import { processImage, sniffImageFormat } from './image-processing';
 import { StorageDriver, sha256Hex } from './storage';
 
-/** Licence types accepted at upload. PROPOSED list (the schema constrains only length):
- *  free licences with terms the platform can honour. Owner can widen it. */
+/** Licence types accepted at upload: the only licences whose terms this platform can honour.
+ *
+ *  Order 018 (2026-12-14) refuses CC-BY-SA everywhere. Any change to a CC-BY-SA work - a crop,
+ *  a resize, the WebP re-encode below, a LOD reduction - is a derivative, and ShareAlike forces
+ *  the same licence onto that derivative, which a commercial platform cannot accept. The
+ *  non-commercial and no-derivative classes are refused for the same reason. This list is one of
+ *  the four places the policy is enforced: `tools/licenses/check-licenses.mjs` (asset files),
+ *  `license_is_approved()` with `ck_license_type_refused` (migration 0018), and
+ *  `scripts/validate-licenses.ts` (every row in the database).
+ *
+ *  The list is the media scope of `tools/licenses/license-policy.json`, and
+ *  `media-upload.service.spec.ts` fails if the two ever drift apart. Widening it is the owner's
+ *  call, and a wider list has to pass the refusal classes in the policy first. */
 export const ALLOWED_LICENSE_TYPES = [
   'CC0-1.0',
   'CC-BY-4.0',
-  'CC-BY-SA-4.0',
-  'OFL-1.1',
-  'MIT',
+  'Pexels',
+  'Unsplash',
+  'PROJECT-GENERATED',
+  'OWNER-GENERATED',
   'PUBLIC-DOMAIN',
 ] as const;
+
+/**
+ * The allow-list test, normalized the way migration 0018 normalizes the column:
+ * 'project_generated' and 'PROJECT-GENERATED' are one type, and so are 'CC-BY-4.0' and
+ * 'CC BY 4.0'. The database stores the spelling it is given; the comparison does not care.
+ */
+export function isAllowedLicenseType(licenseType: string): boolean {
+  const key = normalizeLicenseType(licenseType);
+  return ALLOWED_LICENSE_TYPES.some((allowed) => normalizeLicenseType(allowed) === key);
+}
+
+function normalizeLicenseType(value: string): string {
+  return String(value ?? '')
+    .trim()
+    .replace(/_/g, '-')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .toUpperCase();
+}
 
 export interface UploadInput {
   image: Buffer;
@@ -79,7 +110,7 @@ export class MediaUploadService {
         code: 'UNSUPPORTED_EVIDENCE_TYPE',
         message: 'Licence evidence must be a PDF or an image',
       });
-    if (!(ALLOWED_LICENSE_TYPES as readonly string[]).includes(input.license.licenseType))
+    if (!isAllowedLicenseType(input.license.licenseType))
       throw new BadRequestException({
         code: 'UNKNOWN_LICENSE_TYPE',
         message: `license_type must be one of ${ALLOWED_LICENSE_TYPES.join(', ')}`,

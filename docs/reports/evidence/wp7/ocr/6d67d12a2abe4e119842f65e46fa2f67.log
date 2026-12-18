@@ -1,0 +1,11 @@
+image: 6d67d12a2abe4e119842f65e46fa2f67
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '==\n\n———\n\nteed\n\ny\n\n4'
+attempt region=full scale=1.00 psm=6 -> '| a e re\n= ’ | i\nA'
+attempt region=bottom-band scale=1.00 psm=11 -> 'es\n\n"=_'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'Sia es “ = te\nee i Sree a 4 a | |\np a e, — sak ena ,'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '==\n\n———\n\nteed\n\ny\n\n4 | a e re\n= ’ | i\nA es\n\n"=_ Sia es “ = te\nee i Sree a 4 a | |\np a e, — sak ena ,'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 53.97 of 255

@@ -1,0 +1,28 @@
+# Alertmanager configuration for the local stack (WP25).
+#
+# Nothing is delivered until you point `webhook` at a receiver you own and
+# route to it: the project ships with no destination, no account and no paid
+# service. Any URL that accepts a JSON POST works (a chat webhook you already
+# have, a small relay on the same machine, a self-hosted receiver).
+#
+#   1. uncomment the webhook receiver below and set its url
+#   2. change `route.receiver` to `webhook`
+#   3. docker compose -f docker-compose.monitoring.yml restart alertmanager
+#
+# While the receiver is `unconfigured`, firing alerts are still visible in the
+# Prometheus UI (Alerts) and in Alertmanager's own UI at http://localhost:9093,
+# so a rule can be tested without a destination.
+route:
+  receiver: unconfigured
+  group_by: ['alertname', 'service']
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 4h
+
+receivers:
+  - name: unconfigured
+
+  # - name: webhook
+  #   webhook_configs:
+  #     - url: 'http://host.docker.internal:9099/alerts'
+  #       send_resolved: true

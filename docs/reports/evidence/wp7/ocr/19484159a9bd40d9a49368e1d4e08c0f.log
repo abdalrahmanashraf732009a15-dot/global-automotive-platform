@@ -1,0 +1,11 @@
+image: 19484159a9bd40d9a49368e1d4e08c0f
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'ae.\n\nS\n\n——_\n\nAb,'
+attempt region=full scale=1.00 psm=6 -> 'A \\'
+attempt region=bottom-band scale=1.00 psm=11 -> 'SOS'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'b>.'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'ae.\n\nS\n\n——_\n\nAb, A \\ SOS b>.'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

@@ -4,8 +4,11 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
 
+import { ASSET_STUDIO_STAGE, ASSET_STUDIO_WHEELS, isDisplayed } from '@/lib/image-display';
+import { displayState } from '@/lib/image-display-db';
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioShell, { StudioSwitchSlot } from '@/components/StudioShell';
+import StudioStage from '@/components/StudioStage';
 import { StageFullscreen } from '@/components/StageFullscreen';
 import Link from 'next/link';
 
@@ -19,7 +22,18 @@ export async function generateMetadata({
   /* The studio is experimental and stays out of the index until it passes the
      owner's launch conditions (licensed 3D assets, fitment rules, E2E in both
      locales, visual review, owner sign-off). */
-  return { description: t('description'), robots: { index: false, follow: false } };
+  return {
+    description: t('description'),
+    robots: { index: false, follow: false },
+    /* A subpage answers for itself: without this the page inherited the locale
+       root's canonical (`/ar`), so every studio URL declared itself a duplicate
+       of the home page. The hreflang pair travels with the canonical for the
+       same reason. */
+    alternates: {
+      canonical: `/${locale}/studio`,
+      languages: { ar: '/ar/studio', en: '/en/studio' },
+    },
+  };
 }
 
 /* Every mark on the studio screen is drawn here from one 24x24 grid: the
@@ -170,6 +184,14 @@ function Icon({
 export default async function Studio({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  /* The stage render and the wheel thumbnails are PROJECT-GENERATED pictures and
+     are displayed on the owner's decision of 2026-12-14. The state is read from
+     the database (order 027); the stage keeps its room and the wheel cards keep
+     their names whether or not the pictures are shown. No figure is printed: the
+     studio shows no amount (order 060 WP56). */
+  const display = await displayState();
+  const stageShown = isDisplayed(display, ASSET_STUDIO_STAGE);
+  const wheelsShown = isDisplayed(display, ASSET_STUDIO_WHEELS);
   const t = await getTranslations('studio');
   const demo = await getTranslations('studioDemo');
   /* The badge is data-driven: it stays on for every asset whose licence record does
@@ -197,7 +219,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           {/* The stage is the page; the build panel and the customisation studio
               park off it and open over it (see StudioShell). */}
           <StudioShell>
-            {/* Left column: the build, what it did to the car, and what it costs. */}
+            {/* Left column: the build and what it did to the car. */}
             <div className="studio-col-stack">
               <aside className="studio-col studio-col-head" aria-label={demo('buildLabel')}>
                 <p className="studio-build-name">
@@ -242,19 +264,6 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   ))}
                 </ul>
 
-                <h2 className="studio-col-title">{demo('costTitle')}</h2>
-                <dl className="studio-cost">
-                  {(demo.raw('costRows') as { label: string; value: string }[]).map((r) => (
-                    <div key={r.label}>
-                      <dt>{r.label}</dt>
-                      <dd dir="ltr">{r.value}</dd>
-                    </div>
-                  ))}
-                  <div className="studio-cost-total">
-                    <dt>{demo('costTotal')}</dt>
-                    <dd dir="ltr">{demo('costTotalValue')}</dd>
-                  </div>
-                </dl>
                 <span
                   className="studio-btn studio-btn-solid"
                   aria-disabled="true"
@@ -328,11 +337,76 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   the build's matte blue paint on the lit platform, so the car, the
                   ring and the floor are one image and nothing can drift apart. */}
               <div className="studio-hero">
-                <img
-                  src="/models/stage-hero.webp"
-                  alt={t('launch.posterAlt')}
-                  width={2000}
-                  height={1500}
+                {/* This is the largest thing in the first paint on this page: the
+                    LCP element Lighthouse measures on /ar/studio and /en/studio.
+                    It carried no priority hint at all, so the browser discovered
+                    it late in a document whose head is still resolving
+                    stylesheets. Eager and high, the same as every other picture
+                    the visitor sees first.
+                    StudioStage draws this still, and swaps in the live viewer only
+                    when the URL asks for it (?viewer=1): the leak test drives the
+                    viewer there, and the design's stage is what every visitor gets. */}
+                <StudioStage
+                  labels={{
+                    model: t('model'),
+                    lod: t('lod'),
+                    coupe: t('coupe'),
+                    suv: t('suv'),
+                    testSport: t('testSport'),
+                    testSuv: t('testSuv'),
+                    loading: t('loading'),
+                    loadFailed: t('loadFailed'),
+                    envFailed: t('envFailed'),
+                    noInterior: t('presets.noInterior'),
+                    stats: t('stats'),
+                    paint: t('paint'),
+                    paints: {
+                      red: t('paints.red'),
+                      blue: t('paints.blue'),
+                      yellow: t('paints.yellow'),
+                      green: t('paints.green'),
+                      silver: t('paints.silver'),
+                      matte: t('paints.matte'),
+                    },
+                    wheels: t('wheels'),
+                    wheelOriginal: t('wheelOriginal'),
+                    wheelAero: t('wheelAero'),
+                    wheelSpoke: t('wheelSpoke'),
+                    env: t('env'),
+                    envStudio: t('envStudio'),
+                    envOutdoor: t('envOutdoor'),
+                    quality: t('quality'),
+                    qAuto: t('qAuto'),
+                    qLow: t('qLow'),
+                    qMedium: t('qMedium'),
+                    qHigh: t('qHigh'),
+                    lodAuto: t('lodAuto'),
+                    active: t('active'),
+                    measureTitle: t('measureTitle'),
+                    copyJson: t('copyJson'),
+                    copyRow: t('copyRow'),
+                    copied: t('copied'),
+                    measuring: t('measuring'),
+                    canvasHint: t('canvasHint'),
+                    webglUnavailable: t('webglUnavailable'),
+                    contextLost: t('contextLost'),
+                    presetCodes: t.raw('presets.codes') as Record<string, string>,
+                    storedPresets: false,
+                    viewerLabel: t('launch.viewerLabel'),
+                  }}
+                  still={
+                    stageShown ? (
+                      <img
+                        src="/models/stage-hero-840.webp"
+                        alt={t('launch.posterAlt')}
+                        width={840}
+                        height={630}
+                        loading="eager"
+                        fetchPriority="high"
+                        decoding="async"
+                      />
+                    ) : null
+                  }
                 />
               </div>
               <div className="studio-stage-foot">
@@ -395,24 +469,22 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     demo.raw('wheels') as {
                       name: string;
                       material: string;
-                      price: string;
                       image: string;
                       on: boolean;
                     }[]
                   ).map((w) => (
                     <li key={w.name} className={w.on ? 'on' : ''}>
-                      <img
-                        className="studio-wheel"
-                        src={`/studio/${w.image}`}
-                        alt=""
-                        width={96}
-                        height={96}
-                      />
+                      {wheelsShown ? (
+                        <img
+                          className="studio-wheel"
+                          src={`/studio/${w.image}`}
+                          alt=""
+                          width={96}
+                          height={96}
+                        />
+                      ) : null}
                       <b>{w.name}</b>
                       <span>{w.material}</span>
-                      <span className="studio-wheel-price" dir="ltr">
-                        {w.price}
-                      </span>
                     </li>
                   ))}
                 </ul>
@@ -422,13 +494,12 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   <Icon name="chevron-up" size={16} className="studio-sub-chevron" />
                 </h3>
                 <ul className="studio-checks">
-                  {(demo.raw('aero') as { name: string; price: string; on: boolean }[]).map((a) => (
+                  {(demo.raw('aero') as { name: string; on: boolean }[]).map((a) => (
                     <li key={a.name}>
                       <span className={`studio-check${a.on ? ' on' : ''}`} aria-hidden="true">
                         {a.on ? <Icon name="check" size={11} /> : null}
                       </span>
                       <span>{a.name}</span>
-                      <span dir="ltr">{a.price}</span>
                     </li>
                   ))}
                 </ul>

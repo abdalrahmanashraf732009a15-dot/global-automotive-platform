@@ -1,0 +1,167 @@
+# optimize_glb.py — suv (all three LODs)
+# command: blender --background --python scripts/3d/optimize_glb.py -- apps/web/public/models/suv.<lod>.glb /tmp/out/suv.<lod>-optimized.glb
+# blender: Blender 5.3.1
+# date: 2026-12-13T13:10:18Z
+
+===== suv.high =====
+15:10:19 | INFO: Data are loaded, start creating Blender stuff
+15:10:19 | INFO: Blender create Mesh node Wheel_E_Wheel_0
+15:10:19 | INFO: Blender create Mesh node Wheel_E_Body_0
+15:10:19 | INFO: Blender create Mesh node SUV Body_Glass_0
+15:10:19 | INFO: Blender create Mesh node SUV Body_Optics_0
+15:10:19 | INFO: glTF import finished in 0.04s
+INFO Draco is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_meshopt_bridge.so
+15:10:19 | INFO: Starting glTF 2.0 export
+15:10:19 | INFO: Extracting primitive: SUV Body_Glass_0.001
+15:10:19 | INFO: Primitives created: 1
+15:10:19 | INFO: Extracting primitive: SUV Body_Optics_0.001
+15:10:19 | INFO: Primitives created: 1
+15:10:19 | INFO: Extracting primitive: Wheel_E_Body_0.001
+15:10:19 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:10:19 | INFO: Primitives created: 1
+15:10:19 | INFO: Extracting primitive: Wheel_E_Wheel_0.001
+15:10:19 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:10:19 | INFO: Primitives created: 1
+15:10:19 | INFO: Draco encoder: Encoding mesh SUV Body_Glass_0.
+15:10:19 | INFO: Draco encoder: Encoding mesh SUV Body_Optics_0.
+15:10:19 | INFO: Draco encoder: Encoding mesh Wheel_E_Body_0.
+15:10:19 | INFO: Draco encoder: Encoding mesh Wheel_E_Wheel_0.
+15:10:19 | INFO: Finished glTF 2.0 export in 0.27338099479675293 s
+
+15:10:19 | INFO: Data are loaded, start creating Blender stuff
+15:10:19 | INFO: Blender create Mesh node SUV Body_Glass_0.001
+15:10:19 | INFO: Draco Decoder: Decode primitive SUV Body_Glass_0.001
+15:10:19 | INFO: Blender create Mesh node SUV Body_Optics_0.001
+15:10:19 | INFO: Draco Decoder: Decode primitive SUV Body_Optics_0.001
+15:10:19 | INFO: Blender create Mesh node Wheel_E_Body_0.001
+15:10:19 | INFO: Draco Decoder: Decode primitive Wheel_E_Body_0.001
+15:10:19 | INFO: Blender create Mesh node Wheel_E_Wheel_0.001
+15:10:19 | INFO: Draco Decoder: Decode primitive Wheel_E_Wheel_0.001
+15:10:19 | INFO: glTF import finished in 0.03s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 140 vertices, 432 indices, raw size: 4224, encoded size: 1134, compression ratio: 3.72
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 171 vertices, 309 indices, raw size: 6090, encoded size: 1705, compression ratio: 3.57
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 3703 vertices, 7896 indices, raw size: 133808, encoded size: 31356, compression ratio: 4.27
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 1252 vertices, 3288 indices, raw size: 46640, encoded size: 11564, compression ratio: 4.03
+DracoDecoder | Decoded 140 vertices, 432 indices
+DracoDecoder | Decoded 171 vertices, 309 indices
+DracoDecoder | Decoded 3703 vertices, 7896 indices
+DracoDecoder | Decoded 1252 vertices, 3288 indices
+optimize_glb: suv.high.glb 564408 -> 391940 bytes (30.56% smaller), tris 7950 -> 3975, Blender 5.3.1
+optimize_glb: images source=5 identical=5 restored=0 unmapped=0
+OPTIMIZE_RESULT {"blender": "5.3.1", "bytes_after": 391940, "bytes_before": 564408, "bytes_saved": 172468, "decimate_ratio": 0.5, "draco_level": 6, "images": {"images_identical": 5, "images_restored": 0, "images_unmapped": 0, "source_images": 5}, "input": "apps/web/public/models/suv.high.glb", "mesh_objects": 4, "output": "/tmp/out/suv.high-optimized.glb", "saved_pct": 30.56, "skipped": [], "triangles_after": 3975, "triangles_before": 7950, "verification": {"images": 5, "materials": 4, "mesh_objects": 4, "triangles": 3975}}
+# exit=0
+
+===== suv.medium =====
+15:10:20 | INFO: Data are loaded, start creating Blender stuff
+15:10:20 | INFO: Blender create Mesh node Wheel_E_Wheel_0
+15:10:20 | INFO: Blender create Mesh node Wheel_E_Body_0
+15:10:20 | INFO: Blender create Mesh node SUV Body_Glass_0
+15:10:20 | INFO: Blender create Mesh node SUV Body_Optics_0
+15:10:20 | INFO: glTF import finished in 0.02s
+INFO Draco is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_meshopt_bridge.so
+15:10:20 | INFO: Starting glTF 2.0 export
+15:10:20 | INFO: Extracting primitive: SUV Body_Glass_0.001
+15:10:20 | INFO: Primitives created: 1
+15:10:20 | INFO: Extracting primitive: SUV Body_Optics_0.001
+15:10:20 | INFO: Primitives created: 1
+15:10:20 | INFO: Extracting primitive: Wheel_E_Body_0.001
+15:10:20 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:10:20 | INFO: Primitives created: 1
+15:10:20 | INFO: Extracting primitive: Wheel_E_Wheel_0.001
+15:10:20 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:10:20 | INFO: Primitives created: 1
+15:10:20 | INFO: Draco encoder: Encoding mesh SUV Body_Glass_0.
+15:10:20 | INFO: Draco encoder: Encoding mesh SUV Body_Optics_0.
+15:10:20 | INFO: Draco encoder: Encoding mesh Wheel_E_Body_0.
+15:10:20 | INFO: Draco encoder: Encoding mesh Wheel_E_Wheel_0.
+15:10:20 | INFO: Finished glTF 2.0 export in 0.13472843170166016 s
+
+15:10:20 | INFO: Data are loaded, start creating Blender stuff
+15:10:20 | INFO: Blender create Mesh node SUV Body_Glass_0.001
+15:10:20 | INFO: Draco Decoder: Decode primitive SUV Body_Glass_0.001
+15:10:20 | INFO: Blender create Mesh node SUV Body_Optics_0.001
+15:10:20 | INFO: Draco Decoder: Decode primitive SUV Body_Optics_0.001
+15:10:20 | INFO: Blender create Mesh node Wheel_E_Body_0.001
+15:10:20 | INFO: Draco Decoder: Decode primitive Wheel_E_Body_0.001
+15:10:20 | INFO: Blender create Mesh node Wheel_E_Wheel_0.001
+15:10:20 | INFO: Draco Decoder: Decode primitive Wheel_E_Wheel_0.001
+15:10:20 | INFO: glTF import finished in 0.02s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 66 vertices, 150 indices, raw size: 1884, encoded size: 610, compression ratio: 3.09
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 84 vertices, 108 indices, raw size: 2904, encoded size: 977, compression ratio: 2.97
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 1707 vertices, 2970 indices, raw size: 60340, encoded size: 15323, compression ratio: 3.94
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 510 vertices, 1152 indices, raw size: 18624, encoded size: 5219, compression ratio: 3.57
+DracoDecoder | Decoded 66 vertices, 150 indices
+DracoDecoder | Decoded 84 vertices, 108 indices
+DracoDecoder | Decoded 1707 vertices, 2970 indices
+DracoDecoder | Decoded 510 vertices, 1152 indices
+optimize_glb: suv.medium.glb 368960 -> 281204 bytes (23.78% smaller), tris 2921 -> 1460, Blender 5.3.1
+optimize_glb: images source=5 identical=5 restored=0 unmapped=0
+OPTIMIZE_RESULT {"blender": "5.3.1", "bytes_after": 281204, "bytes_before": 368960, "bytes_saved": 87756, "decimate_ratio": 0.5, "draco_level": 6, "images": {"images_identical": 5, "images_restored": 0, "images_unmapped": 0, "source_images": 5}, "input": "apps/web/public/models/suv.medium.glb", "mesh_objects": 4, "output": "/tmp/out/suv.medium-optimized.glb", "saved_pct": 23.78, "skipped": [], "triangles_after": 1460, "triangles_before": 2921, "verification": {"images": 5, "materials": 4, "mesh_objects": 4, "triangles": 1460}}
+# exit=0
+
+===== suv.low =====
+15:10:21 | INFO: Data are loaded, start creating Blender stuff
+15:10:21 | INFO: Blender create Mesh node Wheel_E_Wheel_0
+15:10:21 | INFO: Blender create Mesh node Wheel_E_Body_0
+15:10:21 | INFO: Blender create Mesh node SUV Body_Glass_0
+15:10:21 | INFO: Blender create Mesh node SUV Body_Optics_0
+15:10:21 | INFO: glTF import finished in 0.02s
+INFO Draco is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_meshopt_bridge.so
+15:10:21 | INFO: Starting glTF 2.0 export
+15:10:21 | INFO: Extracting primitive: SUV Body_Glass_0.001
+15:10:21 | INFO: Primitives created: 1
+15:10:21 | INFO: Extracting primitive: SUV Body_Optics_0.001
+15:10:21 | INFO: Primitives created: 1
+15:10:21 | WARNING: Mesh Wheel_E_Body_0.001 is not valid, and may be exported wrongly
+15:10:21 | INFO: Extracting primitive: Wheel_E_Body_0.001
+15:10:21 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:10:21 | INFO: Primitives created: 1
+15:10:21 | INFO: Extracting primitive: Wheel_E_Wheel_0.001
+15:10:21 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+15:10:21 | INFO: Primitives created: 1
+15:10:21 | INFO: Draco encoder: Encoding mesh SUV Body_Glass_0.
+15:10:21 | INFO: Draco encoder: Encoding mesh SUV Body_Optics_0.
+15:10:21 | INFO: Draco encoder: Encoding mesh Wheel_E_Body_0.
+15:10:21 | INFO: Draco encoder: Encoding mesh Wheel_E_Wheel_0.
+15:10:21 | INFO: Finished glTF 2.0 export in 0.08793377876281738 s
+
+15:10:21 | INFO: Data are loaded, start creating Blender stuff
+15:10:21 | INFO: Blender create Mesh node SUV Body_Glass_0.001
+15:10:21 | INFO: Draco Decoder: Decode primitive SUV Body_Glass_0.001
+15:10:21 | INFO: Blender create Mesh node SUV Body_Optics_0.001
+15:10:21 | INFO: Draco Decoder: Decode primitive SUV Body_Optics_0.001
+15:10:21 | INFO: Blender create Mesh node Wheel_E_Body_0.001
+15:10:21 | INFO: Draco Decoder: Decode primitive Wheel_E_Body_0.001
+15:10:21 | INFO: Blender create Mesh node Wheel_E_Wheel_0.001
+15:10:21 | INFO: Draco Decoder: Decode primitive Wheel_E_Wheel_0.001
+15:10:21 | INFO: glTF import finished in 0.02s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 27 vertices, 33 indices, raw size: 714, encoded size: 326, compression ratio: 2.19
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 16 vertices, 24 indices, raw size: 560, encoded size: 316, compression ratio: 1.77
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 1489 vertices, 2373 indices, raw size: 52330, encoded size: 13292, compression ratio: 3.94
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 292 vertices, 684 indices, raw size: 10712, encoded size: 3204, compression ratio: 3.34
+DracoDecoder | Decoded 27 vertices, 33 indices
+DracoDecoder | Decoded 16 vertices, 24 indices
+DracoDecoder | Decoded 1489 vertices, 2373 indices
+DracoDecoder | Decoded 292 vertices, 684 indices
+optimize_glb: suv.low.glb 176004 -> 108076 bytes (38.59% smaller), tris 2084 -> 1041, Blender 5.3.1
+optimize_glb: images source=5 identical=5 restored=0 unmapped=0
+OPTIMIZE_RESULT {"blender": "5.3.1", "bytes_after": 108076, "bytes_before": 176004, "bytes_saved": 67928, "decimate_ratio": 0.5, "draco_level": 6, "images": {"images_identical": 5, "images_restored": 0, "images_unmapped": 0, "source_images": 5}, "input": "apps/web/public/models/suv.low.glb", "mesh_objects": 4, "output": "/tmp/out/suv.low-optimized.glb", "saved_pct": 38.59, "skipped": [], "triangles_after": 1041, "triangles_before": 2084, "verification": {"images": 5, "materials": 4, "mesh_objects": 4, "triangles": 1038}}
+# exit=0

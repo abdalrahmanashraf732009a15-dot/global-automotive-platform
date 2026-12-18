@@ -23,7 +23,7 @@ describe('vehicles', () => {
     expect(res.body.items).toHaveLength(5);
     for (const v of res.body.items) {
       expect(v.contentLevel).toBe(1);
-      expect(v.verificationStatus).toBe('verified');
+      expect(v.verificationStatus).toBe('unverified');
     }
   });
 
@@ -57,13 +57,17 @@ describe('vehicles', () => {
   it('GET /vehicles/:id returns detail, sources and empty media', async () => {
     const list = (await get('/vehicles?make=ford').expect(200)).body;
     const res = await get(`/vehicles/${list.items[0].id}`).expect(200);
+    /* The response no longer carries a market (order 060 WP55: the catalogue has
+       one) nor a price (WP56). The record's own market is still in the database;
+       it is not something the API answers with. */
     expect(res.body).toMatchObject({
       make: 'Ford',
       model: 'Mustang',
       year: 2024,
-      market: 'EU',
       contentLevel: 1,
     });
+    expect(res.body).not.toHaveProperty('market');
+    expect(res.body).not.toHaveProperty('priceAmount');
     expect(res.body.engine).toMatchObject({ displacementCc: 5038, torqueNm: 540, cylinders: 8 });
     expect(res.body.dimensions).toMatchObject({
       wheelbaseMm: 2719,
@@ -121,10 +125,14 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
       [ids.evidence],
     );
     await db.query(
-      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, attribution_required, attribution_text, verification_status, verified_by, verified_at, evidence_media_asset_id)
-       VALUES ($1,'CC-BY-4.0','https://example.test/license','Test author',true,true,'Photo by Test author, CC BY 4.0','verified',$2,now(),$3)`,
-      [ids.license, ids.adminUser, ids.evidence],
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, attribution_required, attribution_text, evidence_media_asset_id)
+       VALUES ($1,'CC-BY-4.0','https://example.test/license','Test author',true,true,'Photo by Test author, CC BY 4.0',$2)`,
+      [ids.license, ids.evidence],
     );
+    await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
+      ids.license,
+      ids.adminUser,
+    ]);
     await db.query(
       `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256, alt_text, license_id, status) VALUES ($1,'k/photo.jpg','image/jpeg',1,repeat('b',64),'Test photo',$2,'published')`,
       [ids.image, ids.license],
@@ -199,8 +207,9 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
     const d = await detail();
     expect(d.media).toEqual([]);
     expect(d.contentLevel).toBe(1);
-    await db.query(`UPDATE asset_licenses SET verification_status = 'verified' WHERE id = $1`, [
+    await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
       ids.license,
+      ids.adminUser,
     ]);
     await db.query('ALTER TABLE asset_licenses ENABLE TRIGGER trg_license_revocation_guard');
     expect((await detail()).media).toHaveLength(1);
@@ -280,10 +289,14 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
       [ids.evidence],
     );
     await db.query(
-      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, attribution_required, attribution_text, verification_status, verified_by, verified_at, evidence_media_asset_id)
-       VALUES ($1,'CC-BY-4.0','https://example.test/fitment-license','Test author',true,true,'Photo by Test author, CC BY 4.0','verified',$2,now(),$3)`,
-      [ids.license, ids.user, ids.evidence],
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, attribution_required, attribution_text, evidence_media_asset_id)
+       VALUES ($1,'CC-BY-4.0','https://example.test/fitment-license','Test author',true,true,'Photo by Test author, CC BY 4.0',$2)`,
+      [ids.license, ids.evidence],
     );
+    await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
+      ids.license,
+      ids.user,
+    ]);
     for (const [asset, py, trim, letter] of [
       [ids.imageA, row.py, row.trim, 'a'],
       [ids.imageB, ids.pyB, ids.trimB, 'b'],
@@ -302,9 +315,13 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
 
     // The second record stores 2, which is what its own evidence allows.
     await db.query(
-      `INSERT INTO vehicle_configurations (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level, verification_status)
-       VALUES ($1,$2,$3,$4,$5,true,2,'verified')`,
+      `INSERT INTO vehicle_configurations (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, is_default, content_level)
+       VALUES ($1,$2,$3,$4,$5,true,2)`,
       [ids.vcB, ids.trimB, row.engine, row.transmission, row.drivetrain],
+    );
+    await db.query(
+      `SELECT fn_approve_verified('vehicle_configurations', $1, 90, $2, 'API test fixture')`,
+      [ids.vcB, ids.user],
     );
 
     // One licensed model, fitted to generation A with no trim restriction.

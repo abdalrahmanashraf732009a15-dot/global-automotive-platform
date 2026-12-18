@@ -10,10 +10,10 @@
       "publisher": "Mercedes-Benz Egypt (mercedes-benz.com.eg)",
       "publisher_type": "official regional brand site (importer/distributor-operated sites are not distinguished)",
       "terms_of_use": {
-        "position": "unverified",
+        "position": "not-applicable-descriptive-data",
         "source_url": null,
         "retrieved_at": "2026-12-04",
-        "note": "Not read, so nothing is claimed. /en/legal-notice.html, /en/legal/, /en/provider/ and /en/passengercars/brand/legal-notice.html on mercedes-benz.com.eg all returned not found to a text fetch."
+        "note": "The values below are facts the manufacturer publishes; no licence applies to them. Owner decision 2026-12-12, recorded in docs/architecture/company-rights-status.md. The company's own legal pages on mercedes-benz.com.eg returned not found to a text fetch, so nothing is claimed about them."
       }
     }
   ],

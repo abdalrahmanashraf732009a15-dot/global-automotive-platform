@@ -1,0 +1,11 @@
+image: 5cfeba8d3fac4831af17c326bf7acedf
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'i.\n\nQl:\n\n(i. Si 4)\n\nerr'
+attempt region=full scale=1.00 psm=6 -> 'ma.'
+attempt region=bottom-band scale=1.00 psm=11 -> 'rn —,)'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '‘'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '‘'
+joined ocr text: 'i.\n\nQl:\n\n(i. Si 4)\n\nerr ma. rn —,) ‘ ‘'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

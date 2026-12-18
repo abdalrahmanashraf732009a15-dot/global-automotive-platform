@@ -1,6 +1,5 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import MeasureRunner from '@/components/MeasureRunner';
-import SwRegister from '@/components/SwRegister';
 import PageShell from '@/components/PageShell';
 
 // Deliberately not linked in the nav: this is the owner's measurement tool.
@@ -15,10 +14,9 @@ export default async function StudioMeasure({ params }: { params: Promise<{ loca
       <p style={{ margin: '0 0 12px', fontSize: 14 }}>
         {t('buildLabel')}:{' '}
         <code dir="ltr" data-build-sha>
-          {process.env.NEXT_PUBLIC_GAP_BUILD_SHA ?? 'unknown'}
+          {process.env.NEXT_PUBLIC_GAP_BUILD_SHA ?? t('buildUnknown')}
         </code>
       </p>
-      <SwRegister />
       <MeasureRunner
         labels={{
           title: t('title'),

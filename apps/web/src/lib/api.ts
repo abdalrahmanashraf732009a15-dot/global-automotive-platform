@@ -1,14 +1,16 @@
 export interface VehicleSummary {
   id: string;
   make: string;
+  /** The brand's URL slug, as the API publishes it (e.g. "honda"). */
+  makeSlug: string;
   model: string;
+  /** The model's URL slug, as the API publishes it (e.g. "honda-civic-type-r"). */
+  modelSlug: string;
   /** The model year the record publishes. Null when the record states none. */
   year: number | null;
   /** The trim name the record publishes. Null when the record names none. */
   trim: string | null;
   bodyStyle: string | null;
-  /** The market the specification is published for, e.g. "US" or "EU". */
-  market: string;
   contentLevel: number;
   verificationStatus: string;
   /* The figures the catalogue card prints. Nullable all the way down: the record
@@ -23,9 +25,6 @@ export interface VehicleSummary {
   transmissionType?: string | null;
   transmissionGears?: number | null;
   drivetrainName?: string | null;
-  priceAmount?: number | null;
-  priceCurrency?: string | null;
-  priceType?: string | null;
   acceleration0To100?: number | null;
   /** The primary licensed image's storage key, or null when the car has none. */
   imageKey?: string | null;
@@ -85,14 +84,20 @@ async function apiGet(path: string, revalidate: number): Promise<Response> {
 
 export interface VehicleFilters {
   make?: string;
-  /** Free text over make, model and trim. */
+  /** Free text over make, model and trim; the API runs it through the catalogue search. */
   q?: string;
+  /** Model slug, e.g. "honda-civic-type-r". */
+  model?: string;
   /** Body style, lowercase: "coupe", "suv", "hatchback". */
   body?: string;
-  /** Two-letter market code, e.g. "US" or "EU". */
-  market?: string;
-  /** Price band. Amounts are per market in their own currency, so the API reports the band as ignored. */
-  price?: string;
+  /** Fuel type as the record states it, matched case-insensitively. */
+  fuel?: string;
+  /** Transmission type as the record states it, matched case-insensitively. */
+  transmission?: string;
+  /** Model year, exact. */
+  year?: number;
+  /** Page order: "make" (catalogue order) or one of the figure orders. */
+  sort?: string;
   /** Page size, 1-100. */
   take?: number;
   skip?: number;
@@ -100,8 +105,6 @@ export interface VehicleFilters {
 export interface VehicleListResult {
   items: VehicleSummary[];
   total: number;
-  /** True when a price band was asked for and could not be applied. */
-  priceFilterIgnored?: boolean;
 }
 /** Every vehicle the API lists, paged at the endpoint's own limit of 100. The
  *  catalogue page prints all of them, so it asks for all of them instead of
@@ -116,13 +119,16 @@ export async function listAllVehicles(): Promise<VehicleListResult> {
     items.push(...next.items);
     total = next.total;
   }
-  return { items, total, priceFilterIgnored: first.priceFilterIgnored };
+  return { items, total };
 }
 
 export async function listVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(filters)) {
-    if (value) params.set(key, String(value));
+    /* An unset filter is left out; a zero is a value the visitor asked for
+       (priceMin=0, skip=0) and is sent. */
+    if (value === undefined || value === null || value === '') continue;
+    params.set(key, String(value));
   }
   const qs = params.toString();
   const r = await apiGet(`/vehicles${qs ? `?${qs}` : ''}`, 60);

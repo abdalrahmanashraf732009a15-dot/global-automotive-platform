@@ -1,0 +1,11 @@
+image: bd0925e21c934a9cbfdb30ccf5584e86
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'Lr)\n\nET)\n\n= Hromsrees0) lS'
+attempt region=full scale=1.00 psm=6 -> 'So\nCy ae r Xx Di\nSn ee\nRamet HUMSTER3D Es eememl'
+attempt region=bottom-band scale=1.00 psm=11 -> '°\n\nCee\n\nsee TOS)'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ':'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ':'
+joined ocr text: 'Lr)\n\nET)\n\n= Hromsrees0) lS So\nCy ae r Xx Di\nSn ee\nRamet HUMSTER3D Es eememl °\n\nCee\n\nsee TOS) : :'
+plate rule: 'HUMSTER3D'
+verdict: rejected:watermark
+notes: watermark 'HUMSTER3D' detected

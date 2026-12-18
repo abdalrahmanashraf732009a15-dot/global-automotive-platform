@@ -1,0 +1,11 @@
+16.16 (Ubuntu 16.16-1.pgdg22.04+1)
+
+> global-automotive-platform@0.2.0 test:db /tmp/visionwp3
+> pnpm --filter @gap/db test:constraints
+
+
+> @gap/db@0.2.0 test:constraints /tmp/visionwp3/packages/db
+> tsx src/test-constraints.ts
+
+migrations applied: 0001_baseline_v1.3.1, 0002_auth_sessions_and_roles, 0003_spec_block_uniqueness, 0004_s04_enforcement, 0005_s04_fitment_consistency, 0006_vehicle_price_and_acceleration, 0007_model_year_nullable, 0008_car_row_uniqueness, 0009_api_read_indexes, 0010_schema_hardening, 0012_confidence_guard
+constraint tests: 87/87 passed (expected 87)

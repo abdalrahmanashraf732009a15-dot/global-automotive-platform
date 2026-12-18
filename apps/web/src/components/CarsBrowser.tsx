@@ -4,48 +4,19 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
-import { VehiclePhoto } from '@/components/VehiclePhoto';
-import type { CarPhotoInfo } from '@/lib/car-photos';
+import { VehicleCard } from '@/components/VehicleCard';
+import type { DisplayState } from '@/lib/image-display';
+import type { CatalogueItem } from '@/lib/catalogue-item';
+
+export type { CatalogueItem };
 
 export type CompletenessMap = Record<string, { filled: number; total: number }>;
 
-/** A summary plus the three engine numbers the design prints on every card. They come from
- *  the car's own detail record; a car whose record does not carry one shows a dash. */
-export type CatalogueItem = {
-  id: string;
-  make: string;
-  model: string;
-  /* Both nullable in the schema (migration 0007): a record that states no model
-     year, or names no trim, is still a catalogue row. The card prints the site's
-     dash where the year would go and never fills in a year of its own. */
-  trim: string | null;
-  year: number | null;
-  bodyStyle: string | null;
-  market: string;
-  segment?: string | null;
-  fuelType?: string | null;
-  transmission?: string | null;
-  priceValue?: number | null;
-  image?: string | null;
-  photo?: CarPhotoInfo | null;
-  /** True when the picture is an illustration made for this project, not a photograph. */
-  illustrative?: boolean;
-  powerHp: number | null;
-  torqueNm: number | null;
-  displacementCc: number | null;
-  zeroToHundred?: number | null;
-  price?: { text: string; muted: boolean } | null;
-  /* Read on the compare board only. */
-  cylinders?: number | null;
-  wheelbaseMm?: number | null;
-  lengthMm?: number | null;
-  widthMm?: number | null;
-  heightMm?: number | null;
-};
-
 /* The search the home hero submits lands here as plain query parameters, so the
-   result page is a real URL a visitor can share or reload. */
-export type UrlFilters = { q: string; body: string; market: string; price: string };
+   result page is a real URL a visitor can share or reload. There is no market and
+   no amount among them: the site publishes one market and nothing is priced
+   (order 060 WP55/WP56). */
+export type UrlFilters = { q: string; body: string };
 
 type Props = {
   locale: string;
@@ -53,10 +24,16 @@ type Props = {
   makes: string[];
   activeMake: string | null;
   urlFilters: UrlFilters;
+  /** The display state the page read from the database (order 027). */
+  display: DisplayState;
   completeness?: CompletenessMap;
 };
 
 const PAGE_SIZE = 6;
+
+/** The power slider's ceiling. The label under the rail reads the same number, so a
+ *  slider that moves cannot disagree with the text beside it. */
+const MAX_POWER = 700;
 
 /* 1 2 3 4 … 12, the way the reference paginates a 12-page catalogue. */
 function pageWindow(current: number, pages: number): number[] {
@@ -83,7 +60,7 @@ function bodyOf(v: CatalogueItem): string {
  *  Every filter here works on the list the API returned. Nothing is invented: a car with
  *  no photograph shows its name instead of a picture, and a filter that matches nothing
  *  shows the empty state with a way back. */
-export function CarsListView({ locale, items, makes, activeMake, urlFilters }: Props) {
+export function CarsListView({ locale, items, makes, activeMake, urlFilters, display }: Props) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
   const states = useTranslations('states');
@@ -92,7 +69,6 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
   const [year, setYear] = useState('all');
   const [sort, setSort] = useState('featured');
   const [page, setPage] = useState(1);
-  const [market, setMarket] = useState('all');
   /* On a phone the rail is a panel behind this switch, not a block the reader has
      to scroll past before reaching the first car. It is open on desktop by CSS,
      where the switch is hidden. */
@@ -105,8 +81,6 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
   const [brandQ, setBrandQ] = useState('');
   const [yearFrom, setYearFrom] = useState('');
   const [yearTo, setYearTo] = useState('');
-  const [priceMin, setPriceMin] = useState('');
-  const [priceMax, setPriceMax] = useState('');
 
   const years = useMemo(
     () =>
@@ -136,18 +110,11 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
        out of a bounded search rather than treated as year zero. */
     if (yearFrom) rows = rows.filter((v) => v.year != null && v.year >= Number(yearFrom));
     if (yearTo) rows = rows.filter((v) => v.year != null && v.year <= Number(yearTo));
-    if (priceMin) rows = rows.filter((v) => (v.priceValue ?? 0) >= Number(priceMin));
-    if (priceMax)
-      rows = rows.filter((v) => v.priceValue != null && v.priceValue <= Number(priceMax));
-    if (market !== 'all') rows = rows.filter((v) => v.market === market);
     if (year !== 'all') rows = rows.filter((v) => v.year != null && String(v.year) === year);
     const sorted = [...rows];
-    /* The catalogue's own order is by make, which puts a run of unpriced rows
-       on page one. The default view surfaces the rows that carry a published
-       price instead: a real figure beats an empty card, and nothing is filled in. */
-    if (sort === 'featured') {
-      sorted.sort((a, b) => Number(a.priceValue == null) - Number(b.priceValue == null));
-    }
+    /* The default order is the catalogue's own, by make. It used to surface the
+       rows that carried a published amount first; nothing is priced any more
+       (order 060 WP56). */
     if (sort === 'power') {
       sorted.sort((a, b) => (b.powerHp ?? 0) - (a.powerHp ?? 0));
     } else if (sort === 'year') {
@@ -156,67 +123,31 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
       sorted.sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity));
     }
     return sorted;
-  }, [
-    items,
-    activeMake,
-    query,
-    bodies,
-    year,
-    sort,
-    market,
-    cat,
-    fuel,
-    gear,
-    minPower,
-    yearFrom,
-    yearTo,
-    priceMin,
-    priceMax,
-  ]);
+  }, [items, activeMake, query, bodies, year, sort, cat, fuel, gear, minPower, yearFrom, yearTo]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
-  /* The hero's search writes q, body, market and price into the URL. They land
-     after mount, like ?make=, so the prerendered HTML stays final; the ref stops
-     a later keystroke in the field from being overwritten by the same URL. */
+  /* The hero's search writes q and body into the URL. They land after mount, like
+     ?make=, so the prerendered HTML stays final; the ref stops a later keystroke in
+     the field from being overwritten by the same URL. */
   const appliedUrl = useRef('');
   useEffect(() => {
-    const key = `${urlFilters.q}|${urlFilters.body}|${urlFilters.market}`;
+    const key = `${urlFilters.q}|${urlFilters.body}`;
     if (key === appliedUrl.current) return;
     appliedUrl.current = key;
     if (urlFilters.q) setQuery(urlFilters.q);
     if (urlFilters.body) setBodies([urlFilters.body]);
-    if (urlFilters.market) setMarket(urlFilters.market);
   }, [urlFilters]);
 
   useEffect(
     () => setPage(1),
-    [
-      query,
-      bodies,
-      year,
-      sort,
-      activeMake,
-      market,
-      cat,
-      fuel,
-      gear,
-      minPower,
-      yearFrom,
-      yearTo,
-      priceMin,
-      priceMax,
-    ],
+    [query, bodies, year, sort, activeMake, cat, fuel, gear, minPower, yearFrom, yearTo],
   );
 
   const activeFilters =
-    (activeMake ? 1 : 0) +
-    (bodies.length ? 1 : 0) +
-    (year !== 'all' ? 1 : 0) +
-    (market !== 'all' ? 1 : 0) +
-    (query ? 1 : 0);
+    (activeMake ? 1 : 0) + (bodies.length ? 1 : 0) + (year !== 'all' ? 1 : 0) + (query ? 1 : 0);
 
   return (
     <>
@@ -268,7 +199,6 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
               href={`/${locale}/cars`}
               onClick={() => {
                 setBodies([]);
-                setMarket('all');
                 setQuery('');
                 setYear('all');
               }}
@@ -325,6 +255,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                         )
                       }
                     />
+                    <span className="cat-box" aria-hidden="true" />
                     <span>{ui(`body_${key}` as 'body_coupe')}</span>
                   </label>
                 </li>
@@ -377,6 +308,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                         )
                       }
                     />
+                    <span className="cat-box" aria-hidden="true" />
                     <span>{f}</span>
                   </label>
                 </li>
@@ -401,6 +333,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
                           )
                         }
                       />
+                      <span className="cat-box" aria-hidden="true" />
                       <span dir="ltr">{g}</span>
                     </label>
                   </li>
@@ -414,39 +347,18 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
               className="cat-range"
               type="range"
               min={0}
-              max={700}
+              max={MAX_POWER}
               step={10}
               value={minPower}
               onChange={(e) => setMinPower(Number(e.target.value))}
               aria-label={t('powerTitle')}
             />
             <p className="cat-range-ends" dir="ltr">
-              <span>{minPower === 0 ? '0 HP' : `${minPower}+ HP`}</span>
-              <span>700 HP</span>
+              <span>{minPower === 0 ? `0 ${ui('unitHp')}` : `${minPower}+ ${ui('unitHp')}`}</span>
+              <span>
+                {MAX_POWER} {ui('unitHp')}
+              </span>
             </p>
-          </div>
-
-          <div className="cat-group">
-            <h3>{t('priceTitle')}</h3>
-            <div className="cat-years">
-              <input
-                type="number"
-                inputMode="numeric"
-                value={priceMin}
-                onChange={(e) => setPriceMin(e.target.value)}
-                placeholder={t('priceMin')}
-                aria-label={t('priceMin')}
-              />
-              <span>{t('yearTo')}</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                value={priceMax}
-                onChange={(e) => setPriceMax(e.target.value)}
-                placeholder={t('priceMax')}
-                aria-label={t('priceMax')}
-              />
-            </div>
           </div>
 
           <button
@@ -478,12 +390,6 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
             )}
           </div>
 
-          {/* A price band can be asked for and cannot be applied: no vehicle in the
-            catalogue carries a price yet. The list is not narrowed, and the page
-            says why instead of showing an empty grid that would read as "nothing
-            matches". */}
-          {urlFilters.price ? <p className="cat-notice">{ui('priceNote')}</p> : null}
-
           {filtered.length === 0 ? (
             items.length === 0 ? (
               <StateBlock
@@ -514,96 +420,9 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters }: P
           ) : (
             <>
               <ul className="vehgrid cat-grid">
-                {visible.map((v) => {
-                  return (
-                    <li className="vehcard" key={v.id}>
-                      <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
-                        <VehiclePhoto
-                          photo={v.photo ?? null}
-                          alt={[v.year, v.make, v.model].filter(Boolean).join(' ')}
-                          make={v.make}
-                          model={v.model}
-                          missingLabel={ui('noImage')}
-                        />
-                      </Link>
-                      {v.illustrative ? (
-                        <p className="vc-illustrative">{ui('illustrative')}</p>
-                      ) : null}
-                      {v.bodyStyle ? (
-                        <p className="vc-strip">
-                          <svg
-                            className="vc-strip-icon"
-                            viewBox="0 0 16 16"
-                            width="16"
-                            height="16"
-                            aria-hidden="true"
-                            focusable="false"
-                          >
-                            <path
-                              d="M2 10.5 4.4 5.6A2 2 0 0 1 6.2 4.4h3.6a2 2 0 0 1 1.8 1.2L14 10.5M2.6 10.4h10.8v2.2a.6.6 0 0 1-.6.6H3.2a.6.6 0 0 1-.6-.6zM4.4 13.2v1.2M11.6 13.2v1.2"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="1.2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                          <span>{v.bodyStyle}</span>
-                        </p>
-                      ) : null}
-                      <div className="vehcard-body">
-                        <h2>
-                          <Link href={`/${locale}/cars/${v.id}`}>
-                            <bdi>
-                              {v.make} {v.model}
-                            </bdi>
-                          </Link>
-                        </h2>
-                        <p className="vc-by">
-                          <bdi>{t('byMaker', { make: v.make })}</bdi>
-                          <span dir="ltr">{v.year ?? '—'}</span>
-                        </p>
-                        {/* Numbers carrying Latin units are isolated runs: inside
-                            the Arabic page the surrounding direction used to reorder
-                            them, so "150 HP" read "HP 150" and "8.4 s 0-100" came
-                            out as "s 0-100 8.4". A <bdi dir="ltr"> keeps each chip in
-                            one left-to-right run and leaves the chip order to the
-                            page's own direction. */}
-                        <ul className="vc-chips">
-                          <li>
-                            <bdi dir="ltr">{v.powerHp == null ? '—' : `${v.powerHp} HP`}</bdi>
-                          </li>
-                          <li>
-                            <bdi dir="ltr">
-                              {v.zeroToHundred == null ? '—' : `${v.zeroToHundred} s 0-100`}
-                            </bdi>
-                          </li>
-                          <li>
-                            <bdi dir="ltr">
-                              {v.displacementCc == null ? '—' : `${v.displacementCc} cc`}
-                            </bdi>
-                          </li>
-                        </ul>
-                        <div className="vc-buy">
-                          <p className={v.price?.muted ? 'vc-price is-muted' : 'vc-price'}>
-                            {v.price == null ? (
-                              ui('priceUnavailable')
-                            ) : v.price.muted ? (
-                              ui('priceOnRequest')
-                            ) : (
-                              /* An amount with its own currency code: one LTR run,
-                                 so Arabic does not print "EUR 32,650". */
-                              <bdi dir="ltr">{v.price.text}</bdi>
-                            )}
-                          </p>
-                          <Link className="btn primary vc-cta" href={`/${locale}/cars/${v.id}`}>
-                            {ui('viewDetails')}
-                          </Link>
-                        </div>
-                      </div>
-                    </li>
-                  );
-                })}
+                {visible.map((v) => (
+                  <VehicleCard key={v.id} locale={locale} item={v} display={display} />
+                ))}
               </ul>
               {visible.some((v) => v.photo) ? (
                 <p className="grid-note">{ui('illustrative')}</p>
@@ -660,13 +479,11 @@ function readMake(): string | null {
 }
 
 function readUrlFilters(): UrlFilters {
-  if (typeof window === 'undefined') return { q: '', body: '', market: '', price: '' };
+  if (typeof window === 'undefined') return { q: '', body: '' };
   const p = new URLSearchParams(window.location.search);
   return {
     q: p.get('q') ?? '',
     body: p.get('body') ?? '',
-    market: p.get('market') ?? '',
-    price: p.get('price') ?? '',
   };
 }
 
@@ -678,12 +495,7 @@ function readUrlFilters(): UrlFilters {
  *  filter lands on the next paint. */
 export default function CarsBrowser(props: Omit<Props, 'activeMake' | 'urlFilters'>) {
   const [make, setMake] = useState<string | null>(null);
-  const [urlFilters, setUrlFilters] = useState<UrlFilters>({
-    q: '',
-    body: '',
-    market: '',
-    price: '',
-  });
+  const [urlFilters, setUrlFilters] = useState<UrlFilters>({ q: '', body: '' });
 
   // Runs after every render (a soft navigation re-renders this component), so clicking a make link
   // updates the filter. The comparison is what keeps it from looping: readUrlFilters builds a new
@@ -693,14 +505,7 @@ export default function CarsBrowser(props: Omit<Props, 'activeMake' | 'urlFilter
   useEffect(() => {
     setMake(readMake());
     const next = readUrlFilters();
-    setUrlFilters((cur) =>
-      cur.q === next.q &&
-      cur.body === next.body &&
-      cur.market === next.market &&
-      cur.price === next.price
-        ? cur
-        : next,
-    );
+    setUrlFilters((cur) => (cur.q === next.q && cur.body === next.body ? cur : next));
   });
 
   useEffect(() => {

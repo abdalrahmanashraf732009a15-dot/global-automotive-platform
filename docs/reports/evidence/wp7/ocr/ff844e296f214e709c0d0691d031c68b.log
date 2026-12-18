@@ -1,0 +1,11 @@
+image: ff844e296f214e709c0d0691d031c68b
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a \\\n\nimal\n\nvy\n\n4\n\nS,\n\nys\n\nWN)'
+attempt region=full scale=1.00 psm=6 -> 'Ley py'
+attempt region=bottom-band scale=1.00 psm=11 -> 'b—o @)'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '—'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '—'
+joined ocr text: 'a \\\n\nimal\n\nvy\n\n4\n\nS,\n\nys\n\nWN) Ley py b—o @) — —'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

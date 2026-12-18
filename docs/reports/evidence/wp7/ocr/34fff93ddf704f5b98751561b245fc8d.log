@@ -1,0 +1,11 @@
+image: 34fff93ddf704f5b98751561b245fc8d
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '(\\;\n\n< /\n\nA\n\nana\n\n—g4\n\nhs\n\n!'
+attempt region=full scale=1.00 psm=6 -> 'ys | | ae\n‘ = of\n='
+attempt region=bottom-band scale=1.00 psm=11 -> 'Sena\n\nee\n\nAudiag'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'A SS 4\n~'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'f = : —“N'
+joined ocr text: '(\\;\n\n< /\n\nA\n\nana\n\n—g4\n\nhs\n\n! ys | | ae\n‘ = of\n= Sena\n\nee\n\nAudiag A SS 4\n~ f = : —“N'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 14.67 of 255

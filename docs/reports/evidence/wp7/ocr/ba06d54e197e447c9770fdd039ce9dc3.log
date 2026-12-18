@@ -1,0 +1,11 @@
+image: ba06d54e197e447c9770fdd039ce9dc3
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '|\n\nbem\n\nad'
+attempt region=full scale=1.00 psm=6 -> '/ ~\n\nod wel\n\nid —\nBs 5'
+attempt region=bottom-band scale=1.00 psm=11 -> 'co\n\n|\n\nbem\n\nad'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '|\n\nbem\n\nad / ~\n\nod wel\n\nid —\nBs 5 co\n\n|\n\nbem\n\nad'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 2.02)

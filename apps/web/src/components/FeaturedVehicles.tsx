@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import type { VehiclePhotoInfo } from '@/lib/vehicle-photos';
+import { ASSET_CARS, isDisplayed, NO_DISPLAY_STATE, type DisplayState } from '@/lib/image-display';
 import { VehiclePhoto } from './VehiclePhoto';
 
 /**
@@ -11,9 +12,10 @@ import { VehiclePhoto } from './VehiclePhoto';
  *
  * A card carries four things and no more: the picture, the name, one row of
  * three outlined chips (power, the 0-100 time, then the drive or engine), and a
- * slot at the bottom that holds the price and turns into a full-width button on
- * hover. There is no status chip, no model year, no rating and no by-line: the
- * frame does not draw them, and adding one is designing instead of matching.
+ * full-width button where the slot under it used to hold an amount (order 060
+ * WP56: nothing is priced, so the button takes the slot). There is no status chip,
+ * no model year, no rating and no by-line: the frame does not draw them, and
+ * adding one is designing instead of matching.
  *
  * A figure the record does not hold prints a dash in the same chip, so the row
  * never reflows and nothing is invented to fill it.
@@ -30,23 +32,12 @@ export type FeaturedItem = {
   drive: string | null;
   engine: string | null;
   fuel: string | null;
-  /** Third chip, and the slot under it: the figure with its own currency, or the
-   *  words "Price on request" when the maker publishes no figure. */
-  price: { text: string; muted: boolean } | null;
 };
 
 const TAB_KEYS = ['all', 'supercars', 'suv', 'electric', 'luxury', 'sports'] as const;
 type TabKey = (typeof TAB_KEYS)[number];
 
 const DASH = '—';
-
-/** The figure a chip shows for a price: never the on-request marker, which is a
- *  sentence and belongs to the slot under the card where it fits. */
-function priceChip(item: FeaturedItem): string | null {
-  if (!item.price) return null;
-  if (item.price.text === 'price_on_request') return null;
-  return item.price.text;
-}
 
 /** The second chip: 0-100 when the record holds it, else the drive, the engine or
  *  the fuel, in that order, so it is never a bare dash while something is known. */
@@ -69,15 +60,12 @@ function chipFit(value: string | null | undefined, shown: string): string | null
   return trimmed;
 }
 
-/** The third chip: the price, or the next spec the row has not already shown. */
+/** The third chip: the next spec the row has not already shown. */
 function thirdChip(item: FeaturedItem, labels: Record<string, string>): string {
-  const price = priceChip(item);
-  if (price) return price;
   const shown = specChip(item, labels);
   /* Shortest first, so the three chips stay on one line: a long spec would wrap
-     the row, drop the price slot under it and break the four cards' shared
-     baseline. The chip still carries a real field from the record, never a
-     shortened or invented one. */
+     the row and break the four cards' shared baseline. The chip still carries a
+     real field from the record, never a shortened or invented one. */
   const fits = [item.engine, item.fuel, item.drive]
     .map((v) => chipFit(v, shown))
     .filter((v): v is string => Boolean(v))
@@ -99,10 +87,13 @@ export function FeaturedVehicles({
   locale,
   items,
   labels,
+  display = NO_DISPLAY_STATE,
 }: {
   locale: string;
   items: FeaturedItem[];
   labels: Record<string, string>;
+  /** The display state the page read from the database (order 027). */
+  display?: DisplayState;
 }) {
   const [tab, setTab] = useState<TabKey>('all');
   const shown = items.filter((i) => inTab(i, tab));
@@ -137,19 +128,26 @@ export function FeaturedVehicles({
           <ul className="vehgrid">
             {shown.map((v) => (
               <li className="vehcard" key={v.id}>
-                {/* The picture is a link to the car, and a link needs a name.
-                    The photograph's own alt is empty by design (car-photos.ts
-                    leaves the description to the caller), so `??` never reached
-                    the car's name and the link had none at all; `||` treats the
-                    empty string as the missing value it is. The aria-label says
-                    the link goes to this car even before the picture loads, and
-                    the link is in the tab order so a keyboard reaches it. */}
-                <Link
-                  className="vehcard-media"
-                  href={`/${locale}/cars/${v.id}`}
-                  aria-label={v.name}
-                >
+                {/* The picture is a link to the car, and what the link shows is
+                    its name. The photograph's own alt is empty by design
+                    (car-photos.ts leaves the description to the caller), so `??`
+                    never reached the car's name and the link had none at all;
+                    `||` treats the empty string as the missing value it is. With
+                    no photograph the panel prints the car's name and the line
+                    saying the picture is missing, and both are read as the link's
+                    name. The link is in the tab order so a keyboard reaches it.
+
+                    No aria-label here, deliberately. axe's
+                    label-content-name-mismatch reads the text a visitor sees,
+                    which inside the panel includes the brand word and the parts
+                    the layout separates with whitespace, joined without those
+                    separators; no label can contain that string, so the name has
+                    to come from the content. The label this replaced named only
+                    the car and the rule flagged all four cards, in ar and en. */}
+                <Link className="vehcard-media" href={`/${locale}/cars/${v.id}`}>
                   <VehiclePhoto
+                    assetId={ASSET_CARS}
+                    displayed={isDisplayed(display, ASSET_CARS)}
                     photo={v.photo}
                     alt={v.photo?.alt || v.name}
                     make={v.name.split(' ')[0]}
@@ -241,16 +239,6 @@ export function FeaturedVehicles({
                     </li>
                   </ul>
                   <div className="vehcard-slot">
-                    <p
-                      className={`vehcard-price${v.price && !v.price.muted ? '' : ' is-dash'}`}
-                      dir="ltr"
-                    >
-                      {!v.price
-                        ? labels.priceOnRequest
-                        : v.price.text === 'price_on_request'
-                          ? labels.priceOnRequest
-                          : v.price.text}
-                    </p>
                     <Link prefetch={false} className="vehcard-cta" href={`/${locale}/cars/${v.id}`}>
                       {labels.viewDetails}
                     </Link>

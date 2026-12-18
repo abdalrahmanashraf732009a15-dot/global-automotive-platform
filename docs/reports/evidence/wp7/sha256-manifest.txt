@@ -1,0 +1,30 @@
+# sha256 of every file the WP7 run reads and writes
+# date: 2026-12-13T13:10:36Z
+#
+# sources (in git, never modified):
+3dcf407ac0d3b94d00681d3e64b8927a91bf7865217e57b9095db59fb2172139  apps/web/public/models/coupe.high.glb
+b1c1a5658fbdc6b17b34a8d17b80f2605c4bf684be48757918a5a4e57405606f  apps/web/public/models/coupe.medium.glb
+2058f424c2ca81094dd32f975ffa2ba46b2eab5f8fd925de3023b1c1512b6c7f  apps/web/public/models/coupe.low.glb
+d431faa06821b5f718c284610358d9c42d1a9b266573398c79396752bbfd3365  apps/web/public/models/suv.high.glb
+516c9c1d0559b5482fccb88a4952382c72c0c2f2f8fcc83837e00012dc7dbc53  apps/web/public/models/suv.medium.glb
+9e1f692400397f95b3eb01ee41cc53f39d6b0b83d06006aad7bacc702fb07bea  apps/web/public/models/suv.low.glb
+affaea07a4c7e72e9c2764e8db919f6ea9d2a2fa58fdcf4623aba5d179e94d8d  apps/web/public/models/test_sport_001.high.glb
+47cfbe43112ce9477487683966daf5777603bdcabc29c660a96ddf35072f2600  apps/web/public/models/test_sport_001.medium.glb
+b244bcf57c62e3788ef11c6a304874b6e8a140e8a139b94bc73313ed55fa55b9  apps/web/public/models/test_sport_001.low.glb
+1d603f8fcde56d4fc5fe3d10bfc539422c0dee5565a4c0bd9d5054f7749e60b9  apps/web/public/models/test_suv_001.high.glb
+07030135976bd30ee16a2c82c0ee8a02ab1fcecdcc6a1a8c3ee2ae0bb7498ad1  apps/web/public/models/test_suv_001.medium.glb
+36ac1775568ff81a0e3a4c65c1ef5d939d3efebe60079c2f569c91c79de7b90c  apps/web/public/models/test_suv_001.low.glb
+#
+# outputs of the local run (Blender 5.3.1, --ratio 0.5 --draco-level 6):
+8e67b87c8a99759473697cf67294c2cb763cea4f6b8d1dc76ccdeab90de56317  coupe.high-optimized.glb
+a79eafe78e4809be83f5190e322b7df4447b55373b6551e867fe5374eb8d9053  coupe.medium-optimized.glb
+095b51a5e9ad18e09b4d87c5153608dbfb4d788809a141bdb14f32a7624ab5e4  coupe.low-optimized.glb
+c9849a40d9eca922d53b417370dbc5dc454ab4a2952d9154c250eace34f3c79c  suv.high-optimized.glb
+2dafd99cb253e62773d4914d947a4addb9882c899c2a6bb689c260bf7add4200  suv.medium-optimized.glb
+4f64873b4eafd9b5c7b6d95d765f603f2dbe0a287bf87b42dbce17a8c24df063  suv.low-optimized.glb
+34cfbfb3fcd79b2e118f883d8287a54596f950d6bf98f3dc3557818f77fdd35a  test_sport_001.high-optimized.glb
+3b97db3159ea29985d8fe47036c15989da0593f03a01ab0831e7ca1b2b7c5557  test_sport_001.medium-optimized.glb
+7e72f1a63f53d93c0cd94a7d0e06f314086e9c748ceef09c147bfd032d950a9b  test_sport_001.low-optimized.glb
+c9f285152b034f1305a93138e9fbd409bee9b8d74bf5afa162ecd41a1700b02e  test_suv_001.high-optimized.glb
+6466fb102ffb7be42a80e3483e4fddfc1cd44994e910c3cd4a32fb9ada100c48  test_suv_001.medium-optimized.glb
+b9cb15d872a2923c0a124151c303c7b5dc8908fb7eb6d2d0f55cd4ba6a39b4bb  test_suv_001.low-optimized.glb

@@ -22,9 +22,16 @@
  * here invents a photograph for a car it does not have one for.
  */
 
+import { ASSET_VEHICLE_RENDERS, isDisplayed, type DisplayState } from './image-display';
+
 export type VehiclePhotoInfo = {
   src: string;
-  /** A plain description of what the picture shows: make, model, colour, body style. */
+  /** The same picture at 840 and 1680 px, for the browser to choose from. */
+  srcSet: string;
+  /** Empty on purpose, the way car-photos.ts leaves it: the slot's description is
+   *  written in the visitor's language by the page that renders it (year, make and
+   *  model come from the record itself), so no Arabic sentence is fixed here for an
+   *  English page to inherit. */
   alt: string;
   /** Set when the crop needs to favour one side of the frame. */
   objectPosition?: string;
@@ -38,9 +45,15 @@ export type VehiclePhotoInfo = {
  *  photograph rather than to another car's picture. */
 export type VehicleIdentity = { make: string; model: string; year: number | null };
 
-const DIR = '/images/vehicles/ai';
-const W = 1400;
-const H = 788;
+/* The 840 px derivatives written by tools/images/make-derivatives.py, not the
+   1,400 px sources: a card draws this picture about 300 px wide and the car page
+   about 420 px, and the source was 116 kB against the derivative's 45 kB. The
+   source stays in the repository untouched, and `manifest.json` still describes it. */
+const DIR = '/images/vehicles/ai/840';
+/** The licence record these renders sit under (docs/licenses/images.json). */
+export const VEHICLE_PHOTO_ASSET = ASSET_VEHICLE_RENDERS;
+const W = 840;
+const H = 473;
 
 /** `Civic Type R` and `civic type r` are the same car, so the key folds both. */
 function keyOf(v: VehicleIdentity): string {
@@ -53,11 +66,13 @@ function keyOf(v: VehicleIdentity): string {
   return `${part(v.make)}/${part(v.model)}/${v.year}`;
 }
 
-const PHOTOS: Record<string, VehiclePhotoInfo> = {
+type PhotoSource = Omit<VehiclePhotoInfo, 'srcSet'>;
+
+const PHOTOS: Record<string, PhotoSource> = {
   // Toyota GR86 2022 — blue two-door coupe.
   'toyota/gr86/2022': {
     src: `${DIR}/toyota-gr86-2022-060ed78d.jpg`,
-    alt: 'صورة توضيحية لسيارة تويوتا GR86 موديل 2022 زرقاء ببابين، بزاوية أمامية جانبية',
+    alt: '',
     objectPosition: 'center 58%',
     width: W,
     height: H,
@@ -65,7 +80,7 @@ const PHOTOS: Record<string, VehiclePhotoInfo> = {
   // Honda Civic Type R 2023 — white five-door hatchback.
   'honda/civic-type-r/2023': {
     src: `${DIR}/honda-civic-type-r-2023-15292564.jpg`,
-    alt: 'صورة توضيحية لسيارة هوندا سيفيك Type R موديل 2023 بيضاء بخمسة أبواب، بزاوية أمامية جانبية',
+    alt: '',
     objectPosition: 'center 56%',
     width: W,
     height: H,
@@ -73,7 +88,7 @@ const PHOTOS: Record<string, VehiclePhotoInfo> = {
   // Mazda MX-5 Miata 2024 — red two-seat roadster with the soft top closed.
   'mazda/mx-5-miata/2024': {
     src: `${DIR}/mazda-mx5-2024-7d606552.jpg`,
-    alt: 'صورة توضيحية لسيارة مازدا MX-5 موديل 2024 حمراء بمقعدين وسقف قماشي مغلق، بزاوية أمامية جانبية',
+    alt: '',
     objectPosition: 'center 55%',
     width: W,
     height: H,
@@ -81,7 +96,7 @@ const PHOTOS: Record<string, VehiclePhotoInfo> = {
   // Ford Mustang GT 2024 — red fastback coupe.
   'ford/mustang/2024': {
     src: `${DIR}/ford-mustang-gt-2024-173c0245.jpg`,
-    alt: 'صورة توضيحية لسيارة فورد موستنج GT موديل 2024 حمراء ببابين، بزاوية أمامية جانبية',
+    alt: '',
     objectPosition: 'center 58%',
     width: W,
     height: H,
@@ -89,20 +104,40 @@ const PHOTOS: Record<string, VehiclePhotoInfo> = {
   // Honda CR-V 2024 — white compact SUV.
   'honda/cr-v/2024': {
     src: `${DIR}/honda-crv-2024-764c1267.jpg`,
-    alt: 'صورة توضيحية لسيارة هوندا CR-V موديل 2024 بيضاء بخمسة أبواب، بزاوية أمامية جانبية',
+    alt: '',
     objectPosition: 'center 55%',
     width: W,
     height: H,
   },
 };
 
-/** The photograph for a car, or null when it has none (never another car's). */
-export function vehiclePhoto(v: VehicleIdentity | null | undefined): VehiclePhotoInfo | null {
+/* Every entry gets its two-step srcset from its own 840 path, so the pairs cannot
+   drift apart: the 1680 file always sits beside the 840 one. */
+const PHOTOS_WITH_SRCSET: Record<string, VehiclePhotoInfo> = Object.fromEntries(
+  Object.entries(PHOTOS).map(([key, photo]) => [
+    key,
+    { ...photo, srcSet: `${photo.src} 840w, ${photo.src.replace('/840/', '/1680/')} 1680w` },
+  ]),
+);
+
+/**
+ * The photograph for a car, or null when it has none (never another car's).
+ *
+ * The map still holds the file each car was drawn with, so the record stays
+ * readable, but a picture is returned only while its licence record is
+ * `displayed` (order 018). Today that is no car: the renders have no licence
+ * text, so every card draws its own placeholder.
+ */
+export function vehiclePhoto(
+  v: VehicleIdentity | null | undefined,
+  display: DisplayState | null | undefined,
+): VehiclePhotoInfo | null {
   if (!v || !v.make || !v.model || !v.year) return null;
-  return PHOTOS[keyOf(v)] ?? null;
+  if (!isDisplayed(display, VEHICLE_PHOTO_ASSET)) return null;
+  return PHOTOS_WITH_SRCSET[keyOf(v)] ?? null;
 }
 
 /** Every photograph the site ships, for the guard test that checks the files exist. */
 export function allVehiclePhotos(): { key: string; photo: VehiclePhotoInfo }[] {
-  return Object.entries(PHOTOS).map(([key, photo]) => ({ key, photo }));
+  return Object.entries(PHOTOS_WITH_SRCSET).map(([key, photo]) => ({ key, photo }));
 }

@@ -1,0 +1,11 @@
+image: 0725073f8c3d486fa34e62e0aa5023fd
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a\n\n—\n\n°O\n\n°?\n\noe\n\na\n\n_'
+attempt region=full scale=1.00 psm=6 -> 'Ra\nmY\n~ rd\n$ ol\n) a\n> “4\nu” *o\nade) 7\n“2 i\noa 2 5'
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'a\n\n—\n\n°O\n\n°?\n\noe\n\na\n\n_ Ra\nmY\n~ rd\n$ ol\n) a\n> “4\nu” *o\nade) 7\n“2 i\noa 2 5'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

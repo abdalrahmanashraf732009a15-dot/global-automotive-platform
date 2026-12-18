@@ -29722,7 +29722,7 @@
         {
           "level": 0,
           "file": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/toyota-corolla-cross--single.high.glb",
-          "bytes": 7281776,
+          "bytes": 7281880,
           "triangles": 172196,
           "primitives": 48,
           "nodes": [
@@ -33402,7 +33402,7 @@
         {
           "level": 0,
           "file": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/gmc-hummer-ev--single.high.glb",
-          "bytes": 7303120,
+          "bytes": 7303224,
           "triangles": 176542,
           "primitives": 70,
           "nodes": [

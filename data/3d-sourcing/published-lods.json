@@ -1,0 +1,1538 @@
+{
+  "source": "https://huggingface.co/api/datasets/Abdalrahman73/vision-3d-catalogue/tree/main/models",
+  "generatedFrom": "the published LFS oids and sizes of the files on the dataset, after the upload",
+  "lods": {
+    "chevrolet-silverado--new@0": {
+      "file": "chevrolet-silverado--new.high.glb",
+      "sha256": "212a7411a01fc3c822a05f3b2606e04905e88e69ac57838dfb81f1b0179e89da",
+      "bytes": 5380580
+    },
+    "chevrolet-silverado--new@1": {
+      "file": "chevrolet-silverado--new.medium.glb",
+      "sha256": "0231de7fb69f375eeca55b14ea135b259872c495cf422984f3343e95bfec9dab",
+      "bytes": 4165168
+    },
+    "chevrolet-silverado--new@2": {
+      "file": "chevrolet-silverado--new.low.glb",
+      "sha256": "92547e8f31439e688412fcb0086a1e2de20e4a52816ea608f0837e3af0252682",
+      "bytes": 3474156
+    },
+    "chevrolet-silverado--old@0": {
+      "file": "chevrolet-silverado--old.high.glb",
+      "sha256": "a6509e2ef3a2796ef34225b37e782b729f26a984d0943c2ae900f9079bfb527a",
+      "bytes": 2674480
+    },
+    "chevrolet-silverado--old@1": {
+      "file": "chevrolet-silverado--old.medium.glb",
+      "sha256": "6d5b55f08a4796d562ec483e17e4f2fd051e01ecb13826c1cd91bdc4559c7875",
+      "bytes": 2375464
+    },
+    "chevrolet-silverado--old@2": {
+      "file": "chevrolet-silverado--old.low.glb",
+      "sha256": "b4d2ebf2b453b783cd86a608bf0242bdadfd870177f23a4797d6b96b78453cb5",
+      "bytes": 2169532
+    },
+    "hyundai-tucson--new@0": {
+      "file": "hyundai-tucson--new.high.glb",
+      "sha256": "e87bd43c43cec62be4fd2b9d4cdd5157bdcd0f04e64433c2a25fa820d191c67c",
+      "bytes": 5675740
+    },
+    "hyundai-tucson--new@1": {
+      "file": "hyundai-tucson--new.medium.glb",
+      "sha256": "992e859925141be3484b32848d6d08a422f293e6d09949fd358392367b86ed01",
+      "bytes": 4120516
+    },
+    "hyundai-tucson--new@2": {
+      "file": "hyundai-tucson--new.low.glb",
+      "sha256": "1ed05a4f0b487ce5526ca5308fa9e40c6d40e4521caa13756c42deb4a762ff60",
+      "bytes": 3245292
+    },
+    "toyota-camry--new@0": {
+      "file": "toyota-camry--new.high.glb",
+      "sha256": "2feaf08c1d0a80d2fefde0ae5fdd46c6bb6649d0f70fedaaebc76ff118da2c6f",
+      "bytes": 2960340
+    },
+    "toyota-camry--new@1": {
+      "file": "toyota-camry--new.medium.glb",
+      "sha256": "e8ea2a461676403aadcbd52d051d9a01bbc5592cfddc41285b90e09bcc5c877c",
+      "bytes": 2117452
+    },
+    "toyota-camry--new@2": {
+      "file": "toyota-camry--new.low.glb",
+      "sha256": "5a8eb4c959eed2e12e78b7add57e213951e315d6d5ca595b53a1c816eabc36c1",
+      "bytes": 1519680
+    },
+    "toyota-hilux--single@0": {
+      "file": "toyota-hilux--single.high.glb",
+      "sha256": "e4bc2189c06f0b5392482b85e031754b616c52fde4146af4a1216a2362dfb237",
+      "bytes": 7217764
+    },
+    "toyota-hilux--single@1": {
+      "file": "toyota-hilux--single.medium.glb",
+      "sha256": "557efe1682e1a3f8b48b5505e354e968d5065c48a1af302be5e2a03b695a02f8",
+      "bytes": 5387668
+    },
+    "toyota-hilux--single@2": {
+      "file": "toyota-hilux--single.low.glb",
+      "sha256": "24cb989fbf9a9618cf6b5615cffec7cba789dfe269ea0b09645276ae9686d9a7",
+      "bytes": 4699324
+    },
+    "tesla-model-3--single@0": {
+      "file": "tesla-model-3--single.high.glb",
+      "sha256": "7b471b0cb37fedc10963e35b6341a8e5df80a518ba6ef2c36a8b704c861ec0c6",
+      "bytes": 5583924
+    },
+    "tesla-model-3--single@1": {
+      "file": "tesla-model-3--single.medium.glb",
+      "sha256": "79fea06c80e4c7c5dbc9bd22b95697a6484c273e1e2584b519c59490af994b5f",
+      "bytes": 3792976
+    },
+    "tesla-model-3--single@2": {
+      "file": "tesla-model-3--single.low.glb",
+      "sha256": "97cfddfd65650932b6c0191800480841f4bf8431812f9a9a000775a5e5c04917",
+      "bytes": 2583124
+    },
+    "volkswagen-passat--new@0": {
+      "file": "volkswagen-passat--new.high.glb",
+      "sha256": "81589037ed69bd375a2e9d743c8c956b5ccadab53bf4b9a9c6496aad4672d135",
+      "bytes": 5187260
+    },
+    "volkswagen-passat--new@1": {
+      "file": "volkswagen-passat--new.medium.glb",
+      "sha256": "b48de6da114866c20fab7b938ff682d5b9c339db441df83b35df89ff6f5b2dc6",
+      "bytes": 3964160
+    },
+    "volkswagen-passat--new@2": {
+      "file": "volkswagen-passat--new.low.glb",
+      "sha256": "23570e0d90c3c51bd60757c1dbf6b21e01011075759df647e1a6f7ecc2b6429c",
+      "bytes": 3425140
+    },
+    "volkswagen-polo--old@0": {
+      "file": "volkswagen-polo--old.high.glb",
+      "sha256": "59cc87060f51e4b2a3812db4b585e6b4ed474cd12e661dc82a664da57eada67a",
+      "bytes": 2768416
+    },
+    "volkswagen-polo--old@1": {
+      "file": "volkswagen-polo--old.medium.glb",
+      "sha256": "e8ae73e01b7efde43afd704e25282721097d8df60c075a11a3f5731a3278aafd",
+      "bytes": 2208364
+    },
+    "volkswagen-polo--old@2": {
+      "file": "volkswagen-polo--old.low.glb",
+      "sha256": "3d96780782e3efbb3583e6b80537e6c3b0a5916aad91b071ad36a8a2356692f6",
+      "bytes": 1952588
+    },
+    "bmw-x3--old@0": {
+      "file": "bmw-x3--old.high.glb",
+      "sha256": "fa32e2547173e5738b9dbc26bd025009bc5b34b754f643daaaa105cd488aecf2",
+      "bytes": 5878636
+    },
+    "bmw-x3--old@1": {
+      "file": "bmw-x3--old.medium.glb",
+      "sha256": "a5a81229335e1877ea1546330d9790da16979a1018aa328ebfb5eb68050c3f46",
+      "bytes": 5840344
+    },
+    "bmw-x3--old@2": {
+      "file": "bmw-x3--old.low.glb",
+      "sha256": "cc25f39d9dffbb4c6f470428782cdfccbfa5087b3bd7e9f3400c1220613a854d",
+      "bytes": 5816388
+    },
+    "dacia-duster--new@0": {
+      "file": "dacia-duster--new.high.glb",
+      "sha256": "b2c304955b1799f968a9ee833440db6614e9c87b6a4800e144e2cadd0e60a405",
+      "bytes": 6545732
+    },
+    "dacia-duster--new@1": {
+      "file": "dacia-duster--new.medium.glb",
+      "sha256": "cf475ea706e7c0bc298d2e8f53ef5ed0a90e6c665793a237a504cf710314ec95",
+      "bytes": 4482916
+    },
+    "dacia-duster--new@2": {
+      "file": "dacia-duster--new.low.glb",
+      "sha256": "28561d1d6ffcf23c0e3e397f3dfa0c578660244be5afdb257ce3f2c91f6c3522",
+      "bytes": 3469692
+    },
+    "skoda-octavia--new@0": {
+      "file": "skoda-octavia--new.high.glb",
+      "sha256": "64edd00bc34448e9c68e0ade3988cedb0e6a58b5062a0ba437f9155843a20727",
+      "bytes": 2244912
+    },
+    "skoda-octavia--new@1": {
+      "file": "skoda-octavia--new.medium.glb",
+      "sha256": "fb9d381791199865500801c8fff6424ca4f1d7f05681d05db6a67759b4f6f89e",
+      "bytes": 1787700
+    },
+    "skoda-octavia--new@2": {
+      "file": "skoda-octavia--new.low.glb",
+      "sha256": "b257c1e3d1369eb976bfb8aea8f531e2e285da75033e9a1a8454c17d1b8ead62",
+      "bytes": 1606620
+    },
+    "volkswagen-id-4--single@0": {
+      "file": "volkswagen-id-4--single.high.glb",
+      "sha256": "33dafdffe678e6c372a99ca8422b2e7094daa1ed1d042a80c7a406be421ead6b",
+      "bytes": 3631512
+    },
+    "volkswagen-id-4--single@1": {
+      "file": "volkswagen-id-4--single.medium.glb",
+      "sha256": "6d4f9d70944a6e181d103c6101d6a572ff58cb5b56e20893edac9302c448161c",
+      "bytes": 2602928
+    },
+    "volkswagen-id-4--single@2": {
+      "file": "volkswagen-id-4--single.low.glb",
+      "sha256": "90f2923994e06875ca45a1a57396e0514c87106794c20fbb853e5b4b9658c6ef",
+      "bytes": 1933648
+    },
+    "byd-seagull--single@0": {
+      "file": "byd-seagull--single.high.glb",
+      "sha256": "85e3c63f6cab8c3f5fa7f00ad9f57047c776c88d5952b0c164126b8eec449b95",
+      "bytes": 4375224
+    },
+    "byd-seagull--single@1": {
+      "file": "byd-seagull--single.medium.glb",
+      "sha256": "303be752d54fd3e5be13d6a388950fe91e88d194c2d39d49fc1fc347ea6710c8",
+      "bytes": 3106792
+    },
+    "byd-seagull--single@2": {
+      "file": "byd-seagull--single.low.glb",
+      "sha256": "4fef184ec4a43ff69c9e33443703c09c142e716df98baab1c669ee9074b647ea",
+      "bytes": 2097532
+    },
+    "byd-seal--single@0": {
+      "file": "byd-seal--single.high.glb",
+      "sha256": "bf1fd354cf9ce2b03c8a7e144bd28dac1e16e2bb903de7bdd0de910ec2a4c473",
+      "bytes": 3236412
+    },
+    "byd-seal--single@1": {
+      "file": "byd-seal--single.medium.glb",
+      "sha256": "7b3bcc36c27524656a5456c460afd528a1f6e5856eba1d9097f7cbdabea7c15a",
+      "bytes": 2846392
+    },
+    "byd-seal--single@2": {
+      "file": "byd-seal--single.low.glb",
+      "sha256": "92caa77222282a5d191ada5ba1e3f7545ef6987065e096b729bebc9c64d7d065",
+      "bytes": 2664428
+    },
+    "toyota-c-hr--single@0": {
+      "file": "toyota-c-hr--single.high.glb",
+      "sha256": "9ca0edfc67b71fa438385a512aa3598f289dcf25415743b856eec9bb64906f37",
+      "bytes": 7184704
+    },
+    "toyota-c-hr--single@1": {
+      "file": "toyota-c-hr--single.medium.glb",
+      "sha256": "21822ec075ee41a0073535c9cd8087f9df489425f2116abb4fe15d2d3c0e6d91",
+      "bytes": 2835560
+    },
+    "toyota-c-hr--single@2": {
+      "file": "toyota-c-hr--single.low.glb",
+      "sha256": "e4955a4292520e5c505f63fd56978022677b60dc4cc021773c175292d8ea0fa6",
+      "bytes": 912556
+    },
+    "honda-jazz--single@0": {
+      "file": "honda-jazz--single.high.glb",
+      "sha256": "7e5f59626412169969df0125b89cd73695e04f2a025f76d27769940d4671da84",
+      "bytes": 1243660
+    },
+    "honda-jazz--single@1": {
+      "file": "honda-jazz--single.medium.glb",
+      "sha256": "5f88c92604a51cd08ed8b1567fd8c0087a92999c53d69c6809411aaa0338df04",
+      "bytes": 903080
+    },
+    "honda-jazz--single@2": {
+      "file": "honda-jazz--single.low.glb",
+      "sha256": "ecf9462460ab96a2ad1b3b7a6d540bd515b24deb9e08873b47cfa49e474dd261",
+      "bytes": 797848
+    },
+    "chevrolet-onix--old@0": {
+      "file": "chevrolet-onix--old.high.glb",
+      "sha256": "3bcc98d9c19f946dd856c107b51d331c5577bbeedcedee8b49263917f83e5888",
+      "bytes": 7159144
+    },
+    "chevrolet-onix--old@1": {
+      "file": "chevrolet-onix--old.medium.glb",
+      "sha256": "43ae2ce55dbfed1b9658f04decfb9691bc0fa9a88759132f33f349345435413b",
+      "bytes": 5092084
+    },
+    "chevrolet-onix--old@2": {
+      "file": "chevrolet-onix--old.low.glb",
+      "sha256": "0cabf56f61472fdef1c7cefe59152500c85adfa04b34216c2d56f45585d9b8a8",
+      "bytes": 3413720
+    },
+    "chevrolet-onix--new@0": {
+      "file": "chevrolet-onix--new.high.glb",
+      "sha256": "86ab97645d7d91c93b2f336a664b6de46c6697849f6b72896678dc8fc2adee02",
+      "bytes": 3975820
+    },
+    "chevrolet-onix--new@1": {
+      "file": "chevrolet-onix--new.medium.glb",
+      "sha256": "eda359b3627909d13e16a78b156a576c83163910e0833082a7e03450a7daf2a6",
+      "bytes": 2785548
+    },
+    "chevrolet-onix--new@2": {
+      "file": "chevrolet-onix--new.low.glb",
+      "sha256": "09c6d00aa13aba46d91e0b62f17b5d85e4b2283193a9075f2a653c4eca5e76d2",
+      "bytes": 2007640
+    },
+    "toyota-fortuner--old@0": {
+      "file": "toyota-fortuner--old.high.glb",
+      "sha256": "646367e671cb59976e3236d7d58c49e026d42ebc1c5ed0a5ccc6dd6f55849cb2",
+      "bytes": 6321804
+    },
+    "toyota-fortuner--old@1": {
+      "file": "toyota-fortuner--old.medium.glb",
+      "sha256": "7a37c5212d85a3a73cd2b01514f741bce314aa74e8f99ddfa9c73eed0aec7eb5",
+      "bytes": 4319656
+    },
+    "toyota-fortuner--old@2": {
+      "file": "toyota-fortuner--old.low.glb",
+      "sha256": "8d6e45d565e04dbdaf8d007cad285b33f1f09bd59a3177dde1b386299b70a33c",
+      "bytes": 2990780
+    },
+    "jeep-grand-cherokee--old-a@0": {
+      "file": "jeep-grand-cherokee--old-a.high.glb",
+      "sha256": "8c8919bf05a5247b527953f55abc16b8cb397b43367533d8442b94b4ba70bf1f",
+      "bytes": 2857268
+    },
+    "jeep-grand-cherokee--old-a@1": {
+      "file": "jeep-grand-cherokee--old-a.medium.glb",
+      "sha256": "283e1263a6405873df47a02ada400a09df6bb3c6259f2d8ec5201f906dd55adf",
+      "bytes": 2280920
+    },
+    "jeep-grand-cherokee--old-a@2": {
+      "file": "jeep-grand-cherokee--old-a.low.glb",
+      "sha256": "f71653ce3cb8696e25de54dfe3934642593fcf70a28c48a79c3f8a94b6d56451",
+      "bytes": 2073316
+    },
+    "citroen-c3--new@0": {
+      "file": "citroen-c3--new.high.glb",
+      "sha256": "8cef8d16de9ee6c9606b710d8a4ed579b9375d4216c2d4da770db67b08cd5592",
+      "bytes": 5628964
+    },
+    "citroen-c3--new@1": {
+      "file": "citroen-c3--new.medium.glb",
+      "sha256": "69cf3f557fb724411eafb8482b0305a4a7de128c38bbd1cafe87409935f665d4",
+      "bytes": 3771276
+    },
+    "citroen-c3--new@2": {
+      "file": "citroen-c3--new.low.glb",
+      "sha256": "ccd4cefe9c399438f4d07f7007f425a53cdb0704b58b921fd750b0073dee3f67",
+      "bytes": 2558592
+    },
+    "wuling-hongguang--old@0": {
+      "file": "wuling-hongguang--old.high.glb",
+      "sha256": "93ce2807703192ddb8f7ffaa4817024f8c02c846751baf287e0efae202001c70",
+      "bytes": 4106788
+    },
+    "wuling-hongguang--old@1": {
+      "file": "wuling-hongguang--old.medium.glb",
+      "sha256": "6286f8b7ad8df1ed4110a274cc168f531016b351a07cc03c315b3b152043499d",
+      "bytes": 1765960
+    },
+    "wuling-hongguang--old@2": {
+      "file": "wuling-hongguang--old.low.glb",
+      "sha256": "a2159ce248d26c438eb32ed44a9501961500a2b2d0c24abd9d02dd32a218b985",
+      "bytes": 1183060
+    },
+    "ford-fiesta--single@0": {
+      "file": "ford-fiesta--single.high.glb",
+      "sha256": "9ec9d40c9a2b52f2c258e1b05b38e24b8ba3cfc2685321b66eb649263705847f",
+      "bytes": 2395448
+    },
+    "ford-fiesta--single@1": {
+      "file": "ford-fiesta--single.medium.glb",
+      "sha256": "a7ce772c7fd6f9e59ad30ebbe7ac62278681b16dc0d315c50847527926676cc6",
+      "bytes": 1854660
+    },
+    "ford-fiesta--single@2": {
+      "file": "ford-fiesta--single.low.glb",
+      "sha256": "6706c279ed68fc23c931bb72db4d9ebfccebecbb356ff33f5411cd61214315a7",
+      "bytes": 1654448
+    },
+    "jeep-wrangler--old@0": {
+      "file": "jeep-wrangler--old.high.glb",
+      "sha256": "49cd59c5493b932b7bb4396fe3183c6a7b8d7ea07188f204f21410436a89e2ae",
+      "bytes": 1178548
+    },
+    "jeep-wrangler--old@1": {
+      "file": "jeep-wrangler--old.medium.glb",
+      "sha256": "239d5aa3e2bd4d2b4f0d36af0b04c76e6c0685c191a7ce2ffb74d155d8f5a79c",
+      "bytes": 860392
+    },
+    "jeep-wrangler--old@2": {
+      "file": "jeep-wrangler--old.low.glb",
+      "sha256": "999fc6a0e4b95f7cd826d3bb35ac8acc91722888d9f92d29ef06748030481e6a",
+      "bytes": 738544
+    },
+    "jeep-wrangler--gen3@0": {
+      "file": "jeep-wrangler--gen3.high.glb",
+      "sha256": "3cce0b04408b2f20457bbbf5354296d5c0763d4d1fc3ba62c249d56068622c86",
+      "bytes": 5354908
+    },
+    "jeep-wrangler--gen3@1": {
+      "file": "jeep-wrangler--gen3.medium.glb",
+      "sha256": "7f7a218bfa7ec5b75304f9d1a19549a6daebd836f79f0d49b03479035a985c3a",
+      "bytes": 4328824
+    },
+    "jeep-wrangler--gen3@2": {
+      "file": "jeep-wrangler--gen3.low.glb",
+      "sha256": "08f636f776a65ecd8e1c02fc7218d05964c9605a7c43cc53c2b4c4b4b4932e8a",
+      "bytes": 3804392
+    },
+    "proton-saga--old@0": {
+      "file": "proton-saga--old.high.glb",
+      "sha256": "ec1ba6105dc267f50319abb5323ac89beb025a892278156c5dfad02b40cfb98b",
+      "bytes": 3822028
+    },
+    "proton-saga--old@1": {
+      "file": "proton-saga--old.medium.glb",
+      "sha256": "4a35e2546739fe3b8fc8addf17b0bd562cae6ac1f13ffdd4607bcafd813d1078",
+      "bytes": 2775588
+    },
+    "proton-saga--old@2": {
+      "file": "proton-saga--old.low.glb",
+      "sha256": "c4cc82114b0945073c5ff95eaad3b0b027947beb4e43e66a0776a29b4e6368da",
+      "bytes": 2423964
+    },
+    "proton-saga--new@0": {
+      "file": "proton-saga--new.high.glb",
+      "sha256": "415904d1b6e6a3c164d1f466d3a41a7b4d8054c7181613af3a77896afa16d691",
+      "bytes": 2017896
+    },
+    "proton-saga--new@1": {
+      "file": "proton-saga--new.medium.glb",
+      "sha256": "adcb092b53a6c610ce905cba359987be674f650bccb2b0f9ce4cd18e2f6f490a",
+      "bytes": 1850328
+    },
+    "proton-saga--new@2": {
+      "file": "proton-saga--new.low.glb",
+      "sha256": "b020779c0aaf278b6fdf9548235b645b39fc4d6ac269505d641fe929a7a3e928",
+      "bytes": 1810096
+    },
+    "seat-ibiza--single-a@0": {
+      "file": "seat-ibiza--single-a.high.glb",
+      "sha256": "f45c7def63671d3bc001d36756bfe1c2281adf6d4ae372e31b5301c11a097608",
+      "bytes": 2018300
+    },
+    "seat-ibiza--single-a@1": {
+      "file": "seat-ibiza--single-a.medium.glb",
+      "sha256": "770ef0ee95814b76c30f9c82c9b20e5925b0498d194986d605f3f60e9ea11ca8",
+      "bytes": 1666832
+    },
+    "seat-ibiza--single-a@2": {
+      "file": "seat-ibiza--single-a.low.glb",
+      "sha256": "525dd538d6d1bcf064e221fffa2631931564e74c8bb8059b4468d4dffae0edeb",
+      "bytes": 1593544
+    },
+    "subaru-legacy--single@0": {
+      "file": "subaru-legacy--single.high.glb",
+      "sha256": "5a0f4971d1191b104d44d0e620c7b478e7c5fb0a2be194a3853cce577ce51579",
+      "bytes": 7091200
+    },
+    "subaru-legacy--single@1": {
+      "file": "subaru-legacy--single.medium.glb",
+      "sha256": "e80d215429de237de160c9bbcf687ea900254982f528a7101e145f47689cbfb4",
+      "bytes": 2832968
+    },
+    "subaru-legacy--single@2": {
+      "file": "subaru-legacy--single.low.glb",
+      "sha256": "96a54e5a6da39b7d1d12f6d80bec5d3480c1b692493cc60beb071d77b0f85dec",
+      "bytes": 832652
+    },
+    "oldsmobile-cutlass--new@0": {
+      "file": "oldsmobile-cutlass--new.high.glb",
+      "sha256": "0a4e1102b0dde43369462e2957ad6d8fd1dbf06fd96f78128355c2346c4b8d68",
+      "bytes": 1361904
+    },
+    "oldsmobile-cutlass--new@1": {
+      "file": "oldsmobile-cutlass--new.medium.glb",
+      "sha256": "9b8a1703a588e0f47cd9c0781665fe73b82c6445a59122182986688e9ee08d9a",
+      "bytes": 1031024
+    },
+    "oldsmobile-cutlass--new@2": {
+      "file": "oldsmobile-cutlass--new.low.glb",
+      "sha256": "1b35760f0dbae106b4231ca7d245c8d4310c6294e4bde51fd5338054431cd9c2",
+      "bytes": 893836
+    },
+    "porsche-718-cayman--single@0": {
+      "file": "porsche-718-cayman--single.high.glb",
+      "sha256": "5fb8656acae11d961d4e68ededdbd1842531140c41d2f718f39be04e59a46bf9",
+      "bytes": 2869056
+    },
+    "porsche-718-cayman--single@1": {
+      "file": "porsche-718-cayman--single.medium.glb",
+      "sha256": "aa9dd9643647dda518c9f554a3d2b21ea65c61036587fc1e01ddfb4ab59b7a10",
+      "bytes": 1220752
+    },
+    "porsche-718-cayman--single@2": {
+      "file": "porsche-718-cayman--single.low.glb",
+      "sha256": "d7ddb5f9bfd6e14bed81134acf1fc452db42b80af7a419fd07b9c239806ec481",
+      "bytes": 689840
+    },
+    "porsche-panamera--old@0": {
+      "file": "porsche-panamera--old.high.glb",
+      "sha256": "9351593b67c41ead247a080a9aa82b94fc94730b8b20cd0c38e8c8639fd51f56",
+      "bytes": 2196728
+    },
+    "porsche-panamera--old@1": {
+      "file": "porsche-panamera--old.medium.glb",
+      "sha256": "fb561f6702b4da9214509f031b971eeb47db91a24350aea01fb6ed55b35504dd",
+      "bytes": 1772484
+    },
+    "porsche-panamera--old@2": {
+      "file": "porsche-panamera--old.low.glb",
+      "sha256": "74dfecee3273938b8dfb6132eb6a226dc299dbb24250a09eaf679b11420c9f67",
+      "bytes": 1617208
+    },
+    "porsche-panamera--new@0": {
+      "file": "porsche-panamera--new.high.glb",
+      "sha256": "48ce8db02d89b5af33395e92ddb26a8c810c1add14127dafabc26780e9da2b75",
+      "bytes": 2785500
+    },
+    "porsche-panamera--new@1": {
+      "file": "porsche-panamera--new.medium.glb",
+      "sha256": "354081c1d4662c70cb35cc6d017c9fdb77c441aaea90699d931b2c5c16b2435e",
+      "bytes": 1397804
+    },
+    "porsche-panamera--new@2": {
+      "file": "porsche-panamera--new.low.glb",
+      "sha256": "dbb34798d3af01b60cff73c010c9a0a9f53eb35fa4f6d3fc0a796d6da1b23dc5",
+      "bytes": 940256
+    },
+    "porsche-panamera--gen3@0": {
+      "file": "porsche-panamera--gen3.high.glb",
+      "sha256": "eb46f67b5c000c934a537cc658442793c11764612de06b16a96feaaa806c1e61",
+      "bytes": 3832776
+    },
+    "porsche-panamera--gen3@1": {
+      "file": "porsche-panamera--gen3.medium.glb",
+      "sha256": "64037b01ddfc64a25e2847d170aa8c13e630336d6122fb04906401f483de4e35",
+      "bytes": 1673064
+    },
+    "porsche-panamera--gen3@2": {
+      "file": "porsche-panamera--gen3.low.glb",
+      "sha256": "eb0a369435b90afd3ba0e69f85ccb08168aad17000bab9fc807852fa0ebfc9de",
+      "bytes": 959024
+    },
+    "porsche-cayenne--new@0": {
+      "file": "porsche-cayenne--new.high.glb",
+      "sha256": "838543bfc711d0630f9c513851a7fc4e0f53e2299e849d4918026d865020b49b",
+      "bytes": 4406452
+    },
+    "porsche-cayenne--new@1": {
+      "file": "porsche-cayenne--new.medium.glb",
+      "sha256": "b2a90613e6f04916dc7d4c892637df0b6c6919f529fa03c1cae29edb0c3e9548",
+      "bytes": 3210816
+    },
+    "porsche-cayenne--new@2": {
+      "file": "porsche-cayenne--new.low.glb",
+      "sha256": "924670fdd2c9922c4d45a5895edc4a97a7e102dd50ee446a83c9daaa693afbd6",
+      "bytes": 2654908
+    },
+    "porsche-cayenne--new-a@0": {
+      "file": "porsche-cayenne--new-a.high.glb",
+      "sha256": "c36abdbdfab13b4c7764638ca0edb7a866981d99656f2c9002dc5652ccdabd15",
+      "bytes": 3375296
+    },
+    "porsche-cayenne--new-a@1": {
+      "file": "porsche-cayenne--new-a.medium.glb",
+      "sha256": "d62a038b28968cb4288b54c09a870dec699ac9f47eaee5d177465ca80c2b0a2e",
+      "bytes": 2801620
+    },
+    "porsche-cayenne--new-a@2": {
+      "file": "porsche-cayenne--new-a.low.glb",
+      "sha256": "7c204b9173d50c62aec26d45023475b06415c0e7537a2b86d7f02eafe528a1a5",
+      "bytes": 2681364
+    },
+    "porsche-macan--single@0": {
+      "file": "porsche-macan--single.high.glb",
+      "sha256": "7fc25e9e5c8a92a57a172b990a1e52a15478e1504488fc7f0d22a0f65d8f0609",
+      "bytes": 5734112
+    },
+    "porsche-macan--single@1": {
+      "file": "porsche-macan--single.medium.glb",
+      "sha256": "df1da3d563070a79720e43fd93bc772a23f0b0a1696e1c942db00d6bab00ad14",
+      "bytes": 4240960
+    },
+    "porsche-macan--single@2": {
+      "file": "porsche-macan--single.low.glb",
+      "sha256": "79a8dd571accf8468df34e5edc727c4b9f5d87acba9ac495d6ed34b74c343643",
+      "bytes": 3404808
+    },
+    "porsche-918-spyder--single@0": {
+      "file": "porsche-918-spyder--single.high.glb",
+      "sha256": "8daaf834812a73bca342b731bdcd0fa0778bc5b43f11618e0daa425af7e09b54",
+      "bytes": 3859888
+    },
+    "porsche-918-spyder--single@1": {
+      "file": "porsche-918-spyder--single.medium.glb",
+      "sha256": "a4619dd8ab739bae8ced27dfd711882fba93507185e03b6443fa7a93eb81c95d",
+      "bytes": 1787600
+    },
+    "porsche-918-spyder--single@2": {
+      "file": "porsche-918-spyder--single.low.glb",
+      "sha256": "be01b752d5d8df93533e6e6d360e753f5233fdbf798720bbea5a8c09984ca877",
+      "bytes": 987800
+    },
+    "porsche-carrera-gt--single@0": {
+      "file": "porsche-carrera-gt--single.high.glb",
+      "sha256": "cae9a11569b5fea5d193414aaa3efcde3552dc3617db142b67615c6772ed4801",
+      "bytes": 4308768
+    },
+    "porsche-carrera-gt--single@1": {
+      "file": "porsche-carrera-gt--single.medium.glb",
+      "sha256": "913ce36b03dbd7c7790008a97c46368cff4a529bd4cb1f5a7935214aa2996792",
+      "bytes": 1984620
+    },
+    "porsche-carrera-gt--single@2": {
+      "file": "porsche-carrera-gt--single.low.glb",
+      "sha256": "39ecd1adb755c29580613511d262291917c62cb567c7c1d5649c63cc07a470fb",
+      "bytes": 1235984
+    },
+    "ferrari-488-gtb--single@0": {
+      "file": "ferrari-488-gtb--single.high.glb",
+      "sha256": "fbc31a503d97b2052986f81745ac24c3bb0b3abe1171a6744793d145eae44fc0",
+      "bytes": 2018600
+    },
+    "ferrari-488-gtb--single@1": {
+      "file": "ferrari-488-gtb--single.medium.glb",
+      "sha256": "a16a7317294f71bf7b36e9be414c3297c3d70be38db3190cb2386d277dba9f9c",
+      "bytes": 1629540
+    },
+    "ferrari-488-gtb--single@2": {
+      "file": "ferrari-488-gtb--single.low.glb",
+      "sha256": "337a4a94e92ecc9c6d63c6c7d7c3977e7eb53bdfa95b3a254fb705e2f4e84543",
+      "bytes": 1484420
+    },
+    "ferrari-f8-tributo--single@0": {
+      "file": "ferrari-f8-tributo--single.high.glb",
+      "sha256": "2c895efb6bce1cd7654af37be5419e6eb072ae986b71e4c56f4012f7d3ee813d",
+      "bytes": 3565876
+    },
+    "ferrari-f8-tributo--single@1": {
+      "file": "ferrari-f8-tributo--single.medium.glb",
+      "sha256": "075985bd9f3653332be256ccfafd29a518aceb8400f74f00923757e63795e5fb",
+      "bytes": 2684624
+    },
+    "ferrari-f8-tributo--single@2": {
+      "file": "ferrari-f8-tributo--single.low.glb",
+      "sha256": "d3bf6c657ffdcd6f9e04b48c3b63ac5d57df1e5f9184d5d6a68e4ea92b7f7efa",
+      "bytes": 2366792
+    },
+    "ferrari-296-gtb--single@0": {
+      "file": "ferrari-296-gtb--single.high.glb",
+      "sha256": "6fef08eaa0dc97187b2acd22dbb453a032650cfe4e7b26f6531f9b36edc45a4a",
+      "bytes": 4427792
+    },
+    "ferrari-296-gtb--single@1": {
+      "file": "ferrari-296-gtb--single.medium.glb",
+      "sha256": "171cd5de020cba349440120bf0bddd9f832eb165b7389410e60af771dba7f78f",
+      "bytes": 3274220
+    },
+    "ferrari-296-gtb--single@2": {
+      "file": "ferrari-296-gtb--single.low.glb",
+      "sha256": "36f7ca3cdadd6f6e41f50c46eab5af9a3c3536f8cc9330875937a566ba58eff9",
+      "bytes": 2701260
+    },
+    "ferrari-roma--single@0": {
+      "file": "ferrari-roma--single.high.glb",
+      "sha256": "014c31dd28f5b701f813e308b412e338d6bd0a8c605cf1b2e748ba0d955bee93",
+      "bytes": 3872852
+    },
+    "ferrari-roma--single@1": {
+      "file": "ferrari-roma--single.medium.glb",
+      "sha256": "314844f8ae3f242f2da6840a45dda2ad5c306e3caacc635aac20395e186ee096",
+      "bytes": 2884340
+    },
+    "ferrari-roma--single@2": {
+      "file": "ferrari-roma--single.low.glb",
+      "sha256": "97b4665049393a58d4ef914bb4bb1c7c08b741bc329acf2929e6aac871c66fee",
+      "bytes": 2394216
+    },
+    "ferrari-sf90-stradale--single@0": {
+      "file": "ferrari-sf90-stradale--single.high.glb",
+      "sha256": "5a84c742b74560909fe2d1bf11ffb8320da026560181ccd9e3bfe1435aaccbd6",
+      "bytes": 4338396
+    },
+    "ferrari-sf90-stradale--single@1": {
+      "file": "ferrari-sf90-stradale--single.medium.glb",
+      "sha256": "e52369b3f3a655c97265b2bf977403588ceb0462dac4eaead3536aceaa039c89",
+      "bytes": 3191484
+    },
+    "ferrari-sf90-stradale--single@2": {
+      "file": "ferrari-sf90-stradale--single.low.glb",
+      "sha256": "be29192aa4ba51367fd4f1d655592208cae11aef6006c9b0ee4c7ef5bdba52e3",
+      "bytes": 2785260
+    },
+    "ferrari-458-italia--single@0": {
+      "file": "ferrari-458-italia--single.high.glb",
+      "sha256": "b98d4ca6b50577ac0fb8f921167d1d6f69b5c35ae0c22abd99cf363ed4e6a515",
+      "bytes": 7987604
+    },
+    "ferrari-458-italia--single@1": {
+      "file": "ferrari-458-italia--single.medium.glb",
+      "sha256": "d5d8664bb6f67ef2c3f2ba68344bee96b433a422cf3573cfa235fe327b4d0e68",
+      "bytes": 5750396
+    },
+    "ferrari-458-italia--single@2": {
+      "file": "ferrari-458-italia--single.low.glb",
+      "sha256": "32028ca55c3c98163c38f45d00635b49928129cb3dcee369d57c49889a551115",
+      "bytes": 4411528
+    },
+    "ferrari-laferrari--single@0": {
+      "file": "ferrari-laferrari--single.high.glb",
+      "sha256": "c1981102406120fa6cf937294b0b18aa4534368d01e4adb669c75348ad4f0a14",
+      "bytes": 2882100
+    },
+    "ferrari-laferrari--single@1": {
+      "file": "ferrari-laferrari--single.medium.glb",
+      "sha256": "6fd3df9c2d623093d770dbf7d85066568844bec95ca9896815bba5f55443f8c5",
+      "bytes": 2284860
+    },
+    "ferrari-laferrari--single@2": {
+      "file": "ferrari-laferrari--single.low.glb",
+      "sha256": "94e0059d54370a0ab338b5feb97eac906c2d0bd1f11dfc50b9146a72a4a27729",
+      "bytes": 2202724
+    },
+    "ferrari-f40--single@0": {
+      "file": "ferrari-f40--single.high.glb",
+      "sha256": "b260a001b8582e3b43b198c789147c150fb2efb572c15d1cb3045479e39ceec8",
+      "bytes": 2319076
+    },
+    "ferrari-f40--single@1": {
+      "file": "ferrari-f40--single.medium.glb",
+      "sha256": "8e41f11fa2c494a139a200f5ea674e773da503b4932b519a1765b7025abd2890",
+      "bytes": 1727988
+    },
+    "ferrari-f40--single@2": {
+      "file": "ferrari-f40--single.low.glb",
+      "sha256": "999a117e6ad6502ed586e7974ff339776b858448a073610c02478f066a9a0f11",
+      "bytes": 1559924
+    },
+    "ferrari-812-superfast--single@0": {
+      "file": "ferrari-812-superfast--single.high.glb",
+      "sha256": "b7115399ebe8c77569db0c976a197e59ba50dc9a032527cee00054fd51c5d380",
+      "bytes": 2912392
+    },
+    "ferrari-812-superfast--single@1": {
+      "file": "ferrari-812-superfast--single.medium.glb",
+      "sha256": "7f022b798cee0675a54de8903aa5385284942b0b00bea6a22e63abc369ab4ea6",
+      "bytes": 2175812
+    },
+    "ferrari-812-superfast--single@2": {
+      "file": "ferrari-812-superfast--single.low.glb",
+      "sha256": "07d70330f0cb694ff543d928397ae70c7c9c3d65711308147d1c1e6ae8abf973",
+      "bytes": 1945552
+    },
+    "ferrari-testarossa--old@0": {
+      "file": "ferrari-testarossa--old.high.glb",
+      "sha256": "596bc0948f29870379bd67cfaa07d87320bc7d57e016809b0144779562a9b812",
+      "bytes": 2190412
+    },
+    "ferrari-testarossa--old@1": {
+      "file": "ferrari-testarossa--old.medium.glb",
+      "sha256": "e69c8578fcd16a4cc354fe5409462cfb9fef8a961a81ce9eb266129cb90406d0",
+      "bytes": 1837496
+    },
+    "ferrari-testarossa--old@2": {
+      "file": "ferrari-testarossa--old.low.glb",
+      "sha256": "2eb8e01d841e130481ff95f31f15a608b138e19ea21713151d167c2868dc8495",
+      "bytes": 1731928
+    },
+    "ferrari-testarossa--new@0": {
+      "file": "ferrari-testarossa--new.high.glb",
+      "sha256": "3a50db20a340f2a77b2d92a439380028863eabab46dfc47a31f8863c9bb56b10",
+      "bytes": 5630536
+    },
+    "ferrari-testarossa--new@1": {
+      "file": "ferrari-testarossa--new.medium.glb",
+      "sha256": "1886589eb03bbb2f826b69c379bfd8cd5cf801beefff5aead7fb2d94a8a059a3",
+      "bytes": 4123024
+    },
+    "ferrari-testarossa--new@2": {
+      "file": "ferrari-testarossa--new.low.glb",
+      "sha256": "4446e37906f0dccfc19f0816bc9b26ad92b8f45d455b3a70deb577af1153f136",
+      "bytes": 3181800
+    },
+    "lamborghini-revuelto--single@0": {
+      "file": "lamborghini-revuelto--single.high.glb",
+      "sha256": "197ef85060ef02ab3d6371c3c71901ddda9ac3393a7dd15bea6454d75c28f496",
+      "bytes": 7495040
+    },
+    "lamborghini-revuelto--single@1": {
+      "file": "lamborghini-revuelto--single.medium.glb",
+      "sha256": "c2c611d43fc4695f4861eb2667aaf61c721083d1dd2bfa4349afdca1483bef48",
+      "bytes": 5532516
+    },
+    "lamborghini-revuelto--single@2": {
+      "file": "lamborghini-revuelto--single.low.glb",
+      "sha256": "0a59e106687047a8abaf76a6cc7cbe32edb7ea648f2ee5683667fdb727e070c0",
+      "bytes": 4612228
+    },
+    "lamborghini-urus--old@0": {
+      "file": "lamborghini-urus--old.high.glb",
+      "sha256": "4580e61b41f0a1bdde19e408584c2d2d98681954456259191d3438f0a1337599",
+      "bytes": 2719344
+    },
+    "lamborghini-urus--old@1": {
+      "file": "lamborghini-urus--old.medium.glb",
+      "sha256": "8d466aabcdacd67313b04d340bc6aab9254f0de909f91c1daf29671d5f7f4bf8",
+      "bytes": 1997000
+    },
+    "lamborghini-urus--old@2": {
+      "file": "lamborghini-urus--old.low.glb",
+      "sha256": "3f2130885f35ca3d82d2861d44d1ad735fa12d55ca797590bdb1b877106db12c",
+      "bytes": 1802536
+    },
+    "lamborghini-gallardo--new@0": {
+      "file": "lamborghini-gallardo--new.high.glb",
+      "sha256": "c3cb2a288a4493f871a8e24261a07c5167a376a17878ff2576cd6a9ed1ee6243",
+      "bytes": 1697520
+    },
+    "lamborghini-gallardo--new@1": {
+      "file": "lamborghini-gallardo--new.medium.glb",
+      "sha256": "543b63018e6fd87ee8877c304db4608bda583e51135c95e24c441e4a1f6c6d2f",
+      "bytes": 1301748
+    },
+    "lamborghini-gallardo--new@2": {
+      "file": "lamborghini-gallardo--new.low.glb",
+      "sha256": "480ad53063ad4442ede5fb57fcdec5ebaaff63129a48f4b267b30659f7f84d6c",
+      "bytes": 1180664
+    },
+    "lamborghini-countach--new@0": {
+      "file": "lamborghini-countach--new.high.glb",
+      "sha256": "5c67cc879eaf977cd2bca29a733a961d6bae80b59192e2c2a3c8cb1e0e50d486",
+      "bytes": 3935544
+    },
+    "lamborghini-countach--new@1": {
+      "file": "lamborghini-countach--new.medium.glb",
+      "sha256": "9914834384055314dafefae3a4a7c0f3c2e4005174bd41a20d08af78ba90ca84",
+      "bytes": 2797192
+    },
+    "lamborghini-countach--new@2": {
+      "file": "lamborghini-countach--new.low.glb",
+      "sha256": "5279e136c7e6fe8a6ab39bffc742ac9f5dcf17737a9eadb9ad4199126967994d",
+      "bytes": 2149324
+    },
+    "lamborghini-murcielago--single@0": {
+      "file": "lamborghini-murcielago--single.high.glb",
+      "sha256": "fa38ce01d1da1baceeb9b66f19798cebd43caff078390c60c8ec3b24297ee59d",
+      "bytes": 2465764
+    },
+    "lamborghini-murcielago--single@1": {
+      "file": "lamborghini-murcielago--single.medium.glb",
+      "sha256": "ca27f1597e3c385eb72d7f44aebfb91f351bcfa79bee6fa6b27a1d466a74c813",
+      "bytes": 1809776
+    },
+    "lamborghini-murcielago--single@2": {
+      "file": "lamborghini-murcielago--single.low.glb",
+      "sha256": "e95c6ca14a655a7f9cc2f58a09b9eb4a9f14f1fd6f848d1625da36c4046d0843",
+      "bytes": 1472688
+    },
+    "mclaren-artura--single@0": {
+      "file": "mclaren-artura--single.high.glb",
+      "sha256": "dc82919e32aae67652ea026511db902f3e11faaff62fcbd90fc95f8cd073c616",
+      "bytes": 3675240
+    },
+    "mclaren-artura--single@1": {
+      "file": "mclaren-artura--single.medium.glb",
+      "sha256": "1ab77e418f78ea6e7d62aed8afb2b9649ddb51fb952c2492fd4913f9f189e969",
+      "bytes": 2691020
+    },
+    "mclaren-artura--single@2": {
+      "file": "mclaren-artura--single.low.glb",
+      "sha256": "6f0e844d2c4e8409b008aec5808dbd3fb862aa2fcf8ce403ff81cc418d9111c1",
+      "bytes": 2210896
+    },
+    "mclaren-720s--single@0": {
+      "file": "mclaren-720s--single.high.glb",
+      "sha256": "4d56a0966f5a625c6f8fcd36818d5f36419ff6894d3dd8dc03c0ba2b2d407640",
+      "bytes": 3959244
+    },
+    "mclaren-720s--single@1": {
+      "file": "mclaren-720s--single.medium.glb",
+      "sha256": "e25548a4d08420d0d03e0761a080dd8e3a30279995d2cdb17832328b7fb76264",
+      "bytes": 3023900
+    },
+    "mclaren-720s--single@2": {
+      "file": "mclaren-720s--single.low.glb",
+      "sha256": "979b6c26fa76f51ea89885cb163674f147f154c6a1a84485181d965dbdc45ac5",
+      "bytes": 2534384
+    },
+    "nissan-qashqai--old@0": {
+      "file": "nissan-qashqai--old.high.glb",
+      "sha256": "32087fbe0c26fdb78809e507a79d3cdd5259e6f9360ad9fea84628a22b831527",
+      "bytes": 2290000
+    },
+    "nissan-qashqai--old@1": {
+      "file": "nissan-qashqai--old.medium.glb",
+      "sha256": "28c05b903da2b953aa0a0bb0283c9c42d89f06fc227bb1bd51d1c436b9c54dd9",
+      "bytes": 1782864
+    },
+    "nissan-qashqai--old@2": {
+      "file": "nissan-qashqai--old.low.glb",
+      "sha256": "57323f1b43f56d7175447f4d4bf3cde6d2d9c5987e8f39496bc9b1171c9bcc77",
+      "bytes": 1544744
+    },
+    "toyota-gr-yaris--single@0": {
+      "file": "toyota-gr-yaris--single.high.glb",
+      "sha256": "be2895b8f903da4353b5f3525ded2f035276adf1e12d5b93ed67575a37cb6265",
+      "bytes": 5237652
+    },
+    "toyota-gr-yaris--single@1": {
+      "file": "toyota-gr-yaris--single.medium.glb",
+      "sha256": "847285c010891440ea97311f621f990e894d0714d2facad572888e46c33cb6c1",
+      "bytes": 3772040
+    },
+    "toyota-gr-yaris--single@2": {
+      "file": "toyota-gr-yaris--single.low.glb",
+      "sha256": "9a4ed5d48da883d855ef1f4aa44c9e9e7386607d6eef676089e0942acc5b22e2",
+      "bytes": 2872384
+    },
+    "honda-civic-type-r--new@0": {
+      "file": "honda-civic-type-r--new.high.glb",
+      "sha256": "ee297c0a12ed941b6a2d3a48cbf1c2a135c8b8b06af8c409294126fad711cf89",
+      "bytes": 4494320
+    },
+    "honda-civic-type-r--new@1": {
+      "file": "honda-civic-type-r--new.medium.glb",
+      "sha256": "01d094975151c38b5358cda305cca3b3d31930c2715b2e897eefff229a5b3df3",
+      "bytes": 3397320
+    },
+    "honda-civic-type-r--new@2": {
+      "file": "honda-civic-type-r--new.low.glb",
+      "sha256": "495e4e259e43ef5fdadc2ea49a35c7f774bc69aaf0573187c65ca64b7ad3a039",
+      "bytes": 2926980
+    },
+    "mitsubishi-lancer-evolution--single@0": {
+      "file": "mitsubishi-lancer-evolution--single.high.glb",
+      "sha256": "a61535769e1e9888fb5d2a0c7db5e426dbeda827f931c9c0d990d75b275a26d2",
+      "bytes": 3478224
+    },
+    "mitsubishi-lancer-evolution--single@1": {
+      "file": "mitsubishi-lancer-evolution--single.medium.glb",
+      "sha256": "6d6d9ce2631d1758d7429747ea14be1fbb3b1f13e1b5043acded64adb5892f8f",
+      "bytes": 2617088
+    },
+    "mitsubishi-lancer-evolution--single@2": {
+      "file": "mitsubishi-lancer-evolution--single.low.glb",
+      "sha256": "dc84e942b34a680b05d60a33a6abdb8cf917f25b804971fb6e1f610d5e1dc3ac",
+      "bytes": 2174816
+    },
+    "suzuki-alto--new@0": {
+      "file": "suzuki-alto--new.high.glb",
+      "sha256": "551353e812b6765b12ce587066add271a78247c084dcf66aed3c55ef9b3815f2",
+      "bytes": 7176364
+    },
+    "suzuki-alto--new@1": {
+      "file": "suzuki-alto--new.medium.glb",
+      "sha256": "468fb5522787f35f6e676747bfc82b1798b72e5da43ba28297224ef4bbf61ba2",
+      "bytes": 5214320
+    },
+    "suzuki-alto--new@2": {
+      "file": "suzuki-alto--new.low.glb",
+      "sha256": "bd47cdd8bdcfc5b75b0f6e0627218c08f92f2f053a90248e33ffa20d099d9c1b",
+      "bytes": 4080656
+    },
+    "suzuki-alto--single@0": {
+      "file": "suzuki-alto--single.high.glb",
+      "sha256": "69e9571d6a313f8bf18e2a6b2bb9c0d02145481c355b648654bfa1111bf327cd",
+      "bytes": 6415396
+    },
+    "suzuki-alto--single@1": {
+      "file": "suzuki-alto--single.medium.glb",
+      "sha256": "1e5a92059cfcc91509de2a96f6c66da785ac54b7e922fa524036aff2c8ccf98d",
+      "bytes": 4517476
+    },
+    "suzuki-alto--single@2": {
+      "file": "suzuki-alto--single.low.glb",
+      "sha256": "ad70dedf22db4046335644502597f3a6c0502aeb44ea21d1cad279322af7b1ac",
+      "bytes": 3236452
+    },
+    "hyundai-accent--old@0": {
+      "file": "hyundai-accent--old.high.glb",
+      "sha256": "bb48ef38ef7f87977fda1b52b13ead2ba2cb5dd173b5315cd10ea6056580483d",
+      "bytes": 5689032
+    },
+    "hyundai-accent--old@1": {
+      "file": "hyundai-accent--old.medium.glb",
+      "sha256": "5970b7970aeec2c5e66cde2dcf97713a9cd931cda782128df0f6b807b13d7a39",
+      "bytes": 4307244
+    },
+    "hyundai-accent--old@2": {
+      "file": "hyundai-accent--old.low.glb",
+      "sha256": "596ffcc62f2a03e2973d28e9857a90af5084ac22393b7509273982abae206dd3",
+      "bytes": 3874716
+    },
+    "kia-sorento--new@0": {
+      "file": "kia-sorento--new.high.glb",
+      "sha256": "007e62472aad8c9821c021fedb57be09a0e82f9d7e82f3c1b75d23dbf65de8c6",
+      "bytes": 5337684
+    },
+    "kia-sorento--new@1": {
+      "file": "kia-sorento--new.medium.glb",
+      "sha256": "d92b42d7249094e18521936900ac720b57b36c36068b643d288efba890aa6a29",
+      "bytes": 4620384
+    },
+    "kia-sorento--new@2": {
+      "file": "kia-sorento--new.low.glb",
+      "sha256": "cf7c3854b0fdc4b7947a630dd5a6d816cada14a99e3b9bb6ae76d68d28d62403",
+      "bytes": 4379388
+    },
+    "kia-soul--single@0": {
+      "file": "kia-soul--single.high.glb",
+      "sha256": "9f04e9a8a99eb90309987891d19c7abb04011f06cbcad1aad65ef39566cdfc4c",
+      "bytes": 3545828
+    },
+    "kia-soul--single@1": {
+      "file": "kia-soul--single.medium.glb",
+      "sha256": "57adf24e4385c4a3532af4cc7e3d037f33440127f5559752c8b6fe1c66a036ff",
+      "bytes": 2579088
+    },
+    "kia-soul--single@2": {
+      "file": "kia-soul--single.low.glb",
+      "sha256": "5f47f43aef25e1ce8d6f5431c3ddf05b0356bcc191818a9c10c235e6fa36141f",
+      "bytes": 2241100
+    },
+    "kia-picanto--new@0": {
+      "file": "kia-picanto--new.high.glb",
+      "sha256": "3f5cdfcf694e30e85e16e81ea1c2ecc1708bc27f19fbd9a17ca77d2bce566bf8",
+      "bytes": 5574376
+    },
+    "kia-picanto--new@1": {
+      "file": "kia-picanto--new.medium.glb",
+      "sha256": "5bb1d3ec3aa30d5888fd32ae5039e9606ad03b81c64bc46c2ea829b271b03091",
+      "bytes": 4515728
+    },
+    "kia-picanto--new@2": {
+      "file": "kia-picanto--new.low.glb",
+      "sha256": "765ae1d969aff0df711eb45e21cbc17d3699c81228f2d01486dbb6bf36d885a8",
+      "bytes": 4167524
+    },
+    "jeep-cherokee--new@0": {
+      "file": "jeep-cherokee--new.high.glb",
+      "sha256": "316de4a5ee9e490774fb9c0b5e7482cc30344195b12be86bec2d7dd10c232c72",
+      "bytes": 2756328
+    },
+    "jeep-cherokee--new@1": {
+      "file": "jeep-cherokee--new.medium.glb",
+      "sha256": "4becc63272eba7aeb1fb94c8d90acc4ccf646e637c851e2484b483ef464c7690",
+      "bytes": 2382348
+    },
+    "jeep-cherokee--new@2": {
+      "file": "jeep-cherokee--new.low.glb",
+      "sha256": "9045aa57d20ae1de052100128ce4a2ef5a888c796b570750e84947ac26fae84b",
+      "bytes": 2209644
+    },
+    "bmw-x6--new@0": {
+      "file": "bmw-x6--new.high.glb",
+      "sha256": "dd093cc5a8f319a0b9a5760814e9604d852360d53dbc521634c24a7af64e9d0f",
+      "bytes": 3386708
+    },
+    "bmw-x6--new@1": {
+      "file": "bmw-x6--new.medium.glb",
+      "sha256": "e32c85d6758ffd05ed1a13210ce2e4c53eaffca13b6f88e10ace4f7161b640ab",
+      "bytes": 2397884
+    },
+    "bmw-x6--new@2": {
+      "file": "bmw-x6--new.low.glb",
+      "sha256": "430306a4eca1d670e6b5937f47016b42a60ac1473c7915f2509fb865121e25d4",
+      "bytes": 1839608
+    },
+    "bmw-x5--single@0": {
+      "file": "bmw-x5--single.high.glb",
+      "sha256": "adcb471b41c76de8fb0a5db34c117882594bc75b854bc9fbcf34d9ca7a1e508b",
+      "bytes": 5306572
+    },
+    "bmw-x5--single@1": {
+      "file": "bmw-x5--single.medium.glb",
+      "sha256": "ce0287b4a5ae7993ce35c9fac8883827c20b8f1583d5d67f24120c388187d86c",
+      "bytes": 4783108
+    },
+    "bmw-x5--single@2": {
+      "file": "bmw-x5--single.low.glb",
+      "sha256": "bf54cdf5e1b04219ba2901260835f12c5fd0e12ea81a91570a52f5eb57933a9d",
+      "bytes": 4572516
+    },
+    "volkswagen-jetta--single@0": {
+      "file": "volkswagen-jetta--single.high.glb",
+      "sha256": "70d60ae4270738485f6396f56289cb1d4454d63c19790501436f1578eda2e98e",
+      "bytes": 5325756
+    },
+    "volkswagen-jetta--single@1": {
+      "file": "volkswagen-jetta--single.medium.glb",
+      "sha256": "9e4b24c591efff50061bd21ab271d49074c6b88c97dc7640ba1c8764ac9ab2cf",
+      "bytes": 2567180
+    },
+    "volkswagen-jetta--single@2": {
+      "file": "volkswagen-jetta--single.low.glb",
+      "sha256": "12fcbd4fa9bbe07af8fc366d3ff07d06f7085db8bdf472fef6174bdf7ab48a4a",
+      "bytes": 1585116
+    },
+    "cupra-formentor--single@0": {
+      "file": "cupra-formentor--single.high.glb",
+      "sha256": "24208b5c370ef67cbbf59c29f963484d83c302d7826fee68d50fd83611e123ca",
+      "bytes": 1929912
+    },
+    "cupra-formentor--single@1": {
+      "file": "cupra-formentor--single.medium.glb",
+      "sha256": "68eed3cb0fc25c12e7e58106b22e7a231d8f46602bc4ab37342df93a9d7f7075",
+      "bytes": 1503868
+    },
+    "cupra-formentor--single@2": {
+      "file": "cupra-formentor--single.low.glb",
+      "sha256": "4603d6a22b94a1bab59f87f4c073fc32a389606bf6555d796c3894fa2fb3df8d",
+      "bytes": 1456092
+    },
+    "skoda-superb--single@0": {
+      "file": "skoda-superb--single.high.glb",
+      "sha256": "e90f411ab8f0a97578ebf7c7c26439575c2a1ea131a668f27e20c018e278a963",
+      "bytes": 1629060
+    },
+    "skoda-superb--single@1": {
+      "file": "skoda-superb--single.medium.glb",
+      "sha256": "3f5367b20c2dbdcb239754d3390645ace4307bbfd0592e16d7a58802b04a21d5",
+      "bytes": 1211320
+    },
+    "skoda-superb--single@2": {
+      "file": "skoda-superb--single.low.glb",
+      "sha256": "10113d66844f4d7076321faa82237ab54bb1f327381dd5dcf6bbd4ab3413b21f",
+      "bytes": 960944
+    },
+    "skoda-superb--new@0": {
+      "file": "skoda-superb--new.high.glb",
+      "sha256": "8f07f3eabaabae09bb29423461f38d89c96a09e3f22a8dea2b878372277e4a8e",
+      "bytes": 5005884
+    },
+    "skoda-superb--new@1": {
+      "file": "skoda-superb--new.medium.glb",
+      "sha256": "e88695e749ddb2ebad563e3152d8134d621d5f2186ee9f8d9a2e4bcaf7627f5f",
+      "bytes": 3518992
+    },
+    "skoda-superb--new@2": {
+      "file": "skoda-superb--new.low.glb",
+      "sha256": "a443e89829a3c2ea1600fd253a39ebbc85084f537709483318cef31ffec4f40e",
+      "bytes": 2517788
+    },
+    "toyota-corolla-ae92--iconic@0": {
+      "file": "toyota-corolla-ae92--iconic.high.glb",
+      "sha256": "7a78f31c1e26d4fa0172a7902afb6f9d4bee22056cd642997f1c98c991749996",
+      "bytes": 5073604
+    },
+    "toyota-corolla-ae92--iconic@1": {
+      "file": "toyota-corolla-ae92--iconic.medium.glb",
+      "sha256": "743bc3224c6c5db959e1e8307fd9924bcac68666eb321fbe4623afa372706071",
+      "bytes": 4097268
+    },
+    "toyota-corolla-ae92--iconic@2": {
+      "file": "toyota-corolla-ae92--iconic.low.glb",
+      "sha256": "eb12cf56411aa7aa1267f8d83391b455e0dcf24a3999811d69182897821091e2",
+      "bytes": 3596676
+    },
+    "volkswagen-tiguan--single@0": {
+      "file": "volkswagen-tiguan--single.high.glb",
+      "sha256": "8543937e2bf3b21021711b4f44262ed56e0d4af93943c40a897e8e54f116f829",
+      "bytes": 3213500
+    },
+    "volkswagen-tiguan--single@1": {
+      "file": "volkswagen-tiguan--single.medium.glb",
+      "sha256": "89f2f87f3610a88de0ed725abbad15fb7fc475fbeee79a4e7046ddd65648a411",
+      "bytes": 2330308
+    },
+    "volkswagen-tiguan--single@2": {
+      "file": "volkswagen-tiguan--single.low.glb",
+      "sha256": "f2a681043a4aa5f2f9b3d29f2c8bd8aa1e0ca230c5b9e556f2f615ed69b6c9bc",
+      "bytes": 1768828
+    },
+    "chevrolet-equinox--single@0": {
+      "file": "chevrolet-equinox--single.high.glb",
+      "sha256": "c45d7b2f4d0eddcd308bbd28fe0f9ab3fe974ebbff99daa9b2fcb79300979756",
+      "bytes": 5519248
+    },
+    "chevrolet-equinox--single@1": {
+      "file": "chevrolet-equinox--single.medium.glb",
+      "sha256": "dcaf3b326f2712889c4b8450297e8ce332e2335064fc14a331757d78e5082aa2",
+      "bytes": 4296352
+    },
+    "chevrolet-equinox--single@2": {
+      "file": "chevrolet-equinox--single.low.glb",
+      "sha256": "62829ce34674a5ebc8b9319f891a5a6f5bddf30f0da6cbadb0858df863f5669a",
+      "bytes": 3661100
+    },
+    "byd-dolphin--single@0": {
+      "file": "byd-dolphin--single.high.glb",
+      "sha256": "ae2e2bc2e17b703ad119b401727e6c6d178223568d140b833964caaaae0f8dde",
+      "bytes": 7307728
+    },
+    "byd-dolphin--single@1": {
+      "file": "byd-dolphin--single.medium.glb",
+      "sha256": "002d8b5f993bca5caed1b75c5c2f5a1c402ae1e55acd7772d932e4caca27d802",
+      "bytes": 6150308
+    },
+    "byd-dolphin--single@2": {
+      "file": "byd-dolphin--single.low.glb",
+      "sha256": "544d9c4d1b715ce33512a36feb572b264658c850964b613c57fb5f20db795302",
+      "bytes": 5795048
+    },
+    "honda-accord--single@0": {
+      "file": "honda-accord--single.high.glb",
+      "sha256": "b87b8aa1687824cca8ffecd326c1fc891683e73a339c15b2eefa6dfde22fe23a",
+      "bytes": 2738652
+    },
+    "honda-accord--single@1": {
+      "file": "honda-accord--single.medium.glb",
+      "sha256": "f7c80559bb1dfa606963b6dba5acaa4ba97fc0595aaa4c7aadf8afe68742702a",
+      "bytes": 1822752
+    },
+    "honda-accord--single@2": {
+      "file": "honda-accord--single.low.glb",
+      "sha256": "11522f7aeb82fd55e2bcbb7f6e16d6708b3ff46490bedeee4beb5e29a1dbd0a2",
+      "bytes": 1196072
+    },
+    "toyota-sienna--old@0": {
+      "file": "toyota-sienna--old.high.glb",
+      "sha256": "ffcc26aeecf11db59f13ef7b86aff71bb8fcae9df5277bbd4638f5193046321a",
+      "bytes": 7418844
+    },
+    "toyota-sienna--old@1": {
+      "file": "toyota-sienna--old.medium.glb",
+      "sha256": "8469270493fac15cfc85e869ca42cc910bfde5bc8f1b9653ee9f6454fe963e29",
+      "bytes": 6223124
+    },
+    "toyota-sienna--old@2": {
+      "file": "toyota-sienna--old.low.glb",
+      "sha256": "e259871c4b28e27d2f97cb3518d71b84d89bfdfd26f3c520726f2e1c2148605f",
+      "bytes": 5575788
+    },
+    "toyota-sienna--new@0": {
+      "file": "toyota-sienna--new.high.glb",
+      "sha256": "f95a48b21d9215c7324d006ce91a431699afe3bdfe4e7fbbfe8ace93ebd9837c",
+      "bytes": 4588372
+    },
+    "toyota-sienna--new@1": {
+      "file": "toyota-sienna--new.medium.glb",
+      "sha256": "c91fa08931e515ff39e09f0afbd3b0561d8064502f1d48b410c06c0c1f4a980a",
+      "bytes": 3307472
+    },
+    "toyota-sienna--new@2": {
+      "file": "toyota-sienna--new.low.glb",
+      "sha256": "d96fd6f826583f1f691ee65741a7d48eef4e0e72ef2f976b1bee79fa8ea3fcac",
+      "bytes": 2488292
+    },
+    "haval-h6--single@0": {
+      "file": "haval-h6--single.high.glb",
+      "sha256": "d8f00cc125b4136b5e86f00d706d12d37e4f660a2a1bf6b63a55743f496906e9",
+      "bytes": 4586360
+    },
+    "haval-h6--single@1": {
+      "file": "haval-h6--single.medium.glb",
+      "sha256": "aea588a2c81c53c36abff554d29502df75e38f5d46a3d0afd39a38d67ddf0b3f",
+      "bytes": 3329856
+    },
+    "haval-h6--single@2": {
+      "file": "haval-h6--single.low.glb",
+      "sha256": "06bce469bf7d9e35dc009258448d22d6438785b01292cb8707bc1eca113dc3c5",
+      "bytes": 2505276
+    },
+    "skoda-superb--old@0": {
+      "file": "skoda-superb--old.high.glb",
+      "sha256": "b951588931e50c0dbc3aed0b52c3654d662fb299bd830bd09da80e443e00befc",
+      "bytes": 985440
+    },
+    "skoda-superb--old@1": {
+      "file": "skoda-superb--old.medium.glb",
+      "sha256": "08f4fae5aa5f35c462f095ee952fbcb4978c8d3842ce93e43b461aca08308a36",
+      "bytes": 716860
+    },
+    "skoda-superb--old@2": {
+      "file": "skoda-superb--old.low.glb",
+      "sha256": "486e0097911191a29bf659a42d93264c4e98556b1617b9b50b519d8ad0bdf478",
+      "bytes": 566428
+    },
+    "toyota-highlander--single@0": {
+      "file": "toyota-highlander--single.high.glb",
+      "sha256": "5e7c869b3bce51b79b7a92cce367906c608eacd1b0b04cf8ef9651966500f59b",
+      "bytes": 3302744
+    },
+    "toyota-highlander--single@1": {
+      "file": "toyota-highlander--single.medium.glb",
+      "sha256": "5790652fe2089f4b1918279433f6a86dafe3a55316a62cf873481716666cbca3",
+      "bytes": 2374052
+    },
+    "toyota-highlander--single@2": {
+      "file": "toyota-highlander--single.low.glb",
+      "sha256": "a86bcb6dab739005a341ddb2633aa9b3ac08bfd1acdd4c1f4477a62c6fca6bd7",
+      "bytes": 1704156
+    },
+    "renault-clio--single@0": {
+      "file": "renault-clio--single.high.glb",
+      "sha256": "4ac8edd41f33686c89ee4b5be5e48c8fa4ca9644e5f745da4e55dc9a5dce80c8",
+      "bytes": 7940760
+    },
+    "renault-clio--single@1": {
+      "file": "renault-clio--single.medium.glb",
+      "sha256": "6cc3029bdd9e6a9f37b1ba8754646e69811bc63e0bfbcd2e8fd5f0c0cafbeb7c",
+      "bytes": 5807620
+    },
+    "renault-clio--single@2": {
+      "file": "renault-clio--single.low.glb",
+      "sha256": "5e74dd6a9388e366f0b7f025f11532c6200676aa92273a8922a85624ffbc150f",
+      "bytes": 4264572
+    },
+    "toyota-corolla-cross--single@0": {
+      "file": "toyota-corolla-cross--single.high.glb",
+      "sha256": "ca36b850577c0aae12338d8fa18ae6d9e6ca7017b2c65f7ce25c1114674d72ad",
+      "bytes": 7281880
+    },
+    "toyota-corolla-cross--single@1": {
+      "file": "toyota-corolla-cross--single.medium.glb",
+      "sha256": "5c28fba0642b2bf164764bc126d7d40f662ddc1cbe28b23b06d3245a52c445b0",
+      "bytes": 5701784
+    },
+    "toyota-corolla-cross--single@2": {
+      "file": "toyota-corolla-cross--single.low.glb",
+      "sha256": "45e8ba357db7ef75596bffd7ae4af8a2d2545d9a597b41b10dd3992dee38496d",
+      "bytes": 5468932
+    },
+    "renault-kadjar--single@0": {
+      "file": "renault-kadjar--single.high.glb",
+      "sha256": "140db7f9ffbd7212ed9a5a36e774e01e3e178aced68d679bb22944199659cadc",
+      "bytes": 1715880
+    },
+    "renault-kadjar--single@1": {
+      "file": "renault-kadjar--single.medium.glb",
+      "sha256": "b13a5ebe1f55aab08ac75a86052bf8681d204904bd2fb48b24308120bac70516",
+      "bytes": 1189832
+    },
+    "renault-kadjar--single@2": {
+      "file": "renault-kadjar--single.low.glb",
+      "sha256": "cb19ce1cddc261cda22884488479be33ead40bc619767f4bf22a06b18a0f0b45",
+      "bytes": 829304
+    },
+    "mercedes-benz-gls--single@0": {
+      "file": "mercedes-benz-gls--single.high.glb",
+      "sha256": "090257aead8d7a3e13c96350e7f5a4779283e0eab08b63f6a451be0dd18878ef",
+      "bytes": 4292244
+    },
+    "mercedes-benz-gls--single@1": {
+      "file": "mercedes-benz-gls--single.medium.glb",
+      "sha256": "4fc8ee187f2d5aa72d58ceac18f56c504f9e53f9312a4ab8dfbb9279c16089e3",
+      "bytes": 4255620
+    },
+    "mercedes-benz-gls--single@2": {
+      "file": "mercedes-benz-gls--single.low.glb",
+      "sha256": "779b54e3ce15aeca8820f4a76e38f05ac3b03306621f3436a2d7bd0a16e07bb6",
+      "bytes": 4253848
+    },
+    "kia-sportage--old@0": {
+      "file": "kia-sportage--old.high.glb",
+      "sha256": "aeb0d43844490e1a14f0cd555c1236b52762ca671fb0547d4aeb9eeb51d14443",
+      "bytes": 1247244
+    },
+    "kia-sportage--old@1": {
+      "file": "kia-sportage--old.medium.glb",
+      "sha256": "fc82782145cdf6f42edd3726a01dc42d1407467f9b0c76f445eafbdc3f76b883",
+      "bytes": 1090648
+    },
+    "kia-sportage--old@2": {
+      "file": "kia-sportage--old.low.glb",
+      "sha256": "9e4c3bfc9e9a2cb560fd88f8054830ac013df61ce5df3c735f93b4421723d7f8",
+      "bytes": 1075856
+    },
+    "skoda-octavia--old@0": {
+      "file": "skoda-octavia--old.high.glb",
+      "sha256": "22e75addee45fbdda59abe5166da8e36a8205626af3049bcc2df4d6613f0e2bb",
+      "bytes": 4860884
+    },
+    "skoda-octavia--old@1": {
+      "file": "skoda-octavia--old.medium.glb",
+      "sha256": "205a7ab1d26412f5a1d60c0e7ff49dd8a75042cb5e350b03664b568023fcd3ce",
+      "bytes": 3339676
+    },
+    "skoda-octavia--old@2": {
+      "file": "skoda-octavia--old.low.glb",
+      "sha256": "1ad777af8047638aaedf36cf008e99bc55a0d91a2bf18e78283cead4e5c67c6b",
+      "bytes": 2685984
+    },
+    "kia-carnival--old@0": {
+      "file": "kia-carnival--old.high.glb",
+      "sha256": "a18cb93a2b4e5cd5b66c57be599a7197069614146f1d240022b31fd7e79ac28b",
+      "bytes": 2169036
+    },
+    "kia-carnival--old@1": {
+      "file": "kia-carnival--old.medium.glb",
+      "sha256": "5a5b49eae37e2d510a54c8f2ce539721e5563292d6ab102fc564492acca6a617",
+      "bytes": 1620064
+    },
+    "kia-carnival--old@2": {
+      "file": "kia-carnival--old.low.glb",
+      "sha256": "7c06bed542456aaa6a194f646fece26db31ff3af5a17351535f54b6639e451aa",
+      "bytes": 1457048
+    },
+    "peugeot-508--single@0": {
+      "file": "peugeot-508--single.high.glb",
+      "sha256": "6a0ec78bade0edc9b29626c37f7d43f3908002a598a6076ee9a028437196d2ca",
+      "bytes": 6895084
+    },
+    "peugeot-508--single@1": {
+      "file": "peugeot-508--single.medium.glb",
+      "sha256": "6c1665506e35a3c287bcb5a4a9de55d045392cd8821997b6900604d2fa4ea477",
+      "bytes": 5561100
+    },
+    "peugeot-508--single@2": {
+      "file": "peugeot-508--single.low.glb",
+      "sha256": "6f25cca366a35f943e57065514f75e17903d976268d1d396c022607de80420d8",
+      "bytes": 4792428
+    },
+    "dacia-sandero--old@0": {
+      "file": "dacia-sandero--old.high.glb",
+      "sha256": "32a4c046e75db77d8b07a58189d0787171a967431792d67c945967dadc795492",
+      "bytes": 6032624
+    },
+    "dacia-sandero--old@1": {
+      "file": "dacia-sandero--old.medium.glb",
+      "sha256": "96a431f1a2fba3113b5df164d57bf0de7c300d9dafd07c25510e2108183d7ff4",
+      "bytes": 6030196
+    },
+    "dacia-sandero--old@2": {
+      "file": "dacia-sandero--old.low.glb",
+      "sha256": "96a431f1a2fba3113b5df164d57bf0de7c300d9dafd07c25510e2108183d7ff4",
+      "bytes": 6030196
+    },
+    "peugeot-5008--single@0": {
+      "file": "peugeot-5008--single.high.glb",
+      "sha256": "c767a4d4e810b995072ff6bca71c67c6dc89fe4c0af6e82b792372041427bcd4",
+      "bytes": 2264032
+    },
+    "peugeot-5008--single@1": {
+      "file": "peugeot-5008--single.medium.glb",
+      "sha256": "4e92b80e3874f785e726a23cea13f9b6a361325209b7a3ba5c9e235d371faf9f",
+      "bytes": 1909616
+    },
+    "peugeot-5008--single@2": {
+      "file": "peugeot-5008--single.low.glb",
+      "sha256": "55c8af7813a2283b60ff44c15fe3c9fda648ef0ef96bd246c84c12735b0fbd50",
+      "bytes": 1830548
+    },
+    "renault-austral--single@0": {
+      "file": "renault-austral--single.high.glb",
+      "sha256": "6ab1c42c93dbf9ddf9497b7c73106dd41c591e02ae9ba8a6c838c0f18f9e3491",
+      "bytes": 2269648
+    },
+    "renault-austral--single@1": {
+      "file": "renault-austral--single.medium.glb",
+      "sha256": "91751e7c0fd7d6add09c1ce575c2835e1aa21ac5308b19ab20e4c5e9d41f4210",
+      "bytes": 1871036
+    },
+    "renault-austral--single@2": {
+      "file": "renault-austral--single.low.glb",
+      "sha256": "d20cbf739f8472a224f5830ca4bb3a98b7ddcf81e04105b17c950cac6c01c488",
+      "bytes": 1833556
+    },
+    "toyota-corolla--single@0": {
+      "file": "toyota-corolla--single.high.glb",
+      "sha256": "7af1eb722eafee4667233751f58dc6559393a7c7e0ac8efbf1cd63a51380fe04",
+      "bytes": 5996720
+    },
+    "toyota-corolla--single@1": {
+      "file": "toyota-corolla--single.medium.glb",
+      "sha256": "e0bb7c45940e174643a1db8bbdacf436af3d4213fa1c4750c2f200ac713553e9",
+      "bytes": 4207760
+    },
+    "toyota-corolla--single@2": {
+      "file": "toyota-corolla--single.low.glb",
+      "sha256": "04451380e37553361f9ae24bc56d0b5e78dd06dcddefeb7be270b05524ca038b",
+      "bytes": 3147280
+    },
+    "mitsubishi-eclipse-cross--single@0": {
+      "file": "mitsubishi-eclipse-cross--single.high.glb",
+      "sha256": "1157bfc4a639fe19d1cf354f5cdfc753c67eadaec70638e4f7b26edc4b223aeb",
+      "bytes": 5509876
+    },
+    "mitsubishi-eclipse-cross--single@1": {
+      "file": "mitsubishi-eclipse-cross--single.medium.glb",
+      "sha256": "be88bf7dc13975829468ce593645c1b426fb109f8e41dd19d93b5034679a7714",
+      "bytes": 4239216
+    },
+    "mitsubishi-eclipse-cross--single@2": {
+      "file": "mitsubishi-eclipse-cross--single.low.glb",
+      "sha256": "62ed40573acd848ccf6ed9e74e88acdf4486d3430daaa4a01e5218e54ccb219f",
+      "bytes": 3491528
+    },
+    "ford-ranger--new@0": {
+      "file": "ford-ranger--new.high.glb",
+      "sha256": "744f637351178d0856bea4f58b1c99ac6f1b90760dfebb3006d0496b3d2e1c84",
+      "bytes": 6508384
+    },
+    "ford-ranger--new@1": {
+      "file": "ford-ranger--new.medium.glb",
+      "sha256": "a49419014e31b0b7491b2b86d18e85e945c9e441a42092752ef9ec77886a1f18",
+      "bytes": 5043724
+    },
+    "ford-ranger--new@2": {
+      "file": "ford-ranger--new.low.glb",
+      "sha256": "9a2230c7cc34e838cf9d6550f4d1e82a02555c6e263c68159cdf6999857945f6",
+      "bytes": 4073156
+    },
+    "gmc-hummer-ev--single@0": {
+      "file": "gmc-hummer-ev--single.high.glb",
+      "sha256": "9c1fcce37857673bb80b2a1eb834d3277fe1af6c9d6db58f1ed218fd9df0976e",
+      "bytes": 7303224
+    },
+    "gmc-hummer-ev--single@1": {
+      "file": "gmc-hummer-ev--single.medium.glb",
+      "sha256": "af772b4167876f04d6ac41eafca7c2c1721ca0c0ff87ebc1c587421250297d54",
+      "bytes": 6256216
+    },
+    "gmc-hummer-ev--single@2": {
+      "file": "gmc-hummer-ev--single.low.glb",
+      "sha256": "a7f84f889882c8edbd9c0553fc970a3ccab5c04b19d91428d905b37f525b0498",
+      "bytes": 5800052
+    },
+    "citroen-c4--new@0": {
+      "file": "citroen-c4--new.high.glb",
+      "sha256": "a42353389ea40eb8b26964b6d128a6984797d0cdd73314949fe2be665a8ab314",
+      "bytes": 6589360
+    },
+    "citroen-c4--new@1": {
+      "file": "citroen-c4--new.medium.glb",
+      "sha256": "7eccfa872673b88c3169d22872a59bca0b25940aa768f08a9a422b030ffa0543",
+      "bytes": 6559748
+    },
+    "citroen-c4--new@2": {
+      "file": "citroen-c4--new.low.glb",
+      "sha256": "44be6bbd3eedf99cb136296e498322859e2037058e45df307f4bdf4771666d97",
+      "bytes": 6539640
+    },
+    "peugeot-206--single@0": {
+      "file": "peugeot-206--single.high.glb",
+      "sha256": "f263b46163337669f2425532ddd0b9f1f3e627e64db8d42ff6cdbc732e357cff",
+      "bytes": 7314688
+    },
+    "peugeot-206--single@1": {
+      "file": "peugeot-206--single.medium.glb",
+      "sha256": "14e949d071312cdcfa30bb2cf0634a9b60b98c0b36d26fac9ab0ba852bf409fe",
+      "bytes": 7314620
+    },
+    "peugeot-206--single@2": {
+      "file": "peugeot-206--single.low.glb",
+      "sha256": "14e949d071312cdcfa30bb2cf0634a9b60b98c0b36d26fac9ab0ba852bf409fe",
+      "bytes": 7314620
+    }
+  },
+  "mismatchAgainstCatalogue": [
+    {
+      "file": "toyota-corolla-cross--single.high.glb",
+      "published_sha256": "ca36b850577c0aae12338d8fa18ae6d9e6ca7017b2c65f7ce25c1114674d72ad",
+      "catalogue_sha256": "ca36b850577c0aae12338d8fa18ae6d9e6ca7017b2c65f7ce25c1114674d72ad",
+      "published_bytes": 7281880,
+      "catalogue_bytes": 7281776
+    },
+    {
+      "file": "gmc-hummer-ev--single.high.glb",
+      "published_sha256": "9c1fcce37857673bb80b2a1eb834d3277fe1af6c9d6db58f1ed218fd9df0976e",
+      "catalogue_sha256": "9c1fcce37857673bb80b2a1eb834d3277fe1af6c9d6db58f1ed218fd9df0976e",
+      "published_bytes": 7303224,
+      "catalogue_bytes": 7303120
+    }
+  ],
+  "note": "Generated from the published files: every sha256 and byte count below is the LFS oid and size the dataset reports for that path after the upload, not a value copied from the local build. Two byte counts in the current catalogue are wrong by 104 (the sha256 matches, so the content is identical)."
+}

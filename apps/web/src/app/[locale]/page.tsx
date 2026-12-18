@@ -1,10 +1,9 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CATALOGUE as catalogue } from '@/lib/catalogue';
+import { getAllVehicles, type VehicleSummary } from '@/lib/catalog';
 import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
-import { MARKET } from '@/lib/market';
 import { ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
@@ -20,38 +19,20 @@ import { BrandLogo } from '@/components/BrandLogo';
  * band's three figures are the frame's own copy rather than counts of anything.
  */
 
-type CarRow = {
-  id: string;
-  make: string;
-  model: string;
-  /* 28 of the catalogue's rows state no model year and 7 name no trim, so both
-     are read as possibly absent. This page prints neither field, but the row type
-     says what the data is rather than what the page happens to use today. */
-  trim: string | null;
-  year: number | null;
-  body: string;
-  /** The catalogue's own classification, which the tab and the band both read. */
-  body_type: string | null;
-  segment: string | null;
-  market: string;
-  engine: { name?: string | null } | null;
-  power_hp: number | null;
-  power_hp_display?: number | null;
-  acceleration_0_100_s: number | null;
-  drivetrain: string | null;
-  fuel_type: string | null;
-  image: string | null;
-};
+/* The catalogue rows are the API's own shape (VehicleSummary), because the API is
+   the only place this page reads a car from. A figure the record does not carry
+   stays null and the card draws its dash; nothing is filled in here. */
+type CarRow = VehicleSummary;
 
-const CARS = (catalogue as unknown as { cars: CarRow[] }).cars;
-
-/* The hero's counts are measured from the same records the rest of the site
-   prints, never typed in: the catalogue's own rows, the brands those rows carry,
-   and the workshop directory. A visitor who opens the catalogue after the home
-   page must see the same numbers. */
-const HERO_CARS = CARS.length;
-const HERO_BRANDS = new Set(CARS.map((c) => c.make)).size;
 const HERO_WORKSHOPS = (workshops as unknown as unknown[]).length;
+
+/* The catalogue is the API's, so this page is rendered per request instead of
+   being baked at build time. A build used to succeed without an API only because
+   the page read a committed file; baking an "unavailable" home page into the
+   deploy would be worse than rendering it when someone asks. When the API is down
+   at request time the page fails to the error boundary and never serves a file in
+   its place. */
+export const dynamic = 'force-dynamic';
 
 /* The eight slots the frame draws, filled by the marques that actually hold the
  * most cars: count first, then alphabetical by name so a tie never depends on
@@ -74,7 +55,7 @@ function topMarques(cars: CarRow[], slots: number): string[] {
  * the file is not there. A miss is the card's neutral placeholder, never a
  * broken image, and never another car's frame. */
 function photoOf(car: CarRow, display: DisplayState) {
-  return carPhoto(car.image, display);
+  return carPhoto(car.imageKey ?? null, display);
 }
 
 /* The four cards the frame draws are deliberately varied: a low sports body, a
@@ -84,17 +65,17 @@ function photoOf(car: CarRow, display: DisplayState) {
  * rows arrive. A shape the catalogue does not hold yet falls through to the next
  * car that is not already on the row. */
 const SHAPES: { name: string; test: (c: CarRow) => boolean }[] = [
-  { name: 'electrified', test: (c) => /electric|hybrid/i.test(c.fuel_type ?? '') },
-  { name: 'suv', test: (c) => /suv|crossover/i.test(c.body ?? '') },
-  { name: 'mpv', test: (c) => /mpv|van|minivan/i.test(c.body ?? '') },
-  { name: 'sedan', test: (c) => /sedan/i.test(c.body ?? '') },
+  { name: 'electrified', test: (c) => /electric|hybrid/i.test(c.fuelType ?? '') },
+  { name: 'suv', test: (c) => /suv|crossover/i.test(c.bodyStyle ?? '') },
+  { name: 'mpv', test: (c) => /mpv|van|minivan/i.test(c.bodyStyle ?? '') },
+  { name: 'sedan', test: (c) => /sedan/i.test(c.bodyStyle ?? '') },
 ];
 
 /* The shape a card shows, as the catalogue records it. The band's rule is that no
  * two cards show the same shape, so the row reads as four different cars rather
  * than four SUVs: the body type decides, never the name. */
 function bodyKey(car: CarRow): string {
-  const b = `${car.body_type ?? ''} ${car.body ?? ''}`.toLowerCase();
+  const b = `${car.bodyStyle ?? ''}`.toLowerCase();
   if (b.includes('suv') || b.includes('crossover')) return 'suv';
   if (b.includes('mpv') || b.includes('minivan') || b.includes('van')) return 'mpv';
   if (b.includes('coupe') || b.includes('convertible') || b.includes('roadster')) return 'coupe';
@@ -116,9 +97,9 @@ function pickFeatured(cars: CarRow[], slots: number): CarRow[] {
         (!uniqueMarque || !marques.has(c.make)) &&
         (!uniqueShape || !bodies.has(bodyKey(c))),
     );
-    /* Within a shape the row prefers the Egyptian record, but never at the cost
-       of the variety: a shape only another market holds is still taken. */
-    const hit = pool.find((c) => c.market === MARKET) ?? pool[0];
+    /* The row takes the first record of the shape: one market is published
+       (order 060 WP55), so there is no second record to prefer. */
+    const hit = pool[0];
     if (!hit) return false;
     chosen.push(hit);
     marques.add(hit.make);
@@ -157,21 +138,31 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const display = await displayState();
   const heroShown = isDisplayed(display, ASSET_HOME_HERO) || isDisplayed(display, 'img-home-hero');
 
-  const brands = topMarques(CARS, 8);
-  const bodies = [...new Set(CARS.map((c) => c.body).filter(Boolean))];
+  /* The catalogue is the API's, read once for this request: the hero's counts,
+     the brand row, the body and market selects and the featured band all read the
+     same list, so none of them can disagree with the catalogue a visitor opens
+     next. A row the API does not return is not on this page. */
+  const vehicles = await getAllVehicles();
+  const heroCars = vehicles.length;
+  const heroBrands = new Set(vehicles.map((v) => v.make)).size;
+
+  const brands = topMarques(vehicles, 8);
+  const bodies = [...new Set(vehicles.map((v) => v.bodyStyle).filter(Boolean))] as string[];
 
   /* The frame's band is one row of four cards, chosen for variety; the rest of
      the catalogue sits behind View All. */
-  const featured: FeaturedItem[] = pickFeatured(CARS, 4).map((car) => ({
+  const featured: FeaturedItem[] = pickFeatured(vehicles, 4).map((car) => ({
     id: car.id,
     name: `${car.make} ${car.model}`,
-    body: car.body ?? null,
+    body: car.bodyStyle ?? null,
     photo: photoOf(car, display),
-    powerHp: car.power_hp ?? car.power_hp_display ?? null,
-    zeroToHundred: car.acceleration_0_100_s,
-    drive: car.drivetrain ?? null,
-    engine: car.engine?.name ?? null,
-    fuel: car.fuel_type ?? null,
+    powerHp: car.powerHp ?? null,
+    zeroToHundred: car.acceleration0To100 ?? null,
+    drive: car.drivetrainName ?? null,
+    /* The engine name the record states, which the chip prefers over the fuel
+       when the car has no 0-100 time (0041 restores the field). */
+    engine: car.engineName ?? null,
+    fuel: car.fuelType ?? null,
   }));
 
   return (
@@ -351,7 +342,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   />
                 </svg>
                 <span>
-                  <b>{HERO_CARS}</b>
+                  <b>{heroCars}</b>
                   <span>{ui('statVehicles')}</span>
                 </span>
               </li>
@@ -373,7 +364,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   />
                 </svg>
                 <span>
-                  <b>{HERO_BRANDS}</b>
+                  <b>{heroBrands}</b>
                   <span>{ui('statBrands')}</span>
                 </span>
               </li>

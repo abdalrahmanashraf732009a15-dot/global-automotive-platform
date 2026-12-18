@@ -76,6 +76,23 @@ article called a translation is refused. The display names also live in `apps/we
 and `ar.json` under `partsCategories`, each carrying the same `nameSource` label, so what a visitor
 reads and what the seeder accepts are the same four names.
 
+## Scope: a global classification, an Egyptian shelf
+
+Order 060 decision 6 splits the two halves of this package:
+
+- **Classification is global.** A part number is read once, from the catalogue, and filed under one of
+  the 104 categories whatever market it will be sold in. Nothing in `scripts/parts/` filters by market:
+  the feeds, the taxonomy and the importer are the same for every country.
+- **The visitor sees the Egyptian models only.** A fitment claim becomes visible when its model is one
+  the Egyptian market sells; the same claim stays in the database for the other markets.
+
+**The Egypt / non-Egypt claim counts are not in this report, and I did not invent them.** The market a
+model belongs to is a row in `markets`, reached through `production_years.market_id`; there is no list
+of Egyptian models in this repository to count against, and this sandbox has no database. The count is
+one query — the claims joined to `production_years` and `markets` where the market is Egypt — and it
+belongs in this section once someone can run it. Stating a number I could not run would be the exact
+thing this report exists to avoid.
+
 ## No migration
 
 WP61 changes feed generation only. The branch carries no `0030` file and needs none; the 0030 in the

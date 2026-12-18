@@ -1,44 +1,16 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CATALOGUE as catalogue } from '@/lib/catalogue';
+import { getAllVehicles } from '@/lib/catalog';
+import { toCatalogueItem } from '@/lib/catalogue-item';
 import { CompareBoard } from '@/components/CompareBoard';
-import { carPhoto } from '@/lib/car-photos';
 import { displayState } from '@/lib/image-display-db';
 import PageShell from '@/components/PageShell';
-
-/* The same catalogue record the grid and the car pages read, so a car carries the
-   same figures here as it does on Explore Cars. */
-type CarRow = {
-  id: string;
-  make: string;
-  model: string;
-  /* The catalogue's own rows: 28 of them state no model year and 7 name no trim
-     (migration 0007), so both fields are read as possibly absent and printed as
-     the site's dash rather than as a made-up value. */
-  trim: string | null;
-  year: number | null;
-  body_type: string | null;
-  segment: string | null;
-  fuel_type: string | null;
-  transmission: string | null;
-  image: string | null;
-  power_hp: number | null;
-  torque_nm: number | null;
-  acceleration_0_100_s: number | null;
-  engine: { displacement_cc?: number | null; cylinders?: number | null } | null;
-  dimensions_mm: {
-    length?: number | null;
-    width?: number | null;
-    height?: number | null;
-    wheelbase?: number | null;
-  } | null;
-};
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
 }
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -64,29 +36,9 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
   const ui = await getTranslations('ui');
 
   const display = await displayState();
-  const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
-  const items = rows.map((c) => ({
-    id: c.id,
-    make: c.make,
-    model: c.model,
-    trim: c.trim,
-    year: c.year,
-    bodyStyle: c.body_type,
-    segment: c.segment,
-    fuelType: c.fuel_type,
-    transmission: c.transmission,
-    image: c.image,
-    photo: carPhoto(c.image, display),
-    powerHp: c.power_hp,
-    torqueNm: c.torque_nm,
-    displacementCc: c.engine?.displacement_cc ?? null,
-    cylinders: c.engine?.cylinders ?? null,
-    lengthMm: c.dimensions_mm?.length ?? null,
-    widthMm: c.dimensions_mm?.width ?? null,
-    heightMm: c.dimensions_mm?.height ?? null,
-    wheelbaseMm: c.dimensions_mm?.wheelbase ?? null,
-    zeroToHundred: c.acceleration_0_100_s,
-  }));
+  /* One row per car, from the API: the same record the grid and the car page
+     print, so a figure here cannot disagree with the car's own page. */
+  const items = (await getAllVehicles()).map((v) => toCatalogueItem(v, display));
 
   return (
     <PageShell>
@@ -102,7 +54,7 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
         items={items}
         display={display}
         labels={{
-          selected: t('selectedTemplate'),
+          selected: t.raw('selectedTemplate') as string,
           highlight: t('highlight'),
           clear: t('clear'),
           empty: t('empty'),
@@ -118,7 +70,7 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
           financed: t('financed'),
           actionNote: t('actionNote'),
           highlightHint: t('highlightHint'),
-          byMaker: t('byMaker'),
+          byMaker: t.raw('byMaker') as string,
           actions: t('actions'),
           sections: {
             identity: t('identity'),

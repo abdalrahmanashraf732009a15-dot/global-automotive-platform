@@ -129,7 +129,7 @@ non-commercial and no-derivative classes are refused for the same reason.
 expired or never existed is recorded as `PUBLIC-DOMAIN`, and a work that carries a CC0 waiver is
 recorded as `CC0-1.0`. The two are never merged, because the record has to say which one it is.
 
-The list is the media scope of `tools/licenses/license-policy.json`, and
+The list is the media scope of `tools/licenses/license-policy-2d.json`, and
 `apps/api/src/media/media-upload.service.spec.ts` fails if the two drift apart. The spelling is
 normalized before the comparison, so `project_generated` is the same type as
 `PROJECT-GENERATED` and `public domain` is the same type as `PUBLIC-DOMAIN`. A refused type is

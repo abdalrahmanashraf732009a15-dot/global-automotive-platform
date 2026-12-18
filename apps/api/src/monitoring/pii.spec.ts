@@ -43,6 +43,32 @@ describe('scrubbing personal data', () => {
     });
   });
 
+  it('keeps a trace id that looks like a card number, and scrubs everything else', () => {
+    // A span id is 16 hex characters, so roughly one in 1900 is all digits and
+    // reads as a 16-digit card number. Redacting it broke the link between an
+    // error report and its trace and protected nobody: a trace id belongs to no
+    // person.
+    const traceId = '12345678901234567890123456789012';
+    const spanId = '3577221546520622';
+    expect(
+      scrubDeep({
+        contexts: { trace: { type: 'trace', trace_id: traceId, span_id: spanId } },
+        tags: { trace_id: '77e84651f878a858234ace4bc71ed7d4' },
+        message: 'card 4111 1111 1111 1111 refused',
+      }),
+    ).toEqual({
+      contexts: { trace: { type: 'trace', trace_id: traceId, span_id: spanId } },
+      tags: { trace_id: '77e84651f878a858234ace4bc71ed7d4' },
+      message: 'card [card] refused',
+    });
+
+    // Narrow on purpose: the exemption is a trace-id field holding a trace-id
+    // shape, not a free pass for any value under that name.
+    expect(scrubDeep({ span_id: 'card 4111 1111 1111 1111' })).toEqual({
+      span_id: 'card [card]',
+    });
+  });
+
   it('caps depth, length and array size instead of copying the whole request', () => {
     let deep: Record<string, unknown> = { end: true };
     for (let i = 0; i < 10; i++) deep = { next: deep };

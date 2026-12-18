@@ -57,10 +57,25 @@ test('every name an exporter uses for the interior is interior', () => {
     'MI_Dashboard',
     'steeringwheel',
     'Steering_Wheel',
+    /* The two the catalogue owner found still slipping through (18 Dec 2026): a dashboard
+       in the middle of the name with a digit on its tail, and an int token followed by a
+       number instead of a separator. */
+    'MI_Dashboard1_0',
+    'jeep-wrangler--gen3_MI_Dashboard1_0',
+    'toyota-corolla-ae92--iconic_int1_0',
+    'toyota-corolla-ae92--iconic_int2_0',
   ];
   for (const name of interior) {
     assert.equal(roleOf(name), 'interior', `${name} must be interior`);
   }
+});
+
+test('the two nodes the catalogue owner reported are interior, named one by one', () => {
+  /* jeep-wrangler--gen3: the dashboard is in the middle of the name and a digit follows it. */
+  assert.equal(roleOf('MI_Dashboard1_0'), 'interior');
+  /* toyota-corolla-ae92--iconic: the int token is followed by a number, not a separator. */
+  assert.equal(roleOf('toyota-corolla-ae92--iconic_int1_0'), 'interior');
+  assert.equal(roleOf('toyota-corolla-ae92--iconic_int2_0'), 'interior');
 });
 
 test('the part wins over the place: interior glass is glass, a wheel interior is a wheel', () => {

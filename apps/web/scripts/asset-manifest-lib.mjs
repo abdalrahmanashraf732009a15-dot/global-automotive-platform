@@ -70,8 +70,13 @@ export function roleOf(name) {
   if (/^(wh_|wheel)/i.test(n)) return 'wheel';
   if (/^shadow/i.test(n)) return 'shadow';
   if (/^details/i.test(n)) return 'details';
-  if (/^(interior|int[_.\-]|cockpit|dash|dashboard|seat|steering)/i.test(n)) return 'interior';
-  if (/(^|[_.\-])(interior|cockpit|dashboard|seats?|steering_?wheel)([_.\-]|$)/i.test(n))
-    return 'interior';
+  /* A token anywhere, and a number may follow it: `int1_0` and `Int_0` are the same node
+     from two exporters. */
+  if (/(^|[_.\-])(int\d*|seat\d*|dash\d*)([_.\-]|$)/i.test(n)) return 'interior';
+  /* A word anywhere, no separator required: `MI_Dashboard1_0` has the dashboard in the
+     middle of the name and a digit on its tail, and it is still the dashboard. */
+  /* `seat` stays a substring on purpose: a seatbelt is interior furniture, and the names
+     that carry it are long exporter strings (`SeatBelt_Geo_lodA_...`). */
+  if (/interior|cockpit|dashboard|steering|seat/i.test(n)) return 'interior';
   return 'other';
 }

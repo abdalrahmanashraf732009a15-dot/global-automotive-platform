@@ -66,36 +66,52 @@ async function shot(page: Page, name: string, locale: string, width: number) {
   await page.setViewportSize({ width, height: 900 });
   await page.waitForTimeout(400);
   if (width <= 760) {
-    /* TEMPORARY DIAGNOSTIC (the 390px overflow). Everything in the body's flow measures
-       inside the viewport while documentElement.scrollWidth is larger, so the box that
-       widens the document is not in that flow. This lists every element that passes the
-       viewport edge by less than 200px - the band the extra width falls in - with its
-       computed position, overflow and width. Removed with the fix. */
+    /* TEMPORARY DIAGNOSTIC (the 390px overflow). The band list named the boxes that
+       pass the edge but not the one that widens the document, so this walks each
+       candidate up to <html> and prints every ancestor's position, overflow-x and
+       client width: that is where a box that escapes its scroll container shows up
+       (an absolutely positioned descendant is clipped only when a positioned
+       ancestor sits inside the container). Removed with the fix. */
     const diag = await page.evaluate(() => {
       const d = document.documentElement;
       const vw = d.clientWidth;
-      const band = [...document.querySelectorAll('body *')]
-        .map((el) => {
-          const r = el.getBoundingClientRect();
-          const cs = getComputedStyle(el);
-          const cls = typeof el.className === 'string' ? el.className.trim() : '';
-          const p = el.parentElement;
-          const pcls = p && typeof p.className === 'string' ? p.className.trim() : '';
-          return {
-            el: el.tagName.toLowerCase() + (cls ? '.' + cls.split(/\s+/).join('.') : ''),
-            right: Math.round(r.right),
-            width: Math.round(r.width),
-            position: cs.position,
-            overflowX: cs.overflowX,
-            parent: p
-              ? p.tagName.toLowerCase() + (pcls ? '.' + pcls.split(/\s+/).join('.') : '')
-              : null,
-          };
-        })
-        .filter((o) => o.right > vw && o.right < vw + 200)
-        .sort((a, b) => b.right - a.right)
-        .slice(0, 12);
-      return { vw, sw: d.scrollWidth, bodySw: document.body.scrollWidth, band };
+      const sw = d.scrollWidth;
+      const name = (el: Element) => {
+        const cls = typeof el.className === 'string' ? el.className.trim() : '';
+        return el.tagName.toLowerCase() + (cls ? '.' + cls.split(/\s+/).join('.') : '');
+      };
+      const chain = (el: Element) => {
+        const out: string[] = [];
+        for (let a: Element | null = el; a; a = a.parentElement) {
+          const cs = getComputedStyle(a);
+          out.push(
+            `${name(a)}|${cs.position}|ox:${cs.overflowX}|cw:${(a as HTMLElement).clientWidth}|r:${Math.round(a.getBoundingClientRect().right)}`,
+          );
+          if (a === d) break;
+        }
+        return out.join(' < ');
+      };
+      const over = [...document.querySelectorAll('body *')]
+        .map((el) => ({ el, right: el.getBoundingClientRect().right }))
+        .filter((o) => o.right > vw + 0.5)
+        .sort((a, b) => b.right - a.right);
+      const near = over.filter((o) => Math.abs(o.right - sw) <= 4).slice(0, 2);
+      const seen = new Set<string>();
+      const chains: { right: number; chain: string }[] = [];
+      for (const o of [...near, ...over.slice(0, 2)]) {
+        const c = chain(o.el);
+        if (seen.has(c)) continue;
+        seen.add(c);
+        chains.push({ right: Math.round(o.right), chain: c });
+      }
+      return {
+        vw,
+        sw,
+        bodySw: document.body.scrollWidth,
+        over: over.length,
+        maxRight: Math.round(over[0]?.right ?? 0),
+        chains,
+      };
     });
     console.log(`WIDTH DIAG ${name}-${locale}-${width} ${JSON.stringify(diag)}`);
   }

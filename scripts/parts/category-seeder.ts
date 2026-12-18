@@ -82,7 +82,7 @@ export function validateCategories(
 /**
  * Writes the groups first, then the categories, upserting by `code` so a rerun
  * corrects a row instead of duplicating it. Every row carries its source id and
- * the page it was read from; `verification_status` is `in_review`, because a
+ * the page it was read from; `verification_status` is `unverified`, because a
  * page being read is not a reviewer signing off.
  */
 export async function seedCategories(
@@ -101,7 +101,7 @@ export async function seedCategories(
       await client.query(
         `INSERT INTO product_categories
            (code, name, name_ar, source_id, source_url, source_note, source_fetched_at, verification_status)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, 'in_review')
+         VALUES ($1, $2, $3, $4, $5, $6, $7, 'unverified')
          ON CONFLICT (code) DO UPDATE SET
            name = EXCLUDED.name, name_ar = EXCLUDED.name_ar, source_id = EXCLUDED.source_id,
            source_url = EXCLUDED.source_url, source_note = EXCLUDED.source_note,
@@ -123,7 +123,7 @@ export async function seedCategories(
         `INSERT INTO product_categories
            (code, name, name_ar, parent_id, source_id, source_url, source_url_ar, source_note,
             source_fetched_at, verification_status)
-         VALUES ($1, $2, $3, (SELECT id FROM product_categories WHERE code = $4), $5, $6, $7, $8, $9, 'in_review')
+         VALUES ($1, $2, $3, (SELECT id FROM product_categories WHERE code = $4), $5, $6, $7, $8, $9, 'unverified')
          ON CONFLICT (code) DO UPDATE SET
            name = EXCLUDED.name, name_ar = EXCLUDED.name_ar, parent_id = EXCLUDED.parent_id,
            source_id = EXCLUDED.source_id, source_url = EXCLUDED.source_url,

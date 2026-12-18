@@ -6,6 +6,7 @@ import { preload } from 'react-dom';
 import { getVehicle, listVehicles } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
+import { FEATURES } from '@/lib/features';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { carPhoto } from '@/lib/car-photos';
@@ -39,9 +40,6 @@ type PassRow = {
   top_speed_kmh: number | null;
   weight_kg: number | null;
   dimensions_mm: Record<string, number | null> | null;
-  price: number | null;
-  price_currency: string | null;
-  price_type: string | null;
   segment: string | null;
   image: string | null;
   sources: Record<string, string> | null;
@@ -149,9 +147,6 @@ type View = {
   topSpeed: number | null;
   weightKg: number | null;
   dims: Record<string, number | null>;
-  price: number | null;
-  currency: string | null;
-  priceType: string | null;
   photo: ReturnType<typeof carPhoto>;
   alt: string;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
@@ -185,9 +180,6 @@ function fromRow(row: PassRow, display: DisplayState): View {
     topSpeed: row.top_speed_kmh,
     weightKg: row.weight_kg,
     dims: row.dimensions_mm ?? {},
-    price: row.price,
-    currency: row.price_currency,
-    priceType: row.price_type,
     photo: carPhoto(row.image, display),
     alt: `${row.make} ${row.model}`.trim(),
     /* The catalogue cites a page per field, so the same page repeats. Listing the
@@ -233,9 +225,6 @@ export default async function Car({ params }: P) {
       topSpeed: null,
       weightKg: null,
       dims: (v.dimensions ?? {}) as Record<string, number | null>,
-      price: null,
-      currency: null,
-      priceType: null,
       photo: vehiclePhoto(v, display),
       alt: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
       sources: v.sources,
@@ -244,15 +233,8 @@ export default async function Car({ params }: P) {
   }
   const car = view;
 
-  /* A price prints with its own currency and is never converted; a record that
-     carries no price says what it is rather than showing a number nobody stands
-     behind. */
-  const priceText =
-    car.priceType === 'price_on_request'
-      ? ui('priceOnRequest')
-      : car.price != null && car.currency
-        ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(car.price)} ${car.currency}`
-        : ui('priceUnavailable');
+  /* No price is printed (order 060 WP56): the rail opens with the car's own
+     figures and the actions below it, and there is no amount anywhere on the page. */
 
   /* A figure the record does not hold is not drawn at all: an empty tile or a
      "Not available" row reads as a broken page, and the same rule already keeps
@@ -429,11 +411,6 @@ export default async function Car({ params }: P) {
         </figure>
 
         <aside className="car-rail" aria-label={t('railLabel')}>
-          <p className="car-price" dir="ltr">
-            {priceText}
-          </p>
-          <p className="car-price-note">{t('priceNote')}</p>
-
           <div className="car-actions">
             {/* Garage and compare are still deferred, so both controls are shown
                 and disabled with the reason, the way page 03 and the studio do
@@ -450,7 +427,7 @@ export default async function Car({ params }: P) {
           </div>
 
           <p className="car-rail-line">
-            <Link href={`/${locale}/dealers`}>{t('dealersCta')}</Link>
+            {FEATURES.DEALERS ? <Link href={`/${locale}/dealers`}>{t('dealersCta')}</Link> : null}
           </p>
         </aside>
       </div>
@@ -515,9 +492,6 @@ export default async function Car({ params }: P) {
                     </b>
                     <span className="car-sim-meta">
                       {[
-                        x.price != null && x.price_currency
-                          ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(x.price)} ${x.price_currency}`
-                          : ui('priceUnavailable'),
                         x.power_hp != null ? `${x.power_hp} ${ui('unitHp')}` : null,
                         x.body_type ? (ui(`body_${x.body_type}` as 'body_sedan') as string) : null,
                       ]

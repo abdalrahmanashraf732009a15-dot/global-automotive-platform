@@ -172,6 +172,10 @@ jobs:
         run: pnpm validate:all-data:check
       - name: Validate performance budget
         run: pnpm check:performance-budget
+      # WP44: the parts feeds are data too. Every row must name the catalogue page it was read
+      # from, and a part number has to be the shape the catalogue prints.
+      - name: Parts feeds name their source page (WP44)
+        run: pnpm validate:parts
 
   database:
     name: Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container

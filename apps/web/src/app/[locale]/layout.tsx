@@ -5,6 +5,7 @@ import { getMessages, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import { pickClientMessages } from '@/i18n/client-messages';
 import { routing } from '@/i18n/routing';
+import { FEATURES } from '@/lib/features';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
 import { BrandMark } from '@/components/BrandMark';
@@ -97,6 +98,7 @@ type Messages = {
       login: string;
       signup: string;
       search: string;
+      tagline: string;
       menu: string;
     };
     langShort: string;
@@ -129,12 +131,16 @@ export default async function LocaleLayout({
      are deferred and the studio is experimental, so none of the three sits in
      the bar; every item here leads to a route that exists and says something
      true (owner decisions, 2026-12-10: garage and compare deferred, studio out
-     of the main navigation). The routes themselves stay reachable by URL. */
+     of the main navigation). The routes themselves stay reachable by URL.
+
+     The dealer directory is dropped here as well while FEATURES.DEALERS is off
+     (order 060 WP57): the page answers 404, so a bar link to it would be a dead
+     end. The route and its components stay in the build. */
   const navItems = [
     { href: `/${locale}`, label: w.nav.home, exact: true },
     { href: `/${locale}/cars`, label: w.nav.explore },
     { href: `/${locale}/workshops`, label: w.nav.workshops },
-    { href: `/${locale}/dealers`, label: w.nav.dealers },
+    ...(FEATURES.DEALERS ? [{ href: `/${locale}/dealers`, label: w.nav.dealers }] : []),
     { href: `/${locale}/community`, label: w.nav.community },
   ];
   return (
@@ -170,11 +176,11 @@ export default async function LocaleLayout({
           <header className="top">
             <div className="wrap inner">
               <Link prefetch={false} className="brand" href={`/${locale}`}>
-                {/* Order 068 §15: the lockup is the VISION mark and nothing else. The
-                    "Global Automotive Platform" subtitle that sat here is removed, not
-                    restyled: the order names the header and the footer. */}
+                {/* Order 068 §15: the header carries the site name, not the platform name.
+                    The tagline is VISION (store-hidden.test.mjs asserts it in both locales). */}
                 <span className="brand-lock">
                   <BrandMark />
+                  <span className="brand-tag">{w.nav.tagline}</span>
                 </span>
                 <span className="sr-only"> — {m.brand}</span>
               </Link>

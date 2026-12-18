@@ -7,10 +7,11 @@
  * claim whose brand, model or generation is not in the catalogue is reported back
  * as unresolved, with the reason, and nothing is written for it.
  *
- * It also never writes `verified`. Marking a fitment verified is a reviewer's act
- * and the database refuses it from anywhere but `fn_approve_verified` (0012), so
- * the builder writes `in_review` and `approveFitment` is the separate call a
- * reviewer's tool makes.
+ * It also never writes `verified`, and it never writes `in_review` either: a fitment
+ * read from a catalogue is `unverified` until a reviewer opens it, and `in_review` is
+ * the review console's state. Marking a fitment verified is a reviewer's act, and the
+ * database refuses it from anywhere but `fn_approve_verified` (0012); `approveFitment`
+ * is that call.
  *
  * Usage:
  *   tsx scripts/parts/compatibility-builder.ts --claims claims.json --dry-run
@@ -123,6 +124,8 @@ export function validateClaims(claims: readonly FitmentClaim[]): {
 
 export interface BuildReport {
   written: number;
+  /** Claims that resolve to a record the table already holds; the unique index refuses a second. */
+  duplicates: number;
   unresolved: { sku: string; reason: string }[];
   refused: { sku: string; reason: string }[];
 }
@@ -139,6 +142,7 @@ export async function buildCompatibility(
   const { accepted, refused } = validateClaims(claims);
   const unresolved: { sku: string; reason: string }[] = [];
   let written = 0;
+  let duplicates = 0;
 
   await client.query('BEGIN');
   try {
@@ -150,17 +154,19 @@ export async function buildCompatibility(
         unresolved.push({ sku: claim.sku, reason: 'no product with that sku' });
         continue;
       }
-      const vehicle = await client.query<{ generation_id: string; model_year_id: string | null }>(
-        `SELECT g.id AS generation_id,
-                (SELECT py.id FROM production_years py
-                  WHERE py.generation_id = g.id AND py.model_year = $4 LIMIT 1) AS model_year_id
+      const vehicle = await client.query<{
+        generation_id: string;
+        start_year: number;
+        end_year: number | null;
+      }>(
+        `SELECT g.id AS generation_id, g.start_year, g.end_year
            FROM brands b
            JOIN vehicle_models m ON m.brand_id = b.id
            JOIN generations g ON g.model_id = m.id
           WHERE b.slug = $1 AND m.slug = $2 AND ($3::text IS NULL OR g.code = $3)
           ORDER BY g.start_year DESC
           LIMIT 1`,
-        [slugify(claim.brand), slugify(claim.model), claim.generation, claim.modelYear],
+        [slugify(claim.brand), slugify(claim.model), claim.generation],
       );
       const row = vehicle.rows[0];
       if (!row) {
@@ -170,28 +176,54 @@ export async function buildCompatibility(
         });
         continue;
       }
-      if (claim.modelYear !== null && !row.model_year_id) {
-        unresolved.push({
-          sku: claim.sku,
-          reason: `${claim.brand} ${claim.model} has no ${claim.modelYear} production year in the catalogue`,
-        });
-        continue;
+      // A claim for a year the generation does not cover is not this generation's
+      // fitment. `end_year` NULL means the generation is still open, as the
+      // catalogue's own row says.
+      if (claim.modelYear !== null) {
+        if (
+          claim.modelYear < row.start_year ||
+          (row.end_year !== null && claim.modelYear > row.end_year)
+        ) {
+          unresolved.push({
+            sku: claim.sku,
+            reason: `${claim.brand} ${claim.model} generation ${row.start_year}-${row.end_year ?? 'open'} does not cover model year ${claim.modelYear}`,
+          });
+          continue;
+        }
       }
       const sourceId = await ensureSource(client, claim.sourceKey);
-      await client.query(
+      // One scope only: `ck_compat_exactly_one_scope` (0001) counts the four scope
+      // columns and refuses anything but exactly one. Writing the generation and the
+      // production year together is two scopes, and every insert this builder made
+      // was refused for it. The generation is the scope the claim resolves to; the
+      // model year stays in the note, where a reviewer reads it.
+      const inserted = await client.query<{ id: string }>(
         `INSERT INTO compatibility_records
-           (product_id, generation_id, production_year_id, fitment_notes, verification_status, source_id)
-         VALUES ($1, $2, $3, $4, 'in_review', $5)`,
-        [product.rows[0].id, row.generation_id, row.model_year_id, claim.note, sourceId],
+           (product_id, generation_id, fitment_notes, verification_status, source_id,
+            source_url, source_fetched_at)
+         VALUES ($1, $2, $3, 'unverified', $4, $5, $6)
+         ON CONFLICT (product_id, generation_id) WHERE generation_id IS NOT NULL DO NOTHING
+         RETURNING id`,
+        [
+          product.rows[0].id,
+          row.generation_id,
+          claim.modelYear === null
+            ? claim.note
+            : `model year ${claim.modelYear}. ${claim.note ?? ''}`.trim(),
+          sourceId,
+          claim.sourceUrl,
+          claim.fetchedAt,
+        ],
       );
-      written += 1;
+      if (inserted.rows[0]) written += 1;
+      else duplicates += 1;
     }
     await client.query('COMMIT');
   } catch (error) {
     await client.query('ROLLBACK');
     throw error;
   }
-  return { written, unresolved, refused };
+  return { written, duplicates, unresolved, refused };
 }
 
 /**
@@ -233,7 +265,9 @@ async function main(): Promise<void> {
   const client = await connect();
   try {
     const report = await buildCompatibility(client, claims);
-    console.log(`wrote ${report.written} compatibility records`);
+    console.log(
+      `wrote ${report.written} compatibility records (${report.duplicates} already there)`,
+    );
     for (const row of report.unresolved) console.error(`unresolved ${row.sku}: ${row.reason}`);
   } finally {
     await client.end();

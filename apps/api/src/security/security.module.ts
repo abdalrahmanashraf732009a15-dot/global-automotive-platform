@@ -13,7 +13,10 @@ import { SecurityRateLimitMiddleware } from './rate-limit.middleware';
 /**
  * The edge security layer, applied to every route before Nest's guards and pipes:
  *
- * 1. SecurityRateLimitMiddleware - per-client-IP ceiling (429 with RateLimit-* headers).
+ * 1. SecurityRateLimitMiddleware - the client bucket: per-visitor-IP ceiling (429 with
+ *    RateLimit-* headers). The web tier's own bucket is ServerToServerRateLimitMiddleware,
+ *    wired in AppModule: it is the deployment's ceiling rather than a visitor protection,
+ *    and it must hold whether or not this layer is loaded.
  * 2. CorsAllowlistMiddleware     - explicit origin allowlist, unknown origin refused.
  * 3. CsrfMiddleware              - same-origin plus token for cookie-authenticated writes.
  *

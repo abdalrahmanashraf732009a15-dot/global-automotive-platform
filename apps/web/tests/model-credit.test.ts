@@ -11,7 +11,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { creditFor, creditLine } from '../src/lib/model-credit.ts';
+import { creditFor, creditForCar, creditLine } from '../src/lib/model-credit.ts';
 
 const MANIFEST = new URL('../public/models/asset_manifest.json', import.meta.url);
 const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8')) as {
@@ -57,4 +57,24 @@ test('the register and the viewer agree on an id across separators', () => {
 
 test('a model with no register record returns no credit rather than an invented one', () => {
   assert.equal(creditFor('not-a-model-in-the-register'), null);
+});
+
+test('a car page shows the credit only when the catalogue agrees on one', () => {
+  /* One generation, one author: the car page carries it. */
+  const p206 = creditForCar('Peugeot', '206');
+  assert.ok(p206, 'the catalogue carries a Peugeot 206, so its page must show the credit');
+  assert.equal(p206.author, 'tonielpro520');
+
+  const macan = creditForCar('Porsche', 'Macan');
+  assert.ok(macan, 'a single-generation model keeps its credit');
+  assert.equal(macan.author, 'tangwang920');
+
+  /* Two Silverados, three Panameras — more than one author between them. A page that would
+     have to guess which model it is showing shows nothing, and the studio (which knows the
+     exact id) carries the credit. */
+  assert.equal(creditForCar('Chevrolet', 'Silverado'), null);
+  assert.equal(creditForCar('Porsche', 'Panamera'), null);
+
+  assert.equal(creditForCar('Nissan', 'Not in the catalogue'), null);
+  assert.equal(creditForCar(null, 'Silverado'), null);
 });

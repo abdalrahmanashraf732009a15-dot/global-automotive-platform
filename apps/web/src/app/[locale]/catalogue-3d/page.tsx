@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import manifest from '@/data/catalogue-3d.json';
+import { creditFor, creditLine } from '@/lib/model-credit';
 
 /**
  * The 3D catalogue as a grid: one card per model that actually shipped, with the
@@ -64,37 +65,72 @@ export default async function Catalogue3DPage({ params }: { params: Promise<{ lo
           gap: 16,
         }}
       >
-        {assets.map((a) => (
-          <li
-            key={a.id}
-            data-asset={a.id}
-            style={{ border: '1px solid #e5e5e5', borderRadius: 12, overflow: 'hidden' }}
-          >
-            <Link
-              href={`/studio?model=${encodeURIComponent(a.id)}`}
-              style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}
+        {assets.map((a) => {
+          const credit = creditFor(a.id);
+          return (
+            <li
+              key={a.id}
+              data-asset={a.id}
+              style={{ border: '1px solid #e5e5e5', borderRadius: 12, overflow: 'hidden' }}
             >
-              {a.render ? (
-                <img
-                  src={a.render}
-                  alt={`${a.car ?? a.id} ${a.years ?? ''}`}
-                  width={520}
-                  height={325}
-                  style={{ display: 'block', width: '100%', height: 'auto', background: '#f4f4f4' }}
-                />
-              ) : null}
-              <div style={{ padding: '10px 12px' }}>
-                <strong style={{ display: 'block', fontSize: 15 }}>{a.car ?? a.id}</strong>
-                <span style={{ fontSize: 13, opacity: 0.7 }}>
-                  {[a.years, a.generation].filter(Boolean).join(' · ')}
-                </span>
-                <span style={{ display: 'block', fontSize: 12, opacity: 0.8, marginTop: 4 }}>
-                  {a.license_type?.toUpperCase()} · {t('openInStudio')}
-                </span>
-              </div>
-            </Link>
-          </li>
-        ))}
+              <Link
+                href={`/studio?model=${encodeURIComponent(a.id)}`}
+                style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}
+              >
+                {a.render ? (
+                  <img
+                    src={a.render}
+                    alt={`${a.car ?? a.id} ${a.years ?? ''}`}
+                    width={520}
+                    height={325}
+                    style={{
+                      display: 'block',
+                      width: '100%',
+                      height: 'auto',
+                      background: '#f4f4f4',
+                    }}
+                  />
+                ) : null}
+                <div style={{ padding: '10px 12px' }}>
+                  <strong style={{ display: 'block', fontSize: 15 }}>{a.car ?? a.id}</strong>
+                  <span style={{ fontSize: 13, opacity: 0.7 }}>
+                    {[a.years, a.generation].filter(Boolean).join(' · ')}
+                  </span>
+                  {/* The licence obligation, beside the model it belongs to (order 073):
+                    the work, its author and a link to the licence text. */}
+                  {credit ? (
+                    <span
+                      className="catalogue-credit"
+                      data-model-credit={credit.id}
+                      dir="ltr"
+                      style={{ display: 'block', fontSize: 12, opacity: 0.8, marginTop: 4 }}
+                    >
+                      {creditLine(credit)} ·{' '}
+                      {credit.licenceUrl ? (
+                        <a
+                          href={credit.licenceUrl}
+                          rel="license noopener noreferrer"
+                          target="_blank"
+                        >
+                          {credit.licence}
+                        </a>
+                      ) : (
+                        credit.licence
+                      )}
+                    </span>
+                  ) : (
+                    <span style={{ display: 'block', fontSize: 12, opacity: 0.8, marginTop: 4 }}>
+                      {a.license_type?.toUpperCase()}
+                    </span>
+                  )}
+                  <span style={{ display: 'block', fontSize: 12, opacity: 0.8, marginTop: 4 }}>
+                    {t('openInStudio')}
+                  </span>
+                </div>
+              </Link>
+            </li>
+          );
+        })}
       </ul>
     </main>
   );

@@ -12,6 +12,7 @@
  * separators removed.
  */
 import register from '../../../../docs/licenses/3d-models.json' with { type: 'json' };
+import catalogue from '../data/catalogue-3d.json' with { type: 'json' };
 
 export type ModelCredit = {
   id: string;
@@ -62,4 +63,36 @@ export function creditFor(modelId: string): ModelCredit | null {
  * printed twice. */
 export function creditLine(credit: ModelCredit): string {
   return `${credit.title} · ${credit.author}`;
+}
+
+/* The catalogue the viewer offers, for the pages that show a car rather than a model id
+   (the car page knows its make and model, not the studio's asset id). */
+type CatalogueAsset = { id?: string; kind?: string; make?: string; model?: string };
+const CATALOGUE = ((catalogue as { assets?: CatalogueAsset[] }).assets ?? []).filter(
+  (a): a is CatalogueAsset & { id: string } => typeof a.id === 'string' && a.kind === 'vehicle',
+);
+
+/**
+ * The credit for a car page, matched on make and model across the catalogue (order 073).
+ *
+ * A car page is about a make and a model, and the catalogue may carry more than one
+ * generation of it — two Silverados, three Panameras — from different authors. A credit is
+ * only shown when every matching record agrees on the author and the licence; a page that
+ * would have to guess between two authors shows nothing and lets the studio, which knows
+ * the exact model id, carry the credit.
+ */
+export function creditForCar(
+  make: string | null | undefined,
+  model: string | null | undefined,
+): ModelCredit | null {
+  if (!make || !model) return null;
+  /* The catalogue's ids are `<make>-<model>--<generation>`, and not every record repeats
+     its make and model as fields, so the id prefix is what decides the match. */
+  const wanted = `${key(make)}${key(model)}`;
+  const ids = CATALOGUE.filter((a) => key(a.id).startsWith(wanted)).map((a) => a.id);
+  const credits = ids.map((id) => creditFor(id)).filter((c): c is ModelCredit => c !== null);
+  const first = credits[0];
+  if (!first) return null;
+  const agree = credits.every((c) => c.author === first.author && c.licence === first.licence);
+  return agree ? first : null;
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { creditForCar, creditLine } from '@/lib/model-credit';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
@@ -187,6 +188,9 @@ export default async function Car({ params }: P) {
   const v = await getVehicleById(id);
   if (!v) notFound();
   const car = fromDetail(v, display);
+  /* The 3D model this car opens in the studio carries a licence that asks for
+     attribution; the credit is printed beside the link that shows it (order 073). */
+  const credit = creditForCar(car.make, car.model);
 
   /* No price is printed (order 060 WP56): the rail opens with the car's own
      figures and the actions below it, and there is no amount anywhere on the page. */
@@ -388,6 +392,19 @@ export default async function Car({ params }: P) {
               {t('customize')}
             </Link>
           </div>
+
+          {credit ? (
+            <p className="car-credit" data-model-credit={credit.id} dir="ltr">
+              {creditLine(credit)} ·{' '}
+              {credit.licenceUrl ? (
+                <a href={credit.licenceUrl} rel="license noopener noreferrer" target="_blank">
+                  {credit.licence}
+                </a>
+              ) : (
+                credit.licence
+              )}
+            </p>
+          ) : null}
 
           <p className="car-rail-line">
             {FEATURES.DEALERS ? <Link href={`/${locale}/dealers`}>{t('dealersCta')}</Link> : null}

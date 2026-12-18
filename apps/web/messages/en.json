@@ -44,15 +44,12 @@
     "brandSearch": "Search brand",
     "yearFrom": "From",
     "yearTo": "to",
-    "priceMin": "Min price",
-    "priceMax": "Max price",
     "yearTitle": "Year",
-    "priceTitle": "Price Range",
     "bodyTitle": "Body Type / Category"
   },
   "search": {
     "title": "Advanced search",
-    "lead": "Search the catalogue by word or by filter: make, model, year, price, body, fuel and transmission.",
+    "lead": "Search the catalogue by word or by filter: make, model, year, body, fuel and transmission.",
     "crumbHome": "Home",
     "formLabel": "Search filters",
     "queryLabel": "Search terms",
@@ -63,14 +60,8 @@
     "anyFuel": "Any fuel",
     "transmissionLabel": "Transmission",
     "anyTransmission": "Any transmission",
-    "priceLabel": "Lowest price",
-    "priceMin": "e.g. 400000",
-    "priceMaxLabel": "Highest price",
-    "priceMax": "e.g. 900000",
     "currencyLabel": "Price currency",
     "anyCurrency": "Any currency",
-    "sortPriceAsc": "Cheapest first",
-    "sortPriceDesc": "Most expensive first",
     "idleCount": "No search yet.",
     "idleTitle": "Start with a word or a filter",
     "idleBody": "Type a make or a model, or pick a filter, then press search. The link that comes back keeps the filters, the order and the page, so it can be shared."
@@ -99,7 +90,6 @@
     "compare": "Add to compare",
     "customize": "Customize in 3D Studio",
     "similar": "Similar vehicles",
-    "priceLabel": "Price",
     "year": "Year",
     "body": "Body style",
     "trim": "Trim",
@@ -119,7 +109,6 @@
     "weight": "Weight",
     "performance": "Performance & powertrain",
     "railLabel": "Price and actions",
-    "priceNote": "Local taxes and duties apply.",
     "garageNote": "My Garage opens in a later phase.",
     "compareNote": "Adding to the compare board opens in a later phase.",
     "dealersCta": "Find dealers and workshops",
@@ -267,21 +256,6 @@
           "value": "Not available"
         }
       ],
-      "costTitle": "Cost and checkout",
-      "cost": [
-        {
-          "label": "Base price",
-          "value": "Not available"
-        },
-        {
-          "label": "Modifications",
-          "value": "Not available"
-        },
-        {
-          "label": "Total",
-          "value": "Not available"
-        }
-      ],
       "save": "Save to My Garage",
       "workshop": "Find a workshop and parts"
     },
@@ -298,7 +272,7 @@
       "lang": "EN",
       "newProject": "New Project",
       "example": "Example data",
-      "tagline": "Global Automotive Platform",
+      "tagline": "VISION",
       "community": "Community"
     },
     "stage": {
@@ -741,7 +715,7 @@
       "login": "Log In",
       "signup": "Sign Up",
       "search": "Search",
-      "tagline": "Global Automotive Platform",
+      "tagline": "VISION",
       "community": "Community"
     },
     "langShort": "EN",
@@ -1017,11 +991,9 @@
       "vehiclesTitle": "Featured available vehicles in this market",
       "allCars": "View all",
       "missingPhoto": "No photograph yet",
-      "priceUnavailable": "Price unavailable",
       "emptyBody": "No markets are published yet.",
       "availableNow": "Markets available today",
       "expansionNote": "Market coverage grows in steps: new markets are added once their data is prepared and verified.",
-      "priceOnRequest": "Price on request",
       "countryLabel": "Country",
       "zoneLabel": "Region",
       "zone_europe": "Europe",
@@ -1307,14 +1279,9 @@
     "searchLabel": "Find a car",
     "searchMake": "Make",
     "searchBody": "Body type",
-    "searchPrice": "Price",
     "searchSubmit": "Search",
     "anyMake": "Any make",
     "anyBody": "Any body",
-    "anyPrice": "Any price",
-    "priceUnder50": "Under 50k",
-    "price50to100": "50k to 100k",
-    "price100plus": "Over 100k",
     "ctaExplore": "Explore Cars",
     "ctaDiscover": "Discover VISION",
     "statModels": "Documented models",
@@ -1329,7 +1296,6 @@
     "featuredLuxury": "Luxury",
     "featuredSports": "Sports",
     "viewDetails": "View Details",
-    "priceUnavailable": "Price unavailable",
     "noImage": "No photo of this car yet",
     "filtersTitle": "Filters",
     "filterYear": "Year",
@@ -1388,7 +1354,6 @@
     "brandsLead": "Global manufacturers and exclusive custom brands",
     "featuredViewAll": "View All",
     "notAvailable": "Not available",
-    "priceNote": "No vehicle has a price on record yet, so the price filter cannot narrow the list.",
     "regionUS": "United States",
     "regionEU": "Europe",
     "unitHp": "HP",
@@ -1414,7 +1379,6 @@
     "statWorkshopsValue": "250+",
     "statWorkshops": "Workshops",
     "demoNote": "The figures in the band under the search are presentation copy for this preview, and the car images are illustrative renders, not photographs.",
-    "priceOnRequest": "Price on request",
     "showMore": "+ Show More",
     "showLess": "- Show Less",
     "search": "Search"
@@ -1439,7 +1403,6 @@
     "print": "Export Comparison (PDF)",
     "copied": "Link copied",
     "best": "Best",
-    "price": "Price",
     "actions": "Actions",
     "performanceEngine": "Performance & Engine",
     "dimensionsWeight": "Dimensions & Weight",
@@ -1497,19 +1460,6 @@
       "Lighting: Neon Cyan Ambient Package",
       "Interior: Alcantara & Blue Contrast"
     ],
-    "costTitle": "Cost & Checkout",
-    "costRows": [
-      {
-        "label": "Base Vehicle",
-        "value": "$145,000"
-      },
-      {
-        "label": "Modifications",
-        "value": "$18,400"
-      }
-    ],
-    "costTotal": "Total Build",
-    "costTotalValue": "$163,400 USD",
     "saveBuild": "Save Build to My Garage",
     "findWorkshop": "Find Workshop & Order Parts",
     "customTitle": "Customization Studio",
@@ -1547,21 +1497,18 @@
       {
         "name": "V-Spec 21\"",
         "material": "Forged Carbon",
-        "price": "$4,800",
         "on": true,
         "image": "wheel-vspec.webp"
       },
       {
         "name": "Aero Blade 20\"",
         "material": "Titanium",
-        "price": "$3,500",
         "on": false,
         "image": "wheel-aeroblade.webp"
       },
       {
         "name": "Track-X 21\"",
         "material": "Lightweight",
-        "price": "$4,200",
         "on": false,
         "image": "wheel-trackx.webp"
       }
@@ -1570,22 +1517,18 @@
     "aero": [
       {
         "name": "Carbon Fiber Front Splitter",
-        "price": "$2,200",
         "on": true
       },
       {
         "name": "Active Rear Wing (Carbon)",
-        "price": "$3,800",
         "on": true
       },
       {
         "name": "Side Skirts & Rear Diffuser",
-        "price": "$2,600",
         "on": true
       },
       {
         "name": "Ventilated Carbon Hood",
-        "price": "$3,100",
         "on": false
       }
     ],

@@ -39,26 +39,40 @@ describe('GET /vehicles query contract', () => {
     expect(byTrim.items[0].model).toBe('Civic Type R');
   });
 
-  it('body narrows by body style and market takes the uppercase ISO code only', async () => {
+  it('body narrows by body style, and a market in the query is answered rather than applied', async () => {
     const coupe = (await get('?body=coupe').expect(200)).body;
     expect(coupe.total).toBe(2);
     expect(coupe.items.map((i: { model: string }) => i.model).sort()).toEqual(['GR86', 'Mustang']);
 
-    const eu = (await get('?market=EU').expect(200)).body;
-    expect(eu.total).toBe(1);
-    expect(eu.items[0].make).toBe('Ford');
+    /* Order 060 WP55: the catalogue has one market, so this route has no market
+       dimension. A link that still names one is answered with the same catalogue
+       whatever it says, and the parameter's shape is still checked so a malformed
+       one is refused instead of silently ignored. */
+    const all = (await get('?take=100').expect(200)).body;
+    for (const market of ['EG', 'SA', 'AE', 'US', 'EU']) {
+      const same = (await get(`?market=${market}&take=100`).expect(200)).body;
+      expect(same.total).toBe(all.total);
+      expect(same.items.map((i: { id: string }) => i.id)).toEqual(
+        all.items.map((i: { id: string }) => i.id),
+      );
+    }
 
     const lowercase = await get('?market=eu').expect(400);
     expect(lowercase.body.code).toBe('VALIDATION_FAILED');
   });
 
-  it('a price band is accepted and says it was not applied instead of returning nothing', async () => {
-    const banded = (await get('?price=under-50').expect(200)).body;
-    expect(banded.total).toBe(5);
-    expect(banded.priceFilterIgnored).toBe(true);
-
-    const plain = (await get().expect(200)).body;
-    expect(plain.priceFilterIgnored).toBe(false);
+  it('a price band is accepted and ignored, and no response carries an amount', async () => {
+    const all = (await get('?take=100').expect(200)).body;
+    const banded = (await get('?price=under-50&take=100').expect(200)).body;
+    expect(banded.total).toBe(all.total);
+    /* The field that used to report an unapplied band is gone with the band
+       itself (order 060 WP56). */
+    expect(banded).not.toHaveProperty('priceFilterIgnored');
+    for (const item of banded.items) {
+      expect(item).not.toHaveProperty('priceAmount');
+      expect(item).not.toHaveProperty('priceCurrency');
+      expect(item).not.toHaveProperty('priceType');
+    }
   });
 
   it('take/skip page the one ordering with no gap and no repeat, and an empty page keeps the total', async () => {
@@ -137,18 +151,21 @@ describe('GET /vehicles query contract', () => {
     expect(none.items).toEqual([]);
   });
 
-  it('a price band narrows inside one currency, and a record that states no price answers neither end', async () => {
-    // A band without a currency is refused, not guessed: 40,000 EGP and 40,000 EUR
-    // are not the same number, so the route will not compare them.
-    const noCurrency = await get('?priceMin=1').expect(400);
-    expect(noCurrency.body.code).toBe('VALIDATION_FAILED');
-    await get('?priceMax=100000000').expect(400);
+  it('a price band and a currency are accepted and ignored, even on a record that states a price', async () => {
+    const all = (await get('?take=100').expect(200)).body;
+    /* Order 060 WP56: nothing is priced, so a band narrows nothing. The parameters
+       stay accepted so an old link answers instead of failing, and their shapes are
+       still checked. */
+    expect((await get('?priceMin=1&currency=EGP&take=100').expect(200)).body.total).toBe(all.total);
+    expect((await get('?priceMax=100000000&currency=EGP&take=100').expect(200)).body.total).toBe(
+      all.total,
+    );
+    expect((await get('?priceMin=400000&take=100').expect(200)).body.total).toBe(all.total);
+    expect((await get('?currency=egp').expect(400)).body.code).toBe('VALIDATION_FAILED');
 
-    // With its currency, a floor matches nothing in this seed: it carries no price
-    // at all, and an unstated price is not a free car.
-    expect((await get('?priceMin=1&currency=EGP').expect(200)).body.total).toBe(0);
-    expect((await get('?priceMax=100000000&currency=EGP').expect(200)).body.total).toBe(0);
-
+    /* A row that does carry an amount in the database is still not published: the
+       amount stays for the later commercial phase (order 060 WP56.4), and this route
+       neither narrows by it nor answers with it. */
     const civic = await db.query<{ id: string }>(
       `SELECT vc.id FROM vehicle_configurations vc
          JOIN trims t ON t.id = vc.trim_id
@@ -166,16 +183,18 @@ describe('GET /vehicles query contract', () => {
       [id],
     );
     try {
-      expect((await get('?priceMin=400000&currency=EGP').expect(200)).body.total).toBe(1);
-      expect((await get('?priceMax=900000&currency=EGP').expect(200)).body.total).toBe(1);
-      expect((await get('?priceMax=400000&currency=EGP').expect(200)).body.total).toBe(0);
-      // The band is a band inside the currency it names: the same figures in another
-      // money match nothing here.
-      expect((await get('?priceMin=400000').expect(400)).body.code).toBe('VALIDATION_FAILED');
-      // The same band in another currency is not the same money, so it matches
-      // nothing rather than comparing 500,000 EGP to a SAR figure.
-      expect((await get('?priceMin=400000&currency=SAR').expect(200)).body.total).toBe(0);
-      expect((await get('?currency=egp').expect(400)).body.code).toBe('VALIDATION_FAILED');
+      const priced = (await get('?priceMin=400000&currency=EGP&take=100').expect(200)).body;
+      expect(priced.total).toBe(all.total);
+      const civicRow = priced.items.find((i: { id: string }) => i.id === id);
+      expect(civicRow).toBeDefined();
+      expect(civicRow).not.toHaveProperty('priceAmount');
+      expect(civicRow).not.toHaveProperty('priceCurrency');
+      expect(civicRow).not.toHaveProperty('priceType');
+
+      const one = await request(app.getHttpServer()).get(`/vehicles/${id}`).expect(200);
+      expect(one.body).not.toHaveProperty('priceAmount');
+      expect(one.body).not.toHaveProperty('priceCurrency');
+      expect(one.body).not.toHaveProperty('priceType');
     } finally {
       await db.query(
         `UPDATE vehicle_configurations

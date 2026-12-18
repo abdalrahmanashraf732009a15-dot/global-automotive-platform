@@ -1,5 +1,6 @@
 import type { Logger } from 'pino';
 import { ErrorTracker, parseDsn, parseFrames } from './error-tracker';
+import type { FetchLike } from './error-tracker';
 import { MetricsRegistry } from './metrics.registry';
 import { newTraceIds } from './trace-context';
 
@@ -9,7 +10,7 @@ function logger() {
   return { error: jest.fn(), warn: jest.fn() } as unknown as Logger;
 }
 
-function tracker(dsn: string | null, fetchImpl?: typeof fetch) {
+function tracker(dsn: string | null, fetchImpl?: FetchLike) {
   const metrics = new MetricsRegistry();
   const log = logger();
   const instance = new ErrorTracker({
@@ -62,7 +63,7 @@ describe('parseFrames', () => {
 describe('ErrorTracker', () => {
   it('is disabled without a DSN and writes the event to the log instead', () => {
     const fetchImpl = jest.fn();
-    const { instance, metrics, log } = tracker(null, fetchImpl as unknown as typeof fetch);
+    const { instance, metrics, log } = tracker(null, fetchImpl as unknown as FetchLike);
     instance.capture(new Error('boom'), { source: 'unhandled', requestId: 'r1' });
     expect(instance.enabled).toBe(false);
     expect(fetchImpl).not.toHaveBeenCalled();
@@ -76,7 +77,7 @@ describe('ErrorTracker', () => {
 
   it('sends a scrubbed Sentry envelope when a DSN is configured', async () => {
     const fetchImpl = jest.fn().mockResolvedValue({ ok: true, status: 200 });
-    const { instance, metrics } = tracker(DSN, fetchImpl as unknown as typeof fetch);
+    const { instance, metrics } = tracker(DSN, fetchImpl as unknown as FetchLike);
     const trace = newTraceIds('req-9');
     instance.capture(new Error('no row for ali@example.com'), {
       source: 'http_5xx',
@@ -127,7 +128,7 @@ describe('ErrorTracker', () => {
 
   it('reports a failed delivery without failing the request', async () => {
     const fetchImpl = jest.fn().mockRejectedValue(new Error('offline at 203.0.113.5'));
-    const { instance, metrics, log } = tracker(DSN, fetchImpl as unknown as typeof fetch);
+    const { instance, metrics, log } = tracker(DSN, fetchImpl as unknown as FetchLike);
     expect(() => instance.capture(new Error('boom'), { source: 'unhandled' })).not.toThrow();
     await new Promise((resolve) => setImmediate(resolve));
     expect(log.warn).toHaveBeenCalled();
@@ -137,7 +138,7 @@ describe('ErrorTracker', () => {
 
   it('counts a non-2xx answer as a delivery result, not a crash', async () => {
     const fetchImpl = jest.fn().mockResolvedValue({ ok: false, status: 429 });
-    const { instance, metrics } = tracker(DSN, fetchImpl as unknown as typeof fetch);
+    const { instance, metrics } = tracker(DSN, fetchImpl as unknown as FetchLike);
     instance.capture(new Error('boom'), { source: 'unhandled' });
     await new Promise((resolve) => setImmediate(resolve));
     expect(metrics.render()).toContain('error_reports_total{result="http_429"} 1');

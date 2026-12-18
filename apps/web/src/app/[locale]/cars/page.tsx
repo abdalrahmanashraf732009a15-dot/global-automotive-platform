@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import CarsBrowser from '@/components/CarsBrowser';
-import { ApiTimeoutError, listAllVehicles } from '@/lib/api';
+import { ApiTimeoutError, getAllVehicles } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { displayState } from '@/lib/image-display-db';
 import PageShell from '@/components/PageShell';
@@ -61,8 +61,7 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
      happened instead of one sentence for every failure. */
   let timedOut = false;
   try {
-    const list = await listAllVehicles();
-    items = list.items.map((v) => toCatalogueItem(v, display));
+    items = (await getAllVehicles()).map((v) => toCatalogueItem(v, display));
   } catch (error) {
     unavailable = true;
     timedOut = error instanceof ApiTimeoutError;

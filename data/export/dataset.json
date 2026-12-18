@@ -219,7 +219,7 @@
        "value": "SUV",
        "source_url": "https://media.audi.com/is/content/audi/country/me/assets/brochures/en/q5.pdf",
        "retrieved_at": "2026-12-05",
-       "evidence": "the brochure titles the vehicle 'The all-new Audi Q5' and shows it as an SUV; no body-style row is printed",
+       "evidence": "the brochure titles the vehicle 'The all-new Audi Q5' and shows it as",
        "hand_entered": true,
        "page": 5,
        "page_label": "Technical specifications"
@@ -442,7 +442,7 @@
        "value": "engine",
        "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
        "retrieved_at": "2026-12-05",
-       "evidence": "the output row is engine output; the mild-hybrid row below it reads '-' for this column",
+       "evidence": "the output row",
        "hand_entered": true,
        "page": 22,
        "page_label": "42 | 43"
@@ -487,7 +487,7 @@
        "value": "Saloon",
        "source_url": "https://www.bmw-saudiarabia.com/static/pdf/THE-3.pdf",
        "retrieved_at": "2026-12-05",
-       "evidence": "page heading over the technical data table: 'Series Saloon' (the model number 3 is set separately in the heading)",
+       "evidence": "page heading over the technical data table: 'Series Saloon' (the",
        "hand_entered": true,
        "page": 22,
        "page_label": "42 | 43"
@@ -2855,7 +2855,7 @@
        "value": 2026,
        "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
        "retrieved_at": "2026-12-04",
-       "evidence": "the variant is listed on the page as 'C 180 - MY26"
+       "evidence": "the variant"
       }
      },
      "unavailable": [
@@ -2998,7 +2998,7 @@
        "value": "engine",
        "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
        "retrieved_at": "2026-12-05",
-       "evidence": "the 381 hp figure is the engine output; the +20 hp in the same cell is the mild-hybrid boost",
+       "evidence": "the 381 hp figure",
        "hand_entered": true,
        "page": null,
        "page_label": "The technical data of the GLE / All technical data (Super)"

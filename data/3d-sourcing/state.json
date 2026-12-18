@@ -83531,7 +83531,7 @@
       "prio": 1140,
       "generation": "old",
       "years": "2004-2004",
-      "status": "accepted",
+      "status": "rejected",
       "candidates": [
         {
           "uid": "e6a7d7e98f4c46ca841eb930184b0f09",
@@ -83624,7 +83624,9 @@
         "file": "lamborghini-gallardo--old.full.glb",
         "bytes": 6665604,
         "sha256": "8f249dffc5ffbdf03044ee22829b8fdf1a6b71bcf5160a2b4e13fba605919e57"
-      }
+      },
+      "reason": "accepted but never published: no file in the asset manifest or the 3D catalogue",
+      "reconciledAt": "2026-12-18"
     },
     "lamborghini-gallardo--new": {
       "tried": ["ff0eb2242d0e42eb8b7034b4db639e56", "73e19a0eb9364e18837e59a4970a93a4"],
@@ -84158,7 +84160,7 @@
       "prio": 1143,
       "generation": "single",
       "years": "1998-2000",
-      "status": "accepted",
+      "status": "rejected",
       "candidates": [
         {
           "uid": "ebbd0d5fab0f4d088a8af10b4b94ac54",
@@ -84261,7 +84263,9 @@
         "file": "lamborghini-diablo--single.full.glb",
         "bytes": 16537032,
         "sha256": "3431ae2c45e2aac0ef8aeba828c80c6102f832bd9beb09ac228d6994ac4ba0c0"
-      }
+      },
+      "reason": "accepted but never published: no file in the asset manifest or the 3D catalogue",
+      "reconciledAt": "2026-12-18"
     },
     "mclaren-artura--single": {
       "tried": ["5ceed0af4bcf4573ba804ea6542638b6"],
@@ -98025,7 +98029,7 @@
       "prio": 25,
       "generation": "new",
       "years": "2021-2022",
-      "status": "accepted",
+      "status": "rejected",
       "candidates": [
         {
           "uid": "bb52322182cb47848a6b6ffd7b03bf87",
@@ -98128,7 +98132,9 @@
         "file": "audi-a3--new.full.glb",
         "bytes": 3174920,
         "sha256": "57bbe58bd4450327fff5a620227ea5956122721d3d7cf0290a72f5f49f3f5c29"
-      }
+      },
+      "reason": "accepted but never published: no file in the asset manifest or the 3D catalogue",
+      "reconciledAt": "2026-12-18"
     },
     "audi-a1--old": {
       "tried": ["db168f09fef24ba68c5acbda4d12827c"],
@@ -100974,7 +100980,7 @@
       "rank": 442,
       "generation": "single",
       "years": "2015-2015",
-      "status": "accepted",
+      "status": "rejected",
       "candidates": [
         {
           "uid": "9a3a71d04a4d48038498900dd62c4fd5",
@@ -101136,7 +101142,9 @@
             "error": 0.4
           }
         }
-      ]
+      ],
+      "reason": "accepted but never published: no file in the asset manifest or the 3D catalogue",
+      "reconciledAt": "2026-12-18"
     },
     "renault-duster--single-a": {
       "tried": ["70085280588b440f8e9d6fcff9211c42"],
@@ -101556,7 +101564,7 @@
       "prio": 27,
       "generation": "single",
       "years": "2002-2003",
-      "status": "accepted",
+      "status": "rejected",
       "candidates": [
         {
           "uid": "35de0f788aa04ce5b9ebb390781645f1",
@@ -101659,7 +101667,9 @@
         "file": "seat-leon--single-a.full.glb",
         "bytes": 14286420,
         "sha256": "1d2f0df49f1df3544861490b13511851e244fb9e0a386184b9e0f92dcb4f1320"
-      }
+      },
+      "reason": "accepted but never published: no file in the asset manifest or the 3D catalogue",
+      "reconciledAt": "2026-12-18"
     },
     "cupra-formentor--single": {
       "id": "cupra-formentor--single",
@@ -104277,7 +104287,7 @@
       "rank": 21,
       "generation": "single",
       "years": "2020-2020",
-      "status": "accepted",
+      "status": "rejected",
       "candidates": [
         {
           "uid": "d80877acc62d4387a1ed680cf35d54b2",
@@ -104373,7 +104383,9 @@
         "file": "wuling-hongguang-mini-ev--single.full.glb",
         "bytes": 6274028,
         "sha256": "3da1346d47771e3bea65009415bdd901c32b5a3d2f521b1fe5dedd36a1358678"
-      }
+      },
+      "reason": "accepted but never published: no file in the asset manifest or the 3D catalogue",
+      "reconciledAt": "2026-12-18"
     },
     "toyota-tacoma--single": {
       "id": "toyota-tacoma--single",
@@ -105458,7 +105470,7 @@
       "rank": 45,
       "generation": "old",
       "years": "2010-2010",
-      "status": "accepted",
+      "status": "rejected",
       "candidates": [
         {
           "uid": "101fe36c91244631b2ce6c012520e85e",
@@ -105554,7 +105566,9 @@
         "file": "audi-a4--old.full.glb",
         "bytes": 29673664,
         "sha256": "b772120db5eb95698b5539f8da6e20e8e5ad48361a140f393e5302a3cbcdb4f5"
-      }
+      },
+      "reason": "accepted but never published: no file in the asset manifest or the 3D catalogue",
+      "reconciledAt": "2026-12-18"
     },
     "audi-a4--new": {
       "id": "audi-a4--new",
@@ -105566,7 +105580,7 @@
       "rank": 45,
       "generation": "new",
       "years": "2015-2017",
-      "status": "accepted",
+      "status": "rejected",
       "candidates": [
         {
           "uid": "60bb579ccc474effa132342b4f1cab47",
@@ -105672,7 +105686,9 @@
         "file": "audi-a4--new.full.glb",
         "bytes": 30508424,
         "sha256": "c9c4342011cefbad7a22be831eeb6e5b6478dda8cfa13f1d405c5c10c21755c8"
-      }
+      },
+      "reason": "accepted but never published: no file in the asset manifest or the 3D catalogue",
+      "reconciledAt": "2026-12-18"
     },
     "audi-q5--single": {
       "id": "audi-q5--single",

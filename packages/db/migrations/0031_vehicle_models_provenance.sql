@@ -1,5 +1,5 @@
 -- Up Migration
--- 0032 — provenance on `vehicle_models` (WP58, order 060)
+-- 0031 — provenance on `vehicle_models` (WP58, order 060)
 --
 -- Why the source moves onto the model row:
 --
@@ -58,9 +58,9 @@ CREATE TRIGGER trg_vehicle_models_verification_status_audit
   FOR EACH ROW EXECUTE FUNCTION verification_status_audit();
 
 COMMENT ON COLUMN vehicle_models.source_id IS
-  'The source this model row came from (0032). NULL only on a row written before the column existed.';
+  'The source this model row came from (0031). NULL only on a row written before the column existed.';
 COMMENT ON COLUMN vehicle_models.verification_status IS
-  'unverified until a person records a check (0032). Every row the Egyptian catalogue writes starts here.';
+  'unverified until a person records a check (0031). Every row the Egyptian catalogue writes starts here.';
 
 -- Down Migration
 DROP TRIGGER IF EXISTS trg_vehicle_models_verification_status_audit ON vehicle_models;

@@ -13,7 +13,7 @@
  * What it follows, and reports on:
  *
  *   - every model row it creates carries the `source_id` of the page the model was read from
- *     and starts at `verification_status = 'unverified'` (0032). A row with no source, or one
+ *     and starts at `verification_status = 'unverified'` (0031). A row with no source, or one
  *     whose source is not in the registry, is refused here, before the database sees it.
  *   - every manufacturer, brand and model it creates also gets a provenance row in
  *     `audit_logs` naming the same source, which is what the ingestion invariants read

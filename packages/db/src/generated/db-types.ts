@@ -1123,13 +1123,13 @@ export interface VehicleModels {
   segment: string | null;
   slug: string;
   /**
-   * The source this model row came from (0032). NULL only on a row written before the column existed.
+   * The source this model row came from (0031). NULL only on a row written before the column existed.
    */
   source_id: string | null;
   status: Generated<PublishStatus>;
   updated_at: Generated<Timestamp>;
   /**
-   * unverified until a person records a check (0032). Every row the Egyptian catalogue writes starts here.
+   * unverified until a person records a check (0031). Every row the Egyptian catalogue writes starts here.
    */
   verification_status: Generated<VerificationStatus>;
   verified_at: Timestamp | null;

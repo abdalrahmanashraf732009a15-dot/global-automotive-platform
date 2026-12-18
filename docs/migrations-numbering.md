@@ -30,8 +30,8 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0028   | WP44         | fitment provenance and dedupe         | in use (`0028_parts_expansion.sql`)               |
 | 0029   | WP59         | images: AI renders not displayed      | reserved (order 058/060)                          |
 | 0030   | WP61         | parts 10k + fitment                   | reserved (order 060)                              |
-| 0031   | WP41/42      | vehicle_models provenance (catalogue) | claimed on `feat/m2-wp41-*` (#235)                |
-| 0032   | WP58         | vehicle_models provenance             | in use (`0032_vehicle_models_provenance.sql`)     |
+| 0031   | WP58         | vehicle_models provenance (catalogue) | in use (`0031_vehicle_models_provenance.sql`)     |
+| 0032   | —            | —                                     | withdrawn — `0031` owns these columns             |
 | 0039   | WP43         | vehicle_models approval guard         | in use (`0039_vehicle_models_approval_guard.sql`) |
 
 In one line, as the orders state it:
@@ -48,10 +48,12 @@ manufacturers provenance, claimed by order 046 §6 before it was written and now
 order that asked for the work (042/044) and written as `0025_push_notifications.sql`; `0020` is also
 held by `feat/password-reset`, which will renumber to a reserved-and-approved number when it merges.
 
-`0032` is WP58's: the same provenance columns `0031` adds, written for the 300-model catalogue
-package because that package is not built on `#235`'s branch. If both land, one of the two
-migrations has to go: the columns are identical, and the second to merge must drop its copy
-rather than re-add them. The order's `0029` (images) and `0030` (parts) stay reserved.
+`0031` is WP58's: the provenance columns on `vehicle_models` for the 300-model Egyptian catalogue.
+The same columns were once written twice, as `0031` on `#235` (WP41/42) and as `0032` on the WP58
+catalogue branch. Order 068 settled it: `#235` closed, the catalogue package owns the columns, and
+it carries them as `0031`. **`0032` is withdrawn** — it is not free for reuse, because a number
+that once had a file is never reused, but no branch may write it. The order's `0029` (images) and
+`0030` (parts) stay reserved.
 
 `0027` is the next free number after `0026`: order 056 (WP42) took it for the M1-debt backfill
 rather than reusing a number another open branch holds. A branch that later wants a number above
@@ -62,8 +64,8 @@ off every branch but WP44's, and it is the number `0028_parts_expansion.sql` car
 
 `0039` is WP43's: `vehicle_models` joins `fn_approve_verified`'s allowed list and the approval
 guard `vdv_require_approval`, so a catalogue model can no longer be flipped to `verified` by a plain
-`UPDATE` (order 066, Part 7). It stacks on `0032` — it re-creates the function `0023` wrote and
-attaches the guard `0012` defined to the table whose columns `0032` added — so it lands after `0032`
+`UPDATE` (order 066, Part 7). It stacks on `0031` — it re-creates the function `0023` wrote and
+attaches the guard `0012` defined to the table whose columns `0031` added — so it lands after `0031`
 or not at all.
 
 ## The rules that go with the register

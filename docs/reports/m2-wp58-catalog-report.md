@@ -16,7 +16,7 @@ Nothing merged, `main` untouched.
 | `sources.ts`                                                | derives `data/egypt/sources.json` from the snapshot headers, so a source cannot exist without its page                                                  |
 | `validate.ts`                                               | the gate: source, evidence line, name printed on that line, no price, no unknown field, uniqueness, minimum size                                        |
 | `dedupe.ts`                                                 | slug and name collisions refused; near-duplicates reported for review                                                                                   |
-| `packages/db/migrations/0032_vehicle_models_provenance.sql` | `source_id`, `verification_status`, verified-by/at, the 0024/0026 constraints and the audit trigger on `vehicle_models`                                 |
+| `packages/db/migrations/0031_vehicle_models_provenance.sql` | `source_id`, `verification_status`, verified-by/at, the 0024/0026 constraints and the audit trigger on `vehicle_models`                                 |
 | `packages/db/scripts/import-egypt-catalogue.mjs`            | writes the models layer: market EG, one `data_sources` row per page, licence record, manufacturers, brands, models, `audit_logs` provenance; idempotent |
 | `data/egypt/`                                               | `sources.json`, `snapshots/` (one page text per source), `models/` (one file per brand)                                                                 |
 

@@ -10,7 +10,7 @@ that procedure having run. This is that review, and the hole that made it possib
 
 ## The hole, before anything else
 
-`0032` (WP58) gave `vehicle_models` the provenance columns the seven fact tables carry —
+`0031` (WP58) gave `vehicle_models` the provenance columns the seven fact tables carry —
 `source_id`, `verification_status`, `verified_by`, `verified_at` — and the audit trigger. It did not
 give the table the guard. `fn_approve_verified` refuses any table outside its allowed list, and
 `vehicle_models` was outside it, so on the catalogue table this worked from any SQL client:

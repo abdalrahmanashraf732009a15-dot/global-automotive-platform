@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
-import { ApiTimeoutError, listAllVehicles, listVehicles, type VehicleSummary } from '@/lib/api';
+import { ApiTimeoutError, getAllVehicles, queryVehicles, type VehicleSummary } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { displayState } from '@/lib/image-display-db';
 import {
@@ -136,9 +136,9 @@ export default async function Search({
   let unavailable = false;
   let timedOut = false;
   try {
-    facets = buildFacets((await listAllVehicles()).items);
+    facets = buildFacets(await getAllVehicles());
     if (active) {
-      const answer = await listVehicles(apiQuery(filters));
+      const answer = await queryVehicles(apiQuery(filters));
       items = answer.items.map((v) => toCatalogueItem(v, display));
       total = answer.total;
     }

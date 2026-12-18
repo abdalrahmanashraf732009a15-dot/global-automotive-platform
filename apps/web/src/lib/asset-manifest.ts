@@ -58,6 +58,10 @@ export type Asset = VehicleAsset | AssetPart;
 export interface AssetManifest {
   schemaVersion: 1;
   units: 'metres';
+  /* Where the asset files live. Absent means the app serves them from /models;
+     a catalogue hosted elsewhere (the dataset repo the 113 cars ship in) sets this
+     to an absolute URL and every LOD resolves against it. */
+  baseUrl?: string;
   coordinateSystem: string;
   notes?: string[];
   assets: Asset[];
@@ -178,6 +182,9 @@ export function parseAssetManifest(input: unknown): AssetManifest {
   return {
     schemaVersion: 1,
     units: 'metres',
+    /* The base URL is part of the contract, not decoration: dropping it here sent every
+       catalogue LOD back to the app's own /models path and 404'd. */
+    baseUrl: typeof m.baseUrl === 'string' && m.baseUrl ? m.baseUrl : undefined,
     coordinateSystem: m.coordinateSystem as string,
     notes: Array.isArray(m.notes) ? (m.notes as string[]) : undefined,
     assets,
@@ -206,6 +213,18 @@ export function lodFor(asset: VehicleAsset, level: 0 | 1 | 2): AssetLod {
     (a, b) => Math.abs(a.level - level) - Math.abs(b.level - level),
   );
   return sorted[0];
+}
+
+/**
+ * Absolute URL for an asset file. The manifest's baseUrl wins when it has one, so a
+ * catalogue served from a dataset repo loads straight from there; a relative file
+ * with no baseUrl stays on the app's own /models path.
+ */
+export function assetFileUrl(manifest: AssetManifest | null | undefined, file: string): string {
+  if (/^https?:\/\//i.test(file)) return file;
+  const base = manifest?.baseUrl;
+  if (base) return `${base.endsWith('/') ? base : `${base}/`}${file.replace(/^\/+/, '')}`;
+  return `/models/${file.replace(/^\/+/, '')}`;
 }
 
 export function anchorOf(lod: AssetLod | AssetPart, key: string): Vec3 | undefined {

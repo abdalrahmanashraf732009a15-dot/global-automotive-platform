@@ -9,7 +9,7 @@ import {
   resolveCamera,
   type CameraPresetCode,
 } from '@/lib/camera-presets';
-import { findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
+import { assetFileUrl, findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
 
 declare global {
   interface Window {
@@ -18,8 +18,11 @@ declare global {
 }
 
 type Quality = 'auto' | 'low' | 'medium' | 'high';
-/** A model the viewer can load: the two Stage 02 placeholders and the two procedural test vehicles. */
-type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001';
+/**
+ * A model the viewer can load: the Stage 02 placeholders, the procedural test
+ * vehicles, and any id in the asset manifest (the catalogue ships 113 of them).
+ */
+type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001' | (string & {});
 type Wheels = 'original' | 'aero' | 'spoke';
 type Env = 'studio' | 'outdoor';
 
@@ -148,7 +151,12 @@ type MeasureData = {
 
 export default function StudioViewer({ labels }: Props) {
   const mount = useRef<HTMLDivElement>(null);
-  const [model, setModel] = useState<ModelId>('coupe');
+  /* ?model=<manifest id> opens the studio on a catalogue car: the catalogue grid links
+     straight here, and an id the manifest does not know falls back to the test coupe. */
+  const [model, setModel] = useState<ModelId>(() => {
+    if (typeof window === 'undefined') return 'coupe';
+    return new URLSearchParams(window.location.search).get('model') || 'coupe';
+  });
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');
   const [paint, setPaint] = useState(0);
   const [wheels, setWheels] = useState<Wheels>('original');
@@ -589,7 +597,15 @@ export default function StudioViewer({ labels }: Props) {
       if (window.__studio) window.__studio.inFlight = R.current.inFlight;
       const t0 = performance.now();
       const LOD_NAMES = ['high', 'medium', 'low'] as const;
-      const url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
+      /* The manifest is the authority on where a file lives: a catalogue hosted on a
+         dataset repo carries a baseUrl and the LOD loads from there, while a model the
+         app ships itself resolves to /models. */
+      const manifest = await loadAssetManifest().catch(() => null);
+      const vehicle = manifest ? findVehicle(manifest, model) : undefined;
+      const lodEntry = vehicle ? lodFor(vehicle, (effLod === 0 || effLod === 1 ? effLod : 2) as 0 | 1 | 2) : undefined;
+      const url = lodEntry
+        ? assetFileUrl(manifest, lodEntry.file)
+        : `/models/${model}.${LOD_NAMES[effLod]}.glb`;
       let loaded;
       try {
         setLoadError(null);
@@ -1111,6 +1127,11 @@ export default function StudioViewer({ labels }: Props) {
           <label>
             {labels.model}{' '}
             <select style={sel} value={model} onChange={(e) => setModel(e.target.value as ModelId)}>
+              {/* A catalogue id from ?model= is not one of the four built-in entries, so it
+                  gets its own option and the select shows the car that is actually loaded. */}
+              {!['coupe', 'suv', 'test_sport_001', 'test_suv_001'].includes(model) ? (
+                <option value={model}>{model}</option>
+              ) : null}
               <option value="coupe">{labels.coupe}</option>
               <option value="suv">{labels.suv}</option>
               <option value="test_sport_001">{labels.testSport}</option>

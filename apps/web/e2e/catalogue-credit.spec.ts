@@ -106,7 +106,10 @@ test.describe('catalogue-3d: the credit and the model files', () => {
        studio half of this spec used to be skipped for exactly that reason. */
     expect(CATALOGUE, `${STUDIO_MODEL} must be in the published catalogue`).toContain(STUDIO_MODEL);
     const models = watchModels(page);
-    await page.goto(`/en/studio?model=${encodeURIComponent(STUDIO_MODEL)}`);
+    /* The stage is a still unless the URL asks for the live viewer, and the credit and
+       the model requests both live inside that viewer: without ?viewer=1 the page has
+       neither. */
+    await page.goto(`/en/studio?model=${encodeURIComponent(STUDIO_MODEL)}&viewer=1`);
 
     const credit = page.locator(`[data-model-credit="${STUDIO_MODEL}"]`);
     await expect(credit).toBeVisible();

@@ -15,11 +15,31 @@
  * a hard check: hard checks are in gate.mjs and they reject regardless of score.
  */
 
+/** The most each component can contribute. A component that was not measured is not in the
+ *  denominator either: an absent signal is not a zero. */
+export const MAX_SCORE = {
+  licence: 20,
+  interior: 20,
+  geometry: 20,
+  metadata: 15,
+  sourceTrust: 15,
+  brandRisk: 10,
+};
+
+/** What the catalogue gate scores. Interior is not here (order 084, decision 2): it classifies
+ *  the studio tier, and a model without one is still a catalogue model. */
+export const CATALOGUE_COMPONENTS = ['licence', 'geometry', 'metadata', 'sourceTrust', 'brandRisk'];
+
 const TRIANGLE_FLOOR = 20000;
 const TRIANGLE_CEILING = 250000;
 const TRIANGLE_HARD_CEILING = 500000;
 
-export function scoreCandidate({ licence, inspection, metadata }) {
+export function scoreCandidate({
+  licence,
+  inspection,
+  metadata,
+  include = [...CATALOGUE_COMPONENTS, 'interior'],
+}) {
   const breakdown = {};
 
   breakdown.licence = licence?.licenseType === 'CC0-1.0' ? 20 : licence?.ok ? 14 : 0;
@@ -81,8 +101,17 @@ export function scoreCandidate({ licence, inspection, metadata }) {
     breakdown.brandRisk = metadata?.genericBody ? 10 : 0;
   }
 
-  const score = Object.values(breakdown).reduce((a, b) => a + b, 0);
-  return { score, breakdown, unmeasured };
+  /* A proportion of what could have been earned from the components that were measured. The
+     absolute number alone punishes a row for a signal nobody collected; the ratio asks the
+     question the threshold means — of the things we could judge, how much did it earn? */
+  const counted = include.filter((name) => breakdown[name] !== undefined);
+  const max = counted.reduce((sum, name) => sum + MAX_SCORE[name], 0);
+  /* The absolute score is on the same basis as the maximum: the components that were both
+     included and measured. Interior's points live in the breakdown and in the tier, not here. */
+  const score = counted.reduce((sum, name) => sum + breakdown[name], 0);
+  const ratio = max === 0 ? 0 : Math.round((score / max) * 100);
+
+  return { score, max, ratio, counted, breakdown, unmeasured };
 }
 
 /** Triangle budget facts a reviewer can check without opening the file. */

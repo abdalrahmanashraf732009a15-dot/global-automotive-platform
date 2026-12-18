@@ -32,8 +32,10 @@
  */
 import { blockedBrand } from './brand.mjs';
 import { licenceVerdict, attributionText } from './licence.mjs';
-import { scoreCandidate } from './score.mjs';
+import { CATALOGUE_COMPONENTS, scoreCandidate } from './score.mjs';
 
+/** The threshold is a percentage of what could be measured, not an absolute sum: a component
+ *  nobody collected is not in the denominator (order 084, decision 1). */
 export const SCORE_THRESHOLD = 70;
 export const GENERATION_TOLERANCE_YEARS = 5;
 
@@ -225,7 +227,8 @@ export function meshDefects(inspection) {
  * @param {object} [input.review]     a recorded visual review {watermark, mesh, interior, stock, realistic, reviewedAt, reviewer}
  * @param {number|null} [input.targetYear] the catalogue row's year, when one exists
  * @returns {{status: 'accepted'|'pending-review'|'rejected', reasons: {code: string, detail: string}[],
- *   score: number, breakdown: object, licence: object, attribution: string|null,
+ *   score: number, ratio: number, max: number, unmeasured: string[], studioTier: string,
+ *   breakdown: object, licence: object, attribution: string|null,
  *   generation: object, defects: string[]}}
  */
 export function evaluate({ metadata, licence, inspection, review, targetYear = null }) {
@@ -257,10 +260,6 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     });
   }
 
-  if (inspection && !inspection.hasInterior) {
-    reasons.push({ code: 'interior', detail: 'no interior mesh found in the file' });
-  }
-
   const generation = generationWindow({
     modelYear: metadata?.modelYear ?? null,
     targetYear,
@@ -271,18 +270,21 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
 
   /* `genericBody` is passed through as it arrives: Boolean(undefined) is false, which would
      report an unmeasured brand risk as a measured zero. */
-  const { score, breakdown, unmeasured } = scoreCandidate({
+  /* Judged on the ratio of what was measured. Interior is excluded from acceptance: it
+     classifies the studio tier below (order 084, decision 2). */
+  const scored = scoreCandidate({
     licence: licenceResult,
     inspection,
     metadata,
+    include: CATALOGUE_COMPONENTS,
   });
-  if (unmeasured.length > 0) {
+  const { score, ratio, max, unmeasured } = scored;
+  if (ratio < SCORE_THRESHOLD) {
+    const notMeasured = unmeasured.length ? `; not measured: ${unmeasured.join('; ')}` : '';
     reasons.push({
-      code: 'score-unmeasured',
-      detail: `the score cannot be computed: ${unmeasured.join('; ')}`,
+      code: 'score',
+      detail: `score ${ratio}% of the ${max} measurable (absolute ${score}), below ${SCORE_THRESHOLD}%${notMeasured}`,
     });
-  } else if (score < SCORE_THRESHOLD) {
-    reasons.push({ code: 'score', detail: `score ${score} is below ${SCORE_THRESHOLD}` });
   }
 
   /* A review is only evidence for the file it looked at, so it is keyed by the hash. */
@@ -301,9 +303,6 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     }
     if (review.mesh !== 'clean') {
       reasons.push({ code: 'mesh', detail: `visual review: mesh ${review.mesh}` });
-    }
-    if (review.interior !== 'present') {
-      reasons.push({ code: 'interior', detail: `visual review: interior ${review.interior}` });
     }
     /* Order 068 §1 (18 Dec 2026): the owner's two gates are execution, not description. The
        reviewer records the judgement in the review itself, and this is where it is read:
@@ -326,11 +325,19 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
   const hardFailures = reasons.filter((r) => r.code !== 'visual-review');
   const status = hardFailures.length ? 'rejected' : reasons.length ? 'pending-review' : 'accepted';
 
+  /* A model with an interior is a full studio model; one without is an exterior model. The
+     tier follows the file, never the listing, so a row cannot claim an interior it lacks. */
+  const studioTier = inspection?.hasInterior ? 'full' : 'exterior';
+
   return {
     status,
     reasons,
     score,
-    breakdown,
+    ratio,
+    max,
+    unmeasured,
+    studioTier,
+    breakdown: scored.breakdown,
     licence: licenceResult,
     attribution: licenceResult.ok
       ? attributionText({

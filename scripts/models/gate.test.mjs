@@ -244,7 +244,7 @@ test('a review that does not record stock or realistic leaves the model pending,
   }
 });
 
-test('a visual review that saw a watermark, a broken mesh or no interior blocks acceptance', () => {
+test('a watermark or a broken mesh blocks acceptance; an absent interior only sets the tier', () => {
   const watermarked = evaluate({
     metadata: metadata(),
     licence: CC0,
@@ -261,13 +261,35 @@ test('a visual review that saw a watermark, a broken mesh or no interior blocks 
   });
   assert.equal(broken.status, 'rejected');
 
+  /* Order 084, decision 2: a model without an interior is a catalogue model, classified as
+     an exterior one. It is not refused for that. */
   const noInterior = evaluate({
     metadata: metadata(),
     licence: CC0,
     inspection: inspection(),
     review: review({ interior: 'absent' }),
   });
-  assert.equal(noInterior.status, 'rejected');
+  assert.equal(noInterior.status, 'accepted', JSON.stringify(noInterior.reasons));
+  assert.equal(noInterior.studioTier, 'full', 'the tier follows the file, not the review');
+});
+
+test('the studio tier follows the file, and a listing cannot claim an interior', () => {
+  const withInterior = evaluate({
+    metadata: metadata(),
+    licence: CC0,
+    inspection: inspection({ hasInterior: true }),
+    review: review(),
+  });
+  assert.equal(withInterior.studioTier, 'full');
+
+  const shell = evaluate({
+    metadata: metadata({ description: 'interior: present', tags: ['interior'] }),
+    licence: CC0,
+    inspection: inspection({ hasInterior: false, interiorNodes: [] }),
+    review: review({ interior: 'present' }),
+  });
+  assert.equal(shell.studioTier, 'exterior', 'a row cannot claim an interior the file lacks');
+  assert.equal(shell.status, 'accepted', JSON.stringify(shell.reasons));
 });
 
 test('every hard rule rejects on its own', () => {
@@ -275,10 +297,6 @@ test('every hard rule rejects on its own', () => {
     {
       name: 'licence',
       input: { licence: { slug: 'by-nc', url: 'http://creativecommons.org/licenses/by-nc/4.0/' } },
-    },
-    {
-      name: 'interior',
-      input: { inspection: inspection({ hasInterior: false, interiorNodes: [] }) },
     },
     { name: 'mesh', input: { inspection: inspection({ triangles: 0 }) } },
     { name: 'generation', input: { metadata: metadata({ modelYear: 1990 }), targetYear: 2020 } },
@@ -339,14 +357,14 @@ test('the score is deterministic and rewards a CC0 model with an interior', () =
     metadata: metadata(),
   });
   assert.deepEqual(good, again);
-  assert.ok(good.score >= SCORE_THRESHOLD);
+  assert.ok(good.ratio >= SCORE_THRESHOLD, `${good.ratio}% must clear the threshold`);
 
   const blockOut = scoreCandidate({
     licence: licenceVerdict(CC0),
     inspection: inspection({ triangles: 3000, hasInterior: false }),
     metadata: metadata(),
   });
-  assert.ok(blockOut.score < SCORE_THRESHOLD, 'a 3k-triangle shell is not catalogue-grade');
+  assert.ok(blockOut.ratio < SCORE_THRESHOLD, 'a 3k-triangle shell is not catalogue-grade');
 });
 
 test('the GLB reader reads a real file the repo already ships', () => {

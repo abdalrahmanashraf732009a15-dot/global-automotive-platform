@@ -58,7 +58,7 @@ const row = (over = {}) => ({
   ...over,
 });
 
-test('a complete row reaches the gate with every field it reads', () => {
+test('a complete row reaches the gate with every field it reads, and is judged on the ratio', () => {
   const input = toGateInput(row());
   assert.equal(input.metadata.title, '2000 Peugeot 206');
   assert.deepEqual(input.metadata.tags, ['road car', 'hatchback', 'peugeot']);
@@ -66,7 +66,15 @@ test('a complete row reaches the gate with every field it reads', () => {
   assert.equal(input.licence.slug, 'cc-by');
   assert.equal(input.licence.url, 'https://creativecommons.org/licenses/by/4.0/');
   const verdict = evaluate(input);
-  assert.equal(verdict.status, 'accepted', JSON.stringify(verdict.reasons));
+  /* Order 084, decision 1: the gate judges the ratio of what was measured, and reports the
+     absolute beside it. This row earns 51 of 80 measurable — 64% — so it is short of 70%. */
+  assert.equal(verdict.ratio, 64);
+  assert.equal(verdict.max, 80);
+  assert.equal(verdict.score, 51);
+  assert.equal(verdict.studioTier, 'full');
+  assert.equal(verdict.status, 'rejected');
+  const score = verdict.reasons.find((r) => r.code === 'score');
+  assert.match(score.detail, /64% of the 80 measurable \(absolute 51\)/);
 });
 
 test('a row with no visual review never reaches the gate', () => {
@@ -125,20 +133,19 @@ test('a licence the 3D policy refuses is refused', () => {
   assert.ok(verdict.reasons.some((r) => r.code === 'licence'));
 });
 
-test('a row that never measured its source is refused for that, not for a score it lacks', () => {
+test('an unmeasured component leaves the denominator instead of scoring zero', () => {
   const input = toGateInput(
     row({ likeCount: undefined, viewCount: undefined, staffPicked: undefined, genericBody: false }),
   );
   const verdict = evaluate(input);
-  assert.equal(verdict.status, 'rejected');
+  /* Licence 20 + geometry 20 + metadata 15 + brandRisk 10 are measurable; source trust is
+     not, so the denominator is 65 rather than 80. */
+  assert.equal(verdict.max, 65);
   assert.ok(
-    verdict.reasons.some((r) => r.code === 'score-unmeasured'),
-    `expected an unmeasured refusal, got ${JSON.stringify(verdict.reasons)}`,
+    verdict.unmeasured.some((u) => u.startsWith('sourceTrust')),
+    `source trust must be named as unmeasured: ${JSON.stringify(verdict.unmeasured)}`,
   );
-  assert.ok(
-    !verdict.reasons.some((r) => r.code === 'score'),
-    'an unmeasured score must not also be reported as a low score',
-  );
+  assert.ok(!verdict.reasons.some((r) => r.code === 'score-unmeasured'));
 });
 
 test('a row that did measure its source is refused for its score when the score is short', () => {

@@ -354,8 +354,8 @@ export default async function Car({ params }: P) {
         <figure className="car-gallery">
           <div className="car-gallery-main">
             <VehiclePhoto
-              assetId={ASSET_CARS}
-              displayed={isDisplayed(display, ASSET_CARS)}
+              assetId={car.photo?.assetId}
+              displayed={car.photo ? isDisplayed(display, car.photo.assetId) : false}
               photo={car.photo}
               alt={car.alt}
               make={car.make}
@@ -368,9 +368,6 @@ export default async function Car({ params }: P) {
               sizes="(min-width: 1200px) 880px, 100vw"
             />
           </div>
-          {car.photo ? (
-            <figcaption className="car-gallery-note">{t('illustrative')}</figcaption>
-          ) : null}
         </figure>
 
         <aside className="car-rail" aria-label={t('railLabel')}>

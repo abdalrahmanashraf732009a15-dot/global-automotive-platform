@@ -1,15 +1,21 @@
 /**
  * The photographs the site shows for a car.
  *
- * Every image here is an illustrative render generated with the image tool, not
- * official manufacturer photography: the project holds no licensed car
- * photographs, and the owner's decision on 2026-12-09 was to generate them in one
- * consistent studio style rather than borrow them from a source.
+ * Since order 058 WP59 (2026-12-16) every picture here is a real photograph of
+ * the car, from a source the order names, with its licence and its author on
+ * record: Wikimedia Commons CC0 or CC-BY, a dealer's own photograph under written
+ * permission, or Pexels/Unsplash on an exact match. There are no generated
+ * pictures any more — the owner's decision was that a picture is real or there is
+ * no picture — so a car without one gets the branded missing-photo panel rather
+ * than a render standing in for it.
  *
- * `public/images/vehicles/ai/manifest.json` records each file's vehicle, the
- * prompt that produced it and its size, so any of them can be regenerated.
- * `docs/design/VISION-VEHICLE-IMAGE-PIPELINE.md` records how to add one for a
- * car that arrives without a photograph.
+ * The data is `apps/web/src/data/vehicle-photos.json`, written by
+ * `scripts/images/real-image-pipeline.ts`. This module is the rule, not the data:
+ * it looks a car up by its own identity, asks the display state about the asset
+ * record behind the picture, and returns the picture only when the record allows
+ * it. The database is the source of truth for that decision (`media_assets`,
+ * read by `image-display-db.ts`); a file that exists but has no displayed record
+ * is not shown.
  *
  * The key is the car's own identity (make, model, model year), never its row id.
  * The database mints ids with gen_random_uuid(), so a reseed gives every car a
@@ -18,26 +24,35 @@
  * catalogue, the car page and the market rows all carry, and they survive a
  * reseed unchanged.
  *
- * A car with no entry falls through to the branded missing-photo panel. Nothing
- * here invents a photograph for a car it does not have one for.
+ * A CC-BY photograph obliges the page to credit its author. The credit is carried
+ * on the record and returned here as `credit`; `VehiclePhoto` renders it with the
+ * link to the source, which is what the licence asks for. A CC0 or Pexels picture
+ * carries no such obligation, so it has no credit line — the author is still
+ * recorded, it is simply not required on the page.
  */
 
-import { ASSET_VEHICLE_RENDERS, isDisplayed, type DisplayState } from './image-display';
+import { VEHICLE_PHOTOS, type StoredVehiclePhoto } from '../data/vehicle-photos';
+import { isDisplayed, type DisplayState } from './image-display';
 
 export type VehiclePhotoInfo = {
+  /** The asset record the picture belongs to: what the display state is asked about. */
+  assetId: string;
   src: string;
   /** The same picture at 840 and 1680 px, for the browser to choose from. */
   srcSet: string;
-  /** Empty on purpose, the way car-photos.ts leaves it: the slot's description is
-   *  written in the visitor's language by the page that renders it (year, make and
-   *  model come from the record itself), so no Arabic sentence is fixed here for an
-   *  English page to inherit. */
+  /** Empty on purpose: the slot's description is written in the visitor's
+   *  language by the page that renders it (year, make and model come from the
+   *  record itself), so no Arabic sentence is fixed here for an English page to
+   *  inherit. */
   alt: string;
-  /** Set when the crop needs to favour one side of the frame. */
-  objectPosition?: string;
   /** The file's own pixel size, so the slot reserves the right box before it loads. */
   width: number;
   height: number;
+  /** Set when the crop needs to favour one side of the frame. */
+  objectPosition?: string;
+  /** The credit line the licence requires — author, licence and the file's own
+   *  page — or null when the licence asks for no credit. */
+  credit: string | null;
 };
 
 /** What a photo is looked up by: the car itself, not the row that holds it. A
@@ -45,15 +60,7 @@ export type VehiclePhotoInfo = {
  *  photograph rather than to another car's picture. */
 export type VehicleIdentity = { make: string; model: string; year: number | null };
 
-/* The 840 px derivatives written by tools/images/make-derivatives.py, not the
-   1,400 px sources: a card draws this picture about 300 px wide and the car page
-   about 420 px, and the source was 116 kB against the derivative's 45 kB. The
-   source stays in the repository untouched, and `manifest.json` still describes it. */
-const DIR = '/images/vehicles/ai/840';
-/** The licence record these renders sit under (docs/licenses/images.json). */
-export const VEHICLE_PHOTO_ASSET = ASSET_VEHICLE_RENDERS;
-const W = 840;
-const H = 473;
+const STORED: StoredVehiclePhoto[] = VEHICLE_PHOTOS;
 
 /** `Civic Type R` and `civic type r` are the same car, so the key folds both. */
 function keyOf(v: VehicleIdentity): string {
@@ -66,78 +73,52 @@ function keyOf(v: VehicleIdentity): string {
   return `${part(v.make)}/${part(v.model)}/${v.year}`;
 }
 
-type PhotoSource = Omit<VehiclePhotoInfo, 'srcSet'>;
+const BY_KEY = new Map(STORED.map((photo) => [photo.key, photo]));
 
-const PHOTOS: Record<string, PhotoSource> = {
-  // Toyota GR86 2022 — blue two-door coupe.
-  'toyota/gr86/2022': {
-    src: `${DIR}/toyota-gr86-2022-060ed78d.jpg`,
-    alt: '',
-    objectPosition: 'center 58%',
-    width: W,
-    height: H,
-  },
-  // Honda Civic Type R 2023 — white five-door hatchback.
-  'honda/civic-type-r/2023': {
-    src: `${DIR}/honda-civic-type-r-2023-15292564.jpg`,
-    alt: '',
-    objectPosition: 'center 56%',
-    width: W,
-    height: H,
-  },
-  // Mazda MX-5 Miata 2024 — red two-seat roadster with the soft top closed.
-  'mazda/mx-5-miata/2024': {
-    src: `${DIR}/mazda-mx5-2024-7d606552.jpg`,
-    alt: '',
-    objectPosition: 'center 55%',
-    width: W,
-    height: H,
-  },
-  // Ford Mustang GT 2024 — red fastback coupe.
-  'ford/mustang/2024': {
-    src: `${DIR}/ford-mustang-gt-2024-173c0245.jpg`,
-    alt: '',
-    objectPosition: 'center 58%',
-    width: W,
-    height: H,
-  },
-  // Honda CR-V 2024 — white compact SUV.
-  'honda/cr-v/2024': {
-    src: `${DIR}/honda-crv-2024-764c1267.jpg`,
-    alt: '',
-    objectPosition: 'center 55%',
-    width: W,
-    height: H,
-  },
-};
-
-/* Every entry gets its two-step srcset from its own 840 path, so the pairs cannot
-   drift apart: the 1680 file always sits beside the 840 one. */
-const PHOTOS_WITH_SRCSET: Record<string, VehiclePhotoInfo> = Object.fromEntries(
-  Object.entries(PHOTOS).map(([key, photo]) => [
-    key,
-    { ...photo, srcSet: `${photo.src} 840w, ${photo.src.replace('/840/', '/1680/')} 1680w` },
-  ]),
-);
+/** The credit a CC-BY picture requires: author, licence, and the file's page. */
+function creditOf(photo: StoredVehiclePhoto): string | null {
+  if (!photo.attributionRequired || !photo.attribution) return null;
+  return `${photo.attribution} / ${photo.licence} / ${photo.sourceUrl}`;
+}
 
 /**
  * The photograph for a car, or null when it has none (never another car's).
  *
- * The map still holds the file each car was drawn with, so the record stays
- * readable, but a picture is returned only while its licence record is
- * `displayed` (order 018). Today that is no car: the renders have no licence
- * text, so every card draws its own placeholder.
+ * A picture is returned only while its asset record is `displayed` (order 018).
+ * Until the owner approves a photograph, every card draws its own placeholder.
  */
 export function vehiclePhoto(
   v: VehicleIdentity | null | undefined,
   display: DisplayState | null | undefined,
 ): VehiclePhotoInfo | null {
   if (!v || !v.make || !v.model || !v.year) return null;
-  if (!isDisplayed(display, VEHICLE_PHOTO_ASSET)) return null;
-  return PHOTOS_WITH_SRCSET[keyOf(v)] ?? null;
+  const stored = BY_KEY.get(keyOf(v));
+  if (!stored) return null;
+  if (!isDisplayed(display, stored.assetId)) return null;
+  return {
+    assetId: stored.assetId,
+    src: stored.src,
+    srcSet: stored.srcSet,
+    alt: '',
+    width: stored.width,
+    height: stored.height,
+    credit: creditOf(stored),
+  };
 }
 
-/** Every photograph the site ships, for the guard test that checks the files exist. */
+/** Every photograph the site holds a record for, for the guard test that checks
+ *  the files exist at the size the record declares. */
 export function allVehiclePhotos(): { key: string; photo: VehiclePhotoInfo }[] {
-  return Object.entries(PHOTOS_WITH_SRCSET).map(([key, photo]) => ({ key, photo }));
+  return STORED.map((stored) => ({
+    key: stored.key,
+    photo: {
+      assetId: stored.assetId,
+      src: stored.src,
+      srcSet: stored.srcSet,
+      alt: '',
+      width: stored.width,
+      height: stored.height,
+      credit: creditOf(stored),
+    },
+  }));
 }

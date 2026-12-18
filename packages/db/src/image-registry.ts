@@ -64,8 +64,20 @@ export function licenceFamily(type: string | null | undefined): LicenceFamily | 
   return null;
 }
 
-/** The `asset_licenses.license_type` the seed writes for a registry licence. */
-export function licenceTypeFor(family: LicenceFamily): string {
+/**
+ * The `asset_licenses.license_type` the seed writes for a registry licence.
+ *
+ * CC0 and CC-BY are written with their version (`CC0-1.0`, `CC-BY-4.0`) because
+ * that is the key `license_type_is_allowed()` (migration 0018) accepts: it
+ * normalises `CC-BY` to `CC-BY` and looks for `CC-BY-4-0`, so a bare `cc_by`
+ * would never be approvable and a CC-BY photograph could never be displayed
+ * however carefully it was sourced (order 058 WP59). The version is the one the
+ * sources serve today: Commons reports CC0 1.0 and CC BY 4.0, and the older
+ * CC BY 2.0 files are recorded as 2.0 on their own row.
+ */
+export function licenceTypeFor(family: LicenceFamily, version?: string): string {
+  if (family === 'CC0') return `CC0-${version ?? '1.0'}`;
+  if (family === 'CC-BY') return `CC-BY-${version ?? '4.0'}`;
   if (family === 'PUBLIC-DOMAIN') return 'public-domain';
   return family.toLowerCase().replace(/-/g, '_');
 }

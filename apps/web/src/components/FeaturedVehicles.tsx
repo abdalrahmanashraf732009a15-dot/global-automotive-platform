@@ -2,9 +2,8 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import type { VehiclePhotoInfo } from '@/lib/vehicle-photos';
 import { ASSET_CARS, isDisplayed, NO_DISPLAY_STATE, type DisplayState } from '@/lib/image-display';
-import { VehiclePhoto } from './VehiclePhoto';
+import { VehiclePhoto, type PhotoSlot } from './VehiclePhoto';
 
 /**
  * Featured vehicles: the four-card band the reference frame puts under the brand
@@ -23,7 +22,7 @@ import { VehiclePhoto } from './VehiclePhoto';
 export type FeaturedItem = {
   id: string;
   name: string;
-  photo: VehiclePhotoInfo | null;
+  photo: PhotoSlot | null;
   body: string | null;
   powerHp: number | null;
   zeroToHundred: number | null;

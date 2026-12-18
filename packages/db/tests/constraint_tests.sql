@@ -76,6 +76,10 @@ SELECT fn_approve_verified('asset_licenses','20000000-0000-0000-0000-00000000000
 -- unverified licence
 INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed)
  VALUES ('20000000-0000-0000-0000-000000000002','TEST-LICENSE','https://example.test/l2','Unverified source',true);
+-- the same, scoped for 3D: an unverified 3d licence, so the "unverified" case fails on
+-- approval rather than on the kind (order 068 §4)
+INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, license_scope)
+ VALUES ('20000000-0000-0000-0000-000000000004','TEST-LICENSE','https://example.test/l4','Unverified source',true,'3d');
 -- vehicle chain
 INSERT INTO manufacturers (id,name,slug) VALUES ('30000000-0000-0000-0000-000000000001','TestMaker','testmaker');
 INSERT INTO brands (id,manufacturer_id,name,slug) VALUES ('30000000-0000-0000-0000-000000000002','30000000-0000-0000-0000-000000000001','TestBrand','testbrand');
@@ -212,7 +216,7 @@ SELECT expect_reject('publish vehicle_images row with unverified licence',
 SELECT expect_reject('publish product_images row without licence',
  $$INSERT INTO product_images (product_id,media_asset_id,status) VALUES ('40000000-0000-0000-0000-000000000003','10000000-0000-0000-0000-000000000003','published')$$);
 SELECT expect_reject('publish assets_3d (part model) with unverified licence',
- $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000002'$$);
+ $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000004'$$);
 
 -- positive path: approve licence, publish model, then level 4 is allowed
 UPDATE vehicle_3d_models SET status='published', license_id='20000000-0000-0000-0000-000000000003', poly_count=120000 WHERE id='60000000-0000-0000-0000-000000000001';
@@ -299,10 +303,10 @@ SELECT expect_reject_msg('the same car row twice is refused (0008)',
 -- ---------- 6. Stage 04 enforcement layer: migration 0004 ----------
 -- Standard 1: a published asset needs a licence, a poly count and a compression.
 SELECT expect_reject_msg('standard 1: publish assets_3d without compression',
- $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000001' WHERE id='60000000-0000-0000-0000-000000000002'$$,
+ $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000003' WHERE id='60000000-0000-0000-0000-000000000002'$$,
  'needs compression');
 SELECT expect_accept('standard 1: publish assets_3d with licence, poly count and compression',
- $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000001', compression='meshopt' WHERE id='60000000-0000-0000-0000-000000000002'$$);
+ $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000003', compression='meshopt' WHERE id='60000000-0000-0000-0000-000000000002'$$);
 SELECT expect_reject_msg('standard 1: a published model without poly_count is refused',
  $$UPDATE vehicle_3d_models SET poly_count=NULL WHERE id='60000000-0000-0000-0000-000000000001'$$,
  'needs poly_count');
@@ -339,10 +343,10 @@ SELECT expect_reject_msg('standard 1: publishing an asset with no license_id',
  $$UPDATE assets_3d SET status='published', compression='meshopt' WHERE id='80000000-0000-0000-0000-000000000051'$$,
  'is missing or not approved');
 SELECT expect_reject_msg('standard 1: publishing an asset whose model has no poly_count',
- $$UPDATE assets_3d SET status='published', compression='meshopt', license_id='20000000-0000-0000-0000-000000000001' WHERE id='80000000-0000-0000-0000-000000000050'$$,
+ $$UPDATE assets_3d SET status='published', compression='meshopt', license_id='20000000-0000-0000-0000-000000000003' WHERE id='80000000-0000-0000-0000-000000000050'$$,
  'has no poly_count');
 SELECT expect_accept('standard 1: publishing an asset whose model has a poly count',
- $$UPDATE assets_3d SET status='published', compression='meshopt', license_id='20000000-0000-0000-0000-000000000001' WHERE id='80000000-0000-0000-0000-000000000052'$$);
+ $$UPDATE assets_3d SET status='published', compression='meshopt', license_id='20000000-0000-0000-0000-000000000003' WHERE id='80000000-0000-0000-0000-000000000052'$$);
 
 -- Standard 2: the model on a saved build must belong to the configuration's
 -- generation, and to its production year when the model pins one.

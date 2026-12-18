@@ -369,9 +369,7 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
     ]);
     await db.query('DELETE FROM vehicle_configurations WHERE id = $1', [ids.vcB]);
     await db.query('DELETE FROM media_assets WHERE id = ANY($1)', [[ids.imageA, ids.imageB]]);
-    await db.query('DELETE FROM asset_licenses WHERE id = ANY($1::uuid[])', [
-      [ids.license, ids.license3d],
-    ]);
+    await db.query('DELETE FROM asset_licenses WHERE id = ANY($1::uuid[])', [[ids.license]]);
     await db.query('ALTER TABLE asset_licenses ENABLE TRIGGER trg_license_revocation_guard');
     await db.query('DELETE FROM media_assets WHERE id = $1', [ids.evidence]);
     await db.query('DELETE FROM trims WHERE id = $1', [ids.trimB]);

@@ -97,7 +97,7 @@ export class ListVehiclesDto {
       'Order of the page. "make" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero.',
   })
   @IsOptional()
-  @IsIn(['make', 'price-asc', 'price-desc', 'year-desc', 'year-asc', 'power-desc'])
+  @IsIn(['make', 'year-desc', 'year-asc', 'power-desc'])
   sort: string = 'make';
 
   @ApiPropertyOptional({

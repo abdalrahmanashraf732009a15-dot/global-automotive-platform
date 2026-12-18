@@ -1,260 +1,142 @@
 {
- "gen": {
-  "toyota-corolla--single": [
-   "E210",
-   "2018-2025",
-   "العنوان بيقول 2023، والكورولا 2023 هي E210 (2018-2025)"
-  ],
-  "toyota-corolla-ae92--iconic": [
-   "AE92",
-   "1987-1991",
-   "الكود في العنوان نفسه"
-  ],
-  "toyota-corolla-cross--single": [
-   "XG10",
-   "2021-2026",
-   "العنوان والوصف بيقولوا 2021 Corolla Cross"
-  ],
-  "bmw-x3--old": [
-   "G01",
-   "2017-2024",
-   "العنوان 2020 X3 والوصف بيذكر xDrive30e"
-  ],
-  "peugeot-5008--single": [
-   "5008 III",
-   "2024-2026",
-   "العنوان: 5008 III (2024)"
-  ],
-  "porsche-cayenne--new": [
-   "PO536 facelift",
-   "2018-2023",
-   "العنوان: 2022 Cayenne Turbo GT"
-  ],
-  "toyota-fortuner--old": [
-   "AN50/AN60",
-   "2004-2015",
-   "العنوان: 2013 Fortuner"
-  ],
-  "bmw-x5--single": [
-   "E53",
-   "1999-2006",
-   "الكود E53 في العنوان"
-  ],
-  "porsche-macan--single": [
-   "Macan I facelift",
-   "2021-2024",
-   "العنوان: 2022 Macan GTS"
-  ],
-  "mitsubishi-eclipse-cross--single": [
-   "GK facelift",
-   "2021-2026",
-   "العنوان: Eclipse Cross Facelift (جيل واحد بس موجود)"
-  ],
-  "bmw-x6--new": [
-   "G06",
-   "2019-2026",
-   "العنوان: BMW X6 2020"
-  ],
-  "mercedes-benz-gls--single": [
-   "X167",
-   "2019-2026",
-   "العنوان: 2020 GLS 580"
-  ],
-  "skoda-superb--single": [
-   "B8",
-   "2015-2023",
-   "العنوان: 2017 Superb"
-  ],
-  "suzuki-alto--new": [
-   "Alto K10",
-   "2014-2019",
-   "العنوان: 2016 Alto K10"
-  ],
-  "nissan-qashqai--old": [
-   "J11 facelift",
-   "2017-2021",
-   "الوصف: الفيس ليفت بتاع الجيل التاني J11"
-  ],
-  "renault-austral--single": [
-   "Austral",
-   "2022-2026",
-   "العنوان: Austral (2022-2025)"
-  ],
-  "kia-picanto--new": [
-   "JA facelift",
-   "2023-2026",
-   "العنوان: 2024 Picanto GT-Line"
-  ],
-  "renault-kadjar--single": [
-   "Kadjar",
-   "2015-2022",
-   "العنوان: Kadjar 2018"
-  ],
-  "volkswagen-passat--new": [
-   "B8.5",
-   "2019-2023",
-   "العنوان: Passat (2022)"
-  ],
-  "mitsubishi-lancer-evolution--single": [
-   "Evo X",
-   "2007-2016",
-   "الوصف: آخر إصدار من الجيل العاشر EVO"
-  ],
-  "kia-sorento--new": [
-   "MQ4",
-   "2020-2026",
-   "العنوان: 2022 Sorento PHEV"
-  ],
-  "cupra-formentor--single": [
-   "Formentor facelift",
-   "2024-2026",
-   "العنوان: Formentor restylé 2025"
-  ],
-  "jeep-cherokee--new": [
-   "KL facelift",
-   "2019-2023",
-   "العنوان: 2019 Cherokee"
-  ],
-  "toyota-gr-yaris--single": [
-   "GXPA16",
-   "2020-2024",
-   "العنوان والوصف: 2021 GR Yaris"
-  ],
-  "honda-civic-type-r--new": [
-   "FL5",
-   "2022-2026",
-   "العنوان: 2022 Civic Type R"
-  ],
-  "peugeot-508--single": [
-   "508 I RXH",
-   "2011-2018",
-   "العنوان: 508 RXH (الجيل الأول هايبرد ستейшн)"
-  ],
-  "volkswagen-polo--old": [
-   "Polo V facelift (6C)",
-   "2014-2017",
-   "العنوان: 2016 Polo"
-  ],
-  "kia-carnival--old": [
-   "VQ",
-   "2006-2014",
-   "العنوان: Carnival 2011"
-  ],
-  "chevrolet-silverado--new": [
-   "T1",
-   "2019-2026",
-   "العنوان: 2020 Silverado 1500 RST"
-  ],
-  "chevrolet-silverado--old": [
-   "GMT900",
-   "2007-2013",
-   "العنوان: 2010 Silverado Z71"
-  ],
-  "toyota-camry--new": [
-   "XV70",
-   "2018-2024",
-   "العنوان: Camry 2020"
-  ],
-  "toyota-hilux--single": [
-   "AN120 facelift",
-   "2020-2025",
-   "العنوان: Hilux 2022"
-  ],
-  "tesla-model-3--single": [
-   "Model 3 (جيل واحد)",
-   "2017-2023",
-   "مفيش غير جيل واحد للموديل 3، والعنوان مش بيحدد سنة"
-  ],
-  "ford-ranger--new": [
-   "Next-Gen T6.2",
-   "2022-2026",
-   "العنوان: Ranger Next-Gen 2023"
-  ]
- },
- "reject": {
-  "renault-megane--single": [
-   "Megane II Phase 2",
-   "2002-2008",
-   "❌ جيل غلط",
-   "المصدر ميجان 2 فيز 2 (التاج بيقول 2006) والصف عايز الميجان الحالية"
-  ],
-  "bmw-x3--new": [
-   "G08 LCI M40i",
-   "2021-2024",
-   "❌ جيل مكرر + فئة أداء",
-   "المصدر G08 M40i وهو نفس جيل الـ2020 المقبول، والصف الجديد عايز G45"
-  ],
-  "suzuki-swift--single": [
-   "Swift Dzire",
-   "2017-2022",
-   "❌ موديل تاني",
-   "المصدر سويفت دزاير (سيدان) مش السويفت الهاتشباك"
-  ],
-  "audi-q7--single": [
-   "Q7 4L V12",
-   "2008-2012",
-   "❌ جيل غلط",
-   "المصدر الجيل الأول 4L V12 والصف عايز 2015+ (4M)"
-  ],
-  "toyota-rav4--old": [
-   "RAV4 EV XA30",
-   "2012-2014",
-   "❌ جيل غلط",
-   "المصدر RAV4 EV بتاع الجيل التالت، والصف عايز 2000-2009"
-  ],
-  "jeep-grand-cherokee--old": [
-   "مش متحدد",
-   "-",
-   "❌ جيل مش قاطع",
-   "لا سنة ولا كود شاسيه في العنوان أو الوصف أو التاجات"
-  ],
-  "chevrolet-captiva--single": [
-   "مش متحدد",
-   "-",
-   "❌ جيل مش قاطع",
-   "الوصف كله \"Captiva 4x4\"، مفيش سنة ولا جيل"
-  ],
-  "suzuki-alto--old": [
-   "مش متحدد",
-   "-",
-   "❌ جيل مش قاطع",
-   "لا سنة ولا جيل في المصدر"
-  ],
-  "hyundai-accent--single": [
-   "مش متحدد",
-   "-",
-   "❌ جيل مش قاطع",
-   "الوصف كلام عام، مفيش سنة ولا جيل"
-  ],
-  "toyota-yaris--old": [
-   "مش متحدد (سيدان)",
-   "-",
-   "❌ جيل مش قاطع",
-   "\"toyota yaris sedan\" بدون سنة ولا جيل"
-  ],
-  "kia-soul--old": [
-   "مش متحدد",
-   "-",
-   "❌ جيل مش قاطع",
-   "\"Kia Soul EV\" بدون سنة ولا جيل"
-  ],
-  "honda-civic-type-r--old": [
-   "EK 1998 (widebody)",
-   "1997-2000",
-   "❌ مش stock",
-   "الوصف بيقول إنه نسخة معاد تكسيتها من Widebody Civic Type R"
-  ],
-  "volkswagen-tiguan--single": [
-   "AD1 (Tiguan L)",
-   "2016-2023",
-   "❌ بودي طويل",
-   "نسخة LWB (Tiguan L / Tucson L) مش العربية اللي بتتباع في مصر"
-  ],
-  "hyundai-tucson--new": [
-   "NX4 (Tucson L)",
-   "2020-2026",
-   "❌ بودي طويل",
-   "نسخة LWB (Tiguan L / Tucson L) مش العربية اللي بتتباع في مصر"
-  ]
- }
+  "gen": {
+    "toyota-corolla--single": [
+      "E210",
+      "2018-2025",
+      "العنوان بيقول 2023، والكورولا 2023 هي E210 (2018-2025)"
+    ],
+    "toyota-corolla-ae92--iconic": ["AE92", "1987-1991", "الكود في العنوان نفسه"],
+    "toyota-corolla-cross--single": [
+      "XG10",
+      "2021-2026",
+      "العنوان والوصف بيقولوا 2021 Corolla Cross"
+    ],
+    "bmw-x3--old": ["G01", "2017-2024", "العنوان 2020 X3 والوصف بيذكر xDrive30e"],
+    "peugeot-5008--single": ["5008 III", "2024-2026", "العنوان: 5008 III (2024)"],
+    "porsche-cayenne--new": ["PO536 facelift", "2018-2023", "العنوان: 2022 Cayenne Turbo GT"],
+    "toyota-fortuner--old": ["AN50/AN60", "2004-2015", "العنوان: 2013 Fortuner"],
+    "bmw-x5--single": ["E53", "1999-2006", "الكود E53 في العنوان"],
+    "porsche-macan--single": ["Macan I facelift", "2021-2024", "العنوان: 2022 Macan GTS"],
+    "mitsubishi-eclipse-cross--single": [
+      "GK facelift",
+      "2021-2026",
+      "العنوان: Eclipse Cross Facelift (جيل واحد بس موجود)"
+    ],
+    "bmw-x6--new": ["G06", "2019-2026", "العنوان: BMW X6 2020"],
+    "mercedes-benz-gls--single": ["X167", "2019-2026", "العنوان: 2020 GLS 580"],
+    "skoda-superb--single": ["B8", "2015-2023", "العنوان: 2017 Superb"],
+    "suzuki-alto--new": ["Alto K10", "2014-2019", "العنوان: 2016 Alto K10"],
+    "nissan-qashqai--old": ["J11 facelift", "2017-2021", "الوصف: الفيس ليفت بتاع الجيل التاني J11"],
+    "renault-austral--single": ["Austral", "2022-2026", "العنوان: Austral (2022-2025)"],
+    "kia-picanto--new": ["JA facelift", "2023-2026", "العنوان: 2024 Picanto GT-Line"],
+    "renault-kadjar--single": ["Kadjar", "2015-2022", "العنوان: Kadjar 2018"],
+    "volkswagen-passat--new": ["B8.5", "2019-2023", "العنوان: Passat (2022)"],
+    "mitsubishi-lancer-evolution--single": [
+      "Evo X",
+      "2007-2016",
+      "الوصف: آخر إصدار من الجيل العاشر EVO"
+    ],
+    "kia-sorento--new": ["MQ4", "2020-2026", "العنوان: 2022 Sorento PHEV"],
+    "cupra-formentor--single": [
+      "Formentor facelift",
+      "2024-2026",
+      "العنوان: Formentor restylé 2025"
+    ],
+    "jeep-cherokee--new": ["KL facelift", "2019-2023", "العنوان: 2019 Cherokee"],
+    "toyota-gr-yaris--single": ["GXPA16", "2020-2024", "العنوان والوصف: 2021 GR Yaris"],
+    "honda-civic-type-r--new": ["FL5", "2022-2026", "العنوان: 2022 Civic Type R"],
+    "peugeot-508--single": [
+      "508 I RXH",
+      "2011-2018",
+      "العنوان: 508 RXH (الجيل الأول هايبرد ستейшн)"
+    ],
+    "volkswagen-polo--old": ["Polo V facelift (6C)", "2014-2017", "العنوان: 2016 Polo"],
+    "kia-carnival--old": ["VQ", "2006-2014", "العنوان: Carnival 2011"],
+    "chevrolet-silverado--new": ["T1", "2019-2026", "العنوان: 2020 Silverado 1500 RST"],
+    "chevrolet-silverado--old": ["GMT900", "2007-2013", "العنوان: 2010 Silverado Z71"],
+    "toyota-camry--new": ["XV70", "2018-2024", "العنوان: Camry 2020"],
+    "toyota-hilux--single": ["AN120 facelift", "2020-2025", "العنوان: Hilux 2022"],
+    "tesla-model-3--single": [
+      "Model 3 (جيل واحد)",
+      "2017-2023",
+      "مفيش غير جيل واحد للموديل 3، والعنوان مش بيحدد سنة"
+    ],
+    "ford-ranger--new": ["Next-Gen T6.2", "2022-2026", "العنوان: Ranger Next-Gen 2023"]
+  },
+  "reject": {
+    "renault-megane--single": [
+      "Megane II Phase 2",
+      "2002-2008",
+      "❌ جيل غلط",
+      "المصدر ميجان 2 فيز 2 (التاج بيقول 2006) والصف عايز الميجان الحالية"
+    ],
+    "bmw-x3--new": [
+      "G08 LCI M40i",
+      "2021-2024",
+      "❌ جيل مكرر + فئة أداء",
+      "المصدر G08 M40i وهو نفس جيل الـ2020 المقبول، والصف الجديد عايز G45"
+    ],
+    "suzuki-swift--single": [
+      "Swift Dzire",
+      "2017-2022",
+      "❌ موديل تاني",
+      "المصدر سويفت دزاير (سيدان) مش السويفت الهاتشباك"
+    ],
+    "audi-q7--single": [
+      "Q7 4L V12",
+      "2008-2012",
+      "❌ جيل غلط",
+      "المصدر الجيل الأول 4L V12 والصف عايز 2015+ (4M)"
+    ],
+    "toyota-rav4--old": [
+      "RAV4 EV XA30",
+      "2012-2014",
+      "❌ جيل غلط",
+      "المصدر RAV4 EV بتاع الجيل التالت، والصف عايز 2000-2009"
+    ],
+    "jeep-grand-cherokee--old": [
+      "مش متحدد",
+      "-",
+      "❌ جيل مش قاطع",
+      "لا سنة ولا كود شاسيه في العنوان أو الوصف أو التاجات"
+    ],
+    "chevrolet-captiva--single": [
+      "مش متحدد",
+      "-",
+      "❌ جيل مش قاطع",
+      "الوصف كله \"Captiva 4x4\"، مفيش سنة ولا جيل"
+    ],
+    "suzuki-alto--old": ["مش متحدد", "-", "❌ جيل مش قاطع", "لا سنة ولا جيل في المصدر"],
+    "hyundai-accent--single": [
+      "مش متحدد",
+      "-",
+      "❌ جيل مش قاطع",
+      "الوصف كلام عام، مفيش سنة ولا جيل"
+    ],
+    "toyota-yaris--old": [
+      "مش متحدد (سيدان)",
+      "-",
+      "❌ جيل مش قاطع",
+      "\"toyota yaris sedan\" بدون سنة ولا جيل"
+    ],
+    "kia-soul--old": ["مش متحدد", "-", "❌ جيل مش قاطع", "\"Kia Soul EV\" بدون سنة ولا جيل"],
+    "honda-civic-type-r--old": [
+      "EK 1998 (widebody)",
+      "1997-2000",
+      "❌ مش stock",
+      "الوصف بيقول إنه نسخة معاد تكسيتها من Widebody Civic Type R"
+    ],
+    "volkswagen-tiguan--single": [
+      "AD1 (Tiguan L)",
+      "2016-2023",
+      "❌ بودي طويل",
+      "نسخة LWB (Tiguan L / Tucson L) مش العربية اللي بتتباع في مصر"
+    ],
+    "hyundai-tucson--new": [
+      "NX4 (Tucson L)",
+      "2020-2026",
+      "❌ بودي طويل",
+      "نسخة LWB (Tiguan L / Tucson L) مش العربية اللي بتتباع في مصر"
+    ]
+  }
 }

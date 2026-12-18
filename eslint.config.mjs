@@ -12,6 +12,8 @@ export default tseslint.config(
       '**/next-env.d.ts',
       '**/scripts/**/*.mjs',
       'tools/**/*.mjs',
+      // catalogue build scripts: Node CLIs, not shipped code (same treatment as tools/)
+      'data/3d-sourcing/**/*.mjs',
       '**/public/sw-*.js',
       // generated esbuild bundle of tools/real-device/app.js (the source is linted)
       'apps/web/public/real-device/app.js',

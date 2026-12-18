@@ -6,7 +6,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const [, , glb, prefix, ...flags] = process.argv;
-if (!glb || !prefix) { console.error('usage: render.mjs <glb> <prefix>'); process.exit(2); }
+if (!glb || !prefix) {
+  console.error('usage: render.mjs <glb> <prefix>');
+  process.exit(2);
+}
 const noInside = flags.includes('--no-inside');
 const here = path.dirname(new URL(import.meta.url).pathname);
 const out = {};
@@ -15,9 +18,15 @@ const browser = await puppeteer.launch({
   executablePath: '/usr/bin/google-chrome',
   headless: 'new',
   args: [
-    '--no-sandbox', '--disable-dev-shm-usage', '--allow-file-access-from-files',
-    '--enable-unsafe-swiftshader', '--use-gl=angle', '--use-angle=swiftshader',
-    '--disable-gpu-sandbox', '--js-flags=--max-old-space-size=700', '--window-size=1600,1000',
+    '--no-sandbox',
+    '--disable-dev-shm-usage',
+    '--allow-file-access-from-files',
+    '--enable-unsafe-swiftshader',
+    '--use-gl=angle',
+    '--use-angle=swiftshader',
+    '--disable-gpu-sandbox',
+    '--js-flags=--max-old-space-size=700',
+    '--window-size=1600,1000',
   ],
   protocolTimeout: 120000,
 });
@@ -25,10 +34,18 @@ const browser = await puppeteer.launch({
 try {
   const page = await browser.newPage();
   await page.setViewport({ width: 1600, height: 1000 });
-  page.on('pageerror', (e) => { out.pageError = String(e).slice(0, 300); });
-  await page.goto(pathToFileURL(path.join(here, 'page.html')).href, { waitUntil: 'load', timeout: 60000 });
+  page.on('pageerror', (e) => {
+    out.pageError = String(e).slice(0, 300);
+  });
+  await page.goto(pathToFileURL(path.join(here, 'page.html')).href, {
+    waitUntil: 'load',
+    timeout: 60000,
+  });
   await page.waitForFunction('window.ready === true', { timeout: 30000 });
-  out.model = await page.evaluate((u) => window.loadModel(u), pathToFileURL(path.resolve(glb)).href);
+  out.model = await page.evaluate(
+    (u) => window.loadModel(u),
+    pathToFileURL(path.resolve(glb)).href,
+  );
 
   const hero = await page.evaluate(() => window.shoot(35, 16, 1.32));
   out.hero = hero.stats;
@@ -36,7 +53,9 @@ try {
 
   if (!noInside) {
     await page.setViewport({ width: 1000, height: 625 });
-    await page.evaluate(() => { const c = document.querySelector('canvas'); });
+    await page.evaluate(() => {
+      const c = document.querySelector('canvas');
+    });
     let ins = await page.evaluate(() => window.shootInside(0.86));
     if (!ins.stats || ins.stats.std < 0.06) {
       const alt = await page.evaluate(() => window.shootInside2(0.86));

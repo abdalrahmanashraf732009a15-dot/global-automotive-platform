@@ -41,11 +41,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function Catalogue3DPage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+export default async function Catalogue3DPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const byCar = new Map<string, number>();
@@ -69,10 +65,16 @@ export default async function Catalogue3DPage({
         }}
       >
         {assets.map((a) => (
-          <li key={a.id} data-asset={a.id} style={{ border: '1px solid #e5e5e5', borderRadius: 12, overflow: 'hidden' }}>
-            <Link href={`/studio?model=${encodeURIComponent(a.id)}`} style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}>
+          <li
+            key={a.id}
+            data-asset={a.id}
+            style={{ border: '1px solid #e5e5e5', borderRadius: 12, overflow: 'hidden' }}
+          >
+            <Link
+              href={`/studio?model=${encodeURIComponent(a.id)}`}
+              style={{ display: 'block', color: 'inherit', textDecoration: 'none' }}
+            >
               {a.render ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
                 <img
                   src={a.render}
                   alt={`${a.car ?? a.id} ${a.years ?? ''}`}

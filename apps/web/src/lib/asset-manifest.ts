@@ -224,9 +224,7 @@ export function lodFor(asset: VehicleAsset, level: 0 | 1 | 2): AssetLod {
   const pool = usable.length ? usable : asset.lods;
   const exact = pool.find((l) => l.level === level);
   if (exact) return exact;
-  const sorted = [...pool].sort(
-    (a, b) => Math.abs(a.level - level) - Math.abs(b.level - level),
-  );
+  const sorted = [...pool].sort((a, b) => Math.abs(a.level - level) - Math.abs(b.level - level));
   return sorted[0];
 }
 

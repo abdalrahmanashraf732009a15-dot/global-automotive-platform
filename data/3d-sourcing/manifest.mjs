@@ -6,22 +6,36 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 const ROOT = '/home/sandbox/work/3d';
-const BASE_URL = process.env.CATALOGUE_BASE_URL || 'https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/';
+const BASE_URL =
+  process.env.CATALOGUE_BASE_URL ||
+  'https://huggingface.co/datasets/vision-3d/catalogue/resolve/main/models/';
 // renders sit beside models/ in the same dataset repo
-const RENDERS_BASE_URL = process.env.CATALOGUE_RENDERS_URL || BASE_URL.replace(/models\/$/, 'renders/');
+const RENDERS_BASE_URL =
+  process.env.CATALOGUE_RENDERS_URL || BASE_URL.replace(/models\/$/, 'renders/');
 const state = JSON.parse(fs.readFileSync(path.join(ROOT, 'state.json'), 'utf8'));
 
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const LICENCE = {
-  'CC0 Public Domain': { url: 'https://creativecommons.org/publicdomain/zero/1.0/', attributionRequired: false },
-  'CC Attribution': { url: 'https://creativecommons.org/licenses/by/4.0/', attributionRequired: true },
-  'CC Attribution-ShareAlike': { url: 'https://creativecommons.org/licenses/by-sa/4.0/', attributionRequired: true },
+  'CC0 Public Domain': {
+    url: 'https://creativecommons.org/publicdomain/zero/1.0/',
+    attributionRequired: false,
+  },
+  'CC Attribution': {
+    url: 'https://creativecommons.org/licenses/by/4.0/',
+    attributionRequired: true,
+  },
+  'CC Attribution-ShareAlike': {
+    url: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    attributionRequired: true,
+  },
 };
 
 // geometry (nodes, bounds, anchors, primitives) comes from the studio's own generator so the
 // runtime contract is the studio's, not a second one invented here.
 const geomPath = path.join(ROOT, 'stage/public/models/asset_manifest.json');
-const geom = fs.existsSync(geomPath) ? JSON.parse(fs.readFileSync(geomPath, 'utf8')) : { assets: [] };
+const geom = fs.existsSync(geomPath)
+  ? JSON.parse(fs.readFileSync(geomPath, 'utf8'))
+  : { assets: [] };
 const geomById = new Map(geom.assets.map((a) => [a.id, a]));
 
 const assets = [];
@@ -29,7 +43,12 @@ for (const m of Object.values(state.models)) {
   if (m.status !== 'accepted' || !m.lods) continue;
   const c = m.chosen;
   const lic = LICENCE[c.licence] || { url: '', attributionRequired: true };
-  const short = c.licence === 'CC0 Public Domain' ? 'CC0-1.0' : c.licence === 'CC Attribution-ShareAlike' ? 'CC-BY-SA-4.0' : 'CC-BY-4.0';
+  const short =
+    c.licence === 'CC0 Public Domain'
+      ? 'CC0-1.0'
+      : c.licence === 'CC Attribution-ShareAlike'
+        ? 'CC-BY-SA-4.0'
+        : 'CC-BY-4.0';
   const g = geomById.get(m.id);
   const geomLods = g ? g.lods : [];
   const lods = (m.lods || []).map((l) => {
@@ -72,7 +91,16 @@ for (const m of Object.values(state.models)) {
     sha256: c.sha256,
     full: m.full || null,
     attribution: `"${c.name}" (${c.url}) by ${c.author || 'unknown'}, licensed ${c.licence} (${lic.url}). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).`,
-    source: { provider: 'Sketchfab', uid: c.uid, url: c.url, author: c.author, name: c.name, bytes: c.size, triangles: c.tris, retrievedAt: new Date().toISOString().slice(0, 10) },
+    source: {
+      provider: 'Sketchfab',
+      uid: c.uid,
+      url: c.url,
+      author: c.author,
+      name: c.name,
+      bytes: c.size,
+      triangles: c.tris,
+      retrievedAt: new Date().toISOString().slice(0, 10),
+    },
     lods,
   });
 }
@@ -92,4 +120,9 @@ const manifest = {
   assets,
 };
 fs.writeFileSync(path.join(ROOT, 'catalogue-manifest.json'), JSON.stringify(manifest, null, 1));
-console.log(JSON.stringify({ assets: assets.length, withLods: assets.filter((a) => a.lods.length === 3).length }));
+console.log(
+  JSON.stringify({
+    assets: assets.length,
+    withLods: assets.filter((a) => a.lods.length === 3).length,
+  }),
+);

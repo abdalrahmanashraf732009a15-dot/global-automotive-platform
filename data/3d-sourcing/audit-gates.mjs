@@ -4,9 +4,13 @@
 import fs from 'node:fs';
 import { stockVerdict, realismVerdict } from '/tmp/gates/scripts/models/gate.mjs';
 
-const TOKEN = fs.readFileSync('/home/sandbox/.vault/sketchfab-api-token-8b1d5d/password', 'utf8').trim();
+const TOKEN = fs
+  .readFileSync('/home/sandbox/.vault/sketchfab-api-token-8b1d5d/password', 'utf8')
+  .trim();
 const state = JSON.parse(fs.readFileSync('state.json', 'utf8'));
-const acc = Object.values(state.models).filter((m) => m.status === 'accepted' || (m.chosen && m.id === 'lamborghini-countach--old'));
+const acc = Object.values(state.models).filter(
+  (m) => m.status === 'accepted' || (m.chosen && m.id === 'lamborghini-countach--old'),
+);
 
 function glbFacts(file) {
   const buf = fs.readFileSync(file);
@@ -34,35 +38,68 @@ const rows = [];
 let i = 0;
 const queue = [...acc];
 async function worker() {
-    while (queue.length) {
+  while (queue.length) {
     const m = queue.shift();
     i++;
     const uid = m.chosen.uid;
     let meta = { title: m.chosen.name, tags: [] };
     try {
-    const r = await fetch(`https://api.sketchfab.com/v3/models/${uid}`, { headers: { Authorization: `Token ${TOKEN}` } });
-    if (r.ok) {
-      const j = await r.json();
-      meta = { title: j.name || m.chosen.name, tags: Array.isArray(j.tags) ? j.tags.map((t) => t.name || t) : [] };
+      const r = await fetch(`https://api.sketchfab.com/v3/models/${uid}`, {
+        headers: { Authorization: `Token ${TOKEN}` },
+      });
+      if (r.ok) {
+        const j = await r.json();
+        meta = {
+          title: j.name || m.chosen.name,
+          tags: Array.isArray(j.tags) ? j.tags.map((t) => t.name || t) : [],
+        };
+      }
+    } catch (e) {
+      /* keep the local title */
     }
-    } catch (e) { /* keep the local title */ }
     const file = `glb/keep/${uid}.glb`;
     const ins = fs.existsSync(file) ? glbFacts(file) : { ok: false, error: 'file missing' };
     const stock = stockVerdict(meta, ins);
     const real = realismVerdict(meta, ins);
     rows.push({
-      slot: m.id, car: m.car, name: meta.title, tags: meta.tags,
+      slot: m.id,
+      car: m.car,
+      name: meta.title,
+      tags: meta.tags,
       triangles: ins.triangles ?? null,
-      stock, realism: real,
+      stock,
+      realism: real,
       pass: stock.ok && real.ok,
     });
     if (i % 20 === 0) process.stderr.write(`${i}/${acc.length}\n`);
-    }
+  }
 }
 await Promise.all([worker(), worker(), worker(), worker(), worker()]);
 fs.writeFileSync('gates.json', JSON.stringify(rows, null, 1));
 const failed = rows.filter((r) => !r.pass);
-const L = ['# بوابات #242 على الـ113', '', `| العربية | الموديل | stock | realistic |`, '| --- | --- | --- | --- |'];
-for (const r of rows) L.push(`| ${r.car} (${r.slot}) | ${r.name} | ${r.stock.ok ? '✅' : '❌ ' + r.stock.reason} | ${r.realism.ok ? '✅' : '❌ ' + r.realism.reason} |`);
+const L = [
+  '# بوابات #242 على الـ113',
+  '',
+  `| العربية | الموديل | stock | realistic |`,
+  '| --- | --- | --- | --- |',
+];
+for (const r of rows)
+  L.push(
+    `| ${r.car} (${r.slot}) | ${r.name} | ${r.stock.ok ? '✅' : '❌ ' + r.stock.reason} | ${r.realism.ok ? '✅' : '❌ ' + r.realism.reason} |`,
+  );
 fs.writeFileSync('gates-table.md', L.join('\n') + '\n');
-console.log(JSON.stringify({ total: rows.length, pass: rows.length - failed.length, failed: failed.map((f) => ({ slot: f.slot, stock: f.stock.reason, realism: f.realism.reason })) }, null, 1));
+console.log(
+  JSON.stringify(
+    {
+      total: rows.length,
+      pass: rows.length - failed.length,
+      failed: failed.map((f) => ({
+        slot: f.slot,
+        stock: f.stock.reason,
+        realism: f.realism.reason,
+      })),
+    },
+    null,
+    1,
+  ),
+);

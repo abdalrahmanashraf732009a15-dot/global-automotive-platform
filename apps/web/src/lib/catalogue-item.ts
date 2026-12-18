@@ -48,7 +48,10 @@ export function toCatalogueItem(v: VehicleSummary, display: DisplayState): Catal
     trim: v.trim,
     year: v.year,
     bodyStyle: v.bodyStyle,
-    segment: null,
+    /* The record's own classification (0038 fills it, the API returns it). The
+       catalogue grid's category tabs read it: with a hardcoded null the sports and
+       luxury tabs matched nothing, which is the bug order 062's follow-up named. */
+    segment: v.segment ?? null,
     fuelType: v.fuelType ?? null,
     transmission: v.transmissionType ?? null,
     image: v.imageKey ?? null,

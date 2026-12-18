@@ -24,6 +24,7 @@ import {
   searchVehicles,
   type VehicleSummary,
 } from '../src/lib/catalog';
+import { toCatalogueItem } from '../src/lib/catalogue-item';
 
 const SRC = fileURLToPath(new URL('../src', import.meta.url));
 /** The snapshot itself, kept in the repository for the record. It is data, not a
@@ -90,6 +91,16 @@ test('the figures the catalogue carried reach the API, per field', async () => {
 
 test('an unknown id returns null', async () => {
   assert.equal(await getVehicleById(randomUUID()), null);
+});
+
+test('a catalogue card carries the segment the record holds', async () => {
+  /* Order 062's follow-up: toCatalogueItem hardcoded segment to null, so the grid's
+     sports and luxury tabs matched nothing while the API was returning the value. */
+  const vehicles = await getAllVehicles();
+  const withSegment = vehicles.find((v) => v.segment);
+  assert.ok(withSegment, 'no vehicle carries a segment, so the category tabs cannot work');
+  const card = toCatalogueItem(withSegment, {});
+  assert.equal(card.segment, withSegment.segment, 'the card drops the segment the record holds');
 });
 
 test('a search returns results', async () => {

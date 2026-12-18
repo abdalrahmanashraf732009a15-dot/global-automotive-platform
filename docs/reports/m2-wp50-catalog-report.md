@@ -97,6 +97,10 @@ Order 062 sent it back, and the fix is data, not wording:
 - **The pages print them again**: the car page's seats, doors and top-speed rows
   and tile, the home band's engine chip, and the markets category control, which
   now lists the segments the catalogue holds.
+- **The card mapper carries the segment** (`toCatalogueItem`): it hardcoded
+  `segment: null`, so the catalogue grid's sports and luxury tabs matched nothing
+  while the API was returning the value. The follow-up on order 062 named it, and
+  `catalog.test.ts` now fails if a card drops the segment its record holds.
 - **The web build job imports the catalogue** (`pnpm db:import:catalogue`) after
   seeding, so the API under test carries the real catalogue rather than the five
   curated seed cars, and `catalog.test.ts` fails if the figures or the segment are

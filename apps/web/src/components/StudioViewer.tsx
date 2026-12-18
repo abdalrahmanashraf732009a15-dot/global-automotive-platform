@@ -35,12 +35,18 @@ type Paint = {
   ccRough: number;
 };
 // 6 paints: 4 gloss, 1 metallic, 1 matte. Applied to every material materialRole() calls paint.
+/* A catalogue car is a decimated mesh: its panels are large flat facets, and a
+   mirror-like clearcoat turns each facet into a hard white highlight that reads as
+   unpainted bodywork. The clearcoat is kept (paint should look like paint) but
+   softened, and the environment reflection is dialled back, so a facet reflects a
+   gradient instead of a white block. */
+const PAINT_ENV = 0.45;
 const PAINTS: Paint[] = [
-  { key: 'red', color: '#B00020', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
-  { key: 'blue', color: '#144EA6', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
-  { key: 'yellow', color: '#E0A800', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
-  { key: 'green', color: '#0E5A34', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
-  { key: 'silver', color: '#C8C8CC', metal: 1.0, rough: 0.3, cc: 0.6, ccRough: 0.15 },
+  { key: 'red', color: '#B00020', metal: 0.1, rough: 0.42, cc: 0.5, ccRough: 0.2 },
+  { key: 'blue', color: '#144EA6', metal: 0.1, rough: 0.42, cc: 0.5, ccRough: 0.2 },
+  { key: 'yellow', color: '#E0A800', metal: 0.1, rough: 0.42, cc: 0.5, ccRough: 0.2 },
+  { key: 'green', color: '#0E5A34', metal: 0.1, rough: 0.42, cc: 0.5, ccRough: 0.2 },
+  { key: 'silver', color: '#C8C8CC', metal: 1.0, rough: 0.36, cc: 0.4, ccRough: 0.22 },
   { key: 'matte', color: '#151517', metal: 0.0, rough: 0.85, cc: 0, ccRough: 0.5 },
 ];
 
@@ -80,8 +86,12 @@ export function materialRole(mat: import('three').Material): MaterialRole {
   if (std.map) return 'paint';
   const c = std.color;
   if (!c) return 'skip';
+  /* Only near-black is excluded, and that is the tyre/seal case. A light surface is
+     NOT a reason to skip: white bodywork is paint too, and the X5 exports a panel
+     material literally named WHITE that stayed white on a red car until this bound
+     went away. Lamps are already excluded by name, above. */
   const luma = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
-  return luma >= 0.02 && luma <= 0.9 ? 'paint' : 'skip';
+  return luma >= 0.02 ? 'paint' : 'skip';
 }
 
 // Textures a material can hold; dispose() on a material does NOT free them.
@@ -821,6 +831,8 @@ export default function StudioViewer({ labels }: Props) {
           THREE,
           car,
           scene,
+          camera: R.current.camera,
+          renderer: R.current.renderer,
           paintMats: R.current.paintMats,
         };
       }
@@ -846,6 +858,7 @@ export default function StudioViewer({ labels }: Props) {
       m.roughness = p.rough;
       m.clearcoat = p.cc;
       m.clearcoatRoughness = p.ccRough;
+      m.envMapIntensity = PAINT_ENV;
       m.needsUpdate = true;
     }
   }, [paint, busy]);

@@ -118,7 +118,6 @@ describe('the catalogue on disk', () => {
 
 describe('the rules bite', () => {
   const catalogue = loadCatalogue();
-  const nissan = catalogue.registry.sources.find((s) => s.id === 'nissan-eg')!;
 
   /** One brand file around a single row, so a failure names exactly one rule. */
   function withRow(row: Partial<ModelRow>, brand = 'Nissan'): Catalogue {

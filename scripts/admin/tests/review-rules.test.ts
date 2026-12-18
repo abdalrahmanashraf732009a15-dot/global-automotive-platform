@@ -20,12 +20,6 @@ import {
   type ModelRow,
 } from '../review-rules.js';
 
-const SNAPSHOT = `
--
-Corolla
-Toyota Corolla 2026
--`;
-
 function catalogue(): CatalogueInput {
   return {
     sources: new Map([

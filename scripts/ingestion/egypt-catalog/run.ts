@@ -42,7 +42,6 @@ import {
 } from './agent-scraper.js';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
-const DATA = join(ROOT, 'data', 'egypt');
 const CACHE = join(ROOT, '.cache', 'egypt-catalog');
 
 export const RETRIEVED_AT = '2026-12-16';

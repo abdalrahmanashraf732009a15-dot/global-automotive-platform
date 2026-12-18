@@ -66,6 +66,7 @@ export interface AssetLicenses {
   created_at: Generated<Timestamp>;
   evidence_media_asset_id: string | null;
   id: Generated<string>;
+  license_scope: Generated<string>;
   license_type: string;
   modification_allowed: boolean | null;
   notes: string | null;

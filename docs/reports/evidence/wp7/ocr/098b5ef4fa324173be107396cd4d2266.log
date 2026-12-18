@@ -1,0 +1,11 @@
+image: 098b5ef4fa324173be107396cd4d2266
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '~\n\n—\n\noT\n\nSS\n\nSS\n\nSts\n\nBe'
+attempt region=full scale=1.00 psm=6 -> "/ ff a <\nen — Lf / —_— ~ ,\nfi |\n' y\n2 \\ . | | i\nORS es = '\neS My\n> >.\nSen i\na =< aN 7 |\n<a — _ Za"
+attempt region=bottom-band scale=1.00 psm=11 -> 'ow\n\n>) er ae\n\nSa\n\nWY,\n\n=\n\nx\n\nSer\n\n=\n\n———\n\nj |'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'SY y wl\naN\n: QS Se\nSE ; < —— = . S|\nSS'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: "~\n\n—\n\noT\n\nSS\n\nSS\n\nSts\n\nBe / ff a <\nen — Lf / —_— ~ ,\nfi |\n' y\n2 \\ . | | i\nORS es = '\neS My\n> >.\nSen i\na =< aN 7 |\n<a — _ Za ow\n\n>) er ae\n\nSa\n\nWY,\n\n=\n\nx\n\nSer\n\n=\n\n———\n\nj | SY y wl\naN\n: QS Se\nSE ; < —— = . S|\nSS"
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 0.79)

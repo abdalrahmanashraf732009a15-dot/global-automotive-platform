@@ -1,0 +1,307 @@
+# optimize_glb.py — test_sport_001 (all three LODs)
+# command: blender --background --python scripts/3d/optimize_glb.py -- apps/web/public/models/test_sport_001.<lod>.glb /tmp/out/test_sport_001.<lod>-optimized.glb
+# blender: Blender 5.3.1
+# date: 2026-12-13T13:10:21Z
+
+===== test_sport_001.high =====
+15:10:22 | INFO: Data are loaded, start creating Blender stuff
+15:10:22 | INFO: Blender create Mesh node body
+15:10:22 | INFO: Blender create Mesh node glass
+15:10:22 | INFO: Blender create Mesh node details
+15:10:22 | INFO: Blender create Mesh node interior
+15:10:22 | INFO: Blender create Mesh node wheel_anchor_fl
+15:10:22 | INFO: glTF import finished in 0.01s
+INFO Draco is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_meshopt_bridge.so
+15:10:22 | INFO: Starting glTF 2.0 export
+15:10:22 | INFO: Extracting primitive: body.001
+15:10:22 | INFO: Primitives created: 1
+15:10:22 | INFO: Extracting primitive: details.001
+15:10:22 | INFO: Primitives created: 1
+15:10:22 | INFO: Extracting primitive: glass.001
+15:10:22 | INFO: Primitives created: 1
+15:10:22 | INFO: Extracting primitive: interior.001
+15:10:22 | INFO: Primitives created: 1
+15:10:22 | INFO: Extracting primitive: wheel_anchor_fl.001
+15:10:22 | INFO: Primitives created: 2
+15:10:22 | INFO: Extracting primitive: wheel_anchor_fl.002
+15:10:22 | INFO: Primitives created: 2
+15:10:22 | INFO: Extracting primitive: wheel_anchor_fl.003
+15:10:22 | INFO: Primitives created: 2
+15:10:22 | INFO: Extracting primitive: wheel_anchor_fl.004
+15:10:22 | INFO: Primitives created: 2
+15:10:22 | INFO: Draco encoder: Encoding mesh body.
+15:10:22 | INFO: Draco encoder: Encoding mesh details.
+15:10:22 | INFO: Draco encoder: Encoding mesh glass.
+15:10:22 | INFO: Draco encoder: Encoding mesh interior.
+15:10:22 | INFO: Draco encoder: Encoding mesh wheel_anchor_fl.
+15:10:22 | INFO: Draco encoder: Encoding mesh wheel_anchor_fr.
+15:10:22 | INFO: Draco encoder: Encoding mesh wheel_anchor_rl.
+15:10:22 | INFO: Draco encoder: Encoding mesh wheel_anchor_rr.
+15:10:22 | INFO: Finished glTF 2.0 export in 0.030885696411132812 s
+
+15:10:22 | INFO: Data are loaded, start creating Blender stuff
+15:10:22 | INFO: Blender create Mesh node body.001
+15:10:22 | INFO: Draco Decoder: Decode primitive body.001
+15:10:22 | INFO: Blender create Mesh node details.001
+15:10:22 | INFO: Draco Decoder: Decode primitive details.001
+15:10:22 | INFO: Blender create Mesh node glass.001
+15:10:22 | INFO: Draco Decoder: Decode primitive glass.001
+15:10:22 | INFO: Blender create Mesh node interior.001
+15:10:22 | INFO: Draco Decoder: Decode primitive interior.001
+15:10:22 | INFO: Blender create Mesh node wheel_anchor_fl.001
+15:10:22 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.001
+15:10:22 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.001
+15:10:22 | INFO: Blender create Mesh node wheel_anchor_fl.002
+15:10:22 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.002
+15:10:22 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.002
+15:10:22 | INFO: Blender create Mesh node wheel_anchor_fl.003
+15:10:22 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.003
+15:10:22 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.003
+15:10:22 | INFO: Blender create Mesh node wheel_anchor_fl.004
+15:10:22 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.004
+15:10:22 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.004
+15:10:22 | INFO: glTF import finished in 0.02s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 218 vertices, 960 indices, raw size: 7152, encoded size: 1697, compression ratio: 4.21
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 10 vertices, 36 indices, raw size: 312, encoded size: 186, compression ratio: 1.68
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 123 vertices, 480 indices, raw size: 3912, encoded size: 1048, compression ratio: 3.73
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 25 vertices, 90 indices, raw size: 780, encoded size: 307, compression ratio: 2.54
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 32 vertices, 180 indices, raw size: 1128, encoded size: 375, compression ratio: 3.01
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 28 vertices, 156 indices, raw size: 984, encoded size: 345, compression ratio: 2.85
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 32 vertices, 180 indices, raw size: 1128, encoded size: 375, compression ratio: 3.01
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 28 vertices, 156 indices, raw size: 984, encoded size: 345, compression ratio: 2.85
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 32 vertices, 180 indices, raw size: 1128, encoded size: 375, compression ratio: 3.01
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 28 vertices, 156 indices, raw size: 984, encoded size: 345, compression ratio: 2.85
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 32 vertices, 180 indices, raw size: 1128, encoded size: 375, compression ratio: 3.01
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 28 vertices, 156 indices, raw size: 984, encoded size: 345, compression ratio: 2.85
+DracoDecoder | Decoded 218 vertices, 960 indices
+DracoDecoder | Decoded 10 vertices, 36 indices
+DracoDecoder | Decoded 123 vertices, 480 indices
+DracoDecoder | Decoded 25 vertices, 90 indices
+DracoDecoder | Decoded 32 vertices, 180 indices
+DracoDecoder | Decoded 28 vertices, 156 indices
+DracoDecoder | Decoded 32 vertices, 180 indices
+DracoDecoder | Decoded 28 vertices, 156 indices
+DracoDecoder | Decoded 32 vertices, 180 indices
+DracoDecoder | Decoded 28 vertices, 156 indices
+DracoDecoder | Decoded 32 vertices, 180 indices
+DracoDecoder | Decoded 28 vertices, 156 indices
+optimize_glb: test_sport_001.high.glb 13944 -> 14932 bytes (-7.09% smaller), tris 1940 -> 970, Blender 5.3.1
+optimize_glb: images source=0 identical=0 restored=0 unmapped=0
+OPTIMIZE_RESULT {"blender": "5.3.1", "bytes_after": 14932, "bytes_before": 13944, "bytes_saved": -988, "decimate_ratio": 0.5, "draco_level": 6, "images": {"images_identical": 0, "images_restored": 0, "images_unmapped": 0, "source_images": 0}, "input": "apps/web/public/models/test_sport_001.high.glb", "mesh_objects": 8, "output": "/tmp/out/test_sport_001.high-optimized.glb", "saved_pct": -7.09, "skipped": [], "triangles_after": 970, "triangles_before": 1940, "verification": {"images": 0, "materials": 6, "mesh_objects": 8, "triangles": 970}}
+# exit=0
+
+===== test_sport_001.medium =====
+15:10:22 | INFO: Data are loaded, start creating Blender stuff
+15:10:22 | INFO: Blender create Mesh node body
+15:10:23 | INFO: Blender create Mesh node glass
+15:10:23 | INFO: Blender create Mesh node details
+15:10:23 | INFO: Blender create Mesh node interior
+15:10:23 | INFO: Blender create Mesh node wheel_anchor_fl
+15:10:23 | INFO: glTF import finished in 0.01s
+INFO Draco is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_meshopt_bridge.so
+15:10:23 | INFO: Starting glTF 2.0 export
+15:10:23 | INFO: Extracting primitive: body.001
+15:10:23 | INFO: Primitives created: 1
+15:10:23 | INFO: Extracting primitive: details.001
+15:10:23 | INFO: Primitives created: 1
+15:10:23 | INFO: Extracting primitive: glass.001
+15:10:23 | INFO: Primitives created: 1
+15:10:23 | INFO: Extracting primitive: interior.001
+15:10:23 | INFO: Primitives created: 1
+15:10:23 | INFO: Extracting primitive: wheel_anchor_fl.001
+15:10:23 | INFO: Primitives created: 2
+15:10:23 | INFO: Extracting primitive: wheel_anchor_fl.002
+15:10:23 | INFO: Primitives created: 2
+15:10:23 | INFO: Extracting primitive: wheel_anchor_fl.003
+15:10:23 | INFO: Primitives created: 2
+15:10:23 | INFO: Extracting primitive: wheel_anchor_fl.004
+15:10:23 | INFO: Primitives created: 2
+15:10:23 | INFO: Draco encoder: Encoding mesh body.
+15:10:23 | INFO: Draco encoder: Encoding mesh details.
+15:10:23 | INFO: Draco encoder: Encoding mesh glass.
+15:10:23 | INFO: Draco encoder: Encoding mesh interior.
+15:10:23 | INFO: Draco encoder: Encoding mesh wheel_anchor_fl.
+15:10:23 | INFO: Draco encoder: Encoding mesh wheel_anchor_fr.
+15:10:23 | INFO: Draco encoder: Encoding mesh wheel_anchor_rl.
+15:10:23 | INFO: Draco encoder: Encoding mesh wheel_anchor_rr.
+15:10:23 | INFO: Finished glTF 2.0 export in 0.029596805572509766 s
+
+15:10:23 | INFO: Data are loaded, start creating Blender stuff
+15:10:23 | INFO: Blender create Mesh node body.001
+15:10:23 | INFO: Draco Decoder: Decode primitive body.001
+15:10:23 | INFO: Blender create Mesh node details.001
+15:10:23 | INFO: Draco Decoder: Decode primitive details.001
+15:10:23 | INFO: Blender create Mesh node glass.001
+15:10:23 | INFO: Draco Decoder: Decode primitive glass.001
+15:10:23 | INFO: Blender create Mesh node interior.001
+15:10:23 | INFO: Draco Decoder: Decode primitive interior.001
+15:10:23 | INFO: Blender create Mesh node wheel_anchor_fl.001
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.001
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.001
+15:10:23 | INFO: Blender create Mesh node wheel_anchor_fl.002
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.002
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.002
+15:10:23 | INFO: Blender create Mesh node wheel_anchor_fl.003
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.003
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.003
+15:10:23 | INFO: Blender create Mesh node wheel_anchor_fl.004
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.004
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.004
+15:10:23 | INFO: glTF import finished in 0.02s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 119 vertices, 480 indices, raw size: 3816, encoded size: 1045, compression ratio: 3.65
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 10 vertices, 36 indices, raw size: 312, encoded size: 186, compression ratio: 1.68
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 59 vertices, 240 indices, raw size: 1896, encoded size: 578, compression ratio: 3.28
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 25 vertices, 90 indices, raw size: 780, encoded size: 307, compression ratio: 2.54
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 20 vertices, 108 indices, raw size: 696, encoded size: 279, compression ratio: 2.49
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 20 vertices, 108 indices, raw size: 696, encoded size: 280, compression ratio: 2.49
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 20 vertices, 108 indices, raw size: 696, encoded size: 279, compression ratio: 2.49
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 20 vertices, 108 indices, raw size: 696, encoded size: 280, compression ratio: 2.49
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 20 vertices, 108 indices, raw size: 696, encoded size: 279, compression ratio: 2.49
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 20 vertices, 108 indices, raw size: 696, encoded size: 280, compression ratio: 2.49
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 20 vertices, 108 indices, raw size: 696, encoded size: 279, compression ratio: 2.49
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 20 vertices, 108 indices, raw size: 696, encoded size: 280, compression ratio: 2.49
+DracoDecoder | Decoded 119 vertices, 480 indices
+DracoDecoder | Decoded 10 vertices, 36 indices
+DracoDecoder | Decoded 59 vertices, 240 indices
+DracoDecoder | Decoded 25 vertices, 90 indices
+DracoDecoder | Decoded 20 vertices, 108 indices
+DracoDecoder | Decoded 20 vertices, 108 indices
+DracoDecoder | Decoded 20 vertices, 108 indices
+DracoDecoder | Decoded 20 vertices, 108 indices
+DracoDecoder | Decoded 20 vertices, 108 indices
+DracoDecoder | Decoded 20 vertices, 108 indices
+DracoDecoder | Decoded 20 vertices, 108 indices
+DracoDecoder | Decoded 20 vertices, 108 indices
+optimize_glb: test_sport_001.medium.glb 11668 -> 13152 bytes (-12.72% smaller), tris 1140 -> 570, Blender 5.3.1
+optimize_glb: images source=0 identical=0 restored=0 unmapped=0
+OPTIMIZE_RESULT {"blender": "5.3.1", "bytes_after": 13152, "bytes_before": 11668, "bytes_saved": -1484, "decimate_ratio": 0.5, "draco_level": 6, "images": {"images_identical": 0, "images_restored": 0, "images_unmapped": 0, "source_images": 0}, "input": "apps/web/public/models/test_sport_001.medium.glb", "mesh_objects": 8, "output": "/tmp/out/test_sport_001.medium-optimized.glb", "saved_pct": -12.72, "skipped": [], "triangles_after": 570, "triangles_before": 1140, "verification": {"images": 0, "materials": 6, "mesh_objects": 8, "triangles": 570}}
+# exit=0
+
+===== test_sport_001.low =====
+15:10:23 | INFO: Data are loaded, start creating Blender stuff
+15:10:23 | INFO: Blender create Mesh node body
+15:10:23 | INFO: Blender create Mesh node glass
+15:10:23 | INFO: Blender create Mesh node details
+15:10:23 | INFO: Blender create Mesh node interior
+15:10:23 | INFO: Blender create Mesh node wheel_anchor_fl
+15:10:23 | INFO: glTF import finished in 0.01s
+INFO Draco is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /tmp/blender/blender-5.3.1-linux-x64/lib/libbf_intern_meshopt_bridge.so
+15:10:23 | INFO: Starting glTF 2.0 export
+15:10:23 | INFO: Extracting primitive: body.001
+15:10:23 | INFO: Primitives created: 1
+15:10:23 | INFO: Extracting primitive: details.001
+15:10:23 | INFO: Primitives created: 1
+15:10:23 | INFO: Extracting primitive: glass.001
+15:10:23 | INFO: Primitives created: 1
+15:10:23 | INFO: Extracting primitive: interior.001
+15:10:23 | INFO: Primitives created: 1
+15:10:23 | INFO: Extracting primitive: wheel_anchor_fl.001
+15:10:23 | INFO: Primitives created: 2
+15:10:23 | INFO: Extracting primitive: wheel_anchor_fl.002
+15:10:23 | INFO: Primitives created: 2
+15:10:23 | INFO: Extracting primitive: wheel_anchor_fl.003
+15:10:23 | INFO: Primitives created: 2
+15:10:23 | INFO: Extracting primitive: wheel_anchor_fl.004
+15:10:23 | INFO: Primitives created: 2
+15:10:23 | INFO: Draco encoder: Encoding mesh body.
+15:10:23 | INFO: Draco encoder: Encoding mesh details.
+15:10:23 | INFO: Draco encoder: Encoding mesh glass.
+15:10:23 | INFO: Draco encoder: Encoding mesh interior.
+15:10:23 | INFO: Draco encoder: Encoding mesh wheel_anchor_fl.
+15:10:23 | INFO: Draco encoder: Encoding mesh wheel_anchor_fr.
+15:10:23 | INFO: Draco encoder: Encoding mesh wheel_anchor_rl.
+15:10:23 | INFO: Draco encoder: Encoding mesh wheel_anchor_rr.
+15:10:23 | INFO: Finished glTF 2.0 export in 0.03418087959289551 s
+
+15:10:23 | INFO: Data are loaded, start creating Blender stuff
+15:10:23 | INFO: Blender create Mesh node body.001
+15:10:23 | INFO: Draco Decoder: Decode primitive body.001
+15:10:23 | INFO: Blender create Mesh node details.001
+15:10:23 | INFO: Draco Decoder: Decode primitive details.001
+15:10:23 | INFO: Blender create Mesh node glass.001
+15:10:23 | INFO: Draco Decoder: Decode primitive glass.001
+15:10:23 | INFO: Blender create Mesh node interior.001
+15:10:23 | INFO: Draco Decoder: Decode primitive interior.001
+15:10:23 | INFO: Blender create Mesh node wheel_anchor_fl.001
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.001
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.001
+15:10:23 | INFO: Blender create Mesh node wheel_anchor_fl.002
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.002
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.002
+15:10:23 | INFO: Blender create Mesh node wheel_anchor_fl.003
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.003
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.003
+15:10:23 | INFO: Blender create Mesh node wheel_anchor_fl.004
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.004
+15:10:23 | INFO: Draco Decoder: Decode primitive wheel_anchor_fl.004
+15:10:23 | INFO: glTF import finished in 0.01s
+Blender 5.3.1 (hash 6dba84d904e6 built 2026-12-08 01:31:17)
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 55 vertices, 240 indices, raw size: 1800, encoded size: 546, compression ratio: 3.30
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 10 vertices, 36 indices, raw size: 312, encoded size: 186, compression ratio: 1.68
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 32 vertices, 120 indices, raw size: 1008, encoded size: 380, compression ratio: 2.65
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 25 vertices, 90 indices, raw size: 780, encoded size: 307, compression ratio: 2.54
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 12 vertices, 60 indices, raw size: 408, encoded size: 209, compression ratio: 1.95
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 12 vertices, 60 indices, raw size: 408, encoded size: 211, compression ratio: 1.93
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 12 vertices, 60 indices, raw size: 408, encoded size: 209, compression ratio: 1.95
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 12 vertices, 60 indices, raw size: 408, encoded size: 211, compression ratio: 1.93
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 12 vertices, 60 indices, raw size: 408, encoded size: 209, compression ratio: 1.95
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 12 vertices, 60 indices, raw size: 408, encoded size: 211, compression ratio: 1.93
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 12 vertices, 60 indices, raw size: 408, encoded size: 209, compression ratio: 1.95
+DracoEncoder | Preserve triangle order: no
+DracoEncoder | Encoded 12 vertices, 60 indices, raw size: 408, encoded size: 211, compression ratio: 1.93
+DracoDecoder | Decoded 55 vertices, 240 indices
+DracoDecoder | Decoded 10 vertices, 36 indices
+DracoDecoder | Decoded 32 vertices, 120 indices
+DracoDecoder | Decoded 25 vertices, 90 indices
+DracoDecoder | Decoded 12 vertices, 60 indices
+DracoDecoder | Decoded 12 vertices, 60 indices
+DracoDecoder | Decoded 12 vertices, 60 indices
+DracoDecoder | Decoded 12 vertices, 60 indices
+DracoDecoder | Decoded 12 vertices, 60 indices
+DracoDecoder | Decoded 12 vertices, 60 indices
+DracoDecoder | Decoded 12 vertices, 60 indices
+DracoDecoder | Decoded 12 vertices, 60 indices
+optimize_glb: test_sport_001.low.glb 10360 -> 11900 bytes (-14.86% smaller), tris 644 -> 322, Blender 5.3.1
+optimize_glb: images source=0 identical=0 restored=0 unmapped=0
+OPTIMIZE_RESULT {"blender": "5.3.1", "bytes_after": 11900, "bytes_before": 10360, "bytes_saved": -1540, "decimate_ratio": 0.5, "draco_level": 6, "images": {"images_identical": 0, "images_restored": 0, "images_unmapped": 0, "source_images": 0}, "input": "apps/web/public/models/test_sport_001.low.glb", "mesh_objects": 8, "output": "/tmp/out/test_sport_001.low-optimized.glb", "saved_pct": -14.86, "skipped": [], "triangles_after": 322, "triangles_before": 644, "verification": {"images": 0, "materials": 6, "mesh_objects": 8, "triangles": 322}}
+# exit=0

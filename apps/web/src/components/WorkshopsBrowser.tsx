@@ -8,7 +8,6 @@ import {
   PAGE_SIZE,
   PRESENT_SERVICES,
   citiesOf,
-  countriesOf,
   type ServiceKey,
   type Workshop,
 } from '@/lib/workshops';
@@ -30,7 +29,13 @@ function pageWindow(current: number, pages: number): number[] {
 
 export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
   const t = useTranslations('pages.workshops');
-  const [country, setCountry] = useState('');
+  /* A country's name is a message, not a column: the rows carry the ISO code the
+     source states, and the label beside it is written in the visitor's language.
+     There is no country filter: the site publishes Egypt only (order 060 WP55), so
+     a picker over a list of one country narrows nothing and offers a choice that
+     does not exist. */
+  const countryNames = useTranslations('country');
+  const countryName = (code: string) => (countryNames.has(code) ? countryNames(code) : code);
   const [city, setCity] = useState('');
   const [brand, setBrand] = useState('');
   const [query, setQuery] = useState('');
@@ -38,13 +43,11 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
   const [page, setPage] = useState(1);
   const [mapNote, setMapNote] = useState(false);
 
-  const countries = useMemo(() => countriesOf(workshops), [workshops]);
   const cities = useMemo(() => citiesOf(workshops), [workshops]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return workshops.filter((w) => {
-      if (country && w.country !== country) return false;
       if (city && w.city !== city) return false;
       if (brand && w.brand !== brand) return false;
       if (services.length && !services.every((s) => w.services.includes(s))) return false;
@@ -64,14 +67,13 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
       }
       return true;
     });
-  }, [workshops, country, city, brand, query, services]);
+  }, [workshops, city, brand, query, services]);
 
   const pages = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const current = Math.min(page, pages);
   const visible = results.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
 
   const reset = () => {
-    setCountry('');
     setCity('');
     setBrand('');
     setQuery('');
@@ -88,23 +90,6 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
           setPage(1);
         }}
       >
-        <label className="ws-field">
-          <span>{t('country')}</span>
-          <select
-            value={country}
-            onChange={(e) => {
-              setCountry(e.target.value);
-              setPage(1);
-            }}
-          >
-            <option value="">{t('anyCountry')}</option>
-            {countries.map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-        </label>
         <label className="ws-field">
           <span>{t('city')}</span>
           <select
@@ -209,7 +194,9 @@ export function WorkshopsBrowser({ workshops }: { workshops: Workshop[] }) {
                       </p>
                       <h3 dir="auto">{w.name}</h3>
                       <p className="ws-card-place" dir="auto">
-                        {[w.district, w.city, w.country].filter(Boolean).join(', ')}
+                        {[w.district, w.city, w.countryCode ? countryName(w.countryCode) : '']
+                          .filter(Boolean)
+                          .join(', ')}
                       </p>
                       {w.street ? (
                         <p className="ws-card-place" dir="auto">

@@ -1,0 +1,11 @@
+image: 0d1cbc66748c4cff9ccc848e2a672bb2
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'So\n\nFANN)\n\na\n\nae\n\na)\n\nos\n\nwr\n\nee\n\n=<\n\n<<:\n\neat\n\nea\n\nMe te\n\nen\n\nyt >\n\n"J\n\nEE\n\n, ee\n\ngee\n\n=) we\n\nMA\n\nA\n\nva\n\nSEE\n\n4),\n\n-\n\npatti\n\n)\n\nVW)\n\nwa‘\n\nM\n\n(ey\n\n=\n\nsh | Fain!\n\nle |\n\n——\n\nNi\n\neA\n\n|\n\nee\n\n‘.\n\npa\n\nEY'
+attempt region=full scale=1.00 psm=6 -> '- a ao\nod re % | | —_\ne ‘ j \\\n“ A\n| i a, " ny Vi\n© See ee a\n\\ LE ee St ! —\n5 EDS fo Mi etn ee 7: WV, A\nio , a — - ee mes: Sy i\n) s <4 ies) ia a .\n| CO) we = are ee\nVis , Ae ‘ Ne oe De a e\nUe eee me) |e\nOK = “4 a <7 et pi ) ; oe 4 .\nNe ° Wr. eyes} RY <-\nAG we ee\nSee a ie: | Ve ff\nPD\n=~ =< e215) ape 3'
+attempt region=bottom-band scale=1.00 psm=11 -> '~\n\nSts\n\n|\n\nih\n\na.\n\nVAG.\n\n~\n\ny\n\n} a\n\n‘.\n\npie'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'YS |; > 78 2 ie\nNees ‘eae fe,\nay, oe\noa ey x . Ne 3 ’ y/ a\non Se\n. ES YZ IS\ni MJ al\nae |\nx jaa es, / cA a a ; < :\n= P |\nz - Nv ASF a. S\nCa.'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '='
+joined ocr text: 'So\n\nFANN)\n\na\n\nae\n\na)\n\nos\n\nwr\n\nee\n\n=<\n\n<<:\n\neat\n\nea\n\nMe te\n\nen\n\nyt >\n\n"J\n\nEE\n\n, ee\n\ngee\n\n=) we\n\nMA\n\nA\n\nva\n\nSEE\n\n4),\n\n-\n\npatti\n\n)\n\nVW)\n\nwa‘\n\nM\n\n(ey\n\n=\n\nsh | Fain!\n\nle |\n\n——\n\nNi\n\neA\n\n|\n\nee\n\n‘.\n\npa\n\nEY - a ao\nod re % | | —_\ne ‘ j \\\n“ A\n| i a, " ny Vi\n© See ee a\n\\ LE ee St ! —\n5 EDS fo Mi etn ee 7: WV, A\nio , a — - ee mes: Sy i\n) s <4 ies) ia a .\n| CO) we = are ee\nVis , Ae ‘ Ne oe De a e\nUe eee me) |e\nOK = “4 a <7 et pi ) ; oe 4 .\nNe ° Wr. eyes} RY <-\nAG we ee\nSee a ie: | Ve ff\nPD\n=~ =< e215) ape 3 ~\n\nSts\n\n|\n\nih\n\na.\n\nVAG.\n\n~\n\ny\n\n} a\n\n‘.\n\npie YS |; > 78 2 ie\nNees ‘eae fe,\nay, oe\noa ey x . Ne 3 ’ y/ a\non Se\n. ES YZ IS\ni MJ al\nae |\nx jaa es, / cA a a ; < :\n= P |\nz - Nv ASF a. S\nCa. ='
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

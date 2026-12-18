@@ -1,0 +1,11 @@
+image: 537653e5a14c4af0b4845a9156f25bfd
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'i f PS\n\n3'
+attempt region=full scale=1.00 psm=6 -> ''
+attempt region=bottom-band scale=1.00 psm=11 -> 'i\n\nee Eee'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '————'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'Ae'
+joined ocr text: 'i f PS\n\n3 i\n\nee Eee ———— Ae'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

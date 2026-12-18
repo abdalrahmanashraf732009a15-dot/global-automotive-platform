@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { Latin } from '@/components/werks/Mixed';
 import { CATALOGUE as catalogue } from '@/lib/catalogue';
 import { carPhoto } from '@/lib/car-photos';
+import { FEATURES } from '@/lib/features';
+import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
+import { displayState } from '@/lib/image-display-db';
 
 /* The same 54-record catalogue the grid, the compare board and the car pages read,
    so a market here holds the same cars a visitor sees on Explore Cars. */
@@ -16,11 +20,8 @@ type CarRow = {
   year: number | null;
   market: string;
   segment: string | null;
-  price_currency: string | null;
   power_hp: number | null;
   image: string | null;
-  price: number | null;
-  price_type: string | null;
 };
 
 /* Equirectangular percentages for the markets in the catalogue: longitude maps to
@@ -68,16 +69,22 @@ export default async function Page({
   searchParams: Promise<{
     region?: string;
     zone?: string;
-    currency?: string;
     category?: string;
     q?: string;
   }>;
 }) {
   const { locale } = await params;
-  const { region, zone, currency, category, q } = await searchParams;
+  /* Hidden, not deleted (order 060 WP55): the site publishes Egypt only, so a page
+     whose whole subject is choosing between markets has nothing to offer. The page
+     and the records it draws stay in the build for the phase that adds a second
+     market; with FEATURES.MARKETS off the address answers 404. */
+  if (!FEATURES.MARKETS) notFound();
+  const { region, zone, category, q } = await searchParams;
   setRequestLocale(locale);
   const t = await getTranslations('pages.markets');
+  const ui = await getTranslations('ui');
 
+  const display = await displayState();
   const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
   const cars = rows.map((c) => ({
     id: c.id,
@@ -86,29 +93,16 @@ export default async function Page({
     year: c.year,
     market: c.market,
     segment: c.segment,
-    currency: c.price_currency,
     powerHp: c.power_hp,
     image: c.image,
-    photo: carPhoto(c.image),
-    /* The market's own figure with its own currency, or the words the record
-       carries. Never converted, never a bare number. */
-    priceText:
-      c.price_type === 'price_on_request'
-        ? t('priceOnRequest')
-        : (c.price_type === 'starting_price' || c.price_type === 'list_price') &&
-            c.price != null &&
-            c.price_currency
-          ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(c.price)} ${c.price_currency}`
-          : t('priceUnavailable'),
+    photo: carPhoto(c.image, display),
   }));
 
   const markets = [...new Set(cars.map((v) => v.market))];
-  /* Open on the market that actually carries priced records: the catalogue's first
-     market in file order is the one with none, and a market page that opens on four
-     "price unavailable" cards shows a visitor nothing. */
-  const priced = (m: string) =>
-    cars.filter((v) => v.market === m && v.priceText !== t('priceUnavailable')).length;
-  const lead = [...markets].sort((a, b) => priced(b) - priced(a))[0];
+  /* Open on the first market the records carry. The page used to open on the one
+     with the most published amounts; nothing is priced any more (order 060 WP56),
+     so the file's own order decides. */
+  const lead = markets[0];
 
   /* A country's zone is geography, not a figure: it is the one mapping this page
      adds on top of the catalogue, and it exists so the reference's region tabs and
@@ -128,10 +122,8 @@ export default async function Page({
     region && zoneMarkets.includes(region) ? region : zone ? (zoneMarkets[0] ?? lead) : lead;
   const inMarket = active ? cars.filter((v) => v.market === active) : [];
   const makes = [...new Set(inMarket.map((v) => v.make))];
-  const currencies = [...new Set(cars.map((v) => v.currency).filter(Boolean) as string[])];
   const categories = [...new Set(cars.map((v) => v.segment).filter(Boolean) as string[])];
   const matches = (v: (typeof cars)[number]) =>
-    (!currency || v.currency === currency) &&
     (!category || v.segment === category) &&
     (!q || `${v.make} ${v.model}`.toLowerCase().includes(q.toLowerCase()));
   const featured = [...inMarket].filter(matches);
@@ -176,17 +168,6 @@ export default async function Page({
                 {zones.map((z) => (
                   <option key={z} value={z}>
                     {t(`zone_${z}` as 'zone_europe')}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="secbar-field">
-              <span>{t('currencyLabel')}</span>
-              <select name="currency" defaultValue={currency ?? ''}>
-                <option value="">{t('allCurrencies')}</option>
-                {currencies.map((c) => (
-                  <option key={c} value={c}>
-                    {c}
                   </option>
                 ))}
               </select>
@@ -256,7 +237,9 @@ export default async function Page({
                   equirectangular, so a pin is just its market's latitude and
                   longitude. Only the markets this catalogue documents get one. */}
               <div className="mapwrap" aria-hidden="true">
-                <img className="mapimg" src="/images/maps/world-ne-110m.svg" alt="" />
+                {isDisplayed(display, 'map-world-ne-110m') ? (
+                  <img className="mapimg" src="/images/maps/world-ne-110m.svg" alt="" />
+                ) : null}
                 {markets.map((m) => {
                   const pin = PINS[m];
                   if (!pin) return null;
@@ -347,37 +330,32 @@ export default async function Page({
               </Link>
             </div>
             <ul className="mrow">
-              {[...featured]
-                .sort(
-                  (a, b) =>
-                    Number(a.priceText === t('priceUnavailable')) -
-                    Number(b.priceText === t('priceUnavailable')),
-                )
-                .slice(0, 4)
-                .map((v) => (
-                  <li key={v.id}>
-                    <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
-                      <VehiclePhoto
-                        photo={v.photo}
-                        alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
-                        make={v.make}
-                        model={v.model}
-                        missingLabel={t('missingPhoto')}
-                      />
-                      <span className="mrow-body">
-                        <b>
-                          {v.make} {v.model}
-                        </b>
-                        {v.year ? <small dir="ltr">{v.year}</small> : null}
-                        {v.powerHp != null ? <small dir="ltr">{v.powerHp} HP</small> : null}
-                        <em dir="ltr">{v.priceText}</em>
-                        {v.priceText !== t('priceUnavailable') ? (
-                          <span className="mrow-cta">{t('localOffer')}</span>
-                        ) : null}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+              {[...featured].slice(0, 4).map((v) => (
+                <li key={v.id}>
+                  <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
+                    <VehiclePhoto
+                      assetId={ASSET_CARS}
+                      displayed={isDisplayed(display, ASSET_CARS)}
+                      photo={v.photo}
+                      alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
+                      make={v.make}
+                      model={v.model}
+                      missingLabel={t('missingPhoto')}
+                    />
+                    <span className="mrow-body">
+                      <b>
+                        {v.make} {v.model}
+                      </b>
+                      {v.year ? <small dir="ltr">{v.year}</small> : null}
+                      {v.powerHp != null ? (
+                        <small dir="ltr">
+                          {v.powerHp} {ui('unitHp')}
+                        </small>
+                      ) : null}
+                    </span>
+                  </Link>
+                </li>
+              ))}
             </ul>
             {featured.length === 0 ? <p className="note">{t('noMatches')}</p> : null}
           </section>

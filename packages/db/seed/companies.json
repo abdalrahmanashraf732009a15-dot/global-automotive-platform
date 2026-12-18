@@ -1,0 +1,225 @@
+{
+  "note": "The ten companies of scripts/company/company-registry.ts as database rows, and every message docs/reports/contact-log.json records. Nothing here is typed by hand: scripts/company/seed-data.test.ts fails when this file and the registry disagree, and it refuses a touch whose company, address or date is not in the contact log.",
+  "sources": ["scripts/company/company-registry.ts", "docs/reports/contact-log.json"],
+  "companies": [
+    {
+      "id": "bmw",
+      "name_en": "BMW",
+      "name_ar": "بي إم دبليو",
+      "country": "Germany",
+      "website": "https://www.bmw.com",
+      "data_rights": "pending",
+      "image_rights": "pending",
+      "model_3d_rights": "pending",
+      "outreach_status": "contacted",
+      "notes": "Permission request sent 2026-12-08; no reply recorded."
+    },
+    {
+      "id": "mercedes-benz",
+      "name_en": "Mercedes-Benz",
+      "name_ar": "مرسيدس-بنز",
+      "country": "Germany",
+      "website": "https://www.mercedes-benz.com",
+      "data_rights": "allowed",
+      "image_rights": "rejected",
+      "model_3d_rights": "rejected",
+      "outreach_status": "rejected",
+      "notes": "Refused its images and its 3D models on 2026-12-09: Niklas Fischer, Contract Manager Licensing at Mercedes-Benz Customer Solutions GmbH, answered the request of 2026-12-08. The descriptive data stays, allowed because it is fact and carries no licence; the reply says nothing about data. The star mark is still shipped in apps/web/src/components/brand-marks.ts and is not drawn today (WP10 report, F2)."
+    },
+    {
+      "id": "audi",
+      "name_en": "Audi",
+      "name_ar": "أودي",
+      "country": "Germany",
+      "website": "https://www.audi.com",
+      "data_rights": "pending",
+      "image_rights": "pending",
+      "model_3d_rights": "pending",
+      "outreach_status": "contacted",
+      "notes": "Permission request sent 2026-12-08; no reply recorded."
+    },
+    {
+      "id": "toyota",
+      "name_en": "Toyota",
+      "name_ar": "تويوتا",
+      "country": "Japan",
+      "website": "https://global.toyota",
+      "data_rights": "pending",
+      "image_rights": "pending",
+      "model_3d_rights": "pending",
+      "outreach_status": "contacted",
+      "notes": "Two permission requests sent 2026-12-08; no reply recorded."
+    },
+    {
+      "id": "honda",
+      "name_en": "Honda",
+      "name_ar": "هوندا",
+      "country": "Japan",
+      "website": "https://global.honda",
+      "data_rights": "pending",
+      "image_rights": "pending",
+      "model_3d_rights": "pending",
+      "outreach_status": "contacted",
+      "notes": "Permission request sent 2026-12-08; no reply recorded."
+    },
+    {
+      "id": "nissan",
+      "name_en": "Nissan",
+      "name_ar": "نيسان",
+      "country": "Japan",
+      "website": "https://www.nissan-global.com",
+      "data_rights": "pending",
+      "image_rights": "pending",
+      "model_3d_rights": "pending",
+      "outreach_status": "contacted",
+      "notes": "Permission request sent 2026-12-08; no reply recorded."
+    },
+    {
+      "id": "hyundai",
+      "name_en": "Hyundai",
+      "name_ar": "هيونداي",
+      "country": "South Korea",
+      "website": "https://www.hyundai.com",
+      "data_rights": "pending",
+      "image_rights": "pending",
+      "model_3d_rights": "pending",
+      "outreach_status": "contacted",
+      "notes": "Permission request sent 2026-12-08; no reply recorded."
+    },
+    {
+      "id": "kia",
+      "name_en": "Kia",
+      "name_ar": "كيا",
+      "country": "South Korea",
+      "website": "https://www.kia.com",
+      "data_rights": "pending",
+      "image_rights": "pending",
+      "model_3d_rights": "pending",
+      "outreach_status": "contacted",
+      "notes": "Permission request sent 2026-12-08; no reply recorded."
+    },
+    {
+      "id": "chevrolet",
+      "name_en": "Chevrolet",
+      "name_ar": "شيفروليه",
+      "country": "United States",
+      "website": "https://www.chevrolet.com",
+      "data_rights": "pending",
+      "image_rights": "pending",
+      "model_3d_rights": "pending",
+      "outreach_status": "contacted",
+      "notes": "Permission request sent 2026-12-08 to GM (Chevrolet/Cadillac); no reply recorded."
+    },
+    {
+      "id": "lexus",
+      "name_en": "Lexus",
+      "name_ar": "لكزس",
+      "country": "Japan",
+      "website": "https://www.lexus.com",
+      "data_rights": "pending",
+      "image_rights": "pending",
+      "model_3d_rights": "pending",
+      "outreach_status": "contacted",
+      "notes": "Permission request sent 2026-12-08; no reply recorded."
+    }
+  ],
+  "touches": [
+    {
+      "company_id": "bmw",
+      "direction": "outbound",
+      "channel": "email",
+      "occurred_on": "2026-12-08",
+      "contact": "3d-administration@bmw.de",
+      "notes": "Sent 2026-12-08 14:32:37 (Africa/Cairo); cc mediapool@bmw.de. Recorded in docs/reports/contact-log.json."
+    },
+    {
+      "company_id": "audi",
+      "direction": "outbound",
+      "channel": "email",
+      "occurred_on": "2026-12-08",
+      "contact": "info@audi-mediacenter.com",
+      "notes": "Sent 2026-12-08 14:46:17 (Africa/Cairo). Recorded in docs/reports/contact-log.json."
+    },
+    {
+      "company_id": "toyota",
+      "direction": "outbound",
+      "channel": "email",
+      "occurred_on": "2026-12-08",
+      "contact": "brand@toyota.com",
+      "notes": "Sent 2026-12-08 14:46:30 (Africa/Cairo). Recorded in docs/reports/contact-log.json."
+    },
+    {
+      "company_id": "honda",
+      "direction": "outbound",
+      "channel": "email",
+      "occurred_on": "2026-12-08",
+      "contact": "honda.licensing@honda-eu.com",
+      "notes": "Sent 2026-12-08 14:46:30 (Africa/Cairo). Recorded in docs/reports/contact-log.json."
+    },
+    {
+      "company_id": "lexus",
+      "direction": "outbound",
+      "channel": "email",
+      "occurred_on": "2026-12-08",
+      "contact": "media@toyota.ca",
+      "notes": "Sent 2026-12-08 14:47:16 (Africa/Cairo). Recorded in docs/reports/contact-log.json."
+    },
+    {
+      "company_id": "nissan",
+      "direction": "outbound",
+      "channel": "email",
+      "occurred_on": "2026-12-08",
+      "contact": "website-support@nissan-usa.com",
+      "notes": "Sent 2026-12-08 14:48:08 (Africa/Cairo). Recorded in docs/reports/contact-log.json."
+    },
+    {
+      "company_id": "hyundai",
+      "direction": "outbound",
+      "channel": "email",
+      "occurred_on": "2026-12-08",
+      "contact": "media@hyundai.com",
+      "notes": "Sent 2026-12-08 14:48:53 (Africa/Cairo). Recorded in docs/reports/contact-log.json."
+    },
+    {
+      "company_id": "kia",
+      "direction": "outbound",
+      "channel": "email",
+      "occurred_on": "2026-12-08",
+      "contact": "syc@kia.com",
+      "notes": "Sent 2026-12-08 14:49:44 (Africa/Cairo). Recorded in docs/reports/contact-log.json."
+    },
+    {
+      "company_id": "mercedes-benz",
+      "direction": "outbound",
+      "channel": "email",
+      "occurred_on": "2026-12-08",
+      "contact": "customersolutions@mercedes-benz.com",
+      "notes": "Sent 2026-12-08 14:50:11 (Africa/Cairo). Recorded in docs/reports/contact-log.json."
+    },
+    {
+      "company_id": "chevrolet",
+      "direction": "outbound",
+      "channel": "email",
+      "occurred_on": "2026-12-08",
+      "contact": "gm-licensing@gm.com",
+      "notes": "Sent 2026-12-08 14:51:20 (Africa/Cairo). Recorded in docs/reports/contact-log.json."
+    },
+    {
+      "company_id": "toyota",
+      "direction": "outbound",
+      "channel": "email",
+      "occurred_on": "2026-12-08",
+      "contact": "customer.care@toyotaegypt.com.eg",
+      "notes": "Sent 2026-12-08 22:29:24 (Africa/Cairo). Recorded in docs/reports/contact-log.json."
+    },
+    {
+      "company_id": "mercedes-benz",
+      "direction": "inbound",
+      "channel": "email",
+      "occurred_on": "2026-12-09",
+      "contact": "niklas.fischer@mercedes-benz.com",
+      "subject": "AW: Permission request: Mercedes-Benz 3D models, images and trademarks for a car catalogue website",
+      "notes": "Niklas Fischer, Contract Manager Licensing at Mercedes-Benz Customer Solutions GmbH, answered 2026-12-09: Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time."
+    }
+  ]
+}

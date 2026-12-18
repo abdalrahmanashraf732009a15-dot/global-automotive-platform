@@ -1,0 +1,11 @@
+image: eb9942834dae45a6a80bb35f1643f1ff
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a\n\n>\n\nCE\n\nee\n\nng\n\n=~\n\naaa)\n\n—\n\nBA,\n\nij\n\n<\n\n-~\n\n=e'
+attempt region=full scale=1.00 psm=6 -> "~ 2 ED\nva as\nx\n& rm\n=\n2 o\n—_— = e =. fal .\n3 as Sm, —_—— te yi\n. pi er Pel :\n\\ a is ol :\ni ri ane\n. ; aan Avs\n~ = | j = if 3\n' = , dn\n> eet A iy\ntw — ro\na"
+attempt region=bottom-band scale=1.00 psm=11 -> 'Pa\n\naaa\n\nCi\n\n> a\n\n<\n\n»\n\n—'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'Se —\n= = ,\n—-\nPe ~ Aa\n1'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'i : 4'
+joined ocr text: "a\n\n>\n\nCE\n\nee\n\nng\n\n=~\n\naaa)\n\n—\n\nBA,\n\nij\n\n<\n\n-~\n\n=e ~ 2 ED\nva as\nx\n& rm\n=\n2 o\n—_— = e =. fal .\n3 as Sm, —_—— te yi\n. pi er Pel :\n\\ a is ol :\ni ri ane\n. ; aan Avs\n~ = | j = if 3\n' = , dn\n> eet A iy\ntw — ro\na Pa\n\naaa\n\nCi\n\n> a\n\n<\n\n»\n\n— Se —\n= = ,\n—-\nPe ~ Aa\n1 i : 4"
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

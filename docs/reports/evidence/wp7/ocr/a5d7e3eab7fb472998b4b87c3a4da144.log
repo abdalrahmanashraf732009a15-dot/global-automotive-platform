@@ -1,0 +1,11 @@
+image: a5d7e3eab7fb472998b4b87c3a4da144
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'TE Bia,\n\n6 a\n\ndls\n\n‘='
+attempt region=full scale=1.00 psm=6 -> ''
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'ae ~*~ 4\na S 2 j .\nre . aor\nty «|.'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'TE Bia,\n\n6 a\n\ndls\n\n‘= ae ~*~ 4\na S 2 j .\nre . aor\nty «|.'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 12.4)

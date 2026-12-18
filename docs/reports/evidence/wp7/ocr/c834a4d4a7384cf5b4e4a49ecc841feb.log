@@ -1,0 +1,11 @@
+image: c834a4d4a7384cf5b4e4a49ecc841feb
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> ''
+attempt region=full scale=1.00 psm=6 -> "q |\nA '\n4\nq )\n\\\n| }"
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: "q |\nA '\n4\nq )\n\\\n| }"
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 1.55)

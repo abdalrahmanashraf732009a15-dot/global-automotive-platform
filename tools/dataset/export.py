@@ -5,15 +5,83 @@ Reads data/vehicles/**/*.json; writes data/export/ and data/COVERAGE.md.
 """
 import csv
 import json
+import re
+import subprocess
 import sys
+import time
+import zipfile
 from collections import Counter, defaultdict
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from common import FIELDS, RETRIEVED_AT, format_dataset  # noqa
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+# The stamp is a number recorded in the repository, not a clock and not a git lookup.
+# `docs/reports/epoch.txt` holds the commit time of the data the workbook is built from. A git
+# lookup cannot be used: CI checks a pull request out as a merge commit and path-limited
+# history walks differently there, so the same data came out stamped 2026-12-07 in CI and
+# 2026-12-10 locally. A recorded number is the same everywhere and changes only when someone
+# changes the data and updates the file with it.
+EPOCH_FILE = Path(__file__).resolve().parents[2] / "docs" / "reports" / "epoch.txt"
+
+
+def build_epoch() -> int:
+    """The timestamp the export stamps into the workbook (order 023 B.1).
+
+    Read from `docs/reports/epoch.txt`. No environment override and no clock: the same
+    checkout always produces the same bytes. A missing or malformed file falls back to
+    1970-01-01T00:00:00+00:00 rather than "now".
+    """
+    try:
+        value = EPOCH_FILE.read_text().strip()
+    except OSError:
+        return 0
+    return int(value) if value.isdigit() else 0
+
+
+BUILD_EPOCH = build_epoch()
+
+
+def normalise_zip(path: Path, epoch: int) -> None:
+    """Rewrite an xlsx so its zip container is byte-identical between runs.
+
+    openpyxl stamps every entry with the current time, so the same content produced two
+    different files. The entries keep their order and bytes; only the timestamps and the
+    fixed attributes are replaced, which is what a reproducible archive needs. Two runs on
+    the same interpreter produce identical bytes; the deflate stream itself depends on the
+    zlib build, so another machine can compress the same content into a different container
+    (see the note in tools/dataset/test_export_deterministic.py).
+    """
+    stamp = time.gmtime(epoch)[:6]
+    iso = datetime.fromtimestamp(epoch, tz=timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    with zipfile.ZipFile(path) as src:
+        entries = [(info, src.read(info.filename)) for info in src.infolist()]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as dst:
+        for info, data in entries:
+            if info.filename == "docProps/core.xml":
+                # openpyxl stamps dcterms:modified with the wall clock while saving, which
+                # would defeat the fixed properties; pin it to the build epoch as well.
+                text = data.decode("utf-8")
+                text = re.sub(
+                    r"(<dcterms:modified[^>]*>)[^<]*(</dcterms:modified>)",
+                    rf"\g<1>{iso}\g<2>",
+                    text,
+                )
+                text = re.sub(
+                    r"(<dcterms:created[^>]*>)[^<]*(</dcterms:created>)",
+                    rf"\g<1>{iso}\g<2>",
+                    text,
+                )
+                data = text.encode("utf-8")
+            fixed = zipfile.ZipInfo(info.filename, date_time=stamp)
+            fixed.compress_type = zipfile.ZIP_DEFLATED
+            fixed.external_attr = 0o644 << 16
+            fixed.create_system = 0
+            dst.writestr(fixed, data)
 files = sorted((ROOT / "data" / "vehicles").glob("*/*.json"))
 models = [json.loads(f.read_text(encoding="utf-8")) for f in files]
 
@@ -170,12 +238,14 @@ try:
     from openpyxl.utils import get_column_letter
 
     wb = Workbook()
-    # fixed document properties, so the workbook does not carry a build timestamp in its
-    # metadata; the zip entry timestamps still differ, so the file is not byte-identical
+    # fixed document properties and a normalised zip container, so two runs on the same
+    # checkout produce byte-identical files
     wb.properties.creator = "tools/dataset/export.py"
     wb.properties.lastModifiedBy = "tools/dataset/export.py"
-    wb.properties.created = datetime(2026, 12, 4)
-    wb.properties.modified = datetime(2026, 12, 4)
+    # Stamped with the commit time (BUILD_EPOCH), never with the moment the file happened to
+    # be built, so the workbook carries a stable timestamp that the environment cannot move.
+    wb.properties.created = datetime.fromtimestamp(BUILD_EPOCH, tz=timezone.utc).replace(tzinfo=None)
+    wb.properties.modified = datetime.fromtimestamp(BUILD_EPOCH, tz=timezone.utc).replace(tzinfo=None)
     ws = wb.active
     ws.title = "Read me"
     for row in [
@@ -231,6 +301,7 @@ try:
     sheet("Fields", ["make", "model", "market", "variant", "field", "value", "unit", "source_url", "retrieved_at", "evidence"], frows, {"variant": 40, "source_url": 60, "evidence": 70})
     sheet("Coverage", ["field", "variants_with_value", "variants_total", "percent"], [[k, have[k], nv, round(have[k] / nv * 100)] for k in FIELDS])
     wb.save(out / "dataset.xlsx")
+    normalise_zip(out / "dataset.xlsx", BUILD_EPOCH)
 except ImportError:
     pass
 

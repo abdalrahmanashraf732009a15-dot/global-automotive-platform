@@ -1,15 +1,18 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
+import { pickClientMessages } from '@/i18n/client-messages';
 import { routing } from '@/i18n/routing';
+import { FEATURES } from '@/lib/features';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
 import { BrandMark } from '@/components/BrandMark';
 import { MobileMenu } from '@/components/MobileMenu';
 import { NavLinks } from '@/components/NavLinks';
 import { OfflineNotice } from '@/components/OfflineNotice';
+import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
 import { SiteFooter } from '@/components/SiteFooter';
 
 export function generateStaticParams() {
@@ -37,6 +40,16 @@ export async function generateMetadata({
     title: { default: m.brand, template: `%s | ${m.brand}` },
     description: m.meta.description,
     applicationName: m.brand,
+    /* WP38: the installable app. The manifest is a static file in public/ so a
+     * reviewer reads exactly what the browser reads; the icons are the brand
+     * mark rasterised at the sizes the manifest claims. The apple-touch icon is
+     * separate because iOS ignores the manifest icons on the home screen. */
+    manifest: '/manifest.json',
+    icons: {
+      icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+      shortcut: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+      apple: [{ url: '/icons/apple-touch-icon-180.png', sizes: '180x180', type: 'image/png' }],
+    },
     alternates: {
       canonical: `/${locale}`,
       languages: { ar: '/ar', en: '/en' },
@@ -57,6 +70,14 @@ export async function generateMetadata({
     },
   };
 }
+
+/* The address bar colour an installed app draws, and the same value the
+ * manifest carries: Lighthouse's "address bar matches brand colours" reads both
+ * and they must agree, so the pair is written once here and once in
+ * public/manifest.json (scripts/pwa.test.mjs checks they still match). */
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
+};
 
 type Messages = {
   brand: string;
@@ -98,25 +119,10 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   /* Only the namespaces a client component actually reads are handed to the
-     browser. The pages are server components and take their strings from
-     getTranslations, so shipping the whole message file would be payload the
-     client never used. */
-  const clientMessages = {
-    cars: (messages as Record<string, unknown>).cars,
-    ui: (messages as Record<string, unknown>).ui,
-    admin: (messages as Record<string, unknown>).admin,
-    states: (messages as Record<string, unknown>).states,
-    /* The workshops directory filters in the browser, so its own strings have
-       to reach it; the rest of `pages` stays on the server. */
-    pages: {
-      workshops: ((messages as Record<string, unknown>).pages as Record<string, unknown>)
-        ?.workshops,
-      dealers: ((messages as Record<string, unknown>).pages as Record<string, unknown>)?.dealers,
-      /* The sign-in card switches between its two tabs in the browser, so its
-         strings have to reach the client too. */
-      signIn: ((messages as Record<string, unknown>).pages as Record<string, unknown>)?.signIn,
-    },
-  };
+     browser (see i18n/client-messages.ts for the list and for why it is a list a
+     test can read). The rest of `pages` stays on the server: those pages take their
+     strings from getTranslations. */
+  const clientMessages = pickClientMessages(messages as Record<string, unknown>);
   const m = messages as unknown as Messages;
   const w = m.werks;
   const other = locale === 'ar' ? 'en' : 'ar';
@@ -125,12 +131,16 @@ export default async function LocaleLayout({
      are deferred and the studio is experimental, so none of the three sits in
      the bar; every item here leads to a route that exists and says something
      true (owner decisions, 2026-12-10: garage and compare deferred, studio out
-     of the main navigation). The routes themselves stay reachable by URL. */
+     of the main navigation). The routes themselves stay reachable by URL.
+
+     The dealer directory is dropped here as well while FEATURES.DEALERS is off
+     (order 060 WP57): the page answers 404, so a bar link to it would be a dead
+     end. The route and its components stay in the build. */
   const navItems = [
     { href: `/${locale}`, label: w.nav.home, exact: true },
     { href: `/${locale}/cars`, label: w.nav.explore },
     { href: `/${locale}/workshops`, label: w.nav.workshops },
-    { href: `/${locale}/dealers`, label: w.nav.dealers },
+    ...(FEATURES.DEALERS ? [{ href: `/${locale}/dealers`, label: w.nav.dealers }] : []),
     { href: `/${locale}/community`, label: w.nav.community },
   ];
   return (
@@ -142,7 +152,21 @@ export default async function LocaleLayout({
             into the document head, so it is in place before the first paint. */}
         {locale === 'ar' ? (
           <style precedence="font-arabic">
-            {`@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/NotoKufiArabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;}`}
+            {`@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/NotoKufiArabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;}
+/* The face that stands in for Noto Kufi Arabic while the 140 kB file loads, with
+   the same box. Noto Kufi's own vertical metrics are ascent 1282, descent -615
+   and line gap 0 at unitsPerEm 1000, so one line of it is 1.897 em tall; the
+   system sans it used to fall back to is about 1.15 em, and the swap grew every
+   line box on the Arabic car page at once (Lighthouse: one shift of 0.191 on
+   div.car-body, 5 of 5 readings). The substitute is a real file, not a local()
+   name: Chrome on Linux does not resolve those names, so a local()-only face
+   never applied and the text was drawn in the browser's own sans-serif. Cairo is
+   already self-hosted and licensed here, and its average Arabic advance (0.6734
+   em) is within 2.3% of Noto Kufi's (0.6891 em), so size-adjust carries the
+   difference; the overrides make it occupy exactly the box the real face will
+   occupy. It is listed right after Noto Kufi in the Arabic stacks in tokens.css
+   and globals.css, and it is never shown once the real font has arrived. */}
+@font-face{font-family:'Noto Kufi Arabic Fallback';src:url('/fonts/Cairo.woff2') format('woff2');font-weight:400 700;font-style:normal;size-adjust:102.3%;ascent-override:128.2%;descent-override:61.5%;line-gap-override:0%;font-display:swap;}`}
           </style>
         ) : null}
         <NextIntlClientProvider messages={clientMessages}>
@@ -258,6 +282,7 @@ export default async function LocaleLayout({
           <main id="content">{children}</main>
           <SiteFooter locale={locale} />
           <OfflineNotice message={m.states.offline} />
+          <ServiceWorkerRegister />
         </NextIntlClientProvider>
       </body>
     </html>

@@ -8,6 +8,24 @@ loadDotenv({ path: resolve(__dirname, '../../../../.env') });
  *  buffered, using the same default the service-level check uses. */
 export const MEDIA_MAX_BYTES_DEFAULT = 10_485_760;
 
+/**
+ * Web Push credentials (WP28).
+ *
+ * They come from the environment and never from this file: a VAPID private key
+ * committed to the repository would let anyone who can read the repository send a
+ * push to every subscription this platform holds, signed as the platform. The key
+ * pair is generated once by the owner with apps/api/scripts/generate-vapid-keys.mjs
+ * and set as VAPID_PUBLIC_KEY / VAPID_PRIVATE_KEY / VAPID_SUBJECT.
+ */
+export interface VapidConfig {
+  /** base64url of the 65-byte uncompressed P-256 point. Public: the browser needs it to subscribe. */
+  publicKey: string;
+  /** base64url of the 32-byte P-256 private scalar. Never leaves the process. */
+  privateKey: string;
+  /** `mailto:` address or `https:` URL a push service can use to contact the sender. */
+  subject: string;
+}
+
 export interface AppConfig {
   port: number;
   databaseUrl: string;
@@ -17,6 +35,19 @@ export interface AppConfig {
   accessTtlSeconds: number;
   refreshTtlDays: number;
   rateLimitPerMinute: number;
+  /**
+   * Edge flood ceiling per client IP, enforced by the security middleware in
+   * src/security/rate-limit.middleware.ts. Sourced from SECURITY_RATE_LIMIT_PER_MINUTE,
+   * default 100. Per client, never global; the per-route throttler limits below still apply.
+   */
+  securityRateLimitPerMinute: number;
+  /**
+   * Edge ceiling for server-to-server calls - a request with neither Origin nor any
+   * Sec-Fetch-* header, which is how the web tier calls the API. It comes from one
+   * address for the whole site, so it must not share the per-visitor budget.
+   * Sourced from SECURITY_SERVER_RATE_LIMIT_PER_MINUTE, default 1000.
+   */
+  securityServerRateLimitPerMinute: number;
   /** Auth-route limit per minute (stricter than reads). Sourced from AUTH_RATE_LIMIT_PER_MINUTE, default 10. */
   authRateLimitPerMinute: number;
   /** Local media storage root (LocalDiskDriver). S3-compatible driver is a later owner decision. */
@@ -34,6 +65,29 @@ export interface AppConfig {
   trustProxyHops: number;
   buildSha: string;
   logLevel: string;
+  /**
+   * Web Push credentials, or null when push is not configured.
+   *
+   * Null is a supported state, not a misconfiguration: the API boots, the public
+   * key route answers `enabled: false`, and the send path reports that it did
+   * nothing. That is what lets CI, a fresh clone and this repository's own tests
+   * run without a secret in them.
+   */
+  vapid: VapidConfig | null;
+  /**
+   * Sentry-protocol DSN for error tracking. Null = no network: errors are
+   * written to the structured log in the same event shape. Any self-hosted
+   * Sentry or GlitchTip is free; no paid service is involved either way.
+   */
+  sentryDsn: string | null;
+  /**
+   * How many migrations this build expects to be applied. Null = count the
+   * files in packages/db/migrations, which is available in the repository and
+   * in CI; a deployment that ships only the built API sets MIGRATIONS_EXPECTED.
+   */
+  expectedMigrations: number | null;
+  /** Directory holding this build's migration files, counted when MIGRATIONS_EXPECTED is unset. */
+  migrationsDir: string;
   /**
    * Seconds an in-process cache may answer a cacheable public read from memory.
    * 0 turns the in-process layer off and leaves only the Cache-Control header.
@@ -66,6 +120,18 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     accessTtlSeconds: 15 * 60,
     refreshTtlDays: 30,
     rateLimitPerMinute: Number(env.RATE_LIMIT_PER_MINUTE ?? 60),
+    securityRateLimitPerMinute: intAtLeast(
+      'SECURITY_RATE_LIMIT_PER_MINUTE',
+      env.SECURITY_RATE_LIMIT_PER_MINUTE,
+      100,
+      1,
+    ),
+    securityServerRateLimitPerMinute: intAtLeast(
+      'SECURITY_SERVER_RATE_LIMIT_PER_MINUTE',
+      env.SECURITY_SERVER_RATE_LIMIT_PER_MINUTE,
+      1000,
+      1,
+    ),
     authRateLimitPerMinute: intAtLeast(
       'AUTH_RATE_LIMIT_PER_MINUTE',
       env.AUTH_RATE_LIMIT_PER_MINUTE,
@@ -84,6 +150,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     trustProxyHops: intRange('TRUST_PROXY_HOPS', env.TRUST_PROXY_HOPS, 0, 0, 5),
     buildSha: env.BUILD_SHA ?? 'dev',
     logLevel: env.LOG_LEVEL ?? 'info',
+    vapid: vapidFromEnv(env),
+    sentryDsn: env.SENTRY_DSN?.trim() ? env.SENTRY_DSN.trim() : null,
+    expectedMigrations: env.MIGRATIONS_EXPECTED?.trim()
+      ? intAtLeast('MIGRATIONS_EXPECTED', env.MIGRATIONS_EXPECTED, 1, 1)
+      : null,
+    migrationsDir:
+      env.MIGRATIONS_DIR?.trim() || resolve(__dirname, '../../../../packages/db/migrations'),
     cacheTtlSeconds: intRange('API_CACHE_TTL_SECONDS', env.API_CACHE_TTL_SECONDS, 10, 0, 3600),
   };
 }
@@ -110,6 +183,47 @@ function intAtLeast(name: string, raw: string | undefined, dflt: number, min: nu
     throw new Error(`${name} must be an integer >= ${min} (got "${raw}")`);
   }
   return n;
+}
+
+/**
+ * Reads the three VAPID values, all or none.
+ *
+ * A partial set is refused at startup rather than half-working: a public key with
+ * no private key produces a subscription every browser accepts and no send can
+ * ever be signed for, which fails days later as "notifications do not arrive".
+ * The shapes are decoded, not just matched: a truncated key passes any length
+ * regex and fails every signature.
+ */
+function vapidFromEnv(env: NodeJS.ProcessEnv): VapidConfig | null {
+  const publicKey = env.VAPID_PUBLIC_KEY?.trim() ?? '';
+  const privateKey = env.VAPID_PRIVATE_KEY?.trim() ?? '';
+  const subject = env.VAPID_SUBJECT?.trim() ?? '';
+  if (!publicKey && !privateKey && !subject) return null;
+  const missing = [
+    !publicKey && 'VAPID_PUBLIC_KEY',
+    !privateKey && 'VAPID_PRIVATE_KEY',
+    !subject && 'VAPID_SUBJECT',
+  ].filter(Boolean);
+  if (missing.length)
+    throw new Error(
+      `VAPID keys are set partially: ${missing.join(', ')} missing. Set all three or none; ` +
+        'generate a pair with apps/api/scripts/generate-vapid-keys.mjs.',
+    );
+  const publicBytes = Buffer.from(publicKey, 'base64url');
+  if (publicBytes.length !== 65 || publicBytes[0] !== 0x04)
+    throw new Error(
+      'VAPID_PUBLIC_KEY must be the base64url of a 65-byte uncompressed P-256 point ' +
+        `(0x04 || X || Y); got ${publicBytes.length} bytes.`,
+    );
+  if (Buffer.from(privateKey, 'base64url').length !== 32)
+    throw new Error(
+      `VAPID_PRIVATE_KEY must be the base64url of a 32-byte P-256 scalar; got ` +
+        `${Buffer.from(privateKey, 'base64url').length} bytes.`,
+    );
+  // RFC 8292 section 2.1: a push service contacts the sender at this address.
+  if (!/^(mailto:[^@\s]+@[^@\s]+|https:\/\/[^\s]+)$/.test(subject))
+    throw new Error(`VAPID_SUBJECT must be a mailto: address or an https: URL (got "${subject}").`);
+  return { publicKey, privateKey, subject };
 }
 
 function storeErrorMode(raw: string | undefined): 'open' | 'closed' | null {

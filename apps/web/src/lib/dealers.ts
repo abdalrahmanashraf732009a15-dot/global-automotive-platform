@@ -22,7 +22,10 @@ export type Dealer = {
   brand: string;
   group: string | null;
   kind: DealerKind;
-  country: string;
+  /** The ISO code the row carries. The name a visitor reads comes from the
+   *  message files (country.<code>), so an Arabic page is not given the English
+   *  word for a country. */
+  countryCode: string;
   city: string | null;
   district: string | null;
   street: string | null;
@@ -55,7 +58,6 @@ type RawRow = {
   extra?: { slug?: string } | null;
 };
 
-const COUNTRY_NAMES: Record<string, string> = { EG: 'Egypt' };
 const KINDS: DealerKind[] = ['dealer', 'service_centre', 'both'];
 
 export const DEALERS: Dealer[] = (raw as RawRow[])
@@ -66,7 +68,7 @@ export const DEALERS: Dealer[] = (raw as RawRow[])
     brand: row.brand ?? '',
     group: row.dealer_group,
     kind: (KINDS.includes(row.kind as DealerKind) ? row.kind : 'dealer') as DealerKind,
-    country: COUNTRY_NAMES[row.country_code ?? ''] ?? row.country_code ?? '',
+    countryCode: row.country_code ?? '',
     city: row.city,
     district: row.district,
     street: row.street,

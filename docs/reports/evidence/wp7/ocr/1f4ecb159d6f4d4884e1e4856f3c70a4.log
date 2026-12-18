@@ -1,0 +1,11 @@
+image: 1f4ecb159d6f4d4884e1e4856f3c70a4
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '“9\n\n—\n\nIV,\n\nVE\n\na\n\n(4\n\n— 2\n\n~~\n\neS\n\na\n\nMe?\n\nlod\n\n“y'
+attempt region=full scale=1.00 psm=6 -> 'y 4 |\ny 4 ans ‘a\nhe ; | | - ’\nNe: > a - Dir A y\n, 9 a a3 ee. A Vy\nNa eae =\na)\n\\ : ~ a $ ,\naw . : | “ _\n~~ / y!\ni ay\na SSS ers ae “y'
+attempt region=bottom-band scale=1.00 psm=11 -> 'Po\n\nas\n\nEd\n\ny'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '=: <=\n\nf ~—@ax Pa\noe eo\n»S SSS a'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'Ne =e! 4'
+joined ocr text: '“9\n\n—\n\nIV,\n\nVE\n\na\n\n(4\n\n— 2\n\n~~\n\neS\n\na\n\nMe?\n\nlod\n\n“y y 4 |\ny 4 ans ‘a\nhe ; | | - ’\nNe: > a - Dir A y\n, 9 a a3 ee. A Vy\nNa eae =\na)\n\\ : ~ a $ ,\naw . : | “ _\n~~ / y!\ni ay\na SSS ers ae “y Po\n\nas\n\nEd\n\ny =: <=\n\nf ~—@ax Pa\noe eo\n»S SSS a Ne =e! 4'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

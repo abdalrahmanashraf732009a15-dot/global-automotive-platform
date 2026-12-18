@@ -1,0 +1,11 @@
+image: 6ba5d67b2a244a23abfbeb2c5ff14e2e
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '———«—«,\n\nad\n\n4\n\nrr\n\nae\n\na\n\nKPC 8983\n\n=\n\na'
+attempt region=full scale=1.00 psm=6 -> 'Pe a\na A st\nsi\noT iii\nJ KPC 3983 —a'
+attempt region=bottom-band scale=1.00 psm=11 -> 'a\n\na\n\nKPC 8983\n\n='
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '———«—«,\n\nad\n\n4\n\nrr\n\nae\n\na\n\nKPC 8983\n\n=\n\na Pe a\na A st\nsi\noT iii\nJ KPC 3983 —a a\n\na\n\nKPC 8983\n\n='
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 13.77)

@@ -1,0 +1,11 @@
+image: 1f0d3d471bee42908e336b11da6b5e61
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'LL.\n\n—\n\n=\n\ni\n\nre —\n\n—\n\na\n\n¥\n\n= |'
+attempt region=full scale=1.00 psm=6 -> 'f ———— eC ._ eS | - PE y\n= La ;'
+attempt region=bottom-band scale=1.00 psm=11 -> 'IO'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '4 ‘ } J 4'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'LL.\n\n—\n\n=\n\ni\n\nre —\n\n—\n\na\n\n¥\n\n= | f ———— eC ._ eS | - PE y\n= La ; IO 4 ‘ } J 4'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

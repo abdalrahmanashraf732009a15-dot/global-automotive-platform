@@ -1,0 +1,11 @@
+image: 07444f75a4de4e50a5d66439c0045681
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a\n\nA\n\n0\n\nyyw\n\naa\n\nen)\n\nA\n\nXA\n\n4\n\ng 1740 OVO\n\nr\n\n\\'
+attempt region=full scale=1.00 psm=6 -> 'a Sa\n\nny ~\\\n\nid -\n\na\n| :,\ni as ) NX\n— p i740 0V0'
+attempt region=bottom-band scale=1.00 psm=11 -> 'g 1740 OVO\n\nay'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '|'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '~o'
+joined ocr text: 'a\n\nA\n\n0\n\nyyw\n\naa\n\nen)\n\nA\n\nXA\n\n4\n\ng 1740 OVO\n\nr\n\n\\ a Sa\n\nny ~\\\n\nid -\n\na\n| :,\ni as ) NX\n— p i740 0V0 g 1740 OVO\n\nay | ~o'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

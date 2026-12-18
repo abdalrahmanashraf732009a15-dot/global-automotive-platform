@@ -1,0 +1,11 @@
+image: 2c3f0d73b2854ad99527bf700aaff54a
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'ft\n\na\n\nae es\n\ntee eames\n\neal\n\nCTUrare\n\naes\n\nps\n\na\n\n——\n\n~~\n\n>\n\na\n\nre'
+attempt region=full scale=1.00 psm=6 -> 'ttre -\n—— ea\nz — aN iy, =— Wa ;\n— > a f\nwe ~~  ——e\new 6)\nw y S\n~ :\n. 5\n‘ve A\n“ y\n”'
+attempt region=bottom-band scale=1.00 psm=11 -> 'wa\n\ney'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '= ~~ Geet a ,\nn ——— = ’ . co\n" x\n: wr Al \\ b\n| X\nVAS\nAS'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'TS,'
+joined ocr text: 'ft\n\na\n\nae es\n\ntee eames\n\neal\n\nCTUrare\n\naes\n\nps\n\na\n\n——\n\n~~\n\n>\n\na\n\nre ttre -\n—— ea\nz — aN iy, =— Wa ;\n— > a f\nwe ~~  ——e\new 6)\nw y S\n~ :\n. 5\n‘ve A\n“ y\n” wa\n\ney = ~~ Geet a ,\nn ——— = ’ . co\n" x\n: wr Al \\ b\n| X\nVAS\nAS TS,'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

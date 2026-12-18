@@ -15,5 +15,10 @@
     "isolatedModules": true
   },
   "include": ["next-env.d.ts", "src/**/*.ts", "src/**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  /* The service worker is TypeScript but it is not app code: it runs in a worker
+   * global with no DOM, and this project's lib has no WebWorker types. It is
+   * typechecked and emitted by its own project, tsconfig.sw.json, through
+   * scripts/build-sw.mjs (and scripts/pwa.test.mjs recompiles it on every run),
+   * so excluding it here loses no type checking and keeps one lib per runtime. */
+  "exclude": ["node_modules", "src/app/sw.ts"]
 }

@@ -1,0 +1,310 @@
+16.16 (Ubuntu 16.16-1.pgdg22.04+1)
+
+> @gap/api@0.2.0 test /tmp/visionwp3/apps/api
+> jest --runInBand --coverage --verbose
+
+PASS test/contract.spec.ts (8.085 s)
+  API contract vs docs/api/openapi.json
+    ✓ the committed openapi.json is up to date with the running code (84 ms)
+    ✓ every documented route responds as documented (465 ms)
+    ✓ every documented error response is produced by the real API with the documented shape (714 ms)
+    ✓ no documented response is left unexercised (1 ms)
+    ✓ exercised every documented operation
+
+PASS test/media-upload.spec.ts
+  media upload with licence evidence
+    ✓ guard matrix: anonymous 401, user 403, moderator and admin pass (33 ms)
+    ✓ accepts a synthetic PNG + PDF evidence and writes every row (16 ms)
+    ✓ rejects a polyglot file with PNG magic but script content (7 ms)
+    ✓ rejects a decompression bomb above the pixel limit (835 ms)
+    ✓ rejects a file above the byte cap while reading it, not after (413) (30 ms)
+    ✓ strips EXIF GPS metadata from the stored file (22 ms)
+    ✓ rejects an unknown licence type and missing evidence (15 ms)
+    ✓ image is public only while the licence is approved; revoke hides it and drops the level (62 ms)
+    ✓ GET /media/:id/licence returns the licence for the asset (19 ms)
+
+PASS test/auth.spec.ts
+  auth
+    ✓ stores the password as an argon2id hash with the documented parameters (2 ms)
+    ✓ login returns an access token in the body and the refresh token only in an HttpOnly cookie (43 ms)
+    ✓ wrong password, unknown email and suspended user all get the same 401 (120 ms)
+    ✓ rejects malformed login bodies (15 ms)
+    ✓ GET /users/me needs a valid bearer token (46 ms)
+    ✓ an expired access token is rejected (3 ms)
+    ✓ refresh rotates the token and the old one no longer works (49 ms)
+    ✓ refresh errors: missing, unknown, expired, user suspended (91 ms)
+    ✓ logout revokes the session and clears the cookie; logout without a cookie is still 204 (40 ms)
+    ✓ only a hash of the refresh token is stored (34 ms)
+    ✓ logs never contain passwords, tokens or cookie values (83 ms)
+    ✓ login has its own stricter limit of 10 per minute per client (374 ms)
+
+PASS src/vdv/vdv.spec.ts
+  VDV API and PostgreSQL approval guard
+    ✓ requires genuine JWT for  (15 ms)
+    ✓ requires genuine JWT for /audit (4 ms)
+    ✓ returns unverified and empty history before any decision (12 ms)
+    ✓ validates ID and reports unknown configuration for  (6 ms)
+    ✓ validates ID and reports unknown configuration for /audit (6 ms)
+    ✓ service refuses 89 before querying (1 ms)
+    ✓ service refuses null before querying (1 ms)
+    ✓ service refuses 90.5 before querying
+    ✓ service refuses 101 before querying (1 ms)
+    ✓ PostgreSQL refuses confidence 89 with check_violation (2 ms)
+    ✓ PostgreSQL refuses confidence null with check_violation (6 ms)
+    ✓ PostgreSQL rejects non-allowlisted table vehicle_models (6 ms)
+    ✓ PostgreSQL rejects non-allowlisted table null (5 ms)
+    ✓ rejects missing records and requires a real actor (12 ms)
+    ✓ blocks direct promotion with unset or client-written audit settings, and blocks direct verified INSERT (11 ms)
+    ✓ approves at 90 using the service, exposes the audit, and refuses changing verification attribution directly (21 ms)
+    ✓ keeps the audit append-only for UPDATE, DELETE and TRUNCATE (19 ms)
+    ✓ clears audit settings after approval inside the same transaction (13 ms)
+
+PASS test/auth-session.spec.ts
+  auth session tokens
+    ✓ a refresh token is not accepted where an access token is required (51 ms)
+    ✓ an access token signed with another secret is rejected (3 ms)
+    ✓ refresh rotates the token and re-issues the same hardened cookie (47 ms)
+    ✓ logout with a cookie this server never issued is still a 204 and changes nothing (40 ms)
+    ✓ login refuses fields the contract does not define (4 ms)
+
+PASS test/admin.spec.ts
+  admin API (users + moderation)
+    ✓ guard matrix: every admin endpoint x {anonymous,user,moderator,admin} (48 ms)
+    ✓ lists users with search, role filter and pagination (13 ms)
+    ✓ user detail includes roles and active session count (4 ms)
+    ✓ PATCH roles replaces the role set and writes an audit row (6 ms)
+    ✓ rejects unknown role codes, self role change and removing the last admin (101 ms)
+    ✓ POST sessions/revoke kills live sessions and writes an audit row (72 ms)
+    ✓ moderation list returns posts and comments with filters (12 ms)
+    ✓ moderation transitions require a reason, respect the transition rules and audit (27 ms)
+
+PASS test/vehicles.spec.ts
+  vehicles
+    ✓ lists the 5 seeded vehicles with the effective content level (26 ms)
+    ✓ filters by make, year and minLevel, and pages (39 ms)
+    ✓ rejects bad query values with VALIDATION_FAILED (16 ms)
+    ✓ GET /vehicles/:id returns detail, sources and empty media (18 ms)
+    ✓ a vehicle with no dimensions in its source returns dimensions null (GR86) (13 ms)
+    ✓ 404 VEHICLE_NOT_FOUND for an unknown id and 400 for a malformed id (9 ms)
+  licence and content-level rules enforced by the API (C6)
+    ✓ with an approved licensed image the level can be 2 and the image is served with its licence (28 ms)
+    ✓ a stored level above the evidence is capped: 4 stored with no licensed 3D model shows 2 (12 ms)
+    ✓ with an approved licensed 3D model the stored level 4 is shown (12 ms)
+    ✓ when the licence loses approval the API drops the media and the level, even if rows still say published (19 ms)
+  fitment is scoped to the generation, not the model (generation_id)
+    ✓ a model fitted to generation A raises generation A to its stored level (17 ms)
+    ✓ the same model does NOT raise the other generation of the same model (9 ms)
+
+{"level":50,"time":1797167465966,"pid":1190,"hostname":"modal","event":"rate_limit_store_error","policy":"open","path":"/health","error":"Stream isn't writeable and enableOfflineQueue options is false","counters":{"open":1,"closed":0,"total":1},"msg":"rate limit store error - failing open"}
+{"level":50,"time":1797167465974,"pid":1190,"hostname":"modal","event":"rate_limit_store_error","policy":"closed","path":"/auth/login","error":"Stream isn't writeable and enableOfflineQueue options is false","counters":{"open":1,"closed":1,"total":2},"msg":"rate limit store error - failing closed"}
+{"level":50,"time":1797167466012,"pid":1190,"hostname":"modal","event":"rate_limit_store_error","policy":"closed","path":"/health","error":"Stream isn't writeable and enableOfflineQueue options is false","counters":{"open":0,"closed":1,"total":1},"msg":"rate limit store error - failing closed"}
+{"level":50,"time":1797167466041,"pid":1190,"hostname":"modal","event":"rate_limit_store_error","policy":"open","path":"/auth/login","error":"Stream isn't writeable and enableOfflineQueue options is false","counters":{"open":1,"closed":0,"total":1},"msg":"rate limit store error - failing open"}
+PASS test/rate-limit-redis.spec.ts
+  rate limit config validation
+    ✓ validates TRUST_PROXY_HOPS as an integer 0..5 (4 ms)
+    ✓ validates RATE_LIMIT_ON_STORE_ERROR (1 ms)
+    ✓ validates AUTH_RATE_LIMIT_PER_MINUTE and keeps the default 10 (1 ms)
+    ✓ warns when production runs with TRUST_PROXY_HOPS=0 (6 ms)
+    ✓ resolves the route-aware default: closed for /auth/*, open elsewhere
+  trust proxy wiring
+    ✓ with hops=1 the client IP comes from X-Forwarded-For (separate buckets per IP) (54 ms)
+    ✓ with hops=0 a spoofed X-Forwarded-For is ignored (shared bucket on the socket IP) (45 ms)
+  store failure policy (Redis unreachable)
+    ✓ default: public routes fail open, /auth/* fails closed, with a loud log + counter (47 ms)
+    ✓ RATE_LIMIT_ON_STORE_ERROR=closed rejects public routes too (36 ms)
+    ✓ RATE_LIMIT_ON_STORE_ERROR=open lets /auth/* through as well (87 ms)
+  shared Redis store across two app instances
+    ✓ two instances count together against one Redis (83 ms)
+
+PASS test/security.spec.ts
+  security
+    ✓ helmet sets the standard security headers (9 ms)
+    ✓ CORS allows only the configured web origin (7 ms)
+    ✓ refresh cookie is HttpOnly, Secure, SameSite=Lax, path /auth (37 ms)
+    ✓ reusing a rotated refresh token revokes the whole family (88 ms)
+    ✓ fuzz: vehicle list query params never 500 and never leak a stack (71 ms)
+    ✓ SQL injection probes against search and filter params are inert (31 ms)
+
+PASS test/admin-contract.spec.ts
+  admin API contract edges
+    ✓ moderation refuses an entity type it does not moderate (10 ms)
+    ✓ a page past the end is an empty page, not an error, and keeps the real total (7 ms)
+    ✓ pageSize above the documented ceiling is refused (4 ms)
+    ✓ a role filter that names no role matches nobody (7 ms)
+    ✓ revoking the sessions of a user who has none reports zero and still audits (5 ms)
+    ✓ an unknown user id is a 404 on detail, roles and revoke alike (10 ms)
+
+PASS test/builds-compare.spec.ts
+  builds compare
+    ✓ 401s without an access token (11 ms)
+    ✓ 400s on an id that is not a UUID, without touching the database (4 ms)
+    ✓ 404s when the first build does not exist (4 ms)
+    ✓ 403s when the second build belongs to someone else (direction A -> B) (4 ms)
+    ✓ 403s when the first build belongs to someone else (direction B -> A) (3 ms)
+    ✓ 200s for the owner comparing two of their own builds (9 ms)
+    ✓ 200s for a build its owner shared as unlisted (8 ms)
+
+PASS test/vehicles-query.spec.ts
+  GET /vehicles query contract
+    ✓ q matches the make, the model and the trim name, not just one of them (48 ms)
+    ✓ body narrows by body style and market takes the uppercase ISO code only (19 ms)
+    ✓ a price band is accepted and says it was not applied instead of returning nothing (16 ms)
+    ✓ take/skip page the one ordering with no gap and no repeat, and an empty page keeps the total (51 ms)
+    ✓ a car with no published picture carries null picture columns, not a placeholder path (13 ms)
+
+PASS test/health.spec.ts
+  health and platform wiring
+    ✓ GET /health reports liveness, database and build sha (14 ms)
+    ✓ echoes a well-formed incoming request id and replaces a malformed one (5 ms)
+    ✓ sets security headers with helmet (4 ms)
+    ✓ CORS allows only the configured web origin (5 ms)
+    ✓ unknown route uses the one error shape (3 ms)
+    ✓ serves the generated OpenAPI document (64 ms)
+  rate limiting
+    ✓ returns 429 in the standard error shape after the limit (44 ms)
+
+PASS test/media-formats.spec.ts
+  media upload accepts the other two declared image formats
+    ✓ accepts a webp upload and stores it as one WebP with no upscaled sizes (19 ms)
+    ✓ accepts a avif upload and stores it as one WebP with no upscaled sizes (17 ms)
+    ✓ stores the optional licence terms and the picture captions it was given (21 ms)
+
+PASS test/camera-presets.spec.ts
+  studio camera presets
+    ✓ lists exterior and the three named interior views (12 ms)
+    ✓ narrows to interior views when asked (4 ms)
+    ✓ 400s on a kind that is not exterior or interior (4 ms)
+    ✓ 404s for a model that does not exist, rather than an empty list (4 ms)
+
+PASS test/unit.spec.ts
+  loadConfig
+    ✓ refuses a missing, short or placeholder JWT secret (9 ms)
+    ✓ refuses to start in production without an explicit DATABASE_URL (1 ms)
+    ✓ refuses an empty-string DATABASE_URL in production (1 ms)
+    ✓ trims a set DATABASE_URL and falls back to the exact local URL outside production (1 ms)
+    ✓ applies safe defaults
+    ✓ reads overrides and splits several origins
+  stripQuery
+    ✓ removes the query string and tolerates undefined (1 ms)
+  ErrorFilter
+    ✓ hides the internals of unexpected errors and logs them (2 ms)
+    ✓ uses the request id "unknown" when none was set
+    ✓ maps validation arrays, custom codes, explicit details and plain HttpExceptions (1 ms)
+  ClientThrottlerGuard tracker
+    ✓ keys on the user when the token verifies, else on the IP (1 ms)
+
+{"level":50,"time":1797167470654,"pid":1190,"hostname":"modal","event":"rate_limit_store_error","policy":"open","path":"/vehicles","error":"down","counters":{"open":1,"closed":0,"total":1},"msg":"rate limit store error - failing open"}
+{"level":50,"time":1797167470654,"pid":1190,"hostname":"modal","event":"rate_limit_store_error","policy":"closed","path":"/auth/login","error":"not an Error instance","counters":{"open":1,"closed":1,"total":2},"msg":"rate limit store error - failing closed"}
+{"level":50,"time":1797167470654,"pid":1190,"hostname":"modal","event":"rate_limit_store_error","policy":"closed","path":"/auth/refresh","error":"down","counters":{"open":1,"closed":2,"total":3},"msg":"rate limit store error - failing closed"}
+PASS test/rate-limit-store-unit.spec.ts
+  RedisThrottlerStorage (stub client)
+    ✓ counts the hit, namespaces the key, and passes the ttl through (5 ms)
+    ✓ reports a block only once the limit is exceeded (1 ms)
+    ✓ surfaces a store rejection instead of swallowing it (2 ms)
+  rate-limit store failure policy
+    ✓ uses the configured policy when one is set, whatever the path
+    ✓ defaults to closed on credential routes and open everywhere else
+    ✓ counts errors per policy and resets (1 ms)
+  createRateLimitRedis
+    ✓ builds a fail-fast client that rejects rather than queues (1 ms)
+
+PASS test/phase.spec.ts
+  assertPhaseAllowed
+    ✓ defaults to the private phase when GAP_PHASE is unset or blank (2 ms)
+    ✓ refuses a phase it does not know (6 ms)
+    ✓ treats every localhost spelling as local (1 ms)
+    ✓ ignores blank origins instead of refusing them
+    ✓ refuses a production origin in the private phase (1 ms)
+    ✓ refuses an origin it cannot parse in the private phase (1 ms)
+    ✓ refuses NODE_ENV=production with no explicit phase (1 ms)
+    ✓ allows NODE_ENV=production once the phase is stated as private
+    ✓ accepts public mode once the flag is set and every origin is https
+    ✓ refuses public mode without the licensed-assets flag (1 ms)
+    ✓ refuses public mode that would serve only localhost
+    ✓ refuses public mode with a plain-http origin (1 ms)
+    ✓ refuses public mode with an origin it cannot parse (1 ms)
+
+PASS test/storage.spec.ts
+  LocalDiskDriver
+    ✓ round-trips bytes and creates the nested directories a key names (10 ms)
+    ✓ delete removes the file and is safe to repeat (8 ms)
+    ✓ refuses a key that would escape the media directory (3 ms)
+    ✓ sha256Hex is the plain lowercase hex digest (1 ms)
+
+
+=============================== Coverage summary ===============================
+Statements   : 95.78% ( 1182/1234 )
+Branches     : 87.39% ( 416/476 )
+Functions    : 89.77% ( 158/176 )
+Lines        : 96.76% ( 1076/1112 )
+================================================================================
+---------------------------------|---------|----------|---------|---------|-------------------
+File                             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s
+---------------------------------|---------|----------|---------|---------|-------------------
+All files                        |   95.78 |    87.39 |   89.77 |   96.76 |
+ src                             |     100 |      100 |     100 |     100 |
+  app.setup.ts                   |     100 |      100 |     100 |     100 |
+ src/admin                       |   97.85 |    83.78 |   83.87 |   99.03 |
+  admin-moderation.controller.ts |     100 |    83.33 |     100 |     100 | 55
+  admin-moderation.service.ts    |   96.42 |    84.21 |   85.71 |   97.91 | 27
+  admin-users.controller.ts      |     100 |       50 |     100 |     100 | 59-67
+  admin-users.service.ts         |    98.7 |    88.46 |   83.33 |   98.59 | 129
+  admin.dto.ts                   |   96.77 |      100 |      50 |     100 |
+ src/auth                        |   99.16 |      100 |   93.33 |     100 |
+  auth.controller.ts             |     100 |      100 |     100 |     100 |
+  auth.dto.ts                    |     100 |      100 |     100 |     100 |
+  auth.service.ts                |   98.52 |      100 |    87.5 |     100 |
+  jwt-auth.guard.ts              |     100 |      100 |     100 |     100 |
+ src/builds                      |   94.33 |       90 |      75 |   95.74 |
+  builds.controller.ts           |     100 |      100 |     100 |     100 |
+  builds.service.ts              |      88 |       90 |   66.66 |   90.47 | 61,106
+  builds.types.ts                |     100 |      100 |     100 |     100 |
+ src/common                      |   85.16 |    73.07 |   74.07 |   86.36 |
+  error-response.ts              |     100 |       50 |     100 |     100 | 32
+  error.filter.ts                |     100 |      100 |     100 |     100 |
+  logger.ts                      |   91.66 |      100 |   83.33 |   91.66 | 31
+  public-cache.ts                |   51.92 |    26.08 |   33.33 |   53.48 | 85-114
+  request-id.ts                  |     100 |      100 |     100 |     100 |
+  roles.decorator.ts             |     100 |      100 |     100 |     100 |
+  roles.guard.ts                 |   93.75 |       75 |     100 |     100 | 19-21
+  throttle.guard.ts              |     100 |    93.75 |     100 |     100 | 44
+ src/common/throttle             |     100 |      100 |     100 |     100 |
+  redis-store.ts                 |     100 |      100 |     100 |     100 |
+  store-error.ts                 |     100 |      100 |     100 |     100 |
+ src/config                      |   98.75 |    95.09 |     100 |   98.64 |
+  auth-throttle.ts               |   83.33 |     62.5 |     100 |   83.33 | 12
+  env.ts                         |     100 |    96.42 |     100 |     100 | 45,82
+  phase.ts                       |     100 |      100 |     100 |     100 |
+ src/health                      |   94.73 |      100 |     100 |   94.11 |
+  health.controller.ts           |   94.73 |      100 |     100 |   94.11 | 29
+ src/licenses                    |   93.33 |    66.66 |     100 |     100 |
+  licenses.service.ts            |   93.33 |    66.66 |     100 |     100 | 23,45
+ src/media                       |    95.3 |    82.17 |   92.85 |   96.46 |
+  image-processing.ts            |   87.09 |    78.37 |     100 |    92.3 | 27,61
+  media-upload.service.ts        |   92.94 |    80.43 |      80 |   93.82 | 66,72,78,184,311
+  media.controller.ts            |     100 |      100 |     100 |     100 |
+  media.dto.ts                   |     100 |      100 |     100 |     100 |
+  media.service.ts               |     100 |       75 |     100 |     100 | 43
+  storage.ts                     |     100 |      100 |     100 |     100 |
+ src/studio                      |     100 |      100 |     100 |     100 |
+  camera-presets.controller.ts   |     100 |      100 |     100 |     100 |
+  camera-presets.service.ts      |     100 |      100 |     100 |     100 |
+  camera-presets.types.ts        |     100 |      100 |     100 |     100 |
+ src/users                       |     100 |      100 |     100 |     100 |
+  users.controller.ts            |     100 |      100 |     100 |     100 |
+  users.service.ts               |     100 |      100 |     100 |     100 |
+ src/vdv                         |     100 |      100 |     100 |     100 |
+  vdv.controller.ts              |     100 |      100 |     100 |     100 |
+  vdv.dto.ts                     |     100 |      100 |     100 |     100 |
+  vdv.service.ts                 |     100 |      100 |     100 |     100 |
+ src/vehicles                    |   97.79 |    96.96 |   93.33 |   98.44 |
+  list-vehicles.dto.ts           |     100 |      100 |     100 |     100 |
+  vehicle.types.ts               |     100 |      100 |     100 |     100 |
+  vehicles.controller.ts         |     100 |      100 |     100 |     100 |
+  vehicles.service.ts            |   94.54 |    96.96 |    87.5 |   96.15 | 47-48
+---------------------------------|---------|----------|---------|---------|-------------------
+Test Suites: 19 passed, 19 total
+Tests:       153 passed, 153 total
+Snapshots:   0 total
+Time:        21.689 s
+Ran all test suites.

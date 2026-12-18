@@ -1,0 +1,11 @@
+image: f08be0d3b2c74f19b2c87c3702530d7e
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> ''
+attempt region=full scale=1.00 psm=6 -> ''
+attempt region=bottom-band scale=1.00 psm=11 -> '9\n\n4\n\n+\n\ny+'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '9\n\n4\n\n+\n\ny+'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

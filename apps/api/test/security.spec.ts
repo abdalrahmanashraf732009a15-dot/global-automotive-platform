@@ -44,16 +44,19 @@ describe('security', () => {
       .set('Origin', 'http://localhost:3000')
       .expect(200);
     expect(ok.headers['access-control-allow-origin']).toBe('http://localhost:3000');
+    // WP24: a disallowed origin is refused outright, not answered without headers
     const evil = await request(http())
       .get('/health')
       .set('Origin', 'https://evil.example')
-      .expect(200);
+      .expect(403);
+    expect(evil.body.code).toBe('CORS_ORIGIN_DENIED');
     expect(evil.headers['access-control-allow-origin']).toBeUndefined();
     // preflight from a disallowed origin must not be answered with allow headers
     const pre = await request(http())
       .options('/auth/login')
       .set('Origin', 'https://evil.example')
-      .set('Access-Control-Request-Method', 'POST');
+      .set('Access-Control-Request-Method', 'POST')
+      .expect(403);
     expect(pre.headers['access-control-allow-origin']).toBeUndefined();
   });
 

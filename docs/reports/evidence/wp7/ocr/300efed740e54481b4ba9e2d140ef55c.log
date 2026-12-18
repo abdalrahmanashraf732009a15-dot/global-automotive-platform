@@ -1,0 +1,11 @@
+image: 300efed740e54481b4ba9e2d140ef55c
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a2\n\n\\\n\nHHUMSTER 3D gy oD\n\na'
+attempt region=full scale=1.00 psm=6 -> '\\\nJ cs\nx iO\naa) (a\n| 0\nEE Qe? /'
+attempt region=bottom-band scale=1.00 psm=11 -> '=\n\na\n\nMm"\n\n/\n\nQwi/'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'j oe\nNAL\nee enna eee ean'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'ae'
+joined ocr text: 'a2\n\n\\\n\nHHUMSTER 3D gy oD\n\na \\\nJ cs\nx iO\naa) (a\n| 0\nEE Qe? / =\n\na\n\nMm"\n\n/\n\nQwi/ j oe\nNAL\nee enna eee ean ae'
+plate rule: 'HUMSTER'
+verdict: rejected:watermark
+notes: watermark 'HUMSTER' detected

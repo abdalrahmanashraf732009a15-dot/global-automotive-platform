@@ -1,0 +1,11 @@
+image: d475600c7ede4ff1ad2c2e7315c869b8
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'di'
+attempt region=full scale=1.00 psm=6 -> ':'
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'i\n\\\n\\ »\n“='
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'di : i\n\\\n\\ »\n“='
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

@@ -28,6 +28,10 @@ function pageWindow(current: number, pages: number): number[] {
  */
 export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
   const t = useTranslations('pages.dealers');
+  /* A country's name is a message, not a column: the rows carry the ISO code the
+     source states, and the label beside it is written in the visitor's language. */
+  const countryNames = useTranslations('country');
+  const countryName = (code: string) => (countryNames.has(code) ? countryNames(code) : code);
   const [city, setCity] = useState('');
   const [brand, setBrand] = useState('');
   const [kind, setKind] = useState<DealerKind | 'all'>('all');
@@ -226,7 +230,9 @@ export function DealersBrowser({ dealers }: { dealers: Dealer[] }) {
                       </p>
                       <h3 dir="auto">{d.name}</h3>
                       <p className="ws-card-place" dir="auto">
-                        {[d.district, d.city, d.country].filter(Boolean).join(', ')}
+                        {[d.district, d.city, d.countryCode ? countryName(d.countryCode) : '']
+                          .filter(Boolean)
+                          .join(', ')}
                       </p>
                       {d.street ? (
                         <p className="ws-card-place" dir="auto">

@@ -8,7 +8,7 @@ import { getTranslations } from 'next-intl/server';
  * the directory above it. Each screen keeps the reference's frame and lists the
  * fields it will carry as labels over empty boxes, because there is no dealer
  * account and no product to put in them. Nothing here accepts input, and no
- * number, name or price is printed.
+ * number, name or amount is printed.
  */
 export async function DealerFlow() {
   const t = await getTranslations('pages.dealers.plan');

@@ -2,13 +2,17 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
+import { preload } from 'react-dom';
 import { getVehicle, listVehicles } from '@/lib/api';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
+import { FEATURES } from '@/lib/features';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { carPhoto } from '@/lib/car-photos';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
+import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
+import { displayState } from '@/lib/image-display-db';
 import { CATALOGUE as catalogue } from '@/lib/catalogue';
 
 /* A car page can be reached from the catalogue band, whose rows carry their own
@@ -36,9 +40,6 @@ type PassRow = {
   top_speed_kmh: number | null;
   weight_kg: number | null;
   dimensions_mm: Record<string, number | null> | null;
-  price: number | null;
-  price_currency: string | null;
-  price_type: string | null;
   segment: string | null;
   image: string | null;
   sources: Record<string, string> | null;
@@ -146,9 +147,6 @@ type View = {
   topSpeed: number | null;
   weightKg: number | null;
   dims: Record<string, number | null>;
-  price: number | null;
-  currency: string | null;
-  priceType: string | null;
   photo: ReturnType<typeof carPhoto>;
   alt: string;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
@@ -163,7 +161,7 @@ function hostOf(url: string) {
   }
 }
 
-function fromRow(row: PassRow): View {
+function fromRow(row: PassRow, display: DisplayState): View {
   return {
     id: row.id,
     make: row.make,
@@ -182,10 +180,7 @@ function fromRow(row: PassRow): View {
     topSpeed: row.top_speed_kmh,
     weightKg: row.weight_kg,
     dims: row.dimensions_mm ?? {},
-    price: row.price,
-    currency: row.price_currency,
-    priceType: row.price_type,
-    photo: carPhoto(row.image),
+    photo: carPhoto(row.image, display),
     alt: `${row.make} ${row.model}`.trim(),
     /* The catalogue cites a page per field, so the same page repeats. Listing the
        distinct pages by host keeps the list readable and the URL stays the link. */
@@ -204,8 +199,9 @@ export default async function Car({ params }: P) {
   const t = await getTranslations('car');
   const ui = await getTranslations('ui');
 
+  const display = await displayState();
   const row = PASS_ROWS.find((r) => r.id === id);
-  let view: View | null = row ? fromRow(row) : null;
+  let view: View | null = row ? fromRow(row, display) : null;
   if (!view) {
     const v = await getVehicle(id);
     if (!v) notFound();
@@ -229,10 +225,7 @@ export default async function Car({ params }: P) {
       topSpeed: null,
       weightKg: null,
       dims: (v.dimensions ?? {}) as Record<string, number | null>,
-      price: null,
-      currency: null,
-      priceType: null,
-      photo: vehiclePhoto(v),
+      photo: vehiclePhoto(v, display),
       alt: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
       sources: v.sources,
       bodyKey: v.bodyStyle,
@@ -240,15 +233,8 @@ export default async function Car({ params }: P) {
   }
   const car = view;
 
-  /* A price prints with its own currency and is never converted; a record that
-     carries no price says what it is rather than showing a number nobody stands
-     behind. */
-  const priceText =
-    car.priceType === 'price_on_request'
-      ? ui('priceOnRequest')
-      : car.price != null && car.currency
-        ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(car.price)} ${car.currency}`
-        : ui('priceUnavailable');
+  /* No price is printed (order 060 WP56): the rail opens with the car's own
+     figures and the actions below it, and there is no amount anywhere on the page. */
 
   /* A figure the record does not hold is not drawn at all: an empty tile or a
      "Not available" row reads as a broken page, and the same rule already keeps
@@ -269,22 +255,28 @@ export default async function Car({ params }: P) {
     car.weightKg != null && { value: String(car.weightKg), unit: 'kg', label: t('weight') },
   ].filter(Boolean) as { value: string; unit: string; label: string }[];
 
-  const facts = (
-    [
-      ['body', t('body'), car.body],
-      ['seats', t('seats'), car.seats == null ? null : String(car.seats)],
-      ['doors', t('doors'), car.doors == null ? null : String(car.doors)],
-      ['fuel', t('fuel'), car.fuel],
-      ['drive', t('drivetrain'), car.drivetrain],
-      ['gearbox', t('transmission'), car.transmission],
-      /* The year and the trim are two facts the page asks for, and a record that
-         states neither still answers: the row prints the site's dash in both
-         languages. Hiding the row instead would read as a page that lost the
-         field, and inventing a year is the one thing the catalogue forbids. */
-      ['year', t('year'), car.year == null ? '—' : String(car.year)],
-      ['trim', t('trim'), car.trim ?? '—'],
-    ] as [string, string, string | null][]
-  ).filter(([, , value]) => value);
+  /* Every category the page knows about is listed, and a category the record
+     does not hold says so in the manufacturer's own words — "Not published by
+     the manufacturer" (car.unknown, both locales) — instead of the row
+     disappearing. Dropping the row left a visitor unable to tell a car whose
+     fuel type the maker never published from a page that lost the field, and
+     the empty row is the reading the catalogue's own rule forbids: a missing
+     value is stated, never filled in and never hidden. */
+  const stated = (value: string | null | undefined) =>
+    value == null || value === '' ? t('unknown') : value;
+  /* The year and the trim are two facts the page asks for, and a record that
+     states neither still answers: the row prints the site's dash in both
+     languages. Inventing a year is the one thing the catalogue forbids. */
+  const facts = [
+    ['body', t('body'), stated(car.body)],
+    ['seats', t('seats'), car.seats == null ? t('unknown') : String(car.seats)],
+    ['doors', t('doors'), car.doors == null ? t('unknown') : String(car.doors)],
+    ['fuel', t('fuel'), stated(car.fuel)],
+    ['drive', t('drivetrain'), stated(car.drivetrain)],
+    ['gearbox', t('transmission'), stated(car.transmission)],
+    ['year', t('year'), car.year == null ? '—' : String(car.year)],
+    ['trim', t('trim'), car.trim ?? '—'],
+  ] as [string, string, string][];
 
   const perf = (
     [
@@ -343,6 +335,24 @@ export default async function Car({ params }: P) {
     </dl>
   );
 
+  // This page is the one the layout shift was measured on: its heading and body
+  // copy are the largest text on it, so both faces have to be in hand before the
+  // first layout or the swap moves the whole body down. The preload lives here
+  // and not in the locale layout because a preload on every page made WebKit
+  // stop firing the load event on /ar/admin/moderation.
+  preload('/fonts/BarlowCondensed-700.woff2', {
+    as: 'font',
+    type: 'font/woff2',
+    crossOrigin: 'anonymous',
+  });
+  if (locale === 'ar') {
+    preload('/fonts/NotoKufiArabic.woff2', {
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous',
+    });
+  }
+
   return (
     <PageShell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
@@ -381,12 +391,18 @@ export default async function Car({ params }: P) {
         <figure className="car-gallery">
           <div className="car-gallery-main">
             <VehiclePhoto
+              assetId={ASSET_CARS}
+              displayed={isDisplayed(display, ASSET_CARS)}
               photo={car.photo}
               alt={car.alt}
               make={car.make}
               model={car.model}
               missingLabel={t('galleryMissing')}
               priority
+              /* The banner is 1fr of the page container beside a 401 px rail: about
+                 880 px at the widest layout, the full width on a phone. Stated so the
+                 browser picks the 840 or the 1680 file for the box it is drawn in. */
+              sizes="(min-width: 1200px) 880px, 100vw"
             />
           </div>
           {car.photo ? (
@@ -395,11 +411,6 @@ export default async function Car({ params }: P) {
         </figure>
 
         <aside className="car-rail" aria-label={t('railLabel')}>
-          <p className="car-price" dir="ltr">
-            {priceText}
-          </p>
-          <p className="car-price-note">{t('priceNote')}</p>
-
           <div className="car-actions">
             {/* Garage and compare are still deferred, so both controls are shown
                 and disabled with the reason, the way page 03 and the studio do
@@ -416,7 +427,7 @@ export default async function Car({ params }: P) {
           </div>
 
           <p className="car-rail-line">
-            <Link href={`/${locale}/dealers`}>{t('dealersCta')}</Link>
+            {FEATURES.DEALERS ? <Link href={`/${locale}/dealers`}>{t('dealersCta')}</Link> : null}
           </p>
         </aside>
       </div>
@@ -464,7 +475,9 @@ export default async function Car({ params }: P) {
                 <Link className="car-sim-row" href={`/${locale}/cars/${x.id}`}>
                   <span className="car-sim-thumb">
                     <VehiclePhoto
-                      photo={carPhoto(x.image)}
+                      assetId={ASSET_CARS}
+                      displayed={isDisplayed(display, ASSET_CARS)}
+                      photo={carPhoto(x.image, display)}
                       alt={`${x.make} ${x.model}`}
                       make={x.make}
                       model={x.model}
@@ -479,9 +492,6 @@ export default async function Car({ params }: P) {
                     </b>
                     <span className="car-sim-meta">
                       {[
-                        x.price != null && x.price_currency
-                          ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(x.price)} ${x.price_currency}`
-                          : ui('priceUnavailable'),
                         x.power_hp != null ? `${x.power_hp} ${ui('unitHp')}` : null,
                         x.body_type ? (ui(`body_${x.body_type}` as 'body_sedan') as string) : null,
                       ]

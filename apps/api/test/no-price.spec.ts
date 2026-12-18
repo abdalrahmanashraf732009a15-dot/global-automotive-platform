@@ -37,7 +37,9 @@ describe('No price anywhere in the catalogue response', () => {
   });
 
   it('the list no longer reports a price filter it could not apply', async () => {
-    const body = (await get('?price=under-50').expect(200)).body;
+    /* The field that reported an unapplied band is gone (order 060 WP56), and the band
+       parameter itself is gone too (order 069 decision 6). */
+    const body = (await get('?take=1').expect(200)).body;
     expect(body).not.toHaveProperty('priceFilterIgnored');
   });
 
@@ -49,27 +51,22 @@ describe('No price anywhere in the catalogue response', () => {
     for (const key of PRICE_KEYS) expect(one).not.toHaveProperty(key);
   });
 
-  it('a price band narrows nothing, because there is nothing to compare', async () => {
-    const all = (await get('?take=100').expect(200)).body;
-    const banded = (await get('?priceMin=0&priceMax=1&currency=EGP&take=100').expect(200)).body;
-    expect(banded.total).toBe(all.total);
-    expect(banded.items.map((i: { id: string }) => i.id)).toEqual(
-      all.items.map((i: { id: string }) => i.id),
-    );
-  });
-
-  it('a retired price order answers in the catalogue order instead of being refused', async () => {
-    const plain = (await get('?take=100').expect(200)).body.items.map((i: { id: string }) => i.id);
-    for (const sort of ['price-asc', 'price-desc']) {
-      const ordered = (await get(`?sort=${sort}&take=100`).expect(200)).body;
-      expect(ordered.items.map((i: { id: string }) => i.id)).toEqual(plain);
+  it('a price band is refused now that its parameters are gone (order 069 decision 6)', async () => {
+    for (const query of ['?priceMin=0', '?priceMax=1', '?priceMin=0&priceMax=1&currency=EGP']) {
+      expect((await get(query).expect(400)).body.code).toBe('VALIDATION_FAILED');
     }
   });
 
-  it('the shapes of the ignored parameters are still checked', async () => {
-    expect((await get('?currency=egp').expect(400)).body.code).toBe('VALIDATION_FAILED');
-    expect((await get('?price=cheap').expect(400)).body.code).toBe('VALIDATION_FAILED');
-    expect((await get('?priceMin=-1').expect(400)).body.code).toBe('VALIDATION_FAILED');
+  it('a retired price order is refused, not answered in another order', async () => {
+    for (const sort of ['price-asc', 'price-desc']) {
+      expect((await get(`?sort=${sort}&take=100`).expect(400)).body.code).toBe('VALIDATION_FAILED');
+    }
+  });
+
+  it('every parameter that names a price is refused', async () => {
+    for (const query of ['?price=cheap', '?price=under-50', '?currency=EGP', '?priceMin=-1']) {
+      expect((await get(query).expect(400)).body.code).toBe('VALIDATION_FAILED');
+    }
     expect((await get('?sort=cheapest').expect(400)).body.code).toBe('VALIDATION_FAILED');
   });
 
@@ -99,9 +96,9 @@ describe('No price anywhere in the catalogue response', () => {
       const one = await request(app.getHttpServer()).get(`/vehicles/${id}`).expect(200);
       for (const key of PRICE_KEYS) expect(one.body).not.toHaveProperty(key);
 
-      // A price that exists is not a filter either: the band still narrows nothing.
-      expect((await get('?priceMin=1&currency=EGP&take=100').expect(200)).body.total).toBe(
-        list.total,
+      // A price that exists is still not a filter: the band parameter is refused, not read.
+      expect((await get('?priceMin=1&currency=EGP&take=100').expect(400)).body.code).toBe(
+        'VALIDATION_FAILED',
       );
     } finally {
       await db.query(

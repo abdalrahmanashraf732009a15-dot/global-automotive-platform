@@ -105,14 +105,14 @@ describe('VDV API and PostgreSQL approval guard', () => {
     },
   );
 
-  it.each(['vehicle_models', null])(
-    'PostgreSQL rejects non-allowlisted table %s',
-    async (table) => {
-      await expect(
-        db.query(`SELECT public.fn_approve_verified($1, $2, 90, $3)`, [table, config, actor]),
-      ).rejects.toMatchObject({ code: '22023' });
-    },
-  );
+  /* `vehicle_models` used to be in this list: 0039 (WP43) added it to the allowlist so the
+     catalogue's models can only be promoted through this function. `brands` carries no
+     verification level at all and never will, so it stays the example of a refused table. */
+  it.each(['brands', null])('PostgreSQL rejects non-allowlisted table %s', async (table) => {
+    await expect(
+      db.query(`SELECT public.fn_approve_verified($1, $2, 90, $3)`, [table, config, actor]),
+    ).rejects.toMatchObject({ code: '22023' });
+  });
 
   it('rejects missing records and requires a real actor', async () => {
     await expect(

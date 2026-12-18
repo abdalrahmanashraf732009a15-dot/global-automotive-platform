@@ -7,10 +7,13 @@ import { assetFacts, licenceTypeFor } from './image-registry.js';
 /**
  * Seed: exactly 5 vehicles, every one with cited manufacturer sources. See seed/vehicles.json.
  *
- * Nothing here is verified. Every row is written at the default level, unverified, because a
- * source being cited is not a check being made: verification is a recorded act (verified_by,
- * verified_at, and a row in verification_audit), and this script cannot perform one. Rows that
- * claimed 'verified' here were the fake verified that migration 0010 demotes.
+ * All catalogue data is unverified. Asset licenses are verified by the system bootstrap actor
+ * (documented exception, ADR-0022).
+ *
+ * Every other row is written at the default level, unverified, because a source being cited is
+ * not a check being made: verification is a recorded act (verified_by, verified_at, and a row
+ * in verification_audit), and this script cannot perform one. Rows that claimed 'verified'
+ * here were the fake verified that migration 0010 demotes.
  */
 
 /**
@@ -105,6 +108,10 @@ const SPEC_DEFS = [
 /* ------------------------------------------------------------------------- */
 const SYSTEM_ACTOR_EMAIL = 'system-bootstrap@vision.internal';
 
+// system-bootstrap@vision.internal approves asset_licenses only (ADR-0022). This is a documented
+// exception; no human review for seed licenses. Order 073 bounds it: the actor may not approve
+// a catalogue model, a configuration, a product or a fitment, and `scripts/admin/verify-review.ts`
+// refuses a verified row it approved anywhere else.
 async function seedPictures(c: pg.Client): Promise<{ rows: number; displayed: number }> {
   const assets = assetFacts();
   await c.query('BEGIN');

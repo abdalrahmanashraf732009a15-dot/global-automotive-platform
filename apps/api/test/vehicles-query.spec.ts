@@ -61,14 +61,15 @@ describe('GET /vehicles query contract', () => {
     expect(lowercase.body.code).toBe('VALIDATION_FAILED');
   });
 
-  it('a price band is accepted and ignored, and no response carries an amount', async () => {
-    const all = (await get('?take=100').expect(200)).body;
-    const banded = (await get('?price=under-50&take=100').expect(200)).body;
-    expect(banded.total).toBe(all.total);
-    /* The field that used to report an unapplied band is gone with the band
-       itself (order 060 WP56). */
-    expect(banded).not.toHaveProperty('priceFilterIgnored');
-    for (const item of banded.items) {
+  it('no price parameter is left to accept, and no response carries an amount', async () => {
+    const body = (await get('?take=100').expect(200)).body;
+    /* The field that used to report an unapplied band is gone with the band itself
+       (order 060 WP56), and the band parameter is gone too (order 069 decision 6). */
+    expect(body).not.toHaveProperty('priceFilterIgnored');
+    for (const query of ['?price=under-50', '?currency=EGP', '?priceMin=0', '?priceMax=1']) {
+      expect((await get(`${query}&take=100`).expect(400)).body.code).toBe('VALIDATION_FAILED');
+    }
+    for (const item of body.items) {
       expect(item).not.toHaveProperty('priceAmount');
       expect(item).not.toHaveProperty('priceCurrency');
       expect(item).not.toHaveProperty('priceType');
@@ -151,17 +152,23 @@ describe('GET /vehicles query contract', () => {
     expect(none.items).toEqual([]);
   });
 
-  it('a price band and a currency are accepted and ignored, even on a record that states a price', async () => {
+  it('the retired price parameters are refused, and the rest of the query still answers', async () => {
     const all = (await get('?take=100').expect(200)).body;
-    /* Order 060 WP56: nothing is priced, so a band narrows nothing. The parameters
-       stay accepted so an old link answers instead of failing, and their shapes are
-       still checked. */
-    expect((await get('?priceMin=1&currency=EGP&take=100').expect(200)).body.total).toBe(all.total);
-    expect((await get('?priceMax=100000000&currency=EGP&take=100').expect(200)).body.total).toBe(
-      all.total,
-    );
-    expect((await get('?priceMin=400000&take=100').expect(200)).body.total).toBe(all.total);
-    expect((await get('?currency=egp').expect(400)).body.code).toBe('VALIDATION_FAILED');
+    /* Order 060 WP56 removed the amount; order 069 decision 6 removed every parameter
+       that named one — the band, its bounds and the currency they were compared in. A
+       link that still carries one is refused instead of being answered with a page it
+       never asked for. */
+    for (const query of [
+      '?priceMin=1&currency=EGP&take=100',
+      '?priceMax=100000000&currency=EGP&take=100',
+      '?priceMin=400000&take=100',
+      '?price=under-50&take=100',
+      '?currency=EGP&take=100',
+      '?currency=egp',
+    ]) {
+      expect((await get(query).expect(400)).body.code).toBe('VALIDATION_FAILED');
+    }
+    expect((await get('?take=100').expect(200)).body.total).toBe(all.total);
 
     /* A row that does carry an amount in the database is still not published: the
        amount stays for the later commercial phase (order 060 WP56.4), and this route
@@ -183,7 +190,7 @@ describe('GET /vehicles query contract', () => {
       [id],
     );
     try {
-      const priced = (await get('?priceMin=400000&currency=EGP&take=100').expect(200)).body;
+      const priced = (await get('?take=100').expect(200)).body;
       expect(priced.total).toBe(all.total);
       const civicRow = priced.items.find((i: { id: string }) => i.id === id);
       expect(civicRow).toBeDefined();

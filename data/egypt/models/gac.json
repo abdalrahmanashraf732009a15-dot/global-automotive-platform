@@ -1,0 +1,34 @@
+{
+  "brand": "GAC",
+  "manufacturer": "GAC",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "GS4 MAX",
+      "slug": "gac-gs4-max",
+      "body_style": null,
+      "source_id": "gac-gs4-max-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3,
+      "model_year": 2027
+    },
+    {
+      "name": "EMZOOM",
+      "slug": "gac-emzoom",
+      "body_style": null,
+      "source_id": "gac-emzoom-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3,
+      "model_year": 2027
+    },
+    {
+      "name": "EMPOW",
+      "slug": "gac-empow",
+      "body_style": null,
+      "source_id": "gac-empow-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3,
+      "model_year": 2027
+    }
+  ]
+}

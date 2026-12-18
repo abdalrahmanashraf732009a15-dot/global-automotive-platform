@@ -1,0 +1,47 @@
+{
+  "brand": "Seat",
+  "manufacturer": "Volkswagen Group",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Ibiza",
+      "slug": "seat-ibiza",
+      "body_style": null,
+      "source_id": "seat-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 112
+    },
+    {
+      "name": "Leon",
+      "slug": "seat-leon",
+      "body_style": null,
+      "source_id": "seat-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 108
+    },
+    {
+      "name": "Ateca",
+      "slug": "seat-ateca",
+      "body_style": null,
+      "source_id": "seat-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 100
+    },
+    {
+      "name": "Arona",
+      "slug": "seat-arona",
+      "body_style": null,
+      "source_id": "seat-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 95
+    },
+    {
+      "name": "Tarraco",
+      "slug": "seat-tarraco",
+      "body_style": null,
+      "source_id": "seat-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 104
+    }
+  ]
+}

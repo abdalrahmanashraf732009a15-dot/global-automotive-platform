@@ -1,0 +1,135 @@
+{
+  "brand": "Mercedes-Benz",
+  "manufacturer": "Mercedes-Benz",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "GLA",
+      "slug": "mercedes-benz-gla",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 22
+    },
+    {
+      "name": "GLB",
+      "slug": "mercedes-benz-glb",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 28
+    },
+    {
+      "name": "GLC",
+      "slug": "mercedes-benz-glc",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 40
+    },
+    {
+      "name": "GLC Coupe",
+      "slug": "mercedes-benz-glc-coupe",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 52
+    },
+    {
+      "name": "GLE",
+      "slug": "mercedes-benz-gle",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 58
+    },
+    {
+      "name": "GLS",
+      "slug": "mercedes-benz-gls",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 70
+    },
+    {
+      "name": "G-Class",
+      "slug": "mercedes-benz-g-class",
+      "body_style": null,
+      "source_id": "mercedes-benz-suv-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 76
+    },
+    {
+      "name": "CLA Saloon",
+      "slug": "mercedes-benz-cla-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 18
+    },
+    {
+      "name": "C-Class Saloon",
+      "slug": "mercedes-benz-c-class-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 30
+    },
+    {
+      "name": "E-Class Saloon",
+      "slug": "mercedes-benz-e-class-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 36
+    },
+    {
+      "name": "S-Class",
+      "slug": "mercedes-benz-s-class",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 42
+    },
+    {
+      "name": "GT Coupe",
+      "slug": "mercedes-benz-gt-coupe",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 66
+    },
+    {
+      "name": "A-Class Saloon",
+      "slug": "mercedes-benz-a-class-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 100
+    },
+    {
+      "name": "EQE Saloon",
+      "slug": "mercedes-benz-eqe-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 104
+    },
+    {
+      "name": "EQS Saloon",
+      "slug": "mercedes-benz-eqs-saloon",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 104
+    },
+    {
+      "name": "Mercedes-Maybach S-Class",
+      "slug": "mercedes-benz-mercedes-maybach-s-class",
+      "body_style": null,
+      "source_id": "mercedes-benz-saloon-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 104
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "brand": "Volvo",
+  "manufacturer": "Geely Holding",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "ES90",
+      "slug": "volvo-es90",
+      "body_style": null,
+      "source_id": "volvo-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 18
+    },
+    {
+      "name": "EX90",
+      "slug": "volvo-ex90",
+      "body_style": null,
+      "source_id": "volvo-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 25
+    },
+    {
+      "name": "EX30",
+      "slug": "volvo-ex30",
+      "body_style": null,
+      "source_id": "volvo-eg",
+      "evidence_kind": "page_heading",
+      "evidence_line": 10
+    },
+    {
+      "name": "XC90",
+      "slug": "volvo-xc90",
+      "body_style": null,
+      "source_id": "volvo-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 25
+    }
+  ]
+}

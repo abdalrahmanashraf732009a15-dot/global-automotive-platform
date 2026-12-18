@@ -1,0 +1,81 @@
+{
+  "brand": "Toyota",
+  "manufacturer": "Toyota",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Corolla",
+      "slug": "toyota-corolla",
+      "body_style": null,
+      "source_id": "toyota-corolla-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3,
+      "model_year": 2026
+    },
+    {
+      "name": "Corolla Hybrid",
+      "slug": "toyota-corolla-hybrid",
+      "body_style": null,
+      "source_id": "toyota-corolla-hybrid-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3
+    },
+    {
+      "name": "Camry",
+      "slug": "toyota-camry",
+      "body_style": null,
+      "source_id": "toyota-camry-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3
+    },
+    {
+      "name": "RAV4",
+      "slug": "toyota-rav4",
+      "body_style": null,
+      "source_id": "toyota-rav4-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3
+    },
+    {
+      "name": "Land Cruiser Prado",
+      "slug": "toyota-land-cruiser-prado",
+      "body_style": null,
+      "source_id": "toyota-landcruiser-prado-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3
+    },
+    {
+      "name": "Fortuner",
+      "slug": "toyota-fortuner",
+      "body_style": null,
+      "source_id": "toyota-fortuner-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3,
+      "model_year": 2026
+    },
+    {
+      "name": "Hilux",
+      "slug": "toyota-hilux",
+      "body_style": null,
+      "source_id": "toyota-hilux-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3
+    },
+    {
+      "name": "HiAce",
+      "slug": "toyota-hiace",
+      "body_style": null,
+      "source_id": "toyota-hiace-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3
+    },
+    {
+      "name": "Coaster",
+      "slug": "toyota-coaster",
+      "body_style": null,
+      "source_id": "toyota-coaster-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 3
+    }
+  ]
+}

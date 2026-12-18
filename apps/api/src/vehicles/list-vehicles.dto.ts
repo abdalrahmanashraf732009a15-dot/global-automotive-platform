@@ -51,19 +51,10 @@ export class ListVehiclesDto {
   @IsString()
   @Matches(/^[A-Z]{2}$/, { message: 'market must be a two-letter ISO country or region code' })
   market?: string;
-
-  /* No price filter (order 060 WP56). A price band, a currency and the old band
-     names are accepted from an old link and ignored: the catalogue publishes no
-     amount, so there is nothing to compare one with. They are not read by the
-     service, and no response carries a price. */
-  @ApiPropertyOptional({
-    deprecated: true,
-    description: 'Ignored. No price is published (order 060 WP56).',
-    enum: ['under-50', '50-100', 'over-100'],
-  })
-  @IsOptional()
-  @IsIn(['under-50', '50-100', 'over-100'])
-  price?: string;
+  /* No price anywhere in this route (order 060 WP56), and no parameter that names one
+     (order 069 decision 6): a band that can never narrow anything is not a filter, and a
+     name that says "price" has no place in this API. A link that still carries one is
+     refused rather than answered with a page it never asked for. */
 
   @ApiPropertyOptional({ minimum: 1900, maximum: 2100 })
   @IsOptional()
@@ -96,51 +87,17 @@ export class ListVehiclesDto {
   @MaxLength(32)
   transmission?: string;
 
+  /* The price orders are gone (order 060 WP56), and with them the order names themselves
+     (order 069 decision 6): an order by a figure the catalogue never publishes is not an
+     order. `sort=price-asc` is refused like any other unknown value. */
   @ApiPropertyOptional({
-    deprecated: true,
-    description: 'Ignored. No price is published (order 060 WP56).',
-    maxLength: 3,
-  })
-  @IsOptional()
-  @IsString()
-  @Matches(/^[A-Z]{3}$/, { message: 'currency must be a three-letter uppercase code' })
-  currency?: string;
-
-  @ApiPropertyOptional({
-    deprecated: true,
-    minimum: 0,
-    description: 'Ignored. No price is published (order 060 WP56).',
-  })
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(0)
-  @Max(1_000_000_000)
-  priceMin?: number;
-
-  @ApiPropertyOptional({
-    deprecated: true,
-    minimum: 0,
-    description: 'Ignored. No price is published (order 060 WP56).',
-  })
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(0)
-  @Max(1_000_000_000)
-  priceMax?: number;
-
-  /* The price orders are gone (order 060 WP56) and an old link that carries one is
-     answered in the catalogue order instead of being refused: a sort is not a
-     filter, and falling back changes what the visitor sees rather than hiding it. */
-  @ApiPropertyOptional({
-    enum: ['make', 'price-asc', 'price-desc', 'year-desc', 'year-asc', 'power-desc'],
+    enum: ['make', 'year-desc', 'year-asc', 'power-desc'],
     default: 'make',
     description:
-      'Order of the page. "make" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero. The price orders are retired and answer in the catalogue order.',
+      'Order of the page. "make" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero.',
   })
   @IsOptional()
-  @IsIn(['make', 'price-asc', 'price-desc', 'year-desc', 'year-asc', 'power-desc'])
+  @IsIn(['make', 'year-desc', 'year-asc', 'power-desc'])
   sort: string = 'make';
 
   @ApiPropertyOptional({

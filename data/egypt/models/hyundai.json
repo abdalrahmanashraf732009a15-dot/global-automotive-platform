@@ -1,0 +1,103 @@
+{
+  "brand": "Hyundai",
+  "manufacturer": "Hyundai",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Venue",
+      "slug": "hyundai-venue",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 61
+    },
+    {
+      "name": "I30 Station Wagon",
+      "slug": "hyundai-i30-station-wagon",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 62
+    },
+    {
+      "name": "IONIQ 9",
+      "slug": "hyundai-ioniq-9",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 63
+    },
+    {
+      "name": "I30 FB",
+      "slug": "hyundai-i30-fb",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 64
+    },
+    {
+      "name": "i30 HB",
+      "slug": "hyundai-i30-hb",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 65
+    },
+    {
+      "name": "IONIQ 5 N",
+      "slug": "hyundai-ioniq-5-n",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 66
+    },
+    {
+      "name": "Staria",
+      "slug": "hyundai-staria",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 67
+    },
+    {
+      "name": "IONIQ 6",
+      "slug": "hyundai-ioniq-6",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 68
+    },
+    {
+      "name": "Santa Fe",
+      "slug": "hyundai-santa-fe",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 69
+    },
+    {
+      "name": "IONIQ 5 FL",
+      "slug": "hyundai-ioniq-5-fl",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 70
+    },
+    {
+      "name": "TUCSON",
+      "slug": "hyundai-tucson",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 71
+    },
+    {
+      "name": "ELANTRA AD",
+      "slug": "hyundai-elantra-ad",
+      "body_style": null,
+      "source_id": "hyundai-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 72
+    }
+  ]
+}

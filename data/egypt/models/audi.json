@@ -1,0 +1,55 @@
+{
+  "brand": "Audi",
+  "manufacturer": "Volkswagen Group",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "A6",
+      "slug": "audi-a6",
+      "body_style": null,
+      "source_id": "audi-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 12
+    },
+    {
+      "name": "A3",
+      "slug": "audi-a3",
+      "body_style": null,
+      "source_id": "audi-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 18
+    },
+    {
+      "name": "A5",
+      "slug": "audi-a5",
+      "body_style": null,
+      "source_id": "audi-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 20
+    },
+    {
+      "name": "Q3",
+      "slug": "audi-q3",
+      "body_style": null,
+      "source_id": "audi-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 30
+    },
+    {
+      "name": "Q7",
+      "slug": "audi-q7",
+      "body_style": null,
+      "source_id": "audi-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 36
+    },
+    {
+      "name": "Q8",
+      "slug": "audi-q8",
+      "body_style": null,
+      "source_id": "audi-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 42
+    }
+  ]
+}

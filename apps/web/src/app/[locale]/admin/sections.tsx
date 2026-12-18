@@ -358,6 +358,7 @@ const TRAIL_TABLES = [
   'vehicle_specifications',
   'vehicle_slot_options',
   'compatibility_records',
+  'vehicle_models',
 ];
 
 export async function AuditSection({ locale, search }: { locale: string; search: Search }) {

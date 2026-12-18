@@ -26,6 +26,13 @@ One inert system actor carries the bootstrap approvals:
 - status: `pending`, no password, no role, cannot sign in
 - created by migration 0019 and by `packages/db/src/seed.ts`, both idempotent on the email
 
+**Its scope is `asset_licenses` and nothing else** (order 073, decision 3). A licence is the owner's
+own decision about a picture and the display gate needs it; a catalogue row, a configuration, a
+product or a fitment is a fact about the world and needs a person who read the page. The database
+cannot tell the two apart — `fn_approve_verified` accepts the actor everywhere it is allowed to
+write — so the rule is enforced outside it, in `scripts/admin/verification-policy.ts`, and the gate
+`scripts/admin/verify-review.ts` refuses a verified row the actor approved on any other table.
+
 Every licence it approves carries this note, so the record says what it is:
 
 > system bootstrap — no real user accounts yet. Replace when user signup ships (M2).
@@ -46,6 +53,8 @@ Every licence it approves carries this note, so the record says what it is:
 
 ## References
 
+- `scripts/admin/verification-policy.ts` — the scope rule: `asset_licenses` only.
+- `scripts/admin/verify-review.ts` — the gate that refuses a bootstrap approval anywhere else.
 - `packages/db/migrations/0019_image_cleanup.sql` — the guard, the rows and this actor.
 - `packages/db/src/seed.ts` — `seedPictures()`, which re-asserts the same rows from the registry.
 - `docs/architecture/image-licensing.md` §9 — the display gate and the order-027 split.

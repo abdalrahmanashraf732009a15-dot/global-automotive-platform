@@ -1,0 +1,47 @@
+{
+  "brand": "Geely",
+  "manufacturer": "Geely",
+  "market": "Egypt",
+  "models": [
+    {
+      "name": "Coolray",
+      "slug": "geely-coolray",
+      "body_style": null,
+      "source_id": "geely-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 33
+    },
+    {
+      "name": "Emgrand",
+      "slug": "geely-emgrand",
+      "body_style": null,
+      "source_id": "geely-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 35
+    },
+    {
+      "name": "Starray",
+      "slug": "geely-starray",
+      "body_style": null,
+      "source_id": "geely-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 37
+    },
+    {
+      "name": "Cityray",
+      "slug": "geely-cityray",
+      "body_style": null,
+      "source_id": "geely-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 39
+    },
+    {
+      "name": "GX3 Pro",
+      "slug": "geely-gx3-pro",
+      "body_style": null,
+      "source_id": "geely-eg",
+      "evidence_kind": "page_line",
+      "evidence_line": 41
+    }
+  ]
+}

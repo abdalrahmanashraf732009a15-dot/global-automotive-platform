@@ -1,6 +1,5 @@
 # WP58 — Egyptian catalogue, 300+ models from 35–50 Egyptian brands
 
-
 > **Revision, 2026-12-18 — the page text is no longer in the repository.**
 >
 > The first version of this package committed the 79 page texts it read (341,779 bytes) under
@@ -24,16 +23,16 @@ Nothing merged, `main` untouched.
 
 ## What was built
 
-| File                                                        | What it does                                                                                                                                            |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scripts/ingestion/egypt-catalog/brands.ts`                 | the order's 50-brand list plus 8 more Egyptian distributors, each with the page its models are read from                                                |
-| `agent-scraper.ts`                                          | reads robots.txt first, fetches one page at a time, keeps the page text as a snapshot, proposes candidate names                                         |
-| `run.ts`                                                    | the run: every brand, one snapshot per page, a candidate file per brand                                                                                 |
-| `sources.ts`                                                | derives `data/egypt/sources.json` from the snapshot headers, so a source cannot exist without its page                                                  |
-| `validate.ts`                                               | the gate: source, evidence line, name printed on that line, no price, no unknown field, uniqueness, minimum size                                        |
-| `dedupe.ts`                                                 | slug and name collisions refused; near-duplicates reported for review                                                                                   |
-| `packages/db/migrations/0032_vehicle_models_provenance.sql` | `source_id`, `verification_status`, verified-by/at, the 0024/0026 constraints and the audit trigger on `vehicle_models`                                 |
-| `packages/db/scripts/import-egypt-catalogue.mjs`            | writes the models layer: market EG, one `data_sources` row per page, licence record, manufacturers, brands, models, `audit_logs` provenance; idempotent |
+| File                                                        | What it does                                                                                                                                             |
+| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `scripts/ingestion/egypt-catalog/brands.ts`                 | the order's 50-brand list plus 8 more Egyptian distributors, each with the page its models are read from                                                 |
+| `agent-scraper.ts`                                          | reads robots.txt first, fetches one page at a time, keeps the page text as a snapshot, proposes candidate names                                          |
+| `run.ts`                                                    | the run: every brand, one snapshot per page, a candidate file per brand                                                                                  |
+| `sources.ts`                                                | derives `data/egypt/sources.json` from the snapshot headers, so a source cannot exist without its page                                                   |
+| `validate.ts`                                               | the gate: source, evidence line, name printed on that line, no price, no unknown field, uniqueness, minimum size                                         |
+| `dedupe.ts`                                                 | slug and name collisions refused; near-duplicates reported for review                                                                                    |
+| `packages/db/migrations/0032_vehicle_models_provenance.sql` | `source_id`, `verification_status`, verified-by/at, the 0024/0026 constraints and the audit trigger on `vehicle_models`                                  |
+| `packages/db/scripts/import-egypt-catalogue.mjs`            | writes the models layer: market EG, one `data_sources` row per page, licence record, manufacturers, brands, models, `audit_logs` provenance; idempotent  |
 | `data/egypt/`                                               | `sources.json` (each source carries the sha256, size and line count of the evidence file read), `models/` (one file per brand); no page text in the tree |
 
 ## How the pages were read

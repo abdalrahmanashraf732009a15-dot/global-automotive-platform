@@ -41,7 +41,6 @@ import {
 } from './agent-scraper.js';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
-const DATA = join(ROOT, 'data', 'egypt');
 const CACHE = join(ROOT, '.cache', 'egypt-catalog');
 
 export const RETRIEVED_AT = '2026-12-16';
@@ -316,9 +315,7 @@ async function main(): Promise<void> {
       `${results.filter((r) => r.outcome === 'failed').length} failed, ` +
       `${results.filter((r) => r.outcome === 'not-attempted').length} with no page`,
   );
-  console.log(
-    `evidence files: ${readdirSync(EVIDENCE_DIR).length} in ${EVIDENCE_DIR}`,
-  );
+  console.log(`evidence files: ${readdirSync(EVIDENCE_DIR).length} in ${EVIDENCE_DIR}`);
 }
 
 if (process.argv[1] && process.argv[1].endsWith('run.ts')) {

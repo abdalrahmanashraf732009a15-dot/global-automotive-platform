@@ -10,10 +10,10 @@ configurations are other packages; they attach to a model by `model_id`
 
 ## Files
 
-| File                  | What it is                                                                                                                                                                                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| File                  | What it is                                                                                                                                                                                                                                                                                                                  |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `sources.json`        | one record per page read: `id`, `brand`, `url`, `page_title`, `retrieved_at`, `transport`, the terms reading for that page, and the `evidence` block — `sha256`, `bytes` and `lines` of the evidence file that was read. Derived from the evidence files by `scripts/ingestion/egypt-catalog/sources.ts`; never hand-edited |
-| `models/<brand>.json` | one file per brand: the models that brand's Egyptian catalogue publishes, each with the source it came from and the line of that source's evidence file that carries its name                                                                     |
+| `models/<brand>.json` | one file per brand: the models that brand's Egyptian catalogue publishes, each with the source it came from and the line of that source's evidence file that carries its name                                                                                                                                               |
 
 The page text itself is **not** in this repository. Each source records the hash, size and line
 count of the file that was read; those files are kept outside the tree, in `EGYPT_EVIDENCE_DIR`

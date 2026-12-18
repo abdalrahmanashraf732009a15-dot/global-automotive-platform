@@ -121,8 +121,7 @@ export function validate(
   // ---- the registry's own manifest ----
   const sourceProblems: string[] = [];
   for (const source of sources) {
-    if (!source.url?.startsWith('http'))
-      sourceProblems.push(`${source.id}: no url`);
+    if (!source.url?.startsWith('http')) sourceProblems.push(`${source.id}: no url`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(source.retrieved_at ?? ''))
       sourceProblems.push(`${source.id}: retrieval date is not a date`);
     if (!source.terms?.reading) sourceProblems.push(`${source.id}: no terms reading recorded`);
@@ -225,7 +224,8 @@ export function validate(
     }
     if (value && typeof value === 'object') {
       for (const [key, inner] of Object.entries(value)) {
-        if (PRICE_FIELD_PATTERN.test(`"${key}":`)) priceProblems.push(`${at}.${key}: a price field`);
+        if (PRICE_FIELD_PATTERN.test(`"${key}":`))
+          priceProblems.push(`${at}.${key}: a price field`);
         walk(inner, `${at}.${key}`);
       }
     }

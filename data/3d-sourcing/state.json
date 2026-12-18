@@ -71922,7 +71922,8 @@
       "rank": 2,
       "generation": "verified-2023",
       "years": "2023-2023",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.15 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "a4943e482cc74407a141a2ac6701318a",
@@ -72700,7 +72701,8 @@
       "rank": 9,
       "generation": "verified-2022",
       "years": "2022-2022",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "triangle count 277,094 at the high LOD — above the 250,000 real-time ceiling (medium 102,722, low 74,055) (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "04ae6d8e07e84f55a9e1d7e3261be171",
@@ -72879,7 +72881,8 @@
       "rank": 11,
       "generation": "verified-2021",
       "years": "2021-2021",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.06 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "a4943e482cc74407a141a2ac6701318a",
@@ -73055,7 +73058,8 @@
       "rank": 15,
       "generation": "single",
       "years": "2018-2024",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "triangle count 339,934 at the high LOD — above the 250,000 real-time ceiling (medium 102,280, low 14,364) (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "5af35a4772f240039a6e58c58998555b",
@@ -73245,7 +73249,8 @@
       "rank": 18,
       "generation": "verified-2023",
       "years": "2023-2023",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.17 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "87c0dae0d6d94de09d347ef7671eb8e8",
@@ -74274,7 +74279,8 @@
       "prio": 1058,
       "generation": "single",
       "years": "2019-2020",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "e0a26dd54db54aaeaf3aa900aa48d63c",
@@ -74392,7 +74398,8 @@
       "prio": 1059,
       "generation": "old",
       "years": "2000-2000",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.10 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "313c05fa917f451eae848dd361404a85",
@@ -74700,7 +74707,8 @@
       "prio": 1062,
       "generation": "new",
       "years": "2021-2021",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "triangle count 310,069 at the high LOD — above the 250,000 real-time ceiling (medium 112,843, low 76,184) (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "a39e5e2fe34f45399e080f1491162898",
@@ -74808,7 +74816,8 @@
       "prio": 13,
       "generation": "old",
       "years": "2005-2009",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.08 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "c31169ccfd354b6c9b6f09964c113ae3",
@@ -76146,7 +76155,8 @@
       "prio": 1075,
       "generation": "new",
       "years": "2024-2024",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "triangle count 297,752 at the high LOD — above the 250,000 real-time ceiling (medium 106,104, low 32,242) (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "bcc8987606db4088b039e55fe70fa379",
@@ -76287,7 +76297,8 @@
       "rank": 79,
       "generation": "verified-2013",
       "years": "2013-2013",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "triangle count 259,353 at the high LOD — above the 250,000 real-time ceiling (medium 80,319, low 22,523) (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "2c1678caef27456ba1b0cc14680c656d",
@@ -77513,7 +77524,8 @@
       "prio": 176,
       "generation": "new",
       "years": "2025-2025",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "triangle count 364,130 at the high LOD — above the 250,000 real-time ceiling (medium 109,650, low 14,936) (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "a3c6ca57f0294992be496d7c62e120fa",
@@ -78695,7 +78707,8 @@
       "prio": 217,
       "generation": "single",
       "years": "2000-2002",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.24 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "01499004a07b46b586637149e9c16b29",
@@ -82262,7 +82275,8 @@
       "prio": 1131,
       "generation": "single",
       "years": "2011-2011",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "triangle count 355,796 at the high LOD — above the 250,000 real-time ceiling (medium 111,629, low 54,281) (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "bb6c7fa565c04ec59cd9d0e0a4d0098c",
@@ -83035,7 +83049,8 @@
       "prio": 1137,
       "generation": "single",
       "years": "2023-2027",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "triangle count 263,978 at the high LOD — above the 250,000 real-time ceiling (medium 93,585, low 55,103) (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "ab2c18de082e414394597a8fb9314012",
@@ -88774,7 +88789,8 @@
       "rank": 235,
       "generation": "single",
       "years": "2022-2024",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.16 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "0e8fa443b40b42f1a9f728430d26736f",
@@ -90819,7 +90835,8 @@
       "rank": 269,
       "generation": "verified-2022",
       "years": "2022-2022",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "render defect: roof panel renders white on a black body, untextured panel (owner decision 084)",
       "candidates": [
         {
           "uid": "340ded1d34c149a095b3281a1232494a",
@@ -91180,7 +91197,8 @@
       "rank": 271,
       "generation": "verified-2011",
       "years": "2011-2011",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.08 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "30c2997cda494795bb5aac1d7f4a7f6e",
@@ -91678,7 +91696,8 @@
       "rank": 278,
       "generation": "verified-2024",
       "years": "2024-2024",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "render defect: vertical white streaks across every panel, texture corruption (owner decision 084)",
       "candidates": [
         {
           "uid": "37312bd2a7cd409c997d125cdd405a62",
@@ -95724,7 +95743,8 @@
       "prio": 221,
       "generation": "single",
       "years": "2022-2024",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.18 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "b686365d37a94cbdbb3a01d169f5a0de",
@@ -97497,7 +97517,8 @@
       "rank": 374,
       "generation": "verified-2020",
       "years": "2020-2020",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.07 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "d6d814e099914c5c84a3a8635fad4bb2",
@@ -99894,7 +99915,8 @@
       "rank": 423,
       "generation": "single",
       "years": "2010-2021",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.10 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "50dd711f191e46058a95affd47bcec72",
@@ -100138,7 +100160,8 @@
       "rank": 425,
       "generation": "verified-2024",
       "years": "2024-2024",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.14 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "df5ed7bebc9d489eb5a15571e33569ef",
@@ -100350,7 +100373,8 @@
       "prio": 159,
       "generation": "new",
       "years": "2018-2018",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.20 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "e330880f272449709c36050a393e1574",
@@ -100655,7 +100679,8 @@
       "rank": 432,
       "generation": "verified-2018",
       "years": "2018-2018",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.06 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "53c5d59768854b2084814aed7b405699",
@@ -100844,7 +100869,8 @@
       "rank": 439,
       "generation": "verified-2022",
       "years": "2022-2022",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.14 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "53bbbc593b724f5bb542589ffc367d3a",
@@ -102107,7 +102133,8 @@
       "prio": 33,
       "generation": "new",
       "years": "2008-2009",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "triangle count 297,357 at the high LOD — above the 250,000 real-time ceiling (medium 97,572, low 42,506) (owner decision 096: the catalogue is the 72 the gate passes)",
       "candidates": [
         {
           "uid": "53dfe733a62a4a419a7e50ae1f58b54f",
@@ -103521,7 +103548,8 @@
       "rank": 12,
       "generation": "old",
       "years": "2010-2011",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "textureShare 0.07 — flat body (owner decision 084)",
       "candidates": [
         {
           "uid": "e5e87f711d0a444fb8210e99933b3bf2",
@@ -104738,7 +104766,8 @@
       "rank": 30,
       "generation": "single",
       "years": "2021-2025",
-      "status": "accepted",
+      "status": "rejected",
+      "rejectReason": "render defect: bonnet and roof render grey against a blue body, untextured panels (owner decision 084)",
       "candidates": [
         {
           "uid": "3e5b4885b72e4fc9ba9620d93a04264b",

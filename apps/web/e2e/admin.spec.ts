@@ -65,6 +65,29 @@ async function axeClean(page: Page, label: string) {
 async function shot(page: Page, name: string, locale: string, width: number) {
   await page.setViewportSize({ width, height: 900 });
   await page.waitForTimeout(400);
+  if (width <= 760) {
+    /* TEMPORARY DIAGNOSTIC (order: the 390px overflow). Prints the document width
+       and every element whose right edge passes the viewport, so the widening box
+       is named instead of guessed. Removed with the fix. */
+    const diag = await page.evaluate(() => {
+      const vw = document.documentElement.clientWidth;
+      const offenders = [...document.querySelectorAll('*')]
+        .map((el) => {
+          const cls = typeof el.className === 'string' ? el.className.trim() : '';
+          const box = el.getBoundingClientRect();
+          return {
+            t: el.tagName.toLowerCase() + (cls ? '.' + cls.split(/\s+/).join('.') : ''),
+            right: Math.round(box.right),
+            width: Math.round(box.width),
+          };
+        })
+        .filter((o) => o.right > vw + 1)
+        .sort((a, b) => b.right - a.right)
+        .slice(0, 12);
+      return { vw, sw: document.documentElement.scrollWidth, offenders };
+    });
+    console.log(`WIDTH DIAG ${name}-${locale}-${width} ${JSON.stringify(diag)}`);
+  }
   mkdirSync(SHOTS, { recursive: true });
   await page.screenshot({ path: `${SHOTS}/${name}-${locale}-${width}.png`, fullPage: true });
 }

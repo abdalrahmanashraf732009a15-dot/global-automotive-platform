@@ -46740,6 +46740,16 @@
     "fetchedAt": "2026-12-16"
   },
   {
+    "sku": "ATE-13.0460-5623.2",
+    "brand": "SSANG YONG",
+    "model": "REXTON I",
+    "modelYear": 2002,
+    "note": "Application: disc brake pad set, 2.3 i 16V, 110 kW, fitted model year 2002 to 2006, the model series 2002 to 2006, platform 02-06. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 872.",
+    "sourceKey": "ate-wear-parts-2017",
+    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=872",
+    "fetchedAt": "2026-12-16"
+  },
+  {
     "sku": "ATE-13.0460-5625.2",
     "brand": "MAZDA",
     "model": "XEDOS 9",
@@ -65100,6 +65110,16 @@
     "fetchedAt": "2026-12-16"
   },
   {
+    "sku": "ATE-13.0460-8002.2",
+    "brand": "PONTIAC",
+    "model": "TRANS SPORT",
+    "modelYear": 1997,
+    "note": "Application: disc brake pad set, engine variant not printed on the row, fitted model year 1997 to 2005, the model series 1997 to 2005, platform 97-05. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 689.",
+    "sourceKey": "ate-wear-parts-2017",
+    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=689",
+    "fetchedAt": "2026-12-16"
+  },
+  {
     "sku": "ATE-13.0460-8003.2",
     "brand": "CHRYSLER",
     "model": "300 M (LR)",
@@ -82101,6 +82121,16 @@
   },
   {
     "sku": "ATE-24.0109-0156.1",
+    "brand": "ASTON MARTIN",
+    "model": "CYGNET",
+    "modelYear": 2011,
+    "note": "Application: brake disc, 1.3, 72 kW, fitted model year 2011 to 2013, the model series 2011 to 2013, platform 11-13. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 49.",
+    "sourceKey": "ate-wear-parts-2017",
+    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=49",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0109-0156.1",
     "brand": "TOYOTA",
     "model": "IQ",
     "modelYear": 2009,
@@ -86271,10 +86301,20 @@
   },
   {
     "sku": "ATE-24.0110-0352.1",
-    "brand": "SMART",
-    "model": "SSANG YONG KORANDO",
+    "brand": "SSANG YONG",
+    "model": "KORANDO",
     "modelYear": 1997,
     "note": "Application: brake disc, engine variant not printed on the row, fitted model year 1997 to 1999, the model series 1996 to 1999, platform 96-99. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 872.",
+    "sourceKey": "ate-wear-parts-2017",
+    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=872",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0110-0352.1",
+    "brand": "SSANG YONG",
+    "model": "REXTON I",
+    "modelYear": 2002,
+    "note": "Application: brake disc, 2.3 i 16V, 110 kW, fitted model year 2002 to 2006, the model series 2002 to 2006, platform 02-06. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 872.",
     "sourceKey": "ate-wear-parts-2017",
     "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=872",
     "fetchedAt": "2026-12-16"
@@ -87787,6 +87827,16 @@
     "note": "Application: brake disc, engine variant not printed on the row, fitted model year 1996 to 1999, the model series 1997 to 1999, platform 97-99. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 620.",
     "sourceKey": "ate-wear-parts-2017",
     "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=620",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0111-0133.1",
+    "brand": "PONTIAC",
+    "model": "TRANS SPORT",
+    "modelYear": 1997,
+    "note": "Application: brake disc, engine variant not printed on the row, fitted model year 1997 to 2005, the model series 1997 to 2005, platform 97-05. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 689.",
+    "sourceKey": "ate-wear-parts-2017",
+    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=689",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -96937,6 +96987,16 @@
     "note": "Application: brake disc, 2.0 4x4, 177 kW, fitted model year 2011 to the row prints no end year, the model series 2006 to still in production at the print date, platform 06-. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 434.",
     "sourceKey": "ate-wear-parts-2017",
     "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=434",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0120-0219.1",
+    "brand": "ASTON MARTIN",
+    "model": "CYGNET",
+    "modelYear": 2011,
+    "note": "Application: brake disc, 1.3, 72 kW, fitted model year 2011 to 2013, the model series 2011 to 2013, platform 11-13. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 49.",
+    "sourceKey": "ate-wear-parts-2017",
+    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=49",
     "fetchedAt": "2026-12-16"
   },
   {
@@ -120430,6 +120490,16 @@
     "fetchedAt": "2026-12-16"
   },
   {
+    "sku": "ATE-24.0132-0110.1",
+    "brand": "PONTIAC",
+    "model": "TRANS SPORT",
+    "modelYear": 1997,
+    "note": "Application: brake disc, engine variant not printed on the row, fitted model year 1997 to 2005, the model series 1997 to 2005, platform 97-05. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 689.",
+    "sourceKey": "ate-wear-parts-2017",
+    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=689",
+    "fetchedAt": "2026-12-16"
+  },
+  {
     "sku": "ATE-24.0132-0111.1",
     "brand": "TOYOTA",
     "model": "LAND CRUISER STATION WAGON 80",
@@ -125410,6 +125480,16 @@
     "fetchedAt": "2026-12-16"
   },
   {
+    "sku": "ATE-24.0220-3020.2",
+    "brand": "SSANG YONG",
+    "model": "ACTYON SPORTS Pick-up",
+    "modelYear": 2007,
+    "note": "Application: brake drum, 2.0 Xdi 4WD, 104 kW, fitted model year 2007 to the row prints no end year, the model series 2007 to still in production at the print date, platform 07-. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 872.",
+    "sourceKey": "ate-wear-parts-2017",
+    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=872",
+    "fetchedAt": "2026-12-16"
+  },
+  {
     "sku": "ATE-24.0220-3021.1",
     "brand": "DACIA",
     "model": "LOGAN Limousine (LS_)",
@@ -125947,6 +126027,16 @@
     "note": "Application: brake drum, engine variant not printed on the row, fitted model year 1998 to 2004, the model series 1998 to 2004, platform 98-04. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 340.",
     "sourceKey": "ate-wear-parts-2017",
     "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=340",
+    "fetchedAt": "2026-12-16"
+  },
+  {
+    "sku": "ATE-24.0220-3720.2",
+    "brand": "SSANG YONG",
+    "model": "ACTYON SPORTS Pick-up",
+    "modelYear": 2007,
+    "note": "Application: brake drum, engine variant not printed on the row, fitted model year 2007 to the row prints no end year, the model series 2007 to still in production at the print date, platform 07-. Read from the ATE wear parts catalogue 2017 (Continental Aftermarket), printed page 872.",
+    "sourceKey": "ate-wear-parts-2017",
+    "sourceUrl": "https://www.ate-brakes.com/media/2898/ate_k24-f_verschleissteile_wear-parts_2017_01.pdf#page=872",
     "fetchedAt": "2026-12-16"
   },
   {

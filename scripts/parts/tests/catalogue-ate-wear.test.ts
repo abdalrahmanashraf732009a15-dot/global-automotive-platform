@@ -104,7 +104,7 @@ describe('reading the ATE wear-parts catalogue', () => {
           '   PUNTO (05-)',
           '              1.2                48        01.05',
           '  1.4                57        01.05                     13.0460-1111.1 601111',
-          ' PONTIAC TRANS SPORT (97-05)',
+          ' BUGATTI EB110 (91-95)',
           '  3.4                          03.97 12.05              24.0111-2222.1 412222',
         ].join('\n'),
       ),
@@ -113,7 +113,7 @@ describe('reading the ATE wear-parts catalogue', () => {
       parsed.rows.map((row) => [row.brand, row.model, row.engineYearFrom]),
       [['FIAT', 'PUNTO', 2005]],
     );
-    assert.equal(parsed.unknownHeaders.length, 1, 'PONTIAC is not a make this file knows');
+    assert.equal(parsed.unknownHeaders.length, 1, 'BUGATTI is not a make this file knows');
     assert.equal(parsed.unlinked, 1, 'its row is counted, not given to FIAT');
   });
 

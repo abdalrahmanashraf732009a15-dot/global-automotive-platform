@@ -32,7 +32,7 @@ export const ATE_WEAR_PARTS = {
    * vehicles", and page 1063 starts the illustrations, where a part number appears as
    * a caption beside a drawing rather than on an application row.
    */
-  applicationsFrom: 33,
+  applicationsFrom: 40,
   applicationsTo: 1062,
 } as const;
 
@@ -41,6 +41,7 @@ export const BRAND = 'ATE';
 /** The makes the catalogue prints. A header is only read when one of these starts it. */
 export const MAKES: readonly string[] = [
   'ALFA ROMEO',
+  'ASTON MARTIN',
   'AUDI',
   'BMW',
   'CHEVROLET',
@@ -64,6 +65,7 @@ export const MAKES: readonly string[] = [
   'LANCIA',
   'LAND ROVER',
   'LEXUS',
+  'MAYBACH',
   'MAZDA',
   'MERCEDES-BENZ',
   'MERCEDES BENZ',
@@ -74,6 +76,7 @@ export const MAKES: readonly string[] = [
   'NISSAN',
   'OPEL',
   'PEUGEOT',
+  'PONTIAC',
   'PORSCHE',
   'PROTON',
   'RENAULT',
@@ -82,6 +85,7 @@ export const MAKES: readonly string[] = [
   'SEAT',
   'SKODA',
   'SMART',
+  'SSANG YONG',
   'SSANGYONG',
   'SUBARU',
   'SUZUKI',
@@ -468,7 +472,25 @@ function main(): void {
     process.exitCode = 1;
     return;
   }
-  const parsed = parseWear(readFileSync(path, 'utf8'));
+  const text = readFileSync(path, 'utf8');
+  const parsed = parseWear(text);
+  if (parsed.unknownHeaders.length) {
+    console.error(
+      `${parsed.unknownHeaders.length} header(s) whose make this file does not know. ` +
+        'Their rows would be given to the model above them, so nothing is written:',
+    );
+    for (const header of parsed.unknownHeaders.slice(0, 20)) console.error(`  ${header}`);
+    process.exitCode = 1;
+    return;
+  }
+  if (parsed.unlinked) {
+    console.error(
+      `${parsed.unlinked} row(s) print a part number with no make above them. ` +
+        'A row is never filed under a guessed vehicle, so nothing is written.',
+    );
+    process.exitCode = 1;
+    return;
+  }
   const products = wearProducts(parsed.rows);
   const claims = wearClaims(parsed.rows);
   const summary = summariseWear(parsed);

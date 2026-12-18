@@ -577,7 +577,11 @@
           },
           "sha256": "92547e8f31439e688412fcb0086a1e2de20e4a52816ea608f0837e3af0252682"
         }
-      ]
+      ],
+      "renderSha256": "211838c6d55098fdf95fd2c5186f41e05a459604549d1bb30e79a1c6c2142c85",
+      "renderBytes": 119652,
+      "interiorRenderSha256": "2c77d7e86427bb9e19e68850b7f561e13bf9d9b1cb16bfa2f12cbf7fd7de670a",
+      "interiorRenderBytes": 121460
     },
     {
       "id": "chevrolet-silverado--old",
@@ -836,7 +840,11 @@
           },
           "sha256": "b4d2ebf2b453b783cd86a608bf0242bdadfd870177f23a4797d6b96b78453cb5"
         }
-      ]
+      ],
+      "renderSha256": "c455524f419849ddab2757ea1e06b56b25a2131d917285bb8c3f13c8e7cbcd40",
+      "renderBytes": 109919,
+      "interiorRenderSha256": "d1b2a409cfb526506450d22ea6081940bc28d10aa6fbe14b7334a03d8ec2b09d",
+      "interiorRenderBytes": 106682
     },
     {
       "id": "hyundai-tucson--new",
@@ -1311,7 +1319,11 @@
           },
           "sha256": "1ed05a4f0b487ce5526ca5308fa9e40c6d40e4521caa13756c42deb4a762ff60"
         }
-      ]
+      ],
+      "renderSha256": "c7bedc61b8880304775f83c6abd1a4e030dc895dcfe948d5dbe6caa0bf5a6af1",
+      "renderBytes": 130612,
+      "interiorRenderSha256": "5fd18dc4f32401c918e4744d0bb8f78f00655176a26db40feb704fc517bdca4b",
+      "interiorRenderBytes": 128392
     },
     {
       "id": "toyota-camry--new",
@@ -1458,7 +1470,11 @@
           },
           "sha256": "5a8eb4c959eed2e12e78b7add57e213951e315d6d5ca595b53a1c816eabc36c1"
         }
-      ]
+      ],
+      "renderSha256": "de1ac554a3244cf1c4065bc94ce2b21171b1dd0a43436d6ff22e153916b1cf11",
+      "renderBytes": 114089,
+      "interiorRenderSha256": "05228f581975a896591fb745179b61bcdae3711b1178986147fa73bb36df37f3",
+      "interiorRenderBytes": 97381
     },
     {
       "id": "toyota-hilux--single",
@@ -1897,7 +1913,11 @@
           },
           "sha256": "24cb989fbf9a9618cf6b5615cffec7cba789dfe269ea0b09645276ae9686d9a7"
         }
-      ]
+      ],
+      "renderSha256": "12243fe9d8c65f070111187407d3b5caa194f4ef1c421eb0d506d3d76f8ef8a9",
+      "renderBytes": 110977,
+      "interiorRenderSha256": "05d56432ed7aad63bdecf6ee6961374553027bcbf40b06ee19f938e0908ea975",
+      "interiorRenderBytes": 47885
     },
     {
       "id": "tesla-model-3--single",
@@ -2420,7 +2440,11 @@
           },
           "sha256": "97cfddfd65650932b6c0191800480841f4bf8431812f9a9a000775a5e5c04917"
         }
-      ]
+      ],
+      "renderSha256": "d37b596eda6dbd583b9c6354e0d73295e82cba43d32d9a108b015d66cb96c95b",
+      "renderBytes": 110676,
+      "interiorRenderSha256": "75d4094155dcce91dcf267dcd2dd90229968e14051227315ef1f4895c4047399",
+      "interiorRenderBytes": 124940
     },
     {
       "id": "volkswagen-passat--new",
@@ -3907,7 +3931,11 @@
           },
           "sha256": "23570e0d90c3c51bd60757c1dbf6b21e01011075759df647e1a6f7ecc2b6429c"
         }
-      ]
+      ],
+      "renderSha256": "1182b9f9c90a237aa4f875b8ff91f0bbfe90c55ad1cf2f65560301b81eb7449a",
+      "renderBytes": 115336,
+      "interiorRenderSha256": "6087db9fc5d7417abcbc1be6e9e6a71a0176d0f8a7bcdca2d10c2e168a032965",
+      "interiorRenderBytes": 124011
     },
     {
       "id": "volkswagen-polo--old",
@@ -4508,7 +4536,11 @@
           },
           "sha256": "3d96780782e3efbb3583e6b80537e6c3b0a5916aad91b071ad36a8a2356692f6"
         }
-      ]
+      ],
+      "renderSha256": "953509884629fe9e70be86dadab1f95b92839577e89bf308da7511c4daaad8e8",
+      "renderBytes": 125472,
+      "interiorRenderSha256": "d10cbdb57786929dea55e8a4beb421640bf7abb7de310ed6b81427f1dc1cd9ff",
+      "interiorRenderBytes": 121780
     },
     {
       "id": "bmw-x3--old",
@@ -4839,7 +4871,11 @@
           },
           "sha256": "cc25f39d9dffbb4c6f470428782cdfccbfa5087b3bd7e9f3400c1220613a854d"
         }
-      ]
+      ],
+      "renderSha256": "17167f81ded660a8e0dc6508bb7a77b4c59609fe44e369a3a099bd85781f5409",
+      "renderBytes": 106478,
+      "interiorRenderSha256": "bd9d86c2f0455af45ad5d1eb5d1e71a70b213439db729f9c2a99ef95c730f178",
+      "interiorRenderBytes": 81508
     },
     {
       "id": "dacia-duster--new",
@@ -5032,7 +5068,11 @@
           },
           "sha256": "28561d1d6ffcf23c0e3e397f3dfa0c578660244be5afdb257ce3f2c91f6c3522"
         }
-      ]
+      ],
+      "renderSha256": "ff3aed03d7dc46acc5a5460909984ce74ca8a2a89dbb923cefaaf878bf5eed88",
+      "renderBytes": 119760,
+      "interiorRenderSha256": "1e1bd9e839ade524cffd5961fd102795d7944300155da97c1476f580550c5f4b",
+      "interiorRenderBytes": 115551
     },
     {
       "id": "skoda-octavia--new",
@@ -5321,7 +5361,11 @@
           },
           "sha256": "b257c1e3d1369eb976bfb8aea8f531e2e285da75033e9a1a8454c17d1b8ead62"
         }
-      ]
+      ],
+      "renderSha256": "821f51d8bd1d89118ef7701a0e2a4bde0081f2242b5e278b1d590bd621026635",
+      "renderBytes": 127712,
+      "interiorRenderSha256": "704e75847675a465828adc1c86dd9aeab7c19b1e12d3423ce1a5c515b5f0ded6",
+      "interiorRenderBytes": 123709
     },
     {
       "id": "volkswagen-id-4--single",
@@ -5478,7 +5522,11 @@
           },
           "sha256": "90f2923994e06875ca45a1a57396e0514c87106794c20fbb853e5b4b9658c6ef"
         }
-      ]
+      ],
+      "renderSha256": "fc67c4c99331801816780170a8b4c41f77288b036563b45f13be24db7aefafd6",
+      "renderBytes": 123603,
+      "interiorRenderSha256": "f1dcceabaf92231dd42134e87759fe85d43bf50ea6ca4f54c9dfa65eaf059e10",
+      "interiorRenderBytes": 103358
     },
     {
       "id": "byd-seagull--single",
@@ -5587,7 +5635,11 @@
           },
           "sha256": "4fef184ec4a43ff69c9e33443703c09c142e716df98baab1c669ee9074b647ea"
         }
-      ]
+      ],
+      "renderSha256": "4f8ecf8f5358a086600a9dc392c6f6be936294e6efefc53b30ded35c5c63059b",
+      "renderBytes": 119201,
+      "interiorRenderSha256": "77932298d830b5d2bff472f8b80eea2a631d12b4b96d27e57dc80226fe0a38ce",
+      "interiorRenderBytes": 100402
     },
     {
       "id": "byd-seal--single",
@@ -6104,7 +6156,11 @@
           },
           "sha256": "92caa77222282a5d191ada5ba1e3f7545ef6987065e096b729bebc9c64d7d065"
         }
-      ]
+      ],
+      "renderSha256": "062067c34cca598c154248d908a3e02c81bcf20f3aaddb401c0dc86851dc805f",
+      "renderBytes": 116468,
+      "interiorRenderSha256": "8e2faf01d53298277acf1085c969afcffd3fd8ee0398c5e52cb594895be1d3f4",
+      "interiorRenderBytes": 120203
     },
     {
       "id": "toyota-c-hr--single",
@@ -6213,7 +6269,11 @@
           },
           "sha256": "e4955a4292520e5c505f63fd56978022677b60dc4cc021773c175292d8ea0fa6"
         }
-      ]
+      ],
+      "renderSha256": "2f4cfa09452d7db04cac862ec0edbeb173e65fbbe3579d359e67b7cba6d1e4c9",
+      "renderBytes": 130463,
+      "interiorRenderSha256": "73322cd837f06aaca4cb0c3a7368d2a1955bda314cee417c2eb32f4e9cba3886",
+      "interiorRenderBytes": 120099
     },
     {
       "id": "honda-jazz--single",
@@ -6654,7 +6714,11 @@
           },
           "sha256": "ecf9462460ab96a2ad1b3b7a6d540bd515b24deb9e08873b47cfa49e474dd261"
         }
-      ]
+      ],
+      "renderSha256": "52fc81f4be4c3628c977188c2b684ef69a22432cd648cefd76ea4e149780f0ee",
+      "renderBytes": 120433,
+      "interiorRenderSha256": "920ea341e123fa60365cf8c7e85e31f4743c9c333fa3d9130f37f249f8ae7664",
+      "interiorRenderBytes": 120138
     },
     {
       "id": "chevrolet-onix--old",
@@ -6763,7 +6827,11 @@
           },
           "sha256": "0cabf56f61472fdef1c7cefe59152500c85adfa04b34216c2d56f45585d9b8a8"
         }
-      ]
+      ],
+      "renderSha256": "f7685afab3b99be60b43b4bf006918b7de42023af41b2c7edb4094cea9b1e2e1",
+      "renderBytes": 115198,
+      "interiorRenderSha256": "c49c20b9d53cb4383a7f302ad6ce4802614e1e41feadaedcdde51e7db2893d12",
+      "interiorRenderBytes": 91408
     },
     {
       "id": "chevrolet-onix--new",
@@ -6944,7 +7012,11 @@
           },
           "sha256": "09c6d00aa13aba46d91e0b62f17b5d85e4b2283193a9075f2a653c4eca5e76d2"
         }
-      ]
+      ],
+      "renderSha256": "94c9b7a282b219d17a9b14d69684a73a4f8201c8908799decf4fcdb7aedb31da",
+      "renderBytes": 109993,
+      "interiorRenderSha256": "b57a0a3951d0e93af6799a1f4e9e50700aec8da446e26d900c23f2c154907150",
+      "interiorRenderBytes": 91339
     },
     {
       "id": "toyota-fortuner--old",
@@ -7335,7 +7407,11 @@
           },
           "sha256": "8d6e45d565e04dbdaf8d007cad285b33f1f09bd59a3177dde1b386299b70a33c"
         }
-      ]
+      ],
+      "renderSha256": "7c8c4ee20607aa29fae79b033a3bb15ca899209162452a453dea8c762e5155ab",
+      "renderBytes": 127084,
+      "interiorRenderSha256": "81849b4fcd4513f37961c9475602f95f7d948ea16fd602ad5fe273d2c4311ac0",
+      "interiorRenderBytes": 117834
     },
     {
       "id": "jeep-grand-cherokee--old-a",
@@ -7728,7 +7804,11 @@
           },
           "sha256": "f71653ce3cb8696e25de54dfe3934642593fcf70a28c48a79c3f8a94b6d56451"
         }
-      ]
+      ],
+      "renderSha256": "cef0ea7aea547e61d97cd409b91e4ed976e2f09866fa8c756f02e3177d0bc8c6",
+      "renderBytes": 125575,
+      "interiorRenderSha256": "c131ab0a34a19dbf0ee18a171afc4f0dbbac9b1a72c42d55495a226dde9abf1a",
+      "interiorRenderBytes": 117714
     },
     {
       "id": "citroen-c3--new",
@@ -8125,7 +8205,11 @@
           },
           "sha256": "ccd4cefe9c399438f4d07f7007f425a53cdb0704b58b921fd750b0073dee3f67"
         }
-      ]
+      ],
+      "renderSha256": "640b5199de5bc581a3dab4863f50a6aec62ea69301bcef7bde9a99f14b8f1ab1",
+      "renderBytes": 107552,
+      "interiorRenderSha256": "1f573c1e47b853e4c54c48714f852137573f1e0dcfc717d067c24cd005835b5b",
+      "interiorRenderBytes": 69674
     },
     {
       "id": "wuling-hongguang--old",
@@ -8402,7 +8486,11 @@
           },
           "sha256": "a2159ce248d26c438eb32ed44a9501961500a2b2d0c24abd9d02dd32a218b985"
         }
-      ]
+      ],
+      "renderSha256": "86250c1a5156133efcff9a68ad252d9dcb9b989281cde28e255ebda4558b4f0d",
+      "renderBytes": 94145,
+      "interiorRenderSha256": "c0e5abfb5dcde24f8e5d4f6a84e59c1c43e54a68956ade6cfe74ac7f9655783a",
+      "interiorRenderBytes": 120022
     },
     {
       "id": "ford-fiesta--single",
@@ -8727,7 +8815,11 @@
           },
           "sha256": "6706c279ed68fc23c931bb72db4d9ebfccebecbb356ff33f5411cd61214315a7"
         }
-      ]
+      ],
+      "renderSha256": "f374d40ee05ba59635e8aa20c10cae54c00241d09c5391ad84163a0e3982f7bd",
+      "renderBytes": 132647,
+      "interiorRenderSha256": "302549ce8abc6bfab03f47e33c25ed0a10054d1f77dd1b7c618c3e67e577efac",
+      "interiorRenderBytes": 147370
     },
     {
       "id": "jeep-wrangler--old",
@@ -8956,7 +9048,11 @@
           },
           "sha256": "999fc6a0e4b95f7cd826d3bb35ac8acc91722888d9f92d29ef06748030481e6a"
         }
-      ]
+      ],
+      "renderSha256": "8bcc02daf272ff4f935a16dfaa8443cb46d35ebc65075bc3c5df455f30923e98",
+      "renderBytes": 137934,
+      "interiorRenderSha256": "09dc87bfba3356fd28908471274ea0bb3e482822c490db2b17785283c13925f8",
+      "interiorRenderBytes": 150218
     },
     {
       "id": "jeep-wrangler--gen3",
@@ -9325,7 +9421,11 @@
           },
           "sha256": "08f636f776a65ecd8e1c02fc7218d05964c9605a7c43cc53c2b4c4b4b4932e8a"
         }
-      ]
+      ],
+      "renderSha256": "42a5fdef49833db351080d855741abf4123d7bf1d476737e20cd3edff3e19a35",
+      "renderBytes": 130787,
+      "interiorRenderSha256": "0c11167ec743889836b89d52b35c07a48391493656f7fd92a812af07e9dcb800",
+      "interiorRenderBytes": 167812
     },
     {
       "id": "proton-saga--old",
@@ -9736,7 +9836,11 @@
           },
           "sha256": "c4cc82114b0945073c5ff95eaad3b0b027947beb4e43e66a0776a29b4e6368da"
         }
-      ]
+      ],
+      "renderSha256": "886f49aeea46a47cc59463ced0061123270aeb49b373ed8d1e6529c1b2f40bf4",
+      "renderBytes": 100315,
+      "interiorRenderSha256": "66965ae350f005a1bfb8952789be5a63991a7943fe2575aec5f44b1ec54bdebd",
+      "interiorRenderBytes": 75729
     },
     {
       "id": "proton-saga--new",
@@ -10371,7 +10475,11 @@
           },
           "sha256": "b020779c0aaf278b6fdf9548235b645b39fc4d6ac269505d641fe929a7a3e928"
         }
-      ]
+      ],
+      "renderSha256": "f53d395e74997df92a219611c2027efc11861f861ea03055dda93d787ca8c007",
+      "renderBytes": 105966,
+      "interiorRenderSha256": "f78151fb6e639999cecb0a3478478c10bddfda687d7e6cc0cc3d2dade429f341",
+      "interiorRenderBytes": 64702
     },
     {
       "id": "seat-ibiza--single-a",
@@ -10716,7 +10824,11 @@
           },
           "sha256": "525dd538d6d1bcf064e221fffa2631931564e74c8bb8059b4468d4dffae0edeb"
         }
-      ]
+      ],
+      "renderSha256": "5e713cd8ed931134be8591f24b3083ec96f4684e850d2aef349f8efd59966e08",
+      "renderBytes": 104819,
+      "interiorRenderSha256": "3ac2dd4404431e16d41c2041c510af5743dd236cd1b4414dad2d7474bf96887b",
+      "interiorRenderBytes": 87044
     },
     {
       "id": "subaru-legacy--single",
@@ -10825,7 +10937,11 @@
           },
           "sha256": "96a54e5a6da39b7d1d12f6d80bec5d3480c1b692493cc60beb071d77b0f85dec"
         }
-      ]
+      ],
+      "renderSha256": "96e720237e1c8f0aa3ea9fca41d86c57d5c520594f69b5aceb1576acd9748a8a",
+      "renderBytes": 125270,
+      "interiorRenderSha256": "2ddcf38cbbca0c6c771c939e5263be3176a8ef32764d1b639642c3bd37390588",
+      "interiorRenderBytes": 115852
     },
     {
       "id": "oldsmobile-cutlass--new",
@@ -10982,7 +11098,11 @@
           },
           "sha256": "1b35760f0dbae106b4231ca7d245c8d4310c6294e4bde51fd5338054431cd9c2"
         }
-      ]
+      ],
+      "renderSha256": "3365880cad72f891c33fc67a9557c913df1e8a83c35c4b8bf92feb56811f9dc3",
+      "renderBytes": 119547,
+      "interiorRenderSha256": "1c326a2abd67228bb7898efada15de46ff7d0745ba5bac35cecfe30ea318445f",
+      "interiorRenderBytes": 118050
     },
     {
       "id": "porsche-718-cayman--single",
@@ -11279,7 +11399,11 @@
           },
           "sha256": "d7ddb5f9bfd6e14bed81134acf1fc452db42b80af7a419fd07b9c239806ec481"
         }
-      ]
+      ],
+      "renderSha256": "bf134a595b18b4f619083a93a82f262b0ce56b6e9c3cb482d56e5025778e0efd",
+      "renderBytes": 114759,
+      "interiorRenderSha256": "6320489bafe9fe4acf04c5c2ba990dfc6161788716bf284bef6f787a29db96e4",
+      "interiorRenderBytes": 131885
     },
     {
       "id": "porsche-panamera--old",
@@ -11592,7 +11716,11 @@
           },
           "sha256": "74dfecee3273938b8dfb6132eb6a226dc299dbb24250a09eaf679b11420c9f67"
         }
-      ]
+      ],
+      "renderSha256": "2fe2c4f0445941f06de5c8e38088b5f871896cd7d14aaf1e1457945c3ef029ee",
+      "renderBytes": 118055,
+      "interiorRenderSha256": "746a5f76af2c4e7d8e50e495d4177a59d09ecf533ebfa669af00a7c941e96164",
+      "interiorRenderBytes": 138885
     },
     {
       "id": "porsche-panamera--new",
@@ -11993,7 +12121,11 @@
           },
           "sha256": "dbb34798d3af01b60cff73c010c9a0a9f53eb35fa4f6d3fc0a796d6da1b23dc5"
         }
-      ]
+      ],
+      "renderSha256": "2c655ddaf658f37ab09b2818ca9649065cb963797f66e9936041bdef4bcf04a1",
+      "renderBytes": 127528,
+      "interiorRenderSha256": "e866d95f3e8a24622880d10d84a047586fa9b9a5f7422657466213e553e6aa31",
+      "interiorRenderBytes": 140891
     },
     {
       "id": "porsche-panamera--gen3",
@@ -12414,7 +12546,11 @@
           },
           "sha256": "eb0a369435b90afd3ba0e69f85ccb08168aad17000bab9fc807852fa0ebfc9de"
         }
-      ]
+      ],
+      "renderSha256": "d7b21b88aa2bb23e765b4a0e2bf7ec19f56f42d41e92f1286d10b2eaf9160831",
+      "renderBytes": 125475,
+      "interiorRenderSha256": "91b457d61c15d58ece1bcaadf1f9c87c26f90797f01b506b78bb8094f3ec8e91",
+      "interiorRenderBytes": 134155
     },
     {
       "id": "porsche-cayenne--new",
@@ -12793,7 +12929,11 @@
           },
           "sha256": "924670fdd2c9922c4d45a5895edc4a97a7e102dd50ee446a83c9daaa693afbd6"
         }
-      ]
+      ],
+      "renderSha256": "b1853d256dc759ac8f5b5f5c9d29623db8f4fed8d2f6d82ea870a8c2dba7ec61",
+      "renderBytes": 111025,
+      "interiorRenderSha256": "6cc8858f759ce359266a54eb185a7c08fd81cd6bffd31ddae7d62bea0f70a7dc",
+      "interiorRenderBytes": 121117
     },
     {
       "id": "porsche-cayenne--new-a",
@@ -13234,7 +13374,11 @@
           },
           "sha256": "7c204b9173d50c62aec26d45023475b06415c0e7537a2b86d7f02eafe528a1a5"
         }
-      ]
+      ],
+      "renderSha256": "837ff4533040020c6c0aeb8767af72f8e4344636cb3736d6c3339e29d749d1f8",
+      "renderBytes": 132039,
+      "interiorRenderSha256": "521bfc9cc864574d6dd5196456b79ddbb1e035fd322e33aa95696bd1e4b649a4",
+      "interiorRenderBytes": 168146
     },
     {
       "id": "porsche-macan--single",
@@ -13729,7 +13873,11 @@
           },
           "sha256": "79a8dd571accf8468df34e5edc727c4b9f5d87acba9ac495d6ed34b74c343643"
         }
-      ]
+      ],
+      "renderSha256": "c6b0220f9a37082f827ba9f48c7dfac7594d60eb4970cf7d94f64782d07fbfc2",
+      "renderBytes": 129008,
+      "interiorRenderSha256": "72da4322f8061172aae09cfbaecee29ea47f9c937db661663abc28d52ff834e6",
+      "interiorRenderBytes": 125382
     },
     {
       "id": "porsche-918-spyder--single",
@@ -14338,7 +14486,11 @@
           },
           "sha256": "be01b752d5d8df93533e6e6d360e753f5233fdbf798720bbea5a8c09984ca877"
         }
-      ]
+      ],
+      "renderSha256": "3c54bc83d2cb76c1b08c1b00518f59510b1cf7bf8233d85c207c98ec02d4e6f7",
+      "renderBytes": 109099,
+      "interiorRenderSha256": "954244474e595be701a6281cc3a2df3d7488283c6240b2606f3405f9798c5e37",
+      "interiorRenderBytes": 128917
     },
     {
       "id": "porsche-carrera-gt--single",
@@ -14731,7 +14883,11 @@
           },
           "sha256": "39ecd1adb755c29580613511d262291917c62cb567c7c1d5649c63cc07a470fb"
         }
-      ]
+      ],
+      "renderSha256": "5f2de90d675a5500d32ae721b51cf573504e9705011567c603e581644e21e719",
+      "renderBytes": 91080,
+      "interiorRenderSha256": "156fa4b7a0d9842b44926b69d1c0396a01cc688f46c74179d1ba1dad207918c5",
+      "interiorRenderBytes": 102699
     },
     {
       "id": "ferrari-488-gtb--single",
@@ -15048,7 +15204,11 @@
           },
           "sha256": "337a4a94e92ecc9c6d63c6c7d7c3977e7eb53bdfa95b3a254fb705e2f4e84543"
         }
-      ]
+      ],
+      "renderSha256": "d43a6b6e1a3eaf3c39440d184ef341948d93563a5daabb1a35cbb3711b12bd12",
+      "renderBytes": 108769,
+      "interiorRenderSha256": "ca9bb3e437aeb8aa3704aa9aad2c1aa9b9502c3890c2963981f0e1be568bc07d",
+      "interiorRenderBytes": 117624
     },
     {
       "id": "ferrari-f8-tributo--single",
@@ -15385,7 +15545,11 @@
           },
           "sha256": "d3bf6c657ffdcd6f9e04b48c3b63ac5d57df1e5f9184d5d6a68e4ea92b7f7efa"
         }
-      ]
+      ],
+      "renderSha256": "b246b67821c0d36c4b5054db90ff754b43b207144baebf6dcb2ee10aa9c37184",
+      "renderBytes": 118223,
+      "interiorRenderSha256": "8f94b2a9deb06654e9c17d700f8447cc3199b75a11b14221ed7a326bd2eec82f",
+      "interiorRenderBytes": 141802
     },
     {
       "id": "ferrari-296-gtb--single",
@@ -15790,7 +15954,11 @@
           },
           "sha256": "36f7ca3cdadd6f6e41f50c46eab5af9a3c3536f8cc9330875937a566ba58eff9"
         }
-      ]
+      ],
+      "renderSha256": "11b333a50b9919a4496d0445dea661deac4cf7ca7dde7b51b661760dccfa62e1",
+      "renderBytes": 109796,
+      "interiorRenderSha256": "beb16d57dfc11f7811bd1fb047a0da81e52cdab940b0b1c09d119611d5293581",
+      "interiorRenderBytes": 119844
     },
     {
       "id": "ferrari-roma--single",
@@ -16166,7 +16334,11 @@
           },
           "sha256": "97b4665049393a58d4ef914bb4bb1c7c08b741bc329acf2929e6aac871c66fee"
         }
-      ]
+      ],
+      "renderSha256": "4ede55fa2ed6a777b4ae30f82013d6c22cad84c1f9fdfa1f6683ccb52e67d0c5",
+      "renderBytes": 103321,
+      "interiorRenderSha256": "183c575d38d1dd1d9ca7866e7d7b354b2fb0c1f65c684a96e4a0e45cec7e6540",
+      "interiorRenderBytes": 99705
     },
     {
       "id": "ferrari-sf90-stradale--single",
@@ -16511,7 +16683,11 @@
           },
           "sha256": "be29192aa4ba51367fd4f1d655592208cae11aef6006c9b0ee4c7ef5bdba52e3"
         }
-      ]
+      ],
+      "renderSha256": "38c6ac2912ea04726424e2408036ec485d6441248a4a9d02a48586f03d76f851",
+      "renderBytes": 108848,
+      "interiorRenderSha256": "b8e25482a74f5b846a1c73d0de68cd162ea7c37691beb550ee8f8dfdd481ee18",
+      "interiorRenderBytes": 121545
     },
     {
       "id": "ferrari-458-italia--single",
@@ -16988,7 +17164,11 @@
           },
           "sha256": "32028ca55c3c98163c38f45d00635b49928129cb3dcee369d57c49889a551115"
         }
-      ]
+      ],
+      "renderSha256": "fa3253620508bb01ad3f640a05652052234e81c75b1e85f983b52f29276fd479",
+      "renderBytes": 116110,
+      "interiorRenderSha256": "1ffc0dd92f7684bbab43343a9db2ca55fb797bcc9879d00f6d5c3e14d239c756",
+      "interiorRenderBytes": 127491
     },
     {
       "id": "ferrari-laferrari--single",
@@ -17385,7 +17565,11 @@
           },
           "sha256": "94e0059d54370a0ab338b5feb97eac906c2d0bd1f11dfc50b9146a72a4a27729"
         }
-      ]
+      ],
+      "renderSha256": "60af3a6f594f584c310cf484dffdd03510862de56811bd0ee6ed6866fd181a0a",
+      "renderBytes": 103216,
+      "interiorRenderSha256": "55dfc1dcfe8c0f1ae81a41a61ed5744ebee29a0df49b5dfc6a480619a465bfd9",
+      "interiorRenderBytes": 87126
     },
     {
       "id": "ferrari-f40--single",
@@ -17710,7 +17894,11 @@
           },
           "sha256": "999a117e6ad6502ed586e7974ff339776b858448a073610c02478f066a9a0f11"
         }
-      ]
+      ],
+      "renderSha256": "fbb5ca90fc2ec716b90f1b2cf1669d87d634504e010573bbfac2ff4849d31e1d",
+      "renderBytes": 117249,
+      "interiorRenderSha256": "afacb10801e9d3b30836329255e9f62deeabdd8e150afafeed5f78aae62c3fb5",
+      "interiorRenderBytes": 114824
     },
     {
       "id": "ferrari-812-superfast--single",
@@ -18043,7 +18231,11 @@
           },
           "sha256": "07d70330f0cb694ff543d928397ae70c7c9c3d65711308147d1c1e6ae8abf973"
         }
-      ]
+      ],
+      "renderSha256": "0703444da424d0e64f89cd0698e87e8cbe0cc388fe7f667455337de6c18a2402",
+      "renderBytes": 109519,
+      "interiorRenderSha256": "2b6f5bd0483adb3782eca73c0669d8884af3321d3d317851b4337f4542e91768",
+      "interiorRenderBytes": 111020
     },
     {
       "id": "ferrari-testarossa--old",
@@ -18388,7 +18580,11 @@
           },
           "sha256": "2eb8e01d841e130481ff95f31f15a608b138e19ea21713151d167c2868dc8495"
         }
-      ]
+      ],
+      "renderSha256": "5156a24ef853517a59a72762872cc310aa148c5c38e1297977bca255db9f5c87",
+      "renderBytes": 117224,
+      "interiorRenderSha256": "79bc60206dfbbe74656685ac065209ab3b39341f1239fae072c95c8f0401f3ce",
+      "interiorRenderBytes": 117530
     },
     {
       "id": "ferrari-testarossa--new",
@@ -18833,7 +19029,11 @@
           },
           "sha256": "4446e37906f0dccfc19f0816bc9b26ad92b8f45d455b3a70deb577af1153f136"
         }
-      ]
+      ],
+      "renderSha256": "0c8eda84e2b32acbd8351a80cd7c42ccb14b128fed3044ef83d9c5f00f843bd6",
+      "renderBytes": 121140,
+      "interiorRenderSha256": "b4cffdfa55b2ec8cddef616123e9db258995cbd77087260e97c96751a259c026",
+      "interiorRenderBytes": 139788
     },
     {
       "id": "lamborghini-revuelto--single",
@@ -19542,7 +19742,11 @@
           },
           "sha256": "0a59e106687047a8abaf76a6cc7cbe32edb7ea648f2ee5683667fdb727e070c0"
         }
-      ]
+      ],
+      "renderSha256": "fc973c95b0e939e81f547a510bd85f87f2f4301bf743fbc1de90110c9046984b",
+      "renderBytes": 119068,
+      "interiorRenderSha256": "8fd53cc88138e2fb948883711d968f6065856a0ca304cd5ce088c6ea8d1a2345",
+      "interiorRenderBytes": 147324
     },
     {
       "id": "lamborghini-urus--old",
@@ -19967,7 +20171,11 @@
           },
           "sha256": "3f2130885f35ca3d82d2861d44d1ad735fa12d55ca797590bdb1b877106db12c"
         }
-      ]
+      ],
+      "renderSha256": "2596df7458ce8850f54a4c86986a28c1c90652f0d5070f3a17edcf2d39ee8b5e",
+      "renderBytes": 110397,
+      "interiorRenderSha256": "0143c3d921738c273bd7f0df8019d90d394d5d30742b3527927bb2124bc707b2",
+      "interiorRenderBytes": 78020
     },
     {
       "id": "lamborghini-gallardo--new",
@@ -20256,7 +20464,11 @@
           },
           "sha256": "480ad53063ad4442ede5fb57fcdec5ebaaff63129a48f4b267b30659f7f84d6c"
         }
-      ]
+      ],
+      "renderSha256": "10f6d405a9b8c8efe9a2813283bfafe128d0362f70b23cc8da8705edd5b84cbf",
+      "renderBytes": 105677,
+      "interiorRenderSha256": "7deb39495819b7d95479d8f5ae869c3e12dfc4413fc1273dc2c2f9de0d73e3f0",
+      "interiorRenderBytes": 120116
     },
     {
       "id": "lamborghini-countach--new",
@@ -20541,7 +20753,11 @@
           },
           "sha256": "5279e136c7e6fe8a6ab39bffc742ac9f5dcf17737a9eadb9ad4199126967994d"
         }
-      ]
+      ],
+      "renderSha256": "585dc1a53807657a3ceb6c78fe341329bb3f2099de803db9d8cc81ecb60d2719",
+      "renderBytes": 112190,
+      "interiorRenderSha256": "9f1e73ed85ac9b00ba667aea3c23199b156fb8d4cfe62c32b8c4714a94228606",
+      "interiorRenderBytes": 149413
     },
     {
       "id": "lamborghini-murcielago--single",
@@ -20862,7 +21078,11 @@
           },
           "sha256": "e95c6ca14a655a7f9cc2f58a09b9eb4a9f14f1fd6f848d1625da36c4046d0843"
         }
-      ]
+      ],
+      "renderSha256": "862e48cfafd6ae34cd08379e5d2bc690398479a6d457af73bc4a363bd0474966",
+      "renderBytes": 107268,
+      "interiorRenderSha256": "683523ebafd2d44d4b877d57e4421e40682cb55eb8cda8cca1b06ccbe7cbc4d5",
+      "interiorRenderBytes": 131180
     },
     {
       "id": "mclaren-artura--single",
@@ -21207,7 +21427,11 @@
           },
           "sha256": "6f0e844d2c4e8409b008aec5808dbd3fb862aa2fcf8ce403ff81cc418d9111c1"
         }
-      ]
+      ],
+      "renderSha256": "4eeb76f1710c8ce0ebc6fda842cfb1781c6ae67c9c8551be391807d421ea2198",
+      "renderBytes": 111837,
+      "interiorRenderSha256": "941c5d9157c6ecde8a98f55ba19dea0f4bdbf3064d0342fd668c8c80cad9c041",
+      "interiorRenderBytes": 126078
     },
     {
       "id": "mclaren-720s--single",
@@ -21559,7 +21783,11 @@
           },
           "sha256": "979b6c26fa76f51ea89885cb163674f147f154c6a1a84485181d965dbdc45ac5"
         }
-      ]
+      ],
+      "renderSha256": "f5018250798964111a33f0dede94f82c08a5dbb85163a402b8c9fee40bb79213",
+      "renderBytes": 123652,
+      "interiorRenderSha256": "e7e6f180c1a90ca56a39ff5d4a17013a7f681efdfcc650b825113038ea630c54",
+      "interiorRenderBytes": 159870
     },
     {
       "id": "nissan-qashqai--old",
@@ -21846,7 +22074,11 @@
           },
           "sha256": "57323f1b43f56d7175447f4d4bf3cde6d2d9c5987e8f39496bc9b1171c9bcc77"
         }
-      ]
+      ],
+      "renderSha256": "5de27888cd111f9fe03906c63baff77c8fa29e72d72a37927adf6b6616b417f0",
+      "renderBytes": 117786,
+      "interiorRenderSha256": "4b28e85daefdb217be15c9e512e536175ff52bc0a39963fce49dfaca1dd23ac7",
+      "interiorRenderBytes": 117864
     },
     {
       "id": "toyota-gr-yaris--single",
@@ -22277,7 +22509,11 @@
           },
           "sha256": "9a4ed5d48da883d855ef1f4aa44c9e9e7386607d6eef676089e0942acc5b22e2"
         }
-      ]
+      ],
+      "renderSha256": "82461f17ab2543e03fb6d3790d7f212af87a00efd4212a2aed8d0d8476df3a6b",
+      "renderBytes": 129337,
+      "interiorRenderSha256": "4f329b975f6665b27e005c9b041319dc3e3d0dadfca3c25a0374e9e662f54dc0",
+      "interiorRenderBytes": 126171
     },
     {
       "id": "honda-civic-type-r--new",
@@ -22708,7 +22944,11 @@
           },
           "sha256": "495e4e259e43ef5fdadc2ea49a35c7f774bc69aaf0573187c65ca64b7ad3a039"
         }
-      ]
+      ],
+      "renderSha256": "cf321f845d18301239371edaace180b4872dd9010cdf54cf802d53768d741441",
+      "renderBytes": 110510,
+      "interiorRenderSha256": "a44be67693df5544e5fbbe730d9404505d68730b116184bfd81a59cda66ef5d8",
+      "interiorRenderBytes": 112835
     },
     {
       "id": "mitsubishi-lancer-evolution--single",
@@ -23131,7 +23371,11 @@
           },
           "sha256": "dc84e942b34a680b05d60a33a6abdb8cf917f25b804971fb6e1f610d5e1dc3ac"
         }
-      ]
+      ],
+      "renderSha256": "952922817720d33cd62341c29d5889de7a8129f84403f9d27aa4a12eb3d0202f",
+      "renderBytes": 118517,
+      "interiorRenderSha256": "0a98e3bf5d9f9f0ea46714750f1c43972200545043f1c9db03c5f01bd81e83ec",
+      "interiorRenderBytes": 139640
     },
     {
       "id": "suzuki-alto--new",
@@ -23529,7 +23773,11 @@
           },
           "sha256": "bd47cdd8bdcfc5b75b0f6e0627218c08f92f2f053a90248e33ffa20d099d9c1b"
         }
-      ]
+      ],
+      "renderSha256": "827ce657309f962308774728498129c14ea1e79b722cec8fad91495b090ef383",
+      "renderBytes": 122679,
+      "interiorRenderSha256": "a41575cd7fd2aae6d23a08c14620df59af99a105ba7254b439465f53336fef75",
+      "interiorRenderBytes": 120357
     },
     {
       "id": "suzuki-alto--single",
@@ -23929,7 +24177,11 @@
           },
           "sha256": "ad70dedf22db4046335644502597f3a6c0502aeb44ea21d1cad279322af7b1ac"
         }
-      ]
+      ],
+      "renderSha256": "f68f90ee3e48e0d7e9fb8cef38b9aabcd5db65c61f9019e6392c4367d34c1834",
+      "renderBytes": 132844,
+      "interiorRenderSha256": "25cb86473b10102690c3ac2b7d0381b618fb5ec3a5147c6e08c1cd8123fda963",
+      "interiorRenderBytes": 119576
     },
     {
       "id": "hyundai-accent--old",
@@ -24302,7 +24554,11 @@
           },
           "sha256": "596ffcc62f2a03e2973d28e9857a90af5084ac22393b7509273982abae206dd3"
         }
-      ]
+      ],
+      "renderSha256": "8e43976f63bba10d7bcf45eb3a694dba30a81fab82f4e51c83a284628efd3e1f",
+      "renderBytes": 112356,
+      "interiorRenderSha256": "5c0b647adef57330a2a2c7027cbd4ec2bd5256c92b6b900e89266e44b46b0884",
+      "interiorRenderBytes": 109443
     },
     {
       "id": "kia-sorento--new",
@@ -24917,7 +25173,11 @@
           },
           "sha256": "cf7c3854b0fdc4b7947a630dd5a6d816cada14a99e3b9bb6ae76d68d28d62403"
         }
-      ]
+      ],
+      "renderSha256": "cf44ce4ae7193fc89c91205a98c2e663a31476f48c4f0fd87c4065a3ca41a4de",
+      "renderBytes": 114554,
+      "interiorRenderSha256": "168f9951b2496a1de5ae8807505479f037ebcf06a38127ebb45ce771eb7f8547",
+      "interiorRenderBytes": 109615
     },
     {
       "id": "kia-soul--single",
@@ -25050,7 +25310,11 @@
           },
           "sha256": "5f47f43aef25e1ce8d6f5431c3ddf05b0356bcc191818a9c10c235e6fa36141f"
         }
-      ]
+      ],
+      "renderSha256": "497cd0457d81658a7a155bc4dfbc1594f8f5eb86ca9ef8a5788c1473361f5132",
+      "renderBytes": 133237,
+      "interiorRenderSha256": "59ac153947601a12b9a4526d95b1735c8d52d37ffdc44e0ed9d786e9e9f4bbf0",
+      "interiorRenderBytes": 106261
     },
     {
       "id": "kia-picanto--new",
@@ -25877,7 +26141,11 @@
           },
           "sha256": "765ae1d969aff0df711eb45e21cbc17d3699c81228f2d01486dbb6bf36d885a8"
         }
-      ]
+      ],
+      "renderSha256": "6073c24c87dcb9648090a5a8293d587c6dc06d345210eea29db57676b0a2cbad",
+      "renderBytes": 162206,
+      "interiorRenderSha256": "d2caa601c3b42a3cac7fb9070141b4f4c81945ed1d120d3a568ed28c1bc1e717",
+      "interiorRenderBytes": 162690
     },
     {
       "id": "jeep-cherokee--new",
@@ -26464,7 +26732,11 @@
           },
           "sha256": "9045aa57d20ae1de052100128ce4a2ef5a888c796b570750e84947ac26fae84b"
         }
-      ]
+      ],
+      "renderSha256": "8440041aeb3df936f938e8cf8e7e4a23c5b2cef818a40cfb8cc27c76c6cd7787",
+      "renderBytes": 135757,
+      "interiorRenderSha256": "e3fb4a112cc912472d4b5e363178a1831c0915a0f672ee67fc3caeb09a97da4e",
+      "interiorRenderBytes": 133409
     },
     {
       "id": "bmw-x6--new",
@@ -26611,7 +26883,11 @@
           },
           "sha256": "430306a4eca1d670e6b5937f47016b42a60ac1473c7915f2509fb865121e25d4"
         }
-      ]
+      ],
+      "renderSha256": "d88a4112a11e3510faccd19ac47a5d65216db88c9d4331034b5cc6db39d42e5a",
+      "renderBytes": 117824,
+      "interiorRenderSha256": "57e8cc42b292102f064808bbeb3a33d67c78d4703748ab0f58c594b80683ffb8",
+      "interiorRenderBytes": 91136
     },
     {
       "id": "bmw-x5--single",
@@ -27262,7 +27538,11 @@
           },
           "sha256": "bf54cdf5e1b04219ba2901260835f12c5fd0e12ea81a91570a52f5eb57933a9d"
         }
-      ]
+      ],
+      "renderSha256": "df65a2480566f20740f8bc0e74464ecc45211e44a3c2c6317f2adfcc2f80f1da",
+      "renderBytes": 107378,
+      "interiorRenderSha256": "75d9a00f2211ba8b1e6b67f565ca84da7dfb97e8833ae9648938c655bea670a5",
+      "interiorRenderBytes": 110472
     },
     {
       "id": "volkswagen-jetta--single",
@@ -27625,7 +27905,11 @@
           },
           "sha256": "12fcbd4fa9bbe07af8fc366d3ff07d06f7085db8bdf472fef6174bdf7ab48a4a"
         }
-      ]
+      ],
+      "renderSha256": "c3afc6967c7fe5fd51590d4b139965140a11ef42dd0f25fe697cbfe30e942bde",
+      "renderBytes": 138942,
+      "interiorRenderSha256": "6f239b1129227b24c76b67c39794559a28e410764f0d829d5f2e5d04cd572b26",
+      "interiorRenderBytes": 144876
     },
     {
       "id": "cupra-formentor--single",
@@ -27820,7 +28104,11 @@
           },
           "sha256": "4603d6a22b94a1bab59f87f4c073fc32a389606bf6555d796c3894fa2fb3df8d"
         }
-      ]
+      ],
+      "renderSha256": "a3c5fc52b6969221d009125ad061435b3d960b76a22a8976b048bda17cc3771b",
+      "renderBytes": 106625,
+      "interiorRenderSha256": "b107a1812244f643f29c081ad5df2af52637b9f050b87cd79b10aafacd0b5419",
+      "interiorRenderBytes": 80258
     },
     {
       "id": "skoda-superb--single",
@@ -28269,7 +28557,11 @@
           },
           "sha256": "10113d66844f4d7076321faa82237ab54bb1f327381dd5dcf6bbd4ab3413b21f"
         }
-      ]
+      ],
+      "renderSha256": "54b47ad807eec83e3d1807a28b103752ad9461239793c6c2e6e24f7fe77d54fa",
+      "renderBytes": 115419,
+      "interiorRenderSha256": "42b97c740d2e0a59bf7990990f972ea28d7e440f15eebad43acbbd4d33f0384a",
+      "interiorRenderBytes": 116457
     },
     {
       "id": "skoda-superb--new",
@@ -28534,7 +28826,11 @@
           },
           "sha256": "a443e89829a3c2ea1600fd253a39ebbc85084f537709483318cef31ffec4f40e"
         }
-      ]
+      ],
+      "renderSha256": "780cd53610af40c479af1bfd261aed15589efe08cc343d861162fa633603918e",
+      "renderBytes": 106447,
+      "interiorRenderSha256": "429da9f19fe9317d93a486f5ed5693a80a8800d9eaa9e7401c4a5c7617b9797b",
+      "interiorRenderBytes": 94466
     },
     {
       "id": "toyota-corolla-ae92--iconic",
@@ -28973,7 +29269,11 @@
           },
           "sha256": "eb12cf56411aa7aa1267f8d83391b455e0dcf24a3999811d69182897821091e2"
         }
-      ]
+      ],
+      "renderSha256": "c91350b2c54263ede1a420b0c49f255ff4f08f9952602922e579f650553649bb",
+      "renderBytes": 123396,
+      "interiorRenderSha256": "fd4f60b7ca2aa0cac5e4fc6deee58eb7a40880eb96971a81c63bbbb8975a2fd5",
+      "interiorRenderBytes": 134390
     },
     {
       "id": "volkswagen-tiguan--single",
@@ -29108,7 +29408,11 @@
           },
           "sha256": "f2a681043a4aa5f2f9b3d29f2c8bd8aa1e0ca230c5b9e556f2f615ed69b6c9bc"
         }
-      ]
+      ],
+      "renderSha256": "edf53d9d7b5cb8035a8a5657b541d90f9c77cb91dfc2ee4a20e2228025cfbf8d",
+      "renderBytes": 118844,
+      "interiorRenderSha256": "6e6d092b473387609f0f5de143564c13583b622fdb8e3b65f5b90fed01fce322",
+      "interiorRenderBytes": 99601
     },
     {
       "id": "chevrolet-equinox--single",
@@ -29783,7 +30087,11 @@
           },
           "sha256": "62829ce34674a5ebc8b9319f891a5a6f5bddf30f0da6cbadb0858df863f5669a"
         }
-      ]
+      ],
+      "renderSha256": "1c11f8a615f1903302041431eb48fc22bb26a14b1ad0194bd9c26bfc2956296f",
+      "renderBytes": 140930,
+      "interiorRenderSha256": "1ed335aab77ae27476cca0ecedc13a909fbfdd623ab118afe79da46fd955f601",
+      "interiorRenderBytes": 141150
     },
     {
       "id": "byd-dolphin--single",
@@ -30214,7 +30522,11 @@
           },
           "sha256": "544d9c4d1b715ce33512a36feb572b264658c850964b613c57fb5f20db795302"
         }
-      ]
+      ],
+      "renderSha256": "5dbc988b3c70dc85910e35dd4c139a070580f338acdf1d83a9e5c36f9e6094ab",
+      "renderBytes": 136687,
+      "interiorRenderSha256": "e03308b5f1f9c100381f0d9a9ce17ca37ec8a6f577ceee5415357becc39a0e19",
+      "interiorRenderBytes": 141670
     },
     {
       "id": "honda-accord--single",
@@ -30325,7 +30637,11 @@
           },
           "sha256": "11522f7aeb82fd55e2bcbb7f6e16d6708b3ff46490bedeee4beb5e29a1dbd0a2"
         }
-      ]
+      ],
+      "renderSha256": "19b6ebaf5c8cd567201c94c0f6d69e3a7aea08d4a078c2fd4763e8d90135d43d",
+      "renderBytes": 86366,
+      "interiorRenderSha256": "a4bf26b1abf19b3cede395ba38de5866779735938b3dbed8509a0d559e06ebe2",
+      "interiorRenderBytes": 94716
     },
     {
       "id": "toyota-sienna--old",
@@ -30984,7 +31300,11 @@
           },
           "sha256": "e259871c4b28e27d2f97cb3518d71b84d89bfdfd26f3c520726f2e1c2148605f"
         }
-      ]
+      ],
+      "renderSha256": "ac2d5605804fcf203fff5e3db398033178ba1e4f2471e22513cd5ccdb6c8bdd7",
+      "renderBytes": 99300,
+      "interiorRenderSha256": "902b981ddf107b0aec22c849ba934f9e667f108d4c499089ad85e58a5682946d",
+      "interiorRenderBytes": 78693
     },
     {
       "id": "toyota-sienna--new",
@@ -31359,7 +31679,11 @@
           },
           "sha256": "d96fd6f826583f1f691ee65741a7d48eef4e0e72ef2f976b1bee79fa8ea3fcac"
         }
-      ]
+      ],
+      "renderSha256": "f1f879d1b5acf312ded315061bcb6e10bca6d088e6cbc5244e7cdd2b29ef5431",
+      "renderBytes": 107115,
+      "interiorRenderSha256": "120035199902008c3f6edc9c47208e16005aff9c985912a4b6b52e10838d83a8",
+      "interiorRenderBytes": 92564
     },
     {
       "id": "haval-h6--single",
@@ -31666,7 +31990,11 @@
           },
           "sha256": "06bce469bf7d9e35dc009258448d22d6438785b01292cb8707bc1eca113dc3c5"
         }
-      ]
+      ],
+      "renderSha256": "4ead1805f649020cb9ec7c7c8bc45cae5d5e217d5bec1d0bd73ff105e4f845f3",
+      "renderBytes": 112471,
+      "interiorRenderSha256": "a08ac02e43bec27eac6b84f3a65f66df651a5248a4fcbe9160c338810fe449b9",
+      "interiorRenderBytes": 106643
     },
     {
       "id": "skoda-superb--old",
@@ -31883,7 +32211,11 @@
           },
           "sha256": "486e0097911191a29bf659a42d93264c4e98556b1617b9b50b519d8ad0bdf478"
         }
-      ]
+      ],
+      "renderSha256": "328a251b37ca71ba148cd304f734b685d30789dbdda76a08c0b60ba87c2e5d87",
+      "renderBytes": 94426,
+      "interiorRenderSha256": "2b52cbcd90c1a1884402dd6a2dc3e193bf2f15b748ed1d86bbbdafa6de200129",
+      "interiorRenderBytes": 82246
     },
     {
       "id": "toyota-highlander--single",
@@ -32042,7 +32374,11 @@
           },
           "sha256": "a86bcb6dab739005a341ddb2633aa9b3ac08bfd1acdd4c1f4477a62c6fca6bd7"
         }
-      ]
+      ],
+      "renderSha256": "9530318fad4081d41d610494f0e4b9b2fbf6bd5168dbaf68852c11fb5ebad174",
+      "renderBytes": 122069,
+      "interiorRenderSha256": "8f5e3958df0675c08644930e37c9e25773207b09ddc8256635251418d14c6595",
+      "interiorRenderBytes": 109583
     },
     {
       "id": "renault-clio--single",
@@ -32165,7 +32501,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0
+      "textureShare": 0,
+      "renderSha256": "04cf666280c5418de42fcb9e8ee3bf50fc175c9e8ba6edb5f204d55d5dd0683e",
+      "renderBytes": 77187,
+      "interiorRenderSha256": "698ffebb445e355567adf6b36e5243873dfaa5bebb5a9666ed9a273092daa05d",
+      "interiorRenderBytes": 28473
     },
     {
       "id": "toyota-corolla-cross--single",
@@ -32818,7 +33158,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.06
+      "textureShare": 0.06,
+      "renderSha256": "6a49176ee449c11174cc0bebc991ddc4a66110a3973b1a78bde3f9ec71c37171",
+      "renderBytes": 126237,
+      "interiorRenderSha256": "968b0ab7236121e4ec1e30f019a4d2791d637147bcb89ed4ba24dce076e47b06",
+      "interiorRenderBytes": 118587
     },
     {
       "id": "renault-kadjar--single",
@@ -33131,7 +33475,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.06
+      "textureShare": 0.06,
+      "renderSha256": "84ebf6369f4229d8a105da77ee77d1ca94f4b553e5b03c4dbc888373d8627088",
+      "renderBytes": 118319,
+      "interiorRenderSha256": "c220fd60ca563c8bc9bd52e0611c55d84c826927e775ae993e0539c4a9e35c74",
+      "interiorRenderBytes": 121155
     },
     {
       "id": "mercedes-benz-gls--single",
@@ -33416,7 +33764,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.07
+      "textureShare": 0.07,
+      "renderSha256": "b58307b1ff624008a1be007a008fe4c62aca801f0d3d48c964c7bfa672f5834f",
+      "renderBytes": 115486,
+      "interiorRenderSha256": "a2590ad91e0c5ea4342d23c7aa7d710638242c7dcc00a39369fda65f0b51f446",
+      "interiorRenderBytes": 109805
     },
     {
       "id": "kia-sportage--old",
@@ -33685,7 +34037,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.07
+      "textureShare": 0.07,
+      "renderSha256": "0febc9da4fd3a8a5f1684f52cd3c388234ab362f10cc7dcae30d85eceb078e67",
+      "renderBytes": 97756,
+      "interiorRenderSha256": "e3db1889383f4fe78f8525b7bc60edb607fe13a97d5e27972535a8111ef8159d",
+      "interiorRenderBytes": 61722
     },
     {
       "id": "skoda-octavia--old",
@@ -33964,7 +34320,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.08
+      "textureShare": 0.08,
+      "renderSha256": "500672bcd0274dfcded26d10034fc0594da03621d74c532b855b1e7ede349be8",
+      "renderBytes": 119532,
+      "interiorRenderSha256": "d58d703af6570a815973f9394c4307a4084d132aa372174dd47483975dcdb882",
+      "interiorRenderBytes": 116529
     },
     {
       "id": "kia-carnival--old",
@@ -34365,7 +34725,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.08
+      "textureShare": 0.08,
+      "renderSha256": "933ab8fccad5f0bdb8e7dcf46f279cd8209f3df1fcf34fa2facd5525aa9d06b0",
+      "renderBytes": 106968,
+      "interiorRenderSha256": "9fed9f1fbeecd0ea59d8c552b2446672c04baefe5ad4739d3714a60960db0770",
+      "interiorRenderBytes": 95561
     },
     {
       "id": "peugeot-508--single",
@@ -34638,7 +35002,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.1
+      "textureShare": 0.1,
+      "renderSha256": "c3b0f3615b7b672c2c9755d85dd1559b8fffc39d940ec709d82463e9b99e2aff",
+      "renderBytes": 116856,
+      "interiorRenderSha256": "d5ef9ccc8c0654a45a216e0514cd68a4963c486f4d11636925d562e8821e027e",
+      "interiorRenderBytes": 108847
     },
     {
       "id": "dacia-sandero--old",
@@ -34977,7 +35345,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.1
+      "textureShare": 0.1,
+      "renderSha256": "0c2014827fa397398c9b2828b1af20bbcecaba2f3036716f80bda8f1f2fae97d",
+      "renderBytes": 105142,
+      "interiorRenderSha256": "056d082e920ac9aa94849cdd0a3d9b1c0873bbf82a207f7d2369aa4de9c3326f",
+      "interiorRenderBytes": 88207
     },
     {
       "id": "peugeot-5008--single",
@@ -35170,7 +35542,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.14
+      "textureShare": 0.14,
+      "renderSha256": "41b0b4c7ee74d52f4047c881a81712cf6d83028e1aa31a736a44bc3a4cb69933",
+      "renderBytes": 107179,
+      "interiorRenderSha256": "82613f8a68a4667f1b0485ee7ddb1bb0bd73f6df6c5ff1f719c7d985546d2d53",
+      "interiorRenderBytes": 79414
     },
     {
       "id": "renault-austral--single",
@@ -35363,7 +35739,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.14
+      "textureShare": 0.14,
+      "renderSha256": "543eb2365eb21a33622ed2a394dd61c028363b04b413480bfc7d96367b4f98cf",
+      "renderBytes": 111024,
+      "interiorRenderSha256": "b9a50fca83ce7fa7061950079835b36653a5c12c488f44e5859139b536cbfe4f",
+      "interiorRenderBytes": 77168
     },
     {
       "id": "toyota-corolla--single",
@@ -35656,7 +36036,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.15
+      "textureShare": 0.15,
+      "renderSha256": "1da005bdb664b28755670e5488baf87d7d819ddff247e71f1fe47e895872fbfa",
+      "renderBytes": 81102,
+      "interiorRenderSha256": "95ca939475711a6cc2436c3de06c99158ce19edc900e1441cd1b40f173d6be71",
+      "interiorRenderBytes": 42418
     },
     {
       "id": "mitsubishi-eclipse-cross--single",
@@ -36057,7 +36441,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.16
+      "textureShare": 0.16,
+      "renderSha256": "7685cfb5d810de6e64e700006c9c22ba5035e43962b91ef5bd3603523cf07e3c",
+      "renderBytes": 133426,
+      "interiorRenderSha256": "0cc0be8814c6483f072329df9d344bd71c341c4b24a8397a4dcfb8f42ba398e3",
+      "interiorRenderBytes": 107342
     },
     {
       "id": "ford-ranger--new",
@@ -36374,7 +36762,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.17
+      "textureShare": 0.17,
+      "renderSha256": "bf50f00792de97ff2b02c68959ef8a4596e9b9d196b391cbf331cf981774a9d5",
+      "renderBytes": 122857,
+      "interiorRenderSha256": "9f099a612f9e07be04f26621d77f330dc92bea35ff062aa77714d03937c64f94",
+      "interiorRenderBytes": 140952
     },
     {
       "id": "gmc-hummer-ev--single",
@@ -37237,7 +37629,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.18
+      "textureShare": 0.18,
+      "renderSha256": "01c24637010b2ce81afe9144bec3d28d042bdb354d7abcae8a02c5ea71820eb0",
+      "renderBytes": 135956,
+      "interiorRenderSha256": "6814e27d467691ae531ae4d7a6ccffb50fbf073d1937beac718206552ea502b2",
+      "interiorRenderBytes": 142499
     },
     {
       "id": "citroen-c4--new",
@@ -37516,7 +37912,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.2
+      "textureShare": 0.2,
+      "renderSha256": "2c611dc6fc2cf3a6be3ab1f95fad785eb7df3af6d37858e73460ecabbb27e8a7",
+      "renderBytes": 103458,
+      "interiorRenderSha256": "8ae895de2e7a9becbbb705a88f26a8d1330d3a092aa2b3c8f140f38392c37e6a",
+      "interiorRenderBytes": 94282
     },
     {
       "id": "peugeot-206--single",
@@ -37819,7 +38219,11 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.24
+      "textureShare": 0.24,
+      "renderSha256": "7a903677908e97e063243dcc7be1aa255a539f26810cc22307be1cc44385e924",
+      "renderBytes": 106687,
+      "interiorRenderSha256": "a538c7b9d06b184bbc0b9e3ecaf915a63c03126bd9feb2554d36d45335d730ee",
+      "interiorRenderBytes": 99900
     }
   ],
   "awaitingReplacement": [

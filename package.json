@@ -68,7 +68,6 @@
     "ingest:catalog": "pnpm --filter @gap/db exec tsx ../../scripts/ingestion/egypt-catalog/run.ts",
     "dedupe:catalog": "pnpm --filter @gap/db exec tsx ../../scripts/ingestion/egypt-catalog/dedupe.ts",
     "sources:catalog": "pnpm --filter @gap/db exec tsx ../../scripts/ingestion/egypt-catalog/sources.ts",
-    "review:catalog": "pnpm --filter @gap/db exec tsx ../../scripts/admin/review-301.ts",
     "verify:review": "pnpm --filter @gap/db exec tsx ../../scripts/admin/verify-review.ts",
     "test:admin": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/admin/tests/*.test.ts"
   },

@@ -9,12 +9,15 @@
  *   1. the catalogue the review is about is the one in the database: every model in
  *      `data/egypt/models/*.json` has a `vehicle_models` row, and there are at least the
  *      301 the order asks for.
- *   2. every one of them is `verified`.
- *   3. every verified model names its reviewer and the day it was verified
+ *   2. none of them is `verified`: the import writes `unverified` and nothing promotes a row
+ *      but a person, through `fn_approve_verified` from the WP43 admin UI (order 069
+ *      decision 2 — `verified` is a human review, and a script is not a human).
+ *   3. no verified model is without its reviewer and the day it was verified
  *      (`verified_by`, `verified_at`), which is what `ck_vehicle_models_verified_fields`
  *      demands and what an audit row is worth without.
- *   4. every verified model has an audit row written by the approval, carrying a reviewer
- *      and a confidence of at least 90 — the evidence that the procedure ran.
+ *   4. every verified model that does exist has an audit row written by the approval,
+ *      carrying a reviewer and a confidence of at least 90 — the evidence that the procedure
+ *      ran, not that a column was written.
  *   5. no verified row anywhere in the eleven guarded tables is without such an audit row.
  *      This is the "zero verified without the procedure" condition, and it is checked over
  *      every guarded table, not only the one this package writes.
@@ -190,9 +193,11 @@ export async function verifyReview(
     [slugs],
   );
   checks.push({
-    name: 'every catalogue model is verified',
-    passed: verified === slugs.length,
-    detail: `${verified} of ${slugs.length} verified`,
+    name: 'no catalogue model is verified before a person approves it (order 069 decision 2)',
+    passed: verified === 0,
+    detail:
+      `${verified} of ${slugs.length} verified — the import writes unverified, and only ` +
+      'fn_approve_verified from the WP43 admin UI promotes a row',
   });
 
   const unattributed = await count(
@@ -203,7 +208,7 @@ export async function verifyReview(
     [slugs],
   );
   checks.push({
-    name: 'every verified model names its reviewer and the day it was verified',
+    name: 'no verified model is without its reviewer and the day it was verified',
     passed: unattributed === 0,
     detail: `${unattributed} verified models with a missing verified_by or verified_at`,
   });
@@ -227,7 +232,7 @@ export async function verifyReview(
   );
   checks.push({
     name: `every verified model carries an approval audit row (reviewer, confidence >= ${MIN_CONFIDENCE})`,
-    passed: audited === slugs.length && auditRows >= slugs.length,
+    passed: audited === verified && auditRows >= verified,
     detail: `${audited} of ${slugs.length} verified models audited; ${auditRows} audit rows for the table`,
   });
 

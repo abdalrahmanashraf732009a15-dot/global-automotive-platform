@@ -1,5 +1,12 @@
 # Order 066 / WP43 — the admin review of the catalogue
 
+> **Superseded in part by order 069, decision 2 — see `docs/reports/m2-wp43-review.md`.**
+> The 301 rows this report describes as reviewed into `verified` were promoted by a script,
+> not by a reviewer. That script is deleted and the rows are `unverified` again; `verified`
+> now comes only from a person approving a row through the WP43 admin UI. The guard described
+> below (0039, `fn_approve_verified` as the only writer, a plain `UPDATE` refused with 42501)
+> still stands as written.
+
 Branch `feat/m2-wp43-admin-review`, base `8de0ca81f963414b6240c52894fc788d392fb70c` (WP58's head,
 PR #245), target `feat/vision-phase-a`. Not merged.
 

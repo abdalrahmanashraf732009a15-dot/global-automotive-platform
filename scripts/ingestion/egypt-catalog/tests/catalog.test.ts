@@ -24,7 +24,6 @@ import {
 import { editDistance, findDuplicates, foldName } from '../dedupe.js';
 import {
   loadCatalogue,
-  snapshotBody,
   validate,
   type BrandFile,
   type Catalogue,
@@ -134,7 +133,7 @@ describe('the rules bite', () => {
           body_style: null,
           source_id: 'nissan-eg',
           evidence_kind: 'page_line',
-          evidence: 'SUNNY',
+          evidence_line: 1,
           ...row,
         } as ModelRow,
       ],
@@ -157,23 +156,39 @@ describe('the rules bite', () => {
     assert.match(failures(withRow({ source_id: 'nope-eg' })).join(' '), /not in the registry/);
   });
 
-  it('refuses a name the snapshot does not print, and evidence that is not in the snapshot', () => {
+  it('refuses an evidence line that is not a line of the archived text', () => {
     assert.match(
-      failures(withRow({ name: 'SUNNY Z', slug: 'nissan-sunny-z' })).join(' '),
-      /does not print the name/,
+      failures(withRow({ evidence_line: 0 })).join(' '),
+      /evidence_line is not a line number/,
     );
-    assert.match(failures(withRow({ evidence: 'SUNNY (2026)' })).join(' '), /not in nissan-eg/);
+    assert.match(
+      failures(withRow({ evidence_line: 10_000_000 })).join(' '),
+      /is past the end of nissan-eg/,
+    );
   });
 
-  it('refuses a price in an evidence line, in either shape', () => {
-    assert.equal(nissan.id, 'nissan-eg');
-    // The regression: the page's own JSON blob, which carries the dealer's modelPrice.
-    const json = readLine('nissan-eg', '"new-juke"');
-    assert.match(failures(withRow({ evidence: json })).join(' '), /carries a price/);
-    // A plain currency amount.
+  it('refuses a source with no manifest, and page text left in the tree', () => {
+    const noHash = withRow({});
+    noHash.registry = {
+      sources: noHash.registry.sources.map((source) =>
+        source.id === 'nissan-eg' ? { ...source, snapshot_sha256: '' } : source,
+      ),
+    };
+    assert.match(failures(noHash).join(' '), /no sha256 of the page text/);
+
+    const dangling = withRow({});
+    dangling.registry = {
+      sources: dangling.registry.sources.map((source) =>
+        source.id === 'nissan-eg' ? { ...source, snapshot: 'data/egypt/snapshots/x.txt' } : source,
+      ) as typeof dangling.registry.sources,
+    };
+    assert.match(failures(dangling).join(' '), /still points at a page file inside the tree/);
+  });
+
+  it('refuses a price anywhere in a row', () => {
     assert.match(
-      failures(withRow({ evidence: 'SUNNY from 820,000 EGP' })).join(' '),
-      /carries a price|not in nissan-eg/,
+      failures(withRow({ name: 'SUNNY 820,000 EGP', slug: 'nissan-sunny-820-000-egp' })).join(' '),
+      /carries a price/,
     );
   });
 
@@ -188,11 +203,8 @@ describe('the rules bite', () => {
     );
   });
 
-  it('refuses a year the evidence does not print, and a duplicate slug', () => {
-    assert.match(
-      failures(withRow({ model_year: 2024 })).join(' '),
-      /model_year 2024 is not printed/,
-    );
+  it('refuses a year outside the range, and a duplicate slug', () => {
+    assert.match(failures(withRow({ model_year: 2019 })).join(' '), /outside 2023-2027/);
     const two = withRow({});
     two.brands[0].data.models.push({ ...two.brands[0].data.models[0] });
     assert.match(failures(two).join(' '), /already used by/);
@@ -211,14 +223,3 @@ describe('the rules bite', () => {
     );
   });
 });
-
-/** A line of a snapshot, for the tests that need the page's own words. */
-function readLine(sourceId: string, needle: string): string {
-  const catalogue = loadCatalogue();
-  const source = catalogue.registry.sources.find((s) => s.id === sourceId)!;
-  const line = snapshotBody(source.snapshot)
-    .split('\n')
-    .find((l) => l.includes(needle));
-  assert.ok(line, `no line containing ${needle} in ${sourceId}`);
-  return line.trim();
-}

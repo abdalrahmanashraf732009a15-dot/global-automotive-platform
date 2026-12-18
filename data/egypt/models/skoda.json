@@ -9,7 +9,7 @@
       "body_style": null,
       "source_id": "skoda-eg",
       "evidence_kind": "page_heading",
-      "evidence": "# The Škoda Octavia"
+      "evidence_line": 28
     },
     {
       "name": "Kodiaq",
@@ -17,7 +17,7 @@
       "body_style": null,
       "source_id": "skoda-eg",
       "evidence_kind": "page_line",
-      "evidence": "THE NEW ŠKODA KODIAQ"
+      "evidence_line": 41
     },
     {
       "name": "Superb",
@@ -25,7 +25,7 @@
       "body_style": null,
       "source_id": "skoda-eg",
       "evidence_kind": "page_line",
-      "evidence": "Superb"
+      "evidence_line": 65
     }
   ]
 }

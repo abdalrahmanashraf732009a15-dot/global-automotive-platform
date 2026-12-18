@@ -9,7 +9,7 @@
       "body_style": null,
       "source_id": "exeed-eg",
       "evidence_kind": "page_heading",
-      "evidence": "### RX"
+      "evidence_line": 26
     },
     {
       "name": "VX",
@@ -17,7 +17,7 @@
       "body_style": null,
       "source_id": "exeed-eg",
       "evidence_kind": "page_line",
-      "evidence": "![hero-3](https://exeedegypt.com/assets/images/global/New%20folder/VX-main.webp)"
+      "evidence_line": 14
     }
   ]
 }

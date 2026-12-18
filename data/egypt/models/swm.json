@@ -9,7 +9,7 @@
       "body_style": null,
       "source_id": "swm-eg",
       "evidence_kind": "page_heading",
-      "evidence": "### X30 Passenger Van"
+      "evidence_line": 66
     },
     {
       "name": "T-Series Pickup",
@@ -17,7 +17,7 @@
       "body_style": null,
       "source_id": "swm-eg",
       "evidence_kind": "page_heading",
-      "evidence": "### T-Series Pickup"
+      "evidence_line": 77
     }
   ]
 }

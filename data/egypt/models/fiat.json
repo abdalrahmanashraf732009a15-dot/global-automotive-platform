@@ -9,7 +9,7 @@
       "body_style": null,
       "source_id": "fiat-eg",
       "evidence_kind": "page_line",
-      "evidence": "Tipo"
+      "evidence_line": 27
     },
     {
       "name": "500x",
@@ -17,7 +17,7 @@
       "body_style": null,
       "source_id": "fiat-eg",
       "evidence_kind": "page_heading",
-      "evidence": "# 500x"
+      "evidence_line": 18
     },
     {
       "name": "Topolino",
@@ -25,7 +25,7 @@
       "body_style": null,
       "source_id": "fiat-eg",
       "evidence_kind": "page_line",
-      "evidence": "Topolino"
+      "evidence_line": 33
     },
     {
       "name": "E-Ulysse",
@@ -33,7 +33,7 @@
       "body_style": null,
       "source_id": "fiat-eg",
       "evidence_kind": "page_line",
-      "evidence": "E-Ulysse"
+      "evidence_line": 36
     }
   ]
 }

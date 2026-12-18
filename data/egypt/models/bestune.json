@@ -9,7 +9,7 @@
       "body_style": null,
       "source_id": "bestune-eg",
       "evidence_kind": "page_heading",
-      "evidence": "# b70"
+      "evidence_line": 12
     },
     {
       "name": "t33",
@@ -17,7 +17,7 @@
       "body_style": null,
       "source_id": "bestune-eg",
       "evidence_kind": "page_heading",
-      "evidence": "# t33"
+      "evidence_line": 16
     },
     {
       "name": "t55",
@@ -25,7 +25,7 @@
       "body_style": null,
       "source_id": "bestune-eg",
       "evidence_kind": "page_heading",
-      "evidence": "# t55"
+      "evidence_line": 20
     }
   ]
 }

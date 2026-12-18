@@ -4,10 +4,11 @@
  *
  *   DATABASE_URL=postgresql://... node packages/db/scripts/import-egypt-catalogue.mjs [--json]
  *
- * The dataset under `data/egypt/` is the input: one file per brand in `data/egypt/models/`,
- * one source registry in `data/egypt/sources.json`, and one snapshot per source in
- * `data/egypt/snapshots/`. This script is the only thing that writes those models into the
- * database; the site never reads the files at runtime.
+ * The dataset under `data/egypt/` is the input: one file per brand in `data/egypt/models/`
+ * and the manifest in `data/egypt/sources.json` — the url, the day, the sha256 of the page text
+ * and the line each fact came from. The page text itself is not in the tree (order 066); it
+ * lives in the archive the manifest names. This script is the only thing that writes those
+ * models into the database; the site never reads the files at runtime.
  *
  * What it follows, and reports on:
  *
@@ -80,8 +81,8 @@ for (const brand of brands) {
       refused.push(`${brand.file}: ${model.name} cites unknown source ${model.source_id}`);
     if (!model.name || !model.name.trim())
       refused.push(`${brand.file}: a model row has an empty name`);
-    if (!model.evidence || !model.evidence.trim())
-      refused.push(`${brand.file}: ${model.name} has no evidence line`);
+    if (!Number.isInteger(model.evidence_line) || model.evidence_line < 1)
+      refused.push(`${brand.file}: ${model.name} cites no line of its page`);
     if ('price_amount' in model || 'price_currency' in model || 'price' in model)
       refused.push(`${brand.file}: ${model.name} carries a price, and the catalogue carries none`);
     if (seenSlugs.has(model.slug)) refused.push(`${brand.file}: duplicate slug ${model.slug}`);
@@ -186,7 +187,8 @@ try {
           source.url,
           licenceId,
           source.retrieved_at,
-          `Read ${source.retrieved_at} through ${source.transport}; page text kept at ${source.snapshot}. ${source.terms.note}`,
+          `Read ${source.retrieved_at} through ${source.transport}; page text sha256 ${source.snapshot_sha256} ` +
+            `(${source.snapshot_lines} lines, archived at ${source.archive}, not in the tree). ${source.terms.note}`,
         ],
       );
       report.inserted.data_sources += 1;

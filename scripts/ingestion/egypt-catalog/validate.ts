@@ -1,6 +1,13 @@
 /**
  * The gate for `data/egypt/`. Everything the catalogue claims is checked here, against the
- * snapshots on disk, before a row is allowed near a database.
+ * manifest, before a row is allowed near a database.
+ *
+ * The page text is no longer part of this package (order 066: the supervisor's decision on
+ * #235 and #245 was that page text, prices and HTML leave the tree). What a row keeps is the
+ * page's url, the day it was read, the sha256 of the text that was read, and the line of that
+ * text the fact came from. The text itself lives outside the repository, in the archive the
+ * manifest names, so a reviewer can re-read the page and compare its hash — and the tree holds
+ * facts and their provenance, not other people's pages.
  *
  *   tsx scripts/ingestion/egypt-catalog/validate.ts
  *   tsx scripts/ingestion/egypt-catalog/validate.ts --json
@@ -10,36 +17,35 @@
  *
  *   1. a model with no `source_id`, or one that names a source not in the registry — the
  *      order's own rule: no row without a source.
- *   2. a name that is not printed in the snapshot its source points at. The evidence line has
- *      to be in the snapshot verbatim, and the name has to sit inside that line, so a name
- *      cannot be typed in from memory or corrected to what it "should" be.
- *   3. a snapshot whose header disagrees with the registry (url or retrieval date), so a page
- *      cannot be re-dated or re-pointed without being read again.
+ *   2. a row whose `evidence_line` is not a line of the text the source's `snapshot_sha256`
+ *      names: past the end of it, or not a line number at all.
+ *   3. a source with no manifest — no sha256, no size, no line count, no retrieval date, no
+ *      terms reading, or one that still points at a page file inside the tree.
  *   4. a field this package did not read: price, trim, engine, power, a generation code. The
  *      file schema is closed to the models layer, so an invented attribute fails here rather
  *      than in review.
- *   5. a price anywhere in an evidence line — a currency amount or a JSON `price`/`modelPrice`
- *      field — and a line that is a data payload rather than the page printing a name. The order forbids prices in the catalogue, and an evidence line is the one place a
- *      price could slip in from the page without being a price column.
+ *   5. a price anywhere in a row — a currency amount or a JSON `price`/`modelPrice` field. The
+ *      order forbids prices in the catalogue, and the row is now the only place one could sit.
  *   6. two rows claiming one slug, or one (brand, name) — the catalogue's own uniqueness.
- *   7. a model year outside 2023–2027, or a year on a row whose evidence does not print it.
+ *   7. a model year outside 2023–2027.
  *   8. fewer models or brands than the order asks for.
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { slugOf } from './brands.js';
-import { readSnapshotHeader, type SourceRecord } from './sources.js';
+import type { SourceRecord } from './sources.js';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const DATA = join(ROOT, 'data', 'egypt');
 
+export const SNAPSHOTS_DIR = join(ROOT, 'data', 'egypt', 'snapshots');
 export const MODEL_KEYS = new Set([
   'name',
   'slug',
   'body_style',
   'source_id',
   'evidence_kind',
-  'evidence',
+  'evidence_line',
   'model_year',
 ]);
 export const BRAND_KEYS = new Set(['brand', 'manufacturer', 'market', 'models']);
@@ -79,7 +85,8 @@ export interface ModelRow {
   body_style: string | null;
   source_id: string;
   evidence_kind: string;
-  evidence: string;
+  /** The line of the archived page text the fact was read from. */
+  evidence_line: number;
   model_year?: number;
 }
 
@@ -108,13 +115,6 @@ export function loadCatalogue(): Catalogue {
 }
 
 /** The page text of a source, split from its header. */
-export function snapshotBody(snapshotPath: string): string {
-  const raw = readFileSync(join(ROOT, snapshotPath), 'utf8');
-  const at = raw.indexOf('--- page text ---');
-  if (at < 0) throw new Error(`snapshot has no page-text marker: ${snapshotPath}`);
-  return raw.slice(at + '--- page text ---'.length).replace(/^\n/, '');
-}
-
 function normalise(value: string): string {
   return value.normalize('NFKC').replace(/\s+/g, ' ').trim().toLowerCase();
 }
@@ -131,40 +131,33 @@ export function validate(
   const sourceById = new Map(sources.map((s) => [s.id, s]));
   add('the registry has sources', sources.length > 0, `${sources.length} sources`);
 
-  // ---- the registry against the snapshots ----
-  const headerProblems: string[] = [];
-  const bodies = new Map<string, Set<string>>();
+  // ---- the manifest: a source is a page we no longer keep ----
+  const manifestProblems: string[] = [];
   for (const source of sources) {
-    const path = join(ROOT, source.snapshot);
-    if (!existsSync(path)) {
-      headerProblems.push(`${source.id}: snapshot missing (${source.snapshot})`);
-      continue;
-    }
-    const header = readSnapshotHeader(path);
-    if (header.url !== source.url)
-      headerProblems.push(`${source.id}: header url ${header.url} != registry ${source.url}`);
-    if (header.retrieved_at !== source.retrieved_at)
-      headerProblems.push(
-        `${source.id}: header date ${header.retrieved_at} != registry ${source.retrieved_at}`,
-      );
-    if (!source.terms?.reading) headerProblems.push(`${source.id}: no terms reading recorded`);
+    if (!/^[0-9a-f]{64}$/.test(source.snapshot_sha256 ?? ''))
+      manifestProblems.push(`${source.id}: no sha256 of the page text`);
+    if (!(source.snapshot_bytes > 0)) manifestProblems.push(`${source.id}: no size recorded`);
+    if (!(source.snapshot_lines > 0)) manifestProblems.push(`${source.id}: no line count recorded`);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(source.retrieved_at ?? ''))
-      headerProblems.push(`${source.id}: retrieval date is not a date`);
-    const body = snapshotBody(source.snapshot);
-    bodies.set(
-      source.id,
-      new Set(
-        body
-          .split('\n')
-          .map((line) => line.trim())
-          .filter(Boolean),
-      ),
-    );
+      manifestProblems.push(`${source.id}: retrieval date is not a date`);
+    if (!source.terms?.reading) manifestProblems.push(`${source.id}: no terms reading recorded`);
+    if (!source.archive) manifestProblems.push(`${source.id}: no archive path for the text`);
+    if ('snapshot' in source)
+      manifestProblems.push(`${source.id}: still points at a page file inside the tree`);
   }
   add(
-    'every snapshot agrees with the registry',
-    headerProblems.length === 0,
-    headerProblems.join('; ') || 'url, date and terms match',
+    'every source carries its manifest: url, date, sha256, size, line count, archive',
+    manifestProblems.length === 0,
+    manifestProblems.slice(0, 12).join('; ') || `${sources.length} sources hashed`,
+  );
+
+  const snapshotsOnDisk = existsSync(SNAPSHOTS_DIR) ? readdirSync(SNAPSHOTS_DIR) : [];
+  add(
+    'no page text is kept in the tree',
+    snapshotsOnDisk.length === 0,
+    snapshotsOnDisk.length === 0
+      ? 'data/egypt/snapshots is absent or empty'
+      : `${snapshotsOnDisk.length} files are still in data/egypt/snapshots`,
   );
 
   // ---- the models ----
@@ -201,23 +194,24 @@ export function validate(
         rowProblems.push(`${where}: evidence_kind ${row.evidence_kind}`);
       if (row.body_style !== null)
         rowProblems.push(`${where}: body_style ${row.body_style} was never read from a page`);
-      const lines = bodies.get(row.source_id);
-      if (!lines?.has(row.evidence?.trim() ?? '')) {
-        rowProblems.push(`${where}: evidence line is not in ${row.source_id}`);
-        continue;
-      }
-      if (!normalise(row.evidence).includes(normalise(row.name)))
-        rowProblems.push(`${where}: the evidence line does not print the name`);
-      if (PRICE_PATTERN.test(row.evidence) || PRICE_FIELD_PATTERN.test(row.evidence))
-        rowProblems.push(`${where}: the evidence line carries a price`);
-      if (DATA_BLOB_PATTERN.test(row.evidence))
-        rowProblems.push(`${where}: the evidence line is a data payload, not a printed name line`);
-      if ((row.evidence ?? '').length > MAX_EVIDENCE_LENGTH)
+      if (!Number.isInteger(row.evidence_line) || row.evidence_line < 1) {
+        rowProblems.push(`${where}: evidence_line is not a line number`);
+      } else if (row.evidence_line > source.snapshot_lines) {
         rowProblems.push(
-          `${where}: the evidence line is ${row.evidence.length} characters, too long to be a name line`,
+          `${where}: evidence_line ${row.evidence_line} is past the end of ${source.id} ` +
+            `(${source.snapshot_lines} lines)`,
         );
-      if (row.evidence_kind === 'page_heading' && !row.evidence.startsWith('#'))
-        rowProblems.push(`${where}: a heading evidence line has to be a heading`);
+      }
+      // A price can no longer hide in an evidence line, because there is no evidence line:
+      // a row is a name, a slug, a source, a line number and a year. Any field that still
+      // carries a currency amount is refused here.
+      for (const value of Object.values(row)) {
+        if (
+          typeof value === 'string' &&
+          (PRICE_PATTERN.test(value) || PRICE_FIELD_PATTERN.test(value))
+        )
+          rowProblems.push(`${where}: a field carries a price`);
+      }
       if (row.model_year !== undefined) {
         if (
           !Number.isInteger(row.model_year) ||
@@ -226,13 +220,6 @@ export function validate(
         )
           rowProblems.push(
             `${where}: model_year ${row.model_year} is outside ${YEAR_MIN}-${YEAR_MAX}`,
-          );
-        if (
-          !row.evidence.includes(String(row.model_year)) &&
-          !normalise(row.evidence).includes(String(row.model_year))
-        )
-          rowProblems.push(
-            `${where}: model_year ${row.model_year} is not printed on the evidence line`,
           );
       }
       const slugOwner = slugs.get(row.slug);
@@ -246,7 +233,7 @@ export function validate(
     }
   }
   add(
-    'every model row is sourced, printed and unique',
+    'every model row is sourced, referenced and unique',
     rowProblems.length === 0,
     rowProblems.slice(0, 12).join('; ') || `${models} rows checked`,
   );

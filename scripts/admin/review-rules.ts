@@ -8,38 +8,42 @@
  *   1. whether the row is in the catalogue at all. A row that is not one of WP58's
  *      models is not this pass's business, and it is left exactly as it was. That
  *      matters because the same table holds the five demo cars the seed writes.
- *   2. what confidence the evidence supports: 95 when the row's evidence line is found
- *      verbatim in the snapshot its source points at, 90 when the row names a source but
- *      the snapshot could not be read now, and nothing at all below that. A row with no
- *      source is refused rather than approved at a lower number: `fn_approve_verified`
- *      refuses anything under 90, and a review that cannot say why it is sure is not a
- *      review. `null` from `confidenceFor` means "do not approve this row".
- *   3. the reason, which is the evidence itself — the line the page printed, the page it
- *      was printed on, and the day it was read — so the audit row can be checked later
- *      without opening this script.
+ *   2. what confidence the evidence supports: 90 when the row names a page, the day it was
+ *      read, the sha256 of the text that was read and the line the fact came from, and
+ *      nothing at all when it does not. A row with no source is refused rather than approved
+ *      at a lower number: `fn_approve_verified` refuses anything under 90, and a review that
+ *      cannot say why it is sure is not a review. `null` from `confidenceFor` means "do not
+ *      approve this row".
+ *   3. the reason, which is the provenance itself — the page, the day, the hash and the line —
+ *      so the audit row can be checked later without opening this script.
+ *
+ * Since order 066 the page text is not in the tree, so nothing here re-reads it: the review
+ * signs for a row whose provenance is complete and checkable against the archive, which is
+ * what a confidence of 90 says. A local re-read of the text used to justify 95; with the text
+ * gone, claiming 95 would be claiming a check this pass did not do.
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** `fn_approve_verified` refuses anything below this; so does this file. */
 export const MIN_CONFIDENCE = 90;
-/** The evidence line was found in the snapshot the row's source points at. */
-export const CONFIDENCE_EVIDENCE_VERIFIED = 95;
-/** The row names a source, but its snapshot could not be read now. */
+/** The row's provenance is complete: page, date, sha256 of the text, and the line. */
 export const CONFIDENCE_SOURCE_ONLY = 90;
 
 export interface SourceFacts {
   id: string;
   url: string;
   retrievedAt: string | null;
-  snapshot: string | null;
+  /** sha256 of the page text that was read; the text itself lives in the archive. */
+  sha256: string | null;
+  lines: number | null;
 }
 
 export interface CatalogueModel {
   name: string;
   slug: string;
   source_id: string;
-  evidence: string;
+  evidence_line: number;
   evidence_kind: string;
 }
 
@@ -58,14 +62,13 @@ export interface CatalogueEvidence {
   slug: string;
   brand: string;
   name: string;
-  evidence: string;
+  evidenceLine: number;
   evidenceKind: string;
   sourceId: string;
   sourceUrl: string | null;
   retrievedAt: string | null;
-  snapshot: string | null;
-  /** Checked now, not remembered from the file: the line is in the snapshot verbatim. */
-  evidenceInSnapshot: boolean;
+  sha256: string | null;
+  lines: number | null;
 }
 
 /** A `vehicle_models` row, as the review reads it back. */
@@ -101,7 +104,7 @@ export interface ReviewPlan {
 
 export interface EvidenceIndex {
   bySlug: Map<string, CatalogueEvidence>;
-  /** Rows whose evidence line is not in the snapshot they cite: a catalogue defect. */
+  /** Rows whose provenance is incomplete or points past the end of the page: a defect. */
   problems: string[];
 }
 
@@ -112,8 +115,8 @@ export function normaliseText(value: string): string {
 
 /**
  * Reads `data/egypt/` into the shape the rules need. Nothing is interpreted here: a
- * missing snapshot is a `null`, not an exception, because "the page text is not on disk
- * any more" is a fact the confidence rule has an answer for.
+ * missing hash is a `null`, not an exception, because a source without a manifest is a fact
+ * the confidence rule has an answer for.
  */
 export function loadCatalogueInput(root: string): CatalogueInput {
   const registry = JSON.parse(readFileSync(join(root, 'data/egypt/sources.json'), 'utf8')) as {
@@ -121,7 +124,8 @@ export function loadCatalogueInput(root: string): CatalogueInput {
       id: string;
       url: string;
       retrieved_at?: string | null;
-      snapshot?: string | null;
+      snapshot_sha256?: string | null;
+      snapshot_lines?: number | null;
     }[];
   };
   const sources = new Map<string, SourceFacts>();
@@ -130,7 +134,8 @@ export function loadCatalogueInput(root: string): CatalogueInput {
       id: source.id,
       url: source.url,
       retrievedAt: source.retrieved_at ?? null,
-      snapshot: source.snapshot ?? null,
+      sha256: source.snapshot_sha256 ?? null,
+      lines: source.snapshot_lines ?? null,
     });
   }
 
@@ -152,29 +157,15 @@ export function loadCatalogueInput(root: string): CatalogueInput {
   return { sources, brands };
 }
 
-/** The page text of a snapshot, below its header; `null` when the file is not there. */
-export function readSnapshot(root: string, snapshotPath: string | null): string | null {
-  if (!snapshotPath) return null;
-  try {
-    const raw = readFileSync(join(root, snapshotPath), 'utf8');
-    const at = raw.indexOf('--- page text ---');
-    return at < 0 ? null : raw.slice(at + '--- page text ---'.length);
-  } catch {
-    return null;
-  }
-}
-
 /**
- * One entry per catalogue model, keyed by slug. `readSnapshot` is a parameter so the
- * rules can be tested without touching the data directory.
+ * One entry per catalogue model, keyed by slug, carrying the provenance the row states: the
+ * page, the day it was read, the sha256 of the text that was read and the line the fact came
+ * from. Nothing here opens the page text — it is not in the tree — so a row whose provenance is
+ * incomplete is a problem the pass reports rather than a value it invents.
  */
-export function buildEvidenceIndex(
-  catalogue: CatalogueInput,
-  readSnapshot: (snapshotPath: string | null) => string | null,
-): EvidenceIndex {
+export function buildEvidenceIndex(catalogue: CatalogueInput): EvidenceIndex {
   const bySlug = new Map<string, CatalogueEvidence>();
   const problems: string[] = [];
-  const snapshotCache = new Map<string, string | null>();
 
   for (const brand of catalogue.brands) {
     for (const model of brand.models) {
@@ -183,34 +174,29 @@ export function buildEvidenceIndex(
         problems.push(`${brand.file}: ${model.name} cites unknown source ${model.source_id}`);
         continue;
       }
-      if (!snapshotCache.has(source.snapshot ?? '')) {
-        snapshotCache.set(source.snapshot ?? '', readSnapshot(source.snapshot));
-      }
-      const page = snapshotCache.get(source.snapshot ?? '') ?? null;
-      const evidenceInSnapshot =
-        page !== null &&
-        model.evidence.length > 0 &&
-        normaliseText(page).includes(normaliseText(model.evidence));
-      if (!evidenceInSnapshot) {
-        problems.push(
-          `${brand.file}: ${model.name}'s evidence line is not in ${source.snapshot ?? 'a snapshot'}`,
-        );
-      }
       if (bySlug.has(model.slug)) {
         problems.push(`${brand.file}: duplicate slug ${model.slug}`);
         continue;
       }
+      if (!Number.isInteger(model.evidence_line) || model.evidence_line < 1) {
+        problems.push(`${brand.file}: ${model.name} cites no line of the page`);
+      } else if (source.lines !== null && model.evidence_line > source.lines) {
+        problems.push(
+          `${brand.file}: ${model.name} cites line ${model.evidence_line}, past the end of ${source.id} (${source.lines} lines)`,
+        );
+      }
+      if (!source.sha256) problems.push(`${brand.file}: ${model.name}'s source carries no sha256`);
       bySlug.set(model.slug, {
         slug: model.slug,
         brand: brand.brand,
         name: model.name,
-        evidence: model.evidence,
+        evidenceLine: model.evidence_line,
         evidenceKind: model.evidence_kind,
         sourceId: model.source_id,
         sourceUrl: source.url,
         retrievedAt: source.retrievedAt,
-        snapshot: source.snapshot,
-        evidenceInSnapshot,
+        sha256: source.sha256,
+        lines: source.lines,
       });
     }
   }
@@ -218,20 +204,27 @@ export function buildEvidenceIndex(
   return { bySlug, problems };
 }
 
-/** The confidence this row's evidence supports, or `null` when it supports none. */
+/**
+ * The confidence this row's provenance supports, or `null` when it supports none.
+ *
+ * 90 is the ceiling now: it says the row names a page, the day, the sha256 of the text and the
+ * line, all of which a reviewer can check against the archive. The old 95 meant "I re-read the
+ * text just now", and the text is no longer here to re-read, so it is not claimed.
+ */
 export function confidenceFor(evidence: CatalogueEvidence): number | null {
-  if (!evidence.sourceUrl) return null;
-  if (evidence.evidenceInSnapshot) return CONFIDENCE_EVIDENCE_VERIFIED;
-  return evidence.evidence.length > 0 ? CONFIDENCE_SOURCE_ONLY : null;
+  if (!evidence.sourceUrl || !evidence.sha256) return null;
+  if (!Number.isInteger(evidence.evidenceLine) || evidence.evidenceLine < 1) return null;
+  if (evidence.lines !== null && evidence.evidenceLine > evidence.lines) return null;
+  return CONFIDENCE_SOURCE_ONLY;
 }
 
-/** The reason written to the audit row: the evidence, not a verdict. */
+/** The reason written to the audit row: the provenance, not a verdict. */
 export function reasonFor(evidence: CatalogueEvidence): string {
   return (
-    `Catalogue review (WP58 data/egypt): ${evidence.brand} ${evidence.name} — evidence ` +
-    `${evidence.evidenceKind} "${evidence.evidence}" printed on ${evidence.sourceUrl}` +
+    `Catalogue review (WP58 data/egypt manifest): ${evidence.brand} ${evidence.name} — ` +
+    `${evidence.evidenceKind} at line ${evidence.evidenceLine} of ${evidence.sourceUrl}` +
     (evidence.retrievedAt ? `, read ${evidence.retrievedAt}` : '') +
-    (evidence.snapshot ? `; snapshot ${evidence.snapshot}` : '')
+    `, sha256 ${evidence.sha256?.slice(0, 16)}… (page text in the archive, not in the tree)`
   );
 }
 
@@ -310,8 +303,8 @@ export function planChildReview(
       confidence: CONFIDENCE_SOURCE_ONLY,
       reason:
         `Catalogue review (WP43): a ${table} row of ${model.brand} ${model.name}; the row's own ` +
-        `source ${row.source_url}; model evidence "${model.evidence}" printed on ` +
-        `${model.sourceUrl ?? 'the model source'}${model.retrievedAt ? `, read ${model.retrievedAt}` : ''}`,
+        `source ${row.source_url}; the model's own provenance is line ${model.evidenceLine} of ` +
+        `${model.sourceUrl ?? 'its page'}${model.retrievedAt ? `, read ${model.retrievedAt}` : ''}`,
     });
   }
 

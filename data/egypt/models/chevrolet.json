@@ -9,7 +9,7 @@
       "body_style": null,
       "source_id": "chevrolet-eg",
       "evidence_kind": "page_line",
-      "evidence": "CAPTIVA"
+      "evidence_line": 34
     },
     {
       "name": "OPTRA",
@@ -17,7 +17,7 @@
       "body_style": null,
       "source_id": "chevrolet-eg",
       "evidence_kind": "page_line",
-      "evidence": "OPTRA"
+      "evidence_line": 31
     },
     {
       "name": "SPARK EUV",
@@ -25,7 +25,7 @@
       "body_style": null,
       "source_id": "chevrolet-eg",
       "evidence_kind": "page_line",
-      "evidence": "SPARK EUV"
+      "evidence_line": 41
     },
     {
       "name": "GROOVE",
@@ -33,7 +33,7 @@
       "body_style": null,
       "source_id": "chevrolet-eg",
       "evidence_kind": "page_line",
-      "evidence": "GROOVE"
+      "evidence_line": 28
     },
     {
       "name": "T-Series",
@@ -41,7 +41,7 @@
       "body_style": null,
       "source_id": "chevrolet-eg",
       "evidence_kind": "page_line",
-      "evidence": "T-SERIES"
+      "evidence_line": 37
     },
     {
       "name": "N-Series",
@@ -49,7 +49,7 @@
       "body_style": null,
       "source_id": "chevrolet-eg",
       "evidence_kind": "page_line",
-      "evidence": "The ideal truck for you The ideal truck for you Chevrolet N-Series (Jumbo) offers a wide range of trucks that suit your business needs Chevrolet N-Series (Jumbo) offers a wide range of trucks that suit your business needs"
+      "evidence_line": 66
     }
   ]
 }

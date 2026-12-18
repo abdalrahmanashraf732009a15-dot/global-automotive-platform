@@ -6,9 +6,10 @@
  *
  * What it does, in order:
  *
- *   1. reads `data/egypt/` — the 301 models, the page each was read from, and the
- *      evidence line that carries its name — and checks every evidence line against the
- *      snapshot on disk (`scripts/admin/review-rules.ts`).
+ *   1. reads `data/egypt/` — the 301 models and the manifest of the pages they were read
+ *      from: the url, the day, the sha256 of the text and the line the fact came from. The
+ *      page text itself is not in the tree (order 066), so nothing here re-reads it; the pass
+ *      signs for complete, checkable provenance at confidence 90 (`review-rules.ts`).
  *   2. reads the same models back out of `vehicle_models` after the WP58 import.
  *   3. resolves the reviewer: a real `users` row that holds the `admin` or `moderator`
  *      role. There is no anonymous reviewer and no system actor here — the point of the
@@ -36,7 +37,6 @@ import {
   loadCatalogueInput,
   planChildReview,
   planModelReview,
-  readSnapshot,
   type ChildRow,
   type ModelRow,
   type ReviewPlan,
@@ -213,7 +213,7 @@ export async function review(
   },
 ): Promise<ReviewSummary> {
   const catalogue = loadCatalogueInput(ROOT);
-  const index = buildEvidenceIndex(catalogue, (snapshot) => readSnapshot(ROOT, snapshot));
+  const index = buildEvidenceIndex(catalogue);
   const slugs = [...index.bySlug.keys()];
 
   let reviewer = await findReviewer(client, reviewerEmail);

@@ -25,15 +25,16 @@ configurations are other packages; they attach to a model by `model_id`
   "body_style": null,
   "source_id": "toyota-landcruiser-prado-eg",
   "evidence_kind": "page_heading",
-  "evidence": "### Land Cruiser Prado"
+  "evidence_line": 42
 }
 ```
 
 - `name` is the dealer's own wording, untranslated and not normalised: `The Sportage` is how Kia
   Egypt writes it, `ALL-NEW PATROL` is how Nissan Egypt writes it, `F‑TYPE` carries the
   non-breaking hyphen Jaguar prints.
-- `evidence` is a line that is in the snapshot verbatim, and `name` has to appear inside it.
-  `evidence_kind` says where the line came from: `page_heading`, `page_line` or `page_title`.
+- `evidence_line` is the line of the archived page text the name was read from, counted from 1.
+  `evidence_kind` says what kind of line it is: `page_heading`, `page_line` or `page_title`. The
+  validator refuses a line number past the end of the page the source's `snapshot_lines` names.
 - `body_style` is `null` on every row: no range page in this package publishes one per model.
 - `source_id` points into `sources.json`. Every row has one; the validator refuses a row without.
 - `model_year` appears only where the page prints a year for that model.

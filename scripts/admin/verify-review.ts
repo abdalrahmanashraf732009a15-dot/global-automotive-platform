@@ -27,12 +27,7 @@
  */
 import { join } from 'node:path';
 import { connect, type DbClient } from '../parts/provenance.js';
-import {
-  MIN_CONFIDENCE,
-  buildEvidenceIndex,
-  loadCatalogueInput,
-  readSnapshot,
-} from './review-rules.js';
+import { MIN_CONFIDENCE, buildEvidenceIndex, loadCatalogueInput } from './review-rules.js';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 
@@ -174,7 +169,7 @@ export async function verifyReview(
 ): Promise<GateResult> {
   const minModels = options.minModels ?? 301;
   const catalogue = loadCatalogueInput(ROOT);
-  const index = buildEvidenceIndex(catalogue, (snapshot) => readSnapshot(ROOT, snapshot));
+  const index = buildEvidenceIndex(catalogue);
   const slugs = [...index.bySlug.keys()];
   const checks: Check[] = [];
 

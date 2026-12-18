@@ -9,7 +9,7 @@
       "body_style": null,
       "source_id": "alfa-romeo-eg",
       "evidence_kind": "page_heading",
-      "evidence": "# ALFA ROMEO TONALE"
+      "evidence_line": 54
     },
     {
       "name": "STELVIO",
@@ -17,7 +17,7 @@
       "body_style": null,
       "source_id": "alfa-romeo-eg",
       "evidence_kind": "page_line",
-      "evidence": "STELVIO"
+      "evidence_line": 27
     },
     {
       "name": "GIULIA",
@@ -25,7 +25,7 @@
       "body_style": null,
       "source_id": "alfa-romeo-eg",
       "evidence_kind": "page_line",
-      "evidence": "GIULIA"
+      "evidence_line": 29
     },
     {
       "name": "STELVIO QUADRIFOGLIO",
@@ -33,7 +33,7 @@
       "body_style": null,
       "source_id": "alfa-romeo-eg",
       "evidence_kind": "page_line",
-      "evidence": "STELVIO QUADRIFOGLIO"
+      "evidence_line": 31
     },
     {
       "name": "GIULIA QUADRIFOGLIO",
@@ -41,7 +41,7 @@
       "body_style": null,
       "source_id": "alfa-romeo-eg",
       "evidence_kind": "page_line",
-      "evidence": "GIULIA QUADRIFOGLIO"
+      "evidence_line": 33
     }
   ]
 }

@@ -9,7 +9,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "Venue Explore Car"
+      "evidence_line": 61
     },
     {
       "name": "I30 Station Wagon",
@@ -17,7 +17,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "I30 Station Wagon Explore Car"
+      "evidence_line": 62
     },
     {
       "name": "IONIQ 9",
@@ -25,7 +25,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "IONIQ 9 Explore Car"
+      "evidence_line": 63
     },
     {
       "name": "I30 FB",
@@ -33,7 +33,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "I30 FB Explore Car"
+      "evidence_line": 64
     },
     {
       "name": "i30 HB",
@@ -41,7 +41,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "i30 HB Explore Car"
+      "evidence_line": 65
     },
     {
       "name": "IONIQ 5 N",
@@ -49,7 +49,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "IONIQ 5 N Explore Car"
+      "evidence_line": 66
     },
     {
       "name": "Staria",
@@ -57,7 +57,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "Staria Explore Car"
+      "evidence_line": 67
     },
     {
       "name": "IONIQ 6",
@@ -65,7 +65,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "IONIQ 6 Explore Car"
+      "evidence_line": 68
     },
     {
       "name": "Santa Fe",
@@ -73,7 +73,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "Santa Fe Explore Car"
+      "evidence_line": 69
     },
     {
       "name": "IONIQ 5 FL",
@@ -81,7 +81,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "IONIQ 5 FL Explore Car"
+      "evidence_line": 70
     },
     {
       "name": "TUCSON",
@@ -89,7 +89,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "TUCSON Explore Car"
+      "evidence_line": 71
     },
     {
       "name": "ELANTRA AD",
@@ -97,7 +97,7 @@
       "body_style": null,
       "source_id": "hyundai-eg",
       "evidence_kind": "page_line",
-      "evidence": "ELANTRA AD Explore Car"
+      "evidence_line": 72
     }
   ]
 }

@@ -9,7 +9,7 @@
       "body_style": null,
       "source_id": "genesis-eg",
       "evidence_kind": "page_heading",
-      "evidence": "## GV60"
+      "evidence_line": 514
     },
     {
       "name": "G80",
@@ -17,7 +17,7 @@
       "body_style": null,
       "source_id": "genesis-eg",
       "evidence_kind": "page_heading",
-      "evidence": "## G80"
+      "evidence_line": 518
     },
     {
       "name": "GV70",
@@ -25,7 +25,7 @@
       "body_style": null,
       "source_id": "genesis-eg",
       "evidence_kind": "page_heading",
-      "evidence": "## GV70"
+      "evidence_line": 522
     },
     {
       "name": "ELECTRIFIED G80",
@@ -33,7 +33,7 @@
       "body_style": null,
       "source_id": "genesis-eg",
       "evidence_kind": "page_line",
-      "evidence": "- ELECTRIFIED G80"
+      "evidence_line": 356
     },
     {
       "name": "G70",
@@ -41,7 +41,7 @@
       "body_style": null,
       "source_id": "genesis-eg",
       "evidence_kind": "page_line",
-      "evidence": "GENESIS G70, G80, GV70, GV80, G90 | GENESIS Egypt"
+      "evidence_line": 3
     },
     {
       "name": "G90",
@@ -49,7 +49,7 @@
       "body_style": null,
       "source_id": "genesis-eg",
       "evidence_kind": "page_line",
-      "evidence": "GENESIS G70, G80, GV70, GV80, G90 | GENESIS Egypt"
+      "evidence_line": 3
     },
     {
       "name": "G70 SHOOTING BRAKE",
@@ -57,7 +57,7 @@
       "body_style": null,
       "source_id": "genesis-eg",
       "evidence_kind": "page_line",
-      "evidence": "G70 Shooting Brake"
+      "evidence_line": 78
     },
     {
       "name": "GV80",
@@ -65,7 +65,7 @@
       "body_style": null,
       "source_id": "genesis-eg",
       "evidence_kind": "page_line",
-      "evidence": "GENESIS G70, G80, GV70, GV80, G90 | GENESIS Egypt"
+      "evidence_line": 3
     },
     {
       "name": "ELECTRIFIED GV70",
@@ -73,7 +73,7 @@
       "body_style": null,
       "source_id": "genesis-eg",
       "evidence_kind": "page_line",
-      "evidence": "- ELECTRIFIED GV70"
+      "evidence_line": 363
     },
     {
       "name": "GV80 Coupe",
@@ -81,7 +81,7 @@
       "body_style": null,
       "source_id": "genesis-eg",
       "evidence_kind": "page_line",
-      "evidence": "GV80 Coupe"
+      "evidence_line": 104
     }
   ]
 }

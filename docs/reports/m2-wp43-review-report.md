@@ -39,18 +39,17 @@ without `vehicle_models`. The migration carries its own plan, measurements and r
 
 `scripts/admin/review-301.ts`, with its rules in `scripts/admin/review-rules.ts`:
 
-1. reads `data/egypt/` — 301 models, the page each was read from, the evidence line carrying its
-   name — and checks every evidence line against the snapshot on disk. A line that is not in its
-   snapshot drops the row to the source-only confidence; a row with no source at all is refused,
-   never approved at a lower number.
+1. reads `data/egypt/` — the 301 models and the manifest of the pages they came from: url, day,
+   sha256 of the text and the line the name was read from. The text itself is not in the tree, so
+   nothing re-reads it; a row whose line is past the end of its page, or whose source carries no
+   hash, is refused rather than approved at a lower number.
 2. reads the same models back from `vehicle_models` after the WP58 import.
 3. resolves the reviewer to a real `users` row holding `admin` or `moderator`. There is no
    anonymous reviewer and no system actor: the audit row exists to name a person.
    `--ensure-reviewer` creates the account on a database that has none (the CI database), and the
    run says so in its own output.
-4. approves each model through `fn_approve_verified` — confidence **95** when the evidence line is
-   found in its snapshot, **90** when the row names a source whose snapshot could not be read, and
-   nothing below that — with the reviewer's id and the evidence as the reason. The tables that hang
+4. approves each model through `fn_approve_verified` — confidence **90** for complete provenance,
+   and nothing below that — with the reviewer's id and the provenance as the reason. The tables that hang
    under a model (`vehicle_configurations`, `vehicle_specifications`, `dimensions`) go through the
    same function when they exist.
 5. reads the result back and refuses to report success unless every catalogue model is verified,
@@ -79,10 +78,13 @@ that counts.
 | verified rows in any of the 11 guarded tables without an audit row | 0       |
 | second run of the pass: approved / already verified                | 0 / 301 |
 
-Confidence split: all 301 rows carried an evidence line found verbatim in their snapshot, so all
-301 were approved at 95. The 90 path exists for a row whose snapshot is missing from disk; it was
-not exercised by the real catalogue, and the rule that produces it is covered by
-`scripts/admin/tests/review-rules.test.ts`.
+Confidence: all 301 were approved at **90**, which is now the ceiling. The page text left the
+tree (order 066 — the supervisor's decision on #235/#245 was that page text, prices and HTML go),
+so the pass can no longer re-read an evidence line and no longer claims the 95 that used to mean
+"I re-read it just now". 90 says what the pass can actually stand behind: the row names the page,
+the day it was read, the sha256 of the text that was read and the line the fact came from, all of
+which a reviewer can check against the archive. A row with incomplete provenance is refused, not
+approved at a lower number, and `scripts/admin/tests/review-rules.test.ts` covers that path.
 
 ### The guard, proven rather than asserted
 

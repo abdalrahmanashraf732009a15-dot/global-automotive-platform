@@ -9,7 +9,7 @@
       "body_style": null,
       "source_id": "baic-eg",
       "evidence_kind": "page_line",
-      "evidence": "BJ30"
+      "evidence_line": 47
     },
     {
       "name": "BJ60",
@@ -17,7 +17,7 @@
       "body_style": null,
       "source_id": "baic-eg",
       "evidence_kind": "page_line",
-      "evidence": "BJ60"
+      "evidence_line": 49
     },
     {
       "name": "BJ80",
@@ -25,7 +25,7 @@
       "body_style": null,
       "source_id": "baic-eg",
       "evidence_kind": "page_line",
-      "evidence": "BJ80"
+      "evidence_line": 51
     },
     {
       "name": "BJ40 PLUS",
@@ -33,7 +33,7 @@
       "body_style": null,
       "source_id": "baic-eg",
       "evidence_kind": "page_line",
-      "evidence": "BJ40 PLUS"
+      "evidence_line": 53
     },
     {
       "name": "ALL NEW X7",
@@ -41,7 +41,7 @@
       "body_style": null,
       "source_id": "baic-eg",
       "evidence_kind": "page_line",
-      "evidence": "ALL NEW X7"
+      "evidence_line": 56
     },
     {
       "name": "X55 II",
@@ -49,7 +49,7 @@
       "body_style": null,
       "source_id": "baic-eg",
       "evidence_kind": "page_line",
-      "evidence": "X55 II"
+      "evidence_line": 58
     },
     {
       "name": "X55e",
@@ -57,7 +57,7 @@
       "body_style": null,
       "source_id": "baic-eg",
       "evidence_kind": "page_line",
-      "evidence": "X55e"
+      "evidence_line": 60
     },
     {
       "name": "U5 PLUS",
@@ -65,7 +65,7 @@
       "body_style": null,
       "source_id": "baic-eg",
       "evidence_kind": "page_line",
-      "evidence": "U5 PLUS"
+      "evidence_line": 63
     },
     {
       "name": "EU5",
@@ -73,7 +73,7 @@
       "body_style": null,
       "source_id": "baic-eg",
       "evidence_kind": "page_line",
-      "evidence": "EU5"
+      "evidence_line": 66
     },
     {
       "name": "X35",
@@ -81,7 +81,7 @@
       "body_style": null,
       "source_id": "baic-eg",
       "evidence_kind": "page_line",
-      "evidence": "X35"
+      "evidence_line": 82
     }
   ]
 }

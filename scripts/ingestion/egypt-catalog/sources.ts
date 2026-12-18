@@ -1,20 +1,26 @@
 /**
- * Builds `data/egypt/sources.json` from the snapshots on disk.
+ * Builds `data/egypt/sources.json` — the manifest — from the archived page text.
  *
- * The registry is derived, never hand-written: every entry is one snapshot file, and the url,
- * the retrieval date, the page title and the route come from that file's own header. A source
- * therefore cannot exist without the page text behind it, and a page cannot be re-dated
- * without being read again (the validator compares the two).
+ * The registry is derived, never hand-written: every entry is one archived page, and the url,
+ * the retrieval date, the page title and the route come from that file's own header, while the
+ * sha256, the size and the line count are computed from its bytes. The page text itself is not
+ * in the repository (order 066): point EGYPT_SNAPSHOT_ARCHIVE at the directory it was moved to.
  *
- *   tsx scripts/ingestion/egypt-catalog/sources.ts
+ *   EGYPT_SNAPSHOT_ARCHIVE=/path/to/egypt-snapshots-20261218 \
+ *     tsx scripts/ingestion/egypt-catalog/sources.ts
  */
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { statSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ALL_BRANDS, slugOf, sourceIdOf } from './brands.js';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const DATA = join(ROOT, 'data', 'egypt');
-const SNAPSHOTS = join(DATA, 'snapshots');
+/* The page text is no longer in the tree (order 066). This tool now reads the archive the
+   manifest names, so the registry can still be derived from the pages themselves: set
+   EGYPT_SNAPSHOT_ARCHIVE to the directory the snapshots were moved to. */
+const SNAPSHOTS = process.env.EGYPT_SNAPSHOT_ARCHIVE ?? join(DATA, 'snapshots');
+const ARCHIVE_LABEL = process.env.EGYPT_SNAPSHOT_ARCHIVE_LABEL ?? 'egypt-snapshots-20261218';
 
 export interface SourceRecord {
   id: string;
@@ -24,7 +30,10 @@ export interface SourceRecord {
   page_title: string;
   retrieved_at: string;
   transport: string;
-  snapshot: string;
+  snapshot_sha256: string;
+  snapshot_bytes: number;
+  snapshot_lines: number;
+  archive: string;
   terms: { reading: string; checked_at: string; note: string };
 }
 
@@ -96,7 +105,12 @@ export function buildRegistry(): {
       page_title: header.page_title ?? '',
       retrieved_at: header.retrieved_at ?? '',
       transport: header.transport ?? '',
-      snapshot: `data/egypt/snapshots/${file}`,
+      snapshot_sha256: createHash('sha256')
+        .update(readFileSync(join(SNAPSHOTS, file)))
+        .digest('hex'),
+      snapshot_bytes: statSync(join(SNAPSHOTS, file)).size,
+      snapshot_lines: readFileSync(join(SNAPSHOTS, file), 'utf8').split('\n').length,
+      archive: `${ARCHIVE_LABEL}/${file}`,
       terms: {
         reading: 'proprietary-source',
         checked_at: header.retrieved_at ?? '',

@@ -10,7 +10,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import {
-  CONFIDENCE_EVIDENCE_VERIFIED,
   CONFIDENCE_SOURCE_ONLY,
   buildEvidenceIndex,
   confidenceFor,
@@ -36,7 +35,8 @@ function catalogue(): CatalogueInput {
           id: 'toyota-corolla-eg',
           url: 'https://toyota.com.eg/en/models/corolla',
           retrievedAt: '2026-12-16',
-          snapshot: 'data/egypt/snapshots/toyota-corolla-eg.txt',
+          sha256: 'a'.repeat(64),
+          lines: 12,
         },
       ],
       [
@@ -45,7 +45,8 @@ function catalogue(): CatalogueInput {
           id: 'kia-eg',
           url: 'https://www.kia.com.eg/',
           retrievedAt: '2026-12-16',
-          snapshot: 'data/egypt/snapshots/kia-eg.txt',
+          sha256: 'b'.repeat(64),
+          lines: 40,
         },
       ],
     ]),
@@ -58,7 +59,7 @@ function catalogue(): CatalogueInput {
             name: 'Corolla',
             slug: 'toyota-corolla',
             source_id: 'toyota-corolla-eg',
-            evidence: 'Toyota Corolla 2026',
+            evidence_line: 3,
             evidence_kind: 'page_line',
           },
         ],
@@ -71,7 +72,7 @@ function catalogue(): CatalogueInput {
             name: 'Sportage',
             slug: 'kia-sportage',
             source_id: 'kia-eg',
-            evidence: 'The Sportage',
+            evidence_line: 7,
             evidence_kind: 'page_heading',
           },
         ],
@@ -80,36 +81,42 @@ function catalogue(): CatalogueInput {
   };
 }
 
-/** A snapshot reader that answers for one file and is empty for the other. */
-function reader(snapshotPath: string | null): string | null {
-  if (snapshotPath === 'data/egypt/snapshots/toyota-corolla-eg.txt') return SNAPSHOT;
-  return null;
-}
+/** The catalogue's page text is not in the tree any more; the tests build provenance instead. */
 
-test('an evidence line found in its snapshot carries the higher confidence', () => {
-  const index = buildEvidenceIndex(catalogue(), reader);
+test('a row with complete provenance carries the source confidence', () => {
+  const index = buildEvidenceIndex(catalogue());
   const corolla = index.bySlug.get('toyota-corolla')!;
-  assert.equal(corolla.evidenceInSnapshot, true);
-  assert.equal(confidenceFor(corolla), CONFIDENCE_EVIDENCE_VERIFIED);
-  assert.equal(index.problems.length, 1, 'the Kia line is not in the snapshot that was read');
+  assert.equal(corolla.evidenceLine, 3);
+  assert.equal(confidenceFor(corolla), CONFIDENCE_SOURCE_ONLY);
+  assert.equal(index.problems.length, 0);
 });
 
-test('a row whose snapshot could not be read keeps the source-only confidence', () => {
-  const index = buildEvidenceIndex(catalogue(), reader);
-  const sportage = index.bySlug.get('kia-sportage')!;
-  assert.equal(sportage.evidenceInSnapshot, false);
-  assert.equal(confidenceFor(sportage), CONFIDENCE_SOURCE_ONLY);
+test('a row whose line is past the end of its page is a problem, and is not approved', () => {
+  const input = catalogue();
+  input.brands[0]!.models[0]!.evidence_line = 99;
+  const index = buildEvidenceIndex(input);
+  assert.equal(index.problems.length, 1);
+  assert.match(index.problems[0]!, /past the end of toyota-corolla-eg/);
+  assert.equal(confidenceFor(index.bySlug.get('toyota-corolla')!), null);
+});
+
+test('a source with no sha256 is a problem', () => {
+  const input = catalogue();
+  input.sources.get('kia-eg')!.sha256 = null;
+  const index = buildEvidenceIndex(input);
+  assert.match(index.problems.join(' '), /carries no sha256/);
+  assert.equal(confidenceFor(index.bySlug.get('kia-sportage')!), null);
 });
 
 test('a row with no source URL is refused rather than approved at a lower number', () => {
-  const index = buildEvidenceIndex(catalogue(), reader);
+  const index = buildEvidenceIndex(catalogue());
   const sportage = { ...index.bySlug.get('kia-sportage')!, sourceUrl: null };
   assert.equal(confidenceFor(sportage), null);
-  assert.equal(confidenceFor({ ...sportage, evidence: '' }), null);
+  assert.equal(confidenceFor({ ...sportage, sourceUrl: 'https://x', evidenceLine: 0 }), null);
 });
 
 test('a model that is already verified is left alone, and one with no source is refused', () => {
-  const index = buildEvidenceIndex(catalogue(), reader);
+  const index = buildEvidenceIndex(catalogue());
   const rows: ModelRow[] = [
     {
       id: 'a',
@@ -156,16 +163,16 @@ test('a model that is already verified is left alone, and one with no source is 
 });
 
 test('the reason is the evidence itself, not a verdict', () => {
-  const index = buildEvidenceIndex(catalogue(), reader);
+  const index = buildEvidenceIndex(catalogue());
   const reason = reasonFor(index.bySlug.get('toyota-corolla')!);
   assert.match(reason, /Toyota Corolla/);
-  assert.match(reason, /Toyota Corolla 2026/);
+  assert.match(reason, /line 3/);
   assert.match(reason, /https:\/\/toyota\.com\.eg\/en\/models\/corolla/);
   assert.match(reason, /2026-12-16/);
 });
 
 test('a child row is approved only when it names its own source', () => {
-  const index = buildEvidenceIndex(catalogue(), reader);
+  const index = buildEvidenceIndex(catalogue());
   const plan = planChildReview(
     'vehicle_configurations',
     [

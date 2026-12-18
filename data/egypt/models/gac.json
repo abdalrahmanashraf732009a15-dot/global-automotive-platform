@@ -9,7 +9,7 @@
       "body_style": null,
       "source_id": "gac-gs4-max-eg",
       "evidence_kind": "page_line",
-      "evidence": "GAC GS4 MAX 2027 | GAC Egypt",
+      "evidence_line": 3,
       "model_year": 2027
     },
     {
@@ -18,7 +18,7 @@
       "body_style": null,
       "source_id": "gac-emzoom-eg",
       "evidence_kind": "page_line",
-      "evidence": "GAC EMZOOM 2027 | GAC Motor Egypt",
+      "evidence_line": 3,
       "model_year": 2027
     },
     {
@@ -27,7 +27,7 @@
       "body_style": null,
       "source_id": "gac-empow-eg",
       "evidence_kind": "page_line",
-      "evidence": "GAC EMPOW 2027 | GAC Motor Egypt",
+      "evidence_line": 3,
       "model_year": 2027
     }
   ]

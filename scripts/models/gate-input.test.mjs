@@ -46,6 +46,8 @@ const row = (over = {}) => ({
   tags: ['road car', 'hatchback', 'peugeot'],
   description: 'A stock 2000 Peugeot 206, read from the catalogue page',
   viewCount: 6000,
+  staffPicked: false,
+  genericBody: false,
   source: { author: 'tonielpro520', url: 'https://sketchfab.com/models/x' },
   licence: 'CC Attribution',
   licenceType: 'cc-by',
@@ -121,6 +123,35 @@ test('a licence the 3D policy refuses is refused', () => {
   const verdict = evaluate(input);
   assert.equal(verdict.status, 'rejected');
   assert.ok(verdict.reasons.some((r) => r.code === 'licence'));
+});
+
+test('a row that never measured its source is refused for that, not for a score it lacks', () => {
+  const input = toGateInput(
+    row({ likeCount: undefined, viewCount: undefined, staffPicked: undefined, genericBody: false }),
+  );
+  const verdict = evaluate(input);
+  assert.equal(verdict.status, 'rejected');
+  assert.ok(
+    verdict.reasons.some((r) => r.code === 'score-unmeasured'),
+    `expected an unmeasured refusal, got ${JSON.stringify(verdict.reasons)}`,
+  );
+  assert.ok(
+    !verdict.reasons.some((r) => r.code === 'score'),
+    'an unmeasured score must not also be reported as a low score',
+  );
+});
+
+test('a row that did measure its source is refused for its score when the score is short', () => {
+  const input = toGateInput(
+    row({ likeCount: 0, viewCount: 0, staffPicked: false, genericBody: false }),
+  );
+  const verdict = evaluate(input);
+  assert.equal(verdict.status, 'rejected');
+  assert.ok(
+    verdict.reasons.some((r) => r.code === 'score'),
+    `expected a score refusal, got ${JSON.stringify(verdict.reasons)}`,
+  );
+  assert.ok(!verdict.reasons.some((r) => r.code === 'score-unmeasured'));
 });
 
 test('a row whose review says the car is modified is refused', () => {

@@ -123,10 +123,12 @@ export function toGateInput(row) {
       modelYear,
       sourceUrl,
       /* Optional signals the score reads when a row carries them. */
-      likeCount: row?.likeCount ?? null,
-      viewCount: row?.viewCount ?? null,
-      staffPicked: row?.staffPicked ?? false,
-      genericBody: row?.genericBody ?? false,
+      /* Passed through as they arrive, not defaulted: `?? false` would report an unmeasured
+         signal as a measured one, and the score refuses on "not measured" instead. */
+      likeCount: row?.likeCount,
+      viewCount: row?.viewCount,
+      staffPicked: row?.staffPicked,
+      genericBody: row?.genericBody,
     },
     licence,
     inspection,

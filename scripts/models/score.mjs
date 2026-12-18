@@ -47,21 +47,42 @@ export function scoreCandidate({ licence, inspection, metadata }) {
   if (Number.isInteger(metadata?.modelYear)) metaScore += 3;
   breakdown.metadata = metaScore;
 
-  const likes = metadata?.likeCount ?? 0;
-  const views = metadata?.viewCount ?? 0;
-  let trust = 0;
-  if (metadata?.staffPicked) trust += 6;
-  if (likes >= 200) trust += 5;
-  else if (likes >= 50) trust += 3;
-  else if (likes >= 10) trust += 1;
-  if (views >= 20000) trust += 4;
-  else if (views >= 5000) trust += 2;
-  breakdown.sourceTrust = Math.min(15, trust);
+  /* Two components are only meaningful when the row carries the signal behind them. A row with
+     no likes, views or staff-picked flag has not been measured for source trust, and a row that
+     does not say whether the body is generic has not been measured for brand risk. Counting
+     either as zero says "this source is untrusted" and "this marque is at risk", which is a
+     different claim from "nobody measured it" — and it silently caps a perfect CC-BY model at
+     69 against a threshold of 70, so no row could ever pass. The unmeasured components are
+     reported, and the gate refuses on that reason rather than on a score it could not compute. */
+  const unmeasured = [];
 
-  breakdown.brandRisk = metadata?.genericBody ? 10 : 0;
+  const measuredTrust =
+    metadata?.staffPicked !== undefined ||
+    metadata?.likeCount !== undefined ||
+    metadata?.viewCount !== undefined;
+  if (measuredTrust) {
+    const likes = metadata?.likeCount ?? 0;
+    const views = metadata?.viewCount ?? 0;
+    let trust = 0;
+    if (metadata?.staffPicked) trust += 6;
+    if (likes >= 200) trust += 5;
+    else if (likes >= 50) trust += 3;
+    else if (likes >= 10) trust += 1;
+    if (views >= 20000) trust += 4;
+    else if (views >= 5000) trust += 2;
+    breakdown.sourceTrust = Math.min(15, trust);
+  } else {
+    unmeasured.push('sourceTrust (no likes, views or staff-picked flag on the row)');
+  }
+
+  if (metadata?.genericBody === undefined) {
+    unmeasured.push('brandRisk (the row does not say whether the body is generic)');
+  } else {
+    breakdown.brandRisk = metadata?.genericBody ? 10 : 0;
+  }
 
   const score = Object.values(breakdown).reduce((a, b) => a + b, 0);
-  return { score, breakdown };
+  return { score, breakdown, unmeasured };
 }
 
 /** Triangle budget facts a reviewer can check without opening the file. */

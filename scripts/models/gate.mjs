@@ -269,12 +269,19 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     reasons.push({ code: 'generation', detail: generation.reason });
   }
 
-  const { score, breakdown } = scoreCandidate({
+  /* `genericBody` is passed through as it arrives: Boolean(undefined) is false, which would
+     report an unmeasured brand risk as a measured zero. */
+  const { score, breakdown, unmeasured } = scoreCandidate({
     licence: licenceResult,
     inspection,
-    metadata: { ...metadata, genericBody: Boolean(metadata?.genericBody) },
+    metadata,
   });
-  if (score < SCORE_THRESHOLD) {
+  if (unmeasured.length > 0) {
+    reasons.push({
+      code: 'score-unmeasured',
+      detail: `the score cannot be computed: ${unmeasured.join('; ')}`,
+    });
+  } else if (score < SCORE_THRESHOLD) {
     reasons.push({ code: 'score', detail: `score ${score} is below ${SCORE_THRESHOLD}` });
   }
 

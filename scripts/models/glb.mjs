@@ -12,14 +12,31 @@
  */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+/* One dictionary for what a mesh node IS. The manifest and this reader both answer the same
+   question about the same file, so a second list here would let them disagree — the manifest
+   saying a model has an interior and the gate saying it does not (order 083). */
+import { roleOf } from '../../apps/web/scripts/asset-manifest-lib.mjs';
 
 const GLB_MAGIC = 0x46546c67; // 'glTF'
 const CHUNK_JSON = 0x4e4f534a;
 
-/** Names that mean the mesh carries an interior a camera can look into. */
-const INTERIOR = /interior|cabin|cockpit|dashboard|seat|steer|console/i;
-/** Names that suggest a mark laid over the model rather than part of it. */
-const WATERMARK_HINT = /watermark|logo|stamp|overlay|credit|signature/i;
+/** Names that suggest a mark laid over the model rather than part of it.
+ *
+ * A marque's badge is part of the car: chevlogo, Display_VW_Logo_AR, MACANMI_Logo1, logoenjin,
+ * Carro_logos and INT_Seat_Logo are emblems on real models, and reading them as watermarks
+ * refused those models for having a logo. `logo`, `badge` and `emblem` are therefore not hints.
+ * A watermark is the owner's or a site's mark on the render. */
+const WATERMARK_HINT = /watermark|stamp|overlay|signature|(^|[_.\-])credits?([_.\-]|$)/i;
+
+/** The nodes that make a model an interior a camera can look into. */
+export function interiorNodesOf(nodeNames) {
+  return (nodeNames ?? []).filter((name) => roleOf(name) === 'interior');
+}
+
+/** The names that suggest a mark laid over the model rather than part of it. */
+export function watermarkHintsOf(names) {
+  return (names ?? []).filter((name) => WATERMARK_HINT.test(name));
+}
 
 function trianglesOf(json) {
   let triangles = 0;
@@ -101,8 +118,8 @@ export function inspectGlb(path) {
   const imageNames = (json.images ?? []).map((i) => i.name ?? i.uri ?? '').filter(Boolean);
   const allNames = [...nodeNames, ...materialNames, ...imageNames];
 
-  const interiorNodes = nodeNames.filter((n) => INTERIOR.test(n));
-  const watermarkHints = allNames.filter((n) => WATERMARK_HINT.test(n));
+  const interiorNodes = interiorNodesOf(nodeNames);
+  const watermarkHints = watermarkHintsOf(allNames);
 
   let emptyPrimitives = 0;
   for (const mesh of json.meshes ?? []) {

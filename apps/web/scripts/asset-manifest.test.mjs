@@ -1,6 +1,7 @@
 // Both directions of the asset-manifest drift check, driven directly.
 // Run with: node --test
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { manifestDrift, roleOf } from './asset-manifest-lib.mjs';
 
@@ -85,4 +86,18 @@ test('the part wins over the place: interior glass is glass, a wheel interior is
   assert.equal(roleOf('body'), 'body');
   assert.equal(roleOf('shadow_plane'), 'shadow');
   assert.equal(roleOf('random_mesh'), 'other');
+});
+
+test('studioTier follows the node roles, so a model cannot claim an interior', () => {
+  const manifest = JSON.parse(
+    readFileSync(new URL('../public/models/asset_manifest.json', import.meta.url), 'utf8'),
+  );
+  for (const asset of manifest.assets) {
+    const full = (asset.lods ?? []).some((lod) =>
+      (lod.nodes ?? []).some((node) => node.role === 'interior'),
+    );
+    assert.equal(asset.studioTier, full ? 'full' : 'exterior', `${asset.id} must match its nodes`);
+  }
+  assert.ok(manifest.assets.some((asset) => asset.studioTier === 'full'));
+  assert.ok(manifest.assets.some((asset) => asset.studioTier === 'exterior'));
 });

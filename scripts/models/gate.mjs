@@ -32,7 +32,7 @@
  */
 import { blockedBrand } from './brand.mjs';
 import { licenceVerdict, attributionText } from './licence.mjs';
-import { CATALOGUE_COMPONENTS, scoreCandidate } from './score.mjs';
+import { CATALOGUE_COMPONENTS, COVERAGE_FLOOR, TOTAL_WEIGHT, scoreCandidate } from './score.mjs';
 
 /** The threshold is a percentage of what could be measured, not an absolute sum: a component
  *  nobody collected is not in the denominator (order 084, decision 1). */
@@ -278,12 +278,20 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     metadata,
     include: CATALOGUE_COMPONENTS,
   });
-  const { score, ratio, max, unmeasured } = scored;
-  if (ratio < SCORE_THRESHOLD) {
-    const notMeasured = unmeasured.length ? `; not measured: ${unmeasured.join('; ')}` : '';
+  const { score, ratio, max, coverage, unmeasured } = scored;
+  const notMeasured = unmeasured.length ? `; not measured: ${unmeasured.join('; ')}` : '';
+  /* Two separate judgements, and they must not be confused: a row measured against too little
+     of the rubric has no score to judge, and saying "rejected" for it would read as a verdict
+     on the car. */
+  if (coverage < COVERAGE_FLOOR) {
+    reasons.push({
+      code: 'insufficient-data',
+      detail: `not enough data: coverage ${Math.round(coverage * 100)}% of ${TOTAL_WEIGHT} (measured weight ${max}), below ${Math.round(COVERAGE_FLOOR * 100)}%${notMeasured}`,
+    });
+  } else if (ratio < SCORE_THRESHOLD) {
     reasons.push({
       code: 'score',
-      detail: `score ${ratio}% of the ${max} measurable (absolute ${score}), below ${SCORE_THRESHOLD}%${notMeasured}`,
+      detail: `score ${ratio}% of the ${max} measured (absolute ${score}), below ${SCORE_THRESHOLD}%; coverage ${Math.round(coverage * 100)}%${notMeasured}`,
     });
   }
 
@@ -322,8 +330,18 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     }
   }
 
-  const hardFailures = reasons.filter((r) => r.code !== 'visual-review');
-  const status = hardFailures.length ? 'rejected' : reasons.length ? 'pending-review' : 'accepted';
+  /* `insufficient-data` is not a rejection: it says the row was not measured enough to judge.
+     A hard failure anywhere still rejects, whatever the coverage. */
+  const hardFailures = reasons.filter(
+    (r) => r.code !== 'visual-review' && r.code !== 'insufficient-data',
+  );
+  const status = hardFailures.length
+    ? 'rejected'
+    : reasons.some((r) => r.code === 'insufficient-data')
+      ? 'insufficient-data'
+      : reasons.length
+        ? 'pending-review'
+        : 'accepted';
 
   /* A model with an interior is a full studio model; one without is an exterior model. The
      tier follows the file, never the listing, so a row cannot claim an interior it lacks. */
@@ -332,6 +350,12 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
   return {
     status,
     reasons,
+    /* Absolute score, the weight it was measured against, the normalised percentage, and how
+       much of the 94-point rubric that weight represents. */
+    absolute: score,
+    measuredWeight: max,
+    normalized: ratio,
+    coverage,
     score,
     ratio,
     max,

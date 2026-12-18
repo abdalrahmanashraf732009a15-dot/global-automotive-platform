@@ -198,6 +198,17 @@ try {
   catalogueAssets = [];
 }
 
+/* Order 084, decision 2: an interior classifies a model, it does not qualify it. The tier is
+   read from the file's own node roles, so a row cannot claim an interior the geometry lacks. */
+const withStudioTier = (asset) => ({
+  ...asset,
+  studioTier: (asset.lods ?? []).some((lod) =>
+    (lod.nodes ?? []).some((node) => node.role === 'interior'),
+  )
+    ? 'full'
+    : 'exterior',
+});
+
 const manifest = {
   schemaVersion: 1,
   units: 'metres',
@@ -209,10 +220,10 @@ const manifest = {
     'Catalogue models hosted in the dataset repo are merged from scripts/catalogue-lods.json.',
   ],
   assets: [
-    ...[...vehicles.values(), ...parts].map((v) =>
-      v.lods ? { ...v, lods: v.lods.sort((x, y) => x.level - y.level) } : v,
-    ),
-    ...catalogueAssets,
+    ...[...vehicles.values(), ...parts]
+      .map((v) => (v.lods ? { ...v, lods: v.lods.sort((x, y) => x.level - y.level) } : v))
+      .map(withStudioTier),
+    ...catalogueAssets.map(withStudioTier),
   ],
 };
 

@@ -68,13 +68,14 @@ test('a complete row reaches the gate with every field it reads, and is judged o
   const verdict = evaluate(input);
   /* Order 084, decision 1: the gate judges the ratio of what was measured, and reports the
      absolute beside it. This row earns 51 of 80 measurable — 64% — so it is short of 70%. */
-  assert.equal(verdict.ratio, 64);
-  assert.equal(verdict.max, 80);
-  assert.equal(verdict.score, 51);
+  assert.equal(verdict.normalized, 69);
+  assert.equal(verdict.measuredWeight, 74);
+  assert.equal(verdict.absolute, 51);
+  assert.equal(verdict.coverage, 0.787);
   assert.equal(verdict.studioTier, 'full');
   assert.equal(verdict.status, 'rejected');
   const score = verdict.reasons.find((r) => r.code === 'score');
-  assert.match(score.detail, /64% of the 80 measurable \(absolute 51\)/);
+  assert.match(score.detail, /score 69% of the 74 measured \(absolute 51\)/);
 });
 
 test('a row with no visual review never reaches the gate', () => {
@@ -138,14 +139,18 @@ test('an unmeasured component leaves the denominator instead of scoring zero', (
     row({ likeCount: undefined, viewCount: undefined, staffPicked: undefined, genericBody: false }),
   );
   const verdict = evaluate(input);
-  /* Licence 20 + geometry 20 + metadata 15 + brandRisk 10 are measurable; source trust is
-     not, so the denominator is 65 rather than 80. */
-  assert.equal(verdict.max, 65);
+  /* Licence 14 + geometry 20 + metadata 15 + brandRisk 10 are measurable; source trust is not,
+     so the weight is 59 of 94 — 63% coverage, below the 70% floor. The row is not rejected: it
+     was not measured enough to judge, and the status says that instead. */
+  assert.equal(verdict.measuredWeight, 59);
+  assert.equal(verdict.coverage, 0.628);
+  assert.equal(verdict.status, 'insufficient-data');
   assert.ok(
     verdict.unmeasured.some((u) => u.startsWith('sourceTrust')),
     `source trust must be named as unmeasured: ${JSON.stringify(verdict.unmeasured)}`,
   );
-  assert.ok(!verdict.reasons.some((r) => r.code === 'score-unmeasured'));
+  assert.ok(verdict.reasons.some((r) => r.code === 'insufficient-data'));
+  assert.ok(!verdict.reasons.some((r) => r.code === 'score'));
 });
 
 test('a row that did measure its source is refused for its score when the score is short', () => {

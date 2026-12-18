@@ -18,7 +18,7 @@
 /** The most each component can contribute. A component that was not measured is not in the
  *  denominator either: an absent signal is not a zero. */
 export const MAX_SCORE = {
-  licence: 20,
+  licence: 14,
   interior: 20,
   geometry: 20,
   metadata: 15,
@@ -29,6 +29,15 @@ export const MAX_SCORE = {
 /** What the catalogue gate scores. Interior is not here (order 084, decision 2): it classifies
  *  the studio tier, and a model without one is still a catalogue model. */
 export const CATALOGUE_COMPONENTS = ['licence', 'geometry', 'metadata', 'sourceTrust', 'brandRisk'];
+
+/** The components a row must have measured before its score can be judged at all. */
+export const REQUIRED_COMPONENTS = ['licence', 'geometry', 'metadata'];
+
+/** Every component's ceiling added up: the denominator of the coverage guard. */
+export const TOTAL_WEIGHT = Object.values(MAX_SCORE).reduce((a, b) => a + b, 0);
+
+/** A score is only judged when this much of the total weight was actually measured. */
+export const COVERAGE_FLOOR = 0.7;
 
 const TRIANGLE_FLOOR = 20000;
 const TRIANGLE_CEILING = 250000;
@@ -106,12 +115,15 @@ export function scoreCandidate({
      question the threshold means — of the things we could judge, how much did it earn? */
   const counted = include.filter((name) => breakdown[name] !== undefined);
   const max = counted.reduce((sum, name) => sum + MAX_SCORE[name], 0);
+  /* How much of the whole rubric this row was measured against. A row can score 100% of the
+     little that was measured; coverage is what says whether that percentage means anything. */
+  const coverage = Math.round((max / TOTAL_WEIGHT) * 1000) / 1000;
   /* The absolute score is on the same basis as the maximum: the components that were both
      included and measured. Interior's points live in the breakdown and in the tier, not here. */
   const score = counted.reduce((sum, name) => sum + breakdown[name], 0);
   const ratio = max === 0 ? 0 : Math.round((score / max) * 100);
 
-  return { score, max, ratio, counted, breakdown, unmeasured };
+  return { score, max, ratio, coverage, counted, breakdown, unmeasured };
 }
 
 /** Triangle budget facts a reviewer can check without opening the file. */

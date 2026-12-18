@@ -189,6 +189,9 @@ try {
   catalogueAssets = (catalogue.assets ?? []).map((a) => ({
     id: a.id,
     kind: 'vehicle',
+    /* A source file whose own axes do not match glTF's Y-up is corrected here, in the
+       manifest, and applied by the studio at load: the imported file is never edited. */
+    ...(a.rotationFix ? { rotationFix: a.rotationFix } : {}),
     lods: (a.lods ?? []).map((l) => ({
       level: l.level,
       file: l.url ?? `${catalogue.baseUrl ?? ''}${l.file}`,

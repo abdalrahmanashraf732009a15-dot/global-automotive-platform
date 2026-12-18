@@ -51,10 +51,20 @@ export interface AssetPart {
   anchors: Record<string, Vec3>;
 }
 
+export interface RotationFix {
+  x?: number;
+  y?: number;
+  z?: number;
+}
+
 export interface VehicleAsset {
   id: string;
   kind: 'vehicle';
   lods: AssetLod[];
+  /* Degrees about each axis, applied to the loaded scene before it is measured. Present
+     only for a source file whose own axes are not glTF's Y-up; the file itself is never
+     edited, so the correction is data and can be removed as easily as it was added. */
+  rotationFix?: RotationFix | null;
 }
 
 export type Asset = VehicleAsset | AssetPart;
@@ -88,6 +98,7 @@ interface RawLod {
 interface RawAsset {
   id?: string;
   kind?: string;
+  rotationFix?: RotationFix | null;
   lods?: RawLod[];
   file?: string;
   bytes?: number;
@@ -168,7 +179,12 @@ export function parseAssetManifest(input: unknown): AssetManifest {
           anchors: checkAnchors(l.anchors, lw),
         } as AssetLod;
       });
-      return { id: a.id, kind: 'vehicle' as const, lods: lods.sort((x, y) => x.level - y.level) };
+      return {
+        id: a.id,
+        kind: 'vehicle' as const,
+        lods: lods.sort((x, y) => x.level - y.level),
+        ...(a.rotationFix ? { rotationFix: a.rotationFix } : {}),
+      };
     }
     if (a.kind === 'part') {
       if (typeof a.file !== 'string') fail(where, 'part needs a file');

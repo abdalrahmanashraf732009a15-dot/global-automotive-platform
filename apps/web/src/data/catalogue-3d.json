@@ -578,7 +578,8 @@
           "sha256": "92547e8f31439e688412fcb0086a1e2de20e4a52816ea608f0837e3af0252682",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "chevrolet-silverado--old",
@@ -839,7 +840,8 @@
           "sha256": "b4d2ebf2b453b783cd86a608bf0242bdadfd870177f23a4797d6b96b78453cb5",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "hyundai-tucson--new",
@@ -1316,7 +1318,8 @@
           "sha256": "1ed05a4f0b487ce5526ca5308fa9e40c6d40e4521caa13756c42deb4a762ff60",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "toyota-camry--new",
@@ -1465,7 +1468,8 @@
           "sha256": "5a8eb4c959eed2e12e78b7add57e213951e315d6d5ca595b53a1c816eabc36c1",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "toyota-hilux--single",
@@ -1906,7 +1910,8 @@
           "sha256": "24cb989fbf9a9618cf6b5615cffec7cba789dfe269ea0b09645276ae9686d9a7",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "tesla-model-3--single",
@@ -2431,7 +2436,8 @@
           "sha256": "97cfddfd65650932b6c0191800480841f4bf8431812f9a9a000775a5e5c04917",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "volkswagen-passat--new",
@@ -3920,7 +3926,8 @@
           "sha256": "23570e0d90c3c51bd60757c1dbf6b21e01011075759df647e1a6f7ecc2b6429c",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "volkswagen-polo--old",
@@ -4523,7 +4530,8 @@
           "sha256": "3d96780782e3efbb3583e6b80537e6c3b0a5916aad91b071ad36a8a2356692f6",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "bmw-x3--old",
@@ -4856,7 +4864,8 @@
           "sha256": "cc25f39d9dffbb4c6f470428782cdfccbfa5087b3bd7e9f3400c1220613a854d",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "dacia-duster--new",
@@ -5051,7 +5060,8 @@
           "sha256": "28561d1d6ffcf23c0e3e397f3dfa0c578660244be5afdb257ce3f2c91f6c3522",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "skoda-octavia--new",
@@ -5342,7 +5352,8 @@
           "sha256": "b257c1e3d1369eb976bfb8aea8f531e2e285da75033e9a1a8454c17d1b8ead62",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "volkswagen-id-4--single",
@@ -5501,7 +5512,8 @@
           "sha256": "90f2923994e06875ca45a1a57396e0514c87106794c20fbb853e5b4b9658c6ef",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "byd-seagull--single",
@@ -5612,7 +5624,8 @@
           "sha256": "4fef184ec4a43ff69c9e33443703c09c142e716df98baab1c669ee9074b647ea",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "byd-seal--single",
@@ -6131,7 +6144,8 @@
           "sha256": "92caa77222282a5d191ada5ba1e3f7545ef6987065e096b729bebc9c64d7d065",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "toyota-c-hr--single",
@@ -6242,7 +6256,8 @@
           "sha256": "e4955a4292520e5c505f63fd56978022677b60dc4cc021773c175292d8ea0fa6",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "honda-jazz--single",
@@ -6685,7 +6700,8 @@
           "sha256": "ecf9462460ab96a2ad1b3b7a6d540bd515b24deb9e08873b47cfa49e474dd261",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "chevrolet-onix--old",
@@ -6796,7 +6812,8 @@
           "sha256": "0cabf56f61472fdef1c7cefe59152500c85adfa04b34216c2d56f45585d9b8a8",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "chevrolet-onix--new",
@@ -6979,7 +6996,8 @@
           "sha256": "09c6d00aa13aba46d91e0b62f17b5d85e4b2283193a9075f2a653c4eca5e76d2",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "toyota-fortuner--old",
@@ -7372,7 +7390,8 @@
           "sha256": "8d6e45d565e04dbdaf8d007cad285b33f1f09bd59a3177dde1b386299b70a33c",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "jeep-grand-cherokee--old-a",
@@ -7767,7 +7786,8 @@
           "sha256": "f71653ce3cb8696e25de54dfe3934642593fcf70a28c48a79c3f8a94b6d56451",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "citroen-c3--new",
@@ -8166,7 +8186,8 @@
           "sha256": "ccd4cefe9c399438f4d07f7007f425a53cdb0704b58b921fd750b0073dee3f67",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "wuling-hongguang--old",
@@ -8445,7 +8466,8 @@
           "sha256": "a2159ce248d26c438eb32ed44a9501961500a2b2d0c24abd9d02dd32a218b985",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ford-fiesta--single",
@@ -8772,7 +8794,8 @@
           "sha256": "6706c279ed68fc23c931bb72db4d9ebfccebecbb356ff33f5411cd61214315a7",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "jeep-wrangler--old",
@@ -9003,7 +9026,8 @@
           "sha256": "999fc6a0e4b95f7cd826d3bb35ac8acc91722888d9f92d29ef06748030481e6a",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "jeep-wrangler--gen3",
@@ -9374,7 +9398,10 @@
           "sha256": "08f636f776a65ecd8e1c02fc7218d05964c9605a7c43cc53c2b4c4b4b4932e8a",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": {
+        "z": 90
+      }
     },
     {
       "id": "proton-saga--old",
@@ -9787,7 +9814,8 @@
           "sha256": "c4cc82114b0945073c5ff95eaad3b0b027947beb4e43e66a0776a29b4e6368da",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "proton-saga--new",
@@ -10424,7 +10452,8 @@
           "sha256": "b020779c0aaf278b6fdf9548235b645b39fc4d6ac269505d641fe929a7a3e928",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "seat-ibiza--single-a",
@@ -10771,7 +10800,8 @@
           "sha256": "525dd538d6d1bcf064e221fffa2631931564e74c8bb8059b4468d4dffae0edeb",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "subaru-legacy--single",
@@ -10882,7 +10912,8 @@
           "sha256": "96a54e5a6da39b7d1d12f6d80bec5d3480c1b692493cc60beb071d77b0f85dec",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "oldsmobile-cutlass--new",
@@ -11041,7 +11072,8 @@
           "sha256": "1b35760f0dbae106b4231ca7d245c8d4310c6294e4bde51fd5338054431cd9c2",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "porsche-718-cayman--single",
@@ -11340,7 +11372,8 @@
           "sha256": "d7ddb5f9bfd6e14bed81134acf1fc452db42b80af7a419fd07b9c239806ec481",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "porsche-panamera--old",
@@ -11655,7 +11688,8 @@
           "sha256": "74dfecee3273938b8dfb6132eb6a226dc299dbb24250a09eaf679b11420c9f67",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "porsche-panamera--new",
@@ -12058,7 +12092,8 @@
           "sha256": "dbb34798d3af01b60cff73c010c9a0a9f53eb35fa4f6d3fc0a796d6da1b23dc5",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "porsche-panamera--gen3",
@@ -12481,7 +12516,8 @@
           "sha256": "eb0a369435b90afd3ba0e69f85ccb08168aad17000bab9fc807852fa0ebfc9de",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "porsche-cayenne--new",
@@ -12862,7 +12898,8 @@
           "sha256": "924670fdd2c9922c4d45a5895edc4a97a7e102dd50ee446a83c9daaa693afbd6",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "porsche-cayenne--new-a",
@@ -13305,7 +13342,8 @@
           "sha256": "7c204b9173d50c62aec26d45023475b06415c0e7537a2b86d7f02eafe528a1a5",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "porsche-macan--single",
@@ -13802,7 +13840,8 @@
           "sha256": "79a8dd571accf8468df34e5edc727c4b9f5d87acba9ac495d6ed34b74c343643",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "porsche-918-spyder--single",
@@ -14413,7 +14452,8 @@
           "sha256": "be01b752d5d8df93533e6e6d360e753f5233fdbf798720bbea5a8c09984ca877",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "porsche-carrera-gt--single",
@@ -14808,7 +14848,8 @@
           "sha256": "39ecd1adb755c29580613511d262291917c62cb567c7c1d5649c63cc07a470fb",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ferrari-488-gtb--single",
@@ -15127,7 +15168,8 @@
           "sha256": "337a4a94e92ecc9c6d63c6c7d7c3977e7eb53bdfa95b3a254fb705e2f4e84543",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ferrari-f8-tributo--single",
@@ -15466,7 +15508,8 @@
           "sha256": "d3bf6c657ffdcd6f9e04b48c3b63ac5d57df1e5f9184d5d6a68e4ea92b7f7efa",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ferrari-296-gtb--single",
@@ -15873,7 +15916,8 @@
           "sha256": "36f7ca3cdadd6f6e41f50c46eab5af9a3c3536f8cc9330875937a566ba58eff9",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ferrari-roma--single",
@@ -16251,7 +16295,8 @@
           "sha256": "97b4665049393a58d4ef914bb4bb1c7c08b741bc329acf2929e6aac871c66fee",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ferrari-sf90-stradale--single",
@@ -16598,7 +16643,8 @@
           "sha256": "be29192aa4ba51367fd4f1d655592208cae11aef6006c9b0ee4c7ef5bdba52e3",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ferrari-458-italia--single",
@@ -17077,7 +17123,8 @@
           "sha256": "32028ca55c3c98163c38f45d00635b49928129cb3dcee369d57c49889a551115",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ferrari-laferrari--single",
@@ -17476,7 +17523,8 @@
           "sha256": "94e0059d54370a0ab338b5feb97eac906c2d0bd1f11dfc50b9146a72a4a27729",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ferrari-f40--single",
@@ -17803,7 +17851,8 @@
           "sha256": "999a117e6ad6502ed586e7974ff339776b858448a073610c02478f066a9a0f11",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ferrari-812-superfast--single",
@@ -18138,7 +18187,8 @@
           "sha256": "07d70330f0cb694ff543d928397ae70c7c9c3d65711308147d1c1e6ae8abf973",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ferrari-testarossa--old",
@@ -18485,7 +18535,8 @@
           "sha256": "2eb8e01d841e130481ff95f31f15a608b138e19ea21713151d167c2868dc8495",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "ferrari-testarossa--new",
@@ -18932,7 +18983,8 @@
           "sha256": "4446e37906f0dccfc19f0816bc9b26ad92b8f45d455b3a70deb577af1153f136",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "lamborghini-revuelto--single",
@@ -19643,7 +19695,8 @@
           "sha256": "0a59e106687047a8abaf76a6cc7cbe32edb7ea648f2ee5683667fdb727e070c0",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "lamborghini-urus--old",
@@ -20070,7 +20123,8 @@
           "sha256": "3f2130885f35ca3d82d2861d44d1ad735fa12d55ca797590bdb1b877106db12c",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "lamborghini-gallardo--new",
@@ -20361,7 +20415,8 @@
           "sha256": "480ad53063ad4442ede5fb57fcdec5ebaaff63129a48f4b267b30659f7f84d6c",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "lamborghini-countach--new",
@@ -20648,7 +20703,8 @@
           "sha256": "5279e136c7e6fe8a6ab39bffc742ac9f5dcf17737a9eadb9ad4199126967994d",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "lamborghini-murcielago--single",
@@ -20971,7 +21027,8 @@
           "sha256": "e95c6ca14a655a7f9cc2f58a09b9eb4a9f14f1fd6f848d1625da36c4046d0843",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "mclaren-artura--single",
@@ -21318,7 +21375,8 @@
           "sha256": "6f0e844d2c4e8409b008aec5808dbd3fb862aa2fcf8ce403ff81cc418d9111c1",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "mclaren-720s--single",
@@ -21672,7 +21730,8 @@
           "sha256": "979b6c26fa76f51ea89885cb163674f147f154c6a1a84485181d965dbdc45ac5",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "nissan-qashqai--old",
@@ -21961,7 +22020,8 @@
           "sha256": "57323f1b43f56d7175447f4d4bf3cde6d2d9c5987e8f39496bc9b1171c9bcc77",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "toyota-gr-yaris--single",
@@ -22394,7 +22454,8 @@
           "sha256": "9a4ed5d48da883d855ef1f4aa44c9e9e7386607d6eef676089e0942acc5b22e2",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "honda-civic-type-r--new",
@@ -22827,7 +22888,8 @@
           "sha256": "495e4e259e43ef5fdadc2ea49a35c7f774bc69aaf0573187c65ca64b7ad3a039",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "mitsubishi-lancer-evolution--single",
@@ -23252,7 +23314,8 @@
           "sha256": "dc84e942b34a680b05d60a33a6abdb8cf917f25b804971fb6e1f610d5e1dc3ac",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "suzuki-alto--new",
@@ -23652,7 +23715,8 @@
           "sha256": "bd47cdd8bdcfc5b75b0f6e0627218c08f92f2f053a90248e33ffa20d099d9c1b",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "suzuki-alto--single",
@@ -24054,7 +24118,8 @@
           "sha256": "ad70dedf22db4046335644502597f3a6c0502aeb44ea21d1cad279322af7b1ac",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "hyundai-accent--old",
@@ -24429,7 +24494,8 @@
           "sha256": "596ffcc62f2a03e2973d28e9857a90af5084ac22393b7509273982abae206dd3",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "kia-sorento--new",
@@ -25046,7 +25112,8 @@
           "sha256": "cf7c3854b0fdc4b7947a630dd5a6d816cada14a99e3b9bb6ae76d68d28d62403",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "kia-soul--single",
@@ -25181,7 +25248,8 @@
           "sha256": "5f47f43aef25e1ce8d6f5431c3ddf05b0356bcc191818a9c10c235e6fa36141f",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "kia-picanto--new",
@@ -26010,7 +26078,8 @@
           "sha256": "765ae1d969aff0df711eb45e21cbc17d3699c81228f2d01486dbb6bf36d885a8",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "jeep-cherokee--new",
@@ -26599,7 +26668,8 @@
           "sha256": "9045aa57d20ae1de052100128ce4a2ef5a888c796b570750e84947ac26fae84b",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "bmw-x6--new",
@@ -26748,7 +26818,8 @@
           "sha256": "430306a4eca1d670e6b5937f47016b42a60ac1473c7915f2509fb865121e25d4",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "bmw-x5--single",
@@ -27401,7 +27472,8 @@
           "sha256": "bf54cdf5e1b04219ba2901260835f12c5fd0e12ea81a91570a52f5eb57933a9d",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "volkswagen-jetta--single",
@@ -27766,7 +27838,8 @@
           "sha256": "12fcbd4fa9bbe07af8fc366d3ff07d06f7085db8bdf472fef6174bdf7ab48a4a",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "cupra-formentor--single",
@@ -27963,7 +28036,8 @@
           "sha256": "4603d6a22b94a1bab59f87f4c073fc32a389606bf6555d796c3894fa2fb3df8d",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "skoda-superb--single",
@@ -28414,7 +28488,8 @@
           "sha256": "10113d66844f4d7076321faa82237ab54bb1f327381dd5dcf6bbd4ab3413b21f",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "skoda-superb--new",
@@ -28681,7 +28756,8 @@
           "sha256": "a443e89829a3c2ea1600fd253a39ebbc85084f537709483318cef31ffec4f40e",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "toyota-corolla-ae92--iconic",
@@ -29122,7 +29198,8 @@
           "sha256": "eb12cf56411aa7aa1267f8d83391b455e0dcf24a3999811d69182897821091e2",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "volkswagen-tiguan--single",
@@ -29259,7 +29336,8 @@
           "sha256": "f2a681043a4aa5f2f9b3d29f2c8bd8aa1e0ca230c5b9e556f2f615ed69b6c9bc",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "chevrolet-equinox--single",
@@ -29936,7 +30014,8 @@
           "sha256": "62829ce34674a5ebc8b9319f891a5a6f5bddf30f0da6cbadb0858df863f5669a",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "byd-dolphin--single",
@@ -30369,7 +30448,8 @@
           "sha256": "544d9c4d1b715ce33512a36feb572b264658c850964b613c57fb5f20db795302",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "honda-accord--single",
@@ -30482,7 +30562,8 @@
           "sha256": "11522f7aeb82fd55e2bcbb7f6e16d6708b3ff46490bedeee4beb5e29a1dbd0a2",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "toyota-sienna--old",
@@ -31143,7 +31224,8 @@
           "sha256": "e259871c4b28e27d2f97cb3518d71b84d89bfdfd26f3c520726f2e1c2148605f",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "toyota-sienna--new",
@@ -31520,7 +31602,8 @@
           "sha256": "d96fd6f826583f1f691ee65741a7d48eef4e0e72ef2f976b1bee79fa8ea3fcac",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "haval-h6--single",
@@ -31829,7 +31912,8 @@
           "sha256": "06bce469bf7d9e35dc009258448d22d6438785b01292cb8707bc1eca113dc3c5",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "skoda-superb--old",
@@ -32048,7 +32132,8 @@
           "sha256": "486e0097911191a29bf659a42d93264c4e98556b1617b9b50b519d8ad0bdf478",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "toyota-highlander--single",
@@ -32209,7 +32294,8 @@
           "sha256": "a86bcb6dab739005a341ddb2633aa9b3ac08bfd1acdd4c1f4477a62c6fca6bd7",
           "unavailable": true
         }
-      ]
+      ],
+      "rotationFix": null
     },
     {
       "id": "renault-clio--single",
@@ -32334,7 +32420,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0
+      "textureShare": 0,
+      "rotationFix": null
     },
     {
       "id": "toyota-corolla-cross--single",
@@ -32989,7 +33076,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.06
+      "textureShare": 0.06,
+      "rotationFix": null
     },
     {
       "id": "renault-kadjar--single",
@@ -33304,7 +33392,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.06
+      "textureShare": 0.06,
+      "rotationFix": null
     },
     {
       "id": "mercedes-benz-gls--single",
@@ -33591,7 +33680,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.07
+      "textureShare": 0.07,
+      "rotationFix": null
     },
     {
       "id": "kia-sportage--old",
@@ -33862,7 +33952,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.07
+      "textureShare": 0.07,
+      "rotationFix": null
     },
     {
       "id": "skoda-octavia--old",
@@ -34143,7 +34234,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.08
+      "textureShare": 0.08,
+      "rotationFix": null
     },
     {
       "id": "kia-carnival--old",
@@ -34546,7 +34638,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.08
+      "textureShare": 0.08,
+      "rotationFix": null
     },
     {
       "id": "peugeot-508--single",
@@ -34821,7 +34914,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.1
+      "textureShare": 0.1,
+      "rotationFix": null
     },
     {
       "id": "dacia-sandero--old",
@@ -35162,7 +35256,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.1
+      "textureShare": 0.1,
+      "rotationFix": null
     },
     {
       "id": "peugeot-5008--single",
@@ -35357,7 +35452,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.14
+      "textureShare": 0.14,
+      "rotationFix": null
     },
     {
       "id": "renault-austral--single",
@@ -35552,7 +35648,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.14
+      "textureShare": 0.14,
+      "rotationFix": null
     },
     {
       "id": "toyota-corolla--single",
@@ -35847,7 +35944,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.15
+      "textureShare": 0.15,
+      "rotationFix": null
     },
     {
       "id": "mitsubishi-eclipse-cross--single",
@@ -36250,7 +36348,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.16
+      "textureShare": 0.16,
+      "rotationFix": null
     },
     {
       "id": "ford-ranger--new",
@@ -36569,7 +36668,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.17
+      "textureShare": 0.17,
+      "rotationFix": null
     },
     {
       "id": "gmc-hummer-ev--single",
@@ -37434,7 +37534,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.18
+      "textureShare": 0.18,
+      "rotationFix": null
     },
     {
       "id": "citroen-c4--new",
@@ -37715,7 +37816,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.2
+      "textureShare": 0.2,
+      "rotationFix": null
     },
     {
       "id": "peugeot-206--single",
@@ -38020,7 +38122,8 @@
         }
       ],
       "textured": false,
-      "textureShare": 0.24
+      "textureShare": 0.24,
+      "rotationFix": null
     }
   ]
 }

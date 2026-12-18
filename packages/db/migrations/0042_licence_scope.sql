@@ -177,7 +177,7 @@ COMMENT ON CONSTRAINT ck_license_type_refused ON asset_licenses IS
 -- so the scopes assigned in step 2 go with it; the licence types themselves are
 -- unchanged, which is why the down direction cannot lose a decision.
 
-CREATE FUNCTION license_type_is_allowed(t text) RETURNS boolean
+CREATE OR REPLACE FUNCTION license_type_is_allowed(t text) RETURNS boolean
 LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
   SELECT public.license_type_key(t) IN (
     'CC0-1-0',
@@ -190,7 +190,7 @@ LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
   )
 $$;
 
-CREATE FUNCTION license_type_is_refused(t text) RETURNS boolean
+CREATE OR REPLACE FUNCTION license_type_is_refused(t text) RETURNS boolean
 LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
   SELECT EXISTS (
            SELECT 1 FROM unnest(string_to_array(public.license_type_key(t), '-')) tok

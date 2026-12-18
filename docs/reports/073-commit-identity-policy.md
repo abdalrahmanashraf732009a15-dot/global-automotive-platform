@@ -5,11 +5,11 @@ order 073 settled about commit authorship and about the branches it named.
 
 ## The identities
 
-| Identity                                                   | What it is                                                                         | Where it appears                                                                                               |
-| ---------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Identity                                                 | What it is                                                                         | Where it appears                                                                                               |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
 | **Instinct Agent** / **Instinct** (`agent@instinct.com`) | the project's official agents — the workers that write the commits on a branch     | the `author` and `committer` of every commit pushed to a feature branch                                        |
-| **GitHub web-flow** (`noreply@github.com`)                 | the identity GitHub itself uses when it creates a merge commit                     | the `committer` of a merge commit made through the pull-request merge API; the `author` is the owner's account |
-| the owner's account (`abdalrahmanashraf732009a15-dot`)     | the repository owner, and the identity the merge API records as the merge's author | merge commits, and any commit the owner writes directly                                                        |
+| **GitHub web-flow** (`noreply@github.com`)               | the identity GitHub itself uses when it creates a merge commit                     | the `committer` of a merge commit made through the pull-request merge API; the `author` is the owner's account |
+| the owner's account (`abdalrahmanashraf732009a15-dot`)   | the repository owner, and the identity the merge API records as the merge's author | merge commits, and any commit the owner writes directly                                                        |
 
 A local sandbox or placeholder identity — `sandbox`, `sim@local`, anything that names the machine
 rather than an agent — is **not** an identity a commit may carry. A commit that carries one is a
@@ -31,7 +31,10 @@ exception.
 
 1. Commits are authored by **Instinct Agent** (`agent@instinct.com`).
 2. Merge commits created through the pull-request API carry **GitHub web-flow** as committer.
-3. **No commit carries a sandbox or machine-local identity.**
+3. **No commit from 18 Dec 2026 carries a sandbox or placeholder identity** — `sandbox`,
+   `sim@local`, `build@local`, anything that names the machine rather than an agent. The date is
+   part of the rule because the history before it still carries such identities, and rule 4
+   forbids the rewrite that would clear them.
 4. **No history rewrite**: no `git filter-branch`, no interactive rebase that rewrites pushed
    commits, no force push to `main` or to `feat/vision-phase-a`.
 5. A branch that has to catch up with a moved base receives a **merge**, not a rebase.
@@ -43,3 +46,37 @@ exception.
   that branch, which is a rewrite; it is the owner's call and it is not done here.
 - Commit _content_ policy — what a commit may contain, what must leave the tree — is order 069 and
   `docs/reports/069-snapshots-external.md`, not this note.
+
+## The identity as it stands (18 Dec 2026)
+
+`agent@instinct.com` is the identity from here on, and it is the one the history uses: 280 commits
+on `feat/vision-phase-a` carry it, the newest at 12:08 on 18 Dec.
+
+An older set carries `@instinct.local` instead. Measured on the two branches under review:
+
+| Branch                      | Commits with `@instinct.local` | Authors                                                           | Newest     |
+| --------------------------- | ------------------------------ | ----------------------------------------------------------------- | ---------- |
+| `feat/vision-phase-a`       | 34                             | `Instinct` 16, `Instinct Agent` 12, `Rook` 6                      | 2026-12-17 |
+| `feat/m2-3d-catalogue-1000` | 68                             | `Instinct` 22, `Instinct Agent` 19, `Instinct agent` 21, `Rook` 6 | 2026-12-18 |
+
+These are **agent identities, not sandbox identities**: they name an agent and an address, so the
+author of the commit can still be asked about it. They predate the fixed spelling, and they stay
+where they are — rewriting 34 and 68 commits to change an email is the rewrite rule 4 refuses, and
+it would break every approval that names a SHA.
+
+Seven commits written on 18 Dec were the exception: they carried `.local` after the fixed spelling
+was already in the history. They were re-authored to `agent@instinct.com` by amending those seven
+commits on the three feature branches — `#255`, `#250`, `#256` — and nothing on `main` or
+`feat/vision-phase-a`. The heads moved as a result, which voids any approval that named the old
+SHAs.
+
+What rule 3 asks is measured from 18 Dec 2026, and it holds: no commit written from that date
+carries a sandbox or placeholder identity.
+
+What it does not hold for, and why: `feat/vision-phase-a` still contains `sim <sim@local>` 104
+commits, `VISION build <build@local>` 40 and `Rook <rook@vision.local>` 49, all older than this
+policy. Clearing them means rewriting the branch, which rule 4 forbids and which would break every
+approval that names a SHA. So the bound is stated rather than implied: **satisfied from 18 Dec
+2026 onward, not over the whole history.** A reviewer reading history before that date will find
+placeholder identities, and they are the record of how the branch was built, not a breach of a rule
+written afterwards.

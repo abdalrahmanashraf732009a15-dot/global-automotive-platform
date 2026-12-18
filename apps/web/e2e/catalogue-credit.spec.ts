@@ -32,8 +32,8 @@ const CATALOGUE: string[] = JSON.parse(
   .assets.filter((a: { kind?: string }) => a.kind === 'vehicle')
   .map((a: { id: string }) => a.id);
 
-/** One of the 101, chosen for its size and its single generation. */
-const STUDIO_MODEL = 'peugeot-206--single';
+/** One of the fifteen rows with a full studio tier, and three LODs to open. */
+const STUDIO_MODEL = 'lamborghini-gallardo--new';
 
 async function shot(page: Page, name: string): Promise<void> {
   await page.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: true });
@@ -102,11 +102,9 @@ test.describe('catalogue-3d: the credit and the model files', () => {
   }
 
   test('a catalogue model opens in the studio and its GLB answers 200', async ({ page }) => {
-    test.skip(
-      !CATALOGUE.includes(STUDIO_MODEL),
-      `${STUDIO_MODEL} is not in the published catalogue, so there is nothing to open`,
-    );
-
+    /* A model the catalogue no longer publishes is a failure here, not a skip: the
+       studio half of this spec used to be skipped for exactly that reason. */
+    expect(CATALOGUE, `${STUDIO_MODEL} must be in the published catalogue`).toContain(STUDIO_MODEL);
     const models = watchModels(page);
     await page.goto(`/en/studio?model=${encodeURIComponent(STUDIO_MODEL)}`);
 

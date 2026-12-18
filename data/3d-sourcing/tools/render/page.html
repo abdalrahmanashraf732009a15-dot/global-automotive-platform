@@ -147,23 +147,14 @@ window.loadModel = async function (url) {
   bbox = new THREE.Box3().setFromObject(root);
   size = bbox.getSize(new THREE.Vector3());
   center = bbox.getCenter(new THREE.Vector3());
-  // A car's up axis is its shortest extent. If that is Z the model is Z-up (Blender),
-  // if it is X it is X-up; rotate so up is Y.
-  let zUp = false;
-  const dims = [['x', size.x], ['y', size.y], ['z', size.z]].sort((a, b) => a[1] - b[1]);
-  if (dims[0][0] === 'z') {
-    zUp = true;
-    root.rotation.x = -Math.PI / 2;
-  } else if (dims[0][0] === 'x') {
-    zUp = 'x';
-    root.rotation.z = Math.PI / 2;
-  }
-  if (zUp) {
-    root.updateMatrixWorld(true);
-    bbox = new THREE.Box3().setFromObject(root);
-    size = bbox.getSize(new THREE.Vector3());
-    center = bbox.getCenter(new THREE.Vector3());
-  }
+  /* glTF is Y-up by specification, so the up axis is not guessed here.
+     Guessing it from the shortest extent turned five cars on their side at the high
+     LOD, where the measured box is a few centimetres taller than it is wide: a
+     white sedan then rendered as a flat plate in the rear contact sheets. */
+  /* glTF is Y-up by specification, so the up axis is not guessed here. Guessing it
+     from the shortest extent turned five cars on their side at the high LOD, where
+     the measured box is a few centimetres taller than it is wide: a white sedan then
+     rendered as a flat plate in the rear contact sheets. */
   // normalise scale to a real car (~4.5 m long) so lighting/framing are consistent
   const len = Math.max(size.x, size.z);
   const s = len > 0 ? 4.5 / len : 1;
@@ -185,7 +176,7 @@ window.loadModel = async function (url) {
       tris += idx ? idx.count / 3 : (o.geometry.attributes.position ? o.geometry.attributes.position.count / 3 : 0);
     }
   });
-  return { zUp, tris: Math.round(tris), meshes, size: [+size.x.toFixed(3), +size.y.toFixed(3), +size.z.toFixed(3)] };
+  return { tris: Math.round(tris), meshes, size: [+size.x.toFixed(3), +size.y.toFixed(3), +size.z.toFixed(3)] };
 };
 
 function placeCamera(az, el, dist) {

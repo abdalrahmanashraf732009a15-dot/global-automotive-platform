@@ -9,7 +9,7 @@
   "tier: main = model years 2010-2027; enthusiast = pre-2010 Egyptian youth cars, single generation.",
   "Licences are CC0, CC BY or CC BY-SA only, so commercial use and modification are allowed; attribution text is per asset."
  ],
- "count": 111,
+ "count": 103,
  "assets": [
   {
    "id": "toyota-corolla--single",
@@ -20,7 +20,7 @@
    "tier": "main",
    "generation": "E210",
    "years": "2018-2025",
-   "generationSource": "العنوان بيقول 2023، والكورولا 2023 هي E210 (2018-2025)",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0628\u064a\u0642\u0648\u0644 2023\u060c \u0648\u0627\u0644\u0643\u0648\u0631\u0648\u0644\u0627 2023 \u0647\u064a E210 (2018-2025)",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla--single_inside.jpg",
    "license_type": "cc-by",
@@ -359,7 +359,7 @@
    "tier": "main",
    "generation": "T1",
    "years": "2019-2026",
-   "generationSource": "العنوان: 2020 Silverado 1500 RST",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2020 Silverado 1500 RST",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-silverado--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-silverado--new_inside.jpg",
    "license_type": "cc-by",
@@ -974,7 +974,7 @@
    "tier": "main",
    "generation": "GMT900",
    "years": "2007-2013",
-   "generationSource": "العنوان: 2010 Silverado Z71",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2010 Silverado Z71",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-silverado--old_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/chevrolet-silverado--old_inside.jpg",
    "license_type": "cc-by",
@@ -1804,7 +1804,7 @@
    "tier": "main",
    "generation": "XV70",
    "years": "2018-2024",
-   "generationSource": "العنوان: Camry 2020",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: Camry 2020",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-camry--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-camry--new_inside.jpg",
    "license_type": "cc-by",
@@ -1999,7 +1999,7 @@
    "tier": "main",
    "generation": "AN120 facelift",
    "years": "2020-2025",
-   "generationSource": "العنوان: Hilux 2022",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: Hilux 2022",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-hilux--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-hilux--single_inside.jpg",
    "license_type": "cc-by",
@@ -2486,7 +2486,7 @@
    "tier": "main",
    "generation": "XG10",
    "years": "2021-2026",
-   "generationSource": "العنوان والوصف بيقولوا 2021 Corolla Cross",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u0627\u0644\u0648\u0635\u0641 \u0628\u064a\u0642\u0648\u0644\u0648\u0627 2021 Corolla Cross",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla-cross--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla-cross--single_inside.jpg",
    "license_type": "cc-by",
@@ -3183,9 +3183,9 @@
    "make": "tesla",
    "model": "Model 3",
    "tier": "main",
-   "generation": "Model 3 (جيل واحد)",
+   "generation": "Model 3 (\u062c\u064a\u0644 \u0648\u0627\u062d\u062f)",
    "years": "2017-2023",
-   "generationSource": "مفيش غير جيل واحد للموديل 3، والعنوان مش بيحدد سنة",
+   "generationSource": "\u0645\u0641\u064a\u0634 \u063a\u064a\u0631 \u062c\u064a\u0644 \u0648\u0627\u062d\u062f \u0644\u0644\u0645\u0648\u062f\u064a\u0644 3\u060c \u0648\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0645\u0634 \u0628\u064a\u062d\u062f\u062f \u0633\u0646\u0629",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/tesla-model-3--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/tesla-model-3--single_inside.jpg",
    "license_type": "cc-by",
@@ -3756,7 +3756,7 @@
    "tier": "main",
    "generation": "Next-Gen T6.2",
    "years": "2022-2026",
-   "generationSource": "العنوان: Ranger Next-Gen 2023",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: Ranger Next-Gen 2023",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ford-ranger--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ford-ranger--new_inside.jpg",
    "license_type": "cc-by",
@@ -4119,7 +4119,7 @@
    "tier": "main",
    "generation": "B8.5",
    "years": "2019-2023",
-   "generationSource": "العنوان: Passat (2022)",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: Passat (2022)",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-passat--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-passat--new_inside.jpg",
    "license_type": "cc-by",
@@ -5654,7 +5654,7 @@
    "tier": "main",
    "generation": "Polo V facelift (6C)",
    "years": "2014-2017",
-   "generationSource": "العنوان: 2016 Polo",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2016 Polo",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-polo--old_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/volkswagen-polo--old_inside.jpg",
    "license_type": "cc-by",
@@ -6327,7 +6327,7 @@
    "tier": "main",
    "generation": "G01",
    "years": "2017-2024",
-   "generationSource": "العنوان 2020 X3 والوصف بيذكر xDrive30e",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646 2020 X3 \u0648\u0627\u0644\u0648\u0635\u0641 \u0628\u064a\u0630\u0643\u0631 xDrive30e",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x3--old_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x3--old_inside.jpg",
    "license_type": "cc-by",
@@ -10122,7 +10122,7 @@
    "tier": "main",
    "generation": "AN50/AN60",
    "years": "2004-2015",
-   "generationSource": "العنوان: 2013 Fortuner",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2013 Fortuner",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-fortuner--old_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-fortuner--old_inside.jpg",
    "license_type": "cc-by",
@@ -11000,7 +11000,7 @@
    "tier": "main",
    "generation": "new",
    "years": "2025-2025",
-   "generationSource": "source page: \"2025 Citroën C3 2025 Citroën C3 ![](https://www.autonocion.com/wp-content/uploads/2025/03/citroen-c3-van1.jpg) Free citroen c 3 C3 2025 car free\"",
+   "generationSource": "source page: \"2025 Citro\u00ebn C3 2025 Citro\u00ebn C3 ![](https://www.autonocion.com/wp-content/uploads/2025/03/citroen-c3-van1.jpg) Free citroen c 3 C3 2025 car free\"",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/citroen-c3--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/citroen-c3--new_inside.jpg",
    "license_type": "cc-by",
@@ -11016,13 +11016,13 @@
     "bytes": 28753948,
     "sha256": "0e6e52876672569e9bc764ffc2365113369cda82d3caead434af7140d31528d7"
    },
-   "attribution": "\"2025 Citroën C3\" (https://sketchfab.com/models/a3c6ca57f0294992be496d7c62e120fa) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "attribution": "\"2025 Citro\u00ebn C3\" (https://sketchfab.com/models/a3c6ca57f0294992be496d7c62e120fa) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
    "source": {
     "provider": "Sketchfab",
     "uid": "a3c6ca57f0294992be496d7c62e120fa",
     "url": "https://sketchfab.com/models/a3c6ca57f0294992be496d7c62e120fa",
     "author": "tonielpro520",
-    "name": "2025 Citroën C3",
+    "name": "2025 Citro\u00ebn C3",
     "bytes": 28761724,
     "triangles": 729389,
     "retrievedAt": "2026-12-18"
@@ -16757,7 +16757,7 @@
    "tier": "main",
    "generation": "PO536 facelift",
    "years": "2018-2023",
-   "generationSource": "العنوان: 2022 Cayenne Turbo GT",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2022 Cayenne Turbo GT",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-cayenne--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-cayenne--new_inside.jpg",
    "license_type": "cc-by",
@@ -17673,7 +17673,7 @@
    "tier": "main",
    "generation": "Macan I facelift",
    "years": "2021-2024",
-   "generationSource": "العنوان: 2022 Macan GTS",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2022 Macan GTS",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-macan--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/porsche-macan--single_inside.jpg",
    "license_type": "cc-by",
@@ -20515,7 +20515,7 @@
    "tier": "main",
    "generation": "single",
    "years": "2019-2020",
-   "generationSource": "source page: \"2020 Ferrari Roma Repositorio de modelos 3D de Ddiaz Design ![](https://es.gizmodo.com/app/uploads/2019/11/uhec10fq1klt3fy3ryel.jpg) The latest coupé from Maran\"",
+   "generationSource": "source page: \"2020 Ferrari Roma Repositorio de modelos 3D de Ddiaz Design ![](https://es.gizmodo.com/app/uploads/2019/11/uhec10fq1klt3fy3ryel.jpg) The latest coup\u00e9 from Maran\"",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-roma--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/ferrari-roma--single_inside.jpg",
    "license_type": "cc-by",
@@ -25178,459 +25178,6 @@
    ]
   },
   {
-   "id": "lamborghini-gallardo--old",
-   "kind": "vehicle",
-   "car": "Lamborghini Gallardo",
-   "tier": "main",
-   "generation": "old",
-   "years": "2004-2004",
-   "generationSource": "source page: \"Free Lamborghini Gallardo 2004 **Lamborghini Gallardo 2004** You can use this model in your projects, commercial or personal. Attribution is not required but is\"",
-   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-gallardo--old_hero.jpg",
-   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-gallardo--old_inside.jpg",
-   "license_type": "cc-by",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_label": "CC Attribution",
-   "license_commercial_use": true,
-   "license_attribution_required": true,
-   "license_share_alike": false,
-   "source_url": "https://sketchfab.com/models/e6a7d7e98f4c46ca841eb930184b0f09",
-   "sha256": "8f249dffc5ffbdf03044ee22829b8fdf1a6b71bcf5160a2b4e13fba605919e57",
-   "full": {
-    "file": "lamborghini-gallardo--old.full.glb",
-    "bytes": 6665604,
-    "sha256": "8f249dffc5ffbdf03044ee22829b8fdf1a6b71bcf5160a2b4e13fba605919e57"
-   },
-   "attribution": "\"Free Lamborghini Gallardo 2004\" (https://sketchfab.com/models/e6a7d7e98f4c46ca841eb930184b0f09) by ALIEEEN, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
-   "source": {
-    "provider": "Sketchfab",
-    "uid": "e6a7d7e98f4c46ca841eb930184b0f09",
-    "url": "https://sketchfab.com/models/e6a7d7e98f4c46ca841eb930184b0f09",
-    "author": "ALIEEEN",
-    "name": "Free Lamborghini Gallardo 2004",
-    "bytes": 7907972,
-    "triangles": 82146,
-    "retrievedAt": "2026-12-18"
-   },
-   "lods": [
-    {
-     "level": 0,
-     "file": "lamborghini-gallardo--old.high.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-gallardo--old.high.glb",
-     "bytes": 1379420,
-     "triangles": 41063,
-     "sourceTriangles": 82146,
-     "primitives": 27,
-     "nodes": [
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_19",
-       "role": "other"
-      },
-      {
-       "name": "Object_20",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_24",
-       "role": "other"
-      },
-      {
-       "name": "Object_26",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_30",
-       "role": "other"
-      },
-      {
-       "name": "Object_34",
-       "role": "other"
-      },
-      {
-       "name": "Object_35",
-       "role": "other"
-      },
-      {
-       "name": "Object_37",
-       "role": "other"
-      },
-      {
-       "name": "Object_43",
-       "role": "other"
-      },
-      {
-       "name": "Object_47",
-       "role": "other"
-      },
-      {
-       "name": "Object_49",
-       "role": "other"
-      },
-      {
-       "name": "Object_55",
-       "role": "other"
-      },
-      {
-       "name": "Object_64",
-       "role": "other"
-      },
-      {
-       "name": "Object_66",
-       "role": "other"
-      },
-      {
-       "name": "Object_69",
-       "role": "other"
-      },
-      {
-       "name": "Object_71",
-       "role": "other"
-      },
-      {
-       "name": "Object_72",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.091,
-       0,
-       -2.25
-      ],
-      "max": [
-       1.091,
-       1.213,
-       2.25
-      ],
-      "size": [
-       2.183,
-       1.213,
-       4.5
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       0.606,
-       0
-      ]
-     },
-     "sha256": "6c27f78964187575a852c49ee0a6a772c24454c33bafecfc1c69b9687c850816"
-    },
-    {
-     "level": 1,
-     "file": "lamborghini-gallardo--old.medium.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-gallardo--old.medium.glb",
-     "bytes": 471040,
-     "triangles": 12312,
-     "sourceTriangles": 41063,
-     "primitives": 27,
-     "nodes": [
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_19",
-       "role": "other"
-      },
-      {
-       "name": "Object_20",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_24",
-       "role": "other"
-      },
-      {
-       "name": "Object_26",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_30",
-       "role": "other"
-      },
-      {
-       "name": "Object_34",
-       "role": "other"
-      },
-      {
-       "name": "Object_35",
-       "role": "other"
-      },
-      {
-       "name": "Object_37",
-       "role": "other"
-      },
-      {
-       "name": "Object_43",
-       "role": "other"
-      },
-      {
-       "name": "Object_47",
-       "role": "other"
-      },
-      {
-       "name": "Object_49",
-       "role": "other"
-      },
-      {
-       "name": "Object_55",
-       "role": "other"
-      },
-      {
-       "name": "Object_64",
-       "role": "other"
-      },
-      {
-       "name": "Object_66",
-       "role": "other"
-      },
-      {
-       "name": "Object_69",
-       "role": "other"
-      },
-      {
-       "name": "Object_71",
-       "role": "other"
-      },
-      {
-       "name": "Object_72",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.091,
-       0,
-       -2.25
-      ],
-      "max": [
-       1.091,
-       1.21,
-       2.249
-      ],
-      "size": [
-       2.183,
-       1.21,
-       4.499
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       0.605,
-       -0.001
-      ]
-     },
-     "sha256": "f161de8768e1fe5ee4f3f73b134aaad8e761d0d6a5383b141720e5aa177dd98c"
-    },
-    {
-     "level": 2,
-     "file": "lamborghini-gallardo--old.low.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-gallardo--old.low.glb",
-     "bytes": 137684,
-     "triangles": 2367,
-     "sourceTriangles": 12312,
-     "primitives": 23,
-     "nodes": [
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_19",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_24",
-       "role": "other"
-      },
-      {
-       "name": "Object_26",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_30",
-       "role": "other"
-      },
-      {
-       "name": "Object_34",
-       "role": "other"
-      },
-      {
-       "name": "Object_35",
-       "role": "other"
-      },
-      {
-       "name": "Object_37",
-       "role": "other"
-      },
-      {
-       "name": "Object_43",
-       "role": "other"
-      },
-      {
-       "name": "Object_47",
-       "role": "other"
-      },
-      {
-       "name": "Object_55",
-       "role": "other"
-      },
-      {
-       "name": "Object_64",
-       "role": "other"
-      },
-      {
-       "name": "Object_71",
-       "role": "other"
-      },
-      {
-       "name": "Object_72",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.091,
-       0.001,
-       -2.207
-      ],
-      "max": [
-       1.091,
-       1.183,
-       2.237
-      ],
-      "size": [
-       2.183,
-       1.183,
-       4.444
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       0.592,
-       0.015
-      ]
-     },
-     "sha256": "ed3348e5fb1749b5200b27d203d25f7f36353dacded37d34d26d30cabb1aa906"
-    }
-   ]
-  },
-  {
    "id": "lamborghini-gallardo--new",
    "kind": "vehicle",
    "car": "Lamborghini Gallardo",
@@ -26670,334 +26217,6 @@
    ]
   },
   {
-   "id": "lamborghini-diablo--single",
-   "kind": "vehicle",
-   "car": "Lamborghini Diablo",
-   "tier": "main",
-   "generation": "single",
-   "years": "1998-1998",
-   "generationSource": "source page: \"Lamborghini Diablo SV 1998 1. Lamborghini Diablo SV 1998 high poly 2. Availability of the salon:✅ 3. Engine availability:❌ lamborghini sportcar vehicle car\"",
-   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-diablo--single_hero.jpg",
-   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/lamborghini-diablo--single_inside.jpg",
-   "license_type": "cc-by",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_label": "CC Attribution",
-   "license_commercial_use": true,
-   "license_attribution_required": true,
-   "license_share_alike": false,
-   "source_url": "https://sketchfab.com/models/ebbd0d5fab0f4d088a8af10b4b94ac54",
-   "sha256": "3431ae2c45e2aac0ef8aeba828c80c6102f832bd9beb09ac228d6994ac4ba0c0",
-   "full": {
-    "file": "lamborghini-diablo--single.full.glb",
-    "bytes": 16537032,
-    "sha256": "3431ae2c45e2aac0ef8aeba828c80c6102f832bd9beb09ac228d6994ac4ba0c0"
-   },
-   "attribution": "\"Lamborghini Diablo SV 1998\" (https://sketchfab.com/models/ebbd0d5fab0f4d088a8af10b4b94ac54) by Samantha_Smith, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
-   "source": {
-    "provider": "Sketchfab",
-    "uid": "ebbd0d5fab0f4d088a8af10b4b94ac54",
-    "url": "https://sketchfab.com/models/ebbd0d5fab0f4d088a8af10b4b94ac54",
-    "author": "Samantha_Smith",
-    "name": "Lamborghini Diablo SV 1998",
-    "bytes": 30922880,
-    "triangles": 234223,
-    "retrievedAt": "2026-12-18"
-   },
-   "lods": [
-    {
-     "level": 0,
-     "file": "lamborghini-diablo--single.high.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-diablo--single.high.glb",
-     "bytes": 3891704,
-     "triangles": 117703,
-     "sourceTriangles": 234223,
-     "primitives": 14,
-     "nodes": [
-      {
-       "name": "chassis_chassis_0",
-       "role": "other"
-      },
-      {
-       "name": "dials_dials_0",
-       "role": "other"
-      },
-      {
-       "name": "door_dside_f_door_dside_f_0",
-       "role": "other"
-      },
-      {
-       "name": "bodyshell_bodyshell_0",
-       "role": "body"
-      },
-      {
-       "name": "bodyshell_2_bodyshell_2_0",
-       "role": "body"
-      },
-      {
-       "name": "indicator_lf_indicator_lf.001_0",
-       "role": "other"
-      },
-      {
-       "name": "reversinglight_r_indicator_lf_0",
-       "role": "other"
-      },
-      {
-       "name": "window_rr_window_rr_0",
-       "role": "other"
-      },
-      {
-       "name": "brakelight_l_brakelight_l_0",
-       "role": "other"
-      },
-      {
-       "name": "Headlight_Headlight_0",
-       "role": "other"
-      },
-      {
-       "name": "headlight_l_6_0",
-       "role": "other"
-      },
-      {
-       "name": "steeringwheel_steeringwheel_0",
-       "role": "other"
-      },
-      {
-       "name": "steeringwheel.001_12_0",
-       "role": "other"
-      },
-      {
-       "name": "wheel_lr.004_wheel_lr.001_0",
-       "role": "wheel"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.683,
-       0,
-       -2.25
-      ],
-      "max": [
-       1.683,
-       1.086,
-       2.25
-      ],
-      "size": [
-       3.366,
-       1.086,
-       4.5
-      ]
-     },
-     "anchors": {
-      "wheel_wheel": [
-       -0.005,
-       0.335,
-       -0.033
-      ],
-      "focus": [
-       0,
-       0.543,
-       0
-      ]
-     },
-     "sha256": "384fd0506b13648c6e31f4a0d6f5e31a48f66ac0295946958f63d9f16cec92b6"
-    },
-    {
-     "level": 1,
-     "file": "lamborghini-diablo--single.medium.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-diablo--single.medium.glb",
-     "bytes": 1648960,
-     "triangles": 37614,
-     "sourceTriangles": 117703,
-     "primitives": 14,
-     "nodes": [
-      {
-       "name": "chassis_chassis_0",
-       "role": "other"
-      },
-      {
-       "name": "dials_dials_0",
-       "role": "other"
-      },
-      {
-       "name": "door_dside_f_door_dside_f_0",
-       "role": "other"
-      },
-      {
-       "name": "bodyshell_bodyshell_0",
-       "role": "body"
-      },
-      {
-       "name": "bodyshell_2_bodyshell_2_0",
-       "role": "body"
-      },
-      {
-       "name": "indicator_lf_indicator_lf.001_0",
-       "role": "other"
-      },
-      {
-       "name": "reversinglight_r_indicator_lf_0",
-       "role": "other"
-      },
-      {
-       "name": "window_rr_window_rr_0",
-       "role": "other"
-      },
-      {
-       "name": "brakelight_l_brakelight_l_0",
-       "role": "other"
-      },
-      {
-       "name": "Headlight_Headlight_0",
-       "role": "other"
-      },
-      {
-       "name": "headlight_l_6_0",
-       "role": "other"
-      },
-      {
-       "name": "steeringwheel_steeringwheel_0",
-       "role": "other"
-      },
-      {
-       "name": "steeringwheel.001_12_0",
-       "role": "other"
-      },
-      {
-       "name": "wheel_lr.004_wheel_lr.001_0",
-       "role": "wheel"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.683,
-       0.07,
-       -2.251
-      ],
-      "max": [
-       1.683,
-       1.086,
-       2.249
-      ],
-      "size": [
-       3.366,
-       1.017,
-       4.5
-      ]
-     },
-     "anchors": {
-      "wheel_wheel": [
-       -0.006,
-       0.336,
-       -0.032
-      ],
-      "focus": [
-       0,
-       0.578,
-       -0.001
-      ]
-     },
-     "sha256": "e398576670f2f7150b3edfc5069a075d7f9e3e504a30e0c37123e4ef4a567195"
-    },
-    {
-     "level": 2,
-     "file": "lamborghini-diablo--single.low.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/lamborghini-diablo--single.low.glb",
-     "bytes": 930188,
-     "triangles": 16627,
-     "sourceTriangles": 37614,
-     "primitives": 14,
-     "nodes": [
-      {
-       "name": "chassis_chassis_0",
-       "role": "other"
-      },
-      {
-       "name": "dials_dials_0",
-       "role": "other"
-      },
-      {
-       "name": "door_dside_f_door_dside_f_0",
-       "role": "other"
-      },
-      {
-       "name": "bodyshell_bodyshell_0",
-       "role": "body"
-      },
-      {
-       "name": "bodyshell_2_bodyshell_2_0",
-       "role": "body"
-      },
-      {
-       "name": "indicator_lf_indicator_lf.001_0",
-       "role": "other"
-      },
-      {
-       "name": "reversinglight_r_indicator_lf_0",
-       "role": "other"
-      },
-      {
-       "name": "window_rr_window_rr_0",
-       "role": "other"
-      },
-      {
-       "name": "brakelight_l_brakelight_l_0",
-       "role": "other"
-      },
-      {
-       "name": "Headlight_Headlight_0",
-       "role": "other"
-      },
-      {
-       "name": "headlight_l_6_0",
-       "role": "other"
-      },
-      {
-       "name": "steeringwheel_steeringwheel_0",
-       "role": "other"
-      },
-      {
-       "name": "steeringwheel.001_12_0",
-       "role": "other"
-      },
-      {
-       "name": "wheel_lr.004_wheel_lr.001_0",
-       "role": "wheel"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.681,
-       0.009,
-       -2.247
-      ],
-      "max": [
-       1.68,
-       1.006,
-       2.253
-      ],
-      "size": [
-       3.361,
-       0.997,
-       4.5
-      ]
-     },
-     "anchors": {
-      "wheel_wheel": [
-       -0.006,
-       0.267,
-       -0.031
-      ],
-      "focus": [
-       0,
-       0.507,
-       0.003
-      ]
-     },
-     "sha256": "8dbdecd2a379605a43049f4f16c7c01942f7810cb86bdb15e7ae1b3cd00cf745"
-    }
-   ]
-  },
-  {
    "id": "mclaren-artura--single",
    "kind": "vehicle",
    "car": "McLaren Artura",
@@ -27811,7 +27030,7 @@
    "tier": "main",
    "generation": "J11 facelift",
    "years": "2017-2021",
-   "generationSource": "الوصف: الفيس ليفت بتاع الجيل التاني J11",
+   "generationSource": "\u0627\u0644\u0648\u0635\u0641: \u0627\u0644\u0641\u064a\u0633 \u0644\u064a\u0641\u062a \u0628\u062a\u0627\u0639 \u0627\u0644\u062c\u064a\u0644 \u0627\u0644\u062a\u0627\u0646\u064a J11",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/nissan-qashqai--old_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/nissan-qashqai--old_inside.jpg",
    "license_type": "cc-by",
@@ -28146,7 +27365,7 @@
    "tier": "main",
    "generation": "GXPA16",
    "years": "2020-2024",
-   "generationSource": "العنوان والوصف: 2021 GR Yaris",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u0627\u0644\u0648\u0635\u0641: 2021 GR Yaris",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-gr-yaris--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-gr-yaris--single_inside.jpg",
    "license_type": "cc-by",
@@ -28625,7 +27844,7 @@
    "tier": "main",
    "generation": "FL5",
    "years": "2022-2026",
-   "generationSource": "العنوان: 2022 Civic Type R",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2022 Civic Type R",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/honda-civic-type-r--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/honda-civic-type-r--new_inside.jpg",
    "license_type": "cc-by",
@@ -29104,7 +28323,7 @@
    "tier": "main",
    "generation": "Evo X",
    "years": "2007-2016",
-   "generationSource": "الوصف: آخر إصدار من الجيل العاشر EVO",
+   "generationSource": "\u0627\u0644\u0648\u0635\u0641: \u0622\u062e\u0631 \u0625\u0635\u062f\u0627\u0631 \u0645\u0646 \u0627\u0644\u062c\u064a\u0644 \u0627\u0644\u0639\u0627\u0634\u0631 EVO",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mitsubishi-lancer-evolution--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mitsubishi-lancer-evolution--single_inside.jpg",
    "license_type": "cc-by",
@@ -29575,7 +28794,7 @@
    "tier": "main",
    "generation": "GK facelift",
    "years": "2021-2026",
-   "generationSource": "العنوان: Eclipse Cross Facelift (جيل واحد بس موجود)",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: Eclipse Cross Facelift (\u062c\u064a\u0644 \u0648\u0627\u062d\u062f \u0628\u0633 \u0645\u0648\u062c\u0648\u062f)",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mitsubishi-eclipse-cross--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mitsubishi-eclipse-cross--single_inside.jpg",
    "license_type": "cc-by",
@@ -30022,7 +29241,7 @@
    "tier": "main",
    "generation": "Alto K10",
    "years": "2014-2019",
-   "generationSource": "العنوان: 2016 Alto K10",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2016 Alto K10",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/suzuki-alto--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/suzuki-alto--new_inside.jpg",
    "license_type": "cc-by",
@@ -31340,7 +30559,7 @@
    "tier": "main",
    "generation": "old",
    "years": "2004-2004",
-   "generationSource": "source page: \"Hyundai Accent (TaGAZ) 2004 3D model Hyundai Accent - this is a popular model of the budget segment. more - https://www.instagram.com/panderlaike_designer/ 3D-м\"",
+   "generationSource": "source page: \"Hyundai Accent (TaGAZ) 2004 3D model Hyundai Accent - this is a popular model of the budget segment. more - https://www.instagram.com/panderlaike_designer/ 3D-\u043c\"",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/hyundai-accent--old_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/hyundai-accent--old_inside.jpg",
    "license_type": "cc-by",
@@ -31763,7 +30982,7 @@
    "tier": "main",
    "generation": "MQ4",
    "years": "2020-2026",
-   "generationSource": "العنوان: 2022 Sorento PHEV",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2022 Sorento PHEV",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-sorento--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-sorento--new_inside.jpg",
    "license_type": "cc-by",
@@ -32607,7 +31826,7 @@
    "tier": "main",
    "generation": "VQ",
    "years": "2006-2014",
-   "generationSource": "العنوان: Carnival 2011",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: Carnival 2011",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-carnival--old_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-carnival--old_inside.jpg",
    "license_type": "cc-by",
@@ -33054,7 +32273,7 @@
    "tier": "main",
    "generation": "JA facelift",
    "years": "2023-2026",
-   "generationSource": "العنوان: 2024 Picanto GT-Line",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2024 Picanto GT-Line",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-picanto--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/kia-picanto--new_inside.jpg",
    "license_type": "cc-by",
@@ -34713,7 +33932,7 @@
    "tier": "main",
    "generation": "KL facelift",
    "years": "2019-2023",
-   "generationSource": "العنوان: 2019 Cherokee",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2019 Cherokee",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/jeep-cherokee--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/jeep-cherokee--new_inside.jpg",
    "license_type": "cc-by",
@@ -36257,7 +35476,7 @@
    "tier": "main",
    "generation": "G06",
    "years": "2019-2026",
-   "generationSource": "العنوان: BMW X6 2020",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: BMW X6 2020",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x6--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x6--new_inside.jpg",
    "license_type": "cc-by",
@@ -36452,7 +35671,7 @@
    "tier": "main",
    "generation": "E53",
    "years": "1999-2006",
-   "generationSource": "الكود E53 في العنوان",
+   "generationSource": "\u0627\u0644\u0643\u0648\u062f E53 \u0641\u064a \u0627\u0644\u0639\u0646\u0648\u0627\u0646",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x5--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/bmw-x5--single_inside.jpg",
    "license_type": "cc-by",
@@ -37151,7 +36370,7 @@
    "tier": "main",
    "generation": "X167",
    "years": "2019-2026",
-   "generationSource": "العنوان: 2020 GLS 580",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2020 GLS 580",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mercedes-benz-gls--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/mercedes-benz-gls--single_inside.jpg",
    "license_type": "cc-by",
@@ -37470,163 +36689,6 @@
       ]
      },
      "sha256": "824374028ff931bad0c103c046e0c79e71b8e3439cc2d287cbfb9b16b5a3fb89"
-    }
-   ]
-  },
-  {
-   "id": "audi-a3--new",
-   "kind": "vehicle",
-   "car": "Audi A3",
-   "tier": "main",
-   "generation": "new",
-   "years": "2022-2022",
-   "generationSource": "source page: \"Audi A3 2022 Audi A3 2022 motor audi motor a3 engine car\"",
-   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a3--new_hero.jpg",
-   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a3--new_inside.jpg",
-   "license_type": "cc-by",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_label": "CC Attribution",
-   "license_commercial_use": true,
-   "license_attribution_required": true,
-   "license_share_alike": false,
-   "source_url": "https://sketchfab.com/models/5856963f5c664e01b3181eaa75523f5f",
-   "sha256": "57bbe58bd4450327fff5a620227ea5956122721d3d7cf0290a72f5f49f3f5c29",
-   "full": {
-    "file": "audi-a3--new.full.glb",
-    "bytes": 3174920,
-    "sha256": "57bbe58bd4450327fff5a620227ea5956122721d3d7cf0290a72f5f49f3f5c29"
-   },
-   "attribution": "\"Audi A3 2022\" (https://sketchfab.com/models/5856963f5c664e01b3181eaa75523f5f) by smussull, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
-   "source": {
-    "provider": "Sketchfab",
-    "uid": "5856963f5c664e01b3181eaa75523f5f",
-    "url": "https://sketchfab.com/models/5856963f5c664e01b3181eaa75523f5f",
-    "author": "smussull",
-    "name": "Audi A3 2022",
-    "bytes": 6394472,
-    "triangles": 84702,
-    "retrievedAt": "2026-12-18"
-   },
-   "lods": [
-    {
-     "level": 0,
-     "file": "audi-a3--new.high.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a3--new.high.glb",
-     "bytes": 1033976,
-     "triangles": 42351,
-     "sourceTriangles": 84702,
-     "primitives": 1,
-     "nodes": [
-      {
-       "name": "defaultMaterial",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.627,
-       0,
-       -2.25
-      ],
-      "max": [
-       1.627,
-       3.04,
-       2.249
-      ],
-      "size": [
-       3.255,
-       3.04,
-       4.499
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       1.52,
-       0
-      ]
-     },
-     "sha256": "aa919d8cd69612f16e2ad00df00f0eb2eb112171a08c13d554bfb4f4f0af0465"
-    },
-    {
-     "level": 1,
-     "file": "audi-a3--new.medium.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a3--new.medium.glb",
-     "bytes": 417412,
-     "triangles": 12705,
-     "sourceTriangles": 42351,
-     "primitives": 1,
-     "nodes": [
-      {
-       "name": "defaultMaterial",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.627,
-       0,
-       -2.25
-      ],
-      "max": [
-       1.627,
-       3.04,
-       2.249
-      ],
-      "size": [
-       3.255,
-       3.04,
-       4.499
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       1.52,
-       0
-      ]
-     },
-     "sha256": "bcdf6dec1d958942c5b759be1747b3b7a6db5c96c47641728aa797d94cb9659a"
-    },
-    {
-     "level": 2,
-     "file": "audi-a3--new.low.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a3--new.low.glb",
-     "bytes": 222756,
-     "triangles": 5373,
-     "sourceTriangles": 12705,
-     "primitives": 1,
-     "nodes": [
-      {
-       "name": "defaultMaterial",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.624,
-       0,
-       -2.222
-      ],
-      "max": [
-       1.627,
-       3.034,
-       2.242
-      ],
-      "size": [
-       3.25,
-       3.034,
-       4.464
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0.002,
-       1.517,
-       0.01
-      ]
-     },
-     "sha256": "3e5e756202601c5f5f48a065e57872af33694ba63a0f56a89e7e1df88316e992"
     }
    ]
   },
@@ -38050,7 +37112,7 @@
    "tier": "main",
    "generation": "508 I RXH",
    "years": "2011-2018",
-   "generationSource": "العنوان: 508 RXH (الجيل الأول هايبرد ستейшн)",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 508 RXH (\u0627\u0644\u062c\u064a\u0644 \u0627\u0644\u0623\u0648\u0644 \u0647\u0627\u064a\u0628\u0631\u062f \u0633\u062a\u0435\u0439\u0448\u043d)",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/peugeot-508--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/peugeot-508--single_inside.jpg",
    "license_type": "cc-by",
@@ -38369,7 +37431,7 @@
    "tier": "main",
    "generation": "5008 III",
    "years": "2024-2026",
-   "generationSource": "العنوان: 5008 III (2024)",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 5008 III (2024)",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/peugeot-5008--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/peugeot-5008--single_inside.jpg",
    "license_type": "cc-by-sa",
@@ -38606,7 +37668,7 @@
    "tier": "main",
    "generation": "new",
    "years": "2018-2018",
-   "generationSource": "source page: \"2018 Citroën C4 Lounge 2018 Citroën C4 Lounge ![](https://stellantis3.dam-broadcast.com/medias/domain12808/media101810/543142-7rmxkln1wn-whr.jpg) Free citroen l\"",
+   "generationSource": "source page: \"2018 Citro\u00ebn C4 Lounge 2018 Citro\u00ebn C4 Lounge ![](https://stellantis3.dam-broadcast.com/medias/domain12808/media101810/543142-7rmxkln1wn-whr.jpg) Free citroen l\"",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/citroen-c4--new_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/citroen-c4--new_inside.jpg",
    "license_type": "cc-by",
@@ -38622,13 +37684,13 @@
     "bytes": 10813980,
     "sha256": "0b6b679719bbd7eed852ff90d0af00aa59e465cf7ed8e7467bc50a4eb579f4e4"
    },
-   "attribution": "\"2018 Citroën C4 Lounge\" (https://sketchfab.com/models/e330880f272449709c36050a393e1574) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "attribution": "\"2018 Citro\u00ebn C4 Lounge\" (https://sketchfab.com/models/e330880f272449709c36050a393e1574) by tonielpro520, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
    "source": {
     "provider": "Sketchfab",
     "uid": "e330880f272449709c36050a393e1574",
     "url": "https://sketchfab.com/models/e330880f272449709c36050a393e1574",
     "author": "tonielpro520",
-    "name": "2018 Citroën C4 Lounge",
+    "name": "2018 Citro\u00ebn C4 Lounge",
     "bytes": 11270276,
     "triangles": 100285,
     "retrievedAt": "2026-12-18"
@@ -38933,7 +37995,7 @@
    "tier": "main",
    "generation": "Kadjar",
    "years": "2015-2022",
-   "generationSource": "العنوان: Kadjar 2018",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: Kadjar 2018",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-kadjar--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-kadjar--single_inside.jpg",
    "license_type": "cc-by",
@@ -39292,7 +38354,7 @@
    "tier": "main",
    "generation": "Austral",
    "years": "2022-2026",
-   "generationSource": "العنوان: Austral (2022-2025)",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: Austral (2022-2025)",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-austral--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-austral--single_inside.jpg",
    "license_type": "cc-by-sa",
@@ -39523,858 +38585,6 @@
    ]
   },
   {
-   "id": "renault-duster--single",
-   "kind": "vehicle",
-   "car": "Renault Duster",
-   "make": "renault",
-   "model": "Duster",
-   "tier": "main",
-   "generation": "single",
-   "years": "2015-2015",
-   "generationSource": "source page: \"Renault Duster 2015 simplemente descargué un .skp y lo modifiqué para que se pareciera más. renault 2015 duster dacia dacia-duster renault-duster\"",
-   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-duster--single_hero.jpg",
-   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/renault-duster--single_inside.jpg",
-   "license_type": "cc-by",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_label": "CC Attribution",
-   "license_commercial_use": true,
-   "license_attribution_required": true,
-   "license_share_alike": false,
-   "source_url": "https://sketchfab.com/models/70085280588b440f8e9d6fcff9211c42",
-   "sha256": "7dd051ddc51ac196a4a25af0a50a7c84c9194dc2226b234cb3cef3c47ac6afed",
-   "full": {
-    "file": "renault-duster--single.full.glb",
-    "bytes": 10757384,
-    "sha256": "7dd051ddc51ac196a4a25af0a50a7c84c9194dc2226b234cb3cef3c47ac6afed"
-   },
-   "attribution": "\"Renault Duster 2015\" (https://sketchfab.com/models/70085280588b440f8e9d6fcff9211c42) by no_lo_seXD, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
-   "source": {
-    "provider": "Sketchfab",
-    "uid": "70085280588b440f8e9d6fcff9211c42",
-    "url": "https://sketchfab.com/models/70085280588b440f8e9d6fcff9211c42",
-    "author": "no_lo_seXD",
-    "name": "Renault Duster 2015",
-    "bytes": 10757384,
-    "triangles": 154511,
-    "retrievedAt": "2026-12-18"
-   },
-   "lods": [
-    {
-     "level": 0,
-     "file": "renault-duster--single.high.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/renault-duster--single.high.glb",
-     "bytes": 4784336,
-     "triangles": 99147,
-     "sourceTriangles": 154511,
-     "primitives": 39,
-     "nodes": [
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_16",
-       "role": "other"
-      },
-      {
-       "name": "Object_22",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_54",
-       "role": "other"
-      },
-      {
-       "name": "Object_66",
-       "role": "other"
-      },
-      {
-       "name": "Object_133",
-       "role": "other"
-      },
-      {
-       "name": "Object_137",
-       "role": "other"
-      },
-      {
-       "name": "Object_138",
-       "role": "other"
-      },
-      {
-       "name": "Object_140",
-       "role": "other"
-      },
-      {
-       "name": "Object_143",
-       "role": "other"
-      },
-      {
-       "name": "Object_144",
-       "role": "other"
-      },
-      {
-       "name": "Object_145",
-       "role": "other"
-      },
-      {
-       "name": "Object_146",
-       "role": "other"
-      },
-      {
-       "name": "Object_147",
-       "role": "other"
-      },
-      {
-       "name": "Object_154",
-       "role": "other"
-      },
-      {
-       "name": "Object_155",
-       "role": "other"
-      },
-      {
-       "name": "Object_156",
-       "role": "other"
-      },
-      {
-       "name": "Object_158",
-       "role": "other"
-      },
-      {
-       "name": "Object_162",
-       "role": "other"
-      },
-      {
-       "name": "Object_166",
-       "role": "other"
-      },
-      {
-       "name": "Object_167",
-       "role": "other"
-      },
-      {
-       "name": "Object_168",
-       "role": "other"
-      },
-      {
-       "name": "Object_169",
-       "role": "other"
-      },
-      {
-       "name": "Object_170",
-       "role": "other"
-      },
-      {
-       "name": "Object_176",
-       "role": "other"
-      },
-      {
-       "name": "Object_177",
-       "role": "other"
-      },
-      {
-       "name": "Object_179",
-       "role": "other"
-      },
-      {
-       "name": "Object_184",
-       "role": "other"
-      },
-      {
-       "name": "Object_196",
-       "role": "other"
-      },
-      {
-       "name": "Object_198",
-       "role": "other"
-      },
-      {
-       "name": "Object_202",
-       "role": "other"
-      },
-      {
-       "name": "Object_210",
-       "role": "other"
-      },
-      {
-       "name": "Object_211",
-       "role": "other"
-      },
-      {
-       "name": "Object_241",
-       "role": "other"
-      },
-      {
-       "name": "Object_242",
-       "role": "other"
-      },
-      {
-       "name": "Object_271",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -2.238,
-       0.055,
-       -0.753
-      ],
-      "max": [
-       2.262,
-       3.301,
-       0.753
-      ],
-      "size": [
-       4.5,
-       3.246,
-       1.507
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0.012,
-       1.678,
-       0
-      ]
-     },
-     "sha256": "92872ff52b8d323b05fd81ce77e58dd56a67f824db61a3a06fec8d1da6dfbc8f"
-    },
-    {
-     "level": 1,
-     "file": "renault-duster--single.medium.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/renault-duster--single.medium.glb",
-     "bytes": 4019940,
-     "triangles": 60311,
-     "sourceTriangles": 99147,
-     "primitives": 35,
-     "nodes": [
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_54",
-       "role": "other"
-      },
-      {
-       "name": "Object_66",
-       "role": "other"
-      },
-      {
-       "name": "Object_133",
-       "role": "other"
-      },
-      {
-       "name": "Object_137",
-       "role": "other"
-      },
-      {
-       "name": "Object_138",
-       "role": "other"
-      },
-      {
-       "name": "Object_140",
-       "role": "other"
-      },
-      {
-       "name": "Object_143",
-       "role": "other"
-      },
-      {
-       "name": "Object_144",
-       "role": "other"
-      },
-      {
-       "name": "Object_145",
-       "role": "other"
-      },
-      {
-       "name": "Object_146",
-       "role": "other"
-      },
-      {
-       "name": "Object_147",
-       "role": "other"
-      },
-      {
-       "name": "Object_154",
-       "role": "other"
-      },
-      {
-       "name": "Object_155",
-       "role": "other"
-      },
-      {
-       "name": "Object_158",
-       "role": "other"
-      },
-      {
-       "name": "Object_162",
-       "role": "other"
-      },
-      {
-       "name": "Object_166",
-       "role": "other"
-      },
-      {
-       "name": "Object_167",
-       "role": "other"
-      },
-      {
-       "name": "Object_168",
-       "role": "other"
-      },
-      {
-       "name": "Object_169",
-       "role": "other"
-      },
-      {
-       "name": "Object_170",
-       "role": "other"
-      },
-      {
-       "name": "Object_176",
-       "role": "other"
-      },
-      {
-       "name": "Object_177",
-       "role": "other"
-      },
-      {
-       "name": "Object_179",
-       "role": "other"
-      },
-      {
-       "name": "Object_184",
-       "role": "other"
-      },
-      {
-       "name": "Object_196",
-       "role": "other"
-      },
-      {
-       "name": "Object_198",
-       "role": "other"
-      },
-      {
-       "name": "Object_202",
-       "role": "other"
-      },
-      {
-       "name": "Object_210",
-       "role": "other"
-      },
-      {
-       "name": "Object_211",
-       "role": "other"
-      },
-      {
-       "name": "Object_241",
-       "role": "other"
-      },
-      {
-       "name": "Object_242",
-       "role": "other"
-      },
-      {
-       "name": "Object_271",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -0.69,
-       0.177,
-       -1.276
-      ],
-      "max": [
-       3.811,
-       3.992,
-       1.274
-      ],
-      "size": [
-       4.5,
-       3.815,
-       2.55
-      ]
-     },
-     "anchors": {
-      "focus": [
-       1.561,
-       2.085,
-       -0.001
-      ]
-     },
-     "sha256": "d9686b02e784420c17d449c0355de1ed49a4ef5bac282268d46973b51f8e5ab6"
-    },
-    {
-     "level": 2,
-     "file": "renault-duster--single.low.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/renault-duster--single.low.glb",
-     "bytes": 3709992,
-     "triangles": 54423,
-     "sourceTriangles": 60311,
-     "primitives": 30,
-     "nodes": [
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_66",
-       "role": "other"
-      },
-      {
-       "name": "Object_133",
-       "role": "other"
-      },
-      {
-       "name": "Object_137",
-       "role": "other"
-      },
-      {
-       "name": "Object_138",
-       "role": "other"
-      },
-      {
-       "name": "Object_140",
-       "role": "other"
-      },
-      {
-       "name": "Object_143",
-       "role": "other"
-      },
-      {
-       "name": "Object_144",
-       "role": "other"
-      },
-      {
-       "name": "Object_146",
-       "role": "other"
-      },
-      {
-       "name": "Object_147",
-       "role": "other"
-      },
-      {
-       "name": "Object_154",
-       "role": "other"
-      },
-      {
-       "name": "Object_158",
-       "role": "other"
-      },
-      {
-       "name": "Object_166",
-       "role": "other"
-      },
-      {
-       "name": "Object_167",
-       "role": "other"
-      },
-      {
-       "name": "Object_168",
-       "role": "other"
-      },
-      {
-       "name": "Object_169",
-       "role": "other"
-      },
-      {
-       "name": "Object_170",
-       "role": "other"
-      },
-      {
-       "name": "Object_176",
-       "role": "other"
-      },
-      {
-       "name": "Object_177",
-       "role": "other"
-      },
-      {
-       "name": "Object_179",
-       "role": "other"
-      },
-      {
-       "name": "Object_184",
-       "role": "other"
-      },
-      {
-       "name": "Object_196",
-       "role": "other"
-      },
-      {
-       "name": "Object_198",
-       "role": "other"
-      },
-      {
-       "name": "Object_202",
-       "role": "other"
-      },
-      {
-       "name": "Object_210",
-       "role": "other"
-      },
-      {
-       "name": "Object_211",
-       "role": "other"
-      },
-      {
-       "name": "Object_242",
-       "role": "other"
-      },
-      {
-       "name": "Object_271",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -2.148,
-       0.567,
-       -1.323
-      ],
-      "max": [
-       2.331,
-       3.877,
-       1.321
-      ],
-      "size": [
-       4.48,
-       3.31,
-       2.644
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0.091,
-       2.222,
-       -0.001
-      ]
-     },
-     "sha256": "ef02f0de6c759ae2169bf525e8f96c80472607d0ec6894e93fe343516ca12f6d"
-    }
-   ]
-  },
-  {
-   "id": "seat-leon--single-a",
-   "kind": "vehicle",
-   "car": "Seat Leon",
-   "tier": "main",
-   "generation": "single",
-   "years": "2003-2003",
-   "generationSource": "source page: \"2003 Seat Leon Cupra R  \"",
-   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/seat-leon--single-a_hero.jpg",
-   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/seat-leon--single-a_inside.jpg",
-   "license_type": "cc-by",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_label": "CC Attribution",
-   "license_commercial_use": true,
-   "license_attribution_required": true,
-   "license_share_alike": false,
-   "source_url": "https://sketchfab.com/models/35de0f788aa04ce5b9ebb390781645f1",
-   "sha256": "1d2f0df49f1df3544861490b13511851e244fb9e0a386184b9e0f92dcb4f1320",
-   "full": {
-    "file": "seat-leon--single-a.full.glb",
-    "bytes": 14286420,
-    "sha256": "1d2f0df49f1df3544861490b13511851e244fb9e0a386184b9e0f92dcb4f1320"
-   },
-   "attribution": "\"2003 Seat Leon Cupra R\" (https://sketchfab.com/models/35de0f788aa04ce5b9ebb390781645f1) by supercarmodels, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
-   "source": {
-    "provider": "Sketchfab",
-    "uid": "35de0f788aa04ce5b9ebb390781645f1",
-    "url": "https://sketchfab.com/models/35de0f788aa04ce5b9ebb390781645f1",
-    "author": "supercarmodels",
-    "name": "2003 Seat Leon Cupra R",
-    "bytes": 14286420,
-    "triangles": 258158,
-    "retrievedAt": "2026-12-18"
-   },
-   "lods": [
-    {
-     "level": 0,
-     "file": "seat-leon--single-a.high.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/seat-leon--single-a.high.glb",
-     "bytes": 3997512,
-     "triangles": 129005,
-     "sourceTriangles": 258158,
-     "primitives": 12,
-     "nodes": [
-      {
-       "name": "Object_2",
-       "role": "other"
-      },
-      {
-       "name": "Object_3",
-       "role": "other"
-      },
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_24",
-       "role": "other"
-      },
-      {
-       "name": "Object_25",
-       "role": "other"
-      },
-      {
-       "name": "Object_27",
-       "role": "other"
-      },
-      {
-       "name": "Object_31",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.454,
-       0,
-       -2.25
-      ],
-      "max": [
-       1.453,
-       1.559,
-       2.25
-      ],
-      "size": [
-       2.906,
-       1.559,
-       4.5
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       0.78,
-       0
-      ]
-     },
-     "sha256": "f9fde5bd327b026a94ba1dc0d419bf00095297edf9f94211ea5ba15f651ff5e6"
-    },
-    {
-     "level": 1,
-     "file": "seat-leon--single-a.medium.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/seat-leon--single-a.medium.glb",
-     "bytes": 2239176,
-     "triangles": 60755,
-     "sourceTriangles": 129005,
-     "primitives": 12,
-     "nodes": [
-      {
-       "name": "Object_2",
-       "role": "other"
-      },
-      {
-       "name": "Object_3",
-       "role": "other"
-      },
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_24",
-       "role": "other"
-      },
-      {
-       "name": "Object_25",
-       "role": "other"
-      },
-      {
-       "name": "Object_27",
-       "role": "other"
-      },
-      {
-       "name": "Object_31",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.453,
-       0,
-       -2.25
-      ],
-      "max": [
-       1.45,
-       1.559,
-       2.249
-      ],
-      "size": [
-       2.903,
-       1.559,
-       4.499
-      ]
-     },
-     "anchors": {
-      "focus": [
-       -0.001,
-       0.78,
-       -0.001
-      ]
-     },
-     "sha256": "1ba5fe5f14b844635b5cf2dee7647f500ac14e658a2d1c2e1f53bf409bd342ad"
-    },
-    {
-     "level": 2,
-     "file": "seat-leon--single-a.low.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/seat-leon--single-a.low.glb",
-     "bytes": 1862140,
-     "triangles": 51372,
-     "sourceTriangles": 60755,
-     "primitives": 12,
-     "nodes": [
-      {
-       "name": "Object_2",
-       "role": "other"
-      },
-      {
-       "name": "Object_3",
-       "role": "other"
-      },
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_24",
-       "role": "other"
-      },
-      {
-       "name": "Object_25",
-       "role": "other"
-      },
-      {
-       "name": "Object_27",
-       "role": "other"
-      },
-      {
-       "name": "Object_31",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.443,
-       0,
-       -2.227
-      ],
-      "max": [
-       1.452,
-       1.55,
-       2.223
-      ],
-      "size": [
-       2.895,
-       1.55,
-       4.451
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0.004,
-       0.775,
-       -0.002
-      ]
-     },
-     "sha256": "be3161cf648f0c26a9480c2f290fa384fce25033c03b4fb4e9f091502d824224"
-    }
-   ]
-  },
-  {
    "id": "cupra-formentor--single",
    "kind": "vehicle",
    "car": "Cupra Formentor",
@@ -40383,7 +38593,7 @@
    "tier": "main",
    "generation": "Formentor facelift",
    "years": "2024-2026",
-   "generationSource": "العنوان: Formentor restylé 2025",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: Formentor restyl\u00e9 2025",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/cupra-formentor--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/cupra-formentor--single_inside.jpg",
    "license_type": "cc-by-sa",
@@ -40399,13 +38609,13 @@
     "bytes": 5524576,
     "sha256": "bdd76ee5f833f7dbd007f80418462eda0fcd4db9351d8421fd4c7e94a1ac8a82"
    },
-   "attribution": "\"Cupra Formentor restylé (2025)\" (https://sketchfab.com/models/4b5c2f83602f46da83c3600fb8d111f4) by Teegrane, licensed CC Attribution-ShareAlike (https://creativecommons.org/licenses/by-sa/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "attribution": "\"Cupra Formentor restyl\u00e9 (2025)\" (https://sketchfab.com/models/4b5c2f83602f46da83c3600fb8d111f4) by Teegrane, licensed CC Attribution-ShareAlike (https://creativecommons.org/licenses/by-sa/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
    "source": {
     "provider": "Sketchfab",
     "uid": "4b5c2f83602f46da83c3600fb8d111f4",
     "url": "https://sketchfab.com/models/4b5c2f83602f46da83c3600fb8d111f4",
     "author": "Teegrane",
-    "name": "Cupra Formentor restylé (2025)",
+    "name": "Cupra Formentor restyl\u00e9 (2025)",
     "bytes": 5844652,
     "triangles": 120255,
     "retrievedAt": "2026-12-18"
@@ -40626,7 +38836,7 @@
    "tier": "main",
    "generation": "B8",
    "years": "2015-2023",
-   "generationSource": "العنوان: 2017 Superb",
+   "generationSource": "\u0627\u0644\u0639\u0646\u0648\u0627\u0646: 2017 Superb",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-superb--single_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-superb--single_inside.jpg",
    "license_type": "cc-by",
@@ -41145,7 +39355,7 @@
    "tier": "main",
    "generation": "MK1",
    "years": "2001-2008",
-   "generationSource": "source page: \"Skoda Superb MK1 2001 − 2008  \"",
+   "generationSource": "source page: \"Skoda Superb MK1 2001 \u2212 2008  \"",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-superb--old_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/skoda-superb--old_inside.jpg",
    "license_type": "cc-by",
@@ -41161,13 +39371,13 @@
     "bytes": 4378980,
     "sha256": "bc9668c2b2efe3477456f1ac6d3a97e8d7ff76b5a5ff6b55741557f5d47937e3"
    },
-   "attribution": "\"Skoda Superb MK1 2001 − 2008\" (https://sketchfab.com/models/1e40a5b9063847cf876ea4eb62c08e19) by szymonpasterczyk, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
+   "attribution": "\"Skoda Superb MK1 2001 \u2212 2008\" (https://sketchfab.com/models/1e40a5b9063847cf876ea4eb62c08e19) by szymonpasterczyk, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
    "source": {
     "provider": "Sketchfab",
     "uid": "1e40a5b9063847cf876ea4eb62c08e19",
     "url": "https://sketchfab.com/models/1e40a5b9063847cf876ea4eb62c08e19",
     "author": "szymonpasterczyk",
-    "name": "Skoda Superb MK1 2001 − 2008",
+    "name": "Skoda Superb MK1 2001 \u2212 2008",
     "bytes": 6822160,
     "triangles": 97530,
     "retrievedAt": "2026-12-18"
@@ -41725,7 +39935,7 @@
    "tier": "enthusiast",
    "generation": "AE92",
    "years": "1987-1991",
-   "generationSource": "الكود في العنوان نفسه",
+   "generationSource": "\u0627\u0644\u0643\u0648\u062f \u0641\u064a \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0646\u0641\u0633\u0647",
    "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla-ae92--iconic_hero.jpg",
    "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/toyota-corolla-ae92--iconic_inside.jpg",
    "license_type": "cc-by",
@@ -42698,321 +40908,6 @@
       ]
      },
      "sha256": "fd3982278139b0e9b6fdf1783b7171a8b7b6a278efc2aa0c5e3fd02cf4a73e52"
-    }
-   ]
-  },
-  {
-   "id": "wuling-hongguang-mini-ev--single",
-   "kind": "vehicle",
-   "car": "Wuling Hongguang Mini EV",
-   "make": "wuling",
-   "model": "Hongguang Mini EV",
-   "tier": "main",
-   "generation": "single",
-   "years": "2020-2020",
-   "generationSource": "source page: \"2020 Wuling Hongguang Mini EV The 2020 Wuling Hongguang MINI EV is the \"people's commuter vehicle\" officially launched by SAIC-GM-Wuling in July 2020. It is als\"",
-   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/wuling-hongguang-mini-ev--single_hero.jpg",
-   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/wuling-hongguang-mini-ev--single_inside.jpg",
-   "license_type": "cc-by",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_label": "CC Attribution",
-   "license_commercial_use": true,
-   "license_attribution_required": true,
-   "license_share_alike": false,
-   "source_url": "https://sketchfab.com/models/d80877acc62d4387a1ed680cf35d54b2",
-   "sha256": "3da1346d47771e3bea65009415bdd901c32b5a3d2f521b1fe5dedd36a1358678",
-   "full": {
-    "file": "wuling-hongguang-mini-ev--single.full.glb",
-    "bytes": 6274028,
-    "sha256": "3da1346d47771e3bea65009415bdd901c32b5a3d2f521b1fe5dedd36a1358678"
-   },
-   "attribution": "\"2020 Wuling Hongguang Mini EV\" (https://sketchfab.com/models/d80877acc62d4387a1ed680cf35d54b2) by tangwang920, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
-   "source": {
-    "provider": "Sketchfab",
-    "uid": "d80877acc62d4387a1ed680cf35d54b2",
-    "url": "https://sketchfab.com/models/d80877acc62d4387a1ed680cf35d54b2",
-    "author": "tangwang920",
-    "name": "2020 Wuling Hongguang Mini EV",
-    "bytes": 6274028,
-    "triangles": 89221,
-    "retrievedAt": "2026-12-18"
-   },
-   "lods": [
-    {
-     "level": 0,
-     "file": "wuling-hongguang-mini-ev--single.high.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/wuling-hongguang-mini-ev--single.high.glb",
-     "bytes": 1435920,
-     "triangles": 44654,
-     "sourceTriangles": 89221,
-     "primitives": 14,
-     "nodes": [
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_26",
-       "role": "other"
-      },
-      {
-       "name": "Object_35",
-       "role": "other"
-      },
-      {
-       "name": "Object_44",
-       "role": "other"
-      },
-      {
-       "name": "Object_50",
-       "role": "other"
-      },
-      {
-       "name": "Object_53",
-       "role": "other"
-      },
-      {
-       "name": "Object_66",
-       "role": "other"
-      },
-      {
-       "name": "Object_78",
-       "role": "other"
-      },
-      {
-       "name": "Object_81",
-       "role": "other"
-      },
-      {
-       "name": "Object_106",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.439,
-       0.001,
-       -2.25
-      ],
-      "max": [
-       1.439,
-       2.749,
-       2.249
-      ],
-      "size": [
-       2.879,
-       2.748,
-       4.499
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       1.375,
-       0
-      ]
-     },
-     "sha256": "1f439d493732ca4d0bdc9033048d65ffe8f8ca4e20de97ce21760d4627084eef"
-    },
-    {
-     "level": 1,
-     "file": "wuling-hongguang-mini-ev--single.medium.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/wuling-hongguang-mini-ev--single.medium.glb",
-     "bytes": 810528,
-     "triangles": 17155,
-     "sourceTriangles": 44654,
-     "primitives": 14,
-     "nodes": [
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_26",
-       "role": "other"
-      },
-      {
-       "name": "Object_35",
-       "role": "other"
-      },
-      {
-       "name": "Object_44",
-       "role": "other"
-      },
-      {
-       "name": "Object_50",
-       "role": "other"
-      },
-      {
-       "name": "Object_53",
-       "role": "other"
-      },
-      {
-       "name": "Object_66",
-       "role": "other"
-      },
-      {
-       "name": "Object_78",
-       "role": "other"
-      },
-      {
-       "name": "Object_81",
-       "role": "other"
-      },
-      {
-       "name": "Object_106",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.416,
-       0.003,
-       -2.243
-      ],
-      "max": [
-       1.248,
-       2.744,
-       2.241
-      ],
-      "size": [
-       2.664,
-       2.74,
-       4.484
-      ]
-     },
-     "anchors": {
-      "focus": [
-       -0.084,
-       1.373,
-       -0.001
-      ]
-     },
-     "sha256": "7f249e6def95e0dbbacc14bd0a288c48a315a587f1bde0d9a7071d54955175f0"
-    },
-    {
-     "level": 2,
-     "file": "wuling-hongguang-mini-ev--single.low.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/wuling-hongguang-mini-ev--single.low.glb",
-     "bytes": 571528,
-     "triangles": 11804,
-     "sourceTriangles": 17155,
-     "primitives": 14,
-     "nodes": [
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_26",
-       "role": "other"
-      },
-      {
-       "name": "Object_35",
-       "role": "other"
-      },
-      {
-       "name": "Object_44",
-       "role": "other"
-      },
-      {
-       "name": "Object_50",
-       "role": "other"
-      },
-      {
-       "name": "Object_53",
-       "role": "other"
-      },
-      {
-       "name": "Object_66",
-       "role": "other"
-      },
-      {
-       "name": "Object_78",
-       "role": "other"
-      },
-      {
-       "name": "Object_81",
-       "role": "other"
-      },
-      {
-       "name": "Object_106",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.093,
-       0.051,
-       -2.218
-      ],
-      "max": [
-       1.256,
-       2.74,
-       2.2
-      ],
-      "size": [
-       2.348,
-       2.69,
-       4.418
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0.081,
-       1.395,
-       -0.009
-      ]
-     },
-     "sha256": "abd83868434cd36a2ea01ac6c8925a6241ccd3cda8fc77c4f58daa830d2dcfeb"
     }
    ]
   },
@@ -46066,956 +43961,6 @@
       ]
      },
      "sha256": "1f7381c8face580d94c2d65d3a0dc1aafabfb002e8d062bced677a44e4c3b28e"
-    }
-   ]
-  },
-  {
-   "id": "audi-a4--old",
-   "kind": "vehicle",
-   "car": "Audi A4",
-   "make": "audi",
-   "model": "A4",
-   "tier": "main",
-   "generation": "old",
-   "years": "2010-2010",
-   "generationSource": "source page: \"2010 Audi A4 Allroad (B8)  \"",
-   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a4--old_hero.jpg",
-   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a4--old_inside.jpg",
-   "license_type": "cc-by",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_label": "CC Attribution",
-   "license_commercial_use": true,
-   "license_attribution_required": true,
-   "license_share_alike": false,
-   "source_url": "https://sketchfab.com/models/101fe36c91244631b2ce6c012520e85e",
-   "sha256": "b772120db5eb95698b5539f8da6e20e8e5ad48361a140f393e5302a3cbcdb4f5",
-   "full": {
-    "file": "audi-a4--old.full.glb",
-    "bytes": 29673664,
-    "sha256": "b772120db5eb95698b5539f8da6e20e8e5ad48361a140f393e5302a3cbcdb4f5"
-   },
-   "attribution": "\"2010 Audi A4 Allroad (B8)\" (https://sketchfab.com/models/101fe36c91244631b2ce6c012520e85e) by supercarmodels, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
-   "source": {
-    "provider": "Sketchfab",
-    "uid": "101fe36c91244631b2ce6c012520e85e",
-    "url": "https://sketchfab.com/models/101fe36c91244631b2ce6c012520e85e",
-    "author": "supercarmodels",
-    "name": "2010 Audi A4 Allroad (B8)",
-    "bytes": 29673664,
-    "triangles": 720782,
-    "retrievedAt": "2026-12-18"
-   },
-   "lods": [
-    {
-     "level": 0,
-     "file": "audi-a4--old.high.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a4--old.high.glb",
-     "bytes": 5943680,
-     "triangles": 215195,
-     "sourceTriangles": 720782,
-     "primitives": 25,
-     "nodes": [
-      {
-       "name": "Object_2",
-       "role": "other"
-      },
-      {
-       "name": "Object_3",
-       "role": "other"
-      },
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_15",
-       "role": "other"
-      },
-      {
-       "name": "Object_16",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_18",
-       "role": "other"
-      },
-      {
-       "name": "Object_19",
-       "role": "other"
-      },
-      {
-       "name": "Object_20",
-       "role": "other"
-      },
-      {
-       "name": "Object_21",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_54",
-       "role": "other"
-      },
-      {
-       "name": "Object_60",
-       "role": "other"
-      },
-      {
-       "name": "Object_61",
-       "role": "other"
-      },
-      {
-       "name": "Object_69",
-       "role": "other"
-      },
-      {
-       "name": "Object_73",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.41,
-       0,
-       -2.25
-      ],
-      "max": [
-       1.41,
-       1.439,
-       2.25
-      ],
-      "size": [
-       2.82,
-       1.439,
-       4.5
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       0.72,
-       0
-      ]
-     },
-     "sha256": "d17d79f0c591b06e8a6dfa46b296e3b4868d4304f3145b5567483fa66385c9aa"
-    },
-    {
-     "level": 1,
-     "file": "audi-a4--old.medium.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a4--old.medium.glb",
-     "bytes": 3759368,
-     "triangles": 86601,
-     "sourceTriangles": 215195,
-     "primitives": 25,
-     "nodes": [
-      {
-       "name": "Object_2",
-       "role": "other"
-      },
-      {
-       "name": "Object_3",
-       "role": "other"
-      },
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_15",
-       "role": "other"
-      },
-      {
-       "name": "Object_16",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_18",
-       "role": "other"
-      },
-      {
-       "name": "Object_19",
-       "role": "other"
-      },
-      {
-       "name": "Object_20",
-       "role": "other"
-      },
-      {
-       "name": "Object_21",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_54",
-       "role": "other"
-      },
-      {
-       "name": "Object_60",
-       "role": "other"
-      },
-      {
-       "name": "Object_61",
-       "role": "other"
-      },
-      {
-       "name": "Object_69",
-       "role": "other"
-      },
-      {
-       "name": "Object_73",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.41,
-       0,
-       -2.249
-      ],
-      "max": [
-       1.409,
-       1.437,
-       2.247
-      ],
-      "size": [
-       2.819,
-       1.437,
-       4.497
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       0.719,
-       -0.001
-      ]
-     },
-     "sha256": "0f22336980cae267d37de6c515b3c46508d210f6039b970c2c9ecfc5b114431c"
-    },
-    {
-     "level": 2,
-     "file": "audi-a4--old.low.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a4--old.low.glb",
-     "bytes": 3552756,
-     "triangles": 80651,
-     "sourceTriangles": 86601,
-     "primitives": 25,
-     "nodes": [
-      {
-       "name": "Object_2",
-       "role": "other"
-      },
-      {
-       "name": "Object_3",
-       "role": "other"
-      },
-      {
-       "name": "Object_4",
-       "role": "other"
-      },
-      {
-       "name": "Object_5",
-       "role": "other"
-      },
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_12",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_14",
-       "role": "other"
-      },
-      {
-       "name": "Object_15",
-       "role": "other"
-      },
-      {
-       "name": "Object_16",
-       "role": "other"
-      },
-      {
-       "name": "Object_17",
-       "role": "other"
-      },
-      {
-       "name": "Object_18",
-       "role": "other"
-      },
-      {
-       "name": "Object_19",
-       "role": "other"
-      },
-      {
-       "name": "Object_20",
-       "role": "other"
-      },
-      {
-       "name": "Object_21",
-       "role": "other"
-      },
-      {
-       "name": "Object_28",
-       "role": "other"
-      },
-      {
-       "name": "Object_54",
-       "role": "other"
-      },
-      {
-       "name": "Object_60",
-       "role": "other"
-      },
-      {
-       "name": "Object_61",
-       "role": "other"
-      },
-      {
-       "name": "Object_69",
-       "role": "other"
-      },
-      {
-       "name": "Object_73",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.409,
-       0,
-       -2.244
-      ],
-      "max": [
-       1.4,
-       1.437,
-       2.242
-      ],
-      "size": [
-       2.809,
-       1.437,
-       4.487
-      ]
-     },
-     "anchors": {
-      "focus": [
-       -0.005,
-       0.719,
-       -0.001
-      ]
-     },
-     "sha256": "c0c1b9f1bf1a44d298ed1d96ac0d987b59248a06735d50499882d1ec8000b7ad"
-    }
-   ]
-  },
-  {
-   "id": "audi-a4--new",
-   "kind": "vehicle",
-   "car": "Audi A4",
-   "make": "audi",
-   "model": "A4",
-   "tier": "main",
-   "generation": "new",
-   "years": "2015-2022",
-   "generationSource": "source page: \"Audi A4 B9 2015-2022  \"",
-   "render": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a4--new_hero.jpg",
-   "interiorRender": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/renders/audi-a4--new_inside.jpg",
-   "license_type": "cc-by",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "license_label": "CC Attribution",
-   "license_commercial_use": true,
-   "license_attribution_required": true,
-   "license_share_alike": false,
-   "source_url": "https://sketchfab.com/models/60bb579ccc474effa132342b4f1cab47",
-   "sha256": "c9c4342011cefbad7a22be831eeb6e5b6478dda8cfa13f1d405c5c10c21755c8",
-   "full": {
-    "file": "audi-a4--new.full.glb",
-    "bytes": 30508424,
-    "sha256": "c9c4342011cefbad7a22be831eeb6e5b6478dda8cfa13f1d405c5c10c21755c8"
-   },
-   "attribution": "\"Audi A4 B9 2015-2022\" (https://sketchfab.com/models/60bb579ccc474effa132342b4f1cab47) by szymonpasterczyk, licensed CC Attribution (https://creativecommons.org/licenses/by/4.0/). Modified: re-exported to glTF binary, geometry welded and simplified, textures resized and converted to WebP, meshopt compression (three LOD levels).",
-   "source": {
-    "provider": "Sketchfab",
-    "uid": "60bb579ccc474effa132342b4f1cab47",
-    "url": "https://sketchfab.com/models/60bb579ccc474effa132342b4f1cab47",
-    "author": "szymonpasterczyk",
-    "name": "Audi A4 B9 2015-2022",
-    "bytes": 30508424,
-    "triangles": 748392,
-    "retrievedAt": "2026-12-18"
-   },
-   "lods": [
-    {
-     "level": 0,
-     "file": "audi-a4--new.high.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a4--new.high.glb",
-     "bytes": 7453280,
-     "triangles": 373783,
-     "sourceTriangles": 748392,
-     "primitives": 30,
-     "nodes": [
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_21",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_47",
-       "role": "other"
-      },
-      {
-       "name": "Object_50",
-       "role": "other"
-      },
-      {
-       "name": "Object_51",
-       "role": "other"
-      },
-      {
-       "name": "Object_52",
-       "role": "other"
-      },
-      {
-       "name": "Object_118",
-       "role": "other"
-      },
-      {
-       "name": "Object_119",
-       "role": "other"
-      },
-      {
-       "name": "Object_120",
-       "role": "other"
-      },
-      {
-       "name": "Object_124",
-       "role": "other"
-      },
-      {
-       "name": "Object_125",
-       "role": "other"
-      },
-      {
-       "name": "Object_132",
-       "role": "other"
-      },
-      {
-       "name": "Object_133",
-       "role": "other"
-      },
-      {
-       "name": "Object_148",
-       "role": "other"
-      },
-      {
-       "name": "Object_163",
-       "role": "other"
-      },
-      {
-       "name": "Object_178",
-       "role": "other"
-      },
-      {
-       "name": "Object_183",
-       "role": "other"
-      },
-      {
-       "name": "Object_292",
-       "role": "other"
-      },
-      {
-       "name": "Object_301",
-       "role": "other"
-      },
-      {
-       "name": "Object_307",
-       "role": "other"
-      },
-      {
-       "name": "Object_366",
-       "role": "other"
-      },
-      {
-       "name": "Object_378",
-       "role": "other"
-      },
-      {
-       "name": "Object_401",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -2.25,
-       0,
-       -1.754
-      ],
-      "max": [
-       2.25,
-       4.404,
-       1.754
-      ],
-      "size": [
-       4.5,
-       4.404,
-       3.508
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       2.202,
-       0
-      ]
-     },
-     "sha256": "5541bef80033eb1e8ab97b6340a8c0822a36b207c3862cb3a79698467664de82"
-    },
-    {
-     "level": 1,
-     "file": "audi-a4--new.medium.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a4--new.medium.glb",
-     "bytes": 3088720,
-     "triangles": 113654,
-     "sourceTriangles": 373783,
-     "primitives": 30,
-     "nodes": [
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_21",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_47",
-       "role": "other"
-      },
-      {
-       "name": "Object_50",
-       "role": "other"
-      },
-      {
-       "name": "Object_51",
-       "role": "other"
-      },
-      {
-       "name": "Object_52",
-       "role": "other"
-      },
-      {
-       "name": "Object_118",
-       "role": "other"
-      },
-      {
-       "name": "Object_119",
-       "role": "other"
-      },
-      {
-       "name": "Object_120",
-       "role": "other"
-      },
-      {
-       "name": "Object_124",
-       "role": "other"
-      },
-      {
-       "name": "Object_125",
-       "role": "other"
-      },
-      {
-       "name": "Object_132",
-       "role": "other"
-      },
-      {
-       "name": "Object_133",
-       "role": "other"
-      },
-      {
-       "name": "Object_148",
-       "role": "other"
-      },
-      {
-       "name": "Object_163",
-       "role": "other"
-      },
-      {
-       "name": "Object_178",
-       "role": "other"
-      },
-      {
-       "name": "Object_183",
-       "role": "other"
-      },
-      {
-       "name": "Object_292",
-       "role": "other"
-      },
-      {
-       "name": "Object_301",
-       "role": "other"
-      },
-      {
-       "name": "Object_307",
-       "role": "other"
-      },
-      {
-       "name": "Object_366",
-       "role": "other"
-      },
-      {
-       "name": "Object_378",
-       "role": "other"
-      },
-      {
-       "name": "Object_401",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -2.25,
-       0.001,
-       -1.754
-      ],
-      "max": [
-       2.25,
-       4.404,
-       1.754
-      ],
-      "size": [
-       4.5,
-       4.403,
-       3.508
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0,
-       2.203,
-       0
-      ]
-     },
-     "sha256": "29d9ca03903c2443b228066d6ce468d313e6184a1317b0e7724ef27aed7deb07"
-    },
-    {
-     "level": 2,
-     "file": "audi-a4--new.low.glb",
-     "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a4--new.low.glb",
-     "bytes": 2049244,
-     "triangles": 66617,
-     "sourceTriangles": 113654,
-     "primitives": 29,
-     "nodes": [
-      {
-       "name": "Object_6",
-       "role": "other"
-      },
-      {
-       "name": "Object_7",
-       "role": "other"
-      },
-      {
-       "name": "Object_8",
-       "role": "other"
-      },
-      {
-       "name": "Object_9",
-       "role": "other"
-      },
-      {
-       "name": "Object_10",
-       "role": "other"
-      },
-      {
-       "name": "Object_11",
-       "role": "other"
-      },
-      {
-       "name": "Object_13",
-       "role": "other"
-      },
-      {
-       "name": "Object_21",
-       "role": "other"
-      },
-      {
-       "name": "Object_23",
-       "role": "other"
-      },
-      {
-       "name": "Object_47",
-       "role": "other"
-      },
-      {
-       "name": "Object_50",
-       "role": "other"
-      },
-      {
-       "name": "Object_51",
-       "role": "other"
-      },
-      {
-       "name": "Object_52",
-       "role": "other"
-      },
-      {
-       "name": "Object_118",
-       "role": "other"
-      },
-      {
-       "name": "Object_119",
-       "role": "other"
-      },
-      {
-       "name": "Object_120",
-       "role": "other"
-      },
-      {
-       "name": "Object_124",
-       "role": "other"
-      },
-      {
-       "name": "Object_132",
-       "role": "other"
-      },
-      {
-       "name": "Object_133",
-       "role": "other"
-      },
-      {
-       "name": "Object_148",
-       "role": "other"
-      },
-      {
-       "name": "Object_163",
-       "role": "other"
-      },
-      {
-       "name": "Object_178",
-       "role": "other"
-      },
-      {
-       "name": "Object_183",
-       "role": "other"
-      },
-      {
-       "name": "Object_292",
-       "role": "other"
-      },
-      {
-       "name": "Object_301",
-       "role": "other"
-      },
-      {
-       "name": "Object_307",
-       "role": "other"
-      },
-      {
-       "name": "Object_366",
-       "role": "other"
-      },
-      {
-       "name": "Object_378",
-       "role": "other"
-      },
-      {
-       "name": "Object_401",
-       "role": "other"
-      }
-     ],
-     "bounds": {
-      "min": [
-       -1.973,
-       0,
-       -1.793
-      ],
-      "max": [
-       2.298,
-       4.5,
-       1.793
-      ],
-      "size": [
-       4.272,
-       4.5,
-       3.587
-      ]
-     },
-     "anchors": {
-      "focus": [
-       0.162,
-       2.25,
-       0
-      ]
-     },
-     "sha256": "82ef9db2dba86c9257b3877c38edfec4812c1a7c2ef54b09a7a01dfad0a2ed73"
     }
    ]
   }

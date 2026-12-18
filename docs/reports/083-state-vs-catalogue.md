@@ -58,3 +58,23 @@ Three ways forward, and the owner picks:
 
 Until one of those happens, the two numbers stay different, and any report that quotes one of them
 is quoting half the picture.
+
+## Resolved: the state now says what it means (18 Dec 2026)
+
+The owner took the second option. `data/3d-sourcing/reconcile-status.mjs` defines `accepted`
+as a claim that a file exists, takes the published set from the two files a user can load
+(`apps/web/public/models/asset_manifest.json` and `apps/web/src/data/catalogue-3d.json`), and
+flips any accepted row in neither to `rejected` with a reason and the date it was reconciled.
+
+Applied to the eight rows this report named, so the numbers now agree:
+
+| | before | after |
+| --- | --- | --- |
+| accepted | 109 | 101 |
+| rejected | 148 | 156 |
+| published catalogue | 101 | 101 |
+
+`--check` exits non-zero while a row is out of step, so a pipeline can fail on the drift
+instead of a reader finding it. `--write` applies the flip. The script's formatter reproduces
+the committed `state.json` byte for byte, so the diff is the eight rows and nothing else
+(`44af9051`).

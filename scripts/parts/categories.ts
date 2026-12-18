@@ -30,7 +30,13 @@ export interface CategorySeed {
   /** Always `wikipedia-en`: the article this row was read from. */
   sourceKey: 'wikipedia-en';
   sourceUrl: string;
-  sourceUrlAr: string;
+  /**
+   * The Arabic article, when one exists. `null` means the Arabic name is a display name written
+   * here and marked `nameSource: 'translated'` — never a made-up article title.
+   */
+  sourceUrlAr: string | null;
+  /** Where the Arabic name came from: an article's own title, or a name written for display. */
+  nameSource: 'wikipedia' | 'translated';
   /** What the article says, in this repository's words. */
   note: string;
 }
@@ -500,6 +506,20 @@ const ROWS: readonly Row[] = [
   ['charging-station', 'Charging equipment', 'محطة شحن', 'ev', 'Charging_station', 'محطة_شحن'],
   ['tow-hitch', 'Tow hitches', 'عقدة قطر', 'accessories', 'Tow_hitch', 'عقدة_قطر'],
   ['winch', 'Winches', 'ملفاف', 'accessories', 'Winch', 'ملفاف'],
+  // The four brake parts order 068 §4.2.2 asks for. Three of them have no Arabic Wikipedia
+  // article, so their Arabic name is a display name written here and marked as such; the
+  // English article behind each row is real, and for the hose the note says what it covers.
+  ['brake-caliper', 'Brake calipers', 'ملقط الفرامل', 'brakes', 'Brake_caliper', null],
+  ['brake-hose', 'Brake hoses', 'خرطوم الفرامل', 'brakes', 'Brake_line', null],
+  [
+    'brake-master-cylinder',
+    'Brake master cylinders',
+    'مضخة الفرامل',
+    'brakes',
+    'Master_cylinder',
+    'مضخة_الفرامل',
+  ],
+  ['brake-booster', 'Brake boosters', 'معزز الفرامل', 'brakes', 'Vacuum_servo', null],
 ];
 
 const wiki = (slug: string): string => `https://en.wikipedia.org/wiki/${slug}`;
@@ -512,7 +532,10 @@ export const CATEGORIES: readonly CategorySeed[] = ROWS.map(
     parent,
     sourceKey: 'wikipedia-en' as const,
     sourceUrl: wiki(enSlug),
-    sourceUrlAr: `https://ar.wikipedia.org/wiki/${arSlug}`,
-    note: `The article "${enSlug.replace(/_/g, ' ')}" defines this part and what it belongs to; the Arabic title is the article's own. No page text is copied.`,
+    sourceUrlAr: arSlug ? `https://ar.wikipedia.org/wiki/${arSlug}` : null,
+    nameSource: arSlug ? ('wikipedia' as const) : ('translated' as const),
+    note: arSlug
+      ? `The article "${enSlug.replace(/_/g, ' ')}" defines this part and what it belongs to; the Arabic title is the article's own. No page text is copied.`
+      : `The article "${enSlug.replace(/_/g, ' ')}" defines this part and what it belongs to. No Arabic Wikipedia article covers it, so the Arabic name is a display name written here, not a source. No page text is copied.`,
   }),
 );

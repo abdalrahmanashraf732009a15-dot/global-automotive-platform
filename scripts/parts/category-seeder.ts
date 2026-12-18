@@ -15,7 +15,7 @@
 import { CATEGORIES, PARENTS, SOURCE_FETCHED_AT, type CategorySeed } from './categories.js';
 import { SOURCE_KEYS, connect, ensureSource, type DbClient } from './provenance.js';
 
-export const EXPECTED_CATEGORIES = 100;
+export const EXPECTED_CATEGORIES = 104;
 export const EXPECTED_PARENTS = 22;
 
 export interface CategoryRow {
@@ -25,7 +25,8 @@ export interface CategoryRow {
   parent: string;
   sourceKey: string;
   sourceUrl: string;
-  sourceUrlAr: string;
+  sourceUrlAr: string | null;
+  nameSource: 'wikipedia' | 'translated';
   note: string;
 }
 
@@ -61,8 +62,20 @@ export function validateCategories(
     if (!/^https:\/\/en\.wikipedia\.org\/wiki\/[^ ]+$/.test(row.sourceUrl)) {
       errors.push(`${row.code}: source must be an English Wikipedia article, got ${row.sourceUrl}`);
     }
-    if (!/^https:\/\/ar\.wikipedia\.org\/wiki\/[^ ]+$/.test(row.sourceUrlAr)) {
-      errors.push(`${row.code}: Arabic source must be an Arabic Wikipedia article`);
+    // An Arabic article is optional: what is required is one real English article, a display
+    // name in both languages, and an honest label on where the Arabic name came from. A row may
+    // not claim an Arabic article that does not exist, and may not call a written name an article.
+    if (row.sourceUrlAr === null) {
+      if (row.nameSource !== 'translated') {
+        errors.push(`${row.code}: no Arabic article, so the Arabic name must be marked translated`);
+      }
+    } else {
+      if (!/^https:\/\/ar\.wikipedia\.org\/wiki\/[^ ]+$/.test(row.sourceUrlAr)) {
+        errors.push(`${row.code}: Arabic source must be an Arabic Wikipedia article`);
+      }
+      if (row.nameSource !== 'wikipedia') {
+        errors.push(`${row.code}: names an Arabic article, so its name must be marked wikipedia`);
+      }
     }
     if (row.note.trim().length < 20) errors.push(`${row.code}: note is too short to be evidence`);
   }

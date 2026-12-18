@@ -28,6 +28,16 @@ ROOT = Path(__file__).resolve().parents[2]
 # changes the data and updates the file with it.
 EPOCH_FILE = Path(__file__).resolve().parents[2] / "docs" / "reports" / "epoch.txt"
 
+def evidence_text(cell):
+    """What goes in the export's evidence column: the quoted line, or the anchor's kind."""
+    evidence = cell.get("evidence")
+    if isinstance(evidence, dict):
+        kind = evidence.get("kind", "anchor")
+        line = evidence.get("line")
+        return f"{kind} {line}" if line else kind
+    return evidence or ""
+
+
 
 def build_epoch() -> int:
     """The timestamp the export stamps into the workbook (order 023 B.1).
@@ -117,7 +127,7 @@ with open(out / "dataset-fields.csv", "w", newline="", encoding="utf-8-sig") as 
             for k in FIELDS:
                 f = v["fields"].get(k)
                 if f:
-                    w.writerow([m["make"], m["model"], m["market"], v["name"], k, f["value"], f.get("unit", ""), f["source_url"], f["retrieved_at"], f["evidence"]])
+                    w.writerow([m["make"], m["model"], m["market"], v["name"], k, f["value"], f.get("unit", ""), f["source_url"], f["retrieved_at"], evidence_text(f)])
 
 # 3. one row per variant, one column per field; a blank cell means NOT published on the source page
 with open(out / "dataset-variants.csv", "w", newline="", encoding="utf-8-sig") as fh:
@@ -275,7 +285,7 @@ try:
     ]
     sheet("Variants", ["make", "model", "market", "variant", "source_url", "retrieved_at"] + FIELDS, vrows, {"variant": 40, "source_url": 60})
     frows = [
-        [m["make"], m["model"], m["market"], v["name"], k, v["fields"][k]["value"], v["fields"][k].get("unit", ""), v["fields"][k]["source_url"], v["fields"][k]["retrieved_at"], v["fields"][k]["evidence"]]
+        [m["make"], m["model"], m["market"], v["name"], k, v["fields"][k]["value"], v["fields"][k].get("unit", ""), v["fields"][k]["source_url"], v["fields"][k]["retrieved_at"], evidence_text(v["fields"][k])]
         for m in models
         for v in m["variants"]
         for k in FIELDS

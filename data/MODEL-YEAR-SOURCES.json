@@ -19,12 +19,18 @@
     },
     "nissan/Kicks": {
       "model_year": 2025,
-      "evidence": "# All-New Kicks 2025 prices & specs",
+      "evidence": {
+        "kind": "title",
+        "line": null
+      },
       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html"
     },
     "nissan/Patrol": {
       "model_year": 2026,
-      "evidence": "# All-New Patrol 2026 prices & specs",
+      "evidence": {
+        "kind": "title",
+        "line": null
+      },
       "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html"
     },
     "toyota/Camry": {

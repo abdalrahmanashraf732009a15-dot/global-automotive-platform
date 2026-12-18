@@ -90,7 +90,7 @@ class Variant:
             "value": value,
             "source_url": self.url,
             "retrieved_at": RETRIEVED_AT,
-            "evidence": norm(evidence),
+            "evidence": norm(evidence) if isinstance(evidence, str) else evidence,
         }
         if unit:
             entry["unit"] = unit

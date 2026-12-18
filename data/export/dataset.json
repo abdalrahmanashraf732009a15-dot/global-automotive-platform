@@ -4861,7 +4861,10 @@
               "value": 2025,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
               "retrieved_at": "2026-12-04",
-              "evidence": "# All-New Kicks 2025 prices & specs"
+              "evidence": {
+                "kind": "title",
+                "line": null
+              }
             },
             "transmission_code": {
               "value": "cvt",
@@ -4919,7 +4922,24 @@
               "dimensions"
             ],
             "identity_wildcard": [],
-            "conflicting_fields": [],
+            "conflicting_fields": [
+              {
+                "field": "price_min",
+                "kept_value": 89599,
+                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+                "dropped_value": 111399,
+                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+                "dropped_row": "SL"
+              },
+              {
+                "field": "price_max",
+                "kept_value": 89599,
+                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+                "dropped_value": 111399,
+                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+                "dropped_row": "SL"
+              }
+            ],
             "trims": ["S", "SL", "SV+"]
           },
           "spec_completeness": {
@@ -5100,7 +5120,10 @@
               "value": 2026,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-04",
-              "evidence": "# All-New Patrol 2026 prices & specs"
+              "evidence": {
+                "kind": "title",
+                "line": null
+              }
             },
             "transmission_code": {
               "value": "at",
@@ -5156,7 +5179,24 @@
               "dimensions"
             ],
             "identity_wildcard": [],
-            "conflicting_fields": [],
+            "conflicting_fields": [
+              {
+                "field": "price_min",
+                "kept_value": 270999,
+                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+                "dropped_value": 316999,
+                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+                "dropped_row": "SE TITANIUM | SE TITANIUM +"
+              },
+              {
+                "field": "price_max",
+                "kept_value": 270999,
+                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+                "dropped_value": 316999,
+                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+                "dropped_row": "SE TITANIUM | SE TITANIUM +"
+              }
+            ],
             "trims": ["SE T2", "SE TITANIUM", "SE TITANIUM +"]
           },
           "spec_completeness": {
@@ -5312,7 +5352,10 @@
               "value": 2026,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-04",
-              "evidence": "# All-New Patrol 2026 prices & specs"
+              "evidence": {
+                "kind": "title",
+                "line": null
+              }
             },
             "transmission_code": {
               "value": "at",
@@ -5507,7 +5550,10 @@
               "value": 2026,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-04",
-              "evidence": "# All-New Patrol 2026 prices & specs"
+              "evidence": {
+                "kind": "title",
+                "line": null
+              }
             },
             "transmission_code": {
               "value": "at",
@@ -5565,7 +5611,24 @@
               "dimensions"
             ],
             "identity_wildcard": [],
-            "conflicting_fields": [],
+            "conflicting_fields": [
+              {
+                "field": "price_min",
+                "kept_value": 307999,
+                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+                "dropped_value": 422999,
+                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+                "dropped_row": "LE PLATINUM CITY"
+              },
+              {
+                "field": "price_max",
+                "kept_value": 307999,
+                "kept_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+                "dropped_value": 422999,
+                "dropped_source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+                "dropped_row": "LE PLATINUM CITY"
+              }
+            ],
             "trims": ["LE PLATINUM CITY", "LE T1", "LE T2", "LE TITANIUM", "PRO-4X"]
           },
           "spec_completeness": {
@@ -5721,7 +5784,10 @@
               "value": 2026,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-04",
-              "evidence": "# All-New Patrol 2026 prices & specs"
+              "evidence": {
+                "kind": "title",
+                "line": null
+              }
             },
             "transmission_code": {
               "value": "at",
@@ -5916,7 +5982,10 @@
               "value": 2026,
               "source_url": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
               "retrieved_at": "2026-12-04",
-              "evidence": "# All-New Patrol 2026 prices & specs"
+              "evidence": {
+                "kind": "title",
+                "line": null
+              }
             },
             "transmission_code": {
               "value": "at",
@@ -6524,7 +6593,24 @@
               "dimensions"
             ],
             "identity_wildcard": [],
-            "conflicting_fields": [],
+            "conflicting_fields": [
+              {
+                "field": "price_min",
+                "kept_value": 820000,
+                "kept_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+                "dropped_value": 898000,
+                "dropped_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+                "dropped_row": "SUNNY Super Saloon"
+              },
+              {
+                "field": "price_max",
+                "kept_value": 820000,
+                "kept_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+                "dropped_value": 898000,
+                "dropped_source": "https://en.nissan.com.eg/vehicles/new/sunny/versions-and-specs.html",
+                "dropped_row": "SUNNY Super Saloon"
+              }
+            ],
             "trims": ["SUNNY Base AT", "SUNNY Mid", "SUNNY Super Saloon"]
           },
           "spec_completeness": {

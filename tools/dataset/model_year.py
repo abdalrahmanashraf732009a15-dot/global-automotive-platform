@@ -17,6 +17,15 @@ SRC = ROOT / "data" / "MODEL-YEAR-SOURCES.json"
 CHECKED_AT = "2026-12-04"
 
 
+def anchor_text(evidence):
+    """The page text, or the anchor when the evidence is a locator rather than a quote."""
+    if isinstance(evidence, dict):
+        kind = evidence.get("kind", "anchor")
+        line = evidence.get("line")
+        return f"{kind} {line}" if line else kind
+    return evidence
+
+
 def main():
     src = json.loads(SRC.read_text(encoding="utf-8"))
     published, missing = src["published"], src["not_published"]
@@ -37,7 +46,7 @@ def main():
                 if "model_year" in v.get("unavailable", []):
                     v["unavailable"].remove("model_year")
                 rows_published += 1
-            report.append(f"- {key}: {p['model_year']} (evidence: {p['evidence']})")
+            report.append(f"- {key}: {p['model_year']} (evidence: {anchor_text(p['evidence'])})")
         elif key in missing:
             m = missing[key]
             reason = m["reason"]

@@ -230,6 +230,15 @@ export function parseWear(text: string): WearParse {
   let platform: string | null = null;
   let modelYearFrom: number | null = null;
   let modelYearTo: number | null = null;
+  // ATE prints the number once, on the first engine row of a group; the rows under it
+  // carry the same application, so a number on a line of its own takes the dates and
+  // the variant of the engine row above it rather than falling back to the series year.
+  let lastEngine: {
+    variant: string | null;
+    kw: number | null;
+    from: number | null;
+    to: number | null;
+  } = { variant: null, kw: null, from: null, to: null };
 
   pages.forEach((page, index) => {
     const printedPage = index + ATE_WEAR_PARTS.pageOffset;
@@ -238,6 +247,16 @@ export function parseWear(text: string): WearParse {
       printedPage > ATE_WEAR_PARTS.applicationsTo
     )
       return;
+    const pageYear = new Map<string, number>();
+    for (const raw of page.split('\n')) {
+      const line = raw.replace(/\s+$/, '');
+      const date = ROW_DATES.exec(line);
+      if (!date || !monthOk(date[1]!)) continue;
+      for (const match of line.matchAll(ARTICLE)) {
+        const year = twoDigitsToYear(date[2]!);
+        if (!pageYear.has(match[1]!)) pageYear.set(match[1]!, year);
+      }
+    }
     for (const raw of page.split('\n')) {
       const line = raw.replace(/\s+$/, '');
       if (!line.trim()) continue;
@@ -279,6 +298,7 @@ export function parseWear(text: string): WearParse {
             .trim() || null;
         modelYearFrom = twoDigitsToYear(years[1]!);
         modelYearTo = years[2] ? twoDigitsToYear(years[2]) : null;
+        lastEngine = { variant: null, kw: null, from: null, to: null };
         headers += 1;
         continue;
       }
@@ -294,6 +314,18 @@ export function parseWear(text: string): WearParse {
       }
       const engine = ENGINE.exec(line);
       const dates = ROW_DATES.exec(line);
+      if (engine || dates)
+        lastEngine = {
+          variant: engine ? engine[1]!.trim() : lastEngine.variant,
+          kw: engine ? Number(engine[2]) : lastEngine.kw,
+          from:
+            dates && monthOk(dates[1]!)
+              ? twoDigitsToYear(dates[2]!)
+              : dates
+                ? lastEngine.from
+                : lastEngine.from,
+          to: dates && dates[4] && monthOk(dates[3]!) ? twoDigitsToYear(dates[4]) : lastEngine.to,
+        };
       rows.push({
         printedPage,
         brand,
@@ -301,10 +333,11 @@ export function parseWear(text: string): WearParse {
         platform,
         modelYearFrom,
         modelYearTo,
-        engineVariant: engine ? engine[1]!.trim() : null,
-        kw: engine ? Number(engine[2]) : null,
-        engineYearFrom: dates && monthOk(dates[1]!) ? twoDigitsToYear(dates[2]!) : null,
-        engineYearTo: dates && dates[4] && monthOk(dates[3]!) ? twoDigitsToYear(dates[4]) : null,
+        engineVariant: engine ? engine[1]!.trim() : lastEngine.variant,
+        kw: engine ? Number(engine[2]) : lastEngine.kw,
+        engineYearFrom: dates && monthOk(dates[1]!) ? twoDigitsToYear(dates[2]!) : lastEngine.from,
+        engineYearTo:
+          dates && dates[4] && monthOk(dates[3]!) ? twoDigitsToYear(dates[4]) : lastEngine.to,
         parts: found.filter(
           (part, at) => found.findIndex((other) => other.article === part.article) === at,
         ),
@@ -395,6 +428,7 @@ export function wearClaims(rows: readonly WearRow[]): FeedClaim[] {
     }
   }
   const built = [...claims.values()].map(({ row, year, part, family }) => {
+    const dated = row.engineYearFrom !== null;
     const engineUntil = row.engineYearTo ? String(row.engineYearTo) : 'the row prints no end year';
     const seriesUntil = row.modelYearTo
       ? String(row.modelYearTo)
@@ -408,7 +442,10 @@ export function wearClaims(rows: readonly WearRow[]): FeedClaim[] {
       model: row.model,
       modelYear: year,
       note:
-        `Application: ${englishOfFamily(family)}, ${engine}, fitted model year ${year} to ${engineUntil}` +
+        `Application: ${englishOfFamily(family)}, ${engine}, ` +
+        (dated
+          ? `fitted model year ${year} to ${engineUntil}`
+          : `the row prints no date, so this claim is dated by the model series start, ${year}`) +
         `, the model series ${row.modelYearFrom} to ${seriesUntil}` +
         `${row.platform ? `, platform ${row.platform}` : ''}. ` +
         `Read from the ${ATE_WEAR_PARTS.title}, printed page ${row.printedPage}.`,

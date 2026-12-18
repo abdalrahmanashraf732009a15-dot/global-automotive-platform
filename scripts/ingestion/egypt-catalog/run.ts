@@ -16,7 +16,10 @@
  * Those brands get one source per model page, so a row cites the page its own name is on.
  *
  * What it writes:
- *   data/egypt/snapshots/<source-id>.txt          the page text, with url, date and route
+ *   $EGYPT_SNAPSHOT_ARCHIVE/<source-id>.txt       the page text, with url, date and route.
+ *                                                 Outside the repository on purpose (order 066):
+ *                                                 the tree keeps the manifest and the line
+ *                                                 numbers, never the page itself.
  *   .cache/egypt-catalog/candidates/<brand>.json  every candidate name, with its evidence line
  *   .cache/egypt-catalog/run.json                 one row per page: read, refused, or failed
  *
@@ -126,7 +129,15 @@ export async function run(): Promise<BrandRun[]> {
   const results: BrandRun[] = [];
   const robotsCache = new Map<string, { text: string | null; error?: string }>();
   mkdirSync(join(CACHE, 'candidates'), { recursive: true });
-  mkdirSync(join(DATA, 'snapshots'), { recursive: true });
+  const archive = process.env.EGYPT_SNAPSHOT_ARCHIVE;
+  if (!archive) {
+    console.error(
+      'run: set EGYPT_SNAPSHOT_ARCHIVE to a directory outside this repository. Page text does ' +
+        'not go in the tree (order 066); the manifest and the line numbers are what it keeps.',
+    );
+    process.exit(1);
+  }
+  mkdirSync(archive, { recursive: true });
 
   for (const brand of brandsToRun()) {
     const targets = targetsOf(brand);
@@ -237,7 +248,7 @@ export async function run(): Promise<BrandRun[]> {
       }
 
       writeSnapshot(
-        join(DATA, 'snapshots', `${target.sourceId}.txt`),
+        join(archive, `${target.sourceId}.txt`),
         snapshotText({ url: target.url, retrievedAt: RETRIEVED_AT, title, transport, text }),
       );
       pageRuns.push({
@@ -314,9 +325,7 @@ async function main(): Promise<void> {
       `${results.filter((r) => r.outcome === 'failed').length} failed, ` +
       `${results.filter((r) => r.outcome === 'not-attempted').length} with no page`,
   );
-  console.log(
-    `snapshots: ${readdirSync(join(DATA, 'snapshots')).length} files in data/egypt/snapshots`,
-  );
+  console.log(`snapshots: ${readdirSync(archive).length} files in ${archive} (outside the tree)`);
 }
 
 if (process.argv[1] && process.argv[1].endsWith('run.ts')) {

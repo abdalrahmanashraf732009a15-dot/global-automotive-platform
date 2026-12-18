@@ -1,7 +1,6 @@
 import type { Logger } from 'pino';
 import { ErrorTracker, parseDsn, parseFrames } from './error-tracker';
 import { MetricsRegistry } from './metrics.registry';
-import { newTraceIds } from './trace-context';
 
 const DSN = 'https://publickey123@errors.example.test/42';
 
@@ -77,7 +76,15 @@ describe('ErrorTracker', () => {
   it('sends a scrubbed Sentry envelope when a DSN is configured', async () => {
     const fetchImpl = jest.fn().mockResolvedValue({ ok: true, status: 200 });
     const { instance, metrics } = tracker(DSN, fetchImpl as unknown as typeof fetch);
-    const trace = newTraceIds('req-9');
+    // Fixed ids on purpose: a random 16-char span id that comes out all digits
+    // is indistinguishable from a card number, so the PII scrubber masks it
+    // (pii.ts card pattern) and this assertion flaked roughly once in 1900 runs.
+    const trace = {
+      requestId: 'req-9',
+      traceId: 'a3f1c9d2e4b57860f1a2c3d4e5b67890',
+      spanId: 'b4d19f2c6a8e5301',
+      continued: false,
+    };
     instance.capture(new Error('no row for ali@example.com'), {
       source: 'http_5xx',
       requestId: 'req-9',

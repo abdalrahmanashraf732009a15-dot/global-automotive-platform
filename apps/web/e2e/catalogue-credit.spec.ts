@@ -17,9 +17,10 @@ import { join } from 'node:path';
  * The full-page screenshot is uploaded as an artifact, so the reviewer sees the rendered
  * page rather than a claim about it.
  *
- * The count is deliberately not pinned: order 083 may drop the flat rows, and a test that
- * fails when a model is withdrawn would report a licence bug that is not there. What must
- * hold is the one-to-one between cards and credits.
+ * The count is read from the catalogue, not written here: order 083 may drop the flat rows
+ * and the owner may restore the exterior ones, and a test that fails when the data changes
+ * would report a licence bug that is not there. What must hold is the one-to-one between
+ * cards and credits, and that the page shows every model the catalogue publishes.
  */
 
 const SHOTS = '../../docs/evidence/083';
@@ -61,9 +62,12 @@ test.describe('catalogue-3d: the credit and the model files', () => {
       await expect(cards.first()).toBeVisible();
       const count = await cards.count();
       console.log(`${locale}: ${count} cards on the page`);
-      /* A floor, not a target: the catalogue may lose models to order 083's flat-row
-         decision, and a smaller catalogue is not a failure. */
-      expect(count).toBeGreaterThanOrEqual(60);
+      /* The number is not hand-written here on purpose: it is whatever the published
+         catalogue holds, so a model the gate withdraws or the owner restores changes the
+         data and not this test. The floor keeps the check meaningful if the catalogue ever
+         empties, which would otherwise pass as "zero cards, zero credits, all consistent". */
+      expect(count).toBe(CATALOGUE.length);
+      expect(count).toBeGreaterThanOrEqual(1);
 
       const credits = page.locator('[data-model-credit]');
       await expect(credits.first()).toBeVisible();

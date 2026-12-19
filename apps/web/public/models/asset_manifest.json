@@ -3307,6 +3307,9 @@
     {
       "id": "jeep-wrangler--gen3",
       "kind": "vehicle",
+      "rotationFix": {
+        "z": 90
+      },
       "lods": [
         {
           "level": 0,
@@ -3632,10 +3635,7 @@
           }
         }
       ],
-      "studioTier": "full",
-      "rotationFix": {
-        "z": 90
-      }
+      "studioTier": "full"
     },
     {
       "id": "proton-saga--old",

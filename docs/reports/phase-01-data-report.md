@@ -177,6 +177,23 @@ state.json is in step with the published catalogue (21 ids); 57 accepted model(s
 57 accepted models are **held out**, not missing: each one is named in `publish-set.json` with
 the reason it is not published.
 
+## Two generated files the CI caught
+
+The first CI run on this branch was red twice, both times in files this work touches:
+
+- **`asset_manifest.json` was not its generator's output.** `build-catalogue-3d.mjs` wrote it
+  with `rotationFix` after `studioTier`; `gen-asset-manifest.mjs` writes it before `lods`.
+  Two writers for one generated file is the whole bug, so the builder no longer writes it:
+  `gen-asset-manifest.mjs` owns that file, derives the catalogue entries from
+  `catalogue-3d.json`, and its `--check` is what CI runs. Regenerated, and `--check` passes.
+- **The e2e credit spec asked for 60 cards and the catalogue serves 15.** The count is no
+  longer written in the test: it reads `catalogue-3d.json` and asserts the page shows exactly
+  that many cards, with a floor of 1 so an empty catalogue cannot pass as "zero cards, zero
+  credits, all consistent". A model the gate withdraws or the owner restores changes the data,
+  not the test.
+- `docs/licenses/3d-models.json` is generated from the catalogue too and had to be
+  regenerated: 15 catalogue models, 101 preserved records, `--check` clean.
+
 ## What is open
 
 1. **The catalogue now publishes 15 models, not 70.** The gate requires an interior and only 15

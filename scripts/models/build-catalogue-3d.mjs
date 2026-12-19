@@ -29,13 +29,11 @@ const MANIFEST = `${ROOT}data/3d-sourcing/catalogue-manifest.json`;
 const ROWS = `${ROOT}data/3d-sourcing/gate-rows.json`;
 const PUBLISH = `${ROOT}data/3d-sourcing/publish-set.json`;
 const CATALOGUE = `${ROOT}apps/web/src/data/catalogue-3d.json`;
-const ASSETS = `${ROOT}apps/web/public/models/asset_manifest.json`;
 
 const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8'));
 const gate = JSON.parse(readFileSync(ROWS, 'utf8'));
 const publish = JSON.parse(readFileSync(PUBLISH, 'utf8'));
 const committed = JSON.parse(readFileSync(CATALOGUE, 'utf8'));
-const committedAssets = JSON.parse(readFileSync(ASSETS, 'utf8'));
 
 const problems = [];
 const byId = new Map(manifest.assets.map((a) => [a.id, a]));
@@ -134,65 +132,24 @@ const catalogue = {
 };
 
 /* ------------------------------------------------------------------ asset_manifest.json */
-/* The studio's manifest is geometry only. The six local demo assets are not catalogue
-   models and are not in the sourcing manifest, so they are carried over from the committed
-   file as they are. */
-const localIds = publish.localAssets ?? [];
-const local = localIds.map((id) => {
-  const entry = committedAssets.assets.find((a) => a.id === id);
-  if (!entry) throw new Error(`${id}: a local asset is listed but not in the committed manifest`);
-  return entry;
-});
-
-/* The studio manifest carries geometry and a location, not the catalogue's provenance:
-   the committed shape is one `file` per LOD holding the absolute URL, with no `url` beside
-   it and no hash. Reproduced here so a rebuild is a data diff, not a reshuffle. */
-const studioLods = (lods) =>
-  lods.map((lod) => ({
-    level: lod.level,
-    file: lod.url ?? lod.file,
-    bytes: lod.bytes,
-    triangles: lod.triangles,
-    primitives: lod.primitives,
-    nodes: lod.nodes,
-    bounds: lod.bounds,
-    anchors: lod.anchors,
-  }));
-
-const studioAssets = assets.map((asset) => {
-  const entry = { id: asset.id, kind: asset.kind, lods: studioLods(asset.lods) };
-  if (asset.studioTier) entry.studioTier = asset.studioTier;
-  /* The rotation correction is data about the file, and the studio reads it from this
-     manifest. It used to live only in the catalogue copy, so the one model that needs it
-     was shown on its side. */
-  if (asset.rotationFix) entry.rotationFix = asset.rotationFix;
-  return entry;
-});
-
-const studioManifest = {
-  schemaVersion: committedAssets.schemaVersion ?? 1,
-  units: committedAssets.units ?? 'metres',
-  coordinateSystem: committedAssets.coordinateSystem,
-  notes: committedAssets.notes,
-  /* The committed file lists the local demo assets first; keep that order so a rebuild is a
-     data diff and not a reordering. */
-  assets: [...local, ...studioAssets],
-};
+/* This builder does not write the studio manifest. `apps/web/scripts/gen-asset-manifest.mjs`
+   owns that file: it derives the catalogue entries from this one, recomputes the local demo
+   assets from the GLB files in public/models, and its `--check` is what CI runs. Two writers
+   for one generated file is how the committed copy drifted from its generator once already
+   (the rotationFix key landed after studioTier instead of before lods), so there is one. */
+const STUDIO_MANIFEST_NEXT = 'node apps/web/scripts/gen-asset-manifest.mjs';
 
 const format = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const catalogueText = format(catalogue);
-const assetsText = format(studioManifest);
 
 if (check) {
   /* Compared as data, not as text: the committed files are formatted by prettier, and a
-     formatting difference is not a content difference. `prettier --check` owns that one. */
-  const same = (path, value) =>
-    JSON.stringify(JSON.parse(readFileSync(path, 'utf8'))) === JSON.stringify(value);
-  const drift = [];
-  if (!same(CATALOGUE, catalogue)) drift.push(CATALOGUE);
-  if (!same(ASSETS, studioManifest)) drift.push(ASSETS);
-  if (drift.length > 0) {
-    console.error(`catalogue files are not what their sources produce:\n  ${drift.join('\n  ')}`);
+     formatting difference is not a content difference. `prettier --check` owns that one.
+     The studio manifest has its own check, `gen-asset-manifest.mjs --check`. */
+  const same =
+    JSON.stringify(JSON.parse(readFileSync(CATALOGUE, 'utf8'))) === JSON.stringify(catalogue);
+  if (!same) {
+    console.error(`catalogue-3d.json is not what its sources produce: ${CATALOGUE}`);
     process.exit(1);
   }
   console.log(`in sync: ${assets.length} published models`);
@@ -200,7 +157,6 @@ if (check) {
 }
 
 writeFileSync(CATALOGUE, catalogueText);
-writeFileSync(ASSETS, assetsText);
 console.log(
   JSON.stringify(
     {
@@ -209,8 +165,7 @@ console.log(
       excluded: excluded.length,
       flat: flat.length,
       readmittedPendingGate: pending.length,
-      studioAssets: studioManifest.assets.length,
-      next: 'npx prettier --write apps/web/src/data/catalogue-3d.json apps/web/public/models/asset_manifest.json',
+      next: `npx prettier --write apps/web/src/data/catalogue-3d.json && ${STUDIO_MANIFEST_NEXT}`,
     },
     null,
     2,

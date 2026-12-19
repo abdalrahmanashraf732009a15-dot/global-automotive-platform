@@ -1,0 +1,437 @@
+{
+  "total": 100,
+  "placeholders": 0,
+  "incomplete": 38,
+  "complete": 62,
+  "coverage": {
+    "address": 98,
+    "phone": 92,
+    "city": 99,
+    "openingHours": 66
+  },
+  "arabic": {
+    "nameAr": 60,
+    "cityAr": 97,
+    "both": 58,
+    "nameArSourced": 9,
+    "cityArSourced": 97,
+    "nameArNeedsReview": 40
+  },
+  "hoursByScope": {
+    "service": 17,
+    "branch": 49
+  },
+  "multiBrand": 17,
+  "brands": {
+    "Toyota": 18,
+    "Kia": 19,
+    "BMW": 7,
+    "Mitsubishi": 7,
+    "Renault": 21,
+    "Chery": 18,
+    "Mazda": 3,
+    "Changan": 5,
+    "Hyundai": 13,
+    "Haval": 5,
+    "Ford": 8,
+    "Opel": 4,
+    "Honda": 2
+  },
+  "primaryByType": {
+    "official_dealer": 100
+  },
+  "evidencePagesByType": {
+    "official_dealer": 17,
+    "google_maps": 3,
+    "operator_site": 1
+  },
+  "sources": [
+    {
+      "title": "Toyota Egypt locator feed",
+      "url": "https://toyota.com.eg/en/api/v1/locations/?per_page=-1",
+      "type": "official_dealer",
+      "locatorUrl": "https://toyota.com.eg/en/locations",
+      "primary": 18,
+      "citedBy": 18
+    },
+    {
+      "title": "Kia Egypt service locator page 3",
+      "url": "https://www.kia.com.eg/dealers?category=3&page=3",
+      "type": "official_dealer",
+      "primary": 9,
+      "citedBy": 9
+    },
+    {
+      "title": "Kia Egypt dealer locator",
+      "url": "https://www.kia.com.eg/dealers",
+      "type": "official_dealer",
+      "primary": 0,
+      "citedBy": 11
+    },
+    {
+      "title": "BMW Egypt dealer locator",
+      "url": "https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html",
+      "type": "official_dealer",
+      "primary": 7,
+      "citedBy": 7
+    },
+    {
+      "title": "Mitsubishi Egypt dealer locator",
+      "url": "https://www.mitsubishimotors-eg.com/en/buy/dealer-locator",
+      "type": "official_dealer",
+      "primary": 6,
+      "citedBy": 7
+    },
+    {
+      "title": "Kia Egypt service locator page 1",
+      "url": "https://www.kia.com.eg/dealers?category=3",
+      "type": "official_dealer",
+      "primary": 4,
+      "citedBy": 5
+    },
+    {
+      "title": "Kia Egypt’s linked Mokattam Google Maps listing",
+      "url": "https://maps.app.goo.gl/ZQtJDstjQZrFxJAf9?g_st=ic",
+      "type": "google_maps",
+      "primary": 0,
+      "citedBy": 1
+    },
+    {
+      "title": "Kia Egypt service locator page 1 (Arabic)",
+      "url": "https://www.kia.com.eg/ar/dealers?category=3",
+      "type": "official_dealer",
+      "primary": 0,
+      "citedBy": 1
+    },
+    {
+      "title": "Kia Egypt service locator page 2",
+      "url": "https://www.kia.com.eg/dealers?category=3&page=2",
+      "type": "official_dealer",
+      "primary": 4,
+      "citedBy": 5
+    },
+    {
+      "title": "Kia Egypt’s linked Sheraton Google Maps listing",
+      "url": "https://maps.app.goo.gl/jA6qR9X5YoMaRwDr7?g_st=iw",
+      "type": "google_maps",
+      "primary": 0,
+      "citedBy": 1
+    },
+    {
+      "title": "Kia Egypt’s linked Madinaty Google Maps listing",
+      "url": "https://maps.app.goo.gl/bDAxmzKx1mw2xzaKA?g_st=iw",
+      "type": "google_maps",
+      "primary": 0,
+      "citedBy": 1
+    },
+    {
+      "title": "Chery Egypt dealer locator",
+      "url": "https://www.chery-eg.com/en/find_us",
+      "type": "official_dealer",
+      "primary": 18,
+      "citedBy": 18
+    },
+    {
+      "title": "GB Auto passenger cars after-sales locator",
+      "url": "https://www.gb-auto.com/en/after_sales/",
+      "type": "official_dealer",
+      "primary": 0,
+      "citedBy": 17
+    },
+    {
+      "title": "Toyota Egypt Alamein seasonal service notice (2024)",
+      "url": "https://toyota.com.eg/en/newsroom/single/your-service-in-sahel-by-toyota-egypt-in-chillout-station-in-alamein",
+      "type": "official_dealer",
+      "primary": 0,
+      "citedBy": 1
+    },
+    {
+      "title": "Renault Egypt EIM public locator feed",
+      "url": "https://rsidealerlocator.makolab.pl/service/dealers.svc/dealers/eg",
+      "type": "official_dealer",
+      "locatorUrl": "https://www.renault.com.eg/RenaultNetwork.html",
+      "primary": 20,
+      "citedBy": 20
+    },
+    {
+      "title": "Renault Egypt EIM locator service definitions",
+      "url": "https://rsidealerlocator.makolab.pl/service/dealers.svc/services/eg",
+      "type": "official_dealer",
+      "locatorUrl": "https://www.renault.com.eg/RenaultNetwork.html",
+      "primary": 0,
+      "citedBy": 20
+    },
+    {
+      "title": "French Motors Service branch hours",
+      "url": "https://www.frenchmotors.org/",
+      "type": "operator_site",
+      "primary": 0,
+      "citedBy": 2
+    },
+    {
+      "title": "Ford Egypt / Auto Jameel branches",
+      "url": "https://www.fordegypt.com/branches",
+      "type": "official_dealer",
+      "primary": 8,
+      "citedBy": 8
+    },
+    {
+      "title": "Opel Egypt dealer locator",
+      "url": "https://www.opelegypt.net/en/tools/opel-locate-dealer.html",
+      "type": "official_dealer",
+      "primary": 4,
+      "citedBy": 4
+    },
+    {
+      "title": "Opel Egypt contact",
+      "url": "https://www.opelegypt.net/en/tools/contact.html",
+      "type": "official_dealer",
+      "primary": 0,
+      "citedBy": 4
+    },
+    {
+      "title": "Honda Egypt locations",
+      "url": "https://hondaegypt.com.eg/locations",
+      "type": "official_dealer",
+      "primary": 2,
+      "citedBy": 2
+    }
+  ],
+  "missing": [
+    {
+      "name": "Toyota Egypt Care Center - El Abaseya",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a regular schedule; the inherited note recorded an untimed day only."
+      }
+    },
+    {
+      "name": "Toyota Egypt Care Center - Sheikh Zayed",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a regular schedule; the inherited note recorded an untimed day only."
+      }
+    },
+    {
+      "name": "Kia Service Center - Asyut",
+      "fields": {
+        "openingHours": "Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it."
+      }
+    },
+    {
+      "name": "Chery Service Center - GB-Kaloiub",
+      "fields": {
+        "openingHours": "The Chery card publishes no hours. GB Auto’s after-sales locator carries two cards for this site with conflicting hours: 9:00 am to 5 pm, Saturday to Thursday, and 8:30 AM to 5:00 PM, all days. No single schedule is recorded."
+      }
+    },
+    {
+      "name": "Chery Service Center - GB-Sohag",
+      "fields": {
+        "openingHours": "The Chery card publishes no hours. GB Auto’s after-sales locator carries two cards for this site with the same hours but conflicting working days: Saturday to Wednesday, and all days. No single schedule is recorded."
+      }
+    },
+    {
+      "name": "Chery Authorized Service Center - Elite Auto",
+      "fields": {
+        "phone": "The distributor prints an incomplete mobile number, so no usable Chery number was carried forward."
+      }
+    },
+    {
+      "name": "Chery Authorized Service Center - New Car service",
+      "fields": {
+        "phone": "The distributor prints an incomplete mobile number, so no usable Chery number was carried forward."
+      }
+    },
+    {
+      "name": "Mitsubishi Service Center - Diamond Motors Point Avenue",
+      "fields": {
+        "openingHours": "The dealer locator leaves this service row’s Working hours cell blank."
+      }
+    },
+    {
+      "name": "Toyota Egypt - El Alamein",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Egypt - Abu Rawash",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Egypt - Moharam Beik",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Egypt - Sharm El Sheikh",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule.",
+        "address": "The official locator identifies only the Sharm El Sheikh district and governorate, not the workshop address."
+      }
+    },
+    {
+      "name": "Toyota Egypt - Ismailia",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Egypt - Sadat",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Egypt - Mansoura",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Service - Abo Samra For Cars (Al-Arish)",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Service - UNITED AUTOMOTIVE CO.FOR CAR (Tanta)",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Service - Professional Auto (Suez)",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Service - Abou Heta for I&E. & T. Cars (Hurgada)",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Service - Abou Heta for I&E. & T. Cars (Beba)",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Service - GAM (Katameya)",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Egypt - El Dokki",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Egypt - Maadi",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Toyota Egypt - Joseph Tito",
+      "fields": {
+        "openingHours": "The official locator feed provides a current-day range only, not a published weekly service schedule."
+      }
+    },
+    {
+      "name": "Renault GTZ Motors",
+      "fields": {
+        "city": "The locator lists a governorate and a road between two cities, not a city for the premises."
+      }
+    },
+    {
+      "name": "Ford - Al Aksa",
+      "fields": {
+        "address": "The dealer gives only the Zahraa Al Maadi district, not the street or premises address."
+      }
+    },
+    {
+      "name": "Opel - Mansour – New Cairo",
+      "fields": {
+        "openingHours": "The locator gives no branch hours; Opel’s contact page gives only customer-service phone hours."
+      }
+    },
+    {
+      "name": "Opel - Mansour – Abu Rawash",
+      "fields": {
+        "openingHours": "The locator gives no branch hours; Opel’s contact page gives only customer-service phone hours."
+      }
+    },
+    {
+      "name": "Opel - Mansour – Amreya",
+      "fields": {
+        "openingHours": "The locator gives no branch hours; Opel’s contact page gives only customer-service phone hours."
+      }
+    },
+    {
+      "name": "Opel - Mansour – Assiut (Bani Ghaleb)",
+      "fields": {
+        "openingHours": "The locator gives no branch hours; Opel’s contact page gives only customer-service phone hours."
+      }
+    },
+    {
+      "name": "Honda CFC Showroom - Service Center - Spare Parts",
+      "fields": {
+        "openingHours": "Honda’s locations page does not publish service-center hours."
+      }
+    },
+    {
+      "name": "Honda Obour - Service Center - Spare Parts",
+      "fields": {
+        "openingHours": "Honda’s locations page does not publish service-center hours."
+      }
+    },
+    {
+      "name": "Kia - El Rayes - Sano Cars",
+      "fields": {
+        "openingHours": "Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.",
+        "phone": "The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line."
+      }
+    },
+    {
+      "name": "Kia - El Rawas Agoza 2",
+      "fields": {
+        "openingHours": "Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.",
+        "phone": "The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line."
+      }
+    },
+    {
+      "name": "Kia - El Omda Auto",
+      "fields": {
+        "openingHours": "Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.",
+        "phone": "The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line."
+      }
+    },
+    {
+      "name": "Kia - Glow",
+      "fields": {
+        "openingHours": "Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.",
+        "phone": "The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line."
+      }
+    },
+    {
+      "name": "Kia - Korean Center",
+      "fields": {
+        "openingHours": "Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.",
+        "phone": "The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line."
+      }
+    },
+    {
+      "name": "Kia - Abu Hetta Hurgada - Service Centre",
+      "fields": {
+        "openingHours": "Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.",
+        "phone": "The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line."
+      }
+    }
+  ]
+}

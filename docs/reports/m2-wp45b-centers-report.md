@@ -2,7 +2,12 @@
 
 Branch `feat/m2-wp45b-centers-100`, base branch `feat/vision-phase-a`, base commit
 `b56d5383416004260c69a719f166313e7caac1db`. The reviewed head was `7411ebba61552f11eace923488da75e7bee77d08`; the review fixes sit on
-top of it. Not merged.
+top of it.
+
+**Merged 2026-12-19.** PR #261 merged the review branch into `feat/vision-phase-a` as
+`84b6e87613f631df06312e5b1715f9b93c7dce6e` (tree `5f53925b576ea479b90a25f530b970aa0a6a5873`), from branch head
+`3962ffb233232ffce14c34043d724c99b401c133`. The WP45b files on the merged head are identical to the reviewed
+branch. Post-merge audit and open findings: [`wp45b-post-merge-audit-step-1.md`](./wp45b-post-merge-audit-step-1.md).
 
 The order asked for 100 real service centres instead of 10, from the brands' own pages, written
 `in_review` with `source_id`, `source_url`, a phone and a city, no placeholders, no invented numbers,
@@ -30,8 +35,9 @@ numbers; the live report, with the per-row gap table, is
 ## Where the remaining 38 rows stand
 
 The per-row list, with the reason for every null, is the `Every missing field` table in
-`scripts/service-centers/README.md`; it is generated from `audit.ts`, so it cannot drift from the
-file. In summary: 18 Toyota rows, 7 Kia, 2 Chery, 1 Mitsubishi, 4 Opel and 2 Honda rows have no
+`scripts/service-centers/README.md`; it matches the `missing` block of `audit.ts` row for row (38 rows, same
+names and same reasons, re-checked on the merged head). It is maintained by hand, so it can drift; the tool
+output is the reference. In summary: 18 Toyota rows, 7 Kia, 2 Chery, 1 Mitsubishi, 4 Opel and 2 Honda rows have no
 published hours on an official page, and 2 rows have no published phone, 2 no address and 1 no city.
 
 ## Arabic

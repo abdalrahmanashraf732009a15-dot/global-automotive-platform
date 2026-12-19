@@ -2,6 +2,8 @@
 
 Report date: 2026-12-19 (revision 3). Continuation of [PR #252](https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/pull/252). The base branch is `feat/vision-phase-a`, base commit `b56d5383416004260c69a719f166313e7caac1db`. The PR head these notes are written against is `7411ebba61552f11eace923488da75e7bee77d08` (tree `111df4869532ffc8cd9a15d0a6d49a94a75afc05`); a branch head is not a base. Two other commits appear in this history and neither is the base of #252: `f5b9fe9e615c6ec1ebff95df2a5e9455d545be1b` is an ancestor on this branch where the catalog data work started, and `ff2461525bccde20f13fc22391f34ca2a6533c27` was the base of the earlier stacked PR #231. This is the catalog for review, not a database import or approval.
 
+**Merged (2026-12-19 21:25 EET).** PR #261 merged into `feat/vision-phase-a` as `84b6e87613f631df06312e5b1715f9b93c7dce6e` (tree `5f53925b576ea479b90a25f530b970aa0a6a5873`); the branch head it merged is `3962ffb233232ffce14c34043d724c99b401c133`, and its tree is the same `5f53925b`, so the merged tree is the reviewed tree. The counts below were re-run on the merged head and are unchanged. Evidence and the open findings: [`docs/reports/wp45b-post-merge-audit-step-1.md`](../../docs/reports/wp45b-post-merge-audit-step-1.md).
+
 ## Correction in this revision
 
 The first version of this file recorded 46 rows as having no published hours. Twelve of those were wrong or misleading, and this revision fixes them.
@@ -113,9 +115,21 @@ On 2026-12-19 five of the rows still without an official schedule were checked o
 
 Google hours are a different source class from the operator's own publication: the business sets them or users suggest them, they do not separate a service desk from a showroom, and the Mansour result matched a used-car site at the same Ring Road address rather than the service centre. Whether to accept them for the remaining rows is the reviewer's decision, not a data entry this file makes.
 
-## Tests and CI results on the reviewed head
+## Tests and CI results
 
-Every result in this section belongs to the head named here and to no other commit. `pnpm test:centers` (16 of 16), `audit.ts`, `pnpm --filter @gap/db exec tsc --noEmit`, eslint and prettier were run on `7411ebba61552f11eace923488da75e7bee77d08` (tree `111df4869532ffc8cd9a15d0a6d49a94a75afc05`). The four pull-request workflows below ran on `d4619fb3c35bb5a12462223db20f133d6bcb8e12` (tree `03141dab6ca0d428ebf6d3e23f83084993bfde1c`), the merge that the reviewed head adds one documentation commit to; those CI numbers describe that merge commit, not a later one. Four pull-request workflows started on it on 2026-12-19 at 09:01Z and all four passed.
+**On the merged head `84b6e87613f631df06312e5b1715f9b93c7dce6e` (post-merge audit, 2026-12-19):**
+`pnpm test:centers` is 18 of 18 (18 tests, 0 fail), `audit.ts` exits 0, `tsc -p scripts/service-centers/tsconfig.json`,
+eslint and prettier are clean. CI on that head: `ci.yml` run 50521963411 (success, 8 of 8 jobs), Data CI run
+50521963421, Accessibility run 50521963408 and 3D optimizer run 50521963419 — all success, all on `84b6e876`.
+
+**Historical, before the merge:** every result in the block below belongs to the head named in it and to no
+other commit. `pnpm test:centers` (16 of 16 at the time; the suite has since grown to 18), `audit.ts`,
+`pnpm --filter @gap/db exec tsc --noEmit`, eslint and prettier were run on
+`7411ebba61552f11eace923488da75e7bee77d08` (tree `111df4869532ffc8cd9a15d0a6d49a94a75afc05`). The four
+pull-request workflows below ran on `d4619fb3c35bb5a12462223db20f133d6bcb8e12` (tree
+`03141dab6ca0d428ebf6d3e23f83084993bfde1c`), the merge that the reviewed head adds one documentation commit
+to; those CI numbers describe that merge commit, not a later one. Four pull-request workflows started on it
+on 2026-12-19 at 09:01Z and all four passed.
 
 | Workflow                   |                    Run | Result               |
 | -------------------------- | ---------------------: | -------------------- |
@@ -124,7 +138,7 @@ Every result in this section belongs to the head named here and to no other comm
 | Accessibility (`a11y.yml`) |  #265, run 50468334396 | success              |
 | 3D optimizer (`3d-ci.yml`) |  #405, run 50468334428 | success              |
 
-The eight jobs in the CI run were Lint, format, types; Dataset invariants; Database (migrations, 87 constraint tests, rollback, seed); API tests with the 80% coverage gate; Web build + Storybook; docker compose; axe WCAG + Lighthouse; and Admin console e2e (Playwright). That run covers the whole merged tree, not only this directory. `scripts/service-centers/` also passed on its own: `pnpm test:centers` 16 of 16, and the type, lint and format checks in the commands below.
+The eight jobs in the CI run were Lint, format, types; Dataset invariants; Database (migrations, 87 constraint tests, rollback, seed); API tests with the 80% coverage gate; Web build + Storybook; docker compose; axe WCAG + Lighthouse; and Admin console e2e (Playwright). That run covers the whole merged tree, not only this directory. `scripts/service-centers/` also passed on its own: `pnpm test:centers` 16 of 16 at that head, and the type, lint and format checks in the commands below.
 
 ## Arabic names and cities: where each value comes from
 
@@ -134,7 +148,7 @@ Two different rules, because the two values are different things.
 
 **The centre name** is only ever the name the brand's own Arabic page prints. `WP45B_NAME_AR` holds those, and `WP45B_NAME_AR_REVIEW` holds the reason for every row that has none. Nine rows gained an Arabic name in this revision: seven Toyota rows from Toyota Egypt's Arabic locator feed, which returns the same location ids as its English feed, and two Mitsubishi rows from the Arabic dealer locator, matched on the branch phone number. Forty rows still have no Arabic name and say why in their own `note`: Renault (20), Ford (8), Kia (6), Opel (4) and Honda (2). Renault, Ford and Honda publish no Arabic page for these sites; Kia and Opel do publish one, but neither Arabic table carries a phone and neither runs in the same order as the English table, so a row cannot be tied to an Arabic row without an Arabic-language address match. No Arabic spelling is invented for any of them.
 
-The other 51 Arabic names were already in the earlier package and carry no per-value quote in this branch: they are counted as unsourced by `audit.ts` (`nameArSourced` 9 of `nameAr` 60) and are declared here rather than presented as read. Every row whose Arabic name or city is absent, or whose Arabic name differs in granularity from the city, is listed by `audit.ts` in the `arabic` block of its output.
+The other 51 Arabic names were already in the earlier package and carry no per-value quote in this branch: they are counted as unsourced by `audit.ts` (`nameArSourced` 9 of `nameAr` 60) and are declared here rather than presented as read. The `arabic` block of `audit.ts` is counts only (`nameAr`, `cityAr`, `both`, `nameArSourced`, `cityArSourced`, `nameArNeedsReview`); it lists no rows. The rows whose Arabic name or city is absent are named in the table above and in the rows of this file, and the full per-row comparison of the Arabic place against `city` is in `docs/evidence/wp45b-post-merge/address-rules.json`.
 
 ## Commit provenance
 
@@ -146,7 +160,7 @@ Six commits carry this branch's work. Three are authored `Instinct Agent <agent@
 | `e7069c7`                       | Instinct Agent `<agent@instinct.com>` | the 100-row catalog and the hours revision                                            |
 | `0423534`                       | WP45b `<wp45b@local>`                 | the merge of `feat/vision-phase-a` into this branch                                   |
 
-The `Instinct Agent` commits were produced by an assistant working under the owner's instruction, not typed by the owner. Authorship was not rewritten and no commit date was changed. The owner decides whether that attribution stands.
+The `Instinct Agent` commits were produced by an assistant working under the owner's instruction, not typed by the owner. The four commits arrived signed `WP45b <wp45b@local>` and were re-authored to `Instinct Agent <agent@instinct.com>` before the first push, which is why the SHAs here differ from the bundle's; no commit date was changed. The owner decides whether that attribution stands.
 
 ## How to review and test
 

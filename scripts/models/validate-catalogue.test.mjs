@@ -567,6 +567,147 @@ test('23. the row records the interior in three states, whatever the gate decide
   }
 });
 
+/* ---------------------------------------------------------------- the published catalogue */
+
+/** One asset of apps/web/src/data/catalogue-3d.json, complete enough to pass. */
+function publishedAsset(over = {}) {
+  const sha = 'd'.repeat(64);
+  return {
+    id: 'audi-a3--new',
+    car: '2020 Audi A3',
+    make: 'audi',
+    tier: 'main',
+    license_type: 'cc-by',
+    license_url: 'https://creativecommons.org/licenses/by/4.0/',
+    attribution: '"2020 Audi A3" by fixture, licensed CC-BY-4.0',
+    source_url: 'https://sketchfab.com/models/fixture-uid',
+    sha256: sha,
+    full: { file: 'audi-a3--new.full.glb', bytes: 1000, sha256: sha },
+    lods: [{ level: 0, file: 'audi-a3--new.full.glb' }],
+    ...over,
+  };
+}
+
+function runPublished(dir, value, extra = []) {
+  const file = join(dir, 'catalogue-3d.json');
+  writeFileSync(file, JSON.stringify(value, null, 2));
+  const result = spawnSync(process.execPath, [SCRIPT, '--catalogue', file, ...extra], {
+    encoding: 'utf8',
+  });
+  return { code: result.status, stdout: result.stdout, stderr: result.stderr };
+}
+
+const published = (assets, over = {}) => ({
+  schemaVersion: 1,
+  count: assets.length,
+  assets,
+  ...over,
+});
+
+test('24. the published catalogue passes when every asset carries its licence, source and hash', () => {
+  const { dir, done } = fixture();
+  try {
+    const result = runPublished(dir, published([publishedAsset()]));
+    assert.equal(result.code, 0, result.stderr);
+    assert.match(result.stdout, /1 published asset\(s\), count agrees with the file/);
+  } finally {
+    done();
+  }
+});
+
+test('25. an empty published catalogue fails — the site has nothing to serve', () => {
+  const { dir, done } = fixture();
+  try {
+    const result = runPublished(dir, published([]));
+    assert.equal(result.code, 1);
+    assert.match(result.stderr, /the published catalogue is empty/);
+  } finally {
+    done();
+  }
+});
+
+test('26. a count that disagrees with the file fails', () => {
+  const { dir, done } = fixture();
+  try {
+    const result = runPublished(dir, { schemaVersion: 1, count: 81, assets: [publishedAsset()] });
+    assert.equal(result.code, 1);
+    assert.match(result.stderr, /the count says 81 but the file holds 1 asset/);
+  } finally {
+    done();
+  }
+});
+
+test('27. an asset whose full-file hash disagrees with its own hash fails', () => {
+  const { dir, done } = fixture();
+  try {
+    const asset = publishedAsset({
+      full: { file: 'audi-a3--new.full.glb', sha256: 'e'.repeat(64) },
+    });
+    const result = runPublished(dir, published([asset]));
+    assert.equal(result.code, 1);
+    assert.match(result.stderr, /and the full file's hash .* disagree/);
+  } finally {
+    done();
+  }
+});
+
+test('28. a published asset with no LODs fails', () => {
+  const { dir, done } = fixture();
+  try {
+    const result = runPublished(dir, published([publishedAsset({ lods: [] })]));
+    assert.equal(result.code, 1);
+    assert.match(result.stderr, /no lods recorded/);
+  } finally {
+    done();
+  }
+});
+
+test('29. a duplicate id in the published catalogue fails', () => {
+  const { dir, done } = fixture();
+  try {
+    const result = runPublished(dir, published([publishedAsset(), publishedAsset()]));
+    assert.equal(result.code, 1);
+    assert.match(result.stderr, /duplicate id "audi-a3--new" appears 2 times/);
+  } finally {
+    done();
+  }
+});
+
+/* ---------------------------------------------------------------- the two modes */
+
+test('30. the provider catalogue passes structurally with no accepted row, and fails as a catalogue', () => {
+  const { dir, done } = fixture();
+  try {
+    writeFileSync(join(dir, 'catalogue.json'), JSON.stringify(catalogue([])));
+
+    const asCatalogue = run(dir);
+    assert.equal(asCatalogue.code, 1, 'the default mode is the publish rule');
+    assert.match(asCatalogue.stderr, /the catalogue is empty/);
+
+    const asLog = run(dir, ['--structural-only']);
+    assert.equal(asLog.code, 0, asLog.stderr);
+    assert.match(asLog.stdout, /structural check, no publish requirement/);
+  } finally {
+    done();
+  }
+});
+
+test('31. --structural and --structural-only are one flag, and neither applies to the published file', () => {
+  const { dir, done } = fixture();
+  try {
+    writeFileSync(join(dir, 'catalogue.json'), JSON.stringify(catalogue([])));
+    assert.equal(run(dir, ['--structural']).code, 0);
+
+    const publishedWithMode = runPublished(dir, published([publishedAsset()]), [
+      '--structural-only',
+    ]);
+    assert.equal(publishedWithMode.code, 2);
+    assert.match(publishedWithMode.stderr, /--structural describes the provider catalogue/);
+  } finally {
+    done();
+  }
+});
+
 /* ---------------------------------------------------------------- isolation */
 
 test('20. no case above touched the committed catalogue', () => {

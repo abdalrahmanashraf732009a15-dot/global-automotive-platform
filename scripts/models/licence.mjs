@@ -24,6 +24,10 @@ const PROVIDER_LICENCES = {
   cc0: 'CC0-1.0',
   by: 'CC-BY-4.0',
   'by-sa': 'CC-BY-SA-4.0',
+  /* The published catalogue (apps/web/src/data/catalogue-3d.json) spells the same two
+     licences this way. One vocabulary, or the gate refuses the file the site serves. */
+  'cc-by': 'CC-BY-4.0',
+  'cc-by-sa': 'CC-BY-SA-4.0',
   'by-nd': 'CC-BY-ND-4.0',
   'by-nc': 'CC-BY-NC-4.0',
   'by-nc-sa': 'CC-BY-NC-SA-4.0',

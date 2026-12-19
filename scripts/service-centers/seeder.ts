@@ -1,30 +1,10 @@
-/**
- * Writes the 10 service centres: each one read from a brand's own page, with the
- * sentence that page used quoted in the row's `pageStates`.
- *
- * The seeder cannot write `verified`. 0023 attaches `vdv_require_approval` to
- * `service_centers`, so a plain INSERT that claims that level is refused, and the
- * seeder writes `in_review` instead: the page was read, nobody has signed off.
- * Promotion is `approveCenters`, which calls `fn_approve_verified` with a
- * reviewer, a reason and a confidence of 90-100, and leaves a row in
- * `verification_audit` behind it.
- *
- * It writes no placeholder rows. The supervisor removed them (16 Dec 2026, on PR
- * #231). A database that ran the earlier seeder still holds them, and the read-back
- * below refuses to pass while it does: `DELETE FROM service_centers WHERE
- * is_placeholder` is the one-line way to bring such a database in line with the
- * decision, and `scripts/service-centers/README.md` says so.
- *
- * It also cannot write a row the validator would refuse: it validates the list
- * first, and validates the table again after writing, so "I wrote 10 rows" is a
- * claim it checks rather than a claim it makes.
- *
- * `--dry-run` validates the list with no database. CI runs that, and the tests,
- * which is how the rules stay enforced on a machine with no PostgreSQL.
- */
-import { SOURCE_FETCHED_AT, SOURCE_URLS, VERIFIED_CENTERS } from './centers.js';
+/** Seed the sourced Egypt service catalog as in_review; approval is a separate audited operation. */
+import { pathToFileURL } from 'node:url';
+import { CENTER_SOURCES, evidenceFor, VERIFIED_CENTERS } from './centers.js';
 import { validateCenters, validateDatabaseRows, type DatabaseCenterRow } from './validator.js';
-import { connect, ensureSource, type DbClient } from '../parts/provenance.js';
+import { ensureCenterSource } from './source-registry.js';
+import { WP45B_OMITTED } from './wp45b-data.js';
+import { connect, type DbClient } from '../parts/provenance.js';
 
 export const APPROVAL_CONFIDENCE = 95;
 
@@ -43,15 +23,35 @@ export async function seedCenters(client: DbClient): Promise<{ centres: number }
 
   await client.query('BEGIN');
   try {
+    const historical = await client.query<{ name: string }>(
+      'SELECT name FROM service_centers WHERE market_code = $1 AND name = ANY($2::text[])',
+      ['EG', [...WP45B_OMITTED]],
+    );
+    if (historical.rows.length) {
+      throw new Error(
+        'Existing rows need reviewer disposition before seeding: ' +
+          historical.rows.map(({ name }) => name).join(', '),
+      );
+    }
+    const sourceIds = new Map<string, string>();
     for (const row of VERIFIED_CENTERS) {
-      const sourceId = await ensureSource(client, row.sourceKey);
+      const listing = evidenceFor(row, 'name');
+      if (!listing) throw new Error(`missing listing for ${row.name}`);
+      const source = CENTER_SOURCES[listing.sourceKey]!;
+      let sourceId = sourceIds.get(listing.sourceKey);
+      if (!sourceId) {
+        sourceId = await ensureCenterSource(client, listing.sourceKey, listing.fetchedAt);
+        sourceIds.set(listing.sourceKey, sourceId);
+      }
       await client.query(
         `INSERT INTO service_centers
-           (brand_id, name, name_ar, market_code, city, address, phone, website, is_placeholder,
-            source_id, source_url, source_note, source_fetched_at, verification_status, verified_note)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, false, $9, $10, $11, $12, 'in_review', $13)
+           (brand_id, name, name_ar, market_code, city, city_ar, address, phone, website,
+            is_placeholder, source_id, source_url, source_note, source_fetched_at,
+            verification_status, verified_note)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, false, $10, $11, $12, $13, 'in_review', $14)
          ON CONFLICT (name, market_code) DO UPDATE SET
            brand_id = EXCLUDED.brand_id, name_ar = EXCLUDED.name_ar, city = EXCLUDED.city,
+           city_ar = EXCLUDED.city_ar,
            address = EXCLUDED.address, phone = EXCLUDED.phone, website = EXCLUDED.website,
            source_id = EXCLUDED.source_id, source_url = EXCLUDED.source_url,
            source_note = EXCLUDED.source_note, source_fetched_at = EXCLUDED.source_fetched_at,
@@ -62,14 +62,15 @@ export async function seedCenters(client: DbClient): Promise<{ centres: number }
           row.nameAr,
           row.market,
           row.city,
+          row.cityAr ?? null,
           row.address,
           row.phone,
           row.website,
           sourceId,
-          SOURCE_URLS[row.sourceKey],
+          source.url,
           row.note,
-          SOURCE_FETCHED_AT,
-          `Read on ${SOURCE_FETCHED_AT}: ${row.note}`,
+          listing.fetchedAt,
+          `Read on ${listing.fetchedAt}: ${row.note}`,
         ],
       );
     }
@@ -83,7 +84,7 @@ export async function seedCenters(client: DbClient): Promise<{ centres: number }
 }
 
 /**
- * Promotes the 10 sourced centres through `fn_approve_verified` (0023), which is
+ * Promotes the sourced centres through `fn_approve_verified` (0023), which is
  * the only way a row becomes `verified`: it needs a reviewer, a reason and a
  * confidence of 90-100, and the audit trigger writes a row for each promotion.
  */
@@ -173,7 +174,7 @@ async function main(): Promise<void> {
   }
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split('/').pop() ?? '')) {
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   main().catch((error: unknown) => {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;

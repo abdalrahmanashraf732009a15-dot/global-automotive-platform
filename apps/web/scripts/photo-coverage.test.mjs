@@ -74,6 +74,38 @@ test('no photograph file sits in the folder unclaimed', () => {
   assert.deepEqual(orphans, [], `files no car claims: ${orphans.join(', ')}`);
 });
 
+test('every photograph carries the variants its srcset names, at the width it claims', () => {
+  const variantDir = path.join(photoDir, 'w');
+  const claimed = new Set();
+  for (const { key, photo } of allVehiclePhotos()) {
+    assert.ok(photo.variants, `${key}: photograph has no variants`);
+    for (const [format, srcset] of Object.entries(photo.variants)) {
+      for (const part of srcset.split(',').map((s) => s.trim())) {
+        const [url, descriptor] = part.split(/\s+/);
+        const file = path.join(webRoot, 'public', url);
+        assert.ok(
+          statSync(file, { throwIfNoEntry: false }),
+          `${key}: ${format} names ${url}, which is not on disk`,
+        );
+        claimed.add(path.basename(url));
+        /* The descriptor is the width the browser will assume. A file that is not
+           that wide would be picked for a slot it does not fit. */
+        if (descriptor && descriptor.endsWith('w') && url.endsWith('.jpg')) {
+          const size = jpegSize(file);
+          assert.ok(size, `${key}: ${url} is not a readable JPEG`);
+          assert.equal(
+            size.width,
+            Number(descriptor.slice(0, -1)),
+            `${key}: ${url} is not the width its srcset claims`,
+          );
+        }
+      }
+    }
+  }
+  const orphans = readdirSync(variantDir).filter((f) => !claimed.has(f));
+  assert.deepEqual(orphans, [], `variants no photograph claims: ${orphans.join(', ')}`);
+});
+
 test('the lookup folds case and spacing, and never guesses', () => {
   assert.ok(vehiclePhoto({ make: 'toyota', model: 'gr86', year: 2022 }));
   assert.ok(vehiclePhoto({ make: ' Toyota ', model: 'GR86', year: 2022 }));

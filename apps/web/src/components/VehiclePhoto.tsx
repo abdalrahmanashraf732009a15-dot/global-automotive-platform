@@ -20,14 +20,17 @@ import { BrandMark } from './BrandMark';
  * fold passes `priority`, which keeps the eager fetch and adds the high priority
  * hint.
  *
- * The pictures are not resized or re-encoded on the way out. next/image would do
- * that, but its optimiser re-encodes to WebP/AVIF by default, and the owner's
- * rule is that no picture is converted to those formats; forcing the source
- * format instead (`images.formats: []`) makes Next serve JPEG bytes under an
- * `image/apng` content type, which is worse than the bytes it saves. So the
- * source file is what a card downloads, and making it smaller needs either that
- * format decision or resized JPEG derivatives added to the repository - both
- * owner decisions, neither taken here.
+ * The pictures are served at the width the slot draws, in three formats. The
+ * source file is 1400x788 and about 119 kB, which is four to nine times the
+ * pixels a card or a car page actually paints, and on the car page that
+ * photograph is the element Lighthouse measures as LCP. Each picture therefore
+ * carries a `srcset` built from the variants in `w/` beside it (480 and 960 wide
+ * in JPEG, WebP and AVIF, plus 1400-wide WebP and AVIF) and the browser picks by
+ * `sizes`. The JPEG source stays the fallback, so a browser without AVIF or WebP
+ * still gets the picture it got before. The owner took the format decision on
+ * 2026-12-19 (modern formats with a JPEG fallback); it replaces the earlier note
+ * in this file that said no picture is converted. Nothing is re-cropped: every
+ * variant is the same photograph at another width.
  *
  * If the file 404s or decodes badly the same branded panel takes its place
  * instead of a blank navy block.
@@ -43,6 +46,7 @@ export function VehiclePhoto({
   missingLabel,
   className = '',
   priority = false,
+  sizes = '(max-width: 720px) 92vw, 640px',
 }: {
   photo?: VehiclePhotoInfo | null;
   alt: string;
@@ -52,23 +56,35 @@ export function VehiclePhoto({
   className?: string;
   /** Set on the picture a visitor sees first: eager, with a high priority hint. */
   priority?: boolean;
+  /** The width the slot draws at, so the browser picks the right variant. */
+  sizes?: string;
 }) {
   const [failed, setFailed] = useState(false);
 
   if (photo && !failed) {
+    const variants = photo.variants;
     return (
-      <img
-        className={`vphoto-img ${className}`.trim()}
-        src={photo.src}
-        alt={photo.alt || alt}
-        width={photo.width}
-        height={photo.height}
-        style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
-        loading={priority ? 'eager' : 'lazy'}
-        fetchPriority={priority ? 'high' : 'auto'}
-        decoding="async"
-        onError={() => setFailed(true)}
-      />
+      /* display:contents keeps the wrapper out of the layout: the image keeps the
+         box the stylesheet gives it, so a slot that positions or sizes the img
+         directly still works. */
+      <picture style={{ display: 'contents' }}>
+        {variants ? <source type="image/avif" srcSet={variants.avif} sizes={sizes} /> : null}
+        {variants ? <source type="image/webp" srcSet={variants.webp} sizes={sizes} /> : null}
+        <img
+          className={`vphoto-img ${className}`.trim()}
+          src={photo.src}
+          srcSet={variants?.jpg}
+          sizes={variants ? sizes : undefined}
+          alt={photo.alt || alt}
+          width={photo.width}
+          height={photo.height}
+          style={photo.objectPosition ? { objectPosition: photo.objectPosition } : undefined}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : 'auto'}
+          decoding="async"
+          onError={() => setFailed(true)}
+        />
+      </picture>
     );
   }
   return (

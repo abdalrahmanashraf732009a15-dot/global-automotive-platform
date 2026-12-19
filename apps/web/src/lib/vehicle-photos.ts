@@ -31,7 +31,12 @@ export type VehiclePhotoInfo = {
   /** The file's own pixel size, so the slot reserves the right box before it loads. */
   width: number;
   height: number;
+  /** The same photograph at the widths a slot can use, in three formats. */
+  variants?: PhotoVariants;
 };
+
+/** `srcset` strings for one photograph: the source file is the widest JPEG. */
+export type PhotoVariants = { jpg: string; webp: string; avif: string };
 
 /** What a photo is looked up by: the car itself, not the row that holds it. A
  *  record that states no model year has no key to look up, so it resolves to no
@@ -106,3 +111,31 @@ export function vehiclePhoto(v: VehicleIdentity | null | undefined): VehiclePhot
 export function allVehiclePhotos(): { key: string; photo: VehiclePhotoInfo }[] {
   return Object.entries(PHOTOS).map(([key, photo]) => ({ key, photo }));
 }
+
+/**
+ * The widths a photograph is rendered at, and the files that hold them.
+ *
+ * A card renders the picture at roughly a third of a phone's width and the car
+ * page renders it at about the width of the content column, so the source file
+ * (1400x788, 119 kB) was the only file a slot could download and it was four to
+ * nine times the pixels the slot draws. The car page's photograph is the element
+ * Lighthouse measures as LCP on that route, and it was fetching all of it.
+ *
+ * The smaller files sit in `w/` beside the source, generated from it: 480 and 960
+ * wide in JPEG, WebP and AVIF, plus a 1400-wide WebP and AVIF. The source stays
+ * the widest JPEG, so a browser without AVIF or WebP still gets a picture. Each
+ * variant is the same photograph, not a re-crop: the format decision is the
+ * owner's, taken on 2026-12-19 to serve these pictures in modern formats with a
+ * JPEG fallback, and it replaces the earlier note that no picture is converted.
+ */
+function variantsOf(src: string): PhotoVariants {
+  const base = src.replace(/\.jpg$/, '');
+  const at = (w: number, ext: string) => `${DIR}/w/${base.slice(DIR.length + 1)}-${w}.${ext}`;
+  return {
+    jpg: `${at(480, 'jpg')} 480w, ${at(960, 'jpg')} 960w, ${src} 1400w`,
+    webp: `${at(480, 'webp')} 480w, ${at(960, 'webp')} 960w, ${at(1400, 'webp')} 1400w`,
+    avif: `${at(480, 'avif')} 480w, ${at(960, 'avif')} 960w, ${at(1400, 'avif')} 1400w`,
+  };
+}
+
+for (const photo of Object.values(PHOTOS)) photo.variants = variantsOf(photo.src);

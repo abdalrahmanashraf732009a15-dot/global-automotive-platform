@@ -4,6 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
 
+import StudioLaunch from '@/components/StudioLaunch';
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioShell, { StudioSwitchSlot } from '@/components/StudioShell';
 import { StageFullscreen } from '@/components/StageFullscreen';
@@ -19,7 +20,16 @@ export async function generateMetadata({
   /* The studio is experimental and stays out of the index until it passes the
      owner's launch conditions (licensed 3D assets, fitment rules, E2E in both
      locales, visual review, owner sign-off). */
-  return { description: t('description'), robots: { index: false, follow: false } };
+  return {
+    description: t('description'),
+    robots: { index: false, follow: false },
+    /* The layout's canonical names the locale root; a sub-page has to name
+       itself or it inherits a canonical that points somewhere else. */
+    alternates: {
+      canonical: `/${locale}/studio`,
+      languages: { ar: '/ar/studio', en: '/en/studio' },
+    },
+  };
 }
 
 /* Every mark on the studio screen is drawn here from one 24x24 grid: the
@@ -186,6 +196,58 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
   const tabIcons = ['car', 'wheel', 'aero', 'seat', 'gauge'];
   const viewIcons = ['car', 'steer', 'car', 'car', 'top', 'seat', 'layers'];
   const modIcons = ['paint', 'wheel', 'aero', 'bulb', 'seat'];
+
+  /* The launch gate's own strings, and the viewer's label set the gate hands on when it
+     opens. Both come from the studio namespace, so the poster, the control and the
+     viewer speak the page's language. */
+  const launchLabels = {
+    cta: t('launch.cta'),
+    hint: t('launch.hint'),
+    posterAlt: t('launch.posterAlt'),
+    back: t('launch.back'),
+    viewerLabel: t('launch.viewerLabel'),
+    webglFallback: t('launch.webglFallback'),
+  };
+  const viewerLabels = {
+    model: t('model'),
+    lod: t('lod'),
+    coupe: t('coupe'),
+    suv: t('suv'),
+    testSport: t('testSport'),
+    testSuv: t('testSuv'),
+    loading: t('loading'),
+    stats: t('stats'),
+    paint: t('paint'),
+    paints: t.raw('paints') as Record<string, string>,
+    wheels: t('wheels'),
+    wheelOriginal: t('wheelOriginal'),
+    wheelAero: t('wheelAero'),
+    wheelSpoke: t('wheelSpoke'),
+    env: t('env'),
+    envStudio: t('envStudio'),
+    envOutdoor: t('envOutdoor'),
+    quality: t('quality'),
+    qAuto: t('qAuto'),
+    qLow: t('qLow'),
+    qMedium: t('qMedium'),
+    qHigh: t('qHigh'),
+    lodAuto: t('lodAuto'),
+    active: t('active'),
+    measureTitle: t('measureTitle'),
+    copyJson: t('copyJson'),
+    copyRow: t('copyRow'),
+    copied: t('copied'),
+    measuring: t('measuring'),
+    canvasHint: t('canvasHint'),
+    loadFailed: t('loadFailed'),
+    envFailed: t('envFailed'),
+    noInterior: t('presets.noInterior'),
+    webglUnavailable: t('webglUnavailable'),
+    contextLost: t('contextLost'),
+    presetCodes: t.raw('presets.codes') as Record<string, string>,
+    storedPresets: false,
+    viewerLabel: t('launch.viewerLabel'),
+  };
   return (
     <>
       {/* Design page 7 is a full application screen, not a page of the marketing
@@ -327,13 +389,11 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
               {/* The stage's own room: the licensed test model rendered offline with
                   the build's matte blue paint on the lit platform, so the car, the
                   ring and the floor are one image and nothing can drift apart. */}
+              {/* The stage is gated: at rest it is the poster still and one control, and
+                  the three.js chunk and the model are fetched only when the visitor asks
+                  for them. Nothing behind the control is downloaded on page load. */}
               <div className="studio-hero">
-                <img
-                  src="/models/stage-hero.webp"
-                  alt={t('launch.posterAlt')}
-                  width={2000}
-                  height={1500}
-                />
+                <StudioLaunch labels={launchLabels} viewerLabels={viewerLabels} />
               </div>
               <div className="studio-stage-foot">
                 <p className="studio-stage-note">{demo('stageNote')}</p>

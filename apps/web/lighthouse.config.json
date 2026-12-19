@@ -22,5 +22,13 @@
     "largest-contentful-paint": 2500,
     "cumulative-layout-shift": 0.1,
     "total-blocking-time": 300
-  }
+  },
+  "scoreExemptions": [
+    {
+      "urls": ["/ar/studio", "/en/studio"],
+      "category": "seo",
+      "audits": ["is-crawlable"],
+      "reason": "The two studio pages answer robots: noindex, nofollow on purpose: the studio is experimental and stays out of the index until it passes the owner's launch conditions. is-crawlable therefore scores 0 by design on those pages and would cap their SEO composite at 0.60 for a decision, not a defect. It is excluded from the SEO score for these two URLs only; every other SEO audit still counts on them, the 1.00 threshold is unchanged, and no other URL is affected."
+    }
+  ]
 }

@@ -17,3 +17,4 @@ apps/web/public/real-device/app.js
 # data owner froze: its sha256 is cited in the review report, so it is not
 # reformatted by prettier.
 apps/web/src/data/cars-pass.json
+apps/web/src/data/cars-batch-13.json

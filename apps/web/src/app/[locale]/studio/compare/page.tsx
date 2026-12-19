@@ -10,7 +10,13 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'studio' });
-  return { description: t('compare.description') };
+  return {
+    description: t('compare.description'),
+    alternates: {
+      canonical: `/${locale}/studio/compare`,
+      languages: { ar: '/ar/studio/compare', en: '/en/studio/compare' },
+    },
+  };
 }
 
 /**

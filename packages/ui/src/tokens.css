@@ -324,3 +324,41 @@
   border-color: var(--gap-accent);
   color: var(--gap-accent-ink);
 }
+
+/* The design-system navbar carried no rule of its own, so its links fell back to
+ * the browser's inline anchor: 17px tall and under the 24px touch-target
+ * minimum (axe, target-size). These are the header's own metrics from
+ * apps/web/src/app/globals.css (.links a): a 44px target, 11px inline padding,
+ * the dim grey that turns solid on hover. Same numbers, so the two navs read as
+ * one, and the only thing that changes is the size of the target. */
+.gap-navbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gap-space-4);
+  color: var(--gap-fg);
+}
+.gap-navbar > strong {
+  font: 700 var(--gap-text-md) var(--gap-font-ui);
+}
+.gap-navbar ul {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gap-navbar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: var(--gap-radius-sm);
+  color: var(--gap-fg-dim); /* 5.38:1 on --gap-bg */
+  font: 500 var(--gap-text-sm) var(--gap-font-ui);
+  text-decoration: none;
+}
+.gap-navbar a:hover {
+  color: var(--gap-fg);
+}

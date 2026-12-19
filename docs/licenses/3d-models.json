@@ -169,7 +169,7 @@
       "author": "The Noto Project Authors",
       "authorUrl": "https://github.com/notofonts",
       "sourceUrl": "https://github.com/google/fonts/tree/main/ofl/notokufiarabic",
-      "version": "google/fonts @ 2026-12-04 (variable, subsetted: Arabic + Latin, weights 400-700)",
+      "version": "google/fonts @ 2026-12-04 (variable, weights 400-700, subsetted to the characters this site draws: 329 glyphs, 49,816 bytes, pyftsubset --flavor=woff2)",
       "license": "OFL-1.1",
       "licenseUrl": "https://openfontlicense.org",
       "files": [

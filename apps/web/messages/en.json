@@ -13,6 +13,7 @@
     "stage": "Stage 03 preview in progress. Not approved."
   },
   "cars": {
+    "snapshotNotice": "Showing the catalogue shipped with this build. Live data is unavailable right now.",
     "title": "Explore Cars",
     "count": "{count} cars",
     "empty": "No cars match.",
@@ -164,7 +165,8 @@
       "hint": "Opens the interactive 3D viewer. You can come back to this image at any time.",
       "posterAlt": "Coupe test model in a studio view",
       "back": "Back to the image",
-      "viewerLabel": "3D customisation viewer"
+      "viewerLabel": "3D customisation viewer",
+      "webglFallback": "This browser has no WebGL, so the 3D viewer cannot open. The image above is the studio render."
     },
     "presets": {
       "title": "Camera views",
@@ -1091,7 +1093,15 @@
     "priceOnRequest": "Price on request",
     "showMore": "+ Show More",
     "showLess": "- Show Less",
-    "search": "Search"
+    "search": "Search",
+    "body_estate": "Estate",
+    "body_mpv": "MPV",
+    "body_roadster": "Roadster",
+    "body_wagon": "Estate",
+    "body_convertible": "Convertible",
+    "body_pickup": "Pickup",
+    "body_van": "Van",
+    "body_crossover": "Crossover"
   },
   "compare": {
     "title": "Compare Vehicles",

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { setRequestLocale } from 'next-intl/server';
 import StudioLaunch from '@/components/StudioLaunch';
 import type { StudioViewerLabels } from '@/components/StudioViewer';
+import { catalogueCard, catalogueCards } from '@/lib/catalogue';
 
 /**
  * The catalogue configurator: the same viewer the studio uses, opened on a car from
@@ -58,6 +59,9 @@ const LABELS = {
   presetCodes: { front: 'Front', threeQuarter: '3/4', side: 'Side', rear: 'Rear', top: 'Top' },
   storedPresets: false,
   viewerLabel: '3D model viewer',
+  loadingStage: 'Loading the model…',
+  detail: 'Detail',
+  retry: 'Try again',
 };
 
 const LAUNCH = {
@@ -80,13 +84,30 @@ export async function generateMetadata({
   return { title: '3D configurator', robots: { index: false, follow: false } };
 }
 
-export default async function Studio3DPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Studio3DPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ model?: string }>;
+}) {
   const { locale } = await params;
+  const { model } = await searchParams;
   setRequestLocale(locale);
+  /* Resolved on the server so the first paint is about the requested car: the launch
+     control and the poster belong to the generic coupe, and a visitor who arrived from
+     a catalogue card asked for a specific one. */
+  const requested = catalogueCard(model);
+  const models = catalogueCards().map((c) => ({ id: c.id, name: c.name, render: c.render }));
   return (
     <div className="studio-dark">
       <main className="wrap" style={{ padding: '16px 0 48px' }}>
-        <StudioLaunch labels={LAUNCH} viewerLabels={LABELS as StudioViewerLabels} />
+        <StudioLaunch
+          labels={LAUNCH}
+          viewerLabels={LABELS as StudioViewerLabels}
+          models={models}
+          initialModel={requested?.id}
+        />
       </main>
     </div>
   );

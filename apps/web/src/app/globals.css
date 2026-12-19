@@ -8584,3 +8584,201 @@ body:has(.car-provenance) .site-foot {
 .studio-model-credit a:hover {
   color: var(--gap-accent);
 }
+
+/* ---- 3D catalogue: one card per published model (order 097, section 10) ----
+ * The grid is the page. Its columns are as wide as the space allows but never
+ * narrower than the viewport allows: the old inline `minmax(260px, 1fr)` was wider
+ * than a 390px screen's content box, so the grid pushed the document sideways on a
+ * phone. The heading keeps the page gutter and stops hugging the edge at 390.
+ */
+.cat3d {
+  /* Block padding only: the shorthand used to zero the page gutter that `.wrap`
+     sets, which is what pinned the heading to the edge of a 390px screen. */
+  padding-block: clamp(20px, 5vw, 32px) clamp(40px, 9vw, 64px);
+}
+.cat3d-head {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 clamp(16px, 4vw, 24px);
+}
+.cat3d h1 {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 28px);
+  line-height: 1.25;
+}
+.cat3d-summary {
+  margin: 0;
+  opacity: 0.78;
+}
+.cat3d-gate {
+  margin: 0;
+  max-width: 70ch;
+  font-size: var(--gap-text-xs);
+  opacity: 0.7;
+}
+.cat3d-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cat3d-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--gap-line);
+  border-radius: 12px;
+  background: var(--gap-surface);
+}
+/* One link per card, stretched over the card: the whole tile is the target, and the
+ * licence link inside it stays its own control instead of being an <a> inside an <a>. */
+.cat3d-stretch {
+  color: inherit;
+  text-decoration: none;
+}
+.cat3d-stretch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.cat3d-card:hover .cat3d-name {
+  text-decoration: underline;
+}
+.cat3d-card:focus-within {
+  outline: 2px solid var(--gap-accent-text);
+  outline-offset: 2px;
+}
+.cat3d-body {
+  position: relative;
+}
+/* The credit sits above the stretched link so its own link is clickable. */
+.catalogue-credit {
+  position: relative;
+  z-index: 1;
+}
+.cat3d-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 325;
+  object-fit: cover;
+  background: var(--gap-surface-2);
+}
+.cat3d-noimg {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 520 / 325;
+  padding: 12px;
+  background: var(--gap-surface-2);
+  font-size: var(--gap-text-xs);
+  opacity: 0.7;
+  text-align: center;
+}
+.cat3d-body {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px 12px;
+}
+.cat3d-name {
+  font-size: 15px;
+}
+.cat3d-meta,
+.cat3d-lod,
+.catalogue-credit {
+  font-size: var(--gap-text-xs);
+  opacity: 0.78;
+}
+.catalogue-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.cat3d-open {
+  margin-top: 2px;
+  color: var(--gap-accent-text);
+  font-size: var(--gap-text-xs);
+}
+.cat3d-state {
+  margin-top: 2px;
+  color: var(--gap-warning);
+  font-size: var(--gap-text-xs);
+  font-weight: 600;
+}
+@media (max-width: 420px) {
+  .cat3d-grid {
+    gap: 12px;
+  }
+  .cat3d-body {
+    padding: 10px;
+  }
+}
+
+/* ---- The viewer's stage says what it is doing (order 097, section 11) ----
+ * The stage used to be a bare box while a 5 MB GLB travelled: on a slow line the
+ * visitor saw an empty frame with no explanation, and a failed load left it empty
+ * for good. The status sits over the canvas instead of under it, so it is visible
+ * wherever the stage is, and the wrap keeps the stage's place in the viewer's grid
+ * (the stage itself is no longer a grid item, so the order moves here).
+ */
+.studio-viewer .studio-stage-wrap {
+  position: relative;
+  order: -1;
+  min-width: 0;
+}
+.studio-stage-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 6px;
+  padding: 20px;
+  border-radius: var(--gap-radius-lg);
+  background: rgb(12 15 20 / 62%);
+  color: #fff;
+  text-align: center;
+}
+.studio-stage-status p {
+  margin: 0;
+}
+.studio-stage-status-title {
+  font-weight: 600;
+}
+.studio-stage-status-reason {
+  max-width: 46ch;
+  font-size: var(--gap-text-xs);
+  opacity: 0.82;
+  word-break: break-word;
+}
+.studio-stage-retry {
+  justify-self: center;
+  margin-top: 4px;
+  padding: 8px 14px;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: var(--gap-radius);
+  background: rgb(255 255 255 / 12%);
+  color: #fff;
+  font: inherit;
+  font-size: var(--gap-text-sm);
+  cursor: pointer;
+}
+.studio-stage-retry:hover,
+.studio-stage-retry:focus-visible {
+  background: rgb(255 255 255 / 22%);
+}
+.studio-detail {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The design stage with no picture to draw (the display state fails closed): the room
+ * stays, and it says so instead of showing an empty box. */
+.studio-stage-empty {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  padding: 24px;
+  color: rgb(255 255 255 / 72%);
+  font-size: var(--gap-text-sm);
+  text-align: center;
+}

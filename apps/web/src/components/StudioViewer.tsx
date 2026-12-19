@@ -150,6 +150,18 @@ type Props = {
    * than showing two sets of controls for one renderer (WP46).
    */
   chrome?: boolean;
+  /**
+   * The model the page was opened on (`?model=`), resolved by the server. The viewer
+   * starts on it instead of the test coupe, so a catalogue card opens the car it
+   * names rather than a generic one.
+   */
+  initialModel?: string;
+  /**
+   * Display names for the models the page can open, keyed by manifest id. The select
+   * shows the car's name; without this it would print the raw id
+   * (`chevrolet-silverado--new`) in a control a visitor reads.
+   */
+  models?: { id: string; name: string }[];
   labels: {
     model: string;
     lod: string;
@@ -195,6 +207,12 @@ type Props = {
     storedPresets: boolean;
     /** Accessible name of the canvas: on an Arabic page it must not be the English literal. */
     viewerLabel: string;
+    /** Shown inside the stage while the model is on its way, with the progress beside it. */
+    loadingStage?: string;
+    /** The label in front of the detail level the viewer actually has on screen. */
+    detail?: string;
+    /** The control that asks for the same model again after a failed load. */
+    retry?: string;
   };
 };
 
@@ -217,14 +235,23 @@ type MeasureData = {
   seconds: number;
 };
 
-export default function StudioViewer({ labels, chrome = true }: Props) {
+export default function StudioViewer({ labels, chrome = true, initialModel, models }: Props) {
   const mount = useRef<HTMLDivElement>(null);
   /* ?model=<manifest id> opens the studio on a catalogue car: the catalogue grid links
-     straight here, and an id the manifest does not know falls back to the test coupe. */
+     straight here, and an id the manifest does not know falls back to the test coupe.
+     A page that resolved the id on the server passes it as `initialModel`, so the car is
+     on screen from the first render instead of after the query string is read. */
   const [model, setModel] = useState<ModelId>(() => {
+    if (initialModel) return initialModel;
     if (typeof window === 'undefined') return 'coupe';
     return new URLSearchParams(window.location.search).get('model') || 'coupe';
   });
+  /* The name a visitor reads. A catalogue id is an identifier, not a car name. */
+  const modelName = models?.find((m) => m.id === model)?.name ?? null;
+  const [loadedLod, setLoadedLod] = useState<number | null>(null);
+  /* Bumped by the retry control: the load effect depends on it, so asking again is the
+     same code path as a first attempt rather than a second loader beside it. */
+  const [reloadKey, setReloadKey] = useState(0);
   /* The credit for the model on screen, from the licence register (order 068 §6): a model
      whose licence asks for attribution shows it beside the model, and a model with no
      register record shows nothing rather than an invented credit. */
@@ -676,6 +703,9 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
         R.current.wheelClones = undefined;
       }
       setBusy(true);
+      /* Nothing is on screen while a new file loads: the detail line must not keep
+         naming the level of the model that was just removed. */
+      setLoadedLod(null);
       // Publish the in-flight state immediately: the stats tick only runs once a second, so
       // a reader could otherwise sample while a load is still in flight and see the previous
       // model's geometries beside the new one. This changes only what the viewer reports.
@@ -823,6 +853,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
          the level the viewer asked for: a LOD held back as unavailable falls back to a
          better one, and the stats line has to name the one on screen. */
       R.current.loadedLod = lodEntry ? lodEntry.level : effLod;
+      setLoadedLod(R.current.loadedLod);
       R.current.paintMats = paintMats;
       R.current.origWheelNodes = wheelNodes;
       R.current.interiorMats = interiorMats;
@@ -909,7 +940,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     return () => {
       cancelled = true;
     };
-  }, [model, effLod, rendererReady, glEpoch]);
+  }, [model, effLod, rendererReady, glEpoch, reloadKey]);
 
   // ---------- paint ----------
   useEffect(() => {
@@ -1449,9 +1480,11 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
                 onChange={(e) => setModel(e.target.value as ModelId)}
               >
                 {/* A catalogue id from ?model= is not one of the four built-in entries, so it
-                    gets its own option and the select shows the car that is actually loaded. */}
+                    gets its own option and the select shows the car that is actually loaded.
+                    It prints the car's name: a manifest id is an identifier, and
+                    `chevrolet-silverado--new` in a control is not a name a visitor reads. */}
                 {!['coupe', 'suv', 'test_sport_001', 'test_suv_001'].includes(model) ? (
-                  <option value={model}>{model}</option>
+                  <option value={model}>{modelName ?? model}</option>
                 ) : null}
                 <option value="coupe">{labels.coupe}</option>
                 <option value="suv">{labels.suv}</option>
@@ -1524,13 +1557,73 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       {glState === null ? (
         <>
           <div
-            className="studio-stage"
-            ref={mount}
-            role="img"
-            aria-label={labels.viewerLabel}
-            tabIndex={0}
-            onKeyDown={onCanvasKey}
-          />
+            className="studio-stage-wrap"
+            data-stage-status={loadError ? 'error' : busy ? 'loading' : 'ready'}
+          >
+            <div
+              className="studio-stage"
+              ref={mount}
+              role="img"
+              aria-label={labels.viewerLabel}
+              tabIndex={0}
+              onKeyDown={onCanvasKey}
+            />
+            {/* The canvas is appended into the stage above; this sits over it, so the
+                box says what is happening instead of showing nothing: which model is
+                loading and how far it has got, or why it failed and how to ask again. */}
+            {(busy || loadError) && (
+              <div
+                className="studio-stage-status"
+                role={loadError ? 'alert' : 'status'}
+                aria-live={loadError ? 'assertive' : 'polite'}
+              >
+                {loadError ? (
+                  <>
+                    <p className="studio-stage-status-title">{labels.loadFailed}</p>
+                    <p className="studio-stage-status-reason" dir="ltr">
+                      {loadError}
+                    </p>
+                    {labels.retry ? (
+                      <button
+                        type="button"
+                        className="studio-stage-retry"
+                        onClick={() => setReloadKey((k) => k + 1)}
+                      >
+                        {labels.retry}
+                      </button>
+                    ) : null}
+                  </>
+                ) : (
+                  <>
+                    <p className="studio-stage-status-title">
+                      {labels.loadingStage ?? labels.loading}
+                      {progress !== null ? ` ${Math.round(progress * 100)}%` : ''}
+                    </p>
+                    {modelName ? (
+                      <p className="studio-stage-status-reason" dir="ltr">
+                        {modelName}
+                      </p>
+                    ) : null}
+                  </>
+                )}
+              </div>
+            )}
+          </div>
+          {chrome && labels.detail ? (
+            /* The select says what was asked for; this says what loaded. A LOD held back
+               as unavailable falls back to another level, and "Detail: High" over a
+               medium file is the kind of claim this line exists to stop. */
+            <p
+              className="studio-detail"
+              data-detail-level={loadedLod === null ? 'loading' : loadedLod}
+              style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}
+            >
+              {labels.detail}:{' '}
+              {loadedLod === null
+                ? (labels.loadingStage ?? labels.loading)
+                : [labels.qHigh, labels.qMedium, labels.qLow][loadedLod]}
+            </p>
+          ) : null}
           {chrome && (
             <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
           )}

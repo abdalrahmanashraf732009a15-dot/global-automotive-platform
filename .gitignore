@@ -29,3 +29,6 @@ apps/web/test-results/
 # a repository artifact. The validator reads them only with --offline.
 data/ingestion-manifests/
 
+
+# Phase 01: downloaded model cache (never committed)
+data/models/.cache/

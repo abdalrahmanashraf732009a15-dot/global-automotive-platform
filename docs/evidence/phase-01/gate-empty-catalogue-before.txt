@@ -1,0 +1,4 @@
+catalogue gate: FAILED — 2 problem(s); 0 row(s) (0 accepted, 0 pending review, 0 rejected in the catalogue), 31 rejection(s)
+  - the catalogue is empty: an empty array is not a valid catalogue, and 0 accepted rows can never be presented as a catalogue that works
+  - no row is ready: 0 accepted, 0 pending review, 31 rejected. Pending-review and rejected rows are not a catalogue — nothing can be published from this file
+exit=1

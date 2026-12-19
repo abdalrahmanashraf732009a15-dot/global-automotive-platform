@@ -1,0 +1,21 @@
+objaverse car_(automobile): 8 annotated object(s)
+candidates: 8 from objaverse (car_(automobile))
+rejected       3D-Model_Affekta+ Deamon+2015+Concept    score  43 4.0MB watermark,interior,generation,score,visual-review
+rejected       Chevrolet Impala 1967                    score  46 2.8MB interior,generation,score,visual-review
+rejected       253: Mazda Miata                         score  46 13.7MB interior,generation,score,visual-review
+rejected       Mazda Miata MX-5 NA                      score  46 1.8MB interior,generation,score,visual-review
+rejected       Mini electric vehicle                    score  43 4.3MB interior,generation,score,visual-review
+rejected       New Model                                score  43 4.5MB interior,generation,score,visual-review
+rejected       Carro                                    score  46 2.9MB interior,generation,score,visual-review
+rejected       Car                                      score  46 2.1MB interior,generation,score,visual-review
+
+--- batch summary ---
+provider:          objaverse
+candidates:        8
+downloaded:        8 (36.1 MB)
+accepted:          0
+pending review:    0
+rejected:          8
+accepted bytes:    0.0 MB
+rejected bytes:    36.1 MB
+rejection reasons: watermark 1, interior 8, generation 8, score 8, visual-review 8

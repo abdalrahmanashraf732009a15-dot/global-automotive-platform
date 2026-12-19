@@ -1664,7 +1664,7 @@
   },
   "catalogue3d": {
     "title": "كتالوج ⁦3D⁩",
-    "summary": "⁦{models}⁩ موديل من ⁦{cars}⁩ عربية · {lods} · كل موديل مجاني (⁦CC BY / CC BY-SA⁩)",
+    "summary": "⁦{models}⁩ موديل من ⁦{cars}⁩ عربية · ⁦{lods}⁩ · كل موديل مجاني (⁦CC BY / CC BY-SA⁩)",
     "lodTiers": "⁦{count}⁩ درجات ⁦LOD⁩ لكل موديل",
     "lodTiersRange": "من ⁦{min}⁩ إلى ⁦{max}⁩ درجات ⁦LOD⁩ لكل موديل",
     "cardLods": "⁦{count}⁩ درجات ⁦LOD⁩ · ⁦{size}⁩",

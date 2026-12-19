@@ -30,6 +30,33 @@ row to sit in `in_review` first. What the database does enforce is the two thing
 a verified row must name who verified it and when, and on the seven catalogue tables it must have
 gone through the one function allowed to say so.
 
+## An edit to a verified row sends it back (0043)
+
+The guard in `0012` refuses a row that _becomes_ verified without an approval, and it lets an
+ordinary edit through: an `UPDATE` that leaves `verified_by` and `verified_at` alone is not a new
+approval. Until `0043` that also meant an edit could change the fact the reviewer signed for while
+the row kept saying «موثّق» with the reviewer's name on it — a rename, a different maker, a
+different source page, and the audit trail said nothing because `verification_status` never moved.
+
+`0043` closes that half. `vdv_demote_edited_verified()` is an `AFTER UPDATE` trigger on the eleven
+guarded tables. When a row is `verified` before and after the statement and any column other than
+the four bookkeeping ones changed — `updated_at`, `verification_status`, `verified_by`,
+`verified_at` — the row goes back to `unverified`, `verified_by` and `verified_at` are cleared, and
+the demotion is a normal status transition: the existing audit trigger writes
+`verified → unverified` with the actor and a reason that names the columns that changed
+(`auto-demoted: a verified row changed (name); it needs a review again`).
+
+Every column rather than a per-table list is deliberate: a list stops covering a column the day
+someone adds one, and the hole comes back without a failing test. The cost is that a harmless edit
+also sends the row back for review, which is the direction to be wrong in.
+
+Two consequences worth knowing:
+
+- `RETURNING` in the statement that made the edit shows the row before the demotion, because the
+  trigger runs after the statement. Read the row again if the caller needs the new state.
+- Re-approving is the same call it always was: the row is no longer `verified`, so
+  `fn_approve_verified` accepts it and writes a second audit row.
+
 ## The seven tables, and what each one carries
 
 `verification_status` appears on seven tables. Six have a uuid primary key called `id`;

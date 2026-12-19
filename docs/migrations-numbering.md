@@ -43,11 +43,12 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0040   | —             | held by #252                                          | reserved, held by #252                            |
 | 0041   | WP50          | seats, doors, top speed on the config                 | in use (`0041_vehicle_figures.sql`)               |
 | 0042   | 068 §4 / #242 | asset_licenses.license_scope: the 2D/3D licence split | in use (`0042_licence_scope.sql`, order 068)      |
+| 0043   | WP43          | a verified row that changes its facts goes back to `unverified` | in use (`0043_verified_row_edit_demotes.sql`) |
 
 In one line, as the orders state it:
 
 ```
-0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use) · 0026 = manufacturers source required (order 048) · 0027 = M1-debt backfill (in use) · 0028 = WP44 parts expansion (in use) · 0029 = WP59 images (#246) · 0030 = WP61 parts (#243) · 0031 = WP58 provenance (in use) · 0032 = withdrawn (0031 owns the columns) · 0033 = WP66 garage · 0034 = WP67 favourites · 0035 = WP68 notifications · 0036 = WP69 preferences · 0037 = WP82 variants · 0038 = released, unused (order 068) · 0039 = WP43 approval guard (in use) · 0040 = #252 · 0041 = WP50 vehicle figures (in use) · 0042 = #242, 068 §4 licence scope (in use)
+0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use) · 0026 = manufacturers source required (order 048) · 0027 = M1-debt backfill (in use) · 0028 = WP44 parts expansion (in use) · 0029 = WP59 images (#246) · 0030 = WP61 parts (#243) · 0031 = WP58 provenance (in use) · 0032 = withdrawn (0031 owns the columns) · 0033 = WP66 garage · 0034 = WP67 favourites · 0035 = WP68 notifications · 0036 = WP69 preferences · 0037 = WP82 variants · 0038 = released, unused (order 068) · 0039 = WP43 approval guard (in use) · 0040 = #252 · 0041 = WP50 vehicle figures (in use) · 0042 = #242, 068 §4 licence scope (in use) · 0043 = WP43 verified-row edit demotion (in use)
 ```
 
 `0018` and `0019` are in the list because the files exist on `feat/vision-phase-a`: the CC-BY-SA

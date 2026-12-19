@@ -216,6 +216,10 @@ jobs:
       - run: pnpm db:rollback:test
       # The licence function and the constraint the 0018 down/up pair has to leave intact.
       - run: pnpm --filter @gap/db test:license-approval
+      # 0043: a verified row whose content changes goes back to unverified and is audited, and
+      # an edit that touches only the bookkeeping keeps the approval. Both halves are asserted
+      # against a migrated scratch database, because the rule is the trigger's, not a script's.
+      - run: pnpm --filter @gap/db test:verification
       - run: pnpm --filter @gap/db test:seed
       # The ingestion invariants, against the database this job builds. Default mode on purpose:
       # it reads the database, never the run manifests, which are git-ignored.

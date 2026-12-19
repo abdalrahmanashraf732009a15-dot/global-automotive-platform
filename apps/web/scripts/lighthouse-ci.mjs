@@ -121,6 +121,7 @@ const gate = {
     warmupRuns: 0,
     thresholds: cfg.thresholds,
     metricThresholds: cfg.metricThresholds ?? {},
+    scoreExemptions: cfg.scoreExemptions ?? [],
   },
   commit: {
     // The SHA the workflow checked out. On a pull_request run that is the merge
@@ -146,6 +147,37 @@ const gate = {
   failed: false,
   urls: [],
 };
+/* A declared exemption, and the only way an audit stops counting.
+ *
+ * lighthouse.config.json may name a category and, for named URLs only, the audit
+ * ids that are scored out of that category. The reason travels with the entry and
+ * is printed in the run log and written into gate-summary.json, so a reader sees
+ * the exception next to the number it produced instead of finding it in the code.
+ *
+ * The recomputation is the same weighted mean Lighthouse uses: audits with no
+ * numeric score (not applicable on this page) are left out of the denominator
+ * rather than counted as zero, so removing one audit cannot inflate the rest.
+ */
+function exemptAuditsFor(path, category, config) {
+  return (config.scoreExemptions ?? [])
+    .filter((e) => e.category === category && (e.urls ?? []).includes(path))
+    .flatMap((e) => e.audits ?? []);
+}
+
+function categoryScore(lhr, category, exempt) {
+  const cat = lhr?.categories?.[category];
+  if (!cat) return null;
+  if (!exempt.length) return cat.score ?? null;
+  const refs = (cat.auditRefs ?? []).filter((r) => {
+    const audit = lhr.audits?.[r.id];
+    return !exempt.includes(r.id) && r.weight > 0 && typeof audit?.score === 'number';
+  });
+  const total = refs.reduce((sum, r) => sum + r.weight, 0);
+  if (total === 0) return cat.score ?? null;
+  const earned = refs.reduce((sum, r) => sum + r.weight * lhr.audits[r.id].score, 0);
+  return earned / total;
+}
+
 const metricIds = Object.keys(cfg.metricThresholds ?? {});
 try {
   for (const path of cfg.urls) {
@@ -176,15 +208,24 @@ try {
         runs,
       }),
     );
-    const categories = Object.entries(cfg.thresholds).map(([cat, limit]) =>
-      buildRecord({
+    const categories = Object.entries(cfg.thresholds).map(([cat, limit]) => {
+      const exempt = exemptAuditsFor(path, cat, cfg);
+      if (exempt.length) {
+        const rule = (cfg.scoreExemptions ?? []).find(
+          (e) => e.category === cat && e.urls.includes(path),
+        );
+        console.log(
+          `${path} ${cat}: scored without ${exempt.join(', ')} - declared exemption, not a measurement: ${rule?.reason ?? ''}`,
+        );
+      }
+      return buildRecord({
         id: cat,
-        values: lhrs.map((l) => l.categories?.[cat]?.score ?? null),
+        values: lhrs.map((l) => categoryScore(l, cat, exempt)),
         limit,
         direction: 'atLeast',
         runs,
-      }),
-    );
+      });
+    });
     for (const rec of [...metrics, ...categories]) {
       if (!rec.pass) gate.failed = true;
       const unit = rec.direction === 'atMost' ? metricUnit(rec.id) : '';

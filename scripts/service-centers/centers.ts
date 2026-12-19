@@ -1,39 +1,51 @@
-/**
- * The 10 service centres, every one read from a brand's own page.
- *
- * This file used to carry 90 layout placeholders as well. The supervisor removed them
- * (16 Dec 2026, on PR #231): an entry that is not a business does not belong in the
- * catalogue even when it is labelled as one. The schema still has `is_placeholder` and
- * the check that keeps a placeholder free of contact data; nothing produces such a row.
- *
- * Every field a row carries was read on the brand's own page on SOURCE_FETCHED_AT and is
- * quoted back in `pageStates`: the city, address, phone and website each name the sentence
- * the page used. A field the page does not state stays null, because a number, a street or
- * a URL with nothing behind it is the fake data the orders forbid. The rows are written
- * `in_review`, never `verified`: reading a page is not a reviewer's sign-off, and promotion
- * is `approveCenters`, which goes through `fn_approve_verified`.
- *
- * The order that asked for this list (order 056, WP45) carried sample rows whose phone
- * numbers and URLs were to be checked, not copied. They were checked: 16550 and 19542 are
- * on the Toyota Egypt and Kia Egypt pages, and the Toyota branch address, which the list
- * page does not carry, is on the branch detail that page opens. What no page states for a
- * BMW centre - its city, and a number of its own rather than the network hotline - is left
- * null instead of being filled in.
- */
-export interface VerifiedCenter {
+/** Egypt service catalog. These are sourced inputs in review, not reviewer-approved DB records. */
+import { WP45B_BASELINE, WP45B_NEW, WP45B_OMITTED, WP45B_SOURCES } from './wp45b-data.js';
+
+export type SourceType = 'official_dealer' | 'operator_site' | 'google_maps' | 'official_facebook';
+export interface CenterSource {
+  title: string;
+  url: string;
+  type: SourceType;
+  locatorUrl?: string;
+}
+
+export interface FieldEvidence {
+  sourceKey: string;
+  fetchedAt: string;
+  quote: string;
+}
+
+export type MissingField = 'address' | 'phone' | 'city' | 'openingHours';
+export type EvidenceField = keyof PageStatements;
+export type HoursScope = 'service' | 'branch';
+
+export interface CenterInput {
   sourceKey: string;
   name: string;
-  nameAr: string;
+  nameAr: string | null;
   brand: string;
   market: string;
   city: string | null;
+  /** The city as an Arabic page prints it. NULL when the page is in another language: a
+   *  translation is not a reading, so this is never filled from `city`. */
+  cityAr?: string | null;
   address: string | null;
   phone: string | null;
   website: string | null;
+  /** The day this row's page was read, when it is not the package's `SOURCE_FETCHED_AT`.
+   *  WP45b read four more pages on 17 Dec 2026 and left the 16 Dec rows dated as they were. */
+  fetchedAt?: string;
   note: string;
   /** What the cited page said for each field this row fills, in the page's own words.
    *  Null where the page says nothing, and then the row's field is null too. */
   pageStates: PageStatements;
+  openingHours?: string | null;
+  openingHoursScope?: HoursScope | null;
+  brandEvidence?: Readonly<Record<string, FieldEvidence>>;
+  fieldSources?: Readonly<Partial<Record<EvidenceField, FieldEvidence>>>;
+  unavailable?: Readonly<Partial<Record<MissingField, string>>>;
+  serviceEvidence?: FieldEvidence;
+  support?: readonly FieldEvidence[];
 }
 
 /** One sentence per field, quoted from the page. A value with no sentence here is refused. */
@@ -43,27 +55,82 @@ export interface PageStatements {
   address: string | null;
   phone: string | null;
   website: string | null;
+  openingHours?: string | null;
 }
 
-/** The day every row below was read. A row says when, because "verified" has a date. */
-export const SOURCE_FETCHED_AT = '2026-12-16';
-export const EXPECTED_CENTERS = 10;
+export interface VerifiedCenter extends CenterInput {
+  fetchedAt: string;
+  openingHours: string | null;
+  openingHoursScope: HoursScope | null;
+  brandEvidence: Readonly<Record<string, FieldEvidence>>;
+  brands: readonly string[];
+  unavailable: Readonly<Partial<Record<MissingField, string>>>;
+}
 
-/** The page each row was read from, keyed by source key. A centre's website is on this page's host. */
-export const SOURCE_URLS: Readonly<Record<string, string>> = {
-  'toyota-eg-locations': 'https://toyota.com.eg/en/locations',
-  'kia-eg-dealers': 'https://www.kia.com.eg/dealers',
-  'bmw-eg-dealer-locator':
-    'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
-  'mitsubishi-eg-dealer-locator': 'https://www.mitsubishimotors-eg.com/en/buy/dealer-locator',
+export interface CenterOverride extends Partial<
+  Pick<
+    CenterInput,
+    | 'address'
+    | 'city'
+    | 'phone'
+    | 'openingHours'
+    | 'openingHoursScope'
+    | 'note'
+    | 'fieldSources'
+    | 'brandEvidence'
+    | 'unavailable'
+  >
+> {
+  quotes?: Partial<PageStatements>;
+  extraBrands?: Readonly<Record<string, FieldEvidence>>;
+}
+
+/** Retrieval date for the original citations on the inherited rows. */
+export const SOURCE_FETCHED_AT = '2026-12-16';
+export const EXPECTED_CENTERS = 100;
+
+export const LEGACY_SOURCES: Readonly<Record<string, CenterSource>> = {
+  'toyota-eg-locations': {
+    title: 'Toyota Egypt locations',
+    url: 'https://toyota.com.eg/en/locations',
+    type: 'official_dealer',
+  },
+  'kia-eg-dealers': {
+    title: 'Kia Egypt dealer locator',
+    url: 'https://www.kia.com.eg/dealers',
+    type: 'official_dealer',
+  },
+  'bmw-eg-dealer-locator': {
+    title: 'BMW Egypt dealer locator',
+    url: 'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
+    type: 'official_dealer',
+  },
+  'mitsubishi-eg-dealer-locator': {
+    title: 'Mitsubishi Egypt dealer locator',
+    url: 'https://www.mitsubishimotors-eg.com/en/buy/dealer-locator',
+    type: 'official_dealer',
+  },
+  'chery-eg-find-us': {
+    title: 'Chery Egypt dealer locator',
+    url: 'https://www.chery-eg.com/en/find_us',
+    type: 'official_dealer',
+  },
 };
+
+export const CENTER_SOURCES: Readonly<Record<string, CenterSource>> = {
+  ...LEGACY_SOURCES,
+  ...WP45B_SOURCES,
+};
+export const SOURCE_URLS: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(CENTER_SOURCES).map(([key, source]) => [key, source.url]),
+);
 
 const TOYOTA_PAGE = SOURCE_URLS['toyota-eg-locations']!;
 const KIA_PAGE = SOURCE_URLS['kia-eg-dealers']!;
 const BMW_PAGE = SOURCE_URLS['bmw-eg-dealer-locator']!;
 const MITSUBISHI_PAGE = SOURCE_URLS['mitsubishi-eg-dealer-locator']!;
 
-export const VERIFIED_CENTERS: readonly VerifiedCenter[] = [
+const LEGACY_CENTERS: readonly CenterInput[] = [
   {
     sourceKey: 'toyota-eg-locations',
     name: 'Toyota Egypt Care Center - El Abaseya',
@@ -287,4 +354,716 @@ export const VERIFIED_CENTERS: readonly VerifiedCenter[] = [
       website: MITSUBISHI_PAGE,
     },
   },
+  {
+    sourceKey: 'kia-eg-dealers',
+    name: 'Kia Service Center - Mokattam',
+    nameAr: 'القاهرة - مركز خدمة كيا المقطم',
+    brand: 'Kia',
+    market: 'EG',
+    city: 'Cairo',
+    address:
+      'Autostrad Road - the beginning of the ascending road to Mokattam - in front of El Kalaa',
+    phone: '19542',
+    website: 'https://www.kia.com.eg/dealers',
+    fetchedAt: '2026-12-17',
+    note: "The dealer page's service-centre table lists 'Cairo - Mokattam Autostrad Road - the beginning of the ascending road to Mokattam - in front of El Kalaa' with address Autostrad Road - the beginning of the ascending road to Mokattam - in front of El Kalaa, hotline 19542, hours 8 am to 4:30 pm Saturday to Thursday, category EIT Service Centers.",
+    pageStates: {
+      name: 'Cairo - Mokattam Autostrad Road - the beginning of the ascending road to Mokattam - in front of El Kalaa (category: EIT Service Centers)',
+      city: 'Name column: Cairo - Mokattam Autostrad Road - the beginning of the ascending road to Mokattam - in front of El Kalaa',
+      address:
+        'Autostrad Road - the beginning of the ascending road to Mokattam - in front of El Kalaa',
+      phone: 'Hotline: 19542',
+      website: 'https://www.kia.com.eg/dealers',
+    },
+  },
+  {
+    sourceKey: 'kia-eg-dealers',
+    name: 'Kia Service Center - New Cairo (Fifth Settlement)',
+    nameAr: 'القاهرة الجديدة - مركز خدمة كيا New Cairo (Fifth Settlement)',
+    brand: 'Kia',
+    market: 'EG',
+    city: 'New Cairo',
+    address: 'Inside Mobil Gas Station, Fifth Settlement - Akhenaton Mall, next to Al-Hamad Mosque',
+    phone: '19542',
+    website: 'https://www.kia.com.eg/dealers',
+    fetchedAt: '2026-12-17',
+    note: "The dealer page's service-centre table lists 'New Cairo' with address Inside Mobil Gas Station, Fifth Settlement - Akhenaton Mall, next to Al-Hamad Mosque, hotline 19542, hours 10 am to 8 pm Saturday to Thursday, category EIT Service Centers.",
+    pageStates: {
+      name: 'New Cairo (category: EIT Service Centers)',
+      city: 'Name column: New Cairo',
+      address:
+        'Inside Mobil Gas Station, Fifth Settlement - Akhenaton Mall, next to Al-Hamad Mosque',
+      phone: 'Hotline: 19542',
+      website: 'https://www.kia.com.eg/dealers',
+    },
+  },
+  {
+    sourceKey: 'kia-eg-dealers',
+    name: 'Kia Service Center - Abu Rawash',
+    nameAr: 'الجيزة - مركز خدمة كيا أبو رواش',
+    brand: 'Kia',
+    market: 'EG',
+    city: 'Giza',
+    address: 'Km 28 Cairo-Alexandria Desert Road, ketaa 99 - behind the Smart Village - Abu Rawash',
+    phone: '19542',
+    website: 'https://www.kia.com.eg/dealers',
+    fetchedAt: '2026-12-17',
+    note: "The dealer page's service-centre table lists 'Giza - Km 28 Cairo-Alexandria Desert Road, ketaa 99 - behind the Smart Village - Abu Rawash' with address Km 28 Cairo-Alexandria Desert Road, ketaa 99 - behind the Smart Village - Abu Rawash, hotline 19542, hours 8 am to 4:30 pm Saturday to Thursday, category EIT Service Centers.",
+    pageStates: {
+      name: 'Giza - Km 28 Cairo-Alexandria Desert Road, ketaa 99 - behind the Smart Village - Abu Rawash (category: EIT Service Centers)',
+      city: 'Name column: Giza - Km 28 Cairo-Alexandria Desert Road, ketaa 99 - behind the Smart Village - Abu Rawash',
+      address:
+        'Km 28 Cairo-Alexandria Desert Road, ketaa 99 - behind the Smart Village - Abu Rawash',
+      phone: 'Hotline: 19542',
+      website: 'https://www.kia.com.eg/dealers',
+    },
+  },
+  {
+    sourceKey: 'kia-eg-dealers',
+    name: 'Kia Service Center - El-Amereya',
+    nameAr: 'الإسكندرية - مركز خدمة كيا العامرية',
+    brand: 'Kia',
+    market: 'EG',
+    city: 'Alexandria',
+    address: 'Km 24 Alexandria Cairo Desert Road, next to the Pepsi factory - ElAmereya',
+    phone: '19542',
+    website: 'https://www.kia.com.eg/dealers',
+    fetchedAt: '2026-12-17',
+    note: "The dealer page's service-centre table lists 'Alexandria - Km 24 Alexandria Cairo Desert Road, next to the Pepsi factory - ElAmereya' with address Km 24 Alexandria Cairo Desert Road, next to the Pepsi factory - ElAmereya, hotline 19542, hours 8 am to 4:30 pm Saturday to Thursday, category EIT Service Centers.",
+    pageStates: {
+      name: 'Alexandria - Km 24 Alexandria Cairo Desert Road, next to the Pepsi factory - ElAmereya (category: EIT Service Centers)',
+      city: 'Name column: Alexandria - Km 24 Alexandria Cairo Desert Road, next to the Pepsi factory - ElAmereya',
+      address: 'Km 24 Alexandria Cairo Desert Road, next to the Pepsi factory - ElAmereya',
+      phone: 'Hotline: 19542',
+      website: 'https://www.kia.com.eg/dealers',
+    },
+  },
+  {
+    sourceKey: 'kia-eg-dealers',
+    name: 'Kia Service Center - Smouha',
+    nameAr: 'الإسكندرية - مركز خدمة كيا سموحة',
+    brand: 'Kia',
+    market: 'EG',
+    city: 'Alexandria',
+    address: 'Canal El Mahmodia st Tribal Side, Smoha',
+    phone: '19542',
+    website: 'https://www.kia.com.eg/dealers',
+    fetchedAt: '2026-12-17',
+    note: "The dealer page's service-centre table lists 'Alexandria - Canal El Mahmodia st Tribal Side, Smoha' with address Canal El Mahmodia st Tribal Side, Smoha, hotline 19542, hours 8 am to 6 pm Saturday to Thursday, category EIT Service Centers.",
+    pageStates: {
+      name: 'Alexandria - Canal El Mahmodia st Tribal Side, Smoha (category: EIT Service Centers)',
+      city: 'Name column: Alexandria - Canal El Mahmodia st Tribal Side, Smoha',
+      address: 'Canal El Mahmodia st Tribal Side, Smoha',
+      phone: 'Hotline: 19542',
+      website: 'https://www.kia.com.eg/dealers',
+    },
+  },
+  {
+    sourceKey: 'kia-eg-dealers',
+    name: 'Kia Service Center - Asyut',
+    nameAr: 'أسيوط - مركز خدمة كيا أسيوط',
+    brand: 'Kia',
+    market: 'EG',
+    city: 'Asyut',
+    address: '55 Hilali Street',
+    phone: '19542',
+    website: 'https://www.kia.com.eg/dealers',
+    fetchedAt: '2026-12-17',
+    note: "The dealer page's service-centre table lists 'Asyut - 55 Hilali Street' with address 55 Hilali Street, hotline 19542, hours 8 am to 4:30 pm(Saturday OFF) Saturday to Thursday, category EIT Service Centers.",
+    pageStates: {
+      name: 'Asyut - 55 Hilali Street (category: EIT Service Centers)',
+      city: 'Name column: Asyut - 55 Hilali Street',
+      address: '55 Hilali Street',
+      phone: 'Hotline: 19542',
+      website: 'https://www.kia.com.eg/dealers',
+    },
+  },
+  {
+    sourceKey: 'kia-eg-dealers',
+    name: 'Kia Service Center - Sheraton',
+    nameAr: 'القاهرة - مركز خدمة كيا شيراتون',
+    brand: 'Kia',
+    market: 'EG',
+    city: 'Cairo',
+    address: 'Inside Mobil Gas Station, El Nasr Road, Sheraton - Behind El Nozha Traffic Unit',
+    phone: '19542',
+    website: 'https://www.kia.com.eg/dealers',
+    fetchedAt: '2026-12-17',
+    note: "The dealer page's service-centre table lists 'Cairo - Sheraton Inside Mobil Gas Station, El Nasr Road, Sheraton - Behind El Nozha Traffic Unit' with address Inside Mobil Gas Station, El Nasr Road, Sheraton - Behind El Nozha Traffic Unit, hotline 19542, hours 10 am to 8 pm Saturday to Thursday, category EIT Service Centers.",
+    pageStates: {
+      name: 'Cairo - Sheraton Inside Mobil Gas Station, El Nasr Road, Sheraton - Behind El Nozha Traffic Unit (category: EIT Service Centers)',
+      city: 'Name column: Cairo - Sheraton Inside Mobil Gas Station, El Nasr Road, Sheraton - Behind El Nozha Traffic Unit',
+      address: 'Inside Mobil Gas Station, El Nasr Road, Sheraton - Behind El Nozha Traffic Unit',
+      phone: 'Hotline: 19542',
+      website: 'https://www.kia.com.eg/dealers',
+    },
+  },
+  {
+    sourceKey: 'kia-eg-dealers',
+    name: 'Kia Service Center - New Cairo (Ring Road)',
+    nameAr: 'القاهرة - مركز خدمة كيا New Cairo (Ring Road)',
+    brand: 'Kia',
+    market: 'EG',
+    city: 'Cairo',
+    address: 'Inside Chill out Gas Station, Ring Road, In front of Cairo Festival City Mall',
+    phone: '19542',
+    website: 'https://www.kia.com.eg/dealers',
+    fetchedAt: '2026-12-17',
+    note: "The dealer page's service-centre table lists 'Cairo - New Cairo Inside Chill out Gas Station' with address Inside Chill out Gas Station, Ring Road, In front of Cairo Festival City Mall, hotline 19542, hours 9 AM to 9 PM Saturday to Thursday, category EIT Service Centers.",
+    pageStates: {
+      name: 'Cairo - New Cairo Inside Chill out Gas Station (category: EIT Service Centers)',
+      city: 'Name column: Cairo - New Cairo Inside Chill out Gas Station',
+      address: 'Inside Chill out Gas Station, Ring Road, In front of Cairo Festival City Mall',
+      phone: 'Hotline: 19542',
+      website: 'https://www.kia.com.eg/dealers',
+    },
+  },
+  {
+    sourceKey: 'kia-eg-dealers',
+    name: 'Kia Service Center - Madinaty',
+    nameAr: 'القاهرة - مركز خدمة كيا Madinaty',
+    brand: 'Kia',
+    market: 'EG',
+    city: 'Cairo',
+    address: 'Inside Chillout Gas Station Madinaty',
+    phone: '19542',
+    website: 'https://www.kia.com.eg/dealers',
+    fetchedAt: '2026-12-17',
+    note: "The dealer page's service-centre table lists 'Cairo - New Cairo - Madinaty' with address Inside Chillout Gas Station Madinaty, hotline 19542, hours 9 am to 9 pm Saturday to Thursday, category EIT Service Centers.",
+    pageStates: {
+      name: 'Cairo - New Cairo - Madinaty (category: EIT Service Centers)',
+      city: 'Name column: Cairo - New Cairo - Madinaty',
+      address: 'Inside Chillout Gas Station Madinaty',
+      phone: 'Hotline: 19542',
+      website: 'https://www.kia.com.eg/dealers',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Abo Rawash',
+    nameAr: 'مركز خدمة شيري - أبو رواش',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'KM 28 Cairo Alex desert road - Abou Rawash',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Abo Rawash SC' as a service centre (marked SC) with address KM 28 Cairo Alex desert road - Abou Rawash, phone 16661.",
+    pageStates: {
+      name: 'GB-Abo Rawash SC',
+      city: null,
+      address: 'KM 28 Cairo Alex desert road - Abou Rawash',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Amriya',
+    nameAr: 'مركز خدمة شيري - العامرية',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'KM 29 Alex Cairo desert road Amreya',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Amriya SC' as a service centre (marked SC) with address KM 29 Alex Cairo desert road Amreya, phone 16661.",
+    pageStates: {
+      name: 'GB-Amriya SC',
+      city: null,
+      address: 'KM 29 Alex Cairo desert road Amreya',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Assiut',
+    nameAr: 'مركز خدمة شيري - أسيوط',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'Intersection of Assuit and Bany Ghaleb - beside Assuit cement club',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Assiut SC' as a service centre (marked SC) with address Intersection of Assuit and Bany Ghaleb - beside Assuit cement club, phone 16661.",
+    pageStates: {
+      name: 'GB-Assiut SC',
+      city: null,
+      address: 'Intersection of Assuit and Bany Ghaleb - beside Assuit cement club',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Hurghada',
+    nameAr: 'مركز خدمة شيري - الغردقة',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'Industrial zone behind Hurghada international airport',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Hurghada SC' as a service centre (marked SC) with address Industrial zone behind Hurghada international airport, phone 16661.",
+    pageStates: {
+      name: 'GB-Hurghada SC',
+      city: null,
+      address: 'Industrial zone behind Hurghada international airport',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Kaloiub',
+    nameAr: 'مركز خدمة شيري - القليوبية',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'KM 7 Cairo Alex agricultural road next to the Ring road',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Kaloiub SC' as a service centre (marked SC) with address KM 7 Cairo Alex agricultural road next to the Ring road, phone 16661.",
+    pageStates: {
+      name: 'GB-Kaloiub SC',
+      city: null,
+      address: 'KM 7 Cairo Alex agricultural road next to the Ring road',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Katameya',
+    nameAr: 'مركز خدمة شيري - القطامية',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address:
+      'The ring road - District 3 New cairo after the exit of Ein El Sokhna & before 3 Km of the 5th',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Katameya SC' as a service centre (marked SC) with address The ring road - District 3 New cairo after the exit of Ein El Sokhna & before 3 Km of the 5th, phone 16661.",
+    pageStates: {
+      name: 'GB-Katameya SC',
+      city: null,
+      address:
+        'The ring road - District 3 New cairo after the exit of Ein El Sokhna & before 3 Km of the 5th',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Menya',
+    nameAr: 'مركز خدمة شيري - المنيا',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'Part of block 24/25 industrial zone in El Metahra - East Nile - Naew Menia',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Menya SC' as a service centre (marked SC) with address Part of block 24/25 industrial zone in El Metahra - East Nile - Naew Menia, phone 16661.",
+    pageStates: {
+      name: 'GB-Menya SC',
+      city: null,
+      address: 'Part of block 24/25 industrial zone in El Metahra - East Nile - Naew Menia',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Obour',
+    nameAr: 'مركز خدمة شيري - العبور',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'Cairo Ismailia Desert Rd. Kilo 21 In Front Of Nozha Language Schools,',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Obour SC' as a service centre (marked SC) with address Cairo Ismailia Desert Rd. Kilo 21 In Front Of Nozha Language Schools,, phone 16661.",
+    pageStates: {
+      name: 'GB-Obour SC',
+      city: null,
+      address: 'Cairo Ismailia Desert Rd. Kilo 21 In Front Of Nozha Language Schools,',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Sharm El-Sheikh',
+    nameAr: 'مركز خدمة شيري - شرم الشيخ',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'Plot 53 El Nour district - beside mobile gas station - Sharm el Sheikh',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Sharm El-Sheikh SC' as a service centre (marked SC) with address Plot 53 El Nour district - beside mobile gas station - Sharm el Sheikh, phone 16661.",
+    pageStates: {
+      name: 'GB-Sharm El-Sheikh SC',
+      city: null,
+      address: 'Plot 53 El Nour district - beside mobile gas station - Sharm el Sheikh',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Sohag',
+    nameAr: 'مركز خدمة شيري - سوهاج',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'KM 94 Sohag-Assuit agricultural road near El Sharaana bridge',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Sohag SC' as a service centre (marked SC) with address KM 94 Sohag-Assuit agricultural road near El Sharaana bridge, phone 16661.",
+    pageStates: {
+      name: 'GB-Sohag SC',
+      city: null,
+      address: 'KM 94 Sohag-Assuit agricultural road near El Sharaana bridge',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Suez',
+    nameAr: 'مركز خدمة شيري - السويس',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'Suez - ELein ELSokhna road in front of the canal company for electricity',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Suez SC' as a service centre (marked SC) with address Suez - ELein ELSokhna road in front of the canal company for electricity, phone 16661.",
+    pageStates: {
+      name: 'GB-Suez SC',
+      city: null,
+      address: 'Suez - ELein ELSokhna road in front of the canal company for electricity',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Service Center - GB-Tanta',
+    nameAr: 'مركز خدمة شيري - طنطا',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address:
+      'Plot D10 Commercial area -Sebrbay tanta- Tanat -kafr El Shiekh road -Gharbia governorate',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'GB-Tanta SC' as a service centre (marked SC) with address Plot D10 Commercial area -Sebrbay tanta- Tanat -kafr El Shiekh road -Gharbia governorate, phone 16661.",
+    pageStates: {
+      name: 'GB-Tanta SC',
+      city: null,
+      address:
+        'Plot D10 Commercial area -Sebrbay tanta- Tanat -kafr El Shiekh road -Gharbia governorate',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Authorized Service Center - Abo Al Fotouh K28',
+    nameAr: 'مركز خدمة شيري المعتمد - أبو الفتوح، كيلو ٢٨',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'Abu Rawash Kilo 28 Egypt Alexandria Desert',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'Abo Al Fotouh K28 (Authorized Service Center)' as a authorized service centre with address Abu Rawash Kilo 28 Egypt Alexandria Desert, phone 16661.",
+    pageStates: {
+      name: 'Abo Al Fotouh K28 (Authorized Service Center)',
+      city: null,
+      address: 'Abu Rawash Kilo 28 Egypt Alexandria Desert',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Authorized Service Center - Aboul Fotouh',
+    nameAr: 'مركز خدمة شيري المعتمد - أبو الفتوح، العمرانية',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: '77 El Shaab St. - Nasr El Din Station - El Omrania',
+    phone: null,
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'Aboul Fotouh (Authorized Service Center)' as a authorized service centre with address 77 El Shaab St. - Nasr El Din Station - El Omrania, no phone on the page.",
+    pageStates: {
+      name: 'Aboul Fotouh (Authorized Service Center)',
+      city: null,
+      address: '77 El Shaab St. - Nasr El Din Station - El Omrania',
+      phone: null,
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Authorized Service Center - Delta',
+    nameAr: 'مركز خدمة شيري المعتمد - دلتا، طلخا',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'New Mansoura Damietta Road - In Front of Talkha Bus Stop',
+    phone: null,
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'Delta (Authorized Service Center)' as a authorized service centre with address New Mansoura Damietta Road - In Front of Talkha Bus Stop, no phone on the page.",
+    pageStates: {
+      name: 'Delta (Authorized Service Center)',
+      city: null,
+      address: 'New Mansoura Damietta Road - In Front of Talkha Bus Stop',
+      phone: null,
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Authorized Service Center - El Beshlawy',
+    nameAr: 'مركز خدمة شيري المعتمد - البشلاوي، دمنهور',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'Agricultural road next to the Civil Defense - Damanhour City - Beheira',
+    phone: null,
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'El Beshlawy (Authorized Service Center)' as a authorized service centre with address Agricultural road next to the Civil Defense - Damanhour City - Beheira, no phone on the page.",
+    pageStates: {
+      name: 'El Beshlawy (Authorized Service Center)',
+      city: null,
+      address: 'Agricultural road next to the Civil Defense - Damanhour City - Beheira',
+      phone: null,
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Authorized Service Center - Elite Auto',
+    nameAr: 'مركز خدمة شيري المعتمد - إيليت أوتو، قويسنا',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'Intersection of Al-Horreya Road (Cihan) with Mahmoud Sibawayh Street - Quesna',
+    phone: null,
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'Elite Auto (Authorized Service Center)' as a authorized service centre with address Intersection of Al-Horreya Road (Cihan) with Mahmoud Sibawayh Street - Quesna, no phone on the page.",
+    pageStates: {
+      name: 'Elite Auto (Authorized Service Center)',
+      city: null,
+      address: 'Intersection of Al-Horreya Road (Cihan) with Mahmoud Sibawayh Street - Quesna',
+      phone: null,
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'chery-eg-find-us',
+    name: 'Chery Authorized Service Center - New Car service',
+    nameAr: 'مركز خدمة شيري المعتمد - نيو كار',
+    brand: 'Chery',
+    market: 'EG',
+    city: null,
+    address: 'Nafesha Al Bahriya - next to the cooling plant in Queen - Ismailia Center',
+    phone: '16661',
+    website: 'https://www.chery-eg.com/en/find_us',
+    fetchedAt: '2026-12-17',
+    note: "The Chery Egypt 'Find us' page lists 'New Car service (Authorized Service Center)' as a authorized service centre with address Nafesha Al Bahriya - next to the cooling plant in Queen - Ismailia Center, phone 16661.",
+    pageStates: {
+      name: 'New Car service (Authorized Service Center)',
+      city: null,
+      address: 'Nafesha Al Bahriya - next to the cooling plant in Queen - Ismailia Center',
+      phone: 'Phone: 16661',
+      website: 'https://www.chery-eg.com/en/find_us',
+    },
+  },
+  {
+    sourceKey: 'mitsubishi-eg-dealer-locator',
+    name: 'Mitsubishi Service Center - Diamond Motors Point Avenue',
+    nameAr: 'القاهرة - مركز خدمة ميتسوبيشي - داياموند موتورز، بوينت أفينيو',
+    brand: 'Mitsubishi',
+    market: 'EG',
+    city: 'Cairo',
+    address: 'Point Avenue Mall, Elsokhna Rd, New Cairo',
+    phone: '16606',
+    website: 'https://www.mitsubishimotors-eg.com/en/buy/dealer-locator',
+    fetchedAt: '2026-12-17',
+    note: "The dealer locator's table lists 'Diamond Motors Mall Point Avenue, New Cairo - Fuji' under Cairo with services 'Sales Service Spare Part', address Point Avenue Mall, Elsokhna Rd, New Cairo and phone 16606.",
+    pageStates: {
+      name: 'Diamond Motors Mall Point Avenue, New Cairo - Fuji (Sales Service Spare Part)',
+      city: 'Cairo',
+      address: 'Point Avenue Mall, Elsokhna Rd, New Cairo',
+      phone: 'Contacts: 16606',
+      website: 'https://www.mitsubishimotors-eg.com/en/buy/dealer-locator',
+    },
+  },
+  {
+    sourceKey: 'mitsubishi-eg-dealer-locator',
+    name: 'Mitsubishi Service Center - CIG',
+    nameAr: 'القاهرة - مركز خدمة ميتسوبيشي - المجموعة الصناعية التجارية',
+    brand: 'Mitsubishi',
+    market: 'EG',
+    city: 'Cairo',
+    address: 'Km.21 Cairo - Ismailia Road',
+    phone: '16512',
+    website: 'https://www.mitsubishimotors-eg.com/en/buy/dealer-locator',
+    fetchedAt: '2026-12-17',
+    note: "The dealer locator's table lists 'COMMERCIAL INDUSTRIAL GROUP CIG' under Cairo with services 'Sales Spare Parts Service', address Km.21 Cairo - Ismailia Road and phone 16512.",
+    pageStates: {
+      name: 'COMMERCIAL INDUSTRIAL GROUP CIG (Sales Spare Parts Service)',
+      city: 'Cairo',
+      address: 'Km.21 Cairo - Ismailia Road',
+      phone: 'Contacts: 16512',
+      website: 'https://www.mitsubishimotors-eg.com/en/buy/dealer-locator',
+    },
+  },
+  {
+    sourceKey: 'bmw-eg-dealer-locator',
+    name: 'BMW Center Motor City',
+    nameAr: 'مركز بي إم دبليو - موتور سيتي',
+    brand: 'BMW',
+    market: 'EG',
+    city: null,
+    address: 'Ring Road, Motor City, Kattameya',
+    phone: null,
+    website: 'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
+    fetchedAt: '2026-12-17',
+    note: "The dealer locator lists 'BMW Center Motor City' with address Ring Road, Motor City, Kattameya and a Service Center section; it publishes no phone for a single centre, only the network hotline 19269.",
+    pageStates: {
+      name: 'BMW Center Motor City',
+      city: null,
+      address: 'Ring Road, Motor City, Kattameya',
+      phone: null,
+      website: 'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
+    },
+  },
+  {
+    sourceKey: 'bmw-eg-dealer-locator',
+    name: 'BMW Center Glory Square',
+    nameAr: 'مركز بي إم دبليو - جلوري سكوير',
+    brand: 'BMW',
+    market: 'EG',
+    city: null,
+    address: 'No. 25, Glory Square, Kattameya',
+    phone: null,
+    website: 'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
+    fetchedAt: '2026-12-17',
+    note: "The dealer locator lists 'BMW Center Glory Square' with address No. 25, Glory Square, Kattameya and a Service Center section; it publishes no phone for a single centre, only the network hotline 19269.",
+    pageStates: {
+      name: 'BMW Center Glory Square',
+      city: null,
+      address: 'No. 25, Glory Square, Kattameya',
+      phone: null,
+      website: 'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
+    },
+  },
+  {
+    sourceKey: 'bmw-eg-dealer-locator',
+    name: 'BMW Center Alexandria',
+    nameAr: 'مركز بي إم دبليو - الإسكندرية',
+    brand: 'BMW',
+    market: 'EG',
+    city: 'Alexandria',
+    address: 'Al-Qabari, Al-Basal Port',
+    phone: null,
+    website: 'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
+    fetchedAt: '2026-12-17',
+    note: "The dealer locator lists 'BMW Center Alexandria' with address Al-Qabari, Al-Basal Port and a Service Center section; it publishes no phone for a single centre, only the network hotline 19269.",
+    pageStates: {
+      name: 'BMW Center Alexandria',
+      city: 'BMW Center Alexandria',
+      address: 'Al-Qabari, Al-Basal Port',
+      phone: null,
+      website: 'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
+    },
+  },
+  {
+    sourceKey: 'bmw-eg-dealer-locator',
+    name: 'BMW Center North Coast',
+    nameAr: 'مركز بي إم دبليو - الساحل الشمالي',
+    brand: 'BMW',
+    market: 'EG',
+    city: null,
+    address: 'Sidi AbdelRahman, KM 140 North Coast Road',
+    phone: null,
+    website: 'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
+    fetchedAt: '2026-12-17',
+    note: "The dealer locator lists 'BMW Center North Coast' with address Sidi AbdelRahman, KM 140 North Coast Road and a Service Center section; it publishes no phone for a single centre, only the network hotline 19269.",
+    pageStates: {
+      name: 'BMW Center North Coast',
+      city: null,
+      address: 'Sidi AbdelRahman, KM 140 North Coast Road',
+      phone: null,
+      website: 'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
+    },
+  },
 ];
+
+function assemble(row: CenterInput, override: CenterOverride = {}): VerifiedCenter {
+  const { quotes, extraBrands, ...updated } = override;
+  const fetchedAt = row.fetchedAt ?? SOURCE_FETCHED_AT;
+  const brandEvidence = updated.brandEvidence ??
+    row.brandEvidence ?? {
+      [row.brand]: {
+        sourceKey: row.sourceKey,
+        fetchedAt,
+        quote: CENTER_SOURCES[row.sourceKey]?.title ?? '',
+      },
+    };
+  const pageStates = { ...row.pageStates, ...quotes };
+  // A newer reading of the location name supersedes the older label in the evidence,
+  // while the existing catalog name is kept stable for the seeder's upsert key.
+  if (updated.fieldSources?.name) pageStates.name = updated.fieldSources.name.quote;
+  return {
+    ...row,
+    ...updated,
+    openingHours:
+      updated.openingHours === undefined ? (row.openingHours ?? null) : updated.openingHours,
+    openingHoursScope: updated.openingHoursScope ?? row.openingHoursScope ?? null,
+    fetchedAt,
+    brandEvidence: { ...brandEvidence, ...extraBrands },
+    brands: Object.keys({ ...brandEvidence, ...extraBrands }),
+    pageStates,
+    unavailable: { ...row.unavailable, ...updated.unavailable },
+  };
+}
+
+export const VERIFIED_CENTERS: readonly VerifiedCenter[] = [
+  ...LEGACY_CENTERS.filter((row) => !WP45B_OMITTED.has(row.name)).map((row) =>
+    assemble(row, WP45B_BASELINE[row.name]),
+  ),
+  ...WP45B_NEW.map((row) => assemble(row)),
+];
+
+/** Per-field source, rather than one row date assigned to fields refreshed on different days. */
+export function evidenceFor(row: VerifiedCenter, field: EvidenceField): FieldEvidence | null {
+  const specific = row.fieldSources?.[field];
+  if (specific) return specific;
+  const quote = row.pageStates[field];
+  return quote ? { sourceKey: row.sourceKey, fetchedAt: row.fetchedAt, quote } : null;
+}

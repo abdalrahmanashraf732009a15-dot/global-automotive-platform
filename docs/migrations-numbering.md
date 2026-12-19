@@ -27,8 +27,7 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0025   | WP28          | push_tokens, notification_preferences                 | in use (`0025_push_notifications.sql`)       |
 | 0026   | 048           | manufacturers source required                         | approved (order 048)                         |
 | 0027   | 056 §WP42     | legacy seed rows back to unverified                   | in use (`0027_seed_backfill.sql`)            |
-| 0028   | WP44          | parts expansion                                       | in use (`0028_parts_expansion.sql`)          |
-| 0028   | WP44          | fitment provenance and dedupe                         | in use (`0028_parts_expansion.sql`)          |
+| 0028   | WP44          | parts expansion, fitment provenance and dedupe        | in use (`0028_parts_expansion.sql`)          |
 | 0029   | WP59          | AI images marked not displayed                        | reserved, held by #246                       |
 | 0030   | WP61          | parts for the Egypt catalogue                         | reserved, held by #243                       |
 | 0031   | WP46          | vehicle model provenance                              | reserved, held by #235                       |
@@ -40,7 +39,7 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0037   | WP82          | variants                                              | reserved                                     |
 | 0038   | —             | released (WP50 moved to 0041)                         | reserved, unused (order 068)                 |
 | 0039   | —             | held by #250                                          | reserved, held by #250                       |
-| 0040   | —             | held by #252                                          | reserved, held by #252                       |
+| 0040   | WP45b         | service_centers.city_ar                               | in use (`0040_service_centers_city_ar.sql`)  |
 | 0041   | WP50          | seats, doors, top speed on the config                 | in use (`0041_vehicle_figures.sql`)          |
 | 0042   | 068 §4 / #242 | asset_licenses.license_scope: the 2D/3D licence split | in use (`0042_licence_scope.sql`, order 068) |
 
@@ -72,6 +71,12 @@ free above them and `0038` stays reserved and unused. The file is `0041_vehicle_
 
 `0028` is WP44's: order 056 assigned it to the parts and fitment provenance work, rule 16 keeps it
 off every branch but WP44's, and it is the number `0028_parts_expansion.sql` carries.
+
+`0040` is WP45b's: the Arabic city on `service_centers`, in its own column because the one
+`city` column holds the page's own wording and an Arabic name there would either break that rule
+or be a translation of what the page printed. It is filled only from a page that publishes the
+city in Arabic; a row whose page is English leaves it NULL. The numbers between `0025` and `0040`
+belong to the packages the order 066 register lists on the WP43, WP50 and WP58 branches.
 
 ## The rules that go with the register
 

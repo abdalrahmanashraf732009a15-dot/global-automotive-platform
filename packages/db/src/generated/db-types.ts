@@ -855,6 +855,10 @@ export interface ServiceCenters {
   address: string | null;
   brand_id: string | null;
   city: string | null;
+  /**
+   * The city as an Arabic-language page prints it (WP45b). NULL when the page a row was read from publishes the city in another language only: a translation is not a reading.
+   */
+  city_ar: string | null;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
   is_placeholder: Generated<boolean>;

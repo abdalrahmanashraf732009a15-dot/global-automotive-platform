@@ -1,12 +1,13 @@
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { getAllVehicles, type VehicleSummary } from '@/lib/catalog';
+import { ApiTimeoutError, getAllVehicles, type VehicleSummary } from '@/lib/catalog';
 import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
 import { ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
+import { StateBlock } from '@/components/StateBlock';
 
 /* The approved information architecture, in the approved order:
  * 01 hero · 02 catalog · 03 studio · 04 modifications · 05 garage · 06 footer.
@@ -30,8 +31,10 @@ const HERO_WORKSHOPS = (workshops as unknown as unknown[]).length;
    being baked at build time. A build used to succeed without an API only because
    the page read a committed file; baking an "unavailable" home page into the
    deploy would be worse than rendering it when someone asks. When the API is down
-   at request time the page fails to the error boundary and never serves a file in
-   its place. */
+   at request time the page keeps its hero and draws the catalogue's state where
+   the catalogue would be: a 500 replaced the whole page, including the parts that
+   never needed the API, and told a visitor nothing. The failure is logged at
+   error level, so an outage leaves a trace instead of a page that looks empty. */
 export const dynamic = 'force-dynamic';
 
 /* The eight slots the frame draws, filled by the marques that actually hold the
@@ -130,6 +133,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations('werks');
   const ui = await getTranslations('ui');
+  const states = await getTranslations('states');
 
   const hero = HERO[locale === 'ar' ? 'rtl' : 'ltr'];
   /* The display state comes from the database, one read per request (order 027).
@@ -142,9 +146,24 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
      the brand row, the body and market selects and the featured band all read the
      same list, so none of them can disagree with the catalogue a visitor opens
      next. A row the API does not return is not on this page. */
-  const vehicles = await getAllVehicles();
-  const heroCars = vehicles.length;
-  const heroBrands = new Set(vehicles.map((v) => v.make)).size;
+  /* The read is caught here rather than left to the error boundary, for the same
+     reason the catalogue page catches it: an API that cannot answer is a state
+     this page can draw, and a page that throws takes the hero, the search and the
+     navigation down with it. The two counts below print the dash a card prints
+     for a figure the record does not carry, because a zero would read as "the
+     catalogue holds no cars", which is a different fact from "it did not answer". */
+  let vehicles: CarRow[] = [];
+  let catalogueDown = false;
+  let catalogueTimedOut = false;
+  try {
+    vehicles = await getAllVehicles();
+  } catch (error) {
+    catalogueDown = true;
+    catalogueTimedOut = error instanceof ApiTimeoutError;
+    console.error(`home: the catalogue did not answer (${(error as Error).message})`);
+  }
+  const heroCars = catalogueDown ? null : vehicles.length;
+  const heroBrands = catalogueDown ? null : new Set(vehicles.map((v) => v.make)).size;
 
   const brands = topMarques(vehicles, 8);
   const bodies = [...new Set(vehicles.map((v) => v.bodyStyle).filter(Boolean))] as string[];
@@ -342,7 +361,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   />
                 </svg>
                 <span>
-                  <b>{heroCars}</b>
+                  <b>{heroCars ?? ui('notAvailable')}</b>
                   <span>{ui('statVehicles')}</span>
                 </span>
               </li>
@@ -364,7 +383,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   />
                 </svg>
                 <span>
-                  <b>{heroBrands}</b>
+                  <b>{heroBrands ?? ui('notAvailable')}</b>
                   <span>{ui('statBrands')}</span>
                 </span>
               </li>
@@ -402,29 +421,52 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
+      {/* The catalogue did not answer: the page keeps everything that does not
+          need it and says where the catalogue would be. The wording is the same
+          state the catalogue page draws, so one outage reads one way across the
+          site; the retry link reloads this page rather than sending the visitor
+          to a different one. */}
+      {catalogueDown ? (
+        <section className="wrap">
+          <StateBlock
+            kind="unavailable"
+            title={catalogueTimedOut ? states('timeoutTitle') : states('unavailableTitle')}
+            body={catalogueTimedOut ? states('timeoutBody') : states('unavailableBody')}
+            hint={states('unavailableHint')}
+            actions={
+              <Link className="btn primary" href={`/${locale}`}>
+                {states('retry')}
+              </Link>
+            }
+          />
+        </section>
+      ) : null}
+
       {/* Explore by brand: the frame's eight slots. Each slot is the marque's own
           vector mark from Wikimedia Commons, drawn in one ink; a marque with no
           clean vector falls back to its name set as a wordmark. The licence table
           records every file (owner decision, 2026-12-10). */}
-      <section className="brandrow" aria-labelledby="brands-title">
-        <div className="wrap">
-          <h2 id="brands-title">{ui('brandsTitle')}</h2>
-          <p className="brandrow-lead">{ui('brandsLead')}</p>
-          <ul>
-            {brands.map((b) => (
-              <li key={b}>
-                <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
-                  <BrandLogo make={b} />
-                  <span className="brand-name">{b}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      {catalogueDown ? null : (
+        <section className="brandrow" aria-labelledby="brands-title">
+          <div className="wrap">
+            <h2 id="brands-title">{ui('brandsTitle')}</h2>
+            <p className="brandrow-lead">{ui('brandsLead')}</p>
+            <ul>
+              {brands.map((b) => (
+                <li key={b}>
+                  <Link href={`/${locale}/cars?make=${encodeURIComponent(b.toLowerCase())}`}>
+                    <BrandLogo make={b} />
+                    <span className="brand-name">{b}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* Featured vehicles: the frame's band under the brands */}
-      {featured.length > 0 ? (
+      {!catalogueDown && featured.length > 0 ? (
         <FeaturedVehicles
           locale={locale}
           items={featured}

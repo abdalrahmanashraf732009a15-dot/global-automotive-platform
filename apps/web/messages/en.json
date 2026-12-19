@@ -165,7 +165,8 @@
       "hint": "Opens the interactive 3D viewer. You can come back to this image at any time.",
       "posterAlt": "Coupe test model in a studio view",
       "back": "Back to the image",
-      "viewerLabel": "3D customisation viewer"
+      "viewerLabel": "3D customisation viewer",
+      "webglFallback": "This browser has no WebGL, so the 3D viewer cannot open. The image above is the studio render."
     },
     "presets": {
       "title": "Camera views",

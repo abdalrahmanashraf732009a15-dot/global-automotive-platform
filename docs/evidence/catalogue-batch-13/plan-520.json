@@ -1,0 +1,5887 @@
+[
+ {
+  "n": 1,
+  "name": "Alfa Romeo 4C",
+  "years": [
+   2019
+  ],
+  "year_text": "2019",
+  "star": false,
+  "make": "Alfa Romeo",
+  "model": "4C"
+ },
+ {
+  "n": 2,
+  "name": "Alfa Romeo Brera",
+  "years": [
+   2005,
+   2008
+  ],
+  "year_text": "2005\u20132008",
+  "star": false,
+  "make": "Alfa Romeo",
+  "model": "Brera"
+ },
+ {
+  "n": 3,
+  "name": "Alfa Romeo Giulia",
+  "years": [
+   1965
+  ],
+  "year_text": "1965",
+  "star": false,
+  "make": "Alfa Romeo",
+  "model": "Giulia"
+ },
+ {
+  "n": 4,
+  "name": "Alfa Romeo Giulia",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": false,
+  "make": "Alfa Romeo",
+  "model": "Giulia"
+ },
+ {
+  "n": 5,
+  "name": "Alfa Romeo Giulietta",
+  "years": [
+   1961
+  ],
+  "year_text": "1961",
+  "star": false,
+  "make": "Alfa Romeo",
+  "model": "Giulietta"
+ },
+ {
+  "n": 6,
+  "name": "Alfa Romeo Stelvio",
+  "years": [
+   2017,
+   2020
+  ],
+  "year_text": "2017\u20132020",
+  "star": false,
+  "make": "Alfa Romeo",
+  "model": "Stelvio"
+ },
+ {
+  "n": 7,
+  "name": "Alfa Romeo Tonale",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Alfa Romeo",
+  "model": "Tonale"
+ },
+ {
+  "n": 8,
+  "name": "Aston Martin DB11",
+  "years": [
+   2017,
+   2020
+  ],
+  "year_text": "2017\u20132020",
+  "star": false,
+  "make": "Aston Martin",
+  "model": "DB11"
+ },
+ {
+  "n": 9,
+  "name": "Aston Martin DB5",
+  "years": [
+   1964
+  ],
+  "year_text": "1964",
+  "star": false,
+  "make": "Aston Martin",
+  "model": "DB5"
+ },
+ {
+  "n": 10,
+  "name": "Aston Martin DBS",
+  "years": [
+   1969
+  ],
+  "year_text": "1969",
+  "star": false,
+  "make": "Aston Martin",
+  "model": "DBS"
+ },
+ {
+  "n": 11,
+  "name": "Aston Martin DBS",
+  "years": [
+   2019,
+   2023
+  ],
+  "year_text": "2019\u20132023",
+  "star": false,
+  "make": "Aston Martin",
+  "model": "DBS"
+ },
+ {
+  "n": 12,
+  "name": "Aston Martin Valkyrie",
+  "years": [
+   2020,
+   2022
+  ],
+  "year_text": "2020\u20132022",
+  "star": false,
+  "make": "Aston Martin",
+  "model": "Valkyrie"
+ },
+ {
+  "n": 13,
+  "name": "Aston Martin Vantage",
+  "years": [
+   2012
+  ],
+  "year_text": "2012",
+  "star": false,
+  "make": "Aston Martin",
+  "model": "Vantage"
+ },
+ {
+  "n": 14,
+  "name": "Aston Martin Vantage",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Aston Martin",
+  "model": "Vantage"
+ },
+ {
+  "n": 15,
+  "name": "Aston Martin Vantage",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "Aston Martin",
+  "model": "Vantage"
+ },
+ {
+  "n": 16,
+  "name": "Aston Martin Vantage",
+  "years": [
+   2019,
+   2023
+  ],
+  "year_text": "2019\u20132023",
+  "star": false,
+  "make": "Aston Martin",
+  "model": "Vantage"
+ },
+ {
+  "n": 17,
+  "name": "Aston Martin Vantage",
+  "years": [
+   2025
+  ],
+  "year_text": "2025",
+  "star": false,
+  "make": "Aston Martin",
+  "model": "Vantage"
+ },
+ {
+  "n": 18,
+  "name": "Audi A1",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Audi",
+  "model": "A1"
+ },
+ {
+  "n": 19,
+  "name": "Audi A1",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Audi",
+  "model": "A1"
+ },
+ {
+  "n": 20,
+  "name": "Audi A3",
+  "years": [
+   1999
+  ],
+  "year_text": "1999",
+  "star": false,
+  "make": "Audi",
+  "model": "A3"
+ },
+ {
+  "n": 21,
+  "name": "Audi A3",
+  "years": [
+   2021,
+   2022
+  ],
+  "year_text": "2021\u20132022",
+  "star": false,
+  "make": "Audi",
+  "model": "A3"
+ },
+ {
+  "n": 22,
+  "name": "Audi A3",
+  "years": [
+   2021,
+   2022
+  ],
+  "year_text": "2021\u20132022",
+  "star": false,
+  "make": "Audi",
+  "model": "A3"
+ },
+ {
+  "n": 23,
+  "name": "Audi A4",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Audi",
+  "model": "A4"
+ },
+ {
+  "n": 24,
+  "name": "Audi A4",
+  "years": [
+   2015,
+   2017
+  ],
+  "year_text": "2015\u20132017",
+  "star": false,
+  "make": "Audi",
+  "model": "A4"
+ },
+ {
+  "n": 25,
+  "name": "Audi A5",
+  "years": [
+   2009,
+   2012
+  ],
+  "year_text": "2009\u20132012",
+  "star": false,
+  "make": "Audi",
+  "model": "A5"
+ },
+ {
+  "n": 26,
+  "name": "Audi A5",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Audi",
+  "model": "A5"
+ },
+ {
+  "n": 27,
+  "name": "Audi A6",
+  "years": [
+   1997
+  ],
+  "year_text": "1997",
+  "star": false,
+  "make": "Audi",
+  "model": "A6"
+ },
+ {
+  "n": 28,
+  "name": "Audi A6",
+  "years": [
+   2004,
+   2006
+  ],
+  "year_text": "2004\u20132006",
+  "star": false,
+  "make": "Audi",
+  "model": "A6"
+ },
+ {
+  "n": 29,
+  "name": "Audi A6",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Audi",
+  "model": "A6"
+ },
+ {
+  "n": 30,
+  "name": "Audi A6",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Audi",
+  "model": "A6"
+ },
+ {
+  "n": 31,
+  "name": "Audi A7",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Audi",
+  "model": "A7"
+ },
+ {
+  "n": 32,
+  "name": "Audi A7",
+  "years": [
+   2017,
+   2018
+  ],
+  "year_text": "2017\u20132018",
+  "star": false,
+  "make": "Audi",
+  "model": "A7"
+ },
+ {
+  "n": 33,
+  "name": "Audi A8",
+  "years": [
+   1994
+  ],
+  "year_text": "1994",
+  "star": false,
+  "make": "Audi",
+  "model": "A8"
+ },
+ {
+  "n": 34,
+  "name": "Audi A8",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "Audi",
+  "model": "A8"
+ },
+ {
+  "n": 35,
+  "name": "Audi A8",
+  "years": [
+   2007,
+   2009
+  ],
+  "year_text": "2007\u20132009",
+  "star": false,
+  "make": "Audi",
+  "model": "A8"
+ },
+ {
+  "n": 36,
+  "name": "Audi A8",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Audi",
+  "model": "A8"
+ },
+ {
+  "n": 37,
+  "name": "Audi Q3",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": false,
+  "make": "Audi",
+  "model": "Q3"
+ },
+ {
+  "n": 38,
+  "name": "Audi Q5",
+  "years": [
+   2022,
+   2023
+  ],
+  "year_text": "2022\u20132023",
+  "star": false,
+  "make": "Audi",
+  "model": "Q5"
+ },
+ {
+  "n": 39,
+  "name": "Audi Q7",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Audi",
+  "model": "Q7"
+ },
+ {
+  "n": 40,
+  "name": "Audi Q8",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Audi",
+  "model": "Q8"
+ },
+ {
+  "n": 41,
+  "name": "Audi R8",
+  "years": [
+   2020,
+   2022
+  ],
+  "year_text": "2020\u20132022",
+  "star": false,
+  "make": "Audi",
+  "model": "R8"
+ },
+ {
+  "n": 42,
+  "name": "Audi RS3",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Audi",
+  "model": "RS3"
+ },
+ {
+  "n": 43,
+  "name": "Audi RS3",
+  "years": [
+   2020,
+   2023
+  ],
+  "year_text": "2020\u20132023",
+  "star": false,
+  "make": "Audi",
+  "model": "RS3"
+ },
+ {
+  "n": 44,
+  "name": "Audi RS6",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Audi",
+  "model": "RS6"
+ },
+ {
+  "n": 45,
+  "name": "Bentley Continental GT",
+  "years": [
+   2014,
+   2018
+  ],
+  "year_text": "2014\u20132018",
+  "star": false,
+  "make": "Bentley",
+  "model": "Continental GT"
+ },
+ {
+  "n": 46,
+  "name": "Bentley Continental GT",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Bentley",
+  "model": "Continental GT"
+ },
+ {
+  "n": 47,
+  "name": "Bentley Continental GT",
+  "years": [
+   2025,
+   2027
+  ],
+  "year_text": "2025\u20132027",
+  "star": false,
+  "make": "Bentley",
+  "model": "Continental GT"
+ },
+ {
+  "n": 48,
+  "name": "Bentley Flying Spur",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Bentley",
+  "model": "Flying Spur"
+ },
+ {
+  "n": 49,
+  "name": "BMW 2 Series",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "BMW",
+  "model": "2 Series"
+ },
+ {
+  "n": 50,
+  "name": "BMW 2002",
+  "years": [
+   1973
+  ],
+  "year_text": "1973",
+  "star": false,
+  "make": "BMW",
+  "model": "2002"
+ },
+ {
+  "n": 51,
+  "name": "BMW 2002",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "BMW",
+  "model": "2002"
+ },
+ {
+  "n": 52,
+  "name": "BMW 5 Series",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "BMW",
+  "model": "5 Series"
+ },
+ {
+  "n": 53,
+  "name": "BMW 5 Series",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "BMW",
+  "model": "5 Series"
+ },
+ {
+  "n": 54,
+  "name": "BMW 7 Series",
+  "years": [
+   2004
+  ],
+  "year_text": "2004",
+  "star": false,
+  "make": "BMW",
+  "model": "7 Series"
+ },
+ {
+  "n": 55,
+  "name": "BMW 7 Series",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "BMW",
+  "model": "7 Series"
+ },
+ {
+  "n": 56,
+  "name": "BMW i3",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "BMW",
+  "model": "i3"
+ },
+ {
+  "n": 57,
+  "name": "BMW i4",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "BMW",
+  "model": "i4"
+ },
+ {
+  "n": 58,
+  "name": "BMW i7",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "BMW",
+  "model": "i7"
+ },
+ {
+  "n": 59,
+  "name": "BMW iX",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "BMW",
+  "model": "iX"
+ },
+ {
+  "n": 60,
+  "name": "BMW M2",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": false,
+  "make": "BMW",
+  "model": "M2"
+ },
+ {
+  "n": 61,
+  "name": "BMW M2",
+  "years": [
+   2023,
+   2025
+  ],
+  "year_text": "2023\u20132025",
+  "star": false,
+  "make": "BMW",
+  "model": "M2"
+ },
+ {
+  "n": 62,
+  "name": "BMW M3",
+  "years": [
+   2001
+  ],
+  "year_text": "2001",
+  "star": false,
+  "make": "BMW",
+  "model": "M3"
+ },
+ {
+  "n": 63,
+  "name": "BMW M3",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "BMW",
+  "model": "M3"
+ },
+ {
+  "n": 64,
+  "name": "BMW M4",
+  "years": [
+   2014,
+   2015
+  ],
+  "year_text": "2014\u20132015",
+  "star": false,
+  "make": "BMW",
+  "model": "M4"
+ },
+ {
+  "n": 65,
+  "name": "BMW M4",
+  "years": [
+   2019,
+   2023
+  ],
+  "year_text": "2019\u20132023",
+  "star": false,
+  "make": "BMW",
+  "model": "M4"
+ },
+ {
+  "n": 66,
+  "name": "BMW M5",
+  "years": [
+   1995
+  ],
+  "year_text": "1995",
+  "star": false,
+  "make": "BMW",
+  "model": "M5"
+ },
+ {
+  "n": 67,
+  "name": "BMW M5",
+  "years": [
+   2018,
+   2022
+  ],
+  "year_text": "2018\u20132022",
+  "star": false,
+  "make": "BMW",
+  "model": "M5"
+ },
+ {
+  "n": 68,
+  "name": "BMW M8",
+  "years": [
+   2017,
+   2018
+  ],
+  "year_text": "2017\u20132018",
+  "star": false,
+  "make": "BMW",
+  "model": "M8"
+ },
+ {
+  "n": 69,
+  "name": "BMW X3",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": true,
+  "make": "BMW",
+  "model": "X3"
+ },
+ {
+  "n": 70,
+  "name": "BMW X3",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "BMW",
+  "model": "X3"
+ },
+ {
+  "n": 71,
+  "name": "BMW X5",
+  "years": [
+   2009
+  ],
+  "year_text": "2009",
+  "star": false,
+  "make": "BMW",
+  "model": "X5"
+ },
+ {
+  "n": 72,
+  "name": "BMW X5",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "BMW",
+  "model": "X5"
+ },
+ {
+  "n": 73,
+  "name": "BMW X5",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": true,
+  "make": "BMW",
+  "model": "X5"
+ },
+ {
+  "n": 74,
+  "name": "BMW X6",
+  "years": [
+   2009
+  ],
+  "year_text": "2009",
+  "star": false,
+  "make": "BMW",
+  "model": "X6"
+ },
+ {
+  "n": 75,
+  "name": "BMW X6",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "BMW",
+  "model": "X6"
+ },
+ {
+  "n": 76,
+  "name": "BMW X6",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": true,
+  "make": "BMW",
+  "model": "X6"
+ },
+ {
+  "n": 77,
+  "name": "BMW X7",
+  "years": [
+   2018,
+   2020
+  ],
+  "year_text": "2018\u20132020",
+  "star": false,
+  "make": "BMW",
+  "model": "X7"
+ },
+ {
+  "n": 78,
+  "name": "BMW X7",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "BMW",
+  "model": "X7"
+ },
+ {
+  "n": 79,
+  "name": "BMW XM",
+  "years": [
+   2022,
+   2023
+  ],
+  "year_text": "2022\u20132023",
+  "star": false,
+  "make": "BMW",
+  "model": "XM"
+ },
+ {
+  "n": 80,
+  "name": "BMW Z4",
+  "years": [
+   2011,
+   2014
+  ],
+  "year_text": "2011\u20132014",
+  "star": false,
+  "make": "BMW",
+  "model": "Z4"
+ },
+ {
+  "n": 81,
+  "name": "Bugatti Chiron",
+  "years": [
+   2016,
+   2017
+  ],
+  "year_text": "2016\u20132017",
+  "star": false,
+  "make": "Bugatti",
+  "model": "Chiron"
+ },
+ {
+  "n": 82,
+  "name": "Bugatti Chiron",
+  "years": [
+   2019,
+   2023
+  ],
+  "year_text": "2019\u20132023",
+  "star": false,
+  "make": "Bugatti",
+  "model": "Chiron"
+ },
+ {
+  "n": 83,
+  "name": "Bugatti Veyron",
+  "years": [
+   2005
+  ],
+  "year_text": "2005",
+  "star": false,
+  "make": "Bugatti",
+  "model": "Veyron"
+ },
+ {
+  "n": 84,
+  "name": "Bugatti Veyron",
+  "years": [
+   2010,
+   2012
+  ],
+  "year_text": "2010\u20132012",
+  "star": false,
+  "make": "Bugatti",
+  "model": "Veyron"
+ },
+ {
+  "n": 85,
+  "name": "BYD Atto 3",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "BYD",
+  "model": "Atto 3"
+ },
+ {
+  "n": 86,
+  "name": "BYD Dolphin",
+  "years": [
+   2021,
+   2025
+  ],
+  "year_text": "2021\u20132025",
+  "star": false,
+  "make": "BYD",
+  "model": "Dolphin"
+ },
+ {
+  "n": 87,
+  "name": "BYD Seagull",
+  "years": [
+   2024,
+   2025
+  ],
+  "year_text": "2024\u20132025",
+  "star": true,
+  "make": "BYD",
+  "model": "Seagull"
+ },
+ {
+  "n": 88,
+  "name": "BYD Seal",
+  "years": [
+   2024,
+   2025
+  ],
+  "year_text": "2024\u20132025",
+  "star": true,
+  "make": "BYD",
+  "model": "Seal"
+ },
+ {
+  "n": 89,
+  "name": "Cadillac CT5",
+  "years": [
+   2020,
+   2024
+  ],
+  "year_text": "2020\u20132024",
+  "star": false,
+  "make": "Cadillac",
+  "model": "CT5"
+ },
+ {
+  "n": 90,
+  "name": "Cadillac Escalade",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Cadillac",
+  "model": "Escalade"
+ },
+ {
+  "n": 91,
+  "name": "Chery Tiggo 7",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Chery",
+  "model": "Tiggo 7"
+ },
+ {
+  "n": 92,
+  "name": "Chevrolet Bel Air",
+  "years": [
+   1956,
+   1957
+  ],
+  "year_text": "1956\u20131957",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Bel Air"
+ },
+ {
+  "n": 93,
+  "name": "Chevrolet Blazer",
+  "years": [
+   1977
+  ],
+  "year_text": "1977",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Blazer"
+ },
+ {
+  "n": 94,
+  "name": "Chevrolet Blazer",
+  "years": [
+   2019
+  ],
+  "year_text": "2019",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Blazer"
+ },
+ {
+  "n": 95,
+  "name": "Chevrolet Camaro",
+  "years": [
+   1970
+  ],
+  "year_text": "1970",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Camaro"
+ },
+ {
+  "n": 96,
+  "name": "Chevrolet Camaro",
+  "years": [
+   1979
+  ],
+  "year_text": "1979",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Camaro"
+ },
+ {
+  "n": 97,
+  "name": "Chevrolet Camaro",
+  "years": [
+   2006
+  ],
+  "year_text": "2006",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Camaro"
+ },
+ {
+  "n": 98,
+  "name": "Chevrolet Camaro",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Camaro"
+ },
+ {
+  "n": 99,
+  "name": "Chevrolet Camaro",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Camaro"
+ },
+ {
+  "n": 100,
+  "name": "Chevrolet Camaro",
+  "years": [
+   2019,
+   2022
+  ],
+  "year_text": "2019\u20132022",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Camaro"
+ },
+ {
+  "n": 101,
+  "name": "Chevrolet Captiva",
+  "years": [
+   2015,
+   2026
+  ],
+  "year_text": "2015\u20132026",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Captiva"
+ },
+ {
+  "n": 102,
+  "name": "Chevrolet Chevelle",
+  "years": [
+   1966,
+   1970
+  ],
+  "year_text": "1966\u20131970",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Chevelle"
+ },
+ {
+  "n": 103,
+  "name": "Chevrolet Colorado",
+  "years": [
+   2013,
+   2017
+  ],
+  "year_text": "2013\u20132017",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Colorado"
+ },
+ {
+  "n": 104,
+  "name": "Chevrolet Corvette",
+  "years": [
+   2005
+  ],
+  "year_text": "2005",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Corvette"
+ },
+ {
+  "n": 105,
+  "name": "Chevrolet Corvette",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Corvette"
+ },
+ {
+  "n": 106,
+  "name": "Chevrolet Corvette",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Corvette"
+ },
+ {
+  "n": 107,
+  "name": "Chevrolet Corvette",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Corvette"
+ },
+ {
+  "n": 108,
+  "name": "Chevrolet Corvette",
+  "years": [
+   2017,
+   2021
+  ],
+  "year_text": "2017\u20132021",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Corvette"
+ },
+ {
+  "n": 109,
+  "name": "Chevrolet Equinox",
+  "years": [
+   2018,
+   2021
+  ],
+  "year_text": "2018\u20132021",
+  "star": true,
+  "make": "Chevrolet",
+  "model": "Equinox"
+ },
+ {
+  "n": 110,
+  "name": "Chevrolet Impala",
+  "years": [
+   2009
+  ],
+  "year_text": "2009",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Impala"
+ },
+ {
+  "n": 111,
+  "name": "Chevrolet Malibu",
+  "years": [
+   1997
+  ],
+  "year_text": "1997",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Malibu"
+ },
+ {
+  "n": 112,
+  "name": "Chevrolet Malibu",
+  "years": [
+   2019,
+   2023
+  ],
+  "year_text": "2019\u20132023",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Malibu"
+ },
+ {
+  "n": 113,
+  "name": "Chevrolet Monte Carlo",
+  "years": [
+   1987
+  ],
+  "year_text": "1987",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Monte Carlo"
+ },
+ {
+  "n": 114,
+  "name": "Chevrolet Monte Carlo",
+  "years": [
+   1993
+  ],
+  "year_text": "1993",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Monte Carlo"
+ },
+ {
+  "n": 115,
+  "name": "Chevrolet Nova",
+  "years": [
+   1966
+  ],
+  "year_text": "1966",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Nova"
+ },
+ {
+  "n": 116,
+  "name": "Chevrolet Onix",
+  "years": [
+   2012
+  ],
+  "year_text": "2012",
+  "star": true,
+  "make": "Chevrolet",
+  "model": "Onix"
+ },
+ {
+  "n": 117,
+  "name": "Chevrolet Onix",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Onix"
+ },
+ {
+  "n": 118,
+  "name": "Chevrolet Silverado",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": true,
+  "make": "Chevrolet",
+  "model": "Silverado"
+ },
+ {
+  "n": 119,
+  "name": "Chevrolet Silverado",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": true,
+  "make": "Chevrolet",
+  "model": "Silverado"
+ },
+ {
+  "n": 120,
+  "name": "Chevrolet Suburban",
+  "years": [
+   1989
+  ],
+  "year_text": "1989",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Suburban"
+ },
+ {
+  "n": 121,
+  "name": "Chevrolet Suburban",
+  "years": [
+   1999
+  ],
+  "year_text": "1999",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Suburban"
+ },
+ {
+  "n": 122,
+  "name": "Chevrolet Suburban",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Suburban"
+ },
+ {
+  "n": 123,
+  "name": "Chevrolet Tahoe",
+  "years": [
+   2007
+  ],
+  "year_text": "2007",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Tahoe"
+ },
+ {
+  "n": 124,
+  "name": "Chevrolet Tahoe",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Tahoe"
+ },
+ {
+  "n": 125,
+  "name": "Chevrolet Traverse",
+  "years": [
+   2009
+  ],
+  "year_text": "2009",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Traverse"
+ },
+ {
+  "n": 126,
+  "name": "Chevrolet Traverse",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Traverse"
+ },
+ {
+  "n": 127,
+  "name": "Chevrolet Trax",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Trax"
+ },
+ {
+  "n": 128,
+  "name": "Chevrolet Trax",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Chevrolet",
+  "model": "Trax"
+ },
+ {
+  "n": 129,
+  "name": "Citroen 2CV",
+  "years": [
+   2026
+  ],
+  "year_text": "2026",
+  "star": false,
+  "make": "Citroen",
+  "model": "2CV"
+ },
+ {
+  "n": 130,
+  "name": "Citroen C1",
+  "years": [
+   2005
+  ],
+  "year_text": "2005",
+  "star": false,
+  "make": "Citroen",
+  "model": "C1"
+ },
+ {
+  "n": 131,
+  "name": "Citroen C3",
+  "years": [
+   2015,
+   2017
+  ],
+  "year_text": "2015\u20132017",
+  "star": false,
+  "make": "Citroen",
+  "model": "C3"
+ },
+ {
+  "n": 132,
+  "name": "Citroen C3",
+  "years": [
+   2025
+  ],
+  "year_text": "2025",
+  "star": false,
+  "make": "Citroen",
+  "model": "C3"
+ },
+ {
+  "n": 133,
+  "name": "Citroen C4",
+  "years": [
+   2008
+  ],
+  "year_text": "2008",
+  "star": false,
+  "make": "Citroen",
+  "model": "C4"
+ },
+ {
+  "n": 134,
+  "name": "Citroen C4",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Citroen",
+  "model": "C4"
+ },
+ {
+  "n": 135,
+  "name": "Citroen C5 Aircross",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "Citroen",
+  "model": "C5 Aircross"
+ },
+ {
+  "n": 136,
+  "name": "Citroen DS3",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Citroen",
+  "model": "DS3"
+ },
+ {
+  "n": 137,
+  "name": "Cupra Born",
+  "years": [
+   2026
+  ],
+  "year_text": "2026",
+  "star": false,
+  "make": "Cupra",
+  "model": "Born"
+ },
+ {
+  "n": 138,
+  "name": "Cupra Formentor",
+  "years": [
+   2025
+  ],
+  "year_text": "2025",
+  "star": true,
+  "make": "Cupra",
+  "model": "Formentor"
+ },
+ {
+  "n": 139,
+  "name": "Dacia Duster",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Dacia",
+  "model": "Duster"
+ },
+ {
+  "n": 140,
+  "name": "Dacia Duster",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Dacia",
+  "model": "Duster"
+ },
+ {
+  "n": 141,
+  "name": "Dacia Sandero",
+  "years": [
+   2000
+  ],
+  "year_text": "2000",
+  "star": false,
+  "make": "Dacia",
+  "model": "Sandero"
+ },
+ {
+  "n": 142,
+  "name": "Dacia Sandero",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Dacia",
+  "model": "Sandero"
+ },
+ {
+  "n": 143,
+  "name": "Dodge Challenger",
+  "years": [
+   1970
+  ],
+  "year_text": "1970",
+  "star": false,
+  "make": "Dodge",
+  "model": "Challenger"
+ },
+ {
+  "n": 144,
+  "name": "Dodge Challenger",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Dodge",
+  "model": "Challenger"
+ },
+ {
+  "n": 145,
+  "name": "Dodge Challenger",
+  "years": [
+   2018,
+   2020
+  ],
+  "year_text": "2018\u20132020",
+  "star": false,
+  "make": "Dodge",
+  "model": "Challenger"
+ },
+ {
+  "n": 146,
+  "name": "Dodge Charger",
+  "years": [
+   1970
+  ],
+  "year_text": "1970",
+  "star": false,
+  "make": "Dodge",
+  "model": "Charger"
+ },
+ {
+  "n": 147,
+  "name": "Dodge Charger",
+  "years": [
+   2009,
+   2011
+  ],
+  "year_text": "2009\u20132011",
+  "star": false,
+  "make": "Dodge",
+  "model": "Charger"
+ },
+ {
+  "n": 148,
+  "name": "Dodge Charger",
+  "years": [
+   2018,
+   2022
+  ],
+  "year_text": "2018\u20132022",
+  "star": false,
+  "make": "Dodge",
+  "model": "Charger"
+ },
+ {
+  "n": 149,
+  "name": "Dodge Durango",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "Dodge",
+  "model": "Durango"
+ },
+ {
+  "n": 150,
+  "name": "Dodge Durango",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Dodge",
+  "model": "Durango"
+ },
+ {
+  "n": 151,
+  "name": "Dodge Viper",
+  "years": [
+   1999
+  ],
+  "year_text": "1999",
+  "star": false,
+  "make": "Dodge",
+  "model": "Viper"
+ },
+ {
+  "n": 152,
+  "name": "Dodge Viper",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": false,
+  "make": "Dodge",
+  "model": "Viper"
+ },
+ {
+  "n": 153,
+  "name": "Ferrari 296 GTB",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": true,
+  "make": "Ferrari",
+  "model": "296 GTB"
+ },
+ {
+  "n": 154,
+  "name": "Ferrari 458 Italia",
+  "years": [
+   2011
+  ],
+  "year_text": "2011",
+  "star": false,
+  "make": "Ferrari",
+  "model": "458 Italia"
+ },
+ {
+  "n": 155,
+  "name": "Ferrari 488 GTB",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": true,
+  "make": "Ferrari",
+  "model": "488 GTB"
+ },
+ {
+  "n": 156,
+  "name": "Ferrari 812 Superfast",
+  "years": [
+   2017,
+   2018
+  ],
+  "year_text": "2017\u20132018",
+  "star": true,
+  "make": "Ferrari",
+  "model": "812 Superfast"
+ },
+ {
+  "n": 157,
+  "name": "Ferrari F40",
+  "years": [
+   1987,
+   1989
+  ],
+  "year_text": "1987\u20131989",
+  "star": true,
+  "make": "Ferrari",
+  "model": "F40"
+ },
+ {
+  "n": 158,
+  "name": "Ferrari F8 Tributo",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": true,
+  "make": "Ferrari",
+  "model": "F8 Tributo"
+ },
+ {
+  "n": 159,
+  "name": "Ferrari LaFerrari",
+  "years": [
+   2013,
+   2017
+  ],
+  "year_text": "2013\u20132017",
+  "star": true,
+  "make": "Ferrari",
+  "model": "LaFerrari"
+ },
+ {
+  "n": 160,
+  "name": "Ferrari Purosangue",
+  "years": [
+   2022,
+   2023
+  ],
+  "year_text": "2022\u20132023",
+  "star": false,
+  "make": "Ferrari",
+  "model": "Purosangue"
+ },
+ {
+  "n": 161,
+  "name": "Ferrari Roma",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": true,
+  "make": "Ferrari",
+  "model": "Roma"
+ },
+ {
+  "n": 162,
+  "name": "Ferrari SF90 Stradale",
+  "years": [
+   2020,
+   2023
+  ],
+  "year_text": "2020\u20132023",
+  "star": true,
+  "make": "Ferrari",
+  "model": "SF90 Stradale"
+ },
+ {
+  "n": 163,
+  "name": "Ferrari Testarossa",
+  "years": [
+   1984
+  ],
+  "year_text": "1984",
+  "star": true,
+  "make": "Ferrari",
+  "model": "Testarossa"
+ },
+ {
+  "n": 164,
+  "name": "Ferrari Testarossa",
+  "years": [
+   2026,
+   2027
+  ],
+  "year_text": "2026\u20132027",
+  "star": true,
+  "make": "Ferrari",
+  "model": "Testarossa"
+ },
+ {
+  "n": 165,
+  "name": "Fiat Punto",
+  "years": [
+   2009
+  ],
+  "year_text": "2009",
+  "star": false,
+  "make": "Fiat",
+  "model": "Punto"
+ },
+ {
+  "n": 166,
+  "name": "Fiat Uno",
+  "years": [
+   2001
+  ],
+  "year_text": "2001",
+  "star": false,
+  "make": "Fiat",
+  "model": "Uno"
+ },
+ {
+  "n": 167,
+  "name": "Ford Bronco",
+  "years": [
+   2021,
+   2023
+  ],
+  "year_text": "2021\u20132023",
+  "star": false,
+  "make": "Ford",
+  "model": "Bronco"
+ },
+ {
+  "n": 168,
+  "name": "Ford Bronco Sport",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Ford",
+  "model": "Bronco Sport"
+ },
+ {
+  "n": 169,
+  "name": "Ford Edge",
+  "years": [
+   2016,
+   2020
+  ],
+  "year_text": "2016\u20132020",
+  "star": false,
+  "make": "Ford",
+  "model": "Edge"
+ },
+ {
+  "n": 170,
+  "name": "Ford Escape",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "Ford",
+  "model": "Escape"
+ },
+ {
+  "n": 171,
+  "name": "Ford Everest",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Ford",
+  "model": "Everest"
+ },
+ {
+  "n": 172,
+  "name": "Ford Everest",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Ford",
+  "model": "Everest"
+ },
+ {
+  "n": 173,
+  "name": "Ford Expedition",
+  "years": [
+   1997
+  ],
+  "year_text": "1997",
+  "star": false,
+  "make": "Ford",
+  "model": "Expedition"
+ },
+ {
+  "n": 174,
+  "name": "Ford Expedition",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "Ford",
+  "model": "Expedition"
+ },
+ {
+  "n": 175,
+  "name": "Ford Expedition",
+  "years": [
+   2020,
+   2022
+  ],
+  "year_text": "2020\u20132022",
+  "star": false,
+  "make": "Ford",
+  "model": "Expedition"
+ },
+ {
+  "n": 176,
+  "name": "Ford Explorer",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "Ford",
+  "model": "Explorer"
+ },
+ {
+  "n": 177,
+  "name": "Ford Fiesta",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": true,
+  "make": "Ford",
+  "model": "Fiesta"
+ },
+ {
+  "n": 178,
+  "name": "Ford Focus",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": false,
+  "make": "Ford",
+  "model": "Focus"
+ },
+ {
+  "n": 179,
+  "name": "Ford Focus",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": false,
+  "make": "Ford",
+  "model": "Focus"
+ },
+ {
+  "n": 180,
+  "name": "Ford Fusion",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "Ford",
+  "model": "Fusion"
+ },
+ {
+  "n": 181,
+  "name": "Ford Fusion",
+  "years": [
+   2009
+  ],
+  "year_text": "2009",
+  "star": false,
+  "make": "Ford",
+  "model": "Fusion"
+ },
+ {
+  "n": 182,
+  "name": "Ford GT",
+  "years": [
+   2005,
+   2006
+  ],
+  "year_text": "2005\u20132006",
+  "star": false,
+  "make": "Ford",
+  "model": "GT"
+ },
+ {
+  "n": 183,
+  "name": "Ford GT",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Ford",
+  "model": "GT"
+ },
+ {
+  "n": 184,
+  "name": "Ford GT40",
+  "years": [
+   1964
+  ],
+  "year_text": "1964",
+  "star": false,
+  "make": "Ford",
+  "model": "GT40"
+ },
+ {
+  "n": 185,
+  "name": "Ford GT40",
+  "years": [
+   2005
+  ],
+  "year_text": "2005",
+  "star": false,
+  "make": "Ford",
+  "model": "GT40"
+ },
+ {
+  "n": 186,
+  "name": "Ford Kuga",
+  "years": [
+   2012
+  ],
+  "year_text": "2012",
+  "star": false,
+  "make": "Ford",
+  "model": "Kuga"
+ },
+ {
+  "n": 187,
+  "name": "Ford Mustang",
+  "years": [
+   1965,
+   1969
+  ],
+  "year_text": "1965\u20131969",
+  "star": false,
+  "make": "Ford",
+  "model": "Mustang"
+ },
+ {
+  "n": 188,
+  "name": "Ford Mustang",
+  "years": [
+   2012,
+   2016
+  ],
+  "year_text": "2012\u20132016",
+  "star": false,
+  "make": "Ford",
+  "model": "Mustang"
+ },
+ {
+  "n": 189,
+  "name": "Ford Puma",
+  "years": [
+   1999
+  ],
+  "year_text": "1999",
+  "star": false,
+  "make": "Ford",
+  "model": "Puma"
+ },
+ {
+  "n": 190,
+  "name": "Ford Puma",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Ford",
+  "model": "Puma"
+ },
+ {
+  "n": 191,
+  "name": "Ford Ranger",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Ford",
+  "model": "Ranger"
+ },
+ {
+  "n": 192,
+  "name": "Ford Taurus",
+  "years": [
+   2004
+  ],
+  "year_text": "2004",
+  "star": false,
+  "make": "Ford",
+  "model": "Taurus"
+ },
+ {
+  "n": 193,
+  "name": "Ford Thunderbird",
+  "years": [
+   1962
+  ],
+  "year_text": "1962",
+  "star": false,
+  "make": "Ford",
+  "model": "Thunderbird"
+ },
+ {
+  "n": 194,
+  "name": "Genesis GV80",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Genesis",
+  "model": "GV80"
+ },
+ {
+  "n": 195,
+  "name": "GMC Acadia",
+  "years": [
+   2013,
+   2016
+  ],
+  "year_text": "2013\u20132016",
+  "star": false,
+  "make": "GMC",
+  "model": "Acadia"
+ },
+ {
+  "n": 196,
+  "name": "GMC Hummer EV",
+  "years": [
+   2022,
+   2024
+  ],
+  "year_text": "2022\u20132024",
+  "star": false,
+  "make": "GMC",
+  "model": "Hummer EV"
+ },
+ {
+  "n": 197,
+  "name": "GMC Sierra",
+  "years": [
+   1993
+  ],
+  "year_text": "1993",
+  "star": false,
+  "make": "GMC",
+  "model": "Sierra"
+ },
+ {
+  "n": 198,
+  "name": "GMC Sierra",
+  "years": [
+   2003,
+   2005
+  ],
+  "year_text": "2003\u20132005",
+  "star": false,
+  "make": "GMC",
+  "model": "Sierra"
+ },
+ {
+  "n": 199,
+  "name": "GMC Sierra",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "GMC",
+  "model": "Sierra"
+ },
+ {
+  "n": 200,
+  "name": "GMC Yukon",
+  "years": [
+   2009
+  ],
+  "year_text": "2009",
+  "star": false,
+  "make": "GMC",
+  "model": "Yukon"
+ },
+ {
+  "n": 201,
+  "name": "Haval H6",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": true,
+  "make": "Haval",
+  "model": "H6"
+ },
+ {
+  "n": 202,
+  "name": "Holden Commodore",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "Holden",
+  "model": "Commodore"
+ },
+ {
+  "n": 203,
+  "name": "Honda Accord",
+  "years": [
+   2018,
+   2019
+  ],
+  "year_text": "2018\u20132019",
+  "star": true,
+  "make": "Honda",
+  "model": "Accord"
+ },
+ {
+  "n": 204,
+  "name": "Honda City",
+  "years": [
+   2008,
+   2009
+  ],
+  "year_text": "2008\u20132009",
+  "star": false,
+  "make": "Honda",
+  "model": "City"
+ },
+ {
+  "n": 205,
+  "name": "Honda City",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "Honda",
+  "model": "City"
+ },
+ {
+  "n": 206,
+  "name": "Honda City",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Honda",
+  "model": "City"
+ },
+ {
+  "n": 207,
+  "name": "Honda Civic",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Honda",
+  "model": "Civic"
+ },
+ {
+  "n": 208,
+  "name": "Honda Civic",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Honda",
+  "model": "Civic"
+ },
+ {
+  "n": 209,
+  "name": "Honda Civic Type R",
+  "years": [
+   2009
+  ],
+  "year_text": "2009",
+  "star": false,
+  "make": "Honda",
+  "model": "Civic Type R"
+ },
+ {
+  "n": 210,
+  "name": "Honda Civic Type R",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Honda",
+  "model": "Civic Type R"
+ },
+ {
+  "n": 211,
+  "name": "Honda Civic Type R",
+  "years": [
+   2018,
+   2019
+  ],
+  "year_text": "2018\u20132019",
+  "star": false,
+  "make": "Honda",
+  "model": "Civic Type R"
+ },
+ {
+  "n": 212,
+  "name": "Honda Civic Type R",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": true,
+  "make": "Honda",
+  "model": "Civic Type R"
+ },
+ {
+  "n": 213,
+  "name": "Honda Civic Type R",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Honda",
+  "model": "Civic Type R"
+ },
+ {
+  "n": 214,
+  "name": "Honda Elevate",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Honda",
+  "model": "Elevate"
+ },
+ {
+  "n": 215,
+  "name": "Honda HR-V",
+  "years": [
+   2025
+  ],
+  "year_text": "2025",
+  "star": false,
+  "make": "Honda",
+  "model": "HR-V"
+ },
+ {
+  "n": 216,
+  "name": "Honda Integra",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Honda",
+  "model": "Integra"
+ },
+ {
+  "n": 217,
+  "name": "Honda Jazz",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": true,
+  "make": "Honda",
+  "model": "Jazz"
+ },
+ {
+  "n": 218,
+  "name": "Honda NSX",
+  "years": [
+   1990
+  ],
+  "year_text": "1990",
+  "star": false,
+  "make": "Honda",
+  "model": "NSX"
+ },
+ {
+  "n": 219,
+  "name": "Honda NSX",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "Honda",
+  "model": "NSX"
+ },
+ {
+  "n": 220,
+  "name": "Honda Odyssey",
+  "years": [
+   2001,
+   2005
+  ],
+  "year_text": "2001\u20132005",
+  "star": false,
+  "make": "Honda",
+  "model": "Odyssey"
+ },
+ {
+  "n": 221,
+  "name": "Honda Passport",
+  "years": [
+   2026
+  ],
+  "year_text": "2026",
+  "star": false,
+  "make": "Honda",
+  "model": "Passport"
+ },
+ {
+  "n": 222,
+  "name": "Honda Pilot",
+  "years": [
+   2005
+  ],
+  "year_text": "2005",
+  "star": false,
+  "make": "Honda",
+  "model": "Pilot"
+ },
+ {
+  "n": 223,
+  "name": "Honda Pilot",
+  "years": [
+   2016,
+   2017
+  ],
+  "year_text": "2016\u20132017",
+  "star": false,
+  "make": "Honda",
+  "model": "Pilot"
+ },
+ {
+  "n": 224,
+  "name": "Honda Prelude",
+  "years": [
+   1996
+  ],
+  "year_text": "1996",
+  "star": false,
+  "make": "Honda",
+  "model": "Prelude"
+ },
+ {
+  "n": 225,
+  "name": "Honda Ridgeline",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": false,
+  "make": "Honda",
+  "model": "Ridgeline"
+ },
+ {
+  "n": 226,
+  "name": "Honda S2000",
+  "years": [
+   2000
+  ],
+  "year_text": "2000",
+  "star": false,
+  "make": "Honda",
+  "model": "S2000"
+ },
+ {
+  "n": 227,
+  "name": "Honda S2000",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "Honda",
+  "model": "S2000"
+ },
+ {
+  "n": 228,
+  "name": "Hyundai Accent",
+  "years": [
+   2004
+  ],
+  "year_text": "2004",
+  "star": true,
+  "make": "Hyundai",
+  "model": "Accent"
+ },
+ {
+  "n": 229,
+  "name": "Hyundai Accent",
+  "years": [
+   2013,
+   2015
+  ],
+  "year_text": "2013\u20132015",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Accent"
+ },
+ {
+  "n": 230,
+  "name": "Hyundai Accent",
+  "years": [
+   2013,
+   2025
+  ],
+  "year_text": "2013\u20132025",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Accent"
+ },
+ {
+  "n": 231,
+  "name": "Hyundai Accent",
+  "years": [
+   2025
+  ],
+  "year_text": "2025",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Accent"
+ },
+ {
+  "n": 232,
+  "name": "Hyundai Creta",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Creta"
+ },
+ {
+  "n": 233,
+  "name": "Hyundai Elantra",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Elantra"
+ },
+ {
+  "n": 234,
+  "name": "Hyundai Elantra",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Elantra"
+ },
+ {
+  "n": 235,
+  "name": "Hyundai Elantra",
+  "years": [
+   2021,
+   2024
+  ],
+  "year_text": "2021\u20132024",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Elantra"
+ },
+ {
+  "n": 236,
+  "name": "Hyundai i10",
+  "years": [
+   2020,
+   2024
+  ],
+  "year_text": "2020\u20132024",
+  "star": false,
+  "make": "Hyundai",
+  "model": "i10"
+ },
+ {
+  "n": 237,
+  "name": "Hyundai i20",
+  "years": [
+   2020,
+   2022
+  ],
+  "year_text": "2020\u20132022",
+  "star": false,
+  "make": "Hyundai",
+  "model": "i20"
+ },
+ {
+  "n": 238,
+  "name": "Hyundai Ioniq 5",
+  "years": [
+   2022,
+   2024
+  ],
+  "year_text": "2022\u20132024",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Ioniq 5"
+ },
+ {
+  "n": 239,
+  "name": "Hyundai Kona",
+  "years": [
+   2018,
+   2022
+  ],
+  "year_text": "2018\u20132022",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Kona"
+ },
+ {
+  "n": 240,
+  "name": "Hyundai Kona",
+  "years": [
+   2026
+  ],
+  "year_text": "2026",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Kona"
+ },
+ {
+  "n": 241,
+  "name": "Hyundai Palisade",
+  "years": [
+   2026
+  ],
+  "year_text": "2026",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Palisade"
+ },
+ {
+  "n": 242,
+  "name": "Hyundai Santa Fe",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Santa Fe"
+ },
+ {
+  "n": 243,
+  "name": "Hyundai Sonata",
+  "years": [
+   2009,
+   2011
+  ],
+  "year_text": "2009\u20132011",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Sonata"
+ },
+ {
+  "n": 244,
+  "name": "Hyundai Sonata",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Sonata"
+ },
+ {
+  "n": 245,
+  "name": "Hyundai Staria",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Staria"
+ },
+ {
+  "n": 246,
+  "name": "Hyundai Tucson",
+  "years": [
+   2025
+  ],
+  "year_text": "2025",
+  "star": true,
+  "make": "Hyundai",
+  "model": "Tucson"
+ },
+ {
+  "n": 247,
+  "name": "Hyundai Veloster",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Veloster"
+ },
+ {
+  "n": 248,
+  "name": "Hyundai Veloster",
+  "years": [
+   2021,
+   2022
+  ],
+  "year_text": "2021\u20132022",
+  "star": false,
+  "make": "Hyundai",
+  "model": "Veloster"
+ },
+ {
+  "n": 249,
+  "name": "Jeep Cherokee",
+  "years": [
+   2018,
+   2019
+  ],
+  "year_text": "2018\u20132019",
+  "star": false,
+  "make": "Jeep",
+  "model": "Cherokee"
+ },
+ {
+  "n": 250,
+  "name": "Jeep Cherokee",
+  "years": [
+   2019
+  ],
+  "year_text": "2019",
+  "star": true,
+  "make": "Jeep",
+  "model": "Cherokee"
+ },
+ {
+  "n": 251,
+  "name": "Jeep Commander",
+  "years": [
+   2005
+  ],
+  "year_text": "2005",
+  "star": false,
+  "make": "Jeep",
+  "model": "Commander"
+ },
+ {
+  "n": 252,
+  "name": "Jeep Commander",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Jeep",
+  "model": "Commander"
+ },
+ {
+  "n": 253,
+  "name": "Jeep Compass",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Jeep",
+  "model": "Compass"
+ },
+ {
+  "n": 254,
+  "name": "Jeep Gladiator",
+  "years": [
+   2019,
+   2020
+  ],
+  "year_text": "2019\u20132020",
+  "star": false,
+  "make": "Jeep",
+  "model": "Gladiator"
+ },
+ {
+  "n": 255,
+  "name": "Jeep Grand Cherokee",
+  "years": [
+   2008,
+   2009
+  ],
+  "year_text": "2008\u20132009",
+  "star": true,
+  "make": "Jeep",
+  "model": "Grand Cherokee"
+ },
+ {
+  "n": 256,
+  "name": "Jeep Grand Cherokee",
+  "years": [
+   2012,
+   2015
+  ],
+  "year_text": "2012\u20132015",
+  "star": false,
+  "make": "Jeep",
+  "model": "Grand Cherokee"
+ },
+ {
+  "n": 257,
+  "name": "Jeep Grand Cherokee",
+  "years": [
+   2018,
+   2019
+  ],
+  "year_text": "2018\u20132019",
+  "star": false,
+  "make": "Jeep",
+  "model": "Grand Cherokee"
+ },
+ {
+  "n": 258,
+  "name": "Jeep Renegade",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Jeep",
+  "model": "Renegade"
+ },
+ {
+  "n": 259,
+  "name": "Jeep Wrangler",
+  "years": [
+   2007
+  ],
+  "year_text": "2007",
+  "star": true,
+  "make": "Jeep",
+  "model": "Wrangler"
+ },
+ {
+  "n": 260,
+  "name": "Jeep Wrangler",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "Jeep",
+  "model": "Wrangler"
+ },
+ {
+  "n": 261,
+  "name": "Jeep Wrangler",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": true,
+  "make": "Jeep",
+  "model": "Wrangler"
+ },
+ {
+  "n": 262,
+  "name": "Kia Carnival",
+  "years": [
+   2011
+  ],
+  "year_text": "2011",
+  "star": false,
+  "make": "Kia",
+  "model": "Carnival"
+ },
+ {
+  "n": 263,
+  "name": "Kia Carnival",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Kia",
+  "model": "Carnival"
+ },
+ {
+  "n": 264,
+  "name": "Kia EV6",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Kia",
+  "model": "EV6"
+ },
+ {
+  "n": 265,
+  "name": "Kia EV9",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Kia",
+  "model": "EV9"
+ },
+ {
+  "n": 266,
+  "name": "Kia K5",
+  "years": [
+   2022,
+   2025
+  ],
+  "year_text": "2022\u20132025",
+  "star": false,
+  "make": "Kia",
+  "model": "K5"
+ },
+ {
+  "n": 267,
+  "name": "Kia Niro",
+  "years": [
+   2020,
+   2021
+  ],
+  "year_text": "2020\u20132021",
+  "star": false,
+  "make": "Kia",
+  "model": "Niro"
+ },
+ {
+  "n": 268,
+  "name": "Kia Picanto",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "Kia",
+  "model": "Picanto"
+ },
+ {
+  "n": 269,
+  "name": "Kia Picanto",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Kia",
+  "model": "Picanto"
+ },
+ {
+  "n": 270,
+  "name": "Kia Picanto",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Kia",
+  "model": "Picanto"
+ },
+ {
+  "n": 271,
+  "name": "Kia Rio",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Kia",
+  "model": "Rio"
+ },
+ {
+  "n": 272,
+  "name": "Kia Rio",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Kia",
+  "model": "Rio"
+ },
+ {
+  "n": 273,
+  "name": "Kia Rio",
+  "years": [
+   2021,
+   2023
+  ],
+  "year_text": "2021\u20132023",
+  "star": false,
+  "make": "Kia",
+  "model": "Rio"
+ },
+ {
+  "n": 274,
+  "name": "Kia Seltos",
+  "years": [
+   2021,
+   2022
+  ],
+  "year_text": "2021\u20132022",
+  "star": false,
+  "make": "Kia",
+  "model": "Seltos"
+ },
+ {
+  "n": 275,
+  "name": "Kia Sonet",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Kia",
+  "model": "Sonet"
+ },
+ {
+  "n": 276,
+  "name": "Kia Sorento",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": false,
+  "make": "Kia",
+  "model": "Sorento"
+ },
+ {
+  "n": 277,
+  "name": "Kia Sorento",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Kia",
+  "model": "Sorento"
+ },
+ {
+  "n": 278,
+  "name": "Kia Soul",
+  "years": [
+   2011,
+   2015
+  ],
+  "year_text": "2011\u20132015",
+  "star": false,
+  "make": "Kia",
+  "model": "Soul"
+ },
+ {
+  "n": 279,
+  "name": "Kia Soul",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": true,
+  "make": "Kia",
+  "model": "Soul"
+ },
+ {
+  "n": 280,
+  "name": "Kia Sportage",
+  "years": [
+   2010,
+   2011
+  ],
+  "year_text": "2010\u20132011",
+  "star": false,
+  "make": "Kia",
+  "model": "Sportage"
+ },
+ {
+  "n": 281,
+  "name": "Kia Sportage",
+  "years": [
+   2015,
+   2018
+  ],
+  "year_text": "2015\u20132018",
+  "star": false,
+  "make": "Kia",
+  "model": "Sportage"
+ },
+ {
+  "n": 282,
+  "name": "Kia Stinger",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Kia",
+  "model": "Stinger"
+ },
+ {
+  "n": 283,
+  "name": "Kia Telluride",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Kia",
+  "model": "Telluride"
+ },
+ {
+  "n": 284,
+  "name": "Kia Telluride",
+  "years": [
+   2027
+  ],
+  "year_text": "2027",
+  "star": false,
+  "make": "Kia",
+  "model": "Telluride"
+ },
+ {
+  "n": 285,
+  "name": "Koenigsegg Jesko",
+  "years": [
+   2019,
+   2021
+  ],
+  "year_text": "2019\u20132021",
+  "star": false,
+  "make": "Koenigsegg",
+  "model": "Jesko"
+ },
+ {
+  "n": 286,
+  "name": "Koenigsegg Jesko",
+  "years": [
+   2023,
+   2025
+  ],
+  "year_text": "2023\u20132025",
+  "star": false,
+  "make": "Koenigsegg",
+  "model": "Jesko"
+ },
+ {
+  "n": 287,
+  "name": "Lamborghini Aventador",
+  "years": [
+   2018,
+   2019
+  ],
+  "year_text": "2018\u20132019",
+  "star": false,
+  "make": "Lamborghini",
+  "model": "Aventador"
+ },
+ {
+  "n": 288,
+  "name": "Lamborghini Countach",
+  "years": [
+   1985,
+   1989
+  ],
+  "year_text": "1985\u20131989",
+  "star": false,
+  "make": "Lamborghini",
+  "model": "Countach"
+ },
+ {
+  "n": 289,
+  "name": "Lamborghini Countach",
+  "years": [
+   2021,
+   2022
+  ],
+  "year_text": "2021\u20132022",
+  "star": true,
+  "make": "Lamborghini",
+  "model": "Countach"
+ },
+ {
+  "n": 290,
+  "name": "Lamborghini Diablo",
+  "years": [
+   1998,
+   2000
+  ],
+  "year_text": "1998\u20132000",
+  "star": false,
+  "make": "Lamborghini",
+  "model": "Diablo"
+ },
+ {
+  "n": 291,
+  "name": "Lamborghini Gallardo",
+  "years": [
+   2004
+  ],
+  "year_text": "2004",
+  "star": false,
+  "make": "Lamborghini",
+  "model": "Gallardo"
+ },
+ {
+  "n": 292,
+  "name": "Lamborghini Gallardo",
+  "years": [
+   2009,
+   2013
+  ],
+  "year_text": "2009\u20132013",
+  "star": true,
+  "make": "Lamborghini",
+  "model": "Gallardo"
+ },
+ {
+  "n": 293,
+  "name": "Lamborghini Murcielago",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": true,
+  "make": "Lamborghini",
+  "model": "Murcielago"
+ },
+ {
+  "n": 294,
+  "name": "Lamborghini Revuelto",
+  "years": [
+   2023,
+   2027
+  ],
+  "year_text": "2023\u20132027",
+  "star": false,
+  "make": "Lamborghini",
+  "model": "Revuelto"
+ },
+ {
+  "n": 295,
+  "name": "Lamborghini Urus",
+  "years": [
+   2018,
+   2020
+  ],
+  "year_text": "2018\u20132020",
+  "star": true,
+  "make": "Lamborghini",
+  "model": "Urus"
+ },
+ {
+  "n": 296,
+  "name": "Lamborghini Urus",
+  "years": [
+   2025
+  ],
+  "year_text": "2025",
+  "star": false,
+  "make": "Lamborghini",
+  "model": "Urus"
+ },
+ {
+  "n": 297,
+  "name": "Lancia Delta Integrale",
+  "years": [
+   1992,
+   1994
+  ],
+  "year_text": "1992\u20131994",
+  "star": false,
+  "make": "Lancia",
+  "model": "Delta Integrale"
+ },
+ {
+  "n": 298,
+  "name": "Lancia Stratos",
+  "years": [
+   1970,
+   1972
+  ],
+  "year_text": "1970\u20131972",
+  "star": false,
+  "make": "Lancia",
+  "model": "Stratos"
+ },
+ {
+  "n": 299,
+  "name": "Lincoln Navigator",
+  "years": [
+   2019
+  ],
+  "year_text": "2019",
+  "star": false,
+  "make": "Lincoln",
+  "model": "Navigator"
+ },
+ {
+  "n": 300,
+  "name": "Lincoln Town Car",
+  "years": [
+   1980
+  ],
+  "year_text": "1980",
+  "star": false,
+  "make": "Lincoln",
+  "model": "Town Car"
+ },
+ {
+  "n": 301,
+  "name": "Lincoln Town Car",
+  "years": [
+   1989
+  ],
+  "year_text": "1989",
+  "star": false,
+  "make": "Lincoln",
+  "model": "Town Car"
+ },
+ {
+  "n": 302,
+  "name": "Lincoln Town Car",
+  "years": [
+   2003
+  ],
+  "year_text": "2003",
+  "star": false,
+  "make": "Lincoln",
+  "model": "Town Car"
+ },
+ {
+  "n": 303,
+  "name": "Mahindra Scorpio",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Mahindra",
+  "model": "Scorpio"
+ },
+ {
+  "n": 304,
+  "name": "Maruti Suzuki Brezza",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Maruti",
+  "model": "Suzuki Brezza"
+ },
+ {
+  "n": 305,
+  "name": "Maruti Suzuki Dzire",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Maruti",
+  "model": "Suzuki Dzire"
+ },
+ {
+  "n": 306,
+  "name": "Mazda 323",
+  "years": [
+   1977
+  ],
+  "year_text": "1977",
+  "star": false,
+  "make": "Mazda",
+  "model": "323"
+ },
+ {
+  "n": 307,
+  "name": "Mazda 323",
+  "years": [],
+  "year_text": "year unstated",
+  "star": false,
+  "make": "Mazda",
+  "model": "323"
+ },
+ {
+  "n": 308,
+  "name": "McLaren 720S",
+  "years": [
+   2017,
+   2021
+  ],
+  "year_text": "2017\u20132021",
+  "star": true,
+  "make": "McLaren",
+  "model": "720S"
+ },
+ {
+  "n": 309,
+  "name": "McLaren Artura",
+  "years": [
+   2023,
+   2025
+  ],
+  "year_text": "2023\u20132025",
+  "star": true,
+  "make": "McLaren",
+  "model": "Artura"
+ },
+ {
+  "n": 310,
+  "name": "McLaren F1",
+  "years": [
+   1993
+  ],
+  "year_text": "1993",
+  "star": false,
+  "make": "McLaren",
+  "model": "F1"
+ },
+ {
+  "n": 311,
+  "name": "McLaren F1",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "McLaren",
+  "model": "F1"
+ },
+ {
+  "n": 312,
+  "name": "McLaren P1",
+  "years": [
+   2014,
+   2018
+  ],
+  "year_text": "2014\u20132018",
+  "star": false,
+  "make": "McLaren",
+  "model": "P1"
+ },
+ {
+  "n": 313,
+  "name": "McLaren Senna",
+  "years": [
+   2019,
+   2021
+  ],
+  "year_text": "2019\u20132021",
+  "star": false,
+  "make": "McLaren",
+  "model": "Senna"
+ },
+ {
+  "n": 314,
+  "name": "Mercedes-Benz 190E",
+  "years": [
+   1982,
+   1984
+  ],
+  "year_text": "1982\u20131984",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "190E"
+ },
+ {
+  "n": 315,
+  "name": "Mercedes-Benz AMG GT",
+  "years": [
+   2013,
+   2017
+  ],
+  "year_text": "2013\u20132017",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "AMG GT"
+ },
+ {
+  "n": 316,
+  "name": "Mercedes-Benz CLA",
+  "years": [
+   2005
+  ],
+  "year_text": "2005",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "CLA"
+ },
+ {
+  "n": 317,
+  "name": "Mercedes-Benz CLA",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "CLA"
+ },
+ {
+  "n": 318,
+  "name": "Mercedes-Benz CLA",
+  "years": [
+   2019,
+   2022
+  ],
+  "year_text": "2019\u20132022",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "CLA"
+ },
+ {
+  "n": 319,
+  "name": "Mercedes-Benz CLA",
+  "years": [
+   2026
+  ],
+  "year_text": "2026",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "CLA"
+ },
+ {
+  "n": 320,
+  "name": "Mercedes-Benz CLS",
+  "years": [
+   2004
+  ],
+  "year_text": "2004",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "CLS"
+ },
+ {
+  "n": 321,
+  "name": "Mercedes-Benz CLS",
+  "years": [
+   2010,
+   2013
+  ],
+  "year_text": "2010\u20132013",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "CLS"
+ },
+ {
+  "n": 322,
+  "name": "Mercedes-Benz CLS",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "CLS"
+ },
+ {
+  "n": 323,
+  "name": "Mercedes-Benz EQB",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "EQB"
+ },
+ {
+  "n": 324,
+  "name": "Mercedes-Benz EQS",
+  "years": [
+   2022,
+   2024
+  ],
+  "year_text": "2022\u20132024",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "EQS"
+ },
+ {
+  "n": 325,
+  "name": "Mercedes-Benz GLA",
+  "years": [
+   2016,
+   2020
+  ],
+  "year_text": "2016\u20132020",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "GLA"
+ },
+ {
+  "n": 326,
+  "name": "Mercedes-Benz GLE",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "GLE"
+ },
+ {
+  "n": 327,
+  "name": "Mercedes-Benz GLS",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "GLS"
+ },
+ {
+  "n": 328,
+  "name": "Mercedes-Benz GLS",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "GLS"
+ },
+ {
+  "n": 329,
+  "name": "Mercedes-Benz SL",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Mercedes-Benz",
+  "model": "SL"
+ },
+ {
+  "n": 330,
+  "name": "MG ZS",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "MG",
+  "model": "ZS"
+ },
+ {
+  "n": 331,
+  "name": "Mitsubishi ASX",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "ASX"
+ },
+ {
+  "n": 332,
+  "name": "Mitsubishi Eclipse",
+  "years": [
+   1995,
+   1999
+  ],
+  "year_text": "1995\u20131999",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Eclipse"
+ },
+ {
+  "n": 333,
+  "name": "Mitsubishi Eclipse",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Eclipse"
+ },
+ {
+  "n": 334,
+  "name": "Mitsubishi Eclipse Cross",
+  "years": [
+   2022,
+   2024
+  ],
+  "year_text": "2022\u20132024",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Eclipse Cross"
+ },
+ {
+  "n": 335,
+  "name": "Mitsubishi Eclipse Cross",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Eclipse Cross"
+ },
+ {
+  "n": 336,
+  "name": "Mitsubishi Lancer",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Lancer"
+ },
+ {
+  "n": 337,
+  "name": "Mitsubishi Lancer",
+  "years": [
+   2007
+  ],
+  "year_text": "2007",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Lancer"
+ },
+ {
+  "n": 338,
+  "name": "Mitsubishi Lancer",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Lancer"
+ },
+ {
+  "n": 339,
+  "name": "Mitsubishi Lancer Evolution",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Lancer Evolution"
+ },
+ {
+  "n": 340,
+  "name": "Mitsubishi Lancer Evolution",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": true,
+  "make": "Mitsubishi",
+  "model": "Lancer Evolution"
+ },
+ {
+  "n": 341,
+  "name": "Mitsubishi Outlander",
+  "years": [
+   2026
+  ],
+  "year_text": "2026",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Outlander"
+ },
+ {
+  "n": 342,
+  "name": "Mitsubishi Pajero",
+  "years": [
+   1998,
+   2000
+  ],
+  "year_text": "1998\u20132000",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Pajero"
+ },
+ {
+  "n": 343,
+  "name": "Mitsubishi Pajero",
+  "years": [
+   2014,
+   2017
+  ],
+  "year_text": "2014\u20132017",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Pajero"
+ },
+ {
+  "n": 344,
+  "name": "Mitsubishi Pajero Sport",
+  "years": [
+   2000
+  ],
+  "year_text": "2000",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Pajero Sport"
+ },
+ {
+  "n": 345,
+  "name": "Mitsubishi Pajero Sport",
+  "years": [
+   2014,
+   2017
+  ],
+  "year_text": "2014\u20132017",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Pajero Sport"
+ },
+ {
+  "n": 346,
+  "name": "Mitsubishi Triton",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Triton"
+ },
+ {
+  "n": 347,
+  "name": "Mitsubishi Triton",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Triton"
+ },
+ {
+  "n": 348,
+  "name": "Mitsubishi Triton",
+  "years": [
+   2026
+  ],
+  "year_text": "2026",
+  "star": false,
+  "make": "Mitsubishi",
+  "model": "Triton"
+ },
+ {
+  "n": 349,
+  "name": "Nissan Altima",
+  "years": [
+   2001,
+   2005
+  ],
+  "year_text": "2001\u20132005",
+  "star": false,
+  "make": "Nissan",
+  "model": "Altima"
+ },
+ {
+  "n": 350,
+  "name": "Nissan Altima",
+  "years": [
+   2019
+  ],
+  "year_text": "2019",
+  "star": false,
+  "make": "Nissan",
+  "model": "Altima"
+ },
+ {
+  "n": 351,
+  "name": "Nissan Ariya",
+  "years": [
+   2020,
+   2024
+  ],
+  "year_text": "2020\u20132024",
+  "star": false,
+  "make": "Nissan",
+  "model": "Ariya"
+ },
+ {
+  "n": 352,
+  "name": "Nissan Armada",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Nissan",
+  "model": "Armada"
+ },
+ {
+  "n": 353,
+  "name": "Nissan GT-R",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "Nissan",
+  "model": "GT-R"
+ },
+ {
+  "n": 354,
+  "name": "Nissan Maxima",
+  "years": [
+   1999
+  ],
+  "year_text": "1999",
+  "star": false,
+  "make": "Nissan",
+  "model": "Maxima"
+ },
+ {
+  "n": 355,
+  "name": "Nissan Navara",
+  "years": [
+   1997
+  ],
+  "year_text": "1997",
+  "star": false,
+  "make": "Nissan",
+  "model": "Navara"
+ },
+ {
+  "n": 356,
+  "name": "Nissan Navara",
+  "years": [
+   2021,
+   2022
+  ],
+  "year_text": "2021\u20132022",
+  "star": false,
+  "make": "Nissan",
+  "model": "Navara"
+ },
+ {
+  "n": 357,
+  "name": "Nissan Pathfinder",
+  "years": [
+   2005
+  ],
+  "year_text": "2005",
+  "star": false,
+  "make": "Nissan",
+  "model": "Pathfinder"
+ },
+ {
+  "n": 358,
+  "name": "Nissan Pathfinder",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": false,
+  "make": "Nissan",
+  "model": "Pathfinder"
+ },
+ {
+  "n": 359,
+  "name": "Nissan Patrol",
+  "years": [
+   2012,
+   2013
+  ],
+  "year_text": "2012\u20132013",
+  "star": false,
+  "make": "Nissan",
+  "model": "Patrol"
+ },
+ {
+  "n": 360,
+  "name": "Nissan Patrol",
+  "years": [
+   2019
+  ],
+  "year_text": "2019",
+  "star": false,
+  "make": "Nissan",
+  "model": "Patrol"
+ },
+ {
+  "n": 361,
+  "name": "Nissan Qashqai",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": true,
+  "make": "Nissan",
+  "model": "Qashqai"
+ },
+ {
+  "n": 362,
+  "name": "Nissan Qashqai",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Nissan",
+  "model": "Qashqai"
+ },
+ {
+  "n": 363,
+  "name": "Nissan Rogue",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Nissan",
+  "model": "Rogue"
+ },
+ {
+  "n": 364,
+  "name": "Nissan Sentra",
+  "years": [
+   2016,
+   2017
+  ],
+  "year_text": "2016\u20132017",
+  "star": false,
+  "make": "Nissan",
+  "model": "Sentra"
+ },
+ {
+  "n": 365,
+  "name": "Nissan Silvia S15",
+  "years": [
+   2000
+  ],
+  "year_text": "2000",
+  "star": false,
+  "make": "Nissan",
+  "model": "Silvia S15"
+ },
+ {
+  "n": 366,
+  "name": "Nissan Silvia S15",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Nissan",
+  "model": "Silvia S15"
+ },
+ {
+  "n": 367,
+  "name": "Nissan Skyline GT-R R34",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "Nissan",
+  "model": "Skyline GT-R R34"
+ },
+ {
+  "n": 368,
+  "name": "Oldsmobile Cutlass",
+  "years": [
+   1967
+  ],
+  "year_text": "1967",
+  "star": false,
+  "make": "Oldsmobile",
+  "model": "Cutlass"
+ },
+ {
+  "n": 369,
+  "name": "Oldsmobile Cutlass",
+  "years": [
+   1975
+  ],
+  "year_text": "1975",
+  "star": true,
+  "make": "Oldsmobile",
+  "model": "Cutlass"
+ },
+ {
+  "n": 370,
+  "name": "Oldsmobile Cutlass",
+  "years": [
+   1989
+  ],
+  "year_text": "1989",
+  "star": false,
+  "make": "Oldsmobile",
+  "model": "Cutlass"
+ },
+ {
+  "n": 371,
+  "name": "Opel Corsa",
+  "years": [
+   2006
+  ],
+  "year_text": "2006",
+  "star": false,
+  "make": "Opel",
+  "model": "Corsa"
+ },
+ {
+  "n": 372,
+  "name": "Pagani Huayra",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": false,
+  "make": "Pagani",
+  "model": "Huayra"
+ },
+ {
+  "n": 373,
+  "name": "Pagani Huayra",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Pagani",
+  "model": "Huayra"
+ },
+ {
+  "n": 374,
+  "name": "Peugeot 2008",
+  "years": [
+   2013,
+   2019
+  ],
+  "year_text": "2013\u20132019",
+  "star": false,
+  "make": "Peugeot",
+  "model": "2008"
+ },
+ {
+  "n": 375,
+  "name": "Peugeot 2008",
+  "years": [
+   2018,
+   2020
+  ],
+  "year_text": "2018\u20132020",
+  "star": false,
+  "make": "Peugeot",
+  "model": "2008"
+ },
+ {
+  "n": 376,
+  "name": "Peugeot 205",
+  "years": [
+   1997
+  ],
+  "year_text": "1997",
+  "star": false,
+  "make": "Peugeot",
+  "model": "205"
+ },
+ {
+  "n": 377,
+  "name": "Peugeot 206",
+  "years": [
+   2000,
+   2002
+  ],
+  "year_text": "2000\u20132002",
+  "star": false,
+  "make": "Peugeot",
+  "model": "206"
+ },
+ {
+  "n": 378,
+  "name": "Peugeot 208",
+  "years": [
+   2020,
+   2024
+  ],
+  "year_text": "2020\u20132024",
+  "star": false,
+  "make": "Peugeot",
+  "model": "208"
+ },
+ {
+  "n": 379,
+  "name": "Peugeot 308",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Peugeot",
+  "model": "308"
+ },
+ {
+  "n": 380,
+  "name": "Peugeot 5008",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Peugeot",
+  "model": "5008"
+ },
+ {
+  "n": 381,
+  "name": "Peugeot 508",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Peugeot",
+  "model": "508"
+ },
+ {
+  "n": 382,
+  "name": "Peugeot 508",
+  "years": [
+   2010,
+   2021
+  ],
+  "year_text": "2010\u20132021",
+  "star": false,
+  "make": "Peugeot",
+  "model": "508"
+ },
+ {
+  "n": 383,
+  "name": "Peugeot 508",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Peugeot",
+  "model": "508"
+ },
+ {
+  "n": 384,
+  "name": "Polestar 2",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "Polestar",
+  "model": "2"
+ },
+ {
+  "n": 385,
+  "name": "Porsche 718 Cayman",
+  "years": [
+   2020,
+   2022
+  ],
+  "year_text": "2020\u20132022",
+  "star": true,
+  "make": "Porsche",
+  "model": "718 Cayman"
+ },
+ {
+  "n": 386,
+  "name": "Porsche 911",
+  "years": [
+   2012,
+   2018
+  ],
+  "year_text": "2012\u20132018",
+  "star": false,
+  "make": "Porsche",
+  "model": "911"
+ },
+ {
+  "n": 387,
+  "name": "Porsche 911",
+  "years": [
+   2019,
+   2025
+  ],
+  "year_text": "2019\u20132025",
+  "star": false,
+  "make": "Porsche",
+  "model": "911"
+ },
+ {
+  "n": 388,
+  "name": "Porsche 918 Spyder",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": true,
+  "make": "Porsche",
+  "model": "918 Spyder"
+ },
+ {
+  "n": 389,
+  "name": "Porsche Carrera GT",
+  "years": [
+   2000,
+   2004
+  ],
+  "year_text": "2000\u20132004",
+  "star": true,
+  "make": "Porsche",
+  "model": "Carrera GT"
+ },
+ {
+  "n": 390,
+  "name": "Porsche Cayenne",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "Porsche",
+  "model": "Cayenne"
+ },
+ {
+  "n": 391,
+  "name": "Porsche Cayenne",
+  "years": [
+   2009,
+   2010
+  ],
+  "year_text": "2009\u20132010",
+  "star": true,
+  "make": "Porsche",
+  "model": "Cayenne"
+ },
+ {
+  "n": 392,
+  "name": "Porsche Cayenne",
+  "years": [
+   2020,
+   2022
+  ],
+  "year_text": "2020\u20132022",
+  "star": false,
+  "make": "Porsche",
+  "model": "Cayenne"
+ },
+ {
+  "n": 393,
+  "name": "Porsche Cayenne",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": true,
+  "make": "Porsche",
+  "model": "Cayenne"
+ },
+ {
+  "n": 394,
+  "name": "Porsche Macan",
+  "years": [
+   2019,
+   2020
+  ],
+  "year_text": "2019\u20132020",
+  "star": false,
+  "make": "Porsche",
+  "model": "Macan"
+ },
+ {
+  "n": 395,
+  "name": "Porsche Macan",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": true,
+  "make": "Porsche",
+  "model": "Macan"
+ },
+ {
+  "n": 396,
+  "name": "Porsche Panamera",
+  "years": [
+   2009,
+   2010
+  ],
+  "year_text": "2009\u20132010",
+  "star": true,
+  "make": "Porsche",
+  "model": "Panamera"
+ },
+ {
+  "n": 397,
+  "name": "Porsche Panamera",
+  "years": [
+   2016,
+   2017
+  ],
+  "year_text": "2016\u20132017",
+  "star": true,
+  "make": "Porsche",
+  "model": "Panamera"
+ },
+ {
+  "n": 398,
+  "name": "Porsche Panamera",
+  "years": [
+   2019,
+   2021
+  ],
+  "year_text": "2019\u20132021",
+  "star": true,
+  "make": "Porsche",
+  "model": "Panamera"
+ },
+ {
+  "n": 399,
+  "name": "Porsche Taycan",
+  "years": [
+   2023,
+   2025
+  ],
+  "year_text": "2023\u20132025",
+  "star": false,
+  "make": "Porsche",
+  "model": "Taycan"
+ },
+ {
+  "n": 400,
+  "name": "Proton Saga",
+  "years": [
+   1985
+  ],
+  "year_text": "1985",
+  "star": true,
+  "make": "Proton",
+  "model": "Saga"
+ },
+ {
+  "n": 401,
+  "name": "Proton Saga",
+  "years": [
+   1992
+  ],
+  "year_text": "1992",
+  "star": true,
+  "make": "Proton",
+  "model": "Saga"
+ },
+ {
+  "n": 402,
+  "name": "Ram 1500",
+  "years": [
+   2012,
+   2013
+  ],
+  "year_text": "2012\u20132013",
+  "star": false,
+  "make": "Ram",
+  "model": "1500"
+ },
+ {
+  "n": 403,
+  "name": "Ram 1500",
+  "years": [
+   2021,
+   2022
+  ],
+  "year_text": "2021\u20132022",
+  "star": false,
+  "make": "Ram",
+  "model": "1500"
+ },
+ {
+  "n": 404,
+  "name": "Ram 2500",
+  "years": [
+   1997,
+   2000
+  ],
+  "year_text": "1997\u20132000",
+  "star": false,
+  "make": "Ram",
+  "model": "2500"
+ },
+ {
+  "n": 405,
+  "name": "Ram 2500",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "Ram",
+  "model": "2500"
+ },
+ {
+  "n": 406,
+  "name": "Ram 2500",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Ram",
+  "model": "2500"
+ },
+ {
+  "n": 407,
+  "name": "Ram TRX",
+  "years": [
+   2021,
+   2022
+  ],
+  "year_text": "2021\u20132022",
+  "star": false,
+  "make": "Ram",
+  "model": "TRX"
+ },
+ {
+  "n": 408,
+  "name": "Renault Arkana",
+  "years": [
+   2019
+  ],
+  "year_text": "2019",
+  "star": false,
+  "make": "Renault",
+  "model": "Arkana"
+ },
+ {
+  "n": 409,
+  "name": "Renault Austral",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Renault",
+  "model": "Austral"
+ },
+ {
+  "n": 410,
+  "name": "Renault Captur",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "Renault",
+  "model": "Captur"
+ },
+ {
+  "n": 411,
+  "name": "Renault Captur",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Renault",
+  "model": "Captur"
+ },
+ {
+  "n": 412,
+  "name": "Renault Captur",
+  "years": [
+   2025
+  ],
+  "year_text": "2025",
+  "star": false,
+  "make": "Renault",
+  "model": "Captur"
+ },
+ {
+  "n": 413,
+  "name": "Renault Clio",
+  "years": [
+   2019,
+   2020
+  ],
+  "year_text": "2019\u20132020",
+  "star": false,
+  "make": "Renault",
+  "model": "Clio"
+ },
+ {
+  "n": 414,
+  "name": "Renault Duster",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Renault",
+  "model": "Duster"
+ },
+ {
+  "n": 415,
+  "name": "Renault Duster",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Renault",
+  "model": "Duster"
+ },
+ {
+  "n": 416,
+  "name": "Renault Espace",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "Renault",
+  "model": "Espace"
+ },
+ {
+  "n": 417,
+  "name": "Renault Kadjar",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Renault",
+  "model": "Kadjar"
+ },
+ {
+  "n": 418,
+  "name": "Renault Koleos",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "Renault",
+  "model": "Koleos"
+ },
+ {
+  "n": 419,
+  "name": "Renault Megane",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Renault",
+  "model": "Megane"
+ },
+ {
+  "n": 420,
+  "name": "Renault Scenic",
+  "years": [
+   1998
+  ],
+  "year_text": "1998",
+  "star": false,
+  "make": "Renault",
+  "model": "Scenic"
+ },
+ {
+  "n": 421,
+  "name": "Rolls-Royce Phantom",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "Rolls-Royce",
+  "model": "Phantom"
+ },
+ {
+  "n": 422,
+  "name": "Seat Ibiza",
+  "years": [
+   2006
+  ],
+  "year_text": "2006",
+  "star": true,
+  "make": "Seat",
+  "model": "Ibiza"
+ },
+ {
+  "n": 423,
+  "name": "Seat Ibiza",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Seat",
+  "model": "Ibiza"
+ },
+ {
+  "n": 424,
+  "name": "Seat Leon",
+  "years": [
+   2002,
+   2003
+  ],
+  "year_text": "2002\u20132003",
+  "star": false,
+  "make": "Seat",
+  "model": "Leon"
+ },
+ {
+  "n": 425,
+  "name": "Seat Leon",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": false,
+  "make": "Seat",
+  "model": "Leon"
+ },
+ {
+  "n": 426,
+  "name": "Skoda Fabia",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Skoda",
+  "model": "Fabia"
+ },
+ {
+  "n": 427,
+  "name": "Skoda Octavia",
+  "years": [
+   2005,
+   2009
+  ],
+  "year_text": "2005\u20132009",
+  "star": false,
+  "make": "Skoda",
+  "model": "Octavia"
+ },
+ {
+  "n": 428,
+  "name": "Skoda Octavia",
+  "years": [
+   2016,
+   2020
+  ],
+  "year_text": "2016\u20132020",
+  "star": true,
+  "make": "Skoda",
+  "model": "Octavia"
+ },
+ {
+  "n": 429,
+  "name": "Skoda Superb",
+  "years": [
+   2001
+  ],
+  "year_text": "2001",
+  "star": true,
+  "make": "Skoda",
+  "model": "Superb"
+ },
+ {
+  "n": 430,
+  "name": "Skoda Superb",
+  "years": [
+   2008,
+   2009
+  ],
+  "year_text": "2008\u20132009",
+  "star": false,
+  "make": "Skoda",
+  "model": "Superb"
+ },
+ {
+  "n": 431,
+  "name": "Skoda Superb",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": true,
+  "make": "Skoda",
+  "model": "Superb"
+ },
+ {
+  "n": 432,
+  "name": "Skoda Superb",
+  "years": [
+   2017,
+   2018
+  ],
+  "year_text": "2017\u20132018",
+  "star": false,
+  "make": "Skoda",
+  "model": "Superb"
+ },
+ {
+  "n": 433,
+  "name": "Smart Fortwo",
+  "years": [
+   2010
+  ],
+  "year_text": "2010",
+  "star": false,
+  "make": "Smart",
+  "model": "Fortwo"
+ },
+ {
+  "n": 434,
+  "name": "Subaru BRZ",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": false,
+  "make": "Subaru",
+  "model": "BRZ"
+ },
+ {
+  "n": 435,
+  "name": "Subaru BRZ",
+  "years": [
+   2021,
+   2022
+  ],
+  "year_text": "2021\u20132022",
+  "star": false,
+  "make": "Subaru",
+  "model": "BRZ"
+ },
+ {
+  "n": 436,
+  "name": "Subaru Forester",
+  "years": [
+   2017,
+   2020
+  ],
+  "year_text": "2017\u20132020",
+  "star": false,
+  "make": "Subaru",
+  "model": "Forester"
+ },
+ {
+  "n": 437,
+  "name": "Subaru Forester",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": false,
+  "make": "Subaru",
+  "model": "Forester"
+ },
+ {
+  "n": 438,
+  "name": "Subaru Impreza",
+  "years": [
+   2007,
+   2011
+  ],
+  "year_text": "2007\u20132011",
+  "star": false,
+  "make": "Subaru",
+  "model": "Impreza"
+ },
+ {
+  "n": 439,
+  "name": "Subaru Impreza",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Subaru",
+  "model": "Impreza"
+ },
+ {
+  "n": 440,
+  "name": "Subaru Legacy",
+  "years": [
+   2010,
+   2014
+  ],
+  "year_text": "2010\u20132014",
+  "star": true,
+  "make": "Subaru",
+  "model": "Legacy"
+ },
+ {
+  "n": 441,
+  "name": "Subaru Outback",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": false,
+  "make": "Subaru",
+  "model": "Outback"
+ },
+ {
+  "n": 442,
+  "name": "Subaru Outback",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Subaru",
+  "model": "Outback"
+ },
+ {
+  "n": 443,
+  "name": "Subaru WRX",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Subaru",
+  "model": "WRX"
+ },
+ {
+  "n": 444,
+  "name": "Suzuki Alto",
+  "years": [
+   2011
+  ],
+  "year_text": "2011",
+  "star": false,
+  "make": "Suzuki",
+  "model": "Alto"
+ },
+ {
+  "n": 445,
+  "name": "Suzuki Alto",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": true,
+  "make": "Suzuki",
+  "model": "Alto"
+ },
+ {
+  "n": 446,
+  "name": "Suzuki Alto",
+  "years": [
+   2020,
+   2024
+  ],
+  "year_text": "2020\u20132024",
+  "star": true,
+  "make": "Suzuki",
+  "model": "Alto"
+ },
+ {
+  "n": 447,
+  "name": "Suzuki Baleno",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Suzuki",
+  "model": "Baleno"
+ },
+ {
+  "n": 448,
+  "name": "Suzuki Ertiga",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Suzuki",
+  "model": "Ertiga"
+ },
+ {
+  "n": 449,
+  "name": "Suzuki Ignis",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Suzuki",
+  "model": "Ignis"
+ },
+ {
+  "n": 450,
+  "name": "Suzuki Jimny",
+  "years": [
+   2018
+  ],
+  "year_text": "2018",
+  "star": false,
+  "make": "Suzuki",
+  "model": "Jimny"
+ },
+ {
+  "n": 451,
+  "name": "Suzuki Jimny",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Suzuki",
+  "model": "Jimny"
+ },
+ {
+  "n": 452,
+  "name": "Suzuki Swift",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Suzuki",
+  "model": "Swift"
+ },
+ {
+  "n": 453,
+  "name": "Suzuki Vitara",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": false,
+  "make": "Suzuki",
+  "model": "Vitara"
+ },
+ {
+  "n": 454,
+  "name": "Suzuki Vitara",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Suzuki",
+  "model": "Vitara"
+ },
+ {
+  "n": 455,
+  "name": "Tesla Model 3",
+  "years": [
+   2018,
+   2020
+  ],
+  "year_text": "2018\u20132020",
+  "star": false,
+  "make": "Tesla",
+  "model": "Model 3"
+ },
+ {
+  "n": 456,
+  "name": "Tesla Model 3",
+  "years": [
+   2018,
+   2024
+  ],
+  "year_text": "2018\u20132024",
+  "star": false,
+  "make": "Tesla",
+  "model": "Model 3"
+ },
+ {
+  "n": 457,
+  "name": "Tesla Model 3",
+  "years": [
+   2023,
+   2024
+  ],
+  "year_text": "2023\u20132024",
+  "star": false,
+  "make": "Tesla",
+  "model": "Model 3"
+ },
+ {
+  "n": 458,
+  "name": "Tesla Model S",
+  "years": [
+   2021,
+   2023
+  ],
+  "year_text": "2021\u20132023",
+  "star": false,
+  "make": "Tesla",
+  "model": "Model S"
+ },
+ {
+  "n": 459,
+  "name": "Tesla Model X",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "Tesla",
+  "model": "Model X"
+ },
+ {
+  "n": 460,
+  "name": "Tesla Model Y",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Tesla",
+  "model": "Model Y"
+ },
+ {
+  "n": 461,
+  "name": "Toyota 4Runner",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Toyota",
+  "model": "4Runner"
+ },
+ {
+  "n": 462,
+  "name": "Toyota Alphard",
+  "years": [
+   2006
+  ],
+  "year_text": "2006",
+  "star": false,
+  "make": "Toyota",
+  "model": "Alphard"
+ },
+ {
+  "n": 463,
+  "name": "Toyota Avensis",
+  "years": [
+   1997
+  ],
+  "year_text": "1997",
+  "star": false,
+  "make": "Toyota",
+  "model": "Avensis"
+ },
+ {
+  "n": 464,
+  "name": "Toyota bZ4X",
+  "years": [
+   2026
+  ],
+  "year_text": "2026",
+  "star": false,
+  "make": "Toyota",
+  "model": "bZ4X"
+ },
+ {
+  "n": 465,
+  "name": "Toyota C-HR",
+  "years": [
+   2024
+  ],
+  "year_text": "2024",
+  "star": true,
+  "make": "Toyota",
+  "model": "C-HR"
+ },
+ {
+  "n": 466,
+  "name": "Toyota Camry",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": true,
+  "make": "Toyota",
+  "model": "Camry"
+ },
+ {
+  "n": 467,
+  "name": "Toyota Celica",
+  "years": [
+   1976
+  ],
+  "year_text": "1976",
+  "star": false,
+  "make": "Toyota",
+  "model": "Celica"
+ },
+ {
+  "n": 468,
+  "name": "Toyota Corolla",
+  "years": [
+   2023
+  ],
+  "year_text": "2023",
+  "star": false,
+  "make": "Toyota",
+  "model": "Corolla"
+ },
+ {
+  "n": 469,
+  "name": "Toyota Corolla Cross",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": false,
+  "make": "Toyota",
+  "model": "Corolla Cross"
+ },
+ {
+  "n": 470,
+  "name": "Toyota Fortuner",
+  "years": [
+   2013
+  ],
+  "year_text": "2013",
+  "star": false,
+  "make": "Toyota",
+  "model": "Fortuner"
+ },
+ {
+  "n": 471,
+  "name": "Toyota Fortuner",
+  "years": [
+   2015,
+   2016
+  ],
+  "year_text": "2015\u20132016",
+  "star": false,
+  "make": "Toyota",
+  "model": "Fortuner"
+ },
+ {
+  "n": 472,
+  "name": "Toyota Fortuner",
+  "years": [
+   2019,
+   2022
+  ],
+  "year_text": "2019\u20132022",
+  "star": false,
+  "make": "Toyota",
+  "model": "Fortuner"
+ },
+ {
+  "n": 473,
+  "name": "Toyota GR Yaris",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "Toyota",
+  "model": "GR Yaris"
+ },
+ {
+  "n": 474,
+  "name": "Toyota GR Yaris",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": true,
+  "make": "Toyota",
+  "model": "GR Yaris"
+ },
+ {
+  "n": 475,
+  "name": "Toyota GR86",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Toyota",
+  "model": "GR86"
+ },
+ {
+  "n": 476,
+  "name": "Toyota Hiace",
+  "years": [
+   2000,
+   2001
+  ],
+  "year_text": "2000\u20132001",
+  "star": false,
+  "make": "Toyota",
+  "model": "Hiace"
+ },
+ {
+  "n": 477,
+  "name": "Toyota Highlander",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": true,
+  "make": "Toyota",
+  "model": "Highlander"
+ },
+ {
+  "n": 478,
+  "name": "Toyota Hilux",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Toyota",
+  "model": "Hilux"
+ },
+ {
+  "n": 479,
+  "name": "Toyota Innova",
+  "years": [
+   2011,
+   2013
+  ],
+  "year_text": "2011\u20132013",
+  "star": false,
+  "make": "Toyota",
+  "model": "Innova"
+ },
+ {
+  "n": 480,
+  "name": "Toyota Innova",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "Toyota",
+  "model": "Innova"
+ },
+ {
+  "n": 481,
+  "name": "Toyota Innova",
+  "years": [
+   2022,
+   2023
+  ],
+  "year_text": "2022\u20132023",
+  "star": false,
+  "make": "Toyota",
+  "model": "Innova"
+ },
+ {
+  "n": 482,
+  "name": "Toyota Land Cruiser 300",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Toyota",
+  "model": "Land Cruiser 300"
+ },
+ {
+  "n": 483,
+  "name": "Toyota Land Cruiser Prado",
+  "years": [
+   2009
+  ],
+  "year_text": "2009",
+  "star": false,
+  "make": "Toyota",
+  "model": "Land Cruiser Prado"
+ },
+ {
+  "n": 484,
+  "name": "Toyota MR2",
+  "years": [
+   1984
+  ],
+  "year_text": "1984",
+  "star": false,
+  "make": "Toyota",
+  "model": "MR2"
+ },
+ {
+  "n": 485,
+  "name": "Toyota Prado",
+  "years": [
+   2009
+  ],
+  "year_text": "2009",
+  "star": false,
+  "make": "Toyota",
+  "model": "Prado"
+ },
+ {
+  "n": 486,
+  "name": "Toyota Prius",
+  "years": [
+   2016,
+   2020
+  ],
+  "year_text": "2016\u20132020",
+  "star": false,
+  "make": "Toyota",
+  "model": "Prius"
+ },
+ {
+  "n": 487,
+  "name": "Toyota RAV4",
+  "years": [
+   2021,
+   2023
+  ],
+  "year_text": "2021\u20132023",
+  "star": false,
+  "make": "Toyota",
+  "model": "RAV4"
+ },
+ {
+  "n": 488,
+  "name": "Toyota Sienna",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": true,
+  "make": "Toyota",
+  "model": "Sienna"
+ },
+ {
+  "n": 489,
+  "name": "Toyota Sienna",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": true,
+  "make": "Toyota",
+  "model": "Sienna"
+ },
+ {
+  "n": 490,
+  "name": "Toyota Supra",
+  "years": [
+   1994
+  ],
+  "year_text": "1994",
+  "star": false,
+  "make": "Toyota",
+  "model": "Supra"
+ },
+ {
+  "n": 491,
+  "name": "Toyota Tacoma",
+  "years": [
+   2019
+  ],
+  "year_text": "2019",
+  "star": false,
+  "make": "Toyota",
+  "model": "Tacoma"
+ },
+ {
+  "n": 492,
+  "name": "Toyota Tundra",
+  "years": [
+   2017,
+   2018
+  ],
+  "year_text": "2017\u20132018",
+  "star": false,
+  "make": "Toyota",
+  "model": "Tundra"
+ },
+ {
+  "n": 493,
+  "name": "Volkswagen Amarok",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Amarok"
+ },
+ {
+  "n": 494,
+  "name": "Volkswagen Arteon",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Arteon"
+ },
+ {
+  "n": 495,
+  "name": "Volkswagen Golf",
+  "years": [
+   2025
+  ],
+  "year_text": "2025",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Golf"
+ },
+ {
+  "n": 496,
+  "name": "Volkswagen Golf GTI",
+  "years": [
+   2014,
+   2016
+  ],
+  "year_text": "2014\u20132016",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Golf GTI"
+ },
+ {
+  "n": 497,
+  "name": "Volkswagen Golf GTI",
+  "years": [
+   2021,
+   2025
+  ],
+  "year_text": "2021\u20132025",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Golf GTI"
+ },
+ {
+  "n": 498,
+  "name": "Volkswagen Golf R",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Golf R"
+ },
+ {
+  "n": 499,
+  "name": "Volkswagen Golf R",
+  "years": [
+   2019
+  ],
+  "year_text": "2019",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Golf R"
+ },
+ {
+  "n": 500,
+  "name": "Volkswagen Golf R",
+  "years": [
+   2025
+  ],
+  "year_text": "2025",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Golf R"
+ },
+ {
+  "n": 501,
+  "name": "Volkswagen ID.4",
+  "years": [
+   2021
+  ],
+  "year_text": "2021",
+  "star": true,
+  "make": "Volkswagen",
+  "model": "ID.4"
+ },
+ {
+  "n": 502,
+  "name": "Volkswagen ID.6",
+  "years": [
+   2026
+  ],
+  "year_text": "2026",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "ID.6"
+ },
+ {
+  "n": 503,
+  "name": "Volkswagen Jetta",
+  "years": [
+   2019
+  ],
+  "year_text": "2019",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Jetta"
+ },
+ {
+  "n": 504,
+  "name": "Volkswagen Jetta",
+  "years": [
+   2019
+  ],
+  "year_text": "2019",
+  "star": true,
+  "make": "Volkswagen",
+  "model": "Jetta"
+ },
+ {
+  "n": 505,
+  "name": "Volkswagen Passat",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Passat"
+ },
+ {
+  "n": 506,
+  "name": "Volkswagen Passat",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": true,
+  "make": "Volkswagen",
+  "model": "Passat"
+ },
+ {
+  "n": 507,
+  "name": "Volkswagen Polo",
+  "years": [
+   2016
+  ],
+  "year_text": "2016",
+  "star": true,
+  "make": "Volkswagen",
+  "model": "Polo"
+ },
+ {
+  "n": 508,
+  "name": "Volkswagen Polo",
+  "years": [
+   2017
+  ],
+  "year_text": "2017",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Polo"
+ },
+ {
+  "n": 509,
+  "name": "Volkswagen Polo",
+  "years": [
+   2021,
+   2023
+  ],
+  "year_text": "2021\u20132023",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Polo"
+ },
+ {
+  "n": 510,
+  "name": "Volkswagen Scirocco",
+  "years": [
+   2015
+  ],
+  "year_text": "2015",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Scirocco"
+ },
+ {
+  "n": 511,
+  "name": "Volkswagen Tiguan",
+  "years": [
+   2020,
+   2022
+  ],
+  "year_text": "2020\u20132022",
+  "star": true,
+  "make": "Volkswagen",
+  "model": "Tiguan"
+ },
+ {
+  "n": 512,
+  "name": "Volkswagen Touareg",
+  "years": [
+   2002
+  ],
+  "year_text": "2002",
+  "star": false,
+  "make": "Volkswagen",
+  "model": "Touareg"
+ },
+ {
+  "n": 513,
+  "name": "Volvo C40",
+  "years": [
+   2022
+  ],
+  "year_text": "2022",
+  "star": false,
+  "make": "Volvo",
+  "model": "C40"
+ },
+ {
+  "n": 514,
+  "name": "Volvo S60",
+  "years": [
+   2000,
+   2003
+  ],
+  "year_text": "2000\u20132003",
+  "star": false,
+  "make": "Volvo",
+  "model": "S60"
+ },
+ {
+  "n": 515,
+  "name": "Volvo V60",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "Volvo",
+  "model": "V60"
+ },
+ {
+  "n": 516,
+  "name": "Volvo XC60",
+  "years": [
+   2019,
+   2023
+  ],
+  "year_text": "2019\u20132023",
+  "star": false,
+  "make": "Volvo",
+  "model": "XC60"
+ },
+ {
+  "n": 517,
+  "name": "Volvo XC90",
+  "years": [
+   2014
+  ],
+  "year_text": "2014",
+  "star": false,
+  "make": "Volvo",
+  "model": "XC90"
+ },
+ {
+  "n": 518,
+  "name": "Wuling Hongguang",
+  "years": [
+   2013,
+   2017
+  ],
+  "year_text": "2013\u20132017",
+  "star": true,
+  "make": "Wuling",
+  "model": "Hongguang"
+ },
+ {
+  "n": 519,
+  "name": "Wuling Hongguang",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "Wuling",
+  "model": "Hongguang"
+ },
+ {
+  "n": 520,
+  "name": "Wuling Hongguang Mini EV",
+  "years": [
+   2020
+  ],
+  "year_text": "2020",
+  "star": false,
+  "make": "Wuling",
+  "model": "Hongguang Mini EV"
+ }
+]

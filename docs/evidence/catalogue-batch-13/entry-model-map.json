@@ -1,0 +1,1202 @@
+[
+ [
+  1,
+  "Alfa Romeo 4C",
+  "2019",
+  "/en/alfa-romeo-4c-model-2016"
+ ],
+ [
+  2,
+  "Alfa Romeo Brera",
+  "2005–2008",
+  "/en/alfa-romeo-brera-model-201"
+ ],
+ [
+  3,
+  "Alfa Romeo Giulia",
+  "1965",
+  "/en/alfa-romeo-giulia-model-177"
+ ],
+ [
+  4,
+  "Alfa Romeo Giulia",
+  "2016",
+  "/en/alfa-romeo-giulia-model-177"
+ ],
+ [
+  5,
+  "Alfa Romeo Giulietta",
+  "1961",
+  "/en/alfa-romeo-giulietta-model-182"
+ ],
+ [
+  6,
+  "Alfa Romeo Stelvio",
+  "2017–2020",
+  "/en/alfa-romeo-stelvio-model-2208"
+ ],
+ [
+  7,
+  "Alfa Romeo Tonale",
+  "2023",
+  "/en/alfa-romeo-tonale-model-2660"
+ ],
+ [
+  8,
+  "Aston Martin DB11",
+  "2017–2020",
+  "/en/aston-martin-db11-model-2128"
+ ],
+ [
+  9,
+  "Aston Martin DB5",
+  "1964",
+  "/en/aston-martin-db5-model-2132"
+ ],
+ [
+  10,
+  "Aston Martin DBS",
+  "1969",
+  "/en/aston-martin-dbs-model-359"
+ ],
+ [
+  11,
+  "Aston Martin DBS",
+  "2019–2023",
+  "/en/aston-martin-dbs-model-359"
+ ],
+ [
+  12,
+  "Aston Martin Valkyrie",
+  "2020–2022",
+  "/en/aston-martin-valkyrie-model-2633"
+ ],
+ [
+  13,
+  "Aston Martin Vantage",
+  "2012",
+  "/en/aston-martin-v12-vantage-model-361"
+ ],
+ [
+  14,
+  "Aston Martin Vantage",
+  "2015",
+  "/en/aston-martin-v12-vantage-model-361"
+ ],
+ [
+  15,
+  "Aston Martin Vantage",
+  "2017",
+  "/en/aston-martin-v12-vantage-model-361"
+ ],
+ [
+  16,
+  "Aston Martin Vantage",
+  "2019–2023",
+  "/en/aston-martin-v12-vantage-model-361"
+ ],
+ [
+  17,
+  "Aston Martin Vantage",
+  "2025",
+  "/en/aston-martin-v12-vantage-model-361"
+ ],
+ [
+  18,
+  "Audi A1",
+  "2010",
+  "/en/audi-a1-model-1975"
+ ],
+ [
+  19,
+  "Audi A1",
+  "2021",
+  "/en/audi-a1-model-1975"
+ ],
+ [
+  20,
+  "Audi A3",
+  "1999",
+  "/en/audi-a3-model-496"
+ ],
+ [
+  21,
+  "Audi A3",
+  "2021–2022",
+  "/en/audi-a3-model-496"
+ ],
+ [
+  22,
+  "Audi A3",
+  "2021–2022",
+  "/en/audi-a3-model-496"
+ ],
+ [
+  23,
+  "Audi A4",
+  "2010",
+  "/en/audi-a4-model-501"
+ ],
+ [
+  24,
+  "Audi A4",
+  "2015–2017",
+  "/en/audi-a4-model-501"
+ ],
+ [
+  25,
+  "Audi A5",
+  "2009–2012",
+  "/en/audi-a5-model-506"
+ ],
+ [
+  26,
+  "Audi A5",
+  "2021",
+  "/en/audi-a5-model-506"
+ ],
+ [
+  27,
+  "Audi A6",
+  "1997",
+  "/en/audi-a6-model-511"
+ ],
+ [
+  28,
+  "Audi A6",
+  "2004–2006",
+  "/en/audi-a6-model-511"
+ ],
+ [
+  29,
+  "Audi A6",
+  "2010",
+  "/en/audi-a6-model-511"
+ ],
+ [
+  30,
+  "Audi A6",
+  "2021",
+  "/en/audi-a6-model-511"
+ ],
+ [
+  31,
+  "Audi A7",
+  "2010",
+  "/en/audi-a7-model-1976"
+ ],
+ [
+  32,
+  "Audi A7",
+  "2017–2018",
+  "/en/audi-a7-model-1976"
+ ],
+ [
+  33,
+  "Audi A8",
+  "1994",
+  "/en/audi-a8-model-516"
+ ],
+ [
+  34,
+  "Audi A8",
+  "2002",
+  "/en/audi-a8-model-516"
+ ],
+ [
+  35,
+  "Audi A8",
+  "2007–2009",
+  "/en/audi-a8-model-516"
+ ],
+ [
+  36,
+  "Audi A8",
+  "2018",
+  "/en/audi-a8-model-516"
+ ],
+ [
+  37,
+  "Audi Q3",
+  "2014",
+  "/en/audi-q3-model-2024"
+ ],
+ [
+  38,
+  "Audi Q5",
+  "2022–2023",
+  "/en/audi-q5-model-512"
+ ],
+ [
+  39,
+  "Audi Q7",
+  "2015",
+  "/en/audi-q7-model-517"
+ ],
+ [
+  40,
+  "Audi Q8",
+  "2023",
+  "/en/audi-q8-model-2443"
+ ],
+ [
+  41,
+  "Audi R8",
+  "2020–2022",
+  "/en/audi-r8-model-498"
+ ],
+ [
+  42,
+  "Audi RS3",
+  "2018",
+  "/en/audi-rs3-model-2067"
+ ],
+ [
+  43,
+  "Audi RS3",
+  "2020–2023",
+  "/en/audi-rs3-model-2067"
+ ],
+ [
+  44,
+  "Audi RS6",
+  "2024",
+  "/en/audi-rs6-model-513"
+ ],
+ [
+  45,
+  "Bentley Continental GT",
+  "2014–2018",
+  "/en/bentley-continental-model-739"
+ ],
+ [
+  46,
+  "Bentley Continental GT",
+  "2022",
+  "/en/bentley-continental-model-739"
+ ],
+ [
+  47,
+  "Bentley Continental GT",
+  "2025–2027",
+  "/en/bentley-continental-model-739"
+ ],
+ [
+  48,
+  "Bentley Flying Spur",
+  "2022",
+  "/en/bentley-flying-spur-model-2103"
+ ],
+ [
+  49,
+  "BMW 2 Series",
+  "2020",
+  "/en/bmw-2-series-model-2027"
+ ],
+ [
+  50,
+  "BMW 2002",
+  "1973",
+  "/en/bmw-02-model-943"
+ ],
+ [
+  51,
+  "BMW 2002",
+  "2002",
+  "/en/bmw-02-model-943"
+ ],
+ [
+  52,
+  "BMW 5 Series",
+  "2010",
+  "/en/bmw-5-series-model-944"
+ ],
+ [
+  53,
+  "BMW 5 Series",
+  "2017",
+  "/en/bmw-5-series-model-944"
+ ],
+ [
+  54,
+  "BMW 7 Series",
+  "2004",
+  "/en/bmw-7-series-model-945"
+ ],
+ [
+  55,
+  "BMW 7 Series",
+  "2022",
+  "/en/bmw-7-series-model-945"
+ ],
+ [
+  56,
+  "BMW i3",
+  "2017",
+  "/en/bmw-i3-model-2034"
+ ],
+ [
+  57,
+  "BMW i4",
+  "2022",
+  "/en/bmw-i4-model-2925"
+ ],
+ [
+  58,
+  "BMW i7",
+  "2023",
+  "/en/bmw-i7-model-3105"
+ ],
+ [
+  59,
+  "BMW iX",
+  "2024",
+  "/en/bmw-ix-model-2924"
+ ],
+ [
+  60,
+  "BMW M2",
+  "2016",
+  "/en/bmw-m2-model-2093"
+ ],
+ [
+  61,
+  "BMW M2",
+  "2023–2025",
+  "/en/bmw-m2-model-2093"
+ ],
+ [
+  62,
+  "BMW M3",
+  "2001",
+  "/en/bmw-m3-model-1986"
+ ],
+ [
+  63,
+  "BMW M3",
+  "2013",
+  "/en/bmw-m3-model-1986"
+ ],
+ [
+  64,
+  "BMW M4",
+  "2014–2015",
+  "/en/bmw-m4-model-2039"
+ ],
+ [
+  65,
+  "BMW M4",
+  "2019–2023",
+  "/en/bmw-m4-model-2039"
+ ],
+ [
+  66,
+  "BMW M5",
+  "1995",
+  "/en/bmw-m5-model-1987"
+ ],
+ [
+  67,
+  "BMW M5",
+  "2018–2022",
+  "/en/bmw-m5-model-1987"
+ ],
+ [
+  68,
+  "BMW M8",
+  "2017–2018",
+  "/en/bmw-m8-model-2343"
+ ],
+ [
+  69,
+  "BMW X3",
+  "2020",
+  "/en/bmw-x3-model-1984"
+ ],
+ [
+  70,
+  "BMW X3",
+  "2024",
+  "/en/bmw-x3-model-1984"
+ ],
+ [
+  71,
+  "BMW X5",
+  "2009",
+  "/en/bmw-x5-model-1985"
+ ],
+ [
+  72,
+  "BMW X5",
+  "2020",
+  "/en/bmw-x5-model-1985"
+ ],
+ [
+  73,
+  "BMW X5",
+  "2020",
+  "/en/bmw-x5-model-1985"
+ ],
+ [
+  74,
+  "BMW X6",
+  "2009",
+  "/en/bmw-x6-model-947"
+ ],
+ [
+  75,
+  "BMW X6",
+  "2020",
+  "/en/bmw-x6-model-947"
+ ],
+ [
+  76,
+  "BMW X6",
+  "2020",
+  "/en/bmw-x6-model-947"
+ ],
+ [
+  77,
+  "BMW X7",
+  "2018–2020",
+  "/en/bmw-x7-model-2344"
+ ],
+ [
+  78,
+  "BMW X7",
+  "2023",
+  "/en/bmw-x7-model-2344"
+ ],
+ [
+  79,
+  "BMW XM",
+  "2022–2023",
+  "/en/bmw-xm-model-3163"
+ ],
+ [
+  80,
+  "BMW Z4",
+  "2011–2014",
+  "/en/bmw-z4-model-1992"
+ ],
+ [
+  81,
+  "Bugatti Chiron",
+  "2016–2017",
+  "/en/bugatti-chiron-model-2112"
+ ],
+ [
+  82,
+  "Bugatti Chiron",
+  "2019–2023",
+  "/en/bugatti-chiron-model-2112"
+ ],
+ [
+  83,
+  "Bugatti Veyron",
+  "2005",
+  "/en/bugatti-veyron-model-1071"
+ ],
+ [
+  84,
+  "Bugatti Veyron",
+  "2010–2012",
+  "/en/bugatti-veyron-model-1071"
+ ],
+ [
+  85,
+  "BYD Atto 3",
+  "2024",
+  "/en/byd-atto-3-model-3161"
+ ],
+ [
+  86,
+  "BYD Dolphin",
+  "2021–2025",
+  "/en/byd-dolphin-model-3087"
+ ],
+ [
+  87,
+  "BYD Seagull",
+  "2024–2025",
+  "/en/byd-seagull-model-3246"
+ ],
+ [
+  88,
+  "BYD Seal",
+  "2024–2025",
+  "/en/byd-seal-model-3227"
+ ],
+ [
+  89,
+  "Cadillac CT5",
+  "2020–2024",
+  "/en/cadillac-ct5-model-2728"
+ ],
+ [
+  90,
+  "Cadillac Escalade",
+  "2021",
+  "/en/cadillac-escalade-model-1247"
+ ],
+ [
+  91,
+  "Chery Tiggo 7",
+  "2023",
+  "/en/chery-tiggo-7-model-3262"
+ ],
+ [
+  92,
+  "Chevrolet Bel Air",
+  "1956–1957",
+  "/en/chevrolet-bel-air-model-1593"
+ ],
+ [
+  93,
+  "Chevrolet Blazer",
+  "1977",
+  "/en/chevrolet-blazer-model-1603"
+ ],
+ [
+  94,
+  "Chevrolet Blazer",
+  "2019",
+  "/en/chevrolet-blazer-model-1603"
+ ],
+ [
+  95,
+  "Chevrolet Camaro",
+  "1970",
+  "/en/chevrolet-camaro-model-1613"
+ ],
+ [
+  96,
+  "Chevrolet Camaro",
+  "1979",
+  "/en/chevrolet-camaro-model-1613"
+ ],
+ [
+  97,
+  "Chevrolet Camaro",
+  "2006",
+  "/en/chevrolet-camaro-model-1613"
+ ],
+ [
+  98,
+  "Chevrolet Camaro",
+  "2014",
+  "/en/chevrolet-camaro-model-1613"
+ ],
+ [
+  99,
+  "Chevrolet Camaro",
+  "2017",
+  "/en/chevrolet-camaro-model-1613"
+ ],
+ [
+  100,
+  "Chevrolet Camaro",
+  "2019–2022",
+  "/en/chevrolet-camaro-model-1613"
+ ],
+ [
+  101,
+  "Chevrolet Captiva",
+  "2015–2026",
+  "/en/chevrolet-captiva-model-1623"
+ ],
+ [
+  102,
+  "Chevrolet Chevelle",
+  "1966–1970",
+  "/en/chevrolet-chevelle-model-4097"
+ ],
+ [
+  103,
+  "Chevrolet Colorado",
+  "2013–2017",
+  "/en/chevrolet-colorado-model-1594"
+ ],
+ [
+  104,
+  "Chevrolet Corvette",
+  "2005",
+  "/en/chevrolet-corvette-model-1609"
+ ],
+ [
+  105,
+  "Chevrolet Corvette",
+  "2010",
+  "/en/chevrolet-corvette-model-1609"
+ ],
+ [
+  106,
+  "Chevrolet Corvette",
+  "2013",
+  "/en/chevrolet-corvette-model-1609"
+ ],
+ [
+  107,
+  "Chevrolet Corvette",
+  "2015",
+  "/en/chevrolet-corvette-model-1609"
+ ],
+ [
+  108,
+  "Chevrolet Corvette",
+  "2017–2021",
+  "/en/chevrolet-corvette-model-1609"
+ ],
+ [
+  109,
+  "Chevrolet Equinox",
+  "2018–2021",
+  "/en/chevrolet-equinox-model-1624"
+ ],
+ [
+  110,
+  "Chevrolet Impala",
+  "2009",
+  "/en/chevrolet-impala-model-1585"
+ ],
+ [
+  111,
+  "Chevrolet Malibu",
+  "1997",
+  "/en/chevrolet-malibu-model-1610"
+ ],
+ [
+  112,
+  "Chevrolet Malibu",
+  "2019–2023",
+  "/en/chevrolet-malibu-model-1610"
+ ],
+ [
+  113,
+  "Chevrolet Monte Carlo",
+  "1987",
+  "/en/chevrolet-monte-carlo-model-1620"
+ ],
+ [
+  114,
+  "Chevrolet Monte Carlo",
+  "1993",
+  "/en/chevrolet-monte-carlo-model-1620"
+ ],
+ [
+  115,
+  "Chevrolet Nova",
+  "1966",
+  "/en/chevrolet-lova-model-2550"
+ ],
+ [
+  116,
+  "Chevrolet Onix",
+  "2012",
+  "/en/chevrolet-onix-model-3266"
+ ],
+ [
+  117,
+  "Chevrolet Onix",
+  "2024",
+  "/en/chevrolet-onix-model-3266"
+ ],
+ [
+  118,
+  "Chevrolet Silverado",
+  "2010",
+  "/en/chevrolet-silverado-1500-model-1606"
+ ],
+ [
+  119,
+  "Chevrolet Silverado",
+  "2020",
+  "/en/chevrolet-silverado-1500-model-1606"
+ ],
+ [
+  120,
+  "Chevrolet Suburban",
+  "1989",
+  "/en/chevrolet-suburban-model-1626"
+ ],
+ [
+  121,
+  "Chevrolet Suburban",
+  "1999",
+  "/en/chevrolet-suburban-model-1626"
+ ],
+ [
+  122,
+  "Chevrolet Suburban",
+  "2015",
+  "/en/chevrolet-suburban-model-1626"
+ ],
+ [
+  123,
+  "Chevrolet Tahoe",
+  "2007",
+  "/en/chevrolet-tahoe-model-1572"
+ ],
+ [
+  124,
+  "Chevrolet Tahoe",
+  "2021",
+  "/en/chevrolet-tahoe-model-1572"
+ ],
+ [
+  125,
+  "Chevrolet Traverse",
+  "2009",
+  "/en/chevrolet-traverse-model-2329"
+ ],
+ [
+  126,
+  "Chevrolet Traverse",
+  "2023",
+  "/en/chevrolet-traverse-model-2329"
+ ],
+ [
+  127,
+  "Chevrolet Trax",
+  "2016",
+  "/en/chevrolet-trax-model-1954"
+ ],
+ [
+  128,
+  "Chevrolet Trax",
+  "2021",
+  "/en/chevrolet-trax-model-1954"
+ ],
+ [
+  129,
+  "Citroen 2CV",
+  "2026",
+  "/en/citroen-2-cv-model-1674"
+ ],
+ [
+  130,
+  "Citroen C1",
+  "2005",
+  "/en/citroen-c1-model-1680"
+ ],
+ [
+  131,
+  "Citroen C3",
+  "2015–2017",
+  "/en/citroen-c3-model-1690"
+ ],
+ [
+  132,
+  "Citroen C3",
+  "2025",
+  "/en/citroen-c3-model-1690"
+ ],
+ [
+  133,
+  "Citroen C4",
+  "2008",
+  "/en/citroen-c4-model-1695"
+ ],
+ [
+  134,
+  "Citroen C4",
+  "2018",
+  "/en/citroen-c4-model-1695"
+ ],
+ [
+  135,
+  "Citroen C5 Aircross",
+  "2017",
+  "/en/citroen-c5-aircross-model-2900"
+ ],
+ [
+  136,
+  "Citroen DS3",
+  "2010",
+  "/en/citroen-ds3-model-1972"
+ ],
+ [
+  137,
+  "Cupra Born",
+  "2026",
+  "/en/cupra-born-model-2934"
+ ],
+ [
+  138,
+  "Cupra Formentor",
+  "2025",
+  "/en/cupra-formentor-model-2669"
+ ],
+ [
+  139,
+  "Dacia Duster",
+  "2010",
+  "/en/dacia-duster-model-1948"
+ ],
+ [
+  140,
+  "Dacia Duster",
+  "2021",
+  "/en/dacia-duster-model-1948"
+ ],
+ [
+  141,
+  "Dacia Sandero",
+  "2000",
+  "/en/dacia-sandero-model-1792"
+ ],
+ [
+  142,
+  "Dacia Sandero",
+  "2018",
+  "/en/dacia-sandero-model-1792"
+ ],
+ [
+  143,
+  "Dodge Challenger",
+  "1970",
+  "/en/dodge-challenger-model-349"
+ ],
+ [
+  144,
+  "Dodge Challenger",
+  "2015",
+  "/en/dodge-challenger-model-349"
+ ],
+ [
+  145,
+  "Dodge Challenger",
+  "2018–2020",
+  "/en/dodge-challenger-model-349"
+ ],
+ [
+  146,
+  "Dodge Charger",
+  "1970",
+  "/en/dodge-charger-model-335"
+ ],
+ [
+  147,
+  "Dodge Charger",
+  "2009–2011",
+  "/en/dodge-charger-model-335"
+ ],
+ [
+  148,
+  "Dodge Charger",
+  "2018–2022",
+  "/en/dodge-charger-model-335"
+ ],
+ [
+  149,
+  "Dodge Durango",
+  "2013",
+  "/en/dodge-durango-model-350"
+ ],
+ [
+  150,
+  "Dodge Durango",
+  "2018",
+  "/en/dodge-durango-model-350"
+ ],
+ [
+  151,
+  "Dodge Viper",
+  "1999",
+  "/en/dodge-viper-model-353"
+ ],
+ [
+  152,
+  "Dodge Viper",
+  "2014",
+  "/en/dodge-viper-model-353"
+ ],
+ [
+  153,
+  "Ferrari 296 GTB",
+  "2022",
+  "/en/ferrari-296-model-2950"
+ ],
+ [
+  154,
+  "Ferrari 458 Italia",
+  "2011",
+  "/en/ferrari-458-model-2001"
+ ],
+ [
+  155,
+  "Ferrari 488 GTB",
+  "2016",
+  "/en/ferrari-488-model-2099"
+ ],
+ [
+  156,
+  "Ferrari 812 Superfast",
+  "2017–2018",
+  "/en/ferrari-812-model-2234"
+ ],
+ [
+  157,
+  "Ferrari F40",
+  "1987–1989",
+  "/en/ferrari-f40-model-706"
+ ],
+ [
+  158,
+  "Ferrari F8 Tributo",
+  "2020",
+  "/en/ferrari-f8-model-2785"
+ ],
+ [
+  159,
+  "Ferrari LaFerrari",
+  "2013–2017",
+  "/en/ferrari-laferrari-model-2070"
+ ],
+ [
+  160,
+  "Ferrari Purosangue",
+  "2022–2023",
+  "/en/ferrari-purosangue-model-3159"
+ ],
+ [
+  161,
+  "Ferrari Roma",
+  "2020",
+  "/en/ferrari-roma-model-2756"
+ ],
+ [
+  162,
+  "Ferrari SF90 Stradale",
+  "2020–2023",
+  "/en/ferrari-sf90-model-2714"
+ ],
+ [
+  163,
+  "Ferrari Testarossa",
+  "1984",
+  "/en/ferrari-testarossa-model-721"
+ ],
+ [
+  164,
+  "Ferrari Testarossa",
+  "2026–2027",
+  "/en/ferrari-testarossa-model-721"
+ ],
+ [
+  165,
+  "Fiat Punto",
+  "2009",
+  "/en/fiat-punto-model-761"
+ ],
+ [
+  166,
+  "Fiat Uno",
+  "2001",
+  "/en/fiat-uno-model-777"
+ ],
+ [
+  167,
+  "Ford Bronco",
+  "2021–2023",
+  "/en/ford-bronco-model-803"
+ ],
+ [
+  168,
+  "Ford Bronco Sport",
+  "2023",
+  "/en/ford-bronco-sport-model-2817"
+ ],
+ [
+  169,
+  "Ford Edge",
+  "2016–2020",
+  "/en/ford-edge-model-843"
+ ],
+ [
+  170,
+  "Ford Escape",
+  "2013",
+  "/en/ford-escape-model-794"
+ ],
+ [
+  171,
+  "Ford Everest",
+  "2018",
+  "/en/ford-everest-model-2437"
+ ],
+ [
+  172,
+  "Ford Everest",
+  "2023",
+  "/en/ford-everest-model-2437"
+ ],
+ [
+  173,
+  "Ford Expedition",
+  "1997",
+  "/en/ford-expedition-model-809"
+ ],
+ [
+  174,
+  "Ford Expedition",
+  "2013",
+  "/en/ford-expedition-model-809"
+ ],
+ [
+  175,
+  "Ford Expedition",
+  "2020–2022",
+  "/en/ford-expedition-model-809"
+ ],
+ [
+  176,
+  "Ford Explorer",
+  "2002",
+  "/en/ford-explorer-model-814"
+ ],
+ [
+  177,
+  "Ford Fiesta",
+  "2014",
+  "/en/ford-fiesta-model-829"
+ ],
+ [
+  178,
+  "Ford Focus",
+  "2014",
+  "/en/ford-focus-model-795"
+ ],
+ [
+  179,
+  "Ford Focus",
+  "2014",
+  "/en/ford-focus-model-795"
+ ],
+ [
+  180,
+  "Ford Fusion",
+  "2002",
+  "/en/ford-fusion-model-810"
+ ],
+ [
+  181,
+  "Ford Fusion",
+  "2009",
+  "/en/ford-fusion-model-810"
+ ],
+ [
+  182,
+  "Ford GT",
+  "2005–2006",
+  "/en/ford-gt-model-830"
+ ],
+ [
+  183,
+  "Ford GT",
+  "2024",
+  "/en/ford-gt-model-830"
+ ],
+ [
+  184,
+  "Ford GT40",
+  "1964",
+  "/en/ford-gt-model-830"
+ ],
+ [
+  185,
+  "Ford GT40",
+  "2005",
+  "/en/ford-gt-model-830"
+ ],
+ [
+  186,
+  "Ford Kuga",
+  "2012",
+  "/en/ford-kuga-model-796"
+ ],
+ [
+  187,
+  "Ford Mustang",
+  "1965–1969",
+  "/en/ford-mustang-model-811"
+ ],
+ [
+  188,
+  "Ford Mustang",
+  "2012–2016",
+  "/en/ford-mustang-model-811"
+ ],
+ [
+  189,
+  "Ford Puma",
+  "1999",
+  "/en/ford-puma-model-826"
+ ],
+ [
+  190,
+  "Ford Puma",
+  "2021",
+  "/en/ford-puma-model-826"
+ ],
+ [
+  191,
+  "Ford Ranger",
+  "2023",
+  "/en/ford-ranger-model-831"
+ ],
+ [
+  192,
+  "Ford Taurus",
+  "2004",
+  "/en/ford-taurus-model-817"
+ ],
+ [
+  193,
+  "Ford Thunderbird",
+  "1962",
+  "/en/ford-thunderbird-model-832"
+ ],
+ [
+  194,
+  "Genesis GV80",
+  "2021",
+  "/en/genesis-gv80-model-2775"
+ ],
+ [
+  195,
+  "GMC Acadia",
+  "2013–2016",
+  "/en/gmc-acadia-model-1000"
+ ],
+ [
+  196,
+  "GMC Hummer EV",
+  "2022–2024",
+  "/en/gmc-hummer-ev-model-3473"
+ ],
+ [
+  197,
+  "GMC Sierra",
+  "1993",
+  "/en/gmc-sierra-1500-model-1002"
+ ],
+ [
+  198,
+  "GMC Sierra",
+  "2003–2005",
+  "/en/gmc-sierra-1500-model-1002"
+ ],
+ [
+  199,
+  "GMC Sierra",
+  "2024",
+  "/en/gmc-sierra-1500-model-1002"
+ ],
+ [
+  200,
+  "GMC Yukon",
+  "2009",
+  "/en/gmc-yukon-model-1009"
+ ]
+]

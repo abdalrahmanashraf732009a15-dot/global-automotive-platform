@@ -4,5 +4,7 @@
   "generated_at": "2026-12-16T21:23:55.648Z",
   "queries": ["car", "sedan", "suv", "sports car", "coupe"],
   "licences": ["cc0", "by"],
-  "models": []
+  "models": [],
+  "pipeline": "provider sourcing (scripts/models/run-batch.mjs -> this file -> scripts/models/validate-catalogue.mjs)",
+  "notThe3dCatalogue": "This file is the vehicle-model catalogue produced by the provider batch run. It is not the 3D asset catalogue: that is data/3d-sourcing/catalogue-manifest.json and apps/web/src/data/catalogue-3d.json. An empty models array here means no provider batch has been accepted yet, not that the 3D catalogue is empty."
 }

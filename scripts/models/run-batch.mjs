@@ -17,8 +17,9 @@
  *     --download-budget 8 --max-megabytes 120 --out data/models
  */
 import { mkdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
-import { join } from 'node:path';
-import { evaluate } from './gate.mjs';
+import { join, relative } from 'node:path';
+import { SCORE_THRESHOLD, evaluate } from './gate.mjs';
+import { bucketOf, toCatalogueRow } from './catalogue-row.mjs';
 import { inspectGlb } from './glb.mjs';
 import { licenceTypeAllowed, licenceVerdict } from './licence.mjs';
 import { blockedBrand } from './brand.mjs';
@@ -49,6 +50,12 @@ const maxBytes = Number(arg('max-megabytes', '120')) * 1024 * 1024;
 const outDir = arg('out', 'data/models');
 const rawDir = arg('raw', '/tmp/models-raw');
 const token = process.env.SKETCHFAB_TOKEN;
+
+/** A row's own path to its file, as the committed gate will resolve it. */
+function filePathOf(destination) {
+  const rel = relative(outDir, destination);
+  return rel.startsWith('..') ? destination : rel;
+}
 
 if (!token) {
   console.error('SKETCHFAB_TOKEN is not set');
@@ -89,6 +96,9 @@ console.log(
 
 const rows = [];
 const rejected = [];
+/* Rows the gate could not judge. They are neither accepted nor refused, so they are written
+   down and kept out of the catalogue (order 19 Dec 2026, §5). */
+const unmeasured = [];
 const toFetch = [];
 let plannedBytes = 0;
 
@@ -176,48 +186,28 @@ for (const candidate of toFetch) {
     review,
   });
 
-  const row = {
-    id: `${enriched.provider}:${enriched.uid}`,
-    provider: enriched.provider,
-    uid: enriched.uid,
-    title: enriched.title,
-    author: enriched.author,
-    author_url: enriched.authorUrl,
-    source_url: enriched.sourceUrl,
-    license_type: verdict.licence.licenseType,
-    license_url: verdict.licence.licenseUrl,
-    attribution: verdict.attribution,
-    model_year: enriched.modelYear,
-    tags: enriched.tags.slice(0, 12),
-    score: verdict.score,
-    score_breakdown: verdict.breakdown,
-    status: verdict.status,
-    reasons: verdict.reasons,
-    file: {
-      bytes,
-      sha256: inspection.sha256,
-      triangles: inspection.triangles,
-      meshes: inspection.meshCount,
-      materials: inspection.materialCount,
-      images: inspection.imageCount,
-      has_interior: inspection.hasInterior,
-      interior_nodes: inspection.interiorNodes.slice(0, 8),
-      watermark_hints: inspection.watermarkHints,
-    },
-    generation: verdict.generation,
+  const row = toCatalogueRow({
+    candidate: enriched,
+    verdict,
+    inspection,
+    bytes,
+    path: filePathOf(destination),
     reviewed: Boolean(review),
-    inspected_at: new Date().toISOString(),
-  };
+  });
 
-  if (verdict.status === 'rejected') rejected.push(row);
-  else rows.push(row);
+  /* Where the row belongs is the gate's verdict, read through one function: an unjudged row
+     cannot reach the catalogue by falling through an `if`. */
+  const bucket = bucketOf(verdict.status);
+  if (bucket === 'catalogue') rows.push(row);
+  else if (bucket === 'unmeasured') unmeasured.push(row);
+  else rejected.push(row);
 
   console.log(
-    `${verdict.status.padEnd(14)} ${enriched.title.slice(0, 40).padEnd(40)} score ${String(
-      verdict.score,
+    `${verdict.status.padEnd(14)} ${enriched.title.slice(0, 40).padEnd(40)} ratio ${String(
+      verdict.ratio,
     ).padStart(
       3,
-    )} ${(bytes / 1048576).toFixed(1)}MB ${verdict.reasons.map((r) => r.code).join(',')}`,
+    )}% (${verdict.score}/${verdict.max}) ${(bytes / 1048576).toFixed(1)}MB ${verdict.reasons.map((r) => r.code).join(',')}`,
   );
 }
 
@@ -228,9 +218,12 @@ const catalogue = {
   note:
     'Rows produced by scripts/models/run-batch.mjs. Every row carries license_type and license_url. ' +
     'accepted means every check passed, including a visual review recorded against the file hash; ' +
-    'pending-review means the automated checks passed and the eyes are still owed. No row is attached ' +
-    'to a vehicle_model yet: the generation window stays open until there is a catalogue row to match.',
-  threshold: 70,
+    'pending-review means the automated checks passed and the eyes are still owed. `ratio` is the ' +
+    'percentage of the measured weight that was earned and is the number the gate accepts on; ' +
+    '`score` is the absolute sum, kept for the report. A row the gate could not judge is not here: ' +
+    'it is in rejections.json under `unmeasured`. No row is attached to a vehicle_model yet: the ' +
+    'generation window stays open until there is a catalogue row to match.',
+  threshold: SCORE_THRESHOLD,
   generated_at: generatedAt,
   queries,
   licences,
@@ -240,7 +233,7 @@ const catalogue = {
 writeFileSync(join(outDir, 'catalogue.json'), `${JSON.stringify(catalogue, null, 2)}\n`);
 writeFileSync(
   join(outDir, 'rejections.json'),
-  `${JSON.stringify({ generated_at: generatedAt, queries, licences, rejected }, null, 2)}\n`,
+  `${JSON.stringify({ generated_at: generatedAt, queries, licences, rejected, unmeasured }, null, 2)}\n`,
 );
 
 const byReason = new Map();
@@ -256,6 +249,7 @@ console.log(`candidates:        ${candidates.length}`);
 console.log(`downloaded:        ${fetched} (${(plannedBytes / 1048576).toFixed(1)} MB)`);
 console.log(`accepted:          ${rows.filter((r) => r.status === 'accepted').length}`);
 console.log(`pending review:    ${rows.filter((r) => r.status === 'pending-review').length}`);
+console.log(`unmeasured:        ${unmeasured.length} (in rejections.json, not in the catalogue)`);
 console.log(`rejected:          ${rejected.length}`);
 console.log(`accepted bytes:    ${(acceptedBytes / 1048576).toFixed(1)} MB`);
 console.log(`rejected bytes:    ${(rejectedBytes / 1048576).toFixed(1)} MB`);

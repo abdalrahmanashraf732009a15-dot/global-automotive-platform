@@ -244,7 +244,7 @@ test('a review that does not record stock or realistic leaves the model pending,
   }
 });
 
-test('a watermark or a broken mesh blocks acceptance; an absent interior only sets the tier', () => {
+test('a visual review that saw a watermark, a broken mesh or no interior blocks acceptance', () => {
   const watermarked = evaluate({
     metadata: metadata(),
     licence: CC0,
@@ -261,15 +261,20 @@ test('a watermark or a broken mesh blocks acceptance; an absent interior only se
   });
   assert.equal(broken.status, 'rejected');
 
-  /* Order 084, decision 2: a model without an interior is a catalogue model, classified as
-     an exterior one. It is not refused for that. */
+  /* Order 084, decision 2 made a missing interior a classification instead of a refusal.
+     Order 19 Dec 2026, §5 refuses to adopt that change while no owner decision is on record,
+     so the earlier rule stands: no interior, no acceptance. */
   const noInterior = evaluate({
     metadata: metadata(),
     licence: CC0,
     inspection: inspection(),
     review: review({ interior: 'absent' }),
   });
-  assert.equal(noInterior.status, 'accepted', JSON.stringify(noInterior.reasons));
+  assert.equal(noInterior.status, 'rejected');
+  assert.ok(
+    noInterior.reasons.some((r) => r.code === 'interior'),
+    JSON.stringify(noInterior.reasons),
+  );
   assert.equal(noInterior.studioTier, 'full', 'the tier follows the file, not the review');
 });
 
@@ -290,6 +295,11 @@ test('the studio tier follows the file, and a listing cannot claim an interior',
   });
   assert.equal(shell.studioTier, 'exterior', 'a row cannot claim an interior the file lacks');
   assert.equal(shell.breakdown.interior, 0, 'the missing interior earns nothing');
+  assert.equal(shell.status, 'rejected', 'an exterior row is refused until the owner decides');
+  assert.ok(
+    shell.reasons.some((r) => r.code === 'interior'),
+    JSON.stringify(shell.reasons),
+  );
 });
 
 test('every hard rule rejects on its own', () => {
@@ -299,6 +309,10 @@ test('every hard rule rejects on its own', () => {
       input: { licence: { slug: 'by-nc', url: 'http://creativecommons.org/licenses/by-nc/4.0/' } },
     },
     { name: 'mesh', input: { inspection: inspection({ triangles: 0 }) } },
+    {
+      name: 'interior',
+      input: { inspection: inspection({ hasInterior: false, interiorNodes: [] }) },
+    },
     { name: 'generation', input: { metadata: metadata({ modelYear: 1990 }), targetYear: 2020 } },
   ];
   for (const { name, input } of cases) {

@@ -1,6 +1,6 @@
 'use client';
 import dynamic from 'next/dynamic';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { isWebGLAvailable } from '@/lib/webgl';
 import type { StudioViewerLabels } from './StudioViewer';
 
@@ -10,15 +10,14 @@ import type { StudioViewerLabels } from './StudioViewer';
  * page, and nothing about them is useful to a visitor who does not want to customise a
  * car. The viewer is therefore fetched on activation, not on load (Option A).
  *
+ * `?model=<id>` is an activation: a catalogue card links here on that car, so the page
+ * opens the viewer on it instead of asking the visitor to press a button and then
+ * showing them the generic coupe (order 097, section 11). The still before that is the
+ * requested model's own render, never a poster of a different car.
+ *
  * The poster carries the render's real pixel dimensions as width/height attributes, so
  * the browser reserves its box before the image arrives and the page does not shift.
  */
-const StudioViewer = dynamic(() => import('./StudioViewer'), {
-  ssr: false,
-  /* Same height as the poster, so activating the viewer does not move the page either. */
-  loading: () => <div style={{ width: '100%', height: 421, borderRadius: 12 }} aria-hidden />,
-});
-
 type Labels = {
   cta: string;
   hint: string;
@@ -28,20 +27,29 @@ type Labels = {
   webglFallback: string;
 };
 
+/** A model the page can open, so the poster and the status name the car, not its id. */
+export type LaunchModel = { id: string; name: string; render?: string | null };
+
 /** ?model= as it is right now, read on the client because the page prerenders. */
-function hasModelParam(): boolean {
-  if (typeof window === 'undefined') return false;
-  return Boolean(new URLSearchParams(window.location.search).get('model'));
+function modelParam(): string | null {
+  if (typeof window === 'undefined') return null;
+  return new URLSearchParams(window.location.search).get('model');
 }
 
 export default function StudioLaunch({
   labels,
   viewerLabels,
+  models = [],
+  initialModel,
 }: {
   labels: Labels;
   viewerLabels: StudioViewerLabels;
+  models?: LaunchModel[];
+  /** The model resolved on the server, so the first paint is already about that car. */
+  initialModel?: string;
 }) {
-  const [activated, setActivated] = useState(false);
+  const [activated, setActivated] = useState(Boolean(initialModel));
+  const [model, setModel] = useState<string | null>(initialModel ?? null);
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const launchRef = useRef<HTMLButtonElement>(null);
   const viewerRef = useRef<HTMLDivElement>(null);
@@ -54,6 +62,15 @@ export default function StudioLaunch({
      launch control that leads nowhere. */
   useEffect(() => {
     setWebgl(isWebGLAvailable());
+  }, []);
+
+  /* A model in the URL is the visitor's request: open it. Read after mount, because the
+     page prerenders and the query string is not part of it. */
+  useEffect(() => {
+    const requested = modelParam();
+    if (!requested) return;
+    setModel(requested);
+    setActivated(true);
   }, []);
 
   useEffect(() => {
@@ -70,6 +87,43 @@ export default function StudioLaunch({
     }
   }, [activated]);
 
+  const modelName = models.find((m) => m.id === model)?.name ?? null;
+  const modelRender = models.find((m) => m.id === model)?.render ?? null;
+
+  /* The chunk's placeholder carries the status: an empty box while the viewer's chunk
+     arrives is the stage with no explanation, which is what section 11 asks to fix. */
+  const Viewer = useMemo(
+    () =>
+      dynamic(() => import('./StudioViewer'), {
+        ssr: false,
+        loading: () => (
+          <div className="studio-stage-wrap" data-stage-status="loading">
+            <div className="studio-stage" style={{ height: 421 }}>
+              {modelRender ? (
+                <img
+                  src={modelRender}
+                  alt=""
+                  aria-hidden="true"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.35 }}
+                />
+              ) : null}
+            </div>
+            <div className="studio-stage-status" role="status" aria-live="polite">
+              <p className="studio-stage-status-title">
+                {viewerLabels.loadingStage ?? viewerLabels.loading}
+              </p>
+              {modelName ? (
+                <p className="studio-stage-status-reason" dir="ltr">
+                  {modelName}
+                </p>
+              ) : null}
+            </div>
+          </div>
+        ),
+      }),
+    [viewerLabels.loadingStage, viewerLabels.loading, modelName, modelRender],
+  );
+
   if (!activated) {
     return (
       <section aria-label={labels.cta}>
@@ -79,8 +133,8 @@ export default function StudioLaunch({
             accessibility tree. */}
           <span className="studio-platform" aria-hidden="true" />
           <img
-            src="/models/poster-coupe.webp"
-            alt={labels.posterAlt}
+            src={modelRender ?? '/models/poster-coupe.webp'}
+            alt={modelName ?? labels.posterAlt}
             width={1032}
             height={421}
             style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 12 }}
@@ -139,7 +193,11 @@ export default function StudioLaunch({
         {/* The viewer only exists after activation, so this is always the client: the
             stored-preset question is answered from the query string here, not by the
             page, which prerenders and cannot know it. */}
-        <StudioViewer labels={{ ...viewerLabels, storedPresets: hasModelParam() }} />
+        <Viewer
+          labels={{ ...viewerLabels, storedPresets: Boolean(model) }}
+          initialModel={model ?? undefined}
+          models={models.map((m) => ({ id: m.id, name: m.name }))}
+        />
       </div>
     </section>
   );

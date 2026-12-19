@@ -6,7 +6,7 @@ const fix = JSON.parse(fs.readFileSync('generation-fix.json', 'utf8'));
 fs.mkdirSync('glb/reject', { recursive: true });
 const rej = [],
   gen = [];
-for (const [id, [code, years, why, note]] of Object.entries(fix.reject)) {
+for (const [id, [code, years, , note]] of Object.entries(fix.reject)) {
   const m = state.models[id];
   if (!m || m.status !== 'accepted') {
     rej.push([id, 'skip']);

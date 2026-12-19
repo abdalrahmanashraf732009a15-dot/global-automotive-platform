@@ -1,47 +1,85 @@
 'use client';
 import dynamic from 'next/dynamic';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { StudioViewerLabels } from './StudioViewer';
 
-/* The viewer itself is a separate chunk, fetched only by a visitor who asks for it:
-   three.js and the renderer behind it are the heaviest thing in the app, and the
-   studio's stage is a still for everyone else. */
-const StudioViewer = dynamic(() => import('./StudioViewer'), {
-  ssr: false,
-  loading: () => <div style={{ width: '100%', height: 420, borderRadius: 12 }} aria-hidden />,
-});
-
 /**
- * The studio's stage: the still the design draws, or the live viewer when the URL asks
- * for it with `?viewer=1`.
+ * The studio's stage: the still the design draws, or the live viewer.
  *
  * Design page 07 has no 3D entry point - the stage is the car, the camera bar and the
- * 360 note - so no shipping page mounts the viewer. The viewer is still the code that
- * loads a model, disposes it and loads the next one, and the only test that proves a
- * model switch leaves nothing behind (e2e/studio.spec.ts: 20 switches return
- * renderer.info.memory to baseline) needs a live viewer to drive. This is that surface:
- * a parameter, not a page, so the bundle budget measures the same routes it did and a
- * visitor who does not ask for it gets exactly the page that shipped.
+ * 360 note - so the viewer is opened by a parameter, not by the page: `?viewer=1` for
+ * the leak test that drives 20 model switches, and `?model=<id>` for a catalogue card,
+ * where opening the car is the whole point of the click (order 097, section 11).
+ *
+ * Nothing loads before the viewer is asked for: the three.js chunk, the renderer and
+ * the GLB are all behind `dynamic(ssr:false)` and only mount once the stage is active.
  */
 export default function StudioStage({
   labels,
   still,
+  model,
+  models,
+  autoOpen = false,
+  poster,
 }: {
   labels: StudioViewerLabels;
   still: ReactNode;
+  /** The catalogue model the page was opened on, resolved by the server. */
+  model?: string;
+  /** Display names for the models the page can open, so the select shows a car name. */
+  models?: { id: string; name: string }[];
+  /** True when the URL asked for a model: the card the visitor clicked is the activation. */
+  autoOpen?: boolean;
+  /** The requested model's own render, shown while its file travels. */
+  poster?: string | null;
 }) {
-  const [viewer, setViewer] = useState(false);
+  const [viewer, setViewer] = useState(autoOpen);
 
   /* Read after mount, never during the prerender: the page is static and must not
      branch on the query string on the server. */
   useEffect(() => {
-    setViewer(new URLSearchParams(window.location.search).get('viewer') === '1');
+    if (new URLSearchParams(window.location.search).get('viewer') === '1') setViewer(true);
   }, []);
+
+  const modelName = models?.find((m) => m.id === model)?.name ?? null;
+
+  /* The chunk's own placeholder carries the status text: without it the stage is an
+     empty 420px box for as long as the viewer's chunk takes to arrive. Memoised so the
+     dynamic component keeps one identity across renders. */
+  const StageLoading = useMemo(
+    () =>
+      dynamic(() => import('./StudioViewer'), {
+        ssr: false,
+        loading: () => (
+          <div className="studio-stage-wrap" data-stage-status="loading">
+            <div className="studio-stage" style={{ height: 420 }}>
+              {poster ? (
+                <img
+                  src={poster}
+                  alt=""
+                  aria-hidden="true"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', opacity: 0.35 }}
+                />
+              ) : null}
+            </div>
+            <div className="studio-stage-status" role="status" aria-live="polite">
+              <p className="studio-stage-status-title">{labels.loadingStage ?? labels.loading}</p>
+              {modelName ? (
+                <p className="studio-stage-status-reason" dir="ltr">
+                  {modelName}
+                </p>
+              ) : null}
+            </div>
+          </div>
+        ),
+      }),
+    [labels.loadingStage, labels.loading, modelName, poster],
+  );
 
   if (!viewer) return <>{still}</>;
   return (
-    <div data-studio-viewer="1">
-      <StudioViewer labels={labels} />
+    <div data-studio-viewer="1" data-studio-model={model ?? undefined}>
+      <StageLoading labels={labels} initialModel={model} models={models} />
     </div>
   );
 }

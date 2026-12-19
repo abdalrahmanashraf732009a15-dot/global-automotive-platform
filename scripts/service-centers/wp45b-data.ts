@@ -37,6 +37,16 @@ export const WP45B_CITY_AR_SOURCES = {
     url: 'https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9',
     type: 'city_reference',
   },
+  'toyota-eg-feed-ar': {
+    title: 'Toyota Egypt locator feed (Arabic)',
+    url: 'https://toyota.com.eg/ar/api/v1/locations/?per_page=-1',
+    type: 'official_dealer',
+  },
+  'mitsubishi-eg-dealer-locator-ar': {
+    title: 'Mitsubishi Egypt dealer locator (Arabic)',
+    url: 'https://www.mitsubishimotors-eg.com/ar/buy/dealer-locator',
+    type: 'official_dealer',
+  },
 } as const;
 
 export const WP45B_SOURCES = {
@@ -2586,6 +2596,127 @@ export const WP45B_CITY_AR: Readonly<Record<string, { cityAr: string; sourceKey:
   tanta: { cityAr: 'طنطا', sourceKey: 'ar-wiki-cities-eg' },
   'Moharem Bek': { cityAr: 'محرم بك', sourceKey: 'ar-wiki-moharam-bek' },
   'El-Rehab City': { cityAr: 'الرحاب', sourceKey: 'ar-wiki-rehab' },
+};
+
+/** The Arabic centre name, only where an Arabic-language page of the brand prints it. */
+export const WP45B_NAME_AR: Readonly<Record<string, { nameAr: string; sourceKey: string }>> = {
+  'Toyota Egypt - Abu Rawash': { nameAr: 'تويوتا مصر -أبو رواش', sourceKey: 'toyota-eg-feed-ar' },
+  'Toyota Service - Abo Samra For Cars (Al-Arish)': {
+    nameAr: 'أبو سمرة للسيارات',
+    sourceKey: 'toyota-eg-feed-ar',
+  },
+  'Toyota Service - UNITED AUTOMOTIVE CO.FOR CAR (Tanta)': {
+    nameAr: 'الشركة المتحدة لتجارة السيارات و الاستيراد و التصدير',
+    sourceKey: 'toyota-eg-feed-ar',
+  },
+  'Toyota Service - Professional Auto (Suez)': {
+    nameAr: 'بروفيشنال اوتو',
+    sourceKey: 'toyota-eg-feed-ar',
+  },
+  'Toyota Service - Abou Heta for I&E. & T. Cars (Hurgada)': {
+    nameAr: 'شركة أبوحتة لتجارة السيارات والاستيرادو التصدير',
+    sourceKey: 'toyota-eg-feed-ar',
+  },
+  'Toyota Service - Abou Heta for I&E. & T. Cars (Beba)': {
+    nameAr: 'شركة أبوحتة لتجارة السيارات والاستيرادو التصدير',
+    sourceKey: 'toyota-eg-feed-ar',
+  },
+  'Toyota Service - GAM (Katameya)': {
+    nameAr: 'الشركة العالمية لصيانة السيارات (⁦GAM⁩)',
+    sourceKey: 'toyota-eg-feed-ar',
+  },
+  'Mitsubishi - Petro Group for trading (Alexandria)': {
+    nameAr: 'بترو جروب - لخدمة وصيانة السيارات',
+    sourceKey: 'mitsubishi-eg-dealer-locator-ar',
+  },
+  'Mitsubishi - Karnak Company (Qena)': {
+    nameAr: 'شركة الكرنك',
+    sourceKey: 'mitsubishi-eg-dealer-locator-ar',
+  },
+};
+
+/** Why a row has no Arabic name, and what a reviewer has to decide. */
+export const WP45B_NAME_AR_REVIEW: Readonly<Record<string, string>> = {
+  'Renault Mohandseen - EIM':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault Obour - EIM':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault Kattamia - EIM':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault Abu Rawash - EIM':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault Amerya - EIM':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault Semoha - EIM':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault Arab Mechanics':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault French Motors - El-Shorouk 2':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault French Motors - El-Rehab City':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault Othman Motors':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault EGI Auto "Gaweesh And Eissa"':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault El-Adawy - Tanta':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault El-Adawy - Damietta':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault GTZ Motors':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault El-Dawlia Auto':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault Sun Gear':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault Malik Anas Center':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault IFG Service Center':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault I Max Ragheb':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Renault Jet Service':
+    'Renault Egypt publishes its locator in English only (the ar page returns 404 and the dealer feed has no Arabic field), so no Arabic name can be read. Needs review.',
+  'Ford - ALJ Obour City':
+    'Ford Egypt publishes its branch page in English only, so no Arabic name can be read. Needs review.',
+  'Ford - Abu Rawash':
+    'Ford Egypt publishes its branch page in English only, so no Arabic name can be read. Needs review.',
+  'Ford - Great Automotive':
+    'Ford Egypt publishes its branch page in English only, so no Arabic name can be read. Needs review.',
+  'Ford - Kattameya Service Center':
+    'Ford Egypt publishes its branch page in English only, so no Arabic name can be read. Needs review.',
+  'Ford - El Gendy Motors':
+    'Ford Egypt publishes its branch page in English only, so no Arabic name can be read. Needs review.',
+  'Ford - Green Plaza':
+    'Ford Egypt publishes its branch page in English only, so no Arabic name can be read. Needs review.',
+  'Ford - Al Watanya Car Service':
+    'Ford Egypt publishes its branch page in English only, so no Arabic name can be read. Needs review.',
+  'Ford - Al Aksa':
+    'Ford Egypt publishes its branch page in English only, so no Arabic name can be read. Needs review.',
+  'Opel - Mansour – New Cairo':
+    'Opel’s Arabic locator lists the network, but its rows carry no phone and run in a different order from the English table, so this row cannot be tied to one Arabic row. Needs review.',
+  'Opel - Mansour – Abu Rawash':
+    'Opel’s Arabic locator lists the network, but its rows carry no phone and run in a different order from the English table, so this row cannot be tied to one Arabic row. Needs review.',
+  'Opel - Mansour – Amreya':
+    'Opel’s Arabic locator lists the network, but its rows carry no phone and run in a different order from the English table, so this row cannot be tied to one Arabic row. Needs review.',
+  'Opel - Mansour – Assiut (Bani Ghaleb)':
+    'Opel’s Arabic locator lists the network, but its rows carry no phone and run in a different order from the English table, so this row cannot be tied to one Arabic row. Needs review.',
+  'Honda CFC Showroom - Service Center - Spare Parts':
+    'Honda Egypt publishes its locations page in English only (the ar path returns 404), so no Arabic name can be read. Needs review.',
+  'Honda Obour - Service Center - Spare Parts':
+    'Honda Egypt publishes its locations page in English only (the ar path returns 404), so no Arabic name can be read. Needs review.',
+  'Kia - El Rayes - Sano Cars':
+    'Kia’s Arabic locator lists this branch, but the Arabic card carries no phone and its address is written in Arabic, so the row cannot be tied to that card by a language-neutral key. Needs review.',
+  'Kia - El Rawas Agoza 2':
+    'Kia’s Arabic locator lists this branch, but the Arabic card carries no phone and its address is written in Arabic, so the row cannot be tied to that card by a language-neutral key. Needs review.',
+  'Kia - El Omda Auto':
+    'Kia’s Arabic locator lists this branch, but the Arabic card carries no phone and its address is written in Arabic, so the row cannot be tied to that card by a language-neutral key. Needs review.',
+  'Kia - Glow':
+    'Kia’s Arabic locator lists this branch, but the Arabic card carries no phone and its address is written in Arabic, so the row cannot be tied to that card by a language-neutral key. Needs review.',
+  'Kia - Korean Center':
+    'Kia’s Arabic locator lists this branch, but the Arabic card carries no phone and its address is written in Arabic, so the row cannot be tied to that card by a language-neutral key. Needs review.',
+  'Kia - Abu Hetta Hurgada - Service Centre':
+    'Kia’s Arabic locator lists this branch, but the Arabic card carries no phone and its address is written in Arabic, so the row cannot be tied to that card by a language-neutral key. Needs review.',
 };
 
 export const WP45B_BASELINE: Readonly<Record<string, CenterOverride>> = {

@@ -126,6 +126,28 @@ Every result in this section belongs to the head named here and to no other comm
 
 The eight jobs in the CI run were Lint, format, types; Dataset invariants; Database (migrations, 87 constraint tests, rollback, seed); API tests with the 80% coverage gate; Web build + Storybook; docker compose; axe WCAG + Lighthouse; and Admin console e2e (Playwright). That run covers the whole merged tree, not only this directory. `scripts/service-centers/` also passed on its own: `pnpm test:centers` 16 of 16, and the type, lint and format checks in the commands below.
 
+## Arabic names and cities: where each value comes from
+
+Two different rules, because the two values are different things.
+
+**The city** is the Arabic name of the city itself. `WP45B_CITY_AR` in `wp45b-data.ts` maps each row's own `city` value to that name, and every entry carries the Arabic page that states it, registered with the source type `city_reference`: the Arabic Wikipedia list of Egyptian cities for the city names, and the city's own Arabic article where it has one. 97 of the 100 rows carry the value. The three that do not are named below with the reason. These values are a reading of an Arabic page, not a translation of the English column; the page is cited on the row through `fieldSources.cityAr`.
+
+**The centre name** is only ever the name the brand's own Arabic page prints. `WP45B_NAME_AR` holds those, and `WP45B_NAME_AR_REVIEW` holds the reason for every row that has none. Nine rows gained an Arabic name in this revision: seven Toyota rows from Toyota Egypt's Arabic locator feed, which returns the same location ids as its English feed, and two Mitsubishi rows from the Arabic dealer locator, matched on the branch phone number. Forty rows still have no Arabic name and say why in their own `note`: Renault (20), Ford (8), Kia (6), Opel (4) and Honda (2). Renault, Ford and Honda publish no Arabic page for these sites; Kia and Opel do publish one, but neither Arabic table carries a phone and neither runs in the same order as the English table, so a row cannot be tied to an Arabic row without an Arabic-language address match. No Arabic spelling is invented for any of them.
+
+The other 51 Arabic names were already in the earlier package and carry no per-value quote in this branch: they are counted as unsourced by `audit.ts` (`nameArSourced` 9 of `nameAr` 60) and are declared here rather than presented as read. Every row whose Arabic name or city is absent, or whose Arabic name differs in granularity from the city, is listed by `audit.ts` in the `arabic` block of its output.
+
+## Commit provenance
+
+Six commits carry this branch's work. Three are authored `Instinct Agent <agent@instinct.com>` and three are not:
+
+| Commit                          | Author                                | What it is                                                                            |
+| ------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------- |
+| `d672f40`, `e610c14`, `f5b9fe9` | Rook `<rook@vision.local>`            | the earlier 43-row package, the `city_ar` column and seeder, and the Chery source fix |
+| `e7069c7`                       | Instinct Agent `<agent@instinct.com>` | the 100-row catalog and the hours revision                                            |
+| `0423534`                       | WP45b `<wp45b@local>`                 | the merge of `feat/vision-phase-a` into this branch                                   |
+
+The `Instinct Agent` commits were produced by an assistant working under the owner's instruction, not typed by the owner. Authorship was not rewritten and no commit date was changed. The owner decides whether that attribution stands.
+
 ## How to review and test
 
 `centers.ts` assembles the active rows. `wp45b-data.ts` contains the newly sourced records and field updates. `validator.ts` checks the count, Egypt scope, distinct normalized names/addresses, quotes and their source registrations, phone format, and an explicit reason for each missing field. A shared phone line is not a unique site identifier. `audit.ts` calculates this report's counts and lists every incomplete row.

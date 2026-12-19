@@ -54,6 +54,15 @@ const data = {
   coverage: Object.fromEntries(
     fields.map((f) => [f, VERIFIED_CENTERS.filter((row) => row[f] !== null).length]),
   ),
+  arabic: {
+    nameAr: VERIFIED_CENTERS.filter((row) => row.nameAr !== null).length,
+    cityAr: VERIFIED_CENTERS.filter((row) => (row.cityAr ?? null) !== null).length,
+    both: VERIFIED_CENTERS.filter((row) => row.nameAr !== null && (row.cityAr ?? null) !== null)
+      .length,
+    nameArSourced: VERIFIED_CENTERS.filter((row) => evidenceFor(row, 'nameAr')).length,
+    cityArSourced: VERIFIED_CENTERS.filter((row) => evidenceFor(row, 'cityAr')).length,
+    nameArNeedsReview: VERIFIED_CENTERS.filter((row) => row.nameAr === null).length,
+  },
   hoursByScope: Object.fromEntries(
     ['service', 'branch'].map((scope) => [
       scope,

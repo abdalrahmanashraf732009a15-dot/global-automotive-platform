@@ -2,6 +2,8 @@
 import {
   WP45B_BASELINE,
   WP45B_CITY_AR,
+  WP45B_NAME_AR,
+  WP45B_NAME_AR_REVIEW,
   WP45B_NEW,
   WP45B_OMITTED,
   WP45B_SOURCES,
@@ -1053,6 +1055,10 @@ function assemble(row: CenterInput, override: CenterOverride = {}): VerifiedCent
   // spelled the same way everywhere and every value points at the Arabic page that names it.
   const cityValue = updated.city ?? row.city;
   const cityArEntry = cityValue ? WP45B_CITY_AR[cityValue] : undefined;
+  // The Arabic name is only ever read from the brand's own Arabic page; where there is none the
+  // row says so in its note instead of carrying a transliteration.
+  const nameArEntry = WP45B_NAME_AR[row.name];
+  const nameArReview = WP45B_NAME_AR_REVIEW[row.name];
   const cityAr = cityArEntry?.cityAr ?? row.cityAr ?? null;
   const cityArSource = cityArEntry
     ? {
@@ -1071,7 +1077,22 @@ function assemble(row: CenterInput, override: CenterOverride = {}): VerifiedCent
     ...cityArSource,
     ...updated,
     cityAr,
-    fieldSources: { ...row.fieldSources, ...cityArSource.fieldSources, ...updated.fieldSources },
+    nameAr: nameArEntry?.nameAr ?? row.nameAr ?? null,
+    note: nameArReview && !row.nameAr ? `${row.note} ${nameArReview}` : row.note,
+    fieldSources: {
+      ...row.fieldSources,
+      ...cityArSource.fieldSources,
+      ...(nameArEntry
+        ? {
+            nameAr: {
+              sourceKey: nameArEntry.sourceKey,
+              fetchedAt: CITY_AR_FETCHED_AT,
+              quote: nameArEntry.nameAr,
+            },
+          }
+        : {}),
+      ...updated.fieldSources,
+    },
     openingHours:
       updated.openingHours === undefined ? (row.openingHours ?? null) : updated.openingHours,
     openingHoursScope: updated.openingHoursScope ?? row.openingHoursScope ?? null,

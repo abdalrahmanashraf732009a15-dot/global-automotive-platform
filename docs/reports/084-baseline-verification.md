@@ -113,6 +113,8 @@ Reading the table: the `.local` and `rook@vision.local` identities are pre-Order
 
 `.env.example` is the only tracked `.env*` file; no `.env`, `.env.local` or `.env.production` is tracked.
 
+One further class of credential material, found while building the asset inventory and not caught by the patterns above: **`data/3d-sourcing/state.json` carries 161 presigned Sketchfab/AWS download URLs** of the form `AWSAccessKeyId=ASIA…&Signature=…&x-amz-security-token=…` (`rg -c AWSAccessKeyId` → 161). They are temporary STS credentials embedded in a signed URL with an expiry (`Expires=1797469678`), not long-lived keys, but they are credential material in a public repository and should be scrubbed when the file is next regenerated.
+
 Not measurable here and therefore not claimed: whether any secret ever existed in an earlier commit (that needs `git log -p` over 3,000+ commits and a scanner); the scan above covers the tree at `406f9c80` only.
 
 ## 7. PR and CI counts, live
@@ -125,9 +127,88 @@ Actions runs (`/actions/runs?per_page=100`, 23 pages): **2,238 runs** (order: 2,
 
 ## 8. Owner decision of 19 Dec 2026 (exclusion lifted)
 
-Recorded as the order asks, as history only: the owner's decision of 19 December 2026 cancels the technical exclusion of Mercedes-Benz in 3D, of Porsche 992 GT3 R, and of the current images; no car, image or 3D model is excluded from any count or plan in Order 084; every asset is inventoried as it actually exists in the repository. This file records it. No asset was added, removed or re-licensed to apply it.
+Recorded as the order asks, as history only: the owner's decision of 19 December 2026 cancels the technical exclusion of Mercedes-Benz in 3D, of Porsche 992 GT3 R, and of the current images; no car, image or 3D model is excluded from any count or plan in Order 084; every asset is inventoried as it actually exists in the repository. This file records it, and §9 inventories every asset under it. No asset was added, removed or re-licensed to apply it.
 
-## 9. Appendix — the 122 commits whose identity is not `Instinct Agent <agent@instinct.com>`
+## 9. Asset inventory under the owner decision of 19 Dec 2026
+
+**The decision, recorded for the reviewer (documentation note, not a technical change).** On 19 December 2026 the owner cancelled the technical exclusion of Mercedes-Benz in 3D, of the Porsche 992 GT3 R, and of the current images. That decision supersedes **D5, D8, D9, Order 018 and Orders 073–083 on exclusion only**; it changes no licence, no price, no scope and no other decision. No car, image or 3D model is excluded from any count, inventory or plan in Order 084. Every asset is inventoried as it actually exists in the repository: path, size, format and technical state. Any legal action about marques, image rights or model licences stays **outside Rook's engineering scope** and is not part of this order unless the owner asks for it explicitly.
+
+**Method.** `git ls-tree -r -l` on `feat/vision-phase-a`, `feat/phase-01-catalogue-3d`, `feat/m2-3d-catalogue-1000` and `fix/phase-01-review-r2`; `jq` over `apps/web/src/data/catalogue-3d.json`, `data/models/catalogue.json`, `data/models/rejections.json` and `data/3d-sourcing/*.json`; a filesystem `existsSync` per published row. Nothing is filtered by marque.
+
+### 3D model files that are actually in a tree
+
+| File                                                                         | Bytes     | Format                | SHA-256 (12)   | In `feat/vision-phase-a` | In `feat/phase-01-catalogue-3d` | Technical state              |
+| ---------------------------------------------------------------------------- | --------- | --------------------- | -------------- | ------------------------ | ------------------------------- | ---------------------------- |
+| `apps/web/public/models/catalogue/30003fba5b074d6eb7bc74fd5e1e7d19.high.glb` | 1,216,556 | GLB (binary glTF 2.0) | `99324293b6e8` | no                       | yes                             | LOD high, catalogue model    |
+| `apps/web/public/models/catalogue/cbc0c13c0fb54fc8bbfa79a9ff99e3aa.high.glb` | 1,686,988 | GLB (binary glTF 2.0) | `9557978fdcaf` | no                       | yes                             | LOD high, catalogue model    |
+| `apps/web/public/models/coupe.high.glb`                                      | 2,053,300 | GLB (binary glTF 2.0) | `767753427744` | yes                      | yes                             | LOD high, demo/test model    |
+| `apps/web/public/models/coupe.low.glb`                                       | 360,840   | GLB (binary glTF 2.0) | `5d4f3fdf2932` | yes                      | yes                             | LOD low, demo/test model     |
+| `apps/web/public/models/coupe.medium.glb`                                    | 794,132   | GLB (binary glTF 2.0) | `ac4fd9b8667c` | yes                      | yes                             | LOD medium, demo/test model  |
+| `apps/web/public/models/inception.high.glb`                                  | 1,248,156 | GLB (binary glTF 2.0) | `b2198e32be8a` | no                       | yes                             | LOD high, catalogue model    |
+| `apps/web/public/models/suv.high.glb`                                        | 564,408   | GLB (binary glTF 2.0) | `22c30a014fab` | yes                      | yes                             | LOD high, demo/test model    |
+| `apps/web/public/models/suv.low.glb`                                         | 176,004   | GLB (binary glTF 2.0) | `f85ff5e8b420` | yes                      | yes                             | LOD low, demo/test model     |
+| `apps/web/public/models/suv.medium.glb`                                      | 368,960   | GLB (binary glTF 2.0) | `3cc0c4533cde` | yes                      | yes                             | LOD medium, demo/test model  |
+| `apps/web/public/models/test_sport_001.high.glb`                             | 13,944    | GLB (binary glTF 2.0) | `17a4d910363a` | yes                      | yes                             | LOD high, demo/test model    |
+| `apps/web/public/models/test_sport_001.low.glb`                              | 10,360    | GLB (binary glTF 2.0) | `6e951f4ad4f5` | yes                      | yes                             | LOD low, demo/test model     |
+| `apps/web/public/models/test_sport_001.medium.glb`                           | 11,668    | GLB (binary glTF 2.0) | `6213884eec44` | yes                      | yes                             | LOD medium, demo/test model  |
+| `apps/web/public/models/test_suv_001.high.glb`                               | 13,904    | GLB (binary glTF 2.0) | `54d6c100b6cd` | yes                      | yes                             | LOD high, demo/test model    |
+| `apps/web/public/models/test_suv_001.low.glb`                                | 10,352    | GLB (binary glTF 2.0) | `7ac0ff833cbe` | yes                      | yes                             | LOD low, demo/test model     |
+| `apps/web/public/models/test_suv_001.medium.glb`                             | 11,656    | GLB (binary glTF 2.0) | `5c9a5ed5dfd8` | yes                      | yes                             | LOD medium, demo/test model  |
+| `apps/web/public/models/wheel-aero.glb`                                      | 44,820    | GLB (binary glTF 2.0) | `c56c4030b911` | yes                      | yes                             | wheel asset, demo/test model |
+| `apps/web/public/models/wheel-spoke.glb`                                     | 51,280    | GLB (binary glTF 2.0) | `9d883f7ef9c3` | yes                      | yes                             | wheel asset, demo/test model |
+
+Totals: **14 files / 4,485,628 bytes** on `feat/vision-phase-a`; **17 files / 8,637,328 bytes** on `feat/phase-01-catalogue-3d` (the same 14 plus three catalogue files). The three catalogue files exist **only** on the phase-01 branch and are not on `feat/m2-3d-catalogue-1000`, `fix/phase-01-review-r2` or `feat/vision-phase-a`.
+
+### The 15 models the published catalogue names
+
+Each row carries the file name, byte size and sha256 of its full GLB. **No file the manifest names — neither the full GLB nor any LOD — exists in any tree.** The three hash-named GLBs on `feat/phase-01-catalogue-3d` are the earlier batch's files (`30003fba…` Iveco Daily, `cbc0c13c…` Ferrari Roma, `inception.high.glb` Peugeot Inception), not the files these 15 rows name.
+
+| id                            | Car                       | Full file                              | Bytes      | SHA-256 (12)   | studioTier | textureShare | File in tree |
+| ----------------------------- | ------------------------- | -------------------------------------- | ---------- | -------------- | ---------- | ------------ | ------------ |
+| `chevrolet-silverado--new`    | Chevrolet Silverado       | `chevrolet-silverado--new.full.glb`    | 31,537,384 | `994cccbe8432` | full       | 0.3714       | **no**       |
+| `volkswagen-passat--new`      | Volkswagen Passat         | `volkswagen-passat--new.full.glb`      | 23,265,908 | `715b89bbb090` | full       | 0.3824       | **no**       |
+| `volkswagen-polo--old`        | Volkswagen Polo           | `volkswagen-polo--old.full.glb`        | 13,729,016 | `4ba71631e4c6` | full       | 0.6944       | **no**       |
+| `jeep-wrangler--gen3`         | Jeep Wrangler             | `jeep-wrangler--gen3.full.glb`         | 18,785,360 | `e2ff8632608f` | full       | 0.7083       | **no**       |
+| `proton-saga--old`            | Proton Saga               | `proton-saga--old.full.glb`            | 16,557,212 | `08ca338dd8ba` | full       | 0.4231       | **no**       |
+| `proton-saga--new`            | Proton Saga Iswara        | `proton-saga--new.full.glb`            | 10,997,144 | `77f586cd690f` | full       | 0.5581       | **no**       |
+| `ferrari-roma--single`        | Ferrari Roma              | `ferrari-roma--single.full.glb`        | 16,257,384 | `4e95d02702e1` | full       | 0.6087       | **no**       |
+| `ferrari-f40--single`         | Ferrari F40               | `ferrari-f40--single.full.glb`         | 9,440,392  | `2570e0ea5984` | full       | 0.6316       | **no**       |
+| `lamborghini-gallardo--new`   | Lamborghini Gallardo      | `lamborghini-gallardo--new.full.glb`   | 7,398,452  | `0a45a2136cc5` | full       | 0.625        | **no**       |
+| `mclaren-720s--single`        | McLaren 720S              | `mclaren-720s--single.full.glb`        | 16,114,820 | `4f2ac25b6fe1` | full       | 0.5714       | **no**       |
+| `suzuki-alto--new`            | Maruti Suzuki Alto K10    | `suzuki-alto--new.full.glb`            | 25,593,852 | `1253e0a9abb8` | full       | 0.8077       | **no**       |
+| `suzuki-alto--single`         | Maruti Suzuki Alto 800    | `suzuki-alto--single.full.glb`         | 24,191,540 | `977074d6e7b5` | full       | 0.56         | **no**       |
+| `bmw-x5--single`              | BMW X5                    | `bmw-x5--single.full.glb`              | 29,224,656 | `55d57fa7a472` | full       | 0.7143       | **no**       |
+| `skoda-superb--single`        | Skoda Superb              | `skoda-superb--single.full.glb`        | 7,333,164  | `6cbdb0e5b9db` | full       | 0.5862       | **no**       |
+| `toyota-corolla-ae92--iconic` | Toyota Corolla Levin AE92 | `toyota-corolla-ae92--iconic.full.glb` | 20,425,500 | `4959257cc0d2` | full       | 0.7667       | **no**       |
+
+**All 15 full files, and every LOD file named beside them, are absent from every tree.** The manifest describes them; the bytes live outside git (the rows' `render` and `interiorRender` point at a Hugging Face dataset). `scripts/models/validate-catalogue.mjs` in publish mode checks that `asset.sha256` equals `asset.full.sha256` — two fields in the same JSON — and never opens a file; its success line still reads _"each asset hash agrees with its full file"_. The per-row `existsSync` check at line 263 belongs to the `--dir` structural mode. This is recorded as a finding against Phase-01 item 9.
+
+### Mercedes-Benz and Porsche 992 GT3 R, as they exist
+
+| Asset                                      | Where it exists                                                                                                                                                         | Format                           | Size                    | State                                                                                                                             |
+| ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- | ----------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Mercedes-Benz AMG Vision Gran Turismo 2013 | `feat/phase-01-catalogue-3d`: 5 renders `docs/evidence/phase-01/renders/amg-vision-gt-2013-*.png`; row in `data/models/catalogue.json` as **pending-review** (score 86) | PNG renders; GLB not in any tree | 5 renders, 236 KB total | pending: the mesh carries a ground plane, so the file as shipped would not frame in the viewer                                    |
+| Mercedes 190E EVO 1982                     | same branch: 5 renders `mercedes-190e-1982-*.png`; row as **pending-review** (score 78)                                                                                 | PNG renders; GLB not in any tree | 5 renders, 786 KB       | pending: the rear wing, stance and wheels read as an Evo-style build rather than a stock car — an owner judgement, not a script's |
+| Mercedes Benz GT Coupe AMG                 | `data/models/rejections.json` (rejected record only)                                                                                                                    | —                                | —                       | rejected by the gate; no file in the tree                                                                                         |
+| 2018 Mercedes C-Coupé DTM                  | `data/models/rejections.json` (rejected record only)                                                                                                                    | —                                | —                       | rejected by the gate; no file in the tree                                                                                         |
+| Mercedes-AMG GLE 63 Coupe 2022             | `data/models/rejections.json` (rejected record only)                                                                                                                    | —                                | —                       | rejected by the gate; no file in the tree                                                                                         |
+| Mercedes-Benz s63 Coupe Brabus 800         | `data/models/rejections.json` (rejected record only)                                                                                                                    | —                                | —                       | rejected by the gate; no file in the tree                                                                                         |
+| 2024 Porsche 992 GT3 R                     | `data/models/rejections.json` (rejected record only); source `https://sketchfab.com/3d-models/2024-porsche-992-gt3-r-b76c9b2ae2d548c3869426eac4ab8a19`                  | —                                | —                       | rejected by the gate; no file in the tree                                                                                         |
+
+Mercedes-Benz car photographs in the tree: **12 files / 1,820,215 bytes**, three renditions each (original, 1680 px, 840 px) of four models — C 180, E 200, GLA 200, GLC 200 — under `apps/web/public/cars/`. Porsche photographs: **0**.
+
+### Image assets, counted
+
+| Group                                       | Files | Bytes      | Formats                               |
+| ------------------------------------------- | ----- | ---------- | ------------------------------------- |
+| Car photographs `apps/web/public/cars/**`   | 162   | 22,871,629 | JPEG                                  |
+| HDRI environments `apps/web/public/hdri/**` | 4     | 14,859,786 | Radiance HDR (.hdr)                   |
+| All web assets `apps/web/public/**`         | 245   | 45,825,605 | JPEG, PNG, WebP, SVG, GLB, HDR, WOFF2 |
+| Documentation and evidence images `docs/**` | 321   | 39,477,564 | PNG, JPEG                             |
+
+Every one of them is counted here whether or not an earlier decision excluded its marque. Nothing was removed, re-licensed or moved by this order.
+
+## 10. Appendix — the 122 commits whose identity is not `Instinct Agent <agent@instinct.com>`
 
 Branches column is capped at three per commit (`git branch -r --contains <sha>`); "…" means more.
 
@@ -256,7 +337,7 @@ Branches column is capped at three per commit (`git branch -r --contains <sha>`)
 | 121 | `27c2d293506d3e4b20be23669afcc15c3a176ff7` | `feat/m2-wp63-api-versioning`, `feat/vision-phase-a`, `fix/wp45b-review`                  | abdalrahmanashraf732009a15-dot <abdalrahmanashraf732009a15@gmail.com>        | 2026-12-19 18:45:21 +0200 | Merge pull request #256 from abdalrahmanashraf732009a15-dot/docs-073             |
 | 122 | `406f9c80cf2298983c5bd179941263fe89d3c0fd` | `feat/vision-phase-a`, `fix/wp45b-review`                                                 | abdalrahmanashraf732009a15-dot <abdalrahmanashraf732009a15@gmail.com>        | 2026-12-19 19:40:57 +0200 | Merge pull request #251 from abdalrahmanashraf732009a15-dot/feat/m2-wp63-api-ver |
 
-## 10. M1 traceability: WP5, WP6, WP11
+## 11. M1 traceability: WP5, WP6, WP11
 
 `docs/reports/m1-final-report.md:49` records that the "0010 + WP2–WP11" delivery claim cannot be traced to a pull request for these three. The order asks for the trace to be attempted from `git log` and the files, or for the gap to be marked.
 
@@ -275,7 +356,7 @@ Method, all run here:
 
 What would close it: the owner's or the manager's work-package table for order 007/042 (the orders that named WP2–WP11), which is not in the repository. Until then the M1 claim "11 WPs delivered" is supported for eight of the eleven, not for these three.
 
-## 11. What this baseline does not cover
+## 12. What this baseline does not cover
 
 - Mergeability is computed locally with `git merge-tree` against each PR's **base tip**, then cross-checked against a real `git merge` on six PRs (three clean, three conflicting): **6/6 agreement**. GitHub's own `mergeable` field is not readable in the pull-request list payload, and reading it per PR would cost 106 authenticated requests.
 - CI status is read from the Actions runs of the last 2,238 runs only. One PR (#31, last updated 4 Dec) has no run in that window and is marked `NOT_MEASURED` rather than assumed.

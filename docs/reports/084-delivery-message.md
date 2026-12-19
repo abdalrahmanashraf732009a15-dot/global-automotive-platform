@@ -27,7 +27,7 @@
 
 6. **PR #261 / #251:** #251 **مدموج فعلاً** الساعة 19:40 (merge `406f9c80`، CI 4/4 على الـmerge و3/3 على رأسه). #261 **READY FOR MERGE إلى `feat/vision-phase-a`**: دمج نظيف مع الرأس الحالي، CI 4/4 على `3962ffb`، الملفات المحمية غير ملموسة، وبنوده السبعة: 5 مقفولة و3 جزئية (سطر في جسم الـPR، رقم 16→18 في README، وفقرة `name_ar` التي تخالف البيانات: 60 اسماً مملوءاً و9 فقط لها مصدر).
 
-7. **Phase 01 (26 items):** FIXED: 21 · PARTIAL: 4 (#1، #3، #6 على #261؛ #23 على #260) · BLOCKED_ON_OWNER/LICENSE: 0 · NOT_FIXED: 1 (#25، تحتاج وكيل بيانات 3D). البند 26 (جدول CI لكل PR) يُسلَّم مع هذا الأمر في `084-triage-data.json`.
+7. **Phase 01 (26 items):** FIXED: 20 · PARTIAL: 5 (#1، #3، #6 على #261؛ #9 و#23 على #260) · BLOCKED_ON_OWNER/LICENSE: 0 · NOT_FIXED: 1 (#25، تحتاج وكيل بيانات 3D). البند 9 نزل من FIXED إلى PARTIAL في هذه المراجعة: 15 ملف GLB من 15 المنشورة غير موجودة في أي شجرة، والمدقق في وضع النشر لا يفتح ملفاً. البند 26 (جدول CI لكل PR) يُسلَّم مع هذا الأمر في `084-triage-data.json`.
 
 8. **Open PRs Triaged:** 106 إجمالاً — MERGE_TO_PHASE_A 6 · RETARGET_FROM_MAIN_TO_PHASE_A 5 · SUPERSEDED_BY_NEWER 2 · STALE_CLOSE_CANDIDATE 48 · KEEP_DRAFT_ORDER_085_TO_087 2 · NEEDS_OWNER_DECISION 43. **لم يُغلق ولم يُعَد توجيه أي PR.**
 

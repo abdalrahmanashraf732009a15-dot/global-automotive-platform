@@ -29,3 +29,14 @@ apps/web/test-results/
 # a repository artifact. The validator reads them only with --offline.
 data/ingestion-manifests/
 
+
+# The 3D-sourcing run state is a run record, not a repository artifact: it holds the
+# provider's download-info response, which for Sketchfab is a pre-signed S3 URL carrying
+# a temporary session credential. Keep the record; never keep the URL.
+data/3d-sourcing/state.json
+data/3d-sourcing/state.*.json
+data/3d-sourcing/**/*.signed.json
+
+# Anything whose name says it is a signed link is not source.
+*.signed.json
+*.presigned.json

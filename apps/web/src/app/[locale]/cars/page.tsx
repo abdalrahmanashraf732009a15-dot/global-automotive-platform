@@ -4,6 +4,7 @@ import Link from 'next/link';
 import CarsBrowser from '@/components/CarsBrowser';
 import { ApiTimeoutError, listAllVehicles, type VehicleSummary } from '@/lib/api';
 import { carPhoto } from '@/lib/car-photos';
+import { CATALOGUE } from '@/lib/catalogue';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 /* One card, built from one row of GET /vehicles. The page reads the API, not the
@@ -47,6 +48,67 @@ function toItem(v: VehicleSummary) {
   };
 }
 
+/* The snapshot row shape, for the fallback below. A row carries its own photo key and its
+   own figures; nothing is looked up in the API for it. */
+type SnapshotRow = {
+  id: string;
+  make: string;
+  model: string;
+  trim?: string | null;
+  year?: number | null;
+  body?: string | null;
+  body_type?: string | null;
+  market?: string | null;
+  fuel_type?: string | null;
+  transmission?: string | null;
+  price?: number | null;
+  price_currency?: string | null;
+  price_type?: string | null;
+  image?: string | null;
+  photo_state?: string | null;
+  power_hp?: number | null;
+  torque_nm?: number | null;
+  engine?: { displacement_cc?: number | null } | null;
+  acceleration_0_100_s?: number | null;
+};
+
+function fromSnapshot(row: SnapshotRow) {
+  const price =
+    row.price_type === 'price_on_request'
+      ? { text: 'price_on_request', muted: true }
+      : (row.price_type === 'starting_price' || row.price_type === 'list_price') &&
+          row.price != null &&
+          row.price_currency
+        ? {
+            text: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(row.price)} ${row.price_currency}`,
+            muted: false,
+          }
+        : null;
+  return {
+    id: row.id,
+    make: row.make,
+    model: row.model,
+    trim: row.trim ?? null,
+    year: row.year ?? null,
+    bodyStyle: row.body ?? row.body_type ?? null,
+    market: row.market ?? '',
+    segment: null as string | null,
+    fuelType: row.fuel_type ?? null,
+    transmission: row.transmission ?? null,
+    priceValue: row.price ?? null,
+    image: row.image ?? null,
+    photo: carPhoto(row.image ?? null),
+    /* The owner's own photographs are photographs, not illustrations; only the generated
+       renders carry the illustrative line. */
+    illustrative: row.photo_state !== 'owner-supplied',
+    powerHp: row.power_hp ?? null,
+    torqueNm: row.torque_nm ?? null,
+    displacementCc: row.engine?.displacement_cc ?? null,
+    zeroToHundred: row.acceleration_0_100_s ?? null,
+    price,
+  };
+}
+
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
 }
@@ -87,11 +149,13 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
   setRequestLocale(locale);
   const t = await getTranslations('cars');
   const states = await getTranslations('states');
-  /* The API is the source of truth. When it cannot answer, the page says so; it
-     does not fall back to the shipped data file, because a page that quietly
-     reads a file while claiming to read the catalogue would hide an outage. */
+  /* The API is the live source; the snapshot the build already ships is the floor.
+     If the API cannot answer, the catalogue the visitor came for still renders, and a
+     line says which of the two they are looking at. An outage must never leave the page
+     empty: the rows are in the build, so the page has something true to show. */
   let items: ReturnType<typeof toItem>[] = [];
   let unavailable = false;
+  let degraded = false;
   /* A request that ran out of time is not the same as a catalogue with nothing
      in it, and not the same as an API that refused: the page says which one
      happened instead of one sentence for every failure. */
@@ -100,8 +164,11 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
     const list = await listAllVehicles();
     items = list.items.map(toItem);
   } catch (error) {
-    unavailable = true;
     timedOut = error instanceof ApiTimeoutError;
+    const rows = (CATALOGUE as unknown as { cars: SnapshotRow[] }).cars;
+    items = rows.map(fromSnapshot);
+    degraded = items.length > 0;
+    unavailable = !degraded;
   }
   const makes = [...new Set(items.map((v) => v.make))].sort((a, b) => a.localeCompare(b));
   return (
@@ -126,7 +193,14 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
           }
         />
       ) : (
-        <CarsBrowser locale={locale} items={items} makes={makes} />
+        <>
+          {degraded ? (
+            <p className="lead" role="status">
+              {t('snapshotNotice')}
+            </p>
+          ) : null}
+          <CarsBrowser locale={locale} items={items} makes={makes} />
+        </>
       )}
     </PageShell>
   );

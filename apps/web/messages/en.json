@@ -13,6 +13,7 @@
     "stage": "Stage 03 preview in progress. Not approved."
   },
   "cars": {
+    "snapshotNotice": "Showing the catalogue shipped with this build. Live data is unavailable right now.",
     "title": "Explore Cars",
     "count": "{count} cars",
     "empty": "No cars match.",

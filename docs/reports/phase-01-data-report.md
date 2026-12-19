@@ -151,6 +151,32 @@ itemised in `catalogue-manifest.json` → `dataFixes` (130 entries, 96 rows).
 Nothing was invented: the 6 sourced rows are `single_source` under the project's verification
 model, not `verified`.
 
+## `validate:models`: red for a misleading reason, now green
+
+The check went red on the first rebase and the reason it gave was wrong. `reconcile-status.mjs`
+treats any `accepted` row in `state.json` that has no published file as a lost upload, and with
+the gate refusing 66 rows it named 57 models that way. Those 57 were published yesterday; they
+are not lost, they are held out by a decision recorded in `publish-set.json`. Running the
+tool's own `--write` would have written `accepted but never published` over each of them, and
+undone that by hand the day the owner restores the exterior classification.
+
+So `reconcile-status.mjs` now reads `publish-set.json`: a row the list holds out by name is
+accounted for, and a row in neither the published files nor the list still fails the check.
+`acceptedButUnpublished` and `flip` are untouched, so the existing tests still pin the original
+behaviour. The result:
+
+```
+catalogue gate: ok — 15 published asset(s), count agrees with the file, every licence, source
+                       and hash present, every asset with LODs; each asset hash agrees with its
+                       full file
+catalogue gate: ok — 0 row(s) (0 accepted, 0 pending review), 31 rejection(s) all with reasons
+state.json is in step with the published catalogue (21 ids); 57 accepted model(s) held out by
+                       publish-set.json.
+```
+
+57 accepted models are **held out**, not missing: each one is named in `publish-set.json` with
+the reason it is not published.
+
 ## What is open
 
 1. **The catalogue now publishes 15 models, not 70.** The gate requires an interior and only 15

@@ -29,6 +29,7 @@ export const LAUNCH_MARKETS = ['EG', 'AE', 'SA'] as const;
 
 /** The fields a centre may carry, each of which has to be quoted from the page. */
 const QUOTED_FIELDS = ['city', 'address', 'phone', 'openingHours'] as const;
+const LATIN = /[A-Za-z]/;
 
 /** Whitespace and case are not evidence, so they are normalised away before comparing. */
 const normalise = (value: string): string => value.replace(/\s+/g, ' ').trim().toLowerCase();
@@ -148,6 +149,20 @@ export function validateCenters(centres: readonly VerifiedCenter[]): {
     }
     if (row.openingHours === null && row.openingHoursScope !== null)
       errors.push(`${where}: hours scope without hours`);
+    // Arabic values: a reading has to be Arabic, non-empty, and backed by an Arabic page.
+    // A district name in `nameAr` that differs from `cityAr` is legitimate (the page prints the
+    // district), so the two are not required to match textually; audit.ts lists those rows.
+    const cityAr = row.cityAr ?? null;
+    if (cityAr !== null) {
+      if (!cityAr.trim()) errors.push(`${where}: empty cityAr; use null instead`);
+      if (LATIN.test(cityAr)) errors.push(`${where}: cityAr "${cityAr}" mixes Latin letters`);
+      if (!evidenceFor(row, 'cityAr'))
+        errors.push(`${where}: cityAr "${cityAr}" has no Arabic source behind it`);
+    }
+    if (row.nameAr !== null && row.nameAr !== undefined) {
+      if (!row.nameAr.trim()) errors.push(`${where}: empty nameAr; use null instead`);
+      if (LATIN.test(row.nameAr)) errors.push(`${where}: nameAr "${row.nameAr}" mixes Latin letters`);
+    }
     if (row.phone && !/^[0-9]{3,15}$/.test(row.phone))
       errors.push(`${where}: phone "${row.phone}" is not a single dialable number`);
     if (row.address && row.address.length >= 20) {

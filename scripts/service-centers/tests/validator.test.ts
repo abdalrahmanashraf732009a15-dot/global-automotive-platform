@@ -133,6 +133,34 @@ describe('the service-centre list', () => {
     assert.ok(errors.some((e) => e.includes('duplicate normalized address')));
   });
 
+  it('rejects Arabic values that mix Latin letters, or carry no Arabic source', () => {
+    const [first, ...rest] = VERIFIED_CENTERS;
+    assert.ok(first);
+    const latinCity = { ...first, cityAr: 'القاهرة New Cairo' };
+    const unsourced = {
+      ...first,
+      cityAr: 'القاهرة',
+      fieldSources: { ...first.fieldSources, cityAr: undefined },
+    };
+    const latinName = { ...first, nameAr: 'مركز خدمة Kia' };
+    const { errors } = validateCenters([latinCity, unsourced, latinName, ...rest]);
+    assert.ok(errors.some((e) => e.includes('cityAr') && e.includes('mixes Latin letters')));
+    assert.ok(errors.some((e) => e.includes('cityAr') && e.includes('no Arabic source')));
+    assert.ok(errors.some((e) => e.includes('nameAr') && e.includes('mixes Latin letters')));
+  });
+
+  it('gives every filled Arabic city a registered Arabic page', () => {
+    const filled = VERIFIED_CENTERS.filter((row) => (row.cityAr ?? null) !== null);
+    assert.ok(filled.length >= 90, `only ${filled.length} rows carry an Arabic city`);
+    for (const row of filled) {
+      const evidence = evidenceFor(row, 'cityAr');
+      assert.ok(evidence, `${row.name} has an Arabic city with no source`);
+      assert.equal(CENTER_SOURCES[evidence.sourceKey]?.type, 'city_reference');
+      assert.ok(CENTER_SOURCES[evidence.sourceKey]?.url);
+    }
+    assert.equal(VERIFIED_CENTERS.filter((row) => /[A-Za-z]/.test(row.cityAr ?? '')).length, 0);
+  });
+
   it('counts a shared Kia / Renault workshop once, with both supported brands', () => {
     const row = VERIFIED_CENTERS.find(({ name }) => name === 'Kia Service Center - Mokattam');
     assert.deepEqual(row?.brands, ['Kia', 'Renault']);

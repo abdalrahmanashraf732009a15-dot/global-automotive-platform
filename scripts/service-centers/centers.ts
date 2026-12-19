@@ -389,7 +389,7 @@ const LEGACY_CENTERS: readonly CenterInput[] = [
   {
     sourceKey: 'kia-eg-dealers',
     name: 'Kia Service Center - New Cairo (Fifth Settlement)',
-    nameAr: 'القاهرة الجديدة - مركز خدمة كيا New Cairo (Fifth Settlement)',
+    nameAr: 'القاهرة الجديدة - مركز خدمة كيا - التجمع الخامس',
     brand: 'Kia',
     market: 'EG',
     city: 'New Cairo',
@@ -511,7 +511,7 @@ const LEGACY_CENTERS: readonly CenterInput[] = [
   {
     sourceKey: 'kia-eg-dealers',
     name: 'Kia Service Center - New Cairo (Ring Road)',
-    nameAr: 'القاهرة - مركز خدمة كيا New Cairo (Ring Road)',
+    nameAr: 'القاهرة - مركز خدمة كيا - القاهرة الجديدة (الطريق الدائري)',
     brand: 'Kia',
     market: 'EG',
     city: 'Cairo',
@@ -531,7 +531,7 @@ const LEGACY_CENTERS: readonly CenterInput[] = [
   {
     sourceKey: 'kia-eg-dealers',
     name: 'Kia Service Center - Madinaty',
-    nameAr: 'القاهرة - مركز خدمة كيا Madinaty',
+    nameAr: 'القاهرة - مركز خدمة كيا - مدينتي',
     brand: 'Kia',
     market: 'EG',
     city: 'Cairo',

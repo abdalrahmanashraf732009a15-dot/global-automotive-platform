@@ -7,11 +7,13 @@
 -- name cannot go in the same column without either breaking that rule or translating a value
 -- the page never wrote, so the Arabic city gets a column of its own.
 --
--- What fills it: a page that publishes the city in Arabic. The supervisor's rule is that a
--- value is read, never translated: a row whose page prints the city in English only leaves
--- `city_ar` NULL. Every one of the 43 rows in this package is in that position today — the
--- Kia, Chery, Mitsubishi, BMW and Toyota pages it cites are English — so the column arrives
--- empty and stays empty until a page states the city in Arabic.
+-- What fills it: a page that publishes the city in Arabic. The package has 100 rows. The
+-- value is a reading, not a translation of the English `city`: `WP45B_CITY_AR` in
+-- `scripts/service-centers/wp45b-data.ts` maps each row's city to the Arabic name that an
+-- Arabic-language page states, and records which page, with the page's own wording as the
+-- quote and the read date. 97 rows carry that value at this revision; the three that do not
+-- are named in `scripts/service-centers/README.md` with the reason. The seeder writes
+-- `row.cityAr ?? null`, so a row with no Arabic reading is NULL rather than a guess.
 --
 -- No row is rewritten and nothing is backfilled: a translation is not a reading.
 ALTER TABLE service_centers ADD COLUMN city_ar varchar(120);

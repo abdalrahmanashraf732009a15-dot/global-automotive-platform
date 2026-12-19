@@ -3284,7 +3284,7 @@ export const WP45B_BASELINE: Readonly<Record<string, CenterOverride>> = {
       },
     },
     openingHoursScope: 'branch',
-    address: '4J33 HMV',
+    address: 'Kia (EIT) - Madeinty, Second New Cairo, Cairo Governorate 4771002',
     phone: '19542',
     brandEvidence: {
       Kia: {

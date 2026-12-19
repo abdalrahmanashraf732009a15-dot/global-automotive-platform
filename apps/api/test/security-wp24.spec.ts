@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { cookieValue, createApp, createUser, pool } from './helpers';
+import { cookieValue, createApp, createUser, pool, v1 } from './helpers';
 
 /**
  * WP24 (order 042 Part D): the edge security layer in src/security, exercised through the
@@ -149,7 +149,7 @@ describe('security layer (WP24)', () => {
 
   it('answers preflight from an allowed origin and refuses preflight from another', async () => {
     const ok = await request(http())
-      .options('/auth/login')
+      .options(v1('/auth/login'))
       .set('Origin', 'http://localhost:3000')
       .set('Access-Control-Request-Method', 'POST')
       .expect(204);
@@ -157,7 +157,7 @@ describe('security layer (WP24)', () => {
     expect(ok.headers['access-control-allow-methods']).toContain('POST');
 
     const denied = await request(http())
-      .options('/auth/login')
+      .options(v1('/auth/login'))
       .set('Origin', 'https://evil.example')
       .set('Access-Control-Request-Method', 'POST')
       .expect(403);
@@ -180,7 +180,7 @@ describe('security layer (WP24)', () => {
 
   it('keeps the refresh cookie HttpOnly', async () => {
     const login = await request(http())
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', '10.40.0.5')
       .send({ email: 'wp24@example.test', password: PW })
       .expect(200);
@@ -192,13 +192,13 @@ describe('security layer (WP24)', () => {
 
   it('refuses a cookie-authenticated write from an allowed origin without the token', async () => {
     const login = await request(http())
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', '10.40.0.6')
       .send({ email: 'wp24@example.test', password: PW })
       .expect(200);
     const rt = cookieValue(login.headers['set-cookie'], 'gap_rt') as string;
     const refused = await request(http())
-      .post('/auth/refresh')
+      .post(v1('/auth/refresh'))
       .set('Cookie', `gap_rt=${rt}`)
       .set('Origin', 'http://localhost:3000')
       .expect(403);
@@ -207,7 +207,7 @@ describe('security layer (WP24)', () => {
 
   it('refuses a cookie-authenticated write from a cross-site origin', async () => {
     const login = await request(http())
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', '10.40.0.7')
       .send({ email: 'wp24@example.test', password: PW })
       .expect(200);
@@ -216,7 +216,7 @@ describe('security layer (WP24)', () => {
     // The CORS allowlist runs first, so an origin that is not on it is refused there:
     // the request never reaches the CSRF check with a token it could satisfy.
     const refused = await request(http())
-      .post('/auth/refresh')
+      .post(v1('/auth/refresh'))
       .set('Cookie', `gap_rt=${rt}; gap_csrf=${csrf}`)
       .set('Origin', 'https://evil.example')
       .set('X-CSRF-Token', csrf)
@@ -226,14 +226,14 @@ describe('security layer (WP24)', () => {
 
   it('refuses a write the browser marks cross-site even without an Origin header', async () => {
     const login = await request(http())
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', '10.40.0.10')
       .send({ email: 'wp24@example.test', password: PW })
       .expect(200);
     const rt = cookieValue(login.headers['set-cookie'], 'gap_rt') as string;
     const csrf = await csrfToken(http());
     const refused = await request(http())
-      .post('/auth/refresh')
+      .post(v1('/auth/refresh'))
       .set('Cookie', `gap_rt=${rt}; gap_csrf=${csrf}`)
       .set('Sec-Fetch-Site', 'cross-site')
       .set('X-CSRF-Token', csrf)
@@ -243,14 +243,14 @@ describe('security layer (WP24)', () => {
 
   it('accepts the same write when origin and token both check out', async () => {
     const login = await request(http())
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', '10.40.0.8')
       .send({ email: 'wp24@example.test', password: PW })
       .expect(200);
     const rt = cookieValue(login.headers['set-cookie'], 'gap_rt') as string;
     const csrf = await csrfToken(http());
     const rotated = await request(http())
-      .post('/auth/refresh')
+      .post(v1('/auth/refresh'))
       .set('Cookie', `gap_rt=${rt}; gap_csrf=${csrf}`)
       .set('Origin', 'http://localhost:3000')
       .set('X-CSRF-Token', csrf)
@@ -260,13 +260,13 @@ describe('security layer (WP24)', () => {
 
   it('leaves the server-to-server refresh the web tier makes working (no Origin, no token)', async () => {
     const login = await request(http())
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', '10.40.0.9')
       .send({ email: 'wp24@example.test', password: PW })
       .expect(200);
     const rt = cookieValue(login.headers['set-cookie'], 'gap_rt') as string;
     const rotated = await request(http())
-      .post('/auth/refresh')
+      .post(v1('/auth/refresh'))
       .set('Cookie', `gap_rt=${rt}`)
       .expect(200);
     expect(rotated.body.access).toBeTruthy();

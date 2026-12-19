@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, pool } from './helpers';
+import { createApp, pool, v1 } from './helpers';
 
 /**
  * The list contract itself: which query parameters narrow the catalogue, how paging
@@ -22,7 +22,7 @@ describe('GET /vehicles query contract', () => {
     await app.close();
   });
 
-  const get = (query = '') => request(app.getHttpServer()).get(`/vehicles${query}`);
+  const get = (query = '') => request(app.getHttpServer()).get(v1(`/vehicles${query}`));
 
   it('q matches the make, the model and the trim name, not just one of them', async () => {
     const byMake = (await get('?q=honda').expect(200)).body;
@@ -105,7 +105,9 @@ describe('GET /vehicles query contract', () => {
         ORDER BY vc.id LIMIT 1`,
     );
     expect(empty.rows).toHaveLength(1);
-    const res = await request(app.getHttpServer()).get(`/vehicles/${empty.rows[0].id}`).expect(200);
+    const res = await request(app.getHttpServer())
+      .get(v1(`/vehicles/${empty.rows[0].id}`))
+      .expect(200);
     expect(res.body.imageKey).toBeNull();
     expect(res.body.imageAlt).toBeNull();
     expect(res.body.imageIllustrative).toBe(false);
@@ -191,7 +193,9 @@ describe('GET /vehicles query contract', () => {
       expect(civicRow).not.toHaveProperty('priceCurrency');
       expect(civicRow).not.toHaveProperty('priceType');
 
-      const one = await request(app.getHttpServer()).get(`/vehicles/${id}`).expect(200);
+      const one = await request(app.getHttpServer())
+        .get(v1(`/vehicles/${id}`))
+        .expect(200);
       expect(one.body).not.toHaveProperty('priceAmount');
       expect(one.body).not.toHaveProperty('priceCurrency');
       expect(one.body).not.toHaveProperty('priceType');

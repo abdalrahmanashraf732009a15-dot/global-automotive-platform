@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { mkdirSync } from 'node:fs';
 import request from 'supertest';
-import { LogCapture, createApp, testConfig } from './helpers';
+import { LogCapture, createApp, testConfig, v1 } from './helpers';
 
 /**
  * WP25: monitoring and alerting.
@@ -61,7 +61,7 @@ describe('monitoring endpoints', () => {
 
   it('GET /metrics is Prometheus text built from the requests that were served', async () => {
     await request(app.getHttpServer()).get('/health').expect(200);
-    await request(app.getHttpServer()).get('/nope').expect(404);
+    await request(app.getHttpServer()).get(v1('/nope')).expect(404);
     const res = await request(app.getHttpServer()).get('/metrics').expect(200);
     expect(res.headers['content-type']).toContain('text/plain');
     expect(res.headers['content-type']).toContain('version=0.0.4');

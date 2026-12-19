@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { Pool } from 'pg';
 import request from 'supertest';
 import { CurrencyService } from '../src/currency/currency.service';
-import { createApp, pool } from './helpers';
+import { createApp, pool, v1 } from './helpers';
 
 /**
  * M2 WP14, migration 0013. Every figure asserted here is read from the database
@@ -39,7 +39,7 @@ describe('currencies', () => {
   }
 
   it('lists the five currencies with their Arabic and English names', async () => {
-    const res = await request(http()).get('/currencies').expect(200);
+    const res = await request(http()).get(v1('/currencies')).expect(200);
     const codes = res.body.currencies.map((c: { code: string }) => c.code);
     expect(codes).toEqual(['AED', 'EGP', 'EUR', 'SAR', 'USD']);
 
@@ -61,7 +61,7 @@ describe('currencies', () => {
   it('converts 100 EGP to SAR with the rate the table holds', async () => {
     const rate = await storedRate('EGP', 'SAR');
     const res = await request(http())
-      .get('/currencies/convert')
+      .get(v1('/currencies/convert'))
       .query({ amount: 100, from: 'EGP', to: 'SAR' })
       .expect(200);
 
@@ -80,7 +80,7 @@ describe('currencies', () => {
   it('accepts a lowercase code and answers from the same row', async () => {
     const rate = await storedRate('EGP', 'SAR');
     const res = await request(http())
-      .get('/currencies/convert')
+      .get(v1('/currencies/convert'))
       .query({ amount: 100, from: 'egp', to: 'sar' })
       .expect(200);
     expect(res.body.rate).toBe(rate);
@@ -89,7 +89,7 @@ describe('currencies', () => {
 
   it('refuses a currency the table does not hold, and names it', async () => {
     const res = await request(http())
-      .get('/currencies/convert')
+      .get(v1('/currencies/convert'))
       .query({ amount: 100, from: 'EGP', to: 'GBP' })
       .expect(404);
     expect(res.body.code).toBe('CURRENCY_NOT_FOUND');
@@ -101,7 +101,7 @@ describe('currencies', () => {
     const { rows } = await db.query('SELECT 1 FROM exchange_rates WHERE base_code = $1', ['SAR']);
     expect(rows.length).toBeGreaterThan(0);
     const res = await request(http())
-      .get('/currencies/convert')
+      .get(v1('/currencies/convert'))
       .query({ amount: 100, from: 'SAR', to: 'EGP' })
       .expect(404);
     expect(res.body.code).toBe('EXCHANGE_RATE_NOT_FOUND');
@@ -110,7 +110,7 @@ describe('currencies', () => {
 
   it('answers a same-currency conversion with a rate of 1 and no source', async () => {
     const res = await request(http())
-      .get('/currencies/convert')
+      .get(v1('/currencies/convert'))
       .query({ amount: 100, from: 'EGP', to: 'EGP' })
       .expect(200);
     expect(res.body).toMatchObject({ amount: 100, rate: 1, rateFetchedAt: null, rateSource: null });
@@ -118,12 +118,12 @@ describe('currencies', () => {
 
   it('refuses a negative or missing amount before touching the database', async () => {
     const negative = await request(http())
-      .get('/currencies/convert')
+      .get(v1('/currencies/convert'))
       .query({ amount: -1, from: 'EGP', to: 'SAR' })
       .expect(400);
     expect(negative.body.code).toBe('VALIDATION_FAILED');
     const missing = await request(http())
-      .get('/currencies/convert')
+      .get(v1('/currencies/convert'))
       .query({ from: 'EGP', to: 'SAR' })
       .expect(400);
     expect(missing.body.code).toBe('VALIDATION_FAILED');
@@ -140,7 +140,7 @@ describe('currencies', () => {
     expect(written).toBe(0.07);
 
     const res = await request(http())
-      .get('/currencies/convert')
+      .get(v1('/currencies/convert'))
       .query({ amount: 100, from: 'EGP', to: 'AED' })
       .expect(200);
     expect(res.body.rate).toBe(0.07);

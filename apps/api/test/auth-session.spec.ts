@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import request from 'supertest';
-import { cookieValue, createApp, createUser, pool } from './helpers';
+import { cookieValue, createApp, createUser, pool, v1 } from './helpers';
 
 const PW = 'test-password-fake-000';
 let ipCounter = 0;
@@ -24,7 +24,7 @@ describe('auth session tokens', () => {
   const http = () => request(app.getHttpServer());
   const login = () =>
     http()
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', fwd())
       .send({ email: 'j8-session@example.test', password: PW });
 
@@ -33,7 +33,7 @@ describe('auth session tokens', () => {
     const rt = cookieValue(res.headers['set-cookie'] as unknown as string[], 'gap_rt') as string;
     expect(rt).toBeTruthy();
     const me = await http()
-      .get('/users/me')
+      .get(v1('/users/me'))
       .set('Authorization', `Bearer ${rt}`)
       .set('X-Forwarded-For', fwd())
       .expect(401);
@@ -46,7 +46,7 @@ describe('auth session tokens', () => {
       roles: ['admin'],
     });
     const res = await http()
-      .get('/users/me')
+      .get(v1('/users/me'))
       .set('Authorization', `Bearer ${forged}`)
       .set('X-Forwarded-For', fwd())
       .expect(401);
@@ -57,7 +57,7 @@ describe('auth session tokens', () => {
     const first = await login().expect(200);
     const rt = cookieValue(first.headers['set-cookie'] as unknown as string[], 'gap_rt') as string;
     const refreshed = await http()
-      .post('/auth/refresh')
+      .post(v1('/auth/refresh'))
       .set('Cookie', `gap_rt=${rt}`)
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -73,12 +73,12 @@ describe('auth session tokens', () => {
       .find((c) => c.startsWith('gap_rt=')) as string;
     expect(cookie).toMatch(/HttpOnly/i);
     expect(cookie).toMatch(/SameSite=Lax/i);
-    expect(cookie).toMatch(/Path=\/auth/i);
+    expect(cookie).toMatch(/Path=\/api\/v1\/auth/i);
   });
 
   it('logout with a cookie this server never issued is still a 204 and changes nothing', async () => {
     await http()
-      .post('/auth/logout')
+      .post(v1('/auth/logout'))
       .set('Cookie', 'gap_rt=never-issued-token-0123456789')
       .set('X-Forwarded-For', fwd())
       .expect(204);
@@ -86,7 +86,7 @@ describe('auth session tokens', () => {
     const res = await login().expect(200);
     const rt = cookieValue(res.headers['set-cookie'] as unknown as string[], 'gap_rt') as string;
     await http()
-      .post('/auth/refresh')
+      .post(v1('/auth/refresh'))
       .set('Cookie', `gap_rt=${rt}`)
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -94,7 +94,7 @@ describe('auth session tokens', () => {
 
   it('login refuses fields the contract does not define', async () => {
     const res = await http()
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', fwd())
       .send({ email: 'j8-session@example.test', password: PW, role: 'admin' })
       .expect(400);

@@ -1,0 +1,1132 @@
+[
+ {
+  "name": "Toyota Egypt Care Center - El Abaseya",
+  "city": "Cairo",
+  "nameAr": "مركز خدمة تويوتا مصر - العباسية",
+  "cityAr": "القاهرة",
+  "address": "10 greek hospital st, as sarayat, al waili, cairo governorate, egypt",
+  "source": "toyota-eg-locations",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Egypt Care Center - Sheikh Zayed",
+  "city": "Sheikh Zayed",
+  "nameAr": "مركز خدمة تويوتا مصر - الشيخ زايد",
+  "cityAr": "الشيخ زايد",
+  "address": "محطه بنزين (chill out) امام مدخل الشيخ زايد 2 , محور 26 يوليو",
+  "source": "toyota-eg-locations",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Kia Service Center - Roxy Heliopolis",
+  "city": "Cairo",
+  "nameAr": "مركز خدمة كيا - روكسي مصر الجديدة",
+  "cityAr": "القاهرة",
+  "address": "3 Roxy Square",
+  "source": "kia-eg-dealers",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia Service Center - Kattameya",
+  "city": "Cairo",
+  "nameAr": "مركز خدمة كيا - القطامية",
+  "cityAr": "القاهرة",
+  "address": "5 Kattamya St.",
+  "source": "kia-eg-dealers",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia Service Center - Sheikh Zayed",
+  "city": "Giza",
+  "nameAr": "مركز خدمة كيا - الشيخ زايد",
+  "cityAr": "الجيزة",
+  "address": "26th of July Axis - Sheikh Zayed Central Axis - Khumayel Checkout - In front of Royal City",
+  "source": "kia-eg-dealers",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "BMW Center Kattameya",
+  "city": "Maadi",
+  "nameAr": "مركز بي إم دبليو - القطامية",
+  "cityAr": "المعادي",
+  "address": "Area 10A, Ring Rd, Maadi, Egypt",
+  "source": "bmw-eg-dealer-locator",
+  "brands": [
+   "BMW"
+  ]
+ },
+ {
+  "name": "BMW Center Almaza",
+  "city": "Almaza",
+  "nameAr": "مركز بي إم دبليو - الماظة",
+  "cityAr": null,
+  "address": "258 Al-Moltaqa Al-Arabi District, Al-Nasr Road, Almaza",
+  "source": "bmw-eg-dealer-locator",
+  "brands": [
+   "BMW"
+  ]
+ },
+ {
+  "name": "BMW Center Abo Rawash",
+  "city": "Abo Rawash",
+  "nameAr": "مركز بي إم دبليو - أبو رواش",
+  "cityAr": "أبو رواش",
+  "address": "Area 31, Industrial Zone, Abo Rawash",
+  "source": "bmw-eg-dealer-locator",
+  "brands": [
+   "BMW"
+  ]
+ },
+ {
+  "name": "Diamond Motors Abo Rawash (Mitsubishi)",
+  "city": "Giza",
+  "nameAr": "دياموند موتورز أبو رواش - ميتسوبيشي",
+  "cityAr": "الجيزة",
+  "address": "Km 28 Cairo - Alexandria Desert Rd, Al Giza Desert",
+  "source": "mitsubishi-eg-dealer-locator",
+  "brands": [
+   "Mitsubishi"
+  ]
+ },
+ {
+  "name": "Diamond Motors Maadi (Mitsubishi)",
+  "city": "Cairo",
+  "nameAr": "دياموند موتورز المعادي - ميتسوبيشي",
+  "cityAr": "القاهرة",
+  "address": "El-Nasr Rd, Mansheya El-Masry, Tura",
+  "source": "mitsubishi-eg-dealer-locator",
+  "brands": [
+   "Mitsubishi"
+  ]
+ },
+ {
+  "name": "Kia Service Center - Mokattam",
+  "city": "Cairo",
+  "nameAr": "القاهرة - مركز خدمة كيا المقطم",
+  "cityAr": "القاهرة",
+  "address": "Al Abageyah, El Khalifa, Cairo Governorate 4253071",
+  "source": "kia-eg-dealers",
+  "brands": [
+   "Kia",
+   "Renault"
+  ]
+ },
+ {
+  "name": "Kia Service Center - New Cairo (Fifth Settlement)",
+  "city": "New Cairo",
+  "nameAr": "القاهرة الجديدة - مركز خدمة كيا - التجمع الخامس",
+  "cityAr": "القاهرة الجديدة",
+  "address": "Mobil El Hamd - El Hamd Sq . Tagmoaa",
+  "source": "kia-eg-dealers",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia Service Center - El-Amereya",
+  "city": "Alexandria",
+  "nameAr": "الإسكندرية - مركز خدمة كيا العامرية",
+  "cityAr": "الإسكندرية",
+  "address": "K 24 Alexandria Cairo Desert Road nEXT to Pepsi Factory",
+  "source": "kia-eg-dealers",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia Service Center - Smouha",
+  "city": "Alexandria",
+  "nameAr": "الإسكندرية - مركز خدمة كيا سموحة",
+  "cityAr": "الإسكندرية",
+  "address": "Mahmoudiya Axis, next to Antonios Compound Martyrs' Square",
+  "source": "kia-eg-dealers",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia Service Center - Asyut",
+  "city": "Asyut",
+  "nameAr": "أسيوط - مركز خدمة كيا أسيوط",
+  "cityAr": "أسيوط",
+  "address": "Shell Out Gas Station - Walidiya - Asyut",
+  "source": "kia-eg-dealers",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia Service Center - Sheraton",
+  "city": "Cairo",
+  "nameAr": "القاهرة - مركز خدمة كيا شيراتون",
+  "cityAr": "القاهرة",
+  "address": "1258 El-Nasr Rd, Sheraton Al Matar, El Nozha, Cairo Governorate 4471431",
+  "source": "kia-eg-dealers",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia Service Center - New Cairo (Ring Road)",
+  "city": "Cairo",
+  "nameAr": "القاهرة - مركز خدمة كيا - القاهرة الجديدة (الطريق الدائري)",
+  "cityAr": "القاهرة",
+  "address": "CFC Center / Chillout",
+  "source": "kia-eg-dealers",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia Service Center - Madinaty",
+  "city": "Cairo",
+  "nameAr": "القاهرة - مركز خدمة كيا - مدينتي",
+  "cityAr": "القاهرة",
+  "address": "Kia (EIT) - Madeinty, Second New Cairo, Cairo Governorate 4771002",
+  "source": "kia-eg-dealers",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Abo Rawash",
+  "city": "Abou Rawash",
+  "nameAr": "مركز خدمة شيري - أبو رواش",
+  "cityAr": "أبو رواش",
+  "address": "KM 28 Cairo Alex desert road - Abou Rawash",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Amriya",
+  "city": "Amreya",
+  "nameAr": "مركز خدمة شيري - العامرية",
+  "cityAr": "العامرية",
+  "address": "KM 29 Alex Cairo desert road Amreya",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Mazda",
+   "Changan"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Assiut",
+  "city": "Assuit",
+  "nameAr": "مركز خدمة شيري - أسيوط",
+  "cityAr": "أسيوط",
+  "address": "Intersection of Assuit and Bany Ghaleb - beside Assuit cement club",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai",
+   "Haval"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Hurghada",
+  "city": "Hurghada",
+  "nameAr": "مركز خدمة شيري - الغردقة",
+  "cityAr": "الغردقة",
+  "address": "Industrial zone behind Hurghada international airport",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai",
+   "Changan"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Kaloiub",
+  "city": "Qalyoub",
+  "nameAr": "مركز خدمة شيري - القليوبية",
+  "cityAr": "قليوب",
+  "address": "KM 7 Cairo Alex agricultural road next to the Ring road",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Katameya",
+  "city": "New cairo",
+  "nameAr": "مركز خدمة شيري - القطامية",
+  "cityAr": "القاهرة الجديدة",
+  "address": "The ring road - District 3 New cairo after the exit of Ein El Sokhna & before 3 Km of the 5th",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai",
+   "Haval"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Menya",
+  "city": "Naew Menia",
+  "nameAr": "مركز خدمة شيري - المنيا",
+  "cityAr": "المنيا الجديدة",
+  "address": "Part of block 24/25 industrial zone in El Metahra - East Nile - Naew Menia",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai",
+   "Haval"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Obour",
+  "city": "Obour",
+  "nameAr": "مركز خدمة شيري - العبور",
+  "cityAr": "العبور",
+  "address": "Cairo Ismailia Desert Rd. Kilo 21 In Front Of Nozha Language Schools,",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Sharm El-Sheikh",
+  "city": "Sharm el Sheikh",
+  "nameAr": "مركز خدمة شيري - شرم الشيخ",
+  "cityAr": "شرم الشيخ",
+  "address": "Plot 53 El Nour district - beside mobile gas station - Sharm el Sheikh",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai",
+   "Changan"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Sohag",
+  "city": "Sohag",
+  "nameAr": "مركز خدمة شيري - سوهاج",
+  "cityAr": "سوهاج",
+  "address": "KM 94 Sohag-Assuit agricultural road near El Sharaana bridge",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Suez",
+  "city": "Suez",
+  "nameAr": "مركز خدمة شيري - السويس",
+  "cityAr": "السويس",
+  "address": "Suez - ELein ELSokhna road in front of the canal company for electricity",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai",
+   "Haval",
+   "Mazda"
+  ]
+ },
+ {
+  "name": "Chery Service Center - GB-Tanta",
+  "city": "tanta",
+  "nameAr": "مركز خدمة شيري - طنطا",
+  "cityAr": "طنطا",
+  "address": "Plot D10 Commercial area -Sebrbay tanta- Tanat -kafr El Shiekh road -Gharbia governorate",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai",
+   "Changan",
+   "Mazda",
+   "Haval"
+  ]
+ },
+ {
+  "name": "Chery Authorized Service Center - Abo Al Fotouh K28",
+  "city": "Abu Rawash",
+  "nameAr": "مركز خدمة شيري المعتمد - أبو الفتوح، كيلو ٢٨",
+  "cityAr": "أبو رواش",
+  "address": "Abu Rawash Kilo 28 Egypt Alexandria Desert",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery"
+  ]
+ },
+ {
+  "name": "Chery Authorized Service Center - Aboul Fotouh",
+  "city": "El Omrania",
+  "nameAr": "مركز خدمة شيري المعتمد - أبو الفتوح، العمرانية",
+  "cityAr": "العمرانية",
+  "address": "77 El Shaab St. - Nasr El Din Station - El Omrania",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery"
+  ]
+ },
+ {
+  "name": "Chery Authorized Service Center - Delta",
+  "city": "Talkha",
+  "nameAr": "مركز خدمة شيري المعتمد - دلتا، طلخا",
+  "cityAr": "طلخا",
+  "address": "New Mansoura Damietta Road - In Front of Talkha Bus Stop",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery"
+  ]
+ },
+ {
+  "name": "Chery Authorized Service Center - El Beshlawy",
+  "city": "Damanhour",
+  "nameAr": "مركز خدمة شيري المعتمد - البشلاوي، دمنهور",
+  "cityAr": "دمنهور",
+  "address": "Agricultural road next to the Civil Defense - Damanhour City - Beheira",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai"
+  ]
+ },
+ {
+  "name": "Chery Authorized Service Center - Elite Auto",
+  "city": "Quesna",
+  "nameAr": "مركز خدمة شيري المعتمد - إيليت أوتو، قويسنا",
+  "cityAr": "قويسنا",
+  "address": "Intersection of Al-Horreya Road (Cihan) with Mahmoud Sibawayh Street - Quesna",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai",
+   "Changan"
+  ]
+ },
+ {
+  "name": "Chery Authorized Service Center - New Car service",
+  "city": "Ismailia",
+  "nameAr": "مركز خدمة شيري المعتمد - نيو كار",
+  "cityAr": "الإسماعيلية",
+  "address": "Nafesha Al Bahriya - next to the cooling plant in Queen - Ismailia Center",
+  "source": "chery-eg-find-us",
+  "brands": [
+   "Chery",
+   "Hyundai"
+  ]
+ },
+ {
+  "name": "Mitsubishi Service Center - Diamond Motors Point Avenue",
+  "city": "Cairo",
+  "nameAr": "القاهرة - مركز خدمة ميتسوبيشي - داياموند موتورز، بوينت أفينيو",
+  "cityAr": "القاهرة",
+  "address": "Point Avenue Mall, Elsokhna Rd, New Cairo",
+  "source": "mitsubishi-eg-dealer-locator",
+  "brands": [
+   "Mitsubishi"
+  ]
+ },
+ {
+  "name": "Mitsubishi Service Center - CIG",
+  "city": "Cairo",
+  "nameAr": "القاهرة - مركز خدمة ميتسوبيشي - المجموعة الصناعية التجارية",
+  "cityAr": "القاهرة",
+  "address": "Km.21 Cairo - Ismailia Road",
+  "source": "mitsubishi-eg-dealer-locator",
+  "brands": [
+   "Mitsubishi"
+  ]
+ },
+ {
+  "name": "BMW Center Motor City",
+  "city": "Kattameya",
+  "nameAr": "مركز بي إم دبليو - موتور سيتي",
+  "cityAr": "القطامية",
+  "address": "Ring Road, Motor City, Kattameya",
+  "source": "bmw-eg-dealer-locator",
+  "brands": [
+   "BMW"
+  ]
+ },
+ {
+  "name": "BMW Center Glory Square",
+  "city": "Kattameya",
+  "nameAr": "مركز بي إم دبليو - جلوري سكوير",
+  "cityAr": "القطامية",
+  "address": "No. 25, Glory Square, Kattameya",
+  "source": "bmw-eg-dealer-locator",
+  "brands": [
+   "BMW"
+  ]
+ },
+ {
+  "name": "BMW Center Alexandria",
+  "city": "Alexandria",
+  "nameAr": "مركز بي إم دبليو - الإسكندرية",
+  "cityAr": "الإسكندرية",
+  "address": "Al-Qabari, Al-Basal Port",
+  "source": "bmw-eg-dealer-locator",
+  "brands": [
+   "BMW"
+  ]
+ },
+ {
+  "name": "BMW Center North Coast",
+  "city": "Sidi AbdelRahman",
+  "nameAr": "مركز بي إم دبليو - الساحل الشمالي",
+  "cityAr": null,
+  "address": "Sidi AbdelRahman, KM 140 North Coast Road",
+  "source": "bmw-eg-dealer-locator",
+  "brands": [
+   "BMW"
+  ]
+ },
+ {
+  "name": "Toyota Egypt - El Alamein",
+  "city": "El Alamein City",
+  "nameAr": "تويوتا مصر - العلمين",
+  "cityAr": "العلمين",
+  "address": "North Coast - El Alamein City Chill Out Gas Station",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Egypt - Abu Rawash",
+  "city": "Abou Rawash",
+  "nameAr": "تويوتا مصر -أبو رواش",
+  "cityAr": "أبو رواش",
+  "address": "28, Ring Road, Al Kom Al Akhdar, Abou Rawash,",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Egypt - Moharam Beik",
+  "city": "Moharem Bek",
+  "nameAr": "تويوتا مصر - محرم بك",
+  "cityAr": "محرم بك",
+  "address": "El Manshia El Gedida Industrial Zone -Moharem Bek",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Egypt - Sharm El Sheikh",
+  "city": "Sharm El Sheikh",
+  "nameAr": "تويوتا مصر - شرم الشيخ",
+  "cityAr": "شرم الشيخ",
+  "address": null,
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Egypt - Ismailia",
+  "city": "Ismailia",
+  "nameAr": "تويوتا مصر - الإسماعيلية",
+  "cityAr": "الإسماعيلية",
+  "address": "Ismailia - el-zakazik rd, al ismailia, ismailia",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Egypt - Sadat",
+  "city": "el sadat city",
+  "nameAr": "تويوتا مصر - السادات",
+  "cityAr": "مدينة السادات",
+  "address": "el sadat city desert, el beheira governorate, egypt",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Egypt - Mansoura",
+  "city": "Mansoura",
+  "nameAr": "تويوتا مصر - المنصورة",
+  "cityAr": "المنصورة",
+  "address": "Wataneya Station - Mohamed Shahin st., Mansoura",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Service - Abo Samra For Cars (Al-Arish)",
+  "city": "Al-Arish",
+  "nameAr": "أبو سمرة للسيارات",
+  "cityAr": "العريش",
+  "address": "First of 20th Street - Al-Zikhri - Al-Arish - North Sinai",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Service - UNITED AUTOMOTIVE CO.FOR CAR (Tanta)",
+  "city": "Tanta",
+  "nameAr": "الشركة المتحدة لتجارة السيارات و الاستيراد و التصدير",
+  "cityAr": "طنطا",
+  "address": "112 Kilo Agriculture Alexandria Cairo Road - Kafr El Sheikh Entrance - Tanta",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Service - Professional Auto (Suez)",
+  "city": "Suez",
+  "nameAr": "بروفيشنال اوتو",
+  "cityAr": "السويس",
+  "address": "Old Industrial Zone, Ismalia-Suez Road",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Service - Abou Heta for I&E. & T. Cars (Hurgada)",
+  "city": "Hurgada",
+  "nameAr": "شركة أبوحتة لتجارة السيارات والاستيرادو التصدير",
+  "cityAr": "الغردقة",
+  "address": "Juhaina Sq., Ring Road, Hurgada",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Service - Abou Heta for I&E. & T. Cars (Beba)",
+  "city": "Beba",
+  "nameAr": "شركة أبوحتة لتجارة السيارات والاستيرادو التصدير",
+  "cityAr": "ببا",
+  "address": "Cairo-Aswan Agricultural Road - Beba Center.",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Service - GAM (Katameya)",
+  "city": "Katameya",
+  "nameAr": "الشركة العالمية لصيانة السيارات (⁦GAM⁩)",
+  "cityAr": "القطامية",
+  "address": "Katameya - Ain Sukhna Road - in front of Petrojet Company",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Egypt - El Dokki",
+  "city": "Dokki",
+  "nameAr": "تويوتا مصر - الدقي",
+  "cityAr": "الدقي",
+  "address": "Chillout station – Dokki St. – Dokki – Giza",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Egypt - Maadi",
+  "city": "Cairo",
+  "nameAr": "تويوتا مصر - المعادي",
+  "cityAr": "القاهرة",
+  "address": "Chillout station – El Nasr Road – Maadi Autostrad – Cairo",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Toyota Egypt - Joseph Tito",
+  "city": "Cairo",
+  "nameAr": "تويوتا مصر - جوزيف تيتو",
+  "cityAr": "القاهرة",
+  "address": "Chillout Fuel Station, Jozef Tito street, Heliopolis, Cairo.",
+  "source": "toyota-eg-feed",
+  "brands": [
+   "Toyota"
+  ]
+ },
+ {
+  "name": "Renault Mohandseen - EIM",
+  "city": "Giza",
+  "nameAr": null,
+  "cityAr": "الجيزة",
+  "address": "19, 26th of July St., Zamalek Club Trading Wall, Mohandsein, Giza, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault Obour - EIM",
+  "city": "Obour",
+  "nameAr": null,
+  "cityAr": "العبور",
+  "address": "Street 200, 1st Industrial Zone, Obour, Cairo, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault Kattamia - EIM",
+  "city": "Cairo",
+  "nameAr": null,
+  "cityAr": "القاهرة",
+  "address": "Plot 8 Kattamia Road Beside Mobil Gas Station,Ring Road Exit, Kattamia, Cairo, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault Abu Rawash - EIM",
+  "city": "Abu Rawash",
+  "nameAr": null,
+  "cityAr": "أبو رواش",
+  "address": "Land No. 77, Industrial Zone, Smart Village Entrance, Abu Rawash, Giza, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault Amerya - EIM",
+  "city": "Amreya",
+  "nameAr": null,
+  "cityAr": "العامرية",
+  "address": "Kilo 24th, Alexandria Cairo Desert Road, Amreya, Alexandria, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault Semoha - EIM",
+  "city": "Alexandria",
+  "nameAr": null,
+  "cityAr": "الإسكندرية",
+  "address": "Mehwar El Mahmodia - Beside Antoniadis Compound, Smoha, Alexandria, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault Arab Mechanics",
+  "city": "Cairo",
+  "nameAr": null,
+  "cityAr": "القاهرة",
+  "address": "128 Joseph Tito St., El-Nozha, Cairo, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault French Motors - El-Shorouk 2",
+  "city": "El-Shorouk 2",
+  "nameAr": null,
+  "cityAr": "الشروق",
+  "address": "25 Small Industrial Zone, El-Shorouk 2, Cairo, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault French Motors - El-Rehab City",
+  "city": "El-Rehab City",
+  "nameAr": null,
+  "cityAr": "الرحاب",
+  "address": "No. 200, Old Market, El-Rehab City, Cairo, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault Othman Motors",
+  "city": "El-Haram",
+  "nameAr": null,
+  "cityAr": "الهرم",
+  "address": "222, El-Malik Feisal St., El-Haram, Giza, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault EGI Auto \"Gaweesh And Eissa\"",
+  "city": "Cairo",
+  "nameAr": null,
+  "cityAr": "القاهرة",
+  "address": "695 Port Said St., Ghamra, Cairo, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault El-Adawy - Tanta",
+  "city": "Tanta",
+  "nameAr": null,
+  "cityAr": "طنطا",
+  "address": "Beside Farouk Bridge, Meit Hebash, Cairo - Tanta Road, Tanta, Gharbia, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault El-Adawy - Damietta",
+  "city": "Damietta",
+  "nameAr": null,
+  "cityAr": "دمياط",
+  "address": "The International Coastal Road - Kilo 1 after The Entrance of Gamasa, Damietta, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault",
+   "Kia",
+   "Mitsubishi"
+  ]
+ },
+ {
+  "name": "Renault GTZ Motors",
+  "city": null,
+  "nameAr": null,
+  "cityAr": null,
+  "address": "Kilo 6th , El-Bagour - Shebien El-Koum Road, Menoufia, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault El-Dawlia Auto",
+  "city": "Qena",
+  "nameAr": null,
+  "cityAr": "قنا",
+  "address": "Third Term, El-Salhia, Industrial City, Qena, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault Sun Gear",
+  "city": "Luxor",
+  "nameAr": null,
+  "cityAr": "الأقصر",
+  "address": "Luxor Airport Road, Luxor, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault Malik Anas Center",
+  "city": "Aswan",
+  "nameAr": null,
+  "cityAr": "أسوان",
+  "address": "New Industrial City Aswan, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault IFG Service Center",
+  "city": "Suez",
+  "nameAr": null,
+  "cityAr": "السويس",
+  "address": "Cairo Suez Desert Road, Between El-Nour & El-Tawfekia Cities, Ataka, Suez, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Renault I Max Ragheb",
+  "city": "Sharm El-Sheikh",
+  "nameAr": null,
+  "cityAr": "شرم الشيخ",
+  "address": "Industrial Zone, plot 100 ,Rewaysat, Sharm El-Sheikh, South Sinai, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault",
+   "Kia"
+  ]
+ },
+ {
+  "name": "Renault Jet Service",
+  "city": "Hurghada",
+  "nameAr": null,
+  "cityAr": "الغردقة",
+  "address": "Taksim Seif Heikal Zone, Beside The Red Sea Traffic Center, Hurghada, Red Sea, Egypt",
+  "source": "renault-eg-feed",
+  "brands": [
+   "Renault"
+  ]
+ },
+ {
+  "name": "Ford - ALJ Obour City",
+  "city": "Obour City",
+  "nameAr": null,
+  "cityAr": "العبور",
+  "address": "Land #5, Block 13001, 1st Industrial Zone Cairo",
+  "source": "ford-eg-branches",
+  "brands": [
+   "Ford"
+  ]
+ },
+ {
+  "name": "Ford - Abu Rawash",
+  "city": "Abu Rawash",
+  "nameAr": null,
+  "cityAr": "أبو رواش",
+  "address": "Area # 1-T , Smart Village Entrance, Industrial Zone, Abu Rawash Giza",
+  "source": "ford-eg-branches",
+  "brands": [
+   "Ford"
+  ]
+ },
+ {
+  "name": "Ford - Great Automotive",
+  "city": "Alexandria",
+  "nameAr": null,
+  "cityAr": "الإسكندرية",
+  "address": "Mariot Lake, Karmoz, El Manshya El Gedida, Moharm Beck - Alex/Cairo Agriculture Rd Alexandria",
+  "source": "ford-eg-branches",
+  "brands": [
+   "Ford"
+  ]
+ },
+ {
+  "name": "Ford - Kattameya Service Center",
+  "city": "Cairo",
+  "nameAr": null,
+  "cityAr": "القاهرة",
+  "address": "Total Gaz station - Ring Road - Kattameya Hights Cairo",
+  "source": "ford-eg-branches",
+  "brands": [
+   "Ford"
+  ]
+ },
+ {
+  "name": "Ford - El Gendy Motors",
+  "city": "Tanta",
+  "nameAr": null,
+  "cityAr": "طنطا",
+  "address": "6, Al Fatteh street Tanta",
+  "source": "ford-eg-branches",
+  "brands": [
+   "Ford"
+  ]
+ },
+ {
+  "name": "Ford - Green Plaza",
+  "city": "Alexandria",
+  "nameAr": null,
+  "cityAr": "الإسكندرية",
+  "address": "Inside Moharam Beik Station, Ghait Al Enab Sharq, Moharam Bek, Alexandria Governorate 5412001",
+  "source": "ford-eg-branches",
+  "brands": [
+   "Ford"
+  ]
+ },
+ {
+  "name": "Ford - Al Watanya Car Service",
+  "city": "Damietta",
+  "nameAr": null,
+  "cityAr": "دمياط",
+  "address": "Damietta El-Gadeeda City, Kafr Saad, Damietta Governorate, Damietta El-Gadeeda City, 34517",
+  "source": "ford-eg-branches",
+  "brands": [
+   "Ford"
+  ]
+ },
+ {
+  "name": "Ford - Al Aksa",
+  "city": "Cairo",
+  "nameAr": null,
+  "cityAr": "القاهرة",
+  "address": null,
+  "source": "ford-eg-branches",
+  "brands": [
+   "Ford"
+  ]
+ },
+ {
+  "name": "Opel - Mansour – New Cairo",
+  "city": "New Cairo",
+  "nameAr": null,
+  "cityAr": "القاهرة الجديدة",
+  "address": "Ring Rd, Exhibition Area, Katameya",
+  "source": "opel-eg-branches",
+  "brands": [
+   "Opel"
+  ]
+ },
+ {
+  "name": "Opel - Mansour – Abu Rawash",
+  "city": "Abu Rawash",
+  "nameAr": null,
+  "cityAr": "أبو رواش",
+  "address": "Block HK, Industrial Zone, KM 28 Cairo–Alexandria Desert Rd, Abu Rawash",
+  "source": "opel-eg-branches",
+  "brands": [
+   "Opel"
+  ]
+ },
+ {
+  "name": "Opel - Mansour – Amreya",
+  "city": "Amreya",
+  "nameAr": null,
+  "cityAr": "العامرية",
+  "address": "KM 28, Alexandria–Cairo Desert Rd, El Amreya",
+  "source": "opel-eg-branches",
+  "brands": [
+   "Opel"
+  ]
+ },
+ {
+  "name": "Opel - Mansour – Assiut (Bani Ghaleb)",
+  "city": "Bani Ghaleb",
+  "nameAr": null,
+  "cityAr": "بني غالب",
+  "address": "Kharga Rd, Assiut – Airport Rd, Services Area, Bani Ghalib",
+  "source": "opel-eg-branches",
+  "brands": [
+   "Opel"
+  ]
+ },
+ {
+  "name": "Honda CFC Showroom - Service Center - Spare Parts",
+  "city": "Cairo",
+  "nameAr": null,
+  "cityAr": "القاهرة",
+  "address": "Cairo Festival City - Fifth Settlement - Cairo",
+  "source": "honda-eg-locations",
+  "brands": [
+   "Honda"
+  ]
+ },
+ {
+  "name": "Honda Obour - Service Center - Spare Parts",
+  "city": "Al-Obour",
+  "nameAr": null,
+  "cityAr": "العبور",
+  "address": "Al-Obour, Al-Nahda, Awal Al-Salam, beside Obour Market Complex - Cairo",
+  "source": "honda-eg-locations",
+  "brands": [
+   "Honda"
+  ]
+ },
+ {
+  "name": "Mitsubishi - Petro Group for trading (Alexandria)",
+  "city": "Alexandria",
+  "nameAr": "بترو جروب - لخدمة وصيانة السيارات",
+  "cityAr": "الإسكندرية",
+  "address": "Kabary Road, Moharam Bek",
+  "source": "mitsubishi-eg-dealer-locator",
+  "brands": [
+   "Mitsubishi"
+  ]
+ },
+ {
+  "name": "Mitsubishi - Karnak Company (Qena)",
+  "city": "Qena",
+  "nameAr": "شركة الكرنك",
+  "cityAr": "قنا",
+  "address": "As Saleheyah, Qena",
+  "source": "mitsubishi-eg-dealer-locator",
+  "brands": [
+   "Mitsubishi"
+  ]
+ },
+ {
+  "name": "Kia - El Rayes - Sano Cars",
+  "city": "Port Said",
+  "nameAr": null,
+  "cityAr": "بورسعيد",
+  "address": "Port Said Industrial Zone, in front of the El-Resala Customs Gates.",
+  "source": "kia-eg-service-1",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia - El Rawas Agoza 2",
+  "city": "Agouza",
+  "nameAr": null,
+  "cityAr": "العجوزة",
+  "address": "5 Nile Street - Agouza",
+  "source": "kia-eg-service-1",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia - El Omda Auto",
+  "city": "Qena",
+  "nameAr": null,
+  "cityAr": "قنا",
+  "address": "Qena - Behind Al-Bayadiya checkpoint",
+  "source": "kia-eg-service-2",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia - Glow",
+  "city": "Manial",
+  "nameAr": null,
+  "cityAr": "المنيل",
+  "address": "1 Manial Museum Street",
+  "source": "kia-eg-service-2",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia - Korean Center",
+  "city": "Banha",
+  "nameAr": null,
+  "cityAr": "بنها",
+  "address": "Banha - Cairo / alex agricultural road",
+  "source": "kia-eg-service-2",
+  "brands": [
+   "Kia"
+  ]
+ },
+ {
+  "name": "Kia - Abu Hetta Hurgada - Service Centre",
+  "city": "Hurghada",
+  "nameAr": null,
+  "cityAr": "الغردقة",
+  "address": "Hurghada - El Nasr Street - next to the Go Bus Station",
+  "source": "kia-eg-service-3",
+  "brands": [
+   "Kia"
+  ]
+ }
+]

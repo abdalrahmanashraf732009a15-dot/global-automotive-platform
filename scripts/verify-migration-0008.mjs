@@ -12,7 +12,6 @@
  *
  *   node scripts/verify-migration-0008.mjs | tee docs/evidence/migration-0008-verify.txt
  */
-/* eslint-disable no-console */
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { PGlite } from '@electric-sql/pglite';

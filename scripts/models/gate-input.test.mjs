@@ -12,12 +12,6 @@ import { blockedBrand } from './brand.mjs';
  * row reach the gate at all.
  */
 
-const CC0 = {
-  slug: 'cc0',
-  label: 'CC0',
-  url: 'https://creativecommons.org/publicdomain/zero/1.0/',
-};
-
 const inspection = {
   meshCount: 12,
   materialCount: 6,

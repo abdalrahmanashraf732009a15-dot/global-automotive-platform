@@ -54,7 +54,7 @@ async function worker() {
           tags: Array.isArray(j.tags) ? j.tags.map((t) => t.name || t) : [],
         };
       }
-    } catch (e) {
+    } catch {
       /* keep the local title */
     }
     const file = `glb/keep/${uid}.glb`;

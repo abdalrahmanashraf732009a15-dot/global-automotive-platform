@@ -9,8 +9,6 @@ const ROOT = '/home/sandbox/work/3d';
 const geo = JSON.parse(
   fs.readFileSync(path.join(ROOT, 'stage/public/models/asset_manifest.json'), 'utf8'),
 );
-const state = JSON.parse(fs.readFileSync(path.join(ROOT, 'state.json'), 'utf8'));
-const byId = new Map(Object.values(state.models).map((m) => [m.id, m]));
 await MeshoptEncoder.ready;
 await MeshoptDecoder.ready;
 let fixed = 0;

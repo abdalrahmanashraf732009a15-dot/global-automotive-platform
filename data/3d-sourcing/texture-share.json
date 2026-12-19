@@ -1,608 +1,810 @@
 [
   {
-    "id": "renault-clio--single",
-    "materials": 2,
-    "textured": 0,
-    "share": 0
-  },
-  {
-    "id": "renault-kadjar--single",
-    "materials": 16,
-    "textured": 1,
-    "share": 0.06
-  },
-  {
-    "id": "toyota-corolla-cross--single",
-    "materials": 34,
-    "textured": 2,
-    "share": 0.06
-  },
-  {
-    "id": "kia-sportage--old",
-    "materials": 14,
-    "textured": 1,
-    "share": 0.07
-  },
-  {
-    "id": "mercedes-benz-gls--single",
-    "materials": 15,
-    "textured": 1,
-    "share": 0.07
-  },
-  {
-    "id": "skoda-octavia--old",
-    "materials": 13,
-    "textured": 1,
-    "share": 0.08
-  },
-  {
-    "id": "kia-carnival--old",
-    "materials": 24,
-    "textured": 2,
-    "share": 0.08
-  },
-  {
-    "id": "peugeot-508--single",
-    "materials": 10,
-    "textured": 1,
-    "share": 0.1
-  },
-  {
-    "id": "dacia-sandero--old",
-    "materials": 20,
-    "textured": 2,
-    "share": 0.1
-  },
-  {
-    "id": "peugeot-5008--single",
-    "materials": 7,
-    "textured": 1,
-    "share": 0.14
-  },
-  {
-    "id": "renault-austral--single",
-    "materials": 7,
-    "textured": 1,
-    "share": 0.14
-  },
-  {
-    "id": "toyota-corolla--single",
-    "materials": 13,
-    "textured": 2,
-    "share": 0.15
-  },
-  {
-    "id": "mitsubishi-eclipse-cross--single",
-    "materials": 19,
-    "textured": 3,
-    "share": 0.16
-  },
-  {
-    "id": "ford-ranger--new",
-    "materials": 18,
-    "textured": 3,
-    "share": 0.17
-  },
-  {
-    "id": "gmc-hummer-ev--single",
-    "materials": 39,
-    "textured": 7,
-    "share": 0.18
-  },
-  {
-    "id": "citroen-c4--new",
-    "materials": 15,
-    "textured": 3,
-    "share": 0.2
-  },
-  {
-    "id": "peugeot-206--single",
-    "materials": 17,
-    "textured": 4,
-    "share": 0.24
-  },
-  {
-    "id": "cupra-formentor--single",
-    "materials": 8,
-    "textured": 2,
-    "share": 0.25
+    "id": "chevrolet-silverado--new",
+    "materials": 35,
+    "textured": 13,
+    "share": 0.3714,
+    "file": "chevrolet-silverado--new.high.glb",
+    "sha256": "212a7411a01fc3c822a05f3b2606e04905e88e69ac57838dfb81f1b0179e89da"
   },
   {
     "id": "chevrolet-silverado--old",
-    "materials": 12,
-    "textured": 3,
-    "share": 0.25
-  },
-  {
-    "id": "haval-h6--single",
-    "materials": 16,
+    "materials": 14,
     "textured": 4,
-    "share": 0.25
-  },
-  {
-    "id": "jeep-cherokee--new",
-    "materials": 40,
-    "textured": 10,
-    "share": 0.25
-  },
-  {
-    "id": "chevrolet-equinox--single",
-    "materials": 42,
-    "textured": 11,
-    "share": 0.26
-  },
-  {
-    "id": "hyundai-accent--old",
-    "materials": 15,
-    "textured": 4,
-    "share": 0.27
-  },
-  {
-    "id": "kia-picanto--new",
-    "materials": 44,
-    "textured": 12,
-    "share": 0.27
-  },
-  {
-    "id": "bmw-x3--old",
-    "materials": 18,
-    "textured": 5,
-    "share": 0.28
-  },
-  {
-    "id": "byd-dolphin--single",
-    "materials": 27,
-    "textured": 8,
-    "share": 0.3
-  },
-  {
-    "id": "nissan-qashqai--old",
-    "materials": 15,
-    "textured": 5,
-    "share": 0.33
-  },
-  {
-    "id": "chevrolet-silverado--new",
-    "materials": 34,
-    "textured": 12,
-    "share": 0.35
-  },
-  {
-    "id": "volkswagen-passat--new",
-    "materials": 28,
-    "textured": 11,
-    "share": 0.39
-  },
-  {
-    "id": "byd-seal--single",
-    "materials": 33,
-    "textured": 13,
-    "share": 0.39
-  },
-  {
-    "id": "ferrari-testarossa--old",
-    "materials": 20,
-    "textured": 8,
-    "share": 0.4
-  },
-  {
-    "id": "proton-saga--old",
-    "materials": 25,
-    "textured": 10,
-    "share": 0.4
-  },
-  {
-    "id": "chevrolet-onix--new",
-    "materials": 7,
-    "textured": 3,
-    "share": 0.43
-  },
-  {
-    "id": "porsche-918-spyder--single",
-    "materials": 42,
-    "textured": 18,
-    "share": 0.43
-  },
-  {
-    "id": "toyota-sienna--old",
-    "materials": 42,
-    "textured": 18,
-    "share": 0.43
-  },
-  {
-    "id": "mitsubishi-lancer-evolution--single",
-    "materials": 25,
-    "textured": 12,
-    "share": 0.48
-  },
-  {
-    "id": "porsche-panamera--new",
-    "materials": 24,
-    "textured": 12,
-    "share": 0.5
-  },
-  {
-    "id": "volkswagen-jetta--single",
-    "materials": 21,
-    "textured": 11,
-    "share": 0.52
-  },
-  {
-    "id": "skoda-octavia--new",
-    "materials": 15,
-    "textured": 8,
-    "share": 0.53
-  },
-  {
-    "id": "ferrari-488-gtb--single",
-    "materials": 17,
-    "textured": 9,
-    "share": 0.53
-  },
-  {
-    "id": "ford-fiesta--single",
-    "materials": 19,
-    "textured": 10,
-    "share": 0.53
-  },
-  {
-    "id": "skoda-superb--new",
-    "materials": 11,
-    "textured": 6,
-    "share": 0.55
-  },
-  {
-    "id": "porsche-718-cayman--single",
-    "materials": 16,
-    "textured": 9,
-    "share": 0.56
-  },
-  {
-    "id": "porsche-panamera--old",
-    "materials": 18,
-    "textured": 10,
-    "share": 0.56
-  },
-  {
-    "id": "porsche-panamera--gen3",
-    "materials": 25,
-    "textured": 14,
-    "share": 0.56
-  },
-  {
-    "id": "suzuki-alto--single",
-    "materials": 25,
-    "textured": 14,
-    "share": 0.56
-  },
-  {
-    "id": "mclaren-720s--single",
-    "materials": 21,
-    "textured": 12,
-    "share": 0.57
-  },
-  {
-    "id": "skoda-superb--single",
-    "materials": 28,
-    "textured": 16,
-    "share": 0.57
+    "share": 0.2857,
+    "file": "chevrolet-silverado--old.high.glb",
+    "sha256": "a6509e2ef3a2796ef34225b37e782b729f26a984d0943c2ae900f9079bfb527a"
   },
   {
     "id": "hyundai-tucson--new",
-    "materials": 30,
+    "materials": 32,
     "textured": 17,
-    "share": 0.57
-  },
-  {
-    "id": "ferrari-812-superfast--single",
-    "materials": 19,
-    "textured": 11,
-    "share": 0.58
-  },
-  {
-    "id": "mclaren-artura--single",
-    "materials": 20,
-    "textured": 12,
-    "share": 0.6
-  },
-  {
-    "id": "lamborghini-murcielago--single",
-    "materials": 18,
-    "textured": 11,
-    "share": 0.61
-  },
-  {
-    "id": "ferrari-roma--single",
-    "materials": 23,
-    "textured": 14,
-    "share": 0.61
-  },
-  {
-    "id": "proton-saga--new",
-    "materials": 38,
-    "textured": 23,
-    "share": 0.61
-  },
-  {
-    "id": "lamborghini-urus--old",
-    "materials": 26,
-    "textured": 16,
-    "share": 0.62
-  },
-  {
-    "id": "lamborghini-gallardo--new",
-    "materials": 16,
-    "textured": 10,
-    "share": 0.63
-  },
-  {
-    "id": "ferrari-f40--single",
-    "materials": 19,
-    "textured": 12,
-    "share": 0.63
-  },
-  {
-    "id": "seat-ibiza--single-a",
-    "materials": 19,
-    "textured": 12,
-    "share": 0.63
-  },
-  {
-    "id": "jeep-grand-cherokee--old-a",
-    "materials": 24,
-    "textured": 15,
-    "share": 0.63
-  },
-  {
-    "id": "kia-soul--single",
-    "materials": 3,
-    "textured": 2,
-    "share": 0.67
-  },
-  {
-    "id": "volkswagen-tiguan--single",
-    "materials": 3,
-    "textured": 2,
-    "share": 0.67
-  },
-  {
-    "id": "skoda-superb--old",
-    "materials": 9,
-    "textured": 6,
-    "share": 0.67
-  },
-  {
-    "id": "wuling-hongguang--old",
-    "materials": 15,
-    "textured": 10,
-    "share": 0.67
-  },
-  {
-    "id": "ferrari-laferrari--single",
-    "materials": 25,
-    "textured": 17,
-    "share": 0.68
-  },
-  {
-    "id": "tesla-model-3--single",
-    "materials": 34,
-    "textured": 23,
-    "share": 0.68
-  },
-  {
-    "id": "porsche-cayenne--new-a",
-    "materials": 26,
-    "textured": 18,
-    "share": 0.69
-  },
-  {
-    "id": "ferrari-sf90-stradale--single",
-    "materials": 20,
-    "textured": 14,
-    "share": 0.7
-  },
-  {
-    "id": "porsche-carrera-gt--single",
-    "materials": 21,
-    "textured": 15,
-    "share": 0.71
-  },
-  {
-    "id": "ferrari-296-gtb--single",
-    "materials": 24,
-    "textured": 17,
-    "share": 0.71
-  },
-  {
-    "id": "volkswagen-polo--old",
-    "materials": 34,
-    "textured": 24,
-    "share": 0.71
-  },
-  {
-    "id": "bmw-x5--single",
-    "materials": 41,
-    "textured": 29,
-    "share": 0.71
-  },
-  {
-    "id": "toyota-corolla-ae92--iconic",
-    "materials": 25,
-    "textured": 18,
-    "share": 0.72
-  },
-  {
-    "id": "ferrari-458-italia--single",
-    "materials": 29,
-    "textured": 21,
-    "share": 0.72
-  },
-  {
-    "id": "lamborghini-countach--new",
-    "materials": 15,
-    "textured": 11,
-    "share": 0.73
-  },
-  {
-    "id": "honda-civic-type-r--new",
-    "materials": 26,
-    "textured": 19,
-    "share": 0.73
-  },
-  {
-    "id": "ferrari-f8-tributo--single",
-    "materials": 19,
-    "textured": 14,
-    "share": 0.74
-  },
-  {
-    "id": "bmw-x6--new",
-    "materials": 4,
-    "textured": 3,
-    "share": 0.75
+    "share": 0.5313,
+    "file": "hyundai-tucson--new.high.glb",
+    "sha256": "e87bd43c43cec62be4fd2b9d4cdd5157bdcd0f04e64433c2a25fa820d191c67c"
   },
   {
     "id": "toyota-camry--new",
     "materials": 4,
     "textured": 3,
-    "share": 0.75
+    "share": 0.75,
+    "file": "toyota-camry--new.high.glb",
+    "sha256": "2feaf08c1d0a80d2fefde0ae5fdd46c6bb6649d0f70fedaaebc76ff118da2c6f"
+  },
+  {
+    "id": "toyota-hilux--single",
+    "materials": 28,
+    "textured": 23,
+    "share": 0.8214,
+    "file": "toyota-hilux--single.high.glb",
+    "sha256": "e4bc2189c06f0b5392482b85e031754b616c52fde4146af4a1216a2362dfb237"
+  },
+  {
+    "id": "tesla-model-3--single",
+    "materials": 36,
+    "textured": 24,
+    "share": 0.6667,
+    "file": "tesla-model-3--single.high.glb",
+    "sha256": "7b471b0cb37fedc10963e35b6341a8e5df80a518ba6ef2c36a8b704c861ec0c6"
+  },
+  {
+    "id": "volkswagen-passat--new",
+    "materials": 34,
+    "textured": 13,
+    "share": 0.3824,
+    "file": "volkswagen-passat--new.high.glb",
+    "sha256": "81589037ed69bd375a2e9d743c8c956b5ccadab53bf4b9a9c6496aad4672d135"
+  },
+  {
+    "id": "volkswagen-polo--old",
+    "materials": 36,
+    "textured": 25,
+    "share": 0.6944,
+    "file": "volkswagen-polo--old.high.glb",
+    "sha256": "59cc87060f51e4b2a3812db4b585e6b4ed474cd12e661dc82a664da57eada67a"
+  },
+  {
+    "id": "bmw-x3--old",
+    "materials": 20,
+    "textured": 6,
+    "share": 0.3,
+    "file": "bmw-x3--old.high.glb",
+    "sha256": "fa32e2547173e5738b9dbc26bd025009bc5b34b754f643daaaa105cd488aecf2"
   },
   {
     "id": "dacia-duster--new",
     "materials": 8,
     "textured": 6,
-    "share": 0.75
+    "share": 0.75,
+    "file": "dacia-duster--new.high.glb",
+    "sha256": "b2c304955b1799f968a9ee833440db6614e9c87b6a4800e144e2cadd0e60a405"
   },
   {
-    "id": "jeep-wrangler--gen3",
-    "materials": 17,
-    "textured": 13,
-    "share": 0.76
-  },
-  {
-    "id": "toyota-gr-yaris--single",
-    "materials": 26,
-    "textured": 20,
-    "share": 0.77
-  },
-  {
-    "id": "ferrari-testarossa--new",
-    "materials": 27,
-    "textured": 21,
-    "share": 0.78
-  },
-  {
-    "id": "kia-sorento--new",
-    "materials": 29,
-    "textured": 23,
-    "share": 0.79
-  },
-  {
-    "id": "porsche-macan--single",
-    "materials": 33,
-    "textured": 26,
-    "share": 0.79
-  },
-  {
-    "id": "oldsmobile-cutlass--new",
-    "materials": 5,
-    "textured": 4,
-    "share": 0.8
-  },
-  {
-    "id": "toyota-highlander--single",
-    "materials": 5,
-    "textured": 4,
-    "share": 0.8
+    "id": "skoda-octavia--new",
+    "materials": 15,
+    "textured": 8,
+    "share": 0.5333,
+    "file": "skoda-octavia--new.high.glb",
+    "sha256": "64edd00bc34448e9c68e0ade3988cedb0e6a58b5062a0ba437f9155843a20727"
   },
   {
     "id": "volkswagen-id-4--single",
     "materials": 5,
     "textured": 4,
-    "share": 0.8
-  },
-  {
-    "id": "toyota-hilux--single",
-    "materials": 27,
-    "textured": 22,
-    "share": 0.81
-  },
-  {
-    "id": "jeep-wrangler--old",
-    "materials": 11,
-    "textured": 9,
-    "share": 0.82
-  },
-  {
-    "id": "porsche-cayenne--new",
-    "materials": 22,
-    "textured": 18,
-    "share": 0.82
-  },
-  {
-    "id": "suzuki-alto--new",
-    "materials": 23,
-    "textured": 19,
-    "share": 0.83
-  },
-  {
-    "id": "toyota-fortuner--old",
-    "materials": 24,
-    "textured": 20,
-    "share": 0.83
-  },
-  {
-    "id": "honda-jazz--single",
-    "materials": 27,
-    "textured": 25,
-    "share": 0.93
-  },
-  {
-    "id": "toyota-sienna--new",
-    "materials": 23,
-    "textured": 22,
-    "share": 0.96
+    "share": 0.8,
+    "file": "volkswagen-id-4--single.high.glb",
+    "sha256": "33dafdffe678e6c372a99ca8422b2e7094daa1ed1d042a80c7a406be421ead6b"
   },
   {
     "id": "byd-seagull--single",
     "materials": 1,
     "textured": 1,
-    "share": 1
+    "share": 1,
+    "file": "byd-seagull--single.high.glb",
+    "sha256": "85e3c63f6cab8c3f5fa7f00ad9f57047c776c88d5952b0c164126b8eec449b95"
   },
   {
-    "id": "chevrolet-onix--old",
-    "materials": 1,
-    "textured": 1,
-    "share": 1
-  },
-  {
-    "id": "honda-accord--single",
-    "materials": 1,
-    "textured": 1,
-    "share": 1
-  },
-  {
-    "id": "subaru-legacy--single",
-    "materials": 1,
-    "textured": 1,
-    "share": 1
+    "id": "byd-seal--single",
+    "materials": 36,
+    "textured": 15,
+    "share": 0.4167,
+    "file": "byd-seal--single.high.glb",
+    "sha256": "bf1fd354cf9ce2b03c8a7e144bd28dac1e16e2bb903de7bdd0de910ec2a4c473"
   },
   {
     "id": "toyota-c-hr--single",
     "materials": 1,
     "textured": 1,
-    "share": 1
+    "share": 1,
+    "file": "toyota-c-hr--single.high.glb",
+    "sha256": "9ca0edfc67b71fa438385a512aa3598f289dcf25415743b856eec9bb64906f37"
+  },
+  {
+    "id": "honda-jazz--single",
+    "materials": 30,
+    "textured": 28,
+    "share": 0.9333,
+    "file": "honda-jazz--single.high.glb",
+    "sha256": "7e5f59626412169969df0125b89cd73695e04f2a025f76d27769940d4671da84"
+  },
+  {
+    "id": "chevrolet-onix--old",
+    "materials": 1,
+    "textured": 1,
+    "share": 1,
+    "file": "chevrolet-onix--old.high.glb",
+    "sha256": "3bcc98d9c19f946dd856c107b51d331c5577bbeedcedee8b49263917f83e5888"
+  },
+  {
+    "id": "chevrolet-onix--new",
+    "materials": 7,
+    "textured": 3,
+    "share": 0.4286,
+    "file": "chevrolet-onix--new.high.glb",
+    "sha256": "86ab97645d7d91c93b2f336a664b6de46c6697849f6b72896678dc8fc2adee02"
+  },
+  {
+    "id": "toyota-fortuner--old",
+    "materials": 25,
+    "textured": 21,
+    "share": 0.84,
+    "file": "toyota-fortuner--old.high.glb",
+    "sha256": "646367e671cb59976e3236d7d58c49e026d42ebc1c5ed0a5ccc6dd6f55849cb2"
+  },
+  {
+    "id": "jeep-grand-cherokee--old-a",
+    "materials": 25,
+    "textured": 15,
+    "share": 0.6,
+    "file": "jeep-grand-cherokee--old-a.high.glb",
+    "sha256": "8c8919bf05a5247b527953f55abc16b8cb397b43367533d8442b94b4ba70bf1f"
   },
   {
     "id": "citroen-c3--new",
     "materials": 25,
     "textured": 25,
-    "share": 1
+    "share": 1,
+    "file": "citroen-c3--new.high.glb",
+    "sha256": "8cef8d16de9ee6c9606b710d8a4ed579b9375d4216c2d4da770db67b08cd5592"
+  },
+  {
+    "id": "wuling-hongguang--old",
+    "materials": 15,
+    "textured": 10,
+    "share": 0.6667,
+    "file": "wuling-hongguang--old.high.glb",
+    "sha256": "93ce2807703192ddb8f7ffaa4817024f8c02c846751baf287e0efae202001c70"
+  },
+  {
+    "id": "ford-fiesta--single",
+    "materials": 19,
+    "textured": 10,
+    "share": 0.5263,
+    "file": "ford-fiesta--single.high.glb",
+    "sha256": "9ec9d40c9a2b52f2c258e1b05b38e24b8ba3cfc2685321b66eb649263705847f"
+  },
+  {
+    "id": "jeep-wrangler--old",
+    "materials": 11,
+    "textured": 9,
+    "share": 0.8182,
+    "file": "jeep-wrangler--old.high.glb",
+    "sha256": "49cd59c5493b932b7bb4396fe3183c6a7b8d7ea07188f204f21410436a89e2ae"
+  },
+  {
+    "id": "jeep-wrangler--gen3",
+    "materials": 24,
+    "textured": 17,
+    "share": 0.7083,
+    "file": "jeep-wrangler--gen3.high.glb",
+    "sha256": "3cce0b04408b2f20457bbbf5354296d5c0763d4d1fc3ba62c249d56068622c86"
+  },
+  {
+    "id": "proton-saga--old",
+    "materials": 26,
+    "textured": 11,
+    "share": 0.4231,
+    "file": "proton-saga--old.high.glb",
+    "sha256": "ec1ba6105dc267f50319abb5323ac89beb025a892278156c5dfad02b40cfb98b"
+  },
+  {
+    "id": "proton-saga--new",
+    "materials": 43,
+    "textured": 24,
+    "share": 0.5581,
+    "file": "proton-saga--new.high.glb",
+    "sha256": "415904d1b6e6a3c164d1f466d3a41a7b4d8054c7181613af3a77896afa16d691"
+  },
+  {
+    "id": "seat-ibiza--single-a",
+    "materials": 20,
+    "textured": 13,
+    "share": 0.65,
+    "file": "seat-ibiza--single-a.high.glb",
+    "sha256": "f45c7def63671d3bc001d36756bfe1c2281adf6d4ae372e31b5301c11a097608"
+  },
+  {
+    "id": "subaru-legacy--single",
+    "materials": 1,
+    "textured": 1,
+    "share": 1,
+    "file": "subaru-legacy--single.high.glb",
+    "sha256": "5a0f4971d1191b104d44d0e620c7b478e7c5fb0a2be194a3853cce577ce51579"
+  },
+  {
+    "id": "oldsmobile-cutlass--new",
+    "materials": 5,
+    "textured": 4,
+    "share": 0.8,
+    "file": "oldsmobile-cutlass--new.high.glb",
+    "sha256": "0a4e1102b0dde43369462e2957ad6d8fd1dbf06fd96f78128355c2346c4b8d68"
+  },
+  {
+    "id": "porsche-718-cayman--single",
+    "materials": 17,
+    "textured": 10,
+    "share": 0.5882,
+    "file": "porsche-718-cayman--single.high.glb",
+    "sha256": "5fb8656acae11d961d4e68ededdbd1842531140c41d2f718f39be04e59a46bf9"
+  },
+  {
+    "id": "porsche-panamera--old",
+    "materials": 18,
+    "textured": 10,
+    "share": 0.5556,
+    "file": "porsche-panamera--old.high.glb",
+    "sha256": "9351593b67c41ead247a080a9aa82b94fc94730b8b20cd0c38e8c8639fd51f56"
+  },
+  {
+    "id": "porsche-panamera--new",
+    "materials": 26,
+    "textured": 13,
+    "share": 0.5,
+    "file": "porsche-panamera--new.high.glb",
+    "sha256": "48ce8db02d89b5af33395e92ddb26a8c810c1add14127dafabc26780e9da2b75"
+  },
+  {
+    "id": "porsche-panamera--gen3",
+    "materials": 28,
+    "textured": 17,
+    "share": 0.6071,
+    "file": "porsche-panamera--gen3.high.glb",
+    "sha256": "eb46f67b5c000c934a537cc658442793c11764612de06b16a96feaaa806c1e61"
+  },
+  {
+    "id": "porsche-cayenne--new",
+    "materials": 24,
+    "textured": 20,
+    "share": 0.8333,
+    "file": "porsche-cayenne--new.high.glb",
+    "sha256": "838543bfc711d0630f9c513851a7fc4e0f53e2299e849d4918026d865020b49b"
+  },
+  {
+    "id": "porsche-cayenne--new-a",
+    "materials": 30,
+    "textured": 22,
+    "share": 0.7333,
+    "file": "porsche-cayenne--new-a.high.glb",
+    "sha256": "c36abdbdfab13b4c7764638ca0edb7a866981d99656f2c9002dc5652ccdabd15"
+  },
+  {
+    "id": "porsche-macan--single",
+    "materials": 33,
+    "textured": 26,
+    "share": 0.7879,
+    "file": "porsche-macan--single.high.glb",
+    "sha256": "7fc25e9e5c8a92a57a172b990a1e52a15478e1504488fc7f0d22a0f65d8f0609"
+  },
+  {
+    "id": "porsche-918-spyder--single",
+    "materials": 43,
+    "textured": 18,
+    "share": 0.4186,
+    "file": "porsche-918-spyder--single.high.glb",
+    "sha256": "8daaf834812a73bca342b731bdcd0fa0778bc5b43f11618e0daa425af7e09b54"
+  },
+  {
+    "id": "porsche-carrera-gt--single",
+    "materials": 24,
+    "textured": 18,
+    "share": 0.75,
+    "file": "porsche-carrera-gt--single.high.glb",
+    "sha256": "cae9a11569b5fea5d193414aaa3efcde3552dc3617db142b67615c6772ed4801"
+  },
+  {
+    "id": "ferrari-488-gtb--single",
+    "materials": 19,
+    "textured": 10,
+    "share": 0.5263,
+    "file": "ferrari-488-gtb--single.high.glb",
+    "sha256": "fbc31a503d97b2052986f81745ac24c3bb0b3abe1171a6744793d145eae44fc0"
+  },
+  {
+    "id": "ferrari-f8-tributo--single",
+    "materials": 19,
+    "textured": 14,
+    "share": 0.7368,
+    "file": "ferrari-f8-tributo--single.high.glb",
+    "sha256": "2c895efb6bce1cd7654af37be5419e6eb072ae986b71e4c56f4012f7d3ee813d"
+  },
+  {
+    "id": "ferrari-296-gtb--single",
+    "materials": 25,
+    "textured": 18,
+    "share": 0.72,
+    "file": "ferrari-296-gtb--single.high.glb",
+    "sha256": "6fef08eaa0dc97187b2acd22dbb453a032650cfe4e7b26f6531f9b36edc45a4a"
+  },
+  {
+    "id": "ferrari-roma--single",
+    "materials": 23,
+    "textured": 14,
+    "share": 0.6087,
+    "file": "ferrari-roma--single.high.glb",
+    "sha256": "014c31dd28f5b701f813e308b412e338d6bd0a8c605cf1b2e748ba0d955bee93"
+  },
+  {
+    "id": "ferrari-sf90-stradale--single",
+    "materials": 21,
+    "textured": 15,
+    "share": 0.7143,
+    "file": "ferrari-sf90-stradale--single.high.glb",
+    "sha256": "5a84c742b74560909fe2d1bf11ffb8320da026560181ccd9e3bfe1435aaccbd6"
+  },
+  {
+    "id": "ferrari-458-italia--single",
+    "materials": 33,
+    "textured": 23,
+    "share": 0.697,
+    "file": "ferrari-458-italia--single.high.glb",
+    "sha256": "b98d4ca6b50577ac0fb8f921167d1d6f69b5c35ae0c22abd99cf363ed4e6a515"
+  },
+  {
+    "id": "ferrari-laferrari--single",
+    "materials": 25,
+    "textured": 17,
+    "share": 0.68,
+    "file": "ferrari-laferrari--single.high.glb",
+    "sha256": "c1981102406120fa6cf937294b0b18aa4534368d01e4adb669c75348ad4f0a14"
+  },
+  {
+    "id": "ferrari-f40--single",
+    "materials": 19,
+    "textured": 12,
+    "share": 0.6316,
+    "file": "ferrari-f40--single.high.glb",
+    "sha256": "b260a001b8582e3b43b198c789147c150fb2efb572c15d1cb3045479e39ceec8"
+  },
+  {
+    "id": "ferrari-812-superfast--single",
+    "materials": 20,
+    "textured": 12,
+    "share": 0.6,
+    "file": "ferrari-812-superfast--single.high.glb",
+    "sha256": "b7115399ebe8c77569db0c976a197e59ba50dc9a032527cee00054fd51c5d380"
+  },
+  {
+    "id": "ferrari-testarossa--old",
+    "materials": 21,
+    "textured": 9,
+    "share": 0.4286,
+    "file": "ferrari-testarossa--old.high.glb",
+    "sha256": "596bc0948f29870379bd67cfaa07d87320bc7d57e016809b0144779562a9b812"
+  },
+  {
+    "id": "ferrari-testarossa--new",
+    "materials": 30,
+    "textured": 24,
+    "share": 0.8,
+    "file": "ferrari-testarossa--new.high.glb",
+    "sha256": "3a50db20a340f2a77b2d92a439380028863eabab46dfc47a31f8863c9bb56b10"
   },
   {
     "id": "lamborghini-revuelto--single",
+    "materials": 47,
+    "textured": 47,
+    "share": 1,
+    "file": "lamborghini-revuelto--single.high.glb",
+    "sha256": "197ef85060ef02ab3d6371c3c71901ddda9ac3393a7dd15bea6454d75c28f496"
+  },
+  {
+    "id": "lamborghini-urus--old",
+    "materials": 28,
+    "textured": 18,
+    "share": 0.6429,
+    "file": "lamborghini-urus--old.high.glb",
+    "sha256": "4580e61b41f0a1bdde19e408584c2d2d98681954456259191d3438f0a1337599"
+  },
+  {
+    "id": "lamborghini-gallardo--new",
+    "materials": 16,
+    "textured": 10,
+    "share": 0.625,
+    "file": "lamborghini-gallardo--new.high.glb",
+    "sha256": "c3cb2a288a4493f871a8e24261a07c5167a376a17878ff2576cd6a9ed1ee6243"
+  },
+  {
+    "id": "lamborghini-countach--new",
+    "materials": 16,
+    "textured": 12,
+    "share": 0.75,
+    "file": "lamborghini-countach--new.high.glb",
+    "sha256": "5c67cc879eaf977cd2bca29a733a961d6bae80b59192e2c2a3c8cb1e0e50d486"
+  },
+  {
+    "id": "lamborghini-murcielago--single",
+    "materials": 19,
+    "textured": 12,
+    "share": 0.6316,
+    "file": "lamborghini-murcielago--single.high.glb",
+    "sha256": "fa38ce01d1da1baceeb9b66f19798cebd43caff078390c60c8ec3b24297ee59d"
+  },
+  {
+    "id": "mclaren-artura--single",
+    "materials": 21,
+    "textured": 13,
+    "share": 0.619,
+    "file": "mclaren-artura--single.high.glb",
+    "sha256": "dc82919e32aae67652ea026511db902f3e11faaff62fcbd90fc95f8cd073c616"
+  },
+  {
+    "id": "mclaren-720s--single",
+    "materials": 21,
+    "textured": 12,
+    "share": 0.5714,
+    "file": "mclaren-720s--single.high.glb",
+    "sha256": "4d56a0966f5a625c6f8fcd36818d5f36419ff6894d3dd8dc03c0ba2b2d407640"
+  },
+  {
+    "id": "nissan-qashqai--old",
+    "materials": 16,
+    "textured": 5,
+    "share": 0.3125,
+    "file": "nissan-qashqai--old.high.glb",
+    "sha256": "32087fbe0c26fdb78809e507a79d3cdd5259e6f9360ad9fea84628a22b831527"
+  },
+  {
+    "id": "toyota-gr-yaris--single",
+    "materials": 27,
+    "textured": 21,
+    "share": 0.7778,
+    "file": "toyota-gr-yaris--single.high.glb",
+    "sha256": "be2895b8f903da4353b5f3525ded2f035276adf1e12d5b93ed67575a37cb6265"
+  },
+  {
+    "id": "honda-civic-type-r--new",
+    "materials": 27,
+    "textured": 20,
+    "share": 0.7407,
+    "file": "honda-civic-type-r--new.high.glb",
+    "sha256": "ee297c0a12ed941b6a2d3a48cbf1c2a135c8b8b06af8c409294126fad711cf89"
+  },
+  {
+    "id": "mitsubishi-lancer-evolution--single",
+    "materials": 28,
+    "textured": 15,
+    "share": 0.5357,
+    "file": "mitsubishi-lancer-evolution--single.high.glb",
+    "sha256": "a61535769e1e9888fb5d2a0c7db5e426dbeda827f931c9c0d990d75b275a26d2"
+  },
+  {
+    "id": "suzuki-alto--new",
+    "materials": 26,
+    "textured": 21,
+    "share": 0.8077,
+    "file": "suzuki-alto--new.high.glb",
+    "sha256": "551353e812b6765b12ce587066add271a78247c084dcf66aed3c55ef9b3815f2"
+  },
+  {
+    "id": "suzuki-alto--single",
+    "materials": 25,
+    "textured": 14,
+    "share": 0.56,
+    "file": "suzuki-alto--single.high.glb",
+    "sha256": "69e9571d6a313f8bf18e2a6b2bb9c0d02145481c355b648654bfa1111bf327cd"
+  },
+  {
+    "id": "hyundai-accent--old",
+    "materials": 15,
+    "textured": 4,
+    "share": 0.2667,
+    "file": "hyundai-accent--old.high.glb",
+    "sha256": "bb48ef38ef7f87977fda1b52b13ead2ba2cb5dd173b5315cd10ea6056580483d"
+  },
+  {
+    "id": "kia-sorento--new",
+    "materials": 33,
+    "textured": 27,
+    "share": 0.8182,
+    "file": "kia-sorento--new.high.glb",
+    "sha256": "007e62472aad8c9821c021fedb57be09a0e82f9d7e82f3c1b75d23dbf65de8c6"
+  },
+  {
+    "id": "kia-soul--single",
+    "materials": 3,
+    "textured": 2,
+    "share": 0.6667,
+    "file": "kia-soul--single.high.glb",
+    "sha256": "9f04e9a8a99eb90309987891d19c7abb04011f06cbcad1aad65ef39566cdfc4c"
+  },
+  {
+    "id": "kia-picanto--new",
+    "materials": 50,
+    "textured": 14,
+    "share": 0.28,
+    "file": "kia-picanto--new.high.glb",
+    "sha256": "3f5cdfcf694e30e85e16e81ea1c2ecc1708bc27f19fbd9a17ca77d2bce566bf8"
+  },
+  {
+    "id": "jeep-cherokee--new",
+    "materials": 41,
+    "textured": 10,
+    "share": 0.2439,
+    "file": "jeep-cherokee--new.high.glb",
+    "sha256": "316de4a5ee9e490774fb9c0b5e7482cc30344195b12be86bec2d7dd10c232c72"
+  },
+  {
+    "id": "bmw-x6--new",
+    "materials": 4,
+    "textured": 3,
+    "share": 0.75,
+    "file": "bmw-x6--new.high.glb",
+    "sha256": "dd093cc5a8f319a0b9a5760814e9604d852360d53dbc521634c24a7af64e9d0f"
+  },
+  {
+    "id": "bmw-x5--single",
+    "materials": 49,
+    "textured": 35,
+    "share": 0.7143,
+    "file": "bmw-x5--single.high.glb",
+    "sha256": "adcb471b41c76de8fb0a5db34c117882594bc75b854bc9fbcf34d9ca7a1e508b"
+  },
+  {
+    "id": "volkswagen-jetta--single",
+    "materials": 21,
+    "textured": 11,
+    "share": 0.5238,
+    "file": "volkswagen-jetta--single.high.glb",
+    "sha256": "70d60ae4270738485f6396f56289cb1d4454d63c19790501436f1578eda2e98e"
+  },
+  {
+    "id": "cupra-formentor--single",
+    "materials": 8,
+    "textured": 2,
+    "share": 0.25,
+    "file": "cupra-formentor--single.high.glb",
+    "sha256": "24208b5c370ef67cbbf59c29f963484d83c302d7826fee68d50fd83611e123ca"
+  },
+  {
+    "id": "skoda-superb--single",
+    "materials": 29,
+    "textured": 17,
+    "share": 0.5862,
+    "file": "skoda-superb--single.high.glb",
+    "sha256": "e90f411ab8f0a97578ebf7c7c26439575c2a1ea131a668f27e20c018e278a963"
+  },
+  {
+    "id": "skoda-superb--new",
+    "materials": 11,
+    "textured": 6,
+    "share": 0.5455,
+    "file": "skoda-superb--new.high.glb",
+    "sha256": "8f07f3eabaabae09bb29423461f38d89c96a09e3f22a8dea2b878372277e4a8e"
+  },
+  {
+    "id": "toyota-corolla-ae92--iconic",
     "materials": 30,
-    "textured": 30,
-    "share": 1
+    "textured": 23,
+    "share": 0.7667,
+    "file": "toyota-corolla-ae92--iconic.high.glb",
+    "sha256": "7a78f31c1e26d4fa0172a7902afb6f9d4bee22056cd642997f1c98c991749996"
+  },
+  {
+    "id": "volkswagen-tiguan--single",
+    "materials": 3,
+    "textured": 2,
+    "share": 0.6667,
+    "file": "volkswagen-tiguan--single.high.glb",
+    "sha256": "8543937e2bf3b21021711b4f44262ed56e0d4af93943c40a897e8e54f116f829"
+  },
+  {
+    "id": "chevrolet-equinox--single",
+    "materials": 42,
+    "textured": 11,
+    "share": 0.2619,
+    "file": "chevrolet-equinox--single.high.glb",
+    "sha256": "c45d7b2f4d0eddcd308bbd28fe0f9ab3fe974ebbff99daa9b2fcb79300979756"
+  },
+  {
+    "id": "byd-dolphin--single",
+    "materials": 28,
+    "textured": 8,
+    "share": 0.2857,
+    "file": "byd-dolphin--single.high.glb",
+    "sha256": "ae2e2bc2e17b703ad119b401727e6c6d178223568d140b833964caaaae0f8dde"
+  },
+  {
+    "id": "honda-accord--single",
+    "materials": 1,
+    "textured": 1,
+    "share": 1,
+    "file": "honda-accord--single.high.glb",
+    "sha256": "b87b8aa1687824cca8ffecd326c1fc891683e73a339c15b2eefa6dfde22fe23a"
+  },
+  {
+    "id": "toyota-sienna--old",
+    "materials": 49,
+    "textured": 21,
+    "share": 0.4286,
+    "file": "toyota-sienna--old.high.glb",
+    "sha256": "ffcc26aeecf11db59f13ef7b86aff71bb8fcae9df5277bbd4638f5193046321a"
+  },
+  {
+    "id": "toyota-sienna--new",
+    "materials": 23,
+    "textured": 22,
+    "share": 0.9565,
+    "file": "toyota-sienna--new.high.glb",
+    "sha256": "f95a48b21d9215c7324d006ce91a431699afe3bdfe4e7fbbfe8ace93ebd9837c"
+  },
+  {
+    "id": "haval-h6--single",
+    "materials": 18,
+    "textured": 4,
+    "share": 0.2222,
+    "file": "haval-h6--single.high.glb",
+    "sha256": "d8f00cc125b4136b5e86f00d706d12d37e4f660a2a1bf6b63a55743f496906e9"
+  },
+  {
+    "id": "skoda-superb--old",
+    "materials": 9,
+    "textured": 6,
+    "share": 0.6667,
+    "file": "skoda-superb--old.high.glb",
+    "sha256": "b951588931e50c0dbc3aed0b52c3654d662fb299bd830bd09da80e443e00befc"
+  },
+  {
+    "id": "toyota-highlander--single",
+    "materials": 5,
+    "textured": 4,
+    "share": 0.8,
+    "file": "toyota-highlander--single.high.glb",
+    "sha256": "5e7c869b3bce51b79b7a92cce367906c608eacd1b0b04cf8ef9651966500f59b"
+  },
+  {
+    "id": "renault-clio--single",
+    "materials": 2,
+    "textured": 0,
+    "share": 0,
+    "file": "renault-clio--single.high.glb",
+    "sha256": "4ac8edd41f33686c89ee4b5be5e48c8fa4ca9644e5f745da4e55dc9a5dce80c8"
+  },
+  {
+    "id": "toyota-corolla-cross--single",
+    "materials": 36,
+    "textured": 2,
+    "share": 0.0556,
+    "file": "toyota-corolla-cross--single.high.glb",
+    "sha256": "ca36b850577c0aae12338d8fa18ae6d9e6ca7017b2c65f7ce25c1114674d72ad"
+  },
+  {
+    "id": "renault-kadjar--single",
+    "materials": 17,
+    "textured": 2,
+    "share": 0.1176,
+    "file": "renault-kadjar--single.high.glb",
+    "sha256": "140db7f9ffbd7212ed9a5a36e774e01e3e178aced68d679bb22944199659cadc"
+  },
+  {
+    "id": "mercedes-benz-gls--single",
+    "materials": 16,
+    "textured": 2,
+    "share": 0.125,
+    "file": "mercedes-benz-gls--single.high.glb",
+    "sha256": "090257aead8d7a3e13c96350e7f5a4779283e0eab08b63f6a451be0dd18878ef"
+  },
+  {
+    "id": "kia-sportage--old",
+    "materials": 14,
+    "textured": 1,
+    "share": 0.0714,
+    "file": "kia-sportage--old.high.glb",
+    "sha256": "aeb0d43844490e1a14f0cd555c1236b52762ca671fb0547d4aeb9eeb51d14443"
+  },
+  {
+    "id": "skoda-octavia--old",
+    "materials": 13,
+    "textured": 1,
+    "share": 0.0769,
+    "file": "skoda-octavia--old.high.glb",
+    "sha256": "22e75addee45fbdda59abe5166da8e36a8205626af3049bcc2df4d6613f0e2bb"
+  },
+  {
+    "id": "kia-carnival--old",
+    "materials": 24,
+    "textured": 2,
+    "share": 0.0833,
+    "file": "kia-carnival--old.high.glb",
+    "sha256": "a18cb93a2b4e5cd5b66c57be599a7197069614146f1d240022b31fd7e79ac28b"
+  },
+  {
+    "id": "peugeot-508--single",
+    "materials": 12,
+    "textured": 1,
+    "share": 0.0833,
+    "file": "peugeot-508--single.high.glb",
+    "sha256": "6a0ec78bade0edc9b29626c37f7d43f3908002a598a6076ee9a028437196d2ca"
+  },
+  {
+    "id": "dacia-sandero--old",
+    "materials": 20,
+    "textured": 2,
+    "share": 0.1,
+    "file": "dacia-sandero--old.high.glb",
+    "sha256": "32a4c046e75db77d8b07a58189d0787171a967431792d67c945967dadc795492"
+  },
+  {
+    "id": "peugeot-5008--single",
+    "materials": 8,
+    "textured": 2,
+    "share": 0.25,
+    "file": "peugeot-5008--single.high.glb",
+    "sha256": "c767a4d4e810b995072ff6bca71c67c6dc89fe4c0af6e82b792372041427bcd4"
+  },
+  {
+    "id": "renault-austral--single",
+    "materials": 8,
+    "textured": 2,
+    "share": 0.25,
+    "file": "renault-austral--single.high.glb",
+    "sha256": "6ab1c42c93dbf9ddf9497b7c73106dd41c591e02ae9ba8a6c838c0f18f9e3491"
+  },
+  {
+    "id": "toyota-corolla--single",
+    "materials": 13,
+    "textured": 2,
+    "share": 0.1538,
+    "file": "toyota-corolla--single.high.glb",
+    "sha256": "7af1eb722eafee4667233751f58dc6559393a7c7e0ac8efbf1cd63a51380fe04"
+  },
+  {
+    "id": "mitsubishi-eclipse-cross--single",
+    "materials": 19,
+    "textured": 3,
+    "share": 0.1579,
+    "file": "mitsubishi-eclipse-cross--single.high.glb",
+    "sha256": "1157bfc4a639fe19d1cf354f5cdfc753c67eadaec70638e4f7b26edc4b223aeb"
+  },
+  {
+    "id": "ford-ranger--new",
+    "materials": 18,
+    "textured": 3,
+    "share": 0.1667,
+    "file": "ford-ranger--new.high.glb",
+    "sha256": "744f637351178d0856bea4f58b1c99ac6f1b90760dfebb3006d0496b3d2e1c84"
+  },
+  {
+    "id": "gmc-hummer-ev--single",
+    "materials": 52,
+    "textured": 12,
+    "share": 0.2308,
+    "file": "gmc-hummer-ev--single.high.glb",
+    "sha256": "9c1fcce37857673bb80b2a1eb834d3277fe1af6c9d6db58f1ed218fd9df0976e"
+  },
+  {
+    "id": "citroen-c4--new",
+    "materials": 15,
+    "textured": 3,
+    "share": 0.2,
+    "file": "citroen-c4--new.high.glb",
+    "sha256": "a42353389ea40eb8b26964b6d128a6984797d0cdd73314949fe2be665a8ab314"
+  },
+  {
+    "id": "peugeot-206--single",
+    "materials": 17,
+    "textured": 4,
+    "share": 0.2353,
+    "file": "peugeot-206--single.high.glb",
+    "sha256": "f263b46163337669f2425532ddd0b9f1f3e627e64db8d42ff6cdbc732e357cff"
   }
 ]

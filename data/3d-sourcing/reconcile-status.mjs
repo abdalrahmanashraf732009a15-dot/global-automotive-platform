@@ -10,6 +10,13 @@
 // accepted and in neither of those is flipped to rejected with a reason, so the count
 // matches the files.
 //
+// Since order 097, "accepted and not published" has a second, legitimate cause: the publish
+// list can hold a row out on purpose (the gate refused it, its body is flat, or it is waiting
+// for a verdict). Those rows are accounted for by name in publish-set.json and are not lost
+// uploads, so only a row that is in neither the published files nor the publish list is a
+// defect. Flipping them to rejected would write "never published" over a model that shipped
+// yesterday and may ship again tomorrow.
+//
 //   node data/3d-sourcing/reconcile-status.mjs           # report what would change
 //   node data/3d-sourcing/reconcile-status.mjs --write   # apply it to state.json
 //   node data/3d-sourcing/reconcile-status.mjs --check   # exit 1 if a row is out of step
@@ -20,6 +27,7 @@ const ROOT = path.resolve(import.meta.dirname, '../..');
 const STATE = path.join(ROOT, 'data/3d-sourcing/state.json');
 const MANIFEST = path.join(ROOT, 'apps/web/public/models/asset_manifest.json');
 const CATALOGUE = path.join(ROOT, 'apps/web/src/data/catalogue-3d.json');
+const PUBLISH_SET = path.join(ROOT, 'data/3d-sourcing/publish-set.json');
 
 const REASON = 'accepted but never published: no file in the asset manifest or the 3D catalogue';
 
@@ -45,6 +53,22 @@ function format(value, indent = '') {
     return `{\n${rows.join(',\n')}\n${indent}}`;
   }
   return JSON.stringify(value);
+}
+
+/**
+ * The rows the publish list holds out on purpose, and why. A row here is not lost: it was
+ * measured, it is in the manifest, and it is named in the one list that decides publication.
+ * @returns {Map<string, string>} id -> the reason it is not published
+ */
+export function deliberatelyUnpublished(file = PUBLISH_SET) {
+  const list = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const idOf = (entry) => (typeof entry === 'string' ? entry : entry?.id);
+  const out = new Map();
+  for (const entry of list.excluded ?? []) out.set(idOf(entry), 'refused by the gate');
+  for (const entry of list.flat ?? []) out.set(idOf(entry), 'flat body (order 084)');
+  for (const entry of list.readmittedPendingGate ?? [])
+    out.set(idOf(entry), 'awaiting a gate verdict');
+  return out;
 }
 
 /** Every model id a user can actually load. */
@@ -85,7 +109,10 @@ if (import.meta.filename === process.argv[1]) {
   const args = new Set(process.argv.slice(2));
   const state = JSON.parse(fs.readFileSync(STATE, 'utf8'));
   const published = publishedIds();
-  const stale = acceptedButUnpublished(state.models, published);
+  const accounted = deliberatelyUnpublished();
+  const unpublished = acceptedButUnpublished(state.models, published);
+  const stale = unpublished.filter((id) => !accounted.has(id));
+  const held = unpublished.filter((id) => accounted.has(id));
 
   if (args.has('--check')) {
     if (stale.length > 0) {
@@ -95,7 +122,11 @@ if (import.meta.filename === process.argv[1]) {
       );
       process.exit(1);
     }
-    console.log(`state.json is in step with the published catalogue (${published.size} ids).`);
+    console.log(
+      `state.json is in step with the published catalogue (${published.size} ids)` +
+        (held.length > 0 ? `; ${held.length} accepted model(s) held out by publish-set.json` : '') +
+        '.',
+    );
     process.exit(0);
   }
 

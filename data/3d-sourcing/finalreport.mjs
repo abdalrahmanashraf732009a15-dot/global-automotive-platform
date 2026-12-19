@@ -11,7 +11,6 @@ const M = Object.values(state.models);
 const acc = M.filter((m) => m.status === 'accepted');
 const rej = M.filter((m) => m.status === 'rejected');
 const pend = M.filter((m) => m.status === 'pending');
-const pct = (a, b) => (b ? ((a / b) * 100).toFixed(1) : '0.0');
 
 // rejection reasons, grouped by their leading clause
 const bucket = (r) => {
@@ -165,14 +164,6 @@ L.push(
   'التفاصيل الكاملة (لكل عربية: عدد المرشحين اللي اتفحصوا وسبب رفض كل واحد) في `not-found.md`.',
 );
 L.push('');
-// sizes on disk, for the hosting decision
-const size = (glob) => {
-  try {
-    return fs.readdirSync('.').length && 0;
-  } catch {
-    return 0;
-  }
-};
 let srcBytes = 0,
   lods = { high: 0, medium: 0, low: 0 },
   renderBytes = 0;

@@ -282,7 +282,13 @@
       "viewBar": "Camera views",
       "fullscreen": "Fullscreen",
       "back": "Back to catalogue"
-    }
+    },
+    "modelUnknown": "That model is not in the published catalogue.",
+    "modelUnknownBack": "Back to the 3D catalogue",
+    "loadingStage": "Loading the model…",
+    "detail": "Detail",
+    "retry": "Try again",
+    "stageEmpty": "The stage picture is not available here. Open the 3D viewer on a model from the catalogue."
   },
   "admin": {
     "login": {
@@ -1665,8 +1671,14 @@
   },
   "catalogue3d": {
     "title": "3D catalogue",
-    "summary": "{models} models across {cars} cars · three LOD tiers each · every model free (CC BY / CC BY-SA)",
-    "openInStudio": "open in studio →"
+    "summary": "{models} models across {cars} cars · {lods} · every model free (CC BY / CC BY-SA)",
+    "lodTiers": "{count} LOD tiers per model",
+    "lodTiersRange": "{min}–{max} LOD tiers per model",
+    "cardLods": "{count} LODs · {size}",
+    "gateNote": "Only the models the gate publishes are listed. The manifest records {published} published, {excluded} excluded, {flat} flat and {pending} awaiting a verdict, out of {measured} measured.",
+    "openInStudio": "open in studio →",
+    "unloadable": "Not loadable in the viewer yet",
+    "noRender": "No render yet"
   },
   "studioReviews": {
     "title": "Model reviews",

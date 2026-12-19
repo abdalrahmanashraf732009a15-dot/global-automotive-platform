@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import licenses from '../../../../../../docs/licenses/3d-models.json';
 import { isApprovedForProduction } from '@/lib/asset-approval';
+import { catalogueCard, catalogueCards, studioModelIds } from '@/lib/catalogue';
 
 import { ASSET_STUDIO_STAGE, ASSET_STUDIO_WHEELS, isDisplayed } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
@@ -181,9 +182,23 @@ function Icon({
   );
 }
 
-export default async function Studio({ params }: { params: Promise<{ locale: string }> }) {
+export default async function Studio({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ model?: string }>;
+}) {
   const { locale } = await params;
+  const { model: requestedModel } = await searchParams;
   setRequestLocale(locale);
+  /* `?model=<id>` is a catalogue card's link: the page opens the viewer on that car.
+     The id is resolved against the published catalogue on the server, so the chip, the
+     still and the viewer all name the same model, and an id the catalogue does not
+     publish is said out loud instead of quietly falling back to the demo coupe
+     (order 097, section 11). */
+  const requested = catalogueCard(requestedModel);
+  const models = catalogueCards().map((c) => ({ id: c.id, name: c.name }));
   /* The stage render and the wheel thumbnails are PROJECT-GENERATED pictures and
      are displayed on the owner's decision of 2026-12-14. The state is read from
      the database (order 027); the stage keeps its room and the wheel cards keep
@@ -201,10 +216,25 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
   const assets = (licenses as { assets: { id: string; type?: string; approvalStatus?: string }[] })
     .assets;
   /* Only the 3D models decide the badge: the badge says the model is not a catalogue
-     vehicle, and the font and environment records in the same file are not vehicles. */
-  const placeholders = assets.filter(
-    (a) => a.type === '3d-model' && !isApprovedForProduction(a.approvalStatus),
-  );
+     vehicle, and the font and environment records in the same file are not vehicles.
+     It counts only the assets that still ship (the register also keeps records for the
+     models the owner had removed, and those are not on the stage), and it is not shown
+     at all when the stage is showing a published catalogue car. */
+  const shipped = new Set(studioModelIds().map((id) => id.replace(/[^a-z0-9]/gi, '')));
+  const placeholderNames: Record<string, string> = {
+    coupe: t('coupe'),
+    suv: t('suv'),
+    testsport001: t('testSport'),
+    testsuv001: t('testSuv'),
+  };
+  const placeholders = requested
+    ? []
+    : assets.filter(
+        (a) =>
+          a.type === '3d-model' &&
+          !isApprovedForProduction(a.approvalStatus) &&
+          shipped.has(a.id.replace(/[^a-z0-9]/gi, '')),
+      );
   const tabIcons = ['car', 'wheel', 'aero', 'seat', 'gauge'];
   const viewIcons = ['car', 'steer', 'car', 'car', 'top', 'seat', 'layers'];
   const modIcons = ['paint', 'wheel', 'aero', 'bulb', 'seat'];
@@ -288,8 +318,17 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 <Link className="studio-back" href={`/${locale}/cars`}>
                   {t('stage.back')}
                 </Link>
-                <span className="studio-chip">
-                  {demo('modelName')} · {demo('configurator')}
+                {/* The chip names the car on the stage. On a catalogue link that is the
+                    model the visitor asked for, with its years; the demo's fixed
+                    "Aero-GT EV" belongs to the demo screen and to nothing else. */}
+                <span className="studio-chip" data-model-chip={requested?.id ?? undefined}>
+                  {requested
+                    ? `${requested.name}${requested.years ? ` ${requested.years}` : ''}`
+                    : demo('modelName')}{' '}
+                  {/* The label is the first thing to go on a phone: the car's name is
+                      what the chip is for, and with both the strip grew to five rows and
+                      the stage's own message showed through under the controls. */}
+                  <span className="studio-chip-label">· {demo('configurator')}</span>
                 </span>
                 <StudioSwitchSlot
                   labels={{
@@ -346,68 +385,110 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     StudioStage draws this still, and swaps in the live viewer only
                     when the URL asks for it (?viewer=1): the leak test drives the
                     viewer there, and the design's stage is what every visitor gets. */}
-                <StudioStage
-                  labels={{
-                    model: t('model'),
-                    lod: t('lod'),
-                    coupe: t('coupe'),
-                    suv: t('suv'),
-                    testSport: t('testSport'),
-                    testSuv: t('testSuv'),
-                    loading: t('loading'),
-                    loadFailed: t('loadFailed'),
-                    envFailed: t('envFailed'),
-                    noInterior: t('presets.noInterior'),
-                    stats: t('stats'),
-                    paint: t('paint'),
-                    paints: {
-                      red: t('paints.red'),
-                      blue: t('paints.blue'),
-                      yellow: t('paints.yellow'),
-                      green: t('paints.green'),
-                      silver: t('paints.silver'),
-                      matte: t('paints.matte'),
-                    },
-                    wheels: t('wheels'),
-                    wheelOriginal: t('wheelOriginal'),
-                    wheelAero: t('wheelAero'),
-                    wheelSpoke: t('wheelSpoke'),
-                    env: t('env'),
-                    envStudio: t('envStudio'),
-                    envOutdoor: t('envOutdoor'),
-                    quality: t('quality'),
-                    qAuto: t('qAuto'),
-                    qLow: t('qLow'),
-                    qMedium: t('qMedium'),
-                    qHigh: t('qHigh'),
-                    lodAuto: t('lodAuto'),
-                    active: t('active'),
-                    measureTitle: t('measureTitle'),
-                    copyJson: t('copyJson'),
-                    copyRow: t('copyRow'),
-                    copied: t('copied'),
-                    measuring: t('measuring'),
-                    canvasHint: t('canvasHint'),
-                    webglUnavailable: t('webglUnavailable'),
-                    contextLost: t('contextLost'),
-                    presetCodes: t.raw('presets.codes') as Record<string, string>,
-                    storedPresets: false,
-                    viewerLabel: t('launch.viewerLabel'),
-                  }}
-                  still={
-                    stageShown ? (
-                      <img
-                        src="/models/stage-hero-840.webp"
-                        alt={t('launch.posterAlt')}
-                        width={840}
-                        height={630}
-                        loading="eager"
-                        fetchPriority="high"
-                        decoding="async"
-                      />
-                    ) : null
-                  }
-                />
+                {requestedModel && !requested ? (
+                  /* An id the published catalogue does not contain. Saying so is the
+                     point: the stage used to fall back to the demo still and the chip
+                     kept saying "Aero-GT EV", which reads as if the car had loaded. */
+                  <div className="studio-stage-unknown" role="status" data-model-unknown="1">
+                    <p>{t('modelUnknown')}</p>
+                    <p className="note" dir="ltr">
+                      {requestedModel}
+                    </p>
+                    <Link className="studio-btn studio-btn-cyan" href={`/${locale}/catalogue-3d`}>
+                      {t('modelUnknownBack')}
+                    </Link>
+                  </div>
+                ) : (
+                  <StudioStage
+                    labels={{
+                      model: t('model'),
+                      lod: t('lod'),
+                      coupe: t('coupe'),
+                      suv: t('suv'),
+                      testSport: t('testSport'),
+                      testSuv: t('testSuv'),
+                      loading: t('loading'),
+                      loadFailed: t('loadFailed'),
+                      envFailed: t('envFailed'),
+                      noInterior: t('presets.noInterior'),
+                      stats: t('stats'),
+                      paint: t('paint'),
+                      paints: {
+                        red: t('paints.red'),
+                        blue: t('paints.blue'),
+                        yellow: t('paints.yellow'),
+                        green: t('paints.green'),
+                        silver: t('paints.silver'),
+                        matte: t('paints.matte'),
+                      },
+                      wheels: t('wheels'),
+                      wheelOriginal: t('wheelOriginal'),
+                      wheelAero: t('wheelAero'),
+                      wheelSpoke: t('wheelSpoke'),
+                      env: t('env'),
+                      envStudio: t('envStudio'),
+                      envOutdoor: t('envOutdoor'),
+                      quality: t('quality'),
+                      qAuto: t('qAuto'),
+                      qLow: t('qLow'),
+                      qMedium: t('qMedium'),
+                      qHigh: t('qHigh'),
+                      lodAuto: t('lodAuto'),
+                      active: t('active'),
+                      measureTitle: t('measureTitle'),
+                      copyJson: t('copyJson'),
+                      copyRow: t('copyRow'),
+                      copied: t('copied'),
+                      measuring: t('measuring'),
+                      canvasHint: t('canvasHint'),
+                      webglUnavailable: t('webglUnavailable'),
+                      contextLost: t('contextLost'),
+                      presetCodes: t.raw('presets.codes') as Record<string, string>,
+                      storedPresets: false,
+                      viewerLabel: t('launch.viewerLabel'),
+                      loadingStage: t('loadingStage'),
+                      detail: t('detail'),
+                      retry: t('retry'),
+                    }}
+                    model={requested?.id}
+                    models={models}
+                    autoOpen={Boolean(requested)}
+                    poster={requested?.render ?? null}
+                    still={
+                      requested?.render ? (
+                        /* The requested car's own render, not the demo still: while its
+                         file travels, the stage shows the car that was clicked. */
+                        <img
+                          src={requested.render}
+                          alt={`${requested.name}${requested.years ? ` ${requested.years}` : ''}`}
+                          width={840}
+                          height={525}
+                          loading="eager"
+                          fetchPriority="high"
+                          decoding="async"
+                        />
+                      ) : stageShown ? (
+                        <img
+                          src="/models/stage-hero-840.webp"
+                          alt={t('launch.posterAlt')}
+                          width={840}
+                          height={630}
+                          loading="eager"
+                          fetchPriority="high"
+                          decoding="async"
+                        />
+                      ) : (
+                        /* Nothing to draw: the stage picture is shown on the owner's
+                         decision and the display state fails closed, so a build with no
+                         record of it gets an empty room. Saying that is the difference
+                         between a stage that is empty and a stage that is broken. */
+                        <div className="studio-stage-empty" role="status" data-stage-empty="1">
+                          {t('stageEmpty')}
+                        </div>
+                      )
+                    }
+                  />
+                )}
               </div>
               <div className="studio-stage-foot">
                 <p className="studio-stage-note">{demo('stageNote')}</p>
@@ -531,7 +612,18 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 <strong data-placeholder="true" dir="ltr">
                   {t('placeholder')}
                 </strong>{' '}
-                <span>{t('placeholderNote')}</span>
+                <span>{t('placeholderNote')}</span>{' '}
+                {/* Which assets the badge is about, named as the viewer names them. It
+                    used to print raw register ids, including three models that no longer
+                    ship, so the note described a stage that was not on screen. */}
+                <span className="studio-placeholder-assets">
+                  {placeholders
+                    .map(
+                      (a) =>
+                        placeholderNames[a.id.replace(/[^a-z0-9]/gi, '').toLowerCase()] ?? a.id,
+                    )
+                    .join(' · ')}
+                </span>
               </p>
             )}
 

@@ -1,4 +1,3 @@
-/* eslint-disable no-console */
 /* Migration check on PGlite: real PostgreSQL compiled to WASM, running in Node
  * with no server and no docker. It is not a mock of Postgres, but it is also not
  * a server: the report says "verified on PGlite (Postgres WASM), not on a

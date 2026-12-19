@@ -26,7 +26,7 @@ const CHUNK_JSON = 0x4e4f534a;
  * Carro_logos and INT_Seat_Logo are emblems on real models, and reading them as watermarks
  * refused those models for having a logo. `logo`, `badge` and `emblem` are therefore not hints.
  * A watermark is the owner's or a site's mark on the render. */
-const WATERMARK_HINT = /watermark|stamp|overlay|signature|(^|[_.\-])credits?([_.\-]|$)/i;
+const WATERMARK_HINT = /watermark|stamp|overlay|signature|(^|[_.-])credits?([_.-]|$)/i;
 
 /** The nodes that make a model an interior a camera can look into. */
 export function interiorNodesOf(nodeNames) {

@@ -1093,7 +1093,11 @@
     "priceOnRequest": "Price on request",
     "showMore": "+ Show More",
     "showLess": "- Show Less",
-    "search": "Search"
+    "search": "Search",
+    "body_estate": "Estate",
+    "body_mpv": "MPV",
+    "body_roadster": "Roadster",
+    "body_wagon": "Wagon"
   },
   "compare": {
     "title": "Compare Vehicles",

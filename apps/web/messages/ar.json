@@ -1086,7 +1086,11 @@
     "priceOnRequest": "السعر عند الطلب",
     "showMore": "+ عرض المزيد",
     "showLess": "- عرض أقل",
-    "search": "بحث"
+    "search": "بحث",
+    "body_estate": "⁦Estate⁩",
+    "body_mpv": "⁦MPV⁩",
+    "body_roadster": "⁦Roadster⁩",
+    "body_wagon": "⁦Wagon⁩"
   },
   "compare": {
     "title": "قارن السيارات",

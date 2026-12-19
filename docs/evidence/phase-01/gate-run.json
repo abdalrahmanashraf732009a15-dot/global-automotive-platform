@@ -1,0 +1,31 @@
+{
+ "runAt": "2026-12-19T09:25:26.119Z",
+ "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af",
+ "counts": {
+  "accepted": 15,
+  "pending": 0,
+  "rejected": 66,
+  "blocked": 0
+ },
+ "rejectedByReason": {
+  "interior": 132,
+  "score": 9
+ },
+ "accepted": [
+  "chevrolet-silverado--new",
+  "volkswagen-passat--new",
+  "volkswagen-polo--old",
+  "jeep-wrangler--gen3",
+  "proton-saga--old",
+  "proton-saga--new",
+  "ferrari-roma--single",
+  "ferrari-f40--single",
+  "lamborghini-gallardo--new",
+  "mclaren-720s--single",
+  "suzuki-alto--new",
+  "suzuki-alto--single",
+  "bmw-x5--single",
+  "skoda-superb--single",
+  "toyota-corolla-ae92--iconic"
+ ]
+}

@@ -1,0 +1,800 @@
+{
+  "note": "The one list that decides what the catalogue publishes. Every row in catalogue-manifest.json appears here exactly once: published, excluded, flat, or readmitted pending a gate verdict. build-catalogue-3d.mjs refuses to build when an id is missing, listed twice, or published while flat.",
+  "rule": "A row is published when the catalogue already shipped it and the corrected measurement does not call its body flat (base-colour texture share above 0.24, order 084). Nothing is added here: admission needs a gate verdict, and the recorded verdict admits none — it rejects all 81 rows on a watermark false positive (marque badges read as marks) and on the interior rule that score.mjs no longer applies.",
+  "sources": {
+    "measurement": "data/3d-sourcing/gate-rows.json (measurement block)",
+    "manifest": "data/3d-sourcing/catalogue-manifest.json",
+    "gateVerdictAsOf": "2026-12-18T18:12:13.355Z"
+  },
+  "counts": {
+    "measured": 101,
+    "published": 15,
+    "excluded": 64,
+    "flat": 17,
+    "readmittedPendingGate": 5
+  },
+  "published": [
+    "chevrolet-silverado--new",
+    "volkswagen-passat--new",
+    "volkswagen-polo--old",
+    "jeep-wrangler--gen3",
+    "proton-saga--old",
+    "proton-saga--new",
+    "ferrari-roma--single",
+    "ferrari-f40--single",
+    "lamborghini-gallardo--new",
+    "mclaren-720s--single",
+    "suzuki-alto--new",
+    "suzuki-alto--single",
+    "bmw-x5--single",
+    "skoda-superb--single",
+    "toyota-corolla-ae92--iconic"
+  ],
+  "excluded": [
+    {
+      "id": "chevrolet-silverado--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "hyundai-tucson--new",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "toyota-camry--new",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "toyota-hilux--single",
+      "gateStatus": "rejected",
+      "gateScore": 41,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "tesla-model-3--single",
+      "gateStatus": "rejected",
+      "gateScore": 41,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "bmw-x3--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "dacia-duster--new",
+      "gateStatus": "rejected",
+      "gateScore": 41,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "skoda-octavia--new",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "volkswagen-id-4--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "byd-seagull--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "byd-seal--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "toyota-c-hr--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "honda-jazz--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "chevrolet-onix--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "chevrolet-onix--new",
+      "gateStatus": "rejected",
+      "gateScore": 41,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "toyota-fortuner--old",
+      "gateStatus": "rejected",
+      "gateScore": 41,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "jeep-grand-cherokee--old-a",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "citroen-c3--new",
+      "gateStatus": "rejected",
+      "gateScore": 41,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "wuling-hongguang--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "ford-fiesta--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "jeep-wrangler--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "seat-ibiza--single-a",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "subaru-legacy--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "oldsmobile-cutlass--new",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "porsche-718-cayman--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "porsche-panamera--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "porsche-panamera--new",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "porsche-panamera--gen3",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "porsche-cayenne--new",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "porsche-cayenne--new-a",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "porsche-macan--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "porsche-918-spyder--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "porsche-carrera-gt--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "ferrari-488-gtb--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "ferrari-f8-tributo--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "ferrari-296-gtb--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "ferrari-sf90-stradale--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "ferrari-458-italia--single",
+      "gateStatus": "rejected",
+      "gateScore": 41,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "ferrari-laferrari--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "ferrari-812-superfast--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "ferrari-testarossa--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "ferrari-testarossa--new",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "lamborghini-revuelto--single",
+      "gateStatus": "rejected",
+      "gateScore": 41,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "lamborghini-urus--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "lamborghini-countach--new",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "lamborghini-murcielago--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "mclaren-artura--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "nissan-qashqai--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "toyota-gr-yaris--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "honda-civic-type-r--new",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "mitsubishi-lancer-evolution--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "hyundai-accent--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "kia-soul--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "bmw-x6--new",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "volkswagen-jetta--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "cupra-formentor--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "skoda-superb--new",
+      "gateStatus": "rejected",
+      "gateScore": 41,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "volkswagen-tiguan--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "chevrolet-equinox--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "honda-accord--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "toyota-sienna--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "toyota-sienna--new",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "skoda-superb--old",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    },
+    {
+      "id": "toyota-highlander--single",
+      "gateStatus": "rejected",
+      "gateScore": 49,
+      "gateReasons": [
+        "interior: no interior mesh found in the file",
+        "interior: visual review: interior absent"
+      ],
+      "reason": "the gate verdict refuses this row"
+    }
+  ],
+  "flat": [
+    {
+      "id": "jeep-cherokee--new",
+      "textureShare": 0.2439,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "haval-h6--single",
+      "textureShare": 0.2222,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "renault-clio--single",
+      "textureShare": 0,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "toyota-corolla-cross--single",
+      "textureShare": 0.0556,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "renault-kadjar--single",
+      "textureShare": 0.1176,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "mercedes-benz-gls--single",
+      "textureShare": 0.125,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "kia-sportage--old",
+      "textureShare": 0.0714,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "skoda-octavia--old",
+      "textureShare": 0.0769,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "kia-carnival--old",
+      "textureShare": 0.0833,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "peugeot-508--single",
+      "textureShare": 0.0833,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "dacia-sandero--old",
+      "textureShare": 0.1,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "toyota-corolla--single",
+      "textureShare": 0.1538,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "mitsubishi-eclipse-cross--single",
+      "textureShare": 0.1579,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "ford-ranger--new",
+      "textureShare": 0.1667,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "gmc-hummer-ev--single",
+      "textureShare": 0.2308,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "citroen-c4--new",
+      "textureShare": 0.2,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    },
+    {
+      "id": "peugeot-206--single",
+      "textureShare": 0.2353,
+      "reason": "measured base-colour texture share at or below 0.24 — flat body (order 084)"
+    }
+  ],
+  "readmittedPendingGate": [
+    {
+      "id": "kia-sorento--new",
+      "textureShare": 0.8182,
+      "reason": "measured, and no gate verdict has been recorded for it yet"
+    },
+    {
+      "id": "kia-picanto--new",
+      "textureShare": 0.28,
+      "reason": "measured, and no gate verdict has been recorded for it yet"
+    },
+    {
+      "id": "byd-dolphin--single",
+      "textureShare": 0.2857,
+      "reason": "measured, and no gate verdict has been recorded for it yet"
+    },
+    {
+      "id": "peugeot-5008--single",
+      "textureShare": 0.25,
+      "reason": "measured, and no gate verdict has been recorded for it yet"
+    },
+    {
+      "id": "renault-austral--single",
+      "textureShare": 0.25,
+      "reason": "measured, and no gate verdict has been recorded for it yet"
+    }
+  ],
+  "localAssets": ["coupe", "suv", "test_sport_001", "test_suv_001", "wheel-aero", "wheel-spoke"],
+  "localAssetsNote": "Studio demo and test assets that ship in apps/web/public/models. They are not catalogue models and are not in the sourcing manifest; they are the reason the studio manifest holds six more entries than the catalogue."
+}

@@ -1,7 +1,7 @@
 {
  "gate": "owner batch 13 (19 Dec): generation owns photos, model year owns specs; every field sourced per year; unsourced years named, never filled",
  "generated_from": "catalogue-batch-13 (alignment.json + parsed auto-data.net pages)",
- "count": 332,
+ "count": 365,
  "generation_count": 200,
  "sourced_years": 204,
  "unsourced_entries": 72,
@@ -102,9 +102,11 @@
     "height": 1341,
     "wheelbase": 2528
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-2-9505f935.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-2-9505f935.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/alfa-romeo-brera-3.2-jts-v6-260hp-q4-1568"
    },
@@ -113,9 +115,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 2,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 2"
   },
   {
    "id": "alfa-romeo-brera-brera-3-2-jts-v6-260-hp-q4-2006-e2-352cf",
@@ -155,9 +158,11 @@
     "height": 1341,
     "wheelbase": 2528
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-2-9505f935.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-2-9505f935.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/alfa-romeo-brera-3.2-jts-v6-260hp-q4-1568"
    },
@@ -166,9 +171,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 2,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 2"
   },
   {
    "id": "alfa-romeo-brera-brera-3-2-jts-v6-260-hp-q4-2007-e2-9d3a8",
@@ -208,9 +214,11 @@
     "height": 1341,
     "wheelbase": 2528
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-2-9505f935.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-2-9505f935.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/alfa-romeo-brera-3.2-jts-v6-260hp-q4-1568"
    },
@@ -219,9 +227,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 2,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 2"
   },
   {
    "id": "alfa-romeo-brera-brera-3-2-jts-v6-260-hp-q4-2008-e2-9315f",
@@ -261,9 +270,11 @@
     "height": 1341,
     "wheelbase": 2528
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-2-9505f935.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-2-9505f935.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/alfa-romeo-brera-3.2-jts-v6-260hp-q4-1568"
    },
@@ -272,9 +283,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 2,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 2"
   },
   {
    "id": "alfa-romeo-giulia-giulia-1600-super-98-hp-1965-e3-3eed4",
@@ -815,9 +827,11 @@
     "height": 1330,
     "wheelbase": 2610
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-10-6de26da2.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-10-6de26da2.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/aston-martin-dbs-4.0-286hp-24197"
    },
@@ -828,9 +842,10 @@
     "acceleration_0_100_s"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 10,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 10"
   },
   {
    "id": "aston-martin-dbs-dbs-superleggera-5-2-v12-72-2019-e11-aa9e7",
@@ -870,9 +885,11 @@
     "height": 1280,
     "wheelbase": 2805
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-11-993b9f75.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-11-993b9f75.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/aston-martin-dbs-superleggera-5.2-v12-725hp-automatic-33546"
    },
@@ -881,9 +898,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 11,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 11"
   },
   {
    "id": "aston-martin-dbs-dbs-superleggera-5-2-v12-72-2020-e11-31c53",
@@ -923,9 +941,11 @@
     "height": 1280,
     "wheelbase": 2805
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-11-993b9f75.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-11-993b9f75.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/aston-martin-dbs-superleggera-5.2-v12-725hp-automatic-33546"
    },
@@ -934,9 +954,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 11,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 11"
   },
   {
    "id": "aston-martin-dbs-dbs-superleggera-5-2-v12-72-2021-e11-56ca4",
@@ -976,9 +997,11 @@
     "height": 1280,
     "wheelbase": 2805
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-11-993b9f75.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-11-993b9f75.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/aston-martin-dbs-superleggera-5.2-v12-725hp-automatic-33546"
    },
@@ -987,9 +1010,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 11,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 11"
   },
   {
    "id": "aston-martin-dbs-dbs-superleggera-5-2-v12-72-2022-e11-8c6dd",
@@ -1029,9 +1053,11 @@
     "height": 1280,
     "wheelbase": 2805
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-11-993b9f75.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-11-993b9f75.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/aston-martin-dbs-superleggera-5.2-v12-725hp-automatic-33546"
    },
@@ -1040,9 +1066,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 11,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 11"
   },
   {
    "id": "aston-martin-dbs-dbs-superleggera-5-2-v12-72-2023-e11-f728d",
@@ -1082,9 +1109,11 @@
     "height": 1280,
     "wheelbase": 2805
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-11-993b9f75.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-11-993b9f75.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/aston-martin-dbs-superleggera-5.2-v12-725hp-automatic-33546"
    },
@@ -1093,9 +1122,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 11,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 11"
   },
   {
    "id": "aston-martin-vantage-v12-vantage-6-0-517-hp-2012-e13-89f78",
@@ -1191,9 +1221,11 @@
     "height": 1250,
     "wheelbase": 2600
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-15-a77acb43.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-15-a77acb43.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/aston-martin-v12-vantage-s-6.0-v12-573hp-sportshift-24302"
    },
@@ -1202,9 +1234,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 15,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 15"
   },
   {
    "id": "aston-martin-vantage-v12-vantage-5-2-v12-700-2022-e16-5ae05",
@@ -1244,9 +1277,11 @@
     "height": 1274,
     "wheelbase": 2705
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-16-d2cb1f99.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-16-d2cb1f99.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/aston-martin-v12-vantage-5.2-v12-700hp-automatic-45605"
    },
@@ -1255,9 +1290,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 16,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 16"
   },
   {
    "id": "aston-martin-vantage-v12-vantage-5-2-v12-700-2023-e16-7cc18",
@@ -1297,9 +1333,11 @@
     "height": 1274,
     "wheelbase": 2705
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-16-d2cb1f99.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-16-d2cb1f99.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/aston-martin-v12-vantage-5.2-v12-700hp-automatic-45605"
    },
@@ -1308,9 +1346,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 16,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 16"
   },
   {
    "id": "aston-martin-vantage-v12-vantage-5-2-v12-700-2025-e17-eccb1",
@@ -1350,9 +1389,11 @@
     "height": 1274,
     "wheelbase": 2705
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-17-989ed176.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-17-989ed176.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/aston-martin-v12-vantage-5.2-v12-700hp-automatic-45605"
    },
@@ -1361,9 +1402,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 17,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 17"
   },
   {
    "id": "audi-a1-a1-8x-1-6-tdi-105-hp-2010-e18-e43a3",
@@ -1403,9 +1445,11 @@
     "height": 1416,
     "wheelbase": 2469
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-18-d5ff3c4d.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-18-d5ff3c4d.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/audi-a1-8x-1.6-tdi-105hp-18968"
    },
@@ -1414,9 +1458,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 18,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 18"
   },
   {
    "id": "audi-a1-a1-citycarver-gb-25-tfsi-95-hp-2021-e19-f7ee8",
@@ -1456,9 +1501,11 @@
     "height": 1459,
     "wheelbase": 2566
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-19-87f073a0.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-19-87f073a0.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/audi-a1-citycarver-gb-25-tfsi-95hp-45573"
    },
@@ -1467,9 +1514,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 19,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 19"
   },
   {
    "id": "audi-a3-a3-8l-1-9-tdi-110-hp-1999-e20-77c46",
@@ -1509,9 +1557,11 @@
     "height": 1427,
     "wheelbase": 2513
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-20-93b9d152.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-20-93b9d152.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/audi-a3-8l-1.9-tdi-110hp-4243"
    },
@@ -1520,9 +1570,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 20,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 20"
   },
   {
    "id": "audi-a3-a3-sedan-8y-30-tdi-116-hp-2021-e21-f9372",
@@ -1898,9 +1949,11 @@
     "height": 1372,
     "wheelbase": 2751
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-25-c205ead5.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-25-c205ead5.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/audi-a5-coupe-8t3-2.0-tdi-170hp-4507"
    },
@@ -1909,9 +1962,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 25,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 25"
   },
   {
    "id": "audi-a5-a5-coupe-8t3-2-0-tdi-170-hp-2010-e25-9c2d1",
@@ -1951,9 +2005,11 @@
     "height": 1372,
     "wheelbase": 2751
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-25-c205ead5.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-25-c205ead5.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/audi-a5-coupe-8t3-2.0-tdi-170hp-4507"
    },
@@ -1962,9 +2018,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 25,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 25"
   },
   {
    "id": "audi-a5-a5-coupe-8t3-2-0-tdi-170-hp-2011-e25-d0315",
@@ -2004,9 +2061,11 @@
     "height": 1372,
     "wheelbase": 2751
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-25-c205ead5.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-25-c205ead5.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/audi-a5-coupe-8t3-2.0-tdi-170hp-4507"
    },
@@ -2015,9 +2074,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 25,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 25"
   },
   {
    "id": "audi-a6-a6-4b-c5-1-9-tdi-110-hp-1997-e27-3cb90",
@@ -2337,9 +2397,11 @@
     "height": 1420,
     "wheelbase": 2914
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-31-19618dbb.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-31-19618dbb.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/audi-a7-sportback-c7-3.0-tdi-v6-204hp-multitronic-19130"
    },
@@ -2348,9 +2410,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 31,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 31"
   },
   {
    "id": "audi-a8-a8-d3-4e-facelift-2007-2-8-fsi-e-v6-2008-e35-418db",
@@ -2390,9 +2453,11 @@
     "height": 1444,
     "wheelbase": 2944
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-35-a06691ae.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-35-a06691ae.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/audi-a8-d3-4e-facelift-2007-2.8-fsi-e-v6-210hp-multitronic-4810"
    },
@@ -2401,9 +2466,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 35,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 35"
   },
   {
    "id": "audi-a8-a8-d3-4e-facelift-2007-2-8-fsi-e-v6-2009-e35-a89b0",
@@ -2443,9 +2509,11 @@
     "height": 1444,
     "wheelbase": 2944
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-35-a06691ae.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-35-a06691ae.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/audi-a8-d3-4e-facelift-2007-2.8-fsi-e-v6-210hp-multitronic-4810"
    },
@@ -2454,9 +2522,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 35,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 35"
   },
   {
    "id": "audi-q3-q3-i-8u-facelift-2014-2-0-tdi-ultra-2014-e37-97b2c",
@@ -2885,9 +2954,11 @@
     "height": 1410,
     "wheelbase": 2500
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-50-510fc012.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-50-510fc012.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-02-e10-2002-tii-130hp-9590"
    },
@@ -2896,9 +2967,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 50,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 50"
   },
   {
    "id": "bmw-5-series-5-series-e60-lci-facelift-2007-2010-e52-3a457",
@@ -2938,9 +3010,11 @@
     "height": 1468,
     "wheelbase": 2888
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-52-15587294.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-52-15587294.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-5-series-e60-lci-facelift-2007-550i-v8-367hp-steptronic-28217"
    },
@@ -2949,9 +3023,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 52,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 52"
   },
   {
    "id": "bmw-5-series-5-series-sedan-long-g38-540li-3-2017-e53-029fe",
@@ -2991,9 +3066,11 @@
     "height": 1500,
     "wheelbase": 3108
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-53-f77bee9c.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-53-f77bee9c.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-5-series-sedan-long-g38-540li-340hp-steptronic-57030"
    },
@@ -3002,9 +3079,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 53,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 53"
   },
   {
    "id": "bmw-7-series-7-series-e65-730d-218-hp-steptr-2004-e54-d9942",
@@ -3044,9 +3122,11 @@
     "height": 1492,
     "wheelbase": 2990
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-54-a53e063e.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-54-a53e063e.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-7-series-e65-730d-218hp-steptronic-9707"
    },
@@ -3055,9 +3135,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 54,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 54"
   },
   {
    "id": "bmw-i3-i3-l01-22-kwh-170-hp-2017-e56-2a2e3",
@@ -3097,9 +3178,11 @@
     "height": 1578,
     "wheelbase": 2570
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-56-e9c68a22.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-56-e9c68a22.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-i3-l01-22-kwh-170hp-19682"
    },
@@ -3112,9 +3195,10 @@
     "transmission"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 56,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 56"
   },
   {
    "id": "bmw-i4-i4-g26-83-9-kwh-340-hp-edrive40-2022-e57-0327a",
@@ -3154,9 +3238,11 @@
     "height": 1448,
     "wheelbase": 2856
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-57-fda1b039.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-57-fda1b039.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-i4-g26-83.9-kwh-340hp-edrive40-43562"
    },
@@ -3168,9 +3254,10 @@
     "torque_nm"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 57,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 57"
   },
   {
    "id": "bmw-i7-i7-g70-105-7-kwh-544-hp-xdrive60-2023-e58-92c55",
@@ -3210,9 +3297,11 @@
     "height": 1544,
     "wheelbase": 3215
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-58-8639ba22.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-58-8639ba22.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-i7-g70-105.7-kwh-544hp-xdrive60-45709"
    },
@@ -3224,9 +3313,10 @@
     "torque_nm"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 58,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 58"
   },
   {
    "id": "bmw-ix-ix-i20-111-5-kwh-523-hp-xdrive50-2024-e59-e3835",
@@ -3266,9 +3356,11 @@
     "height": 1696,
     "wheelbase": 3000
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-59-a54d22da.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-59-a54d22da.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-ix-i20-111.5-kwh-523hp-xdrive50-43229"
    },
@@ -3280,9 +3372,10 @@
     "torque_nm"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 59,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 59"
   },
   {
    "id": "bmw-m2-m2-coupe-f87-3-0-370-hp-dct-2016-e60-05622",
@@ -3322,9 +3415,11 @@
     "height": 1410,
     "wheelbase": 2693
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-60-753d9c1d.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-60-753d9c1d.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-m2-coupe-f87-3.0-370hp-dct-22775"
    },
@@ -3333,9 +3428,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 60,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 60"
   },
   {
    "id": "bmw-m3-m3-coupe-e46-3-2i-24v-343-hp-2001-e62-8c40b",
@@ -3428,9 +3524,11 @@
     "height": 1392,
     "wheelbase": 2761
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-63-f5e21617.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-63-f5e21617.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-m3-convertible-e93-lci-facelift-2010-4.0-v8-420hp-9866"
    },
@@ -3439,9 +3537,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 63,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 63"
   },
   {
    "id": "bmw-m4-m4-f82-competition-3-0-450-hp-dct-2019-e65-5587b",
@@ -3593,9 +3692,11 @@
     "height": 1212,
     "wheelbase": 2880
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-68-a16453b6.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-68-a16453b6.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-m8-gran-coupe-concept-gte-4.0-v8-507hp-32340"
    },
@@ -3610,9 +3711,10 @@
     "drivetrain"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 68,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 68"
   },
   {
    "id": "bmw-z4-z4-e89-28i-245-hp-sdrive-2011-e80-52cda",
@@ -3880,9 +3982,11 @@
     "height": 1570,
     "wheelbase": 2700
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-86-90098601.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-86-90098601.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/byd-dolphin-60-kwh-204hp-bev-48450"
    },
@@ -3895,9 +3999,10 @@
     "weight_kg"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 86,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 86"
   },
   {
    "id": "byd-dolphin-dolphin-50-25-kwh-95-hp-bev-2024-e86-af0fc",
@@ -3937,9 +4042,11 @@
     "height": 1570,
     "wheelbase": 2700
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-86-90098601.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-86-90098601.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/byd-dolphin-50.25-kwh-95hp-bev-54195"
    },
@@ -3952,9 +4059,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 86,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 86"
   },
   {
    "id": "byd-dolphin-dolphin-50-25-kwh-95-hp-bev-2025-e86-e160f",
@@ -3994,9 +4102,11 @@
     "height": 1570,
     "wheelbase": 2700
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-86-90098601.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-86-90098601.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/byd-dolphin-50.25-kwh-95hp-bev-54195"
    },
@@ -4009,9 +4119,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 86,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 86"
   },
   {
    "id": "byd-seagull-seagull-i-38-88-kwh-75-hp-bev-2024-e87-4c245",
@@ -4051,9 +4162,11 @@
     "height": 1540,
     "wheelbase": 2500
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-87-8e90a998.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-87-8e90a998.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/byd-seagull-i-38.88-kwh-75hp-bev-48452"
    },
@@ -4068,9 +4181,10 @@
     "weight_kg"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 87,
-   "has_3d": true
+   "has_3d": true,
+   "photo_match": "manifest row 87"
   },
   {
    "id": "byd-seagull-seagull-i-38-88-kwh-75-hp-bev-2025-e87-a97fa",
@@ -4110,9 +4224,11 @@
     "height": 1540,
     "wheelbase": 2500
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-87-8e90a998.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-87-8e90a998.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/byd-seagull-i-38.88-kwh-75hp-bev-48452"
    },
@@ -4127,9 +4243,10 @@
     "weight_kg"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 87,
-   "has_3d": true
+   "has_3d": true,
+   "photo_match": "manifest row 87"
   },
   {
    "id": "cadillac-ct5-ct5-2-0-237-hp-automatic-2020-e89-52951",
@@ -4464,9 +4581,11 @@
     "height": 1695,
     "wheelbase": 2670
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-91-6726baea.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-91-6726baea.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chery-tiggo-7-ii-facelift-2022-chinese-market-plus-1.6-t-gdi-197hp-dct-48736"
    },
@@ -4478,9 +4597,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 91,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 91"
   },
   {
    "id": "chevrolet-bel-air-bel-air-4-3-v8-162-hp-1956-e92-90352",
@@ -5038,9 +5158,11 @@
     "height": 1750,
     "wheelbase": 2750
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-101-c3638565.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-101-c3638565.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-captiva-ii-facelift-2021-1.5-turbo-144hp-cvt-45377"
    },
@@ -5052,9 +5174,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 101,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 101"
   },
   {
    "id": "chevrolet-captiva-captiva-ii-facelift-2021-1-2022-e101-6e35d",
@@ -5094,9 +5217,11 @@
     "height": 1750,
     "wheelbase": 2750
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-101-c3638565.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-101-c3638565.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-captiva-ii-facelift-2021-1.5-turbo-144hp-cvt-45377"
    },
@@ -5108,9 +5233,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 101,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 101"
   },
   {
    "id": "chevrolet-captiva-captiva-ii-facelift-2021-1-2023-e101-8bf97",
@@ -5150,9 +5276,11 @@
     "height": 1750,
     "wheelbase": 2750
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-101-c3638565.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-101-c3638565.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-captiva-ii-facelift-2021-1.5-turbo-144hp-cvt-45377"
    },
@@ -5164,9 +5292,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 101,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 101"
   },
   {
    "id": "chevrolet-captiva-captiva-ii-facelift-2021-1-2024-e101-704f6",
@@ -5206,9 +5335,11 @@
     "height": 1750,
     "wheelbase": 2750
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-101-c3638565.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-101-c3638565.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-captiva-ii-facelift-2021-1.5-turbo-144hp-cvt-45377"
    },
@@ -5220,9 +5351,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 101,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 101"
   },
   {
    "id": "chevrolet-captiva-captiva-ii-facelift-2021-1-2025-e101-8cd99",
@@ -5262,9 +5394,11 @@
     "height": 1750,
     "wheelbase": 2750
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-101-c3638565.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-101-c3638565.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-captiva-ii-facelift-2021-1.5-turbo-144hp-cvt-45377"
    },
@@ -5276,9 +5410,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 101,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 101"
   },
   {
    "id": "chevrolet-captiva-captiva-ii-facelift-2021-1-2026-e101-0b3e7",
@@ -5318,9 +5453,11 @@
     "height": 1750,
     "wheelbase": 2750
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-101-c3638565.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-101-c3638565.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-captiva-ii-facelift-2021-1.5-turbo-144hp-cvt-45377"
    },
@@ -5332,9 +5469,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 101,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 101"
   },
   {
    "id": "chevrolet-chevelle-chevelle-ii-sport-coupe-f-1969-e102-4e71e",
@@ -5374,9 +5512,11 @@
     "height": 1336,
     "wheelbase": 2845
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-102-c1931e50.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-102-c1931e50.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-chevelle-ii-sport-coupe-facelift-1969-ss-454-7.4-turbo-jet-v8-360hp-57538"
    },
@@ -5388,9 +5528,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 102,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 102"
   },
   {
    "id": "chevrolet-chevelle-chevelle-ii-sport-coupe-f-1970-e102-8837a",
@@ -5430,9 +5571,11 @@
     "height": 1336,
     "wheelbase": 2845
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-102-c1931e50.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-102-c1931e50.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-chevelle-ii-sport-coupe-facelift-1969-ss-454-7.4-turbo-jet-v8-360hp-57538"
    },
@@ -5444,9 +5587,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 102,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 102"
   },
   {
    "id": "chevrolet-colorado-colorado-ii-crew-cab-long-2017-e103-d0f9c",
@@ -5486,9 +5630,11 @@
     "height": 1793,
     "wheelbase": 3569
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-103-0453ed4e.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-103-0453ed4e.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-colorado-ii-crew-cab-long-box-3.6-v6-308hp-automatic-36062"
    },
@@ -5500,9 +5646,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 103,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 103"
   },
   {
    "id": "chevrolet-corvette-corvette-coupe-c6-z06-7-0-2005-e104-579fb",
@@ -5710,9 +5857,11 @@
     "height": 1243,
     "wheelbase": 2711
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-107-5a687f9d.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-107-5a687f9d.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-corvette-convertible-c7-stingray-6.2-v8-466hp-automatic-23515"
    },
@@ -5721,9 +5870,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 107,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 107"
   },
   {
    "id": "chevrolet-corvette-corvette-coupe-c7-grand-s-2017-e108-19f24",
@@ -5763,9 +5913,11 @@
     "height": 1239,
     "wheelbase": 2710
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-108-4cd42374.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-108-4cd42374.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-corvette-coupe-c7-grand-sport-6.2-v8-466hp-27348"
    },
@@ -5774,9 +5926,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 108,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 108"
   },
   {
    "id": "chevrolet-corvette-corvette-coupe-c7-grand-s-2018-e108-99cd8",
@@ -5816,9 +5969,11 @@
     "height": 1239,
     "wheelbase": 2710
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-108-4cd42374.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-108-4cd42374.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-corvette-coupe-c7-grand-sport-6.2-v8-466hp-27348"
    },
@@ -5827,9 +5982,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 108,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 108"
   },
   {
    "id": "chevrolet-corvette-corvette-coupe-c7-grand-s-2019-e108-c0bad",
@@ -5869,9 +6025,11 @@
     "height": 1239,
     "wheelbase": 2710
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-108-4cd42374.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-108-4cd42374.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-corvette-coupe-c7-grand-sport-6.2-v8-466hp-27348"
    },
@@ -5880,9 +6038,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 108,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 108"
   },
   {
    "id": "chevrolet-equinox-equinox-iii-535t-180-hp-ds-2018-e109-656d2",
@@ -5922,9 +6081,11 @@
     "height": 1684,
     "wheelbase": 2725
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-109-c1c25ce1.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-109-c1c25ce1.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-equinox-iii-535t-180hp-dss-36438"
    },
@@ -5933,9 +6094,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 109,
-   "has_3d": true
+   "has_3d": true,
+   "photo_match": "manifest row 109"
   },
   {
    "id": "chevrolet-equinox-equinox-iii-535t-180-hp-ds-2019-e109-c2c31",
@@ -5975,9 +6137,11 @@
     "height": 1684,
     "wheelbase": 2725
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-109-c1c25ce1.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-109-c1c25ce1.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-equinox-iii-535t-180hp-dss-36438"
    },
@@ -5986,9 +6150,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 109,
-   "has_3d": true
+   "has_3d": true,
+   "photo_match": "manifest row 109"
   },
   {
    "id": "chevrolet-equinox-equinox-iii-535t-180-hp-ds-2020-e109-79ac6",
@@ -6028,9 +6193,11 @@
     "height": 1684,
     "wheelbase": 2725
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-109-c1c25ce1.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-109-c1c25ce1.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-equinox-iii-535t-180hp-dss-36438"
    },
@@ -6039,9 +6206,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 109,
-   "has_3d": true
+   "has_3d": true,
+   "photo_match": "manifest row 109"
   },
   {
    "id": "chevrolet-equinox-equinox-iii-535t-180-hp-ds-2021-e109-2bbfc",
@@ -6081,9 +6249,11 @@
     "height": 1684,
     "wheelbase": 2725
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-109-c1c25ce1.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-109-c1c25ce1.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-equinox-iii-535t-180hp-dss-36438"
    },
@@ -6092,9 +6262,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 109,
-   "has_3d": true
+   "has_3d": true,
+   "photo_match": "manifest row 109"
   },
   {
    "id": "chevrolet-impala-impala-ix-3-5-v6-212-hp-aut-2009-e110-72b6a",
@@ -6192,9 +6363,11 @@
     "height": 1433,
     "wheelbase": 2718
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-111-4f9cbffd.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-111-4f9cbffd.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-malibu-v-2.4i-16v-150hp-automatic-14547"
    },
@@ -6206,9 +6379,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 111,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 111"
   },
   {
    "id": "chevrolet-malibu-malibu-xl-facelift-2019-535-2019-e112-ad191",
@@ -6248,9 +6422,11 @@
     "height": 1472,
     "wheelbase": 2829
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-112-2f1e62da.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-112-2f1e62da.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-malibu-xl-facelift-2019-535t-165hp-cvt-36454"
    },
@@ -6259,9 +6435,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 112,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 112"
   },
   {
    "id": "chevrolet-malibu-malibu-xl-facelift-2019-535-2020-e112-c6c27",
@@ -6301,9 +6478,11 @@
     "height": 1472,
     "wheelbase": 2829
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-112-2f1e62da.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-112-2f1e62da.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-malibu-xl-facelift-2019-535t-165hp-cvt-36454"
    },
@@ -6312,9 +6491,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 112,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 112"
   },
   {
    "id": "chevrolet-malibu-malibu-xl-facelift-2019-535-2021-e112-1cc64",
@@ -6354,9 +6534,11 @@
     "height": 1472,
     "wheelbase": 2829
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-112-2f1e62da.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-112-2f1e62da.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-malibu-xl-facelift-2019-535t-165hp-cvt-36454"
    },
@@ -6365,9 +6547,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 112,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 112"
   },
   {
    "id": "chevrolet-malibu-malibu-xl-facelift-2019-535-2022-e112-70770",
@@ -6407,9 +6590,11 @@
     "height": 1472,
     "wheelbase": 2829
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-112-2f1e62da.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-112-2f1e62da.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-malibu-xl-facelift-2019-535t-165hp-cvt-36454"
    },
@@ -6418,9 +6603,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 112,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 112"
   },
   {
    "id": "chevrolet-malibu-malibu-xl-facelift-2019-535-2023-e112-e44fc",
@@ -6460,9 +6646,11 @@
     "height": 1472,
     "wheelbase": 2829
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-112-2f1e62da.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-112-2f1e62da.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-malibu-xl-facelift-2019-535t-165hp-cvt-36454"
    },
@@ -6471,9 +6659,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 112,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 112"
   },
   {
    "id": "chevrolet-onix-onix-ii-plus-1-2-90-hp-2024-e117-95459",
@@ -6513,9 +6702,11 @@
     "height": 1474,
     "wheelbase": 2600
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-117-b80df8fb.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-117-b80df8fb.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-onix-ii-plus-1.2-90hp-48830"
    },
@@ -6527,9 +6718,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 117,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 117"
   },
   {
    "id": "chevrolet-silverado-silverado-1500-ii-crew-c-2010-e118-8991f",
@@ -6628,9 +6820,11 @@
     "height": 1914,
     "wheelbase": 3987
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-119-e2dc24c9.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-119-e2dc24c9.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-silverado-1500-iv-crew-cab-standard-box-5.3-ecotec3-v8-355hp-automatic-35486"
    },
@@ -6642,9 +6836,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 119,
-   "has_3d": true
+   "has_3d": true,
+   "photo_match": "manifest row 119"
   },
   {
    "id": "chevrolet-suburban-suburban-c-k-5-7l-v8-160-1989-e120-c97c8",
@@ -6684,9 +6879,11 @@
     "height": 1933,
     "wheelbase": 3289
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-120-8ffce1a0.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-120-8ffce1a0.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-suburban-c-k-5.7l-v8-160hp-14645"
    },
@@ -6702,9 +6899,10 @@
     "drivetrain"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 120,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 120"
   },
   {
    "id": "chevrolet-suburban-suburban-gmt400-5-7-i-v8-1999-e121-dd8d0",
@@ -6744,9 +6942,11 @@
     "height": 1783,
     "wheelbase": 3340
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-121-d19c27cc.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-121-d19c27cc.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-suburban-gmt400-5.7-i-v8-250hp-14637"
    },
@@ -6758,9 +6958,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 121,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 121"
   },
   {
    "id": "chevrolet-tahoe-tahoe-gmt820-6-0-i-v8-305-hp-2007-e123-1d41d",
@@ -6800,9 +7001,11 @@
     "height": 1885,
     "wheelbase": 2946
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-123-e04fbaec.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-123-e04fbaec.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-tahoe-gmt820-6.0-i-v8-305hp-14331"
    },
@@ -6813,9 +7016,10 @@
     "acceleration_0_100_s"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 123,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 123"
   },
   {
    "id": "chevrolet-tahoe-tahoe-gmtt1uc-3-0d-277-hp-au-2021-e124-dc9b3",
@@ -6855,9 +7059,11 @@
     "height": 1925,
     "wheelbase": 3071
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-124-2d208476.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-124-2d208476.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-tahoe-gmtt1uc-3.0d-277hp-automatic-39002"
    },
@@ -6869,9 +7075,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 124,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 124"
   },
   {
    "id": "chevrolet-traverse-traverse-i-3-6-v6-288-hp-2009-e125-e3885",
@@ -6970,9 +7177,11 @@
     "height": 1674,
     "wheelbase": 2555
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-127-de01e346.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-127-de01e346.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-trax-i-1.7d-130hp-17822"
    },
@@ -6981,9 +7190,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 127,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 127"
   },
   {
    "id": "chevrolet-trax-trax-i-facelift-2017-1-4-140-2021-e128-8abab",
@@ -7023,9 +7233,11 @@
     "height": 1646,
     "wheelbase": 2555
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-128-af360d7f.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-128-af360d7f.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/chevrolet-trax-i-facelift-2017-1.4-140hp-automatic-32264"
    },
@@ -7034,9 +7246,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 128,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 128"
   },
   {
    "id": "citroen-c1-c1-i-3-door-1-4-hdi-54-hp-2005-e130-00895",
@@ -7076,9 +7289,11 @@
     "height": 1470,
     "wheelbase": 2340
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-130-0684e9b8.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-130-0684e9b8.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/citroen-c1-i-phase-i-2005-3-door-1.4-hdi-54hp-27399"
    },
@@ -7087,9 +7302,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 130,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 130"
   },
   {
    "id": "citroen-c3-c3-ii-facelift-2013-1-6-vti-120-h-2015-e131-7d1ee",
@@ -7129,9 +7345,11 @@
     "height": 1538,
     "wheelbase": 2466
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-131-ce5b0597.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-131-ce5b0597.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/citroen-c3-ii-phase-ii-2013-1.6-vti-120hp-automatic-27461"
    },
@@ -7140,9 +7358,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 131,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 131"
   },
   {
    "id": "citroen-c3-c3-india-and-latin-america-1-2-pu-2025-e132-89b38",
@@ -7241,9 +7460,11 @@
     "height": 1456,
     "wheelbase": 2608
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-133-e5e80141.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-133-e5e80141.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/citroen-c4-i-coupe-phase-i-2004-vts-2.0i-16v-177hp-15174"
    },
@@ -7252,9 +7473,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 133,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 133"
   },
   {
    "id": "citroen-c4-c4-l-sedan-facelift-2016-1-6-hdi-2018-e134-da195",
@@ -7294,9 +7516,11 @@
     "height": 1513,
     "wheelbase": 2708
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-134-9909e9b7.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-134-9909e9b7.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/citroen-c4-l-sedan-phase-ii-2016-1.6-hdi-114hp-27857"
    },
@@ -7305,9 +7529,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 134,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 134"
   },
   {
    "id": "citroen-c5-aircross-c5-aircross-i-1-8-380thp-2017-e135-95092",
@@ -7406,9 +7631,11 @@
     "height": 1543,
     "wheelbase": 2766
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-137-82d1edf7.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-137-82d1edf7.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/cupra-born-facelift-2026-vz-84-kwh-326hp-electric-56837"
    },
@@ -7420,9 +7647,10 @@
     "torque_nm"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 137,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 137"
   },
   {
    "id": "dacia-duster-duster-ii-facelift-2021-1-5-blu-2021-e140-d76ce",
@@ -7462,9 +7690,11 @@
     "height": 1693,
     "wheelbase": 2673
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-140-cd33dc4f.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-140-cd33dc4f.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/dacia-duster-ii-facelift-2021-1.5-blue-dci-116hp-44417"
    },
@@ -7475,9 +7705,10 @@
     "acceleration_0_100_s"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 140,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 140"
   },
   {
    "id": "dodge-challenger-challenger-r-t-6-3-v8-300-h-1970-e143-b24ff",
@@ -7637,9 +7868,11 @@
     "height": 1460,
     "wheelbase": 2950
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-145-9b282be1.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-145-9b282be1.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/dodge-challenger-iii-facelift-2014-sxt-3.6-pentastar-v6-305hp-automatic-32891"
    },
@@ -7651,9 +7884,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 145,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 145"
   },
   {
    "id": "dodge-challenger-challenger-iii-facelift-201-2019-e145-83c16",
@@ -7693,9 +7927,11 @@
     "height": 1460,
     "wheelbase": 2950
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-145-9b282be1.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-145-9b282be1.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/dodge-challenger-iii-facelift-2014-sxt-3.6-pentastar-v6-305hp-automatic-32891"
    },
@@ -7707,9 +7943,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 145,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 145"
   },
   {
    "id": "dodge-challenger-challenger-iii-facelift-201-2020-e145-1ab3b",
@@ -7749,9 +7986,11 @@
     "height": 1460,
     "wheelbase": 2950
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-145-9b282be1.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-145-9b282be1.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/dodge-challenger-iii-facelift-2014-sxt-3.6-pentastar-v6-305hp-automatic-32891"
    },
@@ -7763,9 +8002,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 145,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 145"
   },
   {
    "id": "dodge-charger-charger-vi-lx-str8-6-1-432-hp-2009-e147-d8150",
@@ -8212,9 +8452,11 @@
     "height": 1801,
     "wheelbase": 3043
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-150-4a881b12.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-150-4a881b12.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/dodge-durango-iii-wd-facelift-2014-3.6-v6-293hp-awd-36203"
    },
@@ -8226,9 +8468,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 150,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 150"
   },
   {
    "id": "dodge-viper-viper-sr-ii-coupe-gts-8-0-v10-45-1999-e151-659e1",
@@ -8327,9 +8570,11 @@
     "height": 1246,
     "wheelbase": 2510
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-152-12c2e670.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-152-12c2e670.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/dodge-viper-vx-srt-8.4i-v10-20v-649hp-3024"
    },
@@ -8338,9 +8583,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 152,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 152"
   },
   {
    "id": "ferrari-458-italia-458-italia-4-5-v8-570-hp-2011-e154-e9d25",
@@ -8492,9 +8738,11 @@
     "height": 1276,
     "wheelbase": 2720
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-156-63963400.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-156-63963400.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ferrari-812-superfast-6.5-v12-800hp-dct-29728"
    },
@@ -8503,9 +8751,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 156,
-   "has_3d": true
+   "has_3d": true,
+   "photo_match": "manifest row 156"
   },
   {
    "id": "ferrari-812-superfast-812-superfast-6-5-v12-2018-e156-44f6a",
@@ -8545,9 +8794,11 @@
     "height": 1276,
     "wheelbase": 2720
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-156-63963400.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-156-63963400.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ferrari-812-superfast-6.5-v12-800hp-dct-29728"
    },
@@ -8556,9 +8807,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 156,
-   "has_3d": true
+   "has_3d": true,
+   "photo_match": "manifest row 156"
   },
   {
    "id": "ferrari-f40-f40-2-9-i-v8-32v-478-hp-1987-e157-33381",
@@ -8878,9 +9130,11 @@
     "height": 1480,
     "wheelbase": 2460
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-165-7ccce634.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-165-7ccce634.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/fiat-punto-classic-5d-1.2-60hp-6981"
    },
@@ -8889,9 +9143,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 165,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 165"
   },
   {
    "id": "fiat-uno-uno-1-9-d-60-hp-2001-e166-07e86",
@@ -8931,9 +9186,11 @@
     "height": 1420,
     "wheelbase": 2360
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-166-3a782145.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-166-3a782145.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/fiat-uno-1.9-d-60hp-7251"
    },
@@ -8942,9 +9199,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 166,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 166"
   },
   {
    "id": "ford-bronco-bronco-vi-two-door-2-3-ecoboost-2021-e167-5e944",
@@ -9335,9 +9593,11 @@
     "height": 1837,
     "wheelbase": 2850
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-171-9ff35eea.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-171-9ff35eea.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ford-everest-ii-u375-ua-facelift-2018-2.0-214hp-automatic-34041"
    },
@@ -9349,9 +9609,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 171,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 171"
   },
   {
    "id": "ford-everest-everest-iii-u704-2-0d-bi-turbo-2023-e172-6e4f1",
@@ -9391,9 +9652,11 @@
     "height": 1842,
     "wheelbase": 2900
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-172-96f4333c.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-172-96f4333c.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ford-everest-iii-u704-2.0d-bi-turbo-209hp-automatic-47164"
    },
@@ -9405,9 +9668,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 172,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 172"
   },
   {
    "id": "ford-expedition-expedition-iv-max-u553-3-5-e-2020-e175-ac95c",
@@ -9447,9 +9711,11 @@
     "height": 1941,
     "wheelbase": 3343
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-175-f07e2778.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-175-f07e2778.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ford-expedition-iv-max-u553-3.5-ecoboost-v6-375hp-automatic-32322"
    },
@@ -9461,9 +9727,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 175,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 175"
   },
   {
    "id": "ford-expedition-expedition-iv-max-u553-3-5-e-2021-e175-386b7",
@@ -9503,9 +9770,11 @@
     "height": 1941,
     "wheelbase": 3343
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-175-f07e2778.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-175-f07e2778.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ford-expedition-iv-max-u553-3.5-ecoboost-v6-375hp-automatic-32322"
    },
@@ -9517,9 +9786,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 175,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 175"
   },
   {
    "id": "ford-explorer-explorer-ii-4-9-xl-4wd-213-hp-2002-e176-70bfb",
@@ -9559,9 +9829,11 @@
     "height": 1800,
     "wheelbase": 2830
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-176-6398eb5c.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-176-6398eb5c.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ford-explorer-ii-4.9-xl-4wd-213hp-7875"
    },
@@ -9572,9 +9844,10 @@
     "acceleration_0_100_s"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 176,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 176"
   },
   {
    "id": "ford-fiesta-fiesta-vii-sedan-mk7-facelift-20-2014-e177-80587",
@@ -9783,9 +10056,11 @@
     "height": 1503,
     "wheelbase": 2488
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-180-6a4cc1a0.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-180-6a4cc1a0.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ford-fusion-i-1.4-tdci-68hp-automatic-29228"
    },
@@ -9794,9 +10069,10 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 180,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 180"
   },
   {
    "id": "ford-fusion-fusion-usa-2-3-i-16v-162-hp-2009-e181-77639",
@@ -9836,9 +10112,11 @@
     "height": 1417,
     "wheelbase": 2728
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-181-a886ec87.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-181-a886ec87.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ford-fusion-usa-2.3-i-16v-162hp-7771"
    },
@@ -9849,9 +10127,10 @@
     "acceleration_0_100_s"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 181,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 181"
   },
   {
    "id": "ford-gt-gt-5-4-i-v8-32v-507-hp-2005-e182-8e843",
@@ -10062,9 +10341,11 @@
     "height": 1710,
     "wheelbase": 2690
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-186-c12e38f6.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-186-c12e38f6.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ford-kuga-i-facelift-2010-2.0-duratorq-tdci-140hp-dpf-18051"
    },
@@ -10075,9 +10356,10 @@
     "torque_nm"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 186,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 186"
   },
   {
    "id": "ford-mustang-mustang-i-hardtop-facelift-1966-1966-e187-572ad",
@@ -10471,9 +10753,11 @@
     "height": 1345,
     "wheelbase": 2446
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-189-919b9be3.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-189-919b9be3.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ford-puma-coupe-ect-1.7-16v-125hp-8010"
    },
@@ -10482,9 +10766,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 189,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 189"
   },
   {
    "id": "ford-puma-puma-st-1-5-ecoboost-200-hp-2021-e190-e6082",
@@ -10524,9 +10809,11 @@
     "height": 1520,
     "wheelbase": 2588
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-190-d001fb00.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-190-d001fb00.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/ford-puma-st-1.5-ecoboost-200hp-41462"
    },
@@ -10535,9 +10822,10 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 190,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 190"
   },
   {
    "id": "ford-ranger-ranger-iv-single-cab-2-0-ecoblue-2023-e191-2169d",
@@ -10753,9 +11041,11 @@
     "height": 1844,
     "wheelbase": 3021
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-195-190e7caf.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-195-190e7caf.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/gmc-acadia-i-facelift-2013-denali-3.6-v6-288hp-automatic-30776"
    },
@@ -10767,9 +11057,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 195,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 195"
   },
   {
    "id": "gmc-acadia-acadia-i-facelift-2013-denali-3-6-2014-e195-85ba5",
@@ -10809,9 +11100,11 @@
     "height": 1844,
     "wheelbase": 3021
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-195-190e7caf.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-195-190e7caf.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/gmc-acadia-i-facelift-2013-denali-3.6-v6-288hp-automatic-30776"
    },
@@ -10823,9 +11116,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 195,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 195"
   },
   {
    "id": "gmc-acadia-acadia-i-facelift-2013-denali-3-6-2015-e195-badb0",
@@ -10865,9 +11159,11 @@
     "height": 1844,
     "wheelbase": 3021
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-195-190e7caf.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-195-190e7caf.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/gmc-acadia-i-facelift-2013-denali-3.6-v6-288hp-automatic-30776"
    },
@@ -10879,9 +11175,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 195,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 195"
   },
   {
    "id": "gmc-acadia-acadia-i-facelift-2013-denali-3-6-2016-e195-c5a7a",
@@ -10921,9 +11218,11 @@
     "height": 1844,
     "wheelbase": 3021
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-195-190e7caf.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-195-190e7caf.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/gmc-acadia-i-facelift-2013-denali-3.6-v6-288hp-automatic-30776"
    },
@@ -10935,9 +11234,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 195,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 195"
   },
   {
    "id": "gmc-hummer-ev-hummer-ev-pickup-246-8-kwh-100-2022-e196-f6e65",
@@ -10977,9 +11277,11 @@
     "height": 2009,
     "wheelbase": 3445
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-196-6ef49430.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-196-6ef49430.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/gmc-hummer-ev-pickup-246.8-kwh-1000hp-e4wd-52303"
    },
@@ -10992,9 +11294,10 @@
     "acceleration_0_100_s"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 196,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 196"
   },
   {
    "id": "gmc-hummer-ev-hummer-ev-pickup-246-8-kwh-100-2023-e196-3cae3",
@@ -11034,9 +11337,11 @@
     "height": 2009,
     "wheelbase": 3445
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-196-6ef49430.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-196-6ef49430.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/gmc-hummer-ev-pickup-246.8-kwh-1000hp-e4wd-52303"
    },
@@ -11049,9 +11354,10 @@
     "acceleration_0_100_s"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 196,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 196"
   },
   {
    "id": "gmc-hummer-ev-hummer-ev-pickup-246-8-kwh-100-2024-e196-3c080",
@@ -11091,9 +11397,11 @@
     "height": 2009,
     "wheelbase": 3445
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-196-6ef49430.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-196-6ef49430.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/gmc-hummer-ev-pickup-246.8-kwh-1000hp-e4wd-52303"
    },
@@ -11106,9 +11414,10 @@
     "acceleration_0_100_s"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 196,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 196"
   },
   {
    "id": "gmc-sierra-sierra-1500-ii-gmt800-4-3i-v6-c15-2003-e198-05b5e",
@@ -11325,9 +11634,11 @@
     "height": 1921,
     "wheelbase": 3745
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13p2-199-734d16bb.jpg",
+   "photo_state": "owner-supplied",
+   "photos": [
+    "/cars/car-b13p2-199-734d16bb.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/gmc-sierra-1500-v-gmtt1xx-facelift-2022-double-cab-5.3-v8-355hp-automatic-47511"
    },
@@ -11339,9 +11650,10 @@
     "top_speed_kmh"
    ],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 199,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "manifest row 199"
   },
   {
    "id": "gmc-yukon-yukon-xl-iii-gmt900-6-0-vvt-v8-16v-2009-e200-f5bd9",
@@ -16522,6 +16834,1394 @@
    "catalogue_eligible": true,
    "list_entry": null,
    "has_3d": false
+  },
+  {
+   "id": "alfa-romeo-giulietta-1961-e5-photo",
+   "make": "Alfa Romeo",
+   "model": "Giulietta",
+   "trim": null,
+   "year": 1961,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-5-cd200e63.jpg",
+   "photos": [
+    "/cars/car-b13p2-5-cd200e63.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 5",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 5,
+   "has_3d": false
+  },
+  {
+   "id": "alfa-romeo-tonale-2023-e7-photo",
+   "make": "Alfa Romeo",
+   "model": "Tonale",
+   "trim": null,
+   "year": 2023,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-7-d9fe017e.jpg",
+   "photos": [
+    "/cars/car-b13p2-7-d9fe017e.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 7",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 7,
+   "has_3d": false
+  },
+  {
+   "id": "audi-a5-2021-e26-photo",
+   "make": "Audi",
+   "model": "A5",
+   "trim": null,
+   "year": 2021,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-26-a1df49a4.jpg",
+   "photos": [
+    "/cars/car-b13p2-26-a1df49a4.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 26",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 26,
+   "has_3d": false
+  },
+  {
+   "id": "audi-a7-2017-e32-photo",
+   "make": "Audi",
+   "model": "A7",
+   "trim": null,
+   "year": 2017,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-32-b6a3e63b.jpg",
+   "photos": [
+    "/cars/car-b13p2-32-b6a3e63b.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 32",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 32,
+   "has_3d": false
+  },
+  {
+   "id": "audi-a8-1994-e33-photo",
+   "make": "Audi",
+   "model": "A8",
+   "trim": null,
+   "year": 1994,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-33-7c1caf23.jpg",
+   "photos": [
+    "/cars/car-b13p2-33-7c1caf23.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 33",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 33,
+   "has_3d": false
+  },
+  {
+   "id": "audi-a8-2002-e34-photo",
+   "make": "Audi",
+   "model": "A8",
+   "trim": null,
+   "year": 2002,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-34-53f1d866.jpg",
+   "photos": [
+    "/cars/car-b13p2-34-53f1d866.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 34",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 34,
+   "has_3d": false
+  },
+  {
+   "id": "bmw-2002-2002-e51-photo",
+   "make": "BMW",
+   "model": "2002",
+   "trim": null,
+   "year": 2002,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-51-9a5b8bd7.jpg",
+   "photos": [
+    "/cars/car-b13p2-51-9a5b8bd7.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 51",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 51,
+   "has_3d": false
+  },
+  {
+   "id": "bmw-7-series-2022-e55-photo",
+   "make": "BMW",
+   "model": "7 Series",
+   "trim": null,
+   "year": 2022,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-55-5b68db35.jpg",
+   "photos": [
+    "/cars/car-b13p2-55-5b68db35.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 55",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 55,
+   "has_3d": false
+  },
+  {
+   "id": "bmw-m2-2023-e61-photo",
+   "make": "BMW",
+   "model": "M2",
+   "trim": null,
+   "year": 2023,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-61-82d7f139.jpg",
+   "photos": [
+    "/cars/car-b13p2-61-82d7f139.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 61",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 61,
+   "has_3d": false
+  },
+  {
+   "id": "bmw-m5-2018-e67-photo",
+   "make": "BMW",
+   "model": "M5",
+   "trim": null,
+   "year": 2018,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-67-da5d4734.jpg",
+   "photos": [
+    "/cars/car-b13p2-67-da5d4734.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 67",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 67,
+   "has_3d": false
+  },
+  {
+   "id": "bmw-x3-2024-e70-photo",
+   "make": "BMW",
+   "model": "X3",
+   "trim": null,
+   "year": 2024,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-70-a06fd07b.jpg",
+   "photos": [
+    "/cars/car-b13p2-70-a06fd07b.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 70",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 70,
+   "has_3d": false
+  },
+  {
+   "id": "bmw-x5-2020-e72-photo",
+   "make": "BMW",
+   "model": "X5",
+   "trim": null,
+   "year": 2020,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-72-637b6c25.jpg",
+   "photos": [
+    "/cars/car-b13p2-72-637b6c25.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 72",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 72,
+   "has_3d": false
+  },
+  {
+   "id": "bmw-x5-2020-e73-photo",
+   "make": "BMW",
+   "model": "X5",
+   "trim": null,
+   "year": 2020,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-73-f4c7a443.jpg",
+   "photos": [
+    "/cars/car-b13p2-73-f4c7a443.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 73",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 73,
+   "has_3d": true
+  },
+  {
+   "id": "bmw-x6-2020-e76-photo",
+   "make": "BMW",
+   "model": "X6",
+   "trim": null,
+   "year": 2020,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-76-59b687eb.jpg",
+   "photos": [
+    "/cars/car-b13p2-76-59b687eb.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 76",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 76,
+   "has_3d": true
+  },
+  {
+   "id": "bmw-xm-2022-e79-photo",
+   "make": "BMW",
+   "model": "XM",
+   "trim": null,
+   "year": 2022,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-79-20ed3e96.jpg",
+   "photos": [
+    "/cars/car-b13p2-79-20ed3e96.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 79",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 79,
+   "has_3d": false
+  },
+  {
+   "id": "chevrolet-monte-carlo-1987-e113-photo",
+   "make": "Chevrolet",
+   "model": "Monte Carlo",
+   "trim": null,
+   "year": 1987,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-113-0292e165.jpg",
+   "photos": [
+    "/cars/car-b13p2-113-0292e165.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 113",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 113,
+   "has_3d": false
+  },
+  {
+   "id": "chevrolet-monte-carlo-1993-e114-photo",
+   "make": "Chevrolet",
+   "model": "Monte Carlo",
+   "trim": null,
+   "year": 1993,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-114-224c0848.jpg",
+   "photos": [
+    "/cars/car-b13p2-114-224c0848.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 114",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 114,
+   "has_3d": false
+  },
+  {
+   "id": "chevrolet-nova-1966-e115-photo",
+   "make": "Chevrolet",
+   "model": "Nova",
+   "trim": null,
+   "year": 1966,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-115-fe7d367b.jpg",
+   "photos": [
+    "/cars/car-b13p2-115-fe7d367b.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 115",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 115,
+   "has_3d": false
+  },
+  {
+   "id": "chevrolet-onix-2012-e116-photo",
+   "make": "Chevrolet",
+   "model": "Onix",
+   "trim": null,
+   "year": 2012,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-116-fa6b4a94.jpg",
+   "photos": [
+    "/cars/car-b13p2-116-fa6b4a94.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 116",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 116,
+   "has_3d": true
+  },
+  {
+   "id": "chevrolet-suburban-2015-e122-photo",
+   "make": "Chevrolet",
+   "model": "Suburban",
+   "trim": null,
+   "year": 2015,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-122-48cbc7e4.jpg",
+   "photos": [
+    "/cars/car-b13p2-122-48cbc7e4.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 122",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 122,
+   "has_3d": false
+  },
+  {
+   "id": "chevrolet-traverse-2023-e126-photo",
+   "make": "Chevrolet",
+   "model": "Traverse",
+   "trim": null,
+   "year": 2023,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-126-1a92aab5.jpg",
+   "photos": [
+    "/cars/car-b13p2-126-1a92aab5.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 126",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 126,
+   "has_3d": false
+  },
+  {
+   "id": "citroen-2cv-2026-e129-photo",
+   "make": "Citroen",
+   "model": "2CV",
+   "trim": null,
+   "year": 2026,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-129-86d59ec3.jpg",
+   "photos": [
+    "/cars/car-b13p2-129-86d59ec3.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 129",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 129,
+   "has_3d": false
+  },
+  {
+   "id": "cupra-formentor-2025-e138-photo",
+   "make": "Cupra",
+   "model": "Formentor",
+   "trim": null,
+   "year": 2025,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-138-dbb0430a.jpg",
+   "photos": [
+    "/cars/car-b13p2-138-dbb0430a.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 138",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 138,
+   "has_3d": true
+  },
+  {
+   "id": "dacia-sandero-2018-e142-photo",
+   "make": "Dacia",
+   "model": "Sandero",
+   "trim": null,
+   "year": 2018,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-142-280b7075.jpg",
+   "photos": [
+    "/cars/car-b13p2-142-280b7075.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 142",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 142,
+   "has_3d": false
+  },
+  {
+   "id": "ferrari-296-gtb-2022-e153-photo",
+   "make": "Ferrari",
+   "model": "296 GTB",
+   "trim": null,
+   "year": 2022,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-153-026721fa.jpg",
+   "photos": [
+    "/cars/car-b13p2-153-026721fa.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 153",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 153,
+   "has_3d": true
+  },
+  {
+   "id": "ferrari-f8-tributo-2020-e158-photo",
+   "make": "Ferrari",
+   "model": "F8 Tributo",
+   "trim": null,
+   "year": 2020,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-158-b948d416.jpg",
+   "photos": [
+    "/cars/car-b13p2-158-b948d416.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 158",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 158,
+   "has_3d": true
+  },
+  {
+   "id": "ferrari-purosangue-2022-e160-photo",
+   "make": "Ferrari",
+   "model": "Purosangue",
+   "trim": null,
+   "year": 2022,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-160-0fa491db.jpg",
+   "photos": [
+    "/cars/car-b13p2-160-0fa491db.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 160",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 160,
+   "has_3d": false
+  },
+  {
+   "id": "ferrari-testarossa-2026-e164-photo",
+   "make": "Ferrari",
+   "model": "Testarossa",
+   "trim": null,
+   "year": 2026,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-164-85a0a6a1.jpg",
+   "photos": [
+    "/cars/car-b13p2-164-85a0a6a1.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 164",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 164,
+   "has_3d": true
+  },
+  {
+   "id": "ford-expedition-2013-e174-photo",
+   "make": "Ford",
+   "model": "Expedition",
+   "trim": null,
+   "year": 2013,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-174-e506efe8.jpg",
+   "photos": [
+    "/cars/car-b13p2-174-e506efe8.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 174",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 174,
+   "has_3d": false
+  },
+  {
+   "id": "ford-gt40-1964-e184-photo",
+   "make": "Ford",
+   "model": "GT40",
+   "trim": null,
+   "year": 1964,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-184-0b7f090a.jpg",
+   "photos": [
+    "/cars/car-b13p2-184-0b7f090a.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 184",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 184,
+   "has_3d": false
+  },
+  {
+   "id": "ford-gt40-2005-e185-photo",
+   "make": "Ford",
+   "model": "GT40",
+   "trim": null,
+   "year": 2005,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-185-60f1f109.jpg",
+   "photos": [
+    "/cars/car-b13p2-185-60f1f109.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 185",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 185,
+   "has_3d": false
+  },
+  {
+   "id": "ford-thunderbird-1962-e193-photo",
+   "make": "Ford",
+   "model": "Thunderbird",
+   "trim": null,
+   "year": 1962,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-193-00481f12.jpg",
+   "photos": [
+    "/cars/car-b13p2-193-00481f12.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 193",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 193,
+   "has_3d": false
+  },
+  {
+   "id": "gmc-sierra-1993-e197-photo",
+   "make": "GMC",
+   "model": "Sierra",
+   "trim": null,
+   "year": 1993,
+   "generation": null,
+   "body": null,
+   "market": null,
+   "engine": null,
+   "power_hp": null,
+   "torque_nm": null,
+   "transmission": null,
+   "drivetrain": null,
+   "acceleration_0_100_s": null,
+   "top_speed_kmh": null,
+   "weight_kg": null,
+   "seats": null,
+   "doors": null,
+   "fuel_type": null,
+   "price": null,
+   "dimensions_mm": null,
+   "image": "/cars/car-b13p2-197-91e07bcf.jpg",
+   "photos": [
+    "/cars/car-b13p2-197-91e07bcf.jpg"
+   ],
+   "photo_state": "owner-supplied",
+   "photo_match": "manifest row 197",
+   "sources": {},
+   "source_title": null,
+   "variant_rule": null,
+   "variants_that_year": null,
+   "missing": [
+    "all specs"
+   ],
+   "data_status": "identity-only",
+   "catalogue_eligible": true,
+   "list_entry": 197,
+   "has_3d": false
+  }
+ ],
+ "pending_photos": [
+  {
+   "row": 36,
+   "car": "Audi A8",
+   "status": "pending",
+   "file": ""
+  },
+  {
+   "row": 40,
+   "car": "Audi Q8",
+   "status": "pending",
+   "file": ""
+  },
+  {
+   "row": 42,
+   "car": "Audi RS3",
+   "status": "pending",
+   "file": ""
+  },
+  {
+   "row": 43,
+   "car": "Audi RS3",
+   "status": "pending",
+   "file": ""
+  },
+  {
+   "row": 44,
+   "car": "Audi RS6",
+   "status": "pending",
+   "file": ""
+  },
+  {
+   "row": 45,
+   "car": "Bentley Continental GT",
+   "status": "pending",
+   "file": ""
+  },
+  {
+   "row": 46,
+   "car": "Bentley Continental GT",
+   "status": "pending",
+   "file": ""
+  },
+  {
+   "row": 47,
+   "car": "Bentley Continental GT",
+   "status": "pending",
+   "file": ""
+  },
+  {
+   "row": 48,
+   "car": "Bentley Flying Spur",
+   "status": "pending",
+   "file": ""
+  },
+  {
+   "row": 49,
+   "car": "BMW 2 Series",
+   "status": "pending",
+   "file": ""
+  },
+  {
+   "row": 62,
+   "car": "BMW M3",
+   "status": "pending",
+   "file": ""
   }
  ]
 }

@@ -299,24 +299,11 @@ function decide(ins, r) {
   return { ok: true };
 }
 
+// Prefetching was disabled (see the note where the batch loop starts): it doubles the burst
+// rate on an endpoint that throttles per account, so the cache it filled is only read, never
+// filled ahead of time. The dead helper that filled it is gone; `dl` stays because the download
+// path still consults it.
 const dl = new Map();
-function prefetch(c, carId) {
-  if (!c || dl.has(c.uid)) return;
-  const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
-  if (fs.existsSync(glb) && fs.statSync(glb).size > 1000) return;
-  dl.set(
-    c.uid,
-    (async () => {
-      const info = await downloadInfo(c.uid);
-      if (info.rateLimited) {
-        noteRateLimit(null);
-        return { error: 'rate limited' };
-      }
-      if (!info.glb || !info.glb.url) return { error: 'no glb archive' };
-      return fetchTo(info.glb.url, glb);
-    })().catch((e) => ({ error: String(e) })),
-  );
-}
 
 // ---------- generation gate ----------
 // The download budget is the scarcest resource: never queue a candidate whose own page does not
@@ -646,6 +633,10 @@ async function stageB(m) {
       }
     }
     const glb = path.join(ROOT, 'glb', `${c.uid}.glb`);
+    // Declared here because the download result is read again after the block below, in the
+    // "the file is still not there" branch; it used to be declared inside that block, so the
+    // branch read an undeclared name.
+    let d = null;
     if (!fs.existsSync(glb) || fs.statSync(glb).size < 1000) {
       // pace the download-URL calls: the account's budget looks like ~60 per hour, and bursts
       // that spend it in 20 minutes buy two hours of refusal. One a minute keeps it usable.
@@ -685,7 +676,6 @@ async function stageB(m) {
         save();
         continue;
       }
-      let d;
       if (dl.has(c.uid)) {
         d = await dl.get(c.uid);
       } else {
@@ -933,7 +923,6 @@ async function stageB(m) {
       }
     }
     if (verdict.ok) {
-      const kept = path.join(ROOT, 'glb', 'keep', `${c.uid}.glb`);
       const sha256 = crypto.createHash('sha256').update(fs.readFileSync(glb)).digest('hex');
       m.status = 'accepted';
       m.gen = ev

@@ -100,7 +100,9 @@ for (const m of pending) {
         '-qm',
         `add ${batchFiles.length} catalogue files`,
       ]);
-    } catch {}
+    } catch {
+      /* the commit is best-effort: a batch with nothing new to commit still has to push */
+    }
     git(['push', 'origin', 'HEAD:main']);
     batchFiles = [];
   }
@@ -117,7 +119,9 @@ if (!DRY && batchFiles.length) {
       '-qm',
       `add ${batchFiles.length} catalogue files`,
     ]);
-  } catch {}
+  } catch {
+    /* the commit is best-effort: a batch with nothing new to commit still has to push */
+  }
   git(['push', 'origin', 'HEAD:main']);
 }
 console.log(

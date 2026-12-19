@@ -1,7 +1,6 @@
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { MeshoptDecoder } from 'meshoptimizer';
-import fs from 'node:fs';
 
 const io = new NodeIO()
   .registerExtensions(ALL_EXTENSIONS)

@@ -60,7 +60,7 @@
     "translate": "pnpm --filter @gap/db exec tsx ../../scripts/translation/translator.ts",
     "test:parts": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/parts/tests/*.test.ts",
     "test:centers": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/service-centers/tests/*.test.ts",
-    "test:models": "node --test scripts/models/gate.test.mjs",
+    "test:models": "node --test \"scripts/models/*.test.mjs\"",
     "validate:models": "node scripts/models/validate-catalogue.mjs && node data/3d-sourcing/reconcile-status.mjs --check",
     "models:batch": "node scripts/models/run-batch.mjs"
   },

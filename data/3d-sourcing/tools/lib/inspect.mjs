@@ -25,7 +25,7 @@ export function inspectGlb(file) {
   let j;
   try {
     j = JSON.parse(buf.toString('utf8').trim());
-  } catch (e) {
+  } catch {
     return { error: 'bad json chunk' };
   }
 

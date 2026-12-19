@@ -19,6 +19,10 @@
  *   accepted        every check passed, including a visual review recorded against the
  *                   file's hash. This is the only status that may be attached to a car.
  *
+ * An interior is a requirement again (order 19 Dec 2026, §5): order 084's decision to make it
+ * a classification rather than a condition of entry is not adopted, because no owner decision
+ * for it is on record. Exterior models are refused and the decision is reported, not assumed.
+ *
  * Stock and realism are the owner's two additions of 17 Dec 2026: no race livery, body
  * kit, aftermarket wheels, sponsor marks or tuned variant, and nothing that reads as a
  * hobby or 3D-print mesh. No script decides them - the recorded visual review does - and
@@ -266,6 +270,15 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     });
   }
 
+  /* Order 084, decision 2 turned a missing interior from a rejection into a classification
+     (studioTier exterior). Order 19 Dec 2026, §5 refuses to adopt that change without an
+     explicit decision from the owner: the decision is not on record, so the earlier rule
+     stands and an exterior model is not a catalogue model. The tier is still read from the
+     file — it just describes a row that is refused, not one that is accepted. */
+  if (inspection && !inspection.hasInterior) {
+    reasons.push({ code: 'interior', detail: 'no interior mesh found in the file' });
+  }
+
   const generation = generationWindow({
     modelYear: metadata?.modelYear ?? null,
     targetYear,
@@ -276,8 +289,10 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
 
   /* `genericBody` is passed through as it arrives: Boolean(undefined) is false, which would
      report an unmeasured brand risk as a measured zero. */
-  /* Judged on the ratio of what was measured. Interior is excluded from acceptance: it
-     classifies the studio tier below (order 084, decision 2). */
+  /* Judged on the ratio of what was measured (order 084, decision 1): the numerator and the
+     denominator are the same components, so a signal nobody collected cannot read as a zero.
+     Interior is measured and scored here like the rest; the requirement that a model has one
+     is the hard `interior` check above, not this weighting. */
   const scored = scoreCandidate({
     licence: licenceResult,
     inspection,
@@ -328,6 +343,11 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     }
     if (review.mesh !== 'clean') {
       reasons.push({ code: 'mesh', detail: `visual review: mesh ${review.mesh}` });
+    }
+    /* Restored with the mesh check above: the review has to have seen a cabin, and a review
+       that says it did not is a rejection whatever the file's node names say. */
+    if (review.interior !== 'present') {
+      reasons.push({ code: 'interior', detail: `visual review: interior ${review.interior}` });
     }
     /* Order 068 §1 (18 Dec 2026): the owner's two gates are execution, not description. The
        reviewer records the judgement in the review itself, and this is where it is read:

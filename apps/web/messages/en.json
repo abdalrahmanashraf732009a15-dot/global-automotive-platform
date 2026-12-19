@@ -1097,7 +1097,11 @@
     "body_estate": "Estate",
     "body_mpv": "MPV",
     "body_roadster": "Roadster",
-    "body_wagon": "Wagon"
+    "body_wagon": "Estate",
+    "body_convertible": "Convertible",
+    "body_pickup": "Pickup",
+    "body_van": "Van",
+    "body_crossover": "Crossover"
   },
   "compare": {
     "title": "Compare Vehicles",

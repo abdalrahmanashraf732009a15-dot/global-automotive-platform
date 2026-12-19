@@ -1040,7 +1040,7 @@
     "emptyTab": "لا توجد سيارات في هذه الفئة بعد",
     "filterBody": "الفئة",
     "body_coupe": "كوبيه",
-    "body_suv": "دفع رباعي",
+    "body_suv": "⁦SUV⁩",
     "body_sedan": "سيدان",
     "body_hatchback": "هاتشباك",
     "sortPower": "الأقوى أولًا",
@@ -1087,10 +1087,14 @@
     "showMore": "+ عرض المزيد",
     "showLess": "- عرض أقل",
     "search": "بحث",
-    "body_estate": "⁦Estate⁩",
-    "body_mpv": "⁦MPV⁩",
-    "body_roadster": "⁦Roadster⁩",
-    "body_wagon": "⁦Wagon⁩"
+    "body_estate": "عربة",
+    "body_mpv": "سيارة متعددة الأغراض",
+    "body_roadster": "رودستر",
+    "body_wagon": "ستيشن",
+    "body_convertible": "كابريوليه",
+    "body_pickup": "بيك أب",
+    "body_van": "فان",
+    "body_crossover": "كروس أوفر"
   },
   "compare": {
     "title": "قارن السيارات",

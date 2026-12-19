@@ -1,6 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import { createApp } from './helpers';
+import { createApp, v1 } from './helpers';
 
 /**
  * The hidden surfaces (order 060 WP57).
@@ -60,15 +60,15 @@ describe('The store and the dealer directory are hidden, not deleted', () => {
   });
 
   it('the general contact form stays open', async () => {
-    const res = await request(app.getHttpServer()).post('/contact').send({});
+    const res = await request(app.getHttpServer()).post(v1('/contact')).send({});
     // 400 is the form's own validation answering, which proves the route is mounted.
     expect(res.status).toBe(400);
     expect(res.status).not.toBe(410);
   });
 
   it('the catalogue and the search are untouched', async () => {
-    expect((await GET('/vehicles')).status).toBe(200);
-    expect((await GET('/search?q=honda')).status).toBe(200);
+    expect((await GET(v1('/vehicles'))).status).toBe(200);
+    expect((await GET(v1('/search?q=honda'))).status).toBe(200);
   });
 
   it('the flag decides: with FEATURE_STORE=true the store addresses are no longer refused here', async () => {

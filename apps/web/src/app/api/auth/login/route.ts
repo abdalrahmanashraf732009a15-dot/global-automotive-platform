@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
+import { apiBase } from '@/lib/api-base';
 import { csrfOk, parseRefreshFromSetCookie, setSessionCookies } from '@/lib/server-auth';
 
-const base = () => process.env.API_URL ?? 'http://localhost:4000';
+const base = apiBase;
 
 export async function POST(req: Request) {
   if (!csrfOk(req)) return NextResponse.json({ code: 'CSRF' }, { status: 403 });

@@ -16,7 +16,7 @@ synthetic fixtures only; no real car photos or logos exist in this repo.
 Multipart form (`file` = image, `evidence` = licence evidence PDF or image):
 
 ```bash
-curl -X POST http://localhost:4000/media \
+curl -X POST http://localhost:4000/api/v1/media \
   -H "Authorization: Bearer $TOKEN" \
   -F "file=@car.png" \
   -F "evidence=@licence.pdf" \
@@ -81,7 +81,7 @@ caps the stored level by licence evidence; see vehicles.service).
 ## PATCH /media/:id/licence/revoke
 
 ```bash
-curl -X PATCH http://localhost:4000/media/<mediaAssetId>/licence/revoke \
+curl -X PATCH http://localhost:4000/api/v1/media/<mediaAssetId>/licence/revoke \
   -H "Authorization: Bearer $ADMIN_TOKEN"
 ```
 

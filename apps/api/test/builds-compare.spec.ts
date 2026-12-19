@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, createUser, pool } from './helpers';
+import { createApp, createUser, pool, v1 } from './helpers';
 
 /**
  * The A-B comparison surface. The SQL function compare_builds already had tests at the
@@ -36,7 +36,7 @@ describe('builds compare', () => {
     const login = async (email: string) =>
       (
         await request(app.getHttpServer())
-          .post('/auth/login')
+          .post(v1('/auth/login'))
           .set('X-Forwarded-For', `10.11.${Math.floor(Math.random() * 200) + 1}.7`)
           .send({ email, password: PW })
           .expect(200)
@@ -95,7 +95,7 @@ describe('builds compare', () => {
   });
 
   const get = (path: string, token?: string) => {
-    const req = request(app.getHttpServer()).get(path);
+    const req = request(app.getHttpServer()).get(v1(path));
     return token ? req.set('Authorization', `Bearer ${token}`) : req;
   };
 

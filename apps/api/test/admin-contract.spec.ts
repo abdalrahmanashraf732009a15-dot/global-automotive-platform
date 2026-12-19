@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
-import { createApp, createUser, pool } from './helpers';
+import { createApp, createUser, pool, v1 } from './helpers';
 
 const PW = 'test-password-fake-000';
 let ipCounter = 0;
@@ -28,7 +28,7 @@ describe('admin API contract edges', () => {
     const login = async (email: string) =>
       (
         await request(app.getHttpServer())
-          .post('/auth/login')
+          .post(v1('/auth/login'))
           .set('X-Forwarded-For', fwd())
           .send({ email, password: PW })
           .expect(200)
@@ -46,7 +46,7 @@ describe('admin API contract edges', () => {
 
   it('moderation refuses an entity type it does not moderate', async () => {
     const res = await request(app.getHttpServer())
-      .patch(`/admin/moderation/items/widget/${randomUUID()}`)
+      .patch(v1(`/admin/moderation/items/widget/${randomUUID()}`))
       .set(as(moderatorTok))
       .set('X-Forwarded-For', fwd())
       .send({ status: 'hidden', reason: 'not a moderated entity' })
@@ -56,7 +56,7 @@ describe('admin API contract edges', () => {
 
   it('a page past the end is an empty page, not an error, and keeps the real total', async () => {
     const res = await request(app.getHttpServer())
-      .get('/admin/users?page=99&pageSize=25')
+      .get(v1('/admin/users?page=99&pageSize=25'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -66,7 +66,7 @@ describe('admin API contract edges', () => {
 
   it('pageSize above the documented ceiling is refused', async () => {
     const res = await request(app.getHttpServer())
-      .get('/admin/users?pageSize=101')
+      .get(v1('/admin/users?pageSize=101'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(400);
@@ -75,7 +75,7 @@ describe('admin API contract edges', () => {
 
   it('a role filter that names no role matches nobody', async () => {
     const res = await request(app.getHttpServer())
-      .get('/admin/users?role=not-a-role')
+      .get(v1('/admin/users?role=not-a-role'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -85,7 +85,7 @@ describe('admin API contract edges', () => {
 
   it('revoking the sessions of a user who has none reports zero and still audits', async () => {
     const res = await request(app.getHttpServer())
-      .post(`/admin/users/${quietId}/sessions/revoke`)
+      .post(v1(`/admin/users/${quietId}/sessions/revoke`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -101,11 +101,11 @@ describe('admin API contract edges', () => {
   it('an unknown user id is a 404 on detail, roles and revoke alike', async () => {
     const missing = randomUUID();
     for (const call of [
-      request(app.getHttpServer()).get(`/admin/users/${missing}`),
+      request(app.getHttpServer()).get(v1(`/admin/users/${missing}`)),
       request(app.getHttpServer())
-        .patch(`/admin/users/${missing}/roles`)
+        .patch(v1(`/admin/users/${missing}/roles`))
         .send({ roles: ['user'] }),
-      request(app.getHttpServer()).post(`/admin/users/${missing}/sessions/revoke`),
+      request(app.getHttpServer()).post(v1(`/admin/users/${missing}/sessions/revoke`)),
     ]) {
       const res = await call.set(as(adminTok)).set('X-Forwarded-For', fwd()).expect(404);
       expect(res.body.code).toBe('USER_NOT_FOUND');

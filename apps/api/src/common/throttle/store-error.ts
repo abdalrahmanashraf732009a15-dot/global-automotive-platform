@@ -1,3 +1,4 @@
+import { unversionedPath } from '../../config/api-version';
 import { buildLogger } from '../logger';
 
 export type StoreErrorMode = 'open' | 'closed';
@@ -7,13 +8,16 @@ export type StoreErrorMode = 'open' | 'closed';
  * Explicit RATE_LIMIT_ON_STORE_ERROR wins; otherwise the default is route-aware:
  * open for public routes (availability first), closed for /auth/* (credential
  * endpoints must not lose their brute-force protection silently).
+ *
+ * The route is matched after the version segment is removed (WP63): the policy names the
+ * route, not the URL, so it keeps holding when the surface moves under /api/v1.
  */
 export function resolveStoreErrorMode(
   configured: StoreErrorMode | null,
   path: string,
 ): StoreErrorMode {
   if (configured) return configured;
-  return path.startsWith('/auth') ? 'closed' : 'open';
+  return unversionedPath(path).startsWith('/auth') ? 'closed' : 'open';
 }
 
 const counts = { open: 0, closed: 0, total: 0 };

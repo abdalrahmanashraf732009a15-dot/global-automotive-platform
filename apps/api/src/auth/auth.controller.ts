@@ -4,13 +4,18 @@ import { ApiErrors } from '../common/error-response';
 import { Throttle } from '@nestjs/throttler';
 import { AUTH_THROTTLE } from '../config/auth-throttle';
 import type { CookieOptions, Request, Response } from 'express';
+import { API_PREFIX } from '../config/api-version';
 import { APP_CONFIG, AppConfig } from '../config/env';
 import { AccessTokenResponse, LoginDto } from './auth.dto';
 import { AuthService } from './auth.service';
 
 export const REFRESH_COOKIE = 'gap_rt';
-/** The cookie is only sent to /auth/*, so ordinary API calls never carry the refresh token. */
-export const REFRESH_COOKIE_PATH = '/auth';
+/**
+ * The cookie is only sent to /auth/*, so ordinary API calls never carry the refresh token.
+ * WP63: the path is the versioned one, or the cookie would never reach the routes that
+ * rotate it once the surface moved under /api/v1.
+ */
+export const REFRESH_COOKIE_PATH = `/${API_PREFIX}/auth`;
 
 @ApiTags('auth')
 @Controller('auth')

@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, pool } from './helpers';
+import { createApp, pool, v1 } from './helpers';
 
 describe('vehicles', () => {
   let app: INestApplication;
@@ -15,7 +15,7 @@ describe('vehicles', () => {
     await db.end();
     await app.close();
   });
-  const get = (path: string) => request(app.getHttpServer()).get(path);
+  const get = (path: string) => request(app.getHttpServer()).get(v1(path));
 
   it('lists the 5 seeded vehicles with the effective content level', async () => {
     const res = await get('/vehicles').expect(200);
@@ -173,7 +173,11 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
   });
 
   const detail = async () =>
-    (await request(app.getHttpServer()).get(`/vehicles/${vcId}`).expect(200)).body;
+    (
+      await request(app.getHttpServer())
+        .get(v1(`/vehicles/${vcId}`))
+        .expect(200)
+    ).body;
 
   it('with an approved licensed image the level can be 2 and the image is served with its licence', async () => {
     await db.query('UPDATE vehicle_configurations SET content_level = 2 WHERE id = $1', [vcId]);
@@ -191,7 +195,7 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
     expect(d.imageAlt).toBe('Test photo');
     expect(d.imageIllustrative).toBe(false);
     expect(
-      (await request(app.getHttpServer()).get('/vehicles?minLevel=2').expect(200)).body.total,
+      (await request(app.getHttpServer()).get(v1('/vehicles?minLevel=2')).expect(200)).body.total,
     ).toBe(1);
   });
 
@@ -394,7 +398,11 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
   });
 
   const levelOf = async (id: string) =>
-    (await request(app.getHttpServer()).get(`/vehicles/${id}`).expect(200)).body;
+    (
+      await request(app.getHttpServer())
+        .get(v1(`/vehicles/${id}`))
+        .expect(200)
+    ).body;
 
   it('a model fitted to generation A raises generation A to its stored level', async () => {
     const a = await levelOf(vcA);

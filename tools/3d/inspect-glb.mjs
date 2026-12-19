@@ -133,6 +133,10 @@ export function transformAabb(m, min, max) {
   return { min: outMin, max: outMax };
 }
 
+/** True when two boxes share any volume. */
+const overlaps = (a, b, eps = 1e-6) =>
+  a.min.every((v, i) => v < b.max[i] - eps) && a.max.every((v, i) => v > b.min[i] + eps);
+
 const inside = (box, outer, eps) =>
   box.min.every((v, i) => v >= outer.min[i] - eps) &&
   box.max.every((v, i) => v <= outer.max[i] + eps);
@@ -261,6 +265,13 @@ export function classify(prims) {
     ].slice(0, 8),
   };
 
+  /* A negative is only a negative when the cabin region is genuinely empty. A primitive
+     that reaches into the cabin without sitting wholly inside it may be the interior
+     merged with something else - a cabin modelled into the body mesh, or one trim mesh
+     spanning the doors - and no rule can separate those from geometry alone. The
+     `inside` render of bmw-x3--old shows a dashboard and seats while none of its 20
+     primitives is contained by the cabin box: that is why this distinction exists. */
+  const reachingIn = bounded.filter((p) => !shell.includes(p) && overlaps(p.box, cabin));
   if (inCabin.length >= 2 || triangles >= MIN_INTERIOR_TRIANGLES)
     return {
       interior: 'present',
@@ -272,13 +283,27 @@ export function classify(prims) {
     return {
       interior: 'unverifiable',
       reason: `${reasons.join('; ')}; the bounded part shows no cabin geometry`,
-      evidence,
+      evidence: { ...evidence, reachingIn: reachingIn.length },
+      prims,
+    };
+  if (inCabin.length)
+    return {
+      interior: 'unverifiable',
+      reason: `${inCabin.length} primitive(s) sit inside the cabin but carry only ${triangles} triangles: too little to call an interior, and enough that the cabin is not empty`,
+      evidence: { ...evidence, reachingIn: reachingIn.length },
+      prims,
+    };
+  if (reachingIn.length)
+    return {
+      interior: 'unverifiable',
+      reason: `${reachingIn.length} primitive(s) reach into the cabin volume but none sits wholly inside it, so the geometry cannot separate an interior from the body`,
+      evidence: { ...evidence, reachingIn: reachingIn.length },
       prims,
     };
   return {
     interior: 'absent',
-    reason: `${bounded.length} primitives, none of them inside the cabin volume and none merged into the shell`,
-    evidence,
+    reason: 'no primitive reaches the cabin volume: the cabin region is empty in this file',
+    evidence: { ...evidence, reachingIn: 0 },
     prims,
   };
 }

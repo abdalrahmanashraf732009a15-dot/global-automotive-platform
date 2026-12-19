@@ -332,8 +332,8 @@
             "focus": [0, 0.867, 0]
           },
           "interior": {
-            "state": "absent",
-            "reason": "4 primitives, none of them inside the cabin volume and none merged into the shell",
+            "state": "unverifiable",
+            "reason": "3 primitive(s) reach into the cabin volume but none sits wholly inside it, so the geometry cannot separate an interior from the body",
             "cabinPrimitives": 0,
             "cabinTriangles": 0
           }
@@ -372,8 +372,8 @@
             "focus": [-0.003, 0.867, 0]
           },
           "interior": {
-            "state": "absent",
-            "reason": "4 primitives, none of them inside the cabin volume and none merged into the shell",
+            "state": "unverifiable",
+            "reason": "3 primitive(s) reach into the cabin volume but none sits wholly inside it, so the geometry cannot separate an interior from the body",
             "cabinPrimitives": 0,
             "cabinTriangles": 0
           }
@@ -412,8 +412,8 @@
             "focus": [-0.002, 0.867, 0]
           },
           "interior": {
-            "state": "absent",
-            "reason": "4 primitives, none of them inside the cabin volume and none merged into the shell",
+            "state": "unverifiable",
+            "reason": "3 primitive(s) reach into the cabin volume but none sits wholly inside it, so the geometry cannot separate an interior from the body",
             "cabinPrimitives": 0,
             "cabinTriangles": 0
           }

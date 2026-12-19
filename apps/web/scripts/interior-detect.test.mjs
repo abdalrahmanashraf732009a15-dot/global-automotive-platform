@@ -37,12 +37,13 @@ test('one primitive inside the cabin with real geometry is an interior', () => {
   assert.equal(r.interior, 'present');
 });
 
-test('a stray face inside the cabin is not an interior', () => {
+test('a stray face inside the cabin is not an interior, and not proof of an empty cabin', () => {
   const r = classify([shell, cabinPart(6)]);
-  assert.equal(r.interior, 'absent');
+  assert.equal(r.interior, 'unverifiable');
+  assert.match(r.reason, /too little to call an interior/);
 });
 
-test('a shell with nothing in the cabin volume is absent, not unverifiable', () => {
+test('parts that reach into the cabin cannot be separated from an interior', () => {
   const wheel = {
     nodeName: 'Object_3',
     meshName: 'Object_3',
@@ -51,6 +52,19 @@ test('a shell with nothing in the cabin volume is absent, not unverifiable', () 
     triangles: 2000,
   };
   const r = classify([shell, wheel]);
+  assert.equal(r.interior, 'unverifiable');
+  assert.match(r.reason, /reach into the cabin/);
+});
+
+test('a file whose parts never reach the cabin is absent', () => {
+  const nose = {
+    nodeName: 'Object_4',
+    meshName: 'Object_4',
+    hasBounds: true,
+    box: { min: [0.1, 0.1, 0.1], max: [0.5, 0.5, 1.9] },
+    triangles: 2000,
+  };
+  const r = classify([shell, nose]);
   assert.equal(r.interior, 'absent');
 });
 
@@ -71,13 +85,15 @@ test('an empty file is unverifiable, never absent', () => {
   assert.equal(r.interior, 'unverifiable');
 });
 
-test('the coupe carries an interior and the suv does not, read from the files themselves', () => {
+test('the coupe carries an interior, read from the file itself', () => {
   const coupe = inspect(model('coupe.high.glb'));
   assert.equal(coupe.interior, 'present');
   assert.ok(coupe.evidence.cabinTriangles > 400);
+});
 
+test('a model whose cabin is inside the body mesh is unverifiable, not absent', () => {
   const suv = inspect(model('suv.high.glb'));
-  assert.equal(suv.interior, 'absent');
+  assert.equal(suv.interior, 'unverifiable');
 });
 
 test('a file that is not a GLB is reported, not thrown', () => {

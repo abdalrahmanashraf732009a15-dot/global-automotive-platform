@@ -1,6 +1,6 @@
 # WP45b: Egyptian service-center catalog
 
-Report date: 2026-12-19 (revision 2). Continuation of [PR #252](https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/pull/252), base `f5b9fe9e615c6ec1ebff95df2a5e9455d545be1b`. This is the catalog for review, not a database import or approval.
+Report date: 2026-12-19 (revision 3). Continuation of [PR #252](https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/pull/252). The base branch is `feat/vision-phase-a`, base commit `b56d5383416004260c69a719f166313e7caac1db`. The PR head these notes are written against is `7411ebba61552f11eace923488da75e7bee77d08` (tree `111df4869532ffc8cd9a15d0a6d49a94a75afc05`); a branch head is not a base. Two other commits appear in this history and neither is the base of #252: `f5b9fe9e615c6ec1ebff95df2a5e9455d545be1b` is an ancestor on this branch where the catalog data work started, and `ff2461525bccde20f13fc22391f34ca2a6533c27` was the base of the earlier stacked PR #231. This is the catalog for review, not a database import or approval.
 
 ## Correction in this revision
 
@@ -113,9 +113,9 @@ On 2026-12-19 five of the rows still without an official schedule were checked o
 
 Google hours are a different source class from the operator's own publication: the business sets them or users suggest them, they do not separate a service desk from a showroom, and the Mansour result matched a used-car site at the same Ring Road address rather than the service centre. Whether to accept them for the remaining rows is the reviewer's decision, not a data entry this file makes.
 
-## CI on the pushed head
+## Tests and CI results on the reviewed head
 
-The head CI ran on is `d4619fb3c35bb5a12462223db20f133d6bcb8e12` (tree `03141dab6ca0d428ebf6d3e23f83084993bfde1c`), the merge of `feat/vision-phase-a` into this branch. Four pull-request workflows started on it on 2026-12-19 at 09:01Z and all four passed.
+Every result in this section belongs to the head named here and to no other commit. `pnpm test:centers` (16 of 16), `audit.ts`, `pnpm --filter @gap/db exec tsc --noEmit`, eslint and prettier were run on `7411ebba61552f11eace923488da75e7bee77d08` (tree `111df4869532ffc8cd9a15d0a6d49a94a75afc05`). The four pull-request workflows below ran on `d4619fb3c35bb5a12462223db20f133d6bcb8e12` (tree `03141dab6ca0d428ebf6d3e23f83084993bfde1c`), the merge that the reviewed head adds one documentation commit to; those CI numbers describe that merge commit, not a later one. Four pull-request workflows started on it on 2026-12-19 at 09:01Z and all four passed.
 
 | Workflow                   |                    Run | Result               |
 | -------------------------- | ---------------------: | -------------------- |

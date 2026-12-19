@@ -2139,7 +2139,7 @@ export const WP45B_NEW: readonly CenterInput[] = [
     phone: '19811',
     website: 'https://hondaegypt.com.eg/locations',
     fetchedAt: '2026-12-18',
-    note: 'Honda Egypt locations lists this location for vehicle service.',
+    note: 'Honda Egypt locations lists this location for vehicle service. 19811 is the Honda Egypt network number, not a branch line.',
     pageStates: {
       name: 'Honda CFC Showroom - Service Center - Spare Parts',
       address: 'Cairo Festival City - Fifth Settlement - Cairo',
@@ -2172,7 +2172,7 @@ export const WP45B_NEW: readonly CenterInput[] = [
     phone: '19811',
     website: 'https://hondaegypt.com.eg/locations',
     fetchedAt: '2026-12-18',
-    note: 'Honda Egypt locations lists this location for vehicle service.',
+    note: 'Honda Egypt locations lists this location for vehicle service. 19811 is the Honda Egypt network number, not a branch line.',
     pageStates: {
       name: 'Honda Obour - Service Center - Spare Parts',
       address: 'Al-Obour, Al-Nahda, Awal Al-Salam, beside Obour Market Complex - Cairo',

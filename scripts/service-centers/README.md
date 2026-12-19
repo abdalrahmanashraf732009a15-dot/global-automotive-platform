@@ -113,6 +113,19 @@ On 2026-12-19 five of the rows still without an official schedule were checked o
 
 Google hours are a different source class from the operator's own publication: the business sets them or users suggest them, they do not separate a service desk from a showroom, and the Mansour result matched a used-car site at the same Ring Road address rather than the service centre. Whether to accept them for the remaining rows is the reviewer's decision, not a data entry this file makes.
 
+## CI on the pushed head
+
+The head CI ran on is `d4619fb3c35bb5a12462223db20f133d6bcb8e12` (tree `03141dab6ca0d428ebf6d3e23f83084993bfde1c`), the merge of `feat/vision-phase-a` into this branch. Four pull-request workflows started on it on 2026-12-19 at 09:01Z and all four passed.
+
+| Workflow                   |                    Run | Result               |
+| -------------------------- | ---------------------: | -------------------- |
+| CI (`ci.yml`)              | #1182, run 50468334390 | success, 8 of 8 jobs |
+| Data CI (`data-ci.yml`)    |  #293, run 50468334421 | success              |
+| Accessibility (`a11y.yml`) |  #265, run 50468334396 | success              |
+| 3D optimizer (`3d-ci.yml`) |  #405, run 50468334428 | success              |
+
+The eight jobs in the CI run were Lint, format, types; Dataset invariants; Database (migrations, 87 constraint tests, rollback, seed); API tests with the 80% coverage gate; Web build + Storybook; docker compose; axe WCAG + Lighthouse; and Admin console e2e (Playwright). That run covers the whole merged tree, not only this directory. `scripts/service-centers/` also passed on its own: `pnpm test:centers` 16 of 16, and the type, lint and format checks in the commands below.
+
 ## How to review and test
 
 `centers.ts` assembles the active rows. `wp45b-data.ts` contains the newly sourced records and field updates. `validator.ts` checks the count, Egypt scope, distinct normalized names/addresses, quotes and their source registrations, phone format, and an explicit reason for each missing field. A shared phone line is not a unique site identifier. `audit.ts` calculates this report's counts and lists every incomplete row.

@@ -1,7 +1,5 @@
 # Phase 01 — execution baseline: the state as it actually is
 
-**INTERNAL COPY — contains account identifiers and the credential-file location. The copy for the reviewer is `phase-01-execution-baseline.md` (redacted). Do not publish this file.**
-
 **للمراجع — نسخة منقّحة:** اتشالت منها معرّفات الحسابات وموضع ملف المادة الحساسة؛ الأرقام والـSHAs الفنية كلها زي ما هي. المطلوب منها تقييم فني بس، والقرارات (حذف فروع، رؤية المستودع، تدوير اعتماد) قرارات مالك وجهة مالكة. التقرير ده تثبيت للحالة الفعلية من GitHub وGit وCI وVercel في 19 ديسمبر 2026 بين 21:29 و21:35 بتوقيت القاهرة. main لسه عند `5eee7594556e7cd2fbcfbcad1e25c8d3243bd4a7` (12 ديسمبر)، و`feat/vision-phase-a` عند `84b6e87613f631df06312e5b1715f9b93c7dce6e` (19 ديسمبر 20:12)، وده مطابق للرقمين اللي وصلوني. main متأخر بـ341 كوميت عن phase-a. فيه 105 PRs مفتوحين، منهم 42 قاعدتهم phase-a و2 متراكبين على فرع #255. **الـCI على هيد main نفسه أحمر**: 3 فحوص فاشلة من 8 من 12 ديسمبر. **Vercel**: مشروع `vision-api` بينشر production من `main` (آخر نشر production: `5eee759` يوم 12 ديسمبر)، ومشروع `global-automotive-platform-3a95` بينشر production من `feat/vision-phase-a` (آخر نشر: `84b6e87` الساعة ~20:15 النهاردة) — يعني كل دمج على phase-a بيطلع production للموقع فعلاً، والدمج على main هيطلع production للـAPI. مفيش tag، ومفيش فحص إلزامي مقروء (branch protection محتاج صلاحية admin)، والـ31 PR القديمة على phase-a كلها حمراء. كل رقم هنا مصدره مذكور ووقت قراءته مذكور، ومفيش رقم تاريخي اتنقل من تقرير قديم.
 
 ---

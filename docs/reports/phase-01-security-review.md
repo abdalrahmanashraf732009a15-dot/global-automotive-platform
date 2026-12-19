@@ -53,10 +53,10 @@ Repository visibility: **public**. The four branches are therefore readable, and
 
 - **All 161 signed links observed were already expired at the time of the check.** Each carries an explicit expiry, and the latest expiry found anywhere in the 108 versions had passed roughly two and a half days before the check ran.
 - That is an observation about the links, **not** confirmation from the issuing party that the underlying credentials were revoked or rotated. An expired link is strong evidence a session cannot be used; it is not the issuer's statement.
-- The window in which the links were both public and unexpired was **short and fell on the same day** the file first entered the repository. That rests on commit timestamps and the links' own expiry, not on an access log — an estimate, not a measurement. The host's own access records were not available.
+- **The public exposure window is not verified.** The links were already expired when the check ran, and the commit timestamps suggest a short window on the same day the file first entered the repository — but that is an estimate built from commit dates and the links' own expiry, not from an access log. No access log was available, so the timing is unverified.
 - A temporary session token cannot be revived once expired, and an access-key identifier alone, without a valid signature and session token, is not usable.
 
-**Conclusion: no live credential is exposed today, as far as the material itself shows.** The material is still downloadable from history, so it stays a finding, not a non-event.
+**Conclusion, stated precisely:** every one of the 161 signed links observed was expired at the time of the check. There is no confirmation from the issuing party, and no rotation has taken place. What that does and does not establish is set out in section 8. The material remains downloadable from history, so this stays a finding, not a non-event.
 
 The issuing party is the model provider (**Sketchfab**), whose bucket and download endpoint produced the URLs. Any invalidation or rotation is theirs to confirm. **No rotation or revocation has been performed, and this report does not claim one.**
 
@@ -74,7 +74,7 @@ One fact worth recording because it bears on the fix: the script that writes the
 - **No workflow prints the file.** The four workflows upload API coverage, accessibility evidence, Lighthouse evidence, browser test results, a studio activation record and model-optimiser outputs. **None** uploads the asset-sourcing directory.
 - The one script that reads the state file prints counts and model identifiers only; it does not print URLs.
 - **No secret scanning exists in CI.** No gitleaks, trufflehog, detect-secrets or equivalent in any of the four workflows, and no dependency-audit step that looks at committed content.
-- Build artifacts on a public repository are not readable anonymously without authentication, and no artifact path above would include the file even if they were.
+- **Scope note:** the four workflows and the artifact paths listed above are what this review actually checked. No secret scanning exists in them. Anything outside that scope is not established by this review.
 
 ## 7. Recommended actions
 
@@ -82,7 +82,7 @@ Ordered by what closes the risk fastest. Items 3 and 4 are owner decisions; item
 
 1. **Do not merge #255, #259 or #260.** #259 and #260 are stacked on #255's branch and carry the same file; merging either into the integration branch would move it onto the phase line. (Consistent with the reviewer's standing hold on #255.)
 2. **Delete the file on the branch line before any of that work is merged**, in one commit that also adds the ignore rules — so the branch stops carrying it forward even though history keeps the old blobs.
-3. **Owner decision — branch deletion.** With history rewrite forbidden by the governing order, deleting the branches is the only lever left, and it **reduces** access rather than guaranteeing removal: the host keeps unreachable objects for a period, pull-request references and caches can survive independently, and every existing clone or fork keeps its own copy. A branch deletion must not be described as "the material is gone".
+3. **Owner decision — branch deletion.** With history rewrite forbidden by the governing order, deleting the branches is **one containment option among several** — alongside caches, pull-request references, and any existing clone or fork — and it **reduces** access rather than guaranteeing removal: the host keeps unreachable objects for a period, pull-request references and caches can survive independently, and every existing clone or fork keeps its own copy. A branch deletion must not be described as "the material is gone".
 4. **Owner decision — repository visibility.** The repository is public by the owner's standing decision. That decision is the owner's; the fact to weigh is that public plus this history means the blobs stay readable.
 5. **Owner action — ask the provider to confirm** that the session behind the exposed access-key identifier is invalid (the links expired on 17 December) and to review how its download endpoint issues credentials. Record their answer; do not describe the ask as a completed rotation.
 6. **Add the guard rails** in the attached patch: a secret-scan workflow that fails a pull request introducing signed URLs, cloud keys, private keys or provider tokens; ignore rules for the sourcing state file and its siblings; and a rule that the state file stores a model identifier, not a URL.
@@ -91,12 +91,12 @@ Ordered by what closes the risk fastest. Items 3 and 4 are owner decisions; item
 
 | Item | Status |
 | --- | --- |
-| Live credential in the repository right now | **No evidence of one** — all 161 signed links observed were expired at the time of the check |
+| Live credential in the repository right now | **No evidence of one** — all 161 signed links observed were expired at the time of the check; no confirmation from the issuing party |
 | Credential material still downloadable from history | **Yes** — 108 commits, 17,116 signed-URL occurrences, four branches and three pull-request references, in a public repository |
 | Recurrence prevented by tooling | **Not yet** — patch supplied, not applied (no push available to this task) |
 | Rotation or revocation by the issuing party | **Not performed, not claimed** |
-| Whether a preview build from the #255 branch served the file over HTTP | **Unverified** — the file sits under a data directory, not a public static directory, so a framework build would not publish it as a static asset; the build environment did have the file present. Not proven either way. |
-| Whether the same provider URLs appear in any CI artifact | **No evidence** — no artifact path includes the sourcing directory |
+| Whether a preview build from the #255 branch ever served the file over HTTP | **Unverified** — the file is not in a public static directory and no workflow publishes it, so nothing found suggests it was served; whether any preview build ever served it is not established. |
+| Whether the same provider URLs appear in any CI artifact | **No evidence within the artifact paths checked** — none of them includes the sourcing directory |
 
 ## 9. How each conclusion was reached
 

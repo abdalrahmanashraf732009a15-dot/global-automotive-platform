@@ -256,7 +256,26 @@ Branches column is capped at three per commit (`git branch -r --contains <sha>`)
 | 121 | `27c2d293506d3e4b20be23669afcc15c3a176ff7` | `feat/m2-wp63-api-versioning`, `feat/vision-phase-a`, `fix/wp45b-review`                  | abdalrahmanashraf732009a15-dot <abdalrahmanashraf732009a15@gmail.com>        | 2026-12-19 18:45:21 +0200 | Merge pull request #256 from abdalrahmanashraf732009a15-dot/docs-073             |
 | 122 | `406f9c80cf2298983c5bd179941263fe89d3c0fd` | `feat/vision-phase-a`, `fix/wp45b-review`                                                 | abdalrahmanashraf732009a15-dot <abdalrahmanashraf732009a15@gmail.com>        | 2026-12-19 19:40:57 +0200 | Merge pull request #251 from abdalrahmanashraf732009a15-dot/feat/m2-wp63-api-ver |
 
-## 10. What this baseline does not cover
+## 10. M1 traceability: WP5, WP6, WP11
+
+`docs/reports/m1-final-report.md:49` records that the "0010 + WP2–WP11" delivery claim cannot be traced to a pull request for these three. The order asks for the trace to be attempted from `git log` and the files, or for the gap to be marked.
+
+Method, all run here:
+
+- `git log --all --format='%H %ci %s' --grep='WP5\b' -i` (and `WP6`, `WP11`) → **0 commits** for each.
+- `git ls-tree -r --name-only origin/feat/vision-phase-a | grep -iE 'wp5[-_]|wp6[-_]|wp11'` → **0 files**.
+- All 254 PR titles searched with a word-boundary match (`WP5([^0-9]|$)` and the same for WP6/WP11) → **0 PRs**. The 12 titles that match a loose `WP5|WP6|WP11` are M2 work packages WP50–WP61, a different numbering.
+- Every `docs/` markdown file searched for the three labels → only two substantive mentions, both in M1 reports, and neither names a branch, commit or file for the work package itself.
+
+| WP       | What is known                                                                                                                                                                                                                                                    | Trace result                                                                                                                                                                                                                                |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **WP5**  | nothing — no definition, no report, no branch, no commit, no file                                                                                                                                                                                                | **TRACEABILITY_GAP**                                                                                                                                                                                                                        |
+| **WP6**  | `docs/reports/m1-wp4-search-report.md:217` ("WP6's seed is where Arabic names land") and `docs/reports/m1-wp10-company-readiness.md:150` ("The 50/200 target is WP6's and is not met") define it as the seed with Arabic names, 50 models and 200 configurations | **PARTIAL** — the seed exists (`packages/db/src/seed.ts`, 18 commits across all refs, first at `e1736c3b` 3 Dec) but no commit, branch, file or PR carries the WP6 label, so the seed cannot be attributed to WP6 from the repository alone |
+| **WP11** | nothing — no definition, no report, no branch, no commit, no file                                                                                                                                                                                                | **TRACEABILITY_GAP**                                                                                                                                                                                                                        |
+
+What would close it: the owner's or the manager's work-package table for order 007/042 (the orders that named WP2–WP11), which is not in the repository. Until then the M1 claim "11 WPs delivered" is supported for eight of the eleven, not for these three.
+
+## 11. What this baseline does not cover
 
 - Mergeability is computed locally with `git merge-tree` against each PR's **base tip**, then cross-checked against a real `git merge` on six PRs (three clean, three conflicting): **6/6 agreement**. GitHub's own `mergeable` field is not readable in the pull-request list payload, and reading it per PR would cost 106 authenticated requests.
 - CI status is read from the Actions runs of the last 2,238 runs only. One PR (#31, last updated 4 Dec) has no run in that window and is marked `NOT_MEASURED` rather than assumed.

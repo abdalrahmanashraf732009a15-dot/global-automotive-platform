@@ -1150,6 +1150,10 @@
               "role": "other"
             },
             {
+              "name": "Ext_silvertrunklogo_plasticshinyalpha_B4W_plasticshinyalpha__chevlogo_0",
+              "role": "other"
+            },
+            {
               "name": "Ext_Door_Trunk_aluminiumshiny_B4W_aluminiumshiny_0",
               "role": "other"
             },
@@ -1206,11 +1210,19 @@
               "role": "other"
             },
             {
+              "name": "Int_Door_FR_aluminiumbrushed__bose1_B4W_aluminiumshiny_0",
+              "role": "interior"
+            },
+            {
               "name": "Ext_RST_exaughts_aluminiumbrushed_B4W_aluminiumbrushed_0",
               "role": "other"
             },
             {
               "name": "Ext_carbonshiny_B4W_carbonrough_0",
+              "role": "other"
+            },
+            {
+              "name": "Ext_chromeorange__squarepattern_B4W_chromeorange__squarepattern_0",
               "role": "other"
             },
             {
@@ -1322,7 +1334,19 @@
               "role": "other"
             },
             {
+              "name": "INT AIRBAGS_24",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Driver Seat#Airbags_18",
+              "role": "interior"
+            },
+            {
               "name": "Object_36",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Driver#Airbags_19",
               "role": "other"
             },
             {
@@ -1330,7 +1354,15 @@
               "role": "other"
             },
             {
+              "name": "Int Airbag Passenger Seat#Airbags_20",
+              "role": "interior"
+            },
+            {
               "name": "Object_40",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Passenger#Airbags_21",
               "role": "other"
             },
             {
@@ -1338,7 +1370,15 @@
               "role": "other"
             },
             {
+              "name": "Int Airbag Side L#Airbags_22",
+              "role": "other"
+            },
+            {
               "name": "Object_44",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Side R#Airbags_23",
               "role": "other"
             },
             {
@@ -1346,7 +1386,23 @@
               "role": "other"
             },
             {
+              "name": "INT BODY_68",
+              "role": "other"
+            },
+            {
+              "name": "INT CUPHOLDER_29",
+              "role": "other"
+            },
+            {
+              "name": "Int Cupholder Strap#Leather Smooth 1_25",
+              "role": "other"
+            },
+            {
               "name": "Object_50",
+              "role": "other"
+            },
+            {
+              "name": "Int Cupholder Strap#Stitching 1_26",
               "role": "other"
             },
             {
@@ -1354,7 +1410,15 @@
               "role": "other"
             },
             {
+              "name": "Int Cupholder#Leather Smooth 2_27",
+              "role": "other"
+            },
+            {
               "name": "Object_54",
+              "role": "other"
+            },
+            {
+              "name": "Int Cupholder#Material Atlas_28",
               "role": "other"
             },
             {
@@ -1426,7 +1490,23 @@
               "role": "other"
             },
             {
+              "name": "INT DOORS_101",
+              "role": "other"
+            },
+            {
+              "name": "INT DOOR FL_76",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Glas Red_69",
+              "role": "other"
+            },
+            {
               "name": "Object_135",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Leather Brown Smooth_70",
               "role": "other"
             },
             {
@@ -1434,7 +1514,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FL#Leather Lighter Dark Grey Smooth_71",
+              "role": "other"
+            },
+            {
               "name": "Object_139",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Leather Rough Grey_72",
               "role": "other"
             },
             {
@@ -1442,7 +1530,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FL#Material Atlas_73",
+              "role": "other"
+            },
+            {
               "name": "Object_143",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Reflector Red_74",
               "role": "other"
             },
             {
@@ -1450,7 +1546,19 @@
               "role": "other"
             },
             {
+              "name": "Door Int FL#Speaker B_75",
+              "role": "other"
+            },
+            {
               "name": "Object_147",
+              "role": "other"
+            },
+            {
+              "name": "INT DOOR FR_84",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Glass Red_77",
               "role": "other"
             },
             {
@@ -1458,7 +1566,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FR#Leather Brown Smooth_78",
+              "role": "other"
+            },
+            {
               "name": "Object_152",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Leather Lighter Dark Grey Smooth_79",
               "role": "other"
             },
             {
@@ -1466,7 +1582,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FR#Leather Rough Grey_80",
+              "role": "other"
+            },
+            {
               "name": "Object_156",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Material Atlas_81",
               "role": "other"
             },
             {
@@ -1474,7 +1598,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FR#Reflector Red_82",
+              "role": "other"
+            },
+            {
               "name": "Object_160",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Speaker B_83",
               "role": "other"
             },
             {
@@ -1482,7 +1614,19 @@
               "role": "other"
             },
             {
+              "name": "INT DOOR RL_92",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Glass Red_85",
+              "role": "other"
+            },
+            {
               "name": "Object_165",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Leather Brown Smooth_86",
               "role": "other"
             },
             {
@@ -1490,7 +1634,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RL#Leather Lighter Dark Grey Smooth_87",
+              "role": "other"
+            },
+            {
               "name": "Object_169",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Leather Rough Grey_88",
               "role": "other"
             },
             {
@@ -1498,7 +1650,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RL#Material Atlas_89",
+              "role": "other"
+            },
+            {
               "name": "Object_173",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Reflector Red_90",
               "role": "other"
             },
             {
@@ -1506,7 +1666,19 @@
               "role": "other"
             },
             {
+              "name": "Door Int RL#Speaker B_91",
+              "role": "other"
+            },
+            {
               "name": "Object_177",
+              "role": "other"
+            },
+            {
+              "name": "INT DOOR RR_100",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Glass Red_93",
               "role": "other"
             },
             {
@@ -1514,7 +1686,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RR#Leather Brown Smooth_94",
+              "role": "other"
+            },
+            {
               "name": "Object_182",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Leather Lighter Dark Grey Smooth_95",
               "role": "other"
             },
             {
@@ -1522,7 +1702,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RR#Leather Rough Grey_96",
+              "role": "other"
+            },
+            {
               "name": "Object_186",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Material Atlas_97",
               "role": "other"
             },
             {
@@ -1530,7 +1718,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RR#Reflector Red_98",
+              "role": "other"
+            },
+            {
               "name": "Object_190",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Speaker B_99",
               "role": "other"
             },
             {
@@ -1538,7 +1734,23 @@
               "role": "other"
             },
             {
+              "name": "INT TRUNK_105",
+              "role": "other"
+            },
+            {
+              "name": "INT TRUNK LID_104",
+              "role": "other"
+            },
+            {
+              "name": "Int Trunk Lid#Leather Rough Black_102",
+              "role": "other"
+            },
+            {
               "name": "Object_196",
+              "role": "other"
+            },
+            {
+              "name": "Int Trunk Lid#Material Atlas.001_103",
               "role": "other"
             },
             {
@@ -1626,7 +1838,23 @@
               "role": "other"
             },
             {
+              "name": "EXT DOORS_188",
+              "role": "other"
+            },
+            {
+              "name": "EXT DOOR FL_161",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Car Paint_152",
+              "role": "other"
+            },
+            {
               "name": "Object_291",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Car Paint.001_153",
               "role": "other"
             },
             {
@@ -1634,7 +1862,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Chrome Stripes_154",
+              "role": "other"
+            },
+            {
               "name": "Object_295",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Glass Clear_155",
               "role": "other"
             },
             {
@@ -1642,7 +1878,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Material Atlas_156",
+              "role": "other"
+            },
+            {
               "name": "Object_299",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Material Atlas.001_157",
               "role": "other"
             },
             {
@@ -1650,7 +1894,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Material Atlas.002_158",
+              "role": "other"
+            },
+            {
               "name": "Object_303",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Material Atlas.003_159",
               "role": "other"
             },
             {
@@ -1658,7 +1910,19 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Windows_160",
+              "role": "other"
+            },
+            {
               "name": "Object_307",
+              "role": "other"
+            },
+            {
+              "name": "EXT DOOR FR_171",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Car Paint_162",
               "role": "other"
             },
             {
@@ -1666,7 +1930,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Car Paint.001_163",
+              "role": "other"
+            },
+            {
               "name": "Object_312",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Chrome Stripes_164",
               "role": "other"
             },
             {
@@ -1674,7 +1946,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Glass Clear_165",
+              "role": "other"
+            },
+            {
               "name": "Object_316",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Material Atlas_166",
               "role": "other"
             },
             {
@@ -1682,7 +1962,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Material Atlas.001_167",
+              "role": "other"
+            },
+            {
               "name": "Object_320",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Material Atlas.002_168",
               "role": "other"
             },
             {
@@ -1690,7 +1978,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Material Atlas.003_169",
+              "role": "other"
+            },
+            {
               "name": "Object_324",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Windows_170",
               "role": "other"
             },
             {
@@ -1698,7 +1994,19 @@
               "role": "other"
             },
             {
+              "name": "EXT DOOR RL_179",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Car Paint_172",
+              "role": "other"
+            },
+            {
               "name": "Object_329",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Car Paint.001_173",
               "role": "other"
             },
             {
@@ -1706,7 +2014,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RL#Material Atlas_174",
+              "role": "other"
+            },
+            {
               "name": "Object_333",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Material Atlas.001_175",
               "role": "other"
             },
             {
@@ -1714,7 +2030,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RL#Material Atlas.002_176",
+              "role": "other"
+            },
+            {
               "name": "Object_337",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Material Atlas.003_177",
               "role": "other"
             },
             {
@@ -1722,7 +2046,19 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RL#Windows_178",
+              "role": "other"
+            },
+            {
               "name": "Object_341",
+              "role": "other"
+            },
+            {
+              "name": "EXT DOOR RR_187",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Car Paint_180",
               "role": "other"
             },
             {
@@ -1730,7 +2066,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RR#Car Paint.001_181",
+              "role": "other"
+            },
+            {
               "name": "Object_346",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Material Atlas_182",
               "role": "other"
             },
             {
@@ -1738,7 +2082,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RR#Material Atlas.001_183",
+              "role": "other"
+            },
+            {
               "name": "Object_350",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Material Atlas.002_184",
               "role": "other"
             },
             {
@@ -1746,7 +2098,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RR#Material Atlas.003_185",
+              "role": "other"
+            },
+            {
               "name": "Object_354",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Windows_186",
               "role": "other"
             },
             {
@@ -1754,7 +2114,23 @@
               "role": "other"
             },
             {
+              "name": "EXT TRUNK_203",
+              "role": "other"
+            },
+            {
+              "name": "EXT TRUNK LID_202",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Chrome Squares_189",
+              "role": "other"
+            },
+            {
               "name": "Object_360",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Chrome Stripes_190",
               "role": "other"
             },
             {
@@ -1762,7 +2138,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid Lights#Glass Clear Stripes_191",
+              "role": "other"
+            },
+            {
               "name": "Object_364",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Glass Taillights_192",
               "role": "other"
             },
             {
@@ -1770,7 +2154,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid Lights#Glow Red_193",
+              "role": "other"
+            },
+            {
               "name": "Object_368",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Material Atlas_194",
               "role": "other"
             },
             {
@@ -1778,7 +2170,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid Lights#Material Atlas AR_195",
+              "role": "other"
+            },
+            {
               "name": "Object_372",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Reflector Red_196",
               "role": "other"
             },
             {
@@ -1786,7 +2186,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid#Car Paint_197",
+              "role": "other"
+            },
+            {
               "name": "Object_376",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid#Car Paint.001_198",
               "role": "other"
             },
             {
@@ -1794,7 +2202,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid#Glow Plate Lights_199",
+              "role": "other"
+            },
+            {
               "name": "Object_380",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid#Material Atlas_200",
               "role": "other"
             },
             {
@@ -1802,7 +2218,15 @@
               "role": "other"
             },
             {
+              "name": "Int Trunk Lid#Material Atlas_201",
+              "role": "other"
+            },
+            {
               "name": "Object_384",
+              "role": "other"
+            },
+            {
+              "name": "Pivot",
               "role": "other"
             }
           ],
@@ -1835,7 +2259,19 @@
               "role": "other"
             },
             {
+              "name": "INT AIRBAGS_24",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Driver Seat#Airbags_18",
+              "role": "interior"
+            },
+            {
               "name": "Object_36",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Driver#Airbags_19",
               "role": "other"
             },
             {
@@ -1843,7 +2279,15 @@
               "role": "other"
             },
             {
+              "name": "Int Airbag Passenger Seat#Airbags_20",
+              "role": "interior"
+            },
+            {
               "name": "Object_40",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Passenger#Airbags_21",
               "role": "other"
             },
             {
@@ -1851,7 +2295,15 @@
               "role": "other"
             },
             {
+              "name": "Int Airbag Side L#Airbags_22",
+              "role": "other"
+            },
+            {
               "name": "Object_44",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Side R#Airbags_23",
               "role": "other"
             },
             {
@@ -1859,7 +2311,23 @@
               "role": "other"
             },
             {
+              "name": "INT BODY_68",
+              "role": "other"
+            },
+            {
+              "name": "INT CUPHOLDER_29",
+              "role": "other"
+            },
+            {
+              "name": "Int Cupholder Strap#Leather Smooth 1_25",
+              "role": "other"
+            },
+            {
               "name": "Object_50",
+              "role": "other"
+            },
+            {
+              "name": "Int Cupholder Strap#Stitching 1_26",
               "role": "other"
             },
             {
@@ -1867,7 +2335,15 @@
               "role": "other"
             },
             {
+              "name": "Int Cupholder#Leather Smooth 2_27",
+              "role": "other"
+            },
+            {
               "name": "Object_54",
+              "role": "other"
+            },
+            {
+              "name": "Int Cupholder#Material Atlas_28",
               "role": "other"
             },
             {
@@ -1939,7 +2415,23 @@
               "role": "other"
             },
             {
+              "name": "INT DOORS_101",
+              "role": "other"
+            },
+            {
+              "name": "INT DOOR FL_76",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Glas Red_69",
+              "role": "other"
+            },
+            {
               "name": "Object_135",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Leather Brown Smooth_70",
               "role": "other"
             },
             {
@@ -1947,7 +2439,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FL#Leather Lighter Dark Grey Smooth_71",
+              "role": "other"
+            },
+            {
               "name": "Object_139",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Leather Rough Grey_72",
               "role": "other"
             },
             {
@@ -1955,7 +2455,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FL#Material Atlas_73",
+              "role": "other"
+            },
+            {
               "name": "Object_143",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Reflector Red_74",
               "role": "other"
             },
             {
@@ -1963,7 +2471,19 @@
               "role": "other"
             },
             {
+              "name": "Door Int FL#Speaker B_75",
+              "role": "other"
+            },
+            {
               "name": "Object_147",
+              "role": "other"
+            },
+            {
+              "name": "INT DOOR FR_84",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Glass Red_77",
               "role": "other"
             },
             {
@@ -1971,7 +2491,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FR#Leather Brown Smooth_78",
+              "role": "other"
+            },
+            {
               "name": "Object_152",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Leather Lighter Dark Grey Smooth_79",
               "role": "other"
             },
             {
@@ -1979,7 +2507,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FR#Leather Rough Grey_80",
+              "role": "other"
+            },
+            {
               "name": "Object_156",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Material Atlas_81",
               "role": "other"
             },
             {
@@ -1987,7 +2523,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FR#Reflector Red_82",
+              "role": "other"
+            },
+            {
               "name": "Object_160",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Speaker B_83",
               "role": "other"
             },
             {
@@ -1995,7 +2539,19 @@
               "role": "other"
             },
             {
+              "name": "INT DOOR RL_92",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Glass Red_85",
+              "role": "other"
+            },
+            {
               "name": "Object_165",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Leather Brown Smooth_86",
               "role": "other"
             },
             {
@@ -2003,7 +2559,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RL#Leather Lighter Dark Grey Smooth_87",
+              "role": "other"
+            },
+            {
               "name": "Object_169",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Leather Rough Grey_88",
               "role": "other"
             },
             {
@@ -2011,7 +2575,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RL#Material Atlas_89",
+              "role": "other"
+            },
+            {
               "name": "Object_173",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Reflector Red_90",
               "role": "other"
             },
             {
@@ -2019,7 +2591,19 @@
               "role": "other"
             },
             {
+              "name": "Door Int RL#Speaker B_91",
+              "role": "other"
+            },
+            {
               "name": "Object_177",
+              "role": "other"
+            },
+            {
+              "name": "INT DOOR RR_100",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Glass Red_93",
               "role": "other"
             },
             {
@@ -2027,7 +2611,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RR#Leather Brown Smooth_94",
+              "role": "other"
+            },
+            {
               "name": "Object_182",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Leather Lighter Dark Grey Smooth_95",
               "role": "other"
             },
             {
@@ -2035,7 +2627,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RR#Leather Rough Grey_96",
+              "role": "other"
+            },
+            {
               "name": "Object_186",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Material Atlas_97",
               "role": "other"
             },
             {
@@ -2043,7 +2643,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RR#Reflector Red_98",
+              "role": "other"
+            },
+            {
               "name": "Object_190",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Speaker B_99",
               "role": "other"
             },
             {
@@ -2051,7 +2659,23 @@
               "role": "other"
             },
             {
+              "name": "INT TRUNK_105",
+              "role": "other"
+            },
+            {
+              "name": "INT TRUNK LID_104",
+              "role": "other"
+            },
+            {
+              "name": "Int Trunk Lid#Leather Rough Black_102",
+              "role": "other"
+            },
+            {
               "name": "Object_196",
+              "role": "other"
+            },
+            {
+              "name": "Int Trunk Lid#Material Atlas.001_103",
               "role": "other"
             },
             {
@@ -2139,7 +2763,23 @@
               "role": "other"
             },
             {
+              "name": "EXT DOORS_188",
+              "role": "other"
+            },
+            {
+              "name": "EXT DOOR FL_161",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Car Paint_152",
+              "role": "other"
+            },
+            {
               "name": "Object_291",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Car Paint.001_153",
               "role": "other"
             },
             {
@@ -2147,7 +2787,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Chrome Stripes_154",
+              "role": "other"
+            },
+            {
               "name": "Object_295",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Glass Clear_155",
               "role": "other"
             },
             {
@@ -2155,7 +2803,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Material Atlas_156",
+              "role": "other"
+            },
+            {
               "name": "Object_299",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Material Atlas.001_157",
               "role": "other"
             },
             {
@@ -2163,7 +2819,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Material Atlas.002_158",
+              "role": "other"
+            },
+            {
               "name": "Object_303",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Material Atlas.003_159",
               "role": "other"
             },
             {
@@ -2171,7 +2835,19 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Windows_160",
+              "role": "other"
+            },
+            {
               "name": "Object_307",
+              "role": "other"
+            },
+            {
+              "name": "EXT DOOR FR_171",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Car Paint_162",
               "role": "other"
             },
             {
@@ -2179,7 +2855,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Car Paint.001_163",
+              "role": "other"
+            },
+            {
               "name": "Object_312",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Chrome Stripes_164",
               "role": "other"
             },
             {
@@ -2187,7 +2871,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Glass Clear_165",
+              "role": "other"
+            },
+            {
               "name": "Object_316",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Material Atlas_166",
               "role": "other"
             },
             {
@@ -2195,7 +2887,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Material Atlas.001_167",
+              "role": "other"
+            },
+            {
               "name": "Object_320",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Material Atlas.002_168",
               "role": "other"
             },
             {
@@ -2203,7 +2903,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Material Atlas.003_169",
+              "role": "other"
+            },
+            {
               "name": "Object_324",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Windows_170",
               "role": "other"
             },
             {
@@ -2211,7 +2919,19 @@
               "role": "other"
             },
             {
+              "name": "EXT DOOR RL_179",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Car Paint_172",
+              "role": "other"
+            },
+            {
               "name": "Object_329",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Car Paint.001_173",
               "role": "other"
             },
             {
@@ -2219,7 +2939,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RL#Material Atlas_174",
+              "role": "other"
+            },
+            {
               "name": "Object_333",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Material Atlas.001_175",
               "role": "other"
             },
             {
@@ -2227,7 +2955,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RL#Material Atlas.002_176",
+              "role": "other"
+            },
+            {
               "name": "Object_337",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Material Atlas.003_177",
               "role": "other"
             },
             {
@@ -2235,7 +2971,19 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RL#Windows_178",
+              "role": "other"
+            },
+            {
               "name": "Object_341",
+              "role": "other"
+            },
+            {
+              "name": "EXT DOOR RR_187",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Car Paint_180",
               "role": "other"
             },
             {
@@ -2243,7 +2991,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RR#Car Paint.001_181",
+              "role": "other"
+            },
+            {
               "name": "Object_346",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Material Atlas_182",
               "role": "other"
             },
             {
@@ -2251,7 +3007,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RR#Material Atlas.001_183",
+              "role": "other"
+            },
+            {
               "name": "Object_350",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Material Atlas.002_184",
               "role": "other"
             },
             {
@@ -2259,7 +3023,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RR#Material Atlas.003_185",
+              "role": "other"
+            },
+            {
               "name": "Object_354",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Windows_186",
               "role": "other"
             },
             {
@@ -2267,7 +3039,23 @@
               "role": "other"
             },
             {
+              "name": "EXT TRUNK_203",
+              "role": "other"
+            },
+            {
+              "name": "EXT TRUNK LID_202",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Chrome Squares_189",
+              "role": "other"
+            },
+            {
               "name": "Object_360",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Chrome Stripes_190",
               "role": "other"
             },
             {
@@ -2275,7 +3063,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid Lights#Glass Clear Stripes_191",
+              "role": "other"
+            },
+            {
               "name": "Object_364",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Glass Taillights_192",
               "role": "other"
             },
             {
@@ -2283,7 +3079,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid Lights#Glow Red_193",
+              "role": "other"
+            },
+            {
               "name": "Object_368",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Material Atlas_194",
               "role": "other"
             },
             {
@@ -2291,7 +3095,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid Lights#Material Atlas AR_195",
+              "role": "other"
+            },
+            {
               "name": "Object_372",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Reflector Red_196",
               "role": "other"
             },
             {
@@ -2299,7 +3111,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid#Car Paint_197",
+              "role": "other"
+            },
+            {
               "name": "Object_376",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid#Car Paint.001_198",
               "role": "other"
             },
             {
@@ -2307,7 +3127,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid#Glow Plate Lights_199",
+              "role": "other"
+            },
+            {
               "name": "Object_380",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid#Material Atlas_200",
               "role": "other"
             },
             {
@@ -2315,7 +3143,15 @@
               "role": "other"
             },
             {
+              "name": "Int Trunk Lid#Material Atlas_201",
+              "role": "other"
+            },
+            {
               "name": "Object_384",
+              "role": "other"
+            },
+            {
+              "name": "Pivot",
               "role": "other"
             }
           ],
@@ -2348,7 +3184,19 @@
               "role": "other"
             },
             {
+              "name": "INT AIRBAGS_24",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Driver Seat#Airbags_18",
+              "role": "interior"
+            },
+            {
               "name": "Object_36",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Driver#Airbags_19",
               "role": "other"
             },
             {
@@ -2356,7 +3204,15 @@
               "role": "other"
             },
             {
+              "name": "Int Airbag Passenger Seat#Airbags_20",
+              "role": "interior"
+            },
+            {
               "name": "Object_40",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Passenger#Airbags_21",
               "role": "other"
             },
             {
@@ -2364,7 +3220,15 @@
               "role": "other"
             },
             {
+              "name": "Int Airbag Side L#Airbags_22",
+              "role": "other"
+            },
+            {
               "name": "Object_44",
+              "role": "other"
+            },
+            {
+              "name": "Int Airbag Side R#Airbags_23",
               "role": "other"
             },
             {
@@ -2372,7 +3236,23 @@
               "role": "other"
             },
             {
+              "name": "INT BODY_68",
+              "role": "other"
+            },
+            {
+              "name": "INT CUPHOLDER_29",
+              "role": "other"
+            },
+            {
+              "name": "Int Cupholder Strap#Leather Smooth 1_25",
+              "role": "other"
+            },
+            {
               "name": "Object_50",
+              "role": "other"
+            },
+            {
+              "name": "Int Cupholder Strap#Stitching 1_26",
               "role": "other"
             },
             {
@@ -2380,7 +3260,15 @@
               "role": "other"
             },
             {
+              "name": "Int Cupholder#Leather Smooth 2_27",
+              "role": "other"
+            },
+            {
               "name": "Object_54",
+              "role": "other"
+            },
+            {
+              "name": "Int Cupholder#Material Atlas_28",
               "role": "other"
             },
             {
@@ -2401,6 +3289,10 @@
             },
             {
               "name": "Object_79",
+              "role": "other"
+            },
+            {
+              "name": "Object_83",
               "role": "other"
             },
             {
@@ -2440,7 +3332,31 @@
               "role": "other"
             },
             {
+              "name": "Object_127",
+              "role": "other"
+            },
+            {
               "name": "Object_131",
+              "role": "other"
+            },
+            {
+              "name": "INT DOORS_101",
+              "role": "other"
+            },
+            {
+              "name": "INT DOOR FL_76",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Glas Red_69",
+              "role": "other"
+            },
+            {
+              "name": "Object_135",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Leather Brown Smooth_70",
               "role": "other"
             },
             {
@@ -2448,7 +3364,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FL#Leather Lighter Dark Grey Smooth_71",
+              "role": "other"
+            },
+            {
               "name": "Object_139",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Leather Rough Grey_72",
               "role": "other"
             },
             {
@@ -2456,7 +3380,43 @@
               "role": "other"
             },
             {
+              "name": "Door Int FL#Material Atlas_73",
+              "role": "other"
+            },
+            {
               "name": "Object_143",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Reflector Red_74",
+              "role": "other"
+            },
+            {
+              "name": "Object_145",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FL#Speaker B_75",
+              "role": "other"
+            },
+            {
+              "name": "Object_147",
+              "role": "other"
+            },
+            {
+              "name": "INT DOOR FR_84",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Glass Red_77",
+              "role": "other"
+            },
+            {
+              "name": "Object_150",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Leather Brown Smooth_78",
               "role": "other"
             },
             {
@@ -2464,7 +3424,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int FR#Leather Lighter Dark Grey Smooth_79",
+              "role": "other"
+            },
+            {
               "name": "Object_154",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Leather Rough Grey_80",
               "role": "other"
             },
             {
@@ -2472,7 +3440,43 @@
               "role": "other"
             },
             {
+              "name": "Door Int FR#Material Atlas_81",
+              "role": "other"
+            },
+            {
               "name": "Object_158",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Reflector Red_82",
+              "role": "other"
+            },
+            {
+              "name": "Object_160",
+              "role": "other"
+            },
+            {
+              "name": "Door Int FR#Speaker B_83",
+              "role": "other"
+            },
+            {
+              "name": "Object_162",
+              "role": "other"
+            },
+            {
+              "name": "INT DOOR RL_92",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Glass Red_85",
+              "role": "other"
+            },
+            {
+              "name": "Object_165",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Leather Brown Smooth_86",
               "role": "other"
             },
             {
@@ -2480,7 +3484,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RL#Leather Lighter Dark Grey Smooth_87",
+              "role": "other"
+            },
+            {
               "name": "Object_169",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Leather Rough Grey_88",
               "role": "other"
             },
             {
@@ -2488,7 +3500,35 @@
               "role": "other"
             },
             {
+              "name": "Door Int RL#Material Atlas_89",
+              "role": "other"
+            },
+            {
               "name": "Object_173",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Reflector Red_90",
+              "role": "other"
+            },
+            {
+              "name": "Object_175",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RL#Speaker B_91",
+              "role": "other"
+            },
+            {
+              "name": "Object_177",
+              "role": "other"
+            },
+            {
+              "name": "INT DOOR RR_100",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Glass Red_93",
               "role": "other"
             },
             {
@@ -2496,7 +3536,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RR#Leather Brown Smooth_94",
+              "role": "other"
+            },
+            {
               "name": "Object_182",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Leather Lighter Dark Grey Smooth_95",
               "role": "other"
             },
             {
@@ -2504,7 +3552,15 @@
               "role": "other"
             },
             {
+              "name": "Door Int RR#Leather Rough Grey_96",
+              "role": "other"
+            },
+            {
               "name": "Object_186",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Material Atlas_97",
               "role": "other"
             },
             {
@@ -2512,11 +3568,51 @@
               "role": "other"
             },
             {
+              "name": "Door Int RR#Reflector Red_98",
+              "role": "other"
+            },
+            {
+              "name": "Object_190",
+              "role": "other"
+            },
+            {
+              "name": "Door Int RR#Speaker B_99",
+              "role": "other"
+            },
+            {
+              "name": "Object_192",
+              "role": "other"
+            },
+            {
+              "name": "INT TRUNK_105",
+              "role": "other"
+            },
+            {
+              "name": "INT TRUNK LID_104",
+              "role": "other"
+            },
+            {
+              "name": "Int Trunk Lid#Leather Rough Black_102",
+              "role": "other"
+            },
+            {
               "name": "Object_196",
               "role": "other"
             },
             {
+              "name": "Int Trunk Lid#Material Atlas.001_103",
+              "role": "other"
+            },
+            {
               "name": "Object_198",
+              "role": "other"
+            },
+            {
+              "name": "Object_202",
+              "role": "other"
+            },
+            {
+              "name": "Object_204",
               "role": "other"
             },
             {
@@ -2529,6 +3625,10 @@
             },
             {
               "name": "Object_220",
+              "role": "other"
+            },
+            {
+              "name": "Object_230",
               "role": "other"
             },
             {
@@ -2576,7 +3676,27 @@
               "role": "other"
             },
             {
+              "name": "Object_263",
+              "role": "other"
+            },
+            {
               "name": "Object_267",
+              "role": "other"
+            },
+            {
+              "name": "Object_269",
+              "role": "other"
+            },
+            {
+              "name": "EXT DOORS_188",
+              "role": "other"
+            },
+            {
+              "name": "EXT DOOR FL_161",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Car Paint_152",
               "role": "other"
             },
             {
@@ -2584,7 +3704,23 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Car Paint.001_153",
+              "role": "other"
+            },
+            {
               "name": "Object_293",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Chrome Stripes_154",
+              "role": "other"
+            },
+            {
+              "name": "Object_295",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Glass Clear_155",
               "role": "other"
             },
             {
@@ -2592,7 +3728,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Material Atlas_156",
+              "role": "other"
+            },
+            {
               "name": "Object_299",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Material Atlas.001_157",
               "role": "other"
             },
             {
@@ -2600,7 +3744,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Material Atlas.002_158",
+              "role": "other"
+            },
+            {
               "name": "Object_303",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FL#Material Atlas.003_159",
               "role": "other"
             },
             {
@@ -2608,7 +3760,19 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FL#Windows_160",
+              "role": "other"
+            },
+            {
               "name": "Object_307",
+              "role": "other"
+            },
+            {
+              "name": "EXT DOOR FR_171",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Car Paint_162",
               "role": "other"
             },
             {
@@ -2616,7 +3780,23 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Car Paint.001_163",
+              "role": "other"
+            },
+            {
               "name": "Object_312",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Chrome Stripes_164",
+              "role": "other"
+            },
+            {
+              "name": "Object_314",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Glass Clear_165",
               "role": "other"
             },
             {
@@ -2624,7 +3804,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Material Atlas_166",
+              "role": "other"
+            },
+            {
               "name": "Object_318",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Material Atlas.001_167",
               "role": "other"
             },
             {
@@ -2632,7 +3820,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Material Atlas.002_168",
+              "role": "other"
+            },
+            {
               "name": "Object_322",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door FR#Material Atlas.003_169",
               "role": "other"
             },
             {
@@ -2640,7 +3836,19 @@
               "role": "other"
             },
             {
+              "name": "Ext Door FR#Windows_170",
+              "role": "other"
+            },
+            {
               "name": "Object_326",
+              "role": "other"
+            },
+            {
+              "name": "EXT DOOR RL_179",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Car Paint_172",
               "role": "other"
             },
             {
@@ -2648,7 +3856,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RL#Car Paint.001_173",
+              "role": "other"
+            },
+            {
               "name": "Object_331",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Material Atlas_174",
               "role": "other"
             },
             {
@@ -2656,7 +3872,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RL#Material Atlas.001_175",
+              "role": "other"
+            },
+            {
               "name": "Object_335",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Material Atlas.002_176",
               "role": "other"
             },
             {
@@ -2664,7 +3888,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RL#Material Atlas.003_177",
+              "role": "other"
+            },
+            {
               "name": "Object_339",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RL#Windows_178",
               "role": "other"
             },
             {
@@ -2672,7 +3904,19 @@
               "role": "other"
             },
             {
+              "name": "EXT DOOR RR_187",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Car Paint_180",
+              "role": "other"
+            },
+            {
               "name": "Object_344",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Car Paint.001_181",
               "role": "other"
             },
             {
@@ -2680,7 +3924,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RR#Material Atlas_182",
+              "role": "other"
+            },
+            {
               "name": "Object_348",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Material Atlas.001_183",
               "role": "other"
             },
             {
@@ -2688,7 +3940,15 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RR#Material Atlas.002_184",
+              "role": "other"
+            },
+            {
               "name": "Object_352",
+              "role": "other"
+            },
+            {
+              "name": "Ext Door RR#Material Atlas.003_185",
               "role": "other"
             },
             {
@@ -2696,7 +3956,23 @@
               "role": "other"
             },
             {
+              "name": "Ext Door RR#Windows_186",
+              "role": "other"
+            },
+            {
               "name": "Object_356",
+              "role": "other"
+            },
+            {
+              "name": "EXT TRUNK_203",
+              "role": "other"
+            },
+            {
+              "name": "EXT TRUNK LID_202",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Chrome Squares_189",
               "role": "other"
             },
             {
@@ -2704,7 +3980,39 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid Lights#Chrome Stripes_190",
+              "role": "other"
+            },
+            {
+              "name": "Object_362",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Glass Clear Stripes_191",
+              "role": "other"
+            },
+            {
+              "name": "Object_364",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Glass Taillights_192",
+              "role": "other"
+            },
+            {
               "name": "Object_366",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Glow Red_193",
+              "role": "other"
+            },
+            {
+              "name": "Object_368",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Material Atlas_194",
               "role": "other"
             },
             {
@@ -2712,7 +4020,23 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid Lights#Material Atlas AR_195",
+              "role": "other"
+            },
+            {
               "name": "Object_372",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid Lights#Reflector Red_196",
+              "role": "other"
+            },
+            {
+              "name": "Object_374",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid#Car Paint_197",
               "role": "other"
             },
             {
@@ -2720,7 +4044,23 @@
               "role": "other"
             },
             {
+              "name": "Ext Trunk Lid#Car Paint.001_198",
+              "role": "other"
+            },
+            {
               "name": "Object_378",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid#Glow Plate Lights_199",
+              "role": "other"
+            },
+            {
+              "name": "Object_380",
+              "role": "other"
+            },
+            {
+              "name": "Ext Trunk Lid#Material Atlas_200",
               "role": "other"
             },
             {
@@ -2728,7 +4068,15 @@
               "role": "other"
             },
             {
+              "name": "Int Trunk Lid#Material Atlas_201",
+              "role": "other"
+            },
+            {
               "name": "Object_384",
+              "role": "other"
+            },
+            {
+              "name": "Pivot",
               "role": "other"
             }
           ],
@@ -2742,7 +4090,7 @@
           }
         }
       ],
-      "studioTier": "exterior"
+      "studioTier": "full"
     },
     {
       "id": "volkswagen-polo--old",
@@ -3206,6 +4554,10 @@
               "role": "other"
             },
             {
+              "name": "chassis_chassis.19_0",
+              "role": "other"
+            },
+            {
               "name": "chassis_chassis.22_0",
               "role": "other"
             },
@@ -3235,6 +4587,10 @@
             },
             {
               "name": "interior And engine_interior And engine.22_0",
+              "role": "interior"
+            },
+            {
+              "name": "interior And engine_glass.002_0",
               "role": "interior"
             },
             {
@@ -3597,6 +4953,10 @@
               "role": "other"
             },
             {
+              "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light10_J:MI_Logo_A_002_0",
+              "role": "other"
+            },
+            {
               "name": "J:SK_Trunk_101_001_SK_Trunk_101_MI_Light3_red_glass_0",
               "role": "other"
             },
@@ -3613,12 +4973,36 @@
               "role": "other"
             },
             {
+              "name": "J:SM_SideMirror_R_101_SM_SideMirror_R_101_MI_Mirror_002_J:MI_Mirror_004_0",
+              "role": "other"
+            },
+            {
+              "name": "J:SM_Light_F_101_SM_Light_F_101_MI_Glass_Light_002_orange_glass_0",
+              "role": "other"
+            },
+            {
+              "name": "J:SM_Fender_F_101_SM_Fender_F_101_MI_Logo_013_J:MI_Grid_A1_0",
+              "role": "other"
+            },
+            {
+              "name": "J:SM_Bumper_F_101_SM_Bumper_F_101_MI_Exhaust_015_J:MI_Grid_B1_0",
+              "role": "other"
+            },
+            {
               "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_020_J:malla_0",
+              "role": "other"
+            },
+            {
+              "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_017_J:MI_Cabin_Grid_C1_0",
               "role": "other"
             },
             {
               "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_011_J:carpet_0",
               "role": "other"
+            },
+            {
+              "name": "J:SM_Body_101_SM_Body_101_MI_Glass_In_007_J:MI_Dashboard1_0",
+              "role": "interior"
             },
             {
               "name": "J:Ani_Wheel_BL69_J:MI_ChangeA_Brake1_0",
@@ -3967,6 +5351,10 @@
               "role": "interior"
             },
             {
+              "name": "lampu_lampu_0_0",
+              "role": "other"
+            },
+            {
               "name": "cerminlampu_glass_0",
               "role": "other"
             },
@@ -4280,6 +5668,14 @@
               "role": "other"
             },
             {
+              "name": "door_lf_ok_door_rf_ok_7_0",
+              "role": "other"
+            },
+            {
+              "name": "door_lr_ok_door_lr_ok_4_0",
+              "role": "other"
+            },
+            {
               "name": "door_lr_ok_door_lr_ok_5_0",
               "role": "other"
             },
@@ -4475,6 +5871,22 @@
               "role": "interior"
             },
             {
+              "name": "door_lf_ok_door_rf_ok_6_0",
+              "role": "other"
+            },
+            {
+              "name": "door_lf_ok_door_rf_ok_7_0",
+              "role": "other"
+            },
+            {
+              "name": "door_lr_ok_door_lr_ok_4_0",
+              "role": "other"
+            },
+            {
+              "name": "door_lr_ok_door_lr_ok_5_0",
+              "role": "other"
+            },
+            {
               "name": "ekzos_ekzos_1_0",
               "role": "other"
             },
@@ -4539,6 +5951,10 @@
               "role": "interior"
             },
             {
+              "name": "lampF_lampF_0_0",
+              "role": "other"
+            },
+            {
               "name": "lampF_lampF_1_0",
               "role": "other"
             },
@@ -4552,6 +5968,10 @@
             },
             {
               "name": "lampR_lampR_2_0",
+              "role": "other"
+            },
+            {
+              "name": "plateF_chassis_1_0",
               "role": "other"
             },
             {
@@ -6017,6 +7437,10 @@
               "role": "interior"
             },
             {
+              "name": "dash_dash.009_0",
+              "role": "interior"
+            },
+            {
               "name": "seat_seat1.003_0",
               "role": "interior"
             },
@@ -6087,6 +7511,10 @@
               "role": "other"
             },
             {
+              "name": "door_rr_ok.001_door_rr_ok.4_0",
+              "role": "other"
+            },
+            {
               "name": "boot_ok_door_rf_ok.6_0",
               "role": "other"
             },
@@ -6131,7 +7559,15 @@
               "role": "interior"
             },
             {
+              "name": "dash_dash.009_0",
+              "role": "interior"
+            },
+            {
               "name": "seat_seat1.003_0",
+              "role": "interior"
+            },
+            {
+              "name": "steering_steering.007_0",
               "role": "interior"
             }
           ],
@@ -6742,6 +8178,10 @@
               "role": "interior"
             },
             {
+              "name": "COCKPIT_HR_mesh_SUB17_INT_red_indicator_0",
+              "role": "interior"
+            },
+            {
               "name": "COCKPIT_HR_mesh_SUB2.001_leather_seat_0",
               "role": "interior"
             },
@@ -6951,6 +8391,10 @@
               "role": "interior"
             },
             {
+              "name": "COCKPIT_HR_mesh_SUB17_INT_red_indicator_0",
+              "role": "interior"
+            },
+            {
               "name": "COCKPIT_HR_mesh_SUB2.001_leather_seat_0",
               "role": "interior"
             },
@@ -6968,6 +8412,14 @@
             },
             {
               "name": "FUEL_BASE_plastic_0",
+              "role": "other"
+            },
+            {
+              "name": "FUEL_NEEDLE_Needles_Color_0",
+              "role": "other"
+            },
+            {
+              "name": "FUEL_NEEDLE_GLASS_Needles_Glass_0",
               "role": "other"
             },
             {
@@ -7023,6 +8475,18 @@
               "role": "other"
             },
             {
+              "name": "Object029_Material_#36_0",
+              "role": "other"
+            },
+            {
+              "name": "Object032_Material_#27_0",
+              "role": "other"
+            },
+            {
+              "name": "Object039_mirror_0",
+              "role": "other"
+            },
+            {
               "name": "object_vehicle_detail2_logo_1_0",
               "role": "other"
             },
@@ -7075,6 +8539,10 @@
               "role": "other"
             },
             {
+              "name": "polymsh_detached119_SUB0_INT_stencil_0",
+              "role": "interior"
+            },
+            {
               "name": "polymsh_detached119_SUB1_INT_aluminum_0",
               "role": "interior"
             },
@@ -7101,6 +8569,10 @@
             {
               "name": "STEER_HR_mesh_SUB5_INT_plastic_bump_0",
               "role": "interior"
+            },
+            {
+              "name": "SUSP_LF_mesh_SUB0_CAR_mechanics_0",
+              "role": "other"
             },
             {
               "name": "SUSP_LF_mesh_SUB1_CAR_brakes_0",
@@ -7493,6 +8965,10 @@
               "role": "other"
             },
             {
+              "name": "bump_front_ok_bump_front_ok.8_0",
+              "role": "other"
+            },
+            {
               "name": "bump_front_ok_bump_front_ok.9_0",
               "role": "other"
             },
@@ -7841,6 +9317,10 @@
               "role": "other"
             },
             {
+              "name": "FrontBar1_Door.001_AmberGlass_0",
+              "role": "other"
+            },
+            {
               "name": "plate_f_number_0",
               "role": "other"
             },
@@ -7857,6 +9337,10 @@
               "role": "other"
             },
             {
+              "name": "RoofHatch_Door.009_AmberGlass.001_0",
+              "role": "other"
+            },
+            {
               "name": "RoofHatch_Door.011_TaillightGlass.001_0",
               "role": "other"
             },
@@ -7869,8 +9353,16 @@
               "role": "other"
             },
             {
+              "name": "RoofHatch_Door.021_IndicatorGlass_0",
+              "role": "other"
+            },
+            {
               "name": "RoofHatch.008_Door.005_int1_0",
               "role": "interior"
+            },
+            {
+              "name": "RoofHatch_Door.027_mekki.001_0",
+              "role": "other"
             },
             {
               "name": "steer_001.003_int1.002_0",
@@ -7906,6 +9398,10 @@
             },
             {
               "name": "RoofHatch.012_Door.037_int3_0",
+              "role": "interior"
+            },
+            {
+              "name": "RoofHatch.012_Door.038_int4_0",
               "role": "interior"
             },
             {

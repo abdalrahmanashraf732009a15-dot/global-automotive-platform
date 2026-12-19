@@ -80,12 +80,6 @@ for (const id of published) {
   }
 }
 
-if (problems.length > 0) {
-  console.error('refusing to build the catalogue:');
-  for (const p of problems) console.error(`  - ${p}`);
-  process.exit(1);
-}
-
 /* ------------------------------------------------------------------ catalogue-3d.json */
 /* The node roles are recomputed from the names with the one dictionary the gate and the
    studio share (order 083). The committed manifest carried roles from the prefix-only
@@ -138,6 +132,17 @@ const catalogue = {
    for one generated file is how the committed copy drifted from its generator once already
    (the rotationFix key landed after studioTier instead of before lods), so there is one. */
 const STUDIO_MANIFEST_NEXT = 'node apps/web/scripts/gen-asset-manifest.mjs';
+
+/* Every problem is collected before this point: the list checks, the flat check, and the
+   studioTier disagreement found while the assets are built. This used to sit above the build,
+   so a conflict discovered during it was pushed to a list nobody read afterwards: the build
+   succeeded and `--check` said "in sync" while `volkswagen-passat--new` shipped with a tier
+   its own gate record contradicted. */
+if (problems.length > 0) {
+  console.error('refusing to build the catalogue:');
+  for (const p of problems) console.error(`  - ${p}`);
+  process.exit(1);
+}
 
 const format = (value) => `${JSON.stringify(value, null, 2)}\n`;
 const catalogueText = format(catalogue);

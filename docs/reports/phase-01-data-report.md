@@ -194,6 +194,48 @@ The first CI run on this branch was red twice, both times in files this work tou
 - `docs/licenses/3d-models.json` is generated from the catalogue too and had to be
   regenerated: 15 catalogue models, 101 preserved records, `--check` clean.
 
+## The tier conflict the review found: the check ran before the work
+
+`build-catalogue-3d.mjs` checked `problems` and exited **before** it built the assets, and the
+studioTier disagreement was pushed during the build. So the one conflict it could find was
+found after the only place that read the list, and `--check` reported "in sync" while
+`volkswagen-passat--new` shipped with `studioTier: "exterior"` in the catalogue and `"full"`
+in its gate record. The check now runs after the assets are built, and the negative case
+proves it: with the old data in place the build stops with
+
+```
+refusing to build the catalogue:
+  - volkswagen-passat--new: the gate recorded studioTier full but its own node names say exterior
+```
+
+**Which side was right.** The file. `volkswagen-passat--new.high.glb` has 227 nodes, and they
+include `Int Airbag Driver Seat#Airbags_18`, `Int Airbag Passenger Seat#Airbags_20`,
+`INT DOOR FL` with `Door Int FL#Leather Brown Smooth`, `INT CUPHOLDER`, `INT DOORS`, `INT BODY`
+and `INT AIRBAGS`. It has an interior, so `full` is correct and the catalogue was wrong. The
+flag was right for the wrong reason: `inspection.hasInterior` came from the measurement of the
+file, while the manifest's stored node roles came from the prefix-only `roleOf`, which does not
+recognise a standalone `INT ` token.
+
+**The cause was wider than one model.** Comparing every LOD's stored node list with the file it
+describes: 57 of 101 assets and 96 LODs disagreed, either in the names (some LOD entries listed
+a different level's nodes) or in the roles (`bmw-x5--single` 0 interior roles stored, 15 in the
+file; `suzuki-alto--new` 1 against 13; `toyota-corolla-ae92--iconic` 0 against 9). All of them
+are rewritten from the GLB's own JSON chunk by `scripts/models/refresh-nodes.mjs`, with the
+role from the shared dictionary, and `gate-rows.json` carries the real `interiorNodes` and tier
+for each row.
+
+**After the refresh, the fifteen published rows agree in all three places** — `catalogue-3d.json`,
+`asset_manifest.json` and `gate-rows.json` — every one of them `full`, and every one with real
+interior nodes in its high LOD (2 to 45). The counts the review compared are now the same
+number because they are derived from the same names: the catalogue is 15 full / 0 exterior, and
+the studio manifest is 18 full / 3 exterior across its 21 assets, the six local demo assets
+being the only extras.
+
+**The vocabulary gap, measured rather than argued.** `roleOf` counts 2 interior nodes on the
+Passat and misses the `INT DOORS` / `INT CUPHOLDER` / `INT BODY` family. Widening the dictionary
+would not change a single verdict: of the 66 rejected rows, **0** have a node a broader
+`INT`/`inside`/`cabin` token would call interior. The fifteen stand on evidence, not on a flag.
+
 ## What is open
 
 1. **The catalogue now publishes 15 models, not 70.** The gate requires an interior and only 15

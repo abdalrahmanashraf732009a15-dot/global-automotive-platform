@@ -248,7 +248,7 @@
       "description": "Chevrolet Silverado (T1), model years 2019-2026.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 13 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 13 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -264,8 +264,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -283,7 +283,22 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "chevrolet-silverado--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "Int_Door_RR_woodshiny_B4W_woodshiny_0",
+          "Int_Door_RR_rubber_B4W_rubber_0",
+          "Int_Door_RR_plasticdiffuse__brown_B4W_plasticdiffuse__brown_0",
+          "Int_Door_RR_leather__cream_B4W_leather__cream_0",
+          "Int_Door_RR_fabricsalpha__stitches_B4W_fabricalpha__stitches_0",
+          "Int_Door_RL_leather__brown_B4W_leather__brown_0",
+          "Int_Door_FR_aluminiumbrushed__bose1_B4W_aluminiumshiny_0",
+          "Int_RST_fabrics_B4W_fabrics_0",
+          "Int_RST_plasticdiffuse__lightgrey_B4W_plasticdiffuse__lightgrey_0",
+          "Int_main_fabric__carpet_B4W_fabrics__carpet_0",
+          "Int_main_fabrics__belts_B4W_fabrics__belts_0",
+          "Int_main_fabricsalpha__stitchessteeringwheel_B4W_fabricalpha__stitchessteeringwheel_0",
+          "Int_main_leather__cream_perforated_B4W_leather__greyperforated_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -307,7 +322,7 @@
       "description": "Chevrolet Silverado (GMT900), model years 2007-2013.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -326,8 +341,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -345,7 +360,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "chevrolet-silverado--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -369,7 +385,7 @@
       "description": "Hyundai Tucson (verified-2025), model years 2025-2025.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -388,8 +404,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -407,7 +423,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "hyundai-tucson--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -431,7 +448,7 @@
       "description": "Toyota Camry (XV70), model years 2018-2024, 2.5L Engine, 4 Cylinder, 201 hp, 8-Speed Automatic Transmission, spec source market: Saudi Arabia.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -450,8 +467,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -469,7 +486,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "toyota-camry--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -493,7 +511,7 @@
       "description": "Toyota Hilux (AN120 facelift), model years 2020-2025, 2.7L , 4 cylinders, Petrol, VVT-I, 164 hp, 5 Speed Manual Transmission, Petrol, 3 seats, spec source market: Saudi Arabia.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -513,8 +531,8 @@
           "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -532,7 +550,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "toyota-hilux--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -556,7 +575,7 @@
       "description": "Tesla Model 3 (Model 3 (جيل واحد)), model years 2017-2023.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -576,8 +595,8 @@
           "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -595,7 +614,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "tesla-model-3--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -619,7 +639,7 @@
       "description": "Volkswagen Passat (B8.5), model years 2019-2023.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 2 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -635,8 +655,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -654,7 +674,11 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "volkswagen-passat--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "Int Airbag Driver Seat#Airbags_18",
+          "Int Airbag Passenger Seat#Airbags_20"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -678,7 +702,7 @@
       "description": "Volkswagen Polo (Polo V facelift (6C)), model years 2014-2017.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 10 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 11 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -694,8 +718,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -713,7 +737,20 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "volkswagen-polo--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "interior And engine_interior And engine.19_0",
+          "interior And engine_interior And engine.20_0",
+          "interior And engine_interior And engine.21_0",
+          "interior And engine_interior And engine.18_0",
+          "interior And engine_interior And engine.22_0",
+          "interior And engine_glass.002_0",
+          "interior And engine_interior And engine.15_0",
+          "interior And engine_interior And engine.16_0",
+          "interior And engine_glass.001_0",
+          "interior And engine_interior And engine.24_0",
+          "speedook_interior And engine.19_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -737,7 +774,7 @@
       "description": "BMW X3 (G01), model years 2017-2024.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -756,8 +793,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -775,7 +812,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "bmw-x3--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -799,7 +837,7 @@
       "description": "Dacia Duster (new), model years 2021-2021.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -819,8 +857,8 @@
           "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -838,7 +876,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "dacia-duster--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -862,7 +901,7 @@
       "description": "Skoda Octavia (EA211), model years 2019-2019.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -881,8 +920,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -900,7 +939,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "skoda-octavia--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -924,7 +964,7 @@
       "description": "Volkswagen ID.4, model years 2021-2021.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -943,8 +983,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -962,7 +1002,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "volkswagen-id-4--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -986,7 +1027,7 @@
       "description": "BYD Seagull, model years 2025-2025.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1005,8 +1046,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1024,7 +1065,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "byd-seagull--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1048,7 +1090,7 @@
       "description": "BYD Seal, model years 2025-2025.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1067,8 +1109,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1086,7 +1128,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "byd-seal--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1110,7 +1153,7 @@
       "description": "Toyota C-HR, model years 2024-2024.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1129,8 +1172,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1148,7 +1191,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "toyota-c-hr--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1172,7 +1216,7 @@
       "description": "Honda Jazz, model years 2016-2016.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1191,8 +1235,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1210,7 +1254,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "honda-jazz--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1234,7 +1279,7 @@
       "description": "Chevrolet Onix (old), model years 2012-2012.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1253,8 +1298,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1272,7 +1317,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "chevrolet-onix--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1296,7 +1342,7 @@
       "description": "Chevrolet Onix (new), model years 2024-2024.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1316,8 +1362,8 @@
           "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1335,7 +1381,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "chevrolet-onix--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1359,7 +1406,7 @@
       "description": "Toyota Fortuner (AN50/AN60), model years 2004-2015, 2.7 L, 4-Cylinder (Gasoline), 164 hp, 6-Speed Automatic Transmission, Gasoline, 7 seats, spec source market: Saudi Arabia.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1379,8 +1426,8 @@
           "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1398,7 +1445,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "toyota-fortuner--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1422,7 +1470,7 @@
       "description": "Jeep Grand Cherokee (old), model years 2009-2009.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1441,8 +1489,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1460,7 +1508,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "jeep-grand-cherokee--old-a.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1484,7 +1533,7 @@
       "description": "Citroen C3 (new), model years 2025-2025.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1504,8 +1553,8 @@
           "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1523,7 +1572,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "citroen-c3--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1547,7 +1597,7 @@
       "description": "Wuling Hongguang (old), model years 2015-2015.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1566,8 +1616,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1585,7 +1635,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "wuling-hongguang--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1609,7 +1660,7 @@
       "description": "Ford Fiesta, model years 2014-2014.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1628,8 +1679,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1647,7 +1698,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ford-fiesta--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1671,7 +1723,7 @@
       "description": "Jeep Wrangler (old), model years 2007-2007.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1690,8 +1742,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1709,7 +1761,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "jeep-wrangler--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1733,7 +1786,7 @@
       "description": "Jeep Wrangler (gen3), model years 2023-2023.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 1 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1749,8 +1802,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1768,7 +1821,8 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "jeep-wrangler--gen3.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": ["J:SM_Body_101_SM_Body_101_MI_Glass_In_007_J:MI_Dashboard1_0"]
       },
       "licence": {
         "slug": "cc-by",
@@ -1792,7 +1846,7 @@
       "description": "Proton Saga (old), model years 1985-1985.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 6 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 6 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1808,8 +1862,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1827,7 +1881,15 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "proton-saga--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "pintudepan_interior_0",
+          "interior_interior_0_0",
+          "interior_interior_2_0",
+          "interior_interior_3_0",
+          "interior_interior_4_0",
+          "seat_seat_0_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -1851,7 +1913,7 @@
       "description": "Proton Saga (new), model years 1992-1992.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 6 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 6 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1867,8 +1929,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1886,7 +1948,15 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "proton-saga--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "door_lf_ok_interior_0",
+          "emblem_interior_002_0",
+          "interior_interior_1_0",
+          "interior_001_interior_0_0",
+          "interior_002_interior_003_0",
+          "seat_seat_0_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -1910,7 +1980,7 @@
       "description": "Seat Ibiza (MK3), model years 2006-2006.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1929,8 +1999,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -1948,7 +2018,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "seat-ibiza--single-a.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -1972,7 +2043,7 @@
       "description": "Subaru Legacy, model years 2014-2014.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -1991,8 +2062,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2010,7 +2081,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "subaru-legacy--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2034,7 +2106,7 @@
       "description": "Oldsmobile Cutlass (new), model years 1975-1975.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2053,8 +2125,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2072,7 +2144,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "oldsmobile-cutlass--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2096,7 +2169,7 @@
       "description": "Porsche 718 Cayman (GT4), model years 2020-2020.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2115,8 +2188,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2134,7 +2207,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "porsche-718-cayman--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2158,7 +2232,7 @@
       "description": "Porsche Panamera (old), model years 2010-2010.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2177,8 +2251,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2196,7 +2270,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "porsche-panamera--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2220,7 +2295,7 @@
       "description": "Porsche Panamera (new), model years 2017-2017.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2239,8 +2314,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2258,7 +2333,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "porsche-panamera--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2282,7 +2358,7 @@
       "description": "Porsche Panamera (gen3), model years 2021-2021.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2301,8 +2377,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2320,7 +2396,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "porsche-panamera--gen3.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2344,7 +2421,7 @@
       "description": "Porsche Cayenne (PO536 facelift), model years 2018-2023.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2363,8 +2440,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2382,7 +2459,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "porsche-cayenne--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2406,7 +2484,7 @@
       "description": "Porsche Cayenne (new), model years 2009-2009.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2425,8 +2503,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2444,7 +2522,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "porsche-cayenne--new-a.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2468,7 +2547,7 @@
       "description": "Porsche Macan (Macan I facelift), model years 2021-2024.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2487,8 +2566,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2506,7 +2585,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "porsche-macan--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2530,7 +2610,7 @@
       "description": "Porsche 918 Spyder, model years 2015-2015.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2549,8 +2629,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2568,7 +2648,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "porsche-918-spyder--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2592,7 +2673,7 @@
       "description": "Porsche Carrera GT, model years 2004-2004.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2611,8 +2692,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2630,7 +2711,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "porsche-carrera-gt--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2654,7 +2736,7 @@
       "description": "Ferrari 488 GTB, model years 2016-2016.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2673,8 +2755,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2692,7 +2774,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ferrari-488-gtb--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2716,7 +2799,7 @@
       "description": "Ferrari F8 Tributo, model years 2020-2020.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2735,8 +2818,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2754,7 +2837,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ferrari-f8-tributo--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2778,7 +2862,7 @@
       "description": "Ferrari 296 GTB, model years 2022-2022.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2797,8 +2881,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2816,7 +2900,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ferrari-296-gtb--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2840,7 +2925,7 @@
       "description": "Ferrari Roma, model years 2019-2020.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 4 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 4 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2856,8 +2941,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2875,7 +2960,13 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ferrari-roma--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "InteriorTillingColourZone_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorTillingColourZoneA_Material_0",
+          "InteriorTilling_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorTillingA_Material_0",
+          "Interior_Geo_lodA_Ferrari_RomaRewardRecycled_2020InteriorA_Material_0",
+          "SeatBelt_Geo_lodA_Ferrari_RomaRewardRecycled_2020SeatBelt_Material_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -2899,7 +2990,7 @@
       "description": "Ferrari SF90 Stradale (SF90), model years 2020-2020.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2918,8 +3009,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -2937,7 +3028,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ferrari-sf90-stradale--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -2961,7 +3053,7 @@
       "description": "Ferrari 458 Italia (F430), model years 2011-2011.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -2981,8 +3073,8 @@
           "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3000,7 +3092,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ferrari-458-italia--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3024,7 +3117,7 @@
       "description": "Ferrari LaFerrari, model years 2013-2013.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3043,8 +3136,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3062,7 +3155,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ferrari-laferrari--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3086,7 +3180,7 @@
       "description": "Ferrari F40 (F40), model years 1987-1992.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 1 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 2 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3102,8 +3196,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3121,7 +3215,11 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ferrari-f40--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "F:InteriorTilling_Geo_lodA_InteriorTilling_Geo_lodA_Ferrari_F40RewardRecycled_1987InteriorTillingA_Material_F:Ferrari_F40RewardRecycled_1987InteriorTillingA_Material1_0",
+          "F:Interior_Geo_lodA_Interior_Geo_lodA_Ferrari_F40RewardRecycled_1987InteriorA_Material_F:Ferrari_F40RewardRecycled_1987InteriorA_Material1_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -3145,7 +3243,7 @@
       "description": "Ferrari 812 Superfast (V12), model years 2018-2018.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3164,8 +3262,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3183,7 +3281,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ferrari-812-superfast--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3207,7 +3306,7 @@
       "description": "Ferrari Testarossa (F110), model years 1984-1984.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3226,8 +3325,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3245,7 +3344,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ferrari-testarossa--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3269,7 +3369,7 @@
       "description": "Ferrari Testarossa (new), model years 2026-2026.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3288,8 +3388,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3307,7 +3407,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "ferrari-testarossa--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3331,7 +3432,7 @@
       "description": "Lamborghini Revuelto (V12), model years 2024-2024.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3351,8 +3452,8 @@
           "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3370,7 +3471,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "lamborghini-revuelto--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3394,7 +3496,7 @@
       "description": "Lamborghini Urus (old), model years 2019-2019.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3413,8 +3515,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3432,7 +3534,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "lamborghini-urus--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3456,7 +3559,7 @@
       "description": "Lamborghini Gallardo (LP560), model years 2009-2014.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 2 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 2 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3472,8 +3575,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3491,7 +3594,11 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "lamborghini-gallardo--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "M:SM_Interior_0000_001_SM_Interior_0000_MAT_Gallardo_Base_006_M:MAT_Lights1_0",
+          "M:SM_Interior_0000_001_SM_Interior_0000_MAT_Gallardo_Base_005_M:MAT_Details_INT1_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -3515,7 +3622,7 @@
       "description": "Lamborghini Countach (new), model years 2022-2022.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3534,8 +3641,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3553,7 +3660,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "lamborghini-countach--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3577,7 +3685,7 @@
       "description": "Lamborghini Murcielago (LP670), model years 2010-2010.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3596,8 +3704,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3615,7 +3723,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "lamborghini-murcielago--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3639,7 +3748,7 @@
       "description": "McLaren Artura, model years 2023-2026.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3658,8 +3767,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3677,7 +3786,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "mclaren-artura--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3701,7 +3811,7 @@
       "description": "McLaren 720S, model years 2019-2019.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 2 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 2 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3717,8 +3827,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3736,7 +3846,11 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "mclaren-720s--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "Interior_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019InteriorA_Material_0",
+          "SeatBelt_Geo_lodA_McLaren_720SSpiderRewardRecycled_2019SeatBelt_Material_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -3760,7 +3874,7 @@
       "description": "Nissan Qashqai (J11 facelift), model years 2017-2021.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3779,8 +3893,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3798,7 +3912,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "nissan-qashqai--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3822,7 +3937,7 @@
       "description": "Toyota GR Yaris (GXPA16), model years 2020-2024.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3841,8 +3956,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3860,7 +3975,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "toyota-gr-yaris--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3884,7 +4000,7 @@
       "description": "Honda Civic Type R (FL5), model years 2022-2026.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3903,8 +4019,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3922,7 +4038,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "honda-civic-type-r--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -3946,7 +4063,7 @@
       "description": "Mitsubishi Lancer Evolution (Evo X), model years 2007-2016.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -3965,8 +4082,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -3984,7 +4101,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "mitsubishi-lancer-evolution--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -4008,7 +4126,7 @@
       "description": "Suzuki Alto (Alto K10), model years 2014-2019.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 12 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 13 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4024,8 +4142,8 @@
         "status": "accepted",
         "score": 61,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4043,7 +4161,22 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "suzuki-alto--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "interior_interior.0_0",
+          "teto_dash.006_0",
+          "dash_glass.013_0",
+          "dash_chassis.004_0",
+          "dash_seat.001_0",
+          "dash_dash.007_0",
+          "dash_third.001_0",
+          "dash_chassis.001_0",
+          "dash_dore2.002_0",
+          "dash_dash.010_0",
+          "dash_dash.009_0",
+          "seat_seat1.003_0",
+          "steering_steering.007_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -4067,7 +4200,7 @@
       "description": "Suzuki Alto, model years 2000-2020.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 4 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 7 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4083,8 +4216,8 @@
         "status": "accepted",
         "score": 61,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4102,7 +4235,16 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "suzuki-alto--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "chassis_dash.4_0",
+          "chassis_seat1.1_0",
+          "chassis_seat1.2_0",
+          "dash_dash.5_0",
+          "dash_dash.3_0",
+          "steering_steering.3_0",
+          "steering_steering.1_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -4126,7 +4268,7 @@
       "description": "Hyundai Accent (old), model years 2004-2004.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4145,8 +4287,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4164,7 +4306,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "hyundai-accent--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -4188,7 +4331,7 @@
       "description": "Kia Soul, model years 2022-2022.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4207,8 +4350,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4226,7 +4369,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "kia-soul--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -4250,7 +4394,7 @@
       "description": "Jeep Cherokee (KL facelift), model years 2019-2023.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4269,8 +4413,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4288,7 +4432,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "jeep-cherokee--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -4312,7 +4457,7 @@
       "description": "BMW X6 (G06), model years 2019-2026, M TwinPower Turbo 8-cylinder petrol engine, 530 hp, 8-speed Steptronic Sport, Petrol, spec source market: Saudi Arabia.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4331,8 +4476,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4350,7 +4495,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "bmw-x6--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -4374,7 +4520,7 @@
       "description": "BMW X5 (E53), model years 1999-2006.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 6 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 15 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4390,8 +4536,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4409,7 +4555,24 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "bmw-x5--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "COCKPIT_HR_mesh_SUB0_INT_seam_0",
+          "COCKPIT_HR_mesh_SUB1_INT_plastic_black_0",
+          "COCKPIT_HR_mesh_SUB17_INT_red_indicator_0",
+          "COCKPIT_HR_mesh_SUB2.001_leather_seat_0",
+          "COCKPIT_HR_mesh_SUB4_INT_chrome_0",
+          "Object013_chrome_int_0",
+          "object_vehicle_interior2_sps04_interior_deteil_0",
+          "object_vehicle_interior2_sps05_leather_dash_0",
+          "object_vehicle_mesh_sps01_aluminio_int_0",
+          "polymsh_detached119_SUB0_INT_stencil_0",
+          "polymsh_detached119_SUB1_INT_aluminum_0",
+          "STEER_HR_mesh_SUB1_INT_skin_0",
+          "STEER_HR_mesh_SUB2_INT_steering_seam_0",
+          "STEER_HR_mesh_SUB4_INT_logo_BMW_0",
+          "STEER_HR_mesh_SUB5_INT_plastic_bump_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -4433,7 +4596,7 @@
       "description": "Volkswagen Jetta (verified-2019), model years 2019-2019.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4452,8 +4615,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4471,7 +4634,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "volkswagen-jetta--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -4495,7 +4659,7 @@
       "description": "Cupra Formentor (Formentor facelift), model years 2024-2026.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4514,8 +4678,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4533,7 +4697,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "cupra-formentor--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by-sa",
@@ -4557,7 +4722,7 @@
       "description": "Skoda Superb (B8), model years 2015-2023.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 2 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 2 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4573,8 +4738,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4592,7 +4757,8 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "skoda-superb--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": ["interior_interior.2_0", "interior_interior.1_0"]
       },
       "licence": {
         "slug": "cc-by",
@@ -4616,7 +4782,7 @@
       "description": "Skoda Superb (PL45), model years 2001-2015.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4636,8 +4802,8 @@
           "score: score 59% of the 69 measured (absolute 41), below 70%; coverage 73%; not measured: sourceTrust (no likes, views or staff-picked flag on the row); brandRisk (no generic body: a named marque is neutral, not a penalty)",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4655,7 +4821,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "skoda-superb--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -4679,7 +4846,7 @@
       "description": "Toyota Corolla AE92 (AE92), model years 1987-1991.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "full",
-      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf(), plus glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 9 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4695,8 +4862,8 @@
         "status": "accepted",
         "score": 69,
         "reasons": [],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4714,7 +4881,18 @@
         "hasInterior": true,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "toyota-corolla-ae92--iconic.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": [
+          "FrontSeatRightPoint.001_None.001_0",
+          "RoofHatch.008_Door.005_int1_0",
+          "steer_001.003_int1.002_0",
+          "UnderBody_UnderBody_UnderBody.010_int2_0",
+          "RoofHatch_Door.033_int1.001_0",
+          "LED_LIGHT_INT_details_AT_0",
+          "GAUGE_LIGHT_INT_details_SW_metal_0",
+          "RoofHatch.012_Door.037_int3_0",
+          "RoofHatch.012_Door.038_int4_0"
+        ]
       },
       "licence": {
         "slug": "cc-by",
@@ -4738,7 +4916,7 @@
       "description": "Volkswagen Tiguan, model years 2020-2020.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4757,8 +4935,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4776,7 +4954,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "volkswagen-tiguan--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -4800,7 +4979,7 @@
       "description": "Chevrolet Equinox, model years 2017-2018.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4819,8 +4998,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4838,7 +5017,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "chevrolet-equinox--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -4862,7 +5042,7 @@
       "description": "Honda Accord, model years 2018-2018.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4881,8 +5061,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4900,7 +5080,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "honda-accord--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -4924,7 +5105,7 @@
       "description": "Toyota Sienna (old), model years 2016-2016.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -4943,8 +5124,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -4962,7 +5143,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "toyota-sienna--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -4986,7 +5168,7 @@
       "description": "Toyota Sienna (new), model years 2022-2022.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -5005,8 +5187,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -5024,7 +5206,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "toyota-sienna--new.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -5048,7 +5231,7 @@
       "description": "Haval H6, model years 2024-2024.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -5067,8 +5250,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -5086,7 +5269,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "haval-h6--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -5110,7 +5294,7 @@
       "description": "Skoda Superb (MK1), model years 2001-2008.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -5129,8 +5313,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -5148,7 +5332,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "skoda-superb--old.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -5172,7 +5357,7 @@
       "description": "Toyota Highlander, model years 2020-2020.",
       "descriptionSource": "derived: car, generation, years from this row; engine/power/transmission/fuel/seats/market from data/export/dataset.json when present",
       "studioTier": "exterior",
-      "studioTierEvidence": "no interior mesh in the published high GLB by roleOf() or glb.mjs hasInterior",
+      "studioTierEvidence": "interior meshes in the published high GLB: 0 named by roleOf()",
       "review": {
         "watermark": "clear",
         "mesh": "clean",
@@ -5191,8 +5376,8 @@
           "interior: no interior mesh found in the file",
           "interior: visual review: interior absent"
         ],
-        "runAt": "2026-12-19T09:25:26.119Z",
-        "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af"
+        "runAt": "2026-12-19T12:00:05.374Z",
+        "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400"
       },
       "reviewMethod": "contact sheet of the published hero render at 620x420 (9 models per sheet, 12 sheets covering all 101); the doubtful ones re-opened alone at 900x563; the verdict is recorded against the published high-LOD sha256, which is the file the studio loads",
       "inspection": {
@@ -5210,7 +5395,8 @@
         "hasInterior": false,
         "measuredAt": "2026-12-19T09:20:46.548Z",
         "measuredFrom": "toyota-highlander--single.high.glb",
-        "watermarkHints": []
+        "watermarkHints": [],
+        "interiorNodes": []
       },
       "licence": {
         "slug": "cc-by",
@@ -5247,9 +5433,9 @@
     "note": "inspection.* and the drop decisions below are the measurement of the published file. The gate verdicts in rows[].gate are left exactly as they were recorded: re-deciding them is the gate run’s job, not the measurement pass’s."
   },
   "gateRun": {
-    "runAt": "2026-12-19T09:25:26.119Z",
+    "runAt": "2026-12-19T12:00:05.374Z",
     "script": "scripts/models/run-gate-rows.mjs",
-    "gateHead": "95d823cdd25b6189822e68765a5ba711c2e9a3af",
+    "gateHead": "98e0c7d4925e6128622e6623c28e8a940e001400",
     "counts": {
       "accepted": 15,
       "pending": 0,

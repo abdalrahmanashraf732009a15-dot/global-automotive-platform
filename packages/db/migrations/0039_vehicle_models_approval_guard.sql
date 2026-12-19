@@ -35,8 +35,9 @@
 -- What is deliberately not here:
 --
 --   - No row is rewritten. Every model keeps the level it holds, which after the
---     WP58 import is `unverified` for all 301 of them. Promoting them is the review
---     pass (`scripts/admin/review-301.ts`), which is a review, not a migration.
+--     WP58 import is `unverified` for all 301 of them. Promoting a row is a person's act in
+--     the WP43 admin console (through `fn_approve_verified`), not a migration;
+--     `scripts/admin/verify-review.ts` measures the result from the outside.
 --   - `generations` is not included. It carries no `verification_status` and no
 --     `source_id` (0001), so there is no level on it to guard; a generation's
 --     provenance is its model's. Adding a level there is a schema decision, not this

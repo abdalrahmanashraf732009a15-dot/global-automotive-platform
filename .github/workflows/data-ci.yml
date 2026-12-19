@@ -79,10 +79,14 @@ jobs:
       # database rather than the files. The import writes the 301 catalogue models at
       # `unverified`, and nothing in this workflow promotes them: `verified` means a person
       # read the row, and a script is not a person, so the only writer is fn_approve_verified
-      # from the WP43 admin UI. The gate then checks that from the outside — no catalogue row
-      # is verified, no verified row anywhere in the guarded tables is unattributed, and a
+      # from the WP43 admin UI. The gate then checks that from the outside — a row written
+      # without naming a status lands `unverified` (so the import path cannot claim `verified`),
+      # every verified row that does exist is attributed, audited and approved by a person, no
+      # verified row anywhere in the guarded tables is unattributed, and a
       # plain UPDATE to `verified` is refused with 42501 while the function's path is accepted
-      # and audited inside a rolled-back transaction.
+      # and audited inside a rolled-back transaction. The gate does not require the count of
+      # verified rows to be zero: a reviewer approving the first model from the console is the
+      # feature working, and order 069's WP43 fix (#250) removed a check that failed on it.
       - run: node packages/db/scripts/import-egypt-catalogue.mjs
       - run: pnpm verify:review
       - run: pnpm test:admin

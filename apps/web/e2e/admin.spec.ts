@@ -63,7 +63,9 @@ async function axeClean(page: Page, label: string) {
 }
 
 async function shot(page: Page, name: string, locale: string, width: number) {
-  await page.setViewportSize({ width, height: 900 });
+  /* 390x844 and 1280x900: the two sizes the review order names. The phone height only
+     decides what sits above the fold; the full-page capture is the whole document. */
+  await page.setViewportSize({ width, height: width <= 760 ? 844 : 900 });
   await page.waitForTimeout(400);
   if (width <= 760) {
     /* The page itself never scrolls sideways at a phone width: the tables scroll
@@ -147,6 +149,19 @@ test('admin flow: login, users, role change, moderation action, audit entry', as
   await shot(page, 'dashboard', 'en', 390);
   await shot(page, 'dashboard', 'en', 1280);
 
+  /* The same three pages in Arabic at phone width. The order asks for both locales at
+     390x844 and 1280, and RTL is where a sideways overflow shows up differently: the
+     scroll container starts at the right edge. */
+  for (const [route, name] of [
+    ['/ar/admin/users', 'users'],
+    ['/ar/admin/moderation', 'moderation'],
+    ['/ar/admin', 'dashboard'],
+  ] as const) {
+    await page.goto(route);
+    await page.waitForTimeout(500);
+    await shot(page, name, 'ar', 390);
+  }
+
   // RTL sanity: the document direction flips with locale
   await page.goto('/ar/admin');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
@@ -200,6 +215,13 @@ test('admin review console: every section renders in AR and EN and passes axe', 
     await page.waitForTimeout(600);
     await axeClean(page, `en/admin?tab=${tab}`);
     await shot(page, `wp12-${tab}`, 'en', 390);
+  }
+
+  // The same three sections in Arabic at phone width (both locales, as the order asks).
+  for (const tab of ['review', 'audit', 'images']) {
+    await page.goto(`/ar/admin?tab=${tab}`);
+    await page.waitForTimeout(600);
+    await shot(page, `wp12-${tab}`, 'ar', 390);
   }
 
   await page.goto('/ar/admin?tab=review');

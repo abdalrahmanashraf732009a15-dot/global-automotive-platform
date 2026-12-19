@@ -266,8 +266,25 @@ test('a visual review that saw a watermark, a broken mesh or no interior blocks 
     licence: CC0,
     inspection: inspection(),
     review: review({ interior: 'absent' }),
+    grade: 'studio',
   });
   assert.equal(noInterior.status, 'rejected');
+});
+
+test('a cabin is a studio requirement, not a catalogue one (order 092)', () => {
+  const input = {
+    metadata: metadata(),
+    licence: CC0,
+    inspection: inspection({ hasInterior: false, interiorNodes: [] }),
+    review: review({ interior: 'absent' }),
+  };
+  const catalogue = evaluate({ ...input, grade: 'catalogue' });
+  assert.equal(catalogue.status, 'accepted', JSON.stringify(catalogue.reasons));
+  assert.equal(catalogue.interior, 'absent');
+
+  const studio = evaluate({ ...input, grade: 'studio' });
+  assert.equal(studio.status, 'rejected');
+  assert.ok(studio.reasons.some((r) => r.code === 'interior'));
 });
 
 test('every hard rule rejects on its own', () => {
@@ -278,7 +295,7 @@ test('every hard rule rejects on its own', () => {
     },
     {
       name: 'interior',
-      input: { inspection: inspection({ hasInterior: false, interiorNodes: [] }) },
+      input: { inspection: inspection({ hasInterior: false, interiorNodes: [] }), grade: 'studio' },
     },
     { name: 'mesh', input: { inspection: inspection({ triangles: 0 }) } },
     { name: 'generation', input: { metadata: metadata({ modelYear: 1990 }), targetYear: 2020 } },

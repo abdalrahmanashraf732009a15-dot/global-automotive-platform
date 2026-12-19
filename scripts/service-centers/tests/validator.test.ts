@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { EXPECTED_CENTERS, VERIFIED_CENTERS } from '../centers.js';
+import { CENTER_SOURCES, EXPECTED_CENTERS, VERIFIED_CENTERS, evidenceFor } from '../centers.js';
 import { validateCenters, validateDatabaseRows, type DatabaseCenterRow } from '../validator.js';
 
 const dbRow = (over: Partial<DatabaseCenterRow> = {}): DatabaseCenterRow => ({
@@ -23,11 +23,14 @@ const dbRow = (over: Partial<DatabaseCenterRow> = {}): DatabaseCenterRow => ({
 });
 
 describe('the service-centre list', () => {
-  it('is exactly the 43 centres read from the brands pages, and no placeholders', () => {
+  it('contains 100 distinct sourced physical sites in Egypt, with no placeholders', () => {
     const result = validateCenters(VERIFIED_CENTERS);
     assert.deepEqual(result.errors, []);
     assert.equal(VERIFIED_CENTERS.length, EXPECTED_CENTERS);
-    assert.equal(EXPECTED_CENTERS, 43);
+    assert.equal(EXPECTED_CENTERS, 100);
+    assert.ok(VERIFIED_CENTERS.every((row) => row.market === 'EG'));
+    assert.ok(VERIFIED_CENTERS.every((row) => !('isPlaceholder' in row)));
+    assert.ok(VERIFIED_CENTERS.every((row) => evidenceFor(row, 'name')?.quote));
   });
 
   it('refuses a centre with no way to reach it', () => {
@@ -57,7 +60,12 @@ describe('the service-centre list', () => {
   it('refuses a value with no sentence from the page behind it', () => {
     const first = VERIFIED_CENTERS[0]!;
     const broken = [
-      { ...first, phone: '16550', pageStates: { ...first.pageStates, phone: null } },
+      {
+        ...first,
+        phone: '16550',
+        pageStates: { ...first.pageStates, phone: null },
+        fieldSources: { ...first.fieldSources, phone: undefined },
+      },
       ...VERIFIED_CENTERS.slice(1),
     ];
     const result = validateCenters(broken);
@@ -85,13 +93,51 @@ describe('the service-centre list', () => {
     );
   });
 
-  it('leaves a field null where the page says nothing, instead of filling it in', () => {
-    const blank = VERIFIED_CENTERS.filter((row) => row.city === null || row.phone === null);
-    assert.ok(blank.length > 0, 'expected at least one centre the pages do not fully state');
-    for (const row of blank) {
-      assert.equal(row.city, row.pageStates.city === null ? null : row.city);
-      assert.equal(row.phone, row.pageStates.phone === null ? null : row.phone);
+  it('requires a reason for every missing field and a registry entry for nonempty hours evidence', () => {
+    let missing = 0;
+    for (const row of VERIFIED_CENTERS) {
+      for (const field of ['city', 'phone', 'address', 'openingHours'] as const) {
+        const evidence = evidenceFor(row, field);
+        if (row[field] === null) {
+          missing += 1;
+          assert.equal(evidence, null);
+          assert.ok(row.unavailable[field]);
+        } else {
+          assert.ok(evidence);
+          assert.ok(CENTER_SOURCES[evidence.sourceKey]?.url);
+          assert.equal(row.unavailable[field], undefined);
+        }
+      }
     }
+    assert.ok(missing > 0);
+  });
+
+  it('rejects unsupported opening hours, made-up retrieval dates, and duplicate addresses', () => {
+    const [first, second, ...rest] = VERIFIED_CENTERS;
+    assert.ok(first && second && first.address);
+    const invalid = {
+      ...first,
+      fetchedAt: '2026-02-31',
+      openingHours: '24/7',
+      openingHoursScope: 'service' as const,
+    };
+    const duplicate = {
+      ...second,
+      address: first.address.toUpperCase(),
+      fieldSources: { ...second.fieldSources, address: undefined },
+      pageStates: { ...second.pageStates, address: first.address },
+    };
+    const { errors } = validateCenters([invalid, duplicate, ...rest]);
+    assert.ok(errors.some((e) => e.includes('invalid retrieval date')));
+    assert.ok(errors.some((e) => e.includes('openingHours "24/7" has no sentence')));
+    assert.ok(errors.some((e) => e.includes('duplicate normalized address')));
+  });
+
+  it('counts a shared Kia / Renault workshop once, with both supported brands', () => {
+    const row = VERIFIED_CENTERS.find(({ name }) => name === 'Kia Service Center - Mokattam');
+    assert.deepEqual(row?.brands, ['Kia', 'Renault']);
+    assert.equal(VERIFIED_CENTERS.filter(({ name }) => /mokat+am/i.test(name)).length, 1);
+    assert.equal(CENTER_SOURCES[row?.brandEvidence.Renault?.sourceKey ?? '']?.type, 'google_maps');
   });
 });
 

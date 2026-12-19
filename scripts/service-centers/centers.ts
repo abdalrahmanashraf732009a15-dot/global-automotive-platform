@@ -1,29 +1,28 @@
-/**
- * The 10 service centres, every one read from a brand's own page.
- *
- * This file used to carry 90 layout placeholders as well. The supervisor removed them
- * (16 Dec 2026, on PR #231): an entry that is not a business does not belong in the
- * catalogue even when it is labelled as one. The schema still has `is_placeholder` and
- * the check that keeps a placeholder free of contact data; nothing produces such a row.
- *
- * Every field a row carries was read on the brand's own page on SOURCE_FETCHED_AT and is
- * quoted back in `pageStates`: the city, address, phone and website each name the sentence
- * the page used. A field the page does not state stays null, because a number, a street or
- * a URL with nothing behind it is the fake data the orders forbid. The rows are written
- * `in_review`, never `verified`: reading a page is not a reviewer's sign-off, and promotion
- * is `approveCenters`, which goes through `fn_approve_verified`.
- *
- * The order that asked for this list (order 056, WP45) carried sample rows whose phone
- * numbers and URLs were to be checked, not copied. They were checked: 16550 and 19542 are
- * on the Toyota Egypt and Kia Egypt pages, and the Toyota branch address, which the list
- * page does not carry, is on the branch detail that page opens. What no page states for a
- * BMW centre - its city, and a number of its own rather than the network hotline - is left
- * null instead of being filled in.
- */
-export interface VerifiedCenter {
+/** Egypt service catalog. These are sourced inputs in review, not reviewer-approved DB records. */
+import { WP45B_BASELINE, WP45B_NEW, WP45B_OMITTED, WP45B_SOURCES } from './wp45b-data.js';
+
+export type SourceType = 'official_dealer' | 'operator_site' | 'google_maps' | 'official_facebook';
+export interface CenterSource {
+  title: string;
+  url: string;
+  type: SourceType;
+  locatorUrl?: string;
+}
+
+export interface FieldEvidence {
+  sourceKey: string;
+  fetchedAt: string;
+  quote: string;
+}
+
+export type MissingField = 'address' | 'phone' | 'city' | 'openingHours';
+export type EvidenceField = keyof PageStatements;
+export type HoursScope = 'service' | 'branch';
+
+export interface CenterInput {
   sourceKey: string;
   name: string;
-  nameAr: string;
+  nameAr: string | null;
   brand: string;
   market: string;
   city: string | null;
@@ -40,6 +39,13 @@ export interface VerifiedCenter {
   /** What the cited page said for each field this row fills, in the page's own words.
    *  Null where the page says nothing, and then the row's field is null too. */
   pageStates: PageStatements;
+  openingHours?: string | null;
+  openingHoursScope?: HoursScope | null;
+  brandEvidence?: Readonly<Record<string, FieldEvidence>>;
+  fieldSources?: Readonly<Partial<Record<EvidenceField, FieldEvidence>>>;
+  unavailable?: Readonly<Partial<Record<MissingField, string>>>;
+  serviceEvidence?: FieldEvidence;
+  support?: readonly FieldEvidence[];
 }
 
 /** One sentence per field, quoted from the page. A value with no sentence here is refused. */
@@ -49,28 +55,82 @@ export interface PageStatements {
   address: string | null;
   phone: string | null;
   website: string | null;
+  openingHours?: string | null;
 }
 
-/** The day every row below was read. A row says when, because "verified" has a date. */
-export const SOURCE_FETCHED_AT = '2026-12-16';
-export const EXPECTED_CENTERS = 43;
+export interface VerifiedCenter extends CenterInput {
+  fetchedAt: string;
+  openingHours: string | null;
+  openingHoursScope: HoursScope | null;
+  brandEvidence: Readonly<Record<string, FieldEvidence>>;
+  brands: readonly string[];
+  unavailable: Readonly<Partial<Record<MissingField, string>>>;
+}
 
-/** The page each row was read from, keyed by source key. A centre's website is on this page's host. */
-export const SOURCE_URLS: Readonly<Record<string, string>> = {
-  'toyota-eg-locations': 'https://toyota.com.eg/en/locations',
-  'kia-eg-dealers': 'https://www.kia.com.eg/dealers',
-  'bmw-eg-dealer-locator':
-    'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
-  'mitsubishi-eg-dealer-locator': 'https://www.mitsubishimotors-eg.com/en/buy/dealer-locator',
-  'chery-eg-find-us': 'https://www.chery-eg.com/en/find_us',
+export interface CenterOverride extends Partial<
+  Pick<
+    CenterInput,
+    | 'address'
+    | 'city'
+    | 'phone'
+    | 'openingHours'
+    | 'openingHoursScope'
+    | 'note'
+    | 'fieldSources'
+    | 'brandEvidence'
+    | 'unavailable'
+  >
+> {
+  quotes?: Partial<PageStatements>;
+  extraBrands?: Readonly<Record<string, FieldEvidence>>;
+}
+
+/** Retrieval date for the original citations on the inherited rows. */
+export const SOURCE_FETCHED_AT = '2026-12-16';
+export const EXPECTED_CENTERS = 100;
+
+export const LEGACY_SOURCES: Readonly<Record<string, CenterSource>> = {
+  'toyota-eg-locations': {
+    title: 'Toyota Egypt locations',
+    url: 'https://toyota.com.eg/en/locations',
+    type: 'official_dealer',
+  },
+  'kia-eg-dealers': {
+    title: 'Kia Egypt dealer locator',
+    url: 'https://www.kia.com.eg/dealers',
+    type: 'official_dealer',
+  },
+  'bmw-eg-dealer-locator': {
+    title: 'BMW Egypt dealer locator',
+    url: 'https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html',
+    type: 'official_dealer',
+  },
+  'mitsubishi-eg-dealer-locator': {
+    title: 'Mitsubishi Egypt dealer locator',
+    url: 'https://www.mitsubishimotors-eg.com/en/buy/dealer-locator',
+    type: 'official_dealer',
+  },
+  'chery-eg-find-us': {
+    title: 'Chery Egypt dealer locator',
+    url: 'https://www.chery-eg.com/en/find_us',
+    type: 'official_dealer',
+  },
 };
+
+export const CENTER_SOURCES: Readonly<Record<string, CenterSource>> = {
+  ...LEGACY_SOURCES,
+  ...WP45B_SOURCES,
+};
+export const SOURCE_URLS: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(CENTER_SOURCES).map(([key, source]) => [key, source.url]),
+);
 
 const TOYOTA_PAGE = SOURCE_URLS['toyota-eg-locations']!;
 const KIA_PAGE = SOURCE_URLS['kia-eg-dealers']!;
 const BMW_PAGE = SOURCE_URLS['bmw-eg-dealer-locator']!;
 const MITSUBISHI_PAGE = SOURCE_URLS['mitsubishi-eg-dealer-locator']!;
 
-export const VERIFIED_CENTERS: readonly VerifiedCenter[] = [
+const LEGACY_CENTERS: readonly CenterInput[] = [
   {
     sourceKey: 'toyota-eg-locations',
     name: 'Toyota Egypt Care Center - El Abaseya',
@@ -963,3 +1023,47 @@ export const VERIFIED_CENTERS: readonly VerifiedCenter[] = [
     },
   },
 ];
+
+function assemble(row: CenterInput, override: CenterOverride = {}): VerifiedCenter {
+  const { quotes, extraBrands, ...updated } = override;
+  const fetchedAt = row.fetchedAt ?? SOURCE_FETCHED_AT;
+  const brandEvidence = updated.brandEvidence ??
+    row.brandEvidence ?? {
+      [row.brand]: {
+        sourceKey: row.sourceKey,
+        fetchedAt,
+        quote: CENTER_SOURCES[row.sourceKey]?.title ?? '',
+      },
+    };
+  const pageStates = { ...row.pageStates, ...quotes };
+  // A newer reading of the location name supersedes the older label in the evidence,
+  // while the existing catalog name is kept stable for the seeder's upsert key.
+  if (updated.fieldSources?.name) pageStates.name = updated.fieldSources.name.quote;
+  return {
+    ...row,
+    ...updated,
+    openingHours:
+      updated.openingHours === undefined ? (row.openingHours ?? null) : updated.openingHours,
+    openingHoursScope: updated.openingHoursScope ?? row.openingHoursScope ?? null,
+    fetchedAt,
+    brandEvidence: { ...brandEvidence, ...extraBrands },
+    brands: Object.keys({ ...brandEvidence, ...extraBrands }),
+    pageStates,
+    unavailable: { ...row.unavailable, ...updated.unavailable },
+  };
+}
+
+export const VERIFIED_CENTERS: readonly VerifiedCenter[] = [
+  ...LEGACY_CENTERS.filter((row) => !WP45B_OMITTED.has(row.name)).map((row) =>
+    assemble(row, WP45B_BASELINE[row.name]),
+  ),
+  ...WP45B_NEW.map((row) => assemble(row)),
+];
+
+/** Per-field source, rather than one row date assigned to fields refreshed on different days. */
+export function evidenceFor(row: VerifiedCenter, field: EvidenceField): FieldEvidence | null {
+  const specific = row.fieldSources?.[field];
+  if (specific) return specific;
+  const quote = row.pageStates[field];
+  return quote ? { sourceKey: row.sourceKey, fetchedAt: row.fetchedAt, quote } : null;
+}

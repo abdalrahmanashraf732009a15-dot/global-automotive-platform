@@ -1,114 +1,129 @@
-# Service centres (M2 WP21 order 056 WP45; extended by order 066 WP45b)
+# WP45b: Egyptian service-center catalog
 
-**43 rows: 43 real workshops**, each read from the brand's own page, and nothing else.
-The supervisor removed the 90 layout placeholders on 16 Dec 2026 (PR #231): an entry that
-is not a business does not belong in the catalogue, even labelled as one. WP45b extended the
-list from 10 to 43 on 17 Dec 2026; the gap to the 100 the order asks for is below, with what
-each brand publishes and what it would take to close it.
+Report date: 2026-12-19 (revision 2). Continuation of [PR #252](https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/pull/252), base `f5b9fe9e615c6ec1ebff95df2a5e9455d545be1b`. This is the catalog for review, not a database import or approval.
 
-| File           | What it does                                                                                                                  |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| `centers.ts`   | The 43 centres, the page each was read from, and the sentence the page used for every field the row carries.                  |
-| `seeder.ts`    | Validates the list, writes it, then reads the table back and validates what it wrote. `--dry-run` validates with no database. |
-| `validator.ts` | The rules, as functions: counts, markets, duplicates, quoted evidence, and the website's host.                                |
+## Correction in this revision
 
-## What a row has to be
+The first version of this file recorded 46 rows as having no published hours. Twelve of those were wrong or misleading, and this revision fixes them.
 
-A centre names the exact page it was read from, the day it was read, and a note saying what
-that page stated. Every value it carries - city, address, phone, website - is quoted back in
-`pageStates`, and the validator refuses a value the quoted sentence does not contain.
+- Three Mitsubishi rows do carry a value in the dealer locator's Working hours cell: CIG (9:00 AM 5:00 PM), Petro Group on Kabary Road in Moharam Bek (9:00 AM 5:00 PM) and Karnak in Qena (10:00 AM 10:00 PM). The first extraction read that cell as blank. Only Diamond Motors Point Avenue is genuinely blank.
+- One Kia row has published hours in the Arabic service-locator table: New Cairo, Fifth Settlement (10:00 AM to 8:00 PM). The first pass read only the English card.
+- Eight Chery rows have hours on GB Auto's after-sales locator, which the first pass excluded by policy while the row reason named only the Chery page. Those reasons read as if no source published hours for the site.
 
-## The 43 rows, by page
+GB-Kaloiub and GB-Sohag stay null: that locator carries two cards for each of those sites with conflicting schedules, and their reasons now say so.
 
-| Page                                                   | Rows | What the page marks them as                                 |
-| ------------------------------------------------------ | ---- | ----------------------------------------------------------- |
-| Toyota Egypt, locations (`toyota.com.eg/en/locations`) | 2    | care centres, hotline 16550, address from the branch detail |
-| Kia Egypt, dealers (`kia.com.eg/dealers`)              | 12   | the table's own category: **Service Centers**               |
-| Chery Egypt (GB Auto), find us (`chery-eg.com`)        | 18   | entries named `… SC`, and `(Authorized Service Center)`     |
-| Mitsubishi Egypt (Diamond Motors), dealer locator      | 4    | dealer rows whose Services column includes **Service**      |
-| BMW Egypt, dealer locator (`bmw-egypt.com`)            | 7    | centres with a **Service Center** section                   |
+## Result from the file
 
-A row is only taken where the page says the place does service work. Kia's table separates
-Service Centers from Spare parts outlets and Showrooms, and only the first is taken. Chery's
-page names its service centres `SC` and its partners `Authorized Service Center`; its
-showrooms, spare-parts shops and body shops are not taken. Mitsubishi's table lists Sales,
-Spare Parts and Service per dealer, and only dealers listing Service are taken.
+**100 physical service centers in Egypt. No placeholders. Target gap: 0.** The prior catalog had 43 entries: 42 were retained and 58 were added. Kia Abu Rawash remains out of this catalog because it appeared in the older table but not the current paginated service listing. That does not prove it closed. If the older row was already seeded, the new seeder aborts and rolls back rather than deleting or overriding it. The reviewer must decide that existing row's disposition before a database import.
 
-## What stayed NULL, and why
+62 rows have all requested fields. 38 have at least one `null`; each `null` has an explicit reason. The name, at least one brand and a source citation are present on all 100 rows. `city` is the published city or locality, not a guess from the governorate. An address can be a published landmark or plus code. A phone can be a published network line; it is not represented as a direct branch line where the operator gives only the network line. 17 rows quote service hours and 49 quote facility hours, which do not guarantee a service desk is open. Toyota Alamein is listed in the current locator; Toyota describes the site as seasonal, so confirm the season directly.
 
-- **BMW city and phone.** The locator gives each centre's street and its service hours but
-  names no city for most, and publishes one number for the network ("Hotline: 19269") rather
-  than a number per centre. `BMW Center Alexandria` carries `Alexandria` because the centre's
-  own name says so; the rest stay null.
-- **Chery city.** The page gives a street address and a phone for each centre and no city
-  column. A street that happens to sit in a governorate is not the page saying so.
-- **Mitsubishi's Petro Group (Alexandria).** The row's phone cell mixes a sales number and
-  three service numbers, and the address cell carries the service numbers too. One dialable
-  number could not be read off it without choosing, so the centre is not in the list rather
-  than in it with a phone the page does not cleanly state.
-- **`website`** is the brand page that lists the centre, because no brand publishes a page
-  per centre: Kia's and Toyota's per-branch URLs return 404.
+| Field         | Filled | `null` |
+| ------------- | -----: | -----: |
+| Address       |     98 |      2 |
+| Phone         |     92 |      8 |
+| City/locality |     99 |      1 |
+| Hours         |     66 |     34 |
 
-## The gap: 43 of 100, and where the rest are
+## Sources and duplicate checks
 
-The order allows a documented gap, and this is it. Nothing below was added as a guess.
+A primary source names the site. A supporting source can supply a different field or confirm another brand. Counts below come from the catalog via `audit.ts`; evidence counts can overlap across rows. The source registry stores URL/type, and each field citation resolves to a URL, retrieval date and short source quote. The evidence keeps the page's wording or exact values across adjacent locator fields; spacing and telephone punctuation may be normalized. Brand names here reflect publicly documented support, not all marques a workshop might accept.
 
-| Brand / page                                     | What exists on the page                             | In this file | Why not the rest                                                                                                                                                              |
-| ------------------------------------------------ | --------------------------------------------------- | ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Toyota Egypt locations                           | 17 branches + 59 authorised dealers                 | 2            | the page carries names only: no address, no phone, and the hotline 16550 does not appear in the page text at all                                                              |
-| Kia Egypt dealers                                | 12 service centres                                  | 12           | complete                                                                                                                                                                      |
-| Chery Egypt find us                              | 18 service / authorised service centres             | 18           | complete                                                                                                                                                                      |
-| Mitsubishi Egypt dealer locator                  | 5 dealers listing Service                           | 4            | one row's phone cell mixes sales and service numbers (above)                                                                                                                  |
-| BMW Egypt dealer locator                         | 7 centres with a Service Center                     | 7            | complete                                                                                                                                                                      |
-| Nissan Egypt find-a-dealer                       | 44 centres ("44 مركز نيسان في جمهورية مصر العربية") | 0            | the list renders six cards at a time and the page's dealer data carries no address or phone; the numbers live behind a per-card interaction that could not be read for all 44 |
-| Chevrolet Egypt find-a-dealer                    | a locator                                           | 0            | the page renders its dealer list in the browser; the fetched text is navigation only                                                                                          |
-| MG Egypt locations                               | showrooms                                           | 0            | the page lists showrooms only; it marks no service centre                                                                                                                     |
-| Suzuki, Renault, Peugeot Egypt                   | —                                                   | 0            | the locator URLs return no page (404 / network error); no readable source found                                                                                               |
-| GB Auto after-sales (Hyundai, Haval, Changan, …) | 178 location cards                                  | 0            | the markup carries an opaque numeric brand id (102 cards carry none), so attributing a centre to a brand would be a guess                                                     |
+All 100 primary listings come from official manufacturer/distributor pages or the public feeds loaded by those pages. Evidence uses 17 official-manufacturer/distributor URLs, 1 operator website and 3 Google Maps URLs linked by Kia’s own locator. No Facebook or aggregator entries were used.
 
-Closing the gap needs one of two things, and both are decisions rather than more scraping:
+| Source                                                                                                                                                               | Type              | Primary rows | Rows citing this source |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- | -----------: | ----------------------: |
+| [Toyota Egypt locator feed](https://toyota.com.eg/en/api/v1/locations/?per_page=-1)                                                                                  | `official_dealer` |           18 |                      18 |
+| [Kia Egypt service locator page 3](https://www.kia.com.eg/dealers?category=3&page=3)                                                                                 | `official_dealer` |            9 |                       9 |
+| [Kia Egypt dealer locator](https://www.kia.com.eg/dealers)                                                                                                           | `official_dealer` |            0 |                      11 |
+| [BMW Egypt dealer locator](https://www.bmw-egypt.com/en/topics/fascination-bmw/dealer-locator.html)                                                                  | `official_dealer` |            7 |                       7 |
+| [Mitsubishi Egypt dealer locator](https://www.mitsubishimotors-eg.com/en/buy/dealer-locator)                                                                         | `official_dealer` |            6 |                       7 |
+| [Kia Egypt service locator page 1](https://www.kia.com.eg/dealers?category=3)                                                                                        | `official_dealer` |            4 |                       5 |
+| [Kia Egypt’s linked Mokattam Google Maps listing](https://maps.app.goo.gl/ZQtJDstjQZrFxJAf9?g_st=ic)                                                                 | `google_maps`     |            0 |                       1 |
+| [Kia Egypt service locator page 1 (Arabic)](https://www.kia.com.eg/ar/dealers?category=3)                                                                            | `official_dealer` |            0 |                       1 |
+| [Kia Egypt service locator page 2](https://www.kia.com.eg/dealers?category=3&page=2)                                                                                 | `official_dealer` |            4 |                       5 |
+| [Kia Egypt’s linked Sheraton Google Maps listing](https://maps.app.goo.gl/jA6qR9X5YoMaRwDr7?g_st=iw)                                                                 | `google_maps`     |            0 |                       1 |
+| [Kia Egypt’s linked Madinaty Google Maps listing](https://maps.app.goo.gl/bDAxmzKx1mw2xzaKA?g_st=iw)                                                                 | `google_maps`     |            0 |                       1 |
+| [Chery Egypt dealer locator](https://www.chery-eg.com/en/find_us)                                                                                                    | `official_dealer` |           18 |                      18 |
+| [GB Auto passenger cars after-sales locator](https://www.gb-auto.com/en/after_sales/)                                                                                | `official_dealer` |            0 |                      17 |
+| [Toyota Egypt Alamein seasonal service notice (2024)](https://toyota.com.eg/en/newsroom/single/your-service-in-sahel-by-toyota-egypt-in-chillout-station-in-alamein) | `official_dealer` |            0 |                       1 |
+| [Renault Egypt EIM public locator feed](https://rsidealerlocator.makolab.pl/service/dealers.svc/dealers/eg)                                                          | `official_dealer` |           20 |                      20 |
+| [Renault Egypt EIM locator service definitions](https://rsidealerlocator.makolab.pl/service/dealers.svc/services/eg)                                                 | `official_dealer` |            0 |                      20 |
+| [French Motors Service branch hours](https://www.frenchmotors.org/)                                                                                                  | `operator_site`   |            0 |                       2 |
+| [Ford Egypt / Auto Jameel branches](https://www.fordegypt.com/branches)                                                                                              | `official_dealer` |            8 |                       8 |
+| [Opel Egypt dealer locator](https://www.opelegypt.net/en/tools/opel-locate-dealer.html)                                                                              | `official_dealer` |            4 |                       4 |
+| [Opel Egypt contact](https://www.opelegypt.net/en/tools/contact.html)                                                                                                | `official_dealer` |            0 |                       4 |
+| [Honda Egypt locations](https://hondaegypt.com.eg/locations)                                                                                                         | `official_dealer` |            2 |                       2 |
 
-1. an interactive read of Toyota's 74 branch details and Nissan's 44 cards, which is a
-   browser session per brand and produces address and phone per centre;
-2. the supervisor naming the public directories the order allows as a second source, since
-   the official pages above do not publish a hundred.
+17 sites have evidence for more than one marque. Brand counts overlap: BMW 7, Changan 5, Chery 18, Ford 8, Haval 5, Honda 2, Hyundai 13, Kia 19, Mazda 3, Mitsubishi 7, Opel 4, Renault 21, Toyota 18.
 
-## The Arabic city
+- Renault's [locator page](https://www.renault.com.eg/RenaultNetwork.html) loads its public dealer and service-definition feeds. Selected Renault rows explicitly have service code `4` (`Servicing`), not just sales, a spare-parts listing or an unlabeled dealer pin. For the El-Shorouk and El-Rehab French Motors locations, the operator's own published hours take precedence over the network schedule.
+- Toyota's [locations page](https://toyota.com.eg/en/locations) loads a public locator feed with address, phone and service-type data. It gives a current-day time range, not a recurring weekly schedule. That range is not promoted to regular hours. Toyota Lexus/Cairo Festival City and ambiguous co-located dealer rows were not added to reach the target.
+- Kia's Arabic locator table carries the working-hours column used for the New Cairo (Fifth Settlement) row; the English card alone shows no hours. Kia's current locator takes precedence where the prior table disagrees (for example, Asyut and Kattameya). The directions link for Mokattam identifies one Kia/Renault EIM workshop, counted once. At Gamasa/Damietta, the matching El-Adawy operator, Coastal Road location and Mitsubishi contact are one site, not three. Kia and Renault also list the same named Ragheb workshop in the Sharm industrial zone; the Renault pin points elsewhere, so no coordinates were imported. The conflicting Kia/Renault Malik Anas pin identity in Aswan was not treated as proof of a second brand.
+- GB Auto is used only where the brand tab, site address or operator details and branch identity can be matched. Its Haval/Changan/Hyundai/Mazda listings at shared sites do not add rows. GB Auto's after-sales locator supplies the hours for eight Chery service rows, where the card matches the Chery listing by address and the 16661 Chery network number. Kaloiub and Sohag carry duplicate cards with conflicting schedules and stay null. GB Auto brand tabs for other marques do not add rows. Showrooms, parts-only stores and body/paint departments at a workshop already counted are excluded.
 
-The order asks for the city in Arabic. `service_centers` has one city column, and the
-validator requires that column to be the page's own wording, so `city` holds what the page
-prints (`Cairo`, `Giza`, `Alexandria`, `Asyut`, `New Cairo`). The Arabic city is carried at the
-front of `name_ar` for every row (`القاهرة - مركز خدمة كيا المقطم`). Adding a `city_ar` column is a
-schema change and needs a reserved migration number; it is flagged, not invented here.
+## Every missing field
 
-## Placeholders
+An entry can be listed as a real service location while a field is unavailable. No number or schedule is inferred from a different workshop.
 
-The table keeps `is_placeholder` and `ck_service_centers_placeholder` from 0022 - the schema
-was not changed - but nothing writes such a row any more. A database that ran the earlier
-seeder still holds the 90, and the seeder's read-back refuses to pass while it does:
+| Center                                                  | Fields unavailable and why                                                                                                                                                                                                                                                       |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Toyota Egypt Care Center - El Abaseya                   | **Hours:** The official locator feed provides a current-day range only, not a regular schedule; the inherited note recorded an untimed day only.                                                                                                                                 |
+| Toyota Egypt Care Center - Sheikh Zayed                 | **Hours:** The official locator feed provides a current-day range only, not a regular schedule; the inherited note recorded an untimed day only.                                                                                                                                 |
+| Kia Service Center - Asyut                              | **Hours:** Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.                                                                                                                                         |
+| Chery Service Center - GB-Kaloiub                       | **Hours:** The Chery card publishes no hours. GB Auto’s after-sales locator carries two cards for this site with conflicting hours: 9:00 am to 5 pm, Saturday to Thursday, and 8:30 AM to 5:00 PM, all days. No single schedule is recorded.                                     |
+| Chery Service Center - GB-Sohag                         | **Hours:** The Chery card publishes no hours. GB Auto’s after-sales locator carries two cards for this site with the same hours but conflicting working days: Saturday to Wednesday, and all days. No single schedule is recorded.                                               |
+| Chery Authorized Service Center - Elite Auto            | **Phone:** The distributor prints an incomplete mobile number, so no usable Chery number was carried forward.                                                                                                                                                                    |
+| Chery Authorized Service Center - New Car service       | **Phone:** The distributor prints an incomplete mobile number, so no usable Chery number was carried forward.                                                                                                                                                                    |
+| Mitsubishi Service Center - Diamond Motors Point Avenue | **Hours:** The dealer locator leaves this service row’s Working hours cell blank.                                                                                                                                                                                                |
+| Toyota Egypt - El Alamein                               | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Egypt - Abu Rawash                               | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Egypt - Moharam Beik                             | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Egypt - Sharm El Sheikh                          | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.; **Address:** The official locator identifies only the Sharm El Sheikh district and governorate, not the workshop address.                                      |
+| Toyota Egypt - Ismailia                                 | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Egypt - Sadat                                    | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Egypt - Mansoura                                 | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Service - Abo Samra For Cars (Al-Arish)          | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Service - UNITED AUTOMOTIVE CO.FOR CAR (Tanta)   | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Service - Professional Auto (Suez)               | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Service - Abou Heta for I&E. & T. Cars (Hurgada) | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Service - Abou Heta for I&E. & T. Cars (Beba)    | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Service - GAM (Katameya)                         | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Egypt - El Dokki                                 | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Egypt - Maadi                                    | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Toyota Egypt - Joseph Tito                              | **Hours:** The official locator feed provides a current-day range only, not a published weekly service schedule.                                                                                                                                                                 |
+| Renault GTZ Motors                                      | **City/locality:** The locator lists a governorate and a road between two cities, not a city for the premises.                                                                                                                                                                   |
+| Ford - Al Aksa                                          | **Address:** The dealer gives only the Zahraa Al Maadi district, not the street or premises address.                                                                                                                                                                             |
+| Opel - Mansour – New Cairo                              | **Hours:** The locator gives no branch hours; Opel’s contact page gives only customer-service phone hours.                                                                                                                                                                       |
+| Opel - Mansour – Abu Rawash                             | **Hours:** The locator gives no branch hours; Opel’s contact page gives only customer-service phone hours.                                                                                                                                                                       |
+| Opel - Mansour – Amreya                                 | **Hours:** The locator gives no branch hours; Opel’s contact page gives only customer-service phone hours.                                                                                                                                                                       |
+| Opel - Mansour – Assiut (Bani Ghaleb)                   | **Hours:** The locator gives no branch hours; Opel’s contact page gives only customer-service phone hours.                                                                                                                                                                       |
+| Honda CFC Showroom - Service Center - Spare Parts       | **Hours:** Honda’s locations page does not publish service-center hours.                                                                                                                                                                                                         |
+| Honda Obour - Service Center - Spare Parts              | **Hours:** Honda’s locations page does not publish service-center hours.                                                                                                                                                                                                         |
+| Kia - El Rayes - Sano Cars                              | **Hours:** Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.; **Phone:** The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line. |
+| Kia - El Rawas Agoza 2                                  | **Hours:** Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.; **Phone:** The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line. |
+| Kia - El Omda Auto                                      | **Hours:** Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.; **Phone:** The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line. |
+| Kia - Glow                                              | **Hours:** Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.; **Phone:** The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line. |
+| Kia - Korean Center                                     | **Hours:** Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.; **Phone:** The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line. |
+| Kia - Abu Hetta Hurgada - Service Centre                | **Hours:** Kia’s English service card publishes no hours for this branch, and the Arabic locator’s working-hours table does not list it.; **Phone:** The current Kia service card gives no branch telephone; Kia’s site-wide line is not the independent operator’s branch line. |
 
-```sql
-DELETE FROM service_centers WHERE is_placeholder;
-```
+## Google Business hours, checked and not used
 
-## How a row becomes verified
+On 2026-12-19 five of the rows still without an official schedule were checked on Google Maps for this note only; no Google value is recorded in any row. All five listings carried an hours block: Toyota El Abaseya (Mon-Fri 8 AM to 5 PM in the panel), Toyota Sheikh Zayed (open, closes 9 PM), Kia Glow (Mon-Thu 9 AM to 5 PM, Friday closed), Honda Cairo Festival City (open, closes 6 PM) and Mansour New Cairo (closed, opens 8 AM Sunday). That is 5 of 5 in a five-row sample, too small to extend to the other 29 rows.
 
-The seeder never writes `verified`. 0023 attaches `vdv_require_approval` to `service_centers`, so a
-plain insert that claims that level is refused. The seeder writes `in_review`, and promotion is a
-separate call to `fn_approve_verified` with a reviewer, a reason and a confidence of 90-100, which
-also leaves a row in `verification_audit`:
+Google hours are a different source class from the operator's own publication: the business sets them or users suggest them, they do not separate a service desk from a showroom, and the Mansour result matched a used-car site at the same Ring Road address rather than the service centre. Whether to accept them for the remaining rows is the reviewer's decision, not a data entry this file makes.
+
+## How to review and test
+
+`centers.ts` assembles the active rows. `wp45b-data.ts` contains the newly sourced records and field updates. `validator.ts` checks the count, Egypt scope, distinct normalized names/addresses, quotes and their source registrations, phone format, and an explicit reason for each missing field. A shared phone line is not a unique site identifier. `audit.ts` calculates this report's counts and lists every incomplete row.
 
 ```bash
-# write the 43 rows (they land in_review)
-pnpm --filter @gap/db exec tsx ../../scripts/service-centers/seeder.ts
-
-# promote them through fn_approve_verified, as a reviewer
-pnpm --filter @gap/db exec tsx ../../scripts/service-centers/seeder.ts --approve --actor <reviewer user id>
-```
-
-## Running it
-
-```bash
-pnpm --filter @gap/db exec tsx ../../scripts/service-centers/seeder.ts --dry-run
 pnpm test:centers
+pnpm --filter @gap/db exec tsc -p ../../scripts/service-centers/tsconfig.json
+pnpm --filter @gap/db exec tsx ../../scripts/service-centers/seeder.ts --dry-run
+pnpm --filter @gap/db exec tsx ../../scripts/service-centers/audit.ts
+pnpm exec eslint scripts/service-centers
+pnpm exec prettier --check 'scripts/service-centers/**/*.{ts,md}'
 ```
+
+No database was opened, seeded, approved or migrated. The existing DB schema stores one primary `brand_id`; additional documented brands, per-field citations and hours are in the catalog files. The patch does not add database columns, expose those fields in the UI, or claim a completed database rollout or live end-to-end validation.

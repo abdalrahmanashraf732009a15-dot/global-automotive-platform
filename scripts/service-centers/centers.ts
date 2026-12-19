@@ -1,7 +1,14 @@
 /** Egypt service catalog. These are sourced inputs in review, not reviewer-approved DB records. */
-import { WP45B_BASELINE, WP45B_NEW, WP45B_OMITTED, WP45B_SOURCES } from './wp45b-data.js';
+import {
+  WP45B_BASELINE,
+  WP45B_CITY_AR,
+  WP45B_NEW,
+  WP45B_OMITTED,
+  WP45B_SOURCES,
+} from './wp45b-data.js';
 
-export type SourceType = 'official_dealer' | 'operator_site' | 'google_maps' | 'official_facebook';
+export type SourceType =
+  'official_dealer' | 'operator_site' | 'google_maps' | 'official_facebook' | 'city_reference';
 export interface CenterSource {
   title: string;
   url: string;
@@ -51,6 +58,9 @@ export interface CenterInput {
 /** One sentence per field, quoted from the page. A value with no sentence here is refused. */
 export interface PageStatements {
   name: string;
+  /** The Arabic name or city, when an Arabic-language page states it. */
+  nameAr?: string | null;
+  cityAr?: string | null;
   city: string | null;
   address: string | null;
   phone: string | null;
@@ -1039,9 +1049,29 @@ function assemble(row: CenterInput, override: CenterOverride = {}): VerifiedCent
   // A newer reading of the location name supersedes the older label in the evidence,
   // while the existing catalog name is kept stable for the seeder's upsert key.
   if (updated.fieldSources?.name) pageStates.name = updated.fieldSources.name.quote;
+  // The Arabic city comes from the row's own city value through one table, so a city is
+  // spelled the same way everywhere and every value points at the Arabic page that names it.
+  const cityValue = updated.city ?? row.city;
+  const cityArEntry = cityValue ? WP45B_CITY_AR[cityValue] : undefined;
+  const cityAr = cityArEntry?.cityAr ?? row.cityAr ?? null;
+  const cityArSource = cityArEntry
+    ? {
+        cityAr: cityArEntry.cityAr,
+        fieldSources: {
+          cityAr: {
+            sourceKey: cityArEntry.sourceKey,
+            fetchedAt: CITY_AR_FETCHED_AT,
+            quote: cityArEntry.cityAr,
+          },
+        },
+      }
+    : {};
   return {
     ...row,
+    ...cityArSource,
     ...updated,
+    cityAr,
+    fieldSources: { ...row.fieldSources, ...cityArSource.fieldSources, ...updated.fieldSources },
     openingHours:
       updated.openingHours === undefined ? (row.openingHours ?? null) : updated.openingHours,
     openingHoursScope: updated.openingHoursScope ?? row.openingHoursScope ?? null,
@@ -1052,6 +1082,8 @@ function assemble(row: CenterInput, override: CenterOverride = {}): VerifiedCent
     unavailable: { ...row.unavailable, ...updated.unavailable },
   };
 }
+
+const CITY_AR_FETCHED_AT = '2026-12-19';
 
 export const VERIFIED_CENTERS: readonly VerifiedCenter[] = [
   ...LEGACY_CENTERS.filter((row) => !WP45B_OMITTED.has(row.name)).map((row) =>

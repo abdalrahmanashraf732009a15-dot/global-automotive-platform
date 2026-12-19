@@ -1,7 +1,46 @@
 /** Data in this file is reviewed against exact source pages; see README.md. */
 import type { CenterInput, CenterOverride, CenterSource } from './centers.js';
 
+export const WP45B_CITY_AR_SOURCES = {
+  'ar-wiki-cities-eg': {
+    title: 'قائمة مدن مصر (Arabic Wikipedia)',
+    url: 'https://ar.wikipedia.org/wiki/%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D9%85%D8%AF%D9%86_%D9%85%D8%B5%D8%B1',
+    type: 'city_reference',
+  },
+  'ar-wiki-abu-rawash': {
+    title: 'أبو رواش (Arabic Wikipedia)',
+    url: 'https://ar.wikipedia.org/wiki/%D8%A3%D8%A8%D9%88_%D8%B1%D9%88%D8%A7%D8%B4',
+    type: 'city_reference',
+  },
+  'ar-wiki-qatameya': {
+    title: 'القطامية (Arabic Wikipedia)',
+    url: 'https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D9%85%D9%8A%D8%A9',
+    type: 'city_reference',
+  },
+  'ar-wiki-manial': {
+    title: 'المنيل (Arabic Wikipedia)',
+    url: 'https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D9%85%D9%86%D9%8A%D9%84',
+    type: 'city_reference',
+  },
+  'ar-wiki-bani-ghalib': {
+    title: 'بني غالب (Arabic Wikipedia)',
+    url: 'https://ar.wikipedia.org/wiki/%D8%A8%D9%86%D9%8A_%D8%BA%D8%A7%D9%84%D8%A8',
+    type: 'city_reference',
+  },
+  'ar-wiki-moharam-bek': {
+    title: 'محرم بك (الإسكندرية) (Arabic Wikipedia)',
+    url: 'https://ar.wikipedia.org/wiki/%D9%85%D8%AD%D8%B1%D9%85_%D8%A8%D9%83_%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D9%86%D8%AF%D8%B1%D9%8A%D8%A9',
+    type: 'city_reference',
+  },
+  'ar-wiki-rehab': {
+    title: 'الرحاب (القاهرة) (Arabic Wikipedia)',
+    url: 'https://ar.wikipedia.org/wiki/%D8%A7%D9%84%D8%B1%D8%AD%D8%A7%D8%A8_%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9',
+    type: 'city_reference',
+  },
+} as const;
+
 export const WP45B_SOURCES = {
+  ...WP45B_CITY_AR_SOURCES,
   'toyota-eg-feed': {
     title: 'Toyota Egypt locator feed',
     url: 'https://toyota.com.eg/en/api/v1/locations/?per_page=-1',
@@ -2491,6 +2530,63 @@ export const WP45B_NEW: readonly CenterInput[] = [
     },
   },
 ];
+
+/** The Arabic city for a row, keyed by the row's own city value. */
+export const WP45B_CITY_AR: Readonly<Record<string, { cityAr: string; sourceKey: string }>> = {
+  'Abo Rawash': { cityAr: 'أبو رواش', sourceKey: 'ar-wiki-abu-rawash' },
+  'Abou Rawash': { cityAr: 'أبو رواش', sourceKey: 'ar-wiki-abu-rawash' },
+  'Abu Rawash': { cityAr: 'أبو رواش', sourceKey: 'ar-wiki-abu-rawash' },
+  Agouza: { cityAr: 'العجوزة', sourceKey: 'ar-wiki-cities-eg' },
+  'Al-Arish': { cityAr: 'العريش', sourceKey: 'ar-wiki-cities-eg' },
+  'Al-Obour': { cityAr: 'العبور', sourceKey: 'ar-wiki-cities-eg' },
+  Alexandria: { cityAr: 'الإسكندرية', sourceKey: 'ar-wiki-cities-eg' },
+  Amreya: { cityAr: 'العامرية', sourceKey: 'ar-wiki-cities-eg' },
+  Assuit: { cityAr: 'أسيوط', sourceKey: 'ar-wiki-cities-eg' },
+  Aswan: { cityAr: 'أسوان', sourceKey: 'ar-wiki-cities-eg' },
+  Asyut: { cityAr: 'أسيوط', sourceKey: 'ar-wiki-cities-eg' },
+  Banha: { cityAr: 'بنها', sourceKey: 'ar-wiki-cities-eg' },
+  'Bani Ghaleb': { cityAr: 'بني غالب', sourceKey: 'ar-wiki-bani-ghalib' },
+  Beba: { cityAr: 'ببا', sourceKey: 'ar-wiki-cities-eg' },
+  Cairo: { cityAr: 'القاهرة', sourceKey: 'ar-wiki-cities-eg' },
+  Damanhour: { cityAr: 'دمنهور', sourceKey: 'ar-wiki-cities-eg' },
+  Damietta: { cityAr: 'دمياط', sourceKey: 'ar-wiki-cities-eg' },
+  Dokki: { cityAr: 'الدقي', sourceKey: 'ar-wiki-cities-eg' },
+  'El Alamein City': { cityAr: 'العلمين', sourceKey: 'ar-wiki-cities-eg' },
+  'El Omrania': { cityAr: 'العمرانية', sourceKey: 'ar-wiki-cities-eg' },
+  'El-Haram': { cityAr: 'الهرم', sourceKey: 'ar-wiki-cities-eg' },
+  'El-Shorouk 2': { cityAr: 'الشروق', sourceKey: 'ar-wiki-cities-eg' },
+  Giza: { cityAr: 'الجيزة', sourceKey: 'ar-wiki-cities-eg' },
+  Hurgada: { cityAr: 'الغردقة', sourceKey: 'ar-wiki-cities-eg' },
+  Hurghada: { cityAr: 'الغردقة', sourceKey: 'ar-wiki-cities-eg' },
+  Ismailia: { cityAr: 'الإسماعيلية', sourceKey: 'ar-wiki-cities-eg' },
+  Katameya: { cityAr: 'القطامية', sourceKey: 'ar-wiki-qatameya' },
+  Kattameya: { cityAr: 'القطامية', sourceKey: 'ar-wiki-qatameya' },
+  Luxor: { cityAr: 'الأقصر', sourceKey: 'ar-wiki-cities-eg' },
+  Maadi: { cityAr: 'المعادي', sourceKey: 'ar-wiki-cities-eg' },
+  Manial: { cityAr: 'المنيل', sourceKey: 'ar-wiki-manial' },
+  Mansoura: { cityAr: 'المنصورة', sourceKey: 'ar-wiki-cities-eg' },
+  'Naew Menia': { cityAr: 'المنيا الجديدة', sourceKey: 'ar-wiki-cities-eg' },
+  'New Cairo': { cityAr: 'القاهرة الجديدة', sourceKey: 'ar-wiki-cities-eg' },
+  'New cairo': { cityAr: 'القاهرة الجديدة', sourceKey: 'ar-wiki-cities-eg' },
+  Obour: { cityAr: 'العبور', sourceKey: 'ar-wiki-cities-eg' },
+  'Obour City': { cityAr: 'العبور', sourceKey: 'ar-wiki-cities-eg' },
+  'Port Said': { cityAr: 'بورسعيد', sourceKey: 'ar-wiki-cities-eg' },
+  Qalyoub: { cityAr: 'قليوب', sourceKey: 'ar-wiki-cities-eg' },
+  Qena: { cityAr: 'قنا', sourceKey: 'ar-wiki-cities-eg' },
+  Quesna: { cityAr: 'قويسنا', sourceKey: 'ar-wiki-cities-eg' },
+  'Sharm El Sheikh': { cityAr: 'شرم الشيخ', sourceKey: 'ar-wiki-cities-eg' },
+  'Sharm El-Sheikh': { cityAr: 'شرم الشيخ', sourceKey: 'ar-wiki-cities-eg' },
+  'Sharm el Sheikh': { cityAr: 'شرم الشيخ', sourceKey: 'ar-wiki-cities-eg' },
+  'Sheikh Zayed': { cityAr: 'الشيخ زايد', sourceKey: 'ar-wiki-cities-eg' },
+  Sohag: { cityAr: 'سوهاج', sourceKey: 'ar-wiki-cities-eg' },
+  Suez: { cityAr: 'السويس', sourceKey: 'ar-wiki-cities-eg' },
+  Talkha: { cityAr: 'طلخا', sourceKey: 'ar-wiki-cities-eg' },
+  Tanta: { cityAr: 'طنطا', sourceKey: 'ar-wiki-cities-eg' },
+  'el sadat city': { cityAr: 'مدينة السادات', sourceKey: 'ar-wiki-cities-eg' },
+  tanta: { cityAr: 'طنطا', sourceKey: 'ar-wiki-cities-eg' },
+  'Moharem Bek': { cityAr: 'محرم بك', sourceKey: 'ar-wiki-moharam-bek' },
+  'El-Rehab City': { cityAr: 'الرحاب', sourceKey: 'ar-wiki-rehab' },
+};
 
 export const WP45B_BASELINE: Readonly<Record<string, CenterOverride>> = {
   'Toyota Egypt Care Center - El Abaseya': {

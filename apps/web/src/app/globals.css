@@ -3084,8 +3084,14 @@ svg {
   .admin-table {
     white-space: nowrap;
   }
+  /* `overflow-wrap: anywhere` drops this cell's min-content width to a single
+     character, and the auto layout then hands the space to the nowrap columns: that
+     is the column that read one letter per line on the review queue at 390. A floor
+     on the inline size keeps words readable; the table grows past the container and
+     scrolls inside it, which is the shape this breakpoint is for. */
   .admin-cell-wrap {
     max-width: none;
+    min-width: 24ch;
     white-space: normal;
   }
 }

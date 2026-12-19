@@ -137,13 +137,34 @@ export default async function LocaleLayout({
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body>
         {/* The Arabic face, declared only on the pages that draw Arabic. It used to
-            sit in the global stylesheet, where an English page still fetched its
-            140 kB for one word in the language switcher. React moves this style
-            into the document head, so it is in place before the first paint. */}
+            sit in the global stylesheet, where an English page still fetched it for
+            one word in the language switcher. React moves this style into the
+            document head, so it is in place before the first paint.
+
+            Two changes came out of a measured layout shift, not a preference. The
+            file is now a subset of the characters this site actually draws (329
+            glyphs, 49,816 bytes, down from 1,480 glyphs and 142,996 bytes), and it
+            is preloaded on the Arabic pages. The car page measured CLS 0.191 in one
+            shift on div.car-body with the font load named as the cause (Lighthouse
+            run 50528301857): at 143 kB the file could not arrive inside the block
+            period on a phone, so the page painted in the system Arabic face and
+            re-set every line when Noto landed. The subset is small enough to be
+            requested with the document, and font-display stays swap, so a cold
+            first visit paints in Noto rather than in the fallback. The licence
+            record in docs/licenses/fonts.json carries the same subset. */}
         {locale === 'ar' ? (
-          <style precedence="font-arabic">
-            {`@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/NotoKufiArabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;}`}
-          </style>
+          <>
+            <link
+              rel="preload"
+              href="/fonts/NotoKufiArabic.woff2"
+              as="font"
+              type="font/woff2"
+              crossOrigin="anonymous"
+            />
+            <style precedence="font-arabic">
+              {`@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/NotoKufiArabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;}`}
+            </style>
+          </>
         ) : null}
         <NextIntlClientProvider messages={clientMessages}>
           <a className="skip" href="#content">

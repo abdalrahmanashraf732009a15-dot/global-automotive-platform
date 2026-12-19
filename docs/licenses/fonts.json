@@ -58,7 +58,7 @@
     {
       "id": "font-noto-kufi-arabic",
       "name": "Noto Kufi Arabic",
-      "version": "google/fonts @ 2026-12-04 (variable, subsetted: Arabic + Latin, weights 400-700)",
+      "version": "google/fonts @ 2026-12-04 (variable, weights 400-700, subsetted to the characters this site draws: 329 glyphs, 49,816 bytes, pyftsubset --flavor=woff2)",
       "author": "The Noto Project Authors",
       "license": "OFL-1.1",
       "license_url": "https://openfontlicense.org",

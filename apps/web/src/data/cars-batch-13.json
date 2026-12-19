@@ -2795,9 +2795,11 @@
     "height": 1394,
     "wheelbase": 2746
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13gen-bentley-continental-gt-2014.jpg",
+   "photo_state": "generated-render",
+   "photos": [
+    "/cars/car-b13gen-bentley-continental-gt-2014.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bentley-continental-gt-ii-speed-6.0-w12-626hp-20043"
    },
@@ -2806,9 +2808,11 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 45,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "project-generated illustration",
+   "illustrative": true
   },
   {
    "id": "bentley-continental-gt-continental-gt-ii-spe-2015-e45-477ed",
@@ -2848,9 +2852,11 @@
     "height": 1394,
     "wheelbase": 2746
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13gen-bentley-continental-gt-2014.jpg",
+   "photo_state": "generated-render",
+   "photos": [
+    "/cars/car-b13gen-bentley-continental-gt-2014.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bentley-continental-gt-ii-speed-6.0-w12-626hp-20043"
    },
@@ -2859,9 +2865,11 @@
    "variants_that_year": 2,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 45,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "project-generated illustration",
+   "illustrative": true
   },
   {
    "id": "bmw-2-series-2-series-gran-coupe-f44-216d-11-2020-e49-15b76",
@@ -2901,9 +2909,11 @@
     "height": 1420,
     "wheelbase": 2670
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13gen-bmw-2-series-gran-coupe-2020.jpg",
+   "photo_state": "generated-render",
+   "photos": [
+    "/cars/car-b13gen-bmw-2-series-gran-coupe-2020.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-2-series-gran-coupe-f44-216d-116hp-steptronic-41491"
    },
@@ -2912,9 +2922,11 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 49,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "project-generated illustration",
+   "illustrative": true
   },
   {
    "id": "bmw-2002-02-e10-2002-tii-130-hp-1973-e50-a1c6d",
@@ -3471,9 +3483,11 @@
     "height": 1372,
     "wheelbase": 2731
    },
-   "image": null,
-   "photo_state": "awaiting-owner-photo",
-   "photos": [],
+   "image": "/cars/car-b13gen-bmw-m3-e46-2001.jpg",
+   "photo_state": "generated-render",
+   "photos": [
+    "/cars/car-b13gen-bmw-m3-e46-2001.jpg"
+   ],
    "sources": {
     "all": "https://www.auto-data.net/en/bmw-m3-coupe-e46-3.2i-24v-343hp-9872"
    },
@@ -3482,9 +3496,11 @@
    "variants_that_year": 1,
    "missing": [],
    "data_status": "partial-batch-13",
-   "catalogue_eligible": false,
+   "catalogue_eligible": true,
    "list_entry": 62,
-   "has_3d": false
+   "has_3d": false,
+   "photo_match": "project-generated illustration",
+   "illustrative": true
   },
   {
    "id": "bmw-m3-m3-convertible-e93-lci-facelift-2010-2013-e63-5bb81",

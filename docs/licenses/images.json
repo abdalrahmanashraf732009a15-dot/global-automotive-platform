@@ -766,6 +766,23 @@
     "apps/web/public/cars/car-b13p2-87-8e90a998.jpg",
     "apps/web/public/cars/car-b13p2-91-6726baea.jpg"
    ]
+  },
+  {
+   "id": "cars-batch-13-generated",
+   "title": "Project-generated illustrations for the four records that had no photograph",
+   "author": "Generated with the image tool for this project on 19 December 2026",
+   "sourceUrl": null,
+   "license": "PROJECT-GENERATED illustration. Not a photograph, not manufacturer material, no third-party rights involved. The pages that show it carry the illustrative line.",
+   "commercialUseAllowed": "PROJECT-GENERATED: no third-party rights involved",
+   "attributionRequired": false,
+   "retrievedAt": "2026-12-19",
+   "changes": "Downscaled to 1400x788 JPEG from the 2K PNG the tool returned; no retouching.",
+   "style": "Photorealistic, front three-quarter from the driver side, camera at headlight height, soft large-softbox studio light, clean white studio background, pale grey floor with a faint reflection, no text, no number plate, no watermark, no people, badge area left smooth so no emblem is invented.",
+   "files": [
+    "apps/web/public/cars/car-b13gen-bentley-continental-gt-2014.jpg",
+    "apps/web/public/cars/car-b13gen-bmw-2-series-gran-coupe-2020.jpg",
+    "apps/web/public/cars/car-b13gen-bmw-m3-e46-2001.jpg"
+   ]
   }
  ]
 }

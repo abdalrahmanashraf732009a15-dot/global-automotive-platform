@@ -3994,10 +3994,23 @@ input {
   color: var(--gap-fg-dim);
 }
 /* A disabled control says so by its look as well as its state, so nobody taps a
-   save button that cannot save anything yet. */
+   save button that cannot save anything yet.
+
+   The colours are explicit rather than left to the engine. The rule used to be
+   opacity alone, so the control had no background of its own and each engine
+   painted whatever it paints behind a transparent disabled button: the Admin
+   console e2e run at 3ef4be8e measured #1a5fd8 on #c0c0c0, 3.14:1, in WebKit and
+   nothing in Chromium, which is a difference in rendering rather than in this
+   stylesheet. A disabled control is exempt from WCAG 1.4.3's 4.5:1 (it is not
+   active content), so 3.14 is our own gate's number, not a WCAG failure; the
+   reason to fix it is that the state should not depend on the engine. With these
+   tokens the pair is --gap-fg-dim on --gap-surface-2, 5.13:1, in every engine. */
 .btn:disabled,
 .btn[aria-disabled='true'] {
-  opacity: 0.55;
+  background: var(--gap-surface-2);
+  border-color: var(--gap-line-strong);
+  color: var(--gap-fg-dim);
+  opacity: 1;
   cursor: not-allowed;
 }
 

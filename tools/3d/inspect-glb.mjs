@@ -25,14 +25,15 @@ import { readFileSync } from 'node:fs';
 /* ---------------------------------------------------------------- container */
 
 /** Split a GLB into its JSON and BIN chunks. Throws when the container is malformed. */
-export function parseGlb(buf) {
+export function parseGlb(buf, { partial = false } = {}) {
   if (buf.length < 20) throw new Error('shorter than a GLB header');
   const magic = buf.readUInt32LE(0);
   if (magic !== 0x46546c67) throw new Error(`not a GLB (magic 0x${magic.toString(16)})`);
   const version = buf.readUInt32LE(4);
   if (version !== 2) throw new Error(`glTF version ${version}, only 2 is read`);
   const total = buf.readUInt32LE(8);
-  if (total > buf.length) throw new Error(`header says ${total} bytes, file is ${buf.length}`);
+  if (total > buf.length && !partial)
+    throw new Error(`header says ${total} bytes, file is ${buf.length}`);
   let off = 12;
   let json = null;
   let bin = null;
@@ -41,9 +42,16 @@ export function parseGlb(buf) {
     const type = buf.readUInt32LE(off + 4);
     const start = off + 8;
     const end = start + len;
-    if (end > buf.length) throw new Error('a chunk runs past the end of the file');
-    if (type === 0x4e4f534a) json = JSON.parse(buf.slice(start, end).toString('utf8'));
-    else if (type === 0x004e4942) bin = buf.slice(start, end);
+    if (end > buf.length) {
+      // A partial read legitimately stops mid-chunk; everything after the JSON chunk is
+      // binary we do not need.
+      if (partial) break;
+      throw new Error('a chunk runs past the end of the file');
+    }
+    if (type === 0x4e4f534a) {
+      if (end > buf.length) throw new Error('the JSON chunk is not in the bytes fetched');
+      json = JSON.parse(buf.slice(start, end).toString('utf8'));
+    } else if (type === 0x004e4942) bin = end <= buf.length ? buf.slice(start, end) : null;
     off = end + ((4 - (len % 4)) % 4);
   }
   if (!json) throw new Error('no JSON chunk');
@@ -284,6 +292,45 @@ export function inspect(file) {
   return {
     file,
     bytes: buf.length,
+    meshes: (json.meshes ?? []).length,
+    materials: (json.materials ?? []).length,
+    textures: (json.textures ?? []).length,
+    images: (json.images ?? []).length,
+    ...verdict,
+    prims: undefined,
+  };
+}
+
+/**
+ * The same answer for a file that is not on disk.
+ *
+ * Only the JSON chunk is needed - node names, transforms, and the POSITION bounds every
+ * accessor carries - so the head of the file is fetched with a Range request instead of
+ * the whole model. A 1 MB GLB answers in about 64 KB of transfer.
+ */
+export async function inspectUrl(url, { headBytes = 65536 } = {}) {
+  const grab = async (n) => {
+    const res = await fetch(url, { headers: { Range: `bytes=0-${n - 1}` } });
+    if (!res.ok && res.status !== 206) throw new Error(`HTTP ${res.status}`);
+    return Buffer.from(await res.arrayBuffer());
+  };
+  let buf = await grab(headBytes);
+  let json;
+  try {
+    ({ json } = parseGlb(buf, { partial: true }));
+  } catch (e) {
+    // The JSON chunk is longer than the head we took: ask for exactly it.
+    const total = buf.readUInt32LE(8);
+    const len = buf.readUInt32LE(12);
+    if (String(e.message).includes('JSON chunk') && 20 + len < total) {
+      buf = await grab(20 + len + 8);
+      ({ json } = parseGlb(buf, { partial: true }));
+    } else throw e;
+  }
+  const prims = primitives(json);
+  const verdict = classify(prims);
+  return {
+    file: url.split('/').pop(),
     meshes: (json.meshes ?? []).length,
     materials: (json.materials ?? []).length,
     textures: (json.textures ?? []).length,

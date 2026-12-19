@@ -2,8 +2,9 @@
  * The licence gate's own tests: the policy verdicts, the scope rule, the gate as a program, and
  * the compatibility of this policy with the image pipeline's validator on the WP16 branch.
  *
- * Order 018 (2026-12-14) refuses CC-BY-SA everywhere, so a gate that only checks "the file is
- * listed" is not enough: it has to check the licence type the record names.
+ * Order 018 (2026-12-14) refuses CC-BY-SA for 2D, and order 068 §4 (2026-12-18) allows it for 3D
+ * model files, so a gate that only checks "the file is listed" is not enough: it has to check the
+ * licence type the record names, against the half of the policy that record belongs to.
  */
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -12,6 +13,8 @@ import { join } from 'node:path';
 import test from 'node:test';
 import {
   POLICY,
+  POLICY_2D,
+  POLICY_3D,
   allowedFor,
   checkLicenseType,
   normalizeLicenseType,
@@ -28,9 +31,13 @@ test('every licence type the order names as refused is refused', () => {
   }
 });
 
-test('CC-BY-SA-4.0 is refused in the media scope and in the fonts scope', () => {
+test('CC-BY-SA-4.0 is refused in the 2D scopes and allowed for 3D model files', () => {
   assert.equal(checkLicenseType('CC-BY-SA-4.0', 'media').ok, false);
   assert.equal(checkLicenseType('CC-BY-SA-4.0', 'fonts').ok, false);
+  // Order 068 §4: the 3D half allows it, because the credit and the licence are published
+  // beside the model.
+  assert.equal(checkLicenseType('CC-BY-SA-4.0', 'models3d').ok, true);
+  assert.equal(checkLicenseType('CC BY-SA 4.0', 'models3d').ok, true, 'the display name too');
   assert.deepEqual(refusalClasses('CC-BY-SA-4.0'), ['share-alike']);
   // the display name a source reports is the same licence
   assert.deepEqual(refusalClasses('CC BY-SA 4.0'), ['share-alike']);
@@ -74,8 +81,29 @@ test('a record is a font record only when it lists font files and no other asset
     scopeOfFiles(['apps/web/public/fonts/Cairo.woff2', 'apps/web/public/fonts/Cairo.OFL.txt']),
     'fonts',
   );
-  assert.equal(scopeOfFiles(['apps/web/public/models/coupe.high.glb']), 'media');
+  assert.equal(scopeOfFiles(['apps/web/public/models/coupe.high.glb']), 'models3d');
+  assert.equal(
+    scopeOfFiles(['apps/web/public/models/coupe.gltf', 'apps/web/public/models/coupe.bin']),
+    'models3d',
+  );
+  // An HDRI or a texture is a still image under the 2D rule, whatever pipeline it feeds.
+  assert.equal(scopeOfFiles(['apps/web/public/hdr/studio.hdr']), 'media');
   assert.equal(scopeOfFiles([]), 'media');
+});
+
+test('the two halves of the policy disagree only about ShareAlike', () => {
+  for (const type of POLICY_3D.refused) {
+    assert.equal(checkLicenseType(type, 'models3d').ok, false, `${type} must be refused for 3D`);
+  }
+  for (const type of ['CC-BY-NC-4.0', 'CC-BY-ND-4.0', 'CC-BY-NC-ND-4.0']) {
+    assert.equal(checkLicenseType(type, 'media').ok, false, `${type} must be refused for 2D`);
+  }
+  const only2d = POLICY_2D.refused.filter((t: string) => !POLICY_3D.refused.includes(t));
+  assert.deepEqual(only2d.sort(), ['CC-BY-SA-2.0', 'CC-BY-SA-3.0', 'CC-BY-SA-4.0']);
+});
+
+test('an unknown scope is an error, not a silent default', () => {
+  assert.throws(() => checkLicenseType('CC0-1.0', 'models' as never), /unknown licence scope/);
 });
 
 test('every record in the licence tables names a type its scope allows', () => {
@@ -95,7 +123,7 @@ test('the gate passes on this repository', () => {
   assert.match(out, /LICENSE CHECK: PASS/);
 });
 
-test('the gate refuses a record whose type is not on the allow-list', () => {
+test('the gate refuses a 2D record whose type is not on the allow-list', () => {
   // The gate reads the tables through checkLicenseType, so the refusal path is the policy's.
   // This asserts the message an operator would see, which is what makes a failure fixable.
   const verdict = checkLicenseType('CC-BY-SA-4.0');

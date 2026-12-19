@@ -66,6 +66,10 @@ export interface AssetLicenses {
   created_at: Generated<Timestamp>;
   evidence_media_asset_id: string | null;
   id: Generated<string>;
+  /**
+   * Order 068: which allow-list this licence is judged by. 2d refuses CC-BY-SA (order 018); 3d allows it, because the platform publishes the credit and the licence beside the model. Default 2d keeps every pre-068 row on the verdict it already had.
+   */
+  license_scope: Generated<string>;
   license_type: string;
   modification_allowed: boolean | null;
   notes: string | null;
@@ -1068,6 +1072,10 @@ export interface VehicleConfigurations {
   acceleration_0_100_s: Numeric | null;
   content_level: Generated<number>;
   created_at: Generated<Timestamp>;
+  /**
+   * Doors the record states. NULL means the record states none (0041).
+   */
+  doors: number | null;
   drivetrain_id: string;
   engine_configuration_id: string;
   id: Generated<string>;
@@ -1081,7 +1089,15 @@ export interface VehicleConfigurations {
    * starting_price | list_price | price_on_request. NULL means the record does not classify a price.
    */
   price_type: string | null;
+  /**
+   * Seats the record states. NULL means the record states none, never "five by default" (0041).
+   */
+  seats: number | null;
   source_id: string | null;
+  /**
+   * Top speed in km/h as the source states it. NULL means the record states none (0041).
+   */
+  top_speed_kmh: number | null;
   transmission_id: string;
   trim_id: string;
   updated_at: Generated<Timestamp>;

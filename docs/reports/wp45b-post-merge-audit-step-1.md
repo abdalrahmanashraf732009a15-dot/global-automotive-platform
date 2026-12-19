@@ -7,9 +7,9 @@ with the corrections this audit required applied in place and marked.
 
 ## STATUS: PARTIAL
 
-Every acceptance item in the order is evidenced below except two: the report file is committed on a local
-branch that this environment cannot push (no repository write credentials are available to it), and one
-identity question about #252 is open (section C, finding C-1). Nothing was merged, deployed or rebased.
+Every acceptance item in the order is evidenced below except two: the branch is committed locally and has
+not been pushed yet, which is the delivery path's step, and one identity question about #252 is open
+(section C, finding C-1). Nothing was merged, deployed or rebased.
 
 ## Machine-readable fields
 
@@ -47,16 +47,17 @@ Checked against GitHub on 2026-12-19 21:25 EET and against a fresh clone of the 
 
 ## B. Git identity of every commit in the chain
 
-| Commit     | Author                                                                  | Committer                             | Date                      | Subject                                                                                 |
-| ---------- | ----------------------------------------------------------------------- | ------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------- |
-| `605bd3f2` | Instinct Agent `<agent@instinct.com>`                                   | Instinct Agent `<agent@instinct.com>` | 2026-12-19 14:54:55 +0200 | feat(data): Arabic names from the brands' own Arabic pages, and the rows that have none |
-| `3962ffb2` | Instinct Agent `<agent@instinct.com>`                                   | Instinct Agent `<agent@instinct.com>` | 2026-12-19 19:41:05 +0200 | Merge feat/vision-phase-a (406f9c80) into fix/wp45b-review                              |
-| `84b6e876` | abdalrahmanashraf732009a15-dot `<abdalrahmanashraf732009a15@gmail.com>` | same                                  | 2026-12-19 20:12:14 +0200 | Merge pull request #261 from …/fix/wp45b-review                                         |
-| `7411ebba` | Instinct Agent `<agent@instinct.com>`                                   | Instinct Agent `<agent@instinct.com>` | 2026-12-19 11:27:13 +0200 | docs(service-centers): record the CI results of the merged head                         |
-| `406f9c80` | abdalrahmanashraf732009a15-dot                                          | same                                  | 2026-12-19 19:40:57 +0200 | Merge pull request #251 …                                                               |
+| Commit     | Author                                           | Committer                             | Date                      | Subject                                                                                 |
+| ---------- | ------------------------------------------------ | ------------------------------------- | ------------------------- | --------------------------------------------------------------------------------------- |
+| `605bd3f2` | Instinct Agent `<agent@instinct.com>`            | Instinct Agent `<agent@instinct.com>` | 2026-12-19 14:54:55 +0200 | feat(data): Arabic names from the brands' own Arabic pages, and the rows that have none |
+| `3962ffb2` | Instinct Agent `<agent@instinct.com>`            | Instinct Agent `<agent@instinct.com>` | 2026-12-19 19:41:05 +0200 | Merge feat/vision-phase-a (406f9c80) into fix/wp45b-review                              |
+| `84b6e876` | `abdalrahmanashraf732009a15-dot` (GitHub handle) | same                                  | 2026-12-19 20:12:14 +0200 | Merge pull request #261 from …/fix/wp45b-review                                         |
+| `7411ebba` | Instinct Agent `<agent@instinct.com>`            | Instinct Agent `<agent@instinct.com>` | 2026-12-19 11:27:13 +0200 | docs(service-centers): record the CI results of the merged head                         |
+| `406f9c80` | `abdalrahmanashraf732009a15-dot` (GitHub handle) | same                                  | 2026-12-19 19:40:57 +0200 | Merge pull request #251 …                                                               |
 
-The merge commit `84b6e876` is authored by the repository owner's GitHub account, which is what a merge
-performed through the GitHub web UI produces. No commit in this chain is authored `sandbox`.
+For `84b6e876` and `406f9c80` the GitHub API returns the author field `abdalrahmanashraf732009a15-dot`; how
+the merge was performed (web UI, API or command line) is not determinable from that field. No commit in this
+chain is authored `sandbox`.
 
 ## C. SHA comparison, before and after the merge
 
@@ -94,15 +95,11 @@ M  scripts/service-centers/validator.ts
 A  scripts/service-centers/wp45b-data.ts
 ```
 
-### C-1 — open: #252 has no merge commit of its own on phase-a
+### C-1 — open: #252 has no merge commit of its own on phase-a's first-parent line
 
-GitHub reports #252 as merged with `merge_commit_sha = 7411ebba`, but `7411ebba` is a single-parent commit
-on the PR's own branch (parent `d4619fb3`, the merge of phase-a into the branch, authored `Instinct Agent`).
-No commit anywhere has `7411ebba` as a parent except `11b641f2`, which is also a branch commit. It is not on
-phase-a's first-parent line (`27c2d293 → 406f9c80 → 84b6e876`), and it reaches phase-a only inside #261's
-branch. So the WP45b content did land on phase-a, but it landed through #261, and #252's recorded merge
-commit never sat on phase-a's history. This audit cannot reproduce how #252 was merged from the graph alone.
-It is reported, not resolved.
+#252 has no separate merge commit on the first-parent line of `feat/vision-phase-a`; its content entered
+through #261. The `merge_commit_sha` the API returns for #252 (`7411ebba`) has parent `d4619fb3` and is not on
+that first-parent line.
 
 ## D. `audit.ts` on the merged head
 
@@ -286,8 +283,9 @@ Corrected in place, history kept:
 
 No catalogue row, address, validator rule or migration was changed. No code was changed.
 
-Commit: one commit on branch `audit/wp45b-post-merge-step-1`, based on `84b6e876`, authored
-`Instinct Agent <agent@instinct.com>`. It is not on `main`, not on `feat/vision-phase-a`, and not merged.
+Commits: two commits on branch `audit/wp45b-post-merge-step-1`, based on `84b6e876` and authored
+`Instinct Agent <agent@instinct.com>` — the audit itself, then the wording corrections requested in review.
+Nothing was rewritten. The branch is not on `main`, not on `feat/vision-phase-a`, and not merged.
 
 ## J. Tests and evidence
 

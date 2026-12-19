@@ -17,6 +17,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const batchPath = process.argv[2];
 const write = process.argv.includes('--write');
+/* --out writes to a copy instead of the snapshot, so a dry rehearsal never touches the
+   frozen file the review report cites. */
+const outIdx = process.argv.indexOf('--out');
+const OUT = outIdx > -1 ? process.argv[outIdx + 1] : 'apps/web/src/data/cars-pass.json';
 if (!batchPath) {
   console.error('usage: merge-cars-batch.mjs <batch.json> [--write]');
   process.exit(1);
@@ -58,6 +62,7 @@ console.log(
       skipped_existing: skipped.length,
       count_before: snap.cars.length,
       count_after: cars.length,
+      out: OUT,
       write,
     },
     null,
@@ -66,8 +71,8 @@ console.log(
 );
 
 if (write) {
-  writeFileSync(SNAPSHOT, JSON.stringify(next, null, 1) + '\n');
-  console.log(`wrote ${SNAPSHOT}`);
+  writeFileSync(OUT, JSON.stringify(next, null, 1) + '\n');
+  console.log(`wrote ${OUT}`);
 } else {
   console.log('dry run: nothing written (pass --write to apply)');
 }

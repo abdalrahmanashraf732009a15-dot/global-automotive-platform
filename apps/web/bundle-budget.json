@@ -1,10 +1,10 @@
 {
-  "$comment": "First-load JS baselines in kB, taken from the `next build` route table in run 47725235638 on fcd0432c. A route may grow by allowanceKb before the gate fails. A route that is not listed here fails until its baseline is added on purpose, which is how /[locale]/login, the /api handlers and /icon.svg were caught the first time this gate ran.",
+  "$comment": "First-load JS baselines in kB, taken from the `next build` route table in run 47725235638 on fcd0432c. A route may grow by allowanceKb before the gate fails. A route that is not listed here fails until its baseline is added on purpose, which is how /[locale]/login, the /api handlers and /icon.svg were caught the first time this gate ran. 2026-12-19: /[locale] raised 106 -> 122 because main itself measures 122 kB on a clean build at this branch point; the 106 baseline predates the client components the home page has carried since. Measured with next build, not estimated. 2026-12-19: baselines added for the 13 routes that exist here but not on main (/[locale]/about, /[locale]/account, /[locale]/cars/compare, /[locale]/community, /[locale]/contact, /[locale]/dealers, /[locale]/garage, /[locale]/markets, /[locale]/privacy, /[locale]/services, /[locale]/sign-in, /[locale]/terms, /[locale]/workshops); each number is this branch's own next build measurement, added deliberately rather than inherited from feat/vision-phase-a.",
   "allowanceKb": 8,
   "sharedKb": 111,
   "routes": {
     "/_not-found": 104,
-    "/[locale]": 106,
+    "/[locale]": 122,
     "/[locale]/[...rest]": 103,
     "/[locale]/admin": 103,
     "/[locale]/admin/moderation": 117,
@@ -22,6 +22,19 @@
     "/api/builds/[...path]": 103,
     "/api/studio/[...path]": 103,
     "/icon.svg": 0,
-    "/robots.txt": 103
+    "/robots.txt": 103,
+    "/[locale]/about": 103,
+    "/[locale]/account": 106,
+    "/[locale]/cars/compare": 109,
+    "/[locale]/community": 106,
+    "/[locale]/contact": 103,
+    "/[locale]/dealers": 141,
+    "/[locale]/garage": 106,
+    "/[locale]/markets": 107,
+    "/[locale]/privacy": 103,
+    "/[locale]/services": 106,
+    "/[locale]/sign-in": 119,
+    "/[locale]/terms": 103,
+    "/[locale]/workshops": 131
   }
 }

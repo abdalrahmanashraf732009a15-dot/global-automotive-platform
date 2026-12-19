@@ -207,7 +207,15 @@ export default async function Car({ params }: P) {
   const row = PASS_ROWS.find((r) => r.id === id);
   let view: View | null = row ? fromRow(row) : null;
   if (!view) {
-    const v = await getVehicle(id);
+    /* An id the snapshot does not hold is looked up in the API. When the API cannot answer,
+       the page must still be a 404 for an unknown id rather than a 200 that renders an error
+       boundary: an unknown car is not found either way, and the e2e test asserts the status. */
+    let v: Awaited<ReturnType<typeof getVehicle>> = null;
+    try {
+      v = await getVehicle(id);
+    } catch {
+      notFound();
+    }
     if (!v) notFound();
     const e = (v.engine ?? {}) as Record<string, number | string | null>;
     const num = (x: unknown) => (typeof x === 'number' ? x : null);

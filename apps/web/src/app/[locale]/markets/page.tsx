@@ -102,7 +102,13 @@ export default async function Page({
           : t('priceUnavailable'),
   }));
 
-  const markets = [...new Set(cars.map((v) => v.market))];
+  /* A record that states no market is not a market: the batch rows added on 19 Dec carry
+     `market: null`, and an empty entry here became a link whose text was empty and whose
+     href read `?region=null` - the link-name violation axe reported. Filtering the empty
+     value keeps the page to markets that actually exist in the file. */
+  const markets = [...new Set(cars.map((v) => v.market))].filter(
+    (m): m is string => typeof m === 'string' && m.length > 0,
+  );
   /* Open on the market that actually carries priced records: the catalogue's first
      market in file order is the one with none, and a market page that opens on four
      "price unavailable" cards shows a visitor nothing. */
@@ -126,6 +132,11 @@ export default async function Page({
      shows: opening on a market from another region would contradict the tab. */
   const active =
     region && zoneMarkets.includes(region) ? region : zone ? (zoneMarkets[0] ?? lead) : lead;
+  /* `lead` is undefined when no market carries a priced record; the tab link then points
+     at the unfiltered page instead of `?region=undefined`. */
+  const allZonesHref = active
+    ? `/${locale}/markets?region=${encodeURIComponent(active)}`
+    : `/${locale}/markets`;
   const inMarket = active ? cars.filter((v) => v.market === active) : [];
   const makes = [...new Set(inMarket.map((v) => v.make))];
   const currencies = [...new Set(cars.map((v) => v.currency).filter(Boolean) as string[])];
@@ -216,10 +227,7 @@ export default async function Page({
             </button>
           </form>
           <nav className="zonetabs" aria-label={t('zoneLabel')}>
-            <Link
-              className={!zone ? 'on' : undefined}
-              href={`/${locale}/markets?region=${encodeURIComponent(active)}`}
-            >
+            <Link className={!zone ? 'on' : undefined} href={allZonesHref}>
               {t('allZones')}
             </Link>
             {zones.map((z) => (

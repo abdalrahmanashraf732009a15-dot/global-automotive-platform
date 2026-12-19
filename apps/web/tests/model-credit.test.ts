@@ -14,6 +14,9 @@ import { test } from 'node:test';
 import { creditFor, creditForCar, creditLine } from '../src/lib/model-credit.ts';
 
 const MANIFEST = new URL('../public/models/asset_manifest.json', import.meta.url);
+const catalogue = JSON.parse(
+  readFileSync(new URL('../src/data/catalogue-3d.json', import.meta.url), 'utf8'),
+) as { assets: { id: string; kind?: string; make?: string; model?: string }[] };
 const manifest = JSON.parse(readFileSync(MANIFEST, 'utf8')) as {
   assets: { id: string; kind: string }[];
 };
@@ -59,26 +62,54 @@ test('a model with no register record returns no credit rather than an invented 
   assert.equal(creditFor('not-a-model-in-the-register'), null);
 });
 
-test('a car page shows the credit only when the catalogue agrees on one', () => {
-  /* One generation, one author: the car page carries it. */
-  const camry = creditForCar('Toyota', 'Camry');
-  assert.ok(camry, 'the catalogue carries a Toyota Camry, so its page must show the credit');
-  assert.equal(camry.author, 'ItsDiyor');
+test('a car page shows the credit only when the catalogue agrees on one', (t) => {
+  /* The car page is about a make and a model, and the catalogue carries one record per
+     generation. This test used to name models ("the catalogue carries a Toyota Camry"),
+     which is a fact about one particular catalogue: the gate's set went from 81 rows to
+     15, the Camry left, and a licence test failed for a reason that had nothing to do
+     with a licence. So the cases are derived from the catalogue on disk: one record per
+     car shows its credit, several records that disagree show none. */
+  const key = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const cars = new Map<string, { id: string; make: string; model: string }[]>();
+  for (const asset of catalogue.assets as {
+    id: string;
+    kind?: string;
+    make?: string;
+    model?: string;
+  }[]) {
+    if (asset.kind !== 'vehicle' || !asset.make || !asset.model) continue;
+    const k = key(asset.make) + key(asset.model);
+    const list = cars.get(k) ?? [];
+    list.push({ id: asset.id, make: asset.make, model: asset.model });
+    cars.set(k, list);
+  }
+  assert.ok(cars.size > 0, 'the catalogue must carry at least one car with a make and a model');
 
-  /* Order 088 removed the Peugeot 206 from the catalogue (texture share 0.24). A car page for
-     a model the catalogue no longer carries shows no credit — it does not keep an old one. */
-  assert.equal(creditForCar('Peugeot', '206'), null);
+  const single = [...cars.values()].find(
+    (list) => list.length === 1 && creditFor(list[0].id) !== null,
+  );
+  if (single) {
+    const credit = creditForCar(single[0].make, single[0].model);
+    assert.ok(credit, `${single[0].id}: the catalogue's only record for that car carries a credit`);
+    assert.equal(credit.author, creditFor(single[0].id)?.author);
+  } else {
+    t.diagnostic('every car in the catalogue has more than one record; the single case is skipped');
+  }
 
-  const macan = creditForCar('Porsche', 'Macan');
-  assert.ok(macan, 'a single-generation model keeps its credit');
-  assert.equal(macan.author, 'tangwang920');
+  const conflicting = [...cars.values()].find((list) => {
+    const authors = new Set(
+      list.map((a) => creditFor(a.id)?.author).filter((a): a is string => Boolean(a)),
+    );
+    return authors.size > 1;
+  });
+  if (conflicting) {
+    /* Two generations, two authors: a car page that would have to guess shows nothing. */
+    assert.equal(creditForCar(conflicting[0].make, conflicting[0].model), null);
+  } else {
+    t.diagnostic('no car in the catalogue has two authors; the conflict case is skipped');
+  }
 
-  /* Two Silverados, three Panameras — more than one author between them. A page that would
-     have to guess which model it is showing shows nothing, and the studio (which knows the
-     exact id) carries the credit. */
-  assert.equal(creditForCar('Chevrolet', 'Silverado'), null);
-  assert.equal(creditForCar('Porsche', 'Panamera'), null);
-
+  /* And a car the catalogue does not carry shows no credit rather than an old one. */
   assert.equal(creditForCar('Nissan', 'Not in the catalogue'), null);
   assert.equal(creditForCar(null, 'Silverado'), null);
 });

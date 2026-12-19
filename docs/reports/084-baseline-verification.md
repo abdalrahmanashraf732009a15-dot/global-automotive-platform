@@ -93,7 +93,7 @@ Reading the table: the `.local` and `rook@vision.local` identities are pre-Order
 
 - **1,749 tracked files, 114,008,401 bytes** (108.7 MiB).
 - Source: `.ts` 335, `.tsx` 85, `.mjs` 76, `.js` 3, `.py` 37, `.sql` 29 → **565 source files**.
-- Tests: **113 files** matching `*.test.*` / `*.spec.*` / `tests/`.
+- Tests: **112 files** named `*.test.*` / `*.spec.*`, plus 52 helper, fixture and SQL files under `test/` and `tests/` directories, plus 6 Playwright specs in `apps/web/e2e/`.
 - Docs: **758 files** under `docs/` (442 of them under `docs/reports/`, including the `evidence/` trees).
 - Web assets: **245 files** under `apps/web/public/` (models, images, fonts, HDRI, icons).
 - Other heavy directories: `.jpg` 373, `.log` 195 (CI evidence logs), `.json` 162, `.png` 140, `.glb` 14.

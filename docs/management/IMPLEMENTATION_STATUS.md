@@ -121,7 +121,7 @@ Method: read the files at `406f9c80`, count what is countable, and run what can 
 | —     | API surface                      | (not a row before)                      | **IMPLEMENTED — versioned**                                        | `api/v1` global prefix, legacy redirects, explicit versions refused; `pnpm test:phase` 12/12 (PR #251, merged at `406f9c8`)                |
 | —     | Service centres (WP45b)          | (not a row before)                      | **IN REVIEW — 100 rows on #261**                                   | `audit.ts` on `3962ffb2`: total 100, complete 62, incomplete 38, placeholders 0                                                            |
 
-Countable state at `406f9c8`, for the next reader: **1,749 tracked files / 108.7 MiB**, 565 source files (`.ts` 335, `.tsx` 85, `.mjs` 76, `.py` 37, `.js` 3), **112 unit/integration test files**, 6 Playwright specs, 18 API controllers in 21 modules, 28 web routes, 27 migrations with 76 tables.
+Countable state at `406f9c8`, for the next reader: **1,749 tracked files / 108.7 MiB**, 565 source files (`.ts` 335, `.tsx` 85, `.mjs` 76, `.py` 37, `.js` 3, `.sql` 29), **112 files named `*.test.*`/`*.spec.*`**, 6 Playwright specs, 18 API controllers in 21 modules, 28 web routes, 27 migrations with 76 tables.
 
 What this update does **not** claim: that every component in the 15 December table is still exactly as classified. Only the rows above were re-checked. The others keep their `8e9e408` stamp and need their own pass.
 

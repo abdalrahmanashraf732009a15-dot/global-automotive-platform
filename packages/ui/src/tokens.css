@@ -214,7 +214,17 @@
 }
 .gap-btn:disabled,
 .gap-btn[aria-disabled='true'] {
-  opacity: 0.55;
+  /* The colours are explicit for the same reason as .btn:disabled in the web
+     app. The Admin console e2e run at ac50adae still measured #1a5fd8 on
+     #c0c0c0, 3.14:1, in WebKit on a disabled secondary Button, because opacity
+     alone leaves the background to the engine. --gap-fg-dim on --gap-surface-2
+     is 5.13:1 in every engine. A disabled control is exempt from WCAG 1.4.3, so
+     3.14 was our gate's number; the point is that the state is the same
+     everywhere. */
+  background: var(--gap-surface-2);
+  border-color: var(--gap-line-strong);
+  color: var(--gap-fg-dim);
+  opacity: 1;
   cursor: not-allowed;
 }
 .gap-btn:focus-visible,

@@ -108,18 +108,9 @@ jobs:
       # the service-centre rules (10 sourced, 90 labelled placeholders). Pure, no database needed.
       # WP46: the 3D model gate — licence classes, brand exclusion, the five-year
       # generation window, mesh defects, the score and the review-hash binding.
-      # Order 19 Dec 2026 §4: this runs every test file in scripts/models — gate, gate-input,
-      # glb, state-reconcile and validate-catalogue (which drives the real validator through a
-      # subprocess over isolated fixtures). It used to run gate.test.mjs alone, so three of the
-      # five suites were never executed by any workflow.
-      - name: The 3D model gate refuses what it must (every suite in scripts/models)
+      - name: The 3D model gate refuses what it must (its own tests)
         run: pnpm test:models
-      # The catalogues themselves (order 19 Dec 2026 §2). The published one - what the site
-      # serves - must be non-empty, agree with its own count, and carry a licence, a source and
-      # a hash per asset; the provider catalogue is checked structurally, because it is a
-      # pipeline log and may legitimately hold no accepted row while the published catalogue is
-      # what ships. An empty published catalogue fails here.
-      - name: The published catalogue and the provider catalogue both obey their rules
+      - name: Every committed 3D model row carries its licence, its source and its score
         run: pnpm validate:models
 
       - name: The parts pipeline's own tests

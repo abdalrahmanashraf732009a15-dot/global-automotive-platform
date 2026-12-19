@@ -325,7 +325,10 @@ export default async function Studio({
                   {requested
                     ? `${requested.name}${requested.years ? ` ${requested.years}` : ''}`
                     : demo('modelName')}{' '}
-                  · {demo('configurator')}
+                  {/* The label is the first thing to go on a phone: the car's name is
+                      what the chip is for, and with both the strip grew to five rows and
+                      the stage's own message showed through under the controls. */}
+                  <span className="studio-chip-label">· {demo('configurator')}</span>
                 </span>
                 <StudioSwitchSlot
                   labels={{

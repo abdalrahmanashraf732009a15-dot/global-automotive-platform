@@ -7950,9 +7950,15 @@ body:has(.car-provenance) .site-foot {
   order: 1;
   flex: 0 1 auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  /* The chip names the car, and a car's name cut in half is not a name: on a phone
+     the row gives it the space that is left and the text wraps onto a second line
+     instead of ending in an ellipsis. In Arabic the RTL ellipsis ate the start of
+     the Latin name ("…rado 2019-2026"), which is the same defect with a worse face. */
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
 }
 .studio-stage-top .studio-panel-switches {
   position: static;
@@ -8033,9 +8039,16 @@ body:has(.car-provenance) .site-foot {
     padding: 4px 2px;
   }
   .studio-stage-top .studio-chip {
-    flex: 1 1 100px;
+    /* The chip keeps the row's leftover width and wraps inside it, and its "· label"
+       suffix is dropped here: the name alone is one or two lines, where name and label
+       together pushed the strip to five rows and the stage's message showed through
+       under the controls. */
+    flex: 1 1 auto;
     padding: 6px 9px;
     font-size: 10.5px;
+  }
+  .studio-chip-label {
+    display: none;
   }
   .studio-stage-top .studio-panel-switches {
     gap: 6px;

@@ -65,6 +65,21 @@ async function axeClean(page: Page, label: string) {
 async function shot(page: Page, name: string, locale: string, width: number) {
   await page.setViewportSize({ width, height: 900 });
   await page.waitForTimeout(400);
+  if (width <= 760) {
+    /* The page itself never scrolls sideways at a phone width: the tables scroll
+       inside .admin-table-scroll instead. A row's visually hidden label used to
+       escape that container - it is absolutely positioned and had no positioned
+       ancestor, so its containing block was the initial containing block - which
+       widened the document to 451-471px at a 390px viewport on the review queue
+       and the images table while the other four admin pages stayed at 390. */
+    const pageWidth = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+    }));
+    expect(pageWidth.document, `the page scrolls sideways at ${width}px`).toBeLessThanOrEqual(
+      pageWidth.viewport,
+    );
+  }
   mkdirSync(SHOTS, { recursive: true });
   await page.screenshot({ path: `${SHOTS}/${name}-${locale}-${width}.png`, fullPage: true });
 }

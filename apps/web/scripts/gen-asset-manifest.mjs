@@ -157,7 +157,9 @@ async function readAsset(file, isPart = false) {
     anchors,
     interior: {
       state: isPart ? 'unverifiable' : interiorVerdict.interior,
-      reason: isPart ? 'a part, not a vehicle: the cabin question does not apply' : interiorVerdict.reason,
+      reason: isPart
+        ? 'a part, not a vehicle: the cabin question does not apply'
+        : interiorVerdict.reason,
       ...(interiorVerdict.evidence
         ? {
             cabinPrimitives: interiorVerdict.evidence.cabinPrimitives,

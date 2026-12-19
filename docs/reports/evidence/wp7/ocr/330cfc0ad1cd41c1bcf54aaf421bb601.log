@@ -1,0 +1,11 @@
+image: 330cfc0ad1cd41c1bcf54aaf421bb601
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'MRE.\n\nSs'
+attempt region=full scale=1.00 psm=6 -> 'ES.\nSa Best |'
+attempt region=bottom-band scale=1.00 psm=11 -> '(1 Besa2'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 't =\nS'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '= a'
+joined ocr text: 'MRE.\n\nSs ES.\nSa Best | (1 Besa2 t =\nS = a'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

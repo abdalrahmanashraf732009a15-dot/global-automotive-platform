@@ -7,6 +7,10 @@ import {
   Logger,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
+import { ErrorTracker } from '../monitoring/error-tracker';
+import { routeLabel } from '../monitoring/metrics.middleware';
+import { scrubStack } from '../monitoring/pii';
+import { currentTrace } from '../monitoring/trace-context';
 
 export interface ErrorBody {
   statusCode: number;
@@ -23,13 +27,24 @@ const DEFAULT_CODES: Record<number, string> = {
   403: 'FORBIDDEN',
   404: 'NOT_FOUND',
   409: 'CONFLICT',
-  429: 'RATE_LIMITED',
+  /* One code for every refusal, whichever layer produced it: the edge limiter and the
+     per-client throttler must not be told apart by a client that only wants to back off. */
+  429: 'RATE_LIMIT_EXCEEDED',
 };
 
-/** One error shape everywhere: { statusCode, code, message, requestId, timestamp }. */
+/**
+ * One error shape everywhere: { statusCode, code, message, requestId, timestamp }.
+ *
+ * A 5xx is also handed to the error tracker, with the request and trace ids
+ * that are already in the response, so the report and the log line it belongs
+ * to can be found from either side. A 4xx is not: a rejected request is the
+ * API working, and reporting those would bury the ones that are not.
+ */
 @Catch()
 export class ErrorFilter implements ExceptionFilter {
   private readonly log = new Logger('ErrorFilter');
+
+  constructor(private readonly tracker?: ErrorTracker) {}
 
   catch(exception: unknown, host: ArgumentsHost): void {
     const http = host.switchToHttp();
@@ -57,7 +72,18 @@ export class ErrorFilter implements ExceptionFilter {
         if (o.details !== undefined) details = o.details;
       }
     } else {
-      this.log.error(exception instanceof Error ? exception.stack : String(exception));
+      this.log.error(scrubStack(exception instanceof Error ? exception.stack : String(exception)));
+    }
+
+    if (statusCode >= 500) {
+      this.tracker?.capture(exception, {
+        source: exception instanceof HttpException ? 'http_5xx' : 'unhandled',
+        requestId: req.id,
+        trace: currentTrace(),
+        method: req.method,
+        route: routeLabel(req),
+        statusCode,
+      });
     }
 
     const body: ErrorBody = {

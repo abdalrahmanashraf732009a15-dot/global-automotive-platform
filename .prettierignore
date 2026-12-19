@@ -6,14 +6,32 @@ packages/db/tests/*.sql
 **/coverage
 **/storybook-static
 **/node_modules
+# unpacked by tools/ci/python-deps.py from the committed wheels
+.py-deps/
 public/models
 public/hdri
-docs/api/openapi.json
+apps/api/openapi.json
 docs/evidence/
 apps/web/test-results/
 apps/web/public/real-device/app.js
+
+# The service worker is TypeScript compiled by scripts/build-sw.mjs: its bytes are
+# what the browser downloads and what scripts/pwa.test.mjs compares against the
+# source, so prettier does not reformat it.
+apps/web/public/sw.js
 
 # The frozen catalogue snapshot is an input, kept byte-identical to the file the
 # data owner froze: its sha256 is cited in the review report, so it is not
 # reformatted by prettier.
 apps/web/src/data/cars-pass.json
+
+# The ingestion run manifests are raw artifacts copied out of runs: they are kept
+# byte-identical to what the script wrote, so they are not reformatted by prettier.
+docs/reports/evidence/wp2/ingest-manifest-*.json
+
+# The image inventory is written by scripts/images/audit-licenses.ts on every run,
+# in CI too, so it is kept exactly as the script writes it.
+docs/reports/image-inventory.json
+# The merge-ready rule is quoted verbatim from the reviewer's approval, so its
+# bytes are kept as written rather than reformatted by prettier.
+.gate-config/merge-ready-criteria.yaml

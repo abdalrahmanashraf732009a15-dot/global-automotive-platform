@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import request from 'supertest';
 import { Pool } from 'pg';
-import { LogCapture, TEST_SECRET, cookieValue, createApp, createUser, pool } from './helpers';
+import { LogCapture, TEST_SECRET, cookieValue, createApp, createUser, pool, v1 } from './helpers';
 
 const PW = 'correct horse battery staple 42';
 const agent = () => 'jest-agent';
@@ -29,7 +29,7 @@ describe('auth', () => {
   /** Each call comes from a fresh client IP so the 10-per-minute login limit does not trip unrelated tests. */
   const login = (email = 'owner@example.test', password = PW) =>
     http()
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('User-Agent', agent())
       .set('X-Forwarded-For', `10.9.${Math.floor(++ipCounter / 250)}.${ipCounter % 250}`)
       .send({ email, password });
@@ -52,7 +52,7 @@ describe('auth', () => {
     expect(c).toMatch(/HttpOnly/i);
     expect(c).toMatch(/Secure/i);
     expect(c).toMatch(/SameSite=Lax/i);
-    expect(c).toMatch(/Path=\/auth/);
+    expect(c).toMatch(/Path=\/api\/v1\/auth/);
     expect(c).toMatch(/Max-Age=2592000/);
     expect(JSON.stringify(res.body)).not.toContain(cookieValue(raw, 'gap_rt') as string);
     const claims = new JwtService({ secret: TEST_SECRET }).verify(res.body.access);
@@ -70,24 +70,24 @@ describe('auth', () => {
   });
 
   it('rejects malformed login bodies', async () => {
-    await http().post('/auth/login').send({ email: 'not-an-email', password: 'x' }).expect(400);
-    await http().post('/auth/login').send({}).expect(400);
+    await http().post(v1('/auth/login')).send({ email: 'not-an-email', password: 'x' }).expect(400);
+    await http().post(v1('/auth/login')).send({}).expect(400);
     await http()
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .send({ email: 'a@b.co', password: PW, admin: true })
       .expect(400);
   });
 
   it('GET /users/me needs a valid bearer token', async () => {
-    await http().get('/users/me').expect(401);
-    await http().get('/users/me').set('Authorization', 'Bearer garbage').expect(401);
+    await http().get(v1('/users/me')).expect(401);
+    await http().get(v1('/users/me')).set('Authorization', 'Bearer garbage').expect(401);
     const forged = new JwtService({ secret: 'another-secret-another-secret-0000' }).sign({
       sub: 'x',
     });
-    await http().get('/users/me').set('Authorization', `Bearer ${forged}`).expect(401);
+    await http().get(v1('/users/me')).set('Authorization', `Bearer ${forged}`).expect(401);
     const l = await login('plain@example.test').expect(200);
     const me = await http()
-      .get('/users/me')
+      .get(v1('/users/me'))
       .set('Authorization', `Bearer ${l.body.access}`)
       .expect(200);
     expect(me.body).toMatchObject({ email: 'plain@example.test', roles: [] });
@@ -99,31 +99,31 @@ describe('auth', () => {
       { sub: 'x', roles: [] },
       { expiresIn: -10 },
     );
-    await http().get('/users/me').set('Authorization', `Bearer ${expired}`).expect(401);
+    await http().get(v1('/users/me')).set('Authorization', `Bearer ${expired}`).expect(401);
   });
 
   it('refresh rotates the token and the old one no longer works', async () => {
     const l = await login().expect(200);
     const rt1 = cookieValue(l.headers['set-cookie'] as unknown as string[], 'gap_rt') as string;
-    const r = await http().post('/auth/refresh').set('Cookie', `gap_rt=${rt1}`).expect(200);
+    const r = await http().post(v1('/auth/refresh')).set('Cookie', `gap_rt=${rt1}`).expect(200);
     const rt2 = cookieValue(r.headers['set-cookie'] as unknown as string[], 'gap_rt') as string;
     expect(rt2).toBeTruthy();
     expect(rt2).not.toBe(rt1);
     expect(r.body.access).toBeTruthy();
-    const again = await http().post('/auth/refresh').set('Cookie', `gap_rt=${rt1}`).expect(401);
+    const again = await http().post(v1('/auth/refresh')).set('Cookie', `gap_rt=${rt1}`).expect(401);
     expect(again.body.code).toBe('REFRESH_TOKEN_REUSED');
     // reuse revoked the whole family, so the newest token is dead too
-    const dead = await http().post('/auth/refresh').set('Cookie', `gap_rt=${rt2}`).expect(401);
+    const dead = await http().post(v1('/auth/refresh')).set('Cookie', `gap_rt=${rt2}`).expect(401);
     expect(dead.body.code).toBe('REFRESH_TOKEN_REUSED');
   });
 
   it('refresh errors: missing, unknown, expired, user suspended', async () => {
-    expect((await http().post('/auth/refresh').expect(401)).body.code).toBe(
+    expect((await http().post(v1('/auth/refresh')).expect(401)).body.code).toBe(
       'MISSING_REFRESH_TOKEN',
     );
     expect(
-      (await http().post('/auth/refresh').set('Cookie', 'gap_rt=unknown-token').expect(401)).body
-        .code,
+      (await http().post(v1('/auth/refresh')).set('Cookie', 'gap_rt=unknown-token').expect(401))
+        .body.code,
     ).toBe('INVALID_REFRESH_TOKEN');
 
     const l = await login('plain@example.test').expect(200);
@@ -132,14 +132,14 @@ describe('auth', () => {
       `UPDATE auth_sessions SET created_at = now() - interval '2 minutes', expires_at = now() - interval '1 minute' WHERE user_id = (SELECT id FROM users WHERE email='plain@example.test')`,
     );
     expect(
-      (await http().post('/auth/refresh').set('Cookie', `gap_rt=${rt}`).expect(401)).body.code,
+      (await http().post(v1('/auth/refresh')).set('Cookie', `gap_rt=${rt}`).expect(401)).body.code,
     ).toBe('REFRESH_TOKEN_EXPIRED');
 
     const l2 = await login('plain@example.test').expect(200);
     const rt2 = cookieValue(l2.headers['set-cookie'] as unknown as string[], 'gap_rt') as string;
     await db.query(`UPDATE users SET status='suspended' WHERE email='plain@example.test'`);
     expect(
-      (await http().post('/auth/refresh').set('Cookie', `gap_rt=${rt2}`).expect(401)).body.code,
+      (await http().post(v1('/auth/refresh')).set('Cookie', `gap_rt=${rt2}`).expect(401)).body.code,
     ).toBe('INVALID_REFRESH_TOKEN');
     await db.query(`UPDATE users SET status='active' WHERE email='plain@example.test'`);
   });
@@ -147,14 +147,14 @@ describe('auth', () => {
   it('logout revokes the session and clears the cookie; logout without a cookie is still 204', async () => {
     const l = await login().expect(200);
     const rt = cookieValue(l.headers['set-cookie'] as unknown as string[], 'gap_rt') as string;
-    const out = await http().post('/auth/logout').set('Cookie', `gap_rt=${rt}`).expect(204);
+    const out = await http().post(v1('/auth/logout')).set('Cookie', `gap_rt=${rt}`).expect(204);
     expect(
       ([] as string[]).concat(out.headers['set-cookie'] as unknown as string[]).join(';'),
     ).toMatch(/gap_rt=;/);
     expect(
-      (await http().post('/auth/refresh').set('Cookie', `gap_rt=${rt}`).expect(401)).body.code,
+      (await http().post(v1('/auth/refresh')).set('Cookie', `gap_rt=${rt}`).expect(401)).body.code,
     ).toBe('REFRESH_TOKEN_REUSED');
-    await http().post('/auth/logout').expect(204);
+    await http().post(v1('/auth/logout')).expect(204);
   });
 
   it('only a hash of the refresh token is stored', async () => {
@@ -170,8 +170,8 @@ describe('auth', () => {
     await login('owner@example.test', 'super-secret-wrong-password').expect(401);
     const l = await login().expect(200);
     const rt = cookieValue(l.headers['set-cookie'] as unknown as string[], 'gap_rt') as string;
-    await http().get('/users/me').set('Authorization', `Bearer ${l.body.access}`).expect(200);
-    await http().post('/auth/refresh').set('Cookie', `gap_rt=${rt}`).expect(200);
+    await http().get(v1('/users/me')).set('Authorization', `Bearer ${l.body.access}`).expect(200);
+    await http().post(v1('/auth/refresh')).set('Cookie', `gap_rt=${rt}`).expect(200);
     const text = logs.text();
     expect(text.length).toBeGreaterThan(100);
     for (const secret of ['super-secret-wrong-password', PW, l.body.access, rt])
@@ -185,7 +185,7 @@ describe('auth', () => {
       for (let i = 0; i < 11; i++) {
         last = (
           await request(strict.getHttpServer())
-            .post('/auth/login')
+            .post(v1('/auth/login'))
             .set('X-Forwarded-For', '10.200.0.1')
             .send({ email: 'nobody@example.test', password: 'whatever-123' })
         ).status;
@@ -193,7 +193,7 @@ describe('auth', () => {
       expect(last).toBe(429);
       // a different client is not affected
       const other = await request(strict.getHttpServer())
-        .post('/auth/login')
+        .post(v1('/auth/login'))
         .set('X-Forwarded-For', '10.200.0.2')
         .send({ email: 'nobody@example.test', password: 'whatever-123' });
       expect(other.status).toBe(401);

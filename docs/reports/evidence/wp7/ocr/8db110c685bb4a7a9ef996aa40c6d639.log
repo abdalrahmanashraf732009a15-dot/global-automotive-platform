@@ -1,0 +1,11 @@
+image: 8db110c685bb4a7a9ef996aa40c6d639
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '—\n\naN)\n\ner\n\n[er\n\n@\n\n='
+attempt region=full scale=1.00 psm=6 -> 'a\na'
+attempt region=bottom-band scale=1.00 psm=11 -> 'a ay\n\n_'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '-'
+joined ocr text: '—\n\naN)\n\ner\n\n[er\n\n@\n\n= a\na a ay\n\n_ -'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 3.66)

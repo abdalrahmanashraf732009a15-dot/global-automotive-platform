@@ -1,0 +1,11 @@
+image: 778f16ce7b7940e4a89c10a4d0e903d6
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'eS\n\nee we\n\nA\n\ny\n\n~~\n\n.\n\nS,\n\noe)'
+attempt region=full scale=1.00 psm=6 -> '= fe\n~~\nWN 4\n‘ . i > ~'
+attempt region=bottom-band scale=1.00 psm=11 -> 'NS\n\nNS'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '\\ 7\n\\ : UE\n\\~ —'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'eS\n\nee we\n\nA\n\ny\n\n~~\n\n.\n\nS,\n\noe) = fe\n~~\nWN 4\n‘ . i > ~ NS\n\nNS \\ 7\n\\ : UE\n\\~ —'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

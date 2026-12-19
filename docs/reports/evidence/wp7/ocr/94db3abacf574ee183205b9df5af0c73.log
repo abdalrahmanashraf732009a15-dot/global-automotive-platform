@@ -1,0 +1,11 @@
+image: 94db3abacf574ee183205b9df5af0c73
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '=e\n\nCael mee'
+attempt region=full scale=1.00 psm=6 -> '“ se'
+attempt region=bottom-band scale=1.00 psm=11 -> 'leas'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'tat'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'tat'
+joined ocr text: '=e\n\nCael mee “ se leas tat tat'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

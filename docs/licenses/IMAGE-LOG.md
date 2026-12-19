@@ -35,3 +35,23 @@ The hero is the owner's own pair of frames, supplied in chat on 2026-12-06: a de
 Deleted on 2026-12-06: `public/images/hero/hero-desktop.jpg` (1600x674, 263,562 bytes), `hero-desktop.webp` (151,838), `hero-desktop.avif` (80,809), `hero-mobile.webp` (700x674, 71,998) and `hero-mobile.avif` (37,736). These were the hero files encoded from the owner's earlier 1600x674 photograph. They were deleted because nothing referenced them any more: the page, the CSS, the docs, the tests and the scripts all point at the `hero-<dir>-desktop` and `hero-<dir>-mobile-*` files listed above. The owner's earlier photograph is no longer in the repo; his current pair is the source of the eighteen files in the table.
 
 Open items: brand marks visible in the images have not been reviewed (UNKNOWN). The card pictures are 2x upscales of a 253x98 crop and are soft on 2x and 3x screens. Generated hero candidates (A to H) were rejected by the owner on 2026-12-06, are not approved and are not in the repo; see the separate rejected entry in `docs/licenses/images.json`.
+
+## 2026-12-14 — order 018: no picture is displayed
+
+Every picture on the site is `not_displayed` until its record allows it: a licence of CC0,
+CC-BY, Pexels License or Unsplash License, approved, with a verifier, a date and a reason that
+names the licence (migration 0019, `apps/web/src/data/image-display.json`, and
+`pnpm check:image-licences`).
+
+- The 54 files in `apps/web/public/cars/` have **no recorded source**: they arrived on
+  2026-12-10 in 11 commits by `VISION` / `VISION build`, with no URL, author or licence in the
+  commit, the record or the files' metadata. They are withheld with the reason "source unknown,
+  pending owner confirmation"; see `docs/reports/54-car-images-investigation.md`.
+- The home hero, the section cards, the studio stage and the wheel pictures are owner-authored
+  or generated in-project and carry a statement, not a licence, so they are withheld too.
+- The 20 design-reference crops were deleted from `apps/web/public/images/vehicles/design-reference/`
+  (no consumer in the application); their record stays in `docs/licenses/images.json`.
+- The superseded hero renders, the section cards, the rejected generated candidates and the
+  design-reference record are `archived` in the database.
+- `docs/reports/image-inventory.json` is the machine-readable inventory: every media asset, its
+  licence, its display status, and the orphans in both directions.

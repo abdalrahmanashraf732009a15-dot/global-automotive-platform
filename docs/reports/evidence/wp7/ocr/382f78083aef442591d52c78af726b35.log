@@ -1,0 +1,11 @@
+image: 382f78083aef442591d52c78af726b35
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '(al\n\n2\n\nSs\n\ncS\n\nDsin|\n\n)\n\nFoes\n\nG 5 VA\n\n—\n\nraat\n\nSe'
+attempt region=full scale=1.00 psm=6 -> '_—_——@CGHr4 a) Ss,\nJE=ZAVA@heae EEE, eee\na j S| oe)\n\n| <a, Lente fos |— =\nae Ae 95 Be 22g™ |\na'
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'aK Tn'
+joined ocr text: '(al\n\n2\n\nSs\n\ncS\n\nDsin|\n\n)\n\nFoes\n\nG 5 VA\n\n—\n\nraat\n\nSe _—_——@CGHr4 a) Ss,\nJE=ZAVA@heae EEE, eee\na j S| oe)\n\n| <a, Lente fos |— =\nae Ae 95 Be 22g™ |\na aK Tn'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

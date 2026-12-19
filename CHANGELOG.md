@@ -2,6 +2,18 @@
 
 All changes for Stage 02. Status: NOT APPROVED.
 
+## Unreleased
+
+### Changed
+
+- The API's client surface moved under `/api/v1` (order 066, WP63). The pre-versioning `/api/*`
+  paths answer a `308` to the versioned route, keeping the query string and the method;
+  `/health`, `/metrics` and `/api/docs` are unchanged. What a version promises and how one is
+  deprecated and retired: `docs/api/versioning.md`. The web tier follows the version through
+  `apps/web/src/lib/api-base.ts`.
+- `API_VERSION` and `apps/api/package.json` are **1.0.0**: the URL's major is the contract's
+  major, so a client reading `info.version` and a client reading the path agree.
+
 ## 0.2.0 (unreleased, 2026-12-03)
 
 ### Added

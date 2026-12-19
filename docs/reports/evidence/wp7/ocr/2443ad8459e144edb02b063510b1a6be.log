@@ -1,0 +1,11 @@
+image: 2443ad8459e144edb02b063510b1a6be
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'Da\n\nvii\n\nPa\n\n~\n\n—_—\n\n—\n\nSs ee\n\nr]\n\niC)\n\n3\n\ny|\n\nLd\n\noc\n\nSie\n\n&'
+attempt region=full scale=1.00 psm=6 -> 'a\nN\nrd i\n_ ‘ »\n— = — oA f\nae 3 = Sh :\n{eee ——\n"hae ee en “a\n< . * _ ; / ? ian if\n\' = ii ¥ , “\n* a /\n’ eC e Li 4\na y\nWal\n- Me . >= a _'
+attempt region=bottom-band scale=1.00 psm=11 -> 'Hj)\n\n=\n\na\n\nfi\n\n®\n\n"'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'SE pla aE a\nPO'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'Da\n\nvii\n\nPa\n\n~\n\n—_—\n\n—\n\nSs ee\n\nr]\n\niC)\n\n3\n\ny|\n\nLd\n\noc\n\nSie\n\n& a\nN\nrd i\n_ ‘ »\n— = — oA f\nae 3 = Sh :\n{eee ——\n"hae ee en “a\n< . * _ ; / ? ian if\n\' = ii ¥ , “\n* a /\n’ eC e Li 4\na y\nWal\n- Me . >= a _ Hj)\n\n=\n\na\n\nfi\n\n®\n\n" SE pla aE a\nPO'
+plate rule: None
+verdict: valid:clean
+notes: no watermark detected; real image, mixed background

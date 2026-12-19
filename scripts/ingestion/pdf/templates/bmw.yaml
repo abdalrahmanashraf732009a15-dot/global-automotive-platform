@@ -1,0 +1,168 @@
+# BMW catalogue template (WP20).
+#
+# The labels are candidate spellings taken from the vocabulary BMW prints in its press spec
+# sheets, in the two languages those sheets appear in. A label that a document does not print
+# costs a miss; it can never produce a wrong figure, because a figure is only accepted from a
+# line that carries its label. Extend a list from the document in hand, never from memory.
+#
+# Ranges are plausibility guards, not specifications: a candidate outside one is refused and
+# recorded under `rejected`, and the field stays null. Widen a range only with a document that
+# prints a figure outside it.
+id: bmw
+brand: BMW
+languages:
+  - en
+  - de
+notes: BMW press spec sheets, engine and body sections. Figures are printed per variant; a page that lists several variants matches the first line it prints, and a reviewer checks it against the variant the row belongs to.
+fields:
+  - key: displacement_cc
+    target: engines.displacement_cc
+    type: integer
+    unit: cm3
+    labels:
+      - Engine capacity
+      - Hubraum
+      - Displacement
+    unit_aliases:
+      - cm3
+      - cm³
+      - ccm
+    min: 600
+    max: 9000
+  - key: power_kw
+    target: engine_configurations.power_kw
+    type: decimal
+    unit: kW
+    labels:
+      - Max output
+      - Maximum output
+      - Leistung
+    unit_aliases:
+      - kW
+    unit_required: true
+    min: 20
+    max: 1500
+  - key: power_hp
+    target: engine_configurations.power_hp
+    type: decimal
+    unit: hp
+    labels:
+      - Max output
+      - Maximum output
+      - Leistung
+    unit_aliases:
+      - hp
+      - PS
+    unit_required: true
+    min: 30
+    max: 2000
+  - key: torque_nm
+    target: engine_configurations.torque_nm
+    type: decimal
+    unit: Nm
+    labels:
+      - Max torque
+      - Maximum torque
+      - Drehmoment
+    unit_aliases:
+      - Nm
+      - N·m
+    unit_required: true
+    min: 50
+    max: 2000
+  - key: acceleration_0_100_s
+    target: vehicle_configurations.acceleration_0_100_s
+    type: decimal
+    unit: s
+    labels:
+      - Acceleration 0-100 km/h
+      - Acceleration 0–100 km/h
+      - Beschleunigung 0-100 km/h
+      - 0-100 km/h
+    unit_aliases:
+      - s
+      - sec
+    min: 1.5
+    max: 30
+  - key: length_mm
+    target: dimensions.length_mm
+    type: integer
+    unit: mm
+    labels:
+      - Length
+      - Länge
+    unit_aliases:
+      - mm
+    min: 2000
+    max: 7000
+  - key: width_mm
+    target: dimensions.width_mm
+    type: integer
+    unit: mm
+    labels:
+      - Width
+      - Breite
+    unit_aliases:
+      - mm
+    min: 1000
+    max: 2500
+  - key: height_mm
+    target: dimensions.height_mm
+    type: integer
+    unit: mm
+    labels:
+      - Height
+      - Höhe
+    unit_aliases:
+      - mm
+    min: 800
+    max: 2500
+  - key: wheelbase_mm
+    target: dimensions.wheelbase_mm
+    type: integer
+    unit: mm
+    labels:
+      - Wheelbase
+      - Radstand
+    unit_aliases:
+      - mm
+    min: 1500
+    max: 4000
+  - key: curb_weight_kg
+    target: dimensions.curb_weight_kg
+    type: integer
+    unit: kg
+    labels:
+      - Unladen weight
+      - Leergewicht
+    unit_aliases:
+      - kg
+    min: 500
+    max: 3500
+  - key: cargo_volume_l
+    target: dimensions.cargo_volume_l
+    type: integer
+    unit: l
+    labels:
+      - Boot capacity
+      - Kofferraumvolumen
+      - Luggage compartment capacity
+    unit_aliases:
+      - l
+      - litres
+      - Liter
+    min: 50
+    max: 3000
+  - key: fuel_tank_l
+    target: dimensions.fuel_tank_l
+    type: decimal
+    unit: l
+    labels:
+      - Fuel tank capacity
+      - Kraftstoffbehälter
+    unit_aliases:
+      - l
+      - litres
+      - Liter
+    min: 20
+    max: 200

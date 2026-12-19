@@ -1,0 +1,134 @@
+# Alert rules for the API (WP25).
+#
+# Every expression below reads a metric the API actually exports from
+# apps/api/src/monitoring. `alerts-contract.spec.ts` fails if a rule names a
+# metric the scrape does not produce, so a rule cannot quietly stop working
+# when a metric is renamed.
+#
+# Thresholds are starting points chosen from what the API already promises
+# (the health route, the 80% coverage gate, the rate limits), not from
+# production data. They are meant to be tightened once there is traffic.
+groups:
+  - name: availability
+    rules:
+      - alert: ApiDown
+        expr: up{job="gap-api"} == 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: The API is not answering scrapes
+          description: >-
+            Prometheus has failed to scrape {{ $labels.instance }} for 2 minutes.
+            Check the process, then GET /health/live and GET /health.
+
+      - alert: DatabaseDown
+        expr: health_check_status{check="database"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: The API cannot reach the database
+          description: >-
+            GET /health is answering 503 DATABASE_DOWN on {{ $labels.instance }}.
+            Users see errors on every route that reads data.
+
+      - alert: MigrationsNotApplied
+        expr: health_check_status{check="migrations"} == 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: The schema this build expects is not the one in the database
+          description: >-
+            The migrations check failed: either the table is missing or the query
+            did not answer. Run pnpm db:migrate:deploy against this database.
+
+      - alert: RedisDown
+        expr: health_check_status{check="redis"} == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: The rate-limit store is not answering
+          description: >-
+            REDIS_URL is configured but the client is not ready or PING failed.
+            With RATE_LIMIT_ON_STORE_ERROR=closed, /auth/* is refusing requests.
+
+      - alert: MediaStorageNotWritable
+        expr: health_check_status{check="media_storage"} == 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: The media directory is not writable
+          description: >-
+            Uploads will fail with a storage error. Check the mount and the
+            permissions of MEDIA_DIR on {{ $labels.instance }}.
+
+  - name: traffic
+    rules:
+      - alert: NoTraffic
+        expr: sum(rate(http_requests_total[10m])) == 0
+        for: 15m
+        labels:
+          severity: info
+        annotations:
+          summary: The API is up but serving nothing
+          description: >-
+            No request in 10 minutes. Either nobody is using it or traffic is
+            not reaching it: check the proxy and the web app before assuming
+            the API is fine.
+
+      - alert: HighErrorRate
+        expr: >-
+          sum(rate(http_requests_total{status=~"5.."}[5m]))
+          /
+          clamp_min(sum(rate(http_requests_total[5m])), 0.001)
+          > 0.02
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: More than 2% of requests are failing with a 5xx
+          description: >-
+            {{ $value | humanizePercentage }} of requests in the last 5 minutes
+            returned 5xx. The failing route is in the `route` label of
+            http_requests_total; the matching error events are in the API log
+            (source=http_5xx) or in the error tracker when SENTRY_DSN is set.
+
+      - alert: HighLatencyP95
+        expr: >-
+          histogram_quantile(0.95,
+          sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > 0.5
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: p95 request latency is above 500 ms
+          description: >-
+            p95 over the last 5 minutes is {{ $value }}s. Compare with
+            db_pool_connections: waiting connections mean the pool is the limit.
+
+      - alert: RateLimitedStorm
+        expr: sum(rate(http_requests_total{status="429"}[5m])) > 1
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Requests are being rate limited at more than 1 per second
+          description: >-
+            Either one client is abusing the API or RATE_LIMIT_PER_MINUTE is too
+            low for the traffic the app sends.
+
+      - alert: DatabasePoolSaturated
+        expr: db_pool_connections{state="waiting"} > 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: Requests are waiting for a database connection
+          description: >-
+            Every connection in the pool is busy. Raise the pool size only after
+            checking the slow queries; a bigger pool against a slow query makes
+            it worse.

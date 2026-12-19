@@ -28,6 +28,27 @@
   font-style: normal;
   font-display: swap;
 }
+/* The face that stands in for Barlow Condensed 700 until the 22 kB file lands.
+ * A face declared with local() only is not a usable substitute here: Chrome on
+ * Linux does not resolve those names, so the browser drew the text in whatever
+ * sans-serif it had and every line box changed when the real face arrived
+ * (Lighthouse: one shift of 0.191 on div.car-body, 5 of 5 readings). This face
+ * is a real file the browser can load, and the overrides make it occupy the box
+ * Barlow Condensed will occupy: Barlow's own metrics are ascent 1000, descent
+ * -200, line gap 0 at unitsPerEm 1000. size-adjust matches the average advance
+ * of the Latin alphabet (Barlow 0.4374 em against Inter 0.6063 em), which is
+ * what keeps a heading on the same number of lines. */
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: url('/fonts/Inter.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  size-adjust: 72.2%;
+  ascent-override: 100%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
 /* Noto Kufi Arabic is not declared here. It is a 140 kB file, and a browser with
  * an Arabic glyph to draw will fetch a declared face that covers it even when the
  * element's own stack never names it: the English home page paid that download
@@ -2100,6 +2121,12 @@ svg {
 
 /* A photograph in any slot covers its box without stretching, whatever the slot's
    own aspect ratio is. */
+/* The photo slot wraps its image in <picture> so the 1680 px step is offered only
+   to wide screens. display:contents keeps the img in its parent's layout box
+   exactly as it was before the wrapper existed. */
+.vphoto-picture {
+  display: contents;
+}
 .vphoto-img {
   display: block;
   width: 100%;
@@ -2693,6 +2720,25 @@ svg {
 .prose .btn {
   margin-top: var(--gap-space-5);
 }
+
+/* The contact form (WP15). It uses the same field components as the admin sign-in
+   inside the reading column of an information page. The message box is a textarea
+   wearing the shared input class, so it needs its own height, padding and resize
+   rule; the fields carry their own bottom margin there, so the grid gap replaces it. */
+.contact-form {
+  display: grid;
+  gap: var(--gap-space-4);
+  max-width: 56ch;
+  margin: var(--gap-space-5) 0;
+}
+.contact-form .gap-field {
+  margin-block-end: 0;
+}
+.contact-form textarea.gap-input {
+  min-height: 160px;
+  padding: var(--gap-space-3) var(--gap-space-4);
+  resize: vertical;
+}
 .card {
   display: block;
   background: var(--gap-surface);
@@ -2752,6 +2798,257 @@ svg {
   max-width: 420px;
   margin: 4rem auto;
   padding: 0 1rem;
+}
+
+/* ---- Admin console (WP12) ----
+ * The console's shell and tables. Every value comes from a token: the pages were
+ * shipping .admin-shell / .admin-table class names with no rule behind them, so
+ * the tables ran edge to edge and the sidebar sat above the content on every
+ * width. The grid below is the sidebar on the reading side, which the document's
+ * dir attribute flips for Arabic without a second rule.
+ */
+.admin-shell {
+  display: grid;
+  grid-template-columns: minmax(180px, 220px) minmax(0, 1fr);
+  gap: var(--gap-space-6);
+  max-width: var(--w-maxw);
+  margin: 0 auto;
+  padding: var(--gap-space-6) var(--w-gutter) var(--gap-space-8);
+  align-items: start;
+}
+.admin-sidebar {
+  position: sticky;
+  top: var(--gap-space-4);
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  padding: var(--gap-space-3);
+}
+.admin-sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.admin-sidebar a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--gap-space-3);
+  border-radius: var(--gap-radius-sm);
+  color: var(--gap-fg);
+  text-decoration: none;
+  font-size: var(--gap-text-sm);
+}
+.admin-sidebar a:hover {
+  background: var(--gap-surface-2);
+  color: var(--gap-accent-text);
+}
+.admin-sidebar a:focus-visible {
+  outline: 2px solid var(--gap-focus);
+  outline-offset: 2px;
+}
+.admin-main {
+  min-width: 0;
+}
+.admin-main h1 {
+  margin-top: 0;
+}
+/* The tab strip: links, not a widget, so it works with JavaScript off and every
+   tab is one Tab press away. aria-current is the only state it carries. */
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-2);
+  margin: 0 0 var(--gap-space-4);
+  padding-bottom: var(--gap-space-2);
+  border-bottom: 1px solid var(--gap-line);
+}
+.gap-tab {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--gap-space-3);
+  border-radius: var(--gap-radius-sm);
+  color: var(--gap-fg-dim);
+  text-decoration: none;
+  font-size: var(--gap-text-sm);
+  font-weight: 600;
+}
+.gap-tab:hover {
+  background: var(--gap-surface-2);
+  color: var(--gap-fg);
+}
+.gap-tab[aria-current='page'] {
+  background: var(--gap-accent-soft);
+  color: var(--gap-accent-text);
+}
+.gap-tab:focus-visible {
+  outline: 2px solid var(--gap-focus);
+  outline-offset: 2px;
+}
+.admin-lede {
+  color: var(--gap-fg-dim);
+  max-width: 70ch;
+  line-height: var(--gap-leading-loose);
+}
+.admin-hint {
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-sm);
+  margin: 4px 0;
+}
+.admin-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--gap-space-4);
+  margin: var(--gap-space-4) 0 var(--gap-space-6);
+}
+.admin-cards .gap-card p {
+  margin: 4px 0;
+}
+.admin-stat {
+  font-family: var(--gap-font-mono);
+  font-size: var(--gap-text-2xl);
+  font-weight: 600;
+  color: var(--gap-fg);
+}
+.admin-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-4);
+  align-items: end;
+  margin: var(--gap-space-4) 0;
+}
+.admin-toolbar label {
+  display: grid;
+  gap: 4px;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.admin-toolbar select,
+.admin-block select {
+  min-height: 40px;
+  padding: 0 var(--gap-space-2);
+  border: 1px solid var(--gap-line-2);
+  border-radius: var(--gap-radius-sm);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font-family: inherit;
+  font-size: var(--gap-text-sm);
+}
+.admin-block {
+  display: grid;
+  gap: 6px;
+  margin: var(--gap-space-4) 0;
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+.admin-textarea {
+  width: 100%;
+  padding: var(--gap-space-2);
+  font-family: var(--gap-font-mono);
+  font-size: var(--gap-text-sm);
+  border: 1px solid var(--gap-line-2);
+  border-radius: var(--gap-radius-sm);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  resize: vertical;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: var(--gap-space-4) 0;
+  font-size: var(--gap-text-sm);
+}
+.admin-table th,
+.admin-table td {
+  padding: 10px var(--gap-space-2);
+  border-bottom: 1px solid var(--gap-line);
+  text-align: start;
+  vertical-align: top;
+}
+.admin-table th {
+  font-size: var(--gap-text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gap-fg-dim);
+  border-bottom-color: var(--gap-line-2);
+}
+.admin-cell-wrap {
+  max-width: 34ch;
+  overflow-wrap: anywhere;
+}
+/* The table scrolls sideways on a phone, so it takes focus: a scroll region a
+   keyboard cannot reach is a dead end (axe scrollable-region-focusable). */
+.admin-table:focus-visible {
+  outline: 2px solid var(--gap-focus);
+  outline-offset: 2px;
+}
+.admin-cell-id {
+  font-family: var(--gap-font-mono);
+  font-size: var(--gap-text-xs);
+}
+/* A row's own form: a reason field beside the two buttons it can press. The
+   console has no client JavaScript, so the row's action is a form post. */
+.admin-row-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-2);
+  align-items: center;
+}
+.admin-row-form .gap-input {
+  min-width: 12ch;
+  max-width: 26ch;
+}
+.admin-input-narrow {
+  max-width: 7ch;
+}
+.admin-form {
+  display: grid;
+  gap: var(--gap-space-2);
+  max-width: 46ch;
+  margin: var(--gap-space-4) 0;
+}
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-2);
+  align-items: center;
+}
+.admin-pager {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-space-3);
+  margin: var(--gap-space-3) 0 var(--gap-space-6);
+  font-size: var(--gap-text-sm);
+  color: var(--gap-fg-dim);
+}
+/* A table on a phone: the console is used on one, and a six-column table at 390
+   either scrolls the page sideways or clips the action buttons. */
+@media (max-width: 760px) {
+  .admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--gap-space-4);
+  }
+  .admin-sidebar {
+    position: static;
+  }
+  .admin-sidebar ul {
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    overflow-x: auto;
+    gap: var(--gap-space-2);
+  }
+  .admin-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .admin-cell-wrap {
+    max-width: none;
+    white-space: normal;
+  }
 }
 
 /* ---- Footer ---- */
@@ -5792,7 +6089,7 @@ body:has(.hero) .top .inner {
   .hero-copy h1 {
     width: 400px;
     margin: 19px 0 0;
-    font-family: 'Space Grotesk', 'Noto Kufi Arabic', sans-serif;
+    font-family: 'Space Grotesk', 'Noto Kufi Arabic', 'Noto Kufi Arabic Fallback', sans-serif;
     font-size: 48.5px;
     line-height: 1.01;
     letter-spacing: -0.008em;
@@ -6099,10 +6396,15 @@ body:has(.cat) .wrap.page {
   padding: 0;
   list-style: none;
 }
+/* WCAG 2.2 AA 2.5.8 (Target Size): every filter row is at least 24px tall. At the
+   11.5px label size the row measured 18.4px, and axe flagged each make link as a
+   target-size violation (order 042, WP36). The height is the row's, not a bigger
+   type size, so the density the reference design asks for is unchanged. */
 .cat-check2 a {
   display: flex;
   align-items: center;
   gap: 7px;
+  min-height: 24px;
   font-size: 11.5px;
   color: var(--gap-fg-dim);
 }
@@ -6134,18 +6436,43 @@ body:has(.cat) .wrap.page {
 }
 
 .cat-check2 label {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 7px;
+  min-height: 24px;
   font-size: 11.5px;
   color: var(--gap-fg-dim);
   cursor: pointer;
 }
+/* The same 2.5.8 rule for the checkbox rows. The design's 12px box stays exactly
+   where it was; the native control is transparent and stretched to a 24x24 area
+   centred on that box, so the hit area is 24px while the drawing is not. Focus
+   still lands on the input, which is why the ring is drawn on the box beside it. */
 .cat-check2 input[type='checkbox'] {
-  width: 12px;
-  height: 12px;
+  position: absolute;
+  inset-inline-start: -6px;
+  top: 50%;
+  width: 24px;
+  height: 24px;
   margin: 0;
-  accent-color: var(--gap-accent);
+  translate: 0 -50%;
+  opacity: 0;
+  cursor: pointer;
+}
+/* The box is the control's own boundary, so it takes the control-border token
+   (3.41:1 on white, WCAG 1.4.11) rather than the decorative hairline the make
+   links draw their tick box with. */
+.cat-check2 label .cat-box {
+  border-color: var(--gap-line-strong);
+}
+.cat-check2 input[type='checkbox']:checked + .cat-box {
+  border-color: var(--gap-accent);
+  background: var(--gap-accent);
+}
+.cat-check2 input[type='checkbox']:focus-visible + .cat-box {
+  outline: 2px solid var(--gap-focus);
+  outline-offset: 2px;
 }
 .cat-range {
   width: 100%;
@@ -7741,4 +8068,512 @@ body:has(.car-provenance) .site-foot {
 [dir='rtl'] .studio-app > .studio-col-stack,
 [dir='rtl'] .studio-app > .studio-col-right {
   transform: none;
+}
+
+/* ---- Admin console (order 044, WP23): the shell, the tab bar and the data-quality table ----
+ * The console had no layout of its own: the sidebar and the main column were plain blocks. The
+ * quality tab needed a table that stays readable at 360 px and in both directions, so the shell
+ * and the table are styled together, from the same tokens as the rest of the site. Nothing here
+ * introduces a colour of its own. */
+.admin-shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: var(--gap-space-5);
+  max-width: var(--w-maxw);
+  margin-inline: auto;
+  padding: var(--gap-space-5) var(--gap-space-4) var(--gap-space-7);
+}
+.admin-sidebar nav ul {
+  display: grid;
+  gap: var(--gap-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.admin-sidebar a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px var(--gap-space-3);
+  border-radius: var(--gap-radius-sm);
+  color: var(--gap-fg);
+  font: 600 var(--gap-text-sm) var(--gap-font-ui);
+  text-decoration: none;
+}
+.admin-sidebar a:hover {
+  background: var(--gap-surface-2);
+}
+.admin-sidebar a:focus-visible {
+  outline: 3px solid var(--gap-focus);
+  outline-offset: 2px;
+}
+.admin-main {
+  min-width: 0;
+}
+.admin-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-2);
+  margin-block-end: var(--gap-space-5);
+}
+.admin-tabs .gap-tab {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.admin-tabs .gap-tab[aria-current='page'] {
+  background: var(--gap-accent);
+  border-color: var(--gap-accent);
+  color: var(--gap-accent-ink);
+}
+.quality-status,
+.quality-flag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--gap-radius-pill);
+  font: 600 var(--gap-text-xs) var(--gap-font-ui);
+}
+.quality-status {
+  padding: 6px var(--gap-space-4);
+  font-size: var(--gap-text-sm);
+}
+.quality-flag {
+  padding: 2px 10px;
+}
+.quality-status[data-tone='success'],
+.quality-flag[data-tone='success'] {
+  background: var(--gap-success-soft);
+  color: var(--gap-success);
+}
+.quality-status[data-tone='warning'],
+.quality-flag[data-tone='warning'] {
+  background: var(--gap-warning-soft);
+  color: var(--gap-warning);
+}
+.quality-status[data-tone='error'],
+.quality-flag[data-tone='error'] {
+  background: var(--gap-error-soft);
+  color: var(--gap-error-ink);
+}
+.quality-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-4);
+  margin: var(--gap-space-4) 0;
+  padding: var(--gap-space-4);
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+}
+.quality-totals div {
+  display: grid;
+  gap: 2px;
+  min-width: 92px;
+}
+.quality-totals dt {
+  color: var(--gap-fg-dim);
+  font: 500 var(--gap-text-xs) var(--gap-font-ui);
+}
+.quality-totals dd {
+  margin: 0;
+  color: var(--gap-fg);
+  font: 600 var(--gap-text-lg) var(--gap-font-ui);
+}
+.quality-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--gap-line);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+}
+.quality-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 var(--gap-text-sm) var(--gap-font-ui);
+}
+.quality-table caption {
+  padding: var(--gap-space-4) var(--gap-space-3);
+  color: var(--gap-fg);
+  font: 600 var(--gap-text-base) var(--gap-font-ui);
+  text-align: start;
+}
+.quality-table th,
+.quality-table td {
+  padding: 10px var(--gap-space-3);
+  border-block-start: 1px solid var(--gap-line);
+  text-align: start;
+  vertical-align: top;
+}
+.quality-table thead th {
+  border-block-start: 0;
+  color: var(--gap-fg-dim);
+  font: 600 var(--gap-text-xs) var(--gap-font-ui);
+}
+.quality-table tbody th {
+  font-weight: 600;
+}
+.quality-coverage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--gap-space-4);
+  margin-block-start: var(--gap-space-5);
+}
+.quality-coverage h2 {
+  margin-block-end: var(--gap-space-2);
+  font: 600 var(--gap-text-base) var(--gap-font-ui);
+}
+.quality-coverage ul {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.quality-coverage li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--gap-space-3);
+  padding: 6px 0;
+  border-block-end: 1px solid var(--gap-line);
+}
+.quality-source {
+  margin-block-start: var(--gap-space-3);
+  color: var(--gap-fg-dim);
+  font: 400 var(--gap-text-sm) var(--gap-font-ui);
+}
+.quality-source code {
+  font-family: var(--gap-font-mono);
+}
+@media (max-width: 760px) {
+  .admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------ build studio (WP46)
+
+   The configurator is a working screen: a stage and a panel beside it, on the site's
+   own tokens rather than the studio replica's dark application frame. Two columns on a
+   wide screen, one on a phone, and the stage keeps its own aspect so the car does not
+   reflow while a panel scrolls. */
+
+.studio-config {
+  display: block;
+  max-inline-size: 1360px;
+  margin-inline: auto;
+  padding: var(--gap-space-6) var(--gap-space-4) var(--gap-space-8);
+}
+
+.studio-build-head {
+  margin-block-end: var(--gap-space-5);
+}
+
+.studio-build-h1 {
+  margin: 0 0 var(--gap-space-2);
+  font: 700 var(--gap-text-2xl) var(--gap-font-ui);
+  color: var(--gap-fg);
+}
+
+.studio-build-intro {
+  margin: 0;
+  max-inline-size: 78ch;
+  color: var(--gap-fg-dim);
+  font: 400 var(--gap-text-base) var(--gap-font-ui);
+}
+
+.studio-build-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  gap: var(--gap-space-6);
+  align-items: start;
+}
+
+.studio-build-stage {
+  position: sticky;
+  inset-block-start: var(--gap-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-space-3);
+  min-inline-size: 0;
+}
+
+.studio-build-loading {
+  inline-size: 100%;
+  block-size: 420px;
+  border-radius: var(--gap-radius-lg);
+  background: var(--gap-surface-2);
+}
+
+.studio-build-view {
+  display: flex;
+  gap: var(--gap-space-2);
+}
+
+.studio-build-panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-space-5);
+  min-inline-size: 0;
+}
+
+.studio-build-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.studio-build-legend {
+  padding: 0;
+  margin-block-end: var(--gap-space-2);
+  font: 600 var(--gap-text-sm) var(--gap-font-ui);
+  color: var(--gap-fg);
+}
+
+.studio-build-hint {
+  margin: 0 0 var(--gap-space-2);
+  color: var(--gap-fg-dim);
+  font: 400 var(--gap-text-sm) var(--gap-font-ui);
+}
+
+.studio-build-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: var(--gap-space-2);
+}
+
+.studio-build-option {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-space-2);
+  min-block-size: 44px;
+  padding: var(--gap-space-2) var(--gap-space-3);
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font: 500 var(--gap-text-sm) var(--gap-font-ui);
+  text-align: start;
+  cursor: pointer;
+}
+
+.studio-build-option[data-checked='1'] {
+  border-color: var(--gap-accent-text);
+  box-shadow: inset 0 0 0 1px var(--gap-accent-text);
+}
+
+.studio-build-swatch {
+  inline-size: 18px;
+  block-size: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--gap-line-strong);
+  flex: 0 0 auto;
+}
+
+.studio-build-option-note {
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-xs);
+}
+
+.studio-build-range {
+  inline-size: 100%;
+  max-inline-size: 320px;
+  accent-color: var(--gap-accent-text);
+}
+
+.studio-build-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 44px;
+  padding: var(--gap-space-2) var(--gap-space-4);
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius);
+  background: var(--gap-surface);
+  color: var(--gap-fg);
+  font: 600 var(--gap-text-sm) var(--gap-font-ui);
+  cursor: pointer;
+}
+
+.studio-build-action[aria-pressed='true'] {
+  border-color: var(--gap-accent-text);
+  color: var(--gap-accent-text);
+}
+
+.studio-build-action:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.studio-build-title {
+  margin: 0 0 var(--gap-space-2);
+  font: 600 var(--gap-text-lg) var(--gap-font-ui);
+  color: var(--gap-fg);
+}
+
+.studio-build-render-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-space-2);
+  margin-block-start: var(--gap-space-3);
+}
+
+.studio-build-render-image {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--gap-radius);
+  border: 1px solid var(--gap-line);
+}
+
+.studio-build-error {
+  margin: var(--gap-space-2) 0 0;
+  color: var(--gap-error);
+  font: 400 var(--gap-text-sm) var(--gap-font-ui);
+}
+
+.studio-build-compare-list {
+  margin: var(--gap-space-3) 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-space-2);
+}
+
+.studio-build-compare-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: var(--gap-space-2);
+  padding-block-end: var(--gap-space-2);
+  border-block-end: 1px solid var(--gap-line);
+  font: 400 var(--gap-text-sm) var(--gap-font-ui);
+}
+
+.studio-build-compare-row dt {
+  color: var(--gap-fg-dim);
+}
+
+.studio-build-compare-row dd {
+  margin: 0;
+  display: flex;
+  gap: var(--gap-space-2);
+  align-items: baseline;
+  color: var(--gap-fg);
+}
+
+.studio-build-compare-arrow {
+  color: var(--gap-fg-dim);
+}
+
+.studio-build-compare-legend {
+  margin: var(--gap-space-2) 0 0;
+  color: var(--gap-fg-dim);
+  font: 400 var(--gap-text-xs) var(--gap-font-ui);
+}
+
+.studio-build-share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-space-2);
+}
+
+.studio-build-blocked-list,
+.studio-build-feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-space-2);
+}
+
+.studio-build-blocked-item,
+.studio-build-feature {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--gap-space-2);
+  padding: var(--gap-space-2) 0;
+  border-block-end: 1px solid var(--gap-line);
+  font: 400 var(--gap-text-sm) var(--gap-font-ui);
+}
+
+.studio-build-blocked-label,
+.studio-build-feature-label {
+  color: var(--gap-fg);
+  font-weight: 600;
+}
+
+.studio-build-blocked-needs,
+.studio-build-feature-note {
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-xs);
+}
+
+.studio-build-feature-state {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: var(--gap-accent-text);
+  flex: 0 0 auto;
+}
+
+.studio-build-feature-state[data-state='blocked'] {
+  background: var(--gap-fg-dim);
+}
+
+.studio-build-feature-badge {
+  margin-inline-start: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--gap-line-strong);
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-xs);
+}
+
+.studio-build-feature-badge[data-state='live'] {
+  border-color: var(--gap-accent-text);
+  color: var(--gap-accent-text);
+}
+
+@media (max-width: 960px) {
+  .studio-build-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .studio-build-stage {
+    position: static;
+  }
+}
+
+/* The viewer's own grid puts the stage in one cell of an auto-placed grid; on the build
+   page the stage is the left column of the page's own grid, so it takes the cell whole. */
+.studio-build-stage .studio-viewer {
+  display: block;
+}
+.studio-build-stage .studio-viewer .studio-stage {
+  inline-size: 100%;
+  block-size: clamp(320px, 52vh, 560px);
+}
+
+/* The credit beside the model (order 068 §6, 18 Dec 2026).
+   This is a licence obligation, not a caption: it sits directly under the model, at body
+   size rather than fine print, at a contrast that passes WCAG AA on the page background,
+   and the licence itself is a link to its text. A collapsed credits list at the foot of
+   the page is not enough on its own, so this line is not optional chrome. */
+.studio-model-credit {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  /* Inherited on purpose: the studio's dark theme sets the container's colour to its inverse
+     foreground, so a fixed token here would be dark ink on the dark surface. Inheriting keeps
+     the credit at the same contrast as the page's own body text in both themes. */
+  color: inherit;
+  text-align: start;
+}
+
+.studio-model-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.studio-model-credit a:hover {
+  color: var(--gap-accent);
 }

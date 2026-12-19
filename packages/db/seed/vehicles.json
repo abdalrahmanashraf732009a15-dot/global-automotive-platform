@@ -4,31 +4,94 @@
   "sources": {
     "toyota-gr86-brochure": {
       "name": "Toyota USA 2022 GR86 eBrochure",
-      "url": "https://www.toyota.com/content/dam/toyota/brochures/pdf/2022/gr86_ebrochure.pdf"
+      "url": "https://www.toyota.com/content/dam/toyota/brochures/pdf/2022/gr86_ebrochure.pdf",
+      "licence": {
+        "licenseType": "proprietary-source",
+        "publisher": "Toyota Motor North America",
+        "commercialUseAllowed": false,
+        "modificationAllowed": false,
+        "attributionRequired": true,
+        "redistributionAllowed": false,
+        "evidence": "proprietary-source: Toyota Motor North America — the 2022 GR86 eBrochure, published by the manufacturer itself at https://www.toyota.com/content/dam/toyota/brochures/pdf/2022/gr86_ebrochure.pdf. Read 2026-12-13: the document carries no licence text granting reuse, so no licence is claimed and none is invented. Only the factual numbers it states are copied into this database; no text, image or logo is reused. The publisher is cited as the source on every row that comes from it."
+      }
     },
     "honda-civic-type-r-us-specs": {
       "name": "American Honda 2023 Civic Type R Specifications & Features (press release, 2022-10-28)",
-      "url": "https://hondanews.com/en-US/honda-automobiles/releases/release-1503019bd8a757ea08267d79440f3aae-2023-honda-civic-type-r-specifications-features"
+      "url": "https://hondanews.com/en-US/honda-automobiles/releases/release-1503019bd8a757ea08267d79440f3aae-2023-honda-civic-type-r-specifications-features",
+      "licence": {
+        "licenseType": "proprietary-source",
+        "publisher": "American Honda Motor Co., Inc.",
+        "commercialUseAllowed": false,
+        "modificationAllowed": false,
+        "attributionRequired": true,
+        "redistributionAllowed": false,
+        "evidence": "proprietary-source: American Honda Motor Co., Inc. — the 2023 Civic Type R specifications and features press release, published by the manufacturer itself at https://hondanews.com/en-US/honda-automobiles/releases/release-1503019bd8a757ea08267d79440f3aae-2023-honda-civic-type-r-specifications-features. Read 2026-12-13: the document carries no licence text granting reuse, so no licence is claimed and none is invented. Only the factual numbers it states are copied into this database; no text, image or logo is reused. The publisher is cited as the source on every row that comes from it."
+      }
     },
     "honda-civic-type-r-eu-presskit": {
       "name": "Honda Europe 2023 Civic Type R press release",
-      "url": "https://hondanews.eu/eu/en/cars/media/pressreleases/429984/2023-honda-civic-type-r"
+      "url": "https://hondanews.eu/eu/en/cars/media/pressreleases/429984/2023-honda-civic-type-r",
+      "licence": {
+        "licenseType": "proprietary-source",
+        "publisher": "Honda Motor Europe",
+        "commercialUseAllowed": false,
+        "modificationAllowed": false,
+        "attributionRequired": true,
+        "redistributionAllowed": false,
+        "evidence": "proprietary-source: Honda Motor Europe — the 2023 Civic Type R European press release, published by the manufacturer itself at https://hondanews.eu/eu/en/cars/media/pressreleases/429984/2023-honda-civic-type-r. Read 2026-12-13: the document carries no licence text granting reuse, so no licence is claimed and none is invented. Only the factual numbers it states are copied into this database; no text, image or logo is reused. The publisher is cited as the source on every row that comes from it."
+      }
     },
     "mazda-mx5-spec-deck": {
       "name": "Mazda USA 2024 MX-5 Miata Specification Deck (2024-01-25)",
-      "url": "https://filecache.mediaroom.com/mr5mr_mazdausa2/223524/download/2024%20MX-5%20Spec%20Deck.pdf"
+      "url": "https://filecache.mediaroom.com/mr5mr_mazdausa2/223524/download/2024%20MX-5%20Spec%20Deck.pdf",
+      "licence": {
+        "licenseType": "proprietary-source",
+        "publisher": "Mazda North American Operations",
+        "commercialUseAllowed": false,
+        "modificationAllowed": false,
+        "attributionRequired": true,
+        "redistributionAllowed": false,
+        "evidence": "proprietary-source: Mazda North American Operations — the 2024 MX-5 Miata specification deck, published by the manufacturer itself at https://filecache.mediaroom.com/mr5mr_mazdausa2/223524/download/2024%20MX-5%20Spec%20Deck.pdf. Read 2026-12-13: the document carries no licence text granting reuse, so no licence is claimed and none is invented. Only the factual numbers it states are copied into this database; no text, image or logo is reused. The publisher is cited as the source on every row that comes from it."
+      }
     },
     "mazda-mx5-press": {
       "name": "Mazda USA 2024 Mazda MX-5 Miata: Pricing and Packaging (2024-01-25)",
-      "url": "https://news.mazdausa.com/2024-01-25-24MY-2024-Mazda-MX-5-Miata-Pricing-and-Packaging"
+      "url": "https://news.mazdausa.com/2024-01-25-24MY-2024-Mazda-MX-5-Miata-Pricing-and-Packaging",
+      "licence": {
+        "licenseType": "proprietary-source",
+        "publisher": "Mazda North American Operations",
+        "commercialUseAllowed": false,
+        "modificationAllowed": false,
+        "attributionRequired": true,
+        "redistributionAllowed": false,
+        "evidence": "proprietary-source: Mazda North American Operations — the 2024 MX-5 Miata pricing and packaging press release, published by the manufacturer itself at https://news.mazdausa.com/2024-01-25-24MY-2024-Mazda-MX-5-Miata-Pricing-and-Packaging. Read 2026-12-13: the document carries no licence text granting reuse, so no licence is claimed and none is invented. Only the factual numbers it states are copied into this database; no text, image or logo is reused. The publisher is cited as the source on every row that comes from it."
+      }
     },
     "ford-mustang-eu-spec": {
       "name": "Ford Europe 2024 Mustang technical specifications (EU)",
-      "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2024/tech-specs/2024_Ford_Mustang_tech_spec_EU.pdf"
+      "url": "https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2024/tech-specs/2024_Ford_Mustang_tech_spec_EU.pdf",
+      "licence": {
+        "licenseType": "proprietary-source",
+        "publisher": "Ford Motor Company (Ford of Europe)",
+        "commercialUseAllowed": false,
+        "modificationAllowed": false,
+        "attributionRequired": true,
+        "redistributionAllowed": false,
+        "evidence": "proprietary-source: Ford Motor Company (Ford of Europe) — the 2024 Mustang EU technical specification sheet, published by the manufacturer itself at https://www.fromtheroad.ford.com/content/dam/fordmediasite/eur/en/library/2024/tech-specs/2024_Ford_Mustang_tech_spec_EU.pdf. Read 2026-12-13: the document carries no licence text granting reuse, so no licence is claimed and none is invented. Only the factual numbers it states are copied into this database; no text, image or logo is reused. The publisher is cited as the source on every row that comes from it."
+      }
     },
     "honda-crv-us-specs": {
       "name": "American Honda 2024 CR-V Specifications and Features (press release, 2023-06-12)",
-      "url": "https://hondanews.com/en-US/releases/release-13f25e90cfe47cd58453f1f710054868-2024-honda-cr-v-specifications-features"
+      "url": "https://hondanews.com/en-US/releases/release-13f25e90cfe47cd58453f1f710054868-2024-honda-cr-v-specifications-features",
+      "licence": {
+        "licenseType": "proprietary-source",
+        "publisher": "American Honda Motor Co., Inc.",
+        "commercialUseAllowed": false,
+        "modificationAllowed": false,
+        "attributionRequired": true,
+        "redistributionAllowed": false,
+        "evidence": "proprietary-source: American Honda Motor Co., Inc. — the 2024 CR-V specifications and features press release, published by the manufacturer itself at https://hondanews.com/en-US/releases/release-13f25e90cfe47cd58453f1f710054868-2024-honda-cr-v-specifications-features. Read 2026-12-13: the document carries no licence text granting reuse, so no licence is claimed and none is invented. Only the factual numbers it states are copied into this database; no text, image or logo is reused. The publisher is cited as the source on every row that comes from it."
+      }
     }
   },
   "vehicles": [

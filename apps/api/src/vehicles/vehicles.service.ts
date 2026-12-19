@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { Db } from '../db/db.module';
 import { MediaService } from '../media/media.service';
+import { ArabicNormalizer } from '../search/arabic-normalizer';
 import { ListVehiclesDto } from './list-vehicles.dto';
 import { VehicleDetail, VehicleList, VehicleSummary } from './vehicle.types';
 
@@ -10,7 +11,6 @@ import type {
   Drivetrains,
   EngineConfigurations,
   Engines,
-  Markets,
   MediaAssets,
   ProductionYears,
   Selectable,
@@ -80,12 +80,12 @@ JOIN markets mk ON mk.id = py.market_id`;
 
 const SUMMARY_COLUMNS = `
 vc.id, b.name AS make, b.slug AS make_slug, vm.name AS model, vm.slug AS model_slug,
-py.model_year AS year, t.name AS trim, vm.body_style, mk.code AS market,
+py.model_year AS year, t.name AS trim, vm.body_style, vm.segment,
 vc.content_level AS stored_level, ${EFFECTIVE_LEVEL_SQL} AS effective_level, vc.verification_status,
-e.displacement_cc, e.fuel_type, e.cylinders,
+e.name AS engine_name, e.displacement_cc, e.fuel_type, e.cylinders,
 ec.power_hp, ec.power_kw, ec.torque_nm,
 tr.type AS trans_type, tr.gears, dt.name AS drive_name,
-vc.price_amount, vc.price_currency, vc.price_type, vc.acceleration_0_100_s,
+vc.acceleration_0_100_s, vc.seats, vc.doors, vc.top_speed_kmh,
 img.storage_key AS image_key, img.alt_text AS image_alt, img.license_type AS image_license_type`;
 
 /* The joins the summary columns read. They hang off vehicle_configurations, whose
@@ -96,6 +96,44 @@ JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
 JOIN engines e ON e.id = ec.engine_id
 JOIN transmissions tr ON tr.id = vc.transmission_id
 JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
+
+/* The joins a filter or an order can read, without the summary projection's
+   picture work. They are the same NOT NULL references SUMMARY_JOINS follows, so
+   they narrow nothing: a configuration always has its engine, transmission and
+   drivetrain row. Phase one of the list needs them because the free-text, fuel,
+   transmission and power-order clauses all read those tables. */
+const FILTER_JOINS = `
+JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+JOIN engines e ON e.id = ec.engine_id
+JOIN transmissions tr ON tr.id = vc.transmission_id`;
+
+/**
+ * How many matching ids the catalogue search may hand back for one free-text
+ * query. It is the search function's own page limit (search_catalog, migration
+ * 0011); the catalogue's target is 2,000 trims, so this is the whole match set
+ * with room to spare, and the list's own filters decide what survives it.
+ */
+const SEARCH_ID_CAP = 5000;
+
+/**
+ * The most terms one query may carry, the same cap the search route applies: a
+ * query is a handful of words, and the cap stops a pasted paragraph turning into
+ * a hundred-way match.
+ */
+const MAX_TERMS = 12;
+
+/**
+ * The orders this route accepts, as SQL. "make" is the catalogue order the list
+ * has always used, so an absent sort changes nothing. Every other order puts the
+ * rows that carry the figure first (NULLS LAST): a record that states no price
+ * is not a car that costs zero, and sorting it to the top would say it was.
+ */
+const ORDER_BY: Record<string, string> = {
+  make: 'b.name, vm.name, py.model_year DESC, t.name',
+  'year-desc': 'py.model_year DESC NULLS LAST, b.name, vm.name, t.name',
+  'year-asc': 'py.model_year ASC NULLS LAST, b.name, vm.name, t.name',
+  'power-desc': 'ec.power_hp DESC NULLS LAST, b.name, vm.name, py.model_year DESC, t.name',
+};
 
 /* One image, or none: the primary published image for the production year (a
    trim-specific row wins over a generation-wide one) whose licence is approved
@@ -130,9 +168,14 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   year: ProductionYears['model_year'];
   trim: Trims['name'];
   body_style: VehicleModels['body_style'];
-  market: Markets['code'];
+  /* The model's own classification, which the markets page's category control
+     lists. It has been NULL since 0001; 0041's import fills it (order 062). */
+  segment: VehicleModels['segment'];
   stored_level: Selectable<VehicleConfigurations>['content_level'];
   effective_level: Selectable<VehicleConfigurations>['content_level'];
+  /* The engine's own name, which the card's chip and the car page's sub-line
+     print. Null when the record names none. */
+  engine_name: Engines['name'];
   /* The figures the catalogue card prints. Each is nullable in the schema, and a
      null is passed through as null: the card draws what the record carries and
      nothing else. */
@@ -145,13 +188,13 @@ type SummaryRow = Pick<Selectable<VehicleConfigurations>, 'id' | 'verification_s
   trans_type: Transmissions['type'];
   gears: Transmissions['gears'];
   drive_name: Drivetrains['name'];
-  /* The price is an amount with a currency and a meaning, or nothing at all; the
-     database refuses a half price (migration 0006). Null here means the record
-     states none. */
-  price_amount: Selectable<VehicleConfigurations>['price_amount'];
-  price_currency: Selectable<VehicleConfigurations>['price_currency'];
-  price_type: Selectable<VehicleConfigurations>['price_type'];
   acceleration_0_100_s: Selectable<VehicleConfigurations>['acceleration_0_100_s'];
+  /* Seats, doors and top speed, restored by 0041: the snapshot printed them and
+     the import used to drop them, so moving the site onto the database lost
+     them. Null means the record states none. */
+  seats: Selectable<VehicleConfigurations>['seats'];
+  doors: Selectable<VehicleConfigurations>['doors'];
+  top_speed_kmh: Selectable<VehicleConfigurations>['top_speed_kmh'];
   /* The one licensed picture, as the storage key the media table holds, or null. */
   image_key: MediaAssets['storage_key'] | null;
   image_alt: MediaAssets['alt_text'] | null;
@@ -170,10 +213,11 @@ function toSummary(r: SummaryRow): VehicleSummary {
     year: r.year,
     trim: r.trim,
     bodyStyle: r.body_style,
-    market: r.market,
+    segment: r.segment,
     storedContentLevel: r.stored_level,
     contentLevel: r.effective_level,
     verificationStatus: r.verification_status,
+    engineName: r.engine_name,
     displacementCc: r.displacement_cc,
     fuelType: r.fuel_type,
     cylinders: r.cylinders,
@@ -183,10 +227,10 @@ function toSummary(r: SummaryRow): VehicleSummary {
     transmissionType: r.trans_type,
     transmissionGears: r.gears,
     drivetrainName: r.drive_name,
-    priceAmount: num(r.price_amount),
-    priceCurrency: r.price_currency,
-    priceType: r.price_type,
     acceleration0To100: num(r.acceleration_0_100_s),
+    seats: r.seats,
+    doors: r.doors,
+    topSpeedKmh: r.top_speed_kmh,
     imageKey: r.image_key,
     imageAlt: r.image_alt,
     imageIllustrative: r.image_license_type === 'project_generated',
@@ -207,6 +251,10 @@ export class VehiclesService {
       params.push(q.make);
       where.push(`b.slug = $${params.length}`);
     }
+    if (q.model) {
+      params.push(q.model);
+      where.push(`vm.slug = $${params.length}`);
+    }
     if (q.year) {
       params.push(q.year);
       where.push(`py.model_year = $${params.length}`);
@@ -215,22 +263,55 @@ export class VehiclesService {
       params.push(q.minLevel);
       where.push(`${EFFECTIVE_LEVEL_SQL} >= $${params.length}`);
     }
-    /* Free text over the three names a visitor types: the marque, the model and
-       the trim. ILIKE keeps "civic" finding "Civic Type R" without a search index. */
+    /* Free text goes through the catalogue search this project already has
+       (search_catalog, migration 0011) instead of a plain ILIKE. The query is
+       folded and its Arabic synonyms expanded by the same ArabicNormalizer the
+       search route uses, and the database matches it with pg_trgm and unaccent
+       against the ix_search_* indexes, so "تويوتا", "toyota" and a misspelled
+       "toiota" reach the same rows, and the Arabic names in `translations` are
+       read as well as the Latin ones. The ids it returns are intersected with the
+       filters below, so the page, the total and the order all stay this list's
+       own. A query that folds away to nothing ("؟؟", a lone diacritic) matches
+       nothing rather than everything. */
     if (q.q && q.q.trim()) {
-      params.push(`%${q.q.trim()}%`);
-      where.push(
-        `(b.name ILIKE $${params.length} OR vm.name ILIKE $${params.length} OR t.name ILIKE $${params.length})`,
-      );
+      const expansion = ArabicNormalizer.expandSynonyms(ArabicNormalizer.normalize(q.q));
+      const terms = expansion.terms
+        .map((term) => term.replace(/[%_\\]/g, '').trim())
+        .filter((term) => term.length > 0)
+        .slice(0, MAX_TERMS);
+      if (terms.length === 0 && expansion.concepts.length === 0) {
+        where.push('false');
+      } else {
+        params.push(terms);
+        const termsAt = params.length;
+        params.push(expansion.concepts);
+        const conceptsAt = params.length;
+        params.push(SEARCH_ID_CAP);
+        where.push(
+          `vc.id IN (SELECT entity_id FROM search_catalog($${termsAt}::text[], $${conceptsAt}::text[], 'vehicles', $${params.length}))`,
+        );
+      }
     }
     if (q.body) {
       params.push(q.body);
       where.push(`lower(vm.body_style) = $${params.length}`);
     }
-    if (q.market) {
-      params.push(q.market);
-      where.push(`mk.code = $${params.length}`);
+    if (q.fuel) {
+      params.push(q.fuel.trim().toLowerCase());
+      where.push(`lower(e.fuel_type) = $${params.length}`);
     }
+    if (q.transmission) {
+      params.push(q.transmission.trim().toLowerCase());
+      where.push(`lower(tr.type) = $${params.length}`);
+    }
+    /* Egypt only (order 060 WP55): the catalogue has one market, so this route has
+       no market dimension at all. The parameter is not read here, so ?market=SA and
+       ?market=AE answer with the same catalogue as ?market=EG, and the DTO keeps the
+       field only so an old link is answered instead of refused. What makes the
+       catalogue Egyptian is its records (WP58), not a filter over somebody else's:
+       the seeded records still carry the markets they were sourced in (US and EU),
+       and forcing `mk.code = 'EG'` here would empty the catalogue until the Egyptian
+       dataset lands. */
     const clause = where.length ? `WHERE ${where.join(' AND ')}` : '';
     /* Two phases, one statement, one round trip.
 
@@ -248,11 +329,11 @@ export class VehiclesService {
        free to inline the CTE and run the lateral join over the whole table
        again. A page past the end returns no rows at all, and then the total is
        read on its own rather than reported as zero. */
-    const order = 'b.name, vm.name, py.model_year DESC, t.name';
+    const order = ORDER_BY[q.sort] ?? ORDER_BY.make;
     const rows = await this.db.query<SummaryRow & { total_count: string }>(
       `WITH page AS MATERIALIZED (
          SELECT vc.id, row_number() OVER (ORDER BY ${order}) AS rn, count(*) OVER () AS total_count
-         ${BASE_FROM} ${clause}
+         ${BASE_FROM} ${FILTER_JOINS} ${clause}
          ORDER BY ${order}
          LIMIT $${params.length + 1} OFFSET $${params.length + 2}
        )
@@ -266,26 +347,24 @@ export class VehiclesService {
       ? Number(rows[0].total_count)
       : (
           await this.db.query<{ n: number }>(
-            `SELECT count(*)::int AS n ${BASE_FROM} ${clause}`,
+            `SELECT count(*)::int AS n ${BASE_FROM} ${FILTER_JOINS} ${clause}`,
             params,
           )
         )[0].n;
-    /* The price band cannot narrow anything: a configuration carries an amount in
-       its own market's currency, and a band would have to add EGP to EUR to mean
-       anything. The response says the band was not applied instead of returning an
-       empty list that would read as "nothing matches". */
+    /* No price in the answer and no price filter (order 060 WP56). A band, a
+       currency or an old band name that arrives on a link is ignored rather than
+       narrowing the list, because the catalogue publishes no amount to compare. */
     return {
       items: rows.map(toSummary),
       total,
       take: q.take,
       skip: q.skip,
-      priceFilterIgnored: Boolean(q.price),
     };
   }
 
   async one(id: string): Promise<VehicleDetail> {
     const rows = await this.db.query<SummaryRow & Record<string, unknown>>(
-      `SELECT ${SUMMARY_COLUMNS}, mk.code AS market, py.id AS production_year_id, t.id AS trim_id,
+      `SELECT ${SUMMARY_COLUMNS}, py.id AS production_year_id, t.id AS trim_id,
               e.name AS engine_name, e.layout, e.cylinders, e.displacement_cc, e.aspiration, e.fuel_type,
               ec.power_hp, ec.power_kw, ec.torque_nm, ec.max_rpm, ec.emissions_standard,
               tr.code AS trans_code, tr.type AS trans_type, tr.gears, tr.name AS trans_name,
@@ -328,7 +407,6 @@ export class VehiclesService {
       r.curb_weight_kg !== null;
     return {
       ...toSummary(r),
-      market: r.market as string,
       engine: {
         name: r.engine_name,
         layout: r.layout,

@@ -1,0 +1,14 @@
+16.16 (Ubuntu 16.16-1.pgdg22.04+1)
+
+> global-automotive-platform@0.2.0 db:rollback:test /tmp/visionwp3
+> pnpm --filter @gap/db test:rollback
+
+
+> @gap/db@0.2.0 test:rollback /tmp/visionwp3/packages/db
+> tsx src/test-rollback.ts
+
+1. migrate up:   66 tables, fingerprint b15ad8d7dd72e4da
+2. migrate down: 0 tables left (expect 0)
+3. migrate up:   66 tables, fingerprint b15ad8d7dd72e4da
+4. reference data restored: content_levels=5 (expect 5), roles=3 (expect 3)
+ROLLBACK TEST PASSED: up, down, up gives an identical schema

@@ -1,9 +1,9 @@
 -- constraint_tests.sql | run AFTER DATABASE_SCHEMA_postgres.sql on an EMPTY database.
 -- v1.3.1 (test content unchanged since v1.2). Seeds minimal valid data, then proves each constraint REJECTS bad data and accepts good data.
 -- Output: table test_results (name, expected, passed). All rows must show passed = true.
--- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus one
--- inserted directly by the partial-index test below. This file has 86 such calls, so 87
--- rows: grepping for the three helpers finds 86 calls and not 87 rows.
+-- Row count: one row per expect_reject / expect_accept / expect_reject_msg call, plus the rows two
+-- tests insert directly (the partial-index test and the 0026 status-trail test). This file has 160
+-- such calls, so 162 rows: grepping for the three helpers finds 156 calls and not 158 rows.
 
 CREATE TABLE test_results (name text, expected text, passed boolean, reason text);
 
@@ -52,19 +52,34 @@ BEGIN
 END $$;
 
 -- ---------- seed (valid data) ----------
-INSERT INTO locales (code, name) VALUES ('en','English');
+-- 0016 declares 'en' and 'ar' so a translation can name its target locale; the fixture
+-- upserts so the suite runs on a schema where those rows already exist.
+INSERT INTO locales (code, name) VALUES ('en','English') ON CONFLICT (code) DO NOTHING;
 INSERT INTO users (id, email) VALUES ('00000000-0000-0000-0000-000000000001','a@example.test'),
                                      ('00000000-0000-0000-0000-000000000002','b@example.test');
 INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256) VALUES
  ('10000000-0000-0000-0000-000000000001','k/evidence.pdf','application/pdf',1,repeat('a',64)),
  ('10000000-0000-0000-0000-000000000002','k/model.glb','model/gltf-binary',1,repeat('b',64)),
  ('10000000-0000-0000-0000-000000000003','k/photo.jpg','image/jpeg',1,repeat('c',64));
--- approved licence
-INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, verification_status, verified_by, verified_at, evidence_media_asset_id)
- VALUES ('20000000-0000-0000-0000-000000000001','TEST-LICENSE','https://example.test/l','Test source',true,'verified','00000000-0000-0000-0000-000000000001',now(),'10000000-0000-0000-0000-000000000001');
+-- approved licence. The type is a real one from the allow-list in migration 0018:
+-- since then license_is_approved() refuses a type the platform cannot honour.
+INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, evidence_media_asset_id)
+ VALUES ('20000000-0000-0000-0000-000000000001','CC-BY-4.0','https://example.test/l','Test source',true,'10000000-0000-0000-0000-000000000001');
+SELECT fn_approve_verified('asset_licenses','20000000-0000-0000-0000-000000000001',90,
+ '00000000-0000-0000-0000-000000000001','constraint-test fixture');
+-- a 3d licence, for the rows that back a 3D asset (order 068 §4: license_scope decides
+-- which allow-list applies, and license_guard() refuses a licence attached to the wrong kind)
+INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, evidence_media_asset_id, license_scope)
+ VALUES ('20000000-0000-0000-0000-000000000003','CC-BY-4.0','https://example.test/l3','Test source',true,'10000000-0000-0000-0000-000000000001','3d');
+SELECT fn_approve_verified('asset_licenses','20000000-0000-0000-0000-000000000003',90,
+ '00000000-0000-0000-0000-000000000001','constraint-test fixture');
 -- unverified licence
 INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed)
  VALUES ('20000000-0000-0000-0000-000000000002','TEST-LICENSE','https://example.test/l2','Unverified source',true);
+-- the same, scoped for 3D: an unverified 3d licence, so the "unverified" case fails on
+-- approval rather than on the kind (order 068 §4)
+INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, license_scope)
+ VALUES ('20000000-0000-0000-0000-000000000004','TEST-LICENSE','https://example.test/l4','Unverified source',true,'3d');
 -- vehicle chain
 INSERT INTO manufacturers (id,name,slug) VALUES ('30000000-0000-0000-0000-000000000001','TestMaker','testmaker');
 INSERT INTO brands (id,manufacturer_id,name,slug) VALUES ('30000000-0000-0000-0000-000000000002','30000000-0000-0000-0000-000000000001','TestBrand','testbrand');
@@ -80,9 +95,10 @@ INSERT INTO drivetrains (id,code,name) VALUES ('30000000-0000-0000-0000-00000000
 INSERT INTO vehicle_configurations (id,trim_id,engine_configuration_id,transmission_id,drivetrain_id)
  VALUES ('30000000-0000-0000-0000-00000000000c','30000000-0000-0000-0000-000000000007','30000000-0000-0000-0000-000000000009','30000000-0000-0000-0000-00000000000a','30000000-0000-0000-0000-00000000000b');
 INSERT INTO specification_definitions (id,code,name,data_type) VALUES ('30000000-0000-0000-0000-00000000000d','top_speed','Top speed','number');
+INSERT INTO data_sources (id,name,url) VALUES ('40000000-0000-0000-0000-0000000000aa','Constraint fixture source','https://example.test/constraint-fixture');
 INSERT INTO product_brands (id,name,slug) VALUES ('40000000-0000-0000-0000-000000000001','PB','pb');
-INSERT INTO product_categories (id,code,name) VALUES ('40000000-0000-0000-0000-000000000002','wheels','Wheels');
-INSERT INTO products (id,product_brand_id,category_id,sku,name,slug) VALUES ('40000000-0000-0000-0000-000000000003','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU1','Wheel','wheel');
+INSERT INTO product_categories (id,code,name,source_id) VALUES ('40000000-0000-0000-0000-000000000002','wheels','Wheels','40000000-0000-0000-0000-0000000000aa');
+INSERT INTO products (id,product_brand_id,category_id,sku,name,slug,source_id) VALUES ('40000000-0000-0000-0000-000000000003','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU1','Wheel','wheel','40000000-0000-0000-0000-0000000000aa');
 INSERT INTO community_posts (id,user_id,post_type) VALUES ('50000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000001','text');
 INSERT INTO vehicle_3d_models (id,generation_id,name) VALUES ('60000000-0000-0000-0000-000000000001','30000000-0000-0000-0000-000000000004','Draft model');
 INSERT INTO assets_3d (id,vehicle_3d_model_id,kind,media_asset_id) VALUES ('60000000-0000-0000-0000-000000000002','60000000-0000-0000-0000-000000000001','part','10000000-0000-0000-0000-000000000002');
@@ -116,7 +132,7 @@ SELECT expect_reject('compatibility_records: no scope',
 SELECT expect_reject('compatibility_records: two scopes',
  $$INSERT INTO compatibility_records (product_id,generation_id,trim_id) VALUES ('40000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000004','30000000-0000-0000-0000-000000000007')$$);
 SELECT expect_accept('compatibility_records: exactly one scope',
- $$INSERT INTO compatibility_records (product_id,generation_id) VALUES ('40000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000004')$$);
+ $$INSERT INTO compatibility_records (product_id,generation_id,source_id,source_url,source_fetched_at) VALUES ('40000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=1','2026-12-16')$$);
 SELECT expect_reject('product_reviews: rating 0',
  $$INSERT INTO product_reviews (product_id,user_id,rating) VALUES ('40000000-0000-0000-0000-000000000003','00000000-0000-0000-0000-000000000001',0)$$);
 SELECT expect_reject('product_reviews: rating 6',
@@ -182,8 +198,9 @@ SELECT expect_reject_msg('content_level 3 rejected without published 3D model + 
 -- ---------- 3. licences ----------
 SELECT expect_reject('asset_licenses: commercial_use_allowed NULL',
  $$INSERT INTO asset_licenses (license_type,source_url,source_name) VALUES ('x','https://e.test','s')$$);
-SELECT expect_reject('asset_licenses: verified without evidence',
- $$INSERT INTO asset_licenses (license_type,source_url,source_name,commercial_use_allowed,verification_status) VALUES ('x','https://e.test','s',true,'verified')$$);
+SELECT expect_reject_msg('asset_licenses: verified without evidence',
+ $$SELECT fn_approve_verified('asset_licenses','20000000-0000-0000-0000-000000000002',90,
+     '00000000-0000-0000-0000-000000000001','constraint-test fixture')$$, 'ck_license_verified_fields');
 SELECT expect_reject('asset_licenses: attribution required without text',
  $$INSERT INTO asset_licenses (license_type,source_url,source_name,commercial_use_allowed,attribution_required) VALUES ('x','https://e.test','s',true,true)$$);
 SELECT expect_reject('published image without license_id (CHECK)',
@@ -199,10 +216,10 @@ SELECT expect_reject('publish vehicle_images row with unverified licence',
 SELECT expect_reject('publish product_images row without licence',
  $$INSERT INTO product_images (product_id,media_asset_id,status) VALUES ('40000000-0000-0000-0000-000000000003','10000000-0000-0000-0000-000000000003','published')$$);
 SELECT expect_reject('publish assets_3d (part model) with unverified licence',
- $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000002'$$);
+ $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000004'$$);
 
 -- positive path: approve licence, publish model, then level 4 is allowed
-UPDATE vehicle_3d_models SET status='published', license_id='20000000-0000-0000-0000-000000000001', poly_count=120000 WHERE id='60000000-0000-0000-0000-000000000001';
+UPDATE vehicle_3d_models SET status='published', license_id='20000000-0000-0000-0000-000000000003', poly_count=120000 WHERE id='60000000-0000-0000-0000-000000000001';
 SELECT expect_accept('content_level 4 allowed with approved photo and published 3D model + approved licence',
  $$UPDATE vehicle_configurations SET content_level = 4$$);
 SELECT expect_reject('licence revocation blocked while published content uses it',
@@ -286,10 +303,10 @@ SELECT expect_reject_msg('the same car row twice is refused (0008)',
 -- ---------- 6. Stage 04 enforcement layer: migration 0004 ----------
 -- Standard 1: a published asset needs a licence, a poly count and a compression.
 SELECT expect_reject_msg('standard 1: publish assets_3d without compression',
- $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000001' WHERE id='60000000-0000-0000-0000-000000000002'$$,
+ $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000003' WHERE id='60000000-0000-0000-0000-000000000002'$$,
  'needs compression');
 SELECT expect_accept('standard 1: publish assets_3d with licence, poly count and compression',
- $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000001', compression='meshopt' WHERE id='60000000-0000-0000-0000-000000000002'$$);
+ $$UPDATE assets_3d SET status='published', license_id='20000000-0000-0000-0000-000000000003', compression='meshopt' WHERE id='60000000-0000-0000-0000-000000000002'$$);
 SELECT expect_reject_msg('standard 1: a published model without poly_count is refused',
  $$UPDATE vehicle_3d_models SET poly_count=NULL WHERE id='60000000-0000-0000-0000-000000000001'$$,
  'needs poly_count');
@@ -326,10 +343,10 @@ SELECT expect_reject_msg('standard 1: publishing an asset with no license_id',
  $$UPDATE assets_3d SET status='published', compression='meshopt' WHERE id='80000000-0000-0000-0000-000000000051'$$,
  'is missing or not approved');
 SELECT expect_reject_msg('standard 1: publishing an asset whose model has no poly_count',
- $$UPDATE assets_3d SET status='published', compression='meshopt', license_id='20000000-0000-0000-0000-000000000001' WHERE id='80000000-0000-0000-0000-000000000050'$$,
+ $$UPDATE assets_3d SET status='published', compression='meshopt', license_id='20000000-0000-0000-0000-000000000003' WHERE id='80000000-0000-0000-0000-000000000050'$$,
  'has no poly_count');
 SELECT expect_accept('standard 1: publishing an asset whose model has a poly count',
- $$UPDATE assets_3d SET status='published', compression='meshopt', license_id='20000000-0000-0000-0000-000000000001' WHERE id='80000000-0000-0000-0000-000000000052'$$);
+ $$UPDATE assets_3d SET status='published', compression='meshopt', license_id='20000000-0000-0000-0000-000000000003' WHERE id='80000000-0000-0000-0000-000000000052'$$);
 
 -- Standard 2: the model on a saved build must belong to the configuration's
 -- generation, and to its production year when the model pins one.
@@ -359,14 +376,14 @@ SELECT expect_accept('standard 2: a saved build on the matching generation',
 -- actually covers this vehicle, and a wheel needs four usable values, not four rows.
 INSERT INTO vehicle_customization_slots (id,vehicle_3d_model_id,category_id,node_name) VALUES
  ('80000000-0000-0000-0000-000000000010','60000000-0000-0000-0000-000000000001','60000000-0000-0000-0000-000000000004','wheels.front');
-INSERT INTO products (id,product_brand_id,category_id,sku,name,slug) VALUES
- ('80000000-0000-0000-0000-000000000021','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W1','Wheel complete','wheel-complete'),
- ('80000000-0000-0000-0000-000000000022','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W2','Wheel no diameter','wheel-no-diameter'),
- ('80000000-0000-0000-0000-000000000023','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W3','Wheel no width','wheel-no-width'),
- ('80000000-0000-0000-0000-000000000024','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W4','Wheel no bolt pattern','wheel-no-bolt'),
- ('80000000-0000-0000-0000-000000000025','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W5','Wheel no offset','wheel-no-offset'),
- ('80000000-0000-0000-0000-000000000026','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W6','Wheel unrelated record','wheel-unrelated'),
- ('80000000-0000-0000-0000-000000000027','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W7','Wheel no record','wheel-no-record');
+INSERT INTO products (id,product_brand_id,category_id,sku,name,slug,source_id) VALUES
+ ('80000000-0000-0000-0000-000000000021','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W1','Wheel complete','wheel-complete','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000022','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W2','Wheel no diameter','wheel-no-diameter','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000023','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W3','Wheel no width','wheel-no-width','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000024','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W4','Wheel no bolt pattern','wheel-no-bolt','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000025','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W5','Wheel no offset','wheel-no-offset','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000026','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W6','Wheel unrelated record','wheel-unrelated','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000027','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-W7','Wheel no record','wheel-no-record','40000000-0000-0000-0000-0000000000aa');
 
 INSERT INTO product_specifications (product_id,definition_id,value_number,value_text)
 SELECT x.pid, sd.id, x.num, x.txt
@@ -399,13 +416,29 @@ FROM (VALUES
 JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
 
 -- W1-W5 are verified for this generation; W6 is verified for a different one; W7 has none.
-INSERT INTO compatibility_records (product_id,generation_id,verification_status) VALUES
- ('80000000-0000-0000-0000-000000000021','30000000-0000-0000-0000-000000000004','verified'),
- ('80000000-0000-0000-0000-000000000022','30000000-0000-0000-0000-000000000004','verified'),
- ('80000000-0000-0000-0000-000000000023','30000000-0000-0000-0000-000000000004','verified'),
- ('80000000-0000-0000-0000-000000000024','30000000-0000-0000-0000-000000000004','verified'),
- ('80000000-0000-0000-0000-000000000025','30000000-0000-0000-0000-000000000004','verified'),
- ('80000000-0000-0000-0000-000000000026','80000000-0000-0000-0000-000000000001','verified');
+-- 0010 requires a verified row to name who verified it and when (ck_compat_verified_fields),
+-- and 0028 requires a row above unverified to name its source, its page and the day it was read.
+INSERT INTO compatibility_records (product_id,generation_id,source_id,source_url,source_fetched_at) VALUES
+ ('80000000-0000-0000-0000-000000000021','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=21','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000022','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=22','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000023','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=23','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000024','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=24','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000025','30000000-0000-0000-0000-000000000004','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=25','2026-12-16'),
+ ('80000000-0000-0000-0000-000000000026','80000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=26','2026-12-16');
+SELECT fn_approve_verified('compatibility_records', id, 90,
+ '00000000-0000-0000-0000-000000000001','constraint-test fixture') FROM compatibility_records;
+
+-- 0028: a fitment above `unverified` names its source, the page it was read from and the
+-- day it was read. Both rows below are otherwise valid — one scope, a product that exists —
+-- so the only rule that can refuse them is ck_compat_provenance, and the needle proves it.
+SELECT expect_reject_msg('0028: a fitment above unverified with no source is refused',
+ $$INSERT INTO compatibility_records (product_id,generation_id,verification_status)
+   VALUES ('80000000-0000-0000-0000-000000000026','30000000-0000-0000-0000-000000000004','in_review')$$,
+ 'ck_compat_provenance');
+SELECT expect_reject_msg('0028: a fitment above unverified with a source but no page is refused',
+ $$INSERT INTO compatibility_records (product_id,generation_id,verification_status,source_id)
+   VALUES ('40000000-0000-0000-0000-000000000003','80000000-0000-0000-0000-000000000001','in_review','40000000-0000-0000-0000-0000000000aa')$$,
+ 'ck_compat_provenance');
 
 -- A product-backed option is a 'part' option that also names the product: the CHECK on
 -- customization_options has no product option_type, and it does not forbid product_id.
@@ -443,16 +476,16 @@ SELECT expect_reject_msg('standard 4: a product with no compatibility record at 
 -- fitment. Each product below is complete except for the one value under test, and each
 -- has a verified compatibility record for this generation, so the only thing that can
 -- reject it is the bound or the shape of that value.
-INSERT INTO products (id,product_brand_id,category_id,sku,name,slug) VALUES
- ('80000000-0000-0000-0000-000000000041','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B1','Wheel diameter zero','wheel-diameter-zero'),
- ('80000000-0000-0000-0000-000000000042','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B2','Wheel diameter too large','wheel-diameter-large'),
- ('80000000-0000-0000-0000-000000000043','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B3','Wheel width zero','wheel-width-zero'),
- ('80000000-0000-0000-0000-000000000044','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B4','Wheel width too large','wheel-width-large'),
- ('80000000-0000-0000-0000-000000000045','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B5','Wheel malformed PCD','wheel-pcd-malformed'),
- ('80000000-0000-0000-0000-000000000046','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B6','Wheel offset too small','wheel-offset-small'),
- ('80000000-0000-0000-0000-000000000047','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B7','Wheel offset too large','wheel-offset-large'),
- ('80000000-0000-0000-0000-000000000048','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B8','Wheel diameter negative','wheel-diameter-negative'),
- ('80000000-0000-0000-0000-000000000049','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B9','Wheel width negative','wheel-width-negative');
+INSERT INTO products (id,product_brand_id,category_id,sku,name,slug,source_id) VALUES
+ ('80000000-0000-0000-0000-000000000041','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B1','Wheel diameter zero','wheel-diameter-zero','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000042','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B2','Wheel diameter too large','wheel-diameter-large','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000043','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B3','Wheel width zero','wheel-width-zero','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000044','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B4','Wheel width too large','wheel-width-large','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000045','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B5','Wheel malformed PCD','wheel-pcd-malformed','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000046','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B6','Wheel offset too small','wheel-offset-small','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000047','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B7','Wheel offset too large','wheel-offset-large','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000048','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B8','Wheel diameter negative','wheel-diameter-negative','40000000-0000-0000-0000-0000000000aa'),
+ ('80000000-0000-0000-0000-000000000049','40000000-0000-0000-0000-000000000001','40000000-0000-0000-0000-000000000002','SKU-B9','Wheel width negative','wheel-width-negative','40000000-0000-0000-0000-0000000000aa');
 
 INSERT INTO product_specifications (product_id,definition_id,value_number,value_text)
 SELECT x.pid, sd.id, x.num, x.txt
@@ -496,8 +529,10 @@ FROM (VALUES
 ) AS x(pid, code, num, txt)
 JOIN specification_definitions sd ON sd.scope = 'product' AND sd.code = x.code;
 
-INSERT INTO compatibility_records (product_id,generation_id,verification_status)
-SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid, 'verified'
+INSERT INTO compatibility_records (product_id,generation_id,source_id,source_url,source_fetched_at)
+SELECT x.pid, '30000000-0000-0000-0000-000000000004'::uuid,
+       '40000000-0000-0000-0000-0000000000aa'::uuid,
+       'https://example.test/constraint-fixture#page=2', '2026-12-16'::date
 FROM (VALUES ('80000000-0000-0000-0000-000000000041'::uuid),
              ('80000000-0000-0000-0000-000000000042'::uuid),
              ('80000000-0000-0000-0000-000000000043'::uuid),
@@ -507,6 +542,10 @@ FROM (VALUES ('80000000-0000-0000-0000-000000000041'::uuid),
              ('80000000-0000-0000-0000-000000000047'::uuid),
              ('80000000-0000-0000-0000-000000000048'::uuid),
              ('80000000-0000-0000-0000-000000000049'::uuid)) AS x(pid);
+SELECT fn_approve_verified('compatibility_records', id, 90,
+ '00000000-0000-0000-0000-000000000001','constraint-test fixture')
+FROM compatibility_records WHERE verification_status = 'unverified'
+  AND generation_id = '30000000-0000-0000-0000-000000000004';
 
 INSERT INTO customization_options (id,category_id,code,name,option_type,asset_3d_id,product_id)
 SELECT x.oid, '60000000-0000-0000-0000-000000000004'::uuid, x.code, x.name, 'part',
@@ -562,5 +601,361 @@ SELECT expect_reject_msg('standard 4: revoking the record behind an offered fitm
 SELECT expect_accept('standard 4: revoking a record for a product that is not offered is allowed',
  $$UPDATE compatibility_records SET verification_status='unverified'
    WHERE product_id='80000000-0000-0000-0000-000000000022' AND generation_id='30000000-0000-0000-0000-000000000004'$$);
+
+-- ---------- migration 0013: currencies and exchange_rates ----------
+-- The five currencies and ten rates the migration seeds are the valid baseline: every
+-- statement below is an insert or an update that the schema has to refuse, plus three
+-- it has to allow so that a refusal cannot be a blanket refusal.
+SELECT expect_accept('0013: a currency with a three-letter uppercase code is accepted',
+ $$INSERT INTO currencies (code, name_en, name_ar, symbol) VALUES ('JOD','Jordanian Dinar','دينار أردني','د.أ')$$);
+SELECT expect_reject_msg('0013: a lowercase currency code is refused',
+ $$INSERT INTO currencies (code, name_en, name_ar, symbol) VALUES ('jod','Jordanian Dinar','دينار أردني','د.أ')$$,
+ 'currencies_code_check');
+SELECT expect_reject_msg('0013: a currency code that is not three uppercase letters is refused',
+ $$INSERT INTO currencies (code, name_en, name_ar, symbol) VALUES ('J0D','Jordanian Dinar','دينار أردني','د.أ')$$,
+ 'currencies_code_check');
+SELECT expect_reject_msg('0013: decimal_places above 4 is refused',
+ $$INSERT INTO currencies (code, name_en, name_ar, symbol, decimal_places) VALUES ('JOS','Jordanian Dinar','دينار أردني','د.أ',5)$$,
+ 'currencies_decimal_places_check');
+SELECT expect_reject_msg('0013: a currency with no English name is refused',
+ $$INSERT INTO currencies (code, name_en, name_ar, symbol) VALUES ('JOT',NULL,'دينار أردني','د.أ')$$,
+ 'name_en');
+
+SELECT expect_reject_msg('0013: a rate of zero is refused',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate) VALUES ('EGP','SAR',0)$$,
+ 'exchange_rates_rate_check');
+SELECT expect_reject_msg('0013: a negative rate is refused',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate) VALUES ('EGP','SAR',-1)$$,
+ 'exchange_rates_rate_check');
+SELECT expect_reject_msg('0013: a rate quoting a currency the table does not hold is refused',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate) VALUES ('EGP','GBP',0.02)$$,
+ 'exchange_rates_quote_code_fkey');
+SELECT expect_reject_msg('0013: a rate from a currency to itself is refused',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate) VALUES ('EGP','EGP',1)$$,
+ 'exchange_rates_pair_differs');
+SELECT expect_reject_msg('0013: the same quote recorded twice at one instant is refused',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate, fetched_at) VALUES ('EGP','SAR',0.07,'2026-12-14T00:02:31Z')$$,
+ 'exchange_rates_base_code_quote_code_fetched_at_key');
+SELECT expect_accept('0013: a newer quote for a pair already quoted is accepted',
+ $$INSERT INTO exchange_rates (base_code, quote_code, rate, source) VALUES ('EGP','SAR',0.0699,'constraint-test')$$);
+
+-- The price column becomes a foreign key, so a price has to name a currency the table
+-- holds. The row is given a complete price first: 0006's completeness check refuses half
+-- a price on its own, and the point of this pair is the foreign key, not that check.
+SELECT expect_reject_msg('0013: a configuration priced in a currency the table does not hold is refused',
+ $$UPDATE vehicle_configurations
+   SET price_type='list_price', price_amount=1000, price_currency='GBP'
+   WHERE id='30000000-0000-0000-0000-00000000000c'$$,
+ 'fk_vc_currency');
+SELECT expect_accept('0013: a configuration priced in a currency the table holds is accepted',
+ $$UPDATE vehicle_configurations
+   SET price_type='list_price', price_amount=1000, price_currency='EGP'
+   WHERE id='30000000-0000-0000-0000-00000000000c'$$);
+-- ---------------------------------------------------------------------------
+-- 0014 - contact_messages and user_accounts (M2 WP15).
+--
+-- The rules under test are the ones that decide whether a message gets lost and
+-- whether two people can end up sharing one account identity. Every reject case
+-- names the constraint it expects, so a reject for the wrong reason fails.
+-- ---------------------------------------------------------------------------
+
+-- A message with no subject is a complete message: the form asks for a subject
+-- but does not require one.
+SELECT expect_accept('0014: a contact message with name, email and body is accepted',
+ $$INSERT INTO contact_messages (name, email, body) VALUES ('Ahmed Ashraf','ahmed@example.test','The 2021 Toyota Corolla page shows no price.')$$);
+
+SELECT expect_reject_msg('0014: a contact message with a blank name is refused',
+ $$INSERT INTO contact_messages (name, email, body) VALUES ('   ','ahmed@example.test','body text')$$,
+ 'contact_messages_name_not_blank');
+
+SELECT expect_reject_msg('0014: a contact message with an upper-case email is refused',
+ $$INSERT INTO contact_messages (name, email, body) VALUES ('Ahmed','Ahmed@Example.test','body text')$$,
+ 'contact_messages_email_lower');
+
+SELECT expect_reject_msg('0014: a contact message with an address that is not an email is refused',
+ $$INSERT INTO contact_messages (name, email, body) VALUES ('Ahmed','ahmed.example.test','body text')$$,
+ 'contact_messages_email_shape');
+
+SELECT expect_reject_msg('0014: a contact message with a whitespace-only body is refused',
+ $$INSERT INTO contact_messages (name, email, body) VALUES ('Ahmed','ahmed@example.test','   ')$$,
+ 'contact_messages_body_not_blank');
+
+SELECT expect_reject_msg('0014: a contact message with an unknown status is refused',
+ $$INSERT INTO contact_messages (name, email, body, status) VALUES ('Ahmed','ahmed@example.test','body text','done')$$,
+ 'contact_messages_status_known');
+
+SELECT expect_reject_msg('0014: a contact message marked handled with no handler is refused',
+ $$INSERT INTO contact_messages (name, email, body, handled_at) VALUES ('Ahmed','ahmed@example.test','body text', now())$$,
+ 'contact_messages_handled_pair');
+
+SELECT expect_reject_msg('0014: a contact message naming a handler with no time is refused',
+ $$INSERT INTO contact_messages (name, email, body, handled_by) VALUES ('Ahmed','ahmed@example.test','body text','00000000-0000-0000-0000-000000000001')$$,
+ 'contact_messages_handled_pair');
+
+SELECT expect_reject_msg('0014: a closed contact message with no handler is refused',
+ $$INSERT INTO contact_messages (name, email, body, status) VALUES ('Ahmed','ahmed@example.test','body text','closed')$$,
+ 'contact_messages_closed_is_handled');
+
+SELECT expect_reject_msg('0014: a contact message handled by an account that does not exist is refused',
+ $$INSERT INTO contact_messages (name, email, body, status, handled_at, handled_by) VALUES ('Ahmed','ahmed@example.test','body text','closed', now(), '00000000-0000-0000-0000-0000000000ff')$$,
+ 'contact_messages_handled_by_fkey');
+
+SELECT expect_accept('0014: a closed contact message with a time and a real handler is accepted',
+ $$INSERT INTO contact_messages (name, email, body, status, handled_at, handled_by) VALUES ('Mona','mona@example.test','Please correct the torque figure.','closed', now(), '00000000-0000-0000-0000-000000000001')$$);
+
+-- Only "closed" requires a handler: a message someone has started on but not
+-- finished is a real state, and the rule must not forbid it.
+SELECT expect_accept('0014: a contact message in progress with no handler is accepted',
+ $$INSERT INTO contact_messages (name, email, body, status) VALUES ('Sara','sara@example.test','Is there an Arabic PDF of the catalogue?','in_progress')$$);
+
+-- user_accounts: the identity pair.
+SELECT expect_accept('0014: an account with an email address only is accepted',
+ $$INSERT INTO user_accounts (email) VALUES ('account-email@example.test')$$);
+
+SELECT expect_accept('0014: an account with a phone number only is accepted',
+ $$INSERT INTO user_accounts (phone) VALUES ('+201117968700')$$);
+
+SELECT expect_accept('0014: an account with both an email address and a phone number is accepted',
+ $$INSERT INTO user_accounts (email, phone) VALUES ('account-both@example.test','+201117968701')$$);
+
+SELECT expect_reject_msg('0014: an account with neither an email address nor a phone number is refused',
+ $$INSERT INTO user_accounts (status) VALUES ('active')$$,
+ 'user_accounts_identity_present');
+
+SELECT expect_reject_msg('0014: a phone number without the leading plus is refused',
+ $$INSERT INTO user_accounts (phone) VALUES ('201117968702')$$,
+ 'user_accounts_phone_e164');
+
+SELECT expect_reject_msg('0014: a phone number with letters in it is refused',
+ $$INSERT INTO user_accounts (phone) VALUES ('+20111796o702')$$,
+ 'user_accounts_phone_e164');
+
+SELECT expect_reject_msg('0014: an account with an upper-case email address is refused',
+ $$INSERT INTO user_accounts (email) VALUES ('Account@Example.test')$$,
+ 'user_accounts_email_lower');
+
+SELECT expect_reject_msg('0014: an account with an address that is not an email is refused',
+ $$INSERT INTO user_accounts (email) VALUES ('account.example.test')$$,
+ 'user_accounts_email_shape');
+
+SELECT expect_reject_msg('0014: a second account with the same email address is refused',
+ $$INSERT INTO user_accounts (email) VALUES ('account-email@example.test')$$,
+ 'ux_user_accounts_email');
+
+SELECT expect_reject_msg('0014: a second account with the same phone number is refused',
+ $$INSERT INTO user_accounts (phone) VALUES ('+201117968700')$$,
+ 'ux_user_accounts_phone');
+
+-- status reuses the account_status enum users.status uses, so a value invented
+-- for this table alone cannot enter.
+SELECT expect_reject_msg('0014: an account status outside account_status is refused',
+ $$INSERT INTO user_accounts (email, status) VALUES ('account-status@example.test','verified')$$,
+ 'account_status');
+
+-- ---------------------------------------------------------------------------
+-- 0015 - companies and company_outreach (M2 WP17).
+--
+-- The rules under test are the ones that decide whether a company row can be read
+-- as a claim, and whether a planned follow-up can be mistaken for a message that
+-- went. Every reject case names the constraint it expects.
+-- ---------------------------------------------------------------------------
+
+SELECT expect_accept('0015: a company with a slug, both names, a country, an https site and a note is accepted',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+   VALUES ('bmw','BMW','بي إم دبليو','Germany','https://www.bmw.com','Permission request sent 2026-12-08; no reply recorded.')$$);
+
+SELECT expect_reject_msg('0015: a company id that is not a catalogue slug is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+   VALUES ('BMW Group','BMW','بي إم دبليو','Germany','https://www.bmw.com','note')$$,
+ 'companies_id_slug');
+
+SELECT expect_reject_msg('0015: a company with a blank English name is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+   VALUES ('blank-name','   ','اسم','Germany','https://example.test','note')$$,
+ 'companies_name_en_not_blank');
+
+SELECT expect_reject_msg('0015: a company with an http website is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+   VALUES ('plain-http','Plain','عادي','Germany','http://example.test','note')$$,
+ 'companies_website_https');
+
+SELECT expect_reject_msg('0015: a right outside the five states is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, data_rights, notes)
+   VALUES ('bad-right','Bad','سيئ','Germany','https://example.test','granted','note')$$,
+ 'companies_data_rights_known');
+
+SELECT expect_reject_msg('0015: an outreach status outside the five states is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, outreach_status, notes)
+   VALUES ('bad-outreach','Bad','سيئ','Germany','https://example.test','answered','note')$$,
+ 'companies_outreach_status_known');
+
+SELECT expect_reject_msg('0015: a company with an empty note is refused',
+ $$INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+   VALUES ('no-note','No note','بلا ملاحظة','Germany','https://example.test','   ')$$,
+ 'companies_notes_not_blank');
+
+-- A second company, inserted directly: the follow-up cases below need a company with
+-- no follow-up yet, and a reject case must fail on the rule it names, not on a
+-- foreign key.
+INSERT INTO companies (id, name_en, name_ar, country, website, notes)
+VALUES ('audi','Audi','أودي','Germany','https://www.audi.com','Permission request sent 2026-12-08; no reply recorded.');
+
+-- A touch that went: the day, the direction, the channel and the addressee.
+SELECT expect_accept('0015: an outbound email touch with an addressee is accepted',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('bmw','touch','outbound','email', CURRENT_DATE - 7, '3d-administration@bmw.de')$$);
+
+SELECT expect_reject_msg('0015: a touch with no addressee is refused',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('bmw','touch','outbound','email', CURRENT_DATE - 7, '   ')$$,
+ 'company_outreach_touch_shape');
+
+SELECT expect_reject_msg('0015: a touch with no direction is refused',
+ $$INSERT INTO company_outreach (company_id, kind, channel, occurred_on, contact)
+   VALUES ('bmw','touch','email', CURRENT_DATE - 7, 'media@bmw.de')$$,
+ 'company_outreach_touch_shape');
+
+SELECT expect_reject_msg('0015: a touch dated after the day it was recorded is refused',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('bmw','touch','outbound','email', CURRENT_DATE + 1, 'media@bmw.de')$$,
+ 'company_outreach_touch_not_after_recording');
+
+SELECT expect_reject_msg('0015: a touch over an unknown channel is refused',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('bmw','touch','outbound','carrier-pigeon', CURRENT_DATE - 7, 'media@bmw.de')$$,
+ 'company_outreach_channel_known');
+
+SELECT expect_reject_msg('0015: the same message to the same address on the same day is refused',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('bmw','touch','outbound','email', CURRENT_DATE - 7, '3D-Administration@bmw.de')$$,
+ 'ux_company_outreach_touch');
+
+SELECT expect_reject_msg('0015: a touch for a company that is not in the table is refused',
+ $$INSERT INTO company_outreach (company_id, kind, direction, channel, occurred_on, contact)
+   VALUES ('not-a-company','touch','outbound','email', CURRENT_DATE - 7, 'media@example.test')$$,
+ 'company_outreach_company_id_fkey');
+
+-- A follow-up is a date and a reason, and nothing went.
+SELECT expect_accept('0015: a follow-up with a due date and a reason is accepted',
+ $$INSERT INTO company_outreach (company_id, kind, due_on, reason)
+   VALUES ('bmw','follow_up', CURRENT_DATE + 14, 'No reply to the request of 2026-12-08.')$$);
+
+SELECT expect_reject_msg('0015: a follow-up with no reason is refused',
+ $$INSERT INTO company_outreach (company_id, kind, due_on, reason)
+   VALUES ('audi','follow_up', CURRENT_DATE + 14, '  ')$$,
+ 'company_outreach_follow_up_shape');
+
+SELECT expect_reject_msg('0015: a follow-up that names an addressee is refused',
+ $$INSERT INTO company_outreach (company_id, kind, due_on, contact, reason)
+   VALUES ('audi','follow_up', CURRENT_DATE + 14, 'info@audi-mediacenter.com','No reply.')$$,
+ 'company_outreach_follow_up_shape');
+
+SELECT expect_reject_msg('0015: a follow-up dated in the past is refused',
+ $$INSERT INTO company_outreach (company_id, kind, due_on, reason)
+   VALUES ('audi','follow_up', CURRENT_DATE - 1, 'No reply.')$$,
+ 'company_outreach_follow_up_not_past');
+
+SELECT expect_reject_msg('0015: a second follow-up for the same company is refused',
+ $$INSERT INTO company_outreach (company_id, kind, due_on, reason)
+   VALUES ('bmw','follow_up', CURRENT_DATE + 21, 'Still no reply.')$$,
+ 'ux_company_outreach_open_follow_up');
+
+-- ---------- 0025: push subscriptions and notification preferences (WP28) ----------
+SELECT expect_accept('0025: an https subscription with base64url keys is accepted',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/a', repeat('B',87), repeat('c',22))$$);
+
+SELECT expect_reject_msg('0025: an http endpoint is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'http://push.example.test/b', repeat('B',87), repeat('c',22))$$,
+ 'push_tokens_endpoint_https');
+
+SELECT expect_reject_msg('0025: the same endpoint twice is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000002', 'https://push.example.test/a', repeat('D',87), repeat('e',22))$$,
+ 'ux_push_tokens_endpoint');
+
+SELECT expect_reject_msg('0025: a p256dh that is not base64url is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/c', 'not base64url!', repeat('c',22))$$,
+ 'push_tokens_p256dh_shape');
+
+SELECT expect_reject_msg('0025: an auth that is not base64url is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/d', repeat('B',87), 'x')$$,
+ 'push_tokens_auth_shape');
+
+SELECT expect_reject_msg('0025: a negative failure count is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth, failure_count)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/e', repeat('B',87), repeat('c',22), -1)$$,
+ 'push_tokens_failure_count_non_negative');
+
+SELECT expect_reject_msg('0025: a disabled subscription with no reason is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth, disabled_at)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/f', repeat('B',87), repeat('c',22), now())$$,
+ 'push_tokens_disabled_shape');
+
+SELECT expect_reject_msg('0025: a disabled subscription with no date is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth, disabled_reason)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/g', repeat('B',87), repeat('c',22), 'gone')$$,
+ 'push_tokens_disabled_shape');
+
+SELECT expect_reject_msg('0025: an unknown disabled reason is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth, disabled_at, disabled_reason)
+   VALUES ('00000000-0000-0000-0000-000000000001', 'https://push.example.test/h', repeat('B',87), repeat('c',22), now(), 'bored')$$,
+ 'push_tokens_disabled_reason_known');
+
+SELECT expect_reject_msg('0025: a subscription for a user that is not in the table is refused',
+ $$INSERT INTO push_tokens (user_id, endpoint, p256dh, auth)
+   VALUES ('00000000-0000-0000-0000-000000000009', 'https://push.example.test/i', repeat('B',87), repeat('c',22))$$,
+ 'push_tokens_user_id_fkey');
+
+SELECT expect_accept('0025: a preference row takes the defaults, with product news off',
+ $$INSERT INTO notification_preferences (user_id)
+   VALUES ('00000000-0000-0000-0000-000000000002')$$);
+
+-- ---------- 0026: provenance columns on manufacturers ----------
+-- A level above unverified is a claim about where the row came from, so it has to name a source.
+INSERT INTO data_sources (id, name, url)
+ VALUES ('40000000-0000-0000-0000-000000000001','Constraint test source','https://example.test/source');
+INSERT INTO manufacturers (id, name, slug, source_id)
+ VALUES ('30000000-0000-0000-0000-000000000011','SourcedMaker','sourcedmaker',
+         '40000000-0000-0000-0000-000000000001');
+
+SELECT expect_reject_msg('0026: a manufacturer above unverified with no source_id is refused',
+ $$UPDATE manufacturers SET verification_status = 'in_review'
+   WHERE id = '30000000-0000-0000-0000-000000000001'$$,
+ 'ck_manufacturers_source_required');
+
+SELECT expect_reject_msg('0026: a manufacturer marked verified with no reviewer or date is refused',
+ $$UPDATE manufacturers SET verification_status = 'verified'
+   WHERE id = '30000000-0000-0000-0000-000000000011'$$,
+ 'ck_manufacturers_verified_fields');
+
+-- The status trail: one row per change, appended, carrying the level it replaced and the new one.
+UPDATE manufacturers SET verification_status = 'in_review'
+ WHERE id = '30000000-0000-0000-0000-000000000011';
+INSERT INTO test_results
+SELECT '0026: a status change on a manufacturer appends one row to verification_audit',
+       'one row', count(*) = 1,
+       coalesce(string_agg(coalesce(old_status::text, '-') || '->' || new_status::text, ', '),
+                'no row')
+FROM verification_audit
+WHERE table_name = 'manufacturers'
+  AND record_id = '30000000-0000-0000-0000-000000000011';
+
+-- 0041: the figures a configuration carries are ranges, and NULL still means "the record states none".
+SELECT expect_accept('0041: a configuration states its seats, doors and top speed',
+ $$UPDATE vehicle_configurations SET seats = 5, doors = 4, top_speed_kmh = 231
+   WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
+SELECT expect_reject('0041: a seat count of zero is refused',
+ $$UPDATE vehicle_configurations SET seats = 0
+   WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
+SELECT expect_reject('0041: a door count above six is refused',
+ $$UPDATE vehicle_configurations SET doors = 7
+   WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
+SELECT expect_reject('0041: a top speed of 900 km/h is refused',
+ $$UPDATE vehicle_configurations SET top_speed_kmh = 900
+   WHERE id = '30000000-0000-0000-0000-00000000000c'$$);
 
 SELECT name, expected, passed, reason FROM test_results ORDER BY passed, name;

@@ -1,0 +1,36 @@
+31fb870dc66a675c5a2f7ab680f401dc9a3b9e3a
+
+=== server
+ PostgreSQL 16.16 (Ubuntu 16.16-1.pgdg22.04+1) on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0, 64-bit
+
+=== seeded database before run 1
+ manufacturers | brands | vehicle_models | audit_logs 
+---------------+--------+----------------+------------
+             4 |      4 |              5 |         18
+(1 row)
+
+
+=== run 1 output
+  === seeded database, run 1
+  BMW: 72 model(s) at vPIC make id 452
+  Mercedes-Benz: 22 model(s) at vPIC make id 449
+  Audi: 33 model(s) at vPIC make id 582
+  Toyota: 23 model(s) at vPIC make id 448
+  Honda: 88 model(s) at vPIC make id 474
+  Nissan: 18 model(s) at vPIC make id 478
+  Hyundai: 16 model(s) at vPIC make id 498
+  Kia: 14 model(s) at vPIC make id 499
+  Chevrolet: 28 model(s) at vPIC make id 467
+  Lexus: 12 model(s) at vPIC make id 515
+  vPIC calls: 0 over the network, 21 from cache
+  {"total_created":339,"total_skipped":7,"total_failed":0,"by_table":{"manufacturers":{"created":8,"skipped":2,"failed":0},"brands":{"created":8,"skipped":2,"failed":0},"vehicle_models":{"created":323,"skipped":3,"failed":0}}}
+  run_id: f858f273-f557-400c-8704-e378fc300e9f
+  manifest: /tmp/work/repo/data/ingestion-manifests/f858f273-f557-400c-8704-e378fc300e9f.json
+  exit code: 0
+
+=== database after run 1
+ manufacturers | brands | vehicle_models | audit_logs 
+---------------+--------+----------------+------------
+            12 |     12 |            328 |        359
+(1 row)
+

@@ -1,8 +1,18 @@
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, statSync } from 'node:fs';
+import { execFileSync, spawnSync } from 'node:child_process';
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  utimesSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
@@ -118,10 +128,135 @@ try {
     }
   }
   if (!failed) console.log('every table: same row count and same content hash after restore');
+
+  // Before the scratch databases are dropped: the scripts need a live source database.
+  if (!failed) await checkBackupScripts();
 } finally {
   rmSync(dir, { recursive: true, force: true });
   await src.drop();
   await dst.drop();
 }
+
+/**
+ * WP26: the backup, verify and restore scripts, end to end, on the database this job builds.
+ *
+ * The scripts are the thing an operator runs, so the job runs the scripts rather than a copy of
+ * their logic: a backup with its manifest, a verify of that backup, a verify of a manifest that
+ * was tampered with (which must fail), a scratch restore that checks itself, and a retention pass
+ * that deletes an aged-out file and keeps the newest. The fake dumps are one-byte files with an
+ * old mtime: they exist only to give the retention pass something to expire, and no database or
+ * manifest is involved.
+ */
+function runScript(
+  name: string,
+  args: readonly string[],
+): { status: number; stdout: string; stderr: string } {
+  const dir = fileURLToPath(new URL('../../../scripts/backup/', import.meta.url));
+  const result = spawnSync(process.execPath, ['--import', 'tsx', join(dir, name), ...args], {
+    encoding: 'utf8',
+    cwd: process.cwd(),
+  });
+  return {
+    status: result.status ?? 1,
+    stdout: result.stdout ?? '',
+    stderr: result.stderr ?? '',
+  };
+}
+
+function mustRun(name: string, args: readonly string[]): string {
+  const result = runScript(name, args);
+  if (result.status !== 0) {
+    throw new Error(
+      `${name} exited ${result.status}\n--- stdout ---\n${result.stdout}\n--- stderr ---\n${result.stderr}`,
+    );
+  }
+  return result.stdout;
+}
+
+async function checkBackupScripts(): Promise<void> {
+  const out = mkdtempSync(join(tmpdir(), 'gap-wp26-'));
+  try {
+    const backup = mustRun('backup.ts', [
+      '--out',
+      out,
+      '--database-url',
+      src.url,
+      '--retention-days',
+      '30',
+    ]);
+    console.log(
+      backup
+        .trim()
+        .split('\n')
+        .map((line) => `wp26: ${line}`)
+        .join('\n'),
+    );
+
+    const manifestPath = readdirSync(out).find((name) => name.endsWith('.manifest.json'));
+    if (manifestPath === undefined) throw new Error('backup.ts wrote no manifest');
+    const manifestFile = join(out, manifestPath);
+    const manifest = JSON.parse(readFileSync(manifestFile, 'utf8')) as {
+      table_count: number;
+      row_count: number;
+      sha256: string;
+      tables: Record<string, { rows: number; copy_sha256: string }>;
+    };
+    if (Object.keys(manifest.tables).length !== manifest.table_count) {
+      throw new Error('the manifest table count does not match its table list');
+    }
+    const dumpPath = manifestFile.replace(/\.manifest\.json$/, '');
+    if (!existsSync(dumpPath))
+      throw new Error(`the dump the manifest names is missing: ${dumpPath}`);
+
+    mustRun('verify.ts', [
+      '--manifest',
+      manifestFile,
+      '--database-url',
+      src.url,
+      '--require-no-drift',
+    ]);
+
+    // A manifest whose checksum was changed must fail, or the check is decoration.
+    const tampered = JSON.parse(readFileSync(manifestFile, 'utf8')) as typeof manifest;
+    const firstTable = Object.keys(tampered.tables)[0] as string;
+    (tampered.tables[firstTable] as { copy_sha256: string }).copy_sha256 = '0'.repeat(64);
+    const tamperedFile = join(out, 'tampered.manifest.json');
+    writeFileSync(tamperedFile, JSON.stringify(tampered));
+    const tamperedRun = runScript('verify.ts', ['--manifest', tamperedFile, '--dump', dumpPath]);
+    if (tamperedRun.status !== 1) {
+      throw new Error(
+        `verify.ts accepted a manifest with a wrong checksum (exit ${tamperedRun.status})`,
+      );
+    }
+    console.log('wp26: verify.ts refused a manifest with a changed checksum, as it must');
+
+    mustRun('restore.ts', ['--manifest', manifestFile, '--scratch', '--database-url', src.url]);
+
+    const old = new Date(Date.now() - 40 * 24 * 60 * 60 * 1000);
+    for (const name of ['gap-daily-20260101T000000Z.dump', 'gap-daily-20260102T000000Z.dump']) {
+      const path = join(out, name);
+      writeFileSync(path, 'expired fixture');
+      utimesSync(path, old, old);
+    }
+    mustRun('backup.ts', [
+      '--prune-only',
+      '--out',
+      out,
+      '--retention-days',
+      '30',
+      '--keep-last',
+      '1',
+    ]);
+    for (const name of ['gap-daily-20260101T000000Z.dump', 'gap-daily-20260102T000000Z.dump']) {
+      if (existsSync(join(out, name)))
+        throw new Error(`retention kept ${name}, which is 40 days old`);
+    }
+    if (!existsSync(dumpPath)) throw new Error('retention deleted the newest backup');
+    console.log('wp26: retention expired the old dumps and kept the newest one');
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+}
+
 if (failed) process.exit(1);
 console.log('backup and restore test passed');

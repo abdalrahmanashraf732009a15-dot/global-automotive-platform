@@ -1,4 +1,5 @@
 import { cookies } from 'next/headers';
+import { apiBase } from './api-base';
 
 /**
  * Web-side session handling (Stage 03, J5).
@@ -15,7 +16,7 @@ export const ACCESS_COOKIE = 'gap_access';
 export const REFRESH_COOKIE_WEB = 'gap_rt';
 export const CSRF_HEADER = 'x-requested-with';
 
-const base = () => process.env.API_URL ?? 'http://localhost:4000';
+const base = apiBase;
 // COOKIE_SECURE wins when set (CI and local http runs set it to "false"), exactly as the
 // API reads it. Without this the web app marked the session cookies Secure whenever it ran
 // a production build, even over http, and a browser that refuses to send a Secure cookie on

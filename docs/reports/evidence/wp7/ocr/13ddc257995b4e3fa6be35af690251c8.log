@@ -1,0 +1,11 @@
+image: 13ddc257995b4e3fa6be35af690251c8
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a\n\n]\n\nWW)\n\nW/\n\ni)\n\na\n\n\\V\n\nJ\n\nl\n\nWZ\n\nSN\n\n>;\n\ni'
+attempt region=full scale=1.00 psm=6 -> '4 2\nee _- a. / ) y\nAZ\nRy Be\n. |'
+attempt region=bottom-band scale=1.00 psm=11 -> 'SS.\n\n———\n\nes\n\nJ am\n\nKY)\n\nYA\n\n>;\n\nA'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '~ Ga.\n~~ | ———S—t—“‘(\n————\npp'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'he'
+joined ocr text: 'a\n\n]\n\nWW)\n\nW/\n\ni)\n\na\n\n\\V\n\nJ\n\nl\n\nWZ\n\nSN\n\n>;\n\ni 4 2\nee _- a. / ) y\nAZ\nRy Be\n. | SS.\n\n———\n\nes\n\nJ am\n\nKY)\n\nYA\n\n>;\n\nA ~ Ga.\n~~ | ———S—t—“‘(\n————\npp he'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

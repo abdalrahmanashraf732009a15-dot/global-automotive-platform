@@ -3,14 +3,12 @@
  * The data file is the importer's input. This script is the only thing that
  * writes it into PostgreSQL; the site never reads the file at runtime.
  *
- *   DATABASE_URL=postgresql://... node scripts/import-cars-pass.mjs [file]
+ *   DATABASE_URL=postgresql://... node packages/db/scripts/import-cars-pass.mjs [file]
  *
  * Two rules it follows and reports on:
  *   - only rows the file marks `catalogue_eligible` are imported; drafts are not
  *     catalogue cars;
- *   - a row without a model year is NOT imported. production_years.model_year is
- *     NOT NULL, and the owner's rule forbids inventing a year, so the row is
- *     listed as excluded with that reason instead of being given a made-up one.
+ *   - a row without a model year is imported with NULL, never a guessed year.
  *
  * Nothing is deleted, nothing is overwritten: an existing brand, model, market or
  * engine is reused, and a configuration that already exists is left alone.
@@ -66,15 +64,25 @@ async function brand(name, manufacturerId) {
     [manufacturerId, name, s],
   );
 }
-async function model(brandId, name, bodyStyle) {
+async function model(brandId, name, bodyStyle, segment) {
   const s = slug(name);
-  return id(
+  const created = await id(
     `WITH ins AS (
-       INSERT INTO vehicle_models (brand_id, name, slug, body_style) VALUES ($1, $2, $3, $4)
+       INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment) VALUES ($1, $2, $3, $4, $5)
        ON CONFLICT (slug) DO NOTHING RETURNING id)
      SELECT id FROM ins UNION ALL SELECT id FROM vehicle_models WHERE slug = $3 LIMIT 1`,
-    [brandId, name, s, bodyStyle],
+    [brandId, name, s, bodyStyle, segment],
   );
+  /* A model that was already there keeps the segment it has; one that never had
+     one takes the record's own classification, which is the only place the
+     catalogue ever carried it (0041). */
+  if (segment) {
+    await client.query('UPDATE vehicle_models SET segment = $2 WHERE id = $1 AND segment IS NULL', [
+      created,
+      trunc(segment, 40),
+    ]);
+  }
+  return created;
 }
 async function generation(modelId, code, startYear) {
   /* start_year is nullable since 0007: a record without a year passes null. */
@@ -189,6 +197,56 @@ async function drivetrain(r) {
   ]);
 }
 
+/* The figures 0041 restores: the three the snapshot printed and the import used
+   to drop. The row that holds them names the document they came from, and the
+   document's own line about each figure goes in the source's notes, so a number
+   can be checked without opening the file. */
+const FIGURE_FIELDS = ['top_speed_kmh', 'seats', 'doors'];
+
+function hostOf(url) {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url.slice(0, 200);
+  }
+}
+
+/* One data source per cited document, with the licence reading the project
+   requires of every source (order 010 §0.6: a source names a licence or a
+   recorded proprietary source). Nothing here grants reuse: the row records that
+   only the printed number is stored. */
+async function figureSource(r) {
+  const field = FIGURE_FIELDS.find((f) => r[f] != null && r.sources?.[f]);
+  if (!field) return null;
+  const url = String(r.sources[field]).slice(0, 500);
+  const existing = await client.query('SELECT id FROM data_sources WHERE url = $1 LIMIT 1', [url]);
+  if (existing.rows[0]) return existing.rows[0].id;
+  const quotes = FIGURE_FIELDS.filter((f) => r[f] != null && r.sources?.[f] === r.sources[field])
+    .map((f) => `${f}: ${r.evidence?.[f] ?? r[f]}`)
+    .join('; ');
+  const licence = await id(
+    `INSERT INTO asset_licenses
+       (license_type, source_url, source_name, commercial_use_allowed, modification_allowed,
+        attribution_required, redistribution_allowed, verification_status, notes)
+     VALUES ('proprietary-source', $1, $2, false, false, false, false, 'unverified', $3) RETURNING id`,
+    [
+      url,
+      hostOf(url),
+      'Manufacturer document cited for a catalogue figure. Only the printed number is stored; no text, image or logo is reused.',
+    ],
+  );
+  return id(
+    `INSERT INTO data_sources (name, url, retrieved_at, notes, license_id)
+     VALUES ($1, $2, NULL, $3, $4) RETURNING id`,
+    [
+      hostOf(url),
+      url,
+      `proprietary-source. The snapshot records the page and its line, not a fetch date. Evidence: ${quotes}`,
+      licence,
+    ],
+  );
+}
+
 /* A configuration that is already there is reused, so a second run over the same
    database changes nothing instead of failing on uq_vehicle_config. */
 async function configuration(tr, ec, tx, dt, r) {
@@ -198,14 +256,46 @@ async function configuration(tr, ec, tx, dt, r) {
      LIMIT 1`,
     [tr, ec, tx, dt],
   );
-  if (existing.rows[0]) return { id: existing.rows[0].id, created: false };
   const { price, cur, type } = priceOf(r);
+  const seats = r.seats ?? null;
+  const doors = r.doors ?? null;
+  const topSpeed = r.top_speed_kmh ?? null;
+  if (existing.rows[0]) {
+    /* A re-run fills a figure the row is missing and never overwrites one it has,
+       so importing twice cannot change a value someone has since checked. */
+    if (seats != null || doors != null || topSpeed != null) {
+      await client.query(
+        `UPDATE vehicle_configurations
+            SET seats = COALESCE(seats, $2),
+                doors = COALESCE(doors, $3),
+                top_speed_kmh = COALESCE(top_speed_kmh, $4)
+          WHERE id = $1`,
+        [existing.rows[0].id, seats, doors, topSpeed],
+      );
+    }
+    return { id: existing.rows[0].id, created: false };
+  }
+  const sourceId = await figureSource(r);
   const row = await client.query(
     `INSERT INTO vehicle_configurations
        (trim_id, engine_configuration_id, transmission_id, drivetrain_id,
-        price_amount, price_currency, price_type, acceleration_0_100_s)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
-    [tr, ec, tx, dt, price, cur, type, r.acceleration_0_100_s ?? null],
+        price_amount, price_currency, price_type, acceleration_0_100_s,
+        seats, doors, top_speed_kmh, source_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING id`,
+    [
+      tr,
+      ec,
+      tx,
+      dt,
+      price,
+      cur,
+      type,
+      r.acceleration_0_100_s ?? null,
+      seats,
+      doors,
+      topSpeed,
+      sourceId,
+    ],
   );
   return { id: row.rows[0].id, created: true };
 }
@@ -220,13 +310,10 @@ async function configuration(tr, ec, tx, dt, r) {
 /* says they are illustrations of the named model, not photographs of the      */
 /* physical car, and that the page must not present them as photographs.       */
 /*                                                                           */
-/* So: a file with that record is linked, approved, and marked illustrative    */
-/* (license_type = 'project_generated'); a file with no record keeps the       */
-/* placeholder; anything else unclear keeps the placeholder and is listed.     */
-/* Nothing is approved without a verifier: the licence row names the person    */
-/* whose statement the record rests on, and LICENCE_VERIFIER_EMAIL must resolve */
-/* to an existing account. Without it the pictures stay unlinked and the run   */
-/* says so.                                                                   */
+/* Imports can stage draft evidence, but they cannot assign a review score.  */
+/* A matching file and a citation do not establish confidence. Images staged */
+/* here are not linked to vehicles or published. Any later decision needs a  */
+/* separate, authorized review through fn_approve_verified.                  */
 /* ------------------------------------------------------------------------- */
 const WEB_PUBLIC = join(process.cwd(), 'apps/web/public');
 const CAR_DIR = join(WEB_PUBLIC, 'cars');
@@ -267,7 +354,7 @@ function carFileIndex() {
 
 const LICENCES = licenceIndex();
 const CAR_FILES = carFileIndex();
-const imageLinked = [];
+const imageStaged = [];
 const imagePlaceholder = [];
 const imageUnclear = [];
 
@@ -279,15 +366,17 @@ function resolveCarFile(image) {
   return file ? { file, rel: `apps/web/public/cars/${file}` } : null;
 }
 
-let verifierId = null;
-async function resolveVerifier() {
-  const email = process.env.LICENCE_VERIFIER_EMAIL;
-  if (!email) return null;
-  const r = await client.query('SELECT id FROM users WHERE lower(email) = lower($1) LIMIT 1', [
-    email,
-  ]);
-  return r.rows[0]?.id ?? null;
-}
+/* The catalogue pictures are staged, never shown (order 018): every row is a
+   draft with display_status 'not_displayed', because nothing records where the
+   files came from. The display columns arrive in migration 0019; on an older
+   schema the import still stages the file and says so. */
+const HAS_DISPLAY =
+  (
+    await client.query(
+      `SELECT 1 FROM information_schema.columns
+     WHERE table_schema = 'public' AND table_name = 'media_assets' AND column_name = 'display_status'`,
+    )
+  ).rowCount > 0;
 
 async function mediaAsset(rel) {
   const key = rel.replace('apps/web/public', '');
@@ -305,57 +394,34 @@ async function mediaAsset(rel) {
       ? 'image/webp'
       : 'image/jpeg';
   return id(
-    `INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256, status)
-     VALUES ($1, $2, $3, $4, 'draft') RETURNING id`,
+    HAS_DISPLAY
+      ? `INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256, status, display_status, display_note, display_reason)
+         VALUES ($1, $2, $3, $4, 'draft', 'not_displayed', 'source unknown, pending owner confirmation', 'source unknown, pending owner confirmation') RETURNING id`
+      : `INSERT INTO media_assets (storage_key, mime_type, byte_size, checksum_sha256, status)
+         VALUES ($1, $2, $3, $4, 'draft') RETURNING id`,
     [key, mime, statSync(abs).size, sha],
-  );
-}
-
-/* A media row cannot be published before its licence is approved, and the licence
-   points back at the asset as its evidence. So the asset is created as a draft,
-   the licence is approved against it, and only then is the asset published. */
-async function publishAsset(mediaId, licenceId) {
-  await client.query(
-    `UPDATE media_assets SET license_id = $2, status = 'published', updated_at = now()
-     WHERE id = $1`,
-    [mediaId, licenceId],
   );
 }
 
 async function projectLicence(mediaId, record) {
   const sourceName = `catalogue:${record.id}`;
   const existing = await client.query(
-    `SELECT id FROM asset_licenses WHERE source_name = $1 AND license_type = 'project_generated' LIMIT 1`,
-    [sourceName],
+    `SELECT id FROM asset_licenses WHERE source_name = $1 AND license_type = 'project_generated'
+       AND evidence_media_asset_id = $2 LIMIT 1`,
+    [sourceName, mediaId],
   );
   if (existing.rows[0]) return existing.rows[0].id;
   return id(
     `INSERT INTO asset_licenses
        (license_type, source_url, source_name, commercial_use_allowed, modification_allowed,
-        attribution_required, verification_status, verified_by, verified_at,
-        evidence_media_asset_id, notes)
+        attribution_required, verification_status, evidence_media_asset_id, notes)
      VALUES ('project_generated', 'repo:docs/licenses/images.json', $1, true, true, false,
-             'verified', $2, now(), $3, $4) RETURNING id`,
+             'unverified', $2, $3) RETURNING id`,
     [
       sourceName,
-      verifierId,
       mediaId,
       `Illustrative image, not a photograph of the physical car. Evidence: docs/licenses/${record.table} asset ${record.id}${record.kind ? ` (kind ${record.kind})` : ''}. Supplied for this project; no third-party rights. The page must label it illustrative.`,
     ],
-  );
-}
-
-async function vehicleImage(productionYearId, trimId, mediaId, licenceId) {
-  const existing = await client.query(
-    'SELECT id FROM vehicle_images WHERE production_year_id = $1 AND media_asset_id = $2 LIMIT 1',
-    [productionYearId, mediaId],
-  );
-  if (existing.rows[0]) return existing.rows[0].id;
-  return id(
-    `INSERT INTO vehicle_images
-       (production_year_id, trim_id, media_asset_id, view_type, is_primary, license_id, status)
-     VALUES ($1, $2, $3, 'exterior', true, $4, 'published') RETURNING id`,
-    [productionYearId, trimId, mediaId, licenceId],
   );
 }
 
@@ -379,17 +445,16 @@ function priceOf(r) {
 /* A record the database refuses is listed with the database's own words, never
    dropped quietly: the review report shows what did not land and why. */
 const refused = [];
-verifierId = await resolveVerifier();
-if (!verifierId) {
-  console.log(
-    'no LICENCE_VERIFIER_EMAIL resolved: pictures are left unlinked and the run lists why',
-  );
-}
 for (const r of rows) {
   try {
     const mf = await manufacturer(r.make);
     const br = await brand(r.make, mf);
-    const md = await model(br, r.model, r.body_type_canonical ?? r.body_type ?? null);
+    const md = await model(
+      br,
+      r.model,
+      r.body_type_canonical ?? r.body_type ?? null,
+      r.segment ?? null,
+    );
     const gen = await generation(
       md,
       shortCode(`gen-${r.model}-${r.year ?? 'unknown'}`, 30),
@@ -422,22 +487,18 @@ for (const r of rows) {
           file: file.rel,
           reason: `licence record kind ${record.kind}`,
         });
-      } else if (!verifierId) {
-        imageUnclear.push({
-          id: r.id,
-          file: file.rel,
-          reason: 'LICENCE_VERIFIER_EMAIL did not resolve to an account, so nothing was approved',
-        });
       } else {
+        await client.query('BEGIN');
         try {
           const mediaId = await mediaAsset(file.rel);
-          const licenceId = await projectLicence(mediaId, record);
-          await publishAsset(mediaId, licenceId);
-          await vehicleImage(py, tr, mediaId, licenceId);
-          imageLinked.push(r.id);
+          await projectLicence(mediaId, record);
+          await client.query('COMMIT');
+          imageStaged.push({ id: r.id, file: file.rel });
         } catch (e) {
-          /* A picture that cannot be licensed never costs the car its row. */
-          imageUnclear.push({ id: r.id, file: file.rel, reason: e.message.split('\n')[0] });
+          await client.query('ROLLBACK');
+          const reason = e.message.split('\n')[0];
+          imageUnclear.push({ id: r.id, file: file.rel, reason });
+          console.warn('IMAGE NOT STAGED', r.id, reason);
         }
       }
     }
@@ -468,14 +529,21 @@ const report = {
      model year. */
   imported_without_model_year: withoutYear.length,
   price_not_stored: priceDropped,
-  images_linked: imageLinked.length,
+  images_linked: 0,
+  images_display_status: HAS_DISPLAY
+    ? 'not_displayed'
+    : 'no display_status column (schema before 0019)',
+  images_staged_for_review: imageStaged,
+  image_approval: 'Not attempted: the import has no reviewed confidence score.',
   images_placeholder: imagePlaceholder.length,
   images_unclear: imageUnclear,
-  licence_verifier_email: process.env.LICENCE_VERIFIER_EMAIL ?? null,
   refused,
   database: totals.rows[0],
 };
 writeFileSync('/tmp/import-report.json', JSON.stringify(report, null, 1));
+console.warn(
+  `No reviewed licence confidence supplied by the catalogue: no approvals or image publications attempted; ${imageStaged.length} image(s) staged or already recorded.`,
+);
 console.log(JSON.stringify(report.database));
 console.log(
   `imported ${report.imported} of ${report.eligible} eligible; ${withoutYear.length} of them state no model year (NULL)`,

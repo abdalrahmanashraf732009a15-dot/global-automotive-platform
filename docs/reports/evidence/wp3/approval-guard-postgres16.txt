@@ -1,0 +1,46 @@
+16.16 (Ubuntu 16.16-1.pgdg22.04+1)
+
+Disposable reviewer fixture; all writes are rolled back.
+BEGIN
+INSERT 0 1
+CASE confidence 89 (expect 23514)
+SAVEPOINT
+ERROR:  23514: Cannot mark as verified: confidence must be an integer from 90 to 100 (got 89)
+CONTEXT:  PL/pgSQL function fn_approve_verified(text,uuid,integer,uuid,text) line 6 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3913
+ROLLBACK
+CASE confidence NULL (expect 23514)
+SAVEPOINT
+ERROR:  23514: Cannot mark as verified: confidence must be an integer from 90 to 100 (got <NULL>)
+CONTEXT:  PL/pgSQL function fn_approve_verified(text,uuid,integer,uuid,text) line 6 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3913
+ROLLBACK
+CASE direct UPDATE despite caller confidence 100 (expect 42501)
+SAVEPOINT
+SET
+ERROR:  42501: Use fn_approve_verified to mark a row verified or change its verification attribution
+CONTEXT:  PL/pgSQL function public.vdv_require_approval() line 28 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3913
+ROLLBACK
+CASE direct verified INSERT (expect 42501)
+SAVEPOINT
+ERROR:  42501: Use fn_approve_verified to mark a row verified or change its verification attribution
+CONTEXT:  PL/pgSQL function public.vdv_require_approval() line 28 at RAISE
+LOCATION:  exec_stmt_raise, pl_exec.c:3913
+ROLLBACK
+CASE confidence 90 (expect success with attributed audit)
+ fn_approve_verified
+---------------------
+
+(1 row)
+
+ verification_status | attributed | confidence_level | reviewer_matches |     reason
+---------------------+------------+------------------+------------------+----------------
+ verified            | t          |               90 | t                | review fixture
+(1 row)
+
+ROLLBACK
+ audit_rows_after_rollback
+---------------------------
+                         0
+(1 row)

@@ -1,0 +1,11 @@
+image: 2294a0c71ffa4af89c304c6000fdff3e
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'Ory)'
+attempt region=full scale=1.00 psm=6 -> '=\nOND\na ]'
+attempt region=bottom-band scale=1.00 psm=11 -> '2\n\nor'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'pe a UO\nSL PKC uss a'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'n — = | ='
+joined ocr text: 'Ory) =\nOND\na ] 2\n\nor pe a UO\nSL PKC uss a n — = | ='
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 50.22 of 255

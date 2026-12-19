@@ -1,0 +1,11 @@
+image: a322bbc8904c4717b6c04224b88647db
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'ry\n\nea.\n\nI'
+attempt region=full scale=1.00 psm=6 -> '=\n7 \\\nam ='
+attempt region=bottom-band scale=1.00 psm=11 -> 'vil:\n\na'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '&\n-\n~'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'ry\n\nea.\n\nI =\n7 \\\nam = vil:\n\na &\n-\n~'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 1.69)

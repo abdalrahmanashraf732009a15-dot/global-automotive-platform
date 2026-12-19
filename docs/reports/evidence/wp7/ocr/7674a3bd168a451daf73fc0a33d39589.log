@@ -1,0 +1,11 @@
+image: 7674a3bd168a451daf73fc0a33d39589
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'C7)\n\nMI\n\n—\n\nW\n\nSS'
+attempt region=full scale=1.00 psm=6 -> "oe ane\n=—— << i\n<I 2a ' A ‘\niS — ba aN 2 v\n— ih a"
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '=='
+joined ocr text: "C7)\n\nMI\n\n—\n\nW\n\nSS oe ane\n=—— << i\n<I 2a ' A ‘\niS — ba aN 2 v\n— ih a =="
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 5.79)

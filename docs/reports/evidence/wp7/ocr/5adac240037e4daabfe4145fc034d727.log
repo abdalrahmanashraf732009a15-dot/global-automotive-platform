@@ -1,0 +1,11 @@
+image: 5adac240037e4daabfe4145fc034d727
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '2\n\nHUMSTERSD'
+attempt region=full scale=1.00 psm=6 -> '/ )\nx 4'
+attempt region=bottom-band scale=1.00 psm=11 -> '®\n\nHUMSTERSD'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '2\n\nHUMSTERSD / )\nx 4 ®\n\nHUMSTERSD'
+plate rule: 'HUMSTER'
+verdict: rejected:watermark
+notes: watermark 'HUMSTER' detected

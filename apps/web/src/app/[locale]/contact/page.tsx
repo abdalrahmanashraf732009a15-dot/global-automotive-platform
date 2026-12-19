@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { ContentPage } from '@/components/ContentPage';
+import { ContactForm } from './ContactForm';
 
-/* The one real, public contact route the project has today. It is read from the
- * environment so a future support channel can replace it without editing copy. */
+/* The one real, public contact route the project has today. The tracker address is
+ * read from the environment so a future support channel can replace it without
+ * editing copy; the form above it writes to the API's contact_messages table. */
 const ISSUES_URL =
   process.env.NEXT_PUBLIC_ISSUES_URL ??
   'https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/issues';
@@ -28,11 +30,16 @@ export default async function Contact({ params }: { params: Promise<{ locale: st
       lead={t('lead' as never)}
       sections={t.raw('sections' as never) as { h: string; p: string }[]}
     >
-      <p>
-        <a className="btn primary" href={ISSUES_URL} rel="noreferrer noopener" target="_blank">
-          GitHub Issues
-        </a>
-      </p>
+      <section>
+        <h2>{t('form.h' as never)}</h2>
+        <p>{t('form.lede' as never)}</p>
+        <ContactForm />
+        <p>
+          <a className="btn primary" href={ISSUES_URL} rel="noreferrer noopener" target="_blank">
+            {t('issues' as never)}
+          </a>
+        </p>
+      </section>
     </ContentPage>
   );
 }

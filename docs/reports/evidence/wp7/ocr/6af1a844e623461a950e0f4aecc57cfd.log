@@ -1,0 +1,11 @@
+image: 6af1a844e623461a950e0f4aecc57cfd
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'aah,\n\n"|\n\n—— A'
+attempt region=full scale=1.00 psm=6 -> 'Sie\nFo'
+attempt region=bottom-band scale=1.00 psm=11 -> 'ia'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '© an —'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'BA'
+joined ocr text: 'aah,\n\n"|\n\n—— A Sie\nFo ia © an — BA'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 2.4)

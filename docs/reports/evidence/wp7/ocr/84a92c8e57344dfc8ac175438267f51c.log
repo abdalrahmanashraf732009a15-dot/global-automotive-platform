@@ -1,0 +1,11 @@
+image: 84a92c8e57344dfc8ac175438267f51c
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'PM\n\nal\n\nON\n\n————___\n\ni\n\na\n\n~«é\n\nq\n\nee\n\n—\n\na——'
+attempt region=full scale=1.00 psm=6 -> '7 Sa BZ y TA | ”\ny | - |\nne ——— a " / 7\n\\ rm —— ail ! y\nee | J'
+attempt region=bottom-band scale=1.00 psm=11 -> '=\n\n~~\n\nos\n\nx\n\naa'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'PM\n\nal\n\nON\n\n————___\n\ni\n\na\n\n~«é\n\nq\n\nee\n\n—\n\na—— 7 Sa BZ y TA | ”\ny | - |\nne ——— a " / 7\n\\ rm —— ail ! y\nee | J =\n\n~~\n\nos\n\nx\n\naa'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

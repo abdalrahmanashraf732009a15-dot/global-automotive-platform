@@ -1,0 +1,11 @@
+image: 30b7566b8752430a97c770df0744f82c
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '\\\\\n\n\\P\n\nsake" 3EE..\n\nay\n\nee\n\nor |\n\n='
+attempt region=full scale=1.00 psm=6 -> 'fx\n2\n: eo alP\n='
+attempt region=bottom-band scale=1.00 psm=11 -> '—\n\n='
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'oO'
+joined ocr text: '\\\\\n\n\\P\n\nsake" 3EE..\n\nay\n\nee\n\nor |\n\n= fx\n2\n: eo alP\n= —\n\n= oO'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 2.88)

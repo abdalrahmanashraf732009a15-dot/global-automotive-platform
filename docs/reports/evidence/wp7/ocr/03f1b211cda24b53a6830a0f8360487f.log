@@ -1,0 +1,11 @@
+image: 03f1b211cda24b53a6830a0f8360487f
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'i oD\n\n[0 oD\n\nHUMSTER3D)\n\nSHUMSTERSD,'
+attempt region=full scale=1.00 psm=6 -> 'dh cai\nf ‘\n( \\\no a - S )\noe 9 ‘a a\n(om mmm UNSTERSD 1'
+attempt region=bottom-band scale=1.00 psm=11 -> '( @\n\nHUMSTER3D)\n\nSHUMSTER3D}'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'b °\n- Baa'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'i oD\n\n[0 oD\n\nHUMSTER3D)\n\nSHUMSTERSD, dh cai\nf ‘\n( \\\no a - S )\noe 9 ‘a a\n(om mmm UNSTERSD 1 ( @\n\nHUMSTER3D)\n\nSHUMSTER3D} b °\n- Baa'
+plate rule: 'HUMSTER3D'
+verdict: rejected:watermark
+notes: watermark 'HUMSTER3D' detected

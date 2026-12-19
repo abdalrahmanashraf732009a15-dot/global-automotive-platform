@@ -1,0 +1,11 @@
+image: 29fda3f5f21044bd8805f2891a98d875
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'oom=J\n\nNN\n\ni\n\n44\n\nfe\n\n\\\n\n4 |\n\na\n\n=|\n\nSEE, _'
+attempt region=full scale=1.00 psm=6 -> '- cite / le\nOP ga t\nSine, : is\nwees Y :\nSe | : /| IS \\Z\nSey E—\\ [7 P\nana q ('
+attempt region=bottom-band scale=1.00 psm=11 -> '{7\n\n7;\n\nates\n\nwey C—)|\n\nSSE, _'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'Ce\nBN —_—~\nVi ent)\ngt \\ ~_\nBe'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'oom=J\n\nNN\n\ni\n\n44\n\nfe\n\n\\\n\n4 |\n\na\n\n=|\n\nSEE, _ - cite / le\nOP ga t\nSine, : is\nwees Y :\nSe | : /| IS \\Z\nSey E—\\ [7 P\nana q ( {7\n\n7;\n\nates\n\nwey C—)|\n\nSSE, _ Ce\nBN —_—~\nVi ent)\ngt \\ ~_\nBe'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 0.89)

@@ -121,6 +121,14 @@ jobs:
       # what ships. An empty published catalogue fails here.
       - name: The published catalogue and the provider catalogue both obey their rules
         run: pnpm validate:models
+      # The published catalogue is built from the measurement (catalogue-manifest.json) and the
+      # publish list, and from nothing else. This fails when either source and the committed
+      # catalogue-3d.json disagree, so the number the site shows cannot drift away from the
+      # files the review reads. It writes nothing: --check compares and exits 1 on a difference.
+      # The studio manifest has its own guard in the lint job above, which regenerates it and
+      # fails on any diff; this script deliberately does not write it (one writer per file).
+      - name: The published catalogue still equals its sources (measurement + publish list)
+        run: node scripts/models/build-catalogue-3d.mjs --check
 
       - name: The parts pipeline's own tests
         run: pnpm test:parts

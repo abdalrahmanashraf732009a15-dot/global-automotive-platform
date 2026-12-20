@@ -185,7 +185,7 @@ export async function upsertModel(
   if (inserted.rows[0]) {
     return [inserted.rows[0].id as string, true];
   }
-  const existing = await db.query(
+  const existing = await db.query<{ id: string }>(
     'SELECT id FROM vehicle_models WHERE brand_id = $1 AND (slug = $2 OR name = $3) LIMIT 1',
     [brandId, slug, name],
   );

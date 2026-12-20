@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
 import type { CatalogueItem } from '@/lib/catalogue-item';
+import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
 
 /**
  * One car in a grid, as the catalogue draws it.
@@ -27,6 +28,15 @@ export function VehicleCard({
 }) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
+  /* The card prints the site's word for the body style, not the record's own value
+     (import fix §4); a Latin acronym is isolated so an Arabic paragraph keeps it
+     left-to-right. */
+  /* The label is a message key (or fixed text for SUV or for a value nobody approved); the
+     card resolves it with the `ui` translator it already holds, so the label module imports
+     no catalogue. */
+  const body = resolveSpecLabel(specLabel('body', v.bodyStyle, locale === 'ar' ? 'ar' : 'en'), ui);
+  const bodyText = body?.text ?? null;
+  const bodyLtr = body?.ltr === true;
   return (
     <li className="vehcard">
       <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
@@ -41,7 +51,7 @@ export function VehicleCard({
         />
       </Link>
       {v.illustrative ? <p className="vc-illustrative">{ui('illustrative')}</p> : null}
-      {v.bodyStyle ? (
+      {bodyText ? (
         <p className="vc-strip">
           <svg
             className="vc-strip-icon"
@@ -60,7 +70,7 @@ export function VehicleCard({
               strokeLinejoin="round"
             />
           </svg>
-          <span>{v.bodyStyle}</span>
+          <span>{bodyLtr ? `\u2066${bodyText}\u2069` : bodyText}</span>
         </p>
       ) : null}
       <div className="vehcard-body">

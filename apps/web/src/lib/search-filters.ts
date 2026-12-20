@@ -88,8 +88,11 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
      what it always was, every brand's model with that slug. */
   const rawModel = text(raw.model, 140).toLowerCase();
   const pair = rawModel.includes(':') ? rawModel.split(':') : null;
-  const pairMake = pair && SLUG.test(pair[0]) ? pair[0] : '';
+  /* `duster:` and `duster:nonsense` carry no model, so the pair is dropped rather than
+     read as a brand named "duster". A brand in the pair that is not a slug is dropped
+     too, and the model stays: it is still a lawful cross-brand filter. */
   const pairModel = pair ? (SLUG.test(pair[1] ?? '') ? pair[1] : '') : '';
+  const pairMake = pair && pairModel && SLUG.test(pair[0]) ? pair[0] : '';
   return {
     q: text(raw.q, MAX_QUERY),
     make: slug(raw.make) || pairMake,

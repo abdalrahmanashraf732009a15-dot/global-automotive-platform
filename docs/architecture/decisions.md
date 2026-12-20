@@ -105,6 +105,19 @@ Not audited, and not claimed to be: the mobile clients, any external consumer of
 `modelSlug` field, and the generated `db-types.ts` (types carry no uniqueness). A consumer that keys a
 cache or a link on `modelSlug` alone is now ambiguous, and that would have to be found where it lives.
 
+Two different collisions are in this work and they must not be read as one. The four
+NULL-name trims (D14, §5) are a lookup and a constraint on `trims`: `NULL = NULL` is never
+true, so every import added another unnamed trim — measured, trims 115 with 8 NULL names
+before, 111 with 4 after. The Duster and Leon rows (§6) are model identity across brands —
+measured, 105 model rows with one Duster (Renault) before, 107 with two Dusters and two
+Leons after. Fixing the trims does not fix the models and the reverse is also true; the
+integration branch carries both.
+
+`data-dictionary.md` was patched by hand, not regenerated: the repository has no generator
+for it, and the file says it was read out of a PostgreSQL 16.16 database up to migration
+`0014`. Only the `vehicle_models` block was corrected for 0046. Regenerating the rest is a
+separate job, and until it is done the file describes an older schema than the chain.
+
 The four rows the live catalogue already mis-filed (MG Cyberster, Renault Duster, Renault Megane,
 Renault Taliant, and the Duster/Leon pairs) are not fixed by the migration. Re-running the importer
 after 0046 creates the Dacia and Cupra models, but the existing configurations stay attached to the

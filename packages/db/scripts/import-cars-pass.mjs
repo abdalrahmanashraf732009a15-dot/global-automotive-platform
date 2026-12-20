@@ -17,6 +17,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import pg from 'pg';
+import { upsertTrim } from './lib/import-identity.mjs';
 
 const FILE = process.argv[2] ?? 'apps/web/src/data/cars-pass.json';
 const url = process.env.DATABASE_URL;
@@ -111,17 +112,6 @@ async function productionYear(generationId, marketId, year) {
     'INSERT INTO production_years (generation_id, market_id, model_year) VALUES ($1, $2, $3) RETURNING id',
     [generationId, marketId, year],
   );
-}
-async function trim(productionYearId, name) {
-  const existing = await client.query(
-    'SELECT id FROM trims WHERE production_year_id = $1 AND name = $2 LIMIT 1',
-    [productionYearId, name],
-  );
-  if (existing.rows[0]) return existing.rows[0].id;
-  return id('INSERT INTO trims (production_year_id, name) VALUES ($1, $2) RETURNING id', [
-    productionYearId,
-    name,
-  ]);
 }
 /* Codes are short columns: engine_code and transmissions.code are varchar(40),
    generations.code varchar(40), drivetrains.code varchar(10). A readable stem
@@ -462,7 +452,8 @@ for (const r of rows) {
     );
     const mk = await market(r.market, r.market);
     const py = await productionYear(gen, mk, r.year ?? null);
-    const tr = await trim(py, r.trim);
+    /* name may be NULL: the lookup matches NULL and a lost race is retried (import fix §5). */
+    const tr = await upsertTrim(client, py, r.trim ?? null);
     const en = await engine(r);
     const ec = await engineConfig(en, r);
     const tx = await transmission(r);

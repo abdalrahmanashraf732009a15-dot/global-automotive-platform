@@ -68,19 +68,31 @@ test('the heading keeps the name in a bdi and the year in its own car-year span'
 test('a real space character sits between the name and the year', () => {
   const heading = page.slice(page.indexOf('<h1>'), page.indexOf('</h1>'));
   /* JSX drops whitespace that spans lines, so the space has to be explicit. */
-  assert.ok(/<\/bdi>\{' '\}/.test(heading), `no explicit space after the bdi:\n${heading}`);
-  assert.ok(
-    !/<\/bdi>\s*\n\s*\{car\.year \?/.test(heading),
-    'the space is not left to the formatter',
-  );
+  assert.ok(/\{' '\}/.test(heading), `no explicit space in the heading:\n${heading}`);
+  assert.equal(heading.split("{' '}").length - 1, 1, 'exactly one space, not two');
 });
 
-test('the year keeps the design styling, unchanged', () => {
-  const rule = css.slice(css.indexOf('.car-year {'), css.indexOf('.car-year {') + 200);
+test('a car with no year emits no space and no year element', () => {
+  const heading = page.slice(page.indexOf('<h1>'), page.indexOf('</h1>'));
+  /* The space and the span both live inside the year branch, so a null year leaves
+     the heading as the name alone — no stray space at the end of the line. */
+  const branch = /\{car\.year \? \(([\s\S]*?)\) : null\}/.exec(heading);
+  assert.ok(branch, `the year is not behind a condition:\n${heading}`);
+  assert.ok(branch![1]!.includes("{' '}"), 'the space is not inside the year branch');
+  assert.ok(branch![1]!.includes('className="car-year"'), 'the span is not inside the year branch');
+  const outside = heading.replace(branch![0], '');
+  assert.ok(!outside.includes("{' '}"), 'a space is left outside the year branch');
+});
+
+test('the year keeps the design colour and weight, and carries no margin of its own', () => {
+  const start = css.indexOf('.car-year {');
+  const rule = css.slice(start, css.indexOf('}', start) + 1);
   assert.ok(rule.startsWith('.car-year {'), 'the .car-year rule is still in the stylesheet');
-  assert.ok(/margin-inline-start: 8px;/.test(rule), rule);
   assert.ok(/color: var\(--gap-fg-dim\);/.test(rule), rule);
   assert.ok(/font-weight: 600;/.test(rule), rule);
+  /* The space is a text character, not spacing: no margin, padding or gap. */
+  assert.ok(!/margin/.test(rule), `the rule still carries spacing: ${rule}`);
+  assert.ok(!/padding/.test(rule), `the rule still carries spacing: ${rule}`);
 });
 
 test('the heading adds no spacing of its own', () => {

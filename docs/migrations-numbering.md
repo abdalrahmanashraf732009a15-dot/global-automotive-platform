@@ -44,6 +44,7 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0042   | 068 §4 / #242 | asset_licenses.license_scope: the 2D/3D licence split | in use (`0042_licence_scope.sql`, order 068) |
 | 0043   | —             | verified-row edit demotes the row | held elsewhere (`0043_verified_row_edit_demotes.sql`, commit d9ab8a43, not on main) |
 | 0044   | 079           | one unnamed trim per production year | in use (`0044_trim_null_uniqueness.sql`, import fix §5) |
+| 0045   | 079           | a configuration knows its source record | in use (`0045_vehicle_config_source_identity.sql`, import fix §7) |
 
 In one line, as the orders state it:
 
@@ -74,10 +75,12 @@ free above them and `0038` stays reserved and unused. The file is `0041_vehicle_
 `0028` is WP44's: order 056 assigned it to the parts and fitment provenance work, rule 16 keeps it
 off every branch but WP44's, and it is the number `0028_parts_expansion.sql` carries.
 
-`0043` and `0044`: `0043_verified_row_edit_demotes.sql` exists in history (commit `d9ab8a43`) and is
-not on `main`; rule 5 keeps the number with the work that created it, so it is not free. `0044` is
-therefore the next number, taken by the import fix for §5 (one unnamed trim per production year).
-It is one migration with a tested rollback and no data rewrite.
+`0043`, `0044`, `0045`, `0046`: `0043_verified_row_edit_demotes.sql` exists in history (commit
+`d9ab8a43`) and is not on `main`, so rule 5 keeps the number with that work. `0044` is the import fix
+for §5 (one unnamed trim per production year), `0045` the fix for §7 (a configuration knows its source
+record) and `0046` the fix for §6 (a model slug is unique inside its brand). They are separate
+migrations on separate branches and now stack in that order on the integration branch; each keeps its
+number, so the register reads the same whichever branch is reviewed first.
 
 `0040` is WP45b's: the Arabic city on `service_centers`, in its own column because the one
 `city` column holds the page's own wording and an Arabic name there would either break that rule

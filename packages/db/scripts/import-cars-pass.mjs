@@ -43,6 +43,11 @@ const withoutYear = rows.filter((c) => typeof c.year !== 'number');
 const client = new pg.Client({ connectionString: url });
 await client.connect();
 
+/* One transaction for the whole run (import fix §7): a record the database refuses
+   rolls the run back instead of leaving half a catalogue behind. The image staging
+   below uses a savepoint inside it, never its own BEGIN. */
+await client.query('BEGIN');
+
 const id = async (sql, params) => (await client.query(sql, params)).rows[0].id;
 
 async function manufacturer(name) {
@@ -237,11 +242,29 @@ async function figureSource(r) {
   );
 }
 
+/* The catalogue this importer writes, half of the record identity (0045). */
+const SOURCE_SYSTEM = 'cars-pass';
+
 /* A configuration that is already there is reused, so a second run over the same
-   database changes nothing instead of failing on uq_vehicle_config. */
+   database changes nothing instead of failing on uq_vehicle_config.
+
+   Identity first (import fix §7): the source record id says whether this exact record
+   already landed, and it is the only answer that does not depend on re-deriving the
+   whole structure. The structural lookup stays as the second step, for rows imported
+   before 0045 (they carry no record id) — such a row is adopted by the record that
+   matches it, once. A record that matches a row another record already owns is
+   reported as duplicate_structure and not inserted. */
 async function configuration(tr, ec, tx, dt, r) {
-  const existing = await client.query(
+  const byRecord = await client.query(
     `SELECT id FROM vehicle_configurations
+      WHERE source_system = $1 AND source_record_id = $2 LIMIT 1`,
+    [SOURCE_SYSTEM, r.id],
+  );
+  if (byRecord.rows[0]) {
+    return { id: byRecord.rows[0].id, created: false, matched: 'source_record' };
+  }
+  const existing = await client.query(
+    `SELECT id, source_system, source_record_id FROM vehicle_configurations
      WHERE trim_id = $1 AND engine_configuration_id = $2 AND transmission_id = $3 AND drivetrain_id = $4
      LIMIT 1`,
     [tr, ec, tx, dt],
@@ -251,6 +274,23 @@ async function configuration(tr, ec, tx, dt, r) {
   const doors = r.doors ?? null;
   const topSpeed = r.top_speed_kmh ?? null;
   if (existing.rows[0]) {
+    const owner = existing.rows[0].source_record_id;
+    if (owner && owner !== r.id) {
+      /* Two records, one structural row: the first record keeps it. */
+      duplicateStructure.push({
+        record: r.id,
+        row: existing.rows[0].id,
+        owned_by: `${existing.rows[0].source_system}:${owner}`,
+      });
+      return { id: existing.rows[0].id, created: false, matched: 'duplicate_structure' };
+    }
+    /* A row imported before 0045 has no record id: this record adopts it. */
+    await client.query(
+      `UPDATE vehicle_configurations
+          SET source_system = $2, source_record_id = $3
+        WHERE id = $1 AND source_record_id IS NULL`,
+      [existing.rows[0].id, SOURCE_SYSTEM, r.id],
+    );
     /* A re-run fills a figure the row is missing and never overwrites one it has,
        so importing twice cannot change a value someone has since checked. */
     if (seats != null || doors != null || topSpeed != null) {
@@ -263,15 +303,15 @@ async function configuration(tr, ec, tx, dt, r) {
         [existing.rows[0].id, seats, doors, topSpeed],
       );
     }
-    return { id: existing.rows[0].id, created: false };
+    return { id: existing.rows[0].id, created: false, matched: 'structure' };
   }
   const sourceId = await figureSource(r);
   const row = await client.query(
     `INSERT INTO vehicle_configurations
        (trim_id, engine_configuration_id, transmission_id, drivetrain_id,
         price_amount, price_currency, price_type, acceleration_0_100_s,
-        seats, doors, top_speed_kmh, source_id)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING id`,
+        seats, doors, top_speed_kmh, source_id, source_system, source_record_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING id`,
     [
       tr,
       ec,
@@ -285,9 +325,11 @@ async function configuration(tr, ec, tx, dt, r) {
       doors,
       topSpeed,
       sourceId,
+      SOURCE_SYSTEM,
+      r.id,
     ],
   );
-  return { id: row.rows[0].id, created: true };
+  return { id: row.rows[0].id, created: true, matched: 'inserted' };
 }
 
 /* ------------------------------------------------------------------------- */
@@ -435,6 +477,8 @@ function priceOf(r) {
 /* A record the database refuses is listed with the database's own words, never
    dropped quietly: the review report shows what did not land and why. */
 const refused = [];
+const duplicateStructure = [];
+let aborted = null;
 for (const r of rows) {
   try {
     const mf = await manufacturer(r.make);
@@ -479,14 +523,14 @@ for (const r of rows) {
           reason: `licence record kind ${record.kind}`,
         });
       } else {
-        await client.query('BEGIN');
+        await client.query('SAVEPOINT image_stage');
         try {
           const mediaId = await mediaAsset(file.rel);
           await projectLicence(mediaId, record);
-          await client.query('COMMIT');
+          await client.query('RELEASE SAVEPOINT image_stage');
           imageStaged.push({ id: r.id, file: file.rel });
         } catch (e) {
-          await client.query('ROLLBACK');
+          await client.query('ROLLBACK TO SAVEPOINT image_stage');
           const reason = e.message.split('\n')[0];
           imageUnclear.push({ id: r.id, file: file.rel, reason });
           console.warn('IMAGE NOT STAGED', r.id, reason);
@@ -495,11 +539,27 @@ for (const r of rows) {
     }
     imported.push(r.id);
   } catch (e) {
-    refused.push({ id: r.id, reason: e.message.split('\n')[0] });
-    console.error('FAILED', r.id, e.message.split('\n')[0]);
+    const reason = e.message.split('\n')[0];
+    refused.push({ id: r.id, reason });
+    console.error('FAILED', r.id, reason);
+    /* One refused record rolls the whole import back (import fix §7): a half-written
+       catalogue is worse than no import, because nothing says which half. */
+    aborted = { id: r.id, reason };
+    break;
   }
 }
 
+if (aborted) {
+  await client.query('ROLLBACK');
+  console.error(`import rolled back at record ${aborted.id}: ${aborted.reason}`);
+  /* A rolled-back import is a failed import: the exit code says so. */
+  process.exitCode = 1;
+} else {
+  await client.query('COMMIT');
+}
+
+/* Read after the commit or the rollback, so the numbers describe the database the run
+   left behind: zero when it rolled back. */
 const totals = await client.query(
   `SELECT (SELECT count(*) FROM vehicle_configurations)::int AS configs,
           (SELECT count(*) FROM vehicle_configurations WHERE price_amount IS NOT NULL)::int AS priced,
@@ -529,6 +589,10 @@ const report = {
   images_placeholder: imagePlaceholder.length,
   images_unclear: imageUnclear,
   refused,
+  rolled_back: aborted !== null,
+  rolled_back_at: aborted,
+  duplicate_structure: duplicateStructure,
+  source_identity: { source_system: SOURCE_SYSTEM, records_with_identity: imported.length - duplicateStructure.length },
   database: totals.rows[0],
 };
 writeFileSync('/tmp/import-report.json', JSON.stringify(report, null, 1));

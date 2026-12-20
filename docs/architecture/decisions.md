@@ -74,6 +74,7 @@ open: the list is in [../legal/README.md](../legal/README.md) §"What has to hap
 is published", and the two facts that block publication first are the missing private contact
 address and the retention periods only the owner can state.
 
+
 ## D14 in detail, because a unique index does not cover a NULL
 
 `uq_trim_name` is `(production_year_id, name)` and a unique index does not treat two NULLs as equal,
@@ -85,6 +86,13 @@ plus a retry on unique_violation) is a separate change, because a rule enforced 
 SQL is not a rule. The migration refuses to apply over existing duplicates instead of choosing which
 row to keep: merging two trims is a data decision, and their configurations, images and parts hang
 off them.
+
+## What this log does not cover
+
+- Product and design decisions (homepage bands, fonts, colours, Arabic copy) — those live in the
+  design decision records, not here.
+- Anything the owner has not decided. A decision that needs him is an open question, not a row in
+  this table, and the placeholders in the docs above say so instead of guessing.
 
 ## What this log does not cover
 

@@ -16,7 +16,8 @@ const here = (p) => fileURLToPath(new URL(p, import.meta.url));
 const css = readFileSync(here('../src/app/globals.css'), 'utf8');
 
 const suv = specLabel('body', 'suv', 'ar');
-const gearbox = specLabel('transmission', '7 gears, automatic transmission DSG', 'ar');
+const gearboxRaw = '7 gears, automatic transmission DSG';
+const gearbox = specLabel('transmission', gearboxRaw, 'ar');
 const drive = specLabel('drive', 'Front wheel drive', 'ar');
 const mpv = specLabel('body', 'mpv', 'ar');
 const estate = specLabel('body', 'estate', 'ar');
@@ -79,12 +80,18 @@ if (!(s !== null && u !== null && v !== null && s < u && u < v)) {
   problems.push(`SUV letters are not in order (S=${s}, U=${u}, V=${v})`);
 }
 
-const seven = x(gearChars, '7');
-const firstArabic = gearChars.find((c) => /[\u0621-\u064A]/.test(c.ch));
-const lastArabic = [...gearChars].reverse().find((c) => /[\u0621-\u064A]/.test(c.ch));
-if (seven === null || !firstArabic || !lastArabic) problems.push('the gearbox label lost a part');
-else if (!(seven < firstArabic.x && seven > lastArabic.x)) {
-  problems.push(`the digit sits outside the Arabic run (7=${seven}, first=${firstArabic.x}, last=${lastArabic.x})`);
+/* The gearbox is free text: it must come out exactly as the record states it, and it
+   must read left-to-right inside the Arabic page. */
+const visible = (chars) => chars.filter((c) => c.ch !== '\u2066' && c.ch !== '\u2069');
+const gearVisible = visible(gearChars);
+const gearText = gearVisible.map((c) => c.ch).join('');
+if (gearText !== gearboxRaw) problems.push(`the gearbox text changed: "${gearText}"`);
+const seven = x(gearVisible, '7');
+const g = x(gearVisible, 'g');
+const lastChar = gearVisible[gearVisible.length - 1];
+if (seven === null || g === null) problems.push('the gearbox text lost a part');
+else if (!(seven < g && g < lastChar.x)) {
+  problems.push(`the gearbox text is not left-to-right (7=${seven}, g=${g}, last=${lastChar.x})`);
 }
 
 console.log(
@@ -109,4 +116,4 @@ if (problems.length) {
   console.error('FAILED: ' + problems.join('; '));
   process.exit(1);
 }
-console.log('OK: SUV keeps its letter order and the gearbox digit sits inside the Arabic run');
+console.log('OK: SUV keeps its letter order and the gearbox text is unchanged and left-to-right');

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { specLabel, transmissionLabel, unlabelled } from '../src/lib/spec-labels.ts';
+import { specLabel, unlabelled } from '../src/lib/spec-labels.ts';
 
 const data = JSON.parse(
   readFileSync(fileURLToPath(new URL('../src/data/cars-pass.json', import.meta.url)), 'utf8'),
@@ -42,19 +42,24 @@ test('fuel and drivetrain print Arabic, never the raw record value', () => {
   assert.equal(specLabel('drive', 'All wheel drive', 'ar')?.text, 'دفع رباعي');
 });
 
-test('a gearbox stated as free text becomes one approved form', () => {
-  assert.equal(transmissionLabel('7 gears, automatic transmission DSG', 'ar').text, 'أوتوماتيك مزدوج 7 سرعات');
-  assert.equal(transmissionLabel('8-speed automatic', 'ar').text, 'أوتوماتيك 8 سرعات');
-  assert.equal(transmissionLabel('6 gears, manual transmission', 'ar').text, 'مانيوال 6 سرعات');
-  assert.equal(transmissionLabel('CVT', 'ar').text, 'CVT');
-  assert.equal(transmissionLabel('7 gears, automatic transmission DSG', 'en').text, '7-speed dual-clutch');
+test('the gearbox is printed exactly as the record states it', () => {
+  const raw = '7 gears, automatic transmission DSG';
+  const label = specLabel('transmission', raw, 'ar');
+  assert.equal(label?.text, raw, 'no translation, no shortening, no added word');
+  assert.equal(label?.ltr, true, 'free text is Latin and must be isolated');
 });
 
-test('a gearbox the parser does not recognise keeps the record words', () => {
-  const raw = 'torque converter, six forward ratios';
-  const label = transmissionLabel(raw, 'ar');
-  assert.equal(label.text, raw);
-  assert.equal(label.ltr, true);
+test('nothing is inferred from the gearbox text: no added "dual", no gear count rewrite', () => {
+  const cases = ['7 gears, automatic transmission DSG', '8-speed automatic', '6 gears, manual transmission', 'CVT', 'e-CVT transaxle, planetary'];
+  for (const raw of cases) {
+    const label = specLabel('transmission', raw, 'ar');
+    assert.equal(label?.text, raw, raw);
+  }
+});
+
+test('a gearbox value that is empty prints nothing rather than a guessed word', () => {
+  assert.equal(specLabel('transmission', null, 'ar'), null);
+  assert.equal(specLabel('transmission', '   ', 'ar'), null);
 });
 
 test('an unknown value is passed through and marked Latin, never invented', () => {

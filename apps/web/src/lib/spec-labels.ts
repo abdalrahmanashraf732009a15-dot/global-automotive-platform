@@ -18,9 +18,14 @@
  *    الأغراض، رودستر، ستيشن، عربة). The one deliberate exception is SUV: the
  *    catalogue's own `ui.body_suv` says «دفع رباعي», which is a drivetrain, not a
  *    body style, and the reviewer's instruction is to print SUV in Latin capitals.
- *  - fuel, drivetrain and gearbox words have no written source in the repository at
- *    b54dcb6f. They are proposals and are listed as such in the change description;
- *    a term nobody has written down is a decision to make, not a label to assume.
+ *  - fuel and drivetrain words have no written source in the repository at b54dcb6f.
+ *    They are proposals and are listed as such in the change description; a term
+ *    nobody has written down is a decision to make, not a label to assume.
+ *  - the gearbox is not translated at all. `transmission` is free text in the record
+ *    ("7 gears, automatic transmission DSG"), so the page prints that text exactly,
+ *    inside an LTR isolation: no translation, no shortening, no inference. Turning it
+ *    into a label means reading `transmission_type`, which is a separate task with
+ *    real data.
  */
 
 export type SpecKind = 'body' | 'fuel' | 'drive' | 'transmission';
@@ -64,40 +69,12 @@ const DRIVE: Record<string, { ar: string; en: string }> = {
 
 const normalise = (raw: string): string => raw.trim().toLowerCase().replace(/\s+/g, ' ');
 
-/**
- * "7 gears, automatic transmission DSG" → "أوتوماتيك 7 سرعات" / "7-speed automatic".
- * A record that states a gearbox this parser does not recognise keeps its own words.
- */
-export function transmissionLabel(raw: string, locale: Locale): SpecLabel {
-  const text = raw.trim();
-  const gears = /\b(\d{1,2})\s*(?:-|\s)?\s*(?:gears?|speed|سرعات)\b/i.exec(text)?.[1] ?? null;
-  const lower = text.toLowerCase();
-  const kind = /e-?cvt|\bcvt\b/.test(lower)
-    ? 'cvt'
-    : /\b(dsg|dct|s-?tronic|dual clutch)\b/.test(lower)
-      ? 'dual'
-      : /\bautomatic\b|\bauto\b|\bat\b/.test(lower)
-        ? 'auto'
-        : /\bmanual\b/.test(lower)
-          ? 'manual'
-          : null;
-
-  if (!kind && !gears) return { text, ltr: /[A-Za-z]/.test(text) };
-
-  if (locale === 'en') {
-    const name = kind === 'cvt' ? 'CVT' : kind === 'dual' ? 'dual-clutch' : kind === 'manual' ? 'manual' : kind === 'auto' ? 'automatic' : 'gearbox';
-    return { text: gears ? `${gears}-speed ${name}` : name, ltr: false };
-  }
-
-  const name = kind === 'cvt' ? 'CVT' : kind === 'dual' ? 'أوتوماتيك مزدوج' : kind === 'manual' ? 'مانيوال' : kind === 'auto' ? 'أوتوماتيك' : 'ناقل';
-  return { text: gears ? `${name} ${gears} سرعات` : name, ltr: kind === 'cvt' };
-}
-
 export function specLabel(kind: SpecKind, raw: string | null | undefined, locale: Locale): SpecLabel | null {
   if (raw == null || raw.trim() === '') return null;
   const key = normalise(raw);
 
-  if (kind === 'transmission') return transmissionLabel(raw, locale);
+  /* Free text from the record: printed as it is, isolated because it is Latin. */
+  if (kind === 'transmission') return { text: raw.trim(), ltr: /[A-Za-z]/.test(raw) };
 
   const table = kind === 'body' ? BODY : kind === 'fuel' ? FUEL : DRIVE;
   const hit = table[key];

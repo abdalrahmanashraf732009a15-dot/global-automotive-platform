@@ -955,7 +955,7 @@
         },
         {
           "h": "Data and sources",
-          "p": "Published specifications and prices come from manufacturer documents with their source cited. Company and brand names belong to their owners and are named for identification only."
+          "p": "Published specifications come from manufacturer documents with their source cited. Company and brand names belong to their owners and are named for identification only."
         },
         {
           "h": "3D models",
@@ -1412,7 +1412,7 @@
   },
   "studioDemo": {
     "example": "Example data",
-    "exampleNote": "Parts, prices and the performance figures on this screen are example data, not a real quote.",
+    "exampleNote": "Parts and the performance figures on this screen are example data, not real figures.",
     "newProject": "New Project",
     "buildLabel": "Build",
     "buildName": "My Aero-GT Custom",

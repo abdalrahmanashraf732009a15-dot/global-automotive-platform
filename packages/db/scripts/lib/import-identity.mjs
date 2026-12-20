@@ -40,8 +40,12 @@ export async function upsertTrim(client, productionYearId, name) {
   try {
     await client.query('SAVEPOINT trim_upsert');
     savepoint = true;
-  } catch {
-    /* Not in a transaction: a savepoint is not allowed and is not needed. */
+  } catch (error) {
+    /* 25P01 = no_active_sql_transaction: there is no transaction to put a savepoint in,
+       which is a lawful way to call this. Any other error is a real failure and is not
+       swallowed: a connection that cannot create a savepoint for another reason would
+       otherwise go on to run an unprotected INSERT. */
+    if (error?.code !== '25P01') throw error;
   }
 
   try {
@@ -53,14 +57,18 @@ export async function upsertTrim(client, productionYearId, name) {
     return rows[0].id;
   } catch (error) {
     const raced = error?.code === '23505';
+    /* Undo whatever the INSERT did to the savepoint first, then release it on every path:
+       a savepoint left open after a rollback stays in the transaction's stack, and the
+       caller's later COMMIT would keep a name nobody will release. */
     if (savepoint) await client.query('ROLLBACK TO SAVEPOINT trim_upsert');
-    if (raced) {
-      const winner = await find();
-      if (winner) {
-        if (savepoint) await client.query('RELEASE SAVEPOINT trim_upsert');
-        return winner;
+    try {
+      if (raced) {
+        const winner = await find();
+        if (winner) return winner;
       }
+      throw error;
+    } finally {
+      if (savepoint) await client.query('RELEASE SAVEPOINT trim_upsert');
     }
-    throw error;
   }
 }

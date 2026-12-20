@@ -30,6 +30,12 @@
 --   - packages/db/tests/trim_null_uniqueness.test.mjs proves that a new duplicate cannot
 --     be created on a clean local database. That is the whole claim.
 --
+-- The pre-check is not a guarantee: it reads the table, and a row can be written between
+-- that read and CREATE INDEX. When that happens the index creation fails with 23505 and the
+-- migration aborts — migrations run in one transaction, so nothing is left applied. The
+-- window is a write during a migration, which is why the importer's own lookup fix is not
+-- a substitute for the rule and the rule is not a substitute for the lookup.
+--
 -- Rollback: DROP INDEX. Nothing else changes shape, so the rollback is exact.
 -- ---------------------------------------------------------------------------
 DO $$

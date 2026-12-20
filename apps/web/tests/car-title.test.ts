@@ -10,6 +10,8 @@ const page = readFileSync(
 );
 const css = readFileSync(fileURLToPath(new URL('../src/app/globals.css', import.meta.url)), 'utf8');
 
+/* ---- the plain-text title: <title>, JSON-LD name, image alt ---- */
+
 test('the title is the year, the make and the model with one space between them', () => {
   assert.equal(
     carTitle({ year: 2022, make: 'Alfa Romeo', model: 'Tonale' }),
@@ -35,18 +37,11 @@ test('no part produces a double space or a trailing space', () => {
   assert.equal(carTitle({ year: null, make: null, model: null }), '');
 });
 
-test('the heading draws the title as one run, with no separate year element', () => {
-  assert.ok(/<bdi>\{title\}<\/bdi>/.test(page), 'the h1 renders the whole title inside one <bdi>');
-  assert.ok(!page.includes('car-year'), 'no <span class="car-year"> is left in the page');
-  assert.ok(!css.includes('.car-year'), 'no .car-year rule is left in the stylesheet');
-});
-
-test('the page title, the JSON-LD name and the heading all come from carTitle', () => {
-  /* Three calls: the <title> and the image alt text from the API's record, and the
-     one title the page body shares with the JSON-LD name and the <h1>. */
+test('the three plain-text places all come from carTitle', () => {
   const uses = page.split('carTitle(').length - 1;
   assert.equal(uses, 3, `expected three carTitle calls, found ${uses}`);
   assert.ok(/name: title,/.test(page), 'the JSON-LD name is the shared title');
+  assert.ok(/alt: carTitle\(/.test(page), 'the image alt is the shared title');
   assert.ok(
     !/\[v\.year, v\.make, v\.model\]/.test(page),
     'no inline join of the three parts is left',
@@ -55,4 +50,41 @@ test('the page title, the JSON-LD name and the heading all come from carTitle', 
     !/\$\{car\.year \?\? ''\} \$\{car\.make\}/.test(page),
     'the old JSON-LD template is gone',
   );
+});
+
+/* ---- the heading: the year keeps its own element and its styling ---- */
+
+/* The defect was a heading that drew "Alfa Romeo Tonale2022": two inline boxes
+   with nothing between them. The fix is a real space character in the markup,
+   not a margin, a padding or a gap — and it must not touch how the year looks,
+   because that styling belongs to the design and not to this fix. */
+
+test('the heading keeps the name in a bdi and the year in its own car-year span', () => {
+  const heading = page.slice(page.indexOf('<h1>'), page.indexOf('</h1>'));
+  assert.ok(/<bdi>\s*\{car\.make\} \{car\.model\}\s*<\/bdi>/.test(heading), heading);
+  assert.ok(/<span className="car-year" dir="ltr">/.test(heading), heading);
+});
+
+test('a real space character sits between the name and the year', () => {
+  const heading = page.slice(page.indexOf('<h1>'), page.indexOf('</h1>'));
+  /* JSX drops whitespace that spans lines, so the space has to be explicit. */
+  assert.ok(/<\/bdi>\{' '\}/.test(heading), `no explicit space after the bdi:\n${heading}`);
+  assert.ok(
+    !/<\/bdi>\s*\n\s*\{car\.year \?/.test(heading),
+    'the space is not left to the formatter',
+  );
+});
+
+test('the year keeps the design styling, unchanged', () => {
+  const rule = css.slice(css.indexOf('.car-year {'), css.indexOf('.car-year {') + 200);
+  assert.ok(rule.startsWith('.car-year {'), 'the .car-year rule is still in the stylesheet');
+  assert.ok(/margin-inline-start: 8px;/.test(rule), rule);
+  assert.ok(/color: var\(--gap-fg-dim\);/.test(rule), rule);
+  assert.ok(/font-weight: 600;/.test(rule), rule);
+});
+
+test('the heading adds no spacing of its own', () => {
+  const heading = page.slice(page.indexOf('<h1>'), page.indexOf('</h1>'));
+  assert.ok(!/style=\{/.test(heading), 'no inline style on the heading');
+  assert.ok(!/className="[^"]*\s?gap/.test(heading), 'no gap class on the heading');
 });

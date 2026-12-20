@@ -1,21 +1,16 @@
 /**
- * One car, one title.
+ * One car, one title, for the places that carry it as plain text.
  *
- * The year, the make and the model were spelled in four places — the <title>, the
- * JSON-LD `name`, the image alt text and the page's <h1> — each with its own
- * filter-and-join. The <h1> also split it across two elements: a <bdi> holding the
- * name and a separate <span class="car-year"> holding the year. That span sat
- * flush against the <bdi> on the Arabic page, so the heading drew
- * "Alfa Romeo Tonale2022" with the year glued to the model, and the four
- * spellings could drift apart.
+ * The <title>, the JSON-LD `name` and the image `alt` each spelled the year, the
+ * make and the model with their own filter-and-join, so the three could drift
+ * apart. This module is now their one definition: one string, one space between
+ * the parts, a part the record does not carry left out rather than printed as an
+ * empty hole.
  *
- * This module is now the only definition. It returns the whole title as one
- * string with one space between the parts, which the <h1> renders inside a
- * single <bdi>: one run to the bidi algorithm, so the year and the name cannot
- * be pulled apart by the direction of the line.
- *
- * A part the record does not carry is left out rather than printed as an empty
- * hole, the same way the rest of the page states a missing figure.
+ * The <h1> does not use it: the heading keeps the year in its own
+ * <span class="car-year"> so the design's dimmed, semibold year stays exactly as
+ * it was drawn, and the space between the name and that span is a real space
+ * character in the markup (see the heading's regression test).
  */
 export type CarTitleParts = {
   year?: number | string | null;

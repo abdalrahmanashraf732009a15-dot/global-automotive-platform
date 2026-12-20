@@ -354,7 +354,14 @@ export default async function Car({ params }: P) {
 
       <div className="car-head">
         <h1>
-          <bdi>{title}</bdi>
+          <bdi>
+            {car.make} {car.model}
+          </bdi>{' '}
+          {car.year ? (
+            <span className="car-year" dir="ltr">
+              {car.year}
+            </span>
+          ) : null}
         </h1>
         {bodyPill ? <span className="car-pill">{bodyPill}</span> : null}
       </div>

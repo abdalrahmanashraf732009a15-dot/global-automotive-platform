@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
 import type { CatalogueItem } from '@/lib/catalogue-item';
+import { specLabel } from '@/lib/spec-labels';
 
 /**
  * One car in a grid, as the catalogue draws it.
@@ -27,6 +28,10 @@ export function VehicleCard({
 }) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
+  /* The card prints the site's word for the body style, not the record's own value
+     (import fix §4); a Latin acronym is isolated so an Arabic paragraph keeps it
+     left-to-right. */
+  const body = specLabel('body', v.bodyStyle, locale === 'ar' ? 'ar' : 'en');
   return (
     <li className="vehcard">
       <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
@@ -41,7 +46,7 @@ export function VehicleCard({
         />
       </Link>
       {v.illustrative ? <p className="vc-illustrative">{ui('illustrative')}</p> : null}
-      {v.bodyStyle ? (
+      {body ? (
         <p className="vc-strip">
           <svg
             className="vc-strip-icon"
@@ -60,7 +65,7 @@ export function VehicleCard({
               strokeLinejoin="round"
             />
           </svg>
-          <span>{v.bodyStyle}</span>
+          <span>{body.ltr ? `\u2066${body.text}\u2069` : body.text}</span>
         </p>
       ) : null}
       <div className="vehcard-body">

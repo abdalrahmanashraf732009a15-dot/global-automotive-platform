@@ -11,6 +11,7 @@ import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
+import { specLabel, type SpecKind } from '@/lib/spec-labels';
 import { displayState } from '@/lib/image-display-db';
 
 /* One car page, one source: the API's record for this id. The page used to draw
@@ -219,16 +220,25 @@ export default async function Car({ params }: P) {
      value is stated, never filled in and never hidden. */
   const stated = (value: string | null | undefined) =>
     value == null || value === '' ? t('unknown') : value;
+  /* The record's own value is not the site's word for it (import fix §4): one table
+     turns it into an approved label, and a Latin acronym (SUV) is isolated so an
+     Arabic paragraph cannot reorder it. */
+  const specLocale = locale === 'ar' ? 'ar' : 'en';
+  const spec = (kind: SpecKind, value: string | null | undefined): string | null => {
+    const label = specLabel(kind, value, specLocale);
+    if (!label) return null;
+    return label.ltr ? `\u2066${label.text}\u2069` : label.text;
+  };
   /* The year and the trim are two facts the page asks for, and a record that
      states neither still answers: the row prints the site's dash in both
      languages. Inventing a year is the one thing the catalogue forbids. */
   const facts = [
-    ['body', t('body'), stated(car.body)],
+    ['body', t('body'), stated(spec('body', car.body))],
     ['seats', t('seats'), car.seats == null ? t('unknown') : String(car.seats)],
     ['doors', t('doors'), car.doors == null ? t('unknown') : String(car.doors)],
-    ['fuel', t('fuel'), stated(car.fuel)],
-    ['drive', t('drivetrain'), stated(car.drivetrain)],
-    ['gearbox', t('transmission'), stated(car.transmission)],
+    ['fuel', t('fuel'), stated(spec('fuel', car.fuel))],
+    ['drive', t('drivetrain'), stated(spec('drive', car.drivetrain))],
+    ['gearbox', t('transmission'), stated(spec('transmission', car.transmission))],
     ['year', t('year'), car.year == null ? '—' : String(car.year)],
     ['trim', t('trim'), car.trim ?? '—'],
   ] as [string, string, string][];
@@ -242,9 +252,9 @@ export default async function Car({ params }: P) {
         car.zeroTo100 == null ? null : `${car.zeroTo100} ${ui('unitSeconds')}`,
       ],
       [t('topSpeed'), car.topSpeed == null ? null : `${car.topSpeed} ${ui('unitKm')}`],
-      [t('fuel'), car.fuel],
-      [t('drivetrain'), car.drivetrain],
-      [t('transmission'), car.transmission],
+      [t('fuel'), spec('fuel', car.fuel)],
+      [t('drivetrain'), spec('drive', car.drivetrain)],
+      [t('transmission'), spec('transmission', car.transmission)],
     ] as [string, string | null][]
   ).filter(([, value]) => value) as [string, string][];
 
@@ -282,7 +292,7 @@ export default async function Car({ params }: P) {
     ...(car.year ? { vehicleModelDate: String(car.year) } : {}),
   };
 
-  const bodyPill = car.bodyKey ? (ui(`body_${car.bodyKey}` as 'body_sedan') as string) : car.body;
+  const bodyPill = spec('body', car.body ?? car.bodyKey);
 
   const factGrid = (rows: [string, string][], withIcons: boolean) => (
     <dl className={`car-facts${withIcons ? ' car-facts-icons' : ''}`}>
@@ -347,7 +357,9 @@ export default async function Car({ params }: P) {
         {bodyPill ? <span className="car-pill">{bodyPill}</span> : null}
       </div>
       <p className="car-sub">
-        {[t('by', { make: car.make }), car.body, car.fuel].filter(Boolean).join(' · ')}
+        {[t('by', { make: car.make }), spec('body', car.body), spec('fuel', car.fuel)]
+          .filter(Boolean)
+          .join(' · ')}
       </p>
 
       <div className="car-body">

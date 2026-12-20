@@ -118,11 +118,18 @@ for it, and the file says it was read out of a PostgreSQL 16.16 database up to m
 `0014`. Only the `vehicle_models` block was corrected for 0046. Regenerating the rest is a
 separate job, and until it is done the file describes an older schema than the chain.
 
-The four rows the live catalogue already mis-filed (MG Cyberster, Renault Duster, Renault Megane,
-Renault Taliant, and the Duster/Leon pairs) are not fixed by the migration. Re-running the importer
-after 0046 creates the Dacia and Cupra models, but the existing configurations stay attached to the
-rows they were imported as, because nothing in the database says which brand a car belongs to. That
-is a data decision, not a schema one.
+What the migration does not do, in the two separate places it does not do it:
+
+- the trims (§5): four configurations carry a NULL-name trim in the local import, and 0044 refuses to
+  apply over a database that already holds such a pair rather than merging them. Deciding which trim a
+  configuration belongs to is a data decision;
+- the models (§6): re-running the importer after 0046 creates the Dacia and Cupra model rows, but a
+  configuration already imported keeps the row it landed on, because nothing in the database says which
+  brand a car belongs to. Moving it is a data decision too.
+
+Nothing here says what a deployed catalogue currently holds. The figures in this entry were measured
+on a local database built from the migration chain and the snapshot in the repository; the state of
+any other database was not read for this work.
 
 ## What this log does not cover
 

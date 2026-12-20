@@ -88,8 +88,10 @@ export function parseSearchFilters(raw: Raw): SearchFilters {
      what it always was, every brand's model with that slug. */
   const rawModel = text(raw.model, 140).toLowerCase();
   const pair = rawModel.includes(':') ? rawModel.split(':') : null;
-  /* `duster:` and `duster:nonsense` carry no model, so the pair is dropped rather than
-     read as a brand named "duster". A brand in the pair that is not a slug is dropped
+  /* `duster:` and `duster:Bad!` carry no model, so the whole value is dropped rather than
+     read as a brand named "duster": the page answers with no model filter at all. That is
+     the accepted behaviour — an unreadable value narrows nothing, and the visitor sees the
+     full list instead of a wrong one. A brand in the pair that is not a slug is dropped
      too, and the model stays: it is still a lawful cross-brand filter. */
   const pairModel = pair ? (SLUG.test(pair[1] ?? '') ? pair[1] : '') : '';
   const pairMake = pair && pairModel && SLUG.test(pair[0]) ? pair[0] : '';

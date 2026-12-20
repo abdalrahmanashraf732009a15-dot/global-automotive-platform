@@ -82,13 +82,15 @@ async function model(brandId, name, bodyStyle, segment) {
   );
   const created =
     found.rows[0]?.id ??
-    (await id(
+    (await modelInsertOrThrow(
       `WITH ins AS (
          INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment) VALUES ($1, $2, $3, $4, $5)
          ON CONFLICT DO NOTHING RETURNING id)
        SELECT id FROM ins UNION ALL
        SELECT id FROM vehicle_models WHERE brand_id = $1 AND slug = $3 LIMIT 1`,
       [brandId, name, s, bodyStyle, segment],
+      s,
+      brandId,
     ));
   /* A model that was already there keeps the segment it has; one that never had
      one takes the record's own classification, which is the only place the
@@ -341,6 +343,19 @@ async function configuration(tr, ec, tx, dt, r) {
     ],
   );
   return { id: row.rows[0].id, created: true, matched: 'inserted' };
+}
+
+
+/* The CTE can come back empty: the insert conflicts on a constraint the re-read does
+   not cover — `uq_model_name` (brand_id, name) with a different slug is the realistic
+   one, and it can also happen if another writer lands between the two. Returning
+   undefined from here would crash on `.id`; throwing says which model failed. */
+async function modelInsertOrThrow(sql, params, slugValue, brandId) {
+  const { rows } = await client.query(sql, params);
+  if (!rows[0]) {
+    throw new Error(`vehicle_models: no row for slug ${slugValue} under brand ${brandId} after insert`);
+  }
+  return rows[0].id;
 }
 
 /* ------------------------------------------------------------------------- */

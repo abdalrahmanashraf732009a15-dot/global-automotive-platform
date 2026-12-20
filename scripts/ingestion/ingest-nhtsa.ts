@@ -165,7 +165,7 @@ async function upsertBrand(
   return [existing.rows[0].id as string, false];
 }
 
-async function upsertModel(
+export async function upsertModel(
   db: DbClient,
   brandId: string,
   name: string,
@@ -189,13 +189,28 @@ async function upsertModel(
     'SELECT id FROM vehicle_models WHERE brand_id = $1 AND (slug = $2 OR name = $3) LIMIT 1',
     [brandId, slug, name],
   );
-  if (!existing.rows[0]) {
-    /* The insert conflicted but the brand holds no row with this slug or name: the
-       conflict came from another constraint, and guessing which row was meant would
-       attach a car to the wrong model. */
+  const found = pickExistingModel(existing.rows, slug, brandId);
+  return [found, false];
+}
+
+/**
+ * The row an insert should have produced, or a refusal.
+ *
+ * The insert conflicts but the brand holds no row with this slug or name: the conflict
+ * came from another constraint (or from `uq_model_name` in a race), and guessing which
+ * row was meant would attach a car to another brand's model. Exported so the refusal
+ * itself is tested, because no ordinary constraint can reach it from the outside.
+ */
+export function pickExistingModel(
+  rows: Array<{ id: string }>,
+  slug: string,
+  brandId: string,
+): string {
+  const row = rows[0];
+  if (!row) {
     throw new Error(`vehicle_models: conflict for ${slug} under brand ${brandId} with no matching row`);
   }
-  return [existing.rows[0].id as string, false];
+  return row.id;
 }
 
 async function recordProvenance(

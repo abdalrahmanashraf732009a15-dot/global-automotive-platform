@@ -90,3 +90,25 @@ test('a model option carries its brand when the form sends no make', async () =>
   assert.equal(broken.make, '');
   assert.equal(broken.model, 'duster');
 });
+
+test('a model value with nothing after the colon is dropped, not read as a brand', async () => {
+  const { parseSearchFilters } = await import('../src/lib/search-filters.ts');
+  for (const raw of ['duster:', 'duster:Bad!', 'duster: ']) {
+    const parsed = parseSearchFilters({ model: raw });
+    assert.equal(parsed.model, '', `${raw} carries no lawful model`);
+  }
+  /* ':duster' has no brand but a lawful model, so the model survives as the
+     cross-brand filter it already was. */
+  assert.equal(parseSearchFilters({ model: ':duster' }).model, 'duster');
+  assert.equal(parseSearchFilters({ model: ':duster' }).make, '');
+});
+
+test('an explicit make wins over the brand inside the model value', async () => {
+  const { parseSearchFilters } = await import('../src/lib/search-filters.ts');
+  /* A hand-edited URL can contradict itself: ?make=renault&model=dacia:duster. The make
+     control is the one the visitor set, so it wins and the model stays a model. The
+     result is Renault's Duster, which is what those two filters say together. */
+  const parsed = parseSearchFilters({ make: 'renault', model: 'dacia:duster' });
+  assert.equal(parsed.make, 'renault');
+  assert.equal(parsed.model, 'duster');
+});

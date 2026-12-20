@@ -121,6 +121,10 @@ after that fix, and the paragraph under the table says what is still not covered
 | `ix_search_vehicle_models_doc` (0011) | trigram index over `name || slug` | unchanged: it is a search index, not an identity |
 | `packages/db/src/seed.ts` | plain INSERT, so a second brand with one slug would have failed loudly | now lawful; no change needed |
 | `scripts/ingestion/ingest-nhtsa.ts` `upsertModel` | `ON CONFLICT (slug)` and a fallback lookup by slug alone | `ON CONFLICT DO NOTHING` plus a lookup inside the brand; a conflict with no matching row now throws instead of attaching a car to another brand's model. Under 0046 the old target fails with 42P10 |
+
+The refusal in the ingestion path is covered by a unit test on `pickExistingModel`, the helper that
+throws when the read-back is empty. That is not an end-to-end collision test: no test on this branch
+makes two writers race for one row in the ingestion path.
 | `apps/api/test/vehicles-query.spec.ts` | no case for a slug two brands share | its own fixture: two brands, one `duster` slug, `?model=` returns both and `?make=` narrows to one |
 | `packages/db/tests/constraint_tests.sql` fixture | one model | unchanged |
 | `docs/architecture/data-dictionary.md` | lists `vehicle_models_slug_key` | generated file: regenerate it, or it will still describe the old rule |
@@ -142,11 +146,18 @@ for it, and the file says it was read out of a PostgreSQL 16.16 database up to m
 `0014`. Only the `vehicle_models` block was corrected for 0046. Regenerating the rest is a
 separate job, and until it is done the file describes an older schema than the chain.
 
-The four rows the live catalogue already mis-filed (MG Cyberster, Renault Duster, Renault Megane,
-Renault Taliant, and the Duster/Leon pairs) are not fixed by the migration. Re-running the importer
-after 0046 creates the Dacia and Cupra models, but the existing configurations stay attached to the
-rows they were imported as, because nothing in the database says which brand a car belongs to. That
-is a data decision, not a schema one.
+What the migration does not do, in the two separate places it does not do it:
+
+- the trims (§5): four configurations carry a NULL-name trim in the local import, and 0044 refuses to
+  apply over a database that already holds such a pair rather than merging them. Deciding which trim a
+  configuration belongs to is a data decision;
+- the models (§6): re-running the importer after 0046 creates the Dacia and Cupra model rows, but a
+  configuration already imported keeps the row it landed on, because nothing in the database says which
+  brand a car belongs to. Moving it is a data decision too.
+
+Nothing here says what a deployed catalogue currently holds. The figures in this entry were measured
+on a local database built from the migration chain and the snapshot in the repository; the state of
+any other database was not read for this work.
 
 ## What this log does not cover
 

@@ -108,7 +108,7 @@
     "topSpeed": "Top speed",
     "weight": "Weight",
     "performance": "Performance & powertrain",
-    "railLabel": "Price and actions",
+    "railLabel": "Actions",
     "garageNote": "My Garage opens in a later phase.",
     "compareNote": "Adding to the compare board opens in a later phase.",
     "dealersCta": "Find dealers and workshops",
@@ -807,8 +807,8 @@
     "mods": {
       "num": "03",
       "label": "Modifications",
-      "h2": "Every part with its price and its source.",
-      "p": "Parts and modifications appear here only once their price and source are documented.",
+      "h2": "Every part with its source.",
+      "p": "Parts and modifications appear here only once their source is documented.",
       "empty": "No parts are published yet."
     },
     "garage": {
@@ -955,7 +955,7 @@
         },
         {
           "h": "Data and sources",
-          "p": "Published specifications and prices come from manufacturer documents with their source cited. Company and brand names belong to their owners and are named for identification only."
+          "p": "Specifications shown on this site are compiled from manufacturer and public sources. Company and brand names belong to their owners and are named for identification only."
         },
         {
           "h": "3D models",
@@ -1145,8 +1145,8 @@
           },
           {
             "title": "List a product",
-            "body": "The dealer lists a car against the catalogue's own models, with the price and availability a buyer needs to act on.",
-            "fields": ["Model", "Trim and year", "Price", "Availability", "Photos"],
+            "body": "The dealer lists a car against the catalogue's own models, with the availability a buyer needs to act on.",
+            "fields": ["Model", "Trim and year", "Availability", "Photos"],
             "foot": "A listing goes live once it is approved and the model matches."
           },
           {
@@ -1428,7 +1428,7 @@
   },
   "studioDemo": {
     "example": "Example data",
-    "exampleNote": "Parts, prices and the performance figures on this screen are example data, not a real quote.",
+    "exampleNote": "Parts and the performance figures on this screen are example data, not real figures.",
     "newProject": "New Project",
     "buildLabel": "Build",
     "buildName": "My Aero-GT Custom",

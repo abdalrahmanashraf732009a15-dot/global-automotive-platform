@@ -32,15 +32,17 @@ export type SpecKind = 'body' | 'fuel' | 'drive' | 'transmission';
 export type Locale = 'ar' | 'en';
 
 export interface SpecLabel {
-  /* Plain text, not markup. When `ltr` is true the caller isolates it, in one of two
-     ways, and this module does neither:
-       - the car page's `spec()` wraps the text in the Unicode isolates LRI (U+2066)
-         and PDI (U+2069);
-       - every place that prints a value draws it inside an HTML <bdi> element: the
-         fact rows on the car page, the make, model and trim beside the heading, the
-         similar-vehicle captions, and the spec line on the catalogue card.
-     The string returned here is never a <bdi> tag and never carries the isolates
-     itself: a label that reached the DOM as escaped text would print the tag. */
+  /* Plain text, not markup, and this module isolates nothing itself. Where the value
+     ends up is the caller's business, and it differs by place:
+       - the car page's `spec()` wraps an ltr label in the Unicode isolates
+         LRI (U+2066) and PDI (U+2069);
+       - some places draw the text inside an HTML <bdi> element (the car page's fact
+         rows, the make/model/trim beside the heading, the similar-vehicle captions,
+         the card's figures);
+       - the card's body-style line is a plain <span> that carries the same LRI/PDI
+         isolates, with no <bdi> at all.
+     The string returned here is never a <bdi> tag and never carries the isolates: a
+     label that reached the DOM as escaped text would print the tag itself. */
   text: string;
   /** True when the text is Latin/numeric and must be isolated inside Arabic text. */
   ltr: boolean;

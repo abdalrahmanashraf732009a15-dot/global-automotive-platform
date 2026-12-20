@@ -6,6 +6,10 @@
  * like "أوتوماتيك 7 سرعات".
  *
  * Run: node apps/web/scripts/bidi-spec-labels.mjs
+ *
+ * It imports src/lib/spec-labels.ts directly, so it needs a Node that strips types:
+ * 22.18 and later do it by default (checked on 22.24.0), and an older Node needs
+ * `node --experimental-strip-types apps/web/scripts/bidi-spec-labels.mjs`.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

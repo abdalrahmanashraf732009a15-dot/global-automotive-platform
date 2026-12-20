@@ -470,7 +470,10 @@ export default async function Car({ params }: P) {
                     <span className="car-sim-meta">
                       {[
                         x.powerHp != null ? `${x.powerHp} ${ui('unitHp')}` : null,
-                        x.bodyStyle ? (ui(`body_${x.bodyStyle}` as 'body_sedan') as string) : null,
+                        /* The approved label, not the page's own body_* strings: those
+                           still say «دفع رباعي» for SUV, which is a drivetrain. spec()
+                           also isolates it the same way the facts row does. */
+                        spec('body', x.bodyStyle),
                       ]
                         .filter(Boolean)
                         .join(' · ')}

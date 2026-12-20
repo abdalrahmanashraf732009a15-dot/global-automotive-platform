@@ -74,6 +74,18 @@ open: the list is in [../legal/README.md](../legal/README.md) §"What has to hap
 is published", and the two facts that block publication first are the missing private contact
 address and the retention periods only the owner can state.
 
+## D15 in detail, because a structural match is not an identity
+
+The importer recognised its own earlier work by re-deriving a row's whole structure: brand → model →
+generation → market → production year → trim → engine → transmission → drivetrain. That is why a NULL
+trim name produced four duplicate cars, and it leaves no way to ask whether a given record landed.
+`0045` adds `source_system` and `source_record_id` on `vehicle_configurations` with a partial unique
+index over the pair: identity is scoped by the catalogue, not global, and a row written before 0045
+carries NULL rather than a guessed id. The importer looks the record up first, adopts a pre-0045 row
+by structure once, and reports a second record that resolves to a row another record owns as
+`duplicate_structure` instead of inserting it. The import itself runs in one transaction: a record the
+database refuses rolls the whole run back and exits non-zero.
+
 ## What this log does not cover
 
 - Product and design decisions (homepage bands, fonts, colours, Arabic copy) — those live in the

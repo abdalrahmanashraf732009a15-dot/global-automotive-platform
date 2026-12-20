@@ -1309,7 +1309,7 @@
     "pagePrev": "Previous",
     "pageNext": "Next",
     "pageOf": "Page {page} of {total}",
-    "coverageNote": "Current coverage: {count} catalogue records. Data is compiled from multiple sources, and not every record is verified against manufacturer documents.",
+    "coverageNote": "Current coverage: {count} catalogue records.",
     "compareTitle": "Compare cars",
     "comparePick": "Pick a car to compare",
     "compareHighlight": "Highlight differences",

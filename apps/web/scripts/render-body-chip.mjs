@@ -67,7 +67,10 @@ const positions = async (id) =>
 const suv = await positions('chip-suv');
 const texts = await page.evaluate(() =>
   Object.fromEntries(
-    ['coupe', 'suv', 'sedan', 'hatchback'].map((k) => [k, document.getElementById(`chip-${k}`).textContent]),
+    ['coupe', 'suv', 'sedan', 'hatchback'].map((k) => [
+      k,
+      document.getElementById(`chip-${k}`).textContent,
+    ]),
   ),
 );
 
@@ -84,9 +87,13 @@ if (!leftToRight) problems.push(`letter positions are ${xs.join(',')}`);
 /* textContent carries the isolates; they are the isolation, not part of the word. */
 const bare = (t) => t.replace(/[\u2066\u2067\u2068\u2069]/g, '').trim();
 if (bare(texts.suv) !== 'SUV') problems.push(`chip text is ${JSON.stringify(texts.suv)}`);
-if (bare(texts.coupe) !== ar.ui.body_coupe) problems.push(`coupe chip is ${JSON.stringify(texts.coupe)}`);
+if (bare(texts.coupe) !== ar.ui.body_coupe)
+  problems.push(`coupe chip is ${JSON.stringify(texts.coupe)}`);
 
-writeFileSync('/tmp/cars-body-chip.json', JSON.stringify({ texts, letters: order, xs, problems }, null, 1));
+writeFileSync(
+  '/tmp/cars-body-chip.json',
+  JSON.stringify({ texts, letters: order, xs, problems }, null, 1),
+);
 console.log(JSON.stringify({ texts, letters: order, xs, problems }, null, 1));
 if (problems.length) {
   console.error(`FAILED: ${problems.join('; ')}`);

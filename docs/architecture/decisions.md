@@ -74,6 +74,34 @@ open: the list is in [../legal/README.md](../legal/README.md) §"What has to hap
 is published", and the two facts that block publication first are the missing private contact
 address and the retention periods only the owner can state.
 
+## D22 — a model is identified by its brand and its slug, and the references that followed
+
+`vehicle_models.slug` carried a table-level `UNIQUE`, so a model name could exist once in the whole
+catalogue. Renault and Dacia both sell a Duster; Seat and Cupra both a Leon. The importer looked a
+model up by slug alone, so the second brand's record was handed the first brand's row and the car was
+filed under the wrong brand: measured on the real snapshot, 105 model rows and one Duster (Renault)
+before, 107 rows and two Dusters (Renault, Dacia) and two Leons (Seat, Cupra) after. `0046` replaces
+the global unique with `UNIQUE (brand_id, slug)`; `uq_model_name` already said the same about the name.
+
+Every reference to `vehicle_models.slug`, and what it does now:
+
+| Reference | Before 0046 | After 0046 |
+| --- | --- | --- |
+| `packages/db/scripts/import-cars-pass.mjs` `model()` | `ON CONFLICT (slug)`, lookup by slug alone | lookup by `(brand_id, slug)` or `(brand_id, name)`; insert `ON CONFLICT DO NOTHING`, then re-read inside the brand |
+| `apps/api/src/vehicles/vehicles.service.ts` `?model=` | one brand's model per slug | every brand's model with that slug; `?make=` is what narrows it. Documented at the filter |
+| `apps/web/src/lib/catalog.ts` `filterVehicles` | same | same rule, same comment; the client filter matches both brands |
+| `apps/web/src/app/[locale]/search/page.tsx` model facets | map keyed by slug alone, so the second brand's model never entered it and two `<option>`s shared one React key | `buildFacets` moved to `apps/web/src/lib/facets.ts` and keyed by `makeSlug:modelSlug`; React keys carry the brand too |
+| `ix_search_vehicle_models_doc` (0011) | trigram index over `name || slug` | unchanged: it is a search index, not an identity |
+| `packages/db/src/seed.ts` | plain INSERT, so a second brand with one slug would have failed loudly | now lawful; no change needed |
+| `packages/db/tests/constraint_tests.sql` fixture | one model | unchanged |
+| `docs/architecture/data-dictionary.md` | lists `vehicle_models_slug_key` | generated file: regenerate it, or it will still describe the old rule |
+
+The four rows the live catalogue already mis-filed (MG Cyberster, Renault Duster, Renault Megane,
+Renault Taliant, and the Duster/Leon pairs) are not fixed by the migration. Re-running the importer
+after 0046 creates the Dacia and Cupra models, but the existing configurations stay attached to the
+rows they were imported as, because nothing in the database says which brand a car belongs to. That
+is a data decision, not a schema one.
+
 ## What this log does not cover
 
 - Product and design decisions (homepage bands, fonts, colours, Arabic copy) — those live in the

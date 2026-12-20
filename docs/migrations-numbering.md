@@ -42,6 +42,7 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0040   | WP45b         | service_centers.city_ar                               | in use (`0040_service_centers_city_ar.sql`)  |
 | 0041   | WP50          | seats, doors, top speed on the config                 | in use (`0041_vehicle_figures.sql`)          |
 | 0042   | 068 §4 / #242 | asset_licenses.license_scope: the 2D/3D licence split | in use (`0042_licence_scope.sql`, order 068) |
+| 0046   | 079           | a model slug is unique inside its brand | in use (`0046_model_slug_per_brand.sql`, import fix §6) |
 
 In one line, as the orders state it:
 
@@ -68,6 +69,10 @@ ascending order: #250 carries `0031` and `0039`, #252 carries `0040`, so `0041` 
 free above them and `0038` stays reserved and unused. The file is `0041_vehicle_figures.sql`; no
 `0030_vehicle_figures.sql` or `0038_vehicle_figures.sql` was ever pushed past one run.
 `0029`–`0037` are held as the table says: #246, #243, #235 and the order 066 work packages.
+
+`0043`, `0044` and `0045` are recorded by the branches that carry them (verified-row edit demotion,
+the §5 trim rule and the §7 source identity). This branch adds `0046`: a model slug is unique inside
+its brand rather than across the catalogue, because two brands sell a Duster and two a Leon.
 
 `0028` is WP44's: order 056 assigned it to the parts and fitment provenance work, rule 16 keeps it
 off every branch but WP44's, and it is the number `0028_parts_expansion.sql` carries.

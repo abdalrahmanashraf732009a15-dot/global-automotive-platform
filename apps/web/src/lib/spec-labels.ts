@@ -73,8 +73,13 @@ export function specLabel(kind: SpecKind, raw: string | null | undefined, locale
   if (raw == null || raw.trim() === '') return null;
   const key = normalise(raw);
 
-  /* Free text from the record: printed as it is, isolated because it is Latin. */
-  if (kind === 'transmission') return { text: raw.trim(), ltr: /[A-Za-z]/.test(raw) };
+  /* Free text from the record: printed exactly as stored, and always isolated. trim()
+     is used only to notice an empty value; the text itself is not trimmed, and the
+     isolation does not depend on the value looking Latin — the caller draws it inside
+     a bdi in every case. */
+  if (kind === 'transmission') {
+    return raw.trim() === '' ? null : { text: raw, ltr: true };
+  }
 
   const table = kind === 'body' ? BODY : kind === 'fuel' ? FUEL : DRIVE;
   const hit = table[key];

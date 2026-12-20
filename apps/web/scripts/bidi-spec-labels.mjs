@@ -19,6 +19,7 @@ const suv = specLabel('body', 'suv', 'ar');
 const gearboxRaw = '7 gears, automatic transmission DSG';
 const gearbox = specLabel('transmission', gearboxRaw, 'ar');
 const drive = specLabel('drive', 'Front wheel drive', 'ar');
+const gearboxArabic = specLabel('transmission', 'أوتوماتيك ٧ سرعات', 'ar');
 const mpv = specLabel('body', 'mpv', 'ar');
 const estate = specLabel('body', 'estate', 'ar');
 
@@ -31,6 +32,7 @@ const html = `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-
 <body>
   <p class="vc-strip" id="suv"><span>${isolated(suv)}</span></p>
   <p class="vc-strip" id="gearbox">${isolated(gearbox)}</p>
+  <p class="vc-strip" id="gearbox-ar">${isolated(gearboxArabic)}</p>
   <p class="vc-strip" id="mpv">${isolated(mpv)}</p>
   <p class="vc-strip" id="estate">${isolated(estate)}</p>
   <p class="vc-strip" id="drive">${isolated(drive)}</p>
@@ -102,6 +104,7 @@ console.log(
         mpv: isolated(mpv),
         estate: isolated(estate),
         gearbox: isolated(gearbox),
+        gearboxArabic: isolated(gearboxArabic),
         drive: isolated(drive),
       },
       suvLetters: { S: s, U: u, V: v },

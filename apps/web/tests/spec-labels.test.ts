@@ -62,6 +62,27 @@ test('a gearbox value that is empty prints nothing rather than a guessed word', 
   assert.equal(specLabel('transmission', '   ', 'ar'), null);
 });
 
+test('leading and trailing spaces are kept, not trimmed', () => {
+  const raw = '  6 gears, manual transmission  ';
+  const label = specLabel('transmission', raw, 'ar');
+  assert.equal(label?.text, raw);
+  assert.equal(label?.ltr, true);
+});
+
+test('a gearbox value that is not Latin is still isolated', () => {
+  const raw = 'أوتوماتيك ٧ سرعات';
+  const label = specLabel('transmission', raw, 'ar');
+  assert.equal(label?.text, raw, 'the text is not translated or reordered');
+  assert.equal(label?.ltr, true, 'the isolation does not depend on the script');
+});
+
+test('a mixed value keeps both scripts exactly', () => {
+  const raw = '7 gears أوتوماتيك DSG';
+  const label = specLabel('transmission', raw, 'ar');
+  assert.equal(label?.text, raw);
+  assert.equal(label?.ltr, true);
+});
+
 test('an unknown value is passed through and marked Latin, never invented', () => {
   assert.deepEqual(specLabel('body', 'targa', 'ar'), { text: 'targa', ltr: true });
   assert.equal(specLabel('body', '', 'ar'), null);

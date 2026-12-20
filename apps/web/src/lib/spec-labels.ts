@@ -32,6 +32,12 @@ export type SpecKind = 'body' | 'fuel' | 'drive' | 'transmission';
 export type Locale = 'ar' | 'en';
 
 export interface SpecLabel {
+  /* Plain text, not markup. When `ltr` is true the caller wraps it in the Unicode
+     isolates FSI (U+2068) and PDI (U+2069), or draws it inside an HTML <bdi>
+     element — the page does the first in `spec()` and the second around each value
+     it prints. This module never returns a <bdi> tag, and the string it returns is
+     never the element: a label that reached the DOM as escaped text would show the
+     tag itself. */
   text: string;
   /** True when the text is Latin/numeric and must be isolated inside Arabic text. */
   ltr: boolean;

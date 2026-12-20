@@ -116,6 +116,10 @@ type View = {
   model: string;
   year: number | null;
   trim: string | null;
+  /* The API's `bodyStyle`: the record's own body classification, and the only field
+     this page reads for it. `bodyKey` used to carry the same value a second time, so
+     a `??` between them looked like a fallback and could only ever hide which field
+     the page actually draws. */
   body: string | null;
   fuel: string | null;
   drivetrain: string | null;
@@ -136,7 +140,6 @@ type View = {
   photo: ReturnType<typeof vehiclePhoto>;
   alt: string;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
-  bodyKey: string | null;
 };
 
 function fromDetail(v: VehicleDetail, display: DisplayState): View {
@@ -174,7 +177,6 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
     /* The API cites each source with its own URL and retrieval date, so the list
        is already distinct pages; nothing is derived from a field map any more. */
     sources: v.sources,
-    bodyKey: v.bodyStyle,
   };
 }
 
@@ -276,7 +278,7 @@ export default async function Car({ params }: P) {
      spent the API's rate limit on work the filter does in one call. */
   const similar = (
     await queryVehicles({
-      body: car.bodyKey ? car.bodyKey.toLowerCase() : undefined,
+      body: car.body ? car.body.toLowerCase() : undefined,
       take: 4,
     })
   ).items
@@ -292,7 +294,7 @@ export default async function Car({ params }: P) {
     ...(car.year ? { vehicleModelDate: String(car.year) } : {}),
   };
 
-  const bodyPill = spec('body', car.body ?? car.bodyKey);
+  const bodyPill = spec('body', car.body);
 
   const factGrid = (rows: [string, string][], withIcons: boolean) => (
     <dl className={`car-facts${withIcons ? ' car-facts-icons' : ''}`}>

@@ -1095,6 +1095,14 @@ export interface VehicleConfigurations {
   seats: number | null;
   source_id: string | null;
   /**
+   * The record id inside that catalogue, unique per source_system. NULL when unknown; never invented (0045, import fix §7).
+   */
+  source_record_id: string | null;
+  /**
+   * Which catalogue wrote this row (e.g. cars-pass). NULL means no source record: hand-written or imported before 0045 (0045, import fix §7).
+   */
+  source_system: string | null;
+  /**
    * Top speed in km/h as the source states it. NULL means the record states none (0041).
    */
   top_speed_kmh: number | null;

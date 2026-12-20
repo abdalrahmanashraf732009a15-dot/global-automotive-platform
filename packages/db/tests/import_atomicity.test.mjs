@@ -383,10 +383,11 @@ test('the import lock is released on the ordinary paths and when the process is 
 
     /* And a run that is killed mid-flight: the lock dies with the connection, which is the
        guarantee the process handlers lean on. */
-    /* A long run, so the window is wide enough to sample: the real snapshot imports in
-       well under a second on this machine, and a 300-record fixture does not. */
+    /* A long run, so the window is wide enough to sample: the real snapshot imports in well
+       under a second on this machine, and 1500 records take seconds. 300 was not enough — the
+       child finished before the first poll and the test failed while the code was right. */
     const many = fixture(
-      Array.from({ length: 300 }, (_, i) => record(`test-slow-${i}`, 'Testmake Slow', `Testmodel ${i}`)),
+      Array.from({ length: 1500 }, (_, i) => record(`test-slow-${i}`, 'Testmake Slow', `Testmodel ${i}`)),
     );
     const { spawn } = await import('node:child_process');
     const child = spawn(process.execPath, [IMPORTER, many], {

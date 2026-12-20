@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import pg from 'pg';
 import { upsertTrim } from '../scripts/lib/import-identity.mjs';
 
@@ -208,6 +209,38 @@ test('a named trim still behaves as before (no regression on uq_trim_name)', asy
     const other = await upsertTrim(client, f.productionYearId, '2.0 TSI 200');
     assert.notEqual(first, other, 'two named trims are two rows');
   } finally {
+    await cleanup(client, f);
+    await client.end();
+  }
+});
+
+test('the migration pre-check refuses a database that already holds the duplicate', async () => {
+  /* The rule can only be added to a clean table, and 0044 says so instead of choosing
+     which of two trims to keep. This runs the migration's own pre-check block, verbatim,
+     against a table that does hold the duplicate — inside a transaction that is rolled
+     back, so the throwaway database is left as it was. */
+  const client = await connect();
+  const f = await fixture(client);
+  const sql = readFileSync('packages/db/migrations/0044_trim_null_uniqueness.sql', 'utf8');
+  const start = sql.indexOf('DO $$');
+  const end = sql.indexOf('$$;', start) + 3;
+  assert.ok(start >= 0 && end > start, 'the migration must carry its pre-check block');
+  const preCheck = sql.slice(start, end);
+
+  await client.query('BEGIN');
+  try {
+    /* Drop the rule inside the transaction so the duplicate can exist, which is the
+       state a database that never got 0044 is in. */
+    await client.query('DROP INDEX IF EXISTS uq_trim_name_null');
+    await client.query('INSERT INTO trims (production_year_id, name) VALUES ($1, NULL)', [f.productionYearId]);
+    await client.query('INSERT INTO trims (production_year_id, name) VALUES ($1, NULL)', [f.productionYearId]);
+    await assert.rejects(
+      () => client.query(preCheck),
+      /carry more than one NULL-name trim/,
+      'the pre-check must refuse, not pick a row to keep',
+    );
+  } finally {
+    await client.query('ROLLBACK');
     await cleanup(client, f);
     await client.end();
   }

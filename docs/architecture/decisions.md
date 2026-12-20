@@ -121,7 +121,6 @@ after that fix, and the paragraph under the table says what is still not covered
 | `ix_search_vehicle_models_doc` (0011) | trigram index over `name || slug` | unchanged: it is a search index, not an identity |
 | `packages/db/src/seed.ts` | plain INSERT, so a second brand with one slug would have failed loudly | now lawful; no change needed |
 | `scripts/ingestion/ingest-nhtsa.ts` `upsertModel` | `ON CONFLICT (slug)` and a fallback lookup by slug alone | `ON CONFLICT DO NOTHING` plus a lookup inside the brand; a conflict with no matching row now throws instead of attaching a car to another brand's model. Under 0046 the old target fails with 42P10 |
-
 | `apps/api/test/vehicles-query.spec.ts` | no case for a slug two brands share | its own fixture: two brands, one `duster` slug, `?model=` returns both and `?make=` narrows to one |
 | `packages/db/tests/constraint_tests.sql` fixture | one model | unchanged |
 | `docs/architecture/data-dictionary.md` | lists `vehicle_models_slug_key` | the `vehicle_models` block was edited by hand to record `uq_model_slug_per_brand`; the repository has no known generator for this file, so nothing here asks for a regeneration |
@@ -139,7 +138,7 @@ NULL-name trims (D14, §5) are a lookup and a constraint on `trims`: `NULL = NUL
 true, so every import added another unnamed trim — measured, trims 115 with 8 NULL names
 before, 111 with 4 after. The Duster and Leon rows (§6) are model identity across brands: the same
 measurement as the paragraph above, read from the model side. Fixing the trims does not fix the models and the reverse is also true; the
-integration branch carries both.
+cumulative tree carries both.
 
 `data-dictionary.md` was patched by hand, not regenerated: the repository has no known
 generator for it, and the file says it was read out of a PostgreSQL 16.16 database up to

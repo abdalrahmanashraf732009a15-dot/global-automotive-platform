@@ -1309,7 +1309,7 @@
     "pagePrev": "Previous",
     "pageNext": "Next",
     "pageOf": "Page {page} of {total}",
-    "coverageNote": "Current coverage: {models} models documented from manufacturer documents. A model is added only after its specifications are documented.",
+    "coverageNote": "Current coverage: {count} catalogue records.",
     "compareTitle": "Compare cars",
     "comparePick": "Pick a car to compare",
     "compareHighlight": "Highlight differences",

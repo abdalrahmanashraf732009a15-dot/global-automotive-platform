@@ -376,7 +376,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
             {t('apply')}
           </button>
 
-          <p className="cat-note">{ui('coverageNote', { models: items.length })}</p>
+          <p className="cat-note">{ui('coverageNote', { count: items.length })}</p>
         </aside>
 
         <div className="cat-main">

@@ -648,12 +648,16 @@ const report = {
   duplicate_structure: duplicateStructure,
   source_identity: {
     source_system: SOURCE_SYSTEM,
-    /* Counted directly while the run walked its records, not derived from other totals. */
-    records_with_identity: identityOwned.size,
-    /* And counted again from the database, for the records this run handled: if the two
-       disagree, one of them is wrong and the report says so instead of picking one. */
-    rows_with_identity_in_db: identityRows,
-    agree: identityRows === identityOwned.size,
+    /* Counted from the database, over exactly this run's record ids: rows carrying this
+       catalogue's identity. A rolled-back run leaves none, and says 0 rather than counting
+       work that was undone. */
+    records_with_identity: identityRows,
+    /* Counted directly while the run walked its records: a record whose configuration
+       resolved to a row carrying its own id. Not derived from other totals. */
+    records_matched: identityOwned.size,
+    /* Committed runs must agree on the two counts; a disagreement is reported, not hidden.
+       After a rollback the comparison says nothing, so it is null. */
+    agree: aborted ? null : identityRows === identityOwned.size,
   },
   database: totals.rows[0],
 };

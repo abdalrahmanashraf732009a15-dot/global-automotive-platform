@@ -265,3 +265,48 @@ test('two records with one structure: the first keeps the row, the second is rep
     await client.end();
   }
 });
+
+test('a row imported before 0045 is adopted exactly once', async () => {
+  /* The backfill cannot be done from the database: the record id lives in the snapshot,
+     not in any column. What the importer does instead is adopt a row that has no identity
+     when a record's structure matches it — once. This clears the identity of one imported
+     row to make it look like a pre-0045 row, then checks that the next run gives it back
+     and creates nothing. */
+  const client = await connect();
+  try {
+    await reset(client);
+    const file = fixture([record('test-adopt-1', 'Testmake Adopt', 'Testmodel Adopt')]);
+    assert.equal(runImport(file).status, 0);
+
+    const before = await client.query(
+      `SELECT id FROM vehicle_configurations WHERE source_record_id = 'test-adopt-1'`,
+    );
+    assert.equal(before.rowCount, 1);
+    const rowId = before.rows[0].id;
+    await client.query(
+      `UPDATE vehicle_configurations SET source_system = NULL, source_record_id = NULL WHERE id = $1`,
+      [rowId],
+    );
+
+    const adopted = runImport(file);
+    assert.equal(adopted.status, 0, adopted.stderr);
+    assert.equal(adopted.report.database.configs, 1, 'adoption must not add a row');
+
+    const after = await client.query(
+      `SELECT id, source_system, source_record_id FROM vehicle_configurations`,
+    );
+    assert.equal(after.rowCount, 1);
+    assert.equal(after.rows[0].id, rowId, 'the same row is adopted, not a new one');
+    assert.equal(after.rows[0].source_system, 'cars-pass');
+    assert.equal(after.rows[0].source_record_id, 'test-adopt-1');
+
+    /* And a second run over an adopted row changes nothing at all. */
+    const beforeSecond = await fingerprint(client);
+    const again = runImport(file);
+    assert.equal(again.status, 0, again.stderr);
+    assert.deepEqual(diff(beforeSecond, await fingerprint(client)), []);
+  } finally {
+    await reset(client);
+    await client.end();
+  }
+});

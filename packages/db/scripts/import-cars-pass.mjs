@@ -694,10 +694,19 @@ const report = {
   duplicate_structure: duplicateStructure,
   source_identity: {
     source_system: SOURCE_SYSTEM,
-    /* What this run itself did, counted while it walked its records. A rolled-back run
-       committed nothing, so this is 0 — not the number of records it looked at. */
-    committed_by_this_run: aborted ? 0 : did.inserted + did.matchedByIdentity + did.adopted,
-    did,
+    /* What this run actually wrote, counted while it walked. A record matched by identity was
+       not written: the row was already there, so a re-run that changes nothing reports 0 here
+       however many records it recognised. A rolled-back run committed nothing either, so all
+       three are 0. */
+    identity_writes: {
+      inserted: aborted ? 0 : did.inserted,
+      adopted: aborted ? 0 : did.adopted,
+      total: aborted ? 0 : did.inserted + did.adopted,
+    },
+    /* Recognised, not written: rows that already carried this catalogue's identity. */
+    records_recognized_without_writing: aborted ? 0 : did.matchedByIdentity,
+    /* Every match the run walked, before the rollback is taken into account. */
+    did_while_walking: did,
     /* What the database holds for this run's record ids. This is NOT a measure of what the
        run did: on a second run, or after a rollback while an earlier run's rows are still
        there, the same record ids match rows this run never wrote. Measured while the import

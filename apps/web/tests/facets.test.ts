@@ -67,3 +67,26 @@ test('a body style the API could not answer is not offered', () => {
   const facets = buildFacets([car({ bodyStyle: 'SUV Coupé' })]);
   assert.deepEqual(facets.bodies, [], 'not a lowercase slug, so not a filter value');
 });
+
+test('a model option carries its brand when the form sends no make', async () => {
+  const { modelValue, parseSearchFilters, toSearchParams } = await import('../src/lib/search-filters.ts');
+  /* The form's model select uses this value, and the URL it produces has to come
+     back as the same two filters. */
+  const value = modelValue('dacia', 'duster');
+  assert.equal(value, 'dacia:duster');
+  const parsed = parseSearchFilters({ model: value });
+  assert.equal(parsed.make, 'dacia');
+  assert.equal(parsed.model, 'duster');
+  assert.equal(toSearchParams(parsed).get('make'), 'dacia');
+  assert.equal(toSearchParams(parsed).get('model'), 'duster');
+
+  /* A bare slug is unchanged: every brand's model with that slug. */
+  const bare = parseSearchFilters({ model: 'duster' });
+  assert.equal(bare.make, '');
+  assert.equal(bare.model, 'duster');
+
+  /* A malformed pair drops the unusable half instead of inventing a brand. */
+  const broken = parseSearchFilters({ model: 'Duster!:duster' });
+  assert.equal(broken.make, '');
+  assert.equal(broken.model, 'duster');
+});

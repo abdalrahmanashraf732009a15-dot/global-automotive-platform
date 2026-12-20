@@ -73,14 +73,27 @@ function matching(value: string | string[] | undefined, pattern: RegExp, max: nu
   return pattern.test(v) ? v : '';
 }
 
+/** A model option in the form carries its brand when the form sends no separate
+ *  make: `dacia:duster`. A model slug is unique inside its brand since 0046, so the
+ *  slug alone no longer names one model, and a colon cannot appear in a slug. */
+export function modelValue(makeSlug: string, modelSlug: string): string {
+  return `${makeSlug}:${modelSlug}`;
+}
+
 /** The filters a URL asks for, with every unusable value dropped. */
 export function parseSearchFilters(raw: Raw): SearchFilters {
   const sort = text(raw.sort, 16);
   const page = Number.parseInt(text(raw.page, 6), 10);
+  /* `model=dacia:duster` is a model inside a brand; `model=duster` on its own stays
+     what it always was, every brand's model with that slug. */
+  const rawModel = text(raw.model, 140).toLowerCase();
+  const pair = rawModel.includes(':') ? rawModel.split(':') : null;
+  const pairMake = pair && SLUG.test(pair[0]) ? pair[0] : '';
+  const pairModel = pair ? (SLUG.test(pair[1] ?? '') ? pair[1] : '') : '';
   return {
     q: text(raw.q, MAX_QUERY),
-    make: slug(raw.make),
-    model: slug(raw.model),
+    make: slug(raw.make) || pairMake,
+    model: pair ? pairModel : slug(rawModel),
     year: matching(raw.year, YEAR, 4),
     body: slug(raw.body),
     /* Fuel and transmission are free text in the records ("petrol", "manual",

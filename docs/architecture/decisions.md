@@ -83,7 +83,10 @@ filed under the wrong brand: measured on the real snapshot, 105 model rows and o
 before, 107 rows and two Dusters (Renault, Dacia) and two Leons (Seat, Cupra) after. `0046` replaces
 the global unique with `UNIQUE (brand_id, slug)`; `uq_model_name` already said the same about the name.
 
-Every reference to `vehicle_models.slug`, and what it does now:
+Every reference to `vehicle_models.slug` this branch found, and what it does now. The first
+version of this entry said every reference had been audited; that was wrong, and the review found the
+one that had been missed (`scripts/ingestion/ingest-nhtsa.ts`). What is below is the list as it stands
+after that fix, and the paragraph under the table says what is still not covered:
 
 | Reference | Before 0046 | After 0046 |
 | --- | --- | --- |
@@ -93,8 +96,14 @@ Every reference to `vehicle_models.slug`, and what it does now:
 | `apps/web/src/app/[locale]/search/page.tsx` model facets | map keyed by slug alone, so the second brand's model never entered it and two `<option>`s shared one React key | `buildFacets` moved to `apps/web/src/lib/facets.ts` and keyed by `makeSlug:modelSlug`; React keys carry the brand too |
 | `ix_search_vehicle_models_doc` (0011) | trigram index over `name || slug` | unchanged: it is a search index, not an identity |
 | `packages/db/src/seed.ts` | plain INSERT, so a second brand with one slug would have failed loudly | now lawful; no change needed |
+| `scripts/ingestion/ingest-nhtsa.ts` `upsertModel` | `ON CONFLICT (slug)` and a fallback lookup by slug alone | `ON CONFLICT DO NOTHING` plus a lookup inside the brand; a conflict with no matching row now throws instead of attaching a car to another brand's model. Under 0046 the old target fails with 42P10 |
+| `apps/api/test/vehicles-query.spec.ts` | no case for a slug two brands share | its own fixture: two brands, one `duster` slug, `?model=` returns both and `?make=` narrows to one |
 | `packages/db/tests/constraint_tests.sql` fixture | one model | unchanged |
 | `docs/architecture/data-dictionary.md` | lists `vehicle_models_slug_key` | generated file: regenerate it, or it will still describe the old rule |
+
+Not audited, and not claimed to be: the mobile clients, any external consumer of the API's
+`modelSlug` field, and the generated `db-types.ts` (types carry no uniqueness). A consumer that keys a
+cache or a link on `modelSlug` alone is now ambiguous, and that would have to be found where it lives.
 
 The four rows the live catalogue already mis-filed (MG Cyberster, Renault Duster, Renault Megane,
 Renault Taliant, and the Duster/Leon pairs) are not fixed by the migration. Re-running the importer

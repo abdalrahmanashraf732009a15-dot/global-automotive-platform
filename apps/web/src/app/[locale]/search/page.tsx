@@ -14,6 +14,7 @@ import {
   hasActiveFilters,
   pageHref,
   pageWindow,
+  modelValue,
   parseSearchFilters,
   searchHref,
   type SearchFilters,
@@ -160,6 +161,13 @@ export default async function Search({
           <span>{t('modelLabel')}</span>
           <select name="model" defaultValue={filters.model}>
             <option value="">{t('anyModel')}</option>
+            {/* A URL that names a model without a brand is still answered: the option
+                shows it, so the control matches the results the page is showing. */}
+            {filters.make === '' && filters.model !== '' ? (
+              <option value={filters.model}>
+                {facets?.models.find((m) => m.slug === filters.model)?.name ?? filters.model}
+              </option>
+            ) : null}
             {filters.make !== ''
               ? modelsByMake.map((m) => (
                   <option key={modelKey(m.makeSlug, m.slug)} value={m.slug}>
@@ -169,7 +177,9 @@ export default async function Search({
               : [...grouped].map(([makeName, list]) => (
                   <optgroup key={makeName} label={makeName}>
                     {list.map((m) => (
-                      <option key={modelKey(m.makeSlug, m.slug)} value={m.slug}>
+                      /* The value carries the brand: with no make in the form, a bare
+                         slug would return every brand's Duster (0046). */
+                      <option key={modelKey(m.makeSlug, m.slug)} value={modelValue(m.makeSlug, m.slug)}>
                         {m.name}
                       </option>
                     ))}

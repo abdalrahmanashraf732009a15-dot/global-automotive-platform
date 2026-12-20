@@ -32,14 +32,11 @@ test('two brands with one model slug are two facets, each under its own brand', 
     car({ make: 'Dacia', makeSlug: 'dacia', year: 2023 }),
   ]);
   assert.equal(facets.models.length, 2, 'one Duster per brand, not one in total');
-  assert.deepEqual(
-    facets.models.map((m) => modelKey(m.makeSlug, m.slug)).sort(),
-    ['dacia:duster', 'renault:duster'],
-  );
-  assert.deepEqual(
-    facets.models.map((m) => m.makeName).sort(),
-    ['Dacia', 'Renault'],
-  );
+  assert.deepEqual(facets.models.map((m) => modelKey(m.makeSlug, m.slug)).sort(), [
+    'dacia:duster',
+    'renault:duster',
+  ]);
+  assert.deepEqual(facets.models.map((m) => m.makeName).sort(), ['Dacia', 'Renault']);
 });
 
 test('the same model seen on three cars is one facet', () => {
@@ -69,7 +66,8 @@ test('a body style the API could not answer is not offered', () => {
 });
 
 test('a model option carries its brand when the form sends no make', async () => {
-  const { modelValue, parseSearchFilters, toSearchParams } = await import('../src/lib/search-filters.ts');
+  const { modelValue, parseSearchFilters, toSearchParams } =
+    await import('../src/lib/search-filters.ts');
   /* The form's model select uses this value, and the URL it produces has to come
      back as the same two filters. */
   const value = modelValue('dacia', 'duster');

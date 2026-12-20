@@ -195,7 +195,11 @@ test('a run refused at the last record leaves every table exactly as it was', as
     assert.ok(run.report, 'the run must still write its report');
     assert.equal(run.report.rolled_back, true);
     assert.equal(run.report.rolled_back_at?.id, 'test-bad-1');
-    assert.equal(run.report.database.configs, 0, 'the report reads the database after the rollback');
+    assert.equal(
+      run.report.database.configs,
+      0,
+      'the report reads the database after the rollback',
+    );
 
     const after = await fingerprint(client);
     const changed = diff(before, after);
@@ -301,7 +305,11 @@ test('two competing records over one pre-0045 row: one adopts, the other is repo
     const second = runImport(file);
     assert.equal(second.status, 0, second.stderr);
     assert.equal(second.report.database.configs, 1, 'no second row is created');
-    assert.equal(second.report.source_identity.identity_writes.total, 1, 'the adoption is the one write');
+    assert.equal(
+      second.report.source_identity.identity_writes.total,
+      1,
+      'the adoption is the one write',
+    );
     assert.equal(second.report.source_identity.rows_matching_run_record_ids, 1);
     assert.equal(second.report.duplicate_structure.length, 1, 'the other is reported');
     assert.equal(second.report.duplicate_structure[0].record, 'test-comp-b');
@@ -344,7 +352,11 @@ test('a rollback reports what this run committed, not what the database holds', 
     const rolled = runImport(bad);
     assert.equal(rolled.status, 1);
     assert.equal(rolled.report.rolled_back, true);
-    assert.equal(rolled.report.source_identity.identity_writes.total, 0, 'the run committed nothing');
+    assert.equal(
+      rolled.report.source_identity.identity_writes.total,
+      0,
+      'the run committed nothing',
+    );
     assert.equal(
       rolled.report.source_identity.rows_matching_run_record_ids,
       null,
@@ -353,7 +365,7 @@ test('a rollback reports what this run committed, not what the database holds', 
     assert.match(rolled.report.source_identity.rows_matching_run_record_ids_note, /rolled back/);
 
     const after = await client.query('SELECT count(*)::int AS n FROM vehicle_configurations');
-    assert.equal(after.rows[0].n, 2, 'the earlier run\'s rows are untouched');
+    assert.equal(after.rows[0].n, 2, "the earlier run's rows are untouched");
   } finally {
     await reset(client);
     await client.end();
@@ -387,7 +399,9 @@ test('the import lock is released on the ordinary paths and when the process is 
        under a second on this machine, and 1500 records take seconds. 300 was not enough — the
        child finished before the first poll and the test failed while the code was right. */
     const many = fixture(
-      Array.from({ length: 1500 }, (_, i) => record(`test-slow-${i}`, 'Testmake Slow', `Testmodel ${i}`)),
+      Array.from({ length: 1500 }, (_, i) =>
+        record(`test-slow-${i}`, 'Testmake Slow', `Testmodel ${i}`),
+      ),
     );
     const { spawn } = await import('node:child_process');
     const child = spawn(process.execPath, [IMPORTER, many], {
@@ -434,7 +448,11 @@ test('a re-run that recognises every record writes nothing', async () => {
     const second = runImport(file);
     assert.equal(second.status, 0, second.stderr);
     assert.equal(second.report.source_identity.identity_writes.total, 0, 'nothing is written');
-    assert.equal(second.report.source_identity.records_recognized_without_writing, 2, 'both recognised');
+    assert.equal(
+      second.report.source_identity.records_recognized_without_writing,
+      2,
+      'both recognised',
+    );
     assert.equal(second.report.database.configs, 2);
   } finally {
     await reset(client);

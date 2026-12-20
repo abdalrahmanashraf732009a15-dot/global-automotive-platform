@@ -49,10 +49,10 @@ if (process.env.VISION_TEST_DB !== 'synthetic-local-only' || !localHost || !thro
 /** Every row this file creates, so it can delete all of them again. */
 async function fixture(client) {
   const suffix = Math.random().toString(16).slice(2, 10);
-  const mf = await client.query('INSERT INTO manufacturers (name, slug) VALUES ($1, $2) RETURNING id', [
-    `Test ${suffix}`,
-    `test-${suffix}`,
-  ]);
+  const mf = await client.query(
+    'INSERT INTO manufacturers (name, slug) VALUES ($1, $2) RETURNING id',
+    [`Test ${suffix}`, `test-${suffix}`],
+  );
   const brand = await client.query(
     'INSERT INTO brands (manufacturer_id, name, slug) VALUES ($1, $2, $3) RETURNING id',
     [mf.rows[0].id, `Test ${suffix}`, `test-brand-${suffix}`],
@@ -170,11 +170,15 @@ test('local concurrency observation (nondeterministic): two upsertTrim calls agr
   const b = await connect();
   const f = await fixture(a);
   try {
-    const [ra, rb] = await Promise.all([upsertTrim(a, f.productionYearId, null), upsertTrim(b, f.productionYearId, null)]);
-    assert.equal(ra, rb);
-    const { rows } = await a.query('SELECT count(*)::int AS n FROM trims WHERE production_year_id = $1', [
-      f.productionYearId,
+    const [ra, rb] = await Promise.all([
+      upsertTrim(a, f.productionYearId, null),
+      upsertTrim(b, f.productionYearId, null),
     ]);
+    assert.equal(ra, rb);
+    const { rows } = await a.query(
+      'SELECT count(*)::int AS n FROM trims WHERE production_year_id = $1',
+      [f.productionYearId],
+    );
     assert.equal(rows[0].n, 1);
   } finally {
     await cleanup(a, f);
@@ -187,9 +191,14 @@ test('the database refuses a second NULL-name trim written by hand', async () =>
   const client = await connect();
   const f = await fixture(client);
   try {
-    await client.query('INSERT INTO trims (production_year_id, name) VALUES ($1, NULL)', [f.productionYearId]);
+    await client.query('INSERT INTO trims (production_year_id, name) VALUES ($1, NULL)', [
+      f.productionYearId,
+    ]);
     await assert.rejects(
-      () => client.query('INSERT INTO trims (production_year_id, name) VALUES ($1, NULL)', [f.productionYearId]),
+      () =>
+        client.query('INSERT INTO trims (production_year_id, name) VALUES ($1, NULL)', [
+          f.productionYearId,
+        ]),
       (error) => error.code === '23505',
       'the partial unique index must refuse the duplicate',
     );
@@ -232,8 +241,12 @@ test('the migration pre-check refuses a database that already holds the duplicat
     /* Drop the rule inside the transaction so the duplicate can exist, which is the
        state a database that never got 0044 is in. */
     await client.query('DROP INDEX IF EXISTS uq_trim_name_null');
-    await client.query('INSERT INTO trims (production_year_id, name) VALUES ($1, NULL)', [f.productionYearId]);
-    await client.query('INSERT INTO trims (production_year_id, name) VALUES ($1, NULL)', [f.productionYearId]);
+    await client.query('INSERT INTO trims (production_year_id, name) VALUES ($1, NULL)', [
+      f.productionYearId,
+    ]);
+    await client.query('INSERT INTO trims (production_year_id, name) VALUES ($1, NULL)', [
+      f.productionYearId,
+    ]);
     await assert.rejects(
       () => client.query(preCheck),
       /carry more than one NULL-name trim/,

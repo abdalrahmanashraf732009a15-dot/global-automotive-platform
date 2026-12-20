@@ -393,7 +393,6 @@ async function configuration(tr, ec, tx, dt, r) {
   return { id: row.rows[0].id, created: true, matched: 'inserted' };
 }
 
-
 /* The CTE can come back empty: the insert conflicts on a constraint the re-read does
    not cover — `uq_model_name` (brand_id, name) with a different slug is the realistic
    one, and it can also happen if another writer lands between the two. Returning
@@ -401,7 +400,9 @@ async function configuration(tr, ec, tx, dt, r) {
 async function modelInsertOrThrow(sql, params, slugValue, brandId) {
   const { rows } = await client.query(sql, params);
   if (!rows[0]) {
-    throw new Error(`vehicle_models: no row for slug ${slugValue} under brand ${brandId} after insert`);
+    throw new Error(
+      `vehicle_models: no row for slug ${slugValue} under brand ${brandId} after insert`,
+    );
   }
   return rows[0].id;
 }

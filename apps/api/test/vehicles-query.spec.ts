@@ -134,7 +134,16 @@ describe('GET /vehicles query contract', () => {
      is deleted again, because the seeded catalogue is shared by every spec here. */
   it('model alone returns both brands, and make narrows it to one', async () => {
     const client = await db.connect();
-    const created = { configs: [] as string[], trims: [] as string[], years: [] as string[], generations: [] as string[], models: [] as string[], brands: [] as string[], engines: [] as string[], engineConfigs: [] as string[] };
+    const created = {
+      configs: [] as string[],
+      trims: [] as string[],
+      years: [] as string[],
+      generations: [] as string[],
+      models: [] as string[],
+      brands: [] as string[],
+      engines: [] as string[],
+      engineConfigs: [] as string[],
+    };
     let manufacturerId = '';
     try {
       const one = async (sql: string, params: unknown[] = []) =>
@@ -169,10 +178,9 @@ describe('GET /vehicles query contract', () => {
           [yearId],
         );
         created.trims.push(trimId);
-        const engineId = await one(
-          `INSERT INTO engines (engine_code) VALUES ($1) RETURNING id`,
-          [`DUSTER-${brandName.slice(0, 3).toUpperCase()}`],
-        );
+        const engineId = await one(`INSERT INTO engines (engine_code) VALUES ($1) RETURNING id`, [
+          `DUSTER-${brandName.slice(0, 3).toUpperCase()}`,
+        ]);
         created.engines.push(engineId);
         const engineConfigId = await one(
           `INSERT INTO engine_configurations (engine_id) VALUES ($1) RETURNING id`,
@@ -201,13 +209,16 @@ describe('GET /vehicles query contract', () => {
       expect(narrowed.items[0].make).toBe('Dacia');
     } finally {
       const del = async (sql: string, params: unknown[]) => client.query(sql, params);
-      for (const id of created.configs) await del('DELETE FROM vehicle_configurations WHERE id = $1', [id]);
+      for (const id of created.configs)
+        await del('DELETE FROM vehicle_configurations WHERE id = $1', [id]);
       for (const id of created.trims) await del('DELETE FROM trims WHERE id = $1', [id]);
       for (const id of created.years) await del('DELETE FROM production_years WHERE id = $1', [id]);
-      for (const id of created.generations) await del('DELETE FROM generations WHERE id = $1', [id]);
+      for (const id of created.generations)
+        await del('DELETE FROM generations WHERE id = $1', [id]);
       for (const id of created.models) await del('DELETE FROM vehicle_models WHERE id = $1', [id]);
       for (const id of created.brands) await del('DELETE FROM brands WHERE id = $1', [id]);
-      for (const id of created.engineConfigs) await del('DELETE FROM engine_configurations WHERE id = $1', [id]);
+      for (const id of created.engineConfigs)
+        await del('DELETE FROM engine_configurations WHERE id = $1', [id]);
       for (const id of created.engines) await del('DELETE FROM engines WHERE id = $1', [id]);
       if (manufacturerId) await del('DELETE FROM manufacturers WHERE id = $1', [manufacturerId]);
       client.release();

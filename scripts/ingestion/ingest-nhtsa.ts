@@ -208,7 +208,9 @@ export function pickExistingModel(
 ): string {
   const row = rows[0];
   if (!row) {
-    throw new Error(`vehicle_models: conflict for ${slug} under brand ${brandId} with no matching row`);
+    throw new Error(
+      `vehicle_models: conflict for ${slug} under brand ${brandId} with no matching row`,
+    );
   }
   return row.id;
 }

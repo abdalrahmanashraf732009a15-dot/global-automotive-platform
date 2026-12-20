@@ -62,7 +62,8 @@ test('a new model is inserted, and the same brand and slug returns that row agai
   } finally {
     if (brandId) await client.query('DELETE FROM vehicle_models WHERE brand_id = $1', [brandId]);
     if (brandId) await client.query('DELETE FROM brands WHERE id = $1', [brandId]);
-    if (manufacturerId) await client.query('DELETE FROM manufacturers WHERE id = $1', [manufacturerId]);
+    if (manufacturerId)
+      await client.query('DELETE FROM manufacturers WHERE id = $1', [manufacturerId]);
     await client.end();
   }
 });
@@ -90,9 +91,11 @@ test('two brands may hold one slug, and each gets its own row', async () => {
     }
     assert.notEqual(ids[0], ids[1], 'the two brands do not share a model row');
   } finally {
-    for (const brandId of brands) await client.query('DELETE FROM vehicle_models WHERE brand_id = $1', [brandId]);
+    for (const brandId of brands)
+      await client.query('DELETE FROM vehicle_models WHERE brand_id = $1', [brandId]);
     for (const brandId of brands) await client.query('DELETE FROM brands WHERE id = $1', [brandId]);
-    if (manufacturerId) await client.query('DELETE FROM manufacturers WHERE id = $1', [manufacturerId]);
+    if (manufacturerId)
+      await client.query('DELETE FROM manufacturers WHERE id = $1', [manufacturerId]);
     await client.end();
   }
 });
@@ -125,12 +128,16 @@ test('the same brand and name with a different slug reuses the row (uq_model_nam
     assert.equal(created, false, 'nothing new is inserted');
     assert.equal(reusedId, firstId, 'the row found by name is returned');
 
-    const rows = await client.query(`SELECT count(*)::int AS n FROM vehicle_models WHERE brand_id = $1`, [brandId]);
+    const rows = await client.query(
+      `SELECT count(*)::int AS n FROM vehicle_models WHERE brand_id = $1`,
+      [brandId],
+    );
     assert.equal(rows.rows[0].n, 1, 'still one model row for the brand');
   } finally {
     if (brandId) await client.query('DELETE FROM vehicle_models WHERE brand_id = $1', [brandId]);
     if (brandId) await client.query('DELETE FROM brands WHERE id = $1', [brandId]);
-    if (manufacturerId) await client.query('DELETE FROM manufacturers WHERE id = $1', [manufacturerId]);
+    if (manufacturerId)
+      await client.query('DELETE FROM manufacturers WHERE id = $1', [manufacturerId]);
     await client.end();
   }
 });

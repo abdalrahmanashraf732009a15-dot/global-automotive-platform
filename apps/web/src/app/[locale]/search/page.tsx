@@ -179,7 +179,10 @@ export default async function Search({
                     {list.map((m) => (
                       /* The value carries the brand: with no make in the form, a bare
                          slug would return every brand's Duster (0046). */
-                      <option key={modelKey(m.makeSlug, m.slug)} value={modelValue(m.makeSlug, m.slug)}>
+                      <option
+                        key={modelKey(m.makeSlug, m.slug)}
+                        value={modelValue(m.makeSlug, m.slug)}
+                      >
                         {m.name}
                       </option>
                     ))}

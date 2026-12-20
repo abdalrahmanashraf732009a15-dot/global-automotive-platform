@@ -138,11 +138,16 @@ test('one model slug may exist under two brands, and only once under each', asyn
         ORDER BY conname`,
     );
     const names = rule.rows.map((r) => r.conname);
-    assert.ok(names.includes('uq_model_slug_per_brand'), `expected the per-brand rule, got ${names.join(', ')}`);
+    assert.ok(
+      names.includes('uq_model_slug_per_brand'),
+      `expected the per-brand rule, got ${names.join(', ')}`,
+    );
     assert.ok(!names.includes('vehicle_models_slug_key'), 'the global unique slug must be gone');
 
     await reset(client);
-    const mf = await client.query(`INSERT INTO manufacturers (name, slug) VALUES ('TestMaker','testmaker') RETURNING id`);
+    const mf = await client.query(
+      `INSERT INTO manufacturers (name, slug) VALUES ('TestMaker','testmaker') RETURNING id`,
+    );
     const renault = await client.query(
       `INSERT INTO brands (manufacturer_id, name, slug) VALUES ($1,'Renault','renault-test') RETURNING id`,
       [mf.rows[0].id],
@@ -163,9 +168,10 @@ test('one model slug may exist under two brands, and only once under each', asyn
 
     await assert.rejects(
       () =>
-        client.query(`INSERT INTO vehicle_models (brand_id, name, slug) VALUES ($1,'Duster','duster')`, [
-          renault.rows[0].id,
-        ]),
+        client.query(
+          `INSERT INTO vehicle_models (brand_id, name, slug) VALUES ($1,'Duster','duster')`,
+          [renault.rows[0].id],
+        ),
       (error) => error.code === '23505',
       'the same brand may not hold the same slug twice',
     );
@@ -200,7 +206,9 @@ test('the importer files each brand under its own model row', async () => {
       { brand: 'Renault', model: 'Duster', slug: 'duster', configs: 1 },
     ]);
 
-    const models = await client.query(`SELECT count(*)::int AS n FROM vehicle_models WHERE slug = 'duster'`);
+    const models = await client.query(
+      `SELECT count(*)::int AS n FROM vehicle_models WHERE slug = 'duster'`,
+    );
     assert.equal(models.rows[0].n, 2, 'two model rows, one per brand');
   } finally {
     await reset(client);

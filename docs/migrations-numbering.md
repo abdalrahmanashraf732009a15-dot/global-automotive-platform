@@ -73,19 +73,15 @@ free above them and `0038` stays reserved and unused. The file is `0041_vehicle_
 `0030_vehicle_figures.sql` or `0038_vehicle_figures.sql` was ever pushed past one run.
 `0029`–`0037` are held as the table says: #246, #243, #235 and the order 066 work packages.
 
-`0043`, `0044` and `0045` are recorded by the branches that carry them (verified-row edit demotion,
-the §5 trim rule and the §7 source identity). This branch adds `0046`: a model slug is unique inside
-its brand rather than across the catalogue, because two brands sell a Duster and two a Leon.
-
 `0028` is WP44's: order 056 assigned it to the parts and fitment provenance work, rule 16 keeps it
 off every branch but WP44's, and it is the number `0028_parts_expansion.sql` carries.
 
-`0043`, `0044`, `0045`, `0046`: `0043_verified_row_edit_demotes.sql` exists in history (commit
-`d9ab8a43`) and is not on `main`, so rule 5 keeps the number with that work. `0044` is the import fix
-for §5 (one unnamed trim per production year), `0045` the fix for §7 (a configuration knows its source
-record) and `0046` the fix for §6 (a model slug is unique inside its brand). They are separate
-migrations on separate branches and now stack in that order on the integration branch; each keeps its
-number, so the register reads the same whichever branch is reviewed first.
+`0043` and `0044`: `0043_verified_row_edit_demotes.sql` exists in history (commit `d9ab8a43`) and is
+not on `main`; rule 5 keeps the number with the work that created it, so it is not free. `0044` is
+therefore the next number, taken by the import fix for §5 (one unnamed trim per production year).
+It is one migration with a tested rollback and no data rewrite. `0045` (a configuration knows its
+source record) and `0046` (a model slug is unique inside its brand) follow it on the integration
+branch, in that order, each with its own number.
 
 `0040` is WP45b's: the Arabic city on `service_centers`, in its own column because the one
 `city` column holds the page's own wording and an Arabic name there would either break that rule

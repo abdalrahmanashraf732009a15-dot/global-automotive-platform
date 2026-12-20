@@ -1,0 +1,171 @@
+{
+  "id": "a6-eg",
+  "make": "audi",
+  "model": "A6",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+      "retrieved_at": "2026-12-19",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الفئة الوحيدة في كتيّب Audi مصر لـA6: 1,984 سم³ و190 حصانًا و320 نيوتن متر، دفع أمامي، قصوى 237 كم/س وتسارع 7.9 ثانية. سجل منفصل عن data/vehicles/audi/a6.json (ألمانيا، A6 Sedan quattro 200 kW) لأن ده كتيّب السوق المصري بفئة مختلفة.",
+  "variants": [
+    {
+      "name": "A6 2.0T",
+      "fields": {
+        "body_style": {
+          "value": "sedan",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "A6 four-door sedan brochure"
+        },
+        "displacement_cc": {
+          "value": 1984,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Displacement 1984 cc",
+          "unit": "cc"
+        },
+        "cylinders": {
+          "value": 4,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Engine type Inline 4-cylinder engine",
+          "unit": "cylinders"
+        },
+        "power_hp": {
+          "value": 190,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Max. power output 190 hp at 4200 - 6000 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "4200-6000 rpm",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Max. power output 190 hp at 4200 - 6000 rpm"
+        },
+        "torque_nm": {
+          "value": 320,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Max. torque 320 Nm at 1450 - 4200",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "1450-4200 rpm",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Max. torque 320 Nm at 1450 - 4200"
+        },
+        "transmission": {
+          "value": "7-speed S tronic",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Transmission type 7-speed S tronic"
+        },
+        "drivetrain": {
+          "value": "front-wheel drive",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Drive type Front-wheel drive"
+        },
+        "top_speed_kph": {
+          "value": 237,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Top speed 237 km/h",
+          "unit": "km/h"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.9,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Acceleration, 0-100 km/h 7.9 s",
+          "unit": "s"
+        },
+        "wheel_size_in": {
+          "value": 19,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A6.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Wheels, 5-double-spoke style, Graphite Gray, diamond-turned, 8.5J x 19",
+          "unit": "in"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": []
+    }
+  ],
+  "field_status": {
+    "body_style": "recorded",
+    "fuel_type": "not_recorded",
+    "electrification": "not_recorded",
+    "displacement_l": "not_recorded",
+    "displacement_cc": "recorded",
+    "cylinders": "recorded",
+    "engine_description": "not_recorded",
+    "power_hp": "recorded",
+    "power_basis": "recorded",
+    "power_ps": "not_recorded",
+    "torque_nm": "recorded",
+    "torque_basis": "recorded",
+    "torque_front_nm": "not_recorded",
+    "torque_rear_nm": "not_recorded",
+    "transmission": "recorded",
+    "transmission_code": "not_recorded",
+    "drivetrain": "recorded",
+    "drivetrain_code": "not_recorded",
+    "length_mm": "not_recorded",
+    "width_body_mm": "not_recorded",
+    "width_with_mirrors_mm": "not_recorded",
+    "height_mm": "not_recorded",
+    "wheelbase_mm": "not_recorded",
+    "fuel_tank_l": "not_recorded",
+    "seats": "not_recorded",
+    "fuel_consumption_km_per_l": "not_recorded",
+    "kerb_weight_kg": "not_recorded",
+    "boot_capacity_l": "not_recorded",
+    "acceleration_0_100_kph_s": "recorded",
+    "top_speed_kph": "recorded",
+    "model_year": "not_recorded",
+    "price_min": "not_recorded",
+    "price_max": "not_recorded",
+    "price_currency": "not_recorded",
+    "tyre_size": "not_recorded",
+    "wheel_size_in": "recorded",
+    "ground_clearance_mm": "not_recorded",
+    "battery_kwh": "not_recorded"
+  }
+}

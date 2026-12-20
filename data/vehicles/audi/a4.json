@@ -1,0 +1,159 @@
+{
+  "id": "a4",
+  "make": "audi",
+  "model": "A4",
+  "market": "Egypt",
+  "sources": [
+    {
+      "url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A4.pdf",
+      "retrieved_at": "2026-12-19",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الفئة الوحيدة في كتيّب Audi مصر لـA4: 1,984 سم³ و190 حصانًا و320 نيوتن متر وناقل S tronic سبع سرعات. بقية الحقول غير منشورة في الكتيّب فمسجّلة not_recorded.",
+  "variants": [
+    {
+      "name": "A4 40TFSI (2.0T)",
+      "fields": {
+        "body_style": {
+          "value": "sedan",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A4.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "A4 (40TFSI) (2.0T) — four-door sedan brochure"
+        },
+        "displacement_cc": {
+          "value": 1984,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A4.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Capacity 1984cc",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 190,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A4.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Output 140 kW (190 HP) 4200-6000 rpm",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "4200-6000 rpm",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A4.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Output 140 kW (190 HP) 4200-6000 rpm"
+        },
+        "torque_nm": {
+          "value": 320,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A4.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Torque 320Nm 1450-4200 rpm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "1450-4200 rpm",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A4.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Torque 320Nm 1450-4200 rpm"
+        },
+        "transmission": {
+          "value": "7-speed S tronic",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A4.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Gearbox 7-speed S tronic"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.3,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A4.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "Acceleration 0-100 km/h in 7.3 sec",
+          "unit": "s"
+        },
+        "wheel_size_in": {
+          "value": 18,
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A4.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "8.0J x 18, 245/40 R18 tires",
+          "unit": "in"
+        },
+        "tyre_size": {
+          "value": "245/40 R18",
+          "source_url": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/nemo/eg/Brochures/A4.pdf",
+          "retrieved_at": "2026-12-19",
+          "evidence": "245/40 R18 tires"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "length_mm",
+        "width_body_mm",
+        "width_with_mirrors_mm",
+        "height_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "kerb_weight_kg",
+        "boot_capacity_l",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ],
+      "equipment": []
+    }
+  ],
+  "field_status": {
+    "body_style": "recorded",
+    "fuel_type": "not_recorded",
+    "electrification": "not_recorded",
+    "displacement_l": "not_recorded",
+    "displacement_cc": "recorded",
+    "cylinders": "not_recorded",
+    "engine_description": "not_recorded",
+    "power_hp": "recorded",
+    "power_basis": "recorded",
+    "power_ps": "not_recorded",
+    "torque_nm": "recorded",
+    "torque_basis": "recorded",
+    "torque_front_nm": "not_recorded",
+    "torque_rear_nm": "not_recorded",
+    "transmission": "recorded",
+    "transmission_code": "not_recorded",
+    "drivetrain": "not_recorded",
+    "drivetrain_code": "not_recorded",
+    "length_mm": "not_recorded",
+    "width_body_mm": "not_recorded",
+    "width_with_mirrors_mm": "not_recorded",
+    "height_mm": "not_recorded",
+    "wheelbase_mm": "not_recorded",
+    "fuel_tank_l": "not_recorded",
+    "seats": "not_recorded",
+    "fuel_consumption_km_per_l": "not_recorded",
+    "kerb_weight_kg": "not_recorded",
+    "boot_capacity_l": "not_recorded",
+    "acceleration_0_100_kph_s": "recorded",
+    "top_speed_kph": "not_recorded",
+    "model_year": "not_recorded",
+    "price_min": "not_recorded",
+    "price_max": "not_recorded",
+    "price_currency": "not_recorded",
+    "tyre_size": "recorded",
+    "wheel_size_in": "recorded",
+    "ground_clearance_mm": "not_recorded",
+    "battery_kwh": "not_recorded"
+  }
+}

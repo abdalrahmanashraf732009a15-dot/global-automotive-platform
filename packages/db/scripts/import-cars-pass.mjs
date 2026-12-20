@@ -514,6 +514,10 @@ function priceOf(r) {
    dropped quietly: the review report shows what did not land and why. */
 const refused = [];
 const duplicateStructure = [];
+/* Records whose row this run ended up owning, counted as they happen rather than derived
+   afterwards: a record is in this set when its configuration resolved to a row carrying its
+   own id, whether the row was inserted, matched by identity, or adopted from before 0045. */
+const identityOwned = new Set();
 let aborted = null;
 for (const r of rows) {
   try {
@@ -540,6 +544,7 @@ for (const r of rows) {
     const dt = await drivetrain(r);
     const cfg = await configuration(tr, ec, tx, dt, r);
     if (cfg.created) created += 1;
+    if (cfg.matched !== 'duplicate_structure') identityOwned.add(r.id);
     /* The picture, if there is one and its licence record is clear. */
     const file = resolveCarFile(r.image);
     if (!file) {
@@ -603,6 +608,17 @@ const totals = await client.query(
           (SELECT count(*) FROM vehicle_configurations WHERE price_amount IS NOT NULL)::int AS priced,
           (SELECT count(*) FROM vehicle_configurations WHERE acceleration_0_100_s IS NOT NULL)::int AS sprint`,
 );
+/* The same number asked of the database, over exactly the records this run handled: rows
+   that carry this catalogue's identity and one of this run's record ids. After a rollback
+   it is zero, which is what the run left behind. */
+const identityRows = (
+  await client.query(
+    `SELECT count(*)::int AS n FROM vehicle_configurations
+      WHERE source_system = $1 AND source_record_id = ANY($2::text[])`,
+    [SOURCE_SYSTEM, imported],
+  )
+).rows[0].n;
+
 const report = {
   file: FILE,
   frozen_counts: {
@@ -630,7 +646,15 @@ const report = {
   rolled_back: aborted !== null,
   rolled_back_at: aborted,
   duplicate_structure: duplicateStructure,
-  source_identity: { source_system: SOURCE_SYSTEM, records_with_identity: imported.length - duplicateStructure.length },
+  source_identity: {
+    source_system: SOURCE_SYSTEM,
+    /* Counted directly while the run walked its records, not derived from other totals. */
+    records_with_identity: identityOwned.size,
+    /* And counted again from the database, for the records this run handled: if the two
+       disagree, one of them is wrong and the report says so instead of picking one. */
+    rows_with_identity_in_db: identityRows,
+    agree: identityRows === identityOwned.size,
+  },
   database: totals.rows[0],
 };
 writeFileSync('/tmp/import-report.json', JSON.stringify(report, null, 1));

@@ -266,45 +266,53 @@ test('two records with one structure: the first keeps the row, the second is rep
   }
 });
 
-test('a row imported before 0045 is adopted exactly once', async () => {
-  /* The backfill cannot be done from the database: the record id lives in the snapshot,
-     not in any column. What the importer does instead is adopt a row that has no identity
-     when a record's structure matches it — once. This clears the identity of one imported
-     row to make it look like a pre-0045 row, then checks that the next run gives it back
-     and creates nothing. */
+test('two competing records over one pre-0045 row: one adopts, the other is reported', async () => {
+  /* The backfill cannot be done from the database: the record id lives in the snapshot, not
+     in any column. So an old row is adopted by the record whose structure matches it — once.
+     This is the case that matters: two records whose structure is identical, both competing
+     for one row that carries no identity. The first adopts it; the second is reported as
+     duplicate_structure and gets no row of its own. */
   const client = await connect();
   try {
     await reset(client);
-    const file = fixture([record('test-adopt-1', 'Testmake Adopt', 'Testmodel Adopt')]);
-    assert.equal(runImport(file).status, 0);
+    const records = [
+      record('test-comp-a', 'Testmake Comp', 'Testmodel Comp'),
+      record('test-comp-b', 'Testmake Comp', 'Testmodel Comp'),
+    ];
+    const file = fixture(records);
 
-    const before = await client.query(
-      `SELECT id FROM vehicle_configurations WHERE source_record_id = 'test-adopt-1'`,
-    );
-    assert.equal(before.rowCount, 1);
-    const rowId = before.rows[0].id;
+    /* First run: A inserts the row, B is reported. Then the identity is cleared, which is
+       what a row imported before 0045 looks like. */
+    const first = runImport(file);
+    assert.equal(first.status, 0, first.stderr);
+    assert.equal(first.report.database.configs, 1);
+    assert.equal(first.report.duplicate_structure.length, 1);
+    assert.equal(first.report.source_identity.records_with_identity, 1);
+    assert.equal(first.report.source_identity.agree, true);
+
+    const rows = await client.query(`SELECT id FROM vehicle_configurations`);
+    const rowId = rows.rows[0].id;
     await client.query(
       `UPDATE vehicle_configurations SET source_system = NULL, source_record_id = NULL WHERE id = $1`,
       [rowId],
     );
 
-    const adopted = runImport(file);
-    assert.equal(adopted.status, 0, adopted.stderr);
-    assert.equal(adopted.report.database.configs, 1, 'adoption must not add a row');
+    /* Second run: the same two records, one identity-less row. Exactly one adopts. */
+    const second = runImport(file);
+    assert.equal(second.status, 0, second.stderr);
+    assert.equal(second.report.database.configs, 1, 'no second row is created');
+    assert.equal(second.report.source_identity.records_with_identity, 1, 'exactly one record owns it');
+    assert.equal(second.report.source_identity.agree, true);
+    assert.equal(second.report.duplicate_structure.length, 1, 'the other is reported');
+    assert.equal(second.report.duplicate_structure[0].record, 'test-comp-b');
+    assert.equal(second.report.duplicate_structure[0].owned_by, 'cars-pass:test-comp-a');
 
     const after = await client.query(
       `SELECT id, source_system, source_record_id FROM vehicle_configurations`,
     );
-    assert.equal(after.rowCount, 1);
-    assert.equal(after.rows[0].id, rowId, 'the same row is adopted, not a new one');
-    assert.equal(after.rows[0].source_system, 'cars-pass');
-    assert.equal(after.rows[0].source_record_id, 'test-adopt-1');
-
-    /* And a second run over an adopted row changes nothing at all. */
-    const beforeSecond = await fingerprint(client);
-    const again = runImport(file);
-    assert.equal(again.status, 0, again.stderr);
-    assert.deepEqual(diff(beforeSecond, await fingerprint(client)), []);
+    assert.equal(after.rowCount, 1, 'still one row');
+    assert.equal(after.rows[0].id, rowId, 'the old row itself was adopted');
+    assert.equal(after.rows[0].source_record_id, 'test-comp-a');
   } finally {
     await reset(client);
     await client.end();

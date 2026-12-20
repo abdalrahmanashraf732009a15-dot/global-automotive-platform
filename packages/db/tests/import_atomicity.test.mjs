@@ -287,8 +287,8 @@ test('two competing records over one pre-0045 row: one adopts, the other is repo
     assert.equal(first.status, 0, first.stderr);
     assert.equal(first.report.database.configs, 1);
     assert.equal(first.report.duplicate_structure.length, 1);
-    assert.equal(first.report.source_identity.records_with_identity, 1);
-    assert.equal(first.report.source_identity.agree, true);
+    assert.equal(first.report.source_identity.committed_by_this_run, 1);
+    assert.equal(first.report.source_identity.rows_matching_run_record_ids, 1);
 
     const rows = await client.query(`SELECT id FROM vehicle_configurations`);
     const rowId = rows.rows[0].id;
@@ -301,8 +301,8 @@ test('two competing records over one pre-0045 row: one adopts, the other is repo
     const second = runImport(file);
     assert.equal(second.status, 0, second.stderr);
     assert.equal(second.report.database.configs, 1, 'no second row is created');
-    assert.equal(second.report.source_identity.records_with_identity, 1, 'exactly one record owns it');
-    assert.equal(second.report.source_identity.agree, true);
+    assert.equal(second.report.source_identity.committed_by_this_run, 1, 'exactly one record owns it');
+    assert.equal(second.report.source_identity.rows_matching_run_record_ids, 1);
     assert.equal(second.report.duplicate_structure.length, 1, 'the other is reported');
     assert.equal(second.report.duplicate_structure[0].record, 'test-comp-b');
     assert.equal(second.report.duplicate_structure[0].owned_by, 'cars-pass:test-comp-a');
@@ -313,6 +313,98 @@ test('two competing records over one pre-0045 row: one adopts, the other is repo
     assert.equal(after.rowCount, 1, 'still one row');
     assert.equal(after.rows[0].id, rowId, 'the old row itself was adopted');
     assert.equal(after.rows[0].source_record_id, 'test-comp-a');
+  } finally {
+    await reset(client);
+    await client.end();
+  }
+});
+
+test('a rollback reports what this run committed, not what the database holds', async () => {
+  /* The trap: a second run over record ids an earlier run already wrote. After the rollback
+     the database still holds those rows, so a bare count over the run's record ids would be
+     two while the run itself committed nothing. The report separates the two and does not
+     measure the database count at all when the run rolled back. */
+  const client = await connect();
+  try {
+    await reset(client);
+    const good = fixture([
+      record('test-same-1', 'Testmake Same', 'Testmodel One'),
+      record('test-same-2', 'Testmake Same', 'Testmodel Two'),
+    ]);
+    assert.equal(runImport(good).status, 0);
+
+    const committed = await client.query('SELECT count(*)::int AS n FROM vehicle_configurations');
+    assert.equal(committed.rows[0].n, 2);
+
+    /* Same two record ids, and one of them now fails at the end of the run. */
+    const bad = fixture([
+      record('test-same-1', 'Testmake Same', 'Testmodel One'),
+      record('test-same-2', 'Testmake Same', 'Testmodel Two', { year: 'not-a-year' }),
+    ]);
+    const rolled = runImport(bad);
+    assert.equal(rolled.status, 1);
+    assert.equal(rolled.report.rolled_back, true);
+    assert.equal(rolled.report.source_identity.committed_by_this_run, 0, 'the run committed nothing');
+    assert.equal(
+      rolled.report.source_identity.rows_matching_run_record_ids,
+      null,
+      'the database count is not claimed for a rolled-back run',
+    );
+    assert.match(rolled.report.source_identity.rows_matching_run_record_ids_note, /rolled back/);
+
+    const after = await client.query('SELECT count(*)::int AS n FROM vehicle_configurations');
+    assert.equal(after.rows[0].n, 2, 'the earlier run\'s rows are untouched');
+  } finally {
+    await reset(client);
+    await client.end();
+  }
+});
+
+test('the import lock is released on the ordinary paths and when the process is killed', async () => {
+  const client = await connect();
+  const lockCount = async () => {
+    const { rows } = await client.query(
+      `SELECT count(*)::int AS n FROM pg_locks WHERE locktype = 'advisory' AND granted`,
+    );
+    return rows[0].n;
+  };
+  try {
+    await reset(client);
+    const file = fixture([record('test-lock-1', 'Testmake Lock', 'Testmodel Lock')]);
+    assert.equal(runImport(file).status, 0);
+    assert.equal(await lockCount(), 0, 'a committed run leaves no advisory lock');
+
+    const bad = fixture([
+      record('test-lock-1', 'Testmake Lock', 'Testmodel Lock'),
+      record('test-lock-2', 'Testmake Lock', 'Testmodel Lock Two', { year: 'not-a-year' }),
+    ]);
+    assert.equal(runImport(bad).status, 1);
+    assert.equal(await lockCount(), 0, 'a rolled-back run leaves no advisory lock');
+
+    /* And a run that is killed mid-flight: the lock dies with the connection, which is the
+       guarantee the process handlers lean on. */
+    /* A long run, so the window is wide enough to sample: the real snapshot imports in
+       well under a second on this machine, and a 300-record fixture does not. */
+    const many = fixture(
+      Array.from({ length: 300 }, (_, i) => record(`test-slow-${i}`, 'Testmake Slow', `Testmodel ${i}`)),
+    );
+    const { spawn } = await import('node:child_process');
+    const child = spawn(process.execPath, [IMPORTER, many], {
+      cwd: process.cwd(),
+      env: { ...process.env, DATABASE_URL: url },
+      stdio: 'ignore',
+    });
+    await new Promise((r) => setTimeout(r, 700));
+    const during = await lockCount();
+    child.kill('SIGKILL');
+    await new Promise((r) => {
+      if (child.exitCode !== null) return r();
+      child.once('exit', r);
+      setTimeout(r, 5000);
+    });
+    const after = await lockCount();
+    assert.ok(during >= 1, `the killed run held the lock (saw ${during})`);
+    assert.equal(after, 0, 'killing the process released the advisory lock');
   } finally {
     await reset(client);
     await client.end();

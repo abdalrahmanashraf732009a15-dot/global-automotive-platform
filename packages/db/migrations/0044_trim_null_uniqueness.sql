@@ -22,6 +22,14 @@
 -- trims is a data decision (their configurations, images and parts hang off them).
 -- The migration refuses with the count instead of choosing a row to keep.
 --
+-- What this does NOT do, stated so it is not read as more than it is:
+--   - it does not clean an existing duplicate: the pre-check refuses and names the count,
+--     and merging two trims is left to whoever owns the data;
+--   - it says nothing about a database that already holds duplicates, and applying it to
+--     production is not shown to be safe by anything here;
+--   - packages/db/tests/trim_null_uniqueness.test.mjs proves that a new duplicate cannot
+--     be created on a clean local database. That is the whole claim.
+--
 -- Rollback: DROP INDEX. Nothing else changes shape, so the rollback is exact.
 -- ---------------------------------------------------------------------------
 DO $$

@@ -50,7 +50,13 @@ test('the gearbox is printed exactly as the record states it', () => {
 });
 
 test('nothing is inferred from the gearbox text: no added "dual", no gear count rewrite', () => {
-  const cases = ['7 gears, automatic transmission DSG', '8-speed automatic', '6 gears, manual transmission', 'CVT', 'e-CVT transaxle, planetary'];
+  const cases = [
+    '7 gears, automatic transmission DSG',
+    '8-speed automatic',
+    '6 gears, manual transmission',
+    'CVT',
+    'e-CVT transaxle, planetary',
+  ];
   for (const raw of cases) {
     const label = specLabel('transmission', raw, 'ar');
     assert.equal(label?.text, raw, raw);

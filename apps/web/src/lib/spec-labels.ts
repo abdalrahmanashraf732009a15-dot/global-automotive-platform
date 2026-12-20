@@ -80,7 +80,11 @@ const DRIVE: Record<string, { ar: string; en: string }> = {
 
 const normalise = (raw: string): string => raw.trim().toLowerCase().replace(/\s+/g, ' ');
 
-export function specLabel(kind: SpecKind, raw: string | null | undefined, locale: Locale): SpecLabel | null {
+export function specLabel(
+  kind: SpecKind,
+  raw: string | null | undefined,
+  locale: Locale,
+): SpecLabel | null {
   if (raw == null || raw.trim() === '') return null;
   const key = normalise(raw);
 
@@ -94,7 +98,8 @@ export function specLabel(kind: SpecKind, raw: string | null | undefined, locale
 
   const table = kind === 'body' ? BODY : kind === 'fuel' ? FUEL : DRIVE;
   const hit = table[key];
-  if (hit) return { text: locale === 'ar' ? hit.ar : hit.en, ltr: 'ltr' in hit && hit.ltr === true };
+  if (hit)
+    return { text: locale === 'ar' ? hit.ar : hit.en, ltr: 'ltr' in hit && hit.ltr === true };
 
   return { text: raw.trim(), ltr: /[A-Za-z]/.test(raw) };
 }

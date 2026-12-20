@@ -48,10 +48,46 @@ await client.connect();
    `releaseImportLock` runs on every exit path, and the server drops it anyway if the
    process dies mid-run. */
 const IMPORT_LOCK = 'cars-pass-import';
+let lockHeld = false;
+let connectionOpen = true;
 const releaseImportLock = async () => {
+  if (!lockHeld || !connectionOpen) return;
+  lockHeld = false;
   await client.query('SELECT pg_advisory_unlock(hashtext($1))', [IMPORT_LOCK]);
 };
+/* Every exit path, including the ones that are not a clean COMMIT or ROLLBACK: a throw in
+   BEGIN, in COMMIT, or anywhere in between reaches the process handlers below, which undo
+   what they can, release the lock, close the connection and exit non-zero. Without them the
+   only unlocked exits were the two ordinary ones. */
+const shutdown = async (error) => {
+  if (error) console.error('IMPORT FAILED', error?.message ?? error);
+  try {
+    if (connectionOpen) await client.query('ROLLBACK');
+  } catch {
+    /* the transaction is already gone; the lock is what matters */
+  }
+  try {
+    await releaseImportLock();
+  } catch {
+    /* closing the connection releases it anyway */
+  }
+  try {
+    if (connectionOpen) {
+      connectionOpen = false;
+      await client.end();
+    }
+  } catch {
+    /* nothing left to close */
+  }
+};
+process.on('uncaughtException', (error) => {
+  shutdown(error).finally(() => process.exit(1));
+});
+process.on('unhandledRejection', (error) => {
+  shutdown(error).finally(() => process.exit(1));
+});
 await client.query('SELECT pg_advisory_lock(hashtext($1))', [IMPORT_LOCK]);
+lockHeld = true;
 
 /* One transaction for the whole run (import fix §7): a record the database refuses
    rolls the run back instead of leaving half a catalogue behind. The image staging
@@ -307,7 +343,9 @@ async function configuration(tr, ec, tx, dt, r) {
       });
       return { id: existing.rows[0].id, created: false, matched: 'duplicate_structure' };
     }
-    /* A row imported before 0045 has no record id: this record adopts it. */
+    /* A row imported before 0045 has no record id: this record adopts it. A row that
+       already carries this record's own id is a plain structural match, not an adoption. */
+    const adopting = !owner;
     await client.query(
       `UPDATE vehicle_configurations
           SET source_system = $2, source_record_id = $3
@@ -326,7 +364,7 @@ async function configuration(tr, ec, tx, dt, r) {
         [existing.rows[0].id, seats, doors, topSpeed],
       );
     }
-    return { id: existing.rows[0].id, created: false, matched: 'structure' };
+    return { id: existing.rows[0].id, created: false, matched: adopting ? 'adopted' : 'structure' };
   }
   const sourceId = await figureSource(r);
   const row = await client.query(
@@ -518,6 +556,9 @@ const duplicateStructure = [];
    afterwards: a record is in this set when its configuration resolved to a row carrying its
    own id, whether the row was inserted, matched by identity, or adopted from before 0045. */
 const identityOwned = new Set();
+/* What this run itself did, counted as it walks. Separate from any database count, because
+   the two answer different questions. */
+const did = { inserted: 0, matchedByIdentity: 0, adopted: 0 };
 let aborted = null;
 for (const r of rows) {
   try {
@@ -544,6 +585,9 @@ for (const r of rows) {
     const dt = await drivetrain(r);
     const cfg = await configuration(tr, ec, tx, dt, r);
     if (cfg.created) created += 1;
+    if (cfg.matched === 'inserted') did.inserted += 1;
+    else if (cfg.matched === 'source_record') did.matchedByIdentity += 1;
+    else if (cfg.matched === 'adopted') did.adopted += 1;
     if (cfg.matched !== 'duplicate_structure') identityOwned.add(r.id);
     /* The picture, if there is one and its licence record is clear. */
     const file = resolveCarFile(r.image);
@@ -590,14 +634,26 @@ for (const r of rows) {
   }
 }
 
+/* The database count for this run's record ids, taken while the import lock is still held,
+   so it describes the state this run left and nobody else is mid-write beside it. */
+let identityRows = null;
 if (aborted) {
   await client.query('ROLLBACK');
+  /* Nothing this run wrote survives, so there is nothing to measure. */
+  identityRows = null;
   await releaseImportLock();
   console.error(`import rolled back at record ${aborted.id}: ${aborted.reason}`);
   /* A rolled-back import is a failed import: the exit code says so. */
   process.exitCode = 1;
 } else {
   await client.query('COMMIT');
+  identityRows = (
+    await client.query(
+      `SELECT count(*)::int AS n FROM vehicle_configurations
+        WHERE source_system = $1 AND source_record_id = ANY($2::text[])`,
+      [SOURCE_SYSTEM, imported],
+    )
+  ).rows[0].n;
   await releaseImportLock();
 }
 
@@ -608,16 +664,6 @@ const totals = await client.query(
           (SELECT count(*) FROM vehicle_configurations WHERE price_amount IS NOT NULL)::int AS priced,
           (SELECT count(*) FROM vehicle_configurations WHERE acceleration_0_100_s IS NOT NULL)::int AS sprint`,
 );
-/* The same number asked of the database, over exactly the records this run handled: rows
-   that carry this catalogue's identity and one of this run's record ids. After a rollback
-   it is zero, which is what the run left behind. */
-const identityRows = (
-  await client.query(
-    `SELECT count(*)::int AS n FROM vehicle_configurations
-      WHERE source_system = $1 AND source_record_id = ANY($2::text[])`,
-    [SOURCE_SYSTEM, imported],
-  )
-).rows[0].n;
 
 const report = {
   file: FILE,
@@ -648,16 +694,18 @@ const report = {
   duplicate_structure: duplicateStructure,
   source_identity: {
     source_system: SOURCE_SYSTEM,
-    /* Counted from the database, over exactly this run's record ids: rows carrying this
-       catalogue's identity. A rolled-back run leaves none, and says 0 rather than counting
-       work that was undone. */
-    records_with_identity: identityRows,
-    /* Counted directly while the run walked its records: a record whose configuration
-       resolved to a row carrying its own id. Not derived from other totals. */
-    records_matched: identityOwned.size,
-    /* Committed runs must agree on the two counts; a disagreement is reported, not hidden.
-       After a rollback the comparison says nothing, so it is null. */
-    agree: aborted ? null : identityRows === identityOwned.size,
+    /* What this run itself did, counted while it walked its records. A rolled-back run
+       committed nothing, so this is 0 — not the number of records it looked at. */
+    committed_by_this_run: aborted ? 0 : did.inserted + did.matchedByIdentity + did.adopted,
+    did,
+    /* What the database holds for this run's record ids. This is NOT a measure of what the
+       run did: on a second run, or after a rollback while an earlier run's rows are still
+       there, the same record ids match rows this run never wrote. Measured while the import
+       lock was still held, and null when the run rolled back, where it would mean nothing. */
+    rows_matching_run_record_ids: identityRows,
+    rows_matching_run_record_ids_note: aborted
+      ? 'not measured: the run rolled back'
+      : 'measured under the import lock, after COMMIT; includes rows an earlier run wrote for the same record ids',
   },
   database: totals.rows[0],
 };

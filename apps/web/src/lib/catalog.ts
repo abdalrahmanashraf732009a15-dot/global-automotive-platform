@@ -96,6 +96,8 @@ export function filterVehicles(
 
   const kept = vehicles.filter((v) => {
     if (make && lower(v.makeSlug) !== make && lower(v.make) !== make) return false;
+    /* A model slug is per brand since 0046, so this matches every brand's model with
+       that slug; `make` is the filter that narrows it to one brand. */
     if (model && lower(v.modelSlug) !== model && lower(v.model) !== model) return false;
     if (body && lower(v.bodyStyle) !== body) return false;
     if (fuel && lower(v.fuelType) !== fuel) return false;

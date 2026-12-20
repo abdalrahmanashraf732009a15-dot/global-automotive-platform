@@ -1,0 +1,82 @@
+/**
+ * The search page's facets, built from the catalogue the API returned.
+ *
+ * Kept out of the page so the one rule that matters can be tested: a model is
+ * identified by its brand and its slug together, never by the slug alone.
+ *
+ * Until 0046 a model slug was unique across the whole catalogue, so `duster`
+ * named one car. It is now unique inside its brand: Renault sells a Duster and so
+ * does Dacia. Keying this map by the slug alone dropped whichever of the two the
+ * loop reached second, so the second brand's model never appeared in its group,
+ * and two options ended up sharing one React key.
+ */
+
+export type Facets = {
+  makes: { slug: string; name: string }[];
+  models: { slug: string; name: string; makeSlug: string; makeName: string }[];
+  years: number[];
+  bodies: string[];
+  fuels: string[];
+  transmissions: string[];
+};
+
+/** A facet's own row: the fields buildFacets reads, and nothing else. */
+export type FacetSource = {
+  make: string;
+  makeSlug: string;
+  model: string;
+  modelSlug: string;
+  year: number | null;
+  bodyStyle?: string | null;
+  fuelType?: string | null;
+  transmissionType?: string | null;
+};
+
+const SLUG = /^[a-z0-9-]{1,64}$/;
+
+/** The map key for one model: the brand and the slug, because the slug is per brand. */
+export function modelKey(makeSlug: string, modelSlug: string): string {
+  return `${makeSlug}:${modelSlug}`;
+}
+
+export function buildFacets(items: FacetSource[]): Facets {
+  const makes = new Map<string, string>();
+  const models = new Map<string, Facets['models'][number]>();
+  const years = new Set<number>();
+  const bodies = new Set<string>();
+  const fuels = new Set<string>();
+  const transmissions = new Set<string>();
+  for (const v of items) {
+    if (v.makeSlug) makes.set(v.makeSlug, v.make);
+    if (v.modelSlug) {
+      const key = modelKey(v.makeSlug, v.modelSlug);
+      if (!models.has(key)) {
+        models.set(key, {
+          slug: v.modelSlug,
+          name: v.model,
+          makeSlug: v.makeSlug,
+          makeName: v.make,
+        });
+      }
+    }
+    if (v.year != null) years.add(v.year);
+    /* The API narrows body by a lowercase slug and fuel and transmission by their
+       own text, so a value it could not answer is not offered here. */
+    const body = (v.bodyStyle ?? '').toLowerCase();
+    if (SLUG.test(body)) bodies.add(body);
+    const fuel = (v.fuelType ?? '').toLowerCase();
+    if (fuel && fuel.length <= 32) fuels.add(fuel);
+    const gear = (v.transmissionType ?? '').toLowerCase();
+    if (gear && gear.length <= 32) transmissions.add(gear);
+  }
+  return {
+    makes: [...makes]
+      .map(([slug, name]) => ({ slug, name }))
+      .sort((a, b) => a.name.localeCompare(b.name)),
+    models: [...models.values()].sort((a, b) => a.name.localeCompare(b.name)),
+    years: [...years].sort((a, b) => b - a),
+    bodies: [...bodies].sort(),
+    fuels: [...fuels].sort(),
+    transmissions: [...transmissions].sort(),
+  };
+}

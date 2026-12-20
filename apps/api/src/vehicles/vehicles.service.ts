@@ -252,6 +252,10 @@ export class VehiclesService {
       where.push(`b.slug = $${params.length}`);
     }
     if (q.model) {
+      /* A model slug is unique inside its brand, not across the catalogue (0046):
+         Renault and Dacia both sell a Duster. `model` on its own therefore matches
+         every brand's model with that slug, which is the honest answer; `make` is
+         what narrows it to one brand. */
       params.push(q.model);
       where.push(`vm.slug = $${params.length}`);
     }

@@ -72,13 +72,24 @@ async function brand(name, manufacturerId) {
 }
 async function model(brandId, name, bodyStyle, segment) {
   const s = slug(name);
-  const created = await id(
-    `WITH ins AS (
-       INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment) VALUES ($1, $2, $3, $4, $5)
-       ON CONFLICT (slug) DO NOTHING RETURNING id)
-     SELECT id FROM ins UNION ALL SELECT id FROM vehicle_models WHERE slug = $3 LIMIT 1`,
-    [brandId, name, s, bodyStyle, segment],
+  /* A model slug is unique inside its brand, not across the catalogue (0046): Renault
+     and Dacia both sell a Duster, Seat and Cupra both a Leon. Looking the slug up on its
+     own returned the first brand's row and filed the second brand's car under it, which
+     is how a Dacia Duster became a Renault. The brand is part of the lookup now. */
+  const found = await client.query(
+    'SELECT id FROM vehicle_models WHERE brand_id = $1 AND (slug = $2 OR name = $3) LIMIT 1',
+    [brandId, s, name],
   );
+  const created =
+    found.rows[0]?.id ??
+    (await id(
+      `WITH ins AS (
+         INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment) VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT DO NOTHING RETURNING id)
+       SELECT id FROM ins UNION ALL
+       SELECT id FROM vehicle_models WHERE brand_id = $1 AND slug = $3 LIMIT 1`,
+      [brandId, name, s, bodyStyle, segment],
+    ));
   /* A model that was already there keeps the segment it has; one that never had
      one takes the record's own classification, which is the only place the
      catalogue ever carried it (0041). */

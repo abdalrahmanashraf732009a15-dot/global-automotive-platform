@@ -1,0 +1,69 @@
+/**
+ * Model facets keep the brand (import fix §6).
+ *
+ * `vehicle_models.slug` was unique across the catalogue until 0046, so keying the
+ * model facets by the slug alone was safe. It is unique inside its brand now: Renault
+ * and Dacia both sell a Duster. Keyed by the slug, the second brand's Duster never
+ * entered the map, so it was missing from its own group and two options shared one
+ * React key.
+ *
+ * Run: node --test --experimental-strip-types apps/web/tests/facets.test.ts
+ */
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { buildFacets, modelKey } from '../src/lib/facets.ts';
+
+const car = (over: Partial<Parameters<typeof buildFacets>[0][number]>) => ({
+  make: 'Renault',
+  makeSlug: 'renault',
+  model: 'Duster',
+  modelSlug: 'duster',
+  year: 2024,
+  bodyStyle: 'SUV',
+  fuelType: 'Petrol',
+  transmissionType: 'manual',
+  ...over,
+});
+
+test('two brands with one model slug are two facets, each under its own brand', () => {
+  const facets = buildFacets([
+    car({}),
+    car({ make: 'Dacia', makeSlug: 'dacia' }),
+    car({ make: 'Dacia', makeSlug: 'dacia', year: 2023 }),
+  ]);
+  assert.equal(facets.models.length, 2, 'one Duster per brand, not one in total');
+  assert.deepEqual(
+    facets.models.map((m) => modelKey(m.makeSlug, m.slug)).sort(),
+    ['dacia:duster', 'renault:duster'],
+  );
+  assert.deepEqual(
+    facets.models.map((m) => m.makeName).sort(),
+    ['Dacia', 'Renault'],
+  );
+});
+
+test('the same model seen on three cars is one facet', () => {
+  const facets = buildFacets([car({}), car({ year: 2023 }), car({ year: 2022 })]);
+  assert.equal(facets.models.length, 1);
+  assert.equal(facets.models[0].slug, 'duster');
+});
+
+test('makes, years and the enumerated facets still behave as before', () => {
+  const facets = buildFacets([
+    car({}),
+    car({ make: 'Dacia', makeSlug: 'dacia', year: 2022, bodyStyle: 'Hatchback' }),
+  ]);
+  assert.deepEqual(
+    facets.makes.map((m) => m.slug),
+    ['dacia', 'renault'],
+  );
+  assert.deepEqual(facets.years, [2024, 2022], 'newest first');
+  assert.deepEqual(facets.bodies, ['hatchback', 'suv']);
+  assert.deepEqual(facets.fuels, ['petrol']);
+  assert.deepEqual(facets.transmissions, ['manual']);
+});
+
+test('a body style the API could not answer is not offered', () => {
+  const facets = buildFacets([car({ bodyStyle: 'SUV Coupé' })]);
+  assert.deepEqual(facets.bodies, [], 'not a lowercase slug, so not a filter value');
+});

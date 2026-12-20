@@ -97,6 +97,10 @@ after that fix, and the paragraph under the table says what is still not covered
 | `ix_search_vehicle_models_doc` (0011) | trigram index over `name || slug` | unchanged: it is a search index, not an identity |
 | `packages/db/src/seed.ts` | plain INSERT, so a second brand with one slug would have failed loudly | now lawful; no change needed |
 | `scripts/ingestion/ingest-nhtsa.ts` `upsertModel` | `ON CONFLICT (slug)` and a fallback lookup by slug alone | `ON CONFLICT DO NOTHING` plus a lookup inside the brand; a conflict with no matching row now throws instead of attaching a car to another brand's model. Under 0046 the old target fails with 42P10 |
+
+The refusal in the ingestion path is covered by a unit test on `pickExistingModel`, the helper that
+throws when the read-back is empty. That is not an end-to-end collision test: no test on this branch
+makes two writers race for one row in the ingestion path.
 | `apps/api/test/vehicles-query.spec.ts` | no case for a slug two brands share | its own fixture: two brands, one `duster` slug, `?model=` returns both and `?make=` narrows to one |
 | `packages/db/tests/constraint_tests.sql` fixture | one model | unchanged |
 | `docs/architecture/data-dictionary.md` | lists `vehicle_models_slug_key` | generated file: regenerate it, or it will still describe the old rule |

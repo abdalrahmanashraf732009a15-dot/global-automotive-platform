@@ -42,6 +42,8 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0040   | WP45b         | service_centers.city_ar                               | in use (`0040_service_centers_city_ar.sql`)  |
 | 0041   | WP50          | seats, doors, top speed on the config                 | in use (`0041_vehicle_figures.sql`)          |
 | 0042   | 068 §4 / #242 | asset_licenses.license_scope: the 2D/3D licence split | in use (`0042_licence_scope.sql`, order 068) |
+| 0043   | —             | verified-row edit demotes the row | held elsewhere (`0043_verified_row_edit_demotes.sql`, commit d9ab8a43, not on main) |
+| 0044   | 079           | one unnamed trim per production year | in use (`0044_trim_null_uniqueness.sql`, import fix §5) |
 
 In one line, as the orders state it:
 
@@ -71,6 +73,11 @@ free above them and `0038` stays reserved and unused. The file is `0041_vehicle_
 
 `0028` is WP44's: order 056 assigned it to the parts and fitment provenance work, rule 16 keeps it
 off every branch but WP44's, and it is the number `0028_parts_expansion.sql` carries.
+
+`0043` and `0044`: `0043_verified_row_edit_demotes.sql` exists in history (commit `d9ab8a43`) and is
+not on `main`; rule 5 keeps the number with the work that created it, so it is not free. `0044` is
+therefore the next number, taken by the import fix for §5 (one unnamed trim per production year).
+It is one migration with a tested rollback and no data rewrite.
 
 `0040` is WP45b's: the Arabic city on `service_centers`, in its own column because the one
 `city` column holds the page's own wording and an Arabic name there would either break that rule

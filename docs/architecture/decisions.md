@@ -74,6 +74,18 @@ open: the list is in [../legal/README.md](../legal/README.md) §"What has to hap
 is published", and the two facts that block publication first are the missing private contact
 address and the retention periods only the owner can state.
 
+## D14 in detail, because a unique index does not cover a NULL
+
+`uq_trim_name` is `(production_year_id, name)` and a unique index does not treat two NULLs as equal,
+so `trims` accepted a second NULL-name row for the same production year. The importer's lookup used
+`name = $2`, which never matches a NULL either, so a second import of the frozen snapshot added four
+cars on a fresh 0042 database. Migration `0044` adds the partial unique index
+`uq_trim_name_null (production_year_id) WHERE name IS NULL`; the lookup fix (`IS NOT DISTINCT FROM`
+plus a retry on unique_violation) is a separate change, because a rule enforced only in one caller's
+SQL is not a rule. The migration refuses to apply over existing duplicates instead of choosing which
+row to keep: merging two trims is a data decision, and their configurations, images and parts hang
+off them.
+
 ## What this log does not cover
 
 - Product and design decisions (homepage bands, fonts, colours, Arabic copy) — those live in the

@@ -11,7 +11,7 @@ import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
-import { specLabel, type SpecKind } from '@/lib/spec-labels';
+import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 import { displayState } from '@/lib/image-display-db';
 
 /* One car page, one source: the API's record for this id. The page used to draw
@@ -227,13 +227,12 @@ export default async function Car({ params }: P) {
      Arabic paragraph cannot reorder it. */
   const specLocale = locale === 'ar' ? 'ar' : 'en';
   const spec = (kind: SpecKind, value: string | null | undefined): string | null => {
-    const label = specLabel(kind, value, specLocale);
-    if (!label) return null;
-    /* A label is a message key, or fixed text for SUV; the page resolves the key with the
-       `ui` translator it already has, so the label module imports no catalogue. */
-    const text = 'key' in label ? (label.key ? ui(label.key) : null) : label.text;
-    if (text == null) return null;
-    return label.ltr ? `\u2066${text}\u2069` : text;
+    /* A label is a message key, or fixed text for SUV or for a value nobody approved; the
+       page resolves it with the `ui` translator it already has, so the label module imports
+       no catalogue. */
+    const resolved = resolveSpecLabel(specLabel(kind, value, specLocale), ui);
+    if (resolved == null) return null;
+    return resolved.ltr ? `\u2066${resolved.text}\u2069` : resolved.text;
   };
   /* The year and the trim are two facts the page asks for, and a record that
      states neither still answers: the row prints the site's dash in both

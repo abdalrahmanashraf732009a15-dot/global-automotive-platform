@@ -111,8 +111,9 @@ export function specLabel(
   const hit = table[key];
   if (hit) return { key: hit.key, ltr: hit.ltr === true };
 
-  /* No approved label: no key, no fixed text. The caller prints the record's own value. */
-  return { key: '', ltr: /[A-Za-z]/.test(raw) };
+  /* No approved label: the record's own value, trimmed, exactly as this module returned it
+     before the words moved to the message files. A value nobody has approved still prints. */
+  return { text: raw.trim(), ltr: /[A-Za-z]/.test(raw) };
 }
 
 /** The values a review report lists: record values with no approved label. */
@@ -129,4 +130,22 @@ export function unlabelled(kind: SpecKind, values: Iterable<string | null | unde
           : new Set<string>();
   if (kind === 'transmission') return [];
   return [...new Set([...values].filter((v): v is string => !!v && !known.has(normalise(v))))];
+}
+
+/**
+ * What a reader does with a label: resolve the key through its own translator, or print the
+ * fixed text. Kept here so both readers do the same thing and a test can check the string a
+ * visitor would actually see, including for a value nobody has approved.
+ */
+export function resolveSpecLabel(
+  label: SpecLabel | null,
+  translate: (key: string) => string,
+): { text: string; ltr: boolean } | null {
+  if (label == null) return null;
+  if ('key' in label) {
+    if (!label.key) return null;
+    const text = translate(label.key);
+    return text == null || text === '' ? null : { text, ltr: label.ltr };
+  }
+  return { text: label.text, ltr: label.ltr };
 }

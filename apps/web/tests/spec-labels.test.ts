@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { specLabel, unlabelled } from '../src/lib/spec-labels.ts';
+import { resolveSpecLabel, specLabel, unlabelled } from '../src/lib/spec-labels.ts';
 
 const arMessages = JSON.parse(
   readFileSync(fileURLToPath(new URL('../messages/ar.json', import.meta.url)), 'utf8'),
@@ -137,9 +137,66 @@ test('a mixed value keeps both scripts exactly', () => {
   assert.equal(label?.ltr, true);
 });
 
-test('an unknown value carries no key, and the caller prints the record value', () => {
-  assert.deepEqual(specLabel('body', 'targa', 'ar'), { key: '', ltr: true });
-  assert.equal(ar(specLabel('body', 'targa', 'ar')), null, 'nothing to resolve, nothing invented');
+test('an unknown value prints the record value, as it did before the words moved', () => {
+  assert.deepEqual(specLabel('body', 'targa', 'ar'), { text: 'targa', ltr: true });
   assert.equal(specLabel('body', '', 'ar'), null);
   assert.equal(specLabel('body', null, 'ar'), null);
+});
+
+/* Reader level: the string a visitor actually sees, produced the way the two readers produce
+   it (resolveSpecLabel with the translator, then the LRI/PDI isolation). */
+const messagesFor = (loc: 'ar' | 'en') => (loc === 'ar' ? arMessages : enMessages).ui;
+const shown = (kind: 'body' | 'fuel' | 'drive', raw: string, loc: 'ar' | 'en') => {
+  const resolved = resolveSpecLabel(
+    specLabel(kind, raw, loc),
+    (key) => messagesFor(loc)[key] ?? '',
+  );
+  if (resolved == null) return null;
+  return {
+    text: resolved.text,
+    isolated: resolved.ltr ? `\u2066${resolved.text}\u2069` : resolved.text,
+  };
+};
+
+test('an unknown value still shows on the card and the page: Latin, Arabic and mixed', () => {
+  /* The regression this guards: returning a key for an unapproved value would have resolved
+     to null and dropped the value from the card, where it used to print. */
+  const cases: Array<['body' | 'fuel' | 'drive', string, boolean]> = [
+    ['body', 'targa', true],
+    ['body', 'بيك أب', false],
+    ['body', 'SUV Coupé', true],
+    ['fuel', 'hydrogen', true],
+    ['drive', 'track-only RWD', true],
+  ];
+  for (const [kind, raw, ltr] of cases) {
+    for (const loc of ['ar', 'en'] as const) {
+      const out = shown(kind, raw, loc);
+      assert.ok(out, `${kind} ${raw} must print something`);
+      assert.equal(out.text, raw.trim(), `${kind} ${raw} (${loc}) prints the record value`);
+      assert.equal(
+        out.isolated,
+        ltr ? `\u2066${raw.trim()}\u2069` : raw.trim(),
+        `${kind} ${raw} (${loc}) isolation`,
+      );
+    }
+  }
+});
+
+test('an empty or missing value still prints nothing', () => {
+  assert.equal(shown('body', '   ', 'ar'), null);
+  assert.equal(
+    resolveSpecLabel(specLabel('body', null, 'ar'), (k) => k),
+    null,
+  );
+});
+
+test('a known value is resolved through the translator, and isolated only when Latin', () => {
+  const arabic = shown('body', 'sedan', 'ar');
+  assert.deepEqual(arabic, { text: 'سيدان', isolated: 'سيدان' });
+  const latin = shown('body', 'suv', 'ar');
+  assert.deepEqual(latin, { text: 'SUV', isolated: '\u2066SUV\u2069' });
+  /* Fuel and drive labels carry no ltr flag — the same as before the words moved — so a
+     Latin one is printed as it is. Only SUV and free text are isolated. */
+  const english = shown('fuel', 'plug_in_hybrid', 'en');
+  assert.deepEqual(english, { text: 'plug-in hybrid', isolated: 'plug-in hybrid' });
 });

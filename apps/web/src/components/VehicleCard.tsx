@@ -31,7 +31,18 @@ export function VehicleCard({
   /* The card prints the site's word for the body style, not the record's own value
      (import fix §4); a Latin acronym is isolated so an Arabic paragraph keeps it
      left-to-right. */
-  const body = specLabel('body', v.bodyStyle, locale === 'ar' ? 'ar' : 'en');
+  const bodyLabel = specLabel('body', v.bodyStyle, locale === 'ar' ? 'ar' : 'en');
+  /* The label is a message key (or fixed text for SUV); the card resolves it with the
+     `ui` translator it already holds, so no catalogue is imported by the label module. */
+  const bodyText =
+    bodyLabel == null
+      ? null
+      : 'key' in bodyLabel
+        ? bodyLabel.key
+          ? ui(bodyLabel.key)
+          : null
+        : bodyLabel.text;
+  const bodyLtr = bodyLabel?.ltr === true;
   return (
     <li className="vehcard">
       <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
@@ -46,7 +57,7 @@ export function VehicleCard({
         />
       </Link>
       {v.illustrative ? <p className="vc-illustrative">{ui('illustrative')}</p> : null}
-      {body ? (
+      {bodyText ? (
         <p className="vc-strip">
           <svg
             className="vc-strip-icon"
@@ -65,7 +76,7 @@ export function VehicleCard({
               strokeLinejoin="round"
             />
           </svg>
-          <span>{body.ltr ? `\u2066${body.text}\u2069` : body.text}</span>
+          <span>{bodyLtr ? `\u2066${bodyText}\u2069` : bodyText}</span>
         </p>
       ) : null}
       <div className="vehcard-body">

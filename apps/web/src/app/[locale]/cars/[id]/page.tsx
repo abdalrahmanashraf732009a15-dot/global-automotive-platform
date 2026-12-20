@@ -229,7 +229,11 @@ export default async function Car({ params }: P) {
   const spec = (kind: SpecKind, value: string | null | undefined): string | null => {
     const label = specLabel(kind, value, specLocale);
     if (!label) return null;
-    return label.ltr ? `\u2066${label.text}\u2069` : label.text;
+    /* A label is a message key, or fixed text for SUV; the page resolves the key with the
+       `ui` translator it already has, so the label module imports no catalogue. */
+    const text = 'key' in label ? (label.key ? ui(label.key) : null) : label.text;
+    if (text == null) return null;
+    return label.ltr ? `\u2066${text}\u2069` : text;
   };
   /* The year and the trim are two facts the page asks for, and a record that
      states neither still answers: the row prints the site's dash in both

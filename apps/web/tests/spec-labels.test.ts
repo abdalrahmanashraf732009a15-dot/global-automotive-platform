@@ -4,19 +4,56 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { specLabel, unlabelled } from '../src/lib/spec-labels.ts';
 
+const arMessages = JSON.parse(
+  readFileSync(fileURLToPath(new URL('../messages/ar.json', import.meta.url)), 'utf8'),
+) as { ui: Record<string, string> };
+const enMessages = JSON.parse(
+  readFileSync(fileURLToPath(new URL('../messages/en.json', import.meta.url)), 'utf8'),
+) as { ui: Record<string, string> };
+
+/* The module returns a key; these helpers do what a reader does — resolve it. */
+const ar = (label: { key?: string; text?: string } | null) =>
+  label == null
+    ? null
+    : 'key' in label && label.key
+      ? arMessages.ui[label.key]
+      : (label.text ?? null);
+const en = (label: { key?: string; text?: string } | null) =>
+  label == null
+    ? null
+    : 'key' in label && label.key
+      ? enMessages.ui[label.key]
+      : (label.text ?? null);
+
 const data = JSON.parse(
   readFileSync(fileURLToPath(new URL('../src/data/cars-pass.json', import.meta.url)), 'utf8'),
 ) as { cars: Array<Record<string, unknown>> };
 
-test('the body-style words are the ones already written in the Arabic catalogue', () => {
-  /* ui.body_* in apps/web/messages/ar.json is the written source; the table copies it. */
-  assert.equal(specLabel('body', 'mpv', 'ar')?.text, 'سيارة متعددة الأغراض');
-  assert.equal(specLabel('body', 'estate', 'ar')?.text, 'عربة');
-  assert.equal(specLabel('body', 'wagon', 'ar')?.text, 'ستيشن');
-  assert.equal(specLabel('body', 'sedan', 'ar')?.text, 'سيدان');
-  assert.equal(specLabel('body', 'hatchback', 'ar')?.text, 'هاتشباك');
-  assert.equal(specLabel('body', 'coupe', 'ar')?.text, 'كوبيه');
-  assert.equal(specLabel('body', 'roadster', 'ar')?.text, 'رودستر');
+test('a body style resolves to the word the message files carry', () => {
+  const cases: Array<[string, string, string]> = [
+    ['mpv', 'spec_body_mpv', 'سيارة متعددة الأغراض'],
+    ['estate', 'spec_body_estate', 'عربة'],
+    ['wagon', 'spec_body_wagon', 'ستيشن'],
+    ['sedan', 'spec_body_sedan', 'سيدان'],
+    ['hatchback', 'spec_body_hatchback', 'هاتشباك'],
+    ['coupe', 'spec_body_coupe', 'كوبيه'],
+    ['roadster', 'spec_body_roadster', 'رودستر'],
+  ];
+  for (const [value, key, arabic] of cases) {
+    const label = specLabel('body', value, 'ar');
+    assert.deepEqual(label, { key, ltr: false }, value);
+    assert.equal(ar(label), arabic, value);
+  }
+});
+
+test('the label module imports no message catalogue', () => {
+  /* The rule that keeps both files out of the client graph. */
+  const source = readFileSync(
+    fileURLToPath(new URL('../src/lib/spec-labels.ts', import.meta.url)),
+    'utf8',
+  );
+  assert.ok(!/from '.*messages\/(ar|en)\.json'/.test(source), 'no catalogue import');
+  assert.ok(!/require\(.*messages/.test(source), 'no catalogue require');
 });
 
 test('SUV is the approved label, in Latin capitals, marked for LTR isolation', () => {
@@ -35,11 +72,22 @@ test('the record values in the snapshot all have an approved label', () => {
   assert.deepEqual(unlabelled('drive', drive), [], 'drivetrains without a label');
 });
 
-test('fuel and drivetrain print Arabic, never the raw record value', () => {
-  assert.equal(specLabel('fuel', 'petrol', 'ar')?.text, 'بنزين');
-  assert.equal(specLabel('fuel', 'plug_in_hybrid', 'ar')?.text, 'هايبرد قابل للشحن');
-  assert.equal(specLabel('drive', 'Front wheel drive', 'ar')?.text, 'دفع أمامي');
-  assert.equal(specLabel('drive', 'All wheel drive', 'ar')?.text, 'دفع رباعي');
+test('fuel and drivetrain resolve to Arabic, never the raw record value', () => {
+  assert.equal(ar(specLabel('fuel', 'petrol', 'ar')), 'بنزين');
+  assert.equal(ar(specLabel('fuel', 'plug_in_hybrid', 'ar')), 'هايبرد قابل للشحن');
+  assert.equal(ar(specLabel('drive', 'Front wheel drive', 'ar')), 'دفع أمامي');
+  assert.equal(ar(specLabel('drive', 'All wheel drive', 'ar')), 'دفع رباعي');
+});
+
+test('the two four-wheel values keep different keys, and the same Arabic', () => {
+  /* all-wheel drive and four-wheel drive are different English words for one Arabic word,
+     so they are two keys; AWD and 4WD therefore resolve to different keys too. */
+  assert.equal(specLabel('drive', 'awd', 'ar')?.key, 'spec_drive_all_wheel');
+  assert.equal(specLabel('drive', '4wd', 'ar')?.key, 'spec_drive_four_wheel');
+  assert.equal(ar(specLabel('drive', 'awd', 'ar')), 'دفع رباعي');
+  assert.equal(ar(specLabel('drive', '4wd', 'ar')), 'دفع رباعي');
+  assert.equal(en(specLabel('drive', 'awd', 'en')), 'all-wheel drive');
+  assert.equal(en(specLabel('drive', '4wd', 'en')), 'four-wheel drive');
 });
 
 test('the gearbox is printed exactly as the record states it', () => {
@@ -89,8 +137,9 @@ test('a mixed value keeps both scripts exactly', () => {
   assert.equal(label?.ltr, true);
 });
 
-test('an unknown value is passed through and marked Latin, never invented', () => {
-  assert.deepEqual(specLabel('body', 'targa', 'ar'), { text: 'targa', ltr: true });
+test('an unknown value carries no key, and the caller prints the record value', () => {
+  assert.deepEqual(specLabel('body', 'targa', 'ar'), { key: '', ltr: true });
+  assert.equal(ar(specLabel('body', 'targa', 'ar')), null, 'nothing to resolve, nothing invented');
   assert.equal(specLabel('body', '', 'ar'), null);
   assert.equal(specLabel('body', null, 'ar'), null);
 });

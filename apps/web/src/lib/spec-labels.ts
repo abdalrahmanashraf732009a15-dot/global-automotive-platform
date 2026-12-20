@@ -12,15 +12,16 @@
  *  - a value outside the table prints itself, with `ltr` set when it carries Latin
  *    letters, and is counted by `unlabelled()` so the review report can see it —
  *    nothing is invented for a value nobody has approved.
- *  - where a term is already written down in the repository, this table copies it
- *    rather than inventing a synonym: the body-style words come from
- *    apps/web/messages/ar.json `ui.body_*` (كوبيه، سيدان، هاتشباك، سيارة متعددة
- *    الأغراض، رودستر، ستيشن، عربة). The one deliberate exception is SUV: the
- *    catalogue's own `ui.body_suv` says «دفع رباعي», which is a drivetrain, not a
- *    body style, and the reviewer's instruction is to print SUV in Latin capitals.
- *  - fuel and drivetrain words have no written source in the repository at b54dcb6f.
- *    They are proposals and are listed as such in the change description; a term
- *    nobody has written down is a decision to make, not a label to assume.
+ *  - the words are not in this file and it imports no message catalogue. Each value maps
+ *    to a message key — `ui.spec_body_*`, `ui.spec_fuel_*`, `ui.spec_drive_*` — and the
+ *    caller resolves it with the `ui` translator it already holds. Keeping the catalogue
+ *    out of here is deliberate: importing ar.json and en.json would pull both files into
+ *    the client graph for a page that needs a dozen words.
+ *  - SUV is the one value with no key: `ui.body_suv` says «دفع رباعي», which is a
+ *    drivetrain, not a body style, and the ruling is to print SUV in Latin capitals,
+ *    isolated. It is returned as fixed text, and that message key is left alone.
+ *  - a value outside the table has no key and no fixed text: the caller prints the
+ *    record's own value, and `unlabelled()` still reports it.
  *  - the gearbox is not translated at all. `transmission` is free text in the record
  *    ("7 gears, automatic transmission DSG"), so the page prints that text exactly,
  *    inside an LTR isolation: no translation, no shortening, no inference. Turning it
@@ -31,51 +32,57 @@
 export type SpecKind = 'body' | 'fuel' | 'drive' | 'transmission';
 export type Locale = 'ar' | 'en';
 
-export interface SpecLabel {
-  /* Plain text, not markup, and this module isolates nothing itself. Where the value
-     ends up is the caller's business, and it differs by place:
-       - the car page's `spec()` wraps an ltr label in the Unicode isolates
-         LRI (U+2066) and PDI (U+2069);
-       - some places draw the text inside an HTML <bdi> element (the car page's fact
-         rows, the make/model/trim beside the heading, the similar-vehicle captions,
-         the card's figures);
-       - the card's body-style line is a plain <span> that carries the same LRI/PDI
-         isolates, with no <bdi> at all.
-     The string returned here is never a <bdi> tag and never carries the isolates: a
-     label that reached the DOM as escaped text would print the tag itself. */
-  text: string;
-  /** True when the text is Latin/numeric and must be isolated inside Arabic text. */
-  ltr: boolean;
-}
+/**
+ * A label is either a message key the caller resolves, or fixed text with no translation.
+ * `ltr` says the value must be isolated inside Arabic; the module never isolates it itself.
+ */
+/* What a caller gets back is plain text or a key, never markup, and this module isolates
+   nothing itself. Where the value ends up is the caller's business, and it differs by place:
+     - the car page's `spec()` wraps an ltr label in the Unicode isolates
+       LRI (U+2066) and PDI (U+2069);
+     - some places draw the text inside an HTML <bdi> element (the car page's fact rows, the
+       make/model/trim beside the heading, the similar-vehicle captions, the card's figures);
+     - the card's body-style line is a plain <span> that carries the same LRI/PDI isolates,
+       with no <bdi> at all.
+   A label that reached the DOM as escaped text would print the tag itself. */
+export type SpecLabel =
+  { key: string; text?: never; ltr: boolean } | { key?: never; text: string; ltr: boolean };
 
-const BODY: Record<string, { ar: string; en: string; ltr?: boolean }> = {
-  suv: { ar: 'SUV', en: 'SUV', ltr: true },
-  hatchback: { ar: 'هاتشباك', en: 'hatchback' },
-  sedan: { ar: 'سيدان', en: 'sedan' },
-  mpv: { ar: 'سيارة متعددة الأغراض', en: 'MPV', ltr: false },
-  wagon: { ar: 'ستيشن', en: 'estate' },
-  estate: { ar: 'عربة', en: 'estate' },
-  coupe: { ar: 'كوبيه', en: 'coupé' },
-  roadster: { ar: 'رودستر', en: 'roadster' },
+/* The message key each record value prints, per kind. The words live in the message files. */
+type Keyed = { key: string; ltr?: boolean };
+
+const BODY: Record<string, Keyed> = {
+  hatchback: { key: 'spec_body_hatchback' },
+  sedan: { key: 'spec_body_sedan' },
+  mpv: { key: 'spec_body_mpv' },
+  wagon: { key: 'spec_body_wagon' },
+  estate: { key: 'spec_body_estate' },
+  coupe: { key: 'spec_body_coupe' },
+  roadster: { key: 'spec_body_roadster' },
 };
 
-const FUEL: Record<string, { ar: string; en: string }> = {
-  petrol: { ar: 'بنزين', en: 'petrol' },
-  diesel: { ar: 'ديزل', en: 'diesel' },
-  hybrid: { ar: 'هايبرد', en: 'hybrid' },
-  plug_in_hybrid: { ar: 'هايبرد قابل للشحن', en: 'plug-in hybrid' },
-  electric: { ar: 'كهربائية', en: 'electric' },
+/* SUV has no key and no translation: the ruling is Latin capitals, isolated. */
+const SUV: SpecLabel = { text: 'SUV', ltr: true };
+
+const FUEL: Record<string, Keyed> = {
+  petrol: { key: 'spec_fuel_petrol' },
+  diesel: { key: 'spec_fuel_diesel' },
+  hybrid: { key: 'spec_fuel_hybrid' },
+  plug_in_hybrid: { key: 'spec_fuel_plug_in_hybrid' },
+  electric: { key: 'spec_fuel_electric' },
 };
 
-const DRIVE: Record<string, { ar: string; en: string }> = {
-  'front wheel drive': { ar: 'دفع أمامي', en: 'front-wheel drive' },
-  fwd: { ar: 'دفع أمامي', en: 'front-wheel drive' },
-  'rear wheel drive': { ar: 'دفع خلفي', en: 'rear-wheel drive' },
-  rwd: { ar: 'دفع خلفي', en: 'rear-wheel drive' },
-  'all wheel drive': { ar: 'دفع رباعي', en: 'all-wheel drive' },
-  awd: { ar: 'دفع رباعي', en: 'all-wheel drive' },
-  'four wheel drive': { ar: 'دفع رباعي', en: 'four-wheel drive' },
-  '4wd': { ar: 'دفع رباعي', en: 'four-wheel drive' },
+/* The two four-wheel entries keep different keys on purpose: their English differs
+   ("all-wheel drive" against "four-wheel drive") even though the Arabic is one word. */
+const DRIVE: Record<string, Keyed> = {
+  'front wheel drive': { key: 'spec_drive_front' },
+  fwd: { key: 'spec_drive_front' },
+  'rear wheel drive': { key: 'spec_drive_rear' },
+  rwd: { key: 'spec_drive_rear' },
+  'all wheel drive': { key: 'spec_drive_all_wheel' },
+  awd: { key: 'spec_drive_all_wheel' },
+  'four wheel drive': { key: 'spec_drive_four_wheel' },
+  '4wd': { key: 'spec_drive_four_wheel' },
 };
 
 const normalise = (raw: string): string => raw.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -83,7 +90,9 @@ const normalise = (raw: string): string => raw.trim().toLowerCase().replace(/\s+
 export function specLabel(
   kind: SpecKind,
   raw: string | null | undefined,
-  locale: Locale,
+  /* Kept in the signature so callers keep their shape. This module no longer picks a word by
+     it: the caller resolves the key with the translator it already holds. */
+  _locale: Locale,
 ): SpecLabel | null {
   if (raw == null || raw.trim() === '') return null;
   const key = normalise(raw);
@@ -96,19 +105,23 @@ export function specLabel(
     return raw.trim() === '' ? null : { text: raw, ltr: true };
   }
 
+  if (kind === 'body' && key === 'suv') return SUV;
+
   const table = kind === 'body' ? BODY : kind === 'fuel' ? FUEL : DRIVE;
   const hit = table[key];
-  if (hit)
-    return { text: locale === 'ar' ? hit.ar : hit.en, ltr: 'ltr' in hit && hit.ltr === true };
+  if (hit) return { key: hit.key, ltr: hit.ltr === true };
 
-  return { text: raw.trim(), ltr: /[A-Za-z]/.test(raw) };
+  /* No approved label: no key, no fixed text. The caller prints the record's own value. */
+  return { key: '', ltr: /[A-Za-z]/.test(raw) };
 }
 
 /** The values a review report lists: record values with no approved label. */
 export function unlabelled(kind: SpecKind, values: Iterable<string | null | undefined>): string[] {
   const known =
     kind === 'body'
-      ? new Set(Object.keys(BODY))
+      ? /* 'suv' is approved too, and it is not in BODY because it has no key: the SUV label
+         is fixed text, so the report would otherwise call an approved value unlabelled. */
+        new Set([...Object.keys(BODY), 'suv'])
       : kind === 'fuel'
         ? new Set(Object.keys(FUEL))
         : kind === 'drive'

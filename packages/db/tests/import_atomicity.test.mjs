@@ -287,7 +287,7 @@ test('two competing records over one pre-0045 row: one adopts, the other is repo
     assert.equal(first.status, 0, first.stderr);
     assert.equal(first.report.database.configs, 1);
     assert.equal(first.report.duplicate_structure.length, 1);
-    assert.equal(first.report.source_identity.committed_by_this_run, 1);
+    assert.equal(first.report.source_identity.identity_writes.total, 1, 'one row is written');
     assert.equal(first.report.source_identity.rows_matching_run_record_ids, 1);
 
     const rows = await client.query(`SELECT id FROM vehicle_configurations`);
@@ -301,7 +301,7 @@ test('two competing records over one pre-0045 row: one adopts, the other is repo
     const second = runImport(file);
     assert.equal(second.status, 0, second.stderr);
     assert.equal(second.report.database.configs, 1, 'no second row is created');
-    assert.equal(second.report.source_identity.committed_by_this_run, 1, 'exactly one record owns it');
+    assert.equal(second.report.source_identity.identity_writes.total, 1, 'the adoption is the one write');
     assert.equal(second.report.source_identity.rows_matching_run_record_ids, 1);
     assert.equal(second.report.duplicate_structure.length, 1, 'the other is reported');
     assert.equal(second.report.duplicate_structure[0].record, 'test-comp-b');
@@ -344,7 +344,7 @@ test('a rollback reports what this run committed, not what the database holds', 
     const rolled = runImport(bad);
     assert.equal(rolled.status, 1);
     assert.equal(rolled.report.rolled_back, true);
-    assert.equal(rolled.report.source_identity.committed_by_this_run, 0, 'the run committed nothing');
+    assert.equal(rolled.report.source_identity.identity_writes.total, 0, 'the run committed nothing');
     assert.equal(
       rolled.report.source_identity.rows_matching_run_record_ids,
       null,
@@ -410,6 +410,31 @@ test('the import lock is released on the ordinary paths and when the process is 
     const after = await lockCount();
     assert.ok(during >= 1, `the killed run held the lock (saw ${during})`);
     assert.equal(after, 0, 'killing the process released the advisory lock');
+  } finally {
+    await reset(client);
+    await client.end();
+  }
+});
+
+test('a re-run that recognises every record writes nothing', async () => {
+  /* The measure that was wrong: a second run over unchanged data recognises all its records
+     and writes none of them. Recognised is not written. */
+  const client = await connect();
+  try {
+    await reset(client);
+    const file = fixture([
+      record('test-rerun-1', 'Testmake Rerun', 'Testmodel One'),
+      record('test-rerun-2', 'Testmake Rerun', 'Testmodel Two'),
+    ]);
+    const first = runImport(file);
+    assert.equal(first.status, 0, first.stderr);
+    assert.equal(first.report.source_identity.identity_writes.total, 2);
+
+    const second = runImport(file);
+    assert.equal(second.status, 0, second.stderr);
+    assert.equal(second.report.source_identity.identity_writes.total, 0, 'nothing is written');
+    assert.equal(second.report.source_identity.records_recognized_without_writing, 2, 'both recognised');
+    assert.equal(second.report.database.configs, 2);
   } finally {
     await reset(client);
     await client.end();

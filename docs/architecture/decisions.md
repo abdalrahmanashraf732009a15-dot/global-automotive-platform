@@ -122,29 +122,34 @@ after that fix, and the paragraph under the table says what is still not covered
 | `packages/db/src/seed.ts` | plain INSERT, so a second brand with one slug would have failed loudly | now lawful; no change needed |
 | `scripts/ingestion/ingest-nhtsa.ts` `upsertModel` | `ON CONFLICT (slug)` and a fallback lookup by slug alone | `ON CONFLICT DO NOTHING` plus a lookup inside the brand; a conflict with no matching row now throws instead of attaching a car to another brand's model. Under 0046 the old target fails with 42P10 |
 
-The refusal in the ingestion path is covered by a unit test on `pickExistingModel`, the helper that
-throws when the read-back is empty. That is not an end-to-end collision test: no test on this branch
-makes two writers race for one row in the ingestion path.
 | `apps/api/test/vehicles-query.spec.ts` | no case for a slug two brands share | its own fixture: two brands, one `duster` slug, `?model=` returns both and `?make=` narrows to one |
 | `packages/db/tests/constraint_tests.sql` fixture | one model | unchanged |
-| `docs/architecture/data-dictionary.md` | lists `vehicle_models_slug_key` | generated file: regenerate it, or it will still describe the old rule |
+| `docs/architecture/data-dictionary.md` | lists `vehicle_models_slug_key` | the `vehicle_models` block was edited by hand to record `uq_model_slug_per_brand`; the repository has no known generator for this file, so nothing here asks for a regeneration |
 
 Not audited, and not claimed to be: the mobile clients, any external consumer of the API's
 `modelSlug` field, and the generated `db-types.ts` (types carry no uniqueness). A consumer that keys a
 cache or a link on `modelSlug` alone is now ambiguous, and that would have to be found where it lives.
 
+The refusal in the ingestion path is covered by a unit test on `pickExistingModel`, the helper that
+throws when the read-back is empty. That is not an end-to-end collision test: no test on this branch
+makes two writers race for one row in the ingestion path.
+
 Two different collisions are in this work and they must not be read as one. The four
 NULL-name trims (D14, §5) are a lookup and a constraint on `trims`: `NULL = NULL` is never
 true, so every import added another unnamed trim — measured, trims 115 with 8 NULL names
-before, 111 with 4 after. The Duster and Leon rows (§6) are model identity across brands —
-measured, 105 model rows with one Duster (Renault) before, 107 with two Dusters and two
-Leons after. Fixing the trims does not fix the models and the reverse is also true; the
+before, 111 with 4 after. The Duster and Leon rows (§6) are model identity across brands: the same
+measurement as the paragraph above, read from the model side. Fixing the trims does not fix the models and the reverse is also true; the
 integration branch carries both.
 
-`data-dictionary.md` was patched by hand, not regenerated: the repository has no generator
-for it, and the file says it was read out of a PostgreSQL 16.16 database up to migration
-`0014`. Only the `vehicle_models` block was corrected for 0046. Regenerating the rest is a
-separate job, and until it is done the file describes an older schema than the chain.
+`data-dictionary.md` was patched by hand, not regenerated: the repository has no known
+generator for it, and the file says it was read out of a PostgreSQL 16.16 database up to
+migration `0014`. Only the `vehicle_models` block was corrected for 0046. That is a record of
+what was done, not an instruction to regenerate the file.
+
+Two trees carry these changes and they are not the same tree. `integration/web-4-6-chip`
+(`87007a34`) is the web composition — §4, the body-filter chip and §6's web side — and it
+carries **0046 only**: no 0044 and no 0045. The order `0044 → 0045 → 0046` belongs to
+`integration/import-fixes-0044-0046`, the cumulative migrations tree, and nowhere else.
 
 What the migration does not do, in the two separate places it does not do it:
 

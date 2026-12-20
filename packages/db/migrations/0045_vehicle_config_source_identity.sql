@@ -54,6 +54,12 @@ COMMENT ON INDEX uq_vehicle_config_source_record IS
   'One row per source record. Partial, so rows with no record behind them are allowed (0045).';
 
 -- Down Migration
+-- THIS DELETES DATA. Dropping the two columns destroys the record identity every row
+-- carries: which snapshot record each configuration came from cannot be recovered from
+-- the database, and re-deriving it by structure is exactly the guess this migration
+-- exists to remove. A down migration here is a decision to lose that mapping, not a
+-- tidy reversal; take a copy of (id, source_system, source_record_id) first if it is
+-- wanted back.
 DROP INDEX IF EXISTS uq_vehicle_config_source_record;
 ALTER TABLE vehicle_configurations
   DROP COLUMN IF EXISTS source_record_id,

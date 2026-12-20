@@ -42,6 +42,16 @@ const withoutYear = rows.filter((c) => typeof c.year !== 'number');
 const client = new pg.Client({ connectionString: url });
 await client.connect();
 
+/* Two runs at once would read each other's uncommitted work as absent and both try to
+   write the same rows. The lock is taken on this connection and held for the whole run;
+   `releaseImportLock` runs on every exit path, and the server drops it anyway if the
+   process dies mid-run. */
+const IMPORT_LOCK = 'cars-pass-import';
+const releaseImportLock = async () => {
+  await client.query('SELECT pg_advisory_unlock(hashtext($1))', [IMPORT_LOCK]);
+};
+await client.query('SELECT pg_advisory_lock(hashtext($1))', [IMPORT_LOCK]);
+
 /* One transaction for the whole run (import fix §7): a record the database refuses
    rolls the run back instead of leaving half a catalogue behind. The image staging
    below uses a savepoint inside it, never its own BEGIN. */
@@ -560,11 +570,13 @@ for (const r of rows) {
 
 if (aborted) {
   await client.query('ROLLBACK');
+  await releaseImportLock();
   console.error(`import rolled back at record ${aborted.id}: ${aborted.reason}`);
   /* A rolled-back import is a failed import: the exit code says so. */
   process.exitCode = 1;
 } else {
   await client.query('COMMIT');
+  await releaseImportLock();
 }
 
 /* Read after the commit or the rollback, so the numbers describe the database the run

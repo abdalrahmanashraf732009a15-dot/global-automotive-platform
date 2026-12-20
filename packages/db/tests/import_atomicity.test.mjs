@@ -394,8 +394,13 @@ test('the import lock is released on the ordinary paths and when the process is 
       env: { ...process.env, DATABASE_URL: url },
       stdio: 'ignore',
     });
-    await new Promise((r) => setTimeout(r, 700));
-    const during = await lockCount();
+    /* Poll instead of sleeping a fixed time: the run is long, but how long it takes to take
+       the lock is not fixed, and a fixed sleep makes this test flaky. */
+    let during = 0;
+    for (let i = 0; i < 100 && during === 0; i += 1) {
+      await new Promise((r) => setTimeout(r, 100));
+      during = await lockCount();
+    }
     child.kill('SIGKILL');
     await new Promise((r) => {
       if (child.exitCode !== null) return r();

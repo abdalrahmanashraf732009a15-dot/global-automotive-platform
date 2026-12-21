@@ -18,6 +18,13 @@ import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import pg from 'pg';
 import { upsertTrim } from './lib/import-identity.mjs';
+import {
+  slug,
+  shortCode,
+  engineImportKey,
+  legacyEngineCode,
+  statedEngineCode,
+} from './lib/engine-identity.mjs';
 
 const FILE = process.argv[2] ?? 'apps/web/src/data/cars-pass.json';
 const url = process.env.DATABASE_URL;
@@ -26,16 +33,12 @@ if (!url) {
   process.exit(1);
 }
 
-const slug = (s) =>
-  String(s)
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
-    .slice(0, 60);
-
 const data = JSON.parse(readFileSync(FILE, 'utf8'));
 const rows = data.cars.filter((c) => c.catalogue_eligible !== false);
+/* The catalogue this importer writes. It is half the record identity (0045) and half the
+   engine identity (0051), which is why it is declared before either is used. */
+const SOURCE_SYSTEM = 'cars-pass';
+
 /* 0007 made the model year nullable, so a record without one is imported with
    NULL instead of being dropped: an absent year is a lawful state. */
 const withoutYear = rows.filter((c) => typeof c.year !== 'number');
@@ -177,13 +180,9 @@ async function productionYear(generationId, marketId, year) {
     [generationId, marketId, year],
   );
 }
-/* Codes are short columns: engine_code and transmissions.code are varchar(40),
-   generations.code varchar(40), drivetrains.code varchar(10). A readable stem
-   plus a short hash keeps them unique and inside each column. */
-const shortCode = (text, max = 40) => {
-  const h = createHash('sha1').update(text).digest('hex').slice(0, 6);
-  return `${slug(text).slice(0, Math.max(1, max - 7))}-${h}`;
-};
+/* shortCode and slug live in ./lib/engine-identity.mjs: the pre-0051 engine code this
+   importer has to recognise is built out of them, and one definition is what keeps the two
+   from drifting apart. */
 
 /* engine_configurations.power_hp is numeric(6,1) and several text columns are
    narrower than the source strings, so values are cut to the column width. */
@@ -202,11 +201,12 @@ const trunc = (v, max) => {
    written only when the record carries at least one engine field; power and torque
    live on the configuration below and are real figures, so a record with power but
    no engine identity still gets a row to hold them, with a NULL name. What it never
-   gets is a name this file made up (0047). */
+   gets is a name or a code this file made up (0047, 0051). */
 function statesEngine(r) {
   const e = r.engine ?? {};
   return Boolean(
     e.name ||
+    e.code ||
     e.layout ||
     e.cylinders ||
     e.displacement_cc ||
@@ -217,18 +217,55 @@ function statesEngine(r) {
     r.torque_nm != null,
   );
 }
+/* The engine row for a record, found by the catalogue's own identity (0051) and never by
+   the engine's shape.
+
+   Three paths, in order, and each one is the whole of what it claims:
+
+   1. a row an earlier import wrote — it carries no import key, because the column arrived
+      with 0051, and its `engine_code` is the code this file fabricated then. It is adopted
+      only when the stored code is exactly the string this record's identity produced
+      before 0051; that match is proof the row is this record's own. Two keyless rows
+      carrying it are refused rather than merged: which of them is this record's is a data
+      decision;
+   2. a row this catalogue already wrote — one statement, so two writers cannot both find
+      nothing and both insert. The second waits on the unique index and updates the row the
+      first wrote, which is the no-op that makes RETURNING hand back the existing id;
+   3. no row — insert one. `engine_code` is whatever the record states, and NULL when it
+      states nothing: this snapshot states no factory code on any of its records. */
 async function engine(r) {
   if (!statesEngine(r)) return null;
-  const code = shortCode(`${r.make}-${r.model}-${r.engine?.name ?? r.trim}`);
-  const existing = await client.query('SELECT id FROM engines WHERE engine_code = $1 LIMIT 1', [
-    code,
-  ]);
-  if (existing.rows[0]) return existing.rows[0].id;
-  return id(
-    `INSERT INTO engines (engine_code, name, layout, cylinders, displacement_cc, fuel_type)
-     VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+  const key = engineImportKey(r, SOURCE_SYSTEM);
+
+  const legacyCode = legacyEngineCode(r);
+  const legacy = await client.query(
+    'SELECT id FROM engines WHERE import_key IS NULL AND engine_code = $1 ORDER BY created_at, id',
+    [legacyCode],
+  );
+  if (legacy.rows.length > 1) {
+    throw new Error(
+      `engines: ${legacy.rows.length} rows carry the pre-0051 code ${legacyCode} and no import key; choosing one for record ${r.id} is not the importer's decision`,
+    );
+  }
+  if (legacy.rows[0]) {
+    /* The fabricated code is cleared: it was never a factory code, and this is the point
+       at which the row stops claiming to carry one. */
+    await client.query('UPDATE engines SET import_key = $2, engine_code = NULL WHERE id = $1', [
+      legacy.rows[0].id,
+      key,
+    ]);
+    enginesAdopted.push({ record: r.id, engine: legacy.rows[0].id, cleared_code: legacyCode });
+    return legacy.rows[0].id;
+  }
+
+  const row = await client.query(
+    `INSERT INTO engines (import_key, engine_code, name, layout, cylinders, displacement_cc, fuel_type)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
+     ON CONFLICT (import_key) DO UPDATE SET import_key = EXCLUDED.import_key
+     RETURNING id`,
     [
-      code,
+      key,
+      statedEngineCode(r),
       r.engine?.name ?? null,
       trunc(r.engine?.layout ?? null, 30),
       r.engine?.cylinders ?? null,
@@ -236,6 +273,7 @@ async function engine(r) {
       trunc(r.fuel_type_canonical ?? r.fuel_type ?? r.engine?.fuel_type ?? null, 30),
     ],
   );
+  return row.rows[0].id;
 }
 async function engineConfig(engineId, r) {
   if (engineId == null) return null;
@@ -326,9 +364,6 @@ async function figureSource(r) {
     ],
   );
 }
-
-/* The catalogue this importer writes, half of the record identity (0045). */
-const SOURCE_SYSTEM = 'cars-pass';
 
 /* A configuration that is already there is reused, so a second run over the same
    database changes nothing instead of failing on uq_vehicle_config.
@@ -592,6 +627,8 @@ const identityOwned = new Set();
 /* What this run itself did, counted as it walks. Separate from any database count, because
    the two answer different questions. */
 const did = { inserted: 0, matchedByIdentity: 0, adopted: 0 };
+/* Engines found by the pre-0051 code and adopted, with the code that was cleared. */
+const enginesAdopted = [];
 let aborted = null;
 for (const r of rows) {
   try {
@@ -697,6 +734,20 @@ const totals = await client.query(
           (SELECT count(*) FROM vehicle_configurations WHERE price_amount IS NOT NULL)::int AS priced,
           (SELECT count(*) FROM vehicle_configurations WHERE acceleration_0_100_s IS NOT NULL)::int AS sprint`,
 );
+/* What the engine table holds after this run, read the same way and for the same reason:
+   the counts describe the database the run left behind, not what the run believed it did.
+   A duplicate import key here would mean the unique index is not in place; a blank code
+   would mean the blank-code rule is not. Both are asked as questions rather than assumed. */
+const engineTotals = await client.query(
+  `SELECT count(*)::int AS engines,
+          count(*) FILTER (WHERE engine_code IS NULL)::int AS without_factory_code,
+          count(*) FILTER (WHERE import_key IS NOT NULL)::int AS with_import_key,
+          count(*) FILTER (WHERE engine_code = '')::int AS blank_code,
+          (SELECT count(*)::int FROM (
+             SELECT import_key FROM engines WHERE import_key IS NOT NULL
+              GROUP BY 1 HAVING count(*) > 1) d) AS duplicate_import_keys
+     FROM engines`,
+);
 
 const report = {
   file: FILE,
@@ -750,6 +801,16 @@ const report = {
       : 'measured under the import lock, after COMMIT; includes rows an earlier run wrote for the same record ids',
   },
   database: totals.rows[0],
+  engines: engineTotals.rows[0],
+  engine_identity: {
+    import_key_format: `${SOURCE_SYSTEM}:<slug>-<16 hex>`,
+    /* Rows an earlier import wrote, found by the code it fabricated then and adopted: the
+       code is cleared because it was never a factory code (0051). Empty after a rollback,
+       which wrote nothing. */
+    adopted_from_before_0051: aborted ? [] : enginesAdopted,
+    engine_code_policy:
+      'A factory code is stored only when the record states one, exactly as stated; NULL when it states none. Nothing is generated, and an empty or whitespace-only code is refused by the database (0051).',
+  },
 };
 writeFileSync('/tmp/import-report.json', JSON.stringify(report, null, 1));
 console.warn(

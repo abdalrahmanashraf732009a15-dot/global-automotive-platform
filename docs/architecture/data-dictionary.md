@@ -937,23 +937,25 @@ Indexes:
 
 Physical engine family (S58). Capacity lives here. Output varies by tune, see engine_configurations.
 
-|   # | Column            | Type                     | Null     | Default             | Notes |
-| --: | ----------------- | ------------------------ | -------- | ------------------- | ----- |
-|   1 | `id`              | uuid                     | NOT NULL | `gen_random_uuid()` |       |
-|   2 | `manufacturer_id` | uuid                     | NULL     |                     |       |
-|   3 | `engine_code`     | character varying(40)    | NOT NULL |                     |       |
-|   4 | `name`            | character varying(120)   | NULL     |                     |       |
-|   5 | `layout`          | character varying(30)    | NULL     |                     |       |
-|   6 | `cylinders`       | smallint                 | NULL     |                     |       |
-|   7 | `displacement_cc` | integer                  | NULL     |                     |       |
-|   8 | `aspiration`      | character varying(30)    | NULL     |                     |       |
-|   9 | `fuel_type`       | character varying(30)    | NULL     |                     |       |
-|  10 | `created_at`      | timestamp with time zone | NOT NULL | `now()`             |       |
-|  11 | `updated_at`      | timestamp with time zone | NOT NULL | `now()`             |       |
+|   # | Column            | Type                     | Null     | Default             | Notes                                                                                                      |
+| --: | ----------------- | ------------------------ | -------- | ------------------- | ---------------------------------------------------------------------------------------------------------- |
+|   1 | `id`              | uuid                     | NOT NULL | `gen_random_uuid()` |                                                                                                            |
+|   2 | `manufacturer_id` | uuid                     | NULL     |                     |                                                                                                            |
+|   3 | `engine_code`     | character varying(40)    | NULL     |                     | The factory code as the source states it, or NULL when no source does; never empty, never generated (0051) |
+|   4 | `name`            | character varying(120)   | NULL     |                     |                                                                                                            |
+|   5 | `layout`          | character varying(30)    | NULL     |                     |                                                                                                            |
+|   6 | `cylinders`       | smallint                 | NULL     |                     |                                                                                                            |
+|   7 | `displacement_cc` | integer                  | NULL     |                     |                                                                                                            |
+|   8 | `aspiration`      | character varying(30)    | NULL     |                     |                                                                                                            |
+|   9 | `fuel_type`       | character varying(30)    | NULL     |                     |                                                                                                            |
+|  10 | `created_at`      | timestamp with time zone | NOT NULL | `now()`             |                                                                                                            |
+|  11 | `updated_at`      | timestamp with time zone | NOT NULL | `now()`             |                                                                                                            |
+|  12 | `import_key`      | character varying(120)   | NULL     |                     | The importing catalogue's own identity for the row; not an OEM code, never displayed (0051)                |
 
 Constraints:
 
 - `engines_pkey` (PRIMARY KEY) — `PRIMARY KEY (id)`
+- `ck_engines_engine_code_not_blank` (CHECK) — `CHECK (engine_code IS NULL OR btrim(engine_code) <> '')` (0051)
 
 Foreign keys:
 
@@ -963,10 +965,11 @@ Foreign keys:
 
 Indexes:
 
-| Index            | Definition                                                                                        |
-| ---------------- | ------------------------------------------------------------------------------------------------- |
-| `engines_pkey`   | `CREATE UNIQUE INDEX engines_pkey ON public.engines USING btree (id)`                             |
-| `uq_engine_code` | `CREATE UNIQUE INDEX uq_engine_code ON public.engines USING btree (manufacturer_id, engine_code)` |
+| Index                  | Definition                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `engines_pkey`         | `CREATE UNIQUE INDEX engines_pkey ON public.engines USING btree (id)`                             |
+| `uq_engine_code`       | `CREATE UNIQUE INDEX uq_engine_code ON public.engines USING btree (manufacturer_id, engine_code)` |
+| `uq_engine_import_key` | `CREATE UNIQUE INDEX uq_engine_import_key ON public.engines USING btree (import_key)`             |
 
 ### `favorites`
 

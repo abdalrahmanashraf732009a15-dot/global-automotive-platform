@@ -219,6 +219,11 @@ export default async function Car({ params }: P) {
      value is stated, never filled in and never hidden. */
   const stated = (value: string | null | undefined) =>
     value == null || value === '' ? t('unknown') : value;
+  /* The drivetrain's own missing state. `t('unknown')` says the manufacturer did
+     not publish the value, which this field cannot support: the absence is in our
+     dataset, not a statement about the maker. Every other field keeps `stated()`. */
+  const statedDrive = (value: string | null | undefined) =>
+    value == null || value === '' ? t('notSpecified') : value;
   /* The year and the trim are two facts the page asks for, and a record that
      states neither still answers: the row prints the site's dash in both
      languages. Inventing a year is the one thing the catalogue forbids. */
@@ -227,7 +232,7 @@ export default async function Car({ params }: P) {
     ['seats', t('seats'), car.seats == null ? t('unknown') : String(car.seats)],
     ['doors', t('doors'), car.doors == null ? t('unknown') : String(car.doors)],
     ['fuel', t('fuel'), stated(car.fuel)],
-    ['drive', t('drivetrain'), stated(car.drivetrain)],
+    ['drive', t('drivetrain'), statedDrive(car.drivetrain)],
     ['gearbox', t('transmission'), stated(car.transmission)],
     ['year', t('year'), car.year == null ? '—' : String(car.year)],
     ['trim', t('trim'), car.trim ?? '—'],

@@ -50,10 +50,12 @@ export default async function Services({ params }: { params: Promise<{ locale: s
         <p>
           <Link href={`/${locale}/workshops`}>{state.body}</Link>
         </p>
-        {/* The same row the state block used: flex, wrapped, 10px apart. The two
-            buttons keep their classes and their targets, so they read exactly as
-            they did before the block came out. */}
-        <div className="state-actions">
+        {/* The state block's row: flex, wrapped, 10px apart — but aligned to the
+            start of the line, not centred. Centring came from the block, which was
+            centred as a whole; here the page starts at the leading edge (right in
+            Arabic, left in English) and a centred pair floated in the middle of it.
+            The two buttons keep their classes and their targets. */}
+        <div className="state-actions" style={{ justifyContent: 'flex-start' }}>
           <Link className="btn ghost" href={`/${locale}/cars`}>
             {nav('catalog' as never)}
           </Link>

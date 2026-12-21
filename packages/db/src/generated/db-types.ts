@@ -452,9 +452,16 @@ export interface Engines {
   created_at: Generated<Timestamp>;
   cylinders: number | null;
   displacement_cc: number | null;
-  engine_code: string;
+  /**
+   * The code the manufacturer publishes for this engine, verbatim. NULL when the record states none: never an empty string, never a generated value, never a placeholder (0051).
+   */
+  engine_code: string | null;
   fuel_type: string | null;
   id: Generated<string>;
+  /**
+   * The importing catalogue's own stable identity for this row (e.g. cars-pass:<slug>-<16 hex>), derived from the source system and the source record's make, model and engine name. Not an OEM code and never displayed. NULL on rows no importer wrote (0051).
+   */
+  import_key: string | null;
   layout: string | null;
   manufacturer_id: string | null;
   name: string | null;

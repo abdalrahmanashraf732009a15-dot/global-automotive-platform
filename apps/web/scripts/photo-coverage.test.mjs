@@ -111,6 +111,9 @@ test('every displayed picture carries a licence, a verifier and a reason naming 
     'img-home-hero-render-v7',
     'studio-stage-hero',
     'studio-wheel-images',
+    /* Order of 2026-12-22: the owner delivered the 199 catalogue pictures and
+       instructed that they be served, so their record is displayed. */
+    'cars-pass-images',
   ].sort();
   assert.deepEqual(
     displayed.map((a) => a.id).sort(),
@@ -119,8 +122,8 @@ test('every displayed picture carries a licence, a verifier and a reason naming 
   );
   assert.equal(
     isDisplayed(state, 'cars-pass-images'),
-    false,
-    'the catalogue pictures have no recorded source',
+    true,
+    "the owner's catalogue pictures are displayed under OWNER-GENERATED",
   );
 });
 
@@ -140,8 +143,8 @@ test('every car in the seed data draws the placeholder, not a photograph', () =>
   );
   assert.equal(
     isDisplayed(state, 'cars-pass-images'),
-    false,
-    'the 54 catalogue pictures have no recorded source',
+    true,
+    "the owner's 199 catalogue pictures are displayed",
   );
 });
 
@@ -207,4 +210,37 @@ test('only the seven licence families open the gate', () => {
   assert.equal(licenceFamily('cc_by_sa_4_0'), null);
   assert.equal(licenceFamily('UNKNOWN'), null);
   assert.equal(licenceFamily(null), null);
+});
+
+test("a missing file never resolves to another car's picture", async () => {
+  /* `car-photos.ts` reads the files beside the app (`process.cwd()/public/cars`),
+     which is how Next runs it, so the test asks from the same place. */
+  const cwd = process.cwd();
+  process.chdir(webRoot);
+  try {
+    const { photoFile } = await import('../src/lib/car-photos.ts');
+    const onDisk = readdirSync(path.join(webRoot, 'public/cars')).filter((f) =>
+      f.startsWith('image-'),
+    );
+    /* This branch may carry the code without the delivery; the checks below are
+       about the delivery, so they run when it is there. */
+    if (onDisk.length === 0) return;
+    /* The key names the file, and the file is there. */
+    assert.equal(photoFile(`/cars/${onDisk[0]}`), onDisk[0]);
+    /* Every owner key shares the stem `image`. A key whose own file is missing
+       must not answer with the first `image-*.jpg` in alphabetical order, which is
+       a different car; it answers with nothing and the card draws its placeholder. */
+    assert.equal(photoFile('/cars/image-00000000.jpg'), null);
+    assert.equal(photoFile('/cars/image-ffffffff.jpg'), null);
+    /* A key without the suffix still resolves to its one file with it. */
+    assert.equal(
+      photoFile('/downloads/car-audi-a6-sedan-2026-de.jpg'),
+      'car-audi-a6-sedan-2026-de-860a703c.jpg',
+    );
+    /* Nothing is invented for a row that names no picture. */
+    assert.equal(photoFile(null), null);
+    assert.equal(photoFile(''), null);
+  } finally {
+    process.chdir(cwd);
+  }
 });

@@ -1076,8 +1076,8 @@ export interface VehicleConfigurations {
    * Doors the record states. NULL means the record states none (0041).
    */
   doors: number | null;
-  drivetrain_id: string;
-  engine_configuration_id: string;
+  drivetrain_id: string | null;
+  engine_configuration_id: string | null;
   id: Generated<string>;
   is_default: Generated<boolean>;
   /**
@@ -1106,7 +1106,7 @@ export interface VehicleConfigurations {
    * Top speed in km/h as the source states it. NULL means the record states none (0041).
    */
   top_speed_kmh: number | null;
-  transmission_id: string;
+  transmission_id: string | null;
   trim_id: string;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;

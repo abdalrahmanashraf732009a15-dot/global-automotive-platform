@@ -48,7 +48,9 @@ export default async function Services({ params }: { params: Promise<{ locale: s
       </ul>
       <div style={{ marginTop: 'var(--gap-space-6)' }}>
         <p>
-          <Link href={`/${locale}/workshops`}>{state.body}</Link>
+          <Link className="services-workshops-link" href={`/${locale}/workshops`}>
+            {state.body}
+          </Link>
         </p>
         {/* The state block's row: flex, wrapped, 10px apart — but aligned to the
             start of the line, not centred. Centring came from the block, which was

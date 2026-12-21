@@ -6,13 +6,21 @@ import { basename, extname, join } from 'node:path';
  * The catalogue photographs, resolved in one place.
  *
  * A row's `image` field is a logical key, not a promise that the file sits at
- * exactly that path: the pipeline writes `car-<row id>-<hash>.jpg`, so the file
- * on disk carries a suffix the row does not. Resolution is therefore
+ * exactly that path: the pipeline may write `car-<row id>-<hash>.jpg` while the
+ * row carries `car-<row id>.jpg`. Resolution is therefore
  *
  *   1. the exact basename, when it is there;
- *   2. otherwise the same stem with any `-<8 hex>` suffix, i.e. `car-<id>-*.jpg`;
+ *   2. for a key that does not itself carry the `-<8 hex>` suffix, the same stem
+ *      when exactly one file on disk has it, i.e. `car-<id>-*.jpg`;
  *   3. otherwise no photo at all, which the card draws as the neutral placeholder
  *      tile rather than a broken image.
+ *
+ * The second step only ever answers with a file it can identify unambiguously.
+ * The owner's catalogue keys are `image-<8 hex>.jpg`, so every one of them shares
+ * the stem `image`: a stem lookup that took the first file in order handed a card
+ * the picture of a different car, which is worse than a placeholder. A key that
+ * already names its file therefore gets nothing when that file is missing, and a
+ * stem that two or more files share resolves to nothing as well.
  *
  * Nothing here invents a picture: a car with no file gets null, and the caller
  * renders the placeholder at the slot's own size with the name and chips intact.
@@ -35,8 +43,11 @@ const DIR = join(process.cwd(), 'public', 'cars');
 /** The licence record these pictures sit under (docs/licenses/images.json). */
 export const CAR_PHOTO_ASSET = ASSET_CARS;
 const HASH = /-[0-9a-f]{8}$/;
+/** A key that ends in the pipeline's suffix names one file and nothing else. */
+const KEY_HAS_SUFFIX = /-[0-9a-f]{8}\.[a-z0-9]+$/i;
 
-type Index = { exact: Map<string, string>; byStem: Map<string, string> };
+/** `byStem` holds the single file a stem means, or null when two files share it. */
+type Index = { exact: Map<string, string>; byStem: Map<string, string | null> };
 
 let cache: Index | null = null;
 
@@ -53,15 +64,16 @@ function index(): Index {
     files = [];
   }
   const exact = new Map<string, string>();
-  const byStem = new Map<string, string>();
+  const byStem = new Map<string, string | null>();
   for (const file of files) {
     if (!/\.(jpe?g|png|webp|avif)$/i.test(file)) continue;
     exact.set(file, file);
     /* Two rows of the same car (a comfort and a luxury trim) resolve to the same
-       file; the first name in order wins so the choice is stable across builds. */
+       file. A stem that more than one file answers to is recorded as ambiguous
+       and never resolves: the first name in order was stable, but it was also
+       another car's picture whenever the row's own file was missing. */
     const stem = stemOf(file);
-    const held = byStem.get(stem);
-    if (!held || file < held) byStem.set(stem, file);
+    byStem.set(stem, byStem.has(stem) ? null : file);
   }
   cache = { exact, byStem };
   return cache;
@@ -74,15 +86,19 @@ export function photoFile(image: string | null | undefined): string | null {
   const idx = index();
   const direct = idx.exact.get(file);
   if (direct) return direct;
-  const stem = stemOf(file);
-  const held = idx.byStem.get(stem);
+  /* The key already carries the suffix, so it named one file and that file is not
+     there. Another file with the same stem is a different car. */
+  if (KEY_HAS_SUFFIX.test(file)) return null;
+  const held = idx.byStem.get(stemOf(file));
   if (held) return held;
-  /* A file whose suffix is not eight hex characters still belongs to the stem. */
+  /* A file whose suffix is not eight hex characters still belongs to the stem,
+     but only when it is the one file that can be meant. */
+  const stem = stemOf(file);
   const ext = extname(file).toLowerCase();
-  const loose = [...idx.exact.keys()]
-    .filter((f) => f.startsWith(`${stem}-`) && extname(f).toLowerCase() === ext)
-    .sort()[0];
-  return loose ?? null;
+  const loose = [...idx.exact.keys()].filter(
+    (f) => f.startsWith(`${stem}-`) && extname(f).toLowerCase() === ext,
+  );
+  return loose.length === 1 ? loose[0] : null;
 }
 
 /** Read a JPEG's pixel size from its own header; null when it cannot be read. */

@@ -198,7 +198,27 @@ const trunc = (v, max) => {
   return (space > 10 ? cut.slice(0, space) : cut).replace(/[\s,;-]+$/, '');
 };
 
+/* The engine row, or null when the record states nothing about one. A row is
+   written only when the record carries at least one engine field; power and torque
+   live on the configuration below and are real figures, so a record with power but
+   no engine identity still gets a row to hold them, with a NULL name. What it never
+   gets is a name this file made up (0047). */
+function statesEngine(r) {
+  const e = r.engine ?? {};
+  return Boolean(
+    e.name ||
+      e.layout ||
+      e.cylinders ||
+      e.displacement_cc ||
+      r.fuel_type_canonical ||
+      r.fuel_type ||
+      e.fuel_type ||
+      r.power_hp != null ||
+      r.torque_nm != null,
+  );
+}
 async function engine(r) {
+  if (!statesEngine(r)) return null;
   const code = shortCode(`${r.make}-${r.model}-${r.engine?.name ?? r.trim}`);
   const existing = await client.query('SELECT id FROM engines WHERE engine_code = $1 LIMIT 1', [
     code,
@@ -218,6 +238,7 @@ async function engine(r) {
   );
 }
 async function engineConfig(engineId, r) {
+  if (engineId == null) return null;
   const existing = await client.query(
     'SELECT id FROM engine_configurations WHERE engine_id = $1 AND power_hp IS NOT DISTINCT FROM $2 LIMIT 1',
     [engineId, r.power_hp ?? null],
@@ -229,26 +250,31 @@ async function engineConfig(engineId, r) {
     [engineId, r.power_hp ?? null, r.torque_nm ?? null],
   );
 }
+/* No row when the record states none (0047). The old version wrote a transmission
+   with code `unknown-50d8b4` and type `unknown`, and a drivetrain with code
+   `unk-50d8b4` and name `Unknown`, which then appeared in the filter as if they
+   were kinds of gearbox. NULL says the same thing without pretending. */
 async function transmission(r) {
-  const code = shortCode(r.transmission ?? 'unknown', 30);
+  const stated = typeof r.transmission === 'string' ? r.transmission.trim() : '';
+  if (!stated) return null;
+  const code = shortCode(stated, 30);
   const existing = await client.query('SELECT id FROM transmissions WHERE code = $1 LIMIT 1', [
     code,
   ]);
   if (existing.rows[0]) return existing.rows[0].id;
   return id('INSERT INTO transmissions (code, type, name) VALUES ($1, $2, $3) RETURNING id', [
     code,
-    trunc(r.transmission ?? 'unknown', 30),
-    r.transmission ?? null,
+    trunc(stated, 30),
+    stated,
   ]);
 }
 async function drivetrain(r) {
-  const code = shortCode(r.drivetrain ?? 'unknown', 10);
+  const stated = typeof r.drivetrain === 'string' ? r.drivetrain.trim() : '';
+  if (!stated) return null;
+  const code = shortCode(stated, 10);
   const existing = await client.query('SELECT id FROM drivetrains WHERE code = $1 LIMIT 1', [code]);
   if (existing.rows[0]) return existing.rows[0].id;
-  return id('INSERT INTO drivetrains (code, name) VALUES ($1, $2) RETURNING id', [
-    code,
-    r.drivetrain ?? 'Unknown',
-  ]);
+  return id('INSERT INTO drivetrains (code, name) VALUES ($1, $2) RETURNING id', [code, stated]);
 }
 
 /* The figures 0041 restores: the three the snapshot printed and the import used
@@ -322,9 +348,15 @@ async function configuration(tr, ec, tx, dt, r) {
   if (byRecord.rows[0]) {
     return { id: byRecord.rows[0].id, created: false, matched: 'source_record' };
   }
+  /* IS NOT DISTINCT FROM, not =: since 0047 any of the three may be NULL, and
+     `transmission_id = NULL` is never true, so a plain comparison would miss the row
+     this run wrote and insert the same configuration again. */
   const existing = await client.query(
     `SELECT id, source_system, source_record_id FROM vehicle_configurations
-     WHERE trim_id = $1 AND engine_configuration_id = $2 AND transmission_id = $3 AND drivetrain_id = $4
+     WHERE trim_id = $1
+       AND engine_configuration_id IS NOT DISTINCT FROM $2
+       AND transmission_id IS NOT DISTINCT FROM $3
+       AND drivetrain_id IS NOT DISTINCT FROM $4
      LIMIT 1`,
     [tr, ec, tx, dt],
   );

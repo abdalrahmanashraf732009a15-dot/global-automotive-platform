@@ -92,10 +92,10 @@ img.storage_key AS image_key, img.alt_text AS image_alt, img.license_type AS ima
    three references are NOT NULL, so they narrow nothing: a configuration always
    has its engine, transmission and drivetrain row. */
 const SUMMARY_JOINS = `
-JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
-JOIN engines e ON e.id = ec.engine_id
-JOIN transmissions tr ON tr.id = vc.transmission_id
-JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
+LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+LEFT JOIN engines e ON e.id = ec.engine_id
+LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
+LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
 
 /* The joins a filter or an order can read, without the summary projection's
    picture work. They are the same NOT NULL references SUMMARY_JOINS follows, so
@@ -103,9 +103,9 @@ JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
    drivetrain row. Phase one of the list needs them because the free-text, fuel,
    transmission and power-order clauses all read those tables. */
 const FILTER_JOINS = `
-JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
-JOIN engines e ON e.id = ec.engine_id
-JOIN transmissions tr ON tr.id = vc.transmission_id`;
+LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+LEFT JOIN engines e ON e.id = ec.engine_id
+LEFT JOIN transmissions tr ON tr.id = vc.transmission_id`;
 
 /**
  * How many matching ids the catalogue search may hand back for one free-text

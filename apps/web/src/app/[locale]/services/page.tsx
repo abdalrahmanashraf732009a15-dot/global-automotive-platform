@@ -50,12 +50,17 @@ export default async function Services({ params }: { params: Promise<{ locale: s
         <p>
           <Link href={`/${locale}/workshops`}>{state.body}</Link>
         </p>
-        <Link className="btn ghost" href={`/${locale}/cars`}>
-          {nav('catalog' as never)}
-        </Link>
-        <Link className="btn primary" href={`/${locale}/studio`}>
-          {nav('studio' as never)}
-        </Link>
+        {/* The same row the state block used: flex, wrapped, 10px apart. The two
+            buttons keep their classes and their targets, so they read exactly as
+            they did before the block came out. */}
+        <div className="state-actions">
+          <Link className="btn ghost" href={`/${locale}/cars`}>
+            {nav('catalog' as never)}
+          </Link>
+          <Link className="btn primary" href={`/${locale}/studio`}>
+            {nav('studio' as never)}
+          </Link>
+        </div>
       </div>
     </PageShell>
   );

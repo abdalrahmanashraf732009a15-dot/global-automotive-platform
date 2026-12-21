@@ -56,7 +56,6 @@ function functionSource(text, header) {
 
 function sandbox(source, stubs) {
   const names = Object.keys(stubs);
-  // eslint-disable-next-line no-new-func
   return new Function(...names, `${source}\nreturn { transmission, drivetrain, statesEngine };`)(...names.map((n) => stubs[n]));
 }
 

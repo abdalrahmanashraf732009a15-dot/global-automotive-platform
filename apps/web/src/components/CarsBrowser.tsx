@@ -8,6 +8,7 @@ import { VehicleCard } from '@/components/VehicleCard';
 import type { DisplayState } from '@/lib/image-display';
 import type { CatalogueItem } from '@/lib/catalogue-item';
 import { BODY_CHIP_KEYS, bodyChipLabel, type BodyChipKey } from '@/lib/body-chip';
+import { transmissionOptions } from '@/lib/filter-options';
 
 export type { CatalogueItem };
 
@@ -325,26 +326,24 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
 
           <div className="cat-group">
             <h3>{t('transTitle')}</h3>
-            <ul className="cat-check2">
-              {[...new Set(items.map((v) => v.transmission).filter(Boolean) as string[])]
-                .slice(0, 4)
-                .map((g) => (
-                  <li key={g}>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={gear.includes(g)}
-                        onChange={() =>
-                          setGear((cur) =>
-                            cur.includes(g) ? cur.filter((x) => x !== g) : [...cur, g],
-                          )
-                        }
-                      />
-                      <span className="cat-box" aria-hidden="true" />
-                      <span dir="ltr">{g}</span>
-                    </label>
-                  </li>
-                ))}
+            <ul className="cat-check2 cat-check2-scroll">
+              {transmissionOptions(items, gear).map((g) => (
+                <li key={g}>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={gear.includes(g)}
+                      onChange={() =>
+                        setGear((cur) =>
+                          cur.includes(g) ? cur.filter((x) => x !== g) : [...cur, g],
+                        )
+                      }
+                    />
+                    <span className="cat-box" aria-hidden="true" />
+                    <span dir="ltr">{g}</span>
+                  </label>
+                </li>
+              ))}
             </ul>
           </div>
 

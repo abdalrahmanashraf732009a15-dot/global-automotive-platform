@@ -116,7 +116,7 @@
     "noFacts": "This record holds no figures for this tab."
   },
   "footer": {
-    "note": "VISION is a car platform: a catalogue with cited sources and a visual modification studio. Every number on the site carries a source, and anything not measured is labelled as not measured.",
+    "note": "VISION is a car platform: a catalogue and a visual modification studio. We show where the data comes from and what isn't verified yet.",
     "explore": "Explore",
     "exploreCars": "Cars",
     "studio": "Studio",
@@ -294,7 +294,7 @@
       "failed": "Sign-in failed. Check the email and password.",
       "heroLine1": "THE WORLD OF AUTOMOTIVE,",
       "heroLine2": "REIMAGINED.",
-      "heroLede": "Explore markets, compare models, customise your car in the studio, and reach verified dealers and workshops.",
+      "heroLede": "Explore markets, compare models, customise your car in the studio, and reach dealers and workshops.",
       "statModels": "models in the catalogue",
       "statMakes": "makes",
       "lede": "Enter your credentials to open the admin dashboard.",
@@ -839,7 +839,7 @@
     "catalog": "Catalog"
   },
   "meta": {
-    "description": "VISION — an automotive platform: a catalogue with cited sources, a visual modification studio, and an honest account of its data coverage."
+    "description": "VISION — an automotive platform: a catalogue, a visual modification studio, and data with its sources and coverage shown."
   },
   "states": {
     "offline": "No internet connection. Pages already loaded keep working; a new page needs a connection.",
@@ -866,11 +866,11 @@
   "pages": {
     "about": {
       "title": "About VISION",
-      "lead": "VISION is an automotive platform: a catalogue with cited sources and a visual modification studio, built to become the reference for car modification.",
+      "lead": "VISION is an automotive platform bringing together a catalogue and a visual modification studio, built to become the reference for car modification.",
       "sections": [
         {
           "h": "What exists today",
-          "p": "The catalogue lists cars documented from manufacturer documents, and every number carries its source and fetch date. The studio shows a clearly labelled placeholder 3D model until real models are licensed."
+          "p": "The catalogue brings together cars from multiple sources: some cite a manufacturer or distributor document, others cite aggregator pages, and not every record is verified against manufacturer documents. The studio shows a clearly labelled placeholder 3D model until real models are licensed."
         },
         {
           "h": "What does not exist yet",
@@ -1011,7 +1011,7 @@
     },
     "workshops": {
       "title": "Workshops and services",
-      "lead": "Documented maintenance and setup workshops, with what they do and what they do not.",
+      "lead": "Maintenance and setup workshops.",
       "crumbHome": "Home",
       "crumb": "Workshops and services",
       "state": {

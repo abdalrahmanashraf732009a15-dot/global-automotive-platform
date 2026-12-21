@@ -370,7 +370,16 @@ export class VehiclesService {
   }
 
   async one(id: string): Promise<VehicleDetail> {
-    const rows = await this.db.query<SummaryRow & Record<string, unknown>>(
+    const rows = await this.db.query<
+      SummaryRow &
+        Record<string, unknown> & {
+          /* 0047: the three references the LEFT JOINs can leave NULL, typed from
+             the generated schema rather than from the index signature. */
+          trans_code: Transmissions['code'] | null;
+          trans_name: Transmissions['name'];
+          drive_code: Drivetrains['code'] | null;
+        }
+    >(
       `SELECT ${SUMMARY_COLUMNS}, py.id AS production_year_id, t.id AS trim_id,
               e.name AS engine_name, e.layout, e.cylinders, e.displacement_cc, e.aspiration, e.fuel_type,
               ec.power_hp, ec.power_kw, ec.torque_nm, ec.max_rpm, ec.emissions_standard,

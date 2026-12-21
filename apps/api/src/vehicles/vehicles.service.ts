@@ -88,9 +88,11 @@ tr.type AS trans_type, tr.gears, dt.name AS drive_name,
 vc.acceleration_0_100_s, vc.seats, vc.doors, vc.top_speed_kmh,
 img.storage_key AS image_key, img.alt_text AS image_alt, img.license_type AS image_license_type`;
 
-/* The joins the summary columns read. They hang off vehicle_configurations, whose
-   three references are NOT NULL, so they narrow nothing: a configuration always
-   has its engine, transmission and drivetrain row. */
+/* The joins the summary columns read. 0047 makes the three powertrain references
+   nullable, so an inner join here would drop a configuration that states no
+   engine, transmission or drivetrain: the row exists, the specification does not.
+   LEFT keeps the row and lets those columns arrive NULL, which is what the card
+   draws — the fields the record carries and nothing else. */
 const SUMMARY_JOINS = `
 LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
 LEFT JOIN engines e ON e.id = ec.engine_id
@@ -98,10 +100,11 @@ LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
 LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
 
 /* The joins a filter or an order can read, without the summary projection's
-   picture work. They are the same NOT NULL references SUMMARY_JOINS follows, so
-   they narrow nothing: a configuration always has its engine, transmission and
-   drivetrain row. Phase one of the list needs them because the free-text, fuel,
-   transmission and power-order clauses all read those tables. */
+   picture work. Same nullable references as SUMMARY_JOINS, so the same LEFT: an
+   empty filter keeps a configuration whose powertrain row is absent, while an
+   explicit filter on one still excludes it, because a comparison with NULL is not
+   true. Phase one of the list needs them because the free-text, fuel, transmission
+   and power-order clauses all read those tables. */
 const FILTER_JOINS = `
 LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
 LEFT JOIN engines e ON e.id = ec.engine_id

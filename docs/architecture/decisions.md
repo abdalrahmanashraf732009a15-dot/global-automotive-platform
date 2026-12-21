@@ -74,6 +74,95 @@ open: the list is in [../legal/README.md](../legal/README.md) §"What has to hap
 is published", and the two facts that block publication first are the missing private contact
 address and the retention periods only the owner can state.
 
+## D14 in detail, because a unique index does not cover a NULL
+
+`uq_trim_name` is `(production_year_id, name)` and a unique index does not treat two NULLs as equal,
+so `trims` accepted a second NULL-name row for the same production year. The importer's lookup used
+`name = $2`, which never matches a NULL either, so a second import of the frozen snapshot added four
+cars on a fresh 0042 database. Migration `0044` adds the partial unique index
+`uq_trim_name_null (production_year_id) WHERE name IS NULL`; the lookup fix (`IS NOT DISTINCT FROM`
+plus a retry on unique_violation) is a separate change, because a rule enforced only in one caller's
+SQL is not a rule. The migration refuses to apply over existing duplicates instead of choosing which
+row to keep: merging two trims is a data decision, and their configurations, images and parts hang
+off them.
+
+## D15 in detail, because a structural match is not an identity
+
+The importer recognised its own earlier work by re-deriving a row's whole structure: brand → model →
+generation → market → production year → trim → engine → transmission → drivetrain. That is why a NULL
+trim name produced four duplicate cars, and it leaves no way to ask whether a given record landed.
+`0045` adds `source_system` and `source_record_id` on `vehicle_configurations` with a partial unique
+index over the pair: identity is scoped by the catalogue, not global, and a row written before 0045
+carries NULL rather than a guessed id. The importer looks the record up first, adopts a pre-0045 row
+by structure once, and reports a second record that resolves to a row another record owns as
+`duplicate_structure` instead of inserting it. The import itself runs in one transaction: a record the
+database refuses rolls the whole run back and exits non-zero.
+
+## D22 — a model is identified by its brand and its slug, and the references that followed
+
+`vehicle_models.slug` carried a table-level `UNIQUE`, so a model name could exist once in the whole
+catalogue. Renault and Dacia both sell a Duster; Seat and Cupra both a Leon. The importer looked a
+model up by slug alone, so the second brand's record was handed the first brand's row and the car was
+filed under the wrong brand: measured on the real snapshot, 105 model rows and one Duster (Renault)
+before, 107 rows and two Dusters (Renault, Dacia) and two Leons (Seat, Cupra) after. `0046` replaces
+the global unique with `UNIQUE (brand_id, slug)`; `uq_model_name` already said the same about the name.
+
+Every reference to `vehicle_models.slug` this branch found, and what it does now. The first
+version of this entry said every reference had been audited; that was wrong, and the review found the
+one that had been missed (`scripts/ingestion/ingest-nhtsa.ts`). What is below is the list as it stands
+after that fix, and the paragraph under the table says what is still not covered:
+
+| Reference                                                | Before 0046                                                                                                    | After 0046                                                                                                                                                                                          |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/db/scripts/import-cars-pass.mjs` `model()`     | `ON CONFLICT (slug)`, lookup by slug alone                                                                     | lookup by `(brand_id, slug)` or `(brand_id, name)`; insert `ON CONFLICT DO NOTHING`, then re-read inside the brand                                                                                  |
+| `apps/api/src/vehicles/vehicles.service.ts` `?model=`    | one brand's model per slug                                                                                     | every brand's model with that slug; `?make=` is what narrows it. Documented at the filter                                                                                                           |
+| `apps/web/src/lib/catalog.ts` `filterVehicles`           | same                                                                                                           | same rule, same comment; the client filter matches both brands                                                                                                                                      |
+| `apps/web/src/app/[locale]/search/page.tsx` model facets | map keyed by slug alone, so the second brand's model never entered it and two `<option>`s shared one React key | `buildFacets` moved to `apps/web/src/lib/facets.ts` and keyed by `makeSlug:modelSlug`; React keys carry the brand too                                                                               |
+| `ix_search_vehicle_models_doc` (0011)                    | trigram index over `name \|\| slug`                                                                            | unchanged: it is a search index, not an identity                                                                                                                                                    |
+| `packages/db/src/seed.ts`                                | plain INSERT, so a second brand with one slug would have failed loudly                                         | now lawful; no change needed                                                                                                                                                                        |
+| `scripts/ingestion/ingest-nhtsa.ts` `upsertModel`        | `ON CONFLICT (slug)` and a fallback lookup by slug alone                                                       | `ON CONFLICT DO NOTHING` plus a lookup inside the brand; a conflict with no matching row now throws instead of attaching a car to another brand's model. Under 0046 the old target fails with 42P10 |
+| `apps/api/test/vehicles-query.spec.ts`                   | no case for a slug two brands share                                                                            | its own fixture: two brands, one `duster` slug, `?model=` returns both and `?make=` narrows to one                                                                                                  |
+| `packages/db/tests/constraint_tests.sql` fixture         | one model                                                                                                      | unchanged                                                                                                                                                                                           |
+| `docs/architecture/data-dictionary.md`                   | lists `vehicle_models_slug_key`                                                                                | the `vehicle_models` block was edited by hand to record `uq_model_slug_per_brand`; the repository has no known generator for this file, so nothing here asks for a regeneration                     |
+
+Not audited, and not claimed to be: the mobile clients, any external consumer of the API's
+`modelSlug` field, and the generated `db-types.ts` (types carry no uniqueness). A consumer that keys a
+cache or a link on `modelSlug` alone is now ambiguous, and that would have to be found where it lives.
+
+The refusal in the ingestion path is covered by a unit test on `pickExistingModel`, the helper that
+throws when the read-back is empty. That is not an end-to-end collision test: no test on this branch
+makes two writers race for one row in the ingestion path.
+
+Two different collisions are in this work and they must not be read as one. The four
+NULL-name trims (D14, §5) are a lookup and a constraint on `trims`: `NULL = NULL` is never
+true, so every import added another unnamed trim — measured, trims 115 with 8 NULL names
+before, 111 with 4 after. The Duster and Leon rows (§6) are model identity across brands: the same
+measurement as the paragraph above, read from the model side. Fixing the trims does not fix the models and the reverse is also true; the
+cumulative tree carries both.
+
+`data-dictionary.md` was patched by hand, not regenerated: the repository has no known
+generator for it, and the file says it was read out of a PostgreSQL 16.16 database up to
+migration `0014`. Only the `vehicle_models` block was corrected for 0046. That is a record of
+what was done, not an instruction to regenerate the file.
+
+Two trees carry these changes and they are not the same tree. `integration/web-4-6-chip`
+(`87007a34`) is the web composition — §4, the body-filter chip and §6's web side — and it
+carries **0046 only**: no 0044 and no 0045. The order `0044 → 0045 → 0046` belongs to
+`integration/import-fixes-0044-0046`, the cumulative migrations tree, and nowhere else.
+
+What the migration does not do, in the two separate places it does not do it:
+
+- the trims (§5): four configurations carry a NULL-name trim in the local import, and 0044 refuses to
+  apply over a database that already holds such a pair rather than merging them. Deciding which trim a
+  configuration belongs to is a data decision;
+- the models (§6): re-running the importer after 0046 creates the Dacia and Cupra model rows, but a
+  configuration already imported keeps the row it landed on, because nothing in the database says which
+  brand a car belongs to. Moving it is a data decision too.
+
+Nothing here says what a deployed catalogue currently holds. The figures in this entry were measured
+on a local database built from the migration chain and the snapshot in the repository; the state of
+any other database was not read for this work.
+
 ## What this log does not cover
 
 - Product and design decisions (homepage bands, fonts, colours, Arabic copy) — those live in the

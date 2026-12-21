@@ -2293,7 +2293,8 @@ A model name (M4). NOT a unique vehicle configuration. Generations, years, trims
 Constraints:
 
 - `vehicle_models_pkey` (PRIMARY KEY) — `PRIMARY KEY (id)`
-- `vehicle_models_slug_key` (UNIQUE) — `UNIQUE (slug)`
+- `uq_model_slug_per_brand` (UNIQUE) — `UNIQUE (brand_id, slug)` — added by `0046`; it replaced
+  `vehicle_models_slug_key` (`UNIQUE (slug)`), because two brands sell a Duster and two a Leon
 
 Foreign keys:
 
@@ -2309,7 +2310,7 @@ Indexes:
 | `ix_search_vehicle_models_doc` | `CREATE INDEX ix_search_vehicle_models_doc ON public.vehicle_models USING gin (search_normalize((((name)::text |     | ' '::text) |     | (slug)::text)) gin_trgm_ops)` |
 | `uq_model_name` | `CREATE UNIQUE INDEX uq_model_name ON public.vehicle_models USING btree (brand_id, name)` |
 | `vehicle_models_pkey` | `CREATE UNIQUE INDEX vehicle_models_pkey ON public.vehicle_models USING btree (id)` |
-| `vehicle_models_slug_key` | `CREATE UNIQUE INDEX vehicle_models_slug_key ON public.vehicle_models USING btree (slug)` |
+| `uq_model_slug_per_brand` | `CREATE UNIQUE INDEX uq_model_slug_per_brand ON public.vehicle_models USING btree (brand_id, slug)` (0046) |
 
 ### `vehicle_slot_options`
 

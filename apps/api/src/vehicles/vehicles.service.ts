@@ -88,24 +88,27 @@ tr.type AS trans_type, tr.gears, dt.name AS drive_name,
 vc.acceleration_0_100_s, vc.seats, vc.doors, vc.top_speed_kmh,
 img.storage_key AS image_key, img.alt_text AS image_alt, img.license_type AS image_license_type`;
 
-/* The joins the summary columns read. They hang off vehicle_configurations, whose
-   three references are NOT NULL, so they narrow nothing: a configuration always
-   has its engine, transmission and drivetrain row. */
+/* The joins the summary columns read. 0047 makes the three powertrain references
+   nullable, so an inner join here would drop a configuration that states no
+   engine, transmission or drivetrain: the row exists, the specification does not.
+   LEFT keeps the row and lets those columns arrive NULL, which is what the card
+   draws — the fields the record carries and nothing else. */
 const SUMMARY_JOINS = `
-JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
-JOIN engines e ON e.id = ec.engine_id
-JOIN transmissions tr ON tr.id = vc.transmission_id
-JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
+LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+LEFT JOIN engines e ON e.id = ec.engine_id
+LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
+LEFT JOIN drivetrains dt ON dt.id = vc.drivetrain_id`;
 
 /* The joins a filter or an order can read, without the summary projection's
-   picture work. They are the same NOT NULL references SUMMARY_JOINS follows, so
-   they narrow nothing: a configuration always has its engine, transmission and
-   drivetrain row. Phase one of the list needs them because the free-text, fuel,
-   transmission and power-order clauses all read those tables. */
+   picture work. Same nullable references as SUMMARY_JOINS, so the same LEFT: an
+   empty filter keeps a configuration whose powertrain row is absent, while an
+   explicit filter on one still excludes it, because a comparison with NULL is not
+   true. Phase one of the list needs them because the free-text, fuel, transmission
+   and power-order clauses all read those tables. */
 const FILTER_JOINS = `
-JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
-JOIN engines e ON e.id = ec.engine_id
-JOIN transmissions tr ON tr.id = vc.transmission_id`;
+LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+LEFT JOIN engines e ON e.id = ec.engine_id
+LEFT JOIN transmissions tr ON tr.id = vc.transmission_id`;
 
 /**
  * How many matching ids the catalogue search may hand back for one free-text
@@ -252,6 +255,10 @@ export class VehiclesService {
       where.push(`b.slug = $${params.length}`);
     }
     if (q.model) {
+      /* A model slug is unique inside its brand, not across the catalogue (0046):
+         Renault and Dacia both sell a Duster. `model` on its own therefore matches
+         every brand's model with that slug, which is the honest answer; `make` is
+         what narrows it to one brand. */
       params.push(q.model);
       where.push(`vm.slug = $${params.length}`);
     }
@@ -363,7 +370,16 @@ export class VehiclesService {
   }
 
   async one(id: string): Promise<VehicleDetail> {
-    const rows = await this.db.query<SummaryRow & Record<string, unknown>>(
+    const rows = await this.db.query<
+      SummaryRow &
+        Record<string, unknown> & {
+          /* 0047: the three references the LEFT JOINs can leave NULL, typed from
+             the generated schema rather than from the index signature. */
+          trans_code: Transmissions['code'] | null;
+          trans_name: Transmissions['name'];
+          drive_code: Drivetrains['code'] | null;
+        }
+    >(
       `SELECT ${SUMMARY_COLUMNS}, py.id AS production_year_id, t.id AS trim_id,
               e.name AS engine_name, e.layout, e.cylinders, e.displacement_cc, e.aspiration, e.fuel_type,
               ec.power_hp, ec.power_kw, ec.torque_nm, ec.max_rpm, ec.emissions_standard,

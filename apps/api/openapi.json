@@ -6408,9 +6408,19 @@
             "type": "object"
           },
           "drivetrain": {
+            "example": {
+              "code": null,
+              "name": null
+            },
             "type": "object"
           },
           "transmission": {
+            "example": {
+              "code": null,
+              "gears": null,
+              "name": null,
+              "type": null
+            },
             "type": [
               "object",
               "null"

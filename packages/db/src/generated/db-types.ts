@@ -1076,8 +1076,14 @@ export interface VehicleConfigurations {
    * Doors the record states. NULL means the record states none (0041).
    */
   doors: number | null;
-  drivetrain_id: string;
-  engine_configuration_id: string;
+  /**
+   * NULL when the record states no drivetrain. Never a fabricated "unknown" row (0047).
+   */
+  drivetrain_id: string | null;
+  /**
+   * NULL when the record states no engine at all. Never a fabricated "unknown" row (0047).
+   */
+  engine_configuration_id: string | null;
   id: Generated<string>;
   is_default: Generated<boolean>;
   /**
@@ -1095,10 +1101,21 @@ export interface VehicleConfigurations {
   seats: number | null;
   source_id: string | null;
   /**
+   * The record id inside that catalogue, unique per source_system. NULL when unknown; never invented (0045, import fix §7).
+   */
+  source_record_id: string | null;
+  /**
+   * Which catalogue wrote this row (e.g. cars-pass). NULL means no source record: hand-written or imported before 0045 (0045, import fix §7).
+   */
+  source_system: string | null;
+  /**
    * Top speed in km/h as the source states it. NULL means the record states none (0041).
    */
   top_speed_kmh: number | null;
-  transmission_id: string;
+  /**
+   * NULL when the record states no transmission. Never a fabricated "unknown" row (0047).
+   */
+  transmission_id: string | null;
   trim_id: string;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;

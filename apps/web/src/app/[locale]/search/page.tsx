@@ -4,8 +4,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
-import { ApiTimeoutError, getAllVehicles, queryVehicles, type VehicleSummary } from '@/lib/catalog';
+import { ApiTimeoutError, getAllVehicles, queryVehicles } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
+import { buildFacets, modelKey, type Facets } from '@/lib/facets';
 import { displayState } from '@/lib/image-display-db';
 import {
   PAGE_SIZE,
@@ -13,6 +14,7 @@ import {
   hasActiveFilters,
   pageHref,
   pageWindow,
+  modelValue,
   parseSearchFilters,
   searchHref,
   type SearchFilters,
@@ -42,56 +44,6 @@ import {
 
 /* The page answers the URL it was asked for, so it renders per request. */
 export const dynamic = 'force-dynamic';
-
-type Facets = {
-  makes: { slug: string; name: string }[];
-  models: { slug: string; name: string; makeSlug: string; makeName: string }[];
-  years: number[];
-  bodies: string[];
-  fuels: string[];
-  transmissions: string[];
-};
-
-const SLUG = /^[a-z0-9-]{1,64}$/;
-
-function buildFacets(items: VehicleSummary[]): Facets {
-  const makes = new Map<string, string>();
-  const models = new Map<string, Facets['models'][number]>();
-  const years = new Set<number>();
-  const bodies = new Set<string>();
-  const fuels = new Set<string>();
-  const transmissions = new Set<string>();
-  for (const v of items) {
-    if (v.makeSlug) makes.set(v.makeSlug, v.make);
-    if (v.modelSlug && !models.has(v.modelSlug)) {
-      models.set(v.modelSlug, {
-        slug: v.modelSlug,
-        name: v.model,
-        makeSlug: v.makeSlug,
-        makeName: v.make,
-      });
-    }
-    if (v.year != null) years.add(v.year);
-    /* The API narrows body by a lowercase slug and fuel and transmission by their
-       own text, so a value it could not answer is not offered here. */
-    const body = (v.bodyStyle ?? '').toLowerCase();
-    if (SLUG.test(body)) bodies.add(body);
-    const fuel = (v.fuelType ?? '').toLowerCase();
-    if (fuel && fuel.length <= 32) fuels.add(fuel);
-    const gear = (v.transmissionType ?? '').toLowerCase();
-    if (gear && gear.length <= 32) transmissions.add(gear);
-  }
-  return {
-    makes: [...makes]
-      .map(([slug, name]) => ({ slug, name }))
-      .sort((a, b) => a.name.localeCompare(b.name)),
-    models: [...models.values()].sort((a, b) => a.name.localeCompare(b.name)),
-    years: [...years].sort((a, b) => b - a),
-    bodies: [...bodies].sort(),
-    fuels: [...fuels].sort(),
-    transmissions: [...transmissions].sort(),
-  };
-}
 
 export async function generateMetadata({
   params,
@@ -209,16 +161,28 @@ export default async function Search({
           <span>{t('modelLabel')}</span>
           <select name="model" defaultValue={filters.model}>
             <option value="">{t('anyModel')}</option>
+            {/* A URL that names a model without a brand is still answered: the option
+                shows it, so the control matches the results the page is showing. */}
+            {filters.make === '' && filters.model !== '' ? (
+              <option value={filters.model}>
+                {facets?.models.find((m) => m.slug === filters.model)?.name ?? filters.model}
+              </option>
+            ) : null}
             {filters.make !== ''
               ? modelsByMake.map((m) => (
-                  <option key={m.slug} value={m.slug}>
+                  <option key={modelKey(m.makeSlug, m.slug)} value={m.slug}>
                     {m.name}
                   </option>
                 ))
               : [...grouped].map(([makeName, list]) => (
                   <optgroup key={makeName} label={makeName}>
                     {list.map((m) => (
-                      <option key={m.slug} value={m.slug}>
+                      /* The value carries the brand: with no make in the form, a bare
+                         slug would return every brand's Duster (0046). */
+                      <option
+                        key={modelKey(m.makeSlug, m.slug)}
+                        value={modelValue(m.makeSlug, m.slug)}
+                      >
                         {m.name}
                       </option>
                     ))}

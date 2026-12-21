@@ -17,6 +17,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import pg from 'pg';
+import { upsertTrim } from './lib/import-identity.mjs';
 
 const FILE = process.argv[2] ?? 'apps/web/src/data/cars-pass.json';
 const url = process.env.DATABASE_URL;
@@ -42,6 +43,57 @@ const withoutYear = rows.filter((c) => typeof c.year !== 'number');
 const client = new pg.Client({ connectionString: url });
 await client.connect();
 
+/* Two runs at once would read each other's uncommitted work as absent and both try to
+   write the same rows. The lock is taken on this connection and held for the whole run;
+   `releaseImportLock` runs on every exit path, and the server drops it anyway if the
+   process dies mid-run. */
+const IMPORT_LOCK = 'cars-pass-import';
+let lockHeld = false;
+let connectionOpen = true;
+const releaseImportLock = async () => {
+  if (!lockHeld || !connectionOpen) return;
+  lockHeld = false;
+  await client.query('SELECT pg_advisory_unlock(hashtext($1))', [IMPORT_LOCK]);
+};
+/* Every exit path, including the ones that are not a clean COMMIT or ROLLBACK: a throw in
+   BEGIN, in COMMIT, or anywhere in between reaches the process handlers below, which undo
+   what they can, release the lock, close the connection and exit non-zero. Without them the
+   only unlocked exits were the two ordinary ones. */
+const shutdown = async (error) => {
+  if (error) console.error('IMPORT FAILED', error?.message ?? error);
+  try {
+    if (connectionOpen) await client.query('ROLLBACK');
+  } catch {
+    /* the transaction is already gone; the lock is what matters */
+  }
+  try {
+    await releaseImportLock();
+  } catch {
+    /* closing the connection releases it anyway */
+  }
+  try {
+    if (connectionOpen) {
+      connectionOpen = false;
+      await client.end();
+    }
+  } catch {
+    /* nothing left to close */
+  }
+};
+process.on('uncaughtException', (error) => {
+  shutdown(error).finally(() => process.exit(1));
+});
+process.on('unhandledRejection', (error) => {
+  shutdown(error).finally(() => process.exit(1));
+});
+await client.query('SELECT pg_advisory_lock(hashtext($1))', [IMPORT_LOCK]);
+lockHeld = true;
+
+/* One transaction for the whole run (import fix §7): a record the database refuses
+   rolls the run back instead of leaving half a catalogue behind. The image staging
+   below uses a savepoint inside it, never its own BEGIN. */
+await client.query('BEGIN');
+
 const id = async (sql, params) => (await client.query(sql, params)).rows[0].id;
 
 async function manufacturer(name) {
@@ -66,13 +118,26 @@ async function brand(name, manufacturerId) {
 }
 async function model(brandId, name, bodyStyle, segment) {
   const s = slug(name);
-  const created = await id(
-    `WITH ins AS (
-       INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment) VALUES ($1, $2, $3, $4, $5)
-       ON CONFLICT (slug) DO NOTHING RETURNING id)
-     SELECT id FROM ins UNION ALL SELECT id FROM vehicle_models WHERE slug = $3 LIMIT 1`,
-    [brandId, name, s, bodyStyle, segment],
+  /* A model slug is unique inside its brand, not across the catalogue (0046): Renault
+     and Dacia both sell a Duster, Seat and Cupra both a Leon. Looking the slug up on its
+     own returned the first brand's row and filed the second brand's car under it, which
+     is how a Dacia Duster became a Renault. The brand is part of the lookup now. */
+  const found = await client.query(
+    'SELECT id FROM vehicle_models WHERE brand_id = $1 AND (slug = $2 OR name = $3) LIMIT 1',
+    [brandId, s, name],
   );
+  const created =
+    found.rows[0]?.id ??
+    (await modelInsertOrThrow(
+      `WITH ins AS (
+         INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment) VALUES ($1, $2, $3, $4, $5)
+         ON CONFLICT DO NOTHING RETURNING id)
+       SELECT id FROM ins UNION ALL
+       SELECT id FROM vehicle_models WHERE brand_id = $1 AND slug = $3 LIMIT 1`,
+      [brandId, name, s, bodyStyle, segment],
+      s,
+      brandId,
+    ));
   /* A model that was already there keeps the segment it has; one that never had
      one takes the record's own classification, which is the only place the
      catalogue ever carried it (0041). */
@@ -112,17 +177,6 @@ async function productionYear(generationId, marketId, year) {
     [generationId, marketId, year],
   );
 }
-async function trim(productionYearId, name) {
-  const existing = await client.query(
-    'SELECT id FROM trims WHERE production_year_id = $1 AND name = $2 LIMIT 1',
-    [productionYearId, name],
-  );
-  if (existing.rows[0]) return existing.rows[0].id;
-  return id('INSERT INTO trims (production_year_id, name) VALUES ($1, $2) RETURNING id', [
-    productionYearId,
-    name,
-  ]);
-}
 /* Codes are short columns: engine_code and transmissions.code are varchar(40),
    generations.code varchar(40), drivetrains.code varchar(10). A readable stem
    plus a short hash keeps them unique and inside each column. */
@@ -144,7 +198,27 @@ const trunc = (v, max) => {
   return (space > 10 ? cut.slice(0, space) : cut).replace(/[\s,;-]+$/, '');
 };
 
+/* The engine row, or null when the record states nothing about one. A row is
+   written only when the record carries at least one engine field; power and torque
+   live on the configuration below and are real figures, so a record with power but
+   no engine identity still gets a row to hold them, with a NULL name. What it never
+   gets is a name this file made up (0047). */
+function statesEngine(r) {
+  const e = r.engine ?? {};
+  return Boolean(
+    e.name ||
+    e.layout ||
+    e.cylinders ||
+    e.displacement_cc ||
+    r.fuel_type_canonical ||
+    r.fuel_type ||
+    e.fuel_type ||
+    r.power_hp != null ||
+    r.torque_nm != null,
+  );
+}
 async function engine(r) {
+  if (!statesEngine(r)) return null;
   const code = shortCode(`${r.make}-${r.model}-${r.engine?.name ?? r.trim}`);
   const existing = await client.query('SELECT id FROM engines WHERE engine_code = $1 LIMIT 1', [
     code,
@@ -164,6 +238,7 @@ async function engine(r) {
   );
 }
 async function engineConfig(engineId, r) {
+  if (engineId == null) return null;
   const existing = await client.query(
     'SELECT id FROM engine_configurations WHERE engine_id = $1 AND power_hp IS NOT DISTINCT FROM $2 LIMIT 1',
     [engineId, r.power_hp ?? null],
@@ -175,26 +250,31 @@ async function engineConfig(engineId, r) {
     [engineId, r.power_hp ?? null, r.torque_nm ?? null],
   );
 }
+/* No row when the record states none (0047). The old version wrote a transmission
+   with code `unknown-50d8b4` and type `unknown`, and a drivetrain with code
+   `unk-50d8b4` and name `Unknown`, which then appeared in the filter as if they
+   were kinds of gearbox. NULL says the same thing without pretending. */
 async function transmission(r) {
-  const code = shortCode(r.transmission ?? 'unknown', 30);
+  const stated = typeof r.transmission === 'string' ? r.transmission.trim() : '';
+  if (!stated) return null;
+  const code = shortCode(stated, 30);
   const existing = await client.query('SELECT id FROM transmissions WHERE code = $1 LIMIT 1', [
     code,
   ]);
   if (existing.rows[0]) return existing.rows[0].id;
   return id('INSERT INTO transmissions (code, type, name) VALUES ($1, $2, $3) RETURNING id', [
     code,
-    trunc(r.transmission ?? 'unknown', 30),
-    r.transmission ?? null,
+    trunc(stated, 30),
+    stated,
   ]);
 }
 async function drivetrain(r) {
-  const code = shortCode(r.drivetrain ?? 'unknown', 10);
+  const stated = typeof r.drivetrain === 'string' ? r.drivetrain.trim() : '';
+  if (!stated) return null;
+  const code = shortCode(stated, 10);
   const existing = await client.query('SELECT id FROM drivetrains WHERE code = $1 LIMIT 1', [code]);
   if (existing.rows[0]) return existing.rows[0].id;
-  return id('INSERT INTO drivetrains (code, name) VALUES ($1, $2) RETURNING id', [
-    code,
-    r.drivetrain ?? 'Unknown',
-  ]);
+  return id('INSERT INTO drivetrains (code, name) VALUES ($1, $2) RETURNING id', [code, stated]);
 }
 
 /* The figures 0041 restores: the three the snapshot printed and the import used
@@ -247,12 +327,36 @@ async function figureSource(r) {
   );
 }
 
+/* The catalogue this importer writes, half of the record identity (0045). */
+const SOURCE_SYSTEM = 'cars-pass';
+
 /* A configuration that is already there is reused, so a second run over the same
-   database changes nothing instead of failing on uq_vehicle_config. */
+   database changes nothing instead of failing on uq_vehicle_config.
+
+   Identity first (import fix §7): the source record id says whether this exact record
+   already landed, and it is the only answer that does not depend on re-deriving the
+   whole structure. The structural lookup stays as the second step, for rows imported
+   before 0045 (they carry no record id) — such a row is adopted by the record that
+   matches it, once. A record that matches a row another record already owns is
+   reported as duplicate_structure and not inserted. */
 async function configuration(tr, ec, tx, dt, r) {
-  const existing = await client.query(
+  const byRecord = await client.query(
     `SELECT id FROM vehicle_configurations
-     WHERE trim_id = $1 AND engine_configuration_id = $2 AND transmission_id = $3 AND drivetrain_id = $4
+      WHERE source_system = $1 AND source_record_id = $2 LIMIT 1`,
+    [SOURCE_SYSTEM, r.id],
+  );
+  if (byRecord.rows[0]) {
+    return { id: byRecord.rows[0].id, created: false, matched: 'source_record' };
+  }
+  /* IS NOT DISTINCT FROM, not =: since 0047 any of the three may be NULL, and
+     `transmission_id = NULL` is never true, so a plain comparison would miss the row
+     this run wrote and insert the same configuration again. */
+  const existing = await client.query(
+    `SELECT id, source_system, source_record_id FROM vehicle_configurations
+     WHERE trim_id = $1
+       AND engine_configuration_id IS NOT DISTINCT FROM $2
+       AND transmission_id IS NOT DISTINCT FROM $3
+       AND drivetrain_id IS NOT DISTINCT FROM $4
      LIMIT 1`,
     [tr, ec, tx, dt],
   );
@@ -261,6 +365,25 @@ async function configuration(tr, ec, tx, dt, r) {
   const doors = r.doors ?? null;
   const topSpeed = r.top_speed_kmh ?? null;
   if (existing.rows[0]) {
+    const owner = existing.rows[0].source_record_id;
+    if (owner && owner !== r.id) {
+      /* Two records, one structural row: the first record keeps it. */
+      duplicateStructure.push({
+        record: r.id,
+        row: existing.rows[0].id,
+        owned_by: `${existing.rows[0].source_system}:${owner}`,
+      });
+      return { id: existing.rows[0].id, created: false, matched: 'duplicate_structure' };
+    }
+    /* A row imported before 0045 has no record id: this record adopts it. A row that
+       already carries this record's own id is a plain structural match, not an adoption. */
+    const adopting = !owner;
+    await client.query(
+      `UPDATE vehicle_configurations
+          SET source_system = $2, source_record_id = $3
+        WHERE id = $1 AND source_record_id IS NULL`,
+      [existing.rows[0].id, SOURCE_SYSTEM, r.id],
+    );
     /* A re-run fills a figure the row is missing and never overwrites one it has,
        so importing twice cannot change a value someone has since checked. */
     if (seats != null || doors != null || topSpeed != null) {
@@ -273,15 +396,15 @@ async function configuration(tr, ec, tx, dt, r) {
         [existing.rows[0].id, seats, doors, topSpeed],
       );
     }
-    return { id: existing.rows[0].id, created: false };
+    return { id: existing.rows[0].id, created: false, matched: adopting ? 'adopted' : 'structure' };
   }
   const sourceId = await figureSource(r);
   const row = await client.query(
     `INSERT INTO vehicle_configurations
        (trim_id, engine_configuration_id, transmission_id, drivetrain_id,
         price_amount, price_currency, price_type, acceleration_0_100_s,
-        seats, doors, top_speed_kmh, source_id)
-     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12) RETURNING id`,
+        seats, doors, top_speed_kmh, source_id, source_system, source_record_id)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14) RETURNING id`,
     [
       tr,
       ec,
@@ -295,9 +418,25 @@ async function configuration(tr, ec, tx, dt, r) {
       doors,
       topSpeed,
       sourceId,
+      SOURCE_SYSTEM,
+      r.id,
     ],
   );
-  return { id: row.rows[0].id, created: true };
+  return { id: row.rows[0].id, created: true, matched: 'inserted' };
+}
+
+/* The CTE can come back empty: the insert conflicts on a constraint the re-read does
+   not cover — `uq_model_name` (brand_id, name) with a different slug is the realistic
+   one, and it can also happen if another writer lands between the two. Returning
+   undefined from here would crash on `.id`; throwing says which model failed. */
+async function modelInsertOrThrow(sql, params, slugValue, brandId) {
+  const { rows } = await client.query(sql, params);
+  if (!rows[0]) {
+    throw new Error(
+      `vehicle_models: no row for slug ${slugValue} under brand ${brandId} after insert`,
+    );
+  }
+  return rows[0].id;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -445,6 +584,15 @@ function priceOf(r) {
 /* A record the database refuses is listed with the database's own words, never
    dropped quietly: the review report shows what did not land and why. */
 const refused = [];
+const duplicateStructure = [];
+/* Records whose row this run ended up owning, counted as they happen rather than derived
+   afterwards: a record is in this set when its configuration resolved to a row carrying its
+   own id, whether the row was inserted, matched by identity, or adopted from before 0045. */
+const identityOwned = new Set();
+/* What this run itself did, counted as it walks. Separate from any database count, because
+   the two answer different questions. */
+const did = { inserted: 0, matchedByIdentity: 0, adopted: 0 };
+let aborted = null;
 for (const r of rows) {
   try {
     const mf = await manufacturer(r.make);
@@ -462,13 +610,18 @@ for (const r of rows) {
     );
     const mk = await market(r.market, r.market);
     const py = await productionYear(gen, mk, r.year ?? null);
-    const tr = await trim(py, r.trim);
+    /* name may be NULL: the lookup matches NULL and a lost race is retried (import fix §5). */
+    const tr = await upsertTrim(client, py, r.trim ?? null);
     const en = await engine(r);
     const ec = await engineConfig(en, r);
     const tx = await transmission(r);
     const dt = await drivetrain(r);
     const cfg = await configuration(tr, ec, tx, dt, r);
     if (cfg.created) created += 1;
+    if (cfg.matched === 'inserted') did.inserted += 1;
+    else if (cfg.matched === 'source_record') did.matchedByIdentity += 1;
+    else if (cfg.matched === 'adopted') did.adopted += 1;
+    if (cfg.matched !== 'duplicate_structure') identityOwned.add(r.id);
     /* The picture, if there is one and its licence record is clear. */
     const file = resolveCarFile(r.image);
     if (!file) {
@@ -488,14 +641,14 @@ for (const r of rows) {
           reason: `licence record kind ${record.kind}`,
         });
       } else {
-        await client.query('BEGIN');
+        await client.query('SAVEPOINT image_stage');
         try {
           const mediaId = await mediaAsset(file.rel);
           await projectLicence(mediaId, record);
-          await client.query('COMMIT');
+          await client.query('RELEASE SAVEPOINT image_stage');
           imageStaged.push({ id: r.id, file: file.rel });
         } catch (e) {
-          await client.query('ROLLBACK');
+          await client.query('ROLLBACK TO SAVEPOINT image_stage');
           const reason = e.message.split('\n')[0];
           imageUnclear.push({ id: r.id, file: file.rel, reason });
           console.warn('IMAGE NOT STAGED', r.id, reason);
@@ -504,16 +657,47 @@ for (const r of rows) {
     }
     imported.push(r.id);
   } catch (e) {
-    refused.push({ id: r.id, reason: e.message.split('\n')[0] });
-    console.error('FAILED', r.id, e.message.split('\n')[0]);
+    const reason = e.message.split('\n')[0];
+    refused.push({ id: r.id, reason });
+    console.error('FAILED', r.id, reason);
+    /* One refused record rolls the whole import back (import fix §7): a half-written
+       catalogue is worse than no import, because nothing says which half. */
+    aborted = { id: r.id, reason };
+    break;
   }
 }
 
+/* The database count for this run's record ids, taken while the import lock is still held,
+   so it describes the state this run left and nobody else is mid-write beside it. */
+let identityRows = null;
+if (aborted) {
+  await client.query('ROLLBACK');
+  /* Nothing this run wrote survives, so there is nothing to measure. */
+  identityRows = null;
+  await releaseImportLock();
+  console.error(`import rolled back at record ${aborted.id}: ${aborted.reason}`);
+  /* A rolled-back import is a failed import: the exit code says so. */
+  process.exitCode = 1;
+} else {
+  await client.query('COMMIT');
+  identityRows = (
+    await client.query(
+      `SELECT count(*)::int AS n FROM vehicle_configurations
+        WHERE source_system = $1 AND source_record_id = ANY($2::text[])`,
+      [SOURCE_SYSTEM, imported],
+    )
+  ).rows[0].n;
+  await releaseImportLock();
+}
+
+/* Read after the commit or the rollback, so the numbers describe the database the run
+   left behind: zero when it rolled back. */
 const totals = await client.query(
   `SELECT (SELECT count(*) FROM vehicle_configurations)::int AS configs,
           (SELECT count(*) FROM vehicle_configurations WHERE price_amount IS NOT NULL)::int AS priced,
           (SELECT count(*) FROM vehicle_configurations WHERE acceleration_0_100_s IS NOT NULL)::int AS sprint`,
 );
+
 const report = {
   file: FILE,
   frozen_counts: {
@@ -538,6 +722,33 @@ const report = {
   images_placeholder: imagePlaceholder.length,
   images_unclear: imageUnclear,
   refused,
+  rolled_back: aborted !== null,
+  rolled_back_at: aborted,
+  duplicate_structure: duplicateStructure,
+  source_identity: {
+    source_system: SOURCE_SYSTEM,
+    /* What this run actually wrote, counted while it walked. A record matched by identity was
+       not written: the row was already there, so a re-run that changes nothing reports 0 here
+       however many records it recognised. A rolled-back run committed nothing either, so all
+       three are 0. */
+    identity_writes: {
+      inserted: aborted ? 0 : did.inserted,
+      adopted: aborted ? 0 : did.adopted,
+      total: aborted ? 0 : did.inserted + did.adopted,
+    },
+    /* Recognised, not written: rows that already carried this catalogue's identity. */
+    records_recognized_without_writing: aborted ? 0 : did.matchedByIdentity,
+    /* Every match the run walked, before the rollback is taken into account. */
+    did_while_walking: did,
+    /* What the database holds for this run's record ids. This is NOT a measure of what the
+       run did: on a second run, or after a rollback while an earlier run's rows are still
+       there, the same record ids match rows this run never wrote. Measured while the import
+       lock was still held, and null when the run rolled back, where it would mean nothing. */
+    rows_matching_run_record_ids: identityRows,
+    rows_matching_run_record_ids_note: aborted
+      ? 'not measured: the run rolled back'
+      : 'measured under the import lock, after COMMIT; includes rows an earlier run wrote for the same record ids',
+  },
   database: totals.rows[0],
 };
 writeFileSync('/tmp/import-report.json', JSON.stringify(report, null, 1));

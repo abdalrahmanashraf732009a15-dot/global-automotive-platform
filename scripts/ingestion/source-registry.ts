@@ -112,7 +112,9 @@ export interface DbRow {
 
 export interface DbClient {
   connect(): Promise<void>;
-  query(text: string, values?: unknown[]): Promise<{ rows: DbRow[] }>;
+  /* Typed per call, defaulting to the open row shape, the same way `scripts/parts/provenance.ts`
+     types its client: a query that selects one column says which column it selected. */
+  query<T = DbRow>(text: string, values?: unknown[]): Promise<{ rows: T[] }>;
   end(): Promise<void>;
 }
 

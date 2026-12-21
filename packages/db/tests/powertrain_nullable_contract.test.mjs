@@ -56,7 +56,9 @@ function functionSource(text, header) {
 
 function sandbox(source, stubs) {
   const names = Object.keys(stubs);
-  return new Function(...names, `${source}\nreturn { transmission, drivetrain, statesEngine };`)(...names.map((n) => stubs[n]));
+  return new Function(...names, `${source}\nreturn { transmission, drivetrain, statesEngine };`)(
+    ...names.map((n) => stubs[n]),
+  );
 }
 
 // ---------------------------------------------------------------- 0048
@@ -69,11 +71,23 @@ test('0048 up: the search function is 0011 with exactly the two joins made LEFT'
   assert.equal(candidate[0].body.length, base[0].body.length);
 
   const normalised = candidate[0].body.map((line) =>
-    line.replace('LEFT JOIN transmissions', 'JOIN transmissions').replace('LEFT JOIN drivetrains', 'JOIN drivetrains'),
+    line
+      .replace('LEFT JOIN transmissions', 'JOIN transmissions')
+      .replace('LEFT JOIN drivetrains', 'JOIN drivetrains'),
   );
-  assert.deepEqual(normalised, base[0].body, 'every other line is character for character the 0011 text');
-  assert.equal(candidate[0].body.filter((l) => l.startsWith('    LEFT JOIN transmissions tx')).length, 1);
-  assert.equal(candidate[0].body.filter((l) => l.startsWith('    LEFT JOIN drivetrains dv')).length, 1);
+  assert.deepEqual(
+    normalised,
+    base[0].body,
+    'every other line is character for character the 0011 text',
+  );
+  assert.equal(
+    candidate[0].body.filter((l) => l.startsWith('    LEFT JOIN transmissions tx')).length,
+    1,
+  );
+  assert.equal(
+    candidate[0].body.filter((l) => l.startsWith('    LEFT JOIN drivetrains dv')).length,
+    1,
+  );
 });
 
 test('0048 down: the reversal is the original 0011 body, byte for byte', () => {
@@ -102,8 +116,14 @@ test('0047 down refuses while NULLs remain, and restores NOT NULL', () => {
 // ---------------------------------------------------------------- API reads
 
 test('the API list and filter joins are LEFT, so a configuration with no powertrain row survives', () => {
-  const summary = apiService.slice(apiService.indexOf('const SUMMARY_JOINS'), apiService.indexOf('const FILTER_JOINS'));
-  const filter = apiService.slice(apiService.indexOf('const FILTER_JOINS'), apiService.indexOf('const FILTER_JOINS') + 600);
+  const summary = apiService.slice(
+    apiService.indexOf('const SUMMARY_JOINS'),
+    apiService.indexOf('const FILTER_JOINS'),
+  );
+  const filter = apiService.slice(
+    apiService.indexOf('const FILTER_JOINS'),
+    apiService.indexOf('const FILTER_JOINS') + 600,
+  );
   for (const block of [summary, filter]) {
     assert.equal(/^JOIN /m.test(block), false, 'a bare inner JOIN is left in the join block');
     assert.equal(/^LEFT JOIN engine_configurations/m.test(block), true);
@@ -117,8 +137,16 @@ const stubs = () => {
   const calls = [];
   return {
     calls,
-    client: { query: async (sql, params) => { calls.push({ sql, params }); return { rows: [] }; } },
-    id: async (sql, params) => { calls.push({ sql, params }); return 'new-id'; },
+    client: {
+      query: async (sql, params) => {
+        calls.push({ sql, params });
+        return { rows: [] };
+      },
+    },
+    id: async (sql, params) => {
+      calls.push({ sql, params });
+      return 'new-id';
+    },
     shortCode: (text, max = 40) => `code:${String(text).slice(0, max)}`,
     trunc: (v) => v,
   };
@@ -131,7 +159,12 @@ const importerSandbox = () => {
     functionSource(importer, 'async function transmission(r)'),
     functionSource(importer, 'async function drivetrain(r)'),
   ].join('\n');
-  const api = sandbox(source, { client: s.client, id: s.id, shortCode: s.shortCode, trunc: s.trunc });
+  const api = sandbox(source, {
+    client: s.client,
+    id: s.id,
+    shortCode: s.shortCode,
+    trunc: s.trunc,
+  });
   return { api, calls: s.calls };
 };
 
@@ -150,7 +183,10 @@ test('the importer stores what the record states, and never the word unknown', a
   assert.equal(insert.length, 1, 'one insert for a stated transmission');
   assert.equal(insert[0].params.includes('unknown'), false);
   assert.equal(insert[0].params[1], '6-speed automatic');
-  assert.equal(calls.some((c) => JSON.stringify(c.params ?? []).includes('unknown')), false);
+  assert.equal(
+    calls.some((c) => JSON.stringify(c.params ?? []).includes('unknown')),
+    false,
+  );
 });
 
 test('the importer writes no drivetrain row when the record states none', async () => {

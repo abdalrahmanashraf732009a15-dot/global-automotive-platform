@@ -207,14 +207,14 @@ function statesEngine(r) {
   const e = r.engine ?? {};
   return Boolean(
     e.name ||
-      e.layout ||
-      e.cylinders ||
-      e.displacement_cc ||
-      r.fuel_type_canonical ||
-      r.fuel_type ||
-      e.fuel_type ||
-      r.power_hp != null ||
-      r.torque_nm != null,
+    e.layout ||
+    e.cylinders ||
+    e.displacement_cc ||
+    r.fuel_type_canonical ||
+    r.fuel_type ||
+    e.fuel_type ||
+    r.power_hp != null ||
+    r.torque_nm != null,
   );
 }
 async function engine(r) {

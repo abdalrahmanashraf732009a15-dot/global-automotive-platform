@@ -115,8 +115,17 @@ export class VehicleDetail extends VehicleSummary {
   @ApiProperty({ type: Object }) engine!: Record<string, unknown>;
   @ApiProperty({ type: Object, example: { code: null, name: null } })
   drivetrain!: { code: string | null; name: string | null };
-  @ApiPropertyOptional({ type: Object, nullable: true, example: { code: null, type: null, gears: null, name: null } })
-  transmission!: { code: string | null; type: string | null; gears: number | null; name: string | null } | null;
+  @ApiPropertyOptional({
+    type: Object,
+    nullable: true,
+    example: { code: null, type: null, gears: null, name: null },
+  })
+  transmission!: {
+    code: string | null;
+    type: string | null;
+    gears: number | null;
+    name: string | null;
+  } | null;
   @ApiPropertyOptional({ type: Object, nullable: true }) dimensions!: Record<
     string,
     unknown

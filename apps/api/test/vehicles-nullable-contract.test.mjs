@@ -63,7 +63,10 @@ const stubs = {
   '../db/db.module': { Db: class {} },
   '../media/media.service': { MediaService: class {} },
   '../search/arabic-normalizer': {
-    ArabicNormalizer: { normalize: (s) => s, expandSynonyms: (s) => ({ terms: [s], concepts: [] }) },
+    ArabicNormalizer: {
+      normalize: (s) => s,
+      expandSynonyms: (s) => ({ terms: [s], concepts: [] }),
+    },
   },
   './list-vehicles.dto': { ListVehiclesDto: class {} },
   './vehicle.types': {},
@@ -175,7 +178,9 @@ test('a page past the end reads the total on its own and reports zero', async ()
 });
 
 test('the detail path returns the row with a null-filled drivetrain object, not a 404', async () => {
-  const { svc } = service([row({ trans_code: null, trans_type: null, trans_name: null, drive_code: null })]);
+  const { svc } = service([
+    row({ trans_code: null, trans_type: null, trans_name: null, drive_code: null }),
+  ]);
   const detail = await svc.one('cfg-1');
   assert.equal(detail.id, 'cfg-1');
   assert.deepEqual(detail.drivetrain, { code: null, name: null });

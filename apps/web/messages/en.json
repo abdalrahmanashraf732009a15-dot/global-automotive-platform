@@ -116,7 +116,7 @@
     "noFacts": "This record holds no figures for this tab."
   },
   "footer": {
-    "note": "VISION is a car platform: a catalogue and a visual modification studio. We show where the data comes from and what isn't verified yet.",
+    "note": "VISION is a car platform: a catalogue and a visual modification studio, with our data sources shown.",
     "explore": "Explore",
     "exploreCars": "Cars",
     "studio": "Studio",
@@ -839,7 +839,7 @@
     "catalog": "Catalog"
   },
   "meta": {
-    "description": "VISION — an automotive platform: a catalogue, a visual modification studio, and data with its sources and coverage shown."
+    "description": "VISION — an automotive platform: a catalogue, a visual modification studio, and data with its sources shown."
   },
   "states": {
     "offline": "No internet connection. Pages already loaded keep working; a new page needs a connection.",

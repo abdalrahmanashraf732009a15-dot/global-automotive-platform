@@ -884,11 +884,11 @@
     },
     "services": {
       "title": "Automotive Services",
-      "lead": "The workshop directory is under construction. There is no verified workshop data yet, and no invented workshops will be shown to fill the page.",
+      "lead": "Maintenance and setup workshops.",
       "categoriesTitle": "Approved categories",
       "state": {
         "title": "No workshop data yet",
-        "body": "The workshop data structure and its sources come first: name, city, address, services, contact details, opening hours and verification status. Only verified workshops will appear here, one at a time."
+        "body": "Go to the workshops directory."
       }
     },
     "contact": {

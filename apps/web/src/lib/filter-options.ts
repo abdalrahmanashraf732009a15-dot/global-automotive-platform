@@ -1,11 +1,17 @@
 /**
  * The option list a filter rail draws, and the order it draws it in.
  *
- * The transmission filter used to show the first four values the list happened to
- * hold (`[...new Set(...)].slice(0, 4)`), so 23 of the catalogue's 27 gearbox
- * values could not be chosen at all: a visitor who wanted `CVT` had no box to
- * tick. The list is now every value the data holds, and the order is fixed here
- * rather than left to the order the API happened to return rows in.
+ * The transmission rail on /cars showed the first four values the list happened to
+ * hold (`[...new Set(...)].slice(0, 4)`), so most of the gearbox values a visitor
+ * could want had no checkbox at all — 4 of the 27 the page draws today. The list is
+ * now every value the rows hold, and the order is fixed here rather than left to
+ * the order the API happened to return rows in.
+ *
+ * The count is worth stating carefully, because two different numbers are both
+ * right. The catalogue snapshot's 111 eligible rows carry 39 distinct raw gearbox
+ * strings; the import cuts each to 30 characters at a word boundary, so the API
+ * serves 27 distinct values. The rail draws the 27 it is given, and this module
+ * neither re-merges nor splits them.
  *
  * The order is: how many records carry the value, most first, and then the value
  * itself, compared by code unit. Most-used first is the useful order for a rail
@@ -14,9 +20,11 @@
  * and two locales — a list that reorders itself under the pointer is worse than a
  * long one.
  *
- * A value the visitor has already chosen is never dropped: `selected` is appended
- * when the derived list does not carry it, so a shared link to a value that no
- * record holds today still shows its tick instead of losing it silently.
+ * A chosen value is never dropped: `selected` is appended when the derived list
+ * does not carry it. The selection lives in the page's own state (`gear` in
+ * CarsBrowser), not in the URL, so this covers the case where a choice made against
+ * one list survives a change in the rows — a narrowed filter, or a refetch — rather
+ * than a shared link.
  *
  * Pure and catalogue-free: the component passes the rows it already has.
  */

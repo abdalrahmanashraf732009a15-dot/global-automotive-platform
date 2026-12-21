@@ -326,7 +326,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
 
           <div className="cat-group">
             <h3>{t('transTitle')}</h3>
-            <ul className="cat-check2">
+            <ul className="cat-check2 cat-check2-scroll">
               {transmissionOptions(items, gear).map((g) => (
                 <li key={g}>
                   <label>

@@ -6474,6 +6474,21 @@ body:has(.cat) .wrap.page {
   outline: 2px solid var(--gap-focus);
   outline-offset: 2px;
 }
+/* The transmission rail draws every gearbox the catalogue holds (27 values on
+   today's data, against the four it used to show), so it scrolls inside its own
+   box instead of pushing the groups below it out of the rail. The padding is what
+   keeps a focused row's ring inside the scroll box: the ring is drawn on the box
+   beside the input with a 2px offset, so a row at either edge needs room above,
+   below and on the inline end or the container clips it. scroll-padding does the
+   same job for the row a keyboard user tabs to at an edge. */
+.cat-check2-scroll {
+  max-height: 232px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-block: 5px;
+  padding-inline-end: 6px;
+  scroll-padding-block: 6px;
+}
 .cat-range {
   width: 100%;
   accent-color: var(--gap-accent);

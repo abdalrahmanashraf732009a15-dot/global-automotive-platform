@@ -114,7 +114,9 @@ export default async function PartsPage({
               <p>
                 {part.brandName} · {part.categoryName} · {part.sku}
               </p>
-              {part.verificationStatus === 'unverified' ? <p>{t('notVerified')}</p> : null}
+              {part.verificationStatus === 'unverified' ? (
+                <p className="parts-status">{t('notVerified')}</p>
+              ) : null}
             </li>
           ))}
         </ul>

@@ -65,12 +65,18 @@ export default async function PartPage({
           {part.sourceName ? (
             <>
               <dt>{t('source')}</dt>
-              <dd>{part.sourceName}</dd>
+              <dd className="parts-source" dir="auto">
+                {part.sourceName}
+              </dd>
             </>
           ) : null}
         </dl>
 
-        {part.description ? <p>{part.description}</p> : null}
+        {part.description ? (
+          <p className="parts-description" dir="auto">
+            {part.description}
+          </p>
+        ) : null}
       </article>
     </PageShell>
   );

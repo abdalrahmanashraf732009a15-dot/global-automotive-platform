@@ -48,6 +48,13 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
+      # One part, so parts/[slug] has a page to measure. This is the only caller of
+      # scripts/a11y/parts-fixture.ts, it runs only here, and it refuses any database
+      # that is not this job's local scratch one (see the guard and its tests).
+      - name: Write the one part the parts page audit needs
+        env:
+          A11Y_PARTS_FIXTURE: '1'
+        run: pnpm --filter @gap/db exec tsx ../../scripts/a11y/run-parts-fixture.ts
       - run: pnpm --filter @gap/api build
       - name: Start API and wait for health
         run: |

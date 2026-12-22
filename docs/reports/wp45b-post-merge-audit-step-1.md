@@ -5,11 +5,16 @@ stands on `feat/vision-phase-a`. It does not re-open or re-run #252 or #261, and
 row. The historical report [`m2-wp45b-centers-report.md`](./m2-wp45b-centers-report.md) is kept as it was,
 with the corrections this audit required applied in place and marked.
 
+**Historical snapshot.** Every number, SHA and piece of evidence in this report is the state measured on
+19 December 2026 and is left exactly as it was measured. The numbers are not restated and not updated: they
+are a record of that date, not a claim about the current state of the repository.
+
 ## STATUS: PARTIAL
 
-Every acceptance item in the order is evidenced below except two: the branch is committed locally and has
-not been pushed yet, which is the delivery path's step, and one identity question about #252 is open
-(section C, finding C-1). Nothing was merged, deployed or rebased.
+Every acceptance item in the order is evidenced below except one: one identity question about #252 is open
+(section C, finding C-1). The audit branch `audit/wp45b-post-merge-step-1` is published on origin at
+`08f7e02c3b65f1248b55c1d528665a6bfd371318`; when it was pushed is not known. Nothing was merged, deployed
+or rebased.
 
 ## Machine-readable fields
 
@@ -285,7 +290,9 @@ No catalogue row, address, validator rule or migration was changed. No code was 
 
 Commits: two commits on branch `audit/wp45b-post-merge-step-1`, based on `84b6e876` and authored
 `Instinct Agent <agent@instinct.com>` — the audit itself, then the wording corrections requested in review.
-Nothing was rewritten. The branch is not on `main`, not on `feat/vision-phase-a`, and not merged.
+Nothing was rewritten. The branch is not on `main`, not on `feat/vision-phase-a`, and not merged. That
+branch is published on origin at `08f7e02c3b65f1248b55c1d528665a6bfd371318`; when it was pushed is not
+known.
 
 ## J. Tests and evidence
 

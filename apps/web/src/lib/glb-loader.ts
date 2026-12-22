@@ -99,9 +99,12 @@ export async function fetchGlb(url: string, opts: LoadGlbOptions = {}): Promise<
 export async function loadGlb(url: string, opts: LoadGlbOptions = {}): Promise<LoadedGlb> {
   const buf = await fetchGlb(url, opts);
   try {
+    /* three's own decoder module, the same one MeasureRunner uses. The npm
+       `meshoptimizer` package was wired here instead, and it does not decode these files:
+       a meshopt GLB then parses without an error but produces sharded geometry. */
     const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
       import('three/examples/jsm/loaders/GLTFLoader.js'),
-      import('meshoptimizer'),
+      import('three/examples/jsm/libs/meshopt_decoder.module.js'),
     ]);
     const loader = new GLTFLoader();
     loader.setMeshoptDecoder(MeshoptDecoder);

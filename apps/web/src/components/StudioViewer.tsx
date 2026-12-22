@@ -749,6 +749,11 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       R.current.paintMats = paintMats;
       R.current.origWheelNodes = wheelNodes;
       R.current.interiorMats = interiorMats;
+      /* The manifest's node roles are a claim; the loaded materials are the evidence.
+         The Tucson's nodes are all called Object_8..Object_122, but its materials are
+         tucsonMI_Cabin1 / interior_color / stitch, so the interior is really there and
+         the interior cameras must not be disabled for it. */
+      if (interiorMats.length > 0) setHasInterior(true);
       R.current.car = car;
       /* The declared box in the manifest and the model on screen are not the same
          size: the viewer normalises every model to the same longest side. Meshes only,

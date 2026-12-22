@@ -101,8 +101,20 @@ export function photoFile(image: string | null | undefined): string | null {
   return loose.length === 1 ? loose[0] : null;
 }
 
+/* One header read per file per process: a page can ask for the same picture from
+   several slots, and the size of a committed file never changes. */
+const SIZES = new Map<string, { width: number; height: number } | null>();
+
 /** Read a JPEG's pixel size from its own header; null when it cannot be read. */
 function jpegSize(path: string): { width: number; height: number } | null {
+  const held = SIZES.get(path);
+  if (held !== undefined) return held;
+  const read = readJpegSize(path);
+  SIZES.set(path, read);
+  return read;
+}
+
+function readJpegSize(path: string): { width: number; height: number } | null {
   let buf: Buffer;
   try {
     buf = readFileSync(path);
@@ -139,16 +151,28 @@ export function carPhoto(
   if (!isDisplayed(display, CAR_PHOTO_ASSET)) return null;
   const file = photoFile(image);
   if (!file) return null;
-  const size = jpegSize(join(DIR, file));
+  /* The 840 px derivative, not the source: the gallery draws this picture about
+     420 px wide on a phone and 880 px on the widest layout, and the sources are
+     1,280-1,700 px and 100-200 kB. The derivative is written by
+     tools/images/make-derivatives.py; the source stays in the repository
+     untouched. */
+  const served = jpegSize(join(DIR, '840', file));
+  const wider = jpegSize(join(DIR, '1680', file));
+  /* Every descriptor is the width the file itself has, and the intrinsic sizes
+     belong to the file `src` serves. The 1680 step is not 1680 px for every
+     picture (the owner's originals are 1,280 wide, and a derivative never
+     upscales), so a fixed `1680w` told the browser a width the file does not
+     have, and width/height described the original while the browser drew the
+     840 file. A step that is not wider than the one before it is not offered. */
+  const steps = [`/cars/840/${file} ${served?.width ?? 840}w`];
+  if (served && wider && wider.width > served.width) {
+    steps.push(`/cars/1680/${file} ${wider.width}w`);
+  }
   return {
-    /* The 840 px derivative, not the source: the gallery draws this picture about
-       420 px wide on a phone and 880 px on the widest layout, and the sources are
-       1,400-1,700 px and 200 kB. The derivative is written by
-       tools/images/make-840.py; the source stays in the repository untouched. */
     src: `/cars/840/${file}`,
-    srcSet: `/cars/840/${file} 840w, /cars/1680/${file} 1680w`,
-    width: size?.width ?? 1536,
-    height: size?.height ?? 1024,
+    srcSet: steps.join(', '),
+    width: served?.width ?? 840,
+    height: served?.height ?? 630,
     alt: '',
   };
 }

@@ -354,12 +354,20 @@
         {
           "level": 0,
           "file": "preview_coupe.high.glb",
-          "bytes": 753720,
-          "triangles": 29996,
-          "primitives": 10,
+          "bytes": 711984,
+          "triangles": 28668,
+          "primitives": 14,
           "nodes": [
             {
               "name": "coupe_preview",
+              "role": "other"
+            },
+            {
+              "name": "cabin",
+              "role": "other"
+            },
+            {
+              "name": "front_details",
               "role": "other"
             },
             {
@@ -381,18 +389,18 @@
           ],
           "bounds": {
             "min": [
-              -1.14,
+              -1.21,
               0,
               -2.15
             ],
             "max": [
-              1.14,
-              1.259,
+              1.21,
+              1.319,
               2.15
             ],
             "size": [
-              2.28,
-              1.259,
+              2.42,
+              1.319,
               4.3
             ]
           },
@@ -404,7 +412,7 @@
             ],
             "focus": [
               0,
-              0.63,
+              0.659,
               0
             ]
           }
@@ -412,12 +420,20 @@
         {
           "level": 1,
           "file": "preview_coupe.medium.glb",
-          "bytes": 368328,
-          "triangles": 14000,
-          "primitives": 10,
+          "bytes": 351112,
+          "triangles": 13400,
+          "primitives": 14,
           "nodes": [
             {
               "name": "coupe_preview",
+              "role": "other"
+            },
+            {
+              "name": "cabin",
+              "role": "other"
+            },
+            {
+              "name": "front_details",
               "role": "other"
             },
             {
@@ -439,18 +455,18 @@
           ],
           "bounds": {
             "min": [
-              -1.14,
+              -1.21,
               0,
               -2.15
             ],
             "max": [
-              1.14,
-              1.259,
+              1.21,
+              1.319,
               2.15
             ],
             "size": [
-              2.28,
-              1.26,
+              2.42,
+              1.318,
               4.3
             ]
           },
@@ -462,7 +478,7 @@
             ],
             "focus": [
               0,
-              0.63,
+              0.659,
               0
             ]
           }
@@ -470,12 +486,20 @@
         {
           "level": 2,
           "file": "preview_coupe.low.glb",
-          "bytes": 191940,
-          "triangles": 6972,
-          "primitives": 10,
+          "bytes": 184824,
+          "triangles": 6693,
+          "primitives": 14,
           "nodes": [
             {
               "name": "coupe_preview",
+              "role": "other"
+            },
+            {
+              "name": "cabin",
+              "role": "other"
+            },
+            {
+              "name": "front_details",
               "role": "other"
             },
             {
@@ -497,30 +521,30 @@
           ],
           "bounds": {
             "min": [
-              -1.141,
-              -0.003,
+              -1.21,
+              -0.002,
               -2.15
             ],
             "max": [
-              1.136,
-              1.259,
+              1.212,
+              1.319,
               2.15
             ],
             "size": [
-              2.277,
-              1.263,
+              2.422,
+              1.321,
               4.3
             ]
           },
           "anchors": {
             "wheel_wheel": [
-              -0.002,
-              0.339,
+              0.001,
+              0.34,
               0
             ],
             "focus": [
-              -0.002,
-              0.628,
+              0.001,
+              0.658,
               0
             ]
           }

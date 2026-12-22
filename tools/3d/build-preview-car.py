@@ -146,6 +146,72 @@ def paint_glass(body, stations, steps, kind):
     return painted
 
 
+CABIN = [
+    dict(z=1.02, w=0.56, wb=0.52, wr=0.40, y0=0.86, y1=0.90, y2=0.96),
+    dict(z=0.72, w=0.66, wb=0.62, wr=0.50, y0=0.87, y1=0.94, y2=1.16),
+    dict(z=0.30, w=0.73, wb=0.69, wr=0.58, y0=0.88, y1=0.97, y2=1.30),
+    dict(z=-0.30, w=0.74, wb=0.70, wr=0.60, y0=0.88, y1=0.98, y2=1.32),
+    dict(z=-0.85, w=0.73, wb=0.69, wr=0.58, y0=0.88, y1=0.97, y2=1.28),
+    dict(z=-1.30, w=0.68, wb=0.63, wr=0.50, y0=0.87, y1=0.93, y2=1.10),
+    dict(z=-1.55, w=0.60, wb=0.55, wr=0.42, y0=0.86, y1=0.90, y2=0.96),
+]
+
+
+def build_cabin():
+    """The greenhouse as its own volume: a raked windshield, a roof, and a rear glass at a
+    different rake. The dark band it replaces was a material on the flank, which is why it
+    read as a stripe painted on the body rather than a cabin standing on it."""
+    stations = resample(CABIN, 40)
+    cab = loft("cabin", stations, steps=RING // 2)
+    glass = get_mat("glass", (0.012, 0.016, 0.022), 0.0, 0.06)
+    body = get_mat("body", (0.62, 0.06, 0.08), 0.2, 0.35)
+    cab.data.materials.append(glass)
+    cab.data.materials.append(body)
+    zs = [st["z"] for st in stations]
+
+    def roof_at(z):
+        for i in range(len(zs) - 1):
+            if zs[i] >= z >= zs[i + 1]:
+                t = (zs[i] - z) / max(1e-9, zs[i] - zs[i + 1])
+                return stations[i]["y2"] + (stations[i + 1]["y2"] - stations[i]["y2"]) * t
+        return stations[-1]["y2"]
+
+    for p in cab.data.polygons:
+        # the roof panel keeps the body colour; everything else on the volume is glass.
+        # Chosen by facing, not by height: a height test cuts a staircase across the
+        # coarse faces, which is what made the roof line zigzag.
+        p.material_index = 1 if p.normal.y > 0.55 else 0
+    return cab
+
+
+def build_lamps():
+    """A recessed grille and two headlamps: the flat nose had no features at all."""
+    lamp = get_mat("lamp", (0.86, 0.88, 0.92), 0.35, 0.18)
+    grille = get_mat("grille", (0.03, 0.035, 0.04), 0.2, 0.55)
+    parts = []
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0.52, 2.10))
+    g = bpy.context.object
+    g.scale = (0.86, 0.17, 0.10)
+    bpy.ops.object.transform_apply(scale=True)
+    g.data.materials.append(grille)
+    parts.append(g)
+    for x in (-0.60, 0.60):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0.72, 2.06))
+        l = bpy.context.object
+        l.scale = (0.26, 0.10, 0.07)
+        bpy.ops.object.transform_apply(scale=True)
+        l.data.materials.append(lamp)
+        parts.append(l)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in parts:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = parts[0]
+    bpy.ops.object.join()
+    nose = bpy.context.object
+    nose.name = "front_details"
+    return nose
+
+
 def cut_arch(body, centre_y, centre_z, depth):
     """A cylinder on the X axis, centred on the wheel, cut with the exact solver."""
     bpy.ops.mesh.primitive_cylinder_add(
@@ -229,7 +295,23 @@ def make_wheel(name):
 
 def stations_for(kind):
     if kind == "coupe":
+        # y1 is the beltline (the shoulder), y2 the deck or hood line. Through the cabin
+        # the body is a tub whose deck sits at the beltline: the cabin is its own volume
+        # on top, which is what makes it read as a cabin instead of a painted band.
         return [
+            dict(z=2.15, w=0.52, wb=0.66, wr=0.50, y0=0.30, y1=0.56, y2=0.62),
+            dict(z=1.95, w=0.74, wb=0.86, wr=0.70, y0=0.24, y1=0.68, y2=0.74),
+            dict(z=1.55, w=0.88, wb=0.94, wr=0.82, y0=0.20, y1=0.80, y2=0.88),
+            dict(z=1.10, w=0.92, wb=0.96, wr=0.86, y0=0.18, y1=0.86, y2=0.92),
+            dict(z=0.85, w=0.93, wb=0.96, wr=0.87, y0=0.18, y1=0.88, y2=0.91),
+            dict(z=0.10, w=0.93, wb=0.96, wr=0.88, y0=0.18, y1=0.90, y2=0.93),
+            dict(z=-0.60, w=0.93, wb=0.96, wr=0.88, y0=0.18, y1=0.90, y2=0.93),
+            dict(z=-1.20, w=0.92, wb=0.95, wr=0.86, y0=0.19, y1=0.88, y2=0.93),
+            dict(z=-1.60, w=0.89, wb=0.92, wr=0.80, y0=0.22, y1=0.86, y2=0.94),
+            dict(z=-2.00, w=0.74, wb=0.84, wr=0.66, y0=0.28, y1=0.78, y2=0.90),
+            dict(z=-2.15, w=0.60, wb=0.72, wr=0.54, y0=0.34, y1=0.70, y2=0.82),
+        ]
+    return [
             dict(z=2.15, w=0.60, wb=0.74, wr=0.58, y0=0.34, y1=0.62, y2=0.66),
             dict(z=1.90, w=0.80, wb=0.90, wr=0.74, y0=0.24, y1=0.70, y2=0.76),
             dict(z=1.45, w=0.90, wb=0.95, wr=0.82, y0=0.20, y1=0.78, y2=0.84),
@@ -268,11 +350,14 @@ def build(kind="coupe"):
     creases = mark_creases(body, 45.0)
     print(f"GLASS faces={glass_faces} creases={creases}")
 
+    cabin = build_cabin()
+    nose = build_lamps()
+
     wheel = make_wheel("wheel")
     wheels = []
     for name, x, z in (
-        ("wheel_fl", -0.80, front_z), ("wheel_fr", 0.80, front_z),
-        ("wheel_rl", -0.80, rear_z), ("wheel_rr", 0.80, rear_z),
+        ("wheel_fl", -0.87, front_z), ("wheel_fr", 0.87, front_z),
+        ("wheel_rl", -0.87, rear_z), ("wheel_rr", 0.87, rear_z),
     ):
         copy = wheel.copy()
         copy.data = wheel.data.copy()
@@ -285,18 +370,19 @@ def build(kind="coupe"):
     # The wheels stay separate nodes: the studio finds wheels by node name and spins
     # them, and a single joined mesh makes that impossible.
     body.name = f"{kind}_preview"
+    parts = [body, cabin, nose]
     # authored with Y up and Z along the length; glTF wants Y up, Z forward, so every
     # part turns together. A wheel's origin sits at its own hub, so its LOCATION has to
     # turn about the same axis or it stays where the un-rotated body used to be.
     rot = Matrix.Rotation(math.radians(90), 4, "X")
-    for o in [body] + wheels:
+    for o in parts + wheels:
         o.location = rot @ o.location
         bpy.ops.object.select_all(action="DESELECT")
         o.select_set(True)
         bpy.context.view_layer.objects.active = o
         o.rotation_euler = (math.radians(90), 0, 0)
         bpy.ops.object.transform_apply(rotation=True)
-    return [body] + wheels
+    return parts + wheels
 
 
 def decimate(ob, target):

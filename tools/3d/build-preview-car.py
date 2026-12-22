@@ -339,6 +339,27 @@ def build_lamps():
     return details
 
 
+def with_arches(stations, arch_zs, wheel_y=None, radius=None):
+    """The wheel arches are part of the profile, not a boolean cut.
+
+    A cylinder cut through the shell destroyed the hatchback's body outright and left the
+    coupe with 388 open boundary edges. Lifting the floor of the stations that sit over a
+    wheel gives the same opening and keeps the mesh closed."""
+    wy = WHEEL_R if wheel_y is None else wheel_y
+    r = ARCH_R if radius is None else radius
+    out = []
+    for st in stations:
+        q = dict(st)
+        lift = q["y0"]
+        for az in arch_zs:
+            dz = abs(q["z"] - az)
+            if dz < r:
+                lift = max(lift, wy + math.sqrt(max(0.0, r * r - dz * dz)))
+        q["y0"] = min(lift, q["y1"] - 0.05)
+        out.append(q)
+    return out
+
+
 def cut_arch(body, centre_y, centre_z, depth):
     """A cylinder on the X axis, centred on the wheel, cut with the exact solver."""
     bpy.ops.mesh.primitive_cylinder_add(
@@ -518,17 +539,19 @@ def stations_for(kind):
 
 
 def build(kind="coupe"):
+    front_z, rear_z = {"coupe": (1.42, -1.42), "hatch": (1.34, -1.30),
+                       "sedan": (1.58, -1.58), "suv": (1.58, -1.58)}.get(kind, (1.42, -1.42))
     KIND[0] = (1.0, 1.0, 0.0)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     stations = resample(stations_for(kind), STATIONS)
+    stations = with_arches(stations, (front_z, rear_z))
     body = loft("body", stations, steps=RING)
     body.data.materials.append(get_mat("body", (0.62, 0.06, 0.08), 0.2, 0.35))
     glass_faces = paint_glass(body, stations, RING, kind)
 
-    front_z, rear_z = (1.42, -1.42) if kind == "coupe" else (1.50, -1.50)
-    wheel_y = WHEEL_R if kind == "coupe" else 0.42
-    for z in (front_z, rear_z):
-        cut_arch(body, wheel_y, z, depth=WIDTH * 1.3)
+    front_z, rear_z = {"coupe": (1.42, -1.42), "hatch": (1.34, -1.30),
+                       "sedan": (1.58, -1.58), "suv": (1.58, -1.58)}.get(kind, (1.42, -1.42))
+    wheel_y = WHEEL_R
 
     creases = mark_creases(body, 45.0)
     print(f"GLASS faces={glass_faces} creases={creases}")

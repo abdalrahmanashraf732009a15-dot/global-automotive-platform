@@ -51,39 +51,42 @@ export const LIGHTING_OPTIONS: readonly LightingOption[] = [
 export interface DeclaredCategory {
   id: string;
   labelKey: string;
+  /** A key into `studioBuild.blockedNeeds`, not a message path: the panel looks the label up
+   * with this and falls back to it, so a key path here printed "studioBuild.needs.tyres" on
+   * the page. */
   needs: string;
 }
 
 export const DECLARED_CATEGORIES: readonly DeclaredCategory[] = [
   {
     id: 'tyres',
-    labelKey: 'studioBuild.features.tyres',
-    needs: 'studioBuild.needs.tyres',
+    labelKey: 'studioBuild.featureNames.tyres',
+    needs: 'tyres',
   },
   {
     id: 'bumpers',
-    labelKey: 'studioBuild.features.bumpers',
-    needs: 'studioBuild.needs.partGeometry',
+    labelKey: 'studioBuild.featureNames.bumpers',
+    needs: 'partGeometry',
   },
   {
     id: 'grille',
-    labelKey: 'studioBuild.features.grille',
-    needs: 'studioBuild.needs.partGeometry',
+    labelKey: 'studioBuild.featureNames.grille',
+    needs: 'partGeometry',
   },
   {
     id: 'spoiler',
-    labelKey: 'studioBuild.features.spoiler',
-    needs: 'studioBuild.needs.partGeometry',
+    labelKey: 'studioBuild.featureNames.spoiler',
+    needs: 'partGeometry',
   },
   {
     id: 'bodyKits',
-    labelKey: 'studioBuild.features.bodyKits',
-    needs: 'studioBuild.needs.partGeometry',
+    labelKey: 'studioBuild.featureNames.bodyKits',
+    needs: 'partGeometry',
   },
   {
     id: 'seatsTrim',
-    labelKey: 'studioBuild.features.seatsTrim',
-    needs: 'studioBuild.needs.seatGeometry',
+    labelKey: 'studioBuild.featureNames.seatsTrim',
+    needs: 'seatGeometry',
   },
 ] as const;
 

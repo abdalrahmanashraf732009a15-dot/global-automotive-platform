@@ -1,9 +1,12 @@
 /**
  * license_is_approved() and ck_license_type_refused, against a real migrated database.
  *
- * Order 018 (2026-12-14): CC-BY-SA is refused everywhere. Any change to a CC-BY-SA work is a
+ * Order 018 (2026-12-14): CC-BY-SA is refused for 2D. Any change to a CC-BY-SA image is a
  * derivative, and ShareAlike forces the same licence onto it, which a commercial platform cannot
- * accept; the non-commercial and no-derivative classes are refused for the same reason.
+ * accept; the non-commercial and no-derivative classes are refused for the same reason. Order 068
+ * §4 (2026-12-18) split the policy: a 3D licence (license_scope = '3d', migration 0042) may carry
+ * CC-BY-SA, because the credit and the licence are published beside the model, and license_guard()
+ * refuses a licence whose scope does not match the table it is attached to.
  *
  * Two layers are tested, and the second one is tested with the first one taken away: the CHECK
  * constraint refuses a refused type at INSERT, and license_is_approved() still answers false for a
@@ -51,13 +54,18 @@ await client.query(
 
 let seq = 0;
 /** A licence row, ready to be approved. The evidence row above is reused; ids are per call. */
-async function licence(licenseType: string, commercialUseAllowed = true): Promise<string> {
+async function licence(
+  licenseType: string,
+  commercialUseAllowed = true,
+  scope: '2d' | '3d' = '2d',
+): Promise<string> {
   const id = `20000000-0000-0000-0000-${String(++seq).padStart(12, '0')}`;
   await client.query(
     `INSERT INTO asset_licenses
-       (id, license_type, source_url, source_name, commercial_use_allowed, evidence_media_asset_id)
-     VALUES ($1, $2, 'https://example.test/licence', 'licence test fixture', $3, $4)`,
-    [id, licenseType, commercialUseAllowed, EVIDENCE],
+       (id, license_type, source_url, source_name, commercial_use_allowed, evidence_media_asset_id,
+        license_scope)
+     VALUES ($1, $2, 'https://example.test/licence', 'licence test fixture', $3, $4, $5)`,
+    [id, licenseType, commercialUseAllowed, EVIDENCE, scope],
   );
   return id;
 }
@@ -204,6 +212,69 @@ test('a refused licence cannot publish content even without the CHECK, and an al
   } finally {
     await client.query('ROLLBACK');
   }
+});
+
+test('order 068: a 3d licence may carry CC-BY-SA, and a 2d one still may not', async () => {
+  const threeD = await licence('CC-BY-SA-4.0', true, '3d');
+  await approve(threeD);
+  assert.equal(await approved(threeD), true, 'a verified 3d ShareAlike licence is approved');
+
+  await assert.rejects(
+    () => licence('CC-BY-SA-4.0', true, '2d'),
+    (err: Error & { constraint?: string }) => err.constraint === 'ck_license_type_refused',
+    'the 2D half of the policy still refuses ShareAlike',
+  );
+});
+
+test('order 068: NC and ND stay refused for a 3d licence', async () => {
+  for (const type of ['CC-BY-NC-4.0', 'CC-BY-ND-4.0', 'CC-BY-NC-SA-4.0']) {
+    await assert.rejects(
+      () => licence(type, true, '3d'),
+      (err: Error & { constraint?: string }) => err.constraint === 'ck_license_type_refused',
+      `${type} must be refused for 3d as well`,
+    );
+  }
+});
+
+test('order 068: a licence only backs the kind it is scoped for', async () => {
+  // The scope is not a label: license_guard() reads it, so a 3d licence cannot back a 2d asset
+  // and a 2d licence cannot back a 3d one. This is what stops a ShareAlike licence reaching an
+  // image by being marked '3d'.
+  const threeD = await licence('CC-BY-4.0', true, '3d');
+  await assert.rejects(
+    () =>
+      client.query(
+        `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256, license_id)
+         VALUES ('30000000-0000-0000-0000-000000000001', 'evidence/scope-2d.png', 'image/png', 1, repeat('b', 64), $1)`,
+        [threeD],
+      ),
+    /needs a 2d licence/,
+  );
+
+  const twoD = await licence('CC-BY-4.0', true, '2d');
+  await assert.rejects(
+    () =>
+      client.query(
+        `INSERT INTO assets_3d (id, kind, media_asset_id, license_id)
+         VALUES ('30000000-0000-0000-0000-000000000002', 'body', $1, $2)`,
+        [EVIDENCE, twoD],
+      ),
+    /needs a 3d licence/,
+  );
+});
+
+test('the single-argument helpers are the 2D rule, so a bare call still refuses ShareAlike', async () => {
+  const row = await client.query<{ allowed: boolean; refused: boolean }>(
+    `SELECT license_type_is_allowed('CC-BY-SA-4.0') AS allowed,
+            license_type_is_refused('CC-BY-SA-4.0') AS refused`,
+  );
+  assert.equal(row.rows[0].allowed, false);
+  assert.equal(row.rows[0].refused, true);
+  // The 3D half answers the other way, which is the whole point of the split.
+  const threeD = await client.query<{ allowed: boolean }>(
+    `SELECT license_type_is_allowed('CC-BY-SA-4.0', '3d') AS allowed`,
+  );
+  assert.equal(threeD.rows[0].allowed, true);
 });
 
 test('the two helper functions agree with the policy module', async () => {

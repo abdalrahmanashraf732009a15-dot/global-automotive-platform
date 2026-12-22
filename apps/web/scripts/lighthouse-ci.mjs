@@ -90,7 +90,8 @@ function chromeVersion() {
 
 // Resolve ":first-vehicle" to the first seeded vehicle id from the running API,
 // so CI never hardcodes a UUID.
-const apiBase = (process.env.API_URL ?? 'http://localhost:4000').replace(/\/$/, '');
+// WP63: the API's client routes live under /api/v1 (docs/api/versioning.md).
+const apiBase = `${(process.env.API_URL ?? 'http://localhost:4000').replace(/\/$/, '')}/api/v1`;
 const vehicles = await (await fetch(`${apiBase}/vehicles`)).json();
 const firstId = vehicles.items?.[0]?.id;
 if (!firstId) throw new Error(`no vehicles returned by ${apiBase}/vehicles`);

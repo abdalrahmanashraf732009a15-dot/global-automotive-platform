@@ -10,6 +10,7 @@ import { configureApp } from '../src/app.setup';
 import { AppConfig } from '../src/config/env';
 import { ARGON } from '../src/auth/auth.service';
 import * as webPush from 'web-push';
+import { servedPath } from '../src/config/api-version';
 
 export const TEST_SECRET = 'test-secret-test-secret-test-secret-0123456789';
 
@@ -58,6 +59,15 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
     },
     ...over,
   };
+}
+
+/**
+ * WP63: the version every client route is served under. `v1()` takes the path a test means
+ * and returns the path the app serves, so a suite states `/vehicles` once and the version
+ * lives in one place. The two operational routes are not versioned and pass through.
+ */
+export function v1(path: string): string {
+  return servedPath(path);
 }
 
 export class LogCapture extends Writable {

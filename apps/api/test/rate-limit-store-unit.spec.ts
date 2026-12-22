@@ -87,6 +87,16 @@ describe('rate-limit store failure policy', () => {
     expect(resolveStoreErrorMode(null, '/')).toBe('open');
   });
 
+  it('matches the route, not the URL, once the surface is versioned (WP63)', () => {
+    // The policy names /auth/*, so it has to keep holding when the same route is reached
+    // under the version segment; otherwise a Redis outage silently removes brute-force
+    // protection from the credential endpoints.
+    expect(resolveStoreErrorMode(null, '/api/v1/auth/login')).toBe('closed');
+    expect(resolveStoreErrorMode(null, '/api/v1/auth')).toBe('closed');
+    expect(resolveStoreErrorMode(null, '/api/v1/vehicles/abc')).toBe('open');
+    expect(resolveStoreErrorMode(null, '/api/v1')).toBe('open');
+  });
+
   it('counts errors per policy and resets', () => {
     resetStoreErrorCounts();
     recordStoreError('open', '/vehicles', new Error('down'));

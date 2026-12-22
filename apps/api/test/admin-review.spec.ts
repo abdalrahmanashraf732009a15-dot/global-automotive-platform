@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
-import { createApp, createUser, pool } from './helpers';
+import { createApp, createUser, pool, v1 } from './helpers';
 
 const PW = 'test-password-fake-000';
 let ipCounter = 0;
@@ -25,6 +25,7 @@ describe('admin review console (WP12)', () => {
 
   const ids = {
     licence: randomUUID(),
+    licence3d: randomUUID(),
     evidence: randomUUID(),
     unapprovedLicence: randomUUID(),
     image: randomUUID(),
@@ -46,7 +47,7 @@ describe('admin review console (WP12)', () => {
     const login = async (email: string) =>
       (
         await request(app.getHttpServer())
-          .post('/auth/login')
+          .post(v1('/auth/login'))
           .set('X-Forwarded-For', fwd())
           .send({ email, password: PW })
           .expect(200)
@@ -78,10 +79,22 @@ describe('admin review console (WP12)', () => {
       ids.licence,
       adminId,
     ]);
+    // A 3D licence (order 068 §4): license_guard() refuses a 2d licence on a 3D row, so the
+    // model below needs one that is scoped for it.
+    await p.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed,
+                                   attribution_required, attribution_text, evidence_media_asset_id, license_scope)
+       VALUES ($1,'CC-BY-4.0','https://example.test/licence3d','WP12 fixture',true,true,'WP12 fixture',$2,'3d')`,
+      [ids.licence3d, ids.evidence],
+    );
+    await p.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'WP12 fixture')`, [
+      ids.licence3d,
+      adminId,
+    ]);
     // A licence nobody approved, for the refusal paths.
     await p.query(
-      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed)
-       VALUES ($1,'Pexels','https://example.test/pending','WP12 pending',true)`,
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, license_scope)
+       VALUES ($1,'Pexels','https://example.test/pending','WP12 pending',true,'3d')`,
       [ids.unapprovedLicence],
     );
     await p.query(
@@ -119,7 +132,7 @@ describe('admin review console (WP12)', () => {
     // The licence goes before the picture it names as evidence: clearing that
     // column on a verified licence is what ck_license_verified_fields refuses.
     await p.query('DELETE FROM asset_licenses WHERE id = ANY($1::uuid[])', [
-      [ids.licence, ids.unapprovedLicence],
+      [ids.licence, ids.licence3d, ids.unapprovedLicence],
     ]);
     await p.query('DELETE FROM media_assets WHERE id = ANY($1::uuid[])', [
       [ids.image, ids.imageNoLicence, ids.evidence],
@@ -157,7 +170,7 @@ describe('admin review console (WP12)', () => {
           string,
           (p: string) => request.Test
         >;
-        const req = verbs[method](path).set('X-Forwarded-For', fwd());
+        const req = verbs[method](v1(path)).set('X-Forwarded-For', fwd());
         if (tok) req.set(as(tok));
         return body === undefined ? req : req.send(body as object);
       };
@@ -166,7 +179,7 @@ describe('admin review console (WP12)', () => {
       await call(moderatorTok).expect(403);
     }
     await request(app.getHttpServer())
-      .get('/admin/summary')
+      .get(v1('/admin/summary'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -174,7 +187,7 @@ describe('admin review console (WP12)', () => {
 
   it('the summary lists all eleven tables and their pending counts', async () => {
     const res = await request(app.getHttpServer())
-      .get('/admin/summary')
+      .get(v1('/admin/summary'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -205,13 +218,13 @@ describe('admin review console (WP12)', () => {
 
   it('a table that is not reviewable, and a status that table does not have, are refused', async () => {
     const unknown = await request(app.getHttpServer())
-      .get('/admin/review/users')
+      .get(v1('/admin/review/users'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(400);
     expect(unknown.body.code).toBe('INVALID_TABLE');
     const wrongStatus = await request(app.getHttpServer())
-      .get('/admin/review/media_assets?status=verified')
+      .get(v1('/admin/review/media_assets?status=verified'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(400);
@@ -220,7 +233,7 @@ describe('admin review console (WP12)', () => {
 
   it('the queue lists rows with their licence facts and filters by status', async () => {
     const res = await request(app.getHttpServer())
-      .get('/admin/review/media_assets?status=not_displayed&pageSize=100')
+      .get(v1('/admin/review/media_assets?status=not_displayed&pageSize=100'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -239,7 +252,7 @@ describe('admin review console (WP12)', () => {
 
   it('approving a verification row goes through fn_approve_verified and records the reviewer', async () => {
     const res = await request(app.getHttpServer())
-      .post(`/admin/review/engine_configurations/${ids.config}/approve`)
+      .post(v1(`/admin/review/engine_configurations/${ids.config}/approve`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ reason: 'checked against the manufacturer sheet', confidence: 95 })
@@ -267,7 +280,7 @@ describe('admin review console (WP12)', () => {
     expect(actions.rows[0].changes.confidence).toBe(95);
     // The same row cannot be approved twice.
     const again = await request(app.getHttpServer())
-      .post(`/admin/review/engine_configurations/${ids.config}/approve`)
+      .post(v1(`/admin/review/engine_configurations/${ids.config}/approve`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ reason: 'checked again' })
@@ -277,14 +290,14 @@ describe('admin review console (WP12)', () => {
 
   it('a licence with no evidence is refused, and so is a missing row', async () => {
     const res = await request(app.getHttpServer())
-      .post(`/admin/review/asset_licenses/${ids.unapprovedLicence}/approve`)
+      .post(v1(`/admin/review/asset_licenses/${ids.unapprovedLicence}/approve`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ reason: 'looks fine to me' })
       .expect(409);
     expect(res.body.code).toBe('LICENCE_EVIDENCE_REQUIRED');
     const missing = await request(app.getHttpServer())
-      .post(`/admin/review/engine_configurations/${randomUUID()}/approve`)
+      .post(v1(`/admin/review/engine_configurations/${randomUUID()}/approve`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ reason: 'nothing there' })
@@ -294,7 +307,7 @@ describe('admin review console (WP12)', () => {
 
   it('rejecting a row records who refused it and why', async () => {
     const res = await request(app.getHttpServer())
-      .post(`/admin/review/engine_configurations/${ids.rejected}/reject`)
+      .post(v1(`/admin/review/engine_configurations/${ids.rejected}/reject`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ reason: 'the power figure contradicts the source' })
@@ -314,7 +327,7 @@ describe('admin review console (WP12)', () => {
 
   it('a reason shorter than three characters is a validation failure', async () => {
     const res = await request(app.getHttpServer())
-      .post(`/admin/review/engine_configurations/${ids.bulkA}/reject`)
+      .post(v1(`/admin/review/engine_configurations/${ids.bulkA}/reject`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ reason: 'no' })
@@ -325,7 +338,7 @@ describe('admin review console (WP12)', () => {
   it('bulk approval approves what it can and reports each refusal by id', async () => {
     const missing = randomUUID();
     const res = await request(app.getHttpServer())
-      .post('/admin/review/engine_configurations/bulk-approve')
+      .post(v1('/admin/review/engine_configurations/bulk-approve'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({
@@ -346,7 +359,7 @@ describe('admin review console (WP12)', () => {
 
   it('bulk approval refuses more than five hundred rows before touching any', async () => {
     const res = await request(app.getHttpServer())
-      .post('/admin/review/engine_configurations/bulk-approve')
+      .post(v1('/admin/review/engine_configurations/bulk-approve'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ ids: Array.from({ length: 501 }, () => randomUUID()), reason: 'too many at once' })
@@ -356,7 +369,7 @@ describe('admin review console (WP12)', () => {
 
   it('the audit viewer filters by table and by reviewer', async () => {
     const res = await request(app.getHttpServer())
-      .get(`/admin/audit?table=engine_configurations&reviewer=${adminId}`)
+      .get(v1(`/admin/audit?table=engine_configurations&reviewer=${adminId}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -366,13 +379,13 @@ describe('admin review console (WP12)', () => {
       expect(row.reviewer).toBe(adminId);
     }
     const bad = await request(app.getHttpServer())
-      .get('/admin/audit?table=users')
+      .get(v1('/admin/audit?table=users'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(400);
     expect(bad.body.code).toBe('INVALID_TABLE');
     const actions = await request(app.getHttpServer())
-      .get('/admin/audit/actions?action=admin.review.approve')
+      .get(v1('/admin/audit/actions?action=admin.review.approve'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -381,28 +394,28 @@ describe('admin review console (WP12)', () => {
 
   it('a picture is displayed only with a reason naming its licence family', async () => {
     const noReason = await request(app.getHttpServer())
-      .patch(`/admin/images/${ids.image}/display`)
+      .patch(v1(`/admin/images/${ids.image}/display`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ display_status: 'displayed' })
       .expect(400);
     expect(noReason.body.code).toBe('REASON_REQUIRED');
     const wrongReason = await request(app.getHttpServer())
-      .patch(`/admin/images/${ids.image}/display`)
+      .patch(v1(`/admin/images/${ids.image}/display`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ display_status: 'displayed', reason: 'looks fine' })
       .expect(400);
     expect(wrongReason.body.code).toBe('REASON_MUST_NAME_LICENCE');
     const noLicence = await request(app.getHttpServer())
-      .patch(`/admin/images/${ids.imageNoLicence}/display`)
+      .patch(v1(`/admin/images/${ids.imageNoLicence}/display`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ display_status: 'displayed', reason: 'Pexels License recorded' })
       .expect(400);
     expect(noLicence.body.code).toBe('NO_LICENCE');
     const ok = await request(app.getHttpServer())
-      .patch(`/admin/images/${ids.image}/display`)
+      .patch(v1(`/admin/images/${ids.image}/display`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ display_status: 'displayed', reason: 'Pexels License, licence row approved' })
@@ -415,7 +428,7 @@ describe('admin review console (WP12)', () => {
     expect(row.rows[0].display_status).toBe('displayed');
     expect(row.rows[0].display_verified_by).toBe(adminId);
     const withdraw = await request(app.getHttpServer())
-      .patch(`/admin/images/${ids.image}/display`)
+      .patch(v1(`/admin/images/${ids.image}/display`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ display_status: 'not_displayed' })
@@ -425,7 +438,7 @@ describe('admin review console (WP12)', () => {
 
   it('a 3D model is published only on an approved licence', async () => {
     const refused = await request(app.getHttpServer())
-      .patch(`/admin/3d/${ids.model}`)
+      .patch(v1(`/admin/3d/${ids.model}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ status: 'published' })
@@ -436,7 +449,7 @@ describe('admin review console (WP12)', () => {
       ids.unapprovedLicence,
     ]);
     const notApproved = await request(app.getHttpServer())
-      .patch(`/admin/3d/${ids.model}`)
+      .patch(v1(`/admin/3d/${ids.model}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ status: 'published' })
@@ -444,24 +457,24 @@ describe('admin review console (WP12)', () => {
     expect(notApproved.body.code).toBe('LICENCE_NOT_APPROVED');
     await p.query('UPDATE vehicle_3d_models SET license_id = $2 WHERE id = $1', [
       ids.model,
-      ids.licence,
+      ids.licence3d,
     ]);
     const ok = await request(app.getHttpServer())
-      .patch(`/admin/3d/${ids.model}`)
+      .patch(v1(`/admin/3d/${ids.model}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ status: 'published' })
       .expect(200);
     expect(ok.body.status).toBe('published');
     const archived = await request(app.getHttpServer())
-      .patch(`/admin/3d/${ids.model}`)
+      .patch(v1(`/admin/3d/${ids.model}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ status: 'archived' })
       .expect(200);
     expect(archived.body.status).toBe('archived');
     const back = await request(app.getHttpServer())
-      .patch(`/admin/3d/${ids.model}`)
+      .patch(v1(`/admin/3d/${ids.model}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ status: 'published' })
@@ -471,7 +484,7 @@ describe('admin review console (WP12)', () => {
 
   it('companies list their brands and models, and the status switch is audited', async () => {
     const list = await request(app.getHttpServer())
-      .get('/admin/manufacturers?pageSize=100')
+      .get(v1('/admin/manufacturers?pageSize=100'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -479,7 +492,7 @@ describe('admin review console (WP12)', () => {
     const company = list.body.items[0];
     expect(typeof company.brands).toBe('number');
     const off = await request(app.getHttpServer())
-      .patch(`/admin/manufacturers/${company.id}`)
+      .patch(v1(`/admin/manufacturers/${company.id}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ is_active: false })
@@ -491,13 +504,13 @@ describe('admin review console (WP12)', () => {
     );
     expect(audit.rows[0].changes).toMatchObject({ before: true, after: false });
     await request(app.getHttpServer())
-      .patch(`/admin/manufacturers/${company.id}`)
+      .patch(v1(`/admin/manufacturers/${company.id}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ is_active: true })
       .expect(200);
     const missing = await request(app.getHttpServer())
-      .patch(`/admin/manufacturers/${randomUUID()}`)
+      .patch(v1(`/admin/manufacturers/${randomUUID()}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ is_active: false })
@@ -507,25 +520,25 @@ describe('admin review console (WP12)', () => {
 
   it('the queue, the trail and the companies list answer their filters', async () => {
     const search = await request(app.getHttpServer())
-      .get('/admin/review/engine_configurations?q=WP12')
+      .get(v1('/admin/review/engine_configurations?q=WP12'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
     expect(search.body.total).toBeGreaterThanOrEqual(1);
     const byRecord = await request(app.getHttpServer())
-      .get(`/admin/audit?recordId=${ids.config}`)
+      .get(v1(`/admin/audit?recordId=${ids.config}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
     expect(byRecord.body.total).toBeGreaterThanOrEqual(1);
     const byActor = await request(app.getHttpServer())
-      .get(`/admin/audit/actions?actor=${adminId}`)
+      .get(v1(`/admin/audit/actions?actor=${adminId}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
     expect(byActor.body.total).toBeGreaterThanOrEqual(1);
     const active = await request(app.getHttpServer())
-      .get('/admin/manufacturers?status=active&search=a&pageSize=100')
+      .get(v1('/admin/manufacturers?status=active&search=a&pageSize=100'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -535,27 +548,27 @@ describe('admin review console (WP12)', () => {
   it('a repeat of the current state is a no-op that changes nothing', async () => {
     // The picture is not displayed at this point, and asking for that again is a no-op.
     const image = await request(app.getHttpServer())
-      .patch(`/admin/images/${ids.image}/display`)
+      .patch(v1(`/admin/images/${ids.image}/display`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ display_status: 'not_displayed' })
       .expect(200);
     expect(image.body.display_status).toBe('not_displayed');
     const model = await request(app.getHttpServer())
-      .patch(`/admin/3d/${ids.model}`)
+      .patch(v1(`/admin/3d/${ids.model}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ status: 'archived' })
       .expect(200);
     expect(model.body.status).toBe('archived');
     const company = await request(app.getHttpServer())
-      .get('/admin/manufacturers?pageSize=1')
+      .get(v1('/admin/manufacturers?pageSize=1'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
     const id = company.body.items[0].id as string;
     const same = await request(app.getHttpServer())
-      .patch(`/admin/manufacturers/${id}`)
+      .patch(v1(`/admin/manufacturers/${id}`))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .send({ is_active: company.body.items[0].is_active })
@@ -565,7 +578,7 @@ describe('admin review console (WP12)', () => {
 
   it('the picture list carries the licence facts the display switch needs', async () => {
     const res = await request(app.getHttpServer())
-      .get('/admin/images?pageSize=100')
+      .get(v1('/admin/images?pageSize=100'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -573,7 +586,7 @@ describe('admin review console (WP12)', () => {
     expect(ours.byte_size).toBe('2048');
     expect(ours.licence.family).toBe('Pexels License');
     const filtered = await request(app.getHttpServer())
-      .get('/admin/images?display=not_displayed&pageSize=100')
+      .get(v1('/admin/images?display=not_displayed&pageSize=100'))
       .set(as(adminTok))
       .set('X-Forwarded-For', fwd())
       .expect(200);

@@ -26,7 +26,14 @@ export interface AssetBounds {
 
 export interface AssetLod {
   level: 0 | 1 | 2;
+  /** File name resolved under the manifest's baseUrl (or /models/ when there is none). */
   file: string;
+  /** Absolute URL for the same file. When present it wins over file + baseUrl. */
+  url?: string;
+  /** sha256 of the file the entry points at, when the producer records one. */
+  sha256?: string;
+  /** The licence record for the model, passed through untouched. */
+  licence?: unknown;
   bytes: number;
   triangles: number;
   primitives: number;
@@ -39,6 +46,9 @@ export interface AssetPart {
   id: string;
   kind: 'part';
   file: string;
+  url?: string;
+  sha256?: string;
+  licence?: unknown;
   bytes: number;
   triangles: number;
   primitives: number;
@@ -57,6 +67,13 @@ export type Asset = VehicleAsset | AssetPart;
 
 export interface AssetManifest {
   schemaVersion: 1;
+  /**
+   * Optional prefix every relative file name resolves under, for assets that are
+   * hosted away from the app (the 1000-model catalogue is too large for the repo).
+   * Absolute per-entry urls win over it, and with no baseUrl the files resolve
+   * under /models/ exactly as before.
+   */
+  baseUrl?: string;
   units: 'metres';
   coordinateSystem: string;
   notes?: string[];
@@ -66,6 +83,9 @@ export interface AssetManifest {
 interface RawLod {
   level?: number;
   file?: string;
+  url?: string;
+  sha256?: string;
+  licence?: unknown;
   bytes?: number;
   triangles?: number;
   primitives?: number;
@@ -79,6 +99,9 @@ interface RawAsset {
   kind?: string;
   lods?: RawLod[];
   file?: string;
+  url?: string;
+  sha256?: string;
+  licence?: unknown;
   bytes?: number;
   triangles?: number;
   primitives?: number;
@@ -93,6 +116,17 @@ function isVec3(v: unknown): v is Vec3 {
     v.length === 3 &&
     v.every((n) => typeof n === 'number' && Number.isFinite(n))
   );
+}
+
+function isAbsoluteHttpUrl(v: string): boolean {
+  return /^https?:\/\/\S+$/i.test(v);
+}
+
+function optionalUrl(v: unknown, where: string): string | undefined {
+  if (v === undefined || v === null) return undefined;
+  if (typeof v !== 'string' || !isAbsoluteHttpUrl(v))
+    fail(where, 'must be an absolute http(s) URL when present');
+  return v;
 }
 
 function fail(where: string, why: string): never {
@@ -148,6 +182,9 @@ export function parseAssetManifest(input: unknown): AssetManifest {
         return {
           level: l.level as 0 | 1 | 2,
           file: l.file,
+          url: optionalUrl(l.url, `${lw}.url`),
+          sha256: typeof l.sha256 === 'string' ? l.sha256 : undefined,
+          licence: l.licence,
           bytes: Number(l.bytes ?? 0),
           triangles: Number(l.triangles ?? 0),
           primitives: Number(l.primitives ?? 0),
@@ -164,6 +201,9 @@ export function parseAssetManifest(input: unknown): AssetManifest {
         id: a.id,
         kind: 'part' as const,
         file: a.file,
+        url: optionalUrl(a.url, `${where}.url`),
+        sha256: typeof a.sha256 === 'string' ? a.sha256 : undefined,
+        licence: a.licence,
         bytes: Number(a.bytes ?? 0),
         triangles: Number(a.triangles ?? 0),
         primitives: Number(a.primitives ?? 0),
@@ -177,6 +217,7 @@ export function parseAssetManifest(input: unknown): AssetManifest {
 
   return {
     schemaVersion: 1,
+    baseUrl: optionalUrl((m as { baseUrl?: unknown }).baseUrl, 'baseUrl'),
     units: 'metres',
     coordinateSystem: m.coordinateSystem as string,
     notes: Array.isArray(m.notes) ? (m.notes as string[]) : undefined,
@@ -184,9 +225,24 @@ export function parseAssetManifest(input: unknown): AssetManifest {
   };
 }
 
-/** URL the runtime fetches for one manifest file entry. */
-export function assetUrl(file: string): string {
-  return `/models/${file}`;
+/**
+ * URL the runtime fetches for one manifest file entry.
+ *
+ * An absolute entry url wins; otherwise the file resolves under the manifest's
+ * baseUrl when it has one; otherwise it resolves under /models/, which is what
+ * every model committed to the repo uses. No host is ever hardcoded here - the
+ * baseUrl comes from the manifest the producer generates.
+ */
+export function assetUrl(
+  entry: { file?: string; url?: string } | string,
+  manifest?: Pick<AssetManifest, 'baseUrl'>,
+): string {
+  const ref = typeof entry === 'string' ? { file: entry } : entry;
+  if (ref.url) return ref.url;
+  if (!ref.file) throw new Error('assetUrl: entry has neither a file nor a url');
+  const base = manifest?.baseUrl;
+  if (!base) return `/models/${ref.file}`;
+  return `${base.replace(/\/+$/, '')}/${ref.file.replace(/^\/+/, '')}`;
 }
 
 export function findAsset(manifest: AssetManifest, id: string): Asset | undefined {

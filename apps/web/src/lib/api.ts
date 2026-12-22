@@ -198,3 +198,79 @@ export interface BuildComparison {
   rows: BuildComparisonRow[];
   changedCount: number;
 }
+
+/* ---------------------------------------------------------------------------
+ * Parts (read-only). The API carries the publication gate; this layer only asks
+ * and never decides what is visible. A part the API does not return is a part
+ * this application does not know exists.
+ * ------------------------------------------------------------------------- */
+
+export interface PartSummary {
+  id: string;
+  sku: string;
+  name: string;
+  slug: string;
+  brandName: string;
+  brandSlug: string;
+  categoryName: string;
+  categoryCode: string;
+  verificationStatus: string;
+  sourceName: string | null;
+  hasImage: boolean;
+}
+
+export interface PartDetail extends PartSummary {
+  description: string | null;
+}
+
+export interface PartListResult {
+  items: PartSummary[];
+  total: number;
+  take: number;
+  skip: number;
+}
+
+export interface PartFilterOption {
+  slug: string;
+  name: string;
+  parts: number;
+}
+
+export interface PartCategoryOption {
+  code: string;
+  name: string;
+  parts: number;
+}
+
+export async function listParts(
+  filters: { brand?: string; category?: string; take?: number; skip?: number } = {},
+): Promise<PartListResult> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value === undefined || value === null || value === '') continue;
+    params.set(key, String(value));
+  }
+  const qs = params.toString();
+  const r = await apiGet(`/parts${qs ? `?${qs}` : ''}`, 60);
+  if (!r.ok) throw new Error(`API /parts ${r.status}`);
+  return r.json();
+}
+
+export async function getPart(slug: string): Promise<PartDetail | null> {
+  const r = await apiGet(`/parts/${encodeURIComponent(slug)}`, 60);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`API /parts/${slug} ${r.status}`);
+  return r.json();
+}
+
+export async function listPartBrands(): Promise<PartFilterOption[]> {
+  const r = await apiGet('/part-brands', 60);
+  if (!r.ok) throw new Error(`API /part-brands ${r.status}`);
+  return r.json();
+}
+
+export async function listPartCategories(): Promise<PartCategoryOption[]> {
+  const r = await apiGet('/part-categories', 60);
+  if (!r.ok) throw new Error(`API /part-categories ${r.status}`);
+  return r.json();
+}

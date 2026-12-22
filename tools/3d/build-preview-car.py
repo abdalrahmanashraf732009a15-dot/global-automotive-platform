@@ -163,6 +163,8 @@ CABIN = [
 
 
 def cabin_for(kind):
+    if kind == "hatch":
+        return HATCH_CABIN
     """The cabin follows the variant: a sedan's is longer, an SUV's taller and more
     upright, a hatchback's runs back to the tail with no separate boot."""
     if kind == "sedan":
@@ -179,6 +181,7 @@ def build_cabin(kind="coupe"):
     different rake. The dark band it replaces was a material on the flank, which is why it
     read as a stripe painted on the body rather than a cabin standing on it."""
     stations = resample(cabin_for(kind), 40)
+    CABIN_STATIONS[0] = stations
     cab = loft("cabin", stations, steps=RING // 2)
     glass = get_mat("glass", (0.012, 0.016, 0.022), 0.0, 0.06)
     body = get_mat("body", (0.62, 0.06, 0.08), 0.2, 0.35)
@@ -200,23 +203,42 @@ def build_cabin(kind="coupe"):
 
 
 KIND = [(1.0, 1.0, 0.0)]
+CABIN_STATIONS = [[]]
 
 
 def cut_windows(cab):
     """Real openings, not a material split: each window is a recess cut into the cabin
     (5-6 cm deep), with a thin glass panel set inside it. A colour change on the surface
     was what read as a painted stripe."""
-    k = KIND[0]
-    ys, zs, zshift = k
-    def T(loc, dims, rot=0.0):
-        return ((loc[0] * (1.0 + (ys - 1.0) * 0.15), loc[1] * ys, loc[2] * zs + zshift),
-                (dims[0], dims[1] * ys, dims[2] * zs), rot)
+    # Every cutter comes from this kind's own cabin stations: its side band, its rake at
+    # the front, its rake at the back. Fixed numbers were what threw the other variants'
+    # glass into the air.
+    st = CABIN_STATIONS[0]
+    z0, z1 = st[0]["z"], st[-1]["z"]
+    mid = st[len(st) // 2]
+    band_y = (mid["y1"] + mid["y2"]) * 0.5
+    band_h = (mid["y2"] - mid["y1"]) * 1.05
+    side_z = (z0 + z1) * 0.5
+    side_len = abs(z0 - z1) * 0.92
+    width = mid["w"]
+
+    def rake(a, b):
+        dz = a["z"] - b["z"]
+        dy = b["y2"] - a["y2"]
+        return math.atan2(dy, dz) if abs(dz) > 1e-6 else 0.0
+
+    front_rake = rake(st[0], st[1])
+    rear_rake = rake(st[-1], st[-2])
+    front_y = (st[0]["y2"] + st[1]["y2"]) * 0.5
+    rear_y = (st[-1]["y2"] + st[-2]["y2"]) * 0.5
+    front_z = (st[0]["z"] + st[1]["z"]) * 0.5
+    rear_z = (st[-1]["z"] + st[-2]["z"]) * 0.5
+
     specs = [
-        # (location, size, rotation about X) in the pre-rotation frame: x width, y height
-        T((0.70, 1.10, -0.22), (0.26, 0.26, 1.55)),
-        T((-0.70, 1.10, -0.22), (0.26, 0.26, 1.55)),
-        T((0.0, 1.10, 0.40), (0.95, 0.30, 0.46), math.radians(31)),
-        T((0.0, 1.10, -1.24), (0.95, 0.30, 0.44), math.radians(-24)),
+        ((width * 0.97, band_y, side_z), (0.26, band_h, side_len), 0.0),
+        ((-width * 0.97, band_y, side_z), (0.26, band_h, side_len), 0.0),
+        ((0.0, front_y, front_z), (0.95, 0.30, 0.46), front_rake),
+        ((0.0, rear_y, rear_z), (0.95, 0.30, 0.44), rear_rake),
     ]
     for loc, dims, rot in specs:
         bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
@@ -235,10 +257,10 @@ def cut_windows(cab):
     # glass, set a little inside each opening so the window has depth
     glass = get_mat("glass", (0.012, 0.016, 0.022), 0.0, 0.06)
     panels = [
-        T((0.655, 1.10, -0.22), (0.02, 0.23, 1.50)),
-        T((-0.655, 1.10, -0.22), (0.02, 0.23, 1.50)),
-        T((0.0, 1.07, 0.40), (0.90, 0.02, 0.42), math.radians(31)),
-        T((0.0, 1.07, -1.24), (0.90, 0.02, 0.40), math.radians(-24)),
+        ((width * 0.91, band_y, side_z), (0.02, band_h * 0.88, side_len * 0.97), 0.0),
+        ((-width * 0.91, band_y, side_z), (0.02, band_h * 0.88, side_len * 0.97), 0.0),
+        ((0.0, front_y - 0.03, front_z), (0.90, 0.02, 0.42), front_rake),
+        ((0.0, rear_y - 0.03, rear_z), (0.90, 0.02, 0.40), rear_rake),
     ]
     parts = []
     for loc, dims, rot in panels:
@@ -417,7 +439,37 @@ def scaled(profile, zs=1.0, ys=1.0, zshift=0.0):
     return out
 
 
+HATCH_BODY = [
+    # A hatchback is its own numbers, not a shrunken coupe: 3.9 m long, a high beltline
+    # and an upright tail where the rear door is the back of the car.
+    dict(z=1.95, w=0.50, wb=0.62, wr=0.48, y0=0.30, y1=0.54, y2=0.60),
+    dict(z=1.78, w=0.72, wb=0.84, wr=0.68, y0=0.24, y1=0.66, y2=0.72),
+    dict(z=1.40, w=0.86, wb=0.93, wr=0.80, y0=0.20, y1=0.80, y2=0.88),
+    dict(z=0.98, w=0.90, wb=0.95, wr=0.84, y0=0.18, y1=0.86, y2=0.92),
+    dict(z=0.55, w=0.91, wb=0.95, wr=0.85, y0=0.18, y1=0.88, y2=0.93),
+    dict(z=-0.20, w=0.91, wb=0.95, wr=0.85, y0=0.18, y1=0.88, y2=0.94),
+    dict(z=-0.90, w=0.90, wb=0.94, wr=0.84, y0=0.18, y1=0.88, y2=0.95),
+    dict(z=-1.45, w=0.88, wb=0.92, wr=0.82, y0=0.20, y1=0.87, y2=0.96),
+    dict(z=-1.80, w=0.80, wb=0.86, wr=0.74, y0=0.24, y1=0.84, y2=0.94),
+    dict(z=-1.95, w=0.64, wb=0.74, wr=0.58, y0=0.30, y1=0.78, y2=0.90),
+]
+
+HATCH_CABIN = [
+    # the cabin takes the whole back of the car: the rear screen stands nearly upright
+    # at the tail instead of falling onto a boot.
+    dict(z=0.92, w=0.56, wb=0.52, wr=0.42, y0=0.95, y1=0.97, y2=1.02),
+    dict(z=0.62, w=0.66, wb=0.62, wr=0.52, y0=0.96, y1=1.01, y2=1.22),
+    dict(z=0.20, w=0.73, wb=0.69, wr=0.60, y0=0.96, y1=1.03, y2=1.36),
+    dict(z=-0.40, w=0.74, wb=0.70, wr=0.61, y0=0.96, y1=1.03, y2=1.37),
+    dict(z=-1.00, w=0.73, wb=0.69, wr=0.60, y0=0.96, y1=1.02, y2=1.35),
+    dict(z=-1.50, w=0.70, wb=0.66, wr=0.56, y0=0.95, y1=1.00, y2=1.28),
+    dict(z=-1.76, w=0.64, wb=0.60, wr=0.50, y0=0.94, y1=0.98, y2=1.06),
+]
+
+
 def stations_for(kind):
+    if kind == "hatch":
+        return HATCH_BODY
     if kind == "sedan":
         return scaled(stations_for("coupe"), zs=1.12, ys=1.04)
     if kind == "suv":
@@ -466,8 +518,7 @@ def stations_for(kind):
 
 
 def build(kind="coupe"):
-    KIND[0] = {"coupe": (1.0, 1.0, 0.0), "sedan": (1.04, 1.12, 0.0),
-               "suv": (1.22, 1.06, 0.0), "hatch": (1.06, 0.90, -0.18)}[kind]
+    KIND[0] = (1.0, 1.0, 0.0)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     stations = resample(stations_for(kind), STATIONS)
     body = loft("body", stations, steps=RING)

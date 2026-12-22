@@ -22,9 +22,12 @@ export class PartsController {
   @Get(':slug')
   @Cacheable(30)
   @ApiOkResponse({ type: PartDetail })
-  // A slug is a path segment, so no request reaches this route and fails validation:
-  // the only answer it documents besides 200 is the 404.
-  @ApiErrors(404)
+  /* The reviewer asked for this 400 to stay documented until they have reviewed the
+     evidence. It is a documented answer the route cannot produce: `slug` is a path
+     segment with a primitive metatype, which the global ValidationPipe skips, so any
+     slug is answered 200 or 404. Restored by instruction, not because it is reachable;
+     contract.spec reports GET /parts/{slug} 400 as unexercised until that is decided. */
+  @ApiErrors(400, 404)
   one(@Param('slug') slug: string): Promise<PartDetail> {
     return this.parts.one(slug);
   }

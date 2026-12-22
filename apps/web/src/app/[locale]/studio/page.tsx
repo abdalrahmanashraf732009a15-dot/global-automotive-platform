@@ -311,7 +311,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     entry: the preview poster below is not a production car, and printing
                     a catalogue name over it is the mismatch the review caught. */}
                 <StudioModelChip
-                  initial="audi_a3_new"
+                  initial="hyundai_tucson_new"
                   suffix={demo('configurator')}
                   labels={{
                     coupe: t('coupe'),
@@ -319,13 +319,8 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     test_sport_001: t('testSport'),
                     test_suv_001: t('testSuv'),
                     preview_coupe: t('previewCoupe'),
-                    audi_a3_new: t('realModels.audiA3'),
-                    bmw_x3_old: t('realModels.bmwX3'),
-                    honda_civic_type_r_new: t('realModels.civicTypeR'),
-                    hyundai_tucson_new: t('realModels.tucson'),
                   }}
                 />
-                <span className="studio-poster-badge">{t('launch.placeholderBadge')}</span>
                 <StudioSwitchSlot
                   labels={{
                     group: demo('panelsGroup'),

@@ -1,35 +1,33 @@
-# Handover — 3D model sourcing (17 Dec 2026, 02:55 EET)
+# Handover — 3D model sourcing (17 Dec 2026)
 
-Everything below was run from the agent sandbox. Nothing here is a proposal: these are the commands that worked.
+What follows is the sourcing pass that worked, written so the next person can repeat it. Nothing here is a proposal.
 
-## Where things live
+## Where the work lives
 
-- **Branch with the technique:** `feat/m2-3d-pipeline-notes`, PR #248 against `feat/vision-phase-a`, file `data/3d-sourcing/PIPELINE.md`.
-- **Catalogue of the 500-car global list (superseded, still useful for the "no free model" evidence):** PR #247, `data/3d-sourcing/catalogue.json`.
-- **Sandbox state (this box, survives sandbox restarts):** `/tmp/cars/` (search outputs, GLB downloads in `glb/`, `glb2/`, `glb3/`, `STATE.md`, `STATE2.md`, scripts `srch.mjs`, `gen.mjs`) and `/tmp/render/` (`page2.html`, `render2.mjs`, `studio.hdr`, `node_modules`, renders in `out/`).
-- **Vault secrets:** `tools vault write-file --name "Sketchfab API token" --key password --return-channel telegram --json` → `/home/sandbox/.vault/sketchfab-api-token-8b1d5d/password`. GitHub token: same call with `"GitHub fine-grained token (global-automotive-platform)"`. Read inside the command, never print.
+- **The technique:** `data/3d-sourcing/PIPELINE.md` (PR #248 against `feat/vision-phase-a`).
+- **The 500-car global list** (superseded as a plan, still the evidence for the "no free model" findings): `data/3d-sourcing/catalogue.json` (PR #247).
 
-## The four commands that do the work
+## The four steps
 
 1. **Search** (free + downloadable only):
-   `https://api.sketchfab.com/v3/search?type=models&q=<query>&downloadable=true&count=24&sort_by=-likeCount` with header `Authorization: Token $SKETCHFAB_TOKEN`.
+   `https://api.sketchfab.com/v3/search?type=models&q=<query>&downloadable=true&count=24&sort_by=-likeCount` with the API token in an `Authorization` header.
 2. **Size, for the size rule** (one call per candidate, 1.2 s apart):
    `GET /v3/models/<uid>/download` → JSON `{source,gltf,usdz,glb}`, each `{url,size}`. Use `glb.size` as the recorded file size.
 3. **Download** (sequential, `sleep 2`, backoff 20–45 s on 429, resumable state file, deadline-capped run):
-   `curl -o <uid>.glb "$(…/download | jq -r '.glb.url')"`. Six parallel workers produced 445 `429`s out of 458; sequential works.
+   fetch the signed `glb.url` for the model and write it to `<uid>.glb`. Six parallel workers produced 445 `429`s out of 458; sequential works.
 4. **Render** (1600×1000, Poly Haven `studio_small_09` HDRI, soft key + contact shadow, reflective floor):
-   `node /tmp/render/render2.mjs <file.glb> <outPrefix>` → `<prefix>_hero.jpg`, `_side.jpg`, `_inside.jpg`.
+   one call per model writes three JPEGs — `<prefix>_hero.jpg`, `_side.jpg`, `_inside.jpg`.
 
 ## Traps that cost real time
 
 - **Licence:** search results give `license.label`, and `license.slug` comes back **null**. Map labels: `CC0 Public Domain`, `CC Attribution`, `CC Attribution-ShareAlike` pass; anything with `NonCommercial` or `NoDerivs`, plus `Standard`/`Editorial`, fails. `faceCount` is not a quality signal.
 - **Untextured white shells are the norm on Sketchfab free models.** Many high-poly "cars" are geometry-only exports: they render pure white with the wheels detached and floating outside the arches. Before rendering, parse the GLB JSON chunk (offset 20) and check `images`/`materials`: zero images and no `baseColorTexture` means it will look like a clay shell. That check saves a download-and-render cycle per reject.
 - **Z-up models** render upside down. Rotate `-90°` about X when the bounding box is wider than it is long.
-- **Headless render gotchas:** the importmap must be relative (`./node_modules/…`) or nothing loads over `file://`; `--allow-file-access-from-files` is required; the interior shot needs its own light inside the cabin.
-- **`gen.mjs` must save after each generation**, not at the end: a killed shell otherwise loses every size fetched so far (this happened once).
+- **Headless render gotchas:** the import map must be relative (`./node_modules/…`) or nothing loads over `file://`; file access from files must be allowed for the browser; the interior shot needs its own light inside the cabin.
+- **Write the size results to a state file after each model**, not at the end: a killed shell otherwise loses every size fetched so far (this happened once).
 - **Interior check** from mesh/material names: grep `seat|dashboard|steering|interior|cabin|console`. Livery check: `livery|sponsor|decal|sticker|rally`.
 
-## Already passed (rendered, verified, sent)
+## Already passed (rendered, verified, delivered)
 
 | Car            | Generation       | Model                       | Licence  | Size    | Tris    | URL                                                           |
 | -------------- | ---------------- | --------------------------- | -------- | ------- | ------- | ------------------------------------------------------------- |
@@ -38,7 +36,7 @@ Everything below was run from the agent sandbox. Nothing here is a proposal: the
 | Kia Sportage   | QL (2016-2021)   | 2018 Kia Sportage           | CC BY    | 53.7 MB | 563,696 | https://sketchfab.com/models/8f794775950041d7a9ae867e40646a33 |
 | Kia Sportage   | NQ5 (2022-2026)  | Kia sportage GT line 2023   | CC BY    | 25.7 MB | 584,900 | https://sketchfab.com/models/fa9c34bf1bed4350a80759fe4fa54490 |
 
-Renders for all four are in `/downloads/3d/` and `/tmp/render/out/`.
+The renders for all four were delivered as files, one per car-generation.
 
 ## Failed so far, with the reason
 
@@ -51,7 +49,7 @@ Renders for all four are in `/downloads/3d/` and `/tmp/render/out/`.
 
 ## Open work
 
-1. Corolla E210, C180 W204 and W205, Logan L52 — then CGTrader and TurboSquid free sections for each (browser only; both are signed-in sessions, no API token; record the licence line from the model page before downloading).
+1. Corolla E210, C180 W204 and W205, Logan L52 — then the free sections of the commercial marketplaces for each, in a browser: record the licence line from the model page before downloading.
 2. Cars 6–10: Mercedes E200 W212/W213, MG 5 AP, Opel Astra J/K, Renault Megane III/IV, Kia Cerato YD/BD.
 3. Scale to the full 500 cars: the search+size stage is ~10 s per generation pair with one query set; budget 2–3 queries per generation, and never parallelise the download endpoint.
 

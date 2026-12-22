@@ -1,0 +1,113 @@
+import { INestApplication } from '@nestjs/common';
+import { Pool } from 'pg';
+import request from 'supertest';
+import { createApp, pool } from './helpers';
+
+/**
+ * The read-only parts catalogue, and the publication gate it stands on.
+ *
+ * Fixtures are created by this file, in the test database only, and removed in
+ * afterAll. They are chosen to make the three rules visible rather than to look
+ * like a catalogue: one published and unverified part, one verified but draft
+ * part, one published and verified part, and a brand whose only part is a draft.
+ */
+describe('parts', () => {
+  let app: INestApplication;
+  let db: Pool;
+  const ids = {
+    brand: '9a000000-0000-4000-8000-000000000001',
+    draftBrand: '9a000000-0000-4000-8000-000000000002',
+    category: '9a000000-0000-4000-8000-000000000003',
+    source: '9a000000-0000-4000-8000-000000000004',
+  };
+  const publishedUnverified = 'parts-fixture-published-unverified';
+  const verifiedDraft = 'parts-fixture-verified-draft';
+  const publishedVerified = 'parts-fixture-published-verified';
+  const draftOnlyBrandPart = 'parts-fixture-draft-only-brand';
+
+  beforeAll(async () => {
+    app = await createApp();
+    db = pool();
+    await db.query(
+      `INSERT INTO product_brands (id, name, slug) VALUES ($1,'Fixture Brand','fixture-brand'),
+              ($2,'Fixture Draft Brand','fixture-draft-brand')`,
+      [ids.brand, ids.draftBrand],
+    );
+    await db.query(
+      `INSERT INTO product_categories (id, code, name) VALUES ($1,'fixture-brake-drum','Fixture brake drums')`,
+      [ids.category],
+    );
+    await db.query(`INSERT INTO data_sources (id, name) VALUES ($1,'Fixture catalogue')`, [
+      ids.source,
+    ]);
+    await db.query(
+      `INSERT INTO products (product_brand_id, category_id, sku, name, slug, description, status,
+                             source_id, verification_status)
+       VALUES
+        ($1,$3,'FIX-1','Fixture published unverified','${publishedUnverified}','A drum.','published',$4,'unverified'),
+        ($1,$3,'FIX-2','Fixture verified draft','${verifiedDraft}','A drum.','draft',$4,'verified'),
+        ($1,$3,'FIX-3','Fixture published verified','${publishedVerified}','A drum.','published',$4,'verified'),
+        ($2,$3,'FIX-4','Fixture draft only brand','${draftOnlyBrandPart}','A drum.','draft',$4,'unverified')`,
+      [ids.brand, ids.draftBrand, ids.category, ids.source],
+    );
+  });
+
+  afterAll(async () => {
+    await db.query(`DELETE FROM products WHERE sku LIKE 'FIX-%'`);
+    await db.query(`DELETE FROM data_sources WHERE id = $1`, [ids.source]);
+    await db.query(`DELETE FROM product_categories WHERE id = $1`, [ids.category]);
+    await db.query(`DELETE FROM product_brands WHERE id = ANY($1::uuid[])`, [
+      [ids.brand, ids.draftBrand],
+    ]);
+    await db.end();
+    await app.close();
+  });
+
+  const get = (path: string) => request(app.getHttpServer()).get(path);
+
+  it('shows a published part that has not been verified, and says which it is', async () => {
+    const list = await get('/parts?brand=fixture-brand').expect(200);
+    const skus = list.body.items.map((item: { sku: string }) => item.sku);
+    expect(skus).toContain('FIX-1');
+    const row = list.body.items.find((item: { sku: string }) => item.sku === 'FIX-1');
+    expect(row.verificationStatus).toBe('unverified');
+    expect(row.sourceName).toBe('Fixture catalogue');
+    expect(row.sourceUrl).toBeUndefined();
+    expect(row.sourceFetchedAt).toBeUndefined();
+
+    const detail = await get(`/parts/${publishedUnverified}`).expect(200);
+    expect(detail.body.sku).toBe('FIX-1');
+    expect(detail.body.verificationStatus).toBe('unverified');
+  });
+
+  it('does not show a verified part that is still a draft, in the list or by direct request', async () => {
+    const list = await get('/parts?brand=fixture-brand').expect(200);
+    expect(list.body.items.map((item: { sku: string }) => item.sku)).not.toContain('FIX-2');
+
+    const draft = await get(`/parts/${verifiedDraft}`).expect(404);
+    const missing = await get('/parts/parts-fixture-no-such-part').expect(404);
+    // The same answer for both: a draft leaves no trace that it exists.
+    expect(draft.body).toEqual(missing.body);
+  });
+
+  it('does not let a filter or a count reveal a draft', async () => {
+    const brands = await get('/part-brands').expect(200);
+    const slugs = brands.body.map((brand: { slug: string }) => brand.slug);
+    expect(slugs).toContain('fixture-brand');
+    // This brand has exactly one part and it is a draft: it must not appear at all.
+    expect(slugs).not.toContain('fixture-draft-brand');
+
+    const categories = await get('/part-categories').expect(200);
+    const category = categories.body.find(
+      (item: { code: string }) => item.code === 'fixture-brake-drum',
+    );
+    // Two published parts in the category (FIX-1, FIX-3); the two drafts are not counted.
+    expect(category.parts).toBe(2);
+  });
+
+  it('answers an empty result as an empty result, not as an error', async () => {
+    const empty = await get('/parts?category=no-such-category').expect(200);
+    expect(empty.body.items).toEqual([]);
+    expect(empty.body.total).toBe(0);
+  });
+});

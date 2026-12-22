@@ -28,9 +28,14 @@ function trianglesOf(json) {
     for (const primitive of mesh.primitives ?? []) {
       const mode = primitive.mode ?? 4;
       if (mode !== 4) continue;
-      const count = primitive.indices
-        ? (accessors[primitive.indices]?.count ?? 0)
-        : (accessors[primitive.attributes?.POSITION]?.count ?? 0);
+      /* `primitive.indices` is an accessor *index*, and the first accessor in a file is 0.
+         A truthiness test reads that 0 as "no indices" and falls back to the vertex count,
+         which undercounts the mesh: a 38,400-index body counts as 6,402 triangles instead
+         of 12,800. Test for the field, not for a truthy value. */
+      const count =
+        primitive.indices !== undefined
+          ? (accessors[primitive.indices]?.count ?? 0)
+          : (accessors[primitive.attributes?.POSITION]?.count ?? 0);
       triangles += Math.floor(count / 3);
     }
   }

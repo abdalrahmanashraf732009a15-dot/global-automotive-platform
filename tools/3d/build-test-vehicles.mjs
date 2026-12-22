@@ -71,6 +71,31 @@ function loft(stations, steps, n) {
   return { positions, indices };
 }
 
+/**
+ * More stations along the length, so the shell carries the panel curvature a catalogue card
+ * shows instead of reading as a slab between eight rings. Linear between the authored
+ * stations: the profile the spec describes is not changed, it is only sampled finer.
+ */
+function resample(stations, count) {
+  const out = [];
+  const last = stations.length - 1;
+  for (let i = 0; i < count; i++) {
+    const t = (i / (count - 1)) * last;
+    const i0 = Math.min(Math.floor(t), last);
+    const i1 = Math.min(i0 + 1, last);
+    const f = t - i0;
+    const a = stations[i0];
+    const b = stations[i1];
+    out.push({
+      z: a.z + (b.z - a.z) * f,
+      halfWidth: a.halfWidth + (b.halfWidth - a.halfWidth) * f,
+      yBottom: a.yBottom + (b.yBottom - a.yBottom) * f,
+      yTop: a.yTop + (b.yTop - a.yTop) * f,
+    });
+  }
+  return out;
+}
+
 function cylinder(radius, halfLength, segments, axis = 'x') {
   const positions = [];
   const indices = [];
@@ -272,9 +297,9 @@ const SPECS = {
 };
 
 const DETAIL = {
-  high: { ringSteps: 40, n: 4, wheelSegments: 28 },
-  medium: { ringSteps: 20, n: 4, wheelSegments: 18 },
-  low: { ringSteps: 10, n: 3, wheelSegments: 10 },
+  high: { ringSteps: 160, n: 4, wheelSegments: 72, stations: 40, cabinStations: 24 },
+  medium: { ringSteps: 48, n: 4, wheelSegments: 28, stations: 16, cabinStations: 10 },
+  low: { ringSteps: 28, n: 4, wheelSegments: 20, stations: 14, cabinStations: 8 },
 };
 
 function mesh(doc, buffer, name, geometry, material) {
@@ -327,13 +352,29 @@ async function buildVehicle(id, spec, detailKey) {
   scene.addChild(
     doc
       .createNode('body')
-      .setMesh(mesh(doc, buffer, 'body', loft(spec.body, detail.ringSteps, detail.n), bodyMat)),
+      .setMesh(
+        mesh(
+          doc,
+          buffer,
+          'body',
+          loft(resample(spec.body, detail.stations), detail.ringSteps, detail.n),
+          bodyMat,
+        ),
+      ),
   );
   // greenhouse
   scene.addChild(
     doc
       .createNode('glass')
-      .setMesh(mesh(doc, buffer, 'glass', loft(spec.cabin, detail.ringSteps, detail.n), glassMat)),
+      .setMesh(
+        mesh(
+          doc,
+          buffer,
+          'glass',
+          loft(resample(spec.cabin, detail.cabinStations), detail.ringSteps, detail.n),
+          glassMat,
+        ),
+      ),
   );
   // lamps
   const lampBox = ([x, y, z, w, h, d]) => box(w, h, d, [x, y, z]);

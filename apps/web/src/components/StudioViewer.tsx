@@ -796,6 +796,12 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     };
   }, [model, effLod, rendererReady, glEpoch]);
 
+  /* The page's heading names the model on the stage: announce every switch, including the
+     first, so a chip that starts on the poster's model follows the viewer once it mounts. */
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent('gap:model', { detail: { model } }));
+  }, [model]);
+
   // ---------- paint ----------
   useEffect(() => {
     const p = PAINTS[paint];

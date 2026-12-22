@@ -24,7 +24,7 @@ import sys
 
 import bpy
 import bmesh
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 LENGTH, WIDTH, HEIGHT = 4.5, 1.9, 1.35
 WHEEL_R, WHEEL_W = 0.34, 0.22
@@ -44,7 +44,11 @@ def ring_points(st, steps=40):
     for i in range(q):  # right flank, floor to shoulder
         t = i / q
         pts.append((w + (wb - w) * t**0.65, y0 + (y1 - y0) * t, z))
-    for i in range(q):  # shoulder to roof edge
+    # a tight pair at the beltline: the surface turns there instead of blending through,
+    # which is what reads as a shoulder crease without a subdivision surface
+    for d in (0.0, 0.045):
+        pts.append((wb + (wr - wb) * (d / max(1e-6, y2 - y1)), y1 + d, z))
+    for i in range(1, q):  # shoulder to roof edge
         t = i / q
         pts.append((wb + (wr - wb) * t, y1 + (y2 - y1) * t, z))
     for i in range(q):  # roof, right to left
@@ -98,6 +102,50 @@ def loft(name, stations, steps=40):
     return ob
 
 
+def mark_creases(ob, angle_deg=30.0):
+    """Edges the surface turns sharply at become sharp edges, so the export keeps a hard
+    line there instead of smoothing it away. No subdivision surface is used, so there is
+    nothing for support loops to hold: the marked edges are the crease."""
+    bm = bmesh.new()
+    bm.from_mesh(ob.data)
+    sharp = 0
+    for e in bm.edges:
+        if len(e.link_faces) == 2 and e.calc_face_angle(0.0) > math.radians(angle_deg):
+            e.smooth = False
+            sharp += 1
+    bm.to_mesh(ob.data)
+    bm.free()
+    return sharp
+
+
+def paint_glass(body, stations, steps, kind):
+    """The band between the shoulder line and the roof edge is the greenhouse: one material
+    change on the same loft, not extra geometry.
+
+    Assigned by ring index right after the loft is built, before the arch boolean runs:
+    the boolean rewrites the face order, so the same index range applied afterwards landed
+    on the nose and scattered glass there. By index the band's edges follow ring lines and
+    come out straight instead of stepped."""
+    body.data.materials.append(get_mat("glass", (0.012, 0.016, 0.022), 0.0, 0.06))
+    q = steps // 5
+    n = len(ring_points(stations[0], steps))
+    zmin, zmax = (-1.28, 0.92) if kind == "coupe" else (-1.42, 1.02)
+    cabin = [i for i, st in enumerate(stations) if zmin <= st["z"] <= zmax]
+    if not cabin:
+        return 0
+    lo, hi = min(cabin), max(cabin)
+    bands = [(q, 2 * q - 1), (3 * q, 4 * q - 1)]
+    painted = 0
+    for i in range(lo, hi):
+        for j0, j1 in bands:
+            for j in range(j0, j1 + 1):
+                idx = i * n + j
+                if idx < len(body.data.polygons):
+                    body.data.polygons[idx].material_index = 1
+                    painted += 1
+    return painted
+
+
 def cut_arch(body, centre_y, centre_z, depth):
     """A cylinder on the X axis, centred on the wheel, cut with the exact solver."""
     bpy.ops.mesh.primitive_cylinder_add(
@@ -114,20 +162,49 @@ def cut_arch(body, centre_y, centre_z, depth):
     bpy.data.objects.remove(cutter, do_unlink=True)
 
 
+def mat(name, colour, metallic, rough):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    bsdf = m.node_tree.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (*colour, 1.0)
+    bsdf.inputs["Metallic"].default_value = metallic
+    bsdf.inputs["Roughness"].default_value = rough
+    return m
+
+
+def get_mat(name, colour, metallic, rough):
+    """Materials live in the scene: wipe() removes them between LOD builds, so look them
+    up every time instead of holding a reference."""
+    m = bpy.data.materials.get(name)
+    if m is None:
+        m = mat(name, colour, metallic, rough)
+    return m
+
+
+STATIONS = 140   # stations along the length
+RING = 96        # segments around each station
+
+
 def make_wheel(name):
+    TIRE = get_mat("tire", (0.03, 0.03, 0.035), 0.0, 0.85)
+    RIM = get_mat("rim", (0.72, 0.73, 0.75), 0.9, 0.3)
     """One wheel, built at the origin around a single X axis."""
     parts = []
     bpy.ops.mesh.primitive_torus_add(
         major_radius=WHEEL_R - WHEEL_W / 2, minor_radius=WHEEL_W / 2,
-        major_segments=40, minor_segments=14, location=(0, 0, 0),
+        major_segments=44, minor_segments=16, location=(0, 0, 0),
         rotation=(0, math.pi / 2, 0),
     )
-    parts.append(bpy.context.object)
+    tyre = bpy.context.object
+    tyre.data.materials.append(TIRE)
+    parts.append(tyre)
     bpy.ops.mesh.primitive_cylinder_add(
-        vertices=40, radius=WHEEL_R * 0.66, depth=WHEEL_W * 0.7,
+        vertices=44, radius=WHEEL_R * 0.66, depth=WHEEL_W * 0.7,
         location=(0, 0, 0), rotation=(0, math.pi / 2, 0),
     )
-    parts.append(bpy.context.object)
+    rim = bpy.context.object
+    rim.data.materials.append(RIM)
+    parts.append(rim)
     for i in range(5):
         a = (i / 5) * math.tau
         bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0, 0))
@@ -136,6 +213,7 @@ def make_wheel(name):
         spoke.rotation_euler = (a, 0, 0)
         spoke.location = (0, math.cos(a) * WHEEL_R * 0.34, math.sin(a) * WHEEL_R * 0.34)
         bpy.ops.object.transform_apply(scale=True, rotation=True)
+        spoke.data.materials.append(RIM)
         parts.append(spoke)
     bpy.ops.object.select_all(action="DESELECT")
     for p in parts:
@@ -145,6 +223,7 @@ def make_wheel(name):
     wheel = bpy.context.object
     wheel.name = name
     bpy.ops.object.shade_smooth()
+    mark_creases(wheel, 45.0)
     return wheel
 
 
@@ -176,13 +255,18 @@ def stations_for(kind):
 
 def build(kind="coupe"):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    stations = resample(stations_for(kind), 40)
-    body = loft("body", stations, steps=40)
+    stations = resample(stations_for(kind), STATIONS)
+    body = loft("body", stations, steps=RING)
+    body.data.materials.append(get_mat("body", (0.62, 0.06, 0.08), 0.2, 0.35))
+    glass_faces = paint_glass(body, stations, RING, kind)
 
     front_z, rear_z = (1.42, -1.42) if kind == "coupe" else (1.50, -1.50)
     wheel_y = WHEEL_R if kind == "coupe" else 0.42
     for z in (front_z, rear_z):
         cut_arch(body, wheel_y, z, depth=WIDTH * 1.3)
+
+    creases = mark_creases(body, 45.0)
+    print(f"GLASS faces={glass_faces} creases={creases}")
 
     wheel = make_wheel("wheel")
     wheels = []
@@ -191,24 +275,28 @@ def build(kind="coupe"):
         ("wheel_rl", -0.80, rear_z), ("wheel_rr", 0.80, rear_z),
     ):
         copy = wheel.copy()
-        copy.data = wheel.data
+        copy.data = wheel.data.copy()
         copy.name = name
         copy.location = (x, wheel_y, z)
         bpy.context.collection.objects.link(copy)
         wheels.append(copy)
     bpy.data.objects.remove(wheel, do_unlink=True)
 
-    bpy.ops.object.select_all(action="DESELECT")
+    # The wheels stay separate nodes: the studio finds wheels by node name and spins
+    # them, and a single joined mesh makes that impossible.
+    body.name = f"{kind}_preview"
+    # authored with Y up and Z along the length; glTF wants Y up, Z forward, so every
+    # part turns together. A wheel's origin sits at its own hub, so its LOCATION has to
+    # turn about the same axis or it stays where the un-rotated body used to be.
+    rot = Matrix.Rotation(math.radians(90), 4, "X")
     for o in [body] + wheels:
+        o.location = rot @ o.location
+        bpy.ops.object.select_all(action="DESELECT")
         o.select_set(True)
-    bpy.context.view_layer.objects.active = body
-    bpy.ops.object.join()
-    car = bpy.context.object
-    car.name = f"{kind}_preview"
-    # authored in glTF's frame (Y up, Z forward); Blender's world is Z up
-    car.rotation_euler = (math.radians(90), 0, 0)
-    bpy.ops.object.transform_apply(rotation=True)
-    return car
+        bpy.context.view_layer.objects.active = o
+        o.rotation_euler = (math.radians(90), 0, 0)
+        bpy.ops.object.transform_apply(rotation=True)
+    return [body] + wheels
 
 
 def decimate(ob, target):
@@ -222,13 +310,19 @@ def decimate(ob, target):
     return sum(len(p.vertices) - 2 for p in ob.data.polygons)
 
 
-def export(car, out_dir, kind, target):
+def export(parts, out_dir, kind, target):
     os.makedirs(out_dir, exist_ok=True)
-    tris = decimate(car, target)
+    # The body takes the budget minus a fixed share per wheel, so the wheels survive
+    # decimation at a round enough shape to still read as wheels.
+    wheel_target = min(2500, target // 22)
+    tris = 0
+    for i, o in enumerate(parts):
+        tris += decimate(o, wheel_target if i else target - wheel_target * (len(parts) - 1))
     path = os.path.join(out_dir, f"{kind}.{target}.glb")
     bpy.ops.object.select_all(action="DESELECT")
-    car.select_set(True)
-    bpy.context.view_layer.objects.active = car
+    for o in parts:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = parts[0]
     bpy.ops.export_scene.gltf(
         filepath=path, export_format="GLB", use_selection=True,
         export_apply=True, export_yup=True,
@@ -282,10 +376,13 @@ def main():
     ap.add_argument("--views", action="store_true")
     a = ap.parse_args(argv)
     car = build(a.kind)
-    for target in (120000, 40000, 7000):
+    targets = (30000, 14000, 7000)
+    for i, target in enumerate(targets):
         path, tris, size = export(car, a.out, a.kind, target)
         print(f"EXPORT {path} tris={tris} bytes={size}")
-        car = build(a.kind)
+        if i < len(targets) - 1:
+            car = build(a.kind)
+    # after the last export the scene holds the LOW model: render what the studio loads
     if a.views:
         render_views(car, a.out, a.kind)
 

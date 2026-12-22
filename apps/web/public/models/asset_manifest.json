@@ -354,36 +354,57 @@
         {
           "level": 0,
           "file": "preview_coupe.high.glb",
-          "bytes": 224444,
-          "triangles": 8622,
-          "primitives": 1,
+          "bytes": 753720,
+          "triangles": 29996,
+          "primitives": 10,
           "nodes": [
             {
               "name": "coupe_preview",
               "role": "other"
+            },
+            {
+              "name": "wheel_fl",
+              "role": "wheel"
+            },
+            {
+              "name": "wheel_fr",
+              "role": "wheel"
+            },
+            {
+              "name": "wheel_rl",
+              "role": "wheel"
+            },
+            {
+              "name": "wheel_rr",
+              "role": "wheel"
             }
           ],
           "bounds": {
             "min": [
-              -0.95,
+              -1.14,
               0,
               -2.15
             ],
             "max": [
-              0.95,
-              1.258,
+              1.14,
+              1.259,
               2.15
             ],
             "size": [
-              1.9,
-              1.258,
+              2.28,
+              1.259,
               4.3
             ]
           },
           "anchors": {
+            "wheel_wheel": [
+              0,
+              0.34,
+              0
+            ],
             "focus": [
               0,
-              0.629,
+              0.63,
               0
             ]
           }
@@ -391,36 +412,57 @@
         {
           "level": 1,
           "file": "preview_coupe.medium.glb",
-          "bytes": 224444,
-          "triangles": 8622,
-          "primitives": 1,
+          "bytes": 368328,
+          "triangles": 14000,
+          "primitives": 10,
           "nodes": [
             {
               "name": "coupe_preview",
               "role": "other"
+            },
+            {
+              "name": "wheel_fl",
+              "role": "wheel"
+            },
+            {
+              "name": "wheel_fr",
+              "role": "wheel"
+            },
+            {
+              "name": "wheel_rl",
+              "role": "wheel"
+            },
+            {
+              "name": "wheel_rr",
+              "role": "wheel"
             }
           ],
           "bounds": {
             "min": [
-              -0.95,
+              -1.14,
               0,
               -2.15
             ],
             "max": [
-              0.95,
-              1.258,
+              1.14,
+              1.259,
               2.15
             ],
             "size": [
-              1.9,
-              1.258,
+              2.28,
+              1.26,
               4.3
             ]
           },
           "anchors": {
+            "wheel_wheel": [
+              0,
+              0.34,
+              0
+            ],
             "focus": [
               0,
-              0.629,
+              0.63,
               0
             ]
           }
@@ -428,36 +470,57 @@
         {
           "level": 2,
           "file": "preview_coupe.low.glb",
-          "bytes": 185496,
-          "triangles": 7000,
-          "primitives": 1,
+          "bytes": 191940,
+          "triangles": 6972,
+          "primitives": 10,
           "nodes": [
             {
               "name": "coupe_preview",
               "role": "other"
+            },
+            {
+              "name": "wheel_fl",
+              "role": "wheel"
+            },
+            {
+              "name": "wheel_fr",
+              "role": "wheel"
+            },
+            {
+              "name": "wheel_rl",
+              "role": "wheel"
+            },
+            {
+              "name": "wheel_rr",
+              "role": "wheel"
             }
           ],
           "bounds": {
             "min": [
-              -0.95,
-              0,
+              -1.141,
+              -0.003,
               -2.15
             ],
             "max": [
-              0.95,
-              1.258,
+              1.136,
+              1.259,
               2.15
             ],
             "size": [
-              1.9,
-              1.258,
+              2.277,
+              1.263,
               4.3
             ]
           },
           "anchors": {
+            "wheel_wheel": [
+              -0.002,
+              0.339,
+              0
+            ],
             "focus": [
-              0,
-              0.629,
+              -0.002,
+              0.628,
               0
             ]
           }

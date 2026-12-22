@@ -8,6 +8,7 @@ import { ASSET_STUDIO_STAGE, ASSET_STUDIO_WHEELS, isDisplayed } from '@/lib/imag
 import { displayState } from '@/lib/image-display-db';
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioShell, { StudioSwitchSlot } from '@/components/StudioShell';
+import StudioModelChip from '@/components/StudioModelChip';
 import StudioStage from '@/components/StudioStage';
 import { StageFullscreen } from '@/components/StageFullscreen';
 import Link from 'next/link';
@@ -288,9 +289,21 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 <Link className="studio-back" href={`/${locale}/cars`}>
                   {t('stage.back')}
                 </Link>
-                <span className="studio-chip">
-                  {demo('modelName')} · {demo('configurator')}
-                </span>
+                {/* The heading names the model that is on the stage, not a catalogue
+                    entry: the preview poster below is not a production car, and printing
+                    a catalogue name over it is the mismatch the review caught. */}
+                <StudioModelChip
+                  initial="preview_coupe"
+                  suffix={demo('configurator')}
+                  labels={{
+                    coupe: t('coupe'),
+                    suv: t('suv'),
+                    test_sport_001: t('testSport'),
+                    test_suv_001: t('testSuv'),
+                    preview_coupe: t('previewCoupe'),
+                  }}
+                />
+                <span className="studio-poster-badge">{t('launch.placeholderBadge')}</span>
                 <StudioSwitchSlot
                   labels={{
                     group: demo('panelsGroup'),
@@ -398,9 +411,14 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   }}
                   still={
                     stageShown ? (
+                      /* Rendered from preview_coupe.high.glb by tools/3d/render-poster.py:
+                         the still is the same asset the viewer loads, not an unrelated
+                         picture of a car. It is a preview, so the badge above it says so. */
                       <img
-                        src="/models/stage-hero-840.webp"
-                        alt={t('launch.posterAlt')}
+                        src="/models/preview-coupe-840.webp"
+                        srcSet="/models/preview-coupe-840.webp 840w, /models/preview-coupe.webp 2000w"
+                        sizes="(max-width: 900px) 100vw, 840px"
+                        alt={t('launch.previewPosterAlt')}
                         width={840}
                         height={630}
                         loading="eager"

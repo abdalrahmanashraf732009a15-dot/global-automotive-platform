@@ -1164,44 +1164,25 @@
           {
             "title": "Dealer signs in",
             "body": "A dealer arrives from the directory page or a direct link and signs in with the account VISION issued after checking the business.",
-            "fields": [
-              "Dealer email",
-              "Password"
-            ],
+            "fields": ["Dealer email", "Password"],
             "foot": "No self-serve sign-up: accounts are issued after verification."
           },
           {
             "title": "Dealer profile",
             "body": "The dealer completes the record the public directory will show, so a visitor sees one row that matches what the dealer entered.",
-            "fields": [
-              "Dealership name",
-              "Brands carried",
-              "Cities served",
-              "Phone",
-              "Address"
-            ],
+            "fields": ["Dealership name", "Brands carried", "Cities served", "Phone", "Address"],
             "foot": "Edits appear in the directory after review."
           },
           {
             "title": "List a product",
             "body": "The dealer lists a car against the catalogue's own models, with the price and availability a buyer needs to act on.",
-            "fields": [
-              "Model",
-              "Trim and year",
-              "Price",
-              "Availability",
-              "Photos"
-            ],
+            "fields": ["Model", "Trim and year", "Price", "Availability", "Photos"],
             "foot": "A listing goes live once it is approved and the model matches."
           },
           {
             "title": "What the dealer sees",
             "body": "The dealer's own view: what is live, what is waiting for review, and the enquiries a buyer has sent.",
-            "fields": [
-              "Live listings",
-              "Waiting for review",
-              "Enquiries"
-            ],
+            "fields": ["Live listings", "Waiting for review", "Enquiries"],
             "foot": "Only the dealer's own listings and enquiries, nothing else."
           }
         ]
@@ -1256,13 +1237,7 @@
       "groups": [
         {
           "title": "Sections",
-          "items": [
-            "Profile",
-            "Security",
-            "Preferences",
-            "Notifications",
-            "Privacy"
-          ]
+          "items": ["Profile", "Security", "Preferences", "Notifications", "Privacy"]
         }
       ],
       "state": {
@@ -1538,20 +1513,9 @@
     "saveBuild": "Save Build to My Garage",
     "findWorkshop": "Find Workshop & Order Parts",
     "customTitle": "Customization Studio",
-    "tabs": [
-      "Exterior",
-      "Wheels",
-      "Aero Kit",
-      "Interior",
-      "Performance"
-    ],
+    "tabs": ["Exterior", "Wheels", "Aero Kit", "Interior", "Performance"],
     "paintTitle": "Exterior Paint & Finish",
-    "finishes": [
-      "Matte",
-      "Metallic",
-      "Gloss",
-      "Carbon Wrap"
-    ],
+    "finishes": ["Matte", "Metallic", "Gloss", "Carbon Wrap"],
     "colours": [
       {
         "name": "Electric Blue",
@@ -1646,20 +1610,8 @@
     ],
     "configurator": "3D Real-time Configurator",
     "stageNote": "360° Interactive View",
-    "views": [
-      "Front",
-      "3/4 View",
-      "Side",
-      "Rear",
-      "Top",
-      "Interior",
-      "X-Ray"
-    ],
-    "modes": [
-      "Studio",
-      "Night",
-      "Track"
-    ],
+    "views": ["Front", "3/4 View", "Side", "Rear", "Top", "Interior", "X-Ray"],
+    "modes": ["Studio", "Night", "Track"],
     "modelName": "Aero-GT EV",
     "panelsGroup": "Stage panels",
     "panelBuild": "Build",
@@ -1785,6 +1737,7 @@
     "image": "Part image",
     "noImage": "No image for this part.",
     "sku": "Part number",
-    "source": "Source"
+    "source": "Source",
+    "descriptionFromSource": "Text from the source (English)"
   }
 }

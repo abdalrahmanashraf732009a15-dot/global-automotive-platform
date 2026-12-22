@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
+import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { getPart } from '@/lib/api';
 
 export const revalidate = 60;
@@ -51,7 +52,9 @@ export default async function PartPage({
     <PageShell>
       <article>
         <h1>{part.name}</h1>
-        {part.verificationStatus === 'unverified' ? <p role="note">{t('notVerified')}</p> : null}
+        {part.verificationStatus === 'unverified' ? (
+          <PartStatusBadge label={t('notVerified')} />
+        ) : null}
 
         <div aria-label={t('image')}>{part.hasImage ? null : <p>{t('noImage')}</p>}</div>
 
@@ -72,10 +75,16 @@ export default async function PartPage({
           ) : null}
         </dl>
 
+        {/* The description is the source's own English text, so it is shown as a
+            quotation with the source named above it rather than as this page's own
+            words. Nothing is translated here and nothing is stored twice. */}
         {part.description ? (
-          <p className="parts-description" dir="auto">
-            {part.description}
-          </p>
+          <figure className="parts-quote">
+            <figcaption>{t('descriptionFromSource')}</figcaption>
+            <blockquote dir="auto">
+              <p className="parts-description">{part.description}</p>
+            </blockquote>
+          </figure>
         ) : null}
       </article>
     </PageShell>

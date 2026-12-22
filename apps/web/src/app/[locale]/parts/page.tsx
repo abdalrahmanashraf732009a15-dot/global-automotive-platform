@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 import PageShell from '@/components/PageShell';
+import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { StateBlock } from '@/components/StateBlock';
 import { listPartBrands, listPartCategories, listParts } from '@/lib/api';
 
@@ -115,7 +116,7 @@ export default async function PartsPage({
                 {part.brandName} · {part.categoryName} · {part.sku}
               </p>
               {part.verificationStatus === 'unverified' ? (
-                <p className="parts-status">{t('notVerified')}</p>
+                <PartStatusBadge label={t('notVerified')} />
               ) : null}
             </li>
           ))}

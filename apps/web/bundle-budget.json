@@ -20,6 +20,8 @@
     "/[locale]/garage": 106,
     "/[locale]/login": 117,
     "/[locale]/markets": 107,
+    "/[locale]/parts": 106,
+    "/[locale]/parts/[slug]": 103,
     "/[locale]/privacy": 103,
     "/[locale]/search": 120,
     "/[locale]/services": 106,
@@ -37,6 +39,7 @@
     "/api/auth/logout": 103,
     "/api/builds/[...path]": 103,
     "/api/contact": 103,
+    "/api/parts/[...path]": 103,
     "/api/studio/[...path]": 103,
     "/icon.svg": 0,
     "/robots.txt": 103

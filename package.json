@@ -22,7 +22,7 @@
     "db:import:catalogue": "node packages/db/scripts/import-cars-pass.mjs",
     "test:db": "pnpm --filter @gap/db test:constraints",
     "db:rollback:test": "pnpm --filter @gap/db test:rollback",
-    "test": "pnpm -r --if-present test && pnpm test:ingestion && pnpm test:images && pnpm test:company && pnpm test:backup && pnpm test:translation && pnpm test:parts && pnpm test:centers",
+    "test": "pnpm -r --if-present test && pnpm test:ingestion && pnpm test:images && pnpm test:company && pnpm test:backup && pnpm test:translation && pnpm test:parts && pnpm test:a11y && pnpm test:centers",
     "build": "pnpm -r --if-present build",
     "build:real-device": "node tools/real-device/build.mjs",
     "dev": "pnpm -r --parallel --if-present dev",
@@ -62,7 +62,8 @@
     "test:centers": "pnpm --filter @gap/db exec node --import tsx --test ../../scripts/service-centers/tests/*.test.ts",
     "test:models": "node --test scripts/models/gate.test.mjs",
     "validate:models": "node scripts/models/validate-catalogue.mjs",
-    "models:batch": "node scripts/models/run-batch.mjs"
+    "models:batch": "node scripts/models/run-batch.mjs",
+    "test:a11y": "node --import tsx --test scripts/a11y/tests/*.test.ts"
   },
   "devDependencies": {
     "@commitlint/cli": "^19.6.0",

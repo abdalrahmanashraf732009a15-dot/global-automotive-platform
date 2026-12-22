@@ -2620,6 +2620,165 @@
         ]
       }
     },
+    "/api/v1/part-brands": {
+      "get": {
+        "operationId": "PartBrandsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartBrandOption"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/api/v1/part-categories": {
+      "get": {
+        "operationId": "PartCategoriesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartCategoryOption"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/api/v1/parts": {
+      "get": {
+        "operationId": "PartsController_list",
+        "parameters": [
+          {
+            "name": "brand",
+            "required": false,
+            "in": "query",
+            "description": "Brand slug, for example \"ate\"",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "Category code, for example \"brake-drum\"",
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "default": 24,
+              "type": "number"
+            }
+          },
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/api/v1/parts/{slug}": {
+      "get": {
+        "operationId": "PartsController_one",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
+        ]
+      }
+    },
     "/api/v1/push/preferences": {
       "get": {
         "operationId": "PushController_preferences",
@@ -5630,6 +5789,194 @@
           "notes",
           "recordedBy",
           "createdAt"
+        ]
+      },
+      "PartBrandOption": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "number",
+            "description": "How many published parts carry this brand."
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "parts"
+        ]
+      },
+      "PartCategoryOption": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "number",
+            "description": "How many published parts sit in this category."
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "parts"
+        ]
+      },
+      "PartDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string",
+            "example": "ATE-03.0137-0150.2"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "brandName": {
+            "type": "string"
+          },
+          "brandSlug": {
+            "type": "string"
+          },
+          "categoryName": {
+            "type": "string"
+          },
+          "categoryCode": {
+            "type": "string"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "example": "unverified",
+            "description": "The row's verification state. It is not the publication state: a published row can be unverified, and the page says so in its own words."
+          },
+          "sourceName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of the document the row was read from. Never its URL."
+          },
+          "hasImage": {
+            "type": "boolean",
+            "description": "Whether a published image exists. False means the page draws a placeholder."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sku",
+          "name",
+          "slug",
+          "brandName",
+          "brandSlug",
+          "categoryName",
+          "categoryCode",
+          "verificationStatus",
+          "hasImage"
+        ]
+      },
+      "PartList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartSummary"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "take": {
+            "type": "number"
+          },
+          "skip": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "take",
+          "skip"
+        ]
+      },
+      "PartSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string",
+            "example": "ATE-03.0137-0150.2"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "brandName": {
+            "type": "string"
+          },
+          "brandSlug": {
+            "type": "string"
+          },
+          "categoryName": {
+            "type": "string"
+          },
+          "categoryCode": {
+            "type": "string"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "example": "unverified",
+            "description": "The row's verification state. It is not the publication state: a published row can be unverified, and the page says so in its own words."
+          },
+          "sourceName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of the document the row was read from. Never its URL."
+          },
+          "hasImage": {
+            "type": "boolean",
+            "description": "Whether a published image exists. False means the page draws a placeholder."
+          }
+        },
+        "required": [
+          "id",
+          "sku",
+          "name",
+          "slug",
+          "brandName",
+          "brandSlug",
+          "categoryName",
+          "categoryCode",
+          "verificationStatus",
+          "hasImage"
         ]
       },
       "PushSubscriptionKeysDto": {

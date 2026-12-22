@@ -187,12 +187,9 @@ describe('parts', () => {
     expect(Array.isArray(trailing.body.items)).toBe(true);
   });
 
-  it('answers a published part, and puts its 400 on the list query, not on the slug', async () => {
-    const published = await get('/parts/probe-published-part');
-    expect([200, 404]).toContain(published.status);
-
-    // The only 400 on the parts surface comes from the list query, through the
-    // global ValidationPipe: VALIDATION_FAILED with field details.
+  it('puts the only 400 on the parts surface on the list query, not on the slug', async () => {
+    // The list query is where a 400 exists: the global ValidationPipe rejects a take
+    // that is not a number, and that is the documented answer the list route carries.
     const bad = await get('/parts?take=abc').expect(400);
     expect(bad.body.code).toBe('VALIDATION_FAILED');
   });

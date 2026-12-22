@@ -21,12 +21,12 @@ describe('parts', () => {
     source: '9a000000-0000-4000-8000-000000000004',
     fixtureSource: '9a000000-0000-4000-8000-000000000005',
   };
-  /* The approved catalogue this file cites, and a source row that names itself as a
+  /* The registered source this file cites, and a source row that names itself as a
      fixture. `data_sources.url` is NOT NULL and UNIQUE (0010), so both rows carry a
      real URL rather than the constraint being relaxed for a test. */
-  const ATE_SOURCE_NAME = 'ATE drum brakes catalogue 2026';
+  const ATE_SOURCE_NAME = 'NGK Spark Plug & Glow Plug Catalogue 2026-2027 (Niterra)';
   const ATE_SOURCE_URL =
-    'https://www.ate-brakes.com/media/6559/catalogue-ate-drum-brakes-trommelbremsen-2026.pdf';
+    'https://www.ngkntk.com/fileadmin/general_content_all_countries/catalogues/2026/ngk_catalogue_sparkplugglowplug_2026-2027_en.pdf';
   const FIXTURE_SOURCE_NAME = 'Fixture preview catalogue';
   const FIXTURE_SOURCE_URL = 'https://fixture.test/preview-catalogue';
   const publishedUnverified = 'parts-fixture-published-unverified';

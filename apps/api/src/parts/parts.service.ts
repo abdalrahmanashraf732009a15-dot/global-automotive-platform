@@ -20,8 +20,9 @@ import {
  * the list would not show.
  *
  * The source name is the one field that is not passed through as stored: it goes
- * through `publicSourceName`, which shows a name only when the row cites an
- * approved catalogue and never when the name says it is a fixture or a preview.
+ * through `publicSourceName`, which shows a name only when it is a source
+ * registered for import, and never when the name says it is a fixture or a
+ * preview.
  *
  * Verification is deliberately not part of the gate. `products.verification_status`
  * is a different column with a different meaning, and a published row that has not
@@ -41,7 +42,6 @@ const SUMMARY_COLUMNS = `
   c.name AS category_name,
   c.code AS category_code,
   s.name AS source_name,
-  s.url AS source_url,
   EXISTS (
     SELECT 1 FROM product_images i
      WHERE i.product_id = p.id AND i.status = 'published'
@@ -64,7 +64,6 @@ interface Row {
   category_name: string;
   category_code: string;
   source_name: string | null;
-  source_url: string | null;
   has_image: boolean;
   description?: string | null;
   total_count?: string;
@@ -80,7 +79,7 @@ const toSummary = (row: Row): PartSummary => ({
   categoryName: row.category_name,
   categoryCode: row.category_code,
   verificationStatus: row.verification_status,
-  sourceName: publicSourceName(row.source_name, row.source_url),
+  sourceName: publicSourceName(row.source_name),
   hasImage: row.has_image,
 });
 

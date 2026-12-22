@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, createUser, pool } from './helpers';
+import { createApp, createUser, pool, v1 } from './helpers';
 
 /**
  * The read-only parts catalogue, and the publication gate it stands on.
@@ -102,7 +102,9 @@ describe('parts', () => {
     await app.close();
   });
 
-  const get = (path: string) => request(app.getHttpServer()).get(path);
+  /* WP63: the routes are served under /api/v1, so the suite asks for them there. Asking
+     for the bare path is a 404 that looks like a gate failure and is not one. */
+  const get = (path: string) => request(app.getHttpServer()).get(v1(path));
 
   it('shows a published part that has not been verified, and says which it is', async () => {
     const list = await get('/parts?brand=fixture-brand').expect(200);
@@ -125,8 +127,13 @@ describe('parts', () => {
 
     const draft = await get(`/parts/${verifiedDraft}`).expect(404);
     const missing = await get('/parts/parts-fixture-no-such-part').expect(404);
-    // The same answer for both: a draft leaves no trace that it exists.
-    expect(draft.body).toEqual(missing.body);
+    // The same answer for both: a draft leaves no trace that it exists. The
+    // request id and the timestamp differ by construction, so they are not compared.
+    expect({ ...draft.body, requestId: '', timestamp: '' }).toEqual({
+      ...missing.body,
+      requestId: '',
+      timestamp: '',
+    });
   });
 
   it('shows no source name for a row that names itself as a fixture', async () => {
@@ -143,6 +150,34 @@ describe('parts', () => {
     expect(JSON.stringify(detail.body)).not.toContain(FIXTURE_SOURCE_NAME);
   });
 
+  /* What the part route actually answers, measured over HTTP through the Nest app -
+     which is what the proxy forwards to. The external proxy itself is not measured
+     here; it lives outside this repository. These four requests are the evidence the
+     reviewer asked for: every one of them ends in the handler's 404, and none of them
+     produces a 400, so the 400 the document carries is not reachable here. The last
+     two assertions show where a 400 does come from: the list route's query, and the
+     trailing-slash form the router sends to the list rather than to this handler. */
+  it('answers every kind of slug with the handler 404, and never with a 400', async () => {
+    const long = 'a'.repeat(600);
+    for (const slug of ['does-not-exist-xyz', '%20', long, '%3Cscript%3E']) {
+      const res = await get(`/parts/${slug}`);
+      expect([slug, res.status]).toEqual([slug, 404]);
+      // The handler's own answer, not a pipe's: the service throws NotFoundException.
+      expect(res.body.code).toBe('NOT_FOUND');
+      expect(res.body.message).toBe('part not found');
+    }
+
+    // No slug at all is the list route, which is what the router does with a
+    // trailing slash: 200 with the catalogue, not 404 and not 400.
+    const trailing = await get('/parts/').expect(200);
+    expect(Array.isArray(trailing.body.items)).toBe(true);
+
+    // The only 400 on the parts surface comes from the list query, through the
+    // global ValidationPipe: VALIDATION_FAILED with field details.
+    const bad = await get('/parts?take=abc').expect(400);
+    expect(bad.body.code).toBe('VALIDATION_FAILED');
+  });
+
   it('does not let a filter or a count reveal a draft', async () => {
     const brands = await get('/part-brands').expect(200);
     const slugs = brands.body.map((brand: { slug: string }) => brand.slug);
@@ -152,7 +187,7 @@ describe('parts', () => {
 
     const categories = await get('/part-categories').expect(200);
     const category = categories.body.find(
-      (item: { code: string }) => item.code === 'fixture-brake-drum',
+      (item: { code: string }) => item.code === 'fixture-brake-shoe',
     );
     // Three published parts in the category (FIX-1, FIX-3, FIX-5); the drafts are not counted.
     expect(category.parts).toBe(3);

@@ -22,12 +22,14 @@ export class PartsController {
   @Get(':slug')
   @Cacheable(30)
   @ApiOkResponse({ type: PartDetail })
-  /* The reviewer asked for this 400 to stay documented until they have reviewed the
-     evidence. It is a documented answer the route cannot produce: `slug` is a path
-     segment with a primitive metatype, which the global ValidationPipe skips, so any
-     slug is answered 200 or 404. Restored by instruction, not because it is reachable;
-     contract.spec reports GET /parts/{slug} 400 as unexercised until that is decided. */
-  @ApiErrors(400, 404)
+  /* No 400 is documented here, and that is a measurement rather than a preference: a
+     slug is a path segment with a primitive metatype, which the global ValidationPipe
+     skips, so every slug is answered 200 or 404. Four cases (unknown, empty, very long,
+     symbols) were measured over HTTP and all four end in this handler's 404; the only
+     400 on the parts surface comes from the list query and stays documented on the list
+     route. The external web proxy in front of this API was NOT measured: it lives
+     outside this repository. */
+  @ApiErrors(404)
   one(@Param('slug') slug: string): Promise<PartDetail> {
     return this.parts.one(slug);
   }

@@ -161,7 +161,7 @@ async function readAsset(file) {
 }
 
 /** Models the project generated as stand-ins rather than as catalogue vehicles. */
-const PREVIEW_IDS = new Set(['test_sport_001', 'test_suv_001']);
+const PREVIEW_IDS = new Set(['test_sport_001', 'test_suv_001', 'preview_coupe']);
 
 const files = readdirSync(MODELS_DIR)
   .filter((f) => f.endsWith('.glb'))

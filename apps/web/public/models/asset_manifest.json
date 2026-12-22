@@ -348,6 +348,123 @@
       ]
     },
     {
+      "id": "preview_coupe",
+      "kind": "preview",
+      "lods": [
+        {
+          "level": 0,
+          "file": "preview_coupe.high.glb",
+          "bytes": 224444,
+          "triangles": 8622,
+          "primitives": 1,
+          "nodes": [
+            {
+              "name": "coupe_preview",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -0.95,
+              0,
+              -2.15
+            ],
+            "max": [
+              0.95,
+              1.258,
+              2.15
+            ],
+            "size": [
+              1.9,
+              1.258,
+              4.3
+            ]
+          },
+          "anchors": {
+            "focus": [
+              0,
+              0.629,
+              0
+            ]
+          }
+        },
+        {
+          "level": 1,
+          "file": "preview_coupe.medium.glb",
+          "bytes": 224444,
+          "triangles": 8622,
+          "primitives": 1,
+          "nodes": [
+            {
+              "name": "coupe_preview",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -0.95,
+              0,
+              -2.15
+            ],
+            "max": [
+              0.95,
+              1.258,
+              2.15
+            ],
+            "size": [
+              1.9,
+              1.258,
+              4.3
+            ]
+          },
+          "anchors": {
+            "focus": [
+              0,
+              0.629,
+              0
+            ]
+          }
+        },
+        {
+          "level": 2,
+          "file": "preview_coupe.low.glb",
+          "bytes": 185496,
+          "triangles": 7000,
+          "primitives": 1,
+          "nodes": [
+            {
+              "name": "coupe_preview",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -0.95,
+              0,
+              -2.15
+            ],
+            "max": [
+              0.95,
+              1.258,
+              2.15
+            ],
+            "size": [
+              1.9,
+              1.258,
+              4.3
+            ]
+          },
+          "anchors": {
+            "focus": [
+              0,
+              0.629,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "suv",
       "kind": "vehicle",
       "lods": [

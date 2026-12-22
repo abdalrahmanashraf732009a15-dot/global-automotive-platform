@@ -353,6 +353,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     coupe: t('coupe'),
                     suv: t('suv'),
                     testSport: t('testSport'),
+                    previewCoupe: t('previewCoupe'),
                     placeholder: t('launch.placeholderBadge'),
                     testSuv: t('testSuv'),
                     loading: t('loading'),

@@ -33,7 +33,7 @@ declare global {
 
 type Quality = 'auto' | 'low' | 'medium' | 'high';
 /** A model the viewer can load: the two Stage 02 placeholders and the two procedural test vehicles. */
-type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001';
+type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001' | 'preview_coupe';
 type Wheels = 'original' | 'aero' | 'spoke';
 type Env = 'studio' | 'outdoor';
 
@@ -93,6 +93,7 @@ type Props = {
     coupe: string;
     suv: string;
     testSport: string;
+    previewCoupe: string;
     /** Shown beside a model whose manifest kind is `preview`. */
     placeholder: string;
     testSuv: string;
@@ -571,7 +572,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const v = q.get('v');
-    if (v === 'coupe' || v === 'suv' || v === 'test_sport_001' || v === 'test_suv_001') setModel(v);
+    if (v === 'coupe' || v === 'suv' || v === 'test_sport_001' || v === 'test_suv_001' || v === 'preview_coupe') setModel(v);
     const p = Number(q.get('p'));
     if (Number.isInteger(p) && p >= 0 && p < PAINTS.length) setPaint(p);
     const w = q.get('w');
@@ -1334,6 +1335,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
                 <option value="suv">{labels.suv}</option>
                 <option value="test_sport_001">{labels.testSport}</option>
                 <option value="test_suv_001">{labels.testSuv}</option>
+                <option value="preview_coupe">{labels.previewCoupe}</option>
               </select>
               {isPreview && (
                 <span className="studio-preview-badge" data-preview-badge="1">

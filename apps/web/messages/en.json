@@ -285,7 +285,8 @@
       "viewBar": "Camera views",
       "fullscreen": "Fullscreen",
       "back": "Back to catalogue"
-    }
+    },
+    "previewCoupe": "Preview coupe"
   },
   "admin": {
     "login": {

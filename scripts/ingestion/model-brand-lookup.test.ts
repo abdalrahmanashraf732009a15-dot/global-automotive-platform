@@ -12,7 +12,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-const read = (path: string): string => readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
+const read = (path: string): string =>
+  readFileSync(new URL(`../../${path}`, import.meta.url), 'utf8');
 
 const IMPORTER = read('packages/db/scripts/import-cars-pass.mjs');
 const NHTSA = read('scripts/ingestion/ingest-nhtsa.ts');
@@ -28,13 +29,25 @@ test('the NHTSA importer looks a model up by brand and slug', () => {
 });
 
 test('both paths keep the insert unchanged: INSERT first, ON CONFLICT (slug)', () => {
-  assert.match(IMPORTER, /INSERT INTO vehicle_models[\s\S]{0,200}ON CONFLICT \(slug\) DO NOTHING RETURNING id/);
-  assert.match(NHTSA, /INSERT INTO vehicle_models[\s\S]{0,200}ON CONFLICT \(slug\) DO NOTHING RETURNING id/);
+  assert.match(
+    IMPORTER,
+    /INSERT INTO vehicle_models[\s\S]{0,200}ON CONFLICT \(slug\) DO NOTHING RETURNING id/,
+  );
+  assert.match(
+    NHTSA,
+    /INSERT INTO vehicle_models[\s\S]{0,200}ON CONFLICT \(slug\) DO NOTHING RETURNING id/,
+  );
 });
 
 test('both paths refuse when the lookup finds no row, and link nothing', () => {
   assert.match(IMPORTER, /if \(!created\) \{\s*throw new Error\(/);
   assert.match(NHTSA, /if \(!row\) \{\s*throw new Error\(/);
-  assert.match(IMPORTER, /no row for slug "\$\{s\}" under brand \$\{brandId\} and the insert created none: not linked/);
-  assert.match(NHTSA, /no row for slug "\$\{slug\}" under brand \$\{brandId\} and the insert created none: not linked/);
+  assert.match(
+    IMPORTER,
+    /no row for slug "\$\{s\}" under brand \$\{brandId\} and the insert created none: not linked/,
+  );
+  assert.match(
+    NHTSA,
+    /no row for slug "\$\{slug\}" under brand \$\{brandId\} and the insert created none: not linked/,
+  );
 });

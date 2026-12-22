@@ -102,10 +102,7 @@ test('every descriptor equals the width of the file it points at', () => {
         onDisk.width,
         `${file}: ${step.url} is offered as ${step.width}w but is ${onDisk.width} px wide`,
       );
-      assert.ok(
-        step.width > previous,
-        `${file}: ${step.url} is not wider than the step before it`,
-      );
+      assert.ok(step.width > previous, `${file}: ${step.url} is not wider than the step before it`);
       previous = step.width;
     }
     /* The first step is what `src` serves, so the intrinsic size must be its own. */

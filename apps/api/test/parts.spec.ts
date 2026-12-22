@@ -42,14 +42,25 @@ describe('parts', () => {
     ]);
     await db.query(
       `INSERT INTO products (product_brand_id, category_id, sku, name, slug, description, status,
-                             source_id, verification_status)
+                             source_id, source_url, source_fetched_at, verification_status)
        VALUES
-        ($1,$3,'FIX-1','Fixture published unverified','${publishedUnverified}','A drum.','published',$4,'unverified'),
-        ($1,$3,'FIX-2','Fixture verified draft','${verifiedDraft}','A drum.','draft',$4,'verified'),
-        ($1,$3,'FIX-3','Fixture published verified','${publishedVerified}','A drum.','published',$4,'verified'),
-        ($2,$3,'FIX-4','Fixture draft only brand','${draftOnlyBrandPart}','A drum.','draft',$4,'unverified')`,
+        ($1,$3,'FIX-1','Fixture published unverified','${publishedUnverified}','A drum.','published',$4,'https://example.test/parts-fixture#page=1','2026-12-16','unverified'),
+        ($1,$3,'FIX-2','Fixture verified draft','${verifiedDraft}','A drum.','draft',$4,'https://example.test/parts-fixture#page=2','2026-12-16','unverified'),
+        ($1,$3,'FIX-3','Fixture published verified','${publishedVerified}','A drum.','published',$4,'https://example.test/parts-fixture#page=3','2026-12-16','unverified'),
+        ($2,$3,'FIX-4','Fixture draft only brand','${draftOnlyBrandPart}','A drum.','draft',$4,'https://example.test/parts-fixture#page=4','2026-12-16','unverified')`,
       [ids.brand, ids.draftBrand, ids.category, ids.source],
     );
+    /* A plain insert cannot write `verified`: vdv_require_approval refuses it and says
+       "Use fn_approve_verified". So the two rows this file wants verified are approved
+       the way the rest of the suite approves them, with a reviewer, a reason and a
+       confidence. FIX-2 stays a draft; FIX-3 is published. */
+    for (const sku of ['FIX-2', 'FIX-3']) {
+      await db.query(
+        `SELECT fn_approve_verified('products', id, 90,
+           '00000000-0000-0000-0000-000000000001', 'parts.spec fixture') FROM products WHERE sku = $1`,
+        [sku],
+      );
+    }
   });
 
   afterAll(async () => {

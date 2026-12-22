@@ -51,6 +51,7 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0049   | —             | held by separate work                                           | reserved, not on `main`                                                             |
 | 0050   | A–E           | the reviewer's specification fields on the configuration        | in use (`0050_vehicle_specification_fields.sql`)                                    |
 | 0051   | engine code   | an engine's factory code may be unknown; identity is internal   | in use (`0051_engine_identity_nullable_code.sql`, owner order 22 Dec 2026)          |
+| 0052   | —             | a generation records where its production years came from       | in use (`0052_generation_provenance.sql`, reviewer order 22 Dec 2026)               |
 
 In one line, as the orders state it:
 
@@ -101,6 +102,12 @@ reads in ascending order and a new branch can see which numbers are taken. `0049
 `0051` is this change's: the engine code stops being mandatory and an engine row gains the
 importer's own identity, because the 45 cars whose engine data is being added state no factory code
 in any source reviewed for them and under `NOT NULL` not one of them could be stored.
+
+`0052` is this change's: a generation carries `source_url` and `source_id` on the row, the way
+`service_centers` and `compatibility_records` carry theirs, because the page its production years
+were read from lived only in `audit_logs`. It adds no flag and backfills nothing: `end_year` NULL
+still means either "still in production" or "end unknown", and the two states stay as they are
+until a source can tell them apart.
 
 ## The rules that go with the register
 

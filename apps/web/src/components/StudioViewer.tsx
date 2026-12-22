@@ -194,7 +194,10 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
      register record shows nothing rather than an invented credit. */
   const credit = creditFor(model);
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');
-  const [paint, setPaint] = useState(0);
+  /* -1 is "as provided": the model keeps the finish its own file ships with. A catalogue
+     car whose body material is not one of the fixtures' "body" materials would otherwise
+     sit on the stage white while the panel claimed "Gloss red". */
+  const [paint, setPaint] = useState(-1);
   const [wheels, setWheels] = useState<Wheels>('original');
   const [env, setEnv] = useState<Env>('studio');
   const [quality, setQuality] = useState<Quality>('auto');
@@ -583,7 +586,10 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
     const q = new URLSearchParams(window.location.search);
     const v = q.get('v');
     if (v === 'coupe' || v === 'suv' || v === 'test_sport_001' || v === 'test_suv_001' || v === 'preview_coupe') setModel(v);
-    const p = Number(q.get('p'));
+    /* An absent `p` is not paint 0: Number(null) is 0, which used to put "Gloss red" in
+       the panel of a car the viewer had left in its own white. */
+    const rawP = q.get('p');
+    const p = rawP === null ? NaN : Number(rawP);
     if (Number.isInteger(p) && p >= 0 && p < PAINTS.length) setPaint(p);
     const w = q.get('w');
     if (w === 'original' || w === 'aero' || w === 'spoke') setWheels(w);
@@ -820,6 +826,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
   // ---------- paint ----------
   useEffect(() => {
     const p = PAINTS[paint];
+    if (!p) return; // "as provided" leaves the model's own materials alone
     for (const m of R.current.paintMats) {
       m.color.set(p.color);
       m.metalness = p.metal;
@@ -1389,6 +1396,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
             <label>
               {labels.paint}{' '}
               <select style={sel} value={paint} onChange={(e) => setPaint(Number(e.target.value))}>
+                <option value={-1}>{labels.paints.original ?? 'As provided'}</option>
                 {PAINTS.map((p, i) => (
                   <option key={p.key} value={i}>
                     {labels.paints[p.key] ?? p.key}

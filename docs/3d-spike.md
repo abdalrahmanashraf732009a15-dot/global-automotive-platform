@@ -103,3 +103,18 @@ Console log on load (headless run): NOT CAPTURED as a file - the capture run was
 ## Measure panel (P2b)
 
 `/studio?measure=1` opens an on-device panel: user agent, GPU renderer string (WEBGL_debug_renderer_info), devicePixelRatio, model, LOD, GLB bytes loaded, time to first frame, median FPS, worst FPS and 1% low over 20 s, and the ladder's chosen level. Buttons: "Copy result as JSON" and "Copy row for the sheet".
+
+## Screenshotting the studio headlessly (Chrome 159)
+
+`--use-gl=swiftshader` no longer gives a WebGL context on current Chrome: the page sits on
+"Loading model…" with `getContext('webgl2') === null` even though the GLB downloads fine.
+Use:
+
+```
+--no-sandbox --disable-dev-shm-usage --enable-unsafe-swiftshader --use-angle=swiftshader --ignore-gpu-blocklist
+```
+
+Two further notes from the same session: shoot the production build (`next build` then
+`next start`), never the dev server, and keep one browser instance per run - software GL plus
+this scene can run the renderer out of memory, and the capture then fails with
+`Protocol error (Page.captureScreenshot): Target closed`.

@@ -166,6 +166,7 @@
     "loadFailed": "The 3D model could not be loaded. Check your connection and try again.",
     "envFailed": "The studio lighting could not be loaded, so the car is shown with basic lighting.",
     "paints": {
+      "original": "As provided (original paint)",
       "red": "Gloss red",
       "blue": "Gloss blue",
       "yellow": "Gloss yellow",

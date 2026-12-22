@@ -417,6 +417,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     stats: t('stats'),
                     paint: t('paint'),
                     paints: {
+                      original: t('paints.original'),
                       red: t('paints.red'),
                       blue: t('paints.blue'),
                       yellow: t('paints.yellow'),

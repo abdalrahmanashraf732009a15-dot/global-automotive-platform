@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, createUser, pool } from './helpers';
+import { createApp, createUser, pool, v1 } from './helpers';
 
 /**
  * WP15 (0014): the contact form and the account identity table.
@@ -33,7 +33,7 @@ describe('WP15 contact messages and user accounts', () => {
     const login = async (email: string) =>
       (
         await request(app.getHttpServer())
-          .post('/auth/login')
+          .post(v1('/auth/login'))
           .set('X-Forwarded-For', ip())
           .send({ email, password: PW })
           .expect(200)
@@ -50,7 +50,7 @@ describe('WP15 contact messages and user accounts', () => {
   });
 
   const post = (body: Record<string, unknown>) =>
-    request(app.getHttpServer()).post('/contact').set('X-Forwarded-For', ip()).send(body);
+    request(app.getHttpServer()).post(v1('/contact')).set('X-Forwarded-For', ip()).send(body);
 
   describe('POST /contact', () => {
     it('stores the message and answers with the row it wrote', async () => {
@@ -110,7 +110,7 @@ describe('WP15 contact messages and user accounts', () => {
       const quiet = ip();
       const send = (from: string) =>
         request(app.getHttpServer())
-          .post('/contact')
+          .post(v1('/contact'))
           .set('X-Forwarded-For', from)
           .send({ name: 'Bucket', email: 'bucket@wp15.test', body: 'per client counting' });
       for (let i = 0; i < CONTACT_LIMIT; i++) await send(busy).expect(201);
@@ -124,7 +124,7 @@ describe('WP15 contact messages and user accounts', () => {
       const from = ip();
       const send = () =>
         request(app.getHttpServer())
-          .post('/contact')
+          .post(v1('/contact'))
           .set('X-Forwarded-For', from)
           .send({ name: 'Rate', email: 'rate@wp15.test', body: 'counting requests' });
       for (let i = 0; i < CONTACT_LIMIT; i++) await send().expect(201);
@@ -137,7 +137,7 @@ describe('WP15 contact messages and user accounts', () => {
   describe('PATCH /contact/:id/status', () => {
     const setStatus = (id: string, body: Record<string, unknown>, token = adminTok) =>
       request(app.getHttpServer())
-        .patch(`/contact/${id}/status`)
+        .patch(v1(`/contact/${id}/status`))
         .set('Authorization', `Bearer ${token}`)
         .send(body);
     let id: string;
@@ -186,7 +186,7 @@ describe('WP15 contact messages and user accounts', () => {
       await setStatus(randomUUID(), { status: 'closed' }).expect(404);
       await setStatus(id, { status: 'closed' }, plainTok).expect(403);
       await request(app.getHttpServer())
-        .patch(`/contact/${id}/status`)
+        .patch(v1(`/contact/${id}/status`))
         .send({ status: 'closed' })
         .expect(401);
     });
@@ -201,7 +201,7 @@ describe('WP15 contact messages and user accounts', () => {
 
     it('returns the message to an admin', async () => {
       const res = await request(app.getHttpServer())
-        .get(`/contact/${id}`)
+        .get(v1(`/contact/${id}`))
         .set('Authorization', `Bearer ${adminTok}`)
         .expect(200);
       expect(res.body).toMatchObject({
@@ -217,17 +217,19 @@ describe('WP15 contact messages and user accounts', () => {
     });
 
     it('refuses an anonymous caller, a non-admin, a bad id and a missing message', async () => {
-      await request(app.getHttpServer()).get(`/contact/${id}`).expect(401);
       await request(app.getHttpServer())
-        .get(`/contact/${id}`)
+        .get(v1(`/contact/${id}`))
+        .expect(401);
+      await request(app.getHttpServer())
+        .get(v1(`/contact/${id}`))
         .set('Authorization', `Bearer ${plainTok}`)
         .expect(403);
       await request(app.getHttpServer())
-        .get(`/contact/not-a-uuid`)
+        .get(v1(`/contact/not-a-uuid`))
         .set('Authorization', `Bearer ${adminTok}`)
         .expect(400);
       const missing = await request(app.getHttpServer())
-        .get(`/contact/${randomUUID()}`)
+        .get(v1(`/contact/${randomUUID()}`))
         .set('Authorization', `Bearer ${adminTok}`)
         .expect(404);
       expect(missing.body.code).toBe('CONTACT_MESSAGE_NOT_FOUND');
@@ -237,7 +239,7 @@ describe('WP15 contact messages and user accounts', () => {
   describe('/accounts', () => {
     const create = (body: Record<string, unknown>) =>
       request(app.getHttpServer())
-        .post('/accounts')
+        .post(v1('/accounts'))
         .set('Authorization', `Bearer ${adminTok}`)
         .send(body);
 
@@ -283,26 +285,26 @@ describe('WP15 contact messages and user accounts', () => {
     it('is staff-only, and reads an account back by id', async () => {
       const created = await create({ email: 'read@wp15.test' }).expect(201);
       const res = await request(app.getHttpServer())
-        .get(`/accounts/${created.body.id}`)
+        .get(v1(`/accounts/${created.body.id}`))
         .set('Authorization', `Bearer ${adminTok}`)
         .expect(200);
       expect(res.body).toEqual(created.body);
 
       await request(app.getHttpServer())
-        .post('/accounts')
+        .post(v1('/accounts'))
         .send({ email: 'x@wp15.test' })
         .expect(401);
       await request(app.getHttpServer())
-        .post('/accounts')
+        .post(v1('/accounts'))
         .set('Authorization', `Bearer ${plainTok}`)
         .send({ email: 'x@wp15.test' })
         .expect(403);
       await request(app.getHttpServer())
-        .get(`/accounts/${created.body.id}`)
+        .get(v1(`/accounts/${created.body.id}`))
         .set('Authorization', `Bearer ${plainTok}`)
         .expect(403);
       await request(app.getHttpServer())
-        .get(`/accounts/${randomUUID()}`)
+        .get(v1(`/accounts/${randomUUID()}`))
         .set('Authorization', `Bearer ${adminTok}`)
         .expect(404);
     });

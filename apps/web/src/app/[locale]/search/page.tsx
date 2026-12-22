@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
-import { ApiTimeoutError, listAllVehicles, listVehicles, type VehicleSummary } from '@/lib/api';
+import { ApiTimeoutError, getAllVehicles, queryVehicles, type VehicleSummary } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { displayState } from '@/lib/image-display-db';
 import {
@@ -32,9 +32,12 @@ import {
  * uses). There is no second index, no search service and no client-side filtering
  * of a hidden list: what the page prints is what the database matched.
  *
- * The facets (makes, models, years, bodies, fuels, transmissions, currencies) are
- * read from the same catalogue rather than written by hand, and only values the
- * API can answer are offered, so a control can never send the page to a 400.
+ * The facets (makes, models, years, bodies, fuels, transmissions) are read from
+ * the same catalogue rather than written by hand, and only values the API can
+ * answer are offered, so a control can never send the page to a 400.
+ *
+ * There is no price band and no currency here (order 060 WP55/WP56): the site
+ * publishes one market and no amount, so neither could narrow anything.
  */
 
 /* The page answers the URL it was asked for, so it renders per request. */
@@ -47,7 +50,6 @@ type Facets = {
   bodies: string[];
   fuels: string[];
   transmissions: string[];
-  currencies: string[];
 };
 
 const SLUG = /^[a-z0-9-]{1,64}$/;
@@ -59,7 +61,6 @@ function buildFacets(items: VehicleSummary[]): Facets {
   const bodies = new Set<string>();
   const fuels = new Set<string>();
   const transmissions = new Set<string>();
-  const currencies = new Set<string>();
   for (const v of items) {
     if (v.makeSlug) makes.set(v.makeSlug, v.make);
     if (v.modelSlug && !models.has(v.modelSlug)) {
@@ -79,7 +80,6 @@ function buildFacets(items: VehicleSummary[]): Facets {
     if (fuel && fuel.length <= 32) fuels.add(fuel);
     const gear = (v.transmissionType ?? '').toLowerCase();
     if (gear && gear.length <= 32) transmissions.add(gear);
-    if (v.priceCurrency) currencies.add(v.priceCurrency);
   }
   return {
     makes: [...makes]
@@ -90,7 +90,6 @@ function buildFacets(items: VehicleSummary[]): Facets {
     bodies: [...bodies].sort(),
     fuels: [...fuels].sort(),
     transmissions: [...transmissions].sort(),
-    currencies: [...currencies].sort(),
   };
 }
 
@@ -137,9 +136,9 @@ export default async function Search({
   let unavailable = false;
   let timedOut = false;
   try {
-    facets = buildFacets((await listAllVehicles()).items);
+    facets = buildFacets(await getAllVehicles());
     if (active) {
-      const answer = await listVehicles(apiQuery(filters));
+      const answer = await queryVehicles(apiQuery(filters));
       items = answer.items.map((v) => toCatalogueItem(v, display));
       total = answer.total;
     }
@@ -159,13 +158,11 @@ export default async function Search({
     const key = m.makeName;
     grouped.set(key, [...(grouped.get(key) ?? []), m]);
   }
-  const sorts = ['make', 'year-desc', 'year-asc', 'price-asc', 'price-desc', 'power-desc'] as const;
+  const sorts = ['make', 'year-desc', 'year-asc', 'power-desc'] as const;
   const sortLabel: Record<(typeof sorts)[number], string> = {
     make: ui('sortMake'),
     'year-desc': ui('sortYearNew'),
     'year-asc': ui('sortYearOld'),
-    'price-asc': t('sortPriceAsc'),
-    'price-desc': t('sortPriceDesc'),
     'power-desc': ui('sortPower'),
   };
 
@@ -273,49 +270,6 @@ export default async function Search({
             ))}
           </select>
         </label>
-        {/* The band and its currency are one control group: a band is a band
-            inside one currency, so it is not offered where the catalogue records
-            no price at all, and the page says that instead of showing two inputs
-            that could never narrow anything. */}
-        {(facets?.currencies.length ?? 0) > 0 ? (
-          <>
-            <label className="secbar-field">
-              <span>{t('priceLabel')}</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={0}
-                name="priceMin"
-                defaultValue={filters.priceMin}
-                placeholder={t('priceMin')}
-              />
-            </label>
-            <label className="secbar-field">
-              <span>{t('priceMaxLabel')}</span>
-              <input
-                type="number"
-                inputMode="numeric"
-                min={0}
-                name="priceMax"
-                defaultValue={filters.priceMax}
-                placeholder={t('priceMax')}
-              />
-            </label>
-            <label className="secbar-field">
-              <span>{t('currencyLabel')}</span>
-              <select name="currency" defaultValue={filters.currency}>
-                <option value="">{t('anyCurrency')}</option>
-                {(facets?.currencies ?? []).map((c) => (
-                  <option key={c} value={c}>
-                    {c}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </>
-        ) : (
-          <p className="secbar-note">{ui('priceNote')}</p>
-        )}
         {/* The order is chosen with the links below; the form keeps it across a
             filter change instead of quietly resetting it. */}
         <input type="hidden" name="sort" value={filters.sort} />

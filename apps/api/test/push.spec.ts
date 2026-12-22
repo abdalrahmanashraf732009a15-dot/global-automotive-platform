@@ -11,7 +11,7 @@ import {
   PushSendOutcome,
   PushTarget,
 } from '../src/push/push.transport';
-import { createApp, createUser, LogCapture, pool, TEST_VAPID, testConfig } from './helpers';
+import { createApp, createUser, LogCapture, pool, TEST_VAPID, testConfig, v1 } from './helpers';
 
 /**
  * WP28 (0025): push subscriptions, notification preferences, and the send path.
@@ -79,7 +79,7 @@ describe('WP28 push subscriptions and notification preferences', () => {
     const login = async (email: string) =>
       (
         await request(app.getHttpServer())
-          .post('/auth/login')
+          .post(v1('/auth/login'))
           .set('X-Forwarded-For', ip())
           .send({ email, password: PW })
           .expect(200)
@@ -102,13 +102,13 @@ describe('WP28 push subscriptions and notification preferences', () => {
   const http = () => app.getHttpServer();
   const register = (endpoint: string, keys: object = KEYS, token = tokenA) =>
     request(http())
-      .post('/push/subscriptions')
+      .post(v1('/push/subscriptions'))
       .set(bearer(token))
       .send({ endpoint, keys, userAgent: 'wp28 test' });
 
   describe('GET /push/vapid-public-key', () => {
     it('serves the public key and never the private one', async () => {
-      const res = await request(http()).get('/push/vapid-public-key').expect(200);
+      const res = await request(http()).get(v1('/push/vapid-public-key')).expect(200);
       expect(res.body).toEqual({ enabled: true, publicKey: TEST_VAPID.publicKey });
       expect(JSON.stringify(res.body)).not.toContain(TEST_VAPID.privateKey);
     });
@@ -116,7 +116,9 @@ describe('WP28 push subscriptions and notification preferences', () => {
     it('answers enabled:false when the deployment has no keys', async () => {
       const off = await createApp({ vapid: null });
       try {
-        const res = await request(off.getHttpServer()).get('/push/vapid-public-key').expect(200);
+        const res = await request(off.getHttpServer())
+          .get(v1('/push/vapid-public-key'))
+          .expect(200);
         expect(res.body).toEqual({ enabled: false, publicKey: null });
         // Nothing is attempted when there is no key pair: not "fails later", not sent.
         const service = off.get(PushService);
@@ -137,7 +139,7 @@ describe('WP28 push subscriptions and notification preferences', () => {
   describe('POST /push/subscriptions', () => {
     it('refuses a caller with no token', async () => {
       await request(http())
-        .post('/push/subscriptions')
+        .post(v1('/push/subscriptions'))
         .send({ endpoint: endpointFor('anon'), keys: KEYS })
         .expect(401);
     });
@@ -188,7 +190,7 @@ describe('WP28 push subscriptions and notification preferences', () => {
       expect(rows[0].user_id).toBe(userB);
       // ...and the previous owner no longer sees it.
       const listA = await request(http())
-        .get('/push/subscriptions')
+        .get(v1('/push/subscriptions'))
         .set(bearer(tokenA))
         .expect(200);
       expect(listA.body.items.map((i: { endpoint: string }) => i.endpoint)).not.toContain(endpoint);
@@ -200,7 +202,7 @@ describe('WP28 push subscriptions and notification preferences', () => {
 
     it('refuses a subscription with no usable keys', async () => {
       await request(http())
-        .post('/push/subscriptions')
+        .post(v1('/push/subscriptions'))
         .set(bearer(tokenA))
         .send({ endpoint: endpointFor('no-keys') })
         .expect(400);
@@ -218,7 +220,10 @@ describe('WP28 push subscriptions and notification preferences', () => {
       await register(mine, KEYS, tokenA).expect(201);
       await register(theirs, KEYS, tokenB).expect(201);
 
-      const res = await request(http()).get('/push/subscriptions').set(bearer(tokenA)).expect(200);
+      const res = await request(http())
+        .get(v1('/push/subscriptions'))
+        .set(bearer(tokenA))
+        .expect(200);
       const endpoints = res.body.items.map((i: { endpoint: string }) => i.endpoint);
       expect(endpoints).toContain(mine);
       expect(endpoints).not.toContain(theirs);
@@ -226,7 +231,7 @@ describe('WP28 push subscriptions and notification preferences', () => {
     });
 
     it('refuses a caller with no token', async () => {
-      await request(http()).get('/push/subscriptions').expect(401);
+      await request(http()).get(v1('/push/subscriptions')).expect(401);
     });
   });
 
@@ -235,7 +240,7 @@ describe('WP28 push subscriptions and notification preferences', () => {
       const endpoint = endpointFor('revoke');
       await register(endpoint).expect(201);
       await request(http())
-        .post('/push/subscriptions/revoke')
+        .post(v1('/push/subscriptions/revoke'))
         .set(bearer(tokenA))
         .send({ endpoint })
         .expect(204);
@@ -249,12 +254,15 @@ describe('WP28 push subscriptions and notification preferences', () => {
 
       // The same request again is the outcome the caller wanted, not an error.
       await request(http())
-        .post('/push/subscriptions/revoke')
+        .post(v1('/push/subscriptions/revoke'))
         .set(bearer(tokenA))
         .send({ endpoint })
         .expect(204);
       // ...and the row is no longer listed as a device.
-      const list = await request(http()).get('/push/subscriptions').set(bearer(tokenA)).expect(200);
+      const list = await request(http())
+        .get(v1('/push/subscriptions'))
+        .set(bearer(tokenA))
+        .expect(200);
       expect(list.body.items.map((i: { endpoint: string }) => i.endpoint)).not.toContain(endpoint);
     });
 
@@ -262,7 +270,7 @@ describe('WP28 push subscriptions and notification preferences', () => {
       const endpoint = endpointFor('foreign');
       await register(endpoint, KEYS, tokenB).expect(201);
       await request(http())
-        .post('/push/subscriptions/revoke')
+        .post(v1('/push/subscriptions/revoke'))
         .set(bearer(tokenA))
         .send({ endpoint })
         .expect(404);
@@ -274,17 +282,17 @@ describe('WP28 push subscriptions and notification preferences', () => {
 
     it('answers 404 for an endpoint it has never seen, and 400 for a bad body', async () => {
       await request(http())
-        .post('/push/subscriptions/revoke')
+        .post(v1('/push/subscriptions/revoke'))
         .set(bearer(tokenA))
         .send({ endpoint: endpointFor('never') })
         .expect(404);
       await request(http())
-        .post('/push/subscriptions/revoke')
+        .post(v1('/push/subscriptions/revoke'))
         .set(bearer(tokenA))
         .send({})
         .expect(400);
       await request(http())
-        .post('/push/subscriptions/revoke')
+        .post(v1('/push/subscriptions/revoke'))
         .send({ endpoint: endpointFor('never') })
         .expect(401);
     });
@@ -292,7 +300,10 @@ describe('WP28 push subscriptions and notification preferences', () => {
 
   describe('notification preferences', () => {
     it('answers the defaults without writing a row', async () => {
-      const res = await request(http()).get('/push/preferences').set(bearer(tokenB)).expect(200);
+      const res = await request(http())
+        .get(v1('/push/preferences'))
+        .set(bearer(tokenB))
+        .expect(200);
       expect(res.body).toMatchObject({
         buildUpdates: true,
         communityActivity: true,
@@ -307,7 +318,7 @@ describe('WP28 push subscriptions and notification preferences', () => {
 
     it('stores a change and keeps the fields the request did not send', async () => {
       const first = await request(http())
-        .post('/push/preferences')
+        .post(v1('/push/preferences'))
         .set(bearer(tokenB))
         .send({ productNews: true })
         .expect(200);
@@ -315,13 +326,16 @@ describe('WP28 push subscriptions and notification preferences', () => {
       expect(first.body.buildUpdates).toBe(true);
 
       const second = await request(http())
-        .post('/push/preferences')
+        .post(v1('/push/preferences'))
         .set(bearer(tokenB))
         .send({ buildUpdates: false })
         .expect(200);
       expect(second.body).toMatchObject({ buildUpdates: false, productNews: true });
 
-      const read = await request(http()).get('/push/preferences').set(bearer(tokenB)).expect(200);
+      const read = await request(http())
+        .get(v1('/push/preferences'))
+        .set(bearer(tokenB))
+        .expect(200);
       expect(read.body).toMatchObject({ buildUpdates: false, productNews: true });
 
       const { rows } = await db.query(
@@ -334,17 +348,17 @@ describe('WP28 push subscriptions and notification preferences', () => {
 
     it('refuses a value that is not a boolean, and a field it does not know', async () => {
       await request(http())
-        .post('/push/preferences')
+        .post(v1('/push/preferences'))
         .set(bearer(tokenB))
         .send({ productNews: 'yes' })
         .expect(400);
       await request(http())
-        .post('/push/preferences')
+        .post(v1('/push/preferences'))
         .set(bearer(tokenB))
         .send({ sms: true })
         .expect(400);
-      await request(http()).post('/push/preferences').send({ productNews: true }).expect(401);
-      await request(http()).get('/push/preferences').expect(401);
+      await request(http()).post(v1('/push/preferences')).send({ productNews: true }).expect(401);
+      await request(http()).get(v1('/push/preferences')).expect(401);
     });
   });
 

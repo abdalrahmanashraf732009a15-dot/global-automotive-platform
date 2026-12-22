@@ -17,16 +17,37 @@
  * placeholder row would still be refused contact data - but the seeder writes none,
  * and a table that holds one is a table this validator refuses.
  */
-import { EXPECTED_CENTERS, SOURCE_URLS, type VerifiedCenter } from './centers.js';
-import { SOURCE_KEYS } from '../parts/provenance.js';
+import {
+  CENTER_SOURCES,
+  EXPECTED_CENTERS,
+  evidenceFor,
+  type FieldEvidence,
+  type VerifiedCenter,
+} from './centers.js';
 
 export const LAUNCH_MARKETS = ['EG', 'AE', 'SA'] as const;
 
 /** The fields a centre may carry, each of which has to be quoted from the page. */
-const QUOTED_FIELDS = ['city', 'address', 'phone', 'website'] as const;
+const QUOTED_FIELDS = ['city', 'address', 'phone', 'openingHours'] as const;
+const LATIN = /[A-Za-z]/;
+/** A Latin run is allowed only when it is isolated with LRI/PDI, as the bidi rule requires. */
+const hasBareLatin = (value: string): boolean =>
+  LATIN.test(value.replace(/\u2066[^\u2069]*\u2069/g, ''));
 
 /** Whitespace and case are not evidence, so they are normalised away before comparing. */
 const normalise = (value: string): string => value.replace(/\s+/g, ' ').trim().toLowerCase();
+const addressKey = (value: string): string =>
+  normalise(value.normalize('NFKC')).replace(/[^\p{L}\p{N}]+/gu, '');
+
+function checkEvidence(e: FieldEvidence | null | undefined): boolean {
+  return Boolean(
+    e &&
+    Object.hasOwn(CENTER_SOURCES, e.sourceKey) &&
+    hostOf(CENTER_SOURCES[e.sourceKey]!.url) &&
+    isDay(e.fetchedAt) &&
+    e.quote.trim(),
+  );
+}
 
 /** The host a URL points at, or '' when it is not a URL at all. */
 function hostOf(value: string): string {
@@ -64,56 +85,101 @@ export function validateCenters(centres: readonly VerifiedCenter[]): {
   }
 
   const names = new Set<string>();
+  const addresses = new Map<string, string>();
   for (const row of centres) {
-    if (names.has(row.name.toLowerCase())) errors.push(`duplicate centre name ${row.name}`);
-    names.add(row.name.toLowerCase());
-    if (!SOURCE_KEYS.includes(row.sourceKey))
-      errors.push(`${row.name}: unregistered source ${row.sourceKey}`);
-    if (!SOURCE_URLS[row.sourceKey])
-      errors.push(`${row.name}: no page recorded for ${row.sourceKey}`);
-    if (!(LAUNCH_MARKETS as readonly string[]).includes(row.market)) {
-      errors.push(`${row.name}: ${row.market} is not a launch market`);
+    const where = row.name;
+    const nameKey = addressKey(row.name);
+    if (!nameKey) errors.push('a centre needs a name');
+    if (names.has(nameKey)) errors.push(`duplicate centre name ${where}`);
+    names.add(nameKey);
+    if (!Object.hasOwn(CENTER_SOURCES, row.sourceKey)) {
+      errors.push(`${where}: unregistered source ${row.sourceKey}`);
     }
-    // A city is not compulsory: a page that names the centre and its street but not the
-    // city is still a page, and the city stays null rather than being guessed from the
-    // district name. An empty string is still refused, because that is a mistake.
-    if (row.city !== null && !row.city.trim())
-      errors.push(`${row.name}: an empty city is not a city`);
+    if (!isDay(row.fetchedAt)) errors.push(`${where}: missing or invalid retrieval date`);
+    if (row.market !== 'EG') errors.push(`${where}: ${row.market} is not the WP45b market EG`);
     if (!row.address && !row.phone && !row.website) {
-      errors.push(`${row.name}: a centre needs at least one way to reach it`);
+      errors.push(`${where}: a centre needs at least one way to reach it`);
     }
-    if (row.note.trim().length < 30)
-      errors.push(`${row.name}: the note does not say what was read`);
+    if (row.note.trim().length < 30) errors.push(`${where}: the note does not say what was read`);
 
-    // Every value is one the page states. A field with no sentence behind it is a
-    // number, a street or a URL nothing can be checked against, which is the fake
-    // data the orders forbid - so it is refused here rather than discovered later.
-    const stated = row.pageStates;
-    if (!stated || !stated.name.trim()) {
-      errors.push(`${row.name}: no page statement for the centre's name`);
+    const nameEvidence = evidenceFor(row, 'name');
+    if (!checkEvidence(nameEvidence))
+      errors.push(`${where}: no page statement for the centre's name`);
+    if (!Object.hasOwn(row.brandEvidence, row.brand))
+      errors.push(`${where}: primary brand lacks evidence`);
+    for (const [brand, evidence] of Object.entries(row.brandEvidence)) {
+      if (!checkEvidence(evidence) || !normalise(evidence.quote).includes(normalise(brand))) {
+        errors.push(`${where}: brand ${brand} has no source quote`);
+      }
+    }
+    for (const evidence of [row.serviceEvidence, ...(row.support ?? [])]) {
+      if (evidence && !checkEvidence(evidence))
+        errors.push(`${where}: unregistered or invalid supporting citation`);
     }
     for (const field of QUOTED_FIELDS) {
       const value = row[field];
-      const quote = stated?.[field] ?? null;
-      if (value && !quote) {
-        errors.push(`${row.name}: ${field} "${value}" has no sentence from the page behind it`);
+      const evidence = evidenceFor(row, field);
+      // Keep literal evidence and the reason mutually exclusive. No empty-string stand-ins.
+      if (value === null) {
+        if (evidence) errors.push(`${where}: the page states a ${field} the row does not carry`);
+        if (!row.unavailable[field]?.trim())
+          errors.push(`${where}: missing unavailable reason for ${field}`);
+        continue;
       }
-      if (!value && quote) {
-        errors.push(`${row.name}: the page states a ${field} the row does not carry`);
+      if (!value.trim()) errors.push(`${where}: empty ${field}; use null with a reason`);
+      if (row.unavailable[field])
+        errors.push(`${where}: ${field} has a value and an unavailable reason`);
+      if (!evidence || !checkEvidence(evidence)) {
+        errors.push(`${where}: ${field} "${value}" has no sentence from the page behind it`);
+        continue;
       }
-      if (value && quote && !normalise(quote).includes(normalise(value))) {
-        errors.push(`${row.name}: ${field} "${value}" is not what the page says ("${quote}")`);
-      }
+      const stated = evidence.quote;
+      const matches =
+        field === 'phone'
+          ? (stated.match(/\+?[0-9(][0-9()\s-]*/g) ?? []).some(
+              (p) => p.replace(/\D/g, '') === value,
+            )
+          : normalise(stated).includes(normalise(value));
+      if (!matches)
+        errors.push(`${where}: ${field} "${value}" is not what the page says ("${stated}")`);
     }
-    if (row.phone && !/^[0-9]{3,15}$/.test(row.phone)) {
-      errors.push(
-        `${row.name}: phone "${row.phone}" is not a dialable number as the page prints it`,
-      );
+    if (
+      row.openingHours !== null &&
+      row.openingHoursScope !== 'service' &&
+      row.openingHoursScope !== 'branch'
+    ) {
+      errors.push(`${where}: opening hours must say whether they apply to service or the branch`);
+    }
+    if (row.openingHours === null && row.openingHoursScope !== null)
+      errors.push(`${where}: hours scope without hours`);
+    // Arabic values: a reading has to be Arabic, non-empty, and backed by an Arabic page.
+    // A district name in `nameAr` that differs from `cityAr` is legitimate (the page prints the
+    // district), so the two are not required to match textually; audit.ts lists those rows.
+    const cityAr = row.cityAr ?? null;
+    if (cityAr !== null) {
+      if (!cityAr.trim()) errors.push(`${where}: empty cityAr; use null instead`);
+      if (hasBareLatin(cityAr)) errors.push(`${where}: cityAr "${cityAr}" mixes Latin letters`);
+      if (!evidenceFor(row, 'cityAr'))
+        errors.push(`${where}: cityAr "${cityAr}" has no Arabic source behind it`);
+    }
+    if (row.nameAr !== null && row.nameAr !== undefined) {
+      if (!row.nameAr.trim()) errors.push(`${where}: empty nameAr; use null instead`);
+      if (hasBareLatin(row.nameAr))
+        errors.push(`${where}: nameAr "${row.nameAr}" mixes Latin letters`);
+    }
+    if (row.phone && !/^[0-9]{3,15}$/.test(row.phone))
+      errors.push(`${where}: phone "${row.phone}" is not a single dialable number`);
+    if (row.address && row.address.length >= 20) {
+      const key = addressKey(row.address);
+      const previous = addresses.get(key);
+      if (previous) errors.push(`${where}: duplicate normalized address shared with ${previous}`);
+      else addresses.set(key, where);
     }
     if (row.website) {
-      const page = SOURCE_URLS[row.sourceKey];
-      if (!hostOf(row.website) || hostOf(row.website) !== hostOf(page ?? '')) {
-        errors.push(`${row.name}: website ${row.website} is not on the page it was read from`);
+      const source = CENTER_SOURCES[row.sourceKey];
+      const host = hostOf(row.website);
+      if (!host || ![hostOf(source?.url ?? ''), hostOf(source?.locatorUrl ?? '')].includes(host)) {
+        errors.push(`${where}: website ${row.website} is not on the page it was read from`);
       }
     }
   }
@@ -123,7 +189,9 @@ export function validateCenters(centres: readonly VerifiedCenter[]): {
 const isDay = (value: Date | string | null): boolean => {
   if (!value) return false;
   const day = value instanceof Date ? value.toISOString().slice(0, 10) : String(value).slice(0, 10);
-  return /^\d{4}-\d{2}-\d{2}$/.test(day);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return false;
+  const parsed = new Date(day + 'T00:00:00Z');
+  return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === day;
 };
 
 /** The table's own rules, read back off its rows. */

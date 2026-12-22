@@ -353,7 +353,7 @@ Every candidate, accepted or rejected, carries its score and its \`rejectionReas
 
 ## Gap Analysis
 
-- Target: **9 models from the 9 brands in the database** (BMW, Audi, Toyota, Honda, Nissan, Hyundai, Kia, Chevrolet, Lexus). Mercedes-Benz is excluded: its 3D rights were refused.
+- Target: **9 models from the 9 brands in the database** (BMW, Audi, Toyota, Honda, Nissan, Hyundai, Kia, Chevrolet, Lexus). Mercedes-Benz was excluded by order 056; decision 064 (18 Dec 2026) lifted that block, so a Mercedes model is judged by the same gates as any other and carries its credit.
 - Accepted: **${selected.length}**
 - Brands with nothing selected: **${gaps.length}**
 

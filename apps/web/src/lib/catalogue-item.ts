@@ -19,11 +19,9 @@ export type CatalogueItem = {
   trim: string | null;
   year: number | null;
   bodyStyle: string | null;
-  market: string;
   segment?: string | null;
   fuelType?: string | null;
   transmission?: string | null;
-  priceValue?: number | null;
   image?: string | null;
   photo?: CarPhotoInfo | null;
   /** True when the picture is an illustration made for this project, not a photograph. */
@@ -32,7 +30,6 @@ export type CatalogueItem = {
   torqueNm: number | null;
   displacementCc: number | null;
   zeroToHundred?: number | null;
-  price?: { text: string; muted: boolean } | null;
   /* Read on the compare board only. */
   cylinders?: number | null;
   wheelbaseMm?: number | null;
@@ -51,11 +48,12 @@ export function toCatalogueItem(v: VehicleSummary, display: DisplayState): Catal
     trim: v.trim,
     year: v.year,
     bodyStyle: v.bodyStyle,
-    market: v.market,
-    segment: null,
+    /* The record's own classification (0041 fills it, the API returns it). The
+       catalogue grid's category tabs read it: with a hardcoded null the sports and
+       luxury tabs matched nothing, which is the bug order 062's follow-up named. */
+    segment: v.segment ?? null,
     fuelType: v.fuelType ?? null,
     transmission: v.transmissionType ?? null,
-    priceValue: v.priceAmount ?? null,
     image: v.imageKey ?? null,
     photo: carPhoto(v.imageKey ?? null, display),
     illustrative: v.imageIllustrative === true,
@@ -63,18 +61,5 @@ export function toCatalogueItem(v: VehicleSummary, display: DisplayState): Catal
     torqueNm: v.torqueNm ?? null,
     displacementCc: v.displacementCc ?? null,
     zeroToHundred: v.acceleration0To100 ?? null,
-    /* The market's own figure with its own currency, or the words the record
-       actually carries. Never converted, never a bare number. */
-    price:
-      v.priceType === 'price_on_request'
-        ? { text: 'price_on_request', muted: true }
-        : (v.priceType === 'starting_price' || v.priceType === 'list_price') &&
-            v.priceAmount != null &&
-            v.priceCurrency
-          ? {
-              text: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(v.priceAmount)} ${v.priceCurrency}`,
-              muted: false,
-            }
-          : null,
   };
 }

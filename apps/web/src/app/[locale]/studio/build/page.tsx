@@ -111,7 +111,7 @@ export default async function StudioBuildPage({ params }: { params: Promise<{ lo
     cameraNames: t.raw('presets.codes') as Record<string, string>,
     interiorShipped: b('interiorShipped'),
     exposureLabel: b('exposureLabel'),
-    exposureValue: b('exposureValue'),
+    exposureValue: b.raw('exposureValue') as string,
     inside: b('inside'),
     outside: b('outside'),
     insideUnavailable: b('insideUnavailable'),
@@ -147,7 +147,7 @@ export default async function StudioBuildPage({ params }: { params: Promise<{ lo
       saved: b('share.saved'),
       share: b('share.share'),
       copied: b('share.copied'),
-      count: b('share.count'),
+      count: b.raw('share.count') as string,
     },
     webglUnavailable: t('webglUnavailable'),
   };

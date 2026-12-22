@@ -582,9 +582,6 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                 className="studio-placeholder"
                 data-placeholder-assets={placeholders.map((a) => a.id).join(' ')}
               >
-                <strong data-placeholder="true" dir="ltr">
-                  {t('placeholder')}
-                </strong>{' '}
                 <span>{t('placeholderNote')}</span>
               </p>
             )}

@@ -1285,6 +1285,17 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
 
   return (
     <div className="studio-viewer">
+      {/* The first seconds are the ones a visitor judges: the canvas is empty until a
+          multi-megabyte GLB lands, so something has to be on the stage from the start. */}
+      {(busy || progress !== null) && !loadError && (
+        <div className="studio-loading" role="status" aria-live="polite">
+          <span className="studio-loading-ring" aria-hidden="true" />
+          <span>
+            {labels.loading}
+            {progress !== null ? ` ${Math.round(progress * 100)}%` : ''}
+          </span>
+        </div>
+      )}
       {chrome && !labels.storedPresets && (
         <ul className="preset-list" data-camera-presets="fallback">
           {DEFAULT_CAMERA_PRESETS.map((p) => {

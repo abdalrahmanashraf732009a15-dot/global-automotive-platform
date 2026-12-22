@@ -12,6 +12,10 @@ import StudioModelChip from '@/components/StudioModelChip';
 import StudioOpenViewer from '@/components/StudioOpenViewer';
 import StudioStage from '@/components/StudioStage';
 import posterManifest from '../../../../public/models/poster-manifest.json';
+import assetManifest from '../../../../public/models/asset_manifest.json';
+import { CATALOGUE_MODELS } from '@/lib/catalogue-models';
+
+const DEFAULT_MODEL_ID: string = CATALOGUE_MODELS[0].id;
 import { StageFullscreen } from '@/components/StageFullscreen';
 import Link from 'next/link';
 
@@ -190,6 +194,17 @@ function Icon({
    is not certain is never shown - a wrong picture under a car's name is worse than none. */
 const FEATURED_POSTER_SLUG = 'audi-a3--new';
 
+/* The default model's lowest LOD, straight from the manifest, so the preload link and the
+   viewer cannot disagree about which file the page is waiting for. */
+function defaultLowLodUrl(): string | null {
+  const manifest = assetManifest as {
+    assets: { id: string; kind: string; lods: { level: number; url?: string; file: string }[] }[];
+  };
+  const asset = manifest.assets.find((a) => a.id === DEFAULT_MODEL_ID);
+  const lod = asset?.lods.find((l) => l.level === 2);
+  return lod?.url ?? null;
+}
+
 function featuredPoster(): { slug: string; heroUrl: string; model: string; brand: string } | null {
   const manifest = posterManifest as {
     posters: { slug: string; brand: string; model: string | null; heroUrl: string; match: string }[];
@@ -366,7 +381,16 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
               {/* The stage's own room: the licensed test model rendered offline with
                   the build's matte blue paint on the lit platform, so the car, the
                   ring and the floor are one image and nothing can drift apart. */}
-              <div className="studio-hero">
+              {/* The default model starts downloading with the page instead of after the viewer
+          chunk mounts: it is the largest thing the visitor waits for. */}
+      <link
+        rel="preload"
+        as="fetch"
+        crossOrigin="anonymous"
+        href={defaultLowLodUrl() ?? ''}
+        fetchPriority="high"
+      />
+      <div className="studio-hero">
                 {/* This is the largest thing in the first paint on this page: the
                     LCP element Lighthouse measures on /ar/studio and /en/studio.
                     It carried no priority hint at all, so the browser discovered

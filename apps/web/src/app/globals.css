@@ -4163,6 +4163,32 @@ input {
   position: absolute;
   inset: 0;
 }
+.studio-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  background: radial-gradient(ellipse at 50% 45%, rgb(18 22 28 / 65%), rgb(10 12 16 / 92%));
+  color: #dfe6f1;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+}
+.studio-loading-ring {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 18%);
+  border-top-color: var(--gap-cyan, #22d3ee);
+  animation: studio-spin 0.9s linear infinite;
+}
+@keyframes studio-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 .studio-play {
   position: absolute;
   left: 50%;
@@ -4703,6 +4729,8 @@ body:has(.studio-dark) .wrap {
   display: grid;
   gap: 12px;
   min-width: 0;
+  /* the loading overlay covers the stage from the first paint */
+  position: relative;
 }
 .studio-viewer .studio-stage {
   height: 560px;

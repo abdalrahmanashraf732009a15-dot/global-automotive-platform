@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, pool } from './helpers';
+import { createApp, createUser, pool } from './helpers';
 
 /**
  * The read-only parts catalogue, and the publication gate it stands on.
@@ -34,9 +34,16 @@ describe('parts', () => {
   const publishedVerified = 'parts-fixture-published-verified';
   const draftOnlyBrandPart = 'parts-fixture-draft-only-brand';
 
+  /* fn_approve_verified records who approved, so it needs a real user: the foreign
+     key on products.verified_by is not satisfied by a made-up id. */
+  const REVIEWER_EMAIL = 'parts-spec-reviewer@j7.test';
+  let reviewerId = '';
+
   beforeAll(async () => {
     app = await createApp();
     db = pool();
+    await db.query(`DELETE FROM users WHERE email = $1`, [REVIEWER_EMAIL]);
+    reviewerId = await createUser(db, REVIEWER_EMAIL, 'parts-spec-Reviewer-1');
     await db.query(
       `INSERT INTO product_brands (id, name, slug) VALUES ($1,'Fixture Brand','fixture-brand'),
               ($2,'Fixture Draft Brand','fixture-draft-brand')`,
@@ -73,19 +80,21 @@ describe('parts', () => {
        confidence. FIX-2 stays a draft; FIX-3 is published. */
     for (const sku of ['FIX-2', 'FIX-3']) {
       await db.query(
-        `SELECT fn_approve_verified('products', id, 90,
-           '00000000-0000-0000-0000-000000000001', 'parts.spec fixture') FROM products WHERE sku = $1`,
-        [sku],
+        `SELECT fn_approve_verified('products', id, 90, $2, 'parts.spec fixture')
+           FROM products WHERE sku = $1`,
+        [sku, reviewerId],
       );
     }
   });
 
   afterAll(async () => {
+    // Order matters: products point at the category and the sources, so they go first.
     await db.query(`DELETE FROM products WHERE sku LIKE 'FIX-%'`);
+    await db.query(`DELETE FROM product_categories WHERE id = $1`, [ids.category]);
     await db.query(`DELETE FROM data_sources WHERE id = ANY($1::uuid[])`, [
       [ids.source, ids.fixtureSource],
     ]);
-    await db.query(`DELETE FROM product_categories WHERE id = $1`, [ids.category]);
+    await db.query(`DELETE FROM users WHERE email = $1`, [REVIEWER_EMAIL]);
     await db.query(`DELETE FROM product_brands WHERE id = ANY($1::uuid[])`, [
       [ids.brand, ids.draftBrand],
     ]);

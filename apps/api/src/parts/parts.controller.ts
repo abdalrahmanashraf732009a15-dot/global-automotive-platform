@@ -22,7 +22,9 @@ export class PartsController {
   @Get(':slug')
   @Cacheable(30)
   @ApiOkResponse({ type: PartDetail })
-  @ApiErrors(400, 404)
+  // A slug is a path segment, so no request reaches this route and fails validation:
+  // the only answer it documents besides 200 is the 404.
+  @ApiErrors(404)
   one(@Param('slug') slug: string): Promise<PartDetail> {
     return this.parts.one(slug);
   }

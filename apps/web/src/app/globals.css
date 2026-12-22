@@ -4750,7 +4750,8 @@ body:has(.studio-dark) .wrap {
   flex-wrap: wrap;
   gap: 8px;
   margin: 0;
-  padding: 0;
+  /* the row starts at the viewer's edge, and the first pill was clipped by the viewport */
+  padding: 0 16px;
   list-style: none;
 }
 @media (max-width: 1080px) {
@@ -8676,4 +8677,11 @@ body:has(.car-provenance) .site-foot {
 
 .studio-model-credit a:hover {
   color: var(--gap-accent);
+}
+
+/* The still's caption bar and demo view row belong to the still. With the viewer mounted
+   they printed "360 Interactive View" across the car and stacked a second, overlapping
+   row of camera buttons under the viewer's own. */
+html[data-studio-viewer='1'] .studio-stage-foot {
+  display: none;
 }

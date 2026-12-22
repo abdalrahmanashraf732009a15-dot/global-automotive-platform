@@ -47,6 +47,13 @@ export default function StudioStage({
     return () => window.removeEventListener('gap:open-viewer', onOpen);
   }, []);
 
+  /* The stage's caption bar and its demo view row belong to the still: with the viewer
+     mounted they printed "360 Interactive View" across the car and stacked a second,
+     overlapping row of camera buttons under the viewer's own. */
+  useEffect(() => {
+    document.documentElement.dataset.studioViewer = viewer ? '1' : '';
+  }, [viewer]);
+
   if (!viewer) return <>{still}</>;
   return (
     <div data-studio-viewer="1">

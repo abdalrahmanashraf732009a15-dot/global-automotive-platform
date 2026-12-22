@@ -32,15 +32,15 @@ Imports that read `Power ... Hp` from an engine table must prefer the modificati
 
 A source value outside these bounds, or failing the cross-checks, is rejected and reported instead of written. The stored value is left untouched.
 
-| Field | Accepted range |
-|---|---|
-| height_mm | 1000 – 2200 |
-| width_mm | 1400 – 2200 |
-| length_mm | 3000 – 5600 |
-| wheelbase_mm | 1800 – 3500 |
-| cargo_volume_l | 50 – 3000 |
-| battery_capacity_kwh | 0.5 – 250 |
-| electric_range_km | 50 – 1200 |
+| Field                | Accepted range |
+| -------------------- | -------------- |
+| height_mm            | 1000 – 2200    |
+| width_mm             | 1400 – 2200    |
+| length_mm            | 3000 – 5600    |
+| wheelbase_mm         | 1800 – 3500    |
+| cargo_volume_l       | 50 – 3000      |
+| battery_capacity_kwh | 0.5 – 250      |
+| electric_range_km    | 50 – 1200      |
 
 Cross-checks: height, width and wheelbase must each be smaller than the overall length. A width equal to the height, or a width below 1500 mm on a passenger car, is treated as suspect and rejected.
 

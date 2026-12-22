@@ -66,13 +66,23 @@ async function brand(name, manufacturerId) {
 }
 async function model(brandId, name, bodyStyle, segment) {
   const s = slug(name);
-  const created = await id(
+  /* The insert is unchanged. The lookup carries the record's own brand; a miss
+     refuses instead of linking. */
+  const found = await client.query(
     `WITH ins AS (
        INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment) VALUES ($1, $2, $3, $4, $5)
        ON CONFLICT (slug) DO NOTHING RETURNING id)
-     SELECT id FROM ins UNION ALL SELECT id FROM vehicle_models WHERE slug = $3 LIMIT 1`,
+     SELECT id FROM ins
+     UNION ALL
+     SELECT id FROM vehicle_models WHERE brand_id = $1 AND slug = $3 LIMIT 1`,
     [brandId, name, s, bodyStyle, segment],
   );
+  const created = found.rows[0]?.id;
+  if (!created) {
+    throw new Error(
+      `no row for slug "${s}" under brand ${brandId} and the insert created none: not linked`,
+    );
+  }
   /* A model that was already there keeps the segment it has; one that never had
      one takes the record's own classification, which is the only place the
      catalogue ever carried it (0041). */

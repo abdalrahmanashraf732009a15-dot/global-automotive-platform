@@ -186,7 +186,8 @@
       "unavailable": "The studio preview is not available right now.",
       "placeholderBadge": "PLACEHOLDER",
       "previewPosterAlt": "Rendered preview coupe: a generic, non-production 3D preview model",
-      "previewChipSuffix": "3D preview"
+      "previewChipSuffix": "3D preview",
+      "realPosterAlt": "Hero render of a real catalogue car"
     },
     "presets": {
       "title": "Camera views",
@@ -288,7 +289,13 @@
       "fullscreen": "Fullscreen",
       "back": "Back to catalogue"
     },
-    "previewCoupe": "Preview coupe"
+    "previewCoupe": "Preview coupe",
+    "realModels": {
+      "audiA3": "Audi A3",
+      "bmwX3": "BMW X3",
+      "civicTypeR": "Honda Civic Type R",
+      "tucson": "Hyundai Tucson"
+    }
   },
   "admin": {
     "login": {

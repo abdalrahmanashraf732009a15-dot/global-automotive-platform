@@ -186,7 +186,8 @@
       "unavailable": "معاينة الاستوديو مش متاحة دلوقتي.",
       "placeholderBadge": "نموذج مؤقت",
       "previewPosterAlt": "كوبيه المعاينة: موديل ثلاثي الأبعاد عام غير إنتاجي",
-      "previewChipSuffix": "معاينة ثلاثية الأبعاد"
+      "previewChipSuffix": "معاينة ثلاثية الأبعاد",
+      "realPosterAlt": "رندر لعربية حقيقية من الكتالوج"
     },
     "presets": {
       "title": "مواضع الكاميرا",
@@ -288,7 +289,13 @@
       "fullscreen": "ملء الشاشة",
       "back": "العودة إلى الكتالوج"
     },
-    "previewCoupe": "كوبيه مؤقتة"
+    "previewCoupe": "كوبيه مؤقتة",
+    "realModels": {
+      "audiA3": "أودي A3",
+      "bmwX3": "بي إم دبليو X3",
+      "civicTypeR": "هوندا سيفيك Type R",
+      "tucson": "هيونداي توسان"
+    }
   },
   "admin": {
     "login": {

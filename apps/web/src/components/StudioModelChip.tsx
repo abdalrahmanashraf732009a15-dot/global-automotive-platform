@@ -8,7 +8,17 @@ import { useEffect, useState } from 'react';
  * screen. This chip starts from what the server rendered (the preview poster) and follows
  * the viewer when it mounts and whenever its model changes, so the heading can only ever
  * name the model that is loaded. */
-const MODELS = ['coupe', 'suv', 'test_sport_001', 'test_suv_001', 'preview_coupe'] as const;
+const MODELS = [
+  'audi_a3_new',
+  'bmw_x3_old',
+  'honda_civic_type_r_new',
+  'hyundai_tucson_new',
+  'coupe',
+  'suv',
+  'test_sport_001',
+  'test_suv_001',
+  'preview_coupe',
+] as const;
 export type StudioModelId = (typeof MODELS)[number];
 
 export default function StudioModelChip({

@@ -30,12 +30,21 @@ export default function StudioStage({
   labels: StudioViewerLabels;
   still: ReactNode;
 }) {
-  const [viewer, setViewer] = useState(false);
+  /* The owner's decision (22 Dec, voice 216593131): the visitor walks in and the car is
+     already there, turning under their finger. The poster is a loading state, not the stage. */
+  const [viewer, setViewer] = useState(true);
 
   /* Read after mount, never during the prerender: the page is static and must not
      branch on the query string on the server. */
   useEffect(() => {
-    setViewer(new URLSearchParams(window.location.search).get('viewer') === '1');
+    /* ?viewer=0 still asks for the still, which the poster path and its tests use. */
+    const asked = new URLSearchParams(window.location.search).get('viewer');
+    if (asked === '0') setViewer(false);
+    /* The poster's play button asks for the viewer without a navigation: the same mount
+       the ?viewer=1 path performs, so the e2e that drives that parameter still covers it. */
+    const onOpen = () => setViewer(true);
+    window.addEventListener('gap:open-viewer', onOpen);
+    return () => window.removeEventListener('gap:open-viewer', onOpen);
   }, []);
 
   if (!viewer) return <>{still}</>;

@@ -4159,6 +4159,40 @@ input {
 /* The stage with no displayed record: a neutral surface and one line of text. It shows no
    picture, because a picture without a verified record is what order 027 forbids; it also
    does not leave the visitor looking at an empty box. */
+.studio-poster {
+  position: absolute;
+  inset: 0;
+}
+.studio-play {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--gap-studio-line-2);
+  border-radius: 999px;
+  background: rgb(12 14 18 / 72%);
+  color: #f2f5fa;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.studio-play:hover {
+  background: rgb(12 14 18 / 88%);
+}
+.studio-play-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gap-cyan, #22d3ee);
+  color: #06121a;
+}
 .studio-poster-badge {
   padding: 6px 11px;
   border: 1px solid var(--gap-studio-line-2);

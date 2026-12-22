@@ -34,7 +34,18 @@ declare global {
 
 type Quality = 'auto' | 'low' | 'medium' | 'high';
 /** A model the viewer can load: the two Stage 02 placeholders and the two procedural test vehicles. */
-type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001' | 'preview_coupe';
+type ModelId =
+  | 'coupe'
+  | 'suv'
+  | 'test_sport_001'
+  | 'test_suv_001'
+  | 'preview_coupe'
+  /* Real catalogue cars, loaded from the published dataset by absolute url in the
+     manifest. These are the models the studio is for; the rest are test fixtures. */
+  | 'audi_a3_new'
+  | 'bmw_x3_old'
+  | 'honda_civic_type_r_new'
+  | 'hyundai_tucson_new';
 type Wheels = 'original' | 'aero' | 'spoke';
 type Env = 'studio' | 'outdoor';
 
@@ -95,6 +106,10 @@ type Props = {
     suv: string;
     testSport: string;
     previewCoupe: string;
+    audiA3?: string;
+    bmwX3?: string;
+    civicTypeR?: string;
+    tucson?: string;
     /** Shown beside a model whose manifest kind is `preview`. */
     placeholder: string;
     testSuv: string;
@@ -160,7 +175,7 @@ type MeasureData = {
 
 export default function StudioViewer({ labels, chrome = true }: Props) {
   const mount = useRef<HTMLDivElement>(null);
-  const [model, setModel] = useState<ModelId>('coupe');
+  const [model, setModel] = useState<ModelId>('audi_a3_new');
   /* The badge follows the manifest's kind, not a list kept in this file: a model is a
      preview because the manifest says so (data/3d-sourcing/PREVIEW-CLASS.md). */
   const [kinds, setKinds] = useState<Record<string, string>>({});
@@ -1344,6 +1359,10 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
                 value={model}
                 onChange={(e) => setModel(e.target.value as ModelId)}
               >
+                <option value="audi_a3_new">{labels.audiA3 ?? 'Audi A3'}</option>
+                <option value="bmw_x3_old">{labels.bmwX3 ?? 'BMW X3'}</option>
+                <option value="honda_civic_type_r_new">{labels.civicTypeR ?? 'Honda Civic Type R'}</option>
+                <option value="hyundai_tucson_new">{labels.tucson ?? 'Hyundai Tucson'}</option>
                 <option value="coupe">{labels.coupe}</option>
                 <option value="suv">{labels.suv}</option>
                 <option value="test_sport_001">{labels.testSport}</option>

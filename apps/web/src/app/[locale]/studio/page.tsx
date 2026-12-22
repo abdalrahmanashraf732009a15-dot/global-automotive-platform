@@ -9,7 +9,9 @@ import { displayState } from '@/lib/image-display-db';
 import StudioPresetsFromParams from '@/components/StudioPresetsFromParams';
 import StudioShell, { StudioSwitchSlot } from '@/components/StudioShell';
 import StudioModelChip from '@/components/StudioModelChip';
+import StudioOpenViewer from '@/components/StudioOpenViewer';
 import StudioStage from '@/components/StudioStage';
+import posterManifest from '../../../../public/models/poster-manifest.json';
 import { StageFullscreen } from '@/components/StageFullscreen';
 import Link from 'next/link';
 
@@ -182,6 +184,21 @@ function Icon({
   );
 }
 
+/* The stage picture: a hero render that already exists in the catalogue dataset, matched to
+   its model by slug. Nothing is rendered here and nothing is downloaded at build time; the
+   manifest records the file, its model and whether the match is certain. A slug whose match
+   is not certain is never shown - a wrong picture under a car's name is worse than none. */
+const FEATURED_POSTER_SLUG = 'audi-a3--new';
+
+function featuredPoster(): { slug: string; heroUrl: string; model: string; brand: string } | null {
+  const manifest = posterManifest as {
+    posters: { slug: string; brand: string; model: string | null; heroUrl: string; match: string }[];
+  };
+  const hit = manifest.posters.find((p) => p.slug === FEATURED_POSTER_SLUG);
+  if (!hit || hit.match !== 'matched' || !hit.model) return null;
+  return { slug: hit.slug, heroUrl: hit.heroUrl, model: hit.model, brand: hit.brand };
+}
+
 export default async function Studio({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -190,6 +207,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
      the database (order 027); the stage keeps its room and the wheel cards keep
      their names whether or not the pictures are shown. No figure is printed: the
      studio shows no amount (order 060 WP56). */
+  const poster = featuredPoster();
   const display = await displayState();
   const stageShown = isDisplayed(display, ASSET_STUDIO_STAGE);
   const wheelsShown = isDisplayed(display, ASSET_STUDIO_WHEELS);
@@ -293,7 +311,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     entry: the preview poster below is not a production car, and printing
                     a catalogue name over it is the mismatch the review caught. */}
                 <StudioModelChip
-                  initial="preview_coupe"
+                  initial="audi_a3_new"
                   suffix={demo('configurator')}
                   labels={{
                     coupe: t('coupe'),
@@ -301,6 +319,10 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     test_sport_001: t('testSport'),
                     test_suv_001: t('testSuv'),
                     preview_coupe: t('previewCoupe'),
+                    audi_a3_new: t('realModels.audiA3'),
+                    bmw_x3_old: t('realModels.bmwX3'),
+                    honda_civic_type_r_new: t('realModels.civicTypeR'),
+                    hyundai_tucson_new: t('realModels.tucson'),
                   }}
                 />
                 <span className="studio-poster-badge">{t('launch.placeholderBadge')}</span>
@@ -410,10 +432,23 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     viewerLabel: t('launch.viewerLabel'),
                   }}
                   still={
-                    stageShown ? (
-                      /* Rendered from preview_coupe.high.glb by tools/3d/render-poster.py:
-                         the still is the same asset the viewer loads, not an unrelated
-                         picture of a car. It is a preview, so the badge above it says so. */
+                    stageShown && poster ? (
+                      /* A hero render of a real car from the catalogue dataset, matched to
+                         its model by slug in poster-manifest.json. The play button mounts
+                         the viewer; nothing 3D loads until someone presses it. */
+                      <div className="studio-poster">
+                        <img
+                          src={poster.heroUrl}
+                          alt={t('launch.realPosterAlt')}
+                          width={1280}
+                          height={720}
+                          loading="eager"
+                          fetchPriority="high"
+                          decoding="async"
+                        />
+                        <StudioOpenViewer label={t('launch.cta')} />
+                      </div>
+                    ) : stageShown ? (
                       <img
                         src="/models/preview-coupe-840.webp"
                         srcSet="/models/preview-coupe-840.webp 840w, /models/preview-coupe.webp 2000w"

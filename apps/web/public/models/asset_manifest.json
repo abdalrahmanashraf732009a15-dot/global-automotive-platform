@@ -1368,6 +1368,1194 @@
           0
         ]
       }
+    },
+    {
+      "id": "audi_a3_new",
+      "kind": "vehicle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "audi-a3--new.high.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a3--new.high.glb",
+          "bytes": 1033976,
+          "triangles": 42351,
+          "primitives": 1,
+          "nodes": [
+            {
+              "name": "defaultMaterial",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.627,
+              0,
+              -2.25
+            ],
+            "max": [
+              1.627,
+              3.04,
+              2.249
+            ],
+            "size": [
+              3.255,
+              3.04,
+              4.499
+            ]
+          },
+          "anchors": {}
+        },
+        {
+          "level": 1,
+          "file": "audi-a3--new.medium.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a3--new.medium.glb",
+          "bytes": 417412,
+          "triangles": 12705,
+          "primitives": 1,
+          "nodes": [
+            {
+              "name": "defaultMaterial",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.627,
+              0,
+              -2.25
+            ],
+            "max": [
+              1.627,
+              3.04,
+              2.249
+            ],
+            "size": [
+              3.255,
+              3.04,
+              4.499
+            ]
+          },
+          "anchors": {}
+        },
+        {
+          "level": 2,
+          "file": "audi-a3--new.low.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/audi-a3--new.low.glb",
+          "bytes": 222756,
+          "triangles": 5373,
+          "primitives": 1,
+          "nodes": [
+            {
+              "name": "defaultMaterial",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.624,
+              0,
+              -2.222
+            ],
+            "max": [
+              1.627,
+              3.034,
+              2.242
+            ],
+            "size": [
+              3.25,
+              3.034,
+              4.464
+            ]
+          },
+          "anchors": {}
+        }
+      ]
+    },
+    {
+      "id": "bmw_x3_old",
+      "kind": "vehicle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "bmw-x3--old.high.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/bmw-x3--old.high.glb",
+          "bytes": 5878636,
+          "triangles": 79050,
+          "primitives": 20,
+          "nodes": [
+            {
+              "name": "Object_2",
+              "role": "other"
+            },
+            {
+              "name": "Object_3",
+              "role": "other"
+            },
+            {
+              "name": "Object_4",
+              "role": "other"
+            },
+            {
+              "name": "Object_5",
+              "role": "other"
+            },
+            {
+              "name": "Object_6",
+              "role": "other"
+            },
+            {
+              "name": "Object_7",
+              "role": "other"
+            },
+            {
+              "name": "Object_13",
+              "role": "other"
+            },
+            {
+              "name": "Object_22",
+              "role": "other"
+            },
+            {
+              "name": "Object_23",
+              "role": "other"
+            },
+            {
+              "name": "Object_24",
+              "role": "other"
+            },
+            {
+              "name": "Object_25",
+              "role": "other"
+            },
+            {
+              "name": "Object_26",
+              "role": "other"
+            },
+            {
+              "name": "Object_32",
+              "role": "other"
+            },
+            {
+              "name": "Object_34",
+              "role": "other"
+            },
+            {
+              "name": "Object_35",
+              "role": "other"
+            },
+            {
+              "name": "Object_37",
+              "role": "other"
+            },
+            {
+              "name": "Object_38",
+              "role": "other"
+            },
+            {
+              "name": "Object_39",
+              "role": "other"
+            },
+            {
+              "name": "Object_42",
+              "role": "other"
+            },
+            {
+              "name": "Object_43",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.033,
+              -2.25,
+              0.001
+            ],
+            "max": [
+              1.033,
+              2.25,
+              1.629
+            ],
+            "size": [
+              2.065,
+              4.5,
+              1.628
+            ]
+          },
+          "anchors": {}
+        },
+        {
+          "level": 1,
+          "file": "bmw-x3--old.medium.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/bmw-x3--old.medium.glb",
+          "bytes": 5840344,
+          "triangles": 76552,
+          "primitives": 20,
+          "nodes": [
+            {
+              "name": "Object_2",
+              "role": "other"
+            },
+            {
+              "name": "Object_3",
+              "role": "other"
+            },
+            {
+              "name": "Object_4",
+              "role": "other"
+            },
+            {
+              "name": "Object_5",
+              "role": "other"
+            },
+            {
+              "name": "Object_6",
+              "role": "other"
+            },
+            {
+              "name": "Object_7",
+              "role": "other"
+            },
+            {
+              "name": "Object_13",
+              "role": "other"
+            },
+            {
+              "name": "Object_22",
+              "role": "other"
+            },
+            {
+              "name": "Object_23",
+              "role": "other"
+            },
+            {
+              "name": "Object_24",
+              "role": "other"
+            },
+            {
+              "name": "Object_25",
+              "role": "other"
+            },
+            {
+              "name": "Object_26",
+              "role": "other"
+            },
+            {
+              "name": "Object_32",
+              "role": "other"
+            },
+            {
+              "name": "Object_34",
+              "role": "other"
+            },
+            {
+              "name": "Object_35",
+              "role": "other"
+            },
+            {
+              "name": "Object_37",
+              "role": "other"
+            },
+            {
+              "name": "Object_38",
+              "role": "other"
+            },
+            {
+              "name": "Object_39",
+              "role": "other"
+            },
+            {
+              "name": "Object_42",
+              "role": "other"
+            },
+            {
+              "name": "Object_43",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.033,
+              -2.25,
+              0.001
+            ],
+            "max": [
+              1.033,
+              2.25,
+              1.629
+            ],
+            "size": [
+              2.065,
+              4.5,
+              1.628
+            ]
+          },
+          "anchors": {}
+        },
+        {
+          "level": 2,
+          "file": "bmw-x3--old.low.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/bmw-x3--old.low.glb",
+          "bytes": 5816388,
+          "triangles": 75090,
+          "primitives": 20,
+          "nodes": [
+            {
+              "name": "Object_2",
+              "role": "other"
+            },
+            {
+              "name": "Object_3",
+              "role": "other"
+            },
+            {
+              "name": "Object_4",
+              "role": "other"
+            },
+            {
+              "name": "Object_5",
+              "role": "other"
+            },
+            {
+              "name": "Object_6",
+              "role": "other"
+            },
+            {
+              "name": "Object_7",
+              "role": "other"
+            },
+            {
+              "name": "Object_13",
+              "role": "other"
+            },
+            {
+              "name": "Object_22",
+              "role": "other"
+            },
+            {
+              "name": "Object_23",
+              "role": "other"
+            },
+            {
+              "name": "Object_24",
+              "role": "other"
+            },
+            {
+              "name": "Object_25",
+              "role": "other"
+            },
+            {
+              "name": "Object_26",
+              "role": "other"
+            },
+            {
+              "name": "Object_32",
+              "role": "other"
+            },
+            {
+              "name": "Object_34",
+              "role": "other"
+            },
+            {
+              "name": "Object_35",
+              "role": "other"
+            },
+            {
+              "name": "Object_37",
+              "role": "other"
+            },
+            {
+              "name": "Object_38",
+              "role": "other"
+            },
+            {
+              "name": "Object_39",
+              "role": "other"
+            },
+            {
+              "name": "Object_42",
+              "role": "other"
+            },
+            {
+              "name": "Object_43",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.033,
+              -2.25,
+              0.001
+            ],
+            "max": [
+              1.033,
+              2.25,
+              1.629
+            ],
+            "size": [
+              2.065,
+              4.5,
+              1.628
+            ]
+          },
+          "anchors": {}
+        }
+      ]
+    },
+    {
+      "id": "honda_civic_type_r_new",
+      "kind": "vehicle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "honda-civic-type-r--new.high.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/honda-civic-type-r--new.high.glb",
+          "bytes": 4494320,
+          "triangles": 118557,
+          "primitives": 28,
+          "nodes": [
+            {
+              "name": "Object_9",
+              "role": "other"
+            },
+            {
+              "name": "Object_12",
+              "role": "other"
+            },
+            {
+              "name": "Object_15",
+              "role": "other"
+            },
+            {
+              "name": "Object_18",
+              "role": "other"
+            },
+            {
+              "name": "Object_21",
+              "role": "other"
+            },
+            {
+              "name": "Object_24",
+              "role": "other"
+            },
+            {
+              "name": "Object_27",
+              "role": "other"
+            },
+            {
+              "name": "Object_30",
+              "role": "other"
+            },
+            {
+              "name": "Object_33",
+              "role": "other"
+            },
+            {
+              "name": "Object_36",
+              "role": "other"
+            },
+            {
+              "name": "Object_39",
+              "role": "other"
+            },
+            {
+              "name": "Object_42",
+              "role": "other"
+            },
+            {
+              "name": "Object_45",
+              "role": "other"
+            },
+            {
+              "name": "Object_48",
+              "role": "other"
+            },
+            {
+              "name": "Object_51",
+              "role": "other"
+            },
+            {
+              "name": "Object_54",
+              "role": "other"
+            },
+            {
+              "name": "Object_57",
+              "role": "other"
+            },
+            {
+              "name": "Object_60",
+              "role": "other"
+            },
+            {
+              "name": "Object_63",
+              "role": "other"
+            },
+            {
+              "name": "Object_66",
+              "role": "other"
+            },
+            {
+              "name": "Object_69",
+              "role": "other"
+            },
+            {
+              "name": "Object_75",
+              "role": "other"
+            },
+            {
+              "name": "Object_78",
+              "role": "other"
+            },
+            {
+              "name": "Object_83",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.029,
+              0.001,
+              -2.247
+            ],
+            "max": [
+              1.029,
+              1.377,
+              2.246
+            ],
+            "size": [
+              2.058,
+              1.376,
+              4.493
+            ]
+          },
+          "anchors": {}
+        },
+        {
+          "level": 1,
+          "file": "honda-civic-type-r--new.medium.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/honda-civic-type-r--new.medium.glb",
+          "bytes": 3397320,
+          "triangles": 74219,
+          "primitives": 28,
+          "nodes": [
+            {
+              "name": "Object_9",
+              "role": "other"
+            },
+            {
+              "name": "Object_12",
+              "role": "other"
+            },
+            {
+              "name": "Object_15",
+              "role": "other"
+            },
+            {
+              "name": "Object_18",
+              "role": "other"
+            },
+            {
+              "name": "Object_21",
+              "role": "other"
+            },
+            {
+              "name": "Object_24",
+              "role": "other"
+            },
+            {
+              "name": "Object_27",
+              "role": "other"
+            },
+            {
+              "name": "Object_30",
+              "role": "other"
+            },
+            {
+              "name": "Object_33",
+              "role": "other"
+            },
+            {
+              "name": "Object_36",
+              "role": "other"
+            },
+            {
+              "name": "Object_39",
+              "role": "other"
+            },
+            {
+              "name": "Object_42",
+              "role": "other"
+            },
+            {
+              "name": "Object_45",
+              "role": "other"
+            },
+            {
+              "name": "Object_48",
+              "role": "other"
+            },
+            {
+              "name": "Object_51",
+              "role": "other"
+            },
+            {
+              "name": "Object_54",
+              "role": "other"
+            },
+            {
+              "name": "Object_57",
+              "role": "other"
+            },
+            {
+              "name": "Object_60",
+              "role": "other"
+            },
+            {
+              "name": "Object_63",
+              "role": "other"
+            },
+            {
+              "name": "Object_66",
+              "role": "other"
+            },
+            {
+              "name": "Object_69",
+              "role": "other"
+            },
+            {
+              "name": "Object_75",
+              "role": "other"
+            },
+            {
+              "name": "Object_78",
+              "role": "other"
+            },
+            {
+              "name": "Object_83",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.029,
+              0.001,
+              -2.247
+            ],
+            "max": [
+              1.029,
+              1.377,
+              2.246
+            ],
+            "size": [
+              2.058,
+              1.376,
+              4.493
+            ]
+          },
+          "anchors": {}
+        },
+        {
+          "level": 2,
+          "file": "honda-civic-type-r--new.low.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/honda-civic-type-r--new.low.glb",
+          "bytes": 2926980,
+          "triangles": 55963,
+          "primitives": 28,
+          "nodes": [
+            {
+              "name": "Object_9",
+              "role": "other"
+            },
+            {
+              "name": "Object_12",
+              "role": "other"
+            },
+            {
+              "name": "Object_15",
+              "role": "other"
+            },
+            {
+              "name": "Object_18",
+              "role": "other"
+            },
+            {
+              "name": "Object_21",
+              "role": "other"
+            },
+            {
+              "name": "Object_24",
+              "role": "other"
+            },
+            {
+              "name": "Object_27",
+              "role": "other"
+            },
+            {
+              "name": "Object_30",
+              "role": "other"
+            },
+            {
+              "name": "Object_33",
+              "role": "other"
+            },
+            {
+              "name": "Object_36",
+              "role": "other"
+            },
+            {
+              "name": "Object_39",
+              "role": "other"
+            },
+            {
+              "name": "Object_42",
+              "role": "other"
+            },
+            {
+              "name": "Object_45",
+              "role": "other"
+            },
+            {
+              "name": "Object_48",
+              "role": "other"
+            },
+            {
+              "name": "Object_51",
+              "role": "other"
+            },
+            {
+              "name": "Object_54",
+              "role": "other"
+            },
+            {
+              "name": "Object_57",
+              "role": "other"
+            },
+            {
+              "name": "Object_60",
+              "role": "other"
+            },
+            {
+              "name": "Object_63",
+              "role": "other"
+            },
+            {
+              "name": "Object_66",
+              "role": "other"
+            },
+            {
+              "name": "Object_69",
+              "role": "other"
+            },
+            {
+              "name": "Object_75",
+              "role": "other"
+            },
+            {
+              "name": "Object_78",
+              "role": "other"
+            },
+            {
+              "name": "Object_83",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.025,
+              0.004,
+              -2.24
+            ],
+            "max": [
+              1.026,
+              1.374,
+              2.244
+            ],
+            "size": [
+              2.05,
+              1.371,
+              4.484
+            ]
+          },
+          "anchors": {}
+        }
+      ]
+    },
+    {
+      "id": "hyundai_tucson_new",
+      "kind": "vehicle",
+      "lods": [
+        {
+          "level": 0,
+          "file": "hyundai-tucson--new.high.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/hyundai-tucson--new.high.glb",
+          "bytes": 5675740,
+          "triangles": 202984,
+          "primitives": 32,
+          "nodes": [
+            {
+              "name": "Object_8",
+              "role": "other"
+            },
+            {
+              "name": "Object_11",
+              "role": "other"
+            },
+            {
+              "name": "Object_14",
+              "role": "other"
+            },
+            {
+              "name": "Object_17",
+              "role": "other"
+            },
+            {
+              "name": "Object_20",
+              "role": "other"
+            },
+            {
+              "name": "Object_23",
+              "role": "other"
+            },
+            {
+              "name": "Object_32",
+              "role": "other"
+            },
+            {
+              "name": "Object_35",
+              "role": "other"
+            },
+            {
+              "name": "Object_98",
+              "role": "other"
+            },
+            {
+              "name": "Object_101",
+              "role": "other"
+            },
+            {
+              "name": "Object_107",
+              "role": "other"
+            },
+            {
+              "name": "Object_113",
+              "role": "other"
+            },
+            {
+              "name": "Object_116",
+              "role": "other"
+            },
+            {
+              "name": "Object_118",
+              "role": "other"
+            },
+            {
+              "name": "Object_120",
+              "role": "other"
+            },
+            {
+              "name": "Object_122",
+              "role": "other"
+            },
+            {
+              "name": "Object_124",
+              "role": "other"
+            },
+            {
+              "name": "Object_128",
+              "role": "other"
+            },
+            {
+              "name": "Object_130",
+              "role": "other"
+            },
+            {
+              "name": "Object_132",
+              "role": "other"
+            },
+            {
+              "name": "Object_144",
+              "role": "other"
+            },
+            {
+              "name": "Object_146",
+              "role": "other"
+            },
+            {
+              "name": "Object_157",
+              "role": "other"
+            },
+            {
+              "name": "Object_166",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.039,
+              0.001,
+              -2.25
+            ],
+            "max": [
+              1.039,
+              1.605,
+              2.25
+            ],
+            "size": [
+              2.078,
+              1.604,
+              4.5
+            ]
+          },
+          "anchors": {}
+        },
+        {
+          "level": 1,
+          "file": "hyundai-tucson--new.medium.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/hyundai-tucson--new.medium.glb",
+          "bytes": 4120516,
+          "triangles": 124228,
+          "primitives": 32,
+          "nodes": [
+            {
+              "name": "Object_8",
+              "role": "other"
+            },
+            {
+              "name": "Object_11",
+              "role": "other"
+            },
+            {
+              "name": "Object_14",
+              "role": "other"
+            },
+            {
+              "name": "Object_17",
+              "role": "other"
+            },
+            {
+              "name": "Object_20",
+              "role": "other"
+            },
+            {
+              "name": "Object_23",
+              "role": "other"
+            },
+            {
+              "name": "Object_32",
+              "role": "other"
+            },
+            {
+              "name": "Object_35",
+              "role": "other"
+            },
+            {
+              "name": "Object_98",
+              "role": "other"
+            },
+            {
+              "name": "Object_101",
+              "role": "other"
+            },
+            {
+              "name": "Object_107",
+              "role": "other"
+            },
+            {
+              "name": "Object_113",
+              "role": "other"
+            },
+            {
+              "name": "Object_116",
+              "role": "other"
+            },
+            {
+              "name": "Object_118",
+              "role": "other"
+            },
+            {
+              "name": "Object_120",
+              "role": "other"
+            },
+            {
+              "name": "Object_122",
+              "role": "other"
+            },
+            {
+              "name": "Object_124",
+              "role": "other"
+            },
+            {
+              "name": "Object_128",
+              "role": "other"
+            },
+            {
+              "name": "Object_130",
+              "role": "other"
+            },
+            {
+              "name": "Object_132",
+              "role": "other"
+            },
+            {
+              "name": "Object_144",
+              "role": "other"
+            },
+            {
+              "name": "Object_146",
+              "role": "other"
+            },
+            {
+              "name": "Object_157",
+              "role": "other"
+            },
+            {
+              "name": "Object_166",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.039,
+              0.002,
+              -2.249
+            ],
+            "max": [
+              1.039,
+              1.605,
+              2.25
+            ],
+            "size": [
+              2.078,
+              1.603,
+              4.499
+            ]
+          },
+          "anchors": {}
+        },
+        {
+          "level": 2,
+          "file": "hyundai-tucson--new.low.glb",
+          "url": "https://huggingface.co/datasets/Abdalrahman73/vision-3d-catalogue/resolve/main/models/hyundai-tucson--new.low.glb",
+          "bytes": 3245292,
+          "triangles": 81994,
+          "primitives": 32,
+          "nodes": [
+            {
+              "name": "Object_8",
+              "role": "other"
+            },
+            {
+              "name": "Object_11",
+              "role": "other"
+            },
+            {
+              "name": "Object_14",
+              "role": "other"
+            },
+            {
+              "name": "Object_17",
+              "role": "other"
+            },
+            {
+              "name": "Object_20",
+              "role": "other"
+            },
+            {
+              "name": "Object_23",
+              "role": "other"
+            },
+            {
+              "name": "Object_32",
+              "role": "other"
+            },
+            {
+              "name": "Object_35",
+              "role": "other"
+            },
+            {
+              "name": "Object_98",
+              "role": "other"
+            },
+            {
+              "name": "Object_101",
+              "role": "other"
+            },
+            {
+              "name": "Object_107",
+              "role": "other"
+            },
+            {
+              "name": "Object_113",
+              "role": "other"
+            },
+            {
+              "name": "Object_116",
+              "role": "other"
+            },
+            {
+              "name": "Object_118",
+              "role": "other"
+            },
+            {
+              "name": "Object_120",
+              "role": "other"
+            },
+            {
+              "name": "Object_122",
+              "role": "other"
+            },
+            {
+              "name": "Object_124",
+              "role": "other"
+            },
+            {
+              "name": "Object_128",
+              "role": "other"
+            },
+            {
+              "name": "Object_130",
+              "role": "other"
+            },
+            {
+              "name": "Object_132",
+              "role": "other"
+            },
+            {
+              "name": "Object_144",
+              "role": "other"
+            },
+            {
+              "name": "Object_146",
+              "role": "other"
+            },
+            {
+              "name": "Object_157",
+              "role": "other"
+            },
+            {
+              "name": "Object_166",
+              "role": "other"
+            }
+          ],
+          "bounds": {
+            "min": [
+              -1.038,
+              0.003,
+              -2.249
+            ],
+            "max": [
+              1.038,
+              1.605,
+              2.249
+            ],
+            "size": [
+              2.076,
+              1.602,
+              4.498
+            ]
+          },
+          "anchors": {}
+        }
+      ]
     }
   ]
 }

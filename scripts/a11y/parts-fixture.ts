@@ -7,13 +7,16 @@
  * this, and nothing else may.
  *
  * The guard runs before the first statement and refuses everything it cannot
- * prove is a throwaway database:
+ * prove is *this job's* database. A loopback host and a `gap_` name prove nothing
+ * on their own: a permanent local database matches both. So the proof is a
+ * binding only a run can produce:
  *   - the run must opt in with A11Y_PARTS_FIXTURE=1, which only the a11y workflow
  *     sets, so a stray import or a copied command does nothing;
- *   - the host must be loopback, because a throwaway database is one on this
- *     machine, and a project database never is;
- *   - the database name must start with `gap_`, the name every scratch database
- *     in this repository is created under.
+ *   - the run must carry A11Y_RUN_NONCE, a value it generated for itself;
+ *   - the database name must be exactly `gap_a11y_<that nonce>`, so the database
+ *     is one the run created and named, not one that existed before it;
+ *   - the host must be loopback, because a database this run created is on this
+ *     machine, and a tunnel to a project database is not this run's.
  * A refusal throws before any write: seedA11yPart calls the guard first, and the
  * test in tests/parts-fixture.test.ts shows a refused run issuing no query at all.
  */
@@ -34,12 +37,16 @@ export function refusal(connectionString: string, env: NodeJS.ProcessEnv): strin
   } catch {
     return 'DATABASE_URL is not a URL this fixture can read';
   }
+  const nonce = env.A11Y_RUN_NONCE ?? '';
+  if (!/^[0-9a-z]{8,40}$/.test(nonce)) {
+    return 'A11Y_RUN_NONCE is missing: without it this run cannot prove the database is its own';
+  }
   if (!LOOPBACK.has(url.hostname)) {
-    return `DATABASE_URL points at ${url.hostname}, which is not a local scratch database`;
+    return `DATABASE_URL points at ${url.hostname}, which is not a database this run created`;
   }
   const name = url.pathname.replace(/^\//, '');
-  if (!name.startsWith('gap_')) {
-    return `database "${name}" is not a gap_ scratch database`;
+  if (name !== `gap_a11y_${nonce}`) {
+    return `database "${name}" is not this run's database (gap_a11y_${nonce})`;
   }
   return null;
 }

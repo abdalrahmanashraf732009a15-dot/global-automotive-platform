@@ -36,3 +36,15 @@ export function categoryConflict(name: string, categoryCode: string): string | n
   }
   return null;
 }
+
+/**
+ * A source name that says it is not a real source. The registry in provenance.ts
+ * is the only place a source may be named, and this keeps a row that names itself
+ * a fixture, a preview, a test, a dummy, a sample or a placeholder out of the
+ * importer even if someone registers it there.
+ */
+const NOT_A_SOURCE = /(fixture|preview|dummy|sample|placeholder|\btest\b|\btesting\b)/i;
+
+export function refusedSourceName(name: string): boolean {
+  return NOT_A_SOURCE.test(name);
+}

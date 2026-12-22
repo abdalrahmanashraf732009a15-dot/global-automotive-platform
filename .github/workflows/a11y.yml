@@ -48,12 +48,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
-      # The one part parts/[slug] needs is NOT written yet. This job runs against the
-      # service container's gap_dev, which the run did not create and cannot prove is
-      # its own, and the guard in scripts/a11y/parts-fixture.ts refuses exactly that.
-      # The step comes back when the job creates its own database, names it
-      # gap_a11y_<run nonce>, and passes that nonce through A11Y_RUN_NONCE - at which
-      # point the audit resolves parts/[slug] instead of reporting it unresolved.
+      # Nothing is written for the parts pages. parts/[slug] has no published part in
+      # this job's database, so the audit reports it unresolved, with the reason, and
+      # it is not counted as a measured page.
       - run: pnpm --filter @gap/api build
       - name: Start API and wait for health
         run: |

@@ -15,6 +15,7 @@ import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display'
 import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 import { displayState } from '@/lib/image-display-db';
 import { carTitle } from '@/lib/car-title';
+import { sourceBadgeKey } from '@/lib/source-badge';
 
 /* One car page, one source: the API's record for this id. The page used to draw
  * the static snapshot's row when that file held the id and the API's record
@@ -141,6 +142,10 @@ type View = {
   };
   photo: ReturnType<typeof vehiclePhoto>;
   alt: string;
+  /* The record's own verification status, read for the source badge: the badge
+     prints only on a live record (lib/source-badge), so a retired one is told
+     apart here rather than in the badge's own markup. */
+  status: string | null;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
 };
 
@@ -182,6 +187,7 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
        car's picture. */
     photo: vehiclePhoto(v, display) ?? carPhoto(v.imageKey ?? null, display),
     alt: carTitle({ year: v.year, make: v.make, model: v.model }),
+    status: v.verificationStatus ?? null,
     /* The API cites each source with its own URL and retrieval date, so the list
        is already distinct pages; nothing is derived from a field map any more. */
     sources: v.sources,
@@ -198,6 +204,10 @@ export default async function Car({ params }: P) {
   const v = await getVehicleById(id);
   if (!v) notFound();
   const car = fromDetail(v, display);
+  /* One recorded source and a live status, or no badge at all: the count says
+     nothing about a value being checked field by field, about the documents being
+     independent, or about their agreeing (lib/source-badge). */
+  const badge = sourceBadgeKey(car.sources.length, car.status);
 
   /* No price is printed (order 060 WP56): the rail opens with the car's own
      figures and the actions below it, and there is no amount anywhere on the page. */
@@ -374,6 +384,7 @@ export default async function Car({ params }: P) {
           ) : null}
         </h1>
         {bodyPill ? <span className="car-pill">{bodyPill}</span> : null}
+        {badge ? <span className="source-badge">{t(badge)}</span> : null}
       </div>
       <p className="car-sub">
         {[t('by', { make: car.make }), spec('body', car.body), spec('fuel', car.fuel)]

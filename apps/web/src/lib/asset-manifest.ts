@@ -8,7 +8,7 @@
  *
  * Product specs, prices and fitment rules are NOT here. PostgreSQL owns those.
  */
-export type AssetKind = 'vehicle' | 'part';
+export type AssetKind = 'vehicle' | 'part' | 'preview';
 export type MeshRole = 'body' | 'glass' | 'interior' | 'details' | 'shadow' | 'wheel' | 'other';
 
 export interface MeshNode {
@@ -63,7 +63,16 @@ export interface VehicleAsset {
   lods: AssetLod[];
 }
 
-export type Asset = VehicleAsset | AssetPart;
+/** A model the project made as a temporary stand-in: same LOD ladder as a vehicle, a
+ *  different class, and always shown with the PLACEHOLDER badge
+ *  (data/3d-sourcing/PREVIEW-CLASS.md). It is never a catalogue vehicle. */
+export interface PreviewAsset {
+  id: string;
+  kind: 'preview';
+  lods: AssetLod[];
+}
+
+export type Asset = VehicleAsset | PreviewAsset | AssetPart;
 
 export interface AssetManifest {
   schemaVersion: 1;
@@ -172,7 +181,10 @@ export function parseAssetManifest(input: unknown): AssetManifest {
   const assets = (m.assets as unknown as RawAsset[]).map((a, i) => {
     const where = `assets[${i}]`;
     if (typeof a.id !== 'string') fail(where, 'needs an id');
-    if (a.kind === 'vehicle') {
+    /* A preview is parsed exactly like a vehicle — it has the same three-tier LOD ladder and
+       the studio loads it the same way — and differs only in the class it carries and the
+       PLACEHOLDER badge that follows it (data/3d-sourcing/PREVIEW-CLASS.md). */
+    if (a.kind === 'vehicle' || a.kind === 'preview') {
       if (!Array.isArray(a.lods) || a.lods.length === 0)
         fail(where, 'vehicle needs at least one LOD');
       const lods = a.lods.map((l, j) => {
@@ -193,7 +205,11 @@ export function parseAssetManifest(input: unknown): AssetManifest {
           anchors: checkAnchors(l.anchors, lw),
         } as AssetLod;
       });
-      return { id: a.id, kind: 'vehicle' as const, lods: lods.sort((x, y) => x.level - y.level) };
+      return {
+        id: a.id,
+        kind: a.kind === 'preview' ? ('preview' as const) : ('vehicle' as const),
+        lods: lods.sort((x, y) => x.level - y.level),
+      };
     }
     if (a.kind === 'part') {
       if (typeof a.file !== 'string') fail(where, 'part needs a file');

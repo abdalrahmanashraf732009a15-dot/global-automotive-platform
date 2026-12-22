@@ -5,10 +5,10 @@ so the owner can approve names to source 3D models for, not so a score can be ad
 
 ## Why this exists
 
-The owner's instruction (17 Dec 2026, relayed by the main agent): before adding cars nobody
-uses, work out which models matter in Egypt and are loved by young people, and source 3D
-models for those. The ranking is the gate in front of sourcing, so it has to be evidence,
-not a global best-seller list borrowed from another market.
+The owner's instruction (17 Dec 2026): before adding cars nobody uses, work out which
+models matter in Egypt and are loved by young people, and source 3D models for those. The
+ranking is the gate in front of sourcing, so it has to be evidence, not a global
+best-seller list borrowed from another market.
 
 ## Scope
 

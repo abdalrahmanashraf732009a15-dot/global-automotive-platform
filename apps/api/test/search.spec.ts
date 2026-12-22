@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { Pool } from 'pg';
 import request from 'supertest';
 import { ArabicNormalizer } from '../src/search/arabic-normalizer';
-import { createApp, pool } from './helpers';
+import { createApp, pool, v1 } from './helpers';
 
 /**
  * WP4 integration tests: the route, the SQL function behind it and the folding
@@ -108,7 +108,7 @@ describe('search', () => {
     await app.close();
   });
 
-  const get = (path: string) => request(app.getHttpServer()).get(path);
+  const get = (path: string) => request(app.getHttpServer()).get(v1(path));
   const search = (q: string) => get(`/search?q=${encodeURIComponent(q)}`);
 
   it('answers a Latin brand name with the brand and the cars that carry it', async () => {

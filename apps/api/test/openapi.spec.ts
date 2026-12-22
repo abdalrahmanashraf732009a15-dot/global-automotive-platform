@@ -61,6 +61,10 @@ function servedRoutes(app: INestApplication): Set<string> {
     // That layer filters requests in front of the API; it serves nothing, has no operation
     // and no schema, so it is not part of the contract.
     if (layer.route.path.includes('*splat')) continue;
+    // A router mount - the version prefix and the excluded operational paths (WP63) - is
+    // registered for every HTTP method at once and serves nothing itself; an operation has
+    // one verb. Reading the mounts as operations would invent a route per verb per mount.
+    if (Object.keys(layer.route.methods).length > 3) continue;
     const path = layer.route.path.replace(/:([A-Za-z0-9_]+)/g, '{$1}');
     for (const method of Object.keys(layer.route.methods)) {
       const route = `${method.toUpperCase()} ${path}`;

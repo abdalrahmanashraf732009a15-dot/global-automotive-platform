@@ -187,7 +187,8 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
   /* The stage render and the wheel thumbnails are PROJECT-GENERATED pictures and
      are displayed on the owner's decision of 2026-12-14. The state is read from
      the database (order 027); the stage keeps its room and the wheel cards keep
-     their names and prices whether or not the pictures are shown. */
+     their names whether or not the pictures are shown. No figure is printed: the
+     studio shows no amount (order 060 WP56). */
   const display = await displayState();
   const stageShown = isDisplayed(display, ASSET_STUDIO_STAGE);
   const wheelsShown = isDisplayed(display, ASSET_STUDIO_WHEELS);
@@ -218,7 +219,7 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
           {/* The stage is the page; the build panel and the customisation studio
               park off it and open over it (see StudioShell). */}
           <StudioShell>
-            {/* Left column: the build, what it did to the car, and what it costs. */}
+            {/* Left column: the build and what it did to the car. */}
             <div className="studio-col-stack">
               <aside className="studio-col studio-col-head" aria-label={demo('buildLabel')}>
                 <p className="studio-build-name">
@@ -263,19 +264,6 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   ))}
                 </ul>
 
-                <h2 className="studio-col-title">{demo('costTitle')}</h2>
-                <dl className="studio-cost">
-                  {(demo.raw('costRows') as { label: string; value: string }[]).map((r) => (
-                    <div key={r.label}>
-                      <dt>{r.label}</dt>
-                      <dd dir="ltr">{r.value}</dd>
-                    </div>
-                  ))}
-                  <div className="studio-cost-total">
-                    <dt>{demo('costTotal')}</dt>
-                    <dd dir="ltr">{demo('costTotalValue')}</dd>
-                  </div>
-                </dl>
                 <span
                   className="studio-btn studio-btn-solid"
                   aria-disabled="true"
@@ -481,7 +469,6 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                     demo.raw('wheels') as {
                       name: string;
                       material: string;
-                      price: string;
                       image: string;
                       on: boolean;
                     }[]
@@ -498,9 +485,6 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                       ) : null}
                       <b>{w.name}</b>
                       <span>{w.material}</span>
-                      <span className="studio-wheel-price" dir="ltr">
-                        {w.price}
-                      </span>
                     </li>
                   ))}
                 </ul>
@@ -510,13 +494,12 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                   <Icon name="chevron-up" size={16} className="studio-sub-chevron" />
                 </h3>
                 <ul className="studio-checks">
-                  {(demo.raw('aero') as { name: string; price: string; on: boolean }[]).map((a) => (
+                  {(demo.raw('aero') as { name: string; on: boolean }[]).map((a) => (
                     <li key={a.name}>
                       <span className={`studio-check${a.on ? ' on' : ''}`} aria-hidden="true">
                         {a.on ? <Icon name="check" size={11} /> : null}
                       </span>
                       <span>{a.name}</span>
-                      <span dir="ltr">{a.price}</span>
                     </li>
                   ))}
                 </ul>

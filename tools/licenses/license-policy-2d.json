@@ -1,0 +1,30 @@
+{
+  "note": "The 2D licence policy: every image, video and font the platform serves. Order 018 (2026-12-14) refuses CC-BY-SA here: any change to a CC-BY-SA work (a crop, a resize, a re-encode, a LOD reduction of a still) produces a derivative, and ShareAlike requires the derivative to carry the same licence, which a commercial platform cannot promise for a page that carries its own terms. The non-commercial (NC) and no-derivative (ND) classes are refused for the same reason. Order 068 (2026-12-18) split the policy in two and left this half unchanged; the 3D half is license-policy-3d.json. The allowed lists below are the only licence types a 2D record may name; anything else is a refusal, not a low-confidence acceptance.",
+  "scopes": {
+    "media": [
+      "CC0-1.0",
+      "CC-BY-4.0",
+      "Pexels",
+      "Unsplash",
+      "PROJECT-GENERATED",
+      "OWNER-GENERATED",
+      "PUBLIC-DOMAIN"
+    ],
+    "fonts": ["OFL-1.1"]
+  },
+  "refused": [
+    "CC-BY-SA-4.0",
+    "CC-BY-SA-3.0",
+    "CC-BY-SA-2.0",
+    "CC-BY-NC-4.0",
+    "CC-BY-ND-4.0",
+    "CC-BY-NC-SA-4.0",
+    "CC-BY-NC-ND-4.0"
+  ],
+  "refusedClasses": {
+    "share-alike": "the derivative must carry the same licence, so it would spread to the whole platform",
+    "non-commercial": "the platform is commercial, so an NC work cannot be used at all",
+    "no-derivatives": "the studio and the image pipeline modify the work, which ND forbids"
+  },
+  "fontsNote": "The fonts scope is OFL-1.1 only. The repo self-hosts OFL fonts (docs/licenses/fonts.json), and Order 018's list is about images and 3D; OFL is not share-alike for the pages that render the font. The database allow-list (license_is_approved, migration 0018 as amended by 0042) covers the media scope only, because a font never becomes a media_assets row. Widening or narrowing the fonts scope is the owner's call."
+}

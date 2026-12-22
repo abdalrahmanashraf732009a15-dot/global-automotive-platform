@@ -1,6 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import { createApp } from './helpers';
+import { createApp, v1 } from './helpers';
 import { loadConfig, proxyStartupWarnings } from '../src/config/env';
 import {
   getStoreErrorCounts,
@@ -102,7 +102,7 @@ describe('store failure policy (Redis unreachable)', () => {
     const server = app.getHttpServer();
     await request(server).get('/health').expect(200);
     const res = await request(server)
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .send({ email: 'x@example.com', password: 'fake-password-not-real-1' });
     expect(res.status).toBe(503);
     expect(res.body).toMatchObject({ statusCode: 503, code: 'RATE_LIMIT_STORE_UNAVAILABLE' });
@@ -122,7 +122,7 @@ describe('store failure policy (Redis unreachable)', () => {
   it('RATE_LIMIT_ON_STORE_ERROR=open lets /auth/* through as well', async () => {
     app = await createApp({ redisUrl: 'redis://127.0.0.1:6399', rateLimitOnStoreError: 'open' });
     const res = await request(app.getHttpServer())
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .send({ email: 'x@example.com', password: 'fake-password-not-real-1' });
     expect(res.status).not.toBe(503);
   });

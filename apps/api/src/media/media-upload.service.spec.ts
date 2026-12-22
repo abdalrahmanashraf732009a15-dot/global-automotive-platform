@@ -2,12 +2,21 @@ import { BadRequestException } from '@nestjs/common';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
-import { ALLOWED_LICENSE_TYPES, MediaUploadService, UploadInput } from './media-upload.service';
+import {
+  ALLOWED_LICENSE_TYPES,
+  MODELS_3D_LICENSE_TYPES,
+  MediaUploadService,
+  UploadInput,
+  isAllowedLicenseType,
+} from './media-upload.service';
 
-/** The policy the whole repo shares: the API list may not drift from it. */
+/** The policy the whole repo shares: the API lists may not drift from it. */
 const policy = JSON.parse(
-  readFileSync(join(__dirname, '../../../../tools/licenses/license-policy.json'), 'utf8'),
+  readFileSync(join(__dirname, '../../../../tools/licenses/license-policy-2d.json'), 'utf8'),
 ) as { scopes: { media: string[] }; refused: string[] };
+const policy3d = JSON.parse(
+  readFileSync(join(__dirname, '../../../../tools/licenses/license-policy-3d.json'), 'utf8'),
+) as { scopes: { models3d: string[] }; refused: string[] };
 
 /** Any attempt to reach the database. Reaching it means the licence check let the upload through. */
 const DB_TOUCHED = 'database touched before the licence check';
@@ -49,7 +58,7 @@ async function input(licenseType: string): Promise<UploadInput> {
 }
 
 describe('upload licence policy (Order 018)', () => {
-  it('accepts exactly the media allow-list in tools/licenses/license-policy.json', () => {
+  it('accepts exactly the media allow-list in tools/licenses/license-policy-2d.json', () => {
     expect([...ALLOWED_LICENSE_TYPES]).toEqual(policy.scopes.media);
   });
 
@@ -57,6 +66,16 @@ describe('upload licence policy (Order 018)', () => {
     for (const refused of policy.refused) {
       expect(ALLOWED_LICENSE_TYPES as readonly string[]).not.toContain(refused);
     }
+  });
+
+  it('accepts exactly the 3D allow-list for a 3D licence (order 068 §4)', () => {
+    expect([...MODELS_3D_LICENSE_TYPES]).toEqual(policy3d.scopes.models3d);
+    // The two halves differ on ShareAlike and on nothing else that matters here.
+    expect(isAllowedLicenseType('CC-BY-SA-4.0', '2d')).toBe(false);
+    expect(isAllowedLicenseType('CC-BY-SA-4.0', '3d')).toBe(true);
+    expect(isAllowedLicenseType('CC-BY-NC-4.0', '3d')).toBe(false);
+    // The scope defaults to 2d, so an existing caller keeps the 2D rule.
+    expect(isAllowedLicenseType('CC-BY-SA-4.0')).toBe(false);
   });
 
   it('refuses CC-BY-SA-4.0 before the image is read or the database is touched', async () => {

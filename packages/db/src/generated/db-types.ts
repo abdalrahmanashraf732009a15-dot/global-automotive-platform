@@ -509,6 +509,14 @@ export interface Generations {
   name: string | null;
   sort_order: Generated<number | null>;
   /**
+   * The data_sources row behind source_url, when the source is registered there.
+   */
+  source_id: string | null;
+  /**
+   * Where the production years of this generation were read from.
+   */
+  source_url: string | null;
+  /**
    * First model year of the generation, when the record states one. NULL means it does not.
    */
   start_year: number | null;

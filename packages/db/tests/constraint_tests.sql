@@ -430,6 +430,19 @@ SELECT expect_reject_msg('0028: a fitment above unverified with a source but no 
    VALUES ('40000000-0000-0000-0000-000000000003','80000000-0000-0000-0000-000000000001','in_review','40000000-0000-0000-0000-0000000000aa')$$,
  'ck_compat_provenance');
 
+-- 0030: a fitment can name an Egyptian model, and it is still exactly one scope.
+SELECT expect_accept('0030: a fitment naming only a vehicle model is accepted',
+ $$INSERT INTO compatibility_records (product_id,vehicle_model_id,source_id,source_url,source_fetched_at)
+   VALUES ('40000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000003','40000000-0000-0000-0000-0000000000aa','https://example.test/constraint-fixture#page=1','2026-12-16')$$);
+SELECT expect_reject_msg('0030: a fitment naming a vehicle model and a generation is refused',
+ $$INSERT INTO compatibility_records (product_id,vehicle_model_id,generation_id)
+   VALUES ('80000000-0000-0000-0000-000000000026','30000000-0000-0000-0000-000000000003','30000000-0000-0000-0000-000000000004')$$,
+ 'ck_compat_exactly_one_scope');
+SELECT expect_reject_msg('0030: a fitment naming a vehicle model that does not exist is refused',
+ $$INSERT INTO compatibility_records (product_id,vehicle_model_id)
+   VALUES ('80000000-0000-0000-0000-000000000026','30000000-0000-0000-0000-0000000000ff')$$,
+ 'fk_compat_vehicle_model');
+
 -- A product-backed option is a 'part' option that also names the product: the CHECK on
 -- customization_options has no product option_type, and it does not forbid product_id.
 INSERT INTO customization_options (id,category_id,code,name,option_type,asset_3d_id,product_id) VALUES

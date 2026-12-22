@@ -32,7 +32,7 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 In one line, as the orders state it:
 
 ```
-0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use) · 0026 = manufacturers source required (order 048) · 0027 = M1-debt backfill (in use) · 0028 = WP44 fitment provenance
+0016 = WP22 translations (in use) · 0017-0021 reserved (D12/D18, owner approval) · 0022 = WP21 (approved) · 0023 = WP21 verification (approved, order 046) · 0024 = manufacturers provenance (in use) · 0025 = WP28 push notifications (in use) · 0026 = manufacturers source required (order 048) · 0027 = M1-debt backfill (in use) · 0028 = WP44 fitment provenance · 0029 = WP59 images (order 058) · 0030 = WP61 Egyptian-model fitments (order 060 Part G)
 ```
 
 `0018` and `0019` are in the list because the files exist on `feat/vision-phase-a`: the CC-BY-SA
@@ -49,6 +49,11 @@ rather than reusing a number another open branch holds. A branch that later want
 
 `0028` is WP44's: order 056 assigned it to the parts and fitment provenance work, rule 16 keeps it
 off every branch but WP44's, and it is the number `0028_parts_expansion.sql` carries.
+
+`0029` is WP59's (the images package, order 058) and `0030` is WP61's: order 060 Part G reserves it
+for the parts package with Egyptian-model fitments, and it is the number
+`0030_parts_egypt_fitments.sql` carries. The categories WP61 adds take the next free number above
+`0030` in the change that writes them.
 
 ## The rules that go with the register
 

@@ -172,6 +172,8 @@ async function upsertModel(
   slug: string,
 ): Promise<[string, boolean]> {
   // status is left at its default ('draft'): an ingested model is never published on its own.
+  // The insert is unchanged. The lookup carries the model's own brand; a miss refuses
+  // instead of linking.
   const inserted = await db.query(
     `INSERT INTO vehicle_models (brand_id, name, slug) VALUES ($1, $2, $3)
      ON CONFLICT (slug) DO NOTHING RETURNING id`,
@@ -180,8 +182,17 @@ async function upsertModel(
   if (inserted.rows[0]) {
     return [inserted.rows[0].id as string, true];
   }
-  const existing = await db.query('SELECT id FROM vehicle_models WHERE slug = $1', [slug]);
-  return [existing.rows[0].id as string, false];
+  const existing = await db.query(
+    'SELECT id FROM vehicle_models WHERE brand_id = $1 AND slug = $2 LIMIT 1',
+    [brandId, slug],
+  );
+  const row = existing.rows[0];
+  if (!row) {
+    throw new Error(
+      `no row for slug "${slug}" under brand ${brandId} and the insert created none: not linked`,
+    );
+  }
+  return [row.id as string, false];
 }
 
 async function recordProvenance(

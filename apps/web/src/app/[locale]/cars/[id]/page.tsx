@@ -10,6 +10,7 @@ import { FEATURES } from '@/lib/features';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
+import { carPhoto } from '@/lib/car-photos';
 import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 import { displayState } from '@/lib/image-display-db';
@@ -173,7 +174,13 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
       heightMm: num(dims.heightMm),
       wheelbaseMm: num(dims.wheelbaseMm),
     },
-    photo: vehiclePhoto(v, display),
+    /* The detail page used to draw only the five studio renders, so a car whose
+       record carries a catalogue picture showed the placeholder. The fallback is
+       the same resolver the cards use, under the same display gate: the render
+       first, then the row's own picture, then the placeholder. Both resolvers
+       answer with a file they can name exactly, so a car never borrows another
+       car's picture. */
+    photo: vehiclePhoto(v, display) ?? carPhoto(v.imageKey ?? null, display),
     alt: carTitle({ year: v.year, make: v.make, model: v.model }),
     /* The API cites each source with its own URL and retrieval date, so the list
        is already distinct pages; nothing is derived from a field map any more. */

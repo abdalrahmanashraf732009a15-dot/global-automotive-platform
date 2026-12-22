@@ -93,6 +93,8 @@ type Props = {
     coupe: string;
     suv: string;
     testSport: string;
+    /** Shown beside a model whose manifest kind is `preview`. */
+    placeholder: string;
     testSuv: string;
     loading: string;
     stats: string;
@@ -157,6 +159,25 @@ type MeasureData = {
 export default function StudioViewer({ labels, chrome = true }: Props) {
   const mount = useRef<HTMLDivElement>(null);
   const [model, setModel] = useState<ModelId>('coupe');
+  /* The badge follows the manifest's kind, not a list kept in this file: a model is a
+     preview because the manifest says so (data/3d-sourcing/PREVIEW-CLASS.md). */
+  const [kinds, setKinds] = useState<Record<string, string>>({});
+  useEffect(() => {
+    let live = true;
+    fetch('/models/asset_manifest.json')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((m) => {
+        if (!live || !m) return;
+        const next: Record<string, string> = {};
+        for (const a of m.assets ?? []) if (a?.id) next[a.id] = a.kind;
+        setKinds(next);
+      })
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, []);
+  const isPreview = kinds[model] === 'preview';
   /* The credit for the model on screen, from the licence register (order 068 §6): a model
      whose licence asks for attribution shows it beside the model, and a model with no
      register record shows nothing rather than an invented credit. */
@@ -1314,6 +1335,11 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
                 <option value="test_sport_001">{labels.testSport}</option>
                 <option value="test_suv_001">{labels.testSuv}</option>
               </select>
+              {isPreview && (
+                <span className="studio-preview-badge" data-preview-badge="1">
+                  {labels.placeholder}
+                </span>
+              )}
             </label>
             <label>
               {labels.paint}{' '}

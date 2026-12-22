@@ -160,6 +160,9 @@ async function readAsset(file) {
   };
 }
 
+/** Models the project generated as stand-ins rather than as catalogue vehicles. */
+const PREVIEW_IDS = new Set(['test_sport_001', 'test_suv_001']);
+
 const files = readdirSync(MODELS_DIR)
   .filter((f) => f.endsWith('.glb'))
   .sort();
@@ -170,7 +173,11 @@ for (const file of files) {
   const a = await readAsset(file);
   if (m) {
     const id = m[1];
-    const entry = vehicles.get(id) ?? { id, kind: 'vehicle', lods: [] };
+    /* The project's own temporary vehicles are a class of their own, so the badge that
+       follows them is data, not a hand-written note in the page
+       (data/3d-sourcing/PREVIEW-CLASS.md). */
+    const kind = PREVIEW_IDS.has(id) ? 'preview' : 'vehicle';
+    const entry = vehicles.get(id) ?? { id, kind, lods: [] };
     entry.lods.push({ level: LOD_LEVEL[m[2]], ...a });
     vehicles.set(id, entry);
   } else {

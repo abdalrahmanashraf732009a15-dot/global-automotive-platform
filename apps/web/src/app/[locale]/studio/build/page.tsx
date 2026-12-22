@@ -40,6 +40,8 @@ export default async function StudioBuildPage({ params }: { params: Promise<{ lo
     coupe: t('coupe'),
     suv: t('suv'),
     testSport: t('testSport'),
+
+    placeholder: t('launch.placeholderBadge'),
     testSuv: t('testSuv'),
     loading: t('loading'),
     loadFailed: t('loadFailed'),

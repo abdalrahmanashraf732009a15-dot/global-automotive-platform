@@ -183,7 +183,8 @@
       "posterAlt": "Coupe test model in a studio view",
       "back": "Back to the image",
       "viewerLabel": "3D customisation viewer",
-      "unavailable": "The studio preview is not available right now."
+      "unavailable": "The studio preview is not available right now.",
+      "placeholderBadge": "PLACEHOLDER"
     },
     "presets": {
       "title": "Camera views",

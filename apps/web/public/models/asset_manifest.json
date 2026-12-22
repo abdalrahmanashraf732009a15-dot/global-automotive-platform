@@ -354,9 +354,9 @@
         {
           "level": 0,
           "file": "preview_coupe.high.glb",
-          "bytes": 711984,
-          "triangles": 28668,
-          "primitives": 14,
+          "bytes": 715664,
+          "triangles": 28704,
+          "primitives": 15,
           "nodes": [
             {
               "name": "coupe_preview",
@@ -367,8 +367,8 @@
               "role": "other"
             },
             {
-              "name": "front_details",
-              "role": "other"
+              "name": "details",
+              "role": "details"
             },
             {
               "name": "wheel_fl",
@@ -395,12 +395,12 @@
             ],
             "max": [
               1.21,
-              1.319,
+              1.359,
               2.15
             ],
             "size": [
               2.42,
-              1.319,
+              1.359,
               4.3
             ]
           },
@@ -412,7 +412,7 @@
             ],
             "focus": [
               0,
-              0.659,
+              0.679,
               0
             ]
           }
@@ -420,9 +420,9 @@
         {
           "level": 1,
           "file": "preview_coupe.medium.glb",
-          "bytes": 351112,
-          "triangles": 13400,
-          "primitives": 14,
+          "bytes": 354960,
+          "triangles": 13436,
+          "primitives": 15,
           "nodes": [
             {
               "name": "coupe_preview",
@@ -433,8 +433,8 @@
               "role": "other"
             },
             {
-              "name": "front_details",
-              "role": "other"
+              "name": "details",
+              "role": "details"
             },
             {
               "name": "wheel_fl",
@@ -461,12 +461,12 @@
             ],
             "max": [
               1.21,
-              1.319,
+              1.359,
               2.15
             ],
             "size": [
               2.42,
-              1.318,
+              1.358,
               4.3
             ]
           },
@@ -478,7 +478,7 @@
             ],
             "focus": [
               0,
-              0.659,
+              0.679,
               0
             ]
           }
@@ -486,9 +486,9 @@
         {
           "level": 2,
           "file": "preview_coupe.low.glb",
-          "bytes": 184824,
-          "triangles": 6693,
-          "primitives": 14,
+          "bytes": 188436,
+          "triangles": 6729,
+          "primitives": 15,
           "nodes": [
             {
               "name": "coupe_preview",
@@ -499,8 +499,8 @@
               "role": "other"
             },
             {
-              "name": "front_details",
-              "role": "other"
+              "name": "details",
+              "role": "details"
             },
             {
               "name": "wheel_fl",
@@ -527,12 +527,12 @@
             ],
             "max": [
               1.212,
-              1.319,
+              1.359,
               2.15
             ],
             "size": [
               2.422,
-              1.321,
+              1.361,
               4.3
             ]
           },
@@ -544,7 +544,7 @@
             ],
             "focus": [
               0.001,
-              0.658,
+              0.678,
               0
             ]
           }

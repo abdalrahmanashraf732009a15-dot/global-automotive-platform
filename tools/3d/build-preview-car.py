@@ -80,7 +80,7 @@ def resample(stations, count):
     return out
 
 
-def loft(name, stations, steps=40):
+def loft(name, stations, steps=40, mat_fn=None):
     rings = [ring_points(s, steps) for s in stations]
     n = len(rings[0])
     bm = bmesh.new()
@@ -89,7 +89,9 @@ def loft(name, stations, steps=40):
         a, b = grid[i], grid[i + 1]
         for j in range(n):
             k = (j + 1) % n
-            bm.faces.new((a[j], a[k], b[k], b[j]))
+            f = bm.faces.new((a[j], a[k], b[k], b[j]))
+            if mat_fn is not None:
+                f.material_index = mat_fn(j)
     bm.faces.new(list(reversed(grid[0])))
     bm.faces.new(grid[-1])
     me = bpy.data.meshes.new(name)
@@ -147,13 +149,16 @@ def paint_glass(body, stations, steps, kind):
 
 
 CABIN = [
-    dict(z=1.02, w=0.56, wb=0.52, wr=0.40, y0=0.86, y1=0.90, y2=0.96),
-    dict(z=0.72, w=0.66, wb=0.62, wr=0.50, y0=0.87, y1=0.94, y2=1.16),
-    dict(z=0.30, w=0.73, wb=0.69, wr=0.58, y0=0.88, y1=0.97, y2=1.30),
-    dict(z=-0.30, w=0.74, wb=0.70, wr=0.60, y0=0.88, y1=0.98, y2=1.32),
-    dict(z=-0.85, w=0.73, wb=0.69, wr=0.58, y0=0.88, y1=0.97, y2=1.28),
-    dict(z=-1.30, w=0.68, wb=0.63, wr=0.50, y0=0.87, y1=0.93, y2=1.10),
-    dict(z=-1.55, w=0.60, wb=0.55, wr=0.42, y0=0.86, y1=0.90, y2=0.96),
+    # y0 sits just above the body's deck line: the tub's deck runs at about 0.93, and a
+    # cabin that starts below it lets the deck poke up through the side glass as red
+    # spikes along the window's lower edge.
+    dict(z=1.02, w=0.56, wb=0.52, wr=0.40, y0=0.95, y1=0.97, y2=1.02),
+    dict(z=0.72, w=0.66, wb=0.62, wr=0.50, y0=0.96, y1=1.00, y2=1.20),
+    dict(z=0.30, w=0.73, wb=0.69, wr=0.58, y0=0.96, y1=1.02, y2=1.34),
+    dict(z=-0.30, w=0.74, wb=0.70, wr=0.60, y0=0.96, y1=1.02, y2=1.36),
+    dict(z=-0.85, w=0.73, wb=0.69, wr=0.58, y0=0.96, y1=1.01, y2=1.32),
+    dict(z=-1.30, w=0.70, wb=0.65, wr=0.52, y0=0.95, y1=1.00, y2=1.24),
+    dict(z=-1.58, w=0.62, wb=0.57, wr=0.44, y0=0.94, y1=0.97, y2=1.06),
 ]
 
 
@@ -162,7 +167,9 @@ def build_cabin():
     different rake. The dark band it replaces was a material on the flank, which is why it
     read as a stripe painted on the body rather than a cabin standing on it."""
     stations = resample(CABIN, 40)
-    cab = loft("cabin", stations, steps=RING // 2)
+    ring = ring_points(stations[0], RING // 2)
+    roof_idx = {j for j, pt in enumerate(ring) if pt[1] > stations[0]["y2"] - 0.13}
+    cab = loft("cabin", stations, steps=RING // 2, mat_fn=lambda j: 1 if j in roof_idx else 0)
     glass = get_mat("glass", (0.012, 0.016, 0.022), 0.0, 0.06)
     body = get_mat("body", (0.62, 0.06, 0.08), 0.2, 0.35)
     cab.data.materials.append(glass)
@@ -176,11 +183,9 @@ def build_cabin():
                 return stations[i]["y2"] + (stations[i + 1]["y2"] - stations[i]["y2"]) * t
         return stations[-1]["y2"]
 
-    for p in cab.data.polygons:
-        # the roof panel keeps the body colour; everything else on the volume is glass.
-        # Chosen by facing, not by height: a height test cuts a staircase across the
-        # coarse faces, which is what made the roof line zigzag.
-        p.material_index = 1 if p.normal.y > 0.55 else 0
+    # The roof keeps the body colour and the rest of the volume is glass. The split is
+    # set while the face is created (see mat_fn): assigning afterwards by polygon index
+    # does not follow the mesh order, and the canopy came out with a zigzag edge.
     return cab
 
 
@@ -209,7 +214,37 @@ def build_lamps():
     bpy.ops.object.join()
     nose = bpy.context.object
     nose.name = "front_details"
-    return nose
+
+    tail = get_mat("tail", (0.55, 0.05, 0.06), 0.3, 0.25)
+    rear = []
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0.76, -2.10))
+    bar = bpy.context.object
+    bar.scale = (1.02, 0.055, 0.06)
+    bpy.ops.object.transform_apply(scale=True)
+    bar.data.materials.append(tail)
+    rear.append(bar)
+    for x in (-0.58, 0.58):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0.80, -2.02))
+        t = bpy.context.object
+        t.scale = (0.24, 0.09, 0.11)
+        bpy.ops.object.transform_apply(scale=True)
+        t.data.materials.append(tail)
+        rear.append(t)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in rear:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = rear[0]
+    bpy.ops.object.join()
+    back = bpy.context.object
+    back.name = "rear_details"
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in (nose, back):
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = nose
+    bpy.ops.object.join()
+    details = bpy.context.object
+    details.name = "details"
+    return details
 
 
 def cut_arch(body, centre_y, centre_z, depth):

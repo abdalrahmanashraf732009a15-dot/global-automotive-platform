@@ -16,6 +16,20 @@ This document defines what each numeric catalogue field means and the checks a v
 
 Imports that read `Power ... Hp` from an engine table must prefer the modification headline. Comparison runs must treat the engine-section figure as an expected difference, not a mismatch.
 
+## Engine torque
+
+`engine_configurations.torque_nm` holds **engine torque**: the torque of the internal-combustion engine, quoted at an engine speed (rpm) that the source publishes alongside it.
+
+- **Not the electric motor's torque.** On a hybrid or a battery-electric car the motor's torque is a different quantity and does not belong in this column.
+- **Not combined torque.** The engine figure and any electric assistance are never added together. A source that publishes a single combined system torque is not a source for this column.
+- **Not without an rpm.** A torque figure with no engine speed next to it is not stored. Torque is only comparable across sources at the speed it is quoted at, and a peak whose speed is unknown is not a peak this column can hold.
+- **No "pick the larger" rule.** When a source publishes more than one torque figure — a low and a high value over an rpm band, or two engine variants on one page — nothing here chooses between them by size. Which one is stored is **undecided** until the reviewer settles it, and until then the row is left for review rather than guessed.
+- Where the source is ambiguous about what the figure describes, the row is **undecided**, not filled.
+
+The rpm reference is itself **undecided** as a storage decision: the table carries `max_rpm` today and no column dedicated to the speed the torque is quoted at. Recording that speed is left to the reviewer; this document introduces no column and no rule for it.
+
+Descriptive example, with no figures: on a mild hybrid the source usually lists the combustion engine's torque and the assistance separately. Only the engine figure belongs in `torque_nm`, and the assistance is never added to it. If the page gives one combined figure and no separate engine value, the row is left undecided instead of being filled from the combined number.
+
 ## Battery capacity
 
 `vehicle_configurations.battery_capacity_kwh` is stored to one decimal place; finer values are rounded.

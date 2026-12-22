@@ -1738,6 +1738,7 @@
     "noImage": "No image for this part.",
     "sku": "Part number",
     "source": "Source",
-    "descriptionFromSource": "Text from the source (English)"
+    "descriptionFromSource": "Text from the source (English)",
+    "sourceWithheld": "The source is not shown."
   }
 }

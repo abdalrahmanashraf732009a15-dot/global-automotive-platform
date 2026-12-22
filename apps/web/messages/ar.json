@@ -1731,6 +1731,7 @@
     "noImage": "لا توجد صورة للقطعة دي.",
     "sku": "رقم القطعة",
     "source": "المصدر",
-    "descriptionFromSource": "نص من المصدر (إنجليزي)"
+    "descriptionFromSource": "نص من المصدر (إنجليزي)",
+    "sourceWithheld": "المصدر مش معروض."
   }
 }

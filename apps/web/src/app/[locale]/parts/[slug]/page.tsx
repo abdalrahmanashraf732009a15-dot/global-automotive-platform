@@ -65,14 +65,13 @@ export default async function PartPage({
           <dd>{part.brandName}</dd>
           <dt>{t('category')}</dt>
           <dd>{part.categoryName}</dd>
-          {part.sourceName ? (
-            <>
-              <dt>{t('source')}</dt>
-              <dd className="parts-source" dir="auto">
-                {part.sourceName}
-              </dd>
-            </>
-          ) : null}
+          {/* The source is always answered, never left blank: a row whose source is
+              not on the allowlist says so, because an empty space where a source
+              belongs reads as a defect in the page rather than as a decision. */}
+          <dt>{t('source')}</dt>
+          <dd className="parts-source" dir="auto">
+            {part.sourceName ?? t('sourceWithheld')}
+          </dd>
         </dl>
 
         {/* The description is the source's own English text, so it is shown as a

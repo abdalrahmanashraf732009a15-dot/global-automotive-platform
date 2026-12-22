@@ -25,6 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { CATEGORIES } from './categories.js';
 import { CATALOGUE, type FeedClaim, type FeedPart } from './catalogue-ngk.js';
 import { isIsoDate } from './provenance.js';
+import { categoryConflict } from './publish-guard.js';
 
 export const PRODUCTS_FEED = new URL('./feeds/ngk-2026-spark-plugs.json', import.meta.url);
 export const CLAIMS_FEED = new URL('./feeds/ngk-2026-fitments.json', import.meta.url);
@@ -54,6 +55,10 @@ export function validatePartFeeds(
 
   products.forEach((part, index) => {
     const where = part.sku ? `part ${part.sku}` : `part at index ${index}`;
+    /* A name that names a different component than its category is a mis-filed
+       row: it may not be published, so it never gets past this gate. */
+    const conflict = categoryConflict(part.name, part.category);
+    if (conflict) errors.push(`${where}: ${conflict}`);
     if (!part.sku?.trim()) errors.push(`${where}: no sku`);
     if (!part.name?.trim()) errors.push(`${where}: no name`);
     if (!part.brand?.trim()) errors.push(`${where}: no brand`);

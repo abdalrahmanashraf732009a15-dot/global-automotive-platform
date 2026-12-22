@@ -265,6 +265,20 @@ async function resolveCarId(api: string): Promise<string | null> {
   }
 }
 
+/* `parts/[slug]` takes the first published part the API returns. When the API
+   publishes none there is no page to measure, and the route says so rather than
+   being measured as something else. */
+async function resolvePartSlug(api: string): Promise<string | null> {
+  try {
+    const response = await fetch(`${api}/api/v1/parts?take=1`);
+    if (!response.ok) return null;
+    const body = (await response.json()) as { items?: { slug?: string }[] } | null;
+    return body?.items?.[0]?.slug ?? null;
+  } catch {
+    return null;
+  }
+}
+
 interface ResolvedPage {
   path: string;
   route: string;
@@ -281,6 +295,7 @@ async function resolveRoute(
   locale: string,
   api: string,
   carId: string | null,
+  partSlug: string | null,
 ): Promise<ResolvedPage> {
   const route = segments.length ? segments.join('/') : '(home)';
   const resolved: string[] = [];
@@ -303,6 +318,17 @@ async function resolveRoute(
         };
       }
       resolved.push(carId);
+      continue;
+    }
+    if (segment === '[slug]' && segments[i - 1] === 'parts') {
+      if (!partSlug) {
+        return {
+          path: `/${locale}/${segments.join('/')}`,
+          route,
+          reason: `the API at ${api} published no part to resolve ${segment} with`,
+        };
+      }
+      resolved.push(partSlug);
       continue;
     }
     return {
@@ -480,11 +506,12 @@ async function main(): Promise<void> {
   const locales = localeList(opts.only);
   const templates = routeTemplates(APP_DIR);
   const carId = await resolveCarId(opts.api);
+  const partSlug = await resolvePartSlug(opts.api);
 
   const planned: ResolvedPage[] = [];
   for (const locale of locales)
     for (const segments of templates)
-      planned.push(await resolveRoute(segments, locale, opts.api, carId));
+      planned.push(await resolveRoute(segments, locale, opts.api, carId, partSlug));
 
   const report = emptyReport(opts, locales, templates.length);
   if (opts.resume && existsSync(opts.out)) {

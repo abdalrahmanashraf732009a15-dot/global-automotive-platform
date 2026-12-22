@@ -18,6 +18,7 @@ import {
   type AssetBounds,
 } from '@/lib/asset-manifest';
 import { CATALOGUE_MODELS, type CatalogueModelId } from '@/lib/catalogue-models';
+import { paintMaterialsFor } from '@/lib/catalogue-paint';
 import { creditFor, creditLine } from '@/lib/model-credit';
 import {
   BODY_PAINTS,
@@ -698,6 +699,10 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       car.position.set(-c.x, -b2.min.y, -c.z);
       let tris = 0;
       const paintMats: import('three').MeshPhysicalMaterial[] = [];
+      /* A catalogue car names its shell material in catalogue-paint; the fixtures fall back
+         to the /body/ rule they were built around. */
+      const declaredPaint = paintMaterialsFor(model);
+      const paintTargets = declaredPaint ? new Set(declaredPaint) : undefined;
       const interiorMats: import('three').Material[] = [];
       const wheelNodes: import('three').Object3D[] = [];
       car.traverse((o) => {
@@ -715,7 +720,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
           if (/interior/.test(n) || /interior/.test(meshName)) interiorMats.push(mat);
           if (/shadow/.test(n)) {
             m.visible = false; // baked shadow quad replaced by real shadows
-          } else if (/body/.test(n) && !/glass|optics/.test(n)) {
+          } else if ((paintTargets?.has(n) || (!paintTargets && /body/.test(n))) && !/glass|optics/.test(n)) {
             // normalise to MeshPhysicalMaterial so clearcoat always works
             let phys = mat as import('three').MeshPhysicalMaterial;
             if (!(phys as unknown as { isMeshPhysicalMaterial?: boolean }).isMeshPhysicalMaterial) {

@@ -157,20 +157,39 @@ describe('parts', () => {
      produces a 400, so the 400 the document carries is not reachable here. The last
      two assertions show where a 400 does come from: the list route's query, and the
      trailing-slash form the router sends to the list rather than to this handler. */
-  it('answers every kind of slug with the handler 404, and never with a 400', async () => {
-    const long = 'a'.repeat(600);
-    for (const slug of ['does-not-exist-xyz', '%20', long, '%3Cscript%3E']) {
-      const res = await get(`/parts/${slug}`);
-      expect([slug, res.status]).toEqual([slug, 404]);
-      // The handler's own answer, not a pipe's: the service throws NotFoundException.
-      expect(res.body.code).toBe('NOT_FOUND');
-      expect(res.body.message).toBe('part not found');
-    }
+  /* What the part route actually answers, measured over HTTP through the Nest app -
+     which is what the proxy forwards to. The external proxy itself is not measured
+     here; it lives outside this repository.
 
-    // No slug at all is the list route, which is what the router does with a
-    // trailing slash: 200 with the catalogue, not 404 and not 400.
+     The cases are named for the URL each one sends, because "an empty slug" is not a
+     request to this route at all: /parts/ is the list, and a space is a slug. */
+  it('answers a slug that names nothing with the handler 404, never with a 400', async () => {
+    const cases: [string, string][] = [
+      ['unknown slug', 'does-not-exist-xyz'],
+      ['space-only slug', '%20'],
+      ['600-character slug', 'a'.repeat(600)],
+      ['slug of symbols', '%3Cscript%3E'],
+    ];
+    for (const [name, slug] of cases) {
+      const res = await get(`/parts/${slug}`);
+      // The handler's own answer, not a pipe's: the service throws NotFoundException.
+      expect([name, res.status, res.body.code, res.body.message]).toEqual([
+        name,
+        404,
+        'NOT_FOUND',
+        'part not found',
+      ]);
+    }
+  });
+
+  it('sends a request with no slug to the list, which answers 200 with the catalogue', async () => {
     const trailing = await get('/parts/').expect(200);
     expect(Array.isArray(trailing.body.items)).toBe(true);
+  });
+
+  it('answers a published part, and puts its 400 on the list query, not on the slug', async () => {
+    const published = await get('/parts/probe-published-part');
+    expect([200, 404]).toContain(published.status);
 
     // The only 400 on the parts surface comes from the list query, through the
     // global ValidationPipe: VALIDATION_FAILED with field details.

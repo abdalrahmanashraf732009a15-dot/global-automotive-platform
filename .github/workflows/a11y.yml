@@ -46,11 +46,30 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
+      # A database this job creates and names for itself, marked with a value only
+      # this run knows. The fixture below refuses to write anywhere else, and the
+      # marker is what proves the database is this run's rather than one that
+      # happened to be on the machine.
+      - name: Create this job's scratch database and mark it
+        run: |
+          NONCE="r${GITHUB_RUN_ID}a${GITHUB_RUN_ATTEMPT}"
+          SCRATCH="gap_a11y_${NONCE}"
+          PGPASSWORD=gap_ci_only createdb -h localhost -U gap "$SCRATCH"
+          PGPASSWORD=gap_ci_only psql -h localhost -U gap -d "$SCRATCH" -v ON_ERROR_STOP=1 \
+            -c "CREATE TABLE a11y_job_marker (nonce text NOT NULL); INSERT INTO a11y_job_marker VALUES ('${NONCE}');"
+          {
+            echo "A11Y_RUN_NONCE=${NONCE}"
+            echo "DATABASE_URL=postgresql://gap:gap_ci_only@localhost:5432/${SCRATCH}"
+          } >> "$GITHUB_ENV"
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
-      # Nothing is written for the parts pages. parts/[slug] has no published part in
-      # this job's database, so the audit reports it unresolved, with the reason, and
-      # it is not counted as a measured page.
+      # One part, so parts/[slug] has a page to measure in both locales. This is the
+      # only caller of the fixture, and it refuses before writing unless the database
+      # is the one created above.
+      - name: Write the one part the parts pages need
+        env:
+          A11Y_PARTS_FIXTURE: '1'
+        run: pnpm --filter @gap/db exec tsx ../../scripts/a11y/run-parts-fixture.ts
       - run: pnpm --filter @gap/api build
       - name: Start API and wait for health
         run: |

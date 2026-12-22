@@ -405,7 +405,11 @@ export default async function Studio({ params }: { params: Promise<{ locale: str
                         fetchPriority="high"
                         decoding="async"
                       />
-                    ) : null
+                    ) : (
+                      <div className="studio-stage-empty" role="img" aria-label={t('launch.unavailable')}>
+                        <span>{t('launch.unavailable')}</span>
+                      </div>
+                    )
                   }
                 />
               </div>

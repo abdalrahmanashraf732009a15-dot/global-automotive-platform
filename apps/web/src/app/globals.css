@@ -4156,6 +4156,23 @@ input {
   position: relative;
   z-index: 1;
 }
+/* The stage with no displayed record: a neutral surface and one line of text. It shows no
+   picture, because a picture without a verified record is what order 027 forbids; it also
+   does not leave the visitor looking at an empty box. */
+.studio-stage-empty {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  border-radius: 12px;
+  background:
+    radial-gradient(closest-side at 50% 78%, rgb(29 107 251 / 18%), rgb(29 107 251 / 0%) 70%),
+    linear-gradient(180deg, #1a1d24, #111318);
+  color: var(--gap-ink-soft, #9aa3b2);
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 1rem;
+}
 .studio-platform {
   position: absolute;
   inset-inline: 6%;

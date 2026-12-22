@@ -162,11 +162,23 @@ CABIN = [
 ]
 
 
-def build_cabin():
+def cabin_for(kind):
+    """The cabin follows the variant: a sedan's is longer, an SUV's taller and more
+    upright, a hatchback's runs back to the tail with no separate boot."""
+    if kind == "sedan":
+        return scaled(CABIN, zs=1.18, ys=1.05)
+    if kind == "suv":
+        return scaled(CABIN, zs=1.02, ys=1.16)
+    if kind == "hatch":
+        return scaled(CABIN, zs=0.82, ys=1.08, zshift=-0.18)
+    return CABIN
+
+
+def build_cabin(kind="coupe"):
     """The greenhouse as its own volume: a raked windshield, a roof, and a rear glass at a
     different rake. The dark band it replaces was a material on the flank, which is why it
     read as a stripe painted on the body rather than a cabin standing on it."""
-    stations = resample(CABIN, 40)
+    stations = resample(cabin_for(kind), 40)
     cab = loft("cabin", stations, steps=RING // 2)
     glass = get_mat("glass", (0.012, 0.016, 0.022), 0.0, 0.06)
     body = get_mat("body", (0.62, 0.06, 0.08), 0.2, 0.35)
@@ -187,16 +199,24 @@ def build_cabin():
 
 
 
+KIND = [(1.0, 1.0, 0.0)]
+
+
 def cut_windows(cab):
     """Real openings, not a material split: each window is a recess cut into the cabin
     (5-6 cm deep), with a thin glass panel set inside it. A colour change on the surface
     was what read as a painted stripe."""
+    k = KIND[0]
+    ys, zs, zshift = k
+    def T(loc, dims, rot=0.0):
+        return ((loc[0] * (1.0 + (ys - 1.0) * 0.15), loc[1] * ys, loc[2] * zs + zshift),
+                (dims[0], dims[1] * ys, dims[2] * zs), rot)
     specs = [
         # (location, size, rotation about X) in the pre-rotation frame: x width, y height
-        ((0.70, 1.10, -0.22), (0.26, 0.26, 1.55), 0.0),
-        ((-0.70, 1.10, -0.22), (0.26, 0.26, 1.55), 0.0),
-        ((0.0, 1.10, 0.40), (0.95, 0.30, 0.46), math.radians(31)),
-        ((0.0, 1.10, -1.24), (0.95, 0.30, 0.44), math.radians(-24)),
+        T((0.70, 1.10, -0.22), (0.26, 0.26, 1.55)),
+        T((-0.70, 1.10, -0.22), (0.26, 0.26, 1.55)),
+        T((0.0, 1.10, 0.40), (0.95, 0.30, 0.46), math.radians(31)),
+        T((0.0, 1.10, -1.24), (0.95, 0.30, 0.44), math.radians(-24)),
     ]
     for loc, dims, rot in specs:
         bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
@@ -215,10 +235,10 @@ def cut_windows(cab):
     # glass, set a little inside each opening so the window has depth
     glass = get_mat("glass", (0.012, 0.016, 0.022), 0.0, 0.06)
     panels = [
-        ((0.655, 1.10, -0.22), (0.02, 0.23, 1.50), 0.0),
-        ((-0.655, 1.10, -0.22), (0.02, 0.23, 1.50), 0.0),
-        ((0.0, 1.07, 0.40), (0.90, 0.02, 0.42), math.radians(31)),
-        ((0.0, 1.07, -1.24), (0.90, 0.02, 0.40), math.radians(-24)),
+        T((0.655, 1.10, -0.22), (0.02, 0.23, 1.50)),
+        T((-0.655, 1.10, -0.22), (0.02, 0.23, 1.50)),
+        T((0.0, 1.07, 0.40), (0.90, 0.02, 0.42), math.radians(31)),
+        T((0.0, 1.07, -1.24), (0.90, 0.02, 0.40), math.radians(-24)),
     ]
     parts = []
     for loc, dims, rot in panels:
@@ -378,7 +398,32 @@ def make_wheel(name):
     return wheel
 
 
+FAMILY = ("coupe", "sedan", "suv", "hatch")
+
+
+def scaled(profile, zs=1.0, ys=1.0, zshift=0.0):
+    """The family is one parametric body: each variant is the coupe's profile with its
+    length, height and station positions scaled, not a new shape written by hand."""
+    out = []
+    for st in profile:
+        q = dict(st)
+        q["z"] = st["z"] * zs + zshift
+        for k in ("y0", "y1", "y2"):
+            q[k] = st[k] * ys
+        q["w"] = st["w"] * (1.0 + (ys - 1.0) * 0.15)
+        q["wb"] = st["wb"] * (1.0 + (ys - 1.0) * 0.15)
+        q["wr"] = st["wr"] * (1.0 + (ys - 1.0) * 0.15)
+        out.append(q)
+    return out
+
+
 def stations_for(kind):
+    if kind == "sedan":
+        return scaled(stations_for("coupe"), zs=1.12, ys=1.04)
+    if kind == "suv":
+        return scaled(stations_for("coupe"), zs=1.06, ys=1.22)
+    if kind == "hatch":
+        return scaled(stations_for("coupe"), zs=0.90, ys=1.06)
     if kind == "coupe":
         # y1 is the beltline (the shoulder), y2 the deck or hood line. Through the cabin
         # the body is a tub whose deck sits at the beltline: the cabin is its own volume
@@ -421,6 +466,8 @@ def stations_for(kind):
 
 
 def build(kind="coupe"):
+    KIND[0] = {"coupe": (1.0, 1.0, 0.0), "sedan": (1.04, 1.12, 0.0),
+               "suv": (1.22, 1.06, 0.0), "hatch": (1.06, 0.90, -0.18)}[kind]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     stations = resample(stations_for(kind), STATIONS)
     body = loft("body", stations, steps=RING)
@@ -435,7 +482,7 @@ def build(kind="coupe"):
     creases = mark_creases(body, 45.0)
     print(f"GLASS faces={glass_faces} creases={creases}")
 
-    cabin, win = build_cabin()
+    cabin, win = build_cabin(kind)
     nose = build_lamps()
 
     wheel = make_wheel("wheel")
@@ -539,13 +586,50 @@ def render_views(car, out_dir, kind):
         bpy.ops.render.render(write_still=True)
 
 
+def render_one(car, out_dir, kind):
+    """One 3/4 view of the low model, for the family sheet."""
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"; scene.cycles.device = "CPU"; scene.cycles.samples = 16
+    scene.cycles.use_denoising = True
+    scene.render.resolution_x, scene.render.resolution_y = 760, 520
+    world = bpy.data.worlds.new("w"); world.use_nodes = True
+    bg = world.node_tree.nodes["Background"]
+    bg.inputs[0].default_value = (0.06, 0.07, 0.09, 1); bg.inputs[1].default_value = 0.7
+    scene.world = world
+    for loc, e, sz in (((5, -6, 6), 1200, 7), ((-6, 4, 4), 500, 7)):
+        bpy.ops.object.light_add(type="AREA", location=loc)
+        bpy.context.object.data.energy = e; bpy.context.object.data.size = sz
+    cd = bpy.data.cameras.new("cam"); cd.lens = 70
+    cam = bpy.data.objects.new("cam", cd); bpy.context.collection.objects.link(cam)
+    scene.camera = cam
+    tgt = Vector((0, 0, 0.62))
+    pos = Vector((6.4, -7.2, 3.0))
+    cam.location = pos
+    cam.rotation_euler = (tgt - pos).to_track_quat("-Z", "Y").to_euler()
+    scene.render.filepath = os.path.join(out_dir, f"{kind}-family.png")
+    bpy.ops.render.render(write_still=True)
+
+
 def main():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="/tmp/car")
     ap.add_argument("--kind", default="coupe")
     ap.add_argument("--views", action="store_true")
+    ap.add_argument("--family", action="store_true")
     a = ap.parse_args(argv)
+
+    if a.family:
+        for kind in FAMILY:
+            car = build(kind)
+            for target in (30000, 14000, 7000):
+                path, tris, size = export(car, a.out, kind, target)
+                print(f"EXPORT {path} tris={tris} bytes={size}")
+                if target != 7000:
+                    car = build(kind)
+            render_one(car, a.out, kind)
+        return
+
     car = build(a.kind)
     targets = (30000, 14000, 7000)
     for i, target in enumerate(targets):

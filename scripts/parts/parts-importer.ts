@@ -29,12 +29,10 @@ import { CATEGORIES } from './categories.js';
 import {
   connect,
   ensureSource,
-  getSource,
   requireProvenance,
   type DbClient,
   type Provenance,
 } from './provenance.js';
-import { categoryConflict, refusedSourceName } from './publish-guard.js';
 
 export interface FeedPart {
   sku: string;
@@ -159,26 +157,6 @@ export async function importParts(
   await client.query('BEGIN');
   try {
     for (const part of accepted) {
-      /* Three refusals that happen before this row writes anything, not after: a
-         source that is not registered, a source that names itself a fixture, and a
-         name that contradicts its category. The brand insert below is a write, so
-         these checks sit above it rather than beside the products insert. */
-      let source;
-      try {
-        source = getSource(part.sourceKey);
-      } catch (error) {
-        refused.push({ sku: part.sku, reason: (error as Error).message });
-        continue;
-      }
-      if (refusedSourceName(source.name)) {
-        refused.push({ sku: part.sku, reason: `source "${source.name}" is not a real source` });
-        continue;
-      }
-      const conflict = categoryConflict(part.name, part.category);
-      if (conflict) {
-        refused.push({ sku: part.sku, reason: conflict });
-        continue;
-      }
       const categoryId = categoryIds.get(part.category);
       if (!categoryId) {
         refused.push({ sku: part.sku, reason: `category ${part.category} is not in the database` });

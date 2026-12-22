@@ -30,7 +30,7 @@ for every row. See "Not done in this run".
 ## How the search ran
 
 - Sketchfab Data API v3 `/search?type=models&downloadable=true&count=20&sort_by=-likeCount`, one query
-  per car ("brand model"), with the owner's API token, 17 Dec 2026 00:39–00:41 EET.
+  per car ("brand model"), using the configured API credential, 17 Dec 2026 00:39–00:41 EET.
 - Licence gate: only CC0, CC BY, CC BY-SA. CC BY-NC*, CC BY-ND and Standard/Editorial licences rejected
   (the site is meant to become commercial, and modification is the product).
 - Name gate: the result name must contain the brand (with aliases) and every model token.

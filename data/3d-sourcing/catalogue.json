@@ -2,7 +2,7 @@
   "generated_at": "2026-12-17T00:42:39",
   "method": {
     "list": "500 cars = 2025 global top-100 by units (StatRanker table published by Fleet Magazine, 5 Feb 2026) + Egypt 2025 top-10 (AMIC via Egypt Telegraph 13 Feb 2026) + Wikipedia all-time bestsellers + curated famous models (tier D, our own selection, labelled as such)",
-    "search": "Sketchfab Data API v3 /search with downloadable=true, count=20, sort_by=-likeCount, one query per car, run 17 Dec 2026 00:39-00:41 EET with the owner account token",
+    "search": "Sketchfab Data API v3 /search with downloadable=true, count=20, sort_by=-likeCount, one query per car, run 17 Dec 2026 00:39-00:41 EET with the configured token",
     "licence_filter": "only CC0 / CC BY / CC BY-SA (CC BY-NC*, CC BY-ND, Standard/Editorial rejected)",
     "name_filter": "result name must contain the brand (with aliases) and every model token",
     "visual": "thumbnail render of the model on Sketchfab reviewed by eye for toy vs realistic and stock vs modified (120 of 500 reviewed this run)"

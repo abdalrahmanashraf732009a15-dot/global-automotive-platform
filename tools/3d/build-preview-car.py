@@ -167,12 +167,9 @@ def build_cabin():
     different rake. The dark band it replaces was a material on the flank, which is why it
     read as a stripe painted on the body rather than a cabin standing on it."""
     stations = resample(CABIN, 40)
-    ring = ring_points(stations[0], RING // 2)
-    roof_idx = {j for j, pt in enumerate(ring) if pt[1] > stations[0]["y2"] - 0.13}
-    cab = loft("cabin", stations, steps=RING // 2, mat_fn=lambda j: 1 if j in roof_idx else 0)
+    cab = loft("cabin", stations, steps=RING // 2)
     glass = get_mat("glass", (0.012, 0.016, 0.022), 0.0, 0.06)
     body = get_mat("body", (0.62, 0.06, 0.08), 0.2, 0.35)
-    cab.data.materials.append(glass)
     cab.data.materials.append(body)
     zs = [st["z"] for st in stations]
 
@@ -183,10 +180,63 @@ def build_cabin():
                 return stations[i]["y2"] + (stations[i + 1]["y2"] - stations[i]["y2"]) * t
         return stations[-1]["y2"]
 
-    # The roof keeps the body colour and the rest of the volume is glass. The split is
-    # set while the face is created (see mat_fn): assigning afterwards by polygon index
-    # does not follow the mesh order, and the canopy came out with a zigzag edge.
-    return cab
+    glass_parts = cut_windows(cab)
+    return cab, glass_parts
+
+
+
+
+
+def cut_windows(cab):
+    """Real openings, not a material split: each window is a recess cut into the cabin
+    (5-6 cm deep), with a thin glass panel set inside it. A colour change on the surface
+    was what read as a painted stripe."""
+    specs = [
+        # (location, size, rotation about X) in the pre-rotation frame: x width, y height
+        ((0.70, 1.10, -0.22), (0.26, 0.26, 1.55), 0.0),
+        ((-0.70, 1.10, -0.22), (0.26, 0.26, 1.55), 0.0),
+        ((0.0, 1.10, 0.40), (0.95, 0.30, 0.46), math.radians(31)),
+        ((0.0, 1.10, -1.24), (0.95, 0.30, 0.44), math.radians(-24)),
+    ]
+    for loc, dims, rot in specs:
+        bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+        c = bpy.context.object
+        c.scale = dims
+        c.rotation_euler = (rot, 0, 0)
+        bpy.ops.object.transform_apply(scale=True, rotation=True)
+        m = cab.modifiers.new("win", "BOOLEAN")
+        m.operation = "DIFFERENCE"
+        m.solver = "EXACT"
+        m.object = c
+        bpy.context.view_layer.objects.active = cab
+        bpy.ops.object.modifier_apply(modifier=m.name)
+        bpy.data.objects.remove(c, do_unlink=True)
+
+    # glass, set a little inside each opening so the window has depth
+    glass = get_mat("glass", (0.012, 0.016, 0.022), 0.0, 0.06)
+    panels = [
+        ((0.655, 1.10, -0.22), (0.02, 0.23, 1.50), 0.0),
+        ((-0.655, 1.10, -0.22), (0.02, 0.23, 1.50), 0.0),
+        ((0.0, 1.07, 0.40), (0.90, 0.02, 0.42), math.radians(31)),
+        ((0.0, 1.07, -1.24), (0.90, 0.02, 0.40), math.radians(-24)),
+    ]
+    parts = []
+    for loc, dims, rot in panels:
+        bpy.ops.mesh.primitive_cube_add(size=1, location=loc)
+        g = bpy.context.object
+        g.scale = dims
+        g.rotation_euler = (rot, 0, 0)
+        bpy.ops.object.transform_apply(scale=True, rotation=True)
+        g.data.materials.append(glass)
+        parts.append(g)
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in parts:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = parts[0]
+    bpy.ops.object.join()
+    win = bpy.context.object
+    win.name = "cabin_glass"
+    return win
 
 
 def build_lamps():
@@ -385,7 +435,7 @@ def build(kind="coupe"):
     creases = mark_creases(body, 45.0)
     print(f"GLASS faces={glass_faces} creases={creases}")
 
-    cabin = build_cabin()
+    cabin, win = build_cabin()
     nose = build_lamps()
 
     wheel = make_wheel("wheel")
@@ -405,7 +455,7 @@ def build(kind="coupe"):
     # The wheels stay separate nodes: the studio finds wheels by node name and spins
     # them, and a single joined mesh makes that impossible.
     body.name = f"{kind}_preview"
-    parts = [body, cabin, nose]
+    parts = [body, cabin, win, nose]
     # authored with Y up and Z along the length; glTF wants Y up, Z forward, so every
     # part turns together. A wheel's origin sits at its own hub, so its LOCATION has to
     # turn about the same axis or it stays where the un-rotated body used to be.

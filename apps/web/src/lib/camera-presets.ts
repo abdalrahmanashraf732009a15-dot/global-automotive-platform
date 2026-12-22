@@ -254,10 +254,21 @@ export function fitBoxDistance(
  * stage, instead of leaving the car small in a wide panel or cut off in a narrow
  * one.
  */
+/* The preview coupe is a placeholder with no fine detail, and the review asked for a
+   wider framing on it alone: 2.4x the fit against the 1.9 the presets were built around.
+   Every other model passes no margin, so the shared presets and the catalogue's 72
+   vehicles keep the framing they have today. */
+export const PREVIEW_WIDE_MARGIN: Record<string, number> = { preview_coupe: 2.4 / 1.9 };
+
+export function modelCameraMargin(model: string): number {
+  return PREVIEW_WIDE_MARGIN[model] ?? 1;
+}
+
 export function refitCamera(
   cam: ResolvedCamera,
   bounds: AssetBounds,
   aspect: number,
+  margin = 1,
 ): ResolvedCamera {
   const dx = cam.position[0] - cam.target[0];
   const dy = cam.position[1] - cam.target[1];
@@ -273,7 +284,7 @@ export function refitCamera(
   if (inside) return cam;
   const az = (Math.atan2(dx, dz) * 180) / Math.PI;
   const el = (Math.asin(Math.max(-1, Math.min(1, dy / len))) * 180) / Math.PI;
-  const distance = fitBoxDistance(bounds.size, cam.fov, aspect, az, el);
+  const distance = fitBoxDistance(bounds.size, cam.fov, aspect, az, el) * margin;
   return {
     position: [
       cam.target[0] + (dx / len) * distance,

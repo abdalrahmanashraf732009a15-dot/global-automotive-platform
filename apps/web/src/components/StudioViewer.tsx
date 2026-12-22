@@ -5,6 +5,7 @@ import { isWebGLAvailable } from '@/lib/webgl';
 import { loadGlb } from '@/lib/glb-loader';
 import {
   DEFAULT_CAMERA_PRESETS,
+  modelCameraMargin,
   refitCamera,
   resolveCamera,
   type CameraPresetCode,
@@ -1022,6 +1023,7 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
             { position: detail.position as [number, number, number], target: [tx, ty, tz], fov },
             b,
             stageAspect(),
+            modelCameraMargin(model),
           )
         : { position: detail.position as [number, number, number], target: [tx, ty, tz], fov };
       camera.fov = fitted.fov;
@@ -1170,7 +1172,12 @@ export default function StudioViewer({ labels, chrome = true }: Props) {
       const preset =
         DEFAULT_CAMERA_PRESETS.find((p) => p.code === code) ?? DEFAULT_CAMERA_PRESETS[0];
       const aspect = stageAspect();
-      const cam = refitCamera(resolveCamera(preset, b, undefined, aspect), b, aspect);
+      const cam = refitCamera(
+        resolveCamera(preset, b, undefined, aspect),
+        b,
+        aspect,
+        modelCameraMargin(model),
+      );
       /* A car is bottom heavy in frame: the sills and the near wheel project below the
          box centre while the roof leaves air above it, so aiming at the centre cut the
          bumper at the bottom edge. Camera and aim drop together into the body. */

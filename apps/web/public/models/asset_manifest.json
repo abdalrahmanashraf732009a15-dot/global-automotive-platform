@@ -354,8 +354,8 @@
         {
           "level": 0,
           "file": "preview_coupe.high.glb",
-          "bytes": 715664,
-          "triangles": 28704,
+          "bytes": 692328,
+          "triangles": 27388,
           "primitives": 15,
           "nodes": [
             {
@@ -364,6 +364,10 @@
             },
             {
               "name": "cabin",
+              "role": "other"
+            },
+            {
+              "name": "cabin_glass",
               "role": "other"
             },
             {
@@ -420,8 +424,8 @@
         {
           "level": 1,
           "file": "preview_coupe.medium.glb",
-          "bytes": 354960,
-          "triangles": 13436,
+          "bytes": 345856,
+          "triangles": 12847,
           "primitives": 15,
           "nodes": [
             {
@@ -430,6 +434,10 @@
             },
             {
               "name": "cabin",
+              "role": "other"
+            },
+            {
+              "name": "cabin_glass",
               "role": "other"
             },
             {
@@ -486,8 +494,8 @@
         {
           "level": 2,
           "file": "preview_coupe.low.glb",
-          "bytes": 188436,
-          "triangles": 6729,
+          "bytes": 186068,
+          "triangles": 6459,
           "primitives": 15,
           "nodes": [
             {
@@ -496,6 +504,10 @@
             },
             {
               "name": "cabin",
+              "role": "other"
+            },
+            {
+              "name": "cabin_glass",
               "role": "other"
             },
             {
@@ -527,12 +539,12 @@
             ],
             "max": [
               1.212,
-              1.359,
+              1.36,
               2.15
             ],
             "size": [
               2.422,
-              1.361,
+              1.362,
               4.3
             ]
           },
@@ -544,7 +556,7 @@
             ],
             "focus": [
               0.001,
-              0.678,
+              0.679,
               0
             ]
           }

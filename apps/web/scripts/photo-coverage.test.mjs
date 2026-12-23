@@ -111,9 +111,9 @@ test('every displayed picture carries a licence, a verifier and a reason naming 
     'img-home-hero-render-v7',
     'studio-stage-hero',
     'studio-wheel-images',
-    /* Order of 2026-12-22: the owner delivered the 199 catalogue pictures and
-       instructed that they be served, so their record is displayed. */
-    'cars-pass-images',
+    /* META-008 BR02 (d): the owner's 199 catalogue pictures keep his licence but not
+       their display, because no picture of the 199 is linked to a model and a version
+       (0 of 199). A record that authorises a picture without a link does not show it. */
   ].sort();
   assert.deepEqual(
     displayed.map((a) => a.id).sort(),
@@ -122,8 +122,8 @@ test('every displayed picture carries a licence, a verifier and a reason naming 
   );
   assert.equal(
     isDisplayed(state, 'cars-pass-images'),
-    true,
-    "the owner's catalogue pictures are displayed under OWNER-GENERATED",
+    false,
+    "the owner's catalogue pictures are authorised but not displayed: none is linked",
   );
 });
 
@@ -143,8 +143,8 @@ test('every car in the seed data draws the placeholder, not a photograph', () =>
   );
   assert.equal(
     isDisplayed(state, 'cars-pass-images'),
-    true,
-    "the owner's 199 catalogue pictures are displayed",
+    false,
+    "the owner's 199 catalogue pictures wait for a link to a model and a version",
   );
 });
 

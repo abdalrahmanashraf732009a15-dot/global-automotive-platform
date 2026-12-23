@@ -90,9 +90,9 @@
     },
     {
       "id": "cars-pass-images",
-      "display_status": "displayed",
+      "display_status": "not_displayed",
       "licence": "OWNER-GENERATED",
-      "reason": "OWNER-GENERATED: the 199 catalogue pictures are the owner's own files, delivered by him on 2026-12-22 (Telegram 212369622, 00:36) with the map that names each one's row, name and storage key, and his instruction to serve them at those keys. He is the owner of the platform and the author of the files; no third-party material is claimed. Evidence: docs/licenses/owner-images-2026-12-22.json (the delivered map, per-file SHA-256 and the package digests) and the files themselves in apps/web/public/cars.",
+      "reason": "OWNER-GENERATED, withheld: the 199 catalogue pictures are the owner's own files, delivered by him on 2026-12-22 (Telegram 212369622, 00:36) with the map that names each one's row, name and storage key, and his instruction to serve them at those keys. That instruction is the licence and it stands. What is missing is the link: no picture of the 199 is attached to a model and a version (0 of 199; docs/reports/owner-images-linkability.md), and a record that authorises a picture without a link does not display it (META-008 BR02 (d)). The record returns to displayed when the pictures are linked, without a new licence decision.",
       "verified_by": "owner: Abdelrahman Ashraf (Telegram 212369622, 2026-12-22 00:36 EET)",
       "verified_at": "2026-12-22T00:36:00+02:00"
     },

@@ -457,8 +457,8 @@
       "retrievedAt": "2026-12-22",
       "changes": "None. Copied byte for byte to apps/web/public/cars/<image_file>, the path the storage key names; no crop, no resize, no re-encode. The 840 and 1680 derivatives the pages serve are written by tools/images/make-derivatives.py and recorded in img-derivatives-840-1680.",
       "logoCheck": "NOT CHECKED: no legal review of the marks visible in the owner's pictures has taken place.",
-      "approvalStatus": "DISPLAYED under OWNER-GENERATED (owner instruction 2026-12-22 00:36)",
-      "displayDecision": "displayed: apps/web/src/data/image-display.json records cars-pass-images as displayed, OWNER-GENERATED, verified by the owner's instruction of 2026-12-22"
+      "approvalStatus": "AUTHORISED under OWNER-GENERATED (owner instruction 2026-12-22 00:36); NOT DISPLAYED until each picture is linked to a model and a version (META-008 BR02 (d))",
+      "displayDecision": "withheld: apps/web/src/data/image-display.json records cars-pass-images as not_displayed, OWNER-GENERATED, verified by the owner's instruction of 2026-12-22 — the licence is the owner's, the missing half is the link (0 of 199 attached to a model and a version)"
     },
     {
       "id": "cars-pass-images-project-renders",

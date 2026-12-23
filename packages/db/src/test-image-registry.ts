@@ -97,10 +97,11 @@ try {
   // 7. a record with no row is reported
   /* The record this check removes has to be one no `asset_licenses` row points
      at: a displayed record's row is the evidence its licence row names, and the
-     foreign key holds it in place. `cars-pass-images` is displayed now (the
-     owner's 199 pictures), so the check removes a record that carries no
-     licence family. The claim under test is the same either way: a record with
-     no row must be named, not rounded away. */
+     foreign key holds it in place. `cars-pass-images` carries a licence row for the
+     owner's 199 pictures (authorised, and withheld from display until a picture is
+     linked to a model and a version), so the check removes a record that carries no
+     licence family. The claim under test is the same either way: a record with no row
+     must be named, not rounded away. */
   await client.query(`DELETE FROM media_assets WHERE storage_key = 'img-vehicle-ai-renders'`);
   const missing = await compareImageRegistry(db.url);
   checks.push([

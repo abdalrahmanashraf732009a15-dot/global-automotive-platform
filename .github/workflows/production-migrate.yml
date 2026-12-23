@@ -17,10 +17,12 @@
 # recorded below, and only then runs node-pg-migrate against those files.
 #
 # THE CREDENTIAL IS SCOPED TO THE STEPS THAT USE IT
-# DATABASE_URL is an environment secret on production-db. It is passed as `env:` on the
-# steps that talk to the database and nowhere else: not at job level, so it is absent
-# during checkout, during the fetch of the two files, during pnpm and node setup, and
-# during pnpm install. Those steps cannot read it even by accident.
+# The secret is PRODUCTION_DB_URL, an environment secret on production-db with a name
+# that says which database it opens. Each step that needs it reads it as DATABASE_URL
+# (`env: DATABASE_URL: ${{ secrets.PRODUCTION_DB_URL }}`), and no other step has it: not
+# at job level, so it is absent during checkout, during the fetch of the two files,
+# during pnpm and node setup, and during pnpm install. Those steps cannot read it even
+# by accident.
 #
 # WHAT IT DOES NOT DO
 # No push, schedule, pull_request or release trigger. No merge, no deploy, no data
@@ -65,8 +67,10 @@
 #
 # OWNER SETUP BEFORE THE FIRST RUN (all of it in GitHub Settings)
 #   1. Settings > Environments > production-db > Environment secrets > add
-#      DATABASE_URL with the production connection string. An ENVIRONMENT secret on
-#      production-db, not a repository secret, so only this job sees it.
+#      PRODUCTION_DB_URL with the production connection string. An ENVIRONMENT secret on
+#      production-db, not a repository secret, so only this job sees it. The name is
+#      specific to this database on purpose: a secret called DATABASE_URL could be a
+#      repository secret we cannot inspect.
 #   2. Settings > Environments > production-db > Deployment branches: this environment
 #      currently allows NO branch (custom branch policies, total_count 0), so every run
 #      fails until `main` is added to the allowed list.
@@ -188,7 +192,7 @@ jobs:
           {
             echo "### Production migration run: $STEP"
             echo ""
-            echo "The restorable copy declared for this run, exactly as typed, shown as text:"
+            echo "The values below are the operator's declaration, shown after sanitising characters that could alter the page. They are not reproduced exactly as typed."
             echo ""
             echo '```text'
             echo "name: $safe_name"
@@ -203,16 +207,16 @@ jobs:
             echo "This is a declaration by the person who dispatched the run. The workflow checks the shape of the value, not that the branch exists."
           } >> "$summary"
 
-      - name: 3. Refuse a missing database credential
+      - name: 3. Refuse a missing database credential (PRODUCTION_DB_URL)
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: ${{ secrets.PRODUCTION_DB_URL }}
         run: |
           set -euo pipefail
           if [ -z "${DATABASE_URL:-}" ]; then
-            echo "::error::DATABASE_URL is not set on the production-db environment. Nothing was run."
+            echo "::error::PRODUCTION_DB_URL is not set on the production-db environment. Nothing was run."
             exit 1
           fi
-          echo "DATABASE_URL is present for this step; its value is never printed by this workflow"
+          echo "PRODUCTION_DB_URL is present for this step, read here as DATABASE_URL; its value is never printed by this workflow"
 
       - name: 4. Check out main, full depth, so the reviewed commit is present
         uses: actions/checkout@v4
@@ -264,7 +268,7 @@ jobs:
       - name: measure - counts before anything changes
         if: inputs.step == 'measure'
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: ${{ secrets.PRODUCTION_DB_URL }}
         run: |
           set -euo pipefail
           echo "== production_years"
@@ -287,7 +291,7 @@ jobs:
       - name: run-0053 - one migration, and only the expected one
         if: inputs.step == 'run-0053'
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: ${{ secrets.PRODUCTION_DB_URL }}
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations" | sort > /tmp/applied.txt
@@ -309,7 +313,7 @@ jobs:
       - name: verify-0053
         if: inputs.step == 'verify-0053'
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: ${{ secrets.PRODUCTION_DB_URL }}
         run: |
           set -euo pipefail
           fail() { echo "::error::$1"; exit 1; }
@@ -346,7 +350,7 @@ jobs:
       - name: run-0054 - one migration, and only the expected one
         if: inputs.step == 'run-0054'
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: ${{ secrets.PRODUCTION_DB_URL }}
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations" | sort > /tmp/applied.txt
@@ -366,7 +370,7 @@ jobs:
       - name: verify-0054
         if: inputs.step == 'verify-0054'
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: ${{ secrets.PRODUCTION_DB_URL }}
         run: |
           set -euo pipefail
           fail() { echo "::error::$1"; exit 1; }
@@ -400,7 +404,7 @@ jobs:
       - name: rollback-0054
         if: inputs.step == 'rollback-0054'
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: ${{ secrets.PRODUCTION_DB_URL }}
         run: |
           set -euo pipefail
           last="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations order by id desc limit 1;")"
@@ -416,7 +420,7 @@ jobs:
       - name: rollback-0053
         if: inputs.step == 'rollback-0053'
         env:
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_URL: ${{ secrets.PRODUCTION_DB_URL }}
         run: |
           set -euo pipefail
           last="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations order by id desc limit 1;")"

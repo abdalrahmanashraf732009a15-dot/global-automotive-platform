@@ -36,9 +36,9 @@ const lines = [
   `file: ${file}`,
   `rows: ${cars.length}`,
   `with a source generation: ${sourced.length}`,
-  `no generation at all (not importable): ${incomplete.length}`,
+  `no generation at all (imported and marked missing): ${incomplete.length}`,
   `generation stated but not usable (refuses the import): ${invalid.length}`,
-  `generation codes built by the pipeline: 0`,
+  `generation codes built by the pipeline: 0 (constant: no code path builds one)`,
 ];
 
 if (sourced.length) lines.push('', 'sourced:', ...sourced.map((r) => `  ${r.id} -> ${r.code}`));

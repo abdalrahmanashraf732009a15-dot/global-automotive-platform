@@ -56,11 +56,9 @@ no generation at all (not importable): 152
 generation codes built by the pipeline: 0
 ```
 
-**Nothing in the catalogue is importable until its generation is sourced.** That
-is the honest state, and it has a consequence worth stating plainly: the
-importer now writes no catalogue rows from this file, and anything that needs the
-imported catalogue (the CI catalogue import included) has nothing to read until
-the field is filled from manufacturer documents.
+So today every row is imported and every row is marked `missing`: 152 rows, 0
+generations from a source, 152 flagged, 0 invented. The catalogue is not empty and
+the gap is visible in the data instead of hidden behind a code that looks real.
 
 ## What filling it means
 

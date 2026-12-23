@@ -151,3 +151,16 @@ test('the importer builds no generation code of its own', () => {
   );
   assert.match(importer, /readGeneration\(r, \{ currentYear: new Date\(\)\.getFullYear\(\) \}\)/);
 });
+
+test('a row with no generation is imported and marked missing, not dropped', () => {
+  const importer = readFileSync(new URL('../import-cars-pass.mjs', import.meta.url), 'utf8');
+  /* The default path marks the row: no `continue` right after the failed read, and the
+     status written to the row is 'missing'. The strict path still exists, behind a flag. */
+  assert.equal(
+    /if \(!read\.ok\) \{\s*generationIncomplete\.push[^}]*continue;/.test(importer),
+    false,
+  );
+  assert.match(importer, /written \? 'sourced' : 'missing'/);
+  assert.match(importer, /STRICT_GENERATION/);
+  assert.match(importer, /'--require-source-generation'/);
+});

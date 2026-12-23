@@ -221,7 +221,7 @@
    },
    "category": "قطع",
    "phase1": "نعم",
-   "basis": "الملفات: apps/web/bundle-budget.json, apps/web/messages/ar.json, apps/web/messages/en.json, apps/web/src/app/[locale]/parts/[slug]/page.tsx, apps/web/src/app/[locale]/parts/page.tsx",
+   "basis": "محلول بالكامل بواسطة #297 على main",
    "superseded": "جزئيًا: 8/11 ملف مطابق لما على main",
    "evidence": "https://github.com/abdalrahmanashraf732009a15-dot/global-automotive-platform/pull/291",
    "decision": "close",

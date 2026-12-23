@@ -26,6 +26,7 @@ import {
   statedEngineCode,
 } from './lib/engine-identity.mjs';
 import { readGeneration } from './lib/generation.mjs';
+import { evidenceText, isServableImageKind, licenceTypeFor } from './lib/image-kind.mjs';
 
 const args = process.argv.slice(2);
 const FILE = args.find((arg) => !arg.startsWith('--')) ?? 'apps/web/src/data/cars-pass.json';
@@ -508,11 +509,11 @@ async function modelInsertOrThrow(sql, params, slugValue, brandId) {
 /* Pictures and their licences                                                */
 /*                                                                           */
 /* A picture is served only when the database can point at a licence that     */
-/* `license_is_approved()` accepts. The catalogue pass shipped 54 generated    */
-/* illustrations with the data file; `docs/licenses/images.json` records them  */
-/* under one asset (`cars-pass-images`, kind `generated-image`) whose own note */
-/* says they are illustrations of the named model, not photographs of the      */
-/* physical car, and that the page must not present them as photographs.       */
+/* `license_is_approved()` accepts. Two kinds may be staged, both recorded in */
+/* `docs/licenses/images.json`: `generated-image`, the 54 illustrations the     */
+/* catalogue pass shipped (`cars-pass-images`), and `owner-image`, the 199      */
+/* files the owner delivered on 2026-12-22 (`owner-images-2026-12-22`); both    */
+/* say it is not a photograph of the car and the page must not claim it is.     */
 /*                                                                           */
 /* Imports can stage draft evidence, but they cannot assign a review score.  */
 /* A matching file and a citation do not establish confidence. Images staged */
@@ -565,6 +566,11 @@ const generationRows = [];
 /* Rows the source gives no generation for. They are not imported: a generation is not
    something this importer may invent, and a car cannot enter the catalogue without one. */
 const generationIncomplete = [];
+/* Rows whose picture names a file the importer may stage, whether or not the
+   database write succeeded: this is the count of pictures that could be attached
+   to a model and a version, and it is what the linkability report quotes. */
+const imageLinkableRows = [];
+const imageLinkableOwnerRows = [];
 
 function resolveCarFile(image) {
   if (typeof image !== 'string' || !image) return null;
@@ -611,25 +617,28 @@ async function mediaAsset(rel) {
   );
 }
 
-async function projectLicence(mediaId, record) {
+/* The staged licence row: its family follows the kind (an owner picture is
+   OWNER-GENERATED, an illustration is PROJECT-GENERATED), and its note names the
+   source of the licence — for an owner picture, the owner's authorisation of
+   2026-12-22, with no permission from any vehicle maker claimed. The row is
+   written `unverified`, so license_is_approved() still refuses it and nothing
+   here can publish or display a picture. */
+async function stageLicence(mediaId, record) {
   const sourceName = `catalogue:${record.id}`;
+  const licenseType = licenceTypeFor(record.kind);
   const existing = await client.query(
-    `SELECT id FROM asset_licenses WHERE source_name = $1 AND license_type = 'project_generated'
+    `SELECT id FROM asset_licenses WHERE source_name = $1 AND license_type = $3
        AND evidence_media_asset_id = $2 LIMIT 1`,
-    [sourceName, mediaId],
+    [sourceName, mediaId, licenseType],
   );
   if (existing.rows[0]) return existing.rows[0].id;
   return id(
     `INSERT INTO asset_licenses
        (license_type, source_url, source_name, commercial_use_allowed, modification_allowed,
         attribution_required, verification_status, evidence_media_asset_id, notes)
-     VALUES ('project_generated', 'repo:docs/licenses/images.json', $1, true, true, false,
+     VALUES ($4, 'repo:docs/licenses/images.json', $1, true, true, false,
              'unverified', $2, $3) RETURNING id`,
-    [
-      sourceName,
-      mediaId,
-      `Illustrative image, not a photograph of the physical car. Evidence: docs/licenses/${record.table} asset ${record.id}${record.kind ? ` (kind ${record.kind})` : ''}. Supplied for this project; no third-party rights. The page must label it illustrative.`,
-    ],
+    [sourceName, mediaId, evidenceText(record), licenseType],
   );
 }
 
@@ -736,17 +745,21 @@ for (const r of rows) {
       const record = LICENCES.get(file.rel);
       if (!record) {
         imagePlaceholder.push({ id: r.id, file: file.rel, reason: 'no licence record' });
-      } else if (record.kind !== 'generated-image') {
+      } else if (!isServableImageKind(record.kind)) {
         imageUnclear.push({
           id: r.id,
           file: file.rel,
           reason: `licence record kind ${record.kind}`,
         });
       } else {
+        imageLinkableRows.push({ id: r.id, file: file.rel, kind: record.kind });
+        if (record.kind === 'owner-image') {
+          imageLinkableOwnerRows.push({ id: r.id, file: file.rel });
+        }
         await client.query('SAVEPOINT image_stage');
         try {
           const mediaId = await mediaAsset(file.rel);
-          await projectLicence(mediaId, record);
+          await stageLicence(mediaId, record);
           await client.query('RELEASE SAVEPOINT image_stage');
           imageStaged.push({ id: r.id, file: file.rel });
         } catch (e) {
@@ -829,7 +842,14 @@ const report = {
      model year. */
   imported_without_model_year: withoutYear.length,
   price_not_stored: priceDropped,
+  /* Nothing in this importer links a picture to a model and a version: it stages
+     a draft file and a draft licence, and the link is a separate, authorised step.
+     So the number of pictures this run attached to a vehicle is 0 by design, and
+     the count beside it says how many it could attach once that step exists. */
   images_linked: 0,
+  images_linkable: imageLinkableRows.length,
+  images_linkable_owner: imageLinkableOwnerRows.length,
+  images_linkable_detail: imageLinkableRows,
   images_display_status: HAS_DISPLAY
     ? 'not_displayed'
     : 'no display_status column (schema before 0019)',

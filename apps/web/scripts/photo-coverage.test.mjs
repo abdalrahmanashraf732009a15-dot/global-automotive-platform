@@ -39,6 +39,7 @@ export async function resolve(specifier, context, next) {
 );
 
 const { vehiclePhoto, allVehiclePhotos } = await import('../src/lib/vehicle-photos.ts');
+const { carPhoto, assetIdForFile } = await import('../src/lib/car-photos.ts');
 const { isDisplayed, licenceFamily } = await import('../src/lib/image-display.ts');
 const registry = JSON.parse(
   readFileSync(
@@ -243,4 +244,70 @@ test("a missing file never resolves to another car's picture", async () => {
   } finally {
     process.chdir(cwd);
   }
+});
+
+/* ------------------------------------------------------------------------- */
+/* A catalogue picture answers to its own record (META-008 BR02 (d))          */
+/*                                                                            */
+/* The folder holds two records that are not interchangeable, and one of them */
+/* is withheld. The gate is per file: a card asks the file's own record, so a */
+/* withheld illustration cannot be shown under the owner's record.            */
+/* ------------------------------------------------------------------------- */
+
+const carAssets = JSON.parse(
+  readFileSync(path.join(webRoot, 'src/data/car-image-assets.json'), 'utf8'),
+);
+
+test('every catalogue picture file is mapped to the record that lists it', () => {
+  const onDisk = readdirSync(path.join(webRoot, 'public/cars')).filter((f) =>
+    /\.(jpe?g|png|webp|avif)$/i.test(f),
+  );
+  assert.equal(onDisk.length, 253, 'pictures in apps/web/public/cars');
+  for (const file of onDisk) assert.ok(carAssets.files[file], `${file}: no record lists it`);
+  assert.equal(Object.keys(carAssets.files).length, onDisk.length, 'the map has stray entries');
+
+  /* And the map says what the licence tables say, entry for entry. */
+  const images = JSON.parse(readFileSync(path.join(repoRoot, 'docs/licenses/images.json'), 'utf8'));
+  const listed = new Map();
+  for (const a of images.assets) {
+    for (const p of a.files ?? []) {
+      /* Only the files that sit directly in the folder: the derivatives record lists
+         cars/840/... and cars/1680/... copies, which are served by the same record as
+         their source and are not a card's own key. */
+      if (!p.startsWith('apps/web/public/cars/')) continue;
+      const rest = p.slice('apps/web/public/cars/'.length);
+      if (rest.includes('/')) continue;
+      listed.set(rest, a.id);
+    }
+  }
+  assert.equal(listed.size, onDisk.length, 'the tables list a different number of files');
+  for (const [file, id] of listed) assert.equal(carAssets.files[file], id, `${file}: record`);
+});
+
+test('the 54 illustrations of the earlier pass are refused under their own record', () => {
+  const generated = Object.entries(carAssets.files).filter(
+    ([, id]) => id === 'cars-pass-images-project-renders',
+  );
+  assert.equal(generated.length, 54);
+  for (const [file] of generated) {
+    assert.equal(assetIdForFile(file), 'cars-pass-images-project-renders');
+    assert.equal(carPhoto(`/cars/${file}`, state), null, `${file}: a withheld picture was shown`);
+  }
+});
+
+test("the owner's 199 pictures answer to the owner's record, and show under it", () => {
+  const owner = Object.entries(carAssets.files).filter(([, id]) => id === 'cars-pass-images');
+  assert.equal(owner.length, 199);
+  for (const [file] of owner) assert.equal(assetIdForFile(file), 'cars-pass-images');
+
+  const shown = carPhoto('/cars/image-00dc7a49.jpg', state);
+  assert.ok(shown, 'an owner picture is displayed under its own record');
+  assert.equal(shown.src, '/cars/840/image-00dc7a49.jpg');
+  assert.equal(carPhoto('/cars/image-00dc7a49.jpg', {}), null, 'no state, no picture');
+});
+
+test('a file with no record, or a key with no file, shows nothing', () => {
+  assert.equal(assetIdForFile('not-recorded.jpg'), null);
+  assert.equal(carPhoto('/cars/not-recorded.jpg', state), null);
+  assert.equal(carPhoto(null, state), null);
 });

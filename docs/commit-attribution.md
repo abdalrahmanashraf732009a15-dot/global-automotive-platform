@@ -11,12 +11,12 @@ Commit `b975b54f5e690fcef5d8db2db595b87cd2231295` on `feat/vision-phase-a`, a re
 `e9e76af9` (the parts read UI merge, #285), created 2026-12-22T13:22:41Z. Read from the
 GitHub API, not from memory:
 
-| field | value |
-|---|---|
-| `commit.author` | `Instinct Agent <agent@instinct.com>` |
-| `commit.committer` | `Instinct Review <review@instinct.local>` |
+| field                              | value                                                  |
+| ---------------------------------- | ------------------------------------------------------ |
+| `commit.author`                    | `Instinct Agent <agent@instinct.com>`                  |
+| `commit.committer`                 | `Instinct Review <review@instinct.local>`              |
 | `author.login` / `committer.login` | `null` / `null` — neither identity is a GitHub account |
-| `commit.verification` | `verified: false`, `reason: "unsigned"` |
+| `commit.verification`              | `verified: false`, `reason: "unsigned"`                |
 
 The revert was executed by this side on the reviewer's rollback request, and the committer
 name was set to the reviewer's label at execution time:
@@ -47,11 +47,11 @@ records it; it does not endorse it.
 
 ## The rule proposed from now on
 
-| field | who |
-|---|---|
-| `author` | the entity that **wrote** the change: the agent, or the human who wrote it |
-| `committer` | the entity that **ran git and pushed**: always the executor |
-| requester | a **trailer in the commit message**, never an identity field |
+| field       | who                                                                        |
+| ----------- | -------------------------------------------------------------------------- |
+| `author`    | the entity that **wrote** the change: the agent, or the human who wrote it |
+| `committer` | the entity that **ran git and pushed**: always the executor                |
+| requester   | a **trailer in the commit message**, never an identity field               |
 
 ```
 fix(web): the parts proxy carries the version prefix

@@ -152,15 +152,17 @@ The other 51 Arabic names were already in the earlier package and carry no per-v
 
 ## Commit provenance
 
-Six commits carry this branch's work. Three are authored `Instinct Agent <agent@instinct.com>` and three are not:
+Eleven commits carry this branch's work: the eleven that came in through #261, `406f9c80..3962ffb2`. Two of them are merges, so nine are authoring commits: three by `Rook` and six by `Instinct Agent`. Counted by the author field across all eleven it is three `Rook` and eight `Instinct Agent`, because both merges are authored `Instinct Agent`:
 
 | Commit                          | Author                                | What it is                                                                            |
 | ------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------- |
 | `d672f40`, `e610c14`, `f5b9fe9` | Rook `<rook@vision.local>`            | the earlier 43-row package, the `city_ar` column and seeder, and the Chery source fix |
 | `e7069c7`                       | Instinct Agent `<agent@instinct.com>` | the 100-row catalog and the hours revision                                            |
-| `0423534`                       | WP45b `<wp45b@local>`                 | the merge of `feat/vision-phase-a` into this branch                                   |
+| `7411ebb`, `11b641f`            | Instinct Agent `<agent@instinct.com>` | the CI record for the merged head, and the base/head wording with the Honda note      |
+| `3f3fb0b`, `845538d`, `605bd3f` | Instinct Agent `<agent@instinct.com>` | the Arabic city values, the Arabic checks in the validator, and the Arabic names      |
+| `d4619fb`, `3962ffb`            | Instinct Agent `<agent@instinct.com>` | merge commits: `feat/vision-phase-a` into this branch                                 |
 
-The `Instinct Agent` commits were produced by an assistant working under the owner's instruction, not typed by the owner. The four commits arrived signed `WP45b <wp45b@local>` and were re-authored to `Instinct Agent <agent@instinct.com>` before the first push, which is why the SHAs here differ from the bundle's; no commit date was changed. The owner decides whether that attribution stands.
+The `Instinct Agent` commits were produced by an assistant working under the owner's instruction, not typed by the owner. No commit in the chain carries the author `WP45b <wp45b@local>`, and `0423534`, cited in an earlier version of this table, is not in this repository (`git cat-file -e`, `git rev-list --all` and the commits API all come back empty). The three `Rook` commits carry an author date earlier than their committer date (04:09 and 04:11 against 04:26 on 17 December), which is what the re-authoring described in `docs/reports/wp45b-post-merge-audit-step-1.md` leaves behind. The owner decides whether that attribution stands.
 
 ## How to review and test
 

@@ -20,6 +20,9 @@ function trimSegment(segment: string): string {
  */
 export function partsProxyUrl(path: string[], search = '', base: string): string {
   const prefix = base.replace(/\/+$/, '');
-  const tail = path.map(trimSegment).filter((segment) => segment.length > 0).join('/');
+  const tail = path
+    .map(trimSegment)
+    .filter((segment) => segment.length > 0)
+    .join('/');
   return `${prefix}/${tail}${search}`;
 }

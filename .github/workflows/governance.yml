@@ -7,6 +7,13 @@ on:
   push:
     branches: [main]
   pull_request:
+    # Only a head that touches the matrix or its check is measured here; any other
+    # pull request leaves this workflow alone.
+    paths:
+      - 'docs/governance/**'
+      - 'scripts/governance/**'
+      - 'tools/governance/**'
+      - '.github/workflows/governance.yml'
 
 permissions:
   contents: read

@@ -1,0 +1,486 @@
+# Production migrations 0053 and 0054 - MANUAL ONLY.
+#
+# WHY THIS FILE EXISTS
+# The production database cannot be reached from any environment we run: no
+# DATABASE_URL is committed, no workflow holds one, and the vault holds no database
+# credential. docs/ops/backup-policy.md:48 states the same ("CI has no access to the
+# production database"). This workflow is the proposed way to run the two migrations
+# from GitHub Actions, with the credential living as an environment secret the owner
+# controls, and nothing else in the repository gaining access to it.
+#
+# WHAT IT DOES NOT DO
+# No push, schedule, pull_request or release trigger. No merge, no deploy, no data
+# import, no schema change other than the two migrations named below. It never prints
+# DATABASE_URL or any part of it. It never rolls back on its own.
+#
+# TWO WAYS TO RUN IT
+#   run-all  one dispatch: measure, then 0053, then every 0053 assertion, then 0054,
+#            then every 0054 assertion, then a summary. It stops at the first failed
+#            assertion and never continues past it. This is the practical path when
+#            the owner is the one clicking Run.
+#   staged   one dispatch per stage, when someone wants to look between steps:
+#              measure       counts before anything changes
+#              apply-0053    0053 alone, only if it is the next pending migration
+#              verify-0053   columns, no empty model_id, partial index, constraints,
+#                            pgmigrations row
+#              apply-0054    0054 alone, only if it is the next pending migration
+#              verify-0054   signature, result columns, LEFT JOIN, a real search
+# The assertions in run-all and in the two verify stages are the same checks; keep
+# them in step when either is edited.
+#
+# GUARDS THAT APPLY TO EVERY RUN
+#   - Both migration files must exist on the checked-out commit. 0053 and 0054 live on
+#     feat/data-pipeline-generation, not on main, so the two SQL files have to be merged
+#     to main before any stage can run. Without that, node-pg-migrate would find nothing
+#     pending and stop; the explicit check makes the failure say why instead of leaving
+#     it to a diff of filenames.
+#   - A confirmation phrase in the input. APPLY-0053-0054 for any apply or verify
+#     stage, ROLLBACK for a rollback stage. Wrong phrase, nothing runs.
+#   - DATABASE_URL must exist. It is never printed.
+#   - Before an `up`, the next pending migration must be the expected one by name. If
+#     production is behind (say it sits at 0040), the run prints every pending
+#     migration and stops without writing anything.
+#
+# ROLLBACK (a separate dispatch, prepared before it is needed, never automatic)
+#   rollback-0054  reverts 0054 only, only if 0054 is the newest applied migration
+#   rollback-0053  reverts 0053 only, only if 0053 is the newest applied migration
+#   Rollback of 0053 drops production_years.model_id, production_years.generation_status
+#   and generations.retrieved_at, and its ALTER COLUMN generation_id SET NOT NULL fails
+#   if a row imported without a generation exists. Once such a row exists, rollback is
+#   not guaranteed. That window is the reason the reviewer asked for the ban on imports
+#   between 0053 and the deploy of #293.
+#
+# OWNER SETUP BEFORE THE FIRST RUN (all of it in GitHub Settings)
+#   1. Settings > Environments > production-db > Environment secrets > add
+#      DATABASE_URL with the production connection string. It must be an ENVIRONMENT
+#      secret on production-db, not a repository secret, so only this job sees it.
+#   2. Settings > Environments > production-db > Deployment branches: this environment
+#      currently allows NO branch (custom branch policies, total_count 0), so every run
+#      fails until `main` is added to the allowed list.
+#   3. Optional: add Required reviewers on the same environment if a second person
+#      should approve each run. Today there is no required-reviewer rule, only the
+#      branch policy.
+#   4. Merge this file to main. workflow_dispatch only appears for workflows that exist
+#      on the default branch, and the run's ref must be an allowed branch.
+#   5. Take a restorable copy before the first run. This workflow deliberately does not
+#      take one: uploading a production dump as a GitHub artifact would put production
+#      data in artifacts.
+#
+# COUNTING NOTE
+# node-pg-migrate 8 has no --count option. The number of migrations is the numeric
+# positional argument: `up 1` applies exactly one pending migration, the first in
+# order. `up` with no number applies every pending migration, and `down` with no
+# number reverts one. That is why this file says `up 1` and never `--count 1`.
+# The CLI also defaults --single-transaction to true, which this file passes explicitly.
+
+name: Production migrate (0053 then 0054)
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type APPLY-0053-0054 for the apply and verify stages, or ROLLBACK for a rollback stage'
+        required: true
+        type: string
+      step:
+        description: 'run-all does the whole sequence with a stop at every check. The single stages are for looking between steps.'
+        required: true
+        type: choice
+        default: measure
+        options:
+          - measure
+          - run-all
+          - apply-0053
+          - verify-0053
+          - apply-0054
+          - verify-0054
+          - rollback-0054
+          - rollback-0053
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-migrate
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    name: ${{ inputs.step }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    environment: production-db
+    defaults:
+      run:
+        shell: bash
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      STEP: ${{ inputs.step }}
+    steps:
+      - name: Refuse an unconfirmed run
+        env:
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          set -euo pipefail
+          case "$STEP" in
+            rollback-0054|rollback-0053) want="ROLLBACK" ;;
+            *) want="APPLY-0053-0054" ;;
+          esac
+          if [ "$CONFIRM" != "$want" ]; then
+            echo "::error::confirmation phrase does not match for step $STEP (expected: $want). Nothing was run."
+            exit 1
+          fi
+          echo "confirmation accepted for $STEP"
+
+      - name: Refuse a missing database credential
+        run: |
+          set -euo pipefail
+          if [ -z "${DATABASE_URL:-}" ]; then
+            echo "::error::DATABASE_URL is not set on the production-db environment. Nothing was run."
+            exit 1
+          fi
+          echo "DATABASE_URL is set; its value is never printed by this workflow"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+
+      - name: A psql client for the assertions
+        run: |
+          set -euo pipefail
+          if ! command -v psql >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq postgresql-client
+          fi
+          psql --version
+
+      - name: Install the locked dependencies the migration runner comes from
+        run: |
+          set -euo pipefail
+          pnpm install --frozen-lockfile
+
+      - name: Refuse a checkout that does not carry both migration files
+        run: |
+          set -euo pipefail
+          missing=0
+          for f in packages/db/migrations/0053_generation_source_or_missing.sql \
+                   packages/db/migrations/0054_search_without_generation.sql; do
+            if [ -f "$f" ]; then
+              echo "present: $f ($(wc -c < "$f") bytes) sha256=$(sha256sum "$f" | cut -d' ' -f1)"
+            else
+              echo "::error::missing on this commit: $f"
+              missing=1
+            fi
+          done
+          if [ "$missing" != "0" ]; then
+            echo "::error::this commit does not carry both migrations, so nothing can be applied or rolled back. Merge the two SQL files to main first."
+            exit 1
+          fi
+
+      # ---------------------------------------------------------------- stage 1
+      - name: measure - counts before anything changes
+        if: inputs.step == 'measure'
+        run: |
+          set -euo pipefail
+          echo "== production_years"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc \
+            "select 'rows=' || count(*) from production_years;"
+          echo "== pgmigrations"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc \
+            "select 'applied=' || count(*) from pgmigrations;"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c \
+            "select id, name, run_on from pgmigrations order by id desc limit 5;"
+          echo "== the two migration files on this commit"
+          sha256sum packages/db/migrations/0053_generation_source_or_missing.sql \
+                    packages/db/migrations/0054_search_without_generation.sql
+          echo "== the first three pending migrations on this commit"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations" | sort > /tmp/applied.txt
+          for f in packages/db/migrations/*.sql; do basename "$f" .sql; done | sort > /tmp/all.txt
+          comm -23 /tmp/all.txt /tmp/applied.txt | head -3 | sed 's/^/  pending: /'
+          echo "== every pending migration"
+          comm -23 /tmp/all.txt /tmp/applied.txt
+          echo "== database size"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc \
+            "select pg_size_pretty(pg_database_size(current_database()));"
+
+      # ---------------------------------------------------------------- run-all
+      - name: run-all - measure, 0053, its checks, 0054, its checks, summary
+        if: inputs.step == 'run-all'
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+
+          pending_list() {
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations" | sort > /tmp/applied.txt
+            for f in packages/db/migrations/*.sql; do basename "$f" .sql; done | sort > /tmp/all.txt
+            comm -23 /tmp/all.txt /tmp/applied.txt
+          }
+          show_pending() {
+            echo "== every pending migration on this commit"
+            pending_list | sed 's/^/  pending: /'
+          }
+          expect_next() {
+            local want="$1" next
+            next="$(pending_list | head -1)"
+            echo "next pending migration: ${next:-<none>}"
+            if [ "$next" != "$want" ]; then
+              show_pending
+              fail "refusing to run: the next pending migration is '${next}', not ${want}. Nothing was written."
+            fi
+          }
+          applied() {
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc \
+              "select count(*) from pgmigrations where name='$1';"
+          }
+          verify_0053() {
+            local cols empty idx cons row
+            cols="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
+              select table_name || '.' || column_name || ' nullable=' || is_nullable
+              from information_schema.columns
+              where table_schema='public' and (
+                (table_name='production_years' and column_name in ('model_id','generation_status'))
+                or (table_name='generations' and column_name='retrieved_at'))
+              order by table_name, column_name;")"
+            echo "$cols"
+            echo "$cols" | grep -q '^production_years.model_id nullable=NO$' || fail "0053: production_years.model_id is missing or nullable"
+            echo "$cols" | grep -q '^production_years.generation_status nullable=NO$' || fail "0053: production_years.generation_status is missing or nullable"
+            echo "$cols" | grep -q '^generations.retrieved_at nullable=YES$' || fail "0053: generations.retrieved_at is missing"
+
+            empty="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from production_years where model_id is null;")"
+            echo "production_years with an empty model_id: $empty"
+            [ "$empty" = "0" ] || fail "0053: production_years still holds rows with an empty model_id"
+
+            idx="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from pg_indexes where schemaname='public' and indexname='uq_production_year_missing';")"
+            echo "uq_production_year_missing: $idx"
+            [ "$idx" = "1" ] || fail "0053: the partial unique index uq_production_year_missing is missing"
+
+            cons="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from pg_constraint where conname in ('production_years_generation_status_check','production_years_model_id_fkey');")"
+            echo "constraint count (expect 2): $cons"
+            [ "$cons" = "2" ] || fail "0053: one of production_years_generation_status_check / production_years_model_id_fkey is missing"
+
+            row="$(applied 0053_generation_source_or_missing)"
+            echo "pgmigrations rows for 0053: $row"
+            [ "$row" = "1" ] || fail "0053: 0053 is not recorded in pgmigrations"
+            echo "0053 verified"
+          }
+          verify_0054() {
+            local sig left hits row
+            echo "== signature"
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
+              select p.oid::regprocedure::text from pg_proc p where p.proname='search_catalog';"
+            sig="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from pg_proc where proname='search_catalog';")"
+            [ "$sig" = "1" ] || fail "0054: expected exactly one search_catalog function, found $sig"
+
+            echo "== result columns"
+            psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "
+              select pg_get_function_result(to_regprocedure('search_catalog(text[],text[],text,integer)')) as result_columns;"
+
+            left="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
+              select (pg_get_functiondef(to_regprocedure('search_catalog(text[],text[],text,integer)')) ~ 'LEFT JOIN[[:space:]]+generations')::int;")"
+            echo "search_catalog uses LEFT JOIN generations: $left"
+            [ "$left" = "1" ] || fail "0054: search_catalog still inner-joins generations"
+
+            echo "== a real search returns rows"
+            hits="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
+              select count(*) from search_catalog(array['toyota']::text[], array[]::text[], 'all', 5);")"
+            echo "rows returned for 'toyota': $hits"
+            [ "$hits" != "0" ] || fail "0054: search_catalog returned no rows for a brand that is in the catalogue"
+
+            row="$(applied 0054_search_without_generation)"
+            echo "pgmigrations rows for 0054: $row"
+            [ "$row" = "1" ] || fail "0054: 0054 is not recorded in pgmigrations"
+            echo "0054 verified"
+          }
+
+          echo "########## 1. measure ##########"
+          echo "== the two migration files on this commit"
+          sha256sum packages/db/migrations/0053_generation_source_or_missing.sql \
+                    packages/db/migrations/0054_search_without_generation.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'production_years rows=' || count(*) from production_years;"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'pgmigrations applied=' || count(*) from pgmigrations;"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "select id, name, run_on from pgmigrations order by id desc limit 5;"
+          echo "== the first three pending migrations on this commit"
+          pending_list | head -3 | sed 's/^/  pending: /'
+
+          echo "########## 2. is the next pending migration 0053? ##########"
+          expect_next 0053_generation_source_or_missing
+
+          echo "########## 3. apply 0053 ##########"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'rows_before=' || count(*) from production_years;"
+          pnpm --filter @gap/db exec node-pg-migrate up 1 -m migrations \
+            --migration-file-language sql --check-order false --single-transaction
+          after="$(applied 0053_generation_source_or_missing)"
+          [ "$after" = "1" ] || { show_pending; fail "0053 was not the migration that ran; the database is unchanged by us and this run stops here"; }
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'rows_after=' || count(*) from production_years;"
+
+          echo "########## 4. verify 0053 ##########"
+          verify_0053
+
+          echo "########## 5. is the next pending migration 0054? ##########"
+          expect_next 0054_search_without_generation
+
+          echo "########## 6. apply 0054 ##########"
+          pnpm --filter @gap/db exec node-pg-migrate up 1 -m migrations \
+            --migration-file-language sql --check-order false --single-transaction
+          after54="$(applied 0054_search_without_generation)"
+          [ "$after54" = "1" ] || { show_pending; fail "0054 was not the migration that ran; this run stops here"; }
+
+          echo "########## 7. verify 0054 ##########"
+          verify_0054
+
+          echo "########## 8. summary ##########"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'production_years rows=' || count(*) from production_years;"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'pgmigrations applied=' || count(*) from pgmigrations;"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "select id, name, run_on from pgmigrations order by id desc limit 3;"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'production_years with no generation=' || count(*) from production_years where generation_id is null;"
+          echo "== pending after this run"
+          pending_list | sed 's/^/  pending: /'
+          echo "run-all complete: 0053 and 0054 applied and verified"
+
+      # ---------------------------------------------------------------- stage 2
+      - name: apply-0053 - one migration, and only the expected one
+        if: inputs.step == 'apply-0053'
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations" | sort > /tmp/applied.txt
+          for f in packages/db/migrations/*.sql; do basename "$f" .sql; done | sort > /tmp/all.txt
+          echo "== every pending migration"
+          comm -23 /tmp/all.txt /tmp/applied.txt | sed 's/^/  pending: /'
+          next="$(comm -23 /tmp/all.txt /tmp/applied.txt | head -1)"
+          echo "next pending migration: ${next:-<none>}"
+          if [ "$next" != "0053_generation_source_or_missing" ]; then
+            echo "::error::refusing to run: the next pending migration is '${next}', not 0053_generation_source_or_missing."
+            exit 1
+          fi
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'rows_before=' || count(*) from production_years;"
+          pnpm --filter @gap/db exec node-pg-migrate up 1 -m migrations \
+            --migration-file-language sql --check-order false --single-transaction
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select 'rows_after=' || count(*) from production_years;"
+
+      # ---------------------------------------------------------------- stage 3
+      - name: verify-0053
+        if: inputs.step == 'verify-0053'
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+
+          cols="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
+            select table_name || '.' || column_name || ' nullable=' || is_nullable
+            from information_schema.columns
+            where table_schema='public' and (
+              (table_name='production_years' and column_name in ('model_id','generation_status'))
+              or (table_name='generations' and column_name='retrieved_at'))
+            order by table_name, column_name;")"
+          echo "$cols"
+          echo "$cols" | grep -q '^production_years.model_id nullable=NO$' || fail "production_years.model_id is missing or nullable"
+          echo "$cols" | grep -q '^production_years.generation_status nullable=NO$' || fail "production_years.generation_status is missing or nullable"
+          echo "$cols" | grep -q '^generations.retrieved_at nullable=YES$' || fail "generations.retrieved_at is missing"
+
+          empty="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from production_years where model_id is null;")"
+          echo "production_years with an empty model_id: $empty"
+          [ "$empty" = "0" ] || fail "production_years still holds rows with an empty model_id"
+
+          idx="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from pg_indexes where schemaname='public' and indexname='uq_production_year_missing';")"
+          echo "uq_production_year_missing: $idx"
+          [ "$idx" = "1" ] || fail "the partial unique index uq_production_year_missing is missing"
+
+          cons="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from pg_constraint where conname in ('production_years_generation_status_check','production_years_model_id_fkey');")"
+          echo "constraint count (expect 2): $cons"
+          [ "$cons" = "2" ] || fail "one of production_years_generation_status_check / production_years_model_id_fkey is missing"
+
+          row="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from pgmigrations where name='0053_generation_source_or_missing';")"
+          echo "pgmigrations rows for 0053: $row"
+          [ "$row" = "1" ] || fail "0053 is not recorded in pgmigrations"
+
+      # ---------------------------------------------------------------- stage 4
+      - name: apply-0054 - one migration, and only the expected one
+        if: inputs.step == 'apply-0054'
+        run: |
+          set -euo pipefail
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations" | sort > /tmp/applied.txt
+          for f in packages/db/migrations/*.sql; do basename "$f" .sql; done | sort > /tmp/all.txt
+          echo "== every pending migration"
+          comm -23 /tmp/all.txt /tmp/applied.txt | sed 's/^/  pending: /'
+          next="$(comm -23 /tmp/all.txt /tmp/applied.txt | head -1)"
+          echo "next pending migration: ${next:-<none>}"
+          if [ "$next" != "0054_search_without_generation" ]; then
+            echo "::error::refusing to run: the next pending migration is '${next}', not 0054_search_without_generation."
+            exit 1
+          fi
+          pnpm --filter @gap/db exec node-pg-migrate up 1 -m migrations \
+            --migration-file-language sql --check-order false --single-transaction
+
+      # ---------------------------------------------------------------- stage 5
+      - name: verify-0054
+        if: inputs.step == 'verify-0054'
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$1"; exit 1; }
+
+          echo "== signature"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
+            select p.oid::regprocedure::text
+            from pg_proc p
+            where p.proname='search_catalog';"
+          sig="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from pg_proc where proname='search_catalog';")"
+          [ "$sig" = "1" ] || fail "expected exactly one search_catalog function, found $sig"
+
+          echo "== result columns"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -c "
+            select pg_get_function_result(to_regprocedure('search_catalog(text[],text[],text,integer)')) as result_columns;"
+
+          left="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
+            select (pg_get_functiondef(to_regprocedure('search_catalog(text[],text[],text,integer)')) ~ 'LEFT JOIN[[:space:]]+generations')::int;")"
+          echo "search_catalog uses LEFT JOIN generations: $left"
+          [ "$left" = "1" ] || fail "search_catalog still inner-joins generations"
+
+          echo "== a real search returns rows"
+          hits="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "
+            select count(*) from search_catalog(array['toyota']::text[], array[]::text[], 'all', 5);")"
+          echo "rows returned for 'toyota': $hits"
+          [ "$hits" != "0" ] || fail "search_catalog returned no rows for a brand that is in the catalogue"
+
+          row="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from pgmigrations where name='0054_search_without_generation';")"
+          echo "pgmigrations rows for 0054: $row"
+          [ "$row" = "1" ] || fail "0054 is not recorded in pgmigrations"
+
+      # ------------------------------------------------------------- rollbacks
+      - name: rollback-0054
+        if: inputs.step == 'rollback-0054'
+        run: |
+          set -euo pipefail
+          last="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations order by id desc limit 1;")"
+          echo "newest applied migration: $last"
+          if [ "$last" != "0054_search_without_generation" ]; then
+            echo "::error::refusing to roll back: the newest applied migration is '$last', not 0054."
+            exit 1
+          fi
+          pnpm --filter @gap/db exec node-pg-migrate down 1 -m migrations \
+            --migration-file-language sql --check-order false --single-transaction
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from pgmigrations where name='0054_search_without_generation';"
+
+      - name: rollback-0053
+        if: inputs.step == 'rollback-0053'
+        run: |
+          set -euo pipefail
+          last="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations order by id desc limit 1;")"
+          echo "newest applied migration: $last"
+          if [ "$last" != "0053_generation_source_or_missing" ]; then
+            echo "::error::refusing to roll back: the newest applied migration is '$last', not 0053."
+            exit 1
+          fi
+          missing="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from production_years where generation_id is null;")"
+          echo "rows imported without a generation: $missing"
+          if [ "$missing" != "0" ]; then
+            echo "::error::refusing to roll back: $missing row(s) have no generation, and 0053's down migration sets generation_id NOT NULL. The window for this rollback has closed."
+            exit 1
+          fi
+          pnpm --filter @gap/db exec node-pg-migrate down 1 -m migrations \
+            --migration-file-language sql --check-order false --single-transaction
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select count(*) from pgmigrations where name='0053_generation_source_or_missing';"

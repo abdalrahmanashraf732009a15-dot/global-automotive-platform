@@ -147,14 +147,19 @@ test('a read that runs out of time says so instead of hanging', async () => {
 
 test('the dead parts proxy is gone and nothing refers to it', () => {
   const web = fileURLToPath(new URL('..', import.meta.url));
-  assert.equal(existsSync(join(web, 'src/app/api/parts')), false, 'the proxy route is still there');
   const needle = ['', 'api', 'parts'].join('/');
+  assert.equal(existsSync(join(web, `src/app${needle}`)), false, 'the proxy route is still there');
+  const self = fileURLToPath(import.meta.url);
   const offenders: string[] = [];
   const walk = (dir: string) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const full = join(dir, entry.name);
       if (entry.isDirectory()) walk(full);
-      else if (/[.](ts|tsx|mjs)$/.test(entry.name) && readFileSync(full, 'utf8').includes(needle)) {
+      else if (
+        /[.](ts|tsx|mjs)$/.test(entry.name) &&
+        full !== self &&
+        readFileSync(full, 'utf8').includes(needle)
+      ) {
         offenders.push(full.slice(web.length));
       }
     }

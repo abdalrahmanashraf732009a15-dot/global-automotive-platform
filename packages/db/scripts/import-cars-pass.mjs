@@ -25,6 +25,7 @@ import {
   legacyEngineCode,
   statedEngineCode,
 } from './lib/engine-identity.mjs';
+import { checkGeneration, generationFromRow } from './lib/generation.mjs';
 
 const FILE = process.argv[2] ?? 'apps/web/src/data/cars-pass.json';
 const url = process.env.DATABASE_URL;
@@ -152,16 +153,28 @@ async function model(brandId, name, bodyStyle, segment) {
   }
   return created;
 }
-async function generation(modelId, code, startYear) {
+/* `written` comes from lib/generation.mjs: a row that names its generation brings the
+   code, the years and the page they were read from; a row that names none brings the
+   code this importer has always built. An existing row is left as it is — nothing here
+   overwrites a generation that is already recorded. */
+async function generation(modelId, written) {
   /* start_year is nullable since 0007: a record without a year passes null. */
   const existing = await client.query(
     'SELECT id FROM generations WHERE model_id = $1 AND code = $2 LIMIT 1',
-    [modelId, code],
+    [modelId, written.code],
   );
   if (existing.rows[0]) return existing.rows[0].id;
   return id(
-    'INSERT INTO generations (model_id, code, start_year) VALUES ($1, $2, $3) RETURNING id',
-    [modelId, code, startYear],
+    `INSERT INTO generations (model_id, code, name, start_year, end_year, source_url)
+     VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+    [
+      modelId,
+      written.code,
+      trunc(written.name, 120),
+      written.startYear,
+      written.endYear,
+      written.sourceUrl,
+    ],
   );
 }
 async function market(code, name) {
@@ -169,15 +182,19 @@ async function market(code, name) {
   if (existing.rows[0]) return existing.rows[0].id;
   return id('INSERT INTO markets (code, name) VALUES ($1, $2) RETURNING id', [code, name]);
 }
-async function productionYear(generationId, marketId, year) {
+/* `is_facelift` is a column of production_years (0001 baseline), so the source's facelift
+   flag is written where the schema already expects it. A row that brought no generation
+   of its own writes false, which is the column's own default and the only thing this
+   importer can honestly say about it. */
+async function productionYear(generationId, marketId, year, facelift) {
   const existing = await client.query(
     'SELECT id FROM production_years WHERE generation_id = $1 AND market_id = $2 AND model_year IS NOT DISTINCT FROM $3 LIMIT 1',
     [generationId, marketId, year],
   );
   if (existing.rows[0]) return existing.rows[0].id;
   return id(
-    'INSERT INTO production_years (generation_id, market_id, model_year) VALUES ($1, $2, $3) RETURNING id',
-    [generationId, marketId, year],
+    'INSERT INTO production_years (generation_id, market_id, model_year, is_facelift) VALUES ($1, $2, $3, $4) RETURNING id',
+    [generationId, marketId, year, facelift === true],
   );
 }
 /* shortCode and slug live in ./lib/engine-identity.mjs: the pre-0051 engine code this
@@ -531,6 +548,7 @@ const CAR_FILES = carFileIndex();
 const imageStaged = [];
 const imagePlaceholder = [];
 const imageUnclear = [];
+const generationRows = [];
 
 function resolveCarFile(image) {
   if (typeof image !== 'string' || !image) return null;
@@ -640,13 +658,32 @@ for (const r of rows) {
       r.body_type_canonical ?? r.body_type ?? null,
       r.segment ?? null,
     );
-    const gen = await generation(
-      md,
-      shortCode(`gen-${r.model}-${r.year ?? 'unknown'}`, 30),
-      r.year ?? null,
-    );
+    /* The generation: the row's own when it names one, the code this importer has always
+       built otherwise. A source generation is checked against the row's year first, and a
+       generation that does not fit refuses the row: a year outside the generation it
+       claims to belong to is a data defect, not something to import quietly. A row with no
+       year is not refused — the year is simply not checkable, and the check says so. */
+    const written = generationFromRow(r, {
+      fallbackCode: shortCode(`gen-${r.model}-${r.year ?? 'unknown'}`, 30),
+    });
+    if (written.fromSource) {
+      const check = checkGeneration(r.generation, {
+        year: typeof r.year === 'number' ? r.year : null,
+        currentYear: new Date().getFullYear(),
+      });
+      if (!check.ok) throw new Error(`generation: ${check.problems.join('; ')}`);
+      generationRows.push({
+        id: r.id,
+        code: written.code,
+        year: typeof r.year === 'number' ? r.year : null,
+        inProduction: written.inProduction,
+        facelift: written.facelift,
+        notes: check.notes,
+      });
+    }
+    const gen = await generation(md, written);
     const mk = await market(r.market, r.market);
-    const py = await productionYear(gen, mk, r.year ?? null);
+    const py = await productionYear(gen, mk, r.year ?? null, written.facelift);
     /* name may be NULL: the lookup matches NULL and a lost race is retried (import fix §5). */
     const tr = await upsertTrim(client, py, r.trim ?? null);
     const en = await engine(r);
@@ -773,6 +810,16 @@ const report = {
   images_placeholder: imagePlaceholder.length,
   images_unclear: imageUnclear,
   refused,
+  generations: {
+    /* Rows that named their generation, and what they said about it. Everything else
+       took the fabricated code below, which is what this importer has always written. */
+    from_source: generationRows.length,
+    still_in_production: generationRows.filter((g) => g.inProduction).length,
+    facelift: generationRows.filter((g) => g.facelift).length,
+    no_year_in_source_generation: generationRows.filter((g) => g.year === null).length,
+    fabricated_fallback: rows.length - generationRows.length,
+    rows: generationRows,
+  },
   rolled_back: aborted !== null,
   rolled_back_at: aborted,
   duplicate_structure: duplicateStructure,

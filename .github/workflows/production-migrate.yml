@@ -154,37 +154,53 @@ jobs:
           RESTORE_POINT: ${{ inputs.restore_point }}
         run: |
           set -euo pipefail
-          # Shape only: a name, then an ISO-8601 timestamp as the last token.
+          refuse() {
+            # One fixed message, and the value is never echoed: it can carry "::" or a
+            # line break, and either would forge a workflow command in the log.
+            echo '::error::restore_point must read "<name> <ISO-8601 timestamp>". Nothing was run.'
+            exit 1
+          }
           ts="${RESTORE_POINT##* }"
           name="${RESTORE_POINT% *}"
           if [ "$ts" = "$RESTORE_POINT" ] || [ -z "$name" ]; then
-            echo "::error::restore_point must read \"<name> <ISO-8601 timestamp>\", for example \"neon-branch-2312 2026-12-23T18:40:00Z\". Nothing was run."
-            exit 1
+            refuse
           fi
           if ! printf '%s' "$ts" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$'; then
-            echo "::error::restore_point timestamp '$ts' is not ISO-8601 (for example 2026-12-23T18:40:00Z). Nothing was run."
-            exit 1
+            refuse
           fi
           if ! date -u -d "$ts" +%s >/dev/null 2>&1; then
-            echo "::error::restore_point timestamp '$ts' does not parse as a real date. Nothing was run."
-            exit 1
+            refuse
           fi
-          echo "restore point declared: name=$name at=$ts"
+          # The summary is rendered as Markdown, so the value is sanitised before it is
+          # displayed: no backtick, no pipe, no line break. It is then shown inside a
+          # fenced block, so it can format nothing on the page.
+          sanitise() {
+            local v="${1//\`/\'}"
+            v="${v//|//}"
+            v="${v//$'\n'/ }"
+            v="${v//$'\r'/ }"
+            printf '%s' "$v"
+          }
+          safe_name="$(sanitise "$name")"
+          safe_ts="$(sanitise "$ts")"
+          echo "restore point accepted: a name and an ISO-8601 timestamp are both present"
           summary="${GITHUB_STEP_SUMMARY:-/dev/null}"
           {
             echo "### Production migration run: $STEP"
             echo ""
-            echo "| field | value |"
-            echo "| --- | --- |"
-            echo "| restore point name | \`$name\` |"
-            echo "| restore point taken at | \`$ts\` |"
-            echo "| declared by | \`${GITHUB_ACTOR:-unknown}\` at \`$(date -u +%Y-%m-%dT%H:%M:%SZ)\` |"
-            echo "| migrations source commit | \`$SOURCE_COMMIT\` |"
-            echo "| expected 0053 sha256 | \`$SHA_0053\` |"
-            echo "| expected 0054 sha256 | \`$SHA_0054\` |"
+            echo "The restorable copy declared for this run, exactly as typed, shown as text:"
             echo ""
-            echo "This is a declaration by the person who dispatched the run. The workflow"
-            echo "checks the shape of the value, not that the branch exists."
+            echo '```text'
+            echo "name: $safe_name"
+            echo "taken at: $safe_ts"
+            echo '```'
+            echo ""
+            echo "- declared by: \`${GITHUB_ACTOR:-unknown}\` at \`$(date -u +%Y-%m-%dT%H:%M:%SZ)\`"
+            echo "- migrations source commit: \`$SOURCE_COMMIT\`"
+            echo "- expected 0053 sha256: \`$SHA_0053\`"
+            echo "- expected 0054 sha256: \`$SHA_0054\`"
+            echo ""
+            echo "This is a declaration by the person who dispatched the run. The workflow checks the shape of the value, not that the branch exists."
           } >> "$summary"
 
       - name: 3. Refuse a missing database credential

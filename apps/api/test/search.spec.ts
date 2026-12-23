@@ -158,8 +158,10 @@ describe('search', () => {
       [ids2.model, ids2.brand],
     );
     await db.query(
-      `INSERT INTO production_years (id, generation_id, model_id, market_id, model_year)
-       SELECT $1, NULL, $2, id, 2025 FROM markets LIMIT 1`,
+      /* 0053: a production year with no generation says so — `sourced` requires a
+         generation, and `missing` requires none. */
+      `INSERT INTO production_years (id, generation_id, generation_status, model_id, market_id, model_year)
+       SELECT $1, NULL, 'missing', $2, id, 2025 FROM markets LIMIT 1`,
       [ids2.year, ids2.model],
     );
     await db.query(`INSERT INTO trims (id, production_year_id, name) VALUES ($1,$2,'Base')`, [

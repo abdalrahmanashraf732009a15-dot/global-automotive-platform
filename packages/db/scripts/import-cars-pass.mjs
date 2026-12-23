@@ -25,6 +25,7 @@ import {
   legacyEngineCode,
   statedEngineCode,
 } from './lib/engine-identity.mjs';
+import { isServableImageKind } from './lib/image-kind.mjs';
 
 const FILE = process.argv[2] ?? 'apps/web/src/data/cars-pass.json';
 const url = process.env.DATABASE_URL;
@@ -478,11 +479,11 @@ async function modelInsertOrThrow(sql, params, slugValue, brandId) {
 /* Pictures and their licences                                                */
 /*                                                                           */
 /* A picture is served only when the database can point at a licence that     */
-/* `license_is_approved()` accepts. The catalogue pass shipped 54 generated    */
-/* illustrations with the data file; `docs/licenses/images.json` records them  */
-/* under one asset (`cars-pass-images`, kind `generated-image`) whose own note */
-/* says they are illustrations of the named model, not photographs of the      */
-/* physical car, and that the page must not present them as photographs.       */
+/* `license_is_approved()` accepts. Two kinds may be staged, both recorded in */
+/* `docs/licenses/images.json`: `generated-image`, the 54 illustrations the     */
+/* catalogue pass shipped (`cars-pass-images`), and `owner-image`, the 199      */
+/* files the owner delivered on 2026-12-22 (`owner-images-2026-12-22`); both    */
+/* say it is not a photograph of the car and the page must not claim it is.     */
 /*                                                                           */
 /* Imports can stage draft evidence, but they cannot assign a review score.  */
 /* A matching file and a citation do not establish confidence. Images staged */
@@ -671,7 +672,7 @@ for (const r of rows) {
       const record = LICENCES.get(file.rel);
       if (!record) {
         imagePlaceholder.push({ id: r.id, file: file.rel, reason: 'no licence record' });
-      } else if (record.kind !== 'generated-image') {
+      } else if (!isServableImageKind(record.kind)) {
         imageUnclear.push({
           id: r.id,
           file: file.rel,

@@ -16,6 +16,12 @@
 # from the reviewed commit into the runner, checks their bytes against the fingerprints
 # recorded below, and only then runs node-pg-migrate against those files.
 #
+# THE CREDENTIAL IS SCOPED TO THE STEPS THAT USE IT
+# DATABASE_URL is an environment secret on production-db. It is passed as `env:` on the
+# steps that talk to the database and nowhere else: not at job level, so it is absent
+# during checkout, during the fetch of the two files, during pnpm and node setup, and
+# during pnpm install. Those steps cannot read it even by accident.
+#
 # WHAT IT DOES NOT DO
 # No push, schedule, pull_request or release trigger. No merge, no deploy, no data
 # import, no seed. No schema change other than the two migrations named here. It never
@@ -36,13 +42,15 @@
 #
 # GUARDS THAT APPLY TO EVERY RUN, IN THIS ORDER
 #   1. A confirmation phrase in the input: APPLY-0053-0054, or ROLLBACK for a rollback.
-#   2. A restore point in the input. The reviewer requires a restorable copy taken
-#      immediately before the run; this workflow cannot verify that the value names a
-#      real Neon branch, so it records it in the log and refuses to run without one.
-#   3. DATABASE_URL must exist. It is never printed.
+#   2. A restore point declared in the input as "<name> <ISO-8601 timestamp>". This is a
+#      human declaration, not a check of Neon: the job validates only the shape (a name
+#      and a timestamp that parses), refuses anything else, and writes the declaration
+#      to the job summary so the required reviewer records it at approval time. The job
+#      does not and cannot confirm that the branch exists.
+#   3. DATABASE_URL must be present for the database steps. It is never printed.
 #   4. The checkout must carry commit 40d8d64d (the clone is full depth for this).
-#   5. The two files fetched from that commit must match the recorded sha256 values.
-#      A mismatch stops the run before any connection to the database is opened.
+#   5. The two files fetched from that commit must match the recorded sha256 values. A
+#      mismatch stops the run before any connection to the database is opened.
 #   6. Before an `up`, the next pending migration must be the expected one by name; if
 #      production is behind (say it sits at 0040) the run prints every pending
 #      migration and stops without writing.
@@ -83,7 +91,7 @@ on:
         required: true
         type: string
       restore_point:
-        description: 'The Neon branch or backup taken immediately before this run (required). It is recorded in the log and never used as a credential.'
+        description: 'The restorable copy taken immediately before this run, as "<name> <ISO-8601 timestamp>", for example "neon-branch-2312 2026-12-23T18:40:00Z". A declaration, recorded in the job summary.'
         required: true
         type: string
       step:
@@ -124,7 +132,6 @@ jobs:
       run:
         shell: bash
     env:
-      DATABASE_URL: ${{ secrets.DATABASE_URL }}
       STEP: ${{ inputs.step }}
     steps:
       - name: 1. Refuse an unconfirmed run
@@ -142,25 +149,54 @@ jobs:
           fi
           echo "confirmation accepted for $STEP"
 
-      - name: 2. Refuse a run with no restore point
+      - name: 2. Record the restore point, and refuse anything that is not "<name> <ISO-8601>"
         env:
           RESTORE_POINT: ${{ inputs.restore_point }}
         run: |
           set -euo pipefail
-          if [ "${#RESTORE_POINT}" -lt 3 ]; then
-            echo "::error::a restore point is required: take a Neon branch or backup immediately before this run and name it in the input. Nothing was run."
+          # Shape only: a name, then an ISO-8601 timestamp as the last token.
+          ts="${RESTORE_POINT##* }"
+          name="${RESTORE_POINT% *}"
+          if [ "$ts" = "$RESTORE_POINT" ] || [ -z "$name" ]; then
+            echo "::error::restore_point must read \"<name> <ISO-8601 timestamp>\", for example \"neon-branch-2312 2026-12-23T18:40:00Z\". Nothing was run."
             exit 1
           fi
-          echo "restore point recorded for this run: $RESTORE_POINT"
+          if ! printf '%s' "$ts" | grep -Eq '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(Z|[+-][0-9]{2}:[0-9]{2})$'; then
+            echo "::error::restore_point timestamp '$ts' is not ISO-8601 (for example 2026-12-23T18:40:00Z). Nothing was run."
+            exit 1
+          fi
+          if ! date -u -d "$ts" +%s >/dev/null 2>&1; then
+            echo "::error::restore_point timestamp '$ts' does not parse as a real date. Nothing was run."
+            exit 1
+          fi
+          echo "restore point declared: name=$name at=$ts"
+          summary="${GITHUB_STEP_SUMMARY:-/dev/null}"
+          {
+            echo "### Production migration run: $STEP"
+            echo ""
+            echo "| field | value |"
+            echo "| --- | --- |"
+            echo "| restore point name | \`$name\` |"
+            echo "| restore point taken at | \`$ts\` |"
+            echo "| declared by | \`${GITHUB_ACTOR:-unknown}\` at \`$(date -u +%Y-%m-%dT%H:%M:%SZ)\` |"
+            echo "| migrations source commit | \`$SOURCE_COMMIT\` |"
+            echo "| expected 0053 sha256 | \`$SHA_0053\` |"
+            echo "| expected 0054 sha256 | \`$SHA_0054\` |"
+            echo ""
+            echo "This is a declaration by the person who dispatched the run. The workflow"
+            echo "checks the shape of the value, not that the branch exists."
+          } >> "$summary"
 
       - name: 3. Refuse a missing database credential
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           set -euo pipefail
           if [ -z "${DATABASE_URL:-}" ]; then
             echo "::error::DATABASE_URL is not set on the production-db environment. Nothing was run."
             exit 1
           fi
-          echo "DATABASE_URL is set; its value is never printed by this workflow"
+          echo "DATABASE_URL is present for this step; its value is never printed by this workflow"
 
       - name: 4. Check out main, full depth, so the reviewed commit is present
         uses: actions/checkout@v4
@@ -211,6 +247,8 @@ jobs:
       # ---------------------------------------------------------------- measure
       - name: measure - counts before anything changes
         if: inputs.step == 'measure'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           set -euo pipefail
           echo "== production_years"
@@ -232,6 +270,8 @@ jobs:
       # ---------------------------------------------------------------- run 0053
       - name: run-0053 - one migration, and only the expected one
         if: inputs.step == 'run-0053'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations" | sort > /tmp/applied.txt
@@ -252,6 +292,8 @@ jobs:
       # ------------------------------------------------------------- verify 0053
       - name: verify-0053
         if: inputs.step == 'verify-0053'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           set -euo pipefail
           fail() { echo "::error::$1"; exit 1; }
@@ -287,6 +329,8 @@ jobs:
       # ---------------------------------------------------------------- run 0054
       - name: run-0054 - one migration, and only the expected one
         if: inputs.step == 'run-0054'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           set -euo pipefail
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations" | sort > /tmp/applied.txt
@@ -305,6 +349,8 @@ jobs:
       # ------------------------------------------------------------- verify 0054
       - name: verify-0054
         if: inputs.step == 'verify-0054'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           set -euo pipefail
           fail() { echo "::error::$1"; exit 1; }
@@ -337,6 +383,8 @@ jobs:
       # ------------------------------------------------------------- rollbacks
       - name: rollback-0054
         if: inputs.step == 'rollback-0054'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           set -euo pipefail
           last="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations order by id desc limit 1;")"
@@ -351,6 +399,8 @@ jobs:
 
       - name: rollback-0053
         if: inputs.step == 'rollback-0053'
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: |
           set -euo pipefail
           last="$(psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -tAc "select name from pgmigrations order by id desc limit 1;")"

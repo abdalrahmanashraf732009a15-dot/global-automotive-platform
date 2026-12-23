@@ -507,6 +507,10 @@ export interface Generations {
   id: Generated<string>;
   model_id: string;
   name: string | null;
+  /**
+   * The day the page in source_url was read. NULL means no source was recorded for this generation.
+   */
+  retrieved_at: Timestamp | null;
   sort_order: Generated<number | null>;
   /**
    * The data_sources row behind source_url, when the source is registered there.
@@ -747,10 +751,18 @@ export interface ProductImages {
 
 export interface ProductionYears {
   created_at: Generated<Timestamp>;
-  generation_id: string;
+  generation_id: string | null;
+  /**
+   * sourced: the row points at a generation the source stated. missing: the source stated none and the row is imported without one.
+   */
+  generation_status: Generated<string>;
   id: Generated<string>;
   is_facelift: Generated<boolean>;
   market_id: string;
+  /**
+   * The model this production year belongs to, stated by the row itself so a row with no generation still has one.
+   */
+  model_id: string;
   /**
    * The model year the record publishes. NULL means the record states none; the car is still catalogue-eligible.
    */

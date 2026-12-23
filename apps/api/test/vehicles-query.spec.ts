@@ -169,8 +169,10 @@ describe('GET /vehicles query contract', () => {
         );
         created.generations.push(genId);
         const yearId = await one(
-          `INSERT INTO production_years (generation_id, market_id, model_year) VALUES ($1, $2, 2024) RETURNING id`,
-          [genId, market],
+          /* 0053: a production year states its own model, so a row can stand without a
+             generation. The fixture always has one; it states it too. */
+          `INSERT INTO production_years (generation_id, model_id, market_id, model_year) VALUES ($1, $2, $3, 2024) RETURNING id`,
+          [genId, modelId, market],
         );
         created.years.push(yearId);
         const trimId = await one(

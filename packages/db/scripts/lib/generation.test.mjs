@@ -33,7 +33,10 @@ test('acceptance: a year inside a closed generation', () => {
 });
 
 test('acceptance: a facelift is its own fact, and does not change the range', () => {
-  const result = checkGeneration({ ...closed, facelift: true }, { year: 2022, currentYear: CURRENT });
+  const result = checkGeneration(
+    { ...closed, facelift: true },
+    { year: 2022, currentYear: CURRENT },
+  );
   assert.equal(result.ok, true);
   assert.equal(result.problems.length, 0);
 });
@@ -62,13 +65,19 @@ test('rejection: a still-in-production generation cannot carry a future year pas
 });
 
 test('rejection: "still in production" and a stated end cannot both be true', () => {
-  const result = checkGeneration({ ...closed, in_production: true }, { year: 2021, currentYear: CURRENT });
+  const result = checkGeneration(
+    { ...closed, in_production: true },
+    { year: 2021, currentYear: CURRENT },
+  );
   assert.equal(result.ok, false);
   assert.match(result.problems.join(' '), /in_production is true but end_year is set/);
 });
 
 test('rejection: an ended generation must state the year it ended', () => {
-  const result = checkGeneration({ ...closed, end_year: null, in_production: false }, { year: 2021, currentYear: CURRENT });
+  const result = checkGeneration(
+    { ...closed, end_year: null, in_production: false },
+    { year: 2021, currentYear: CURRENT },
+  );
   assert.equal(result.ok, false);
   assert.match(result.problems.join(' '), /in_production is false but end_year is not set/);
 });
@@ -81,24 +90,30 @@ test('rejection: a missing field is named, never defaulted', () => {
 });
 
 test('rejection: the code has to be a code, and to fit the column', () => {
-  assert.equal(checkGeneration({ ...closed, code: '' }, { year: 2021, currentYear: CURRENT }).ok, false);
+  assert.equal(
+    checkGeneration({ ...closed, code: '' }, { year: 2021, currentYear: CURRENT }).ok,
+    false,
+  );
   assert.equal(
     checkGeneration({ ...closed, code: 'x'.repeat(41) }, { year: 2021, currentYear: CURRENT }).ok,
     false,
   );
   assert.equal(
-    checkGeneration({ ...closed, code: 'eighth generation' }, { year: 2021, currentYear: CURRENT }).ok,
+    checkGeneration({ ...closed, code: 'eighth generation' }, { year: 2021, currentYear: CURRENT })
+      .ok,
     false,
   );
 });
 
 test('rejection: the provenance is required and has to be a date and a page', () => {
   assert.equal(
-    checkGeneration({ ...closed, source_url: 'not a url' }, { year: 2021, currentYear: CURRENT }).ok,
+    checkGeneration({ ...closed, source_url: 'not a url' }, { year: 2021, currentYear: CURRENT })
+      .ok,
     false,
   );
   assert.equal(
-    checkGeneration({ ...closed, retrieved_at: '23/12/2026' }, { year: 2021, currentYear: CURRENT }).ok,
+    checkGeneration({ ...closed, retrieved_at: '23/12/2026' }, { year: 2021, currentYear: CURRENT })
+      .ok,
     false,
   );
 });
@@ -110,7 +125,10 @@ test('a row with no year is not a defect: the range is simply not checkable', ()
 });
 
 test('a generation that states no start year is allowed, and the range is not checkable', () => {
-  const result = checkGeneration({ ...open, start_year: null }, { year: 2025, currentYear: CURRENT });
+  const result = checkGeneration(
+    { ...open, start_year: null },
+    { year: 2025, currentYear: CURRENT },
+  );
   assert.equal(result.ok, true);
   assert.match(result.notes.join(' '), /no start_year/);
 });

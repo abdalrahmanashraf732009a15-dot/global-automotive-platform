@@ -57,7 +57,12 @@ export function checkGeneration(generation, { year = null, currentYear } = {}) {
   }
   if (problems.length > 0) return { ok: false, problems, notes };
 
-  const { code, start_year: startYear, end_year: endYear, in_production: inProduction } = generation;
+  const {
+    code,
+    start_year: startYear,
+    end_year: endYear,
+    in_production: inProduction,
+  } = generation;
   const { facelift, source_url: sourceUrl, retrieved_at: retrievedAt } = generation;
 
   if (typeof code !== 'string' || code.length === 0) problems.push('code is empty');
@@ -101,7 +106,8 @@ export function checkGeneration(generation, { year = null, currentYear } = {}) {
     notes.push('the generation states no start_year, so the range is not checkable');
   } else {
     const upper = endYear === null ? latest : endYear;
-    if (year < startYear) problems.push(`year ${year} is before the generation starts (${startYear})`);
+    if (year < startYear)
+      problems.push(`year ${year} is before the generation starts (${startYear})`);
     if (upper !== null && year > upper)
       problems.push(
         endYear === null
@@ -123,11 +129,17 @@ export function checkGeneration(generation, { year = null, currentYear } = {}) {
  */
 export function generationFromRow(row, { fallbackCode }) {
   const generation = row?.generation;
-  if (generation && typeof generation === 'object' && typeof generation.code === 'string' && generation.code.length > 0) {
+  if (
+    generation &&
+    typeof generation === 'object' &&
+    typeof generation.code === 'string' &&
+    generation.code.length > 0
+  ) {
     return {
       fromSource: true,
       code: generation.code,
-      name: typeof generation.name === 'string' && generation.name.length > 0 ? generation.name : null,
+      name:
+        typeof generation.name === 'string' && generation.name.length > 0 ? generation.name : null,
       startYear: Number.isInteger(generation.start_year) ? generation.start_year : null,
       endYear: Number.isInteger(generation.end_year) ? generation.end_year : null,
       inProduction: generation.in_production === true,

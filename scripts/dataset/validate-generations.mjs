@@ -68,9 +68,15 @@ console.log(`rows: ${rows.length} (eligible ${eligible.length})`);
 console.log(`with a source generation: ${withGeneration.length}`);
 console.log(`  still in production: ${withGeneration.filter((row) => row.inProduction).length}`);
 console.log(`  facelift: ${withGeneration.filter((row) => row.facelift).length}`);
-console.log(`  no model year, so the range is not checkable: ${withGeneration.filter((row) => row.year === null).length}`);
-console.log(`on the fabricated fallback: ${rows.length - withGeneration.length} rows, ${fabricatedCodes.size} distinct generation codes`);
-console.log(`rows with no model year at all: ${withoutYear.length} (eligible ${eligibleWithoutYear.length})`);
+console.log(
+  `  no model year, so the range is not checkable: ${withGeneration.filter((row) => row.year === null).length}`,
+);
+console.log(
+  `on the fabricated fallback: ${rows.length - withGeneration.length} rows, ${fabricatedCodes.size} distinct generation codes`,
+);
+console.log(
+  `rows with no model year at all: ${withoutYear.length} (eligible ${eligibleWithoutYear.length})`,
+);
 for (const row of withoutYear) {
   console.log(`  - ${row.id} (${row.make} ${row.model}) -> ${fallbackCode(row)}`);
 }

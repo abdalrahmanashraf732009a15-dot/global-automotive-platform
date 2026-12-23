@@ -24,16 +24,16 @@ now name its generation instead, and the importer writes that one.
 }
 ```
 
-| field | type | rule |
-|---|---|---|
-| `code` | string | 1–40 characters (the column is `varchar(40)`), letters, digits, `.`, `_`, `-`, starting with a letter or digit. A code that does not fit is refused, not truncated: a truncated code is a different generation |
-| `name` | string, optional | the generation's name as the source states it; omitted or empty writes NULL |
-| `start_year` | integer or `null` | a year ≥ 1900 and not later than next year; `null` only when the record states none, and then the range cannot be checked |
-| `end_year` | integer or `null` | `null` **only** when `in_production` is true |
-| `in_production` | boolean | must agree with `end_year`: an open end means still produced, a stated end means it is not. The two are one fact and are checked as one |
-| `facelift` | boolean | written to `production_years.is_facelift`, which the baseline already has |
-| `source_url` | string | an absolute `http(s)` URL — the page the generation was read from |
-| `retrieved_at` | string | `YYYY-MM-DD` |
+| field           | type              | rule                                                                                                                                                                                                           |
+| --------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `code`          | string            | 1–40 characters (the column is `varchar(40)`), letters, digits, `.`, `_`, `-`, starting with a letter or digit. A code that does not fit is refused, not truncated: a truncated code is a different generation |
+| `name`          | string, optional  | the generation's name as the source states it; omitted or empty writes NULL                                                                                                                                    |
+| `start_year`    | integer or `null` | a year ≥ 1900 and not later than next year; `null` only when the record states none, and then the range cannot be checked                                                                                      |
+| `end_year`      | integer or `null` | `null` **only** when `in_production` is true                                                                                                                                                                   |
+| `in_production` | boolean           | must agree with `end_year`: an open end means still produced, a stated end means it is not. The two are one fact and are checked as one                                                                        |
+| `facelift`      | boolean           | written to `production_years.is_facelift`, which the baseline already has                                                                                                                                      |
+| `source_url`    | string            | an absolute `http(s)` URL — the page the generation was read from                                                                                                                                              |
+| `retrieved_at`  | string            | `YYYY-MM-DD`                                                                                                                                                                                                   |
 
 Every field is required when `generation` is present. Nothing is defaulted: a missing
 `facelift` is refused rather than read as `false`, because "the source did not say" and "the
@@ -69,12 +69,12 @@ get replaced once the years are sourced.
 
 ## Where the code lives
 
-| file | what it does |
-|---|---|
-| `packages/db/scripts/lib/generation.mjs` | `checkGeneration()` and `generationFromRow()`, pure |
-| `packages/db/scripts/lib/generation.test.mjs` | 16 tests: the range, the open end, the facelift, the missing year, the fallback |
-| `packages/db/scripts/import-cars-pass.mjs` | reads the field, refuses a row whose generation does not fit, writes `end_year`, `source_url` and `is_facelift` |
-| `scripts/dataset/validate-generations.mjs` | the report over the data file, before any import |
+| file                                          | what it does                                                                                                    |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `packages/db/scripts/lib/generation.mjs`      | `checkGeneration()` and `generationFromRow()`, pure                                                             |
+| `packages/db/scripts/lib/generation.test.mjs` | 16 tests: the range, the open end, the facelift, the missing year, the fallback                                 |
+| `packages/db/scripts/import-cars-pass.mjs`    | reads the field, refuses a row whose generation does not fit, writes `end_year`, `source_url` and `is_facelift` |
+| `scripts/dataset/validate-generations.mjs`    | the report over the data file, before any import                                                                |
 
 ```
 node scripts/dataset/validate-generations.mjs

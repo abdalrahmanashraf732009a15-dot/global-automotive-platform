@@ -14,12 +14,12 @@ shortCode(`gen-${r.model}-${r.year ?? 'unknown'}`, 30)
 Measured on `apps/web/src/data/cars-pass.json` (152 records, 111 eligible) with
 `node scripts/dataset/validate-generations.mjs`:
 
-| measure | value |
-|---|---|
-| rows in the data file | 152 |
-| eligible rows (imported) | 111 |
-| distinct fabricated generation codes over all rows | **147** |
-| rows with no model year (imported with NULL) | 28 (21 eligible) |
+| measure                                            | value            |
+| -------------------------------------------------- | ---------------- |
+| rows in the data file                              | 152              |
+| eligible rows (imported)                           | 111              |
+| distinct fabricated generation codes over all rows | **147**          |
+| rows with no model year (imported with NULL)       | 28 (21 eligible) |
 
 So a catalogue of 111 imported records produced 147 generation rows. A generation row is a
 **production span** — a code, a start and an end — not a model year, and none of these 147

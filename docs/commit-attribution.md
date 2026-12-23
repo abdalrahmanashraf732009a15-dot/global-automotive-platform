@@ -84,6 +84,23 @@ Executed-by: Instinct Agent <agent@instinct.com>
 - **No retroactive identity change.** A future commit may carry a better trailer; it may not
   re-label a past one.
 
+## Blast radius: what this changes, what it affects, what a rollback needs
+
+- **What changes:** one file, `docs/commit-attribution.md`, new on this branch. No code, no
+  configuration, no schema, no dependency, no workflow.
+- **What is affected at run time:** nothing. The document is read by people, not by the
+  application: no import, no build step, no test and no deployment reads it. The commits the
+  rule describes already exist and are not touched by it.
+- **If it were deployed anyway:** a deployment would carry the file into the same public
+  repository it already sits in. Nothing is served from it and nothing executes; the only
+  effect is that the document becomes part of the built artefact's sources.
+- **What a rollback would need:** a named executor with write access to `main` and the
+  owner's approval, reverting this branch's commit. There is no migration, no stored state
+  and no external system involved, so there is nothing to restore and no window in which
+  anything can be lost. A rollback here is a revert of one document and nothing else.
+- **What it does not authorize:** a merge, a deploy, a history rewrite, a force push, or a
+  change to any existing commit's identity.
+
 ## How to check a commit's attribution
 
 ```

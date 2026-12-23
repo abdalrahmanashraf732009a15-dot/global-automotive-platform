@@ -88,6 +88,10 @@ jobs:
       # workspace package with a `test` script is @gap/api, whose jest suite needs the postgres
       # service and the native build that its own job sets up, so running it here would turn this
       # job red for a reason that has nothing to do with the change under review.
+      # META-008 BR03: the generation field reads the source or leaves the row out. The
+      # test also holds that no code path builds a generation code, over the real data file.
+      - name: The generation field refuses to invent one (its own tests)
+        run: pnpm test:generations
       - name: The ingestion pipeline's own tests (22, no database needed)
         run: pnpm test:ingestion
       # WP16: the image licence gate and the header parsers. No network, no database.

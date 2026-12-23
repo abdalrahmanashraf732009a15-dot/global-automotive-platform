@@ -1,16 +1,22 @@
-/* The generation a catalogue row belongs to (META-007 F03).
+/* The generation a catalogue row belongs to (META-008 BR03, rebuilding META-007 F03).
  *
  * The importer used to invent one generation per model and year:
  * `gen-<model>-<year ?? 'unknown'>`. From the current data file that is 147
- * generation rows across 152 records, and none of them came from a source. This
- * module is the other path: a row may name its generation, with the years and the
- * page they were read from, and the importer uses it instead of inventing one.
+ * generation rows across 152 records, and not one of them came from a source. A
+ * fabricated generation is worse than a missing one: it looks like a fact about
+ * the car, it survives into the catalogue, and nothing downstream can tell it
+ * from a generation that was actually documented.
  *
- * No schema change is involved. `generations` already carries `start_year`
- * (nullable since 0007), `end_year`, `source_url` and `source_id` (0052), and
- * `end_year IS NULL` is exactly "still in production": a generation that has not
- * ended states no end. `facelift` is written to `production_years.is_facelift`,
- * which the baseline already has.
+ * So there is no fallback here and no derivation of any kind. A row either names
+ * its generation — code, years, whether it is still in production, whether it is
+ * a facelift, the page it was read from and the day it was read — or it names
+ * none, and the importer leaves the row out and says so.
+ *
+ * No schema change is involved beyond storing the day the source was read:
+ * `generations` already carries `start_year` (nullable since 0007), `end_year`
+ * and `source_url` (0052), and `end_year IS NULL` is exactly "still in
+ * production": a generation that has not ended states no end. `facelift` is
+ * written to `production_years.is_facelift`, which the baseline already has.
  *
  * Everything here is pure: no database, no filesystem, no clock of its own. The
  * current year is passed in so a test can hold the edge.
@@ -120,23 +126,28 @@ export function checkGeneration(generation, { year = null, currentYear } = {}) {
 }
 
 /**
- * What the importer should write for one row.
+ * What the importer should write for one row, read from the row's own source.
  *
- * With a source generation: its code, name, start year, end year and source. Without
- * one: the code the importer has always built, and nothing else — the fallback is
- * kept exactly as it was so a data file with no generation field imports the same
- * rows it does today.
+ * There is no second return shape and no fallback code: a row without a source
+ * generation comes back `ok: false` with the reason, and the importer leaves that
+ * row out of the import and lists it. Nothing here builds a code from a model, a
+ * year or anything else.
  */
-export function generationFromRow(row, { fallbackCode }) {
+export function readGeneration(row, { currentYear } = {}) {
   const generation = row?.generation;
-  if (
-    generation &&
-    typeof generation === 'object' &&
-    typeof generation.code === 'string' &&
-    generation.code.length > 0
-  ) {
-    return {
-      fromSource: true,
+  if (generation === undefined || generation === null) {
+    return { ok: false, problems: ['the row states no generation'], notes: [] };
+  }
+  const check = checkGeneration(generation, {
+    year: Number.isInteger(row?.year) ? row.year : null,
+    currentYear,
+  });
+  if (!check.ok) return check;
+  return {
+    ok: true,
+    problems: [],
+    notes: check.notes,
+    generation: {
       code: generation.code,
       name:
         typeof generation.name === 'string' && generation.name.length > 0 ? generation.name : null,
@@ -144,19 +155,8 @@ export function generationFromRow(row, { fallbackCode }) {
       endYear: Number.isInteger(generation.end_year) ? generation.end_year : null,
       inProduction: generation.in_production === true,
       facelift: generation.facelift === true,
-      sourceUrl: typeof generation.source_url === 'string' ? generation.source_url : null,
-      retrievedAt: typeof generation.retrieved_at === 'string' ? generation.retrieved_at : null,
-    };
-  }
-  return {
-    fromSource: false,
-    code: fallbackCode,
-    name: null,
-    startYear: Number.isInteger(row?.year) ? row.year : null,
-    endYear: null,
-    inProduction: false,
-    facelift: false,
-    sourceUrl: null,
-    retrievedAt: null,
+      sourceUrl: generation.source_url,
+      retrievedAt: generation.retrieved_at,
+    },
   };
 }

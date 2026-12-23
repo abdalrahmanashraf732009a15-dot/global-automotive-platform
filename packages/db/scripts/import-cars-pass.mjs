@@ -25,7 +25,7 @@ import {
   legacyEngineCode,
   statedEngineCode,
 } from './lib/engine-identity.mjs';
-import { checkGeneration, generationFromRow } from './lib/generation.mjs';
+import { readGeneration } from './lib/generation.mjs';
 
 const FILE = process.argv[2] ?? 'apps/web/src/data/cars-pass.json';
 const url = process.env.DATABASE_URL;
@@ -153,10 +153,10 @@ async function model(brandId, name, bodyStyle, segment) {
   }
   return created;
 }
-/* `written` comes from lib/generation.mjs: a row that names its generation brings the
-   code, the years and the page they were read from; a row that names none brings the
-   code this importer has always built. An existing row is left as it is — nothing here
-   overwrites a generation that is already recorded. */
+/* `written` comes from lib/generation.mjs and only from there: the code, the years and
+   the page they were read from are the source's, and this importer builds no code of its
+   own. An existing row is left as it is — nothing here overwrites a generation that is
+   already recorded. */
 async function generation(modelId, written) {
   /* start_year is nullable since 0007: a record without a year passes null. */
   const existing = await client.query(
@@ -165,8 +165,8 @@ async function generation(modelId, written) {
   );
   if (existing.rows[0]) return existing.rows[0].id;
   return id(
-    `INSERT INTO generations (model_id, code, name, start_year, end_year, source_url)
-     VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+    `INSERT INTO generations (model_id, code, name, start_year, end_year, source_url, retrieved_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
     [
       modelId,
       written.code,
@@ -174,6 +174,7 @@ async function generation(modelId, written) {
       written.startYear,
       written.endYear,
       written.sourceUrl,
+      written.retrievedAt,
     ],
   );
 }
@@ -549,6 +550,9 @@ const imageStaged = [];
 const imagePlaceholder = [];
 const imageUnclear = [];
 const generationRows = [];
+/* Rows the source gives no generation for. They are not imported: a generation is not
+   something this importer may invent, and a car cannot enter the catalogue without one. */
+const generationIncomplete = [];
 
 function resolveCarFile(image) {
   if (typeof image !== 'string' || !image) return null;
@@ -658,29 +662,27 @@ for (const r of rows) {
       r.body_type_canonical ?? r.body_type ?? null,
       r.segment ?? null,
     );
-    /* The generation: the row's own when it names one, the code this importer has always
-       built otherwise. A source generation is checked against the row's year first, and a
-       generation that does not fit refuses the row: a year outside the generation it
-       claims to belong to is a data defect, not something to import quietly. A row with no
-       year is not refused — the year is simply not checkable, and the check says so. */
-    const written = generationFromRow(r, {
-      fallbackCode: shortCode(`gen-${r.model}-${r.year ?? 'unknown'}`, 30),
-    });
-    if (written.fromSource) {
-      const check = checkGeneration(r.generation, {
-        year: typeof r.year === 'number' ? r.year : null,
-        currentYear: new Date().getFullYear(),
-      });
-      if (!check.ok) throw new Error(`generation: ${check.problems.join('; ')}`);
-      generationRows.push({
-        id: r.id,
-        code: written.code,
-        year: typeof r.year === 'number' ? r.year : null,
-        inProduction: written.inProduction,
-        facelift: written.facelift,
-        notes: check.notes,
-      });
+    /* The generation comes from the row's source or the row is not imported. There is no
+       code to build here: `gen-<model>-<year>` was a generation nobody documented, and a
+       fabricated generation reads downstream exactly like a real one. A row whose source
+       generation does not hold up — a year outside the range it claims, a missing source
+       page, a date that is not a date — is a data defect and refuses the import; a row
+       that simply states no generation is left out and listed, because it is incomplete
+       rather than wrong. */
+    const read = readGeneration(r, { currentYear: new Date().getFullYear() });
+    if (!read.ok) {
+      generationIncomplete.push({ id: r.id, problems: read.problems });
+      continue;
     }
+    const written = read.generation;
+    generationRows.push({
+      id: r.id,
+      code: written.code,
+      year: typeof r.year === 'number' ? r.year : null,
+      inProduction: written.inProduction,
+      facelift: written.facelift,
+      notes: read.notes,
+    });
     const gen = await generation(md, written);
     const mk = await market(r.market, r.market);
     const py = await productionYear(gen, mk, r.year ?? null, written.facelift);
@@ -811,14 +813,17 @@ const report = {
   images_unclear: imageUnclear,
   refused,
   generations: {
-    /* Rows that named their generation, and what they said about it. Everything else
-       took the fabricated code below, which is what this importer has always written. */
+    /* Rows that named their generation, and what they said about it. `fabricated` is a
+       constant zero on purpose: there is no code path here that builds one, and the
+       number is printed so a reader can see that the count is a fact rather than a hope. */
     from_source: generationRows.length,
+    incomplete_no_source: generationIncomplete.length,
+    fabricated: 0,
     still_in_production: generationRows.filter((g) => g.inProduction).length,
     facelift: generationRows.filter((g) => g.facelift).length,
     no_year_in_source_generation: generationRows.filter((g) => g.year === null).length,
-    fabricated_fallback: rows.length - generationRows.length,
     rows: generationRows,
+    incomplete_rows: generationIncomplete,
   },
   rolled_back: aborted !== null,
   rolled_back_at: aborted,

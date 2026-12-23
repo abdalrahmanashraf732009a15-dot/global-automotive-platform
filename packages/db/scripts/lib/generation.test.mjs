@@ -1,164 +1,153 @@
-/**
- * The catalogue row's generation field (META-007 F03).
+/* The generation field, and the rule that nothing generates one (META-008 BR03).
  *
- * What is held here: a sourced generation is accepted and its range is enforced, an
- * open end and a facelift are distinct facts, a row with no year is still importable,
- * and a row with no generation keeps the code the importer builds today.
+ * What this holds:
+ *  - a row that states no generation comes back `ok: false` with a named reason,
+ *    and the module offers no second shape to fall back on;
+ *  - a row that does state one is checked against its own year, its source page and
+ *    the day that page was read;
+ *  - no code is built anywhere: not in this module, not in the importer, and not
+ *    from the 152 rows of the real data file, which today state 0 generations.
  *
  * Run: node --test packages/db/scripts/lib/generation.test.mjs
  */
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { checkGeneration, generationFromRow } from './generation.mjs';
+import { GENERATION_FIELDS, checkGeneration, readGeneration } from './generation.mjs';
 
-const CURRENT = 2026;
+const CURRENT_YEAR = 2026;
 
-const closed = {
-  code: 'XV70',
-  name: 'Eighth generation',
-  start_year: 2017,
-  end_year: 2023,
-  in_production: false,
+const SOURCED = {
+  code: 'audi-a3-8y',
+  name: '8Y',
+  start_year: 2020,
+  end_year: null,
+  in_production: true,
   facelift: false,
-  source_url: 'https://example.com/camry',
+  source_url: 'https://www.audi.de/de/neuwagen/a3/',
   retrieved_at: '2026-12-23',
 };
 
-const open = { ...closed, code: 'XV80', start_year: 2024, end_year: null, in_production: true };
-
-test('acceptance: a year inside a closed generation', () => {
-  const result = checkGeneration({ ...closed }, { year: 2021, currentYear: CURRENT });
-  assert.deepEqual(result.problems, []);
-  assert.equal(result.ok, true);
+const row = (over = {}) => ({
+  id: 'r1',
+  model: 'A3 Sedan',
+  year: 2025,
+  generation: SOURCED,
+  ...over,
 });
 
-test('acceptance: a facelift is its own fact, and does not change the range', () => {
-  const result = checkGeneration(
-    { ...closed, facelift: true },
-    { year: 2022, currentYear: CURRENT },
+test('a row with no generation is incomplete, not given one', () => {
+  for (const missing of [undefined, null]) {
+    const read = readGeneration({ id: 'r1', model: 'A3 Sedan', year: 2025, generation: missing });
+    assert.equal(read.ok, false);
+    assert.deepEqual(read.problems, ['the row states no generation']);
+    assert.equal('generation' in read, false);
+  }
+});
+
+test('there is no fallback code and no function that builds one', () => {
+  const read = readGeneration({ id: 'r1', model: 'A3 Sedan', year: 2025 });
+  assert.equal(read.ok, false);
+  /* A fabricated code would have to appear here. Nothing does: the only way to get a
+     code out of this module is to hand it one in the row. */
+  assert.equal(read.code, undefined);
+  assert.equal(read.generation, undefined);
+});
+
+test('a complete source generation is read, with its source and the day it was read', () => {
+  const read = readGeneration(row(), { currentYear: CURRENT_YEAR });
+  assert.equal(read.ok, true);
+  assert.deepEqual(read.problems, []);
+  assert.deepEqual(read.generation, {
+    code: 'audi-a3-8y',
+    name: '8Y',
+    startYear: 2020,
+    endYear: null,
+    inProduction: true,
+    facelift: false,
+    sourceUrl: 'https://www.audi.de/de/neuwagen/a3/',
+    retrievedAt: '2026-12-23',
+  });
+});
+
+test('every field of a source generation is required, and none is defaulted', () => {
+  for (const field of GENERATION_FIELDS) {
+    const partial = { ...SOURCED };
+    delete partial[field];
+    const read = readGeneration(row({ generation: partial }), { currentYear: CURRENT_YEAR });
+    assert.equal(read.ok, false, `${field} missing was accepted`);
+    assert.ok(read.problems.includes(`missing ${field}`), `${field}: ${read.problems.join('; ')}`);
+  }
+});
+
+test('a generation with no source page, or no day, is refused', () => {
+  const noSource = readGeneration(row({ generation: { ...SOURCED, source_url: '' } }), {
+    currentYear: CURRENT_YEAR,
+  });
+  assert.equal(noSource.ok, false);
+  assert.ok(noSource.problems.some((p) => p.includes('source_url')));
+
+  const noDay = readGeneration(row({ generation: { ...SOURCED, retrieved_at: '23/12/2026' } }), {
+    currentYear: CURRENT_YEAR,
+  });
+  assert.equal(noDay.ok, false);
+  assert.ok(noDay.problems.some((p) => p.includes('retrieved_at')));
+});
+
+test('the years have to agree with each other and with the row', () => {
+  const backToFront = checkGeneration(
+    { ...SOURCED, start_year: 2020, end_year: 2018, in_production: false },
+    { year: 2019, currentYear: CURRENT_YEAR },
   );
-  assert.equal(result.ok, true);
-  assert.equal(result.problems.length, 0);
-});
+  assert.equal(backToFront.ok, false);
+  assert.ok(backToFront.problems.some((p) => p.includes('end_year is before start_year')));
 
-test('rejection: a year before the generation starts', () => {
-  const result = checkGeneration({ ...closed }, { year: 2015, currentYear: CURRENT });
-  assert.equal(result.ok, false);
-  assert.match(result.problems.join(' '), /before the generation starts/);
-});
+  const beforeStart = checkGeneration(SOURCED, { year: 2019, currentYear: CURRENT_YEAR });
+  assert.equal(beforeStart.ok, false);
+  assert.ok(beforeStart.problems.some((p) => p.includes('before the generation starts')));
 
-test('rejection: a year after the generation ended', () => {
-  const result = checkGeneration({ ...closed }, { year: 2024, currentYear: CURRENT });
-  assert.equal(result.ok, false);
-  assert.match(result.problems.join(' '), /after the generation ended/);
-});
+  const openEnded = checkGeneration(SOURCED, { year: 2028, currentYear: CURRENT_YEAR });
+  assert.equal(openEnded.ok, false);
+  assert.ok(openEnded.problems.some((p) => p.includes('still in production')));
 
-test('acceptance: a generation still in production, at the current model year', () => {
-  const result = checkGeneration({ ...open }, { year: 2026, currentYear: CURRENT });
-  assert.equal(result.ok, true);
-});
-
-test('rejection: a still-in-production generation cannot carry a future year past the next model year', () => {
-  const result = checkGeneration({ ...open }, { year: 2030, currentYear: CURRENT });
-  assert.equal(result.ok, false);
-  assert.match(result.problems.join(' '), /later than the next model year/);
-});
-
-test('rejection: "still in production" and a stated end cannot both be true', () => {
-  const result = checkGeneration(
-    { ...closed, in_production: true },
-    { year: 2021, currentYear: CURRENT },
+  const ended = checkGeneration(
+    { ...SOURCED, end_year: 2023, in_production: false },
+    { year: 2025, currentYear: CURRENT_YEAR },
   );
-  assert.equal(result.ok, false);
-  assert.match(result.problems.join(' '), /in_production is true but end_year is set/);
+  assert.equal(ended.ok, false);
+  assert.ok(ended.problems.some((p) => p.includes('after the generation ended')));
 });
 
-test('rejection: an ended generation must state the year it ended', () => {
-  const result = checkGeneration(
-    { ...closed, end_year: null, in_production: false },
-    { year: 2021, currentYear: CURRENT },
-  );
-  assert.equal(result.ok, false);
-  assert.match(result.problems.join(' '), /in_production is false but end_year is not set/);
+test('a row with no year is incomplete about its range, not wrong about it', () => {
+  const read = readGeneration(row({ year: null }), { currentYear: CURRENT_YEAR });
+  assert.equal(read.ok, true);
+  assert.ok(read.notes.some((n) => n.includes('states no year')));
 });
 
-test('rejection: a missing field is named, never defaulted', () => {
-  const { facelift, ...withoutFacelift } = closed;
-  const result = checkGeneration(withoutFacelift, { year: 2021, currentYear: CURRENT });
-  assert.equal(result.ok, false);
-  assert.match(result.problems.join(' '), /missing facelift/);
-});
-
-test('rejection: the code has to be a code, and to fit the column', () => {
+test('the real data file produces zero generation codes, because it states none', () => {
+  const file = new URL('../../../../apps/web/src/data/cars-pass.json', import.meta.url);
+  const { cars } = JSON.parse(readFileSync(file, 'utf8'));
+  const produced = cars
+    .map((car) => readGeneration(car, { currentYear: CURRENT_YEAR }))
+    .filter((read) => read.ok);
+  assert.equal(cars.length, 152, 'the data file changed size; the counts below are stale');
+  assert.equal(produced.length, 0, `${produced.length} rows produced a generation out of nothing`);
   assert.equal(
-    checkGeneration({ ...closed, code: '' }, { year: 2021, currentYear: CURRENT }).ok,
-    false,
+    cars.filter((car) => readGeneration(car, { currentYear: CURRENT_YEAR }).ok === false).length,
+    152,
   );
+});
+
+test('the importer builds no generation code of its own', () => {
+  const importer = readFileSync(new URL('../import-cars-pass.mjs', import.meta.url), 'utf8');
+  /* The fabricated code was `gen-${model}-${year}`. A template that builds it, or a
+     shortCode() call around it, is what this forbids. */
+  assert.equal(importer.includes('gen-${'), false, 'a fabricated generation code is back');
+  assert.equal(/shortCode\(\s*`gen-/.test(importer), false, 'shortCode still builds a generation');
   assert.equal(
-    checkGeneration({ ...closed, code: 'x'.repeat(41) }, { year: 2021, currentYear: CURRENT }).ok,
+    importer.includes('fabricated_fallback'),
     false,
+    'the fallback is back in the report',
   );
-  assert.equal(
-    checkGeneration({ ...closed, code: 'eighth generation' }, { year: 2021, currentYear: CURRENT })
-      .ok,
-    false,
-  );
-});
-
-test('rejection: the provenance is required and has to be a date and a page', () => {
-  assert.equal(
-    checkGeneration({ ...closed, source_url: 'not a url' }, { year: 2021, currentYear: CURRENT })
-      .ok,
-    false,
-  );
-  assert.equal(
-    checkGeneration({ ...closed, retrieved_at: '23/12/2026' }, { year: 2021, currentYear: CURRENT })
-      .ok,
-    false,
-  );
-});
-
-test('a row with no year is not a defect: the range is simply not checkable', () => {
-  const result = checkGeneration({ ...open }, { year: null, currentYear: CURRENT });
-  assert.equal(result.ok, true);
-  assert.match(result.notes.join(' '), /states no year/);
-});
-
-test('a generation that states no start year is allowed, and the range is not checkable', () => {
-  const result = checkGeneration(
-    { ...open, start_year: null },
-    { year: 2025, currentYear: CURRENT },
-  );
-  assert.equal(result.ok, true);
-  assert.match(result.notes.join(' '), /no start_year/);
-});
-
-test('a sourced generation is what the importer writes', () => {
-  const written = generationFromRow(
-    { year: 2021, generation: { ...closed, facelift: true } },
-    { fallbackCode: 'gen-camry-2021' },
-  );
-  assert.equal(written.fromSource, true);
-  assert.equal(written.code, 'XV70');
-  assert.equal(written.startYear, 2017);
-  assert.equal(written.endYear, 2023);
-  assert.equal(written.inProduction, false);
-  assert.equal(written.facelift, true);
-  assert.equal(written.sourceUrl, 'https://example.com/camry');
-});
-
-test('no generation on the row keeps the code the importer builds today', () => {
-  const written = generationFromRow({ year: 2021 }, { fallbackCode: 'gen-camry-2021' });
-  assert.equal(written.fromSource, false);
-  assert.equal(written.code, 'gen-camry-2021');
-  assert.equal(written.startYear, 2021);
-  assert.equal(written.endYear, null);
-  assert.equal(written.facelift, false);
-});
-
-test('a row without a year and without a generation keeps the unknown-year fallback', () => {
-  const written = generationFromRow({ year: null }, { fallbackCode: 'gen-mg7-unknown' });
-  assert.equal(written.fromSource, false);
-  assert.equal(written.code, 'gen-mg7-unknown');
-  assert.equal(written.startYear, null);
+  assert.match(importer, /readGeneration\(r, \{ currentYear: new Date\(\)\.getFullYear\(\) \}\)/);
 });

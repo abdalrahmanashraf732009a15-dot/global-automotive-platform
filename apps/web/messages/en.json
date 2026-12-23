@@ -1679,5 +1679,24 @@
     "fieldReviewer": "Reviewer",
     "fieldNote": "Note",
     "notRecorded": "not recorded"
+  },
+  "parts": {
+    "title": "Parts",
+    "lead": "Published parts in the catalogue, with the brand, the category and the source each row was read from.",
+    "filters": "Filters",
+    "brand": "Brand",
+    "category": "Category",
+    "allBrands": "All brands",
+    "allCategories": "All categories",
+    "emptyTitle": "Nothing to show",
+    "emptyFiltered": "No published part matches this filter.",
+    "emptyCatalogue": "No part has been published in the catalogue yet.",
+    "notVerified": "Not verified yet",
+    "image": "Part image",
+    "noImage": "No image for this part.",
+    "sku": "Part number",
+    "source": "Source",
+    "descriptionFromSource": "Text from the source (English)",
+    "sourceWithheld": "The source is not shown."
   }
 }

@@ -5,8 +5,11 @@
     "/en",
     "/ar/cars",
     "/ar/cars/:first-vehicle",
+    "/en/cars",
+    "/en/cars/:first-vehicle",
     "/ar/studio",
     "/en/studio",
+    "/en/studio/measure",
     "/ar/studio/compare",
     "/en/studio/compare"
   ],

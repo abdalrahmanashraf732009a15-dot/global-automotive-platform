@@ -18,31 +18,45 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
       - uses: pnpm/action-setup@v4
+        timeout-minutes: 5
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
+        timeout-minutes: 5
       - name: LOD budgets (tools/3d/verify-lods.mjs, no deps)
         run: node tools/3d/verify-lods.mjs
+        timeout-minutes: 5
       - run: pnpm install --frozen-lockfile
+        timeout-minutes: 5
       - name: The served real-device bundle still matches tools/real-device/app.js
         run: pnpm build:real-device --check
+        timeout-minutes: 5
       - run: pnpm lint
+        timeout-minutes: 5
       - run: pnpm format:check
+        timeout-minutes: 5
       - run: pnpm typecheck
+        timeout-minutes: 5
       - run: pnpm check:licenses
+        timeout-minutes: 5
       # Order 018/022: the image inventory. No database in this job, so the audit
       # reads the repository side and reports the database as not read; a displayed
       # picture outside the allowed licences, or a file with no record, fails.
       - run: pnpm audit:licenses
+        timeout-minutes: 5
       - name: The 3D asset manifest still matches the GLBs on disk
         run: |
           node apps/web/scripts/gen-asset-manifest.mjs
           pnpm exec prettier --write apps/web/public/models/asset_manifest.json
           git diff --exit-code apps/web/public/models/asset_manifest.json
+        timeout-minutes: 5
       - name: A demo-grade 3D model is never published (order 015 B.3)
         run: bash scripts/lint-demo-grade.sh
+        timeout-minutes: 5
       - name: The same rule as a test, so a skipped shell lint still fails here
         run: node --test --experimental-strip-types apps/web/tests/3d-publish.test.ts
+        timeout-minutes: 5
       # WP50: the catalogue has one client and no page reads the committed snapshot.
       # Only the file-walking test runs here - the rest of that file asks a live API,
       # which this job does not have, and runs in the web build job instead.
@@ -52,6 +66,7 @@ jobs:
         env:
           TSX_TSCONFIG_PATH: ${{ github.workspace }}/apps/web/tsconfig.json
         run: node --import tsx --test --test-name-pattern "committed snapshot" apps/web/tests/catalog.test.ts
+        timeout-minutes: 5
       # openpyxl comes from the wheels committed in tools/vendor/python, unpacked offline into
       # .py-deps and put on PYTHONPATH. It used to be `python3 -m pip install openpyxl`: that
       # reaches the network on every run, and a newer openpyxl rewrites the same workbook into a
@@ -64,66 +79,86 @@ jobs:
           pnpm python:deps
           python3 -c "import openpyxl; print('openpyxl', openpyxl.__version__, openpyxl.__file__)"
           python3 tools/dataset/test_export_deterministic.py
+        timeout-minutes: 5
       - run: pnpm check:bidi
+        timeout-minutes: 5
       - run: pnpm check:phase
+        timeout-minutes: 5
       - name: ICU placeholder names stay plain inside the bidi-isolated Arabic strings (its own test)
         run: pnpm test:i18n
+        timeout-minutes: 5
       - name: The LOD policy and the dataset-root resolver (their own tests)
         run: pnpm --filter @gap/web test:unit
+        timeout-minutes: 5
       - name: The phase gate refuses what it must (its own tests)
         run: pnpm test:phase
+        timeout-minutes: 5
       - name: The Arabic messages render, with the number isolated (its own test)
         run: pnpm test:i18n-render
+        timeout-minutes: 5
       # WP37: one message file in two languages, and no literal text in a component.
       # The gate proves its own rules on fixtures first, then fails on a key that one
       # language has and the other does not, on an ICU argument only one carries, on a
       # duplicate key, and on any string a component renders from its own file.
       - name: The message files carry the same keys in both languages and no component carries literal text
         run: pnpm i18n:check
+        timeout-minutes: 5
       # `pnpm verify` runs this locally and CI did not: a contrast regression in the
       # tokens passed every hosted job. Same command the local gate uses.
       - name: The design tokens still clear their measured contrast pairs (25 pairings)
         run: pnpm check:contrast
+        timeout-minutes: 5
       # The ingestion pipeline's own tests. `pnpm test` is not used here on purpose: the only
       # workspace package with a `test` script is @gap/api, whose jest suite needs the postgres
       # service and the native build that its own job sets up, so running it here would turn this
       # job red for a reason that has nothing to do with the change under review.
       - name: The ingestion pipeline's own tests (22, no database needed)
         run: pnpm test:ingestion
+        timeout-minutes: 5
       # WP16: the image licence gate and the header parsers. No network, no database.
       - name: The image pipeline's own tests (licence gate, image header parsers)
         run: pnpm test:images
+        timeout-minutes: 5
       # Order 018: CC-BY-SA is refused everywhere. The policy's own tests cover the refused
       # classes, the two scopes, the asset-file gate, and the agreement with the WP16 image
       # validator, so a policy that drifts from either one fails here.
       - name: The licence policy refuses what it must (its own tests)
         run: pnpm test:licenses
+        timeout-minutes: 5
       - name: Every licence record names an allowed type (tables, no database needed)
         run: pnpm validate:licenses
+        timeout-minutes: 5
       # The company registry refuses an approval with nothing behind it, and the outreach
       # tracker refuses a touch that has not happened. Both are pure, no database needed.
       - name: The company registry and outreach tracker's own tests
         run: pnpm test:company
+        timeout-minutes: 5
       # WP21: the 100 part types and their articles, the import rules, the fitment claims, and
       # the service-centre rules (10 sourced, 90 labelled placeholders). Pure, no database needed.
       # WP46: the 3D model gate — licence classes, brand exclusion, the five-year
       # generation window, mesh defects, the score and the review-hash binding.
       - name: The 3D model gate refuses what it must (its own tests)
         run: pnpm test:models
+        timeout-minutes: 5
       - name: Every committed 3D model row carries its licence, its source and its score
         run: pnpm validate:models
+        timeout-minutes: 5
 
       - name: The parts pipeline's own tests
         run: pnpm test:parts
+        timeout-minutes: 5
       - name: The service-centre rules
         run: pnpm test:centers
+        timeout-minutes: 5
 
       # WP18: the legal drafts. A draft that loses its banner can be mistaken for published policy,
       # so the banner and the en/ar pair are gated. No dependencies beyond Node's standard library.
       - name: The legal drafts keep their DRAFT banner and exist in both languages
         run: pnpm check:legal
+        timeout-minutes: 5
       - name: The legal gate refuses what it must (its own tests)
         run: node tools/legal/check-legal.mjs --self-test
+        timeout-minutes: 5
       # Advisory on purpose: an advisory does not fail the build, and this step is the
       # one place a dependency advisory is visible at all. It used to carry both
       # `continue-on-error: true` and `|| true`, so the step was green even when the
@@ -132,6 +167,7 @@ jobs:
       - name: pnpm audit --prod (advisory, reports the real exit code, does not fail the job)
         continue-on-error: true
         run: pnpm audit --prod
+        timeout-minutes: 5
 
   dataset:
     name: Dataset invariants (schema, coverage, row counts, dedupe provenance)
@@ -142,26 +178,38 @@ jobs:
       # so this job needs the full history, not the default single commit
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
+        timeout-minutes: 5
       - uses: pnpm/action-setup@v4
+        timeout-minutes: 5
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
+        timeout-minutes: 5
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
+        timeout-minutes: 5
       - run: pnpm install --frozen-lockfile
+        timeout-minutes: 5
       - name: Validation flags match the committed baseline
         run: python3 tools/dataset/validate.py --baseline
+        timeout-minutes: 5
       - name: Every value has a source, and the totals match the baseline
         run: python3 tools/dataset/invariants.py
+        timeout-minutes: 5
       - name: The data-quality gate refuses provable contradictions (its own self-test first)
         run: python3 tools/dataset/quality_selftest.py
+        timeout-minutes: 5
       - name: The data-quality gate on the committed dataset (0 errors required, review items printed)
         run: python3 tools/dataset/quality.py
+        timeout-minutes: 5
       - name: Row counts add up (142 -> 133 -> 93 -> 76)
         run: python3 tools/dataset/rowcounts.py --check
+        timeout-minutes: 5
       - name: The row-count gate still fails when the baseline drifts (negative tests)
         run: python3 tools/dataset/test_rowcounts.py
+        timeout-minutes: 5
       - name: Dedupe provenance still matches the tree
         run: python3 tools/dataset/dedupe.py --check
+        timeout-minutes: 5
       - name: Regenerating the dataset changes nothing
         run: |
           python3 tools/dataset/export.py
@@ -171,6 +219,7 @@ jobs:
             echo "$drift"
             exit 1
           fi
+        timeout-minutes: 5
       # Order 048: the two gates this branch adds run here, in the job that already has the
       # repository and Node. `validate:all-data:check` runs the fifteen data-quality checks and
       # refuses a committed report that no longer describes the dataset. `check:performance-budget`
@@ -179,12 +228,15 @@ jobs:
       # not measured at all, rather than passed on numbers from code that has since changed.
       - name: Validate all data
         run: pnpm validate:all-data:check
+        timeout-minutes: 5
       - name: Validate performance budget
         run: pnpm check:performance-budget
+        timeout-minutes: 5
       # WP44: the parts feeds are data too. Every row must name the catalogue page it was read
       # from, and a part number has to be the shape the catalogue prints.
       - name: Parts feeds name their source page (WP44)
         run: pnpm validate:parts
+        timeout-minutes: 5
 
   database:
     name: Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container
@@ -201,11 +253,16 @@ jobs:
       DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
       - uses: pnpm/action-setup@v4
+        timeout-minutes: 5
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
+        timeout-minutes: 5
       - run: pnpm install --frozen-lockfile
+        timeout-minutes: 5
       - run: pnpm test:db
+        timeout-minutes: 5
       # The mutation tests disable each trigger in turn and assert the row it should
       # reject is rejected, then restore. Not wired before: the job ran the constraint
       # tests and the rollback test only, so a trigger that stopped enforcing anything
@@ -213,14 +270,20 @@ jobs:
       # expected to stay red until that decision lands; a gate that is red for a real
       # reason is worth more than one that is not run.
       - run: pnpm --filter @gap/db test:mutations
+        timeout-minutes: 5
       - run: pnpm db:rollback:test
+        timeout-minutes: 5
       # The licence function and the constraint the 0018 down/up pair has to leave intact.
       - run: pnpm --filter @gap/db test:license-approval
+        timeout-minutes: 5
       - run: pnpm --filter @gap/db test:seed
+        timeout-minutes: 5
       # The ingestion invariants, against the database this job builds. Default mode on purpose:
       # it reads the database, never the run manifests, which are git-ignored.
       - run: pnpm db:migrate:deploy
+        timeout-minutes: 5
       - run: pnpm db:seed
+        timeout-minutes: 5
       # Order 054 decision 4: the provenance the 0024/0026 pair writes is checked in CI, not
       # only by hand. validate-all.ts reads the columns and the provenance rows of the database
       # this job just built; it needs no manifests. --min-vpic 0 because this database has not
@@ -228,6 +291,7 @@ jobs:
       # other check in that script still applies here.
       - name: Validate ingestion provenance (schema-only, --min-vpic 0)
         run: pnpm tsx scripts/ingestion/validate-all.ts --min-vpic 0
+        timeout-minutes: 5
       # Order 027: the database is the source of truth for a picture's display
       # state and the registry is the configuration. The test builds its own
       # scratch database (migrate + seed) and asserts the order's rule there:
@@ -235,25 +299,33 @@ jobs:
       # record's state equal to the registry's. The command checks the database
       # this job just built.
       - run: pnpm --filter @gap/db test:image-registry
+        timeout-minutes: 5
       - run: pnpm validate:image-registry
+        timeout-minutes: 5
       - name: Data ingestion invariants (database only, no manifests)
         run: pnpm --filter @gap/db exec tsx ../../scripts/ingestion/validate-data.ts
+        timeout-minutes: 5
       # The fourth enforcement place for Order 018: every licence type in the database, how many
       # rows are approved, and what published content sits on a licence the platform cannot honour.
       - name: Licence sweep against the migrated database
         run: pnpm validate:licenses --database
+        timeout-minutes: 5
       # Review item 6: dump with pg_dump 16 (same major as the server), restore into an
       # empty database, compare schema and every table's content.
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-16
+        timeout-minutes: 5
       - name: backup and restore test (PostgreSQL 16)
         run: pnpm --filter @gap/db test:backup-restore
         env:
           PG_DUMP: /usr/lib/postgresql/16/bin/pg_dump
           PG_RESTORE: /usr/lib/postgresql/16/bin/pg_restore
+        timeout-minutes: 5
       # J3 drift check: regenerate the schema types from a throwaway migrated
       # database and fail if the committed file differs.
       - run: pnpm db:types
+        timeout-minutes: 5
       - run: git diff --exit-code packages/db/src/generated/db-types.ts
+        timeout-minutes: 5
 
   api:
     name: API tests with coverage gate (80%)
@@ -276,14 +348,20 @@ jobs:
       TEST_REDIS_URL: redis://localhost:6379
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
       - uses: pnpm/action-setup@v4
+        timeout-minutes: 5
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
+        timeout-minutes: 5
       - run: pnpm install --frozen-lockfile
+        timeout-minutes: 5
       - run: pnpm --filter @gap/api test
+        timeout-minutes: 5
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: api-coverage, path: apps/api/coverage/lcov-report, retention-days: 30 }
+        timeout-minutes: 5
 
   web-build:
     name: Web build + Storybook build (against the real API)
@@ -306,18 +384,26 @@ jobs:
       TRUST_PROXY_HOPS: '0'
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
       - uses: pnpm/action-setup@v4
+        timeout-minutes: 5
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
+        timeout-minutes: 5
       - run: pnpm install --frozen-lockfile
+        timeout-minutes: 5
       - run: pnpm db:migrate:deploy
+        timeout-minutes: 5
       - run: pnpm db:seed
+        timeout-minutes: 5
       # The catalogue itself, from the snapshot the site used to read: without it
       # the API holds only the five curated seed cars, so the pages, the markets
       # categories and the catalogue tests have nothing to read (order 062).
       - name: Import the catalogue snapshot into the database
         run: pnpm db:import:catalogue
+        timeout-minutes: 5
       - run: pnpm --filter @gap/api build
+        timeout-minutes: 5
       - name: Start API and wait for health
         run: |
           (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
@@ -326,10 +412,12 @@ jobs:
             sleep 2
           done
           echo "API did not become healthy"; cat /tmp/api.log; exit 1
+        timeout-minutes: 5
       - name: The catalogue client reads the API, never a data file (its own tests)
         env:
           TSX_TSCONFIG_PATH: ${{ github.workspace }}/apps/web/tsconfig.json
         run: node --import tsx --test apps/web/tests/catalog.test.ts
+        timeout-minutes: 5
       - name: Web build (route sizes captured for the summary)
         # pipefail, so a build that dies still fails this step. Without it the step
         # reported the exit status of `tee`: on 2026-12-17 the build stopped at page
@@ -339,8 +427,10 @@ jobs:
         run: |
           set -o pipefail
           pnpm --filter @gap/web build 2>&1 | tee /tmp/web-build.log
+        timeout-minutes: 5
       - name: Bundle budget (first-load JS per route)
         run: node apps/web/scripts/check-bundle-budget.mjs /tmp/web-build.log apps/web/bundle-budget.json
+        timeout-minutes: 5
       - name: Bundle-size report (first-load JS per route)
         run: |
           {
@@ -349,7 +439,9 @@ jobs:
             grep -E '^[├└┌│ ]*[●ƒ○]|First Load JS shared' /tmp/web-build.log || tail -n 40 /tmp/web-build.log
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+        timeout-minutes: 5
       - run: pnpm --filter @gap/ui build-storybook
+        timeout-minutes: 5
 
   a11y-lighthouse:
     name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)
@@ -376,13 +468,20 @@ jobs:
       PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
       - uses: pnpm/action-setup@v4
+        timeout-minutes: 5
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
+        timeout-minutes: 5
       - run: pnpm install --frozen-lockfile
+        timeout-minutes: 5
       - run: pnpm db:migrate:deploy
+        timeout-minutes: 5
       - run: pnpm db:seed
+        timeout-minutes: 5
       - run: pnpm --filter @gap/api build
+        timeout-minutes: 5
       - name: Start API and wait for health
         run: |
           (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
@@ -391,7 +490,9 @@ jobs:
             sleep 2
           done
           echo "API did not become healthy"; cat /tmp/api.log; exit 1
+        timeout-minutes: 5
       - run: pnpm --filter @gap/web build
+        timeout-minutes: 5
       - name: Start web and wait
         run: |
           (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
@@ -400,7 +501,9 @@ jobs:
             sleep 2
           done
           echo "web did not start"; tail -50 /tmp/web.log; exit 1
+        timeout-minutes: 5
       - run: pnpm --filter @gap/ui build-storybook
+        timeout-minutes: 5
       - name: Serve Storybook static build
         run: |
           (cd packages/ui && python3 -m http.server 6006 -d storybook-static > /tmp/sb.log 2>&1 &)
@@ -409,9 +512,11 @@ jobs:
             sleep 1
           done
           echo "storybook did not serve"; exit 1
+        timeout-minutes: 5
       - name: axe on app pages (WCAG 2.2 AA tags)
         env: { AXE_JSON_OUT: docs/evidence/axe/axe-app.json }
         run: node apps/web/scripts/axe.mjs
+        timeout-minutes: 5
       - name: axe on every Storybook story (AR/RTL and EN stories included)
         env:
           {
@@ -420,25 +525,29 @@ jobs:
             BASE: http://localhost:6006,
           }
         run: node apps/web/scripts/axe.mjs
+        timeout-minutes: 5
       - name: Lighthouse CI (mobile, five runs per URL, median of 5, every run counted, thresholds in apps/web/lighthouse.config.json)
         run: node apps/web/scripts/lighthouse-ci.mjs
+        timeout-minutes: 15
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: axe-json
           path: docs/evidence/axe
           retention-days: 30
+        timeout-minutes: 5
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lighthouse-reports
           path: docs/evidence/lighthouse
           retention-days: 30
+        timeout-minutes: 5
 
   admin-e2e:
     name: Admin console e2e (Playwright) with axe and screenshots
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     services:
       postgres:
         image: postgres:16
@@ -458,14 +567,22 @@ jobs:
       SEED_TEST_PASSWORD: ci_only_synthetic_password_not_real
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
       - uses: pnpm/action-setup@v4
+        timeout-minutes: 5
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
+        timeout-minutes: 5
       - run: pnpm install --frozen-lockfile
+        timeout-minutes: 5
       - run: pnpm db:migrate:deploy
+        timeout-minutes: 5
       - run: pnpm db:seed
+        timeout-minutes: 5
       - run: node apps/api/scripts/seed-test-users.mjs
+        timeout-minutes: 5
       - run: pnpm --filter @gap/api build
+        timeout-minutes: 5
       - name: Start API and wait for health
         run: |
           (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
@@ -474,7 +591,9 @@ jobs:
             sleep 2
           done
           echo "API did not become healthy"; cat /tmp/api.log; exit 1
+        timeout-minutes: 5
       - run: pnpm --filter @gap/web build
+        timeout-minutes: 5
       - name: Start web and wait
         run: |
           (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
@@ -483,14 +602,18 @@ jobs:
             sleep 2
           done
           echo "web did not start"; tail -50 /tmp/web.log; exit 1
+        timeout-minutes: 5
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
+        timeout-minutes: 10
       - name: e2e Chromium (admin console, public pages, studio fallback/launch gate/leak, LOD policy, axe AR+EN)
         run: pnpm --filter @gap/web exec playwright test --project=chromium
+        timeout-minutes: 10
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.
       - name: e2e WebKit (the same specs, Safari engine)
         if: always()
         run: pnpm --filter @gap/web exec playwright test --project=webkit
+        timeout-minutes: 10
       # The studio mounts its viewer only after its launch control is pressed, so the
       # Lighthouse URL set never measures activation: the three.js chunk, the GLB and the
       # HDRI are all fetched after the click. This runs the 3D timing script against the
@@ -509,12 +632,14 @@ jobs:
         run: |
           node apps/web/scripts/measure-3d-ttfv-tti.mjs
           node -e "const d=require('/tmp/3d-activation.json'); console.log(JSON.stringify(d.summary,null,2))"
+        timeout-minutes: 25
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: 3d-activation-timing
           path: /tmp/3d-activation.json
           retention-days: 14
+        timeout-minutes: 5
       # The failure page and Playwright's own report only exist on the runner. Uploading
       # them is what makes the next WebKit failure diagnosable instead of a guess.
       - uses: actions/upload-artifact@v4
@@ -523,12 +648,14 @@ jobs:
           name: playwright-test-results
           path: apps/web/test-results
           retention-days: 14
+        timeout-minutes: 5
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: admin-screenshots
           path: docs/screenshots/s03/admin
           retention-days: 30
+        timeout-minutes: 5
 
   compose:
     name: docker compose (postgres 16 + redis healthy, connection test, migrations)
@@ -536,20 +663,30 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        timeout-minutes: 5
       - uses: pnpm/action-setup@v4
+        timeout-minutes: 5
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: pnpm }
+        timeout-minutes: 5
       - run: docker compose up -d --wait
+        timeout-minutes: 10
       - run: docker compose ps
+        timeout-minutes: 5
       - name: Connection test against compose PostgreSQL
         run: docker compose exec -T postgres psql -U gap -d gap_dev -c 'select version();'
+        timeout-minutes: 5
       - run: pnpm install --frozen-lockfile
+        timeout-minutes: 5
       - name: Run migrations against the compose database
         env:
           DATABASE_URL: postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev
         run: pnpm db:migrate:deploy
+        timeout-minutes: 5
       - name: Seed against the compose database
         env:
           DATABASE_URL: postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev
         run: pnpm db:seed
+        timeout-minutes: 5
       - run: docker compose down -v
+        timeout-minutes: 5

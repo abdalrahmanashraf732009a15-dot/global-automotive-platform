@@ -18,7 +18,7 @@
  * API and web running).
  */
 import { chromium } from '@playwright/test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
 const BASE = process.env.WEB_BASE ?? 'http://localhost:3000';
@@ -131,23 +131,127 @@ const percentile = (values, p) => {
   return sorted[Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length))];
 };
 
+/* The API's own request log, read for the count a browser cannot see.
+ *
+ * Only the time, the method, the url and the status are read, and no line is ever
+ * printed or written: the logger also serialises the authorization and cookie
+ * headers, so a raw line could carry a credential. A window is the only binding
+ * this process can make between a request and a navigation, so it is named as one;
+ * when the log is missing or a time cannot be read, the answer is "not measured"
+ * rather than a zero that would look like a measurement. */
+const API_LOG = process.env.API_LOG ?? '/tmp/api.log';
+const COUNTED_URLS = ['/api/v1/vehicles', '/api/v1/catalogue/facets'];
+
+function apiLogEntries() {
+  let text;
+  try {
+    text = readFileSync(API_LOG, 'utf8');
+  } catch {
+    return null;
+  }
+  const entries = [];
+  for (const line of text.split('\n')) {
+    if (!line.startsWith('{')) continue;
+    let row;
+    try {
+      row = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    const raw = typeof row.time === 'number' ? row.time : Date.parse(String(row.time ?? ''));
+    if (!Number.isFinite(raw)) return null;
+    const url = typeof row.req?.url === 'string' ? row.req.url : row.url;
+    entries.push({
+      time: raw,
+      url: typeof url === 'string' ? url : '',
+      method: row.req?.method ?? row.method ?? '',
+      status: row.res?.statusCode ?? row.statusCode ?? null,
+    });
+  }
+  return entries;
+}
+
+function requestsInWindow(from, to) {
+  const entries = apiLogEntries();
+  if (!entries) return 'not measured';
+  return entries.filter(
+    (entry) => entry.time >= from && entry.time <= to && COUNTED_URLS.includes(entry.url),
+  ).length;
+}
+
+/** The page's HTML as the server answers it, with no browser in the way: a render
+ *  time of its own, separate from the browser's wall time. */
+async function serverHtml(locale) {
+  const times = [];
+  for (let index = 0; index < 3; index += 1) {
+    const started = Date.now();
+    const response = await fetch(`${BASE}/${locale}/cars`);
+    await response.text();
+    times.push(Date.now() - started);
+    if (!response.ok) note(`${locale} cars answered ${response.status} on the server read`);
+  }
+  return { samples: 3, p50_ms: percentile(times, 50), p95_ms: percentile(times, 95) };
+}
+
+/* The count line, two ways: as the page actually renders it for the counts this
+ * catalogue can reach, and computed for the five counts the reviewer named. The
+ * computed ones are Intl's own plural rules with the same locale, not the app's
+ * formatter, and the manifest keeps the two apart. */
+const PLURAL_COUNTS = [0, 1, 2, 3, 11];
+const LRI = '\u2066';
+const PDI = '\u2069';
+
+function computedCount(locale, count) {
+  const number = new Intl.NumberFormat(locale).format(count);
+  if (locale === 'en') return count === 1 ? `${number} car` : `${number} cars`;
+  switch (new Intl.PluralRules(locale).select(count)) {
+    case 'zero':
+      return 'لا سيارات';
+    case 'one':
+      return 'سيارة واحدة';
+    case 'two':
+      return 'سيارتان';
+    case 'few':
+      return `${LRI}${number}${PDI} سيارات`;
+    case 'many':
+      return `${LRI}${number}${PDI} سيارة`;
+    default:
+      return `${LRI}${number}${PDI} سيارة`;
+  }
+}
+
+async function renderedCount(pathname) {
+  await page.goto(`${BASE}${pathname}`, { waitUntil: 'networkidle' });
+  const line = page.locator('.cat-showing');
+  if ((await line.count()) === 0) return null;
+  return (await line.first().innerText()).replace(/\s+/g, ' ').trim();
+}
+
 async function render(locale) {
   const durations = [];
   const counts = [];
+  const windows = [];
   for (let index = 0; index < SAMPLES; index += 1) {
     apiRequests = 0;
     const started = Date.now();
     const response = await page.goto(`${BASE}/${locale}/cars`, { waitUntil: 'networkidle' });
-    durations.push(Date.now() - started);
+    const ended = Date.now();
+    durations.push(ended - started);
     counts.push(apiRequests);
+    windows.push([started, ended]);
     if (!response || response.status() !== 200)
       note(`${locale} cars answered ${response?.status()}`);
   }
+  /* Two numbers, kept apart: what the browser asked for, and what the API's own log
+     recorded inside each navigation's window. */
+  const fromLog = windows.map(([from, to]) => requestsInWindow(from, to));
   return {
     samples: SAMPLES,
     p50_ms: percentile(durations, 50),
     p95_ms: percentile(durations, 95),
     api_requests_per_render: counts,
+    api_requests_from_log: fromLog,
+    api_requests_attribution: fromLog.includes('not measured') ? 'not measured' : 'time-window',
   };
 }
 
@@ -181,6 +285,7 @@ const facetsBytes = (await facets.text()).length;
 if (!facets.ok) note(`the facets answer was ${facets.status}`);
 
 const measurements = { en: await render('en'), ar: await render('ar') };
+const serverHtmlMs = { en: await serverHtml('en'), ar: await serverHtml('ar') };
 
 /* The page's states, each with the URL a visitor opens and the API query that
  * state produces. */
@@ -267,6 +372,62 @@ try {
   note(`the recovery comparison failed: ${error.message}`);
 }
 
+/* The count line: what the page renders, and what the formatter should produce for
+ * the five counts the reviewer named. The rendered side is only the counts this
+ * catalogue can reach (0, 1 and the whole catalogue), and the manifest says which
+ * is which. */
+const plural = { rendered: {}, computed: {} };
+for (const locale of ['en', 'ar']) {
+  plural.computed[locale] = Object.fromEntries(
+    PLURAL_COUNTS.map((count) => [count, computedCount(locale, count)]),
+  );
+  plural.rendered[locale] = {
+    0: await renderedCount(`/${locale}/cars?q=zzzz-no-such-car`),
+    1: await renderedCount(`/${locale}/cars?make=bmw`),
+    25: await renderedCount(`/${locale}/cars?page=2`),
+  };
+}
+record({ case: 'count line', rendered: plural.rendered, computed: plural.computed });
+
+/* A link written before the options were folded: the page must answer it, keep the
+ * address as it was written, and show the option as the chosen one. */
+const FUEL_LEGACY = '/en/cars?fuelAny=Petrol';
+const fuelLegacy = { case: 'legacy fuel link', page_url: `${BASE}${FUEL_LEGACY}` };
+try {
+  await page.goto(`${BASE}${FUEL_LEGACY}`, { waitUntil: 'networkidle' });
+  fuelLegacy.landed_url = page.url();
+  fuelLegacy.url_unchanged = page.url() === `${BASE}${FUEL_LEGACY}`;
+  const query = 'fuelAny=Petrol&take=6&skip=0&sort=make&stableOrder=true';
+  const fromApi = await apiIds(query);
+  const onPage = await page
+    .locator('ul.vehgrid > li.vehcard h2 a')
+    .evaluateAll((links) =>
+      links.map((link) => (link.getAttribute('href') ?? '').split('/').pop()),
+    );
+  fuelLegacy.api_url = `${base}/vehicles?${query}`;
+  fuelLegacy.api_count = fromApi.ids.length;
+  fuelLegacy.page_count = onPage.length;
+  fuelLegacy.api_first5 = fromApi.ids.slice(0, 5);
+  fuelLegacy.page_first5 = onPage.slice(0, 5);
+  fuelLegacy.identical =
+    fromApi.ids.length === onPage.length && fromApi.ids.every((id, index) => id === onPage[index]);
+  const chip = page.getByRole('link', { name: 'petrol', exact: true });
+  fuelLegacy.chip_count = await chip.count();
+  fuelLegacy.chip_selected =
+    fuelLegacy.chip_count > 0
+      ? ((await chip.first().getAttribute('class')) ?? '').split(/\s+/).includes('on')
+      : null;
+  record(fuelLegacy);
+  if (!fuelLegacy.url_unchanged)
+    note(`the fuel link changed the address it was asked for: ${fuelLegacy.landed_url}`);
+  if (!fuelLegacy.identical)
+    note('the ids for the legacy fuel link are not the ids the API returned');
+  if (fuelLegacy.chip_selected !== true)
+    note('the chosen fuel option is not shown as chosen on the legacy link');
+} catch (error) {
+  note(`the legacy fuel link check failed: ${error.message}`);
+}
+
 const images = [
   await shoot('en-page2', '/en/cars?page=2'),
   await shoot('ar-page2', '/ar/cars?page=2'),
@@ -290,6 +451,9 @@ const manifest = {
   urls: images.map((image) => image.url),
   sample: { navigations_per_locale: SAMPLES, viewport: VIEWPORT, page_size: PAGE_SIZE },
   measurements,
+  server_html_ms: serverHtmlMs,
+  plural_samples: plural,
+  fuel_legacy_link: fuelLegacy,
   facets_bytes: facetsBytes,
   exact_id_tests: exact,
   recovery,

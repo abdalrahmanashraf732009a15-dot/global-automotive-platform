@@ -15,8 +15,13 @@ interface FacetRow {
  *
  *  The joins are the list endpoint's own (`BASE_FROM` in vehicles.service), so a
  *  brand or a body style that no configuration carries never appears here: the
- *  answer is the set the catalogue can actually answer with. `DISTINCT` is on the
- *  stored text, never on a folded copy of it. */
+ *  answer is the set the catalogue can actually answer with.
+ *
+ *  A body style, a fuel and a transmission are offered once each, in lowercase:
+ *  the list endpoint compares them case-insensitively (`lower(...) = ANY(...)`), so
+ *  "Petrol" and "petrol" are one choice on the page and not two. Only case is
+ *  folded. Nothing is trimmed, translated or merged, and two different spellings
+ *  stay two values: "petrol" and "petrol (gasoline)" are still two options. */
 @Injectable()
 export class CatalogueService {
   constructor(private readonly db: Db) {}
@@ -46,14 +51,14 @@ export class CatalogueService {
       SELECT 'year', model_year::text, NULL, NULL, NULL
       FROM catalogue WHERE model_year IS NOT NULL GROUP BY model_year
       UNION ALL
-      SELECT 'body', body_style, NULL, NULL, NULL
-      FROM catalogue WHERE body_style IS NOT NULL GROUP BY body_style
+      SELECT 'body', lower(body_style), NULL, NULL, NULL
+      FROM catalogue WHERE body_style IS NOT NULL GROUP BY lower(body_style)
       UNION ALL
-      SELECT 'fuel', fuel_type, NULL, NULL, NULL
-      FROM catalogue WHERE fuel_type IS NOT NULL GROUP BY fuel_type
+      SELECT 'fuel', lower(fuel_type), NULL, NULL, NULL
+      FROM catalogue WHERE fuel_type IS NOT NULL GROUP BY lower(fuel_type)
       UNION ALL
-      SELECT 'transmission', trans_type, NULL, NULL, NULL
-      FROM catalogue WHERE trans_type IS NOT NULL GROUP BY trans_type
+      SELECT 'transmission', lower(trans_type), NULL, NULL, NULL
+      FROM catalogue WHERE trans_type IS NOT NULL GROUP BY lower(trans_type)
       ORDER BY 1, 2`);
 
     const answer: CatalogueFacets = {

@@ -30,6 +30,18 @@ export type { CatalogueItem };
 
 export type CompletenessMap = Record<string, { filled: number; total: number }>;
 
+/** The count line's form per plural category. Each form is its own message key, so
+ *  the message files stay plain text; Intl.PluralRules picks the category for the
+ *  locale, which is why Arabic has zero, one and two and English does not. */
+const COUNT_FORM = {
+  zero: 'countZero',
+  one: 'countOne',
+  two: 'countTwo',
+  few: 'countFew',
+  many: 'countMany',
+  other: 'count',
+} as const;
+
 type Props = {
   locale: string;
   items: CatalogueItem[];
@@ -110,9 +122,33 @@ export function CarsBrowser({
   /* The search keeps every filter it is not changing, and drops the page: the
      result set it produced no longer exists. */
   const searchParams = toCatalogueParams({ ...filters, q: '', page: 1 });
+  /* The count line, in the form this locale uses for this number: Arabic says
+     "لا سيارات", "سيارة واحدة" and "سيارتان" without a numeral, English always
+     shows it. Each form is a message of its own, so nothing here is text. */
+  const countForm = COUNT_FORM[new Intl.PluralRules(locale).select(total)];
+  const countLine =
+    countForm === 'countZero'
+      ? t('countZero')
+      : countForm === 'countOne'
+        ? t('countOne')
+        : countForm === 'countTwo'
+          ? t('countTwo')
+          : countForm === 'countFew'
+            ? t('countFew', { count: total })
+            : countForm === 'countMany'
+              ? t('countMany', { count: total })
+              : t('count', { count: total });
+
   const go = (next: CatalogueFilters) => router.push(catalogueHref(locale, next));
+  /* A value in the URL is whatever the visitor wrote; the option the page offers is
+     the folded one (the facets answer is lowercase). The comparison folds case, so
+     an old link still shows its choice as chosen, and a click removes it instead of
+     adding a second spelling. The URL itself is never rewritten: only this
+     comparison folds. */
+  const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+  const chosen = (values: string[], value: string) => values.some((item) => same(item, value));
   const toggle = (values: string[], value: string): string[] =>
-    values.includes(value) ? values.filter((item) => item !== value) : [...values, value];
+    chosen(values, value) ? values.filter((item) => !same(item, value)) : [...values, value];
   const asked = hasActiveFilters(filters) || unresolvedMake;
 
   return (
@@ -136,7 +172,7 @@ export function CarsBrowser({
           </button>
         </form>
         <div className="cat-top-right">
-          <p className="cat-showing">{t('count', { count: total })}</p>
+          <p className="cat-showing">{countLine}</p>
           <label className="cat-sort">
             <span>{ui('sortLabel')}</span>
             <select
@@ -213,7 +249,7 @@ export function CarsBrowser({
               {BODY_CHIP_KEYS.map((key) => (
                 <li key={key}>
                   <Link
-                    className={filters.bodyLike.includes(key) ? 'on' : ''}
+                    className={chosen(filters.bodyLike, key) ? 'on' : ''}
                     href={catalogueHref(
                       locale,
                       withFilter(filters, { bodyLike: toggle(filters.bodyLike, key) }),
@@ -264,7 +300,7 @@ export function CarsBrowser({
               {facets.fuels.map((fuel) => (
                 <li key={fuel}>
                   <Link
-                    className={filters.fuelAny.includes(fuel) ? 'on' : ''}
+                    className={chosen(filters.fuelAny, fuel) ? 'on' : ''}
                     href={catalogueHref(
                       locale,
                       withFilter(filters, { fuelAny: toggle(filters.fuelAny, fuel) }),
@@ -284,7 +320,7 @@ export function CarsBrowser({
               {gearboxes.map((gear) => (
                 <li key={gear}>
                   <Link
-                    className={filters.transmissionAny.includes(gear) ? 'on' : ''}
+                    className={chosen(filters.transmissionAny, gear) ? 'on' : ''}
                     href={catalogueHref(
                       locale,
                       withFilter(filters, {

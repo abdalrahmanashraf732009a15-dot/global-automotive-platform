@@ -227,8 +227,7 @@ export const BANS = [
     action: 'حذف',
     object: 'شارة PLACEHOLDER عن بديل عام',
     context: 'دائمًا',
-    prohibition:
-      'لا تُحذف شارة PLACEHOLDER عن صورة بديل عام، ولا يُعرض البديل كأنه الصورة الحقيقية.',
+    prohibition: 'لا تُحذف شارة PLACEHOLDER عن صورة بديل عام، ولا يُعرض البديل كأنه الصورة الحقيقية.',
     source: 'META-010 §1 BAN-013',
     exception: 'لا استثناء',
     exception_authorizer: 'لا أحد',
@@ -822,9 +821,7 @@ export function renderMd(model) {
   L.push('# مصفوفة المحظورات — META-010 §1');
   L.push('');
   L.push('> ملف للقراءة. نظيره للقياس الآلي: `docs/governance/prohibited-actions-matrix.json`.');
-  L.push(
-    '> المصدر الواحد للملفين: `scripts/governance/build-matrix.mjs`. لا يُحرَّر أي صف يدويًا.',
-  );
+  L.push('> المصدر الواحد للملفين: `scripts/governance/build-matrix.mjs`. لا يُحرَّر أي صف يدويًا.');
   L.push('> الصف الواحد = فعل محظور واحد، لفاعل واحد، على موضوع واحد، في سياق واحد.');
   L.push('');
   L.push('## الأعمدة');

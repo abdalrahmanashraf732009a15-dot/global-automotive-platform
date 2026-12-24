@@ -109,11 +109,6 @@ const all = (value: string | string[] | undefined): string[] =>
 const text = (value: string | string[] | undefined, max: number): string =>
   first(value).trim().slice(0, max);
 
-const slug = (value: string | string[] | undefined): string => {
-  const candidate = text(value, 64);
-  return SLUG.test(candidate) ? candidate : '';
-};
-
 const year = (value: string | string[] | undefined): string => {
   const candidate = text(value, 4);
   return YEAR.test(candidate) ? candidate : '';

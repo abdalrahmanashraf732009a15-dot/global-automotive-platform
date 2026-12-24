@@ -64,7 +64,11 @@ const fail = (msg) => {
 };
 
 let before = null;
-for (const f of files) {
+// Stop at NEW. This harness compares the schema before 0006 with the schema after
+// it, so a later migration's changes (0007's nullability, 0008's uniqueness rule)
+// must not be in the snapshot: applying the whole chain made the diff read those
+// as if 0006 had added them.
+for (const f of files.filter((name) => name <= NEW)) {
   const { up } = split(readFileSync(join(MIGRATIONS, f), 'utf8'));
   try {
     await db.exec(up);

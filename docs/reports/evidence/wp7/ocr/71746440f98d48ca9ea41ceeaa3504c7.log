@@ -1,0 +1,11 @@
+image: 71746440f98d48ca9ea41ceeaa3504c7
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'r.\\\n\nMoe\n\n.\n\nh\n\nSE\n\nmd\n\nee'
+attempt region=full scale=1.00 psm=6 -> '7 A\n| A a / i\n(\n. S = _ - — y\nen'
+attempt region=bottom-band scale=1.00 psm=11 -> '.\n\nh\n\n—\n\nmd'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ': Sa = -\nEs'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'is'
+joined ocr text: 'r.\\\n\nMoe\n\n.\n\nh\n\nSE\n\nmd\n\nee 7 A\n| A a / i\n(\n. S = _ - — y\nen .\n\nh\n\n—\n\nmd : Sa = -\nEs is'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 30.78 of 255

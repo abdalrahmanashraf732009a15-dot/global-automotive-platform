@@ -1,0 +1,11 @@
+image: d8b24fd4586041ddad77d93b2ff7f6f5
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'ee\n\nene\n\n—____\n\neZ\n\nSes\n\na\n\nre\n\n~ op\n\n¥\n\nmm ©\n\nie\n\né\n\nSe\n\nq\n\n<F\n\nSs\n\n2\n\n\\ ’\n\n“\n\n“er'
+attempt region=full scale=1.00 psm=6 -> '~ %\n—~ EAH SN\n= Tie |\n[a “\na.\nPm\ni mea\nye\n— f\nSee So __ fl SR\n— en ee\n~ - ra\n— : et\nSa cr JAP , e\\\nae €\n—_— / ‘ ?\nSa ee 7A de ya\n= = - me ire ¢\na Pee fe\n——— jy ~ ‘ Cy >\noe & y\n~ A\noy irift\nae'
+attempt region=bottom-band scale=1.00 psm=11 -> '‘s\n\n- &\n\nee —\n\nWw'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'me ~~\n~s\n6 <a\n~.\n— Pa\nely\nSa\n~\n. a Ad'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '\\.'
+joined ocr text: 'ee\n\nene\n\n—____\n\neZ\n\nSes\n\na\n\nre\n\n~ op\n\n¥\n\nmm ©\n\nie\n\né\n\nSe\n\nq\n\n<F\n\nSs\n\n2\n\n\\ ’\n\n“\n\n“er ~ %\n—~ EAH SN\n= Tie |\n[a “\na.\nPm\ni mea\nye\n— f\nSee So __ fl SR\n— en ee\n~ - ra\n— : et\nSa cr JAP , e\\\nae €\n—_— / ‘ ?\nSa ee 7A de ya\n= = - me ire ¢\na Pee fe\n——— jy ~ ‘ Cy >\noe & y\n~ A\noy irift\nae ‘s\n\n- &\n\nee —\n\nWw me ~~\n~s\n6 <a\n~.\n— Pa\nely\nSa\n~\n. a Ad \\.'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

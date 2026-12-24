@@ -1,0 +1,11 @@
+image: 990251906d7d433bafda2f307ba9c788
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'aL\n\n4.\n\n©\n\nea\n\n}'
+attempt region=full scale=1.00 psm=6 -> "a ~\n4.\né 3\n= a ; as é' A"
+attempt region=bottom-band scale=1.00 psm=11 -> '——e— |"'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '— \\'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'be'
+joined ocr text: 'aL\n\n4.\n\n©\n\nea\n\n} a ~\n4.\né 3\n= a ; as é\' A ——e— |" — \\ be'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

@@ -84,6 +84,7 @@ export const ModalStory = () => {
 export const NavbarStory = () => (
   <Navbar
     brand="المنصة"
+    navLabel="Main navigation"
     links={[
       { href: '#', label: 'الرئيسية' },
       { href: '#', label: 'Home' },

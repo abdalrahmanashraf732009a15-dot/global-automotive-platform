@@ -4,6 +4,7 @@ import pg from 'pg';
 import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
 import { seed } from './seed.js';
+import { readRegistry } from './image-registry.js';
 
 const db = await createScratchDb('gap_seed');
 
@@ -52,19 +53,78 @@ try {
   );
   checks.push(['every vehicle has an https source', nosrc[0].n === 0]);
   const unver = await q(
-    `SELECT count(*)::int n FROM vehicle_configurations WHERE verification_status <> 'verified'`,
+    `SELECT count(*)::int n FROM vehicle_configurations WHERE verification_status <> 'unverified'`,
   );
-  checks.push(['every vehicle is marked verified', unver[0].n === 0]);
+  checks.push(['every vehicle is unverified until a check is recorded', unver[0].n === 0]);
   const lvl = await q(
     'SELECT count(*)::int n FROM vehicle_configurations WHERE content_level <> 1',
   );
   checks.push(['all content levels are 1 (no licensed media exists yet)', lvl[0].n === 0]);
+  /* Order 027: the seed writes one `media_assets` row per asset record in the
+     display registry, so the pictures' state lives in the database. It still
+     writes no vehicle image, 3D model or 3D asset: the catalogue ships no
+     licensed photograph, and a seed that wrote one would publish it. */
   const media = await q(
-    `SELECT (SELECT count(*) FROM media_assets)::int + (SELECT count(*) FROM vehicle_images)::int + (SELECT count(*) FROM vehicle_3d_models)::int + (SELECT count(*) FROM assets_3d)::int AS n`,
+    `SELECT (SELECT count(*) FROM media_assets)::int AS assets,
+            (SELECT count(*) FROM vehicle_images)::int AS images,
+            (SELECT count(*) FROM vehicle_3d_models)::int AS models,
+            (SELECT count(*) FROM assets_3d)::int AS assets3d`,
   );
-  checks.push(['no media, image or 3D rows exist', media[0].n === 0]);
+  checks.push([
+    `the seed writes one picture row per asset record (${media[0].assets} = ${readRegistry().assets.length})`,
+    media[0].assets === readRegistry().assets.length,
+  ]);
+  checks.push([
+    'no vehicle image, 3D model or 3D asset rows exist',
+    media[0].images === 0 && media[0].models === 0 && media[0].assets3d === 0,
+  ]);
   const viol = await q('SELECT count(*)::int n FROM v_content_level_violations');
   checks.push(['v_content_level_violations is empty', viol[0].n === 0]);
+
+  /* WP17 (0015): the ten companies of scripts/company/company-registry.ts, and
+     every message docs/reports/contact-log.json records - the eleven that went out
+     on 2026-12-08 and the one reply - are in the database. A company with no touch
+     would be a row the outreach record does not reach, and the requirement is that
+     the ten are connected to it. No follow-up is seeded: no one has decided how
+     long to wait, so the queue is empty because it is empty. */
+  const outreach = await q(
+    `SELECT (SELECT count(*) FROM companies)::int AS companies,
+            (SELECT count(*) FROM company_outreach WHERE kind = 'touch')::int AS touches,
+            (SELECT count(*) FROM company_outreach WHERE kind = 'follow_up')::int AS follow_ups,
+            (SELECT count(*) FROM companies c
+              WHERE NOT EXISTS (SELECT 1 FROM company_outreach o WHERE o.company_id = c.id))::int
+              AS without_outreach`,
+  );
+  checks.push([
+    `ten companies are seeded (got ${outreach[0].companies})`,
+    outreach[0].companies === 10,
+  ]);
+  checks.push([
+    `every company is connected to the outreach record (${outreach[0].without_outreach} without a touch)`,
+    outreach[0].without_outreach === 0,
+  ]);
+  checks.push([
+    `twelve touches: the eleven messages and the one reply (got ${outreach[0].touches})`,
+    outreach[0].touches === 12,
+  ]);
+  checks.push([
+    `no follow-up is seeded, because no one has decided the wait (got ${outreach[0].follow_ups})`,
+    outreach[0].follow_ups === 0,
+  ]);
+  const mercedes = await q(
+    `SELECT data_rights, image_rights, model_3d_rights, outreach_status FROM companies WHERE id = 'mercedes-benz'`,
+  );
+  checks.push([
+    'Mercedes-Benz keeps its descriptive data and its refused images, as the 2026-12-09 answer decided',
+    mercedes[0]?.data_rights === 'allowed' &&
+      mercedes[0]?.image_rights === 'rejected' &&
+      mercedes[0]?.model_3d_rights === 'rejected' &&
+      mercedes[0]?.outreach_status === 'rejected',
+  ]);
+  checks.push([
+    'the seed CLI reports the companies it wrote',
+    /seeded companies: 10/.test(cliOut) && /recorded outreach touches: 12/.test(cliOut),
+  ]);
 
   // 3. provenance beyond the configuration row
   const deepSrc = await q(
@@ -90,6 +150,14 @@ try {
   checks.push([
     `re-running the seed adds nothing (${again.vehicles}, ${vc2[0].n})`,
     vc2[0].n === 5,
+  ]);
+  const outreachAgain = await q(
+    `SELECT (SELECT count(*) FROM companies)::int AS companies,
+            (SELECT count(*) FROM company_outreach)::int AS rows`,
+  );
+  checks.push([
+    `re-running the seed adds no company and no touch (${outreachAgain[0].companies}, ${outreachAgain[0].rows})`,
+    outreachAgain[0].companies === 10 && outreachAgain[0].rows === 12,
   ]);
 
   // 5. documented behaviour, so it cannot change silently: the seed does not repair a gap.

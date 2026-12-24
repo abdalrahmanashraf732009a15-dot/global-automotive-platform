@@ -1,0 +1,1752 @@
+{
+  "generated_at": "2026-12-16T21:23:55.648Z",
+  "queries": ["car", "sedan", "suv", "sports car", "coupe"],
+  "licences": ["cc0", "by"],
+  "rejected": [
+    {
+      "uid": "8aa8a57a42c242b7b54d6ff675ee474c",
+      "title": "Mercedes Benz GT Coupe AMG",
+      "source_url": "https://sketchfab.com/3d-models/none-8aa8a57a42c242b7b54d6ff675ee474c",
+      "license_type": "CC-BY-4.0",
+      "license_url": null,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "licence",
+          "detail": "no licence URL on the record"
+        },
+        {
+          "code": "brand",
+          "detail": "blocked brand \"mercedes\" in title"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 17 is below 70"
+        },
+        {
+          "code": "unverified-file",
+          "detail": "the file was not downloaded, so nothing could be checked in it"
+        }
+      ],
+      "score": 17
+    },
+    {
+      "uid": "5708f2acc5ef40839b6eb50970e1c173",
+      "title": "2018 Mercedes C-Coupé DTM",
+      "source_url": "https://sketchfab.com/3d-models/none-5708f2acc5ef40839b6eb50970e1c173",
+      "license_type": "CC-BY-4.0",
+      "license_url": null,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "licence",
+          "detail": "no licence URL on the record"
+        },
+        {
+          "code": "brand",
+          "detail": "blocked brand \"mercedes\" in title"
+        },
+        {
+          "code": "score",
+          "detail": "score 18 is below 70"
+        },
+        {
+          "code": "unverified-file",
+          "detail": "the file was not downloaded, so nothing could be checked in it"
+        }
+      ],
+      "score": 18
+    },
+    {
+      "uid": "ac4667c76f4e4e6c813ff3e72bc07ff8",
+      "title": "Mercedes-AMG GLE 63 Coupe 2022",
+      "source_url": "https://sketchfab.com/3d-models/none-ac4667c76f4e4e6c813ff3e72bc07ff8",
+      "license_type": "CC-BY-4.0",
+      "license_url": null,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "licence",
+          "detail": "no licence URL on the record"
+        },
+        {
+          "code": "brand",
+          "detail": "blocked brand \"mercedes\" in title"
+        },
+        {
+          "code": "score",
+          "detail": "score 20 is below 70"
+        },
+        {
+          "code": "unverified-file",
+          "detail": "the file was not downloaded, so nothing could be checked in it"
+        }
+      ],
+      "score": 20
+    },
+    {
+      "uid": "1b79ffa597de49d188537b3f40aa8b50",
+      "title": "Mercedes-Benz s63 Coupe Brabus 800",
+      "source_url": "https://sketchfab.com/3d-models/none-1b79ffa597de49d188537b3f40aa8b50",
+      "license_type": "CC-BY-4.0",
+      "license_url": null,
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "licence",
+          "detail": "no licence URL on the record"
+        },
+        {
+          "code": "brand",
+          "detail": "blocked brand \"mercedes\" in title"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 18 is below 70"
+        },
+        {
+          "code": "unverified-file",
+          "detail": "the file was not downloaded, so nothing could be checked in it"
+        }
+      ],
+      "score": 18
+    },
+    {
+      "id": "sketchfab:20f9af9b8a404d5cb022ac6fe87f21f5",
+      "provider": "sketchfab",
+      "uid": "20f9af9b8a404d5cb022ac6fe87f21f5",
+      "title": "Generic passenger car pack",
+      "author": "Comrade1280",
+      "author_url": "https://sketchfab.com/comrade1280",
+      "source_url": "https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Generic passenger car pack\" (https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5) by Comrade1280, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "cars",
+        "set",
+        "urban",
+        "generic",
+        "pack",
+        "props",
+        "civilian",
+        "render",
+        "unity",
+        "low-poly",
+        "asset",
+        "vehicle"
+      ],
+      "score": 71,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 10
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 11761956,
+        "sha256": "a2d5667f3a1d47fa0dbb84cf2cf76b8aeee6a69f7fff209af09973c625f9be6e",
+        "triangles": 69312,
+        "meshes": 75,
+        "materials": 41,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:47.674Z"
+    },
+    {
+      "id": "sketchfab:hliAt7xc6YU2XjXh5G4lzmQwFmR",
+      "provider": "sketchfab",
+      "uid": "hliAt7xc6YU2XjXh5G4lzmQwFmR",
+      "title": "Future Car",
+      "author": "3DHaupt",
+      "author_url": "https://sketchfab.com/dennish2010",
+      "source_url": "https://sketchfab.com/3d-models/future-car-hliAt7xc6YU2XjXh5G4lzmQwFmR",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Future Car\" (https://sketchfab.com/3d-models/future-car-hliAt7xc6YU2XjXh5G4lzmQwFmR) by 3DHaupt, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "future",
+        "garage",
+        "cyberpunk",
+        "service",
+        "staffpicks",
+        "Blender-3D",
+        "Refraction",
+        "downloadable",
+        "pitstop",
+        "concept-car",
+        "repairing",
+        "3dhaupt"
+      ],
+      "score": 71,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 10
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 11723556,
+        "sha256": "9278e4743f385c4cbccbd86d8aa6f7bca339645a8abc1771af4b8047829833b9",
+        "triangles": 130636,
+        "meshes": 6,
+        "materials": 4,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:47.861Z"
+    },
+    {
+      "id": "sketchfab:b7b32eaca80d460c9338197e2c9d1408",
+      "provider": "sketchfab",
+      "uid": "b7b32eaca80d460c9338197e2c9d1408",
+      "title": "Car Scene",
+      "author": "toivo",
+      "author_url": "https://sketchfab.com/toivo",
+      "source_url": "https://sketchfab.com/3d-models/car-scene-b7b32eaca80d460c9338197e2c9d1408",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Car Scene\" (https://sketchfab.com/3d-models/car-scene-b7b32eaca80d460c9338197e2c9d1408) by toivo, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": ["retro", "unity3d", "car"],
+      "score": 81,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "watermark",
+          "detail": "names suggesting a mark: logo_01, logo_01_body_0"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 19461760,
+        "sha256": "9227a7d4a2c3a0322fcefb4304deb18f9a5b2f05accb6bfbbd0283cea7f5e4d2",
+        "triangles": 56422,
+        "meshes": 47,
+        "materials": 13,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": [
+          "door_left_interior_0",
+          "interior_01",
+          "interior_01_interior_0",
+          "interior_01_chrome_0",
+          "interior_00",
+          "interior_00_interior_0",
+          "interior_00_chrome_0",
+          "door_right_interior_0"
+        ],
+        "watermark_hints": ["logo_01", "logo_01_body_0"]
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:48.079Z"
+    },
+    {
+      "id": "sketchfab:78f76d386a4341b0b71745bdc50fd5ab",
+      "provider": "sketchfab",
+      "uid": "78f76d386a4341b0b71745bdc50fd5ab",
+      "title": "Oldsmobile Cutlass Supreme Sedan '71",
+      "author": "Barbo",
+      "author_url": "https://sketchfab.com/barbo-autos",
+      "source_url": "https://sketchfab.com/3d-models/oldsmobile-cutlass-supreme-sedan-71-78f76d386a4341b0b71745bdc50fd5ab",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Oldsmobile Cutlass Supreme Sedan '71\" (https://sketchfab.com/3d-models/oldsmobile-cutlass-supreme-sedan-71-78f76d386a4341b0b71745bdc50fd5ab) by Barbo, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": 1971,
+      "tags": [
+        "sedan",
+        "cutlass",
+        "1971",
+        "mid-poly",
+        "1970s",
+        "Blender-3D",
+        "game-asset",
+        "oldsmobile",
+        "1972",
+        "muscle-car",
+        "game",
+        "photoshop"
+      ],
+      "score": 64,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 15,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "score",
+          "detail": "score 64 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 12690580,
+        "sha256": "0b26fda76de7a575177e8a1655c5eb908aaca95886693f88e7e0b25ae0468a16",
+        "triangles": 70258,
+        "meshes": 24,
+        "materials": 9,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unlinked",
+        "reason": "model year 1971; no catalogue row to match it against yet"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:48.266Z"
+    },
+    {
+      "id": "sketchfab:44de9112ce564d35be97a06c302a2fe3",
+      "provider": "sketchfab",
+      "uid": "44de9112ce564d35be97a06c302a2fe3",
+      "title": "Flying Trabant (Final Takeoff)",
+      "author": "CG Boost",
+      "author_url": "https://sketchfab.com/zreinhardt",
+      "source_url": "https://sketchfab.com/3d-models/flying-trabant-final-takeoff-44de9112ce564d35be97a06c302a2fe3",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Flying Trabant (Final Takeoff)\" (https://sketchfab.com/3d-models/flying-trabant-final-takeoff-44de9112ce564d35be97a06c302a2fe3) by CG Boost, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": ["b3d", "trabant", "old", "blender", "car"],
+      "score": 45,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 4,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "mesh",
+          "detail": "572547 triangles is above the real-time ceiling"
+        },
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 45 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 29575924,
+        "sha256": "5abd51b7f2e8e8ed3b49d1317b14e72fab9d352537507d0b54900a2282aed671",
+        "triangles": 572547,
+        "meshes": 11,
+        "materials": 4,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:48.450Z"
+    },
+    {
+      "id": "sketchfab:5eda363ec26d4d1d86f39e7c1b0fdbb6",
+      "provider": "sketchfab",
+      "uid": "5eda363ec26d4d1d86f39e7c1b0fdbb6",
+      "title": "Futuristic cable car",
+      "author": "Nazareno_rojas",
+      "author_url": "https://sketchfab.com/Nazareno_rojas",
+      "source_url": "https://sketchfab.com/3d-models/futuristic-cable-car-5eda363ec26d4d1d86f39e7c1b0fdbb6",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Futuristic cable car\" (https://sketchfab.com/3d-models/futuristic-cable-car-5eda363ec26d4d1d86f39e7c1b0fdbb6) by Nazareno_rojas, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "mechanic",
+        "train",
+        "transport",
+        "cyberpunk",
+        "cablecar",
+        "old",
+        "dieselpunk",
+        "deteriorated",
+        "substancepainter",
+        "substance",
+        "maya",
+        "3d"
+      ],
+      "score": 61,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 61 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 20679192,
+        "sha256": "0bc8bdbf5fe19fafabaa608b950f629fd15b1158e2784a86a6992390e77c82a1",
+        "triangles": 171006,
+        "meshes": 380,
+        "materials": 5,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:48.663Z"
+    },
+    {
+      "id": "sketchfab:0b4cd62e8620486f9b62c32d87d3ed0e",
+      "provider": "sketchfab",
+      "uid": "0b4cd62e8620486f9b62c32d87d3ed0e",
+      "title": "Vintage Racing Car",
+      "author": "SpatialNeglect",
+      "author_url": "https://sketchfab.com/jeandiz",
+      "source_url": "https://sketchfab.com/3d-models/vintage-racing-car-0b4cd62e8620486f9b62c32d87d3ed0e",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Vintage Racing Car\" (https://sketchfab.com/3d-models/vintage-racing-car-0b4cd62e8620486f9b62c32d87d3ed0e) by SpatialNeglect, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "vintage",
+        "retro",
+        "automotive",
+        "4k",
+        "old",
+        "engine",
+        "game",
+        "blender",
+        "vehicle",
+        "pbr",
+        "racing",
+        "car"
+      ],
+      "score": 71,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 10
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 20927752,
+        "sha256": "6450ac1ecdabea7754248d3563dc737f176431373236f109c7e3dbfff5828b24",
+        "triangles": 85977,
+        "meshes": 9,
+        "materials": 4,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:48.894Z"
+    },
+    {
+      "id": "sketchfab:3d2fbeed83494547a0a38db053eb4ff3",
+      "provider": "sketchfab",
+      "uid": "3d2fbeed83494547a0a38db053eb4ff3",
+      "title": "Union Pacific Railroad Car, Rhyolite",
+      "author": "Azad Balabanian",
+      "author_url": "https://sketchfab.com/azadbal",
+      "source_url": "https://sketchfab.com/3d-models/union-pacific-railroad-car-rhyolite-3d2fbeed83494547a0a38db053eb4ff3",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Union Pacific Railroad Car, Rhyolite\" (https://sketchfab.com/3d-models/union-pacific-railroad-car-rhyolite-3d2fbeed83494547a0a38db053eb4ff3) by Azad Balabanian, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": ["train", "railroad", "box", "trains", "boxcar", "realitycapture", "photogrammetry"],
+      "score": 61,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 61 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 4745460,
+        "sha256": "e6e36880cdd2ed31dc911ea6e89b2532da8dd25491c6b96cae4bfe9cb8bd5990",
+        "triangles": 99969,
+        "meshes": 2,
+        "materials": 1,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:49.074Z"
+    },
+    {
+      "id": "sketchfab:fa6c6113f1e34d9baaff80b5b586a25d",
+      "provider": "sketchfab",
+      "uid": "fa6c6113f1e34d9baaff80b5b586a25d",
+      "title": "Honda s800",
+      "author": "Yakpower",
+      "author_url": "https://sketchfab.com/Alexios_Apokaukos",
+      "source_url": "https://sketchfab.com/3d-models/honda-s800-fa6c6113f1e34d9baaff80b5b586a25d",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Honda s800\" (https://sketchfab.com/3d-models/honda-s800-fa6c6113f1e34d9baaff80b5b586a25d) by Yakpower, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "cars",
+        "japan",
+        "vintage",
+        "classic",
+        "automotive",
+        "honda",
+        "downloadable",
+        "s800",
+        "blender",
+        "blender3d",
+        "gameready",
+        "japanese"
+      ],
+      "score": 61,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 61 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 16620660,
+        "sha256": "f514300ce60b1eddab1b253b3d78bac6654f10b88278c6e5a2395ffa8f036f84",
+        "triangles": 184570,
+        "meshes": 38,
+        "materials": 38,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:49.244Z"
+    },
+    {
+      "id": "sketchfab:2b509d1bce104224b147c81757f6f43a",
+      "provider": "sketchfab",
+      "uid": "2b509d1bce104224b147c81757f6f43a",
+      "title": "Chevrolet Corvette (C7)",
+      "author": "Martin Trafas",
+      "author_url": "https://sketchfab.com/TinoD2",
+      "source_url": "https://sketchfab.com/3d-models/chevrolet-corvette-c7-2b509d1bce104224b147c81757f6f43a",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Chevrolet Corvette (C7)\" (https://sketchfab.com/3d-models/chevrolet-corvette-c7-2b509d1bce104224b147c81757f6f43a) by Martin Trafas, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": ["chevrolet", "sports", "corvette", "v8", "C7", "car", "super"],
+      "score": 59,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 4,
+        "metadata": 12,
+        "sourceTrust": 9,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "mesh",
+          "detail": "1070389 triangles is above the real-time ceiling"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 59 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 42715652,
+        "sha256": "c7221f111744efc688cbdc67b8833d4cc5d7933b790bc2239ae51b6a81561f65",
+        "triangles": 1070389,
+        "meshes": 55,
+        "materials": 34,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": ["CarBody 2_Interior_0"],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:49.441Z"
+    },
+    {
+      "id": "sketchfab:09431a8df4344a84aa83a4095bef10fc",
+      "provider": "sketchfab",
+      "uid": "09431a8df4344a84aa83a4095bef10fc",
+      "title": "Cartoon Car",
+      "author": "wallon",
+      "author_url": "https://sketchfab.com/realwallon",
+      "source_url": "https://sketchfab.com/3d-models/cartoon-car-09431a8df4344a84aa83a4095bef10fc",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Cartoon Car\" (https://sketchfab.com/3d-models/cartoon-car-09431a8df4344a84aa83a4095bef10fc) by wallon, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "wheels",
+        "exterior",
+        "cartoony",
+        "ae86",
+        "Trueno",
+        "substancepainter",
+        "cartoon",
+        "blender",
+        "car",
+        "stylized",
+        "bigwheels"
+      ],
+      "score": 61,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 61 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 10683704,
+        "sha256": "e360d7f07f0d85d772a30cb5dd87ba9ae945b26c3e5d03a2f9ccc00e93f68b8a",
+        "triangles": 191238,
+        "meshes": 32,
+        "materials": 9,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:49.621Z"
+    },
+    {
+      "id": "sketchfab:acccd15d4e454399a39dbe40f4f6df71",
+      "provider": "sketchfab",
+      "uid": "acccd15d4e454399a39dbe40f4f6df71",
+      "title": "Car",
+      "author": "cuadot.fbx",
+      "author_url": "https://sketchfab.com/cuadot",
+      "source_url": "https://sketchfab.com/3d-models/car-acccd15d4e454399a39dbe40f4f6df71",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Car\" (https://sketchfab.com/3d-models/car-acccd15d4e454399a39dbe40f4f6df71) by cuadot.fbx, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": ["transport", "car", "animation", "robot"],
+      "score": 61,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 61 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 3456552,
+        "sha256": "dc2b87ff0e83206154f017d628c1eb4ac3ea9ca5ff7590f504c144f8dabee65f",
+        "triangles": 26923,
+        "meshes": 1,
+        "materials": 1,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:50.083Z"
+    },
+    {
+      "id": "sketchfab:48b076dadec243cbb7b7d7d37de097d3",
+      "provider": "sketchfab",
+      "uid": "48b076dadec243cbb7b7d7d37de097d3",
+      "title": "Desert road",
+      "author": "Vanya Dzhus",
+      "author_url": "https://sketchfab.com/dzhusione",
+      "source_url": "https://sketchfab.com/3d-models/desert-road-48b076dadec243cbb7b7d7d37de097d3",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Desert road\" (https://sketchfab.com/3d-models/desert-road-48b076dadec243cbb7b7d7d37de097d3) by Vanya Dzhus, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "sky",
+        "suv",
+        "desert",
+        "mountain",
+        "sand",
+        "offroad",
+        "summer",
+        "sun",
+        "color",
+        "downloadable",
+        "low-poly",
+        "cartoon"
+      ],
+      "score": 61,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 61 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 14942508,
+        "sha256": "ea804c5181272856b9e1b5cdb67c2791cb9aa30ae720e73f40783c7fd20b4edd",
+        "triangles": 135052,
+        "meshes": 11,
+        "materials": 6,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:50.251Z"
+    },
+    {
+      "id": "sketchfab:0a20e49ad5774d778567cb5c3f345786",
+      "provider": "sketchfab",
+      "uid": "0a20e49ad5774d778567cb5c3f345786",
+      "title": "Fictional supercar - V12 Goblin",
+      "author": "ollitei",
+      "author_url": "https://sketchfab.com/ollitei",
+      "source_url": "https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Fictional supercar - V12 Goblin\" (https://sketchfab.com/3d-models/fictional-supercar-v12-goblin-0a20e49ad5774d778567cb5c3f345786) by ollitei, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "goblin",
+        "automotive",
+        "supercar",
+        "fictional",
+        "v12",
+        "3dsmax",
+        "vehicle",
+        "design",
+        "car",
+        "free"
+      ],
+      "score": 61,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 61 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 5370864,
+        "sha256": "9e9c3e082c502bffc45b9313e9cfc1998a6a50339fda5763d9d04f6aedf129eb",
+        "triangles": 86623,
+        "meshes": 16,
+        "materials": 5,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:50.432Z"
+    },
+    {
+      "id": "sketchfab:5818270ead0649498ab6120604b19f7f",
+      "provider": "sketchfab",
+      "uid": "5818270ead0649498ab6120604b19f7f",
+      "title": "Sedan car covered with a gray car cloth 3D scan",
+      "author": "Alben Tan",
+      "author_url": "https://sketchfab.com/albentan2012",
+      "source_url": "https://sketchfab.com/3d-models/sedan-car-covered-with-a-gray-car-cloth-3d-scan-5818270ead0649498ab6120604b19f7f",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Sedan car covered with a gray car cloth 3D scan\" (https://sketchfab.com/3d-models/sedan-car-covered-with-a-gray-car-cloth-3d-scan-5818270ead0649498ab6120604b19f7f) by Alben Tan, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "abandoned",
+        "cloth",
+        "exterior",
+        "sedan",
+        "prop",
+        "transport",
+        "postapocalyptic",
+        "props",
+        "covered",
+        "asset",
+        "vehicle",
+        "car"
+      ],
+      "score": 53,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 7,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 53 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 1548672,
+        "sha256": "106d2b7d7f597138e575e99c814383c3cc6f43672bfa57b4eb63b6c5c647c9fb",
+        "triangles": 36313,
+        "meshes": 1,
+        "materials": 1,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:50.892Z"
+    },
+    {
+      "id": "sketchfab:81c1d168da1a42e0a554dc295e289044",
+      "provider": "sketchfab",
+      "uid": "81c1d168da1a42e0a554dc295e289044",
+      "title": "Retrowave LowPoly Car (Remake)",
+      "author": "BetelgeuseMan",
+      "author_url": "https://sketchfab.com/betelgeuseman",
+      "source_url": "https://sketchfab.com/3d-models/retrowave-lowpoly-car-remake-81c1d168da1a42e0a554dc295e289044",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Retrowave LowPoly Car (Remake)\" (https://sketchfab.com/3d-models/retrowave-lowpoly-car-remake-81c1d168da1a42e0a554dc295e289044) by BetelgeuseMan, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "retro",
+        "80's",
+        "neon",
+        "aesthetic",
+        "outrun",
+        "testarossa",
+        "blender",
+        "lowpoly",
+        "car"
+      ],
+      "score": 61,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 61 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 2088280,
+        "sha256": "8e8ea23ae6c0e34ad064f9a752e7958e4821f644c1fb20d2c0386875724d3b62",
+        "triangles": 29514,
+        "meshes": 11,
+        "materials": 2,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:51.056Z"
+    },
+    {
+      "id": "sketchfab:1d411863389742ba8e1f700e8ec3c017",
+      "provider": "sketchfab",
+      "uid": "1d411863389742ba8e1f700e8ec3c017",
+      "title": "vintage-wagon cartoon car",
+      "author": "DEDROX",
+      "author_url": "https://sketchfab.com/Raghavprasanna",
+      "source_url": "https://sketchfab.com/3d-models/vintage-wagon-cartoon-car-1d411863389742ba8e1f700e8ec3c017",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"vintage-wagon cartoon car\" (https://sketchfab.com/3d-models/vintage-wagon-cartoon-car-1d411863389742ba8e1f700e8ec3c017) by DEDROX, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "automobile",
+        "caricature",
+        "vintage",
+        "oldcar",
+        "vintagecar",
+        "stylizedcharacter",
+        "stylized-texture",
+        "substancepainter",
+        "cartoon",
+        "asset",
+        "blender",
+        "vehicle"
+      ],
+      "score": 53,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 12,
+        "metadata": 12,
+        "sourceTrust": 15,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 53 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 17720048,
+        "sha256": "711cad49ad65044ab97592b99ed2b0d33529380b14cfdaca066ca84cd658b41a",
+        "triangles": 398296,
+        "meshes": 57,
+        "materials": 11,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:51.223Z"
+    },
+    {
+      "id": "sketchfab:f132152d91dd41bda8ae806ad6e4a5d2",
+      "provider": "sketchfab",
+      "uid": "f132152d91dd41bda8ae806ad6e4a5d2",
+      "title": "BMW M6 [Gran Coupe]",
+      "author": "Black Snow",
+      "author_url": "https://sketchfab.com/BlackSnow02",
+      "source_url": "https://sketchfab.com/3d-models/bmw-m6-gran-coupe-f132152d91dd41bda8ae806ad6e4a5d2",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"BMW M6 [Gran Coupe]\" (https://sketchfab.com/3d-models/bmw-m6-gran-coupe-f132152d91dd41bda8ae806ad6e4a5d2) by Black Snow, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "blend",
+        "bmw",
+        "cars",
+        "m",
+        "transport",
+        "6",
+        "m6",
+        "blender",
+        "vehicle",
+        "car",
+        "free"
+      ],
+      "score": 67,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 12,
+        "metadata": 12,
+        "sourceTrust": 9,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 67 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 30662960,
+        "sha256": "c9d72c9d5706b22d6a970e3519cc9d7983ca66cb9f597e41c2d2d1e14ff903c0",
+        "triangles": 411218,
+        "meshes": 148,
+        "materials": 42,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": [
+          "f06d_steer",
+          "f06d_steer_f06d_pink_0",
+          "f06d_steer_f06d_plastik_0",
+          "f06d_steer_f06d_01_0",
+          "f06d_steer_f06d_chrome_0",
+          "f06d_steer_f06d_carpet_0",
+          "f06d_steer_f06d_gauge_knopka_0",
+          "f06d_seat_FL"
+        ],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:51.566Z"
+    },
+    {
+      "id": "sketchfab:65f8f21ef0824e62b9fe36d17ebd8b99",
+      "provider": "sketchfab",
+      "uid": "65f8f21ef0824e62b9fe36d17ebd8b99",
+      "title": "Volvo PV654 Sedan Free v2",
+      "author": "Libau Media",
+      "author_url": "https://sketchfab.com/robinmikart",
+      "source_url": "https://sketchfab.com/3d-models/volvo-pv654-sedan-free-v2-65f8f21ef0824e62b9fe36d17ebd8b99",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Volvo PV654 Sedan Free v2\" (https://sketchfab.com/3d-models/volvo-pv654-sedan-free-v2-65f8f21ef0824e62b9fe36d17ebd8b99) by Libau Media, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": ["vintage", "retro", "antique", "volvo", "downloadable", "vehicle", "car", "free"],
+      "score": 53,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 7,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 53 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 4442440,
+        "sha256": "b8dd4a9fb6b1b8d66a25b3b928d9d5d1ac457d6a69bff5f9b5bcb47ec0311e96",
+        "triangles": 47415,
+        "meshes": 89,
+        "materials": 16,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:51.743Z"
+    },
+    {
+      "id": "sketchfab:0c121fdfa4f744f9851def9427d372c2",
+      "provider": "sketchfab",
+      "uid": "0c121fdfa4f744f9851def9427d372c2",
+      "title": "SY Carola",
+      "author": "Scottish Maritime Museum",
+      "author_url": "https://sketchfab.com/ScottishMaritimeMuseum",
+      "source_url": "https://sketchfab.com/3d-models/sy-carola-0c121fdfa4f744f9851def9427d372c2",
+      "license_type": "CC0-1.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "\"SY Carola\" (https://sketchfab.com/3d-models/sy-carola-0c121fdfa4f744f9851def9427d372c2) by Scottish Maritime Museum, licensed CC0-1.0 (http://creativecommons.org/publicdomain/zero/1.0/)",
+      "model_year": null,
+      "tags": [
+        "laserscanning",
+        "capturingreality",
+        "photogrammetry",
+        "scanningthehorizon",
+        "scottishmaritimemuseum"
+      ],
+      "score": 43,
+      "score_breakdown": {
+        "licence": 20,
+        "interior": 0,
+        "geometry": 4,
+        "metadata": 12,
+        "sourceTrust": 7,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "mesh",
+          "detail": "501313 triangles is above the real-time ceiling"
+        },
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 43 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 34076860,
+        "sha256": "eeeea75b8f486309e02fd317a9e180dedeb6c9463fccedeaa52781d86405776e",
+        "triangles": 501313,
+        "meshes": 11,
+        "materials": 4,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:52.484Z"
+    },
+    {
+      "id": "sketchfab:4237c6f68cbf428cb26f576a7e475264",
+      "provider": "sketchfab",
+      "uid": "4237c6f68cbf428cb26f576a7e475264",
+      "title": "Substance Futuristic Post Apocalyptic Car",
+      "author": "Samize",
+      "author_url": "https://sketchfab.com/samize",
+      "source_url": "https://sketchfab.com/3d-models/substance-futuristic-post-apocalyptic-car-4237c6f68cbf428cb26f576a7e475264",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"Substance Futuristic Post Apocalyptic Car\" (https://sketchfab.com/3d-models/substance-futuristic-post-apocalyptic-car-4237c6f68cbf428cb26f576a7e475264) by Samize, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": 2015,
+      "tags": ["substance-contest-2015", "substancepainter", "substance"],
+      "score": 62,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 15,
+        "sourceTrust": 13,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "score",
+          "detail": "score 62 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 15739968,
+        "sha256": "041c92dbc1662d319c2f8c244cabd8c7fc5aa9140177375412e5ce1f81531a48",
+        "triangles": 33700,
+        "meshes": 10,
+        "materials": 7,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unlinked",
+        "reason": "model year 2015; no catalogue row to match it against yet"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:52.849Z"
+    },
+    {
+      "id": "sketchfab:f2fd92c86b254335bdf9e05a4f58e0af",
+      "provider": "sketchfab",
+      "uid": "f2fd92c86b254335bdf9e05a4f58e0af",
+      "title": "sports car racing moscow",
+      "author": "amogusstrikesback2",
+      "author_url": "https://sketchfab.com/amogusstrikesback2",
+      "source_url": "https://sketchfab.com/3d-models/sports-car-racing-moscow-f2fd92c86b254335bdf9e05a4f58e0af",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"sports car racing moscow\" (https://sketchfab.com/3d-models/sports-car-racing-moscow-f2fd92c86b254335bdf9e05a4f58e0af) by amogusstrikesback2, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": ["sports", "moscow", "racing", "car", "race"],
+      "score": 53,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 0,
+        "geometry": 20,
+        "metadata": 12,
+        "sourceTrust": 7,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "interior",
+          "detail": "no interior mesh found in the file"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 53 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 12378892,
+        "sha256": "15da93f92df3b416c4b185202e1c08196c4556ac065ffa69d3f3f367f83a9b32",
+        "triangles": 113884,
+        "meshes": 1721,
+        "materials": 47,
+        "images": 0,
+        "has_interior": false,
+        "interior_nodes": [],
+        "watermark_hints": []
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:53.063Z"
+    },
+    {
+      "id": "sketchfab:e622086e10a947739c3de39c51abacb2",
+      "provider": "sketchfab",
+      "uid": "e622086e10a947739c3de39c51abacb2",
+      "title": "BMW M3 Coupe (E30) [stance style]",
+      "author": "Myedsu",
+      "author_url": "https://sketchfab.com/myedsu",
+      "source_url": "https://sketchfab.com/3d-models/bmw-m3-coupe-e30-stance-style-e622086e10a947739c3de39c51abacb2",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "attribution": "\"BMW M3 Coupe (E30) [stance style]\" (https://sketchfab.com/3d-models/bmw-m3-coupe-e30-stance-style-e622086e10a947739c3de39c51abacb2) by Myedsu, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "model_year": null,
+      "tags": [
+        "style",
+        "bmw",
+        "transport",
+        "e30",
+        "germany",
+        "coupe",
+        "tuning",
+        "Stance",
+        "vehicle",
+        "car",
+        "lexyc16"
+      ],
+      "score": 65,
+      "score_breakdown": {
+        "licence": 14,
+        "interior": 20,
+        "geometry": 12,
+        "metadata": 12,
+        "sourceTrust": 7,
+        "brandRisk": 0
+      },
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "watermark",
+          "detail": "names suggesting a mark: BMW logo, BMW logo_texture logo_0, grill_alum logo_0, texture_logo, alum_logo"
+        },
+        {
+          "code": "generation",
+          "detail": "the model does not state a model year"
+        },
+        {
+          "code": "score",
+          "detail": "score 65 is below 70"
+        },
+        {
+          "code": "visual-review",
+          "detail": "no visual review recorded for this file"
+        }
+      ],
+      "file": {
+        "bytes": 12749400,
+        "sha256": "7e6d04418aded3dd4351d2bc4af5df9c6bbd34fe0c5eb38d6e0cac12019219ca",
+        "triangles": 294681,
+        "meshes": 93,
+        "materials": 78,
+        "images": 0,
+        "has_interior": true,
+        "interior_nodes": ["bmx_seat_0"],
+        "watermark_hints": [
+          "BMW logo",
+          "BMW logo_texture logo_0",
+          "grill_alum logo_0",
+          "texture_logo",
+          "alum_logo"
+        ]
+      },
+      "generation": {
+        "ok": false,
+        "status": "unverifiable",
+        "reason": "the model does not state a model year"
+      },
+      "reviewed": false,
+      "inspected_at": "2026-12-16T21:23:55.648Z"
+    },
+    {
+      "uid": "aff16ccc5954483784224bc4d776eccf",
+      "title": "Renault 12 Toros Sedan (1989) 1:24",
+      "source_url": "https://sketchfab.com/3d-models/renault-12-toros-sedan-1989-124-aff16ccc5954483784224bc4d776eccf",
+      "license_type": "CC0-1.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "realism",
+          "detail": "owner, 17 Dec 2026: \"they look like toys, not real cars\"; 1:24 hobby/print mesh. File removed from the repo, re-downloadable from source_url. Triangles 73016, sha256 414f0ffe66600a9e."
+        }
+      ]
+    },
+    {
+      "uid": "b659e65f80bb4cf38c6756b7cc9ee244",
+      "title": "Tofaş Şahin (Fiat 131) 1:24 — 3D Printable",
+      "source_url": "https://sketchfab.com/3d-models/tofas-sahin-fiat-131-124-3d-printable-b659e65f80bb4cf38c6756b7cc9ee244",
+      "license_type": "CC0-1.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "realism",
+          "detail": "owner, 17 Dec 2026: \"they look like toys, not real cars\"; 1:24 hobby/print mesh. File removed from the repo, re-downloadable from source_url. Triangles 61322, sha256 756cd23fbcff4ebc."
+        }
+      ]
+    },
+    {
+      "uid": "04355f610a4f4d01a0c85773c6018ab4",
+      "title": "Renault 5 (1972) 1:24 - High-Detail & STL",
+      "source_url": "https://sketchfab.com/3d-models/renault-5-1972-124-high-detail-stl-04355f610a4f4d01a0c85773c6018ab4",
+      "license_type": "CC0-1.0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "realism",
+          "detail": "owner, 17 Dec 2026: \"they look like toys, not real cars\"; 1:24 hobby/print mesh. File removed from the repo, re-downloadable from source_url. Triangles 49676, sha256 7422d25be3456006."
+        }
+      ]
+    },
+    {
+      "uid": "b76c9b2ae2d548c3869426eac4ab8a19",
+      "title": "2024 Porsche 992 GT3 R",
+      "source_url": "https://sketchfab.com/3d-models/2024-porsche-992-gt3-r-b76c9b2ae2d548c3869426eac4ab8a19",
+      "license_type": "CC-BY-4.0",
+      "license_url": "http://creativecommons.org/licenses/by/4.0/",
+      "status": "rejected",
+      "reasons": [
+        {
+          "code": "stock",
+          "detail": "race car with a sponsor livery"
+        },
+        {
+          "code": "realism",
+          "detail": "pre-modified race car, not a car the owner can build himself"
+        },
+        {
+          "code": "owner-decision",
+          "detail": "permanently rejected by the owner on 18 Dec 2026: fails stock (a race car with a sponsor livery) and realistic (pre-modified, not a car the owner can modify himself). An earlier approval was based on our report saying the checks had passed; that information was wrong, and an approval given on wrong information is not an approval."
+        }
+      ]
+    }
+  ],
+  "note_decision_064": "Decision 064 (18 Dec 2026) lifted the Mercedes brand block that order 056 set. The rows below keep the reason and the date they were recorded with: they are history, not a statement of the rule now. 4 row(s) below were refused because of that block and are the candidates to re-evaluate against the gates as they stand (stock, realism, licence, mesh, review); nothing here is re-scored or deleted."
+}

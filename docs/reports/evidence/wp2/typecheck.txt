@@ -1,0 +1,14 @@
+
+> global-automotive-platform@0.2.0 typecheck /tmp/work/repo
+> pnpm -r --if-present typecheck && pnpm --filter @gap/db exec tsc -p ../../scripts/ingestion/tsconfig.json
+
+Scope: 5 of 6 workspace projects
+packages/db typecheck$ tsc --noEmit
+packages/ui typecheck$ tsc --noEmit
+packages/ui typecheck: Done
+packages/db typecheck: Done
+apps/api typecheck$ tsc --noEmit
+apps/web typecheck$ tsc --noEmit
+apps/web typecheck: Done
+apps/api typecheck: Done
+typecheck exit=0

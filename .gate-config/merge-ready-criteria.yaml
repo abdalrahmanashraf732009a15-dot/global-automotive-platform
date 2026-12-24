@@ -1,0 +1,28 @@
+merge_ready:
+  required_checks:
+    - "Lint, format, types"
+    - "Dataset invariants"
+    - "API tests with coverage gate (80%)"
+    - "Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container"
+    - "docker compose"
+  required_database_steps:
+    - "test:db"
+    - "test:mutations"
+    - "db:rollback:test"
+    - "test:license-approval"
+    - "test:seed"
+    - "db:migrate:deploy"
+    - "db:seed"
+    - "ingestion invariants"
+    - "licence sweep"
+    - "backup and restore"
+    - "db:types"
+    - "git diff --exit-code"
+  known_debt_jobs:
+    - "Web build + Storybook"
+    - "axe WCAG 2.2 and Lighthouse CI"
+    - "Admin console e2e"
+  exceptions:
+    - note: "The 3 known_debt_jobs are M2 debt. They do not block merge-ready."
+    - note: "Any new red (outside known_debt_jobs) blocks merge-ready."
+    - note: "If a PR touches any of the 3 known_debt_jobs, it is rejected (scope violation)."

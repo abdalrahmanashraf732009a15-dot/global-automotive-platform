@@ -1,0 +1,11 @@
+image: f17114c709b143a581fbedc3673fc7aa
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a\n\na\n\n=S=SSS \\\n\nrae\n\na\n\nje\n\n\\\n\n\\\n\nawe\n\na\n\na\n\nare\n\nsarees'
+attempt region=full scale=1.00 psm=6 -> 'a\n22S\n(Mica tata Be\nUi eapersaaee Wi\nAR ce CAN\n~~\nSp, eee em” was\n& Sa ae ETE g'
+attempt region=bottom-band scale=1.00 psm=11 -> 'aaa\n\nSe\n\n——\n\n4'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'a\n\na\n\n=S=SSS \\\n\nrae\n\na\n\nje\n\n\\\n\n\\\n\nawe\n\na\n\na\n\nare\n\nsarees a\n22S\n(Mica tata Be\nUi eapersaaee Wi\nAR ce CAN\n~~\nSp, eee em” was\n& Sa ae ETE g aaa\n\nSe\n\n——\n\n4'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 0.26)

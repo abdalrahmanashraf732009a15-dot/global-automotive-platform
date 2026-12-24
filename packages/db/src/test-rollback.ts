@@ -32,7 +32,12 @@ async function fingerprint(client: pg.Client): Promise<{ hash: string; tables: n
   );
   await q(
     'functions',
-    `SELECT pg_get_functiondef(p.oid) AS v FROM pg_proc p WHERE pronamespace='public'::regnamespace ORDER BY proname`,
+    /* Ordered by name and then by argument types: an extension can ship two
+       functions under one name (unaccent has unaccent(text) and
+       unaccent(regdictionary, text)), and ordering by name alone leaves the two
+       in whatever order the catalogue happens to return, so the fingerprint of
+       the same schema differed between a fresh up and an up after a down. */
+    `SELECT pg_get_functiondef(p.oid) AS v FROM pg_proc p WHERE pronamespace='public'::regnamespace ORDER BY proname, pg_get_function_identity_arguments(p.oid)`,
   );
   await q(
     'enums',

@@ -1,0 +1,111 @@
+# WP4 API tests and coverage (pnpm --filter @gap/api test)
+# 2026-12-13T13:10:49Z
+
+
+
+PASS test/contract.spec.ts (10.086 s)
+PASS test/media-upload.spec.ts
+PASS test/auth.spec.ts
+PASS test/admin.spec.ts
+PASS test/auth-session.spec.ts
+PASS test/health.spec.ts
+PASS test/search.spec.ts
+PASS test/vehicles.spec.ts
+PASS test/security.spec.ts
+{"level":50,"time":1797167477431,"pid":1604,"hostname":"modal","event":"rate_limit_store_error","policy":"open","path":"/health","error":"Stream isn't writeable and enableOfflineQueue options is false","counters":{"open":1,"closed":0,"total":1},"msg":"rate limit store error - failing open"}
+{"level":50,"time":1797167477440,"pid":1604,"hostname":"modal","event":"rate_limit_store_error","policy":"closed","path":"/auth/login","error":"Stream isn't writeable and enableOfflineQueue options is false","counters":{"open":1,"closed":1,"total":2},"msg":"rate limit store error - failing closed"}
+{"level":50,"time":1797167477482,"pid":1604,"hostname":"modal","event":"rate_limit_store_error","policy":"closed","path":"/health","error":"Stream isn't writeable and enableOfflineQueue options is false","counters":{"open":0,"closed":1,"total":1},"msg":"rate limit store error - failing closed"}
+{"level":50,"time":1797167477511,"pid":1604,"hostname":"modal","event":"rate_limit_store_error","policy":"open","path":"/auth/login","error":"Stream isn't writeable and enableOfflineQueue options is false","counters":{"open":1,"closed":0,"total":1},"msg":"rate limit store error - failing open"}
+PASS test/rate-limit-redis.spec.ts
+PASS test/admin-contract.spec.ts
+PASS test/builds-compare.spec.ts
+PASS test/vehicles-query.spec.ts
+PASS test/media-formats.spec.ts
+PASS test/camera-presets.spec.ts
+PASS src/search/arabic-normalizer.spec.ts
+PASS test/phase.spec.ts
+PASS test/unit.spec.ts
+PASS test/storage.spec.ts
+PASS test/rate-limit-store-unit.spec.ts
+
+=============================== Coverage summary ===============================
+Statements   : 95.95% ( 1234/1286 )
+Branches     : 87.29% ( 426/488 )
+Functions    : 90% ( 162/180 )
+Lines        : 96.88% ( 1121/1157 )
+================================================================================
+---------------------------------|---------|----------|---------|---------|-------------------
+File                             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+---------------------------------|---------|----------|---------|---------|-------------------
+All files                        |   95.95 |    87.29 |      90 |   96.88 |                   
+ src                             |     100 |      100 |     100 |     100 |                   
+  app.setup.ts                   |     100 |      100 |     100 |     100 |                   
+ src/admin                       |   97.85 |    83.78 |   83.87 |   99.03 |                   
+  admin-moderation.controller.ts |     100 |    83.33 |     100 |     100 | 55                
+  admin-moderation.service.ts    |   96.42 |    84.21 |   85.71 |   97.91 | 27                
+  admin-users.controller.ts      |     100 |       50 |     100 |     100 | 59-67             
+  admin-users.service.ts         |    98.7 |    88.46 |   83.33 |   98.59 | 129               
+  admin.dto.ts                   |   96.77 |      100 |      50 |     100 |                   
+ src/auth                        |   99.16 |      100 |   93.33 |     100 |                   
+  auth.controller.ts             |     100 |      100 |     100 |     100 |                   
+  auth.dto.ts                    |     100 |      100 |     100 |     100 |                   
+  auth.service.ts                |   98.52 |      100 |    87.5 |     100 |                   
+  jwt-auth.guard.ts              |     100 |      100 |     100 |     100 |                   
+ src/builds                      |   94.33 |       90 |      75 |   95.74 |                   
+  builds.controller.ts           |     100 |      100 |     100 |     100 |                   
+  builds.service.ts              |      88 |       90 |   66.66 |   90.47 | 61,106            
+  builds.types.ts                |     100 |      100 |     100 |     100 |                   
+ src/common                      |   85.16 |    73.07 |   74.07 |   86.36 |                   
+  error-response.ts              |     100 |       50 |     100 |     100 | 32                
+  error.filter.ts                |     100 |      100 |     100 |     100 |                   
+  logger.ts                      |   91.66 |      100 |   83.33 |   91.66 | 31                
+  public-cache.ts                |   51.92 |    26.08 |   33.33 |   53.48 | 85-114            
+  request-id.ts                  |     100 |      100 |     100 |     100 |                   
+  roles.decorator.ts             |     100 |      100 |     100 |     100 |                   
+  roles.guard.ts                 |   93.75 |       75 |     100 |     100 | 19-21             
+  throttle.guard.ts              |     100 |    93.75 |     100 |     100 | 44                
+ src/common/throttle             |     100 |      100 |     100 |     100 |                   
+  redis-store.ts                 |     100 |      100 |     100 |     100 |                   
+  store-error.ts                 |     100 |      100 |     100 |     100 |                   
+ src/config                      |   98.75 |    95.09 |     100 |   98.64 |                   
+  auth-throttle.ts               |   83.33 |     62.5 |     100 |   83.33 | 12                
+  env.ts                         |     100 |    96.42 |     100 |     100 | 45,82             
+  phase.ts                       |     100 |      100 |     100 |     100 |                   
+ src/health                      |   94.73 |      100 |     100 |   94.11 |                   
+  health.controller.ts           |   94.73 |      100 |     100 |   94.11 | 29                
+ src/licenses                    |   93.33 |    66.66 |     100 |     100 |                   
+  licenses.service.ts            |   93.33 |    66.66 |     100 |     100 | 23,45             
+ src/media                       |    95.3 |    82.17 |   92.85 |   96.46 |                   
+  image-processing.ts            |   87.09 |    78.37 |     100 |    92.3 | 27,61             
+  media-upload.service.ts        |   92.94 |    80.43 |      80 |   93.82 | 66,72,78,184,311  
+  media.controller.ts            |     100 |      100 |     100 |     100 |                   
+  media.dto.ts                   |     100 |      100 |     100 |     100 |                   
+  media.service.ts               |     100 |       75 |     100 |     100 | 43                
+  storage.ts                     |     100 |      100 |     100 |     100 |                   
+ src/search                      |     100 |    91.66 |     100 |     100 |                   
+  arabic-normalizer.ts           |     100 |    93.75 |     100 |     100 | 208               
+  search.controller.ts           |     100 |      100 |     100 |     100 |                   
+  search.dto.ts                  |     100 |       50 |     100 |     100 | 20                
+  search.service.ts              |     100 |      100 |     100 |     100 |                   
+ src/studio                      |     100 |      100 |     100 |     100 |                   
+  camera-presets.controller.ts   |     100 |      100 |     100 |     100 |                   
+  camera-presets.service.ts      |     100 |      100 |     100 |     100 |                   
+  camera-presets.types.ts        |     100 |      100 |     100 |     100 |                   
+ src/users                       |     100 |      100 |     100 |     100 |                   
+  users.controller.ts            |     100 |      100 |     100 |     100 |                   
+  users.service.ts               |     100 |      100 |     100 |     100 |                   
+ src/vehicles                    |   97.79 |    96.96 |   93.33 |   98.44 |                   
+  list-vehicles.dto.ts           |     100 |      100 |     100 |     100 |                   
+  vehicle.types.ts               |     100 |      100 |     100 |     100 |                   
+  vehicles.controller.ts         |     100 |      100 |     100 |     100 |                   
+  vehicles.service.ts            |   94.54 |    96.96 |    87.5 |   96.15 | 47-48             
+---------------------------------|---------|----------|---------|---------|-------------------
+
+Test Suites: 20 passed, 20 total
+Tests:       1 skipped, 161 passed, 162 total
+Snapshots:   0 total
+Time:        25.926 s
+Ran all test suites.
+{"level":50,"time":1797167482152,"pid":1604,"hostname":"modal","event":"rate_limit_store_error","policy":"open","path":"/vehicles","error":"down","counters":{"open":1,"closed":0,"total":1},"msg":"rate limit store error - failing open"}
+{"level":50,"time":1797167482152,"pid":1604,"hostname":"modal","event":"rate_limit_store_error","policy":"closed","path":"/auth/login","error":"not an Error instance","counters":{"open":1,"closed":1,"total":2},"msg":"rate limit store error - failing closed"}
+{"level":50,"time":1797167482153,"pid":1604,"hostname":"modal","event":"rate_limit_store_error","policy":"closed","path":"/auth/refresh","error":"down","counters":{"open":1,"closed":2,"total":3},"msg":"rate limit store error - failing closed"}

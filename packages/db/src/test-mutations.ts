@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { execSync } from 'node:child_process';
 import pg from 'pg';
+import { CONSTRAINT_TESTS_EXPECTED } from './constraint-test-count.js';
 import { migrate } from './migrate.js';
 import { createScratchDb } from './scratch-db.js';
 
@@ -12,7 +13,7 @@ import { createScratchDb } from './scratch-db.js';
  * clean database with every trigger enabled and require every test to pass (the restore).
  * Exits 1 if any guard can be removed without a test noticing.
  */
-const EXPECTED = 87;
+const EXPECTED = CONSTRAINT_TESTS_EXPECTED;
 const GUARDS = [
   'trg_assets_3d_publishable',
   'trg_vehicle_3d_models_publishable',

@@ -28,7 +28,6 @@ export type Workshop = {
   brand: string;
   operator: string | null;
   countryCode: string;
-  country: string;
   city: string | null;
   district: string | null;
   street: string | null;
@@ -62,8 +61,6 @@ type RawRow = {
   extra?: { slug?: string } | null;
 };
 
-const COUNTRY_NAMES: Record<string, string> = { EG: 'Egypt' };
-
 function toWorkshop(row: RawRow, i: number): Workshop {
   const services = Object.entries(row.services ?? {})
     .filter(([, on]) => on)
@@ -75,7 +72,6 @@ function toWorkshop(row: RawRow, i: number): Workshop {
     brand: row.brand ?? '',
     operator: row.operator,
     countryCode: row.country_code ?? '',
-    country: COUNTRY_NAMES[row.country_code ?? ''] ?? row.country_code ?? '',
     city: row.city,
     district: row.district,
     street: row.street,
@@ -112,7 +108,7 @@ export const PRESENT_SERVICES: ServiceKey[] = SERVICE_CATEGORIES.filter((s) =>
 export const BRANDS: string[] = [...new Set(WORKSHOPS.map((w) => w.brand))].sort();
 
 export function countriesOf(rows: Workshop[]): string[] {
-  return [...new Set(rows.map((w) => w.country))].sort();
+  return [...new Set(rows.map((w) => w.countryCode).filter(Boolean))].sort();
 }
 
 export function citiesOf(rows: Workshop[]): string[] {

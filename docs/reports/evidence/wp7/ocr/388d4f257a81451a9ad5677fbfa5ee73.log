@@ -1,0 +1,11 @@
+image: 388d4f257a81451a9ad5677fbfa5ee73
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'imrusnnnunniitere\n\neo\n\nSey\n\n<\n\n——\n\n“ml?\n\n=\n\nSees HHUMSTERD es”\n\n|\n\n=\n\n:\n\n=\n\n: SUMS TERSDs\n\n=—/'
+attempt region=full scale=1.00 psm=6 -> '=_.\n\n—_— ——\\\nSS a <— «wm *\nea! aa SS Ee)'
+attempt region=bottom-band scale=1.00 psm=11 -> 'WN”\n\n/\n\n—~—_BHUMSTERSY\n\nSeen HHUMSTER es”'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'j\noe\nINTER'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '—s='
+joined ocr text: 'imrusnnnunniitere\n\neo\n\nSey\n\n<\n\n——\n\n“ml?\n\n=\n\nSees HHUMSTERD es”\n\n|\n\n=\n\n:\n\n=\n\n: SUMS TERSDs\n\n=—/ =_.\n\n—_— ——\\\nSS a <— «wm *\nea! aa SS Ee) WN”\n\n/\n\n—~—_BHUMSTERSY\n\nSeen HHUMSTER es” j\noe\nINTER —s='
+plate rule: 'HUMSTER'
+verdict: rejected:watermark
+notes: watermark 'HUMSTER' detected

@@ -6,18 +6,19 @@ import { resolve } from 'node:path';
 import { Pool } from 'pg';
 import request from 'supertest';
 import sharp from 'sharp';
-import { buildOpenApi } from '../src/app.setup';
-import { cookieValue, createApp, createUser, pool } from './helpers';
+import { buildOpenApi } from '../src/openapi/spec';
+import { servedPath } from '../src/config/api-version';
+import { cookieValue, createApp, createUser, pool, v1 } from './helpers';
 
 /**
- * Stage 03 (J7): contract tests. Every documented route in
- * docs/api/openapi.json is exercised and its response validated against the
- * documented schema, and the committed OpenAPI file must match the code
- * exactly (regenerate with: pnpm --filter @gap/api openapi).
+ * Stage 03 (J7) contract tests, moved onto the WP39 contract file. Every documented route in
+ * apps/api/openapi.json is exercised and its response validated against the documented schema,
+ * and the committed OpenAPI file must match the code exactly (regenerate with:
+ * pnpm --filter @gap/api openapi).
  */
 
 const PW = 'contract-s5sA8T6tr6YEoK7n';
-const DOC_PATH = resolve(__dirname, '../../../docs/api/openapi.json');
+const DOC_PATH = resolve(__dirname, '../openapi.json');
 
 function png(): Promise<Buffer> {
   return sharp({
@@ -53,7 +54,14 @@ function strict<T>(node: T): T {
 /** Documented (operation, status) pairs this suite cannot trigger on purpose. */
 const NOT_EXERCISED = new Set(['GET /health 503']);
 
-describe('API contract vs docs/api/openapi.json', () => {
+/** A calendar day a number of days from today, so a follow-up date is never in the past. */
+function inDays(days: number): string {
+  const d = new Date();
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+describe('API contract vs apps/api/openapi.json', () => {
   let app: INestApplication;
   let db: Pool;
   let adminTok: string;
@@ -91,7 +99,7 @@ describe('API contract vs docs/api/openapi.json', () => {
     const login = async (email: string) =>
       (
         await request(app.getHttpServer())
-          .post('/auth/login')
+          .post(v1('/auth/login'))
           .set('X-Forwarded-For', `10.9.8.${Math.floor(Math.random() * 200) + 1}`)
           .send({ email, password: PW })
           .expect(200)
@@ -161,6 +169,11 @@ describe('API contract vs docs/api/openapi.json', () => {
   }, 120_000);
 
   afterAll(async () => {
+    await db.query(`DELETE FROM company_outreach WHERE contact LIKE '%@j7.test'`);
+    await db.query(`DELETE FROM company_outreach WHERE kind = 'follow_up' AND company_id = 'bmw'`);
+    await db.query(`DELETE FROM contact_messages WHERE email LIKE '%@j7.test'`);
+    await db.query(`DELETE FROM user_accounts WHERE email LIKE '%@j7.test'`);
+    await db.query(`DELETE FROM push_tokens WHERE endpoint LIKE '%/contract/%'`);
     await db.query('DELETE FROM build_configurations WHERE saved_build_id = ANY($1::uuid[])', [
       buildIds,
     ]);
@@ -178,9 +191,13 @@ describe('API contract vs docs/api/openapi.json', () => {
   });
 
   const check = (method: string, path: string, status: number, body: unknown) => {
-    covered.add(`${method} ${path}`);
-    exercised.add(`${method} ${path} ${status}`);
-    const op = committed.paths[path]?.[method.toLowerCase()];
+    // WP63: the document keys are the served paths, so a route stated the way a reader says it
+    // ("/vehicles") is resolved to where it is actually served ("/api/v1/vehicles"), and the
+    // unversioned operational routes stay where they are.
+    const documented = servedPath(path);
+    covered.add(`${method} ${documented}`);
+    exercised.add(`${method} ${documented} ${status}`);
+    const op = committed.paths[documented]?.[method.toLowerCase()];
     expect(op).toBeDefined();
     const res = (op?.responses ?? {})[String(status)] as
       { content?: Record<string, { schema?: unknown }> } | undefined;
@@ -202,50 +219,83 @@ describe('API contract vs docs/api/openapi.json', () => {
 
     const health = await request(http).get('/health').expect(200);
     check('GET', '/health', 200, health.body);
+    const live = await request(http).get('/health/live').expect(200);
+    check('GET', '/health/live', 200, live.body);
 
-    const list = await request(http).get('/vehicles').expect(200);
+    const list = await request(http).get(v1('/vehicles')).expect(200);
     check('GET', '/vehicles', 200, list.body);
     const vid = list.body.items[0].id as string;
-    const detail = await request(http).get(`/vehicles/${vid}`).expect(200);
+    const detail = await request(http)
+      .get(v1(`/vehicles/${vid}`))
+      .expect(200);
     check('GET', '/vehicles/{id}', 200, detail.body);
+
+    // WP4: the Arabic-aware catalogue search.
+    const found = await request(http).get(v1('/search?q=toyota')).expect(200);
+    check('GET', '/search', 200, found.body);
+
+    /* The catalogue page's own controls. The six keys are the whole answer: a
+       seventh would be a contract change the document does not describe. */
+    const facets = await request(http).get(v1('/catalogue/facets')).expect(200);
+    check('GET', '/catalogue/facets', 200, facets.body);
+    expect(Object.keys(facets.body).sort()).toEqual([
+      'bodies',
+      'fuels',
+      'makes',
+      'models',
+      'transmissions',
+      'years',
+    ]);
+
+    const absent = randomUUID();
+    for (const suffix of ['', '/audit']) {
+      const vdvPath = `/vdv/configurations/{id}${suffix}`;
+      const read = (id: string) => request(http).get(v1(`/vdv/configurations/${id}${suffix}`));
+      check('GET', vdvPath, 200, (await read(vid).set(bearer(userTok)).expect(200)).body);
+      check('GET', vdvPath, 401, (await read(vid).expect(401)).body);
+      check('GET', vdvPath, 400, (await read('not-a-uuid').set(bearer(userTok)).expect(400)).body);
+      check('GET', vdvPath, 404, (await read(absent).set(bearer(userTok)).expect(404)).body);
+    }
 
     // Stage 04 criterion 3: the studio's named camera views, interior included.
     const presets = await request(http)
-      .get(`/studio/models/${presetModelId}/camera-presets`)
+      .get(v1(`/studio/models/${presetModelId}/camera-presets`))
       .expect(200);
     check('GET', '/studio/models/{modelId}/camera-presets', 200, presets.body);
     expect(presets.body.interiorCount).toBe(3);
     const badKind = await request(http)
-      .get(`/studio/models/${presetModelId}/camera-presets?kind=cabin`)
+      .get(v1(`/studio/models/${presetModelId}/camera-presets?kind=cabin`))
       .expect(400);
     check('GET', '/studio/models/{modelId}/camera-presets', 400, badKind.body);
     const noModel = await request(http)
-      .get(`/studio/models/${randomUUID()}/camera-presets`)
+      .get(v1(`/studio/models/${randomUUID()}/camera-presets`))
       .expect(404);
     check('GET', '/studio/models/{modelId}/camera-presets', 404, noModel.body);
 
     // Stage 04 criterion 3: A-B comparison refuses what the SQL function cannot, and
     // (IDOR fix) refuses a caller who is not allowed to read both of the builds.
     const badCompare = await request(http)
-      .get(`/builds/not-a-uuid/compare/${randomUUID()}`)
+      .get(v1(`/builds/not-a-uuid/compare/${randomUUID()}`))
       .set(bearer(userTok))
       .expect(400);
     check('GET', '/builds/{id}/compare/{otherId}', 400, badCompare.body);
-    const anonCompare = await request(http).get(`/builds/${buildIds[0]}/compare/${buildIds[1]}`);
+    const anonCompare = await request(http).get(
+      v1(`/builds/${buildIds[0]}/compare/${buildIds[1]}`),
+    );
     expect(anonCompare.status).toBe(401);
     check('GET', '/builds/{id}/compare/{otherId}', 401, anonCompare.body);
     const missingCompare = await request(http)
-      .get(`/builds/${randomUUID()}/compare/${randomUUID()}`)
+      .get(v1(`/builds/${randomUUID()}/compare/${randomUUID()}`))
       .set(bearer(userTok))
       .expect(404);
     check('GET', '/builds/{id}/compare/{otherId}', 404, missingCompare.body);
     const foreignCompare = await request(http)
-      .get(`/builds/${buildIds[0]}/compare/${buildIds[1]}`)
+      .get(v1(`/builds/${buildIds[0]}/compare/${buildIds[1]}`))
       .set(bearer(plainTok));
     expect(foreignCompare.status).toBe(403);
     check('GET', '/builds/{id}/compare/{otherId}', 403, foreignCompare.body);
     const compare = await request(http)
-      .get(`/builds/${buildIds[0]}/compare/${buildIds[1]}`)
+      .get(v1(`/builds/${buildIds[0]}/compare/${buildIds[1]}`))
       .set(bearer(userTok))
       .expect(200);
     check('GET', '/builds/{id}/compare/{otherId}', 200, compare.body);
@@ -253,7 +303,7 @@ describe('API contract vs docs/api/openapi.json', () => {
     expect(Array.isArray(compare.body.rows)).toBe(true);
 
     const loginRes = await request(http)
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', '10.9.8.7')
       .send({ email: 'j7-user@example.test', password: PW })
       .expect(200);
@@ -261,55 +311,55 @@ describe('API contract vs docs/api/openapi.json', () => {
     const rt = cookieValue(loginRes.headers['set-cookie'], 'gap_rt') as string;
 
     const refresh = await request(http)
-      .post('/auth/refresh')
+      .post(v1('/auth/refresh'))
       .set('Cookie', `gap_rt=${rt}`)
       .expect(200);
     check('POST', '/auth/refresh', 200, refresh.body);
     const rt2 = cookieValue(refresh.headers['set-cookie'], 'gap_rt') as string;
     const logout = await request(http)
-      .post('/auth/logout')
+      .post(v1('/auth/logout'))
       .set('Cookie', `gap_rt=${rt2}`)
       .expect(204);
     // 204 has no body schema: recorded in the "no documented schema" list.
     check('POST', '/auth/logout', 204, logout.body);
 
-    const me = await request(http).get('/users/me').set(bearer(userTok)).expect(200);
+    const me = await request(http).get(v1('/users/me')).set(bearer(userTok)).expect(200);
     check('GET', '/users/me', 200, me.body);
 
-    const users = await request(http).get('/admin/users').set(bearer(adminTok)).expect(200);
+    const users = await request(http).get(v1('/admin/users')).set(bearer(adminTok)).expect(200);
     check('GET', '/admin/users', 200, users.body);
     const userDetail = await request(http)
-      .get(`/admin/users/${userId}`)
+      .get(v1(`/admin/users/${userId}`))
       .set(bearer(adminTok))
       .expect(200);
     check('GET', '/admin/users/{id}', 200, userDetail.body);
 
     const roles = await request(http)
-      .patch(`/admin/users/${userId}/roles`)
+      .patch(v1(`/admin/users/${userId}/roles`))
       .set(bearer(adminTok))
       .send({ roles: ['user', 'moderator'] })
       .expect(200);
     check('PATCH', '/admin/users/{id}/roles', 200, roles.body);
     const revoke = await request(http)
-      .post(`/admin/users/${userId}/sessions/revoke`)
+      .post(v1(`/admin/users/${userId}/sessions/revoke`))
       .set(bearer(adminTok))
       .expect(200);
     check('POST', '/admin/users/{id}/sessions/revoke', 200, revoke.body);
     // restore a working session for the user after the revoke
     const relogin = await request(http)
-      .post('/auth/login')
+      .post(v1('/auth/login'))
       .set('X-Forwarded-For', '10.9.8.9')
       .send({ email: 'j7-user@example.test', password: PW })
       .expect(200);
     userTok = relogin.body.access;
 
     const items = await request(http)
-      .get('/admin/moderation/items')
+      .get(v1('/admin/moderation/items'))
       .set(bearer(adminTok))
       .expect(200);
     check('GET', '/admin/moderation/items', 200, items.body);
     const patched = await request(http)
-      .patch(`/admin/moderation/items/post/${postId}`)
+      .patch(v1(`/admin/moderation/items/post/${postId}`))
       .set(bearer(adminTok))
       .send({ status: 'hidden', reason: 'contract test hide' })
       .expect(200);
@@ -317,7 +367,7 @@ describe('API contract vs docs/api/openapi.json', () => {
 
     const vcfg = await db.query<{ id: string }>('SELECT id FROM vehicle_configurations LIMIT 1');
     const upload = await request(http)
-      .post('/media')
+      .post(v1('/media'))
       .set(bearer(adminTok))
       .set('X-Forwarded-For', '10.9.8.10')
       .attach('file', await png(), 'c.png')
@@ -332,16 +382,95 @@ describe('API contract vs docs/api/openapi.json', () => {
     check('POST', '/media', 201, upload.body);
     const mediaId = upload.body.mediaAssetId as string;
     const licence = await request(http)
-      .get(`/media/${mediaId}/licence`)
+      .get(v1(`/media/${mediaId}/licence`))
       .set(bearer(adminTok))
       .expect(200);
     check('GET', '/media/{id}/licence', 200, licence.body);
     const licenceRevoke = await request(http)
-      .patch(`/media/${mediaId}/licence/revoke`)
+      .patch(v1(`/media/${mediaId}/licence/revoke`))
       .set(bearer(adminTok))
       .send({ reason: 'contract test revoke' })
       .expect(200);
     check('PATCH', '/media/{id}/licence/revoke', 200, licenceRevoke.body);
+
+    // WP15 (0014): the contact form writes a row with no account, and the account
+    // identity table is read back through the admin-only route.
+    const contact = await request(http)
+      .post(v1('/contact'))
+      .set('X-Forwarded-For', '10.9.8.21')
+      .send({
+        name: 'Contract sender',
+        email: 'contract-sender@j7.test',
+        subject: 'Contract',
+        body: 'Contract test message.',
+      })
+      .expect(201);
+    check('POST', '/contact', 201, contact.body);
+    const contactRead = await request(http)
+      .get(v1(`/contact/${contact.body.id}`))
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/contact/{id}', 200, contactRead.body);
+
+    const account = await request(http)
+      .post(v1('/accounts'))
+      .set(bearer(adminTok))
+      .send({ email: 'contract-account@j7.test', phone: '+201117960001' })
+      .expect(201);
+    check('POST', '/accounts', 201, account.body);
+    const accountRead = await request(http)
+      .get(v1(`/accounts/${account.body.id}`))
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/accounts/{id}', 200, accountRead.body);
+
+    // The handling path: picking a message up is a state change the API records.
+    const pickedUp = await request(http)
+      .patch(v1(`/contact/${contact.body.id}/status`))
+      .set(bearer(adminTok))
+      .send({ status: 'in_progress' })
+      .expect(200);
+    check('PATCH', '/contact/{id}/status', 200, pickedUp.body);
+
+    // WP17 (0015): the company CRM. The seeded database holds the ten companies and
+    // the twelve touches the contact log records, so the list and the detail are read
+    // back from real rows; the touch and the follow-up written here are the contract's
+    // own and are removed in afterAll.
+    const companies = await request(http)
+      .get(v1('/admin/companies'))
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/companies', 200, companies.body);
+    expect(companies.body.total).toBe(10);
+    const company = await request(http)
+      .get(v1('/admin/companies/bmw'))
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/companies/{id}', 200, company.body);
+    expect(company.body.touches.length).toBeGreaterThan(0);
+    const touch = await request(http)
+      .post(v1('/admin/companies/bmw/touches'))
+      .set(bearer(adminTok))
+      .send({
+        direction: 'outbound',
+        channel: 'email',
+        occurredOn: '2026-12-10',
+        contact: 'contract-touch@j7.test',
+        subject: 'Contract test',
+      })
+      .expect(201);
+    check('POST', '/admin/companies/{id}/touches', 201, touch.body);
+    const followUp = await request(http)
+      .post(v1('/admin/companies/bmw/follow-up'))
+      .set(bearer(adminTok))
+      .send({ dueOn: inDays(30), reason: 'Contract test follow-up.' })
+      .expect(200);
+    check('POST', '/admin/companies/{id}/follow-up', 200, followUp.body);
+    const queue = await request(http)
+      .get(v1('/admin/companies/outreach/queue'))
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/companies/outreach/queue', 200, queue.body);
   }, 120_000);
 
   it('every documented error response is produced by the real API with the documented shape', async () => {
@@ -360,7 +489,7 @@ describe('API contract vs docs/api/openapi.json', () => {
       '/auth/login',
       400,
       await request(http)
-        .post('/auth/login')
+        .post(v1('/auth/login'))
         .set('X-Forwarded-For', '10.7.0.1')
         .send({ email: 'nope' }),
     );
@@ -369,69 +498,79 @@ describe('API contract vs docs/api/openapi.json', () => {
       '/auth/login',
       401,
       await request(http)
-        .post('/auth/login')
+        .post(v1('/auth/login'))
         .set('X-Forwarded-For', '10.7.0.1')
         .send({ email: 'j7-user@example.test', password: 'wrong-password-1' }),
     );
     let last: request.Response | undefined;
     for (let i = 0; i < 14; i++) {
       last = await request(http)
-        .post('/auth/login')
+        .post(v1('/auth/login'))
         .set('X-Forwarded-For', '10.7.0.2')
         .send({ email: 'j7-user@example.test', password: 'wrong-password-1' });
       if (last.status === 429) break;
     }
     fail('POST', '/auth/login', 429, last as request.Response);
-    fail('POST', '/auth/refresh', 401, await request(http).post('/auth/refresh'));
+    fail('POST', '/auth/refresh', 401, await request(http).post(v1('/auth/refresh')));
 
     // GET /users/me
-    fail('GET', '/users/me', 401, await request(http).get('/users/me'));
+    fail('GET', '/users/me', 401, await request(http).get(v1('/users/me')));
     // A valid token for an account that is no longer active gets USER_NOT_FOUND.
     await createUser(db, 'j7-gone@example.test', PW);
     const goneTok = (
       await request(http)
-        .post('/auth/login')
+        .post(v1('/auth/login'))
         .set('X-Forwarded-For', '10.7.0.3')
         .send({ email: 'j7-gone@example.test', password: PW })
         .expect(200)
     ).body.access as string;
     await db.query(`UPDATE users SET status = 'suspended' WHERE email = 'j7-gone@example.test'`);
-    fail('GET', '/users/me', 404, await request(http).get('/users/me').set(bearer(goneTok)));
+    fail('GET', '/users/me', 404, await request(http).get(v1('/users/me')).set(bearer(goneTok)));
 
     // vehicles
-    fail('GET', '/vehicles', 400, await request(http).get('/vehicles?take=-5'));
-    fail('GET', '/vehicles/{id}', 400, await request(http).get('/vehicles/not-a-uuid'));
-    fail('GET', '/vehicles/{id}', 404, await request(http).get(`/vehicles/${NIL}`));
+    fail('GET', '/vehicles', 400, await request(http).get(v1('/vehicles?take=-5')));
+    fail('GET', '/search', 400, await request(http).get(v1('/search')));
+    fail('GET', '/vehicles/{id}', 400, await request(http).get(v1('/vehicles/not-a-uuid')));
+    fail('GET', '/vehicles/{id}', 404, await request(http).get(v1(`/vehicles/${NIL}`)));
 
     // admin users
-    fail('GET', '/admin/users', 401, await request(http).get('/admin/users'));
-    fail('GET', '/admin/users', 403, await request(http).get('/admin/users').set(bearer(plainTok)));
+    fail('GET', '/admin/users', 401, await request(http).get(v1('/admin/users')));
+    fail(
+      'GET',
+      '/admin/users',
+      403,
+      await request(http).get(v1('/admin/users')).set(bearer(plainTok)),
+    );
     fail(
       'GET',
       '/admin/users',
       400,
-      await request(http).get('/admin/users?pageSize=0').set(bearer(adminTok)),
+      await request(http).get(v1('/admin/users?pageSize=0')).set(bearer(adminTok)),
     );
     fail(
       'GET',
       '/admin/users/{id}',
       400,
-      await request(http).get('/admin/users/x').set(bearer(adminTok)),
+      await request(http).get(v1('/admin/users/x')).set(bearer(adminTok)),
     );
-    fail('GET', '/admin/users/{id}', 401, await request(http).get(`/admin/users/${NIL}`));
+    fail('GET', '/admin/users/{id}', 401, await request(http).get(v1(`/admin/users/${NIL}`)));
     fail(
       'GET',
       '/admin/users/{id}',
       403,
-      await request(http).get(`/admin/users/${NIL}`).set(bearer(plainTok)),
+      await request(http)
+        .get(v1(`/admin/users/${NIL}`))
+        .set(bearer(plainTok)),
     );
     fail(
       'GET',
       '/admin/users/{id}',
       404,
-      await request(http).get(`/admin/users/${NIL}`).set(bearer(adminTok)),
+      await request(http)
+        .get(v1(`/admin/users/${NIL}`))
+        .set(bearer(adminTok)),
     );
-    const roleUrl = (id: string) => `/admin/users/${id}/roles`;
+    const roleUrl = (id: string) => v1(`/admin/users/${id}/roles`);
     fail(
       'PATCH',
       '/admin/users/{id}/roles',
@@ -464,7 +603,7 @@ describe('API contract vs docs/api/openapi.json', () => {
         .set(bearer(adminTok))
         .send({ roles: ['user'] }),
     );
-    const rv = (id: string) => `/admin/users/${id}/sessions/revoke`;
+    const rv = (id: string) => v1(`/admin/users/${id}/sessions/revoke`);
     fail(
       'POST',
       '/admin/users/{id}/sessions/revoke',
@@ -490,16 +629,21 @@ describe('API contract vs docs/api/openapi.json', () => {
       'GET',
       '/admin/moderation/items',
       400,
-      await request(http).get('/admin/moderation/items?type=nope').set(bearer(adminTok)),
+      await request(http).get(v1('/admin/moderation/items?type=nope')).set(bearer(adminTok)),
     );
-    fail('GET', '/admin/moderation/items', 401, await request(http).get('/admin/moderation/items'));
+    fail(
+      'GET',
+      '/admin/moderation/items',
+      401,
+      await request(http).get(v1('/admin/moderation/items')),
+    );
     fail(
       'GET',
       '/admin/moderation/items',
       403,
-      await request(http).get('/admin/moderation/items').set(bearer(plainTok)),
+      await request(http).get(v1('/admin/moderation/items')).set(bearer(plainTok)),
     );
-    const mod = (type: string, id: string) => `/admin/moderation/items/${type}/${id}`;
+    const mod = (type: string, id: string) => v1(`/admin/moderation/items/${type}/${id}`);
     const body = { status: 'hidden', reason: 'contract error test' };
     fail(
       'PATCH',
@@ -531,16 +675,16 @@ describe('API contract vs docs/api/openapi.json', () => {
       'POST',
       '/media',
       400,
-      await request(http).post('/media').set(bearer(adminTok)).field('viewType', 'exterior'),
+      await request(http).post(v1('/media')).set(bearer(adminTok)).field('viewType', 'exterior'),
     );
-    fail('POST', '/media', 401, await request(http).post('/media'));
-    fail('POST', '/media', 403, await request(http).post('/media').set(bearer(plainTok)));
+    fail('POST', '/media', 401, await request(http).post(v1('/media')));
+    fail('POST', '/media', 403, await request(http).post(v1('/media')).set(bearer(plainTok)));
     fail(
       'POST',
       '/media',
       404,
       await request(http)
-        .post('/media')
+        .post(v1('/media'))
         .set(bearer(adminTok))
         .set('X-Forwarded-For', '10.9.8.11')
         .attach('file', await png(), 'c.png')
@@ -559,13 +703,917 @@ describe('API contract vs docs/api/openapi.json', () => {
       const route = `/media/{id}/${tail}`;
       const call = (id: string) =>
         method === 'GET'
-          ? request(http).get(`/media/${id}/${tail}`)
-          : request(http).patch(`/media/${id}/${tail}`);
+          ? request(http).get(v1(`/media/${id}/${tail}`))
+          : request(http).patch(v1(`/media/${id}/${tail}`));
       fail(method, route, 400, await call('x').set(bearer(adminTok)));
       fail(method, route, 401, await call(NIL));
       fail(method, route, 403, await call(NIL).set(bearer(plainTok)));
       fail(method, route, 404, await call(NIL).set(bearer(adminTok)));
     }
+
+    // M2 WP14 (migration 0013): the currency routes. `convert` documents 400 for a
+    // bad amount and 404 for a currency the table does not hold, and both are
+    // reachable from a client, so both are exercised rather than excused.
+    check('GET', '/currencies', 200, (await request(http).get(v1('/currencies')).expect(200)).body);
+    check(
+      'GET',
+      '/currencies/convert',
+      200,
+      (await request(http).get(v1('/currencies/convert?amount=100&from=EGP&to=SAR')).expect(200))
+        .body,
+    );
+    fail(
+      'GET',
+      '/currencies/convert',
+      400,
+      await request(http).get(v1('/currencies/convert?amount=abc&from=EGP&to=SAR')),
+    );
+    fail(
+      'GET',
+      '/currencies/convert',
+      404,
+      await request(http).get(v1('/currencies/convert?amount=100&from=EGP&to=GBP')),
+    );
+    // M2 WP44: the parts catalogue. Its operations are exercised here with one
+    // published part of its own, and the 400 the list gives a bad query is exercised
+    // rather than excused. The rows are written and removed inside this block, so the
+    // contract suite leaves the database as it found it.
+    {
+      const ids = {
+        brand: '9c000000-0000-4000-8000-000000000001',
+        category: '9c000000-0000-4000-8000-000000000002',
+        source: '9c000000-0000-4000-8000-000000000003',
+      };
+      const slug = 'contract-parts-fixture';
+      await db.query(
+        `INSERT INTO product_brands (id, name, slug) VALUES ($1,'Contract Parts Brand','contract-parts-brand')`,
+        [ids.brand],
+      );
+      await db.query(
+        `INSERT INTO data_sources (id, name, url) VALUES ($1,'Contract parts source','https://contract.invalid/parts')`,
+        [ids.source],
+      );
+      await db.query(
+        `INSERT INTO product_categories (id, code, name, source_id, source_url, source_fetched_at)
+         VALUES ($1,'contract-parts-category','Contract parts category',$2,'https://contract.invalid/parts','2026-12-16')`,
+        [ids.category, ids.source],
+      );
+      await db.query(
+        `INSERT INTO products (product_brand_id, category_id, sku, name, slug, description, status,
+                               source_id, source_url, source_fetched_at, verification_status)
+         VALUES ($1,$2,'CONTRACT-1','Contract parts fixture',$3,'A fixture row.','published',$4,
+                 'https://contract.invalid/parts','2026-12-16','unverified')`,
+        [ids.brand, ids.category, slug, ids.source],
+      );
+      try {
+        check('GET', '/parts', 200, (await request(http).get(v1('/parts')).expect(200)).body);
+        check(
+          'GET',
+          '/parts/{slug}',
+          200,
+          (
+            await request(http)
+              .get(v1(`/parts/${slug}`))
+              .expect(200)
+          ).body,
+        );
+        check(
+          'GET',
+          '/part-brands',
+          200,
+          (await request(http).get(v1('/part-brands')).expect(200)).body,
+        );
+        check(
+          'GET',
+          '/part-categories',
+          200,
+          (await request(http).get(v1('/part-categories')).expect(200)).body,
+        );
+        fail('GET', '/parts', 400, await request(http).get(v1('/parts?take=not-a-number')));
+        fail(
+          'GET',
+          '/parts/{slug}',
+          404,
+          await request(http).get(v1('/parts/no-such-part-at-all')),
+        );
+      } finally {
+        await db.query(`DELETE FROM products WHERE slug = $1`, [slug]);
+        await db.query(`DELETE FROM product_categories WHERE id = $1`, [ids.category]);
+        await db.query(`DELETE FROM data_sources WHERE id = $1`, [ids.source]);
+        await db.query(`DELETE FROM product_brands WHERE id = $1`, [ids.brand]);
+      }
+    }
+
+    // WP15 contact + accounts: validation, the per-client limit, the admin-only
+    // reads, and the duplicate identifier the table itself refuses.
+    fail(
+      'POST',
+      '/contact',
+      400,
+      await request(http)
+        .post(v1('/contact'))
+        .set('X-Forwarded-For', '10.7.5.1')
+        .send({ email: 'not-an-address' }),
+    );
+    let limitedContact: request.Response | undefined;
+    for (let i = 0; i < 8; i++) {
+      limitedContact = await request(http)
+        .post(v1('/contact'))
+        .set('X-Forwarded-For', '10.7.5.2')
+        .send({ name: 'Rate', email: 'rate@j7.test', body: 'contract rate limit case' });
+      if (limitedContact.status === 429) break;
+    }
+    fail('POST', '/contact', 429, limitedContact as request.Response);
+    fail(
+      'GET',
+      '/contact/{id}',
+      400,
+      await request(http).get(v1('/contact/not-a-uuid')).set(bearer(adminTok)),
+    );
+    fail('GET', '/contact/{id}', 401, await request(http).get(v1(`/contact/${NIL}`)));
+    fail(
+      'GET',
+      '/contact/{id}',
+      403,
+      await request(http)
+        .get(v1(`/contact/${NIL}`))
+        .set(bearer(plainTok)),
+    );
+    fail(
+      'GET',
+      '/contact/{id}',
+      404,
+      await request(http)
+        .get(v1(`/contact/${NIL}`))
+        .set(bearer(adminTok)),
+    );
+    fail(
+      'POST',
+      '/accounts',
+      400,
+      await request(http).post(v1('/accounts')).set(bearer(adminTok)).send({}),
+    );
+    fail(
+      'POST',
+      '/accounts',
+      401,
+      await request(http).post(v1('/accounts')).send({ email: 'anon@j7.test' }),
+    );
+    fail(
+      'POST',
+      '/accounts',
+      403,
+      await request(http)
+        .post(v1('/accounts'))
+        .set(bearer(plainTok))
+        .send({ email: 'anon@j7.test' }),
+    );
+    fail(
+      'POST',
+      '/accounts',
+      409,
+      await request(http)
+        .post(v1('/accounts'))
+        .set(bearer(adminTok))
+        .send({ email: 'contract-account@j7.test' }),
+    );
+    fail(
+      'GET',
+      '/accounts/{id}',
+      400,
+      await request(http).get(v1('/accounts/x')).set(bearer(adminTok)),
+    );
+    fail('GET', '/accounts/{id}', 401, await request(http).get(v1(`/accounts/${NIL}`)));
+    fail(
+      'GET',
+      '/accounts/{id}',
+      403,
+      await request(http)
+        .get(v1(`/accounts/${NIL}`))
+        .set(bearer(plainTok)),
+    );
+    fail(
+      'GET',
+      '/accounts/{id}',
+      404,
+      await request(http)
+        .get(v1(`/accounts/${NIL}`))
+        .set(bearer(adminTok)),
+    );
+    const statusUrl = (id: string) => v1(`/contact/${id}/status`);
+    fail(
+      'PATCH',
+      '/contact/{id}/status',
+      400,
+      await request(http).patch(statusUrl(NIL)).set(bearer(adminTok)).send({ status: 'done' }),
+    );
+    fail(
+      'PATCH',
+      '/contact/{id}/status',
+      400,
+      await request(http)
+        .patch(v1('/contact/not-a-uuid/status'))
+        .set(bearer(adminTok))
+        .send({ status: 'closed' }),
+    );
+    fail(
+      'PATCH',
+      '/contact/{id}/status',
+      401,
+      await request(http).patch(statusUrl(NIL)).send({ status: 'closed' }),
+    );
+    fail(
+      'PATCH',
+      '/contact/{id}/status',
+      403,
+      await request(http).patch(statusUrl(NIL)).set(bearer(plainTok)).send({ status: 'closed' }),
+    );
+    fail(
+      'PATCH',
+      '/contact/{id}/status',
+      404,
+      await request(http).patch(statusUrl(NIL)).set(bearer(adminTok)).send({ status: 'closed' }),
+    );
+
+    // WP17 (0015) company CRM: the documented refusals on every route.
+    const companyPath = (id: string) => v1(`/admin/companies/${id}`);
+    fail(
+      'GET',
+      '/admin/companies',
+      400,
+      await request(http).get(v1('/admin/companies?on=15-12-2026')).set(bearer(adminTok)),
+    );
+    fail('GET', '/admin/companies', 401, await request(http).get(v1('/admin/companies')));
+    fail(
+      'GET',
+      '/admin/companies',
+      403,
+      await request(http).get(v1('/admin/companies')).set(bearer(plainTok)),
+    );
+    fail(
+      'GET',
+      '/admin/companies/{id}',
+      400,
+      await request(http).get(companyPath('BMW Group')).set(bearer(adminTok)),
+    );
+    fail('GET', '/admin/companies/{id}', 401, await request(http).get(companyPath('bmw')));
+    fail(
+      'GET',
+      '/admin/companies/{id}',
+      403,
+      await request(http).get(companyPath('bmw')).set(bearer(plainTok)),
+    );
+    fail(
+      'GET',
+      '/admin/companies/{id}',
+      404,
+      await request(http).get(companyPath('not-a-company')).set(bearer(adminTok)),
+    );
+    const touchBody = {
+      direction: 'outbound',
+      channel: 'email',
+      occurredOn: inDays(3),
+      contact: 'contract-touch@j7.test',
+    };
+    fail(
+      'POST',
+      '/admin/companies/{id}/touches',
+      400,
+      await request(http)
+        .post(companyPath('bmw') + '/touches')
+        .set(bearer(adminTok))
+        .send(touchBody),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/touches',
+      401,
+      await request(http)
+        .post(companyPath('bmw') + '/touches')
+        .send({ ...touchBody, occurredOn: '2026-12-10' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/touches',
+      403,
+      await request(http)
+        .post(companyPath('bmw') + '/touches')
+        .set(bearer(plainTok))
+        .send({ ...touchBody, occurredOn: '2026-12-10' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/touches',
+      404,
+      await request(http)
+        .post(companyPath('not-a-company') + '/touches')
+        .set(bearer(adminTok))
+        .send({ ...touchBody, occurredOn: '2026-12-10' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/follow-up',
+      400,
+      await request(http)
+        .post(companyPath('bmw') + '/follow-up')
+        .set(bearer(adminTok))
+        .send({ dueOn: '2026-12-01', reason: 'Contract test follow-up.' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/follow-up',
+      401,
+      await request(http)
+        .post(companyPath('bmw') + '/follow-up')
+        .send({ dueOn: inDays(30), reason: 'Contract test follow-up.' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/follow-up',
+      403,
+      await request(http)
+        .post(companyPath('bmw') + '/follow-up')
+        .set(bearer(plainTok))
+        .send({ dueOn: inDays(30), reason: 'Contract test follow-up.' }),
+    );
+    fail(
+      'POST',
+      '/admin/companies/{id}/follow-up',
+      404,
+      await request(http)
+        .post(companyPath('not-a-company') + '/follow-up')
+        .set(bearer(adminTok))
+        .send({ dueOn: inDays(30), reason: 'Contract test follow-up.' }),
+    );
+    fail(
+      'GET',
+      '/admin/companies/outreach/queue',
+      400,
+      await request(http)
+        .get(v1('/admin/companies/outreach/queue?on=tomorrow'))
+        .set(bearer(adminTok)),
+    );
+    fail(
+      'GET',
+      '/admin/companies/outreach/queue',
+      401,
+      await request(http).get(v1('/admin/companies/outreach/queue')),
+    );
+    fail(
+      'GET',
+      '/admin/companies/outreach/queue',
+      403,
+      await request(http).get(v1('/admin/companies/outreach/queue')).set(bearer(plainTok)),
+    );
+
+    // WP28: the push opt-in, the subscriptions and the preferences.
+    const pushKey = await request(http).get(v1('/push/vapid-public-key')).expect(200);
+    check('GET', '/push/vapid-public-key', 200, pushKey.body);
+    const pushEndpoint = 'https://push.example.test/contract/wp28';
+    const pushKeys = { p256dh: 'B' + 'a'.repeat(86), auth: 'c'.repeat(22) };
+    const subscribe = (endpoint: string, tok?: string) => {
+      const req = request(http).post(v1('/push/subscriptions')).send({ endpoint, keys: pushKeys });
+      return tok ? req.set(bearer(tok)) : req;
+    };
+    check(
+      'POST',
+      '/push/subscriptions',
+      201,
+      (await subscribe(pushEndpoint, userTok).expect(201)).body,
+    );
+    fail(
+      'POST',
+      '/push/subscriptions',
+      400,
+      await subscribe('http://push.example.test/contract/wp28', userTok),
+    );
+    fail('POST', '/push/subscriptions', 401, await subscribe(pushEndpoint));
+    check(
+      'GET',
+      '/push/subscriptions',
+      200,
+      (await request(http).get(v1('/push/subscriptions')).set(bearer(userTok)).expect(200)).body,
+    );
+    fail('GET', '/push/subscriptions', 401, await request(http).get(v1('/push/subscriptions')));
+    check(
+      'GET',
+      '/push/preferences',
+      200,
+      (await request(http).get(v1('/push/preferences')).set(bearer(userTok)).expect(200)).body,
+    );
+    fail('GET', '/push/preferences', 401, await request(http).get(v1('/push/preferences')));
+    check(
+      'POST',
+      '/push/preferences',
+      200,
+      (
+        await request(http)
+          .post(v1('/push/preferences'))
+          .set(bearer(userTok))
+          .send({ productNews: true })
+          .expect(200)
+      ).body,
+    );
+    fail(
+      'POST',
+      '/push/preferences',
+      400,
+      await request(http)
+        .post(v1('/push/preferences'))
+        .set(bearer(userTok))
+        .send({ productNews: 'yes' }),
+    );
+    fail(
+      'POST',
+      '/push/preferences',
+      401,
+      await request(http).post(v1('/push/preferences')).send({ productNews: true }),
+    );
+    check(
+      'POST',
+      '/push/subscriptions/revoke',
+      204,
+      (
+        await request(http)
+          .post(v1('/push/subscriptions/revoke'))
+          .set(bearer(userTok))
+          .send({ endpoint: pushEndpoint })
+          .expect(204)
+      ).body,
+    );
+    fail(
+      'POST',
+      '/push/subscriptions/revoke',
+      400,
+      await request(http).post(v1('/push/subscriptions/revoke')).set(bearer(userTok)).send({}),
+    );
+    fail(
+      'POST',
+      '/push/subscriptions/revoke',
+      401,
+      await request(http).post(v1('/push/subscriptions/revoke')).send({ endpoint: pushEndpoint }),
+    );
+    fail(
+      'POST',
+      '/push/subscriptions/revoke',
+      404,
+      await request(http)
+        .post(v1('/push/subscriptions/revoke'))
+        .set(bearer(userTok))
+        .send({ endpoint: 'https://push.example.test/contract/never' }),
+    );
+    // ---- WP12: the admin review console ----
+    // Fixtures: an approved licence with evidence, a picture on it, a picture on a
+    // licence nobody approved, a 3D model, and three engine configurations to review.
+    const lic = randomUUID();
+    const evidence = randomUUID();
+    const pendingLic = randomUUID();
+    const picture = randomUUID();
+    const picturePending = randomUUID();
+    const model = randomUUID();
+    const rows = [randomUUID(), randomUUID(), randomUUID()];
+    const engine = (await db.query<{ id: string }>('SELECT id FROM engines LIMIT 1')).rows[0].id;
+    const generation = (await db.query<{ id: string }>('SELECT id FROM generations LIMIT 1'))
+      .rows[0].id;
+    await db.query(
+      `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256)
+       VALUES ($1,'contract/evidence.pdf','application/pdf',1,repeat('f',64))`,
+      [evidence],
+    );
+    await db.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed,
+                                   attribution_required, evidence_media_asset_id)
+       VALUES ($1,'Unsplash','https://example.test/unsplash','contract fixture',true,false,$2)`,
+      [lic, evidence],
+    );
+    await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'contract fixture')`, [
+      lic,
+      (await db.query<{ id: string }>(`SELECT id FROM users WHERE email = 'j7-admin@example.test'`))
+        .rows[0].id,
+    ]);
+    await db.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed)
+       VALUES ($1,'Unsplash','https://example.test/pending','contract pending',true)`,
+      [pendingLic],
+    );
+    await db.query(
+      `INSERT INTO media_assets (id, storage_key, mime_type, byte_size, checksum_sha256, alt_text, license_id)
+       VALUES ($1,'contract/photo.jpg','image/jpeg',1024,repeat('1',64),'contract photo',$2),
+              ($3,'contract/photo-2.jpg','image/jpeg',2048,repeat('2',64),'contract pending',$4)`,
+      [picture, lic, picturePending, pendingLic],
+    );
+    await db.query(
+      `INSERT INTO vehicle_3d_models (id, generation_id, name, poly_count)
+       VALUES ($1,$2,'contract review model',90000)`,
+      [model, generation],
+    );
+    for (const id of rows)
+      await db.query(
+        `INSERT INTO engine_configurations (id, engine_id, name) VALUES ($1,$2,'contract review row')`,
+        [id, engine],
+      );
+
+    const summary = await request(http).get(v1('/admin/summary')).set(bearer(adminTok)).expect(200);
+    check('GET', '/admin/summary', 200, summary.body);
+    fail('GET', '/admin/summary', 401, await request(http).get(v1('/admin/summary')));
+    fail(
+      'GET',
+      '/admin/summary',
+      403,
+      await request(http).get(v1('/admin/summary')).set(bearer(plainTok)),
+    );
+
+    const reviewSummary = await request(http)
+      .get(v1('/admin/review/summary'))
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/review/summary', 200, reviewSummary.body);
+    fail('GET', '/admin/review/summary', 401, await request(http).get(v1('/admin/review/summary')));
+    fail(
+      'GET',
+      '/admin/review/summary',
+      403,
+      await request(http).get(v1('/admin/review/summary')).set(bearer(plainTok)),
+    );
+
+    const queue = await request(http)
+      .get(v1('/admin/review/asset_licenses'))
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/review/{table}', 200, queue.body);
+    fail(
+      'GET',
+      '/admin/review/{table}',
+      400,
+      await request(http).get(v1('/admin/review/users')).set(bearer(adminTok)),
+    );
+    fail(
+      'GET',
+      '/admin/review/{table}',
+      401,
+      await request(http).get(v1('/admin/review/asset_licenses')),
+    );
+    fail(
+      'GET',
+      '/admin/review/{table}',
+      403,
+      await request(http).get(v1('/admin/review/asset_licenses')).set(bearer(plainTok)),
+    );
+
+    const bulkOk = await request(http)
+      .post(v1('/admin/review/engine_configurations/bulk-approve'))
+      .set(bearer(adminTok))
+      .send({ ids: [rows[2]], reason: 'contract bulk approval' })
+      .expect(200);
+    check('POST', '/admin/review/{table}/bulk-approve', 200, bulkOk.body);
+    fail(
+      'POST',
+      '/admin/review/{table}/bulk-approve',
+      400,
+      await request(http)
+        .post(v1('/admin/review/engine_configurations/bulk-approve'))
+        .set(bearer(adminTok))
+        .send({ ids: [], reason: 'no ids at all' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/bulk-approve',
+      401,
+      await request(http)
+        .post(v1('/admin/review/engine_configurations/bulk-approve'))
+        .send({ ids: [rows[2]], reason: 'no token here' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/bulk-approve',
+      403,
+      await request(http)
+        .post(v1('/admin/review/engine_configurations/bulk-approve'))
+        .set(bearer(plainTok))
+        .send({ ids: [rows[2]], reason: 'plain user' }),
+    );
+
+    const approved = await request(http)
+      .post(v1(`/admin/review/engine_configurations/${rows[0]}/approve`))
+      .set(bearer(adminTok))
+      .send({ reason: 'contract approval' })
+      .expect(200);
+    check('POST', '/admin/review/{table}/{id}/approve', 200, approved.body);
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/approve',
+      400,
+      await request(http)
+        .post(v1(`/admin/review/engine_configurations/${rows[0]}/approve`))
+        .set(bearer(adminTok))
+        .send({ reason: 'x' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/approve',
+      401,
+      await request(http)
+        .post(v1(`/admin/review/engine_configurations/${rows[0]}/approve`))
+        .send({ reason: 'no token here' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/approve',
+      403,
+      await request(http)
+        .post(v1(`/admin/review/engine_configurations/${rows[0]}/approve`))
+        .set(bearer(plainTok))
+        .send({ reason: 'plain user' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/approve',
+      404,
+      await request(http)
+        .post(v1(`/admin/review/engine_configurations/${NIL}/approve`))
+        .set(bearer(adminTok))
+        .send({ reason: 'no such row' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/approve',
+      409,
+      await request(http)
+        .post(v1(`/admin/review/engine_configurations/${rows[0]}/approve`))
+        .set(bearer(adminTok))
+        .send({ reason: 'already approved once' }),
+    );
+
+    const rejected = await request(http)
+      .post(v1(`/admin/review/engine_configurations/${rows[1]}/reject`))
+      .set(bearer(adminTok))
+      .send({ reason: 'contract rejection' })
+      .expect(200);
+    check('POST', '/admin/review/{table}/{id}/reject', 200, rejected.body);
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/reject',
+      400,
+      await request(http)
+        .post(v1(`/admin/review/engine_configurations/${rows[1]}/reject`))
+        .set(bearer(adminTok))
+        .send({ reason: 'x' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/reject',
+      401,
+      await request(http)
+        .post(v1(`/admin/review/engine_configurations/${rows[1]}/reject`))
+        .send({ reason: 'no token here' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/reject',
+      403,
+      await request(http)
+        .post(v1(`/admin/review/engine_configurations/${rows[1]}/reject`))
+        .set(bearer(plainTok))
+        .send({ reason: 'plain user' }),
+    );
+    fail(
+      'POST',
+      '/admin/review/{table}/{id}/reject',
+      404,
+      await request(http)
+        .post(v1(`/admin/review/engine_configurations/${NIL}/reject`))
+        .set(bearer(adminTok))
+        .send({ reason: 'no such row' }),
+    );
+
+    const trail = await request(http).get(v1('/admin/audit')).set(bearer(adminTok)).expect(200);
+    check('GET', '/admin/audit', 200, trail.body);
+    fail(
+      'GET',
+      '/admin/audit',
+      400,
+      await request(http).get(v1('/admin/audit?table=users')).set(bearer(adminTok)),
+    );
+    fail('GET', '/admin/audit', 401, await request(http).get(v1('/admin/audit')));
+    fail(
+      'GET',
+      '/admin/audit',
+      403,
+      await request(http).get(v1('/admin/audit')).set(bearer(plainTok)),
+    );
+
+    const actions = await request(http)
+      .get(v1('/admin/audit/actions'))
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/audit/actions', 200, actions.body);
+    fail('GET', '/admin/audit/actions', 401, await request(http).get(v1('/admin/audit/actions')));
+    fail(
+      'GET',
+      '/admin/audit/actions',
+      403,
+      await request(http).get(v1('/admin/audit/actions')).set(bearer(plainTok)),
+    );
+
+    const companies = await request(http)
+      .get(v1('/admin/manufacturers'))
+      .set(bearer(adminTok))
+      .expect(200);
+    check('GET', '/admin/manufacturers', 200, companies.body);
+    fail('GET', '/admin/manufacturers', 401, await request(http).get(v1('/admin/manufacturers')));
+    fail(
+      'GET',
+      '/admin/manufacturers',
+      403,
+      await request(http).get(v1('/admin/manufacturers')).set(bearer(plainTok)),
+    );
+
+    const companyId = companies.body.items[0].id as string;
+    const companyOff = await request(http)
+      .patch(v1(`/admin/manufacturers/${companyId}`))
+      .set(bearer(adminTok))
+      .send({ is_active: false })
+      .expect(200);
+    check('PATCH', '/admin/manufacturers/{id}', 200, companyOff.body);
+    await request(http)
+      .patch(v1(`/admin/manufacturers/${companyId}`))
+      .set(bearer(adminTok))
+      .send({ is_active: true })
+      .expect(200);
+    fail(
+      'PATCH',
+      '/admin/manufacturers/{id}',
+      400,
+      await request(http)
+        .patch(v1(`/admin/manufacturers/${companyId}`))
+        .set(bearer(adminTok))
+        .send({ is_active: 'not a boolean' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/manufacturers/{id}',
+      401,
+      await request(http)
+        .patch(v1(`/admin/manufacturers/${companyId}`))
+        .send({ is_active: false }),
+    );
+    fail(
+      'PATCH',
+      '/admin/manufacturers/{id}',
+      403,
+      await request(http)
+        .patch(v1(`/admin/manufacturers/${companyId}`))
+        .set(bearer(plainTok))
+        .send({ is_active: false }),
+    );
+    fail(
+      'PATCH',
+      '/admin/manufacturers/{id}',
+      404,
+      await request(http)
+        .patch(v1(`/admin/manufacturers/${NIL}`))
+        .set(bearer(adminTok))
+        .send({ is_active: false }),
+    );
+
+    const pictures = await request(http).get(v1('/admin/images')).set(bearer(adminTok)).expect(200);
+    check('GET', '/admin/images', 200, pictures.body);
+    fail('GET', '/admin/images', 401, await request(http).get(v1('/admin/images')));
+    fail(
+      'GET',
+      '/admin/images',
+      403,
+      await request(http).get(v1('/admin/images')).set(bearer(plainTok)),
+    );
+
+    const shown = await request(http)
+      .patch(v1(`/admin/images/${picture}/display`))
+      .set(bearer(adminTok))
+      .send({ display_status: 'displayed', reason: 'Unsplash License, recorded in the row' })
+      .expect(200);
+    check('PATCH', '/admin/images/{id}/display', 200, shown.body);
+    fail(
+      'PATCH',
+      '/admin/images/{id}/display',
+      400,
+      await request(http)
+        .patch(v1(`/admin/images/${picture}/display`))
+        .set(bearer(adminTok))
+        .send({ display_status: 'displayed' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/images/{id}/display',
+      401,
+      await request(http)
+        .patch(v1(`/admin/images/${picture}/display`))
+        .send({ display_status: 'not_displayed' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/images/{id}/display',
+      403,
+      await request(http)
+        .patch(v1(`/admin/images/${picture}/display`))
+        .set(bearer(plainTok))
+        .send({ display_status: 'not_displayed' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/images/{id}/display',
+      404,
+      await request(http)
+        .patch(v1(`/admin/images/${NIL}/display`))
+        .set(bearer(adminTok))
+        .send({ display_status: 'not_displayed' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/images/{id}/display',
+      409,
+      await request(http)
+        .patch(v1(`/admin/images/${picturePending}/display`))
+        .set(bearer(adminTok))
+        .send({ display_status: 'displayed', reason: 'Unsplash License, but not approved yet' }),
+    );
+
+    const models = await request(http).get(v1('/admin/3d')).set(bearer(adminTok)).expect(200);
+    check('GET', '/admin/3d', 200, models.body);
+    fail('GET', '/admin/3d', 401, await request(http).get(v1('/admin/3d')));
+    fail('GET', '/admin/3d', 403, await request(http).get(v1('/admin/3d')).set(bearer(plainTok)));
+
+    const archived = await request(http)
+      .patch(v1(`/admin/3d/${model}`))
+      .set(bearer(adminTok))
+      .send({ status: 'archived' })
+      .expect(200);
+    check('PATCH', '/admin/3d/{id}', 200, archived.body);
+    fail(
+      'PATCH',
+      '/admin/3d/{id}',
+      400,
+      await request(http)
+        .patch(v1(`/admin/3d/${model}`))
+        .set(bearer(adminTok))
+        .send({ status: 'published' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/3d/{id}',
+      401,
+      await request(http)
+        .patch(v1(`/admin/3d/${model}`))
+        .send({ status: 'archived' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/3d/{id}',
+      403,
+      await request(http)
+        .patch(v1(`/admin/3d/${model}`))
+        .set(bearer(plainTok))
+        .send({ status: 'archived' }),
+    );
+    fail(
+      'PATCH',
+      '/admin/3d/{id}',
+      404,
+      await request(http)
+        .patch(v1(`/admin/3d/${NIL}`))
+        .set(bearer(adminTok))
+        .send({ status: 'archived' }),
+    );
+    // A draft model with no licence is refused with 409, not with a constraint error.
+    const draftModel = randomUUID();
+    await db.query(
+      `INSERT INTO vehicle_3d_models (id, generation_id, name) VALUES ($1,$2,'contract draft model')`,
+      [draftModel, generation],
+    );
+    fail(
+      'PATCH',
+      '/admin/3d/{id}',
+      409,
+      await request(http)
+        .patch(v1(`/admin/3d/${draftModel}`))
+        .set(bearer(adminTok))
+        .send({ status: 'published' }),
+    );
+
+    // The fixtures go again: a licence and a picture reference each other, so both
+    // references are cleared first.
+    await db.query('DELETE FROM engine_configurations WHERE id = ANY($1::uuid[])', [rows]);
+    await db.query('DELETE FROM vehicle_3d_models WHERE id = ANY($1::uuid[])', [
+      [model, draftModel],
+    ]);
+    await db.query(
+      `UPDATE media_assets SET license_id = NULL, display_status = 'not_displayed'
+        WHERE id = ANY($1::uuid[])`,
+      [[picture, picturePending]],
+    );
+    await db.query('DELETE FROM asset_licenses WHERE id = ANY($1::uuid[])', [[lic, pendingLic]]);
+    await db.query('DELETE FROM media_assets WHERE id = ANY($1::uuid[])', [
+      [picture, picturePending, evidence],
+    ]);
   }, 120_000);
 
   it('no documented response is left unexercised', () => {

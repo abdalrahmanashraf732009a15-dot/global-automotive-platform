@@ -8,14 +8,24 @@ coverage
 storybook-static
 .turbo
 *.log
+# ...except the CI evidence logs, which are the record a review points at
+!docs/reports/evidence/**/*.log
 /source-models
 /measurements/raw
 
 # Python bytecode from the dataset tooling is never tracked
 __pycache__/
 *.pyc
+
+# Where tools/ci/python-deps.py unpacks the committed wheels; the wheels themselves are tracked
+.py-deps/
 .media/
 apps/web/test-results/
 
 # TypeScript build info is a build artifact, never tracked
 *.tsbuildinfo
+
+# Run manifests from scripts/ingestion: a record of one run against one database, never
+# a repository artifact. The validator reads them only with --offline.
+data/ingestion-manifests/
+

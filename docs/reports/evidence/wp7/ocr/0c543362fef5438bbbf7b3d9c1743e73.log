@@ -1,0 +1,11 @@
+image: 0c543362fef5438bbbf7b3d9c1743e73
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a\n\nPA'
+attempt region=full scale=1.00 psm=6 -> '\\\n~2_-'
+attempt region=bottom-band scale=1.00 psm=11 -> 'BE HUMSTER3D,\n\n‘Ne,\n\naT'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'X'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '.'
+joined ocr text: 'a\n\nPA \\\n~2_- BE HUMSTER3D,\n\n‘Ne,\n\naT X .'
+plate rule: 'HUMSTER3D'
+verdict: rejected:watermark
+notes: watermark 'HUMSTER3D' detected

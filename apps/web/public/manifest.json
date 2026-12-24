@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "VISION — automotive platform",
+  "short_name": "VISION",
+  "description": "VISION — an automotive platform: a catalogue with cited sources, a visual modification studio, and an honest account of its data coverage.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/en",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#f0f3f8",
+  "theme_color": "#ffffff",
+  "categories": ["automotive", "shopping", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

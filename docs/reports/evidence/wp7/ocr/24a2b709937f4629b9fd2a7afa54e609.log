@@ -1,0 +1,11 @@
+image: 24a2b709937f4629b9fd2a7afa54e609
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'DW\n\na\n\nS@ a7\n\n>\n\nee\n\ned\n\na1"'
+attempt region=full scale=1.00 psm=6 -> '= "\nA [AY\n— - ha oa ~\nRes? ee “<i ae i\n22> 4 a\ncn MD'
+attempt region=bottom-band scale=1.00 psm=11 -> 'ee. #\n\nhm\n\n¢'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'S 2a ,\nee, > — &\n— Te me'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'ml'
+joined ocr text: 'DW\n\na\n\nS@ a7\n\n>\n\nee\n\ned\n\na1" = "\nA [AY\n— - ha oa ~\nRes? ee “<i ae i\n22> 4 a\ncn MD ee. #\n\nhm\n\n¢ S 2a ,\nee, > — &\n— Te me ml'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

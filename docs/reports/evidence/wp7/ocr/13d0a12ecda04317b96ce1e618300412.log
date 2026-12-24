@@ -1,0 +1,11 @@
+image: 13d0a12ecda04317b96ce1e618300412
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '—_\n\n=\n\n=\n\njr\n\na\n\n|\n\n————\n\n=<\n\nTR\n\nae\n\nee'
+attempt region=full scale=1.00 psm=6 -> '=\n——- Oe ia =\nSg eS\na FR = - Ss : .\n—— Q a = I i —_'
+attempt region=bottom-band scale=1.00 psm=11 -> '——aa=G=ESaE\n\nSe\n\n————_____,__________"\'N'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '7 ri rm F\n5 re , y / ie — =:'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> "' : “tb"
+joined ocr text: '—_\n\n=\n\n=\n\njr\n\na\n\n|\n\n————\n\n=<\n\nTR\n\nae\n\nee =\n——- Oe ia =\nSg eS\na FR = - Ss : .\n—— Q a = I i —_ ——aa=G=ESaE\n\nSe\n\n————_____,__________"\'N 7 ri rm F\n5 re , y / ie — =: \' : “tb'
+plate rule: None
+verdict: valid:clean
+notes: no watermark detected; real image, mixed background

@@ -1,0 +1,11 @@
+image: e239ad27c5854f4189fe467ffb1ec303
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'A\n\nee\n\n14\n\nSy\n\nr'
+attempt region=full scale=1.00 psm=6 -> '; / [\n)'
+attempt region=bottom-band scale=1.00 psm=11 -> 'pr\n\nf'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'A\n\nee\n\n14\n\nSy\n\nr ; / [\n) pr\n\nf'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 2.03)

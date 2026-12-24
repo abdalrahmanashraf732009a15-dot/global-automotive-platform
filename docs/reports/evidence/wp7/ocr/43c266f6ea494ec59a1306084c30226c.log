@@ -1,0 +1,11 @@
+image: 43c266f6ea494ec59a1306084c30226c
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '———— ao\n\na\n\nae ay\n\ni\n\n|'
+attempt region=full scale=1.00 psm=6 -> '\\'
+attempt region=bottom-band scale=1.00 psm=11 -> '>a\n\n—\n\n—_ |\n\n)'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '=) aa /\n. J'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '———— ao\n\na\n\nae ay\n\ni\n\n| \\ >a\n\n—\n\n—_ |\n\n) =) aa /\n. J'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 15.76 of 255

@@ -1,0 +1,11 @@
+image: 98a84407998a4bc6b4dee912b289f15b
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'en\n\n\\\n\nmeer\n\n———\n\ni\n\nN\n\n_& »'
+attempt region=full scale=1.00 psm=6 -> 'NE Te\n- _S i ae\ny Cl | ee B \\\n| — ni)\n/ é - .\nmS : as : ba p vA\n: LSS v)\nae \\ 4\nXs -_— | Vv\n"| Veen dl\n~ Gall P\nZe = C4i\n3 i = yA'
+attempt region=bottom-band scale=1.00 psm=11 -> 'NY\n\n_& »'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'q a ay\n~ ; am.\npe oat'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'ee'
+joined ocr text: 'en\n\n\\\n\nmeer\n\n———\n\ni\n\nN\n\n_& » NE Te\n- _S i ae\ny Cl | ee B \\\n| — ni)\n/ é - .\nmS : as : ba p vA\n: LSS v)\nae \\ 4\nXs -_— | Vv\n"| Veen dl\n~ Gall P\nZe = C4i\n3 i = yA NY\n\n_& » q a ay\n~ ; am.\npe oat ee'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 43.85 of 255

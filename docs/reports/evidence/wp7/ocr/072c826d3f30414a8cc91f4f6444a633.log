@@ -1,0 +1,11 @@
+image: 072c826d3f30414a8cc91f4f6444a633
+attempts: 5
+attempt region=full scale=1.56 psm=11 -> 'a,\n\n(anaes\n\n7\n\n‘old\n\nMie\n\nos\n\nis\n\nfea\n\nae'
+attempt region=full scale=1.56 psm=6 -> 'ae ee\nac ae fer,\naoe — a\n~— ae\net ee 5.\ne. ——\noa\na =\n; a\n” a\na. wr i\no> i\n: “a\n2 ae\nir a?\nBe =\n7 ei\n; F\n‘ cr\nfad: 7 ;\ni 5 Sal\neas'
+attempt region=bottom-band scale=1.56 psm=11 -> 'ae\n\nwe\n\na\n\nve\n\na\n\nse\n\ni\n\n‘a'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'a'
+joined ocr text: 'a,\n\n(anaes\n\n7\n\n‘old\n\nMie\n\nos\n\nis\n\nfea\n\nae ae ee\nac ae fer,\naoe — a\n~— ae\net ee 5.\ne. ——\noa\na =\n; a\n” a\na. wr i\no> i\n: “a\n2 ae\nir a?\nBe =\n7 ei\n; F\n‘ cr\nfad: 7 ;\ni 5 Sal\neas ae\n\nwe\n\na\n\nve\n\na\n\nse\n\ni\n\n‘a a'
+plate rule: None
+verdict: rejected:placeholder
+notes: Sketchfab's default thumbnail for a model with no preview

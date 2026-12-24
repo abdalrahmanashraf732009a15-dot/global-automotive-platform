@@ -1,0 +1,56 @@
+16.16 (Ubuntu 16.16-1.pgdg22.04+1)
+
+FIRST IMPORT
+No reviewed licence confidence supplied by the catalogue: no approvals or image publications attempted; 24 image(s) staged or already recorded.
+{"configs":111,"priced":21,"sprint":104}
+imported 111 of 111 eligible; 21 of them state no model year (NULL)
+{
+  "eligible": 111,
+  "imported": 111,
+  "configurations_created": 111,
+  "images_linked": 0,
+  "staged": 24,
+  "unclear": 0,
+  "refused": 0
+}
+
+SECOND IMPORT
+No reviewed licence confidence supplied by the catalogue: no approvals or image publications attempted; 24 image(s) staged or already recorded.
+{"configs":115,"priced":25,"sprint":107}
+imported 111 of 111 eligible; 21 of them state no model year (NULL)
+{
+  "eligible": 111,
+  "imported": 111,
+  "configurations_created": 4,
+  "images_linked": 0,
+  "staged": 24,
+  "unclear": 0,
+  "refused": 0
+}
+ verification_status | count
+---------------------+-------
+ unverified          |    24
+(1 row)
+
+ status | count
+--------+-------
+ draft  |    24
+(1 row)
+
+ vehicle_images
+----------------
+              0
+(1 row)
+
+ verification_audit_rows
+-------------------------
+                       0
+(1 row)
+
+Baseline importer at f25c315 (no LICENCE_VERIFIER_EMAIL), disposable PostgreSQL 16.16:
+no LICENCE_VERIFIER_EMAIL resolved: pictures are left unlinked and the run lists why
+{"configs":111,"priced":21,"sprint":104}
+imported 111 of 111 eligible; 21 of them state no model year (NULL)
+no LICENCE_VERIFIER_EMAIL resolved: pictures are left unlinked and the run lists why
+{"configs":115,"priced":25,"sprint":107}
+imported 111 of 111 eligible; 21 of them state no model year (NULL)

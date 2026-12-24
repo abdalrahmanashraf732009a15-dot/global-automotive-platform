@@ -1,44 +1,18 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { CATALOGUE as catalogue } from '@/lib/catalogue';
+import { getAllVehicles } from '@/lib/catalog';
+import { toCatalogueItem } from '@/lib/catalogue-item';
 import { CompareBoard } from '@/components/CompareBoard';
-import { carPhoto } from '@/lib/car-photos';
+import { displayState } from '@/lib/image-display-db';
+import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
+import { vehiclePhoto } from '@/lib/vehicle-photos';
 import PageShell from '@/components/PageShell';
-
-/* The same catalogue record the grid and the car pages read, so a car carries the
-   same figures and the same price here as it does on Explore Cars. */
-type CarRow = {
-  id: string;
-  make: string;
-  model: string;
-  trim: string;
-  year: number;
-  body_type: string | null;
-  segment: string | null;
-  market: string;
-  fuel_type: string | null;
-  transmission: string | null;
-  image: string | null;
-  power_hp: number | null;
-  torque_nm: number | null;
-  acceleration_0_100_s: number | null;
-  price: number | null;
-  price_currency: string | null;
-  price_type: string | null;
-  engine: { displacement_cc?: number | null; cylinders?: number | null } | null;
-  dimensions_mm: {
-    length?: number | null;
-    width?: number | null;
-    height?: number | null;
-    wheelbase?: number | null;
-  } | null;
-};
 
 export function generateStaticParams() {
   return [{ locale: 'ar' }, { locale: 'en' }];
 }
-export const revalidate = 60;
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -63,42 +37,17 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
   const t2 = await getTranslations('car');
   const ui = await getTranslations('ui');
 
-  const rows = (catalogue as unknown as { cars: CarRow[] }).cars;
-  const items = rows.map((c) => ({
-    id: c.id,
-    make: c.make,
-    model: c.model,
-    trim: c.trim,
-    year: c.year,
-    bodyStyle: c.body_type,
-    market: c.market,
-    segment: c.segment,
-    fuelType: c.fuel_type,
-    transmission: c.transmission,
-    priceValue: c.price,
-    image: c.image,
-    photo: carPhoto(c.image),
-    powerHp: c.power_hp,
-    torqueNm: c.torque_nm,
-    displacementCc: c.engine?.displacement_cc ?? null,
-    cylinders: c.engine?.cylinders ?? null,
-    lengthMm: c.dimensions_mm?.length ?? null,
-    widthMm: c.dimensions_mm?.width ?? null,
-    heightMm: c.dimensions_mm?.height ?? null,
-    wheelbaseMm: c.dimensions_mm?.wheelbase ?? null,
-    zeroToHundred: c.acceleration_0_100_s,
-    price:
-      c.price_type === 'price_on_request'
-        ? { text: 'price_on_request', muted: true }
-        : (c.price_type === 'starting_price' || c.price_type === 'list_price') &&
-            c.price != null &&
-            c.price_currency
-          ? {
-              text: `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(c.price)} ${c.price_currency}`,
-              muted: false,
-            }
-          : null,
-  }));
+  const display = await displayState();
+  /* One row per car, from the API: the same record the grid and the car page
+     print, so a figure here cannot disagree with the car's own page. */
+  /* The card's picture is resolved here, on the server, under the same gate the
+     board used to apply in the browser: the render first, then the row's own
+     catalogue picture, then the placeholder. The board is handed the finished
+     photo and one boolean, never the display record. */
+  const items = (await getAllVehicles()).map((v) => {
+    const item = toCatalogueItem(v, display);
+    return { ...item, photo: item.photo ?? vehiclePhoto(item, display) };
+  });
 
   return (
     <PageShell>
@@ -112,8 +61,9 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
       <CompareBoard
         locale={locale}
         items={items}
+        rendersDisplayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
         labels={{
-          selected: t('selectedTemplate'),
+          selected: t.raw('selectedTemplate') as string,
           highlight: t('highlight'),
           clear: t('clear'),
           empty: t('empty'),
@@ -125,14 +75,11 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
           print: t('print'),
           copied: t('copied'),
           best: t('best'),
-          price: t('price'),
-          priceUnavailable: ui('priceUnavailable'),
           garage: t2('addGarage'),
           financed: t('financed'),
           actionNote: t('actionNote'),
           highlightHint: t('highlightHint'),
-          byMaker: t('byMaker'),
-          priceOnRequest: ui('priceOnRequest'),
+          byMaker: t.raw('byMaker') as string,
           actions: t('actions'),
           sections: {
             identity: t('identity'),

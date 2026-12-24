@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
-import { ASSET_CARS, isDisplayed, NO_DISPLAY_STATE, type DisplayState } from '@/lib/image-display';
+import { ASSET_CARS } from '@/lib/image-display';
 import { VehiclePhoto, type PhotoSlot } from './VehiclePhoto';
 
 /**
@@ -86,13 +86,14 @@ export function FeaturedVehicles({
   locale,
   items,
   labels,
-  display = NO_DISPLAY_STATE,
+  displayed = false,
 }: {
   locale: string;
   items: FeaturedItem[];
   labels: Record<string, string>;
-  /** The display state the page read from the database (order 027). */
-  display?: DisplayState;
+  /** Whether the record allows the catalogue's pictures (order 027). The page
+   *  decides it from the database and hands the card the decision, never the record. */
+  displayed?: boolean;
 }) {
   const [tab, setTab] = useState<TabKey>('all');
   const shown = items.filter((i) => inTab(i, tab));
@@ -146,7 +147,7 @@ export function FeaturedVehicles({
                 <Link className="vehcard-media" href={`/${locale}/cars/${v.id}`}>
                   <VehiclePhoto
                     assetId={ASSET_CARS}
-                    displayed={isDisplayed(display, ASSET_CARS)}
+                    displayed={displayed}
                     photo={v.photo}
                     alt={v.photo?.alt || v.name}
                     make={v.name.split(' ')[0]}

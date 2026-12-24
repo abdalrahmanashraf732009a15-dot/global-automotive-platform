@@ -10,8 +10,11 @@ import { FEATURES } from '@/lib/features';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
+import { carPhoto } from '@/lib/car-photos';
 import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
+import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 import { displayState } from '@/lib/image-display-db';
+import { carTitle } from '@/lib/car-title';
 
 /* One car page, one source: the API's record for this id. The page used to draw
  * the static snapshot's row when that file held the id and the API's record
@@ -95,7 +98,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const v = await getVehicleById(id);
   if (!v) return {};
   return {
-    title: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
+    title: carTitle({ year: v.year, make: v.make, model: v.model }),
     // No page-level description: this generateMetadata awaits the API, so Next
     // streams it and the meta tag lands in <body>, where Lighthouse (and some
     // crawlers) do not count it. The layout's description stays in <head>.
@@ -115,6 +118,10 @@ type View = {
   model: string;
   year: number | null;
   trim: string | null;
+  /* The API's `bodyStyle`: the record's own body classification, and the only field
+     this page reads for it. `bodyKey` used to carry the same value a second time, so
+     a `??` between them looked like a fallback and could only ever hide which field
+     the page actually draws. */
   body: string | null;
   fuel: string | null;
   drivetrain: string | null;
@@ -135,7 +142,6 @@ type View = {
   photo: ReturnType<typeof vehiclePhoto>;
   alt: string;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
-  bodyKey: string | null;
 };
 
 function fromDetail(v: VehicleDetail, display: DisplayState): View {
@@ -168,12 +174,17 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
       heightMm: num(dims.heightMm),
       wheelbaseMm: num(dims.wheelbaseMm),
     },
-    photo: vehiclePhoto(v, display),
-    alt: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
+    /* The detail page used to draw only the five studio renders, so a car whose
+       record carries a catalogue picture showed the placeholder. The fallback is
+       the same resolver the cards use, under the same display gate: the render
+       first, then the row's own picture, then the placeholder. Both resolvers
+       answer with a file they can name exactly, so a car never borrows another
+       car's picture. */
+    photo: vehiclePhoto(v, display) ?? carPhoto(v.imageKey ?? null, display),
+    alt: carTitle({ year: v.year, make: v.make, model: v.model }),
     /* The API cites each source with its own URL and retrieval date, so the list
        is already distinct pages; nothing is derived from a field map any more. */
     sources: v.sources,
-    bodyKey: v.bodyStyle,
   };
 }
 
@@ -219,16 +230,33 @@ export default async function Car({ params }: P) {
      value is stated, never filled in and never hidden. */
   const stated = (value: string | null | undefined) =>
     value == null || value === '' ? t('unknown') : value;
+  /* The record's own value is not the site's word for it (import fix §4): one table
+     turns it into an approved label, and a Latin acronym (SUV) is isolated so an
+     Arabic paragraph cannot reorder it. */
+  const specLocale = locale === 'ar' ? 'ar' : 'en';
+  const spec = (kind: SpecKind, value: string | null | undefined): string | null => {
+    /* A label is a message key, or fixed text for SUV or for a value nobody approved; the
+       page resolves it with the `ui` translator it already has, so the label module imports
+       no catalogue. */
+    const resolved = resolveSpecLabel(specLabel(kind, value, specLocale), ui);
+    if (resolved == null) return null;
+    return resolved.ltr ? `\u2066${resolved.text}\u2069` : resolved.text;
+  };
+  /* The drivetrain's own missing state. `t('unknown')` says the manufacturer did
+     not publish the value, which this field cannot support: the absence is in our
+     dataset, not a statement about the maker. Every other field keeps `stated()`. */
+  const statedDrive = (value: string | null | undefined) =>
+    value == null || value === '' ? t('notSpecified') : value;
   /* The year and the trim are two facts the page asks for, and a record that
      states neither still answers: the row prints the site's dash in both
      languages. Inventing a year is the one thing the catalogue forbids. */
   const facts = [
-    ['body', t('body'), stated(car.body)],
+    ['body', t('body'), stated(spec('body', car.body))],
     ['seats', t('seats'), car.seats == null ? t('unknown') : String(car.seats)],
     ['doors', t('doors'), car.doors == null ? t('unknown') : String(car.doors)],
-    ['fuel', t('fuel'), stated(car.fuel)],
-    ['drive', t('drivetrain'), stated(car.drivetrain)],
-    ['gearbox', t('transmission'), stated(car.transmission)],
+    ['fuel', t('fuel'), stated(spec('fuel', car.fuel))],
+    ['drive', t('drivetrain'), statedDrive(spec('drive', car.drivetrain))],
+    ['gearbox', t('transmission'), stated(spec('transmission', car.transmission))],
     ['year', t('year'), car.year == null ? '—' : String(car.year)],
     ['trim', t('trim'), car.trim ?? '—'],
   ] as [string, string, string][];
@@ -242,9 +270,9 @@ export default async function Car({ params }: P) {
         car.zeroTo100 == null ? null : `${car.zeroTo100} ${ui('unitSeconds')}`,
       ],
       [t('topSpeed'), car.topSpeed == null ? null : `${car.topSpeed} ${ui('unitKm')}`],
-      [t('fuel'), car.fuel],
-      [t('drivetrain'), car.drivetrain],
-      [t('transmission'), car.transmission],
+      [t('fuel'), spec('fuel', car.fuel)],
+      [t('drivetrain'), spec('drive', car.drivetrain)],
+      [t('transmission'), spec('transmission', car.transmission)],
     ] as [string, string | null][]
   ).filter(([, value]) => value) as [string, string][];
 
@@ -266,7 +294,7 @@ export default async function Car({ params }: P) {
      spent the API's rate limit on work the filter does in one call. */
   const similar = (
     await queryVehicles({
-      body: car.bodyKey ? car.bodyKey.toLowerCase() : undefined,
+      body: car.body ? car.body.toLowerCase() : undefined,
       take: 4,
     })
   ).items
@@ -276,13 +304,13 @@ export default async function Car({ params }: P) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Car',
-    name: `${car.year ?? ''} ${car.make} ${car.model}`.trim(),
+    name: carTitle({ year: car.year, make: car.make, model: car.model }),
     brand: { '@type': 'Brand', name: car.make },
     model: car.model,
     ...(car.year ? { vehicleModelDate: String(car.year) } : {}),
   };
 
-  const bodyPill = car.bodyKey ? (ui(`body_${car.bodyKey}` as 'body_sedan') as string) : car.body;
+  const bodyPill = spec('body', car.body);
 
   const factGrid = (rows: [string, string][], withIcons: boolean) => (
     <dl className={`car-facts${withIcons ? ' car-facts-icons' : ''}`}>
@@ -339,23 +367,28 @@ export default async function Car({ params }: P) {
             {car.make} {car.model}
           </bdi>
           {car.year ? (
-            <span className="car-year" dir="ltr">
-              {car.year}
-            </span>
+            <>
+              {' '}
+              <span className="car-year" dir="ltr">
+                {car.year}
+              </span>
+            </>
           ) : null}
         </h1>
         {bodyPill ? <span className="car-pill">{bodyPill}</span> : null}
       </div>
       <p className="car-sub">
-        {[t('by', { make: car.make }), car.body, car.fuel].filter(Boolean).join(' · ')}
+        {[t('by', { make: car.make }), spec('body', car.body), spec('fuel', car.fuel)]
+          .filter(Boolean)
+          .join(' · ')}
       </p>
 
       <div className="car-body">
         <figure className="car-gallery">
           <div className="car-gallery-main">
             <VehiclePhoto
-              assetId={car.photo?.assetId}
-              displayed={car.photo ? isDisplayed(display, car.photo.assetId) : false}
+              assetId={ASSET_CARS}
+              displayed={isDisplayed(display, ASSET_CARS)}
               photo={car.photo}
               alt={car.alt}
               make={car.make}
@@ -453,7 +486,10 @@ export default async function Car({ params }: P) {
                     <span className="car-sim-meta">
                       {[
                         x.powerHp != null ? `${x.powerHp} ${ui('unitHp')}` : null,
-                        x.bodyStyle ? (ui(`body_${x.bodyStyle}` as 'body_sedan') as string) : null,
+                        /* The approved label, not the page's own body_* strings: those
+                           still say «دفع رباعي» for SUV, which is a drivetrain. spec()
+                           also isolates it the same way the facts row does. */
+                        spec('body', x.bodyStyle),
                       ]
                         .filter(Boolean)
                         .join(' · ')}

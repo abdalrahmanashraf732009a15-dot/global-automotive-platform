@@ -1,5 +1,5 @@
 {
-  "note": "The display configuration (order 018, extended by the owner's instruction of 2026-12-14). The default is not_displayed; an entry becomes displayed only under CC0, CC-BY, Pexels License or Unsplash License, or \u2014 for a picture made for this project \u2014 OWNER-GENERATED or PROJECT-GENERATED, or as PUBLIC-DOMAIN, and in every case with an approved licence, a verifier, a date and a reason that names the licence and the evidence. Since order 027 (2026-12-15) this file is configuration, not the runtime state: the seed writes one media_assets row per asset record here, the pages read the database, and `pnpm validate:image-registry` fails when the two disagree. An id that is not here is not displayed.",
+  "note": "The display configuration (order 018, extended by the owner's instruction of 2026-12-14). The default is not_displayed; an entry becomes displayed only under CC0, CC-BY, Pexels License or Unsplash License, or — for a picture made for this project — OWNER-GENERATED or PROJECT-GENERATED, or as PUBLIC-DOMAIN, and in every case with an approved licence, a verifier, a date and a reason that names the licence and the evidence. Since order 027 (2026-12-15) this file is configuration, not the runtime state: the seed writes one media_assets row per asset record here, the pages read the database, and `pnpm validate:image-registry` fails when the two disagree. An id that is not here is not displayed.",
   "allowed_licences": [
     "CC0",
     "CC-BY",
@@ -91,11 +91,11 @@
     },
     {
       "id": "cars-pass-images",
-      "display_status": "not_displayed",
-      "licence": "UNKNOWN",
-      "reason": "source unknown, pending owner confirmation",
-      "verified_by": null,
-      "verified_at": null
+      "display_status": "displayed",
+      "licence": "OWNER-GENERATED",
+      "reason": "OWNER-GENERATED: the 199 catalogue pictures are the owner's own files, delivered by him on 2026-12-22 (Telegram 212369622, 00:36) with the map that names each one's row, name and storage key, and his instruction to serve them at those keys. He is the owner of the platform and the author of the files; no third-party material is claimed. Evidence: docs/licenses/owner-images-2026-12-22.json (the delivered map, per-file SHA-256 and the package digests) and the files themselves in apps/web/public/cars.",
+      "verified_by": "owner: Abdelrahman Ashraf (Telegram 212369622, 2026-12-22 00:36 EET)",
+      "verified_at": "2026-12-22T00:36:00+02:00"
     },
     {
       "id": "studio-wheel-images",
@@ -137,7 +137,7 @@
       "display_status": "displayed",
       "licence": "OWNER-GENERATED",
       "reason": "OWNER-GENERATED: owner-authored per owner statement 2026-12-06 (the hero images are the owner's own production; frame supplied 2026-12-10 02:46 Cairo)",
-      "verified_by": "owner (\u0639\u0628\u062f\u0627\u0644\u0631\u062d\u0645\u0646 \u0627\u0634\u0631\u0641), statement 2026-12-06 21:43 Cairo",
+      "verified_by": "owner (عبدالرحمن اشرف), statement 2026-12-06 21:43 Cairo",
       "verified_at": "2026-12-14"
     },
     {

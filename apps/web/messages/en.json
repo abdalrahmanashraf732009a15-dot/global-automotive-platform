@@ -18,6 +18,11 @@
   "cars": {
     "title": "Explore Cars",
     "count": "{count} cars",
+    "countZero": "0 cars",
+    "countOne": "1 car",
+    "countTwo": "2 cars",
+    "countFew": "{count} cars",
+    "countMany": "{count} cars",
     "empty": "No cars match.",
     "level": "Content level {level}",
     "verified": "Verified",
@@ -74,6 +79,7 @@
     "retrieved": "Retrieved",
     "noMedia": "No licensed photo or 3D model yet.",
     "unknown": "Not published by the manufacturer",
+    "notSpecified": "Not specified",
     "power": "Power (hp)",
     "torque": "Torque (Nm)",
     "displacement": "Displacement (cc)",
@@ -107,7 +113,7 @@
     "topSpeed": "Top speed",
     "weight": "Weight",
     "performance": "Performance & powertrain",
-    "railLabel": "Price and actions",
+    "railLabel": "Actions",
     "garageNote": "My Garage opens in a later phase.",
     "compareNote": "Adding to the compare board opens in a later phase.",
     "dealersCta": "Find dealers and workshops",
@@ -115,7 +121,7 @@
     "noFacts": "This record holds no figures for this tab."
   },
   "footer": {
-    "note": "VISION is a car platform: a catalogue with cited sources and a visual modification studio. Every number on the site carries a source, and anything not measured is labelled as not measured.",
+    "note": "VISION is a car platform: a catalogue and a visual modification studio, with our data sources shown.",
     "explore": "Explore",
     "exploreCars": "Cars",
     "studio": "Studio",
@@ -293,7 +299,7 @@
       "failed": "Sign-in failed. Check the email and password.",
       "heroLine1": "THE WORLD OF AUTOMOTIVE,",
       "heroLine2": "REIMAGINED.",
-      "heroLede": "Explore markets, compare models, customise your car in the studio, and reach verified dealers and workshops.",
+      "heroLede": "Explore markets, compare models, customise your car in the studio, and reach dealers and workshops.",
       "statModels": "models in the catalogue",
       "statMakes": "makes",
       "lede": "Enter your credentials to open the admin dashboard.",
@@ -806,8 +812,8 @@
     "mods": {
       "num": "03",
       "label": "Modifications",
-      "h2": "Every part with its price and its source.",
-      "p": "Parts and modifications appear here only once their price and source are documented.",
+      "h2": "Every part with its source.",
+      "p": "Parts and modifications appear here only once their source is documented.",
       "empty": "No parts are published yet."
     },
     "garage": {
@@ -838,7 +844,7 @@
     "catalog": "Catalog"
   },
   "meta": {
-    "description": "VISION — an automotive platform: a catalogue with cited sources, a visual modification studio, and an honest account of its data coverage."
+    "description": "VISION — an automotive platform: a catalogue, a visual modification studio, and data with its sources shown."
   },
   "states": {
     "offline": "No internet connection. Pages already loaded keep working; a new page needs a connection.",
@@ -865,11 +871,11 @@
   "pages": {
     "about": {
       "title": "About VISION",
-      "lead": "VISION is an automotive platform: a catalogue with cited sources and a visual modification studio, built to become the reference for car modification.",
+      "lead": "VISION is an automotive platform bringing together a catalogue and a visual modification studio, built to become the reference for car modification.",
       "sections": [
         {
           "h": "What exists today",
-          "p": "The catalogue lists cars documented from manufacturer documents, and every number carries its source and fetch date. The studio shows a clearly labelled placeholder 3D model until real models are licensed."
+          "p": "The catalogue brings together cars from multiple sources: some cite a manufacturer or distributor document, others cite aggregator pages, and not every record is verified against manufacturer documents. The studio shows a clearly labelled placeholder 3D model until real models are licensed."
         },
         {
           "h": "What does not exist yet",
@@ -883,11 +889,11 @@
     },
     "services": {
       "title": "Automotive Services",
-      "lead": "The workshop directory is under construction. There is no verified workshop data yet, and no invented workshops will be shown to fill the page.",
+      "lead": "Maintenance and setup workshops.",
       "categoriesTitle": "Approved categories",
       "state": {
         "title": "No workshop data yet",
-        "body": "The workshop data structure and its sources come first: name, city, address, services, contact details, opening hours and verification status. Only verified workshops will appear here, one at a time."
+        "body": "Go to the workshops directory."
       }
     },
     "contact": {
@@ -954,7 +960,7 @@
         },
         {
           "h": "Data and sources",
-          "p": "Published specifications and prices come from manufacturer documents with their source cited. Company and brand names belong to their owners and are named for identification only."
+          "p": "Specifications shown on this site are compiled from manufacturer and public sources. Company and brand names belong to their owners and are named for identification only."
         },
         {
           "h": "3D models",
@@ -1010,7 +1016,7 @@
     },
     "workshops": {
       "title": "Workshops and services",
-      "lead": "Documented maintenance and setup workshops, with what they do and what they do not.",
+      "lead": "Maintenance and setup workshops.",
       "crumbHome": "Home",
       "crumb": "Workshops and services",
       "state": {
@@ -1144,8 +1150,8 @@
           },
           {
             "title": "List a product",
-            "body": "The dealer lists a car against the catalogue's own models, with the price and availability a buyer needs to act on.",
-            "fields": ["Model", "Trim and year", "Price", "Availability", "Photos"],
+            "body": "The dealer lists a car against the catalogue's own models, with the availability a buyer needs to act on.",
+            "fields": ["Model", "Trim and year", "Availability", "Photos"],
             "foot": "A listing goes live once it is approved and the model matches."
           },
           {
@@ -1308,7 +1314,7 @@
     "pagePrev": "Previous",
     "pageNext": "Next",
     "pageOf": "Page {page} of {total}",
-    "coverageNote": "Current coverage: {models} models documented from manufacturer documents. A model is added only after its specifications are documented.",
+    "coverageNote": "Current coverage: {count} catalogue records.",
     "compareTitle": "Compare cars",
     "comparePick": "Pick a car to compare",
     "compareHighlight": "Highlight differences",
@@ -1335,6 +1341,22 @@
     "body_roadster": "Roadster",
     "body_wagon": "Wagon",
     "body_estate": "Estate",
+    "spec_body_hatchback": "hatchback",
+    "spec_body_sedan": "sedan",
+    "spec_body_mpv": "MPV",
+    "spec_body_wagon": "estate",
+    "spec_body_estate": "estate",
+    "spec_body_coupe": "coupé",
+    "spec_body_roadster": "roadster",
+    "spec_fuel_petrol": "petrol",
+    "spec_fuel_diesel": "diesel",
+    "spec_fuel_hybrid": "hybrid",
+    "spec_fuel_plug_in_hybrid": "plug-in hybrid",
+    "spec_fuel_electric": "electric",
+    "spec_drive_front": "front-wheel drive",
+    "spec_drive_rear": "rear-wheel drive",
+    "spec_drive_all_wheel": "all-wheel drive",
+    "spec_drive_four_wheel": "four-wheel drive",
     "sortPower": "Most powerful",
     "pageLabel": "Pagination",
     "prevPage": "Previous",
@@ -1360,7 +1382,7 @@
     "exampleTag": "Example",
     "exampleRating": "4.9",
     "exampleReviews": "124 reviews",
-    "exampleNote": "Prices, 0-100 times, ranges and ratings on these cards are example data, not real figures.",
+    "exampleNote": "0-100 times, ranges and ratings on these cards are example data, not real figures.",
     "ratingLabel": "Example rating",
     "unitSeconds": "s",
     "unitKm": "km",
@@ -1410,7 +1432,7 @@
   },
   "studioDemo": {
     "example": "Example data",
-    "exampleNote": "Parts, prices and the performance figures on this screen are example data, not a real quote.",
+    "exampleNote": "Parts and the performance figures on this screen are example data, not real figures.",
     "newProject": "New Project",
     "buildLabel": "Build",
     "buildName": "My Aero-GT Custom",
@@ -1676,5 +1698,24 @@
     "fieldReviewer": "Reviewer",
     "fieldNote": "Note",
     "notRecorded": "not recorded"
+  },
+  "parts": {
+    "title": "Parts",
+    "lead": "Published parts in the catalogue, with the brand, the category and the source each row was read from.",
+    "filters": "Filters",
+    "brand": "Brand",
+    "category": "Category",
+    "allBrands": "All brands",
+    "allCategories": "All categories",
+    "emptyTitle": "Nothing to show",
+    "emptyFiltered": "No published part matches this filter.",
+    "emptyCatalogue": "No part has been published in the catalogue yet.",
+    "notVerified": "Not verified yet",
+    "image": "Part image",
+    "noImage": "No image for this part.",
+    "sku": "Part number",
+    "source": "Source",
+    "descriptionFromSource": "Text from the source (English)",
+    "sourceWithheld": "The source is not shown."
   }
 }

@@ -4,7 +4,7 @@ import { dirname, join } from 'node:path';
 import request from 'supertest';
 import sharp from 'sharp';
 import type { Sharp } from 'sharp';
-import { createApp, createUser, pool } from './helpers';
+import { createApp, createUser, pool, v1 } from './helpers';
 
 const PW = 'test-password-fake-000';
 let ipCounter = 0;
@@ -27,7 +27,7 @@ describe('media upload accepts the other two declared image formats', () => {
     await createUser(p, 'j8-media@example.test', PW, { role: 'admin' });
     adminTok = (
       await request(app.getHttpServer())
-        .post('/auth/login')
+        .post(v1('/auth/login'))
         .set('X-Forwarded-For', fwd())
         .send({ email: 'j8-media@example.test', password: PW })
         .expect(200)
@@ -46,7 +46,7 @@ describe('media upload accepts the other two declared image formats', () => {
 
   function upload(image: Buffer, name: string) {
     return request(app.getHttpServer())
-      .post('/media')
+      .post(v1('/media'))
       .set('Authorization', `Bearer ${adminTok}`)
       .set('X-Forwarded-For', fwd())
       .attach('file', image, name)
@@ -97,7 +97,7 @@ describe('media upload accepts the other two declared image formats', () => {
       .expect(201);
 
     const lic = await request(app.getHttpServer())
-      .get(`/media/${res.body.mediaAssetId}/licence`)
+      .get(v1(`/media/${res.body.mediaAssetId}/licence`))
       .set('Authorization', `Bearer ${adminTok}`)
       .set('X-Forwarded-For', fwd())
       .expect(200);

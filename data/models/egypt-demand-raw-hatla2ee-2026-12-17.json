@@ -1,0 +1,1926 @@
+{
+  "source": "https://eg.hatla2ee.com/en/car/<brand>/<model> (\"N Results\" on the model page)",
+  "read_on": "2026-12-17",
+  "method": "one pass over the model index: brand page -> model slugs -> model page count and the year links present",
+  "count": 274,
+  "rows": [
+    {
+      "brand": "chevrolet",
+      "model": "aveo",
+      "listings": null,
+      "year_min": null,
+      "year_max": null
+    },
+    {
+      "brand": "chevrolet",
+      "model": "lanos2",
+      "listings": 137,
+      "year_min": 2010,
+      "year_max": 2019
+    },
+    {
+      "brand": "chevrolet",
+      "model": "spark",
+      "listings": 20,
+      "year_min": 2008,
+      "year_max": 2014
+    },
+    {
+      "brand": "chevrolet",
+      "model": "optra",
+      "listings": 259,
+      "year_min": 2017,
+      "year_max": 2027
+    },
+    {
+      "brand": "chevrolet",
+      "model": "captiva",
+      "listings": 40,
+      "year_min": 2010,
+      "year_max": 2026
+    },
+    {
+      "brand": "chevrolet",
+      "model": "cruze",
+      "listings": 83,
+      "year_min": 2009,
+      "year_max": 2017
+    },
+    {
+      "brand": "lada",
+      "model": "2105",
+      "listings": 10,
+      "year_min": 1994,
+      "year_max": 2012
+    },
+    {
+      "brand": "lada",
+      "model": "2107",
+      "listings": 17,
+      "year_min": 2005,
+      "year_max": 2014
+    },
+    {
+      "brand": "lada",
+      "model": "granta",
+      "listings": 43,
+      "year_min": 2015,
+      "year_max": 2023
+    },
+    {
+      "brand": "kia",
+      "model": "cerato",
+      "listings": 168,
+      "year_min": 2017,
+      "year_max": 2026
+    },
+    {
+      "brand": "kia",
+      "model": "picanto",
+      "listings": 88,
+      "year_min": 2010,
+      "year_max": 2023
+    },
+    {
+      "brand": "kia",
+      "model": "rio",
+      "listings": 87,
+      "year_min": 2008,
+      "year_max": 2017
+    },
+    {
+      "brand": "kia",
+      "model": "pride",
+      "listings": 26,
+      "year_min": 1998,
+      "year_max": 2014
+    },
+    {
+      "brand": "kia",
+      "model": "spectra",
+      "listings": 15,
+      "year_min": 2000,
+      "year_max": 2005
+    },
+    {
+      "brand": "kia",
+      "model": "sorento",
+      "listings": 67,
+      "year_min": 2015,
+      "year_max": 2027
+    },
+    {
+      "brand": "kia",
+      "model": "soul",
+      "listings": 32,
+      "year_min": 2009,
+      "year_max": 2020
+    },
+    {
+      "brand": "kia",
+      "model": "sephia",
+      "listings": 16,
+      "year_min": 1994,
+      "year_max": 2001
+    },
+    {
+      "brand": "kia",
+      "model": "shuma",
+      "listings": 6,
+      "year_min": 1999,
+      "year_max": 2004
+    },
+    {
+      "brand": "kia",
+      "model": "carens",
+      "listings": 60,
+      "year_min": 2012,
+      "year_max": 2027
+    },
+    {
+      "brand": "kia",
+      "model": "sportage",
+      "listings": 297,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "kia",
+      "model": "carnival",
+      "listings": 33,
+      "year_min": 1999,
+      "year_max": 2027
+    },
+    {
+      "brand": "kia",
+      "model": "koup",
+      "listings": 11,
+      "year_min": 2010,
+      "year_max": 2015
+    },
+    {
+      "brand": "kia",
+      "model": "Grand-Cerato",
+      "listings": 17,
+      "year_min": 2007,
+      "year_max": 2023
+    },
+    {
+      "brand": "kia",
+      "model": "Pegas",
+      "listings": 3,
+      "year_min": 2020,
+      "year_max": 2020
+    },
+    {
+      "brand": "kia",
+      "model": "Xceed",
+      "listings": 48,
+      "year_min": 2009,
+      "year_max": 2025
+    },
+    {
+      "brand": "kia",
+      "model": "K3",
+      "listings": 32,
+      "year_min": 2015,
+      "year_max": 2026
+    },
+    {
+      "brand": "fiat",
+      "model": "uno",
+      "listings": 8,
+      "year_min": 1993,
+      "year_max": 2000
+    },
+    {
+      "brand": "fiat",
+      "model": "128",
+      "listings": 38,
+      "year_min": 1985,
+      "year_max": 2008
+    },
+    {
+      "brand": "fiat",
+      "model": "siena",
+      "listings": 28,
+      "year_min": 2000,
+      "year_max": 2008
+    },
+    {
+      "brand": "fiat",
+      "model": "shahin",
+      "listings": 48,
+      "year_min": 1999,
+      "year_max": 2009
+    },
+    {
+      "brand": "fiat",
+      "model": "puntu",
+      "listings": 28,
+      "year_min": 2008,
+      "year_max": 2019
+    },
+    {
+      "brand": "fiat",
+      "model": "tipo",
+      "listings": 110,
+      "year_min": 1994,
+      "year_max": 2027
+    },
+    {
+      "brand": "fiat",
+      "model": "500X",
+      "listings": 30,
+      "year_min": 2017,
+      "year_max": 2027
+    },
+    {
+      "brand": "fiat",
+      "model": "fiat-grand-punto",
+      "listings": 13,
+      "year_min": 2008,
+      "year_max": 2019
+    },
+    {
+      "brand": "brilliance",
+      "model": "frv",
+      "listings": 9,
+      "year_min": 2009,
+      "year_max": 2013
+    },
+    {
+      "brand": "brilliance",
+      "model": "fsv",
+      "listings": 21,
+      "year_min": 2010,
+      "year_max": 2013
+    },
+    {
+      "brand": "brilliance",
+      "model": "v5",
+      "listings": 2,
+      "year_min": 2013,
+      "year_max": 2015
+    },
+    {
+      "brand": "byd",
+      "model": "f3",
+      "listings": 87,
+      "year_min": 2017,
+      "year_max": 2026
+    },
+    {
+      "brand": "byd",
+      "model": "l3",
+      "listings": 10,
+      "year_min": 2017,
+      "year_max": 2023
+    },
+    {
+      "brand": "speranza",
+      "model": "a113",
+      "listings": 42,
+      "year_min": 2008,
+      "year_max": 2013
+    },
+    {
+      "brand": "speranza",
+      "model": "a213",
+      "listings": 7,
+      "year_min": 2007,
+      "year_max": 2009
+    },
+    {
+      "brand": "speranza",
+      "model": "a516",
+      "listings": 62,
+      "year_min": 2007,
+      "year_max": 2013
+    },
+    {
+      "brand": "speranza",
+      "model": "m11",
+      "listings": 7,
+      "year_min": 2009,
+      "year_max": 2012
+    },
+    {
+      "brand": "speranza",
+      "model": "a620",
+      "listings": 16,
+      "year_min": 2006,
+      "year_max": 2013
+    },
+    {
+      "brand": "speranza",
+      "model": "tiggo",
+      "listings": 32,
+      "year_min": 2011,
+      "year_max": 2026
+    },
+    {
+      "brand": "speranza",
+      "model": "envy",
+      "listings": 11,
+      "year_min": 2013,
+      "year_max": 2018
+    },
+    {
+      "brand": "bmw",
+      "model": "x1",
+      "listings": 65,
+      "year_min": 2015,
+      "year_max": 2027
+    },
+    {
+      "brand": "bmw",
+      "model": "x3",
+      "listings": 67,
+      "year_min": 2015,
+      "year_max": 2026
+    },
+    {
+      "brand": "bmw",
+      "model": "x5",
+      "listings": 47,
+      "year_min": 2017,
+      "year_max": 2027
+    },
+    {
+      "brand": "bmw",
+      "model": "x6",
+      "listings": 38,
+      "year_min": 2016,
+      "year_max": 2027
+    },
+    {
+      "brand": "bmw",
+      "model": "316",
+      "listings": 53,
+      "year_min": 1996,
+      "year_max": 2015
+    },
+    {
+      "brand": "bmw",
+      "model": "318",
+      "listings": 80,
+      "year_min": 2006,
+      "year_max": 2027
+    },
+    {
+      "brand": "bmw",
+      "model": "520",
+      "listings": 112,
+      "year_min": 2017,
+      "year_max": 2026
+    },
+    {
+      "brand": "bmw",
+      "model": "550",
+      "listings": 0,
+      "year_min": null,
+      "year_max": null
+    },
+    {
+      "brand": "bmw",
+      "model": "218-i",
+      "listings": 12,
+      "year_min": 2015,
+      "year_max": 2021
+    },
+    {
+      "brand": "bmw",
+      "model": "420",
+      "listings": 13,
+      "year_min": 2022,
+      "year_max": 2026
+    },
+    {
+      "brand": "bmw",
+      "model": "320i",
+      "listings": 106,
+      "year_min": 2017,
+      "year_max": 2027
+    },
+    {
+      "brand": "citroen",
+      "model": "C5",
+      "listings": 27,
+      "year_min": 2012,
+      "year_max": 2027
+    },
+    {
+      "brand": "citroen",
+      "model": "c3",
+      "listings": 19,
+      "year_min": 2003,
+      "year_max": 2027
+    },
+    {
+      "brand": "citroen",
+      "model": "c4",
+      "listings": 26,
+      "year_min": 2009,
+      "year_max": 2027
+    },
+    {
+      "brand": "citroen",
+      "model": "c-elysee",
+      "listings": 30,
+      "year_min": 2014,
+      "year_max": 2022
+    },
+    {
+      "brand": "citroen",
+      "model": "C3-Aircross",
+      "listings": 14,
+      "year_min": 2019,
+      "year_max": 2027
+    },
+    {
+      "brand": "citroen",
+      "model": "C5-Aircross",
+      "listings": 26,
+      "year_min": 2020,
+      "year_max": 2027
+    },
+    {
+      "brand": "peugeot",
+      "model": "206",
+      "listings": 7,
+      "year_min": 2000,
+      "year_max": 2011
+    },
+    {
+      "brand": "peugeot",
+      "model": "307",
+      "listings": 11,
+      "year_min": 2002,
+      "year_max": 2008
+    },
+    {
+      "brand": "peugeot",
+      "model": "406",
+      "listings": 14,
+      "year_min": 1998,
+      "year_max": 2003
+    },
+    {
+      "brand": "peugeot",
+      "model": "405",
+      "listings": 39,
+      "year_min": 1997,
+      "year_max": 2009
+    },
+    {
+      "brand": "peugeot",
+      "model": "3008",
+      "listings": 132,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "peugeot",
+      "model": "5008",
+      "listings": 55,
+      "year_min": 2017,
+      "year_max": 2027
+    },
+    {
+      "brand": "peugeot",
+      "model": "508",
+      "listings": 41,
+      "year_min": 2013,
+      "year_max": 2022
+    },
+    {
+      "brand": "peugeot",
+      "model": "408",
+      "listings": 24,
+      "year_min": 2012,
+      "year_max": 2027
+    },
+    {
+      "brand": "peugeot",
+      "model": "301",
+      "listings": 71,
+      "year_min": 2013,
+      "year_max": 2022
+    },
+    {
+      "brand": "peugeot",
+      "model": "208",
+      "listings": 5,
+      "year_min": 2013,
+      "year_max": 2016
+    },
+    {
+      "brand": "peugeot",
+      "model": "2008",
+      "listings": 66,
+      "year_min": 2016,
+      "year_max": 2027
+    },
+    {
+      "brand": "peugeot",
+      "model": "peugeot-307-sw",
+      "listings": 15,
+      "year_min": 2004,
+      "year_max": 2008
+    },
+    {
+      "brand": "hyundai",
+      "model": "elantra",
+      "listings": 133,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "hyundai",
+      "model": "accent",
+      "listings": 72,
+      "year_min": 2007,
+      "year_max": 2024
+    },
+    {
+      "brand": "hyundai",
+      "model": "excel",
+      "listings": 35,
+      "year_min": 1994,
+      "year_max": 1998
+    },
+    {
+      "brand": "hyundai",
+      "model": "matrix",
+      "listings": 76,
+      "year_min": 2002,
+      "year_max": 2011
+    },
+    {
+      "brand": "hyundai",
+      "model": "verna",
+      "listings": 123,
+      "year_min": 2011,
+      "year_max": 2020
+    },
+    {
+      "brand": "hyundai",
+      "model": "atos",
+      "listings": 14,
+      "year_min": 1998,
+      "year_max": 2027
+    },
+    {
+      "brand": "hyundai",
+      "model": "i10",
+      "listings": 29,
+      "year_min": 2008,
+      "year_max": 2017
+    },
+    {
+      "brand": "hyundai",
+      "model": "getz",
+      "listings": 22,
+      "year_min": 2007,
+      "year_max": 2011
+    },
+    {
+      "brand": "hyundai",
+      "model": "IX-35",
+      "listings": 19,
+      "year_min": 2013,
+      "year_max": 2016
+    },
+    {
+      "brand": "hyundai",
+      "model": "tucson",
+      "listings": 87,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "hyundai",
+      "model": "avante",
+      "listings": 65,
+      "year_min": 2013,
+      "year_max": 2024
+    },
+    {
+      "brand": "hyundai",
+      "model": "ix20",
+      "listings": 0,
+      "year_min": null,
+      "year_max": null
+    },
+    {
+      "brand": "hyundai",
+      "model": "grand-i10",
+      "listings": 8,
+      "year_min": 2013,
+      "year_max": 2019
+    },
+    {
+      "brand": "hyundai",
+      "model": "solaris",
+      "listings": 9,
+      "year_min": 2016,
+      "year_max": 2017
+    },
+    {
+      "brand": "hyundai",
+      "model": "creta",
+      "listings": 14,
+      "year_min": 2017,
+      "year_max": 2024
+    },
+    {
+      "brand": "hyundai",
+      "model": "Elantra-HD",
+      "listings": 56,
+      "year_min": 2010,
+      "year_max": 2024
+    },
+    {
+      "brand": "hyundai",
+      "model": "Elantra-MD",
+      "listings": 29,
+      "year_min": 2011,
+      "year_max": 2019
+    },
+    {
+      "brand": "hyundai",
+      "model": "Elantra-AD",
+      "listings": 45,
+      "year_min": 2008,
+      "year_max": 2027
+    },
+    {
+      "brand": "hyundai",
+      "model": "Accent-RB",
+      "listings": 79,
+      "year_min": 2016,
+      "year_max": 2026
+    },
+    {
+      "brand": "hyundai",
+      "model": "Tucson-GDI",
+      "listings": 145,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "hyundai",
+      "model": "Elantra-CN7",
+      "listings": 26,
+      "year_min": 2021,
+      "year_max": 2025
+    },
+    {
+      "brand": "hyundai",
+      "model": "Bayon",
+      "listings": 2,
+      "year_min": 2022,
+      "year_max": 2022
+    },
+    {
+      "brand": "mitsubishi",
+      "model": "pajero",
+      "listings": 30,
+      "year_min": 2011,
+      "year_max": 2022
+    },
+    {
+      "brand": "mitsubishi",
+      "model": "lancer",
+      "listings": 72,
+      "year_min": 2008,
+      "year_max": 2018
+    },
+    {
+      "brand": "mitsubishi",
+      "model": "attrage",
+      "listings": 3,
+      "year_min": 2014,
+      "year_max": 2026
+    },
+    {
+      "brand": "mitsubishi",
+      "model": "Xpander",
+      "listings": 38,
+      "year_min": 2021,
+      "year_max": 2027
+    },
+    {
+      "brand": "mitsubishi",
+      "model": "Eclipse-Cross",
+      "listings": 45,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "mitsubishi",
+      "model": "Lancer-EX-Shark",
+      "listings": 81,
+      "year_min": 2008,
+      "year_max": 2018
+    },
+    {
+      "brand": "mitsubishi",
+      "model": "Lancer-Puma",
+      "listings": 56,
+      "year_min": 2005,
+      "year_max": 2014
+    },
+    {
+      "brand": "mitsubishi",
+      "model": "Lancer-Crystala",
+      "listings": 22,
+      "year_min": 1996,
+      "year_max": 2000
+    },
+    {
+      "brand": "daewoo",
+      "model": "lanos",
+      "listings": 71,
+      "year_min": 2003,
+      "year_max": 2019
+    },
+    {
+      "brand": "daewoo",
+      "model": "leganza",
+      "listings": 14,
+      "year_min": 1999,
+      "year_max": 2002
+    },
+    {
+      "brand": "daewoo",
+      "model": "juliet",
+      "listings": 13,
+      "year_min": 1999,
+      "year_max": 2006
+    },
+    {
+      "brand": "daewoo",
+      "model": "matiz",
+      "listings": 10,
+      "year_min": 1999,
+      "year_max": 2005
+    },
+    {
+      "brand": "daewoo",
+      "model": "lanos-2",
+      "listings": 43,
+      "year_min": 2000,
+      "year_max": 2011
+    },
+    {
+      "brand": "daewoo",
+      "model": "Nubira-1",
+      "listings": 17,
+      "year_min": 1997,
+      "year_max": 1999
+    },
+    {
+      "brand": "daewoo",
+      "model": "Nubira-2",
+      "listings": 104,
+      "year_min": 2000,
+      "year_max": 2009
+    },
+    {
+      "brand": "mazda",
+      "model": "mazda-3",
+      "listings": 45,
+      "year_min": 2008,
+      "year_max": 2020
+    },
+    {
+      "brand": "nissan",
+      "model": "sunny",
+      "listings": 387,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "nissan",
+      "model": "qashqai",
+      "listings": 170,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "nissan",
+      "model": "juke",
+      "listings": 47,
+      "year_min": 2013,
+      "year_max": 2027
+    },
+    {
+      "brand": "nissan",
+      "model": "sentra",
+      "listings": 106,
+      "year_min": 2017,
+      "year_max": 2027
+    },
+    {
+      "brand": "opel",
+      "model": "astra",
+      "listings": 194,
+      "year_min": 2012,
+      "year_max": 2021
+    },
+    {
+      "brand": "opel",
+      "model": "corsa",
+      "listings": 63,
+      "year_min": 2014,
+      "year_max": 2027
+    },
+    {
+      "brand": "opel",
+      "model": "vectra",
+      "listings": 69,
+      "year_min": 1996,
+      "year_max": 2008
+    },
+    {
+      "brand": "opel",
+      "model": "insignia",
+      "listings": 63,
+      "year_min": 2009,
+      "year_max": 2020
+    },
+    {
+      "brand": "opel",
+      "model": "meriva",
+      "listings": 10,
+      "year_min": 2015,
+      "year_max": 2017
+    },
+    {
+      "brand": "opel",
+      "model": "Mokka",
+      "listings": 27,
+      "year_min": 2016,
+      "year_max": 2027
+    },
+    {
+      "brand": "opel",
+      "model": "Crossland",
+      "listings": 37,
+      "year_min": 2018,
+      "year_max": 2025
+    },
+    {
+      "brand": "opel",
+      "model": "Grandland",
+      "listings": 55,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "audi",
+      "model": "a3",
+      "listings": 44,
+      "year_min": 2014,
+      "year_max": 2026
+    },
+    {
+      "brand": "audi",
+      "model": "a1",
+      "listings": 3,
+      "year_min": 2011,
+      "year_max": 2025
+    },
+    {
+      "brand": "audi",
+      "model": "a8",
+      "listings": null,
+      "year_min": 1996,
+      "year_max": 1996
+    },
+    {
+      "brand": "audi",
+      "model": "a5",
+      "listings": 16,
+      "year_min": 2019,
+      "year_max": 2027
+    },
+    {
+      "brand": "audi",
+      "model": "q7",
+      "listings": 29,
+      "year_min": 2008,
+      "year_max": 2026
+    },
+    {
+      "brand": "audi",
+      "model": "q8",
+      "listings": 10,
+      "year_min": 2020,
+      "year_max": 2026
+    },
+    {
+      "brand": "audi",
+      "model": "q3",
+      "listings": 47,
+      "year_min": 2016,
+      "year_max": 2027
+    },
+    {
+      "brand": "daihatsu",
+      "model": "terios",
+      "listings": 25,
+      "year_min": 1999,
+      "year_max": 2015
+    },
+    {
+      "brand": "daihatsu",
+      "model": "sirion",
+      "listings": 7,
+      "year_min": 1999,
+      "year_max": 2009
+    },
+    {
+      "brand": "jeep",
+      "model": "liberty",
+      "listings": 18,
+      "year_min": 2002,
+      "year_max": 2012
+    },
+    {
+      "brand": "jeep",
+      "model": "grand-Cherokee",
+      "listings": 98,
+      "year_min": 2016,
+      "year_max": 2025
+    },
+    {
+      "brand": "jeep",
+      "model": "wrangler",
+      "listings": 32,
+      "year_min": 1998,
+      "year_max": 2018
+    },
+    {
+      "brand": "jeep",
+      "model": "cherokee",
+      "listings": 52,
+      "year_min": 2008,
+      "year_max": 2025
+    },
+    {
+      "brand": "jeep",
+      "model": "Renegade",
+      "listings": 42,
+      "year_min": 2008,
+      "year_max": 2022
+    },
+    {
+      "brand": "renault",
+      "model": "clio",
+      "listings": 41,
+      "year_min": 1995,
+      "year_max": 2008
+    },
+    {
+      "brand": "renault",
+      "model": "megane",
+      "listings": 173,
+      "year_min": 2011,
+      "year_max": 2026
+    },
+    {
+      "brand": "renault",
+      "model": "fluence",
+      "listings": 43,
+      "year_min": 2011,
+      "year_max": 2017
+    },
+    {
+      "brand": "renault",
+      "model": "logan",
+      "listings": 242,
+      "year_min": 2014,
+      "year_max": 2023
+    },
+    {
+      "brand": "renault",
+      "model": "symbol",
+      "listings": 4,
+      "year_min": 2010,
+      "year_max": 2011
+    },
+    {
+      "brand": "renault",
+      "model": "sandero",
+      "listings": 42,
+      "year_min": 2011,
+      "year_max": 2020
+    },
+    {
+      "brand": "renault",
+      "model": "duster",
+      "listings": 127,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "renault",
+      "model": "sandero-step-way",
+      "listings": 64,
+      "year_min": 2014,
+      "year_max": 2023
+    },
+    {
+      "brand": "renault",
+      "model": "captur",
+      "listings": 17,
+      "year_min": 2015,
+      "year_max": 2019
+    },
+    {
+      "brand": "renault",
+      "model": "Kadjar",
+      "listings": 74,
+      "year_min": 2017,
+      "year_max": 2022
+    },
+    {
+      "brand": "renault",
+      "model": "Austral",
+      "listings": 10,
+      "year_min": 2024,
+      "year_max": 2027
+    },
+    {
+      "brand": "renault",
+      "model": "Taliant",
+      "listings": 9,
+      "year_min": 2025,
+      "year_max": 2026
+    },
+    {
+      "brand": "suzuki",
+      "model": "alto",
+      "listings": 26,
+      "year_min": 2009,
+      "year_max": 2027
+    },
+    {
+      "brand": "suzuki",
+      "model": "swift",
+      "listings": 35,
+      "year_min": 1995,
+      "year_max": 2027
+    },
+    {
+      "brand": "suzuki",
+      "model": "maruti",
+      "listings": 36,
+      "year_min": 2000,
+      "year_max": 2013
+    },
+    {
+      "brand": "suzuki",
+      "model": "swift-dzire",
+      "listings": 23,
+      "year_min": 2015,
+      "year_max": 2027
+    },
+    {
+      "brand": "suzuki",
+      "model": "ciaz",
+      "listings": 15,
+      "year_min": 2015,
+      "year_max": 2025
+    },
+    {
+      "brand": "suzuki",
+      "model": "S-Presso",
+      "listings": 10,
+      "year_min": 2022,
+      "year_max": 2026
+    },
+    {
+      "brand": "volks-wagen",
+      "model": "polo",
+      "listings": 41,
+      "year_min": 1998,
+      "year_max": 2013
+    },
+    {
+      "brand": "volks-wagen",
+      "model": "passat",
+      "listings": 74,
+      "year_min": 2013,
+      "year_max": 2023
+    },
+    {
+      "brand": "volks-wagen",
+      "model": "bora",
+      "listings": 5,
+      "year_min": 2000,
+      "year_max": 2002
+    },
+    {
+      "brand": "volks-wagen",
+      "model": "pointer",
+      "listings": 13,
+      "year_min": 2001,
+      "year_max": 2006
+    },
+    {
+      "brand": "volks-wagen",
+      "model": "jetta",
+      "listings": 34,
+      "year_min": 2007,
+      "year_max": 2014
+    },
+    {
+      "brand": "volks-wagen",
+      "model": "tiguan",
+      "listings": 96,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "toyota",
+      "model": "corolla",
+      "listings": 309,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "toyota",
+      "model": "yaris",
+      "listings": 49,
+      "year_min": 2009,
+      "year_max": 2023
+    },
+    {
+      "brand": "toyota",
+      "model": "fortuner",
+      "listings": 49,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "toyota",
+      "model": "Belta",
+      "listings": 0,
+      "year_min": null,
+      "year_max": null
+    },
+    {
+      "brand": "subaru",
+      "model": "xv",
+      "listings": 27,
+      "year_min": 2014,
+      "year_max": 2021
+    },
+    {
+      "brand": "mercedes",
+      "model": "a-180",
+      "listings": 12,
+      "year_min": 2018,
+      "year_max": 2022
+    },
+    {
+      "brand": "mercedes",
+      "model": "a-200",
+      "listings": 27,
+      "year_min": 2014,
+      "year_max": 2027
+    },
+    {
+      "brand": "mercedes",
+      "model": "b-150",
+      "listings": 15,
+      "year_min": 2006,
+      "year_max": 2009
+    },
+    {
+      "brand": "mercedes",
+      "model": "b-180",
+      "listings": 9,
+      "year_min": 2014,
+      "year_max": 2020
+    },
+    {
+      "brand": "mercedes",
+      "model": "b-200",
+      "listings": 4,
+      "year_min": 2013,
+      "year_max": 2022
+    },
+    {
+      "brand": "mercedes",
+      "model": "c-180",
+      "listings": 288,
+      "year_min": 2017,
+      "year_max": 2026
+    },
+    {
+      "brand": "mercedes",
+      "model": "c-200",
+      "listings": 128,
+      "year_min": 2009,
+      "year_max": 2026
+    },
+    {
+      "brand": "mercedes",
+      "model": "C",
+      "listings": 1682,
+      "year_min": 2010,
+      "year_max": 2027
+    },
+    {
+      "brand": "mercedes",
+      "model": "e-200",
+      "listings": 229,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "mercedes",
+      "model": "e-300",
+      "listings": 26,
+      "year_min": 1978,
+      "year_max": 2025
+    },
+    {
+      "brand": "mercedes",
+      "model": "cla-180",
+      "listings": 24,
+      "year_min": 2014,
+      "year_max": 2027
+    },
+    {
+      "brand": "mercedes",
+      "model": "cla-200",
+      "listings": 73,
+      "year_min": 2015,
+      "year_max": 2027
+    },
+    {
+      "brand": "mercedes",
+      "model": "e-180",
+      "listings": 30,
+      "year_min": 1984,
+      "year_max": 2019
+    },
+    {
+      "brand": "mercedes",
+      "model": "s-500",
+      "listings": 17,
+      "year_min": 2000,
+      "year_max": 2027
+    },
+    {
+      "brand": "mercedes",
+      "model": "glc-300",
+      "listings": 105,
+      "year_min": 2019,
+      "year_max": 2027
+    },
+    {
+      "brand": "mercedes",
+      "model": "GLS",
+      "listings": 34,
+      "year_min": 2021,
+      "year_max": 2026
+    },
+    {
+      "brand": "mercedes",
+      "model": "GLC-200",
+      "listings": 55,
+      "year_min": 2020,
+      "year_max": 2027
+    },
+    {
+      "brand": "mercedes",
+      "model": "S-450",
+      "listings": 27,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "mercedes",
+      "model": "GLA-200",
+      "listings": 39,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "mercedes",
+      "model": "mercedes-benz-cle-200",
+      "listings": 13,
+      "year_min": 2024,
+      "year_max": 2026
+    },
+    {
+      "brand": "mercedes",
+      "model": "mercedes-benz-g63",
+      "listings": 26,
+      "year_min": 2019,
+      "year_max": 2027
+    },
+    {
+      "brand": "mercedes",
+      "model": "mercedes-benz-glc-43",
+      "listings": 25,
+      "year_min": 2021,
+      "year_max": 2026
+    },
+    {
+      "brand": "mercedes",
+      "model": "Mercedes",
+      "listings": 1681,
+      "year_min": 2010,
+      "year_max": 2027
+    },
+    {
+      "brand": "honda",
+      "model": "civic",
+      "listings": 48,
+      "year_min": 2013,
+      "year_max": 2024
+    },
+    {
+      "brand": "skoda",
+      "model": "octavia",
+      "listings": 90,
+      "year_min": 2017,
+      "year_max": 2027
+    },
+    {
+      "brand": "skoda",
+      "model": "favorit",
+      "listings": 7,
+      "year_min": 1994,
+      "year_max": 1994
+    },
+    {
+      "brand": "skoda",
+      "model": "felicia",
+      "listings": 31,
+      "year_min": 1995,
+      "year_max": 1999
+    },
+    {
+      "brand": "skoda",
+      "model": "fantasia",
+      "listings": 34,
+      "year_min": 2009,
+      "year_max": 2021
+    },
+    {
+      "brand": "skoda",
+      "model": "superb",
+      "listings": 31,
+      "year_min": 2011,
+      "year_max": 2026
+    },
+    {
+      "brand": "skoda",
+      "model": "kodiaq",
+      "listings": 112,
+      "year_min": 2019,
+      "year_max": 2027
+    },
+    {
+      "brand": "skoda",
+      "model": "Octavia-A4",
+      "listings": 61,
+      "year_min": 1999,
+      "year_max": 2009
+    },
+    {
+      "brand": "skoda",
+      "model": "Octavia-A5",
+      "listings": 26,
+      "year_min": 1998,
+      "year_max": 2011
+    },
+    {
+      "brand": "skoda",
+      "model": "Octavia-A7",
+      "listings": 28,
+      "year_min": 2014,
+      "year_max": 2020
+    },
+    {
+      "brand": "skoda",
+      "model": "Octavia-A8",
+      "listings": 18,
+      "year_min": 2021,
+      "year_max": 2026
+    },
+    {
+      "brand": "proton",
+      "model": "gen-2",
+      "listings": 12,
+      "year_min": 2006,
+      "year_max": 2013
+    },
+    {
+      "brand": "proton",
+      "model": "saga",
+      "listings": 20,
+      "year_min": 2010,
+      "year_max": 2027
+    },
+    {
+      "brand": "ford",
+      "model": "fiesta",
+      "listings": 21,
+      "year_min": 1996,
+      "year_max": 2019
+    },
+    {
+      "brand": "ford",
+      "model": "focus",
+      "listings": 68,
+      "year_min": 2012,
+      "year_max": 2023
+    },
+    {
+      "brand": "ford",
+      "model": "mondeo",
+      "listings": 10,
+      "year_min": 1998,
+      "year_max": 2000
+    },
+    {
+      "brand": "ford",
+      "model": "ascot",
+      "listings": 11,
+      "year_min": 1998,
+      "year_max": 1999
+    },
+    {
+      "brand": "ford",
+      "model": "fusion",
+      "listings": 13,
+      "year_min": 2015,
+      "year_max": 2021
+    },
+    {
+      "brand": "ford",
+      "model": "kuga",
+      "listings": 15,
+      "year_min": 2015,
+      "year_max": 2019
+    },
+    {
+      "brand": "ford",
+      "model": "ecosport",
+      "listings": 14,
+      "year_min": 2015,
+      "year_max": 2022
+    },
+    {
+      "brand": "seat",
+      "model": "ibiza",
+      "listings": 100,
+      "year_min": 2016,
+      "year_max": 2027
+    },
+    {
+      "brand": "seat",
+      "model": "leon",
+      "listings": 40,
+      "year_min": 2016,
+      "year_max": 2027
+    },
+    {
+      "brand": "seat",
+      "model": "toledo",
+      "listings": 19,
+      "year_min": 1994,
+      "year_max": 2019
+    },
+    {
+      "brand": "seat",
+      "model": "Ateca",
+      "listings": 18,
+      "year_min": 2018,
+      "year_max": 2026
+    },
+    {
+      "brand": "seat",
+      "model": "arona",
+      "listings": 27,
+      "year_min": 2019,
+      "year_max": 2027
+    },
+    {
+      "brand": "seat",
+      "model": "Tarraco",
+      "listings": 18,
+      "year_min": 2021,
+      "year_max": 2024
+    },
+    {
+      "brand": "alpha-romeo",
+      "model": "147",
+      "listings": 0,
+      "year_min": null,
+      "year_max": null
+    },
+    {
+      "brand": "ssang-yong",
+      "model": "Tivoli-XLV",
+      "listings": 6,
+      "year_min": 2017,
+      "year_max": 2021
+    },
+    {
+      "brand": "land-rover",
+      "model": "vogue",
+      "listings": 32,
+      "year_min": 2019,
+      "year_max": 2027
+    },
+    {
+      "brand": "land-rover",
+      "model": "evoque",
+      "listings": 49,
+      "year_min": 2013,
+      "year_max": 2026
+    },
+    {
+      "brand": "land-rover",
+      "model": "sport",
+      "listings": 77,
+      "year_min": 2018,
+      "year_max": 2027
+    },
+    {
+      "brand": "land-rover",
+      "model": "Velar",
+      "listings": 42,
+      "year_min": 2019,
+      "year_max": 2026
+    },
+    {
+      "brand": "gmc",
+      "model": "Hummer-EV",
+      "listings": 6,
+      "year_min": 2024,
+      "year_max": 2026
+    },
+    {
+      "brand": "geely",
+      "model": "gelly-pandino",
+      "listings": 11,
+      "year_min": 2010,
+      "year_max": 2015
+    },
+    {
+      "brand": "geely",
+      "model": "emgrand7",
+      "listings": 35,
+      "year_min": 2013,
+      "year_max": 2027
+    },
+    {
+      "brand": "geely",
+      "model": "emgrand-x7",
+      "listings": 11,
+      "year_min": 2014,
+      "year_max": 2027
+    },
+    {
+      "brand": "geely",
+      "model": "Gelly-Emgrand",
+      "listings": 17,
+      "year_min": 2014,
+      "year_max": 2027
+    },
+    {
+      "brand": "geely",
+      "model": "GX3-pro",
+      "listings": 14,
+      "year_min": 2024,
+      "year_max": 2025
+    },
+    {
+      "brand": "jac",
+      "model": "s2",
+      "listings": 7,
+      "year_min": 2016,
+      "year_max": 2027
+    },
+    {
+      "brand": "jac",
+      "model": "JS3",
+      "listings": 5,
+      "year_min": 2018,
+      "year_max": 2024
+    },
+    {
+      "brand": "jac",
+      "model": "J7",
+      "listings": 12,
+      "year_min": 2022,
+      "year_max": 2026
+    },
+    {
+      "brand": "mini",
+      "model": "cooper",
+      "listings": 28,
+      "year_min": 2013,
+      "year_max": 2025
+    },
+    {
+      "brand": "moris-garage",
+      "model": "mg-6",
+      "listings": 56,
+      "year_min": 2019,
+      "year_max": 2026
+    },
+    {
+      "brand": "moris-garage",
+      "model": "mg-5",
+      "listings": 201,
+      "year_min": 2013,
+      "year_max": 2027
+    },
+    {
+      "brand": "moris-garage",
+      "model": "mg-7",
+      "listings": 21,
+      "year_min": 2025,
+      "year_max": 2027
+    },
+    {
+      "brand": "moris-garage",
+      "model": "zs",
+      "listings": 131,
+      "year_min": 2019,
+      "year_max": 2027
+    },
+    {
+      "brand": "moris-garage",
+      "model": "Rx5",
+      "listings": 79,
+      "year_min": 2019,
+      "year_max": 2027
+    },
+    {
+      "brand": "moris-garage",
+      "model": "MG-HS",
+      "listings": 72,
+      "year_min": 2021,
+      "year_max": 2027
+    },
+    {
+      "brand": "moris-garage",
+      "model": "MG",
+      "listings": 659,
+      "year_min": 2012,
+      "year_max": 2027
+    },
+    {
+      "brand": "porsche",
+      "model": "cayenne",
+      "listings": 52,
+      "year_min": 2011,
+      "year_max": 2027
+    },
+    {
+      "brand": "porsche",
+      "model": "macan",
+      "listings": 47,
+      "year_min": 2017,
+      "year_max": 2026
+    },
+    {
+      "brand": "saab",
+      "model": "9-3",
+      "listings": 0,
+      "year_min": null,
+      "year_max": null
+    },
+    {
+      "brand": "changan",
+      "model": "eado",
+      "listings": 15,
+      "year_min": 2026,
+      "year_max": 2027
+    },
+    {
+      "brand": "changan",
+      "model": "Alsvin",
+      "listings": 7,
+      "year_min": 2021,
+      "year_max": 2022
+    },
+    {
+      "brand": "zotye",
+      "model": "T600",
+      "listings": 5,
+      "year_min": 2018,
+      "year_max": 2019
+    },
+    {
+      "brand": "soueast",
+      "model": "S",
+      "listings": 117,
+      "year_min": 2015,
+      "year_max": 2027
+    },
+    {
+      "brand": "chery",
+      "model": "chery-tiggo",
+      "listings": 23,
+      "year_min": 2013,
+      "year_max": 2027
+    },
+    {
+      "brand": "chery",
+      "model": "chery-envy",
+      "listings": 22,
+      "year_min": 2013,
+      "year_max": 2018
+    },
+    {
+      "brand": "chery",
+      "model": "chery-a11",
+      "listings": 16,
+      "year_min": 2005,
+      "year_max": 2008
+    },
+    {
+      "brand": "chery",
+      "model": "Arrizo-5",
+      "listings": 114,
+      "year_min": 2019,
+      "year_max": 2027
+    },
+    {
+      "brand": "chery",
+      "model": "Tiggo3",
+      "listings": 89,
+      "year_min": 2013,
+      "year_max": 2025
+    },
+    {
+      "brand": "chery",
+      "model": "Tiggo-7",
+      "listings": 68,
+      "year_min": 2020,
+      "year_max": 2026
+    },
+    {
+      "brand": "chery",
+      "model": "Tiggo-8",
+      "listings": 38,
+      "year_min": 2021,
+      "year_max": 2027
+    },
+    {
+      "brand": "chery",
+      "model": "Tiggo-7-pro",
+      "listings": 15,
+      "year_min": 2022,
+      "year_max": 2027
+    },
+    {
+      "brand": "chery",
+      "model": "Tiggo-4-Pro",
+      "listings": 42,
+      "year_min": 2019,
+      "year_max": 2027
+    },
+    {
+      "brand": "chery",
+      "model": "Tiggo-7-pro-max",
+      "listings": 16,
+      "year_min": 2023,
+      "year_max": 2027
+    },
+    {
+      "brand": "bentley",
+      "model": "bentayga",
+      "listings": 0,
+      "year_min": null,
+      "year_max": null
+    },
+    {
+      "brand": "baic",
+      "model": "U5-plus",
+      "listings": 29,
+      "year_min": 2025,
+      "year_max": 2026
+    },
+    {
+      "brand": "baic",
+      "model": "BJ30",
+      "listings": 8,
+      "year_min": 2025,
+      "year_max": 2026
+    },
+    {
+      "brand": "dfsk",
+      "model": "eagle-580",
+      "listings": 8,
+      "year_min": 2018,
+      "year_max": 2021
+    },
+    {
+      "brand": "haval",
+      "model": "Jolion",
+      "listings": 19,
+      "year_min": 2022,
+      "year_max": 2027
+    },
+    {
+      "brand": "jetour",
+      "model": "X70",
+      "listings": 19,
+      "year_min": 2021,
+      "year_max": 2027
+    },
+    {
+      "brand": "jetour",
+      "model": "X95",
+      "listings": 10,
+      "year_min": 2022,
+      "year_max": 2022
+    },
+    {
+      "brand": "jetour",
+      "model": "X70S",
+      "listings": 18,
+      "year_min": 2021,
+      "year_max": 2027
+    },
+    {
+      "brand": "jetour",
+      "model": "X70-Plus",
+      "listings": 32,
+      "year_min": 2023,
+      "year_max": 2027
+    },
+    {
+      "brand": "jetour",
+      "model": "Dashing",
+      "listings": 23,
+      "year_min": 2024,
+      "year_max": 2027
+    },
+    {
+      "brand": "jetour",
+      "model": "T2",
+      "listings": 86,
+      "year_min": 2021,
+      "year_max": 2027
+    },
+    {
+      "brand": "jetour",
+      "model": "T1",
+      "listings": 28,
+      "year_min": 2025,
+      "year_max": 2027
+    },
+    {
+      "brand": "cupra",
+      "model": "leon-cupra",
+      "listings": 32,
+      "year_min": 2024,
+      "year_max": 2027
+    },
+    {
+      "brand": "cupra",
+      "model": "Formentor",
+      "listings": 53,
+      "year_min": 2022,
+      "year_max": 2027
+    },
+    {
+      "brand": "cupra",
+      "model": "Terramar",
+      "listings": 48,
+      "year_min": 2025,
+      "year_max": 2027
+    },
+    {
+      "brand": "rox",
+      "model": "rox-01",
+      "listings": 40,
+      "year_min": 2023,
+      "year_max": 2027
+    },
+    {
+      "brand": "Aito",
+      "model": "aito",
+      "listings": 3,
+      "year_min": 1980,
+      "year_max": 2021
+    }
+  ]
+}

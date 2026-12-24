@@ -5,6 +5,8 @@ import { getAllVehicles } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { CompareBoard } from '@/components/CompareBoard';
 import { displayState } from '@/lib/image-display-db';
+import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
+import { vehiclePhoto } from '@/lib/vehicle-photos';
 import PageShell from '@/components/PageShell';
 
 export function generateStaticParams() {
@@ -38,7 +40,14 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
   const display = await displayState();
   /* One row per car, from the API: the same record the grid and the car page
      print, so a figure here cannot disagree with the car's own page. */
-  const items = (await getAllVehicles()).map((v) => toCatalogueItem(v, display));
+  /* The card's picture is resolved here, on the server, under the same gate the
+     board used to apply in the browser: the render first, then the row's own
+     catalogue picture, then the placeholder. The board is handed the finished
+     photo and one boolean, never the display record. */
+  const items = (await getAllVehicles()).map((v) => {
+    const item = toCatalogueItem(v, display);
+    return { ...item, photo: item.photo ?? vehiclePhoto(item, display) };
+  });
 
   return (
     <PageShell>
@@ -52,7 +61,7 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
       <CompareBoard
         locale={locale}
         items={items}
-        display={display}
+        rendersDisplayed={isDisplayed(display, ASSET_CARS)}
         labels={{
           selected: t.raw('selectedTemplate') as string,
           highlight: t('highlight'),

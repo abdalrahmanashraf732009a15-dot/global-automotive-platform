@@ -165,23 +165,54 @@ async function upsertBrand(
   return [existing.rows[0].id as string, false];
 }
 
-async function upsertModel(
+export async function upsertModel(
   db: DbClient,
   brandId: string,
   name: string,
   slug: string,
 ): Promise<[string, boolean]> {
+  /* A model slug is unique inside its brand, not across the catalogue (0046), so the
+     conflict target is the pair and the lookup is scoped by the brand. With the old
+     `ON CONFLICT (slug)` PostgreSQL answers 42P10 (no unique constraint matching the
+     target) as soon as 0046 is applied, and the fallback would have returned whichever
+     brand happened to hold the slug first. */
   // status is left at its default ('draft'): an ingested model is never published on its own.
   const inserted = await db.query(
     `INSERT INTO vehicle_models (brand_id, name, slug) VALUES ($1, $2, $3)
-     ON CONFLICT (slug) DO NOTHING RETURNING id`,
+     ON CONFLICT DO NOTHING RETURNING id`,
     [brandId, name, slug],
   );
   if (inserted.rows[0]) {
     return [inserted.rows[0].id as string, true];
   }
-  const existing = await db.query('SELECT id FROM vehicle_models WHERE slug = $1', [slug]);
-  return [existing.rows[0].id as string, false];
+  const existing = await db.query<{ id: string }>(
+    'SELECT id FROM vehicle_models WHERE brand_id = $1 AND (slug = $2 OR name = $3) LIMIT 1',
+    [brandId, slug, name],
+  );
+  const found = pickExistingModel(existing.rows, slug, brandId);
+  return [found, false];
+}
+
+/**
+ * The row an insert should have produced, or a refusal.
+ *
+ * The insert conflicts but the brand holds no row with this slug or name: the conflict
+ * came from another constraint (or from `uq_model_name` in a race), and guessing which
+ * row was meant would attach a car to another brand's model. Exported so the refusal
+ * itself is tested, because no ordinary constraint can reach it from the outside.
+ */
+export function pickExistingModel(
+  rows: Array<{ id: string }>,
+  slug: string,
+  brandId: string,
+): string {
+  const row = rows[0];
+  if (!row) {
+    throw new Error(
+      `vehicle_models: conflict for ${slug} under brand ${brandId} with no matching row`,
+    );
+  }
+  return row.id;
 }
 
 async function recordProvenance(

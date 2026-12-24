@@ -17,7 +17,7 @@ export const OPENAPI_VERSION = '3.1.0';
  * `apps/api/package.json`'s version, and the contract suite checks that the two agree, so the
  * bump cannot be forgotten in one place and remembered in the other.
  */
-export const API_VERSION = '0.2.0';
+export const API_VERSION = '1.0.0';
 
 /** The dialect OpenAPI 3.1 schemas are written in. Stated explicitly so a validator cannot guess. */
 export const JSON_SCHEMA_DIALECT = 'https://json-schema.org/draft/2020-12/schema';

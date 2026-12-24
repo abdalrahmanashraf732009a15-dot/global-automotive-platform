@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { CatalogueItem } from '@/components/CarsBrowser';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
-import { isDisplayed, NO_DISPLAY_STATE, type DisplayState } from '@/lib/image-display';
+import { ASSET_CARS } from '@/lib/image-display';
 
 export type CompareKey =
   | 'year'
@@ -82,13 +82,14 @@ export function CompareBoard({
   locale,
   items,
   labels,
-  display = NO_DISPLAY_STATE,
+  rendersDisplayed = false,
 }: {
   locale: string;
   items: CatalogueItem[];
   labels: Labels;
-  /** The display state the page read from the database (order 027). */
-  display?: DisplayState;
+  /** Whether the record allows the studio renders (order 027). The page decides it
+   *  from the database and hands the board the decision, never the record. */
+  rendersDisplayed?: boolean;
 }) {
   /* Open on the first cars in the catalogue order. It used to open on the cars
      that carried a published amount, so three "unavailable" columns did not greet
@@ -181,73 +182,70 @@ export function CompareBoard({
       </div>
 
       <ul className="cmp-cards">
-        {cars.map((c) => {
-          const cmpPhoto = c.photo;
-          return (
-            <li className="cmp-card" key={c.id}>
-              <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
-                <VehiclePhoto
-                  assetId={cmpPhoto?.assetId}
-                  displayed={cmpPhoto ? isDisplayed(display, cmpPhoto.assetId) : false}
-                  photo={cmpPhoto}
-                  alt={`${c.year} ${c.make} ${c.model}`}
-                  make={c.make}
-                  model={c.model}
-                  missingLabel={labels.unavailable}
-                />
-              </Link>
-              {c.bodyStyle ? (
-                <p className="vc-strip">
-                  <svg
-                    className="vc-strip-icon"
-                    viewBox="0 0 16 16"
-                    width="16"
-                    height="16"
-                    aria-hidden="true"
-                    focusable="false"
-                  >
-                    <path
-                      d="M2 10.5 4.4 5.6A2 2 0 0 1 6.2 4.4h3.6a2 2 0 0 1 1.8 1.2L14 10.5M2.6 10.4h10.8v2.2a.6.6 0 0 1-.6.6H3.2a.6.6 0 0 1-.6-.6zM4.4 13.2v1.2M11.6 13.2v1.2"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <span>{c.bodyStyle}</span>
-                </p>
-              ) : null}
-              <div className="cmp-card-body">
-                <h2>
-                  <Link href={`/${locale}/cars/${c.id}`}>
-                    <bdi>
-                      {c.make} {c.model}
-                    </bdi>
-                  </Link>
-                </h2>
-                <p className="cmp-card-trim">
-                  <bdi>
-                    {c.year
-                      ? `${labels.byMaker.replace('{make}', c.make)} ${c.year}`
-                      : labels.byMaker.replace('{make}', c.make).replace(/,\s*$/, '')}
-                  </bdi>
-                </p>
-                <Link className="btn primary cmp-card-cta" href={`/${locale}/cars/${c.id}`}>
-                  {labels.view}
-                </Link>
-                <button
-                  type="button"
-                  className="cmp-card-remove"
-                  onClick={() => remove(c.id)}
-                  aria-label={`${labels.remove} ${c.make} ${c.model}`}
+        {cars.map((c) => (
+          <li className="cmp-card" key={c.id}>
+            <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
+              <VehiclePhoto
+                assetId={ASSET_CARS}
+                displayed={rendersDisplayed}
+                photo={c.photo}
+                alt={`${c.year} ${c.make} ${c.model}`}
+                make={c.make}
+                model={c.model}
+                missingLabel={labels.unavailable}
+              />
+            </Link>
+            {c.bodyStyle ? (
+              <p className="vc-strip">
+                <svg
+                  className="vc-strip-icon"
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  focusable="false"
                 >
-                  {labels.remove}
-                </button>
-              </div>
-            </li>
-          );
-        })}
+                  <path
+                    d="M2 10.5 4.4 5.6A2 2 0 0 1 6.2 4.4h3.6a2 2 0 0 1 1.8 1.2L14 10.5M2.6 10.4h10.8v2.2a.6.6 0 0 1-.6.6H3.2a.6.6 0 0 1-.6-.6zM4.4 13.2v1.2M11.6 13.2v1.2"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>{c.bodyStyle}</span>
+              </p>
+            ) : null}
+            <div className="cmp-card-body">
+              <h2>
+                <Link href={`/${locale}/cars/${c.id}`}>
+                  <bdi>
+                    {c.make} {c.model}
+                  </bdi>
+                </Link>
+              </h2>
+              <p className="cmp-card-trim">
+                <bdi>
+                  {c.year
+                    ? `${labels.byMaker.replace('{make}', c.make)} ${c.year}`
+                    : labels.byMaker.replace('{make}', c.make).replace(/,\s*$/, '')}
+                </bdi>
+              </p>
+              <Link className="btn primary cmp-card-cta" href={`/${locale}/cars/${c.id}`}>
+                {labels.view}
+              </Link>
+              <button
+                type="button"
+                className="cmp-card-remove"
+                onClick={() => remove(c.id)}
+                aria-label={`${labels.remove} ${c.make} ${c.model}`}
+              >
+                {labels.remove}
+              </button>
+            </div>
+          </li>
+        ))}
 
         {cars.length < MAX_CARS ? (
           <li className="cmp-add">

@@ -4,9 +4,9 @@ import { getTranslations, setRequestLocale } from 'next-intl/server';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
-import { ApiTimeoutError, getAllVehicles, queryVehicles } from '@/lib/catalog';
+import { ApiTimeoutError, getCatalogueFacets, queryVehicles } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
-import { buildFacets, modelKey, type Facets } from '@/lib/facets';
+import { bodyFacetValue, facetsFromApi, modelKey, type Facets } from '@/lib/facets';
 import { displayState } from '@/lib/image-display-db';
 import {
   PAGE_SIZE,
@@ -88,7 +88,19 @@ export default async function Search({
   let unavailable = false;
   let timedOut = false;
   try {
-    facets = buildFacets(await getAllVehicles());
+    /* The controls come from the API's own facets, not from a slice of the list:
+       the list endpoint answers at most 1000 rows, so a brand or a body style that
+       only appears after row 1000 was missing from the controls. The order and the
+       limits are the ones the controls always had: brands by their label, years
+       newest first, models by name, and only body values the API can answer. */
+    const catalogue = facetsFromApi(await getCatalogueFacets());
+    facets = {
+      ...catalogue,
+      makes: [...catalogue.makes].sort((a, b) => a.name.localeCompare(b.name)),
+      models: [...catalogue.models].sort((a, b) => a.name.localeCompare(b.name)),
+      years: [...catalogue.years].sort((a, b) => b - a),
+      bodies: catalogue.bodies.filter((body) => bodyFacetValue(body) !== null),
+    };
     if (active) {
       const answer = await queryVehicles(apiQuery(filters));
       items = answer.items.map((v) => toCatalogueItem(v, display));

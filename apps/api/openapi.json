@@ -2091,6 +2091,27 @@
         ]
       }
     },
+    "/api/v1/catalogue/facets": {
+      "get": {
+        "operationId": "CatalogueController_facets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueFacets"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "catalogue"
+        ]
+      }
+    },
     "/api/v1/contact": {
       "post": {
         "operationId": "ContactController_create",
@@ -3534,6 +3555,105 @@
               "default": 0,
               "type": "number"
             }
+          },
+          {
+            "name": "bodyLike",
+            "required": false,
+            "in": "query",
+            "description": "Body style, partial match, repeatable (max 50 values).",
+            "schema": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "fuelAny",
+            "required": false,
+            "in": "query",
+            "description": "Fuel type, exact, repeatable (max 50 values).",
+            "schema": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "transmissionAny",
+            "required": false,
+            "in": "query",
+            "description": "Transmission type, exact, repeatable (max 50 values).",
+            "schema": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "yearFrom",
+            "required": false,
+            "in": "query",
+            "description": "First model year, inclusive.",
+            "schema": {
+              "minimum": 1900,
+              "maximum": 2100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "yearTo",
+            "required": false,
+            "in": "query",
+            "description": "Last model year, inclusive.",
+            "schema": {
+              "minimum": 1900,
+              "maximum": 2100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "minPower",
+            "required": false,
+            "in": "query",
+            "description": "Minimum power in hp. A row that states no power counts as 0, which is what the catalogue page shows. 0 means no filter.",
+            "schema": {
+              "minimum": 0,
+              "maximum": 2000,
+              "type": "number"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "One of the catalogue page tabs. \"sporty\" matches any segment containing \"sport\", so it includes \"sports\" - the page has always behaved that way.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "suv",
+                "sports",
+                "luxury",
+                "electric",
+                "sporty",
+                "hybrid"
+              ]
+            }
+          },
+          {
+            "name": "stableOrder",
+            "required": false,
+            "in": "query",
+            "description": "Append a unique column to the catalogue order. Sent by the catalogue page only.",
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
           }
         ],
         "responses": {
@@ -4321,6 +4441,55 @@
           "interiorCount"
         ]
       },
+      "CatalogueFacets": {
+        "type": "object",
+        "properties": {
+          "makes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacetMake"
+            }
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacetModel"
+            }
+          },
+          "years": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "bodies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fuels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transmissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "makes",
+          "models",
+          "years",
+          "bodies",
+          "fuels",
+          "transmissions"
+        ]
+      },
       "CompaniesList": {
         "type": "object",
         "properties": {
@@ -4944,6 +5113,44 @@
           "message",
           "requestId",
           "timestamp"
+        ]
+      },
+      "FacetMake": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name"
+        ]
+      },
+      "FacetModel": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "makeSlug": {
+            "type": "string"
+          },
+          "makeName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "makeSlug",
+          "makeName"
         ]
       },
       "HealthCheckDto": {
@@ -6755,13 +6962,23 @@
             "type": "object"
           },
           "drivetrain": {
-            "type": "object"
+            "type": "object",
+            "example": {
+              "code": null,
+              "name": null
+            }
           },
           "transmission": {
             "type": [
               "object",
               "null"
-            ]
+            ],
+            "example": {
+              "code": null,
+              "type": null,
+              "gears": null,
+              "name": null
+            }
           },
           "dimensions": {
             "type": [

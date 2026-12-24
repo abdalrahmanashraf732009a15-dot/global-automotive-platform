@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
-import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
+import { ASSET_CARS } from '@/lib/image-display';
 import type { CatalogueItem } from '@/lib/catalogue-item';
 import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
 
@@ -18,13 +18,13 @@ import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
 export function VehicleCard({
   locale,
   item: v,
-  display,
+  displayed,
 }: {
   locale: string;
   item: CatalogueItem;
-  /** The display state the page read from the database (order 027): the card
-   *  hands the slot its decision instead of showing whatever file it was given. */
-  display: DisplayState;
+  /** Whether the record allows the catalogue's pictures (order 027): the page
+   *  hands the card its decision instead of the record it was decided from. */
+  displayed: boolean;
 }) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
@@ -42,7 +42,7 @@ export function VehicleCard({
       <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
         <VehiclePhoto
           assetId={ASSET_CARS}
-          displayed={isDisplayed(display, ASSET_CARS)}
+          displayed={displayed}
           photo={v.photo ?? null}
           alt={[v.year, v.make, v.model].filter(Boolean).join(' ')}
           make={v.make}

@@ -45,6 +45,19 @@ export default tseslint.config(
     },
   },
   {
+    /* The database test files run on Node and use its globals; the rest of the repository
+       is linted without them, so the allowance is scoped to these files. */
+    files: ['packages/db/tests/*.mjs'],
+    languageOptions: {
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
+        URL: 'readonly',
+        setTimeout: 'readonly',
+      },
+    },
+  },
+  {
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],

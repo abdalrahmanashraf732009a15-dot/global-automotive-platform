@@ -56,6 +56,7 @@ import { SearchModule } from './search/search.module';
 import { SecurityModule } from './security/security.module';
 import { UsersModule } from './users/users.module';
 import { VdvModule } from './vdv/vdv.module';
+import { CatalogueModule } from './catalogue/catalogue.module';
 import { VehiclesModule } from './vehicles/vehicles.module';
 
 @Module({})
@@ -114,6 +115,7 @@ export class AppModule implements NestModule {
         AdminModule,
         UsersModule,
         VehiclesModule,
+        CatalogueModule,
         VdvModule,
         MediaModule,
         LicensesModule,

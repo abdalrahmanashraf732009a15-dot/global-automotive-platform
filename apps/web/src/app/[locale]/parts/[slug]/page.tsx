@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import { PartStatusBadge } from '@/components/PartStatusBadge';
-import { getPart } from '@/lib/api';
+import { StateBlock } from '@/components/StateBlock';
+import { loadPart } from '@/lib/parts-catalogue';
 
 export const revalidate = 60;
 
@@ -11,6 +13,11 @@ export const revalidate = 60;
  * One part. A part the API does not return is a 404 here, and the 404 is the
  * same one an unknown address gets: a draft leaves no trace, because the API
  * answers a draft exactly like a slug that does not exist.
+ *
+ * The read goes to the API from the server, with no web route in between. A read
+ * that fails is not a 404 and not an empty part: the page renders the site's
+ * unavailable block, because telling a visitor a part does not exist when the
+ * catalogue could not be reached is a false statement about the catalogue.
  *
  * No price: parts carry none in this schema and order 060 keeps prices out of
  * the catalogue. No image: a placeholder stands where a picture would be, and
@@ -22,8 +29,9 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const part = await getPart(slug);
-  if (!part) return {};
+  const loaded = await loadPart(slug);
+  if (loaded.state !== 'ok') return {};
+  const { part } = loaded;
   const t = await getTranslations({ locale, namespace: 'parts' });
   return {
     title: part.name,
@@ -44,9 +52,31 @@ export default async function PartPage({
   params: Promise<{ locale: string; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const part = await getPart(slug);
-  if (!part) notFound();
   const t = await getTranslations({ locale, namespace: 'parts' });
+  const states = await getTranslations({ locale, namespace: 'states' });
+  const loaded = await loadPart(slug);
+  if (loaded.state === 'notfound') notFound();
+
+  if (loaded.state === 'unavailable') {
+    return (
+      <PageShell>
+        <h1>{t('title')}</h1>
+        <StateBlock
+          kind="unavailable"
+          title={loaded.timedOut ? states('timeoutTitle') : states('unavailableTitle')}
+          body={loaded.timedOut ? states('timeoutBody') : states('unavailableBody')}
+          hint={states('unavailableHint')}
+          actions={
+            <Link className="btn primary" href={`/${locale}/parts/${slug}`}>
+              {states('retry')}
+            </Link>
+          }
+        />
+      </PageShell>
+    );
+  }
+
+  const { part } = loaded;
 
   return (
     <PageShell>

@@ -451,7 +451,16 @@
       "author": "Abdelrahman Ashraf (the platform owner)",
       "sourceUrl": null,
       "source": "Owner delivery 2026-12-22 (Telegram 212369622): 199 JPEGs with a map of owner_row, owner_name, image_file, storage_key and in_database; rows 1-200 of his catalogue, row 51 deliberately absent",
-      "license": "The owner's own files: he is the author and the platform's owner. OWNER-GENERATED is the family the display rule accepts for a picture made for this project by its owner, and it still needs a verifier, a date and a reason that names the licence, all recorded in apps/web/src/data/image-display.json.",
+      "license": "The owner's own files: he is the author and the platform's owner, and the source of the licence is his authorisation recorded in ownerAuthorization below. OWNER-GENERATED is the family the display rule accepts for a picture made for this project by its owner, and it still needs a verifier, a date and a reason that names the licence, all recorded in apps/web/src/data/image-display.json.",
+      "ownerAuthorization": {
+        "holder": "Abdelrahman Ashraf (the platform owner)",
+        "givenAt": "2026-12-22T00:36:00+02:00",
+        "channel": "Telegram 212369622",
+        "instruction": "take the 199 owner files at the stored keys, /cars/image-xxxxxxxx.jpg, and make them serve",
+        "scope": "the 199 files listed in this record, as the catalogue pictures of the rows the delivery map names",
+        "record": "docs/licenses/owner-images-2026-12-22.json (per-file SHA-256 and the package digests)"
+      },
+      "marquePermission": "NOT CLAIMED: the licence source is the owner's authorisation of his own files. No permission from any vehicle maker is claimed, and the brand marks visible in the pictures have not been reviewed. The page must label every one illustrative.",
       "commercialUseAllowed": "OWNER-SUPPLIED: the owner delivered the files as the catalogue pictures",
       "attributionRequired": false,
       "retrievedAt": "2026-12-22",

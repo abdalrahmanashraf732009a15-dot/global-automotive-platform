@@ -4,7 +4,7 @@ import Link from 'next/link';
 import PageShell from '@/components/PageShell';
 import { PartStatusBadge } from '@/components/PartStatusBadge';
 import { StateBlock } from '@/components/StateBlock';
-import { listPartBrands, listPartCategories, listParts } from '@/lib/api';
+import { loadParts } from '@/lib/parts-catalogue';
 
 export const revalidate = 60;
 
@@ -32,6 +32,11 @@ export async function generateMetadata({
  * the markup. The filters offered are the ones the API says a published part
  * carries, so a value in the list cannot point at something the list would not
  * show.
+ *
+ * The read goes to the API from the server (`@/lib/parts-catalogue`), with no web
+ * route in between. When the API cannot answer — a route it does not serve yet, an
+ * outage, a request that ran out of time — the page says which of those happened
+ * instead of answering 500 or pretending the catalogue is empty.
  */
 export default async function PartsPage({
   params,
@@ -43,11 +48,8 @@ export default async function PartsPage({
   const { locale } = await params;
   const { brand, category } = await searchParams;
   const t = await getTranslations({ locale, namespace: 'parts' });
-  const [parts, brands, categories] = await Promise.all([
-    listParts({ brand, category }),
-    listPartBrands(),
-    listPartCategories(),
-  ]);
+  const states = await getTranslations({ locale, namespace: 'states' });
+  const loaded = await loadParts({ brand, category });
 
   const href = (next: { brand?: string; category?: string }) => {
     const qs = new URLSearchParams();
@@ -56,6 +58,28 @@ export default async function PartsPage({
     const s = qs.toString();
     return `/${locale}/parts${s ? `?${s}` : ''}`;
   };
+
+  if (loaded.state === 'unavailable') {
+    return (
+      <PageShell>
+        <h1>{t('title')}</h1>
+        <p>{t('lead')}</p>
+        <StateBlock
+          kind="unavailable"
+          title={loaded.timedOut ? states('timeoutTitle') : states('unavailableTitle')}
+          body={loaded.timedOut ? states('timeoutBody') : states('unavailableBody')}
+          hint={states('unavailableHint')}
+          actions={
+            <Link className="btn primary" href={href({ brand, category })}>
+              {states('retry')}
+            </Link>
+          }
+        />
+      </PageShell>
+    );
+  }
+
+  const { parts, brands, categories } = loaded;
 
   return (
     <PageShell>

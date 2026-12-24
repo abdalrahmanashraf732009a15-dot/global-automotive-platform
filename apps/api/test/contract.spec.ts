@@ -234,6 +234,19 @@ describe('API contract vs apps/api/openapi.json', () => {
     const found = await request(http).get(v1('/search?q=toyota')).expect(200);
     check('GET', '/search', 200, found.body);
 
+    /* The catalogue page's own controls. The six keys are the whole answer: a
+       seventh would be a contract change the document does not describe. */
+    const facets = await request(http).get(v1('/catalogue/facets')).expect(200);
+    check('GET', '/catalogue/facets', 200, facets.body);
+    expect(Object.keys(facets.body).sort()).toEqual([
+      'bodies',
+      'fuels',
+      'makes',
+      'models',
+      'transmissions',
+      'years',
+    ]);
+
     const absent = randomUUID();
     for (const suffix of ['', '/audit']) {
       const vdvPath = `/vdv/configurations/{id}${suffix}`;

@@ -252,6 +252,11 @@ export default async function Car({ params }: P) {
     if (resolved == null) return null;
     return resolved.ltr ? `\u2066${resolved.text}\u2069` : resolved.text;
   };
+  /* The drivetrain's own missing state. `t('unknown')` says the manufacturer did
+     not publish the value, which this field cannot support: the absence is in our
+     dataset, not a statement about the maker. Every other field keeps `stated()`. */
+  const statedDrive = (value: string | null | undefined) =>
+    value == null || value === '' ? t('notSpecified') : value;
   /* The year and the trim are two facts the page asks for, and a record that
      states neither still answers: the row prints the site's dash in both
      languages. Inventing a year is the one thing the catalogue forbids. */
@@ -260,7 +265,7 @@ export default async function Car({ params }: P) {
     ['seats', t('seats'), car.seats == null ? t('unknown') : String(car.seats)],
     ['doors', t('doors'), car.doors == null ? t('unknown') : String(car.doors)],
     ['fuel', t('fuel'), stated(spec('fuel', car.fuel))],
-    ['drive', t('drivetrain'), stated(spec('drive', car.drivetrain))],
+    ['drive', t('drivetrain'), statedDrive(spec('drive', car.drivetrain))],
     ['gearbox', t('transmission'), stated(spec('transmission', car.transmission))],
     ['year', t('year'), car.year == null ? '—' : String(car.year)],
     ['trim', t('trim'), car.trim ?? '—'],
@@ -306,13 +311,10 @@ export default async function Car({ params }: P) {
     .filter((r) => r.id !== car.id)
     .slice(0, 3);
 
-  /* One title for the <title>, the JSON-LD name and the <h1>: see lib/car-title. */
-  const title = carTitle({ year: car.year, make: car.make, model: car.model });
-
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Car',
-    name: title,
+    name: carTitle({ year: car.year, make: car.make, model: car.model }),
     brand: { '@type': 'Brand', name: car.make },
     model: car.model,
     ...(car.year ? { vehicleModelDate: String(car.year) } : {}),

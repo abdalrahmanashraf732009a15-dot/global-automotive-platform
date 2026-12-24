@@ -1,0 +1,38 @@
+name: Governance
+
+# META-010 section 1: the prohibited-actions matrix and its two files.
+# A separate workflow on purpose: ci.yml is a protected file, and section 1 does
+# not name a workflow, so the gate lives here and ci.yml is left as it was.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    # Only a head that touches the matrix or its check is measured here; any other
+    # pull request leaves this workflow alone.
+    paths:
+      - 'docs/governance/**'
+      - 'scripts/governance/**'
+      - 'tools/governance/**'
+      - '.github/workflows/governance.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: governance-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  prohibited-actions-matrix:
+    name: Prohibited-actions matrix (META-010 §1)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      # No install: the check is plain node and reads the two committed files.
+      - name: The two matrix files agree, every cell is filled, no row was deleted
+        run: node tools/governance/check-prohibited-actions-matrix.mjs
+      - name: The committed files are what the source generates (no hand edits)
+        run: |
+          node scripts/governance/build-matrix.mjs
+          git diff --exit-code docs/governance/prohibited-actions-matrix.json docs/governance/prohibited-actions-matrix.md

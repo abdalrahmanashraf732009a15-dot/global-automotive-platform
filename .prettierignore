@@ -35,3 +35,8 @@ docs/reports/image-inventory.json
 # The merge-ready rule is quoted verbatim from the reviewer's approval, so its
 # bytes are kept as written rather than reformatted by prettier.
 .gate-config/merge-ready-criteria.yaml
+
+# Generated from one source by scripts/governance/build-matrix.mjs (META-010 §1).
+# Their bytes are the matrix the CI check measures, so prettier leaves them alone.
+docs/governance/prohibited-actions-matrix.json
+docs/governance/prohibited-actions-matrix.md

@@ -47,6 +47,7 @@ const ROUTES: Route[] = [
     card: 'ul.cat-grid > li.vehcard .vehcard-media',
   },
   { name: 'compare', path: '/en/cars/compare', card: 'ul.cmp-cards > li.cmp-card .cmp-card-media' },
+  { name: 'cars-ar', path: '/ar/cars', card: 'ul.cat-grid > li.vehcard .vehcard-media' },
 ];
 
 /** The record's own field names. None of them belongs in a browser. */

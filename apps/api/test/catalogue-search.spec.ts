@@ -1,0 +1,109 @@
+import { INestApplication } from '@nestjs/common';
+import { Pool } from 'pg';
+import request from 'supertest';
+import { applyBmwFixture, type BmwFixture } from './fixtures/bmw-catalogue';
+import { createApp, pool, v1 } from './helpers';
+
+/**
+ * The catalogue's server-side filters, on a fixture that carries a BMW.
+ *
+ * What this proves: a body style matches exactly through `body` and partially
+ * through `bodyLike`; the catalogue order is the order the response itself
+ * describes; the stable order makes a page boundary deterministic without moving
+ * any other caller's sequence; and `/search` answers the same thing twice on the
+ * same fixture.
+ *
+ * What it does not prove: any latency, any plan, or the behaviour of a catalogue
+ * larger than the one this run builds. It is not a production measurement.
+ */
+describe('Catalogue filters and order, on the BMW fixture', () => {
+  let app: INestApplication;
+  let db: Pool;
+  let fixture: BmwFixture;
+
+  beforeAll(async () => {
+    app = await createApp();
+    db = pool();
+    fixture = await applyBmwFixture(db);
+  });
+  afterAll(async () => {
+    await fixture.restore();
+    await db.end();
+    await app.close();
+  });
+
+  const get = (query = '') => request(app.getHttpServer()).get(v1(`/vehicles${query}`));
+  const ids = async (query: string): Promise<string[]> => {
+    const body = (await get(query).expect(200)).body;
+    return body.items.map((item: { id: string }) => item.id);
+  };
+
+  it('a renamed brand is reachable by its slug', async () => {
+    const body = (await get('?make=bmw&take=100').expect(200)).body;
+    expect(body.items.length).toBeGreaterThan(0);
+    for (const item of body.items) expect(item.makeSlug).toBe('bmw');
+    expect(body.total).toBe(body.items.length);
+  });
+
+  it('body is exact and bodyLike is partial, over the same rows', async () => {
+    const all = (await get('?take=100').expect(200)).body.items as {
+      id: string;
+      bodyStyle: string | null;
+    }[];
+    const style = all.map((item) => item.bodyStyle).find((value): value is string => !!value);
+    expect(style).toBeTruthy();
+    const exact = await ids(`?body=${encodeURIComponent(style as string)}&take=100`);
+    const partial = await ids(`?bodyLike=${encodeURIComponent(style as string)}&take=100`);
+    expect(exact.length).toBeGreaterThan(0);
+    for (const id of exact) expect(partial).toContain(id);
+    /* The exact list is the subset: every row it holds carries that style. */
+    for (const id of exact) {
+      const row = all.find((item) => item.id === id);
+      expect(row?.bodyStyle?.toLowerCase()).toBe((style as string).toLowerCase());
+    }
+  });
+
+  it('a request that carries both keys is refused, not guessed at', async () => {
+    await get('?body=suv&bodyLike=suv').expect(400);
+    await get('?fuel=petrol&fuelAny=petrol').expect(400);
+    await get('?transmission=manual&transmissionAny=manual').expect(400);
+  });
+
+  it('the catalogue order is the order the rows themselves describe', async () => {
+    const items = (await get('?sort=make&take=100').expect(200)).body.items as {
+      make: string;
+      model: string;
+      year: number | null;
+      trim: string | null;
+    }[];
+    const key = (row: { make: string; model: string; year: number | null; trim: string | null }) =>
+      [row.make, row.model, row.year ?? -Infinity, row.trim ?? ''].join('\u0000');
+    const sorted = [...items].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
+    /* The comparison ignores the collation Postgres applies, so it is a reading of
+       the sequence rather than a byte-for-byte match: what it catches is a row out
+       of place, which is what a changed order map produces. */
+    expect(sorted.map((row) => key(row))).toEqual(items.map((row) => key(row)));
+  });
+
+  it('the stable order makes a page boundary deterministic and repeats no row', async () => {
+    const first = await ids('?take=1&skip=0&stableOrder=true');
+    const second = await ids('?take=1&skip=1&stableOrder=true');
+    const again = await ids('?take=1&skip=0&stableOrder=true');
+    expect(first).toHaveLength(1);
+    expect(second).toHaveLength(1);
+    expect(first[0]).not.toBe(second[0]);
+    expect(again).toEqual(first);
+  });
+
+  it('the stable order is opt-in: the shared order answers without it', async () => {
+    const plain = await ids('?take=20');
+    const explicit = await ids('?take=20&stableOrder=false');
+    expect(explicit).toEqual(plain);
+  });
+
+  it('the search route answers the same thing twice on the same fixture', async () => {
+    const first = await request(app.getHttpServer()).get(v1('/search?q=bmw&take=10')).expect(200);
+    const second = await request(app.getHttpServer()).get(v1('/search?q=bmw&take=10')).expect(200);
+    expect(second.body).toEqual(first.body);
+  });
+});

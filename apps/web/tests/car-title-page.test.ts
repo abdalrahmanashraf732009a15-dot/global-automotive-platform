@@ -72,6 +72,12 @@ test('the three plain-text places all come from carTitle', () => {
   assert.ok(/title: carTitle\(/.test(page), 'the metadata title is the shared title');
   assert.ok(/alt: carTitle\(/.test(page), 'the image alt is the shared title');
   assert.ok(/name: carTitle\(/.test(page), 'the JSON-LD name is the shared title');
-  assert.ok(!/\[v\.year, v\.make, v\.model\]/.test(page), 'no inline join of the three parts is left');
-  assert.ok(!/\$\{car\.year \?\? ''\} \$\{car\.make\}/.test(page), 'the old JSON-LD template is gone');
+  assert.ok(
+    !/\[v\.year, v\.make, v\.model\]/.test(page),
+    'no inline join of the three parts is left',
+  );
+  assert.ok(
+    !/\$\{car\.year \?\? ''\} \$\{car\.make\}/.test(page),
+    'the old JSON-LD template is gone',
+  );
 });

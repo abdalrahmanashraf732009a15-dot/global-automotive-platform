@@ -18,6 +18,11 @@
   "cars": {
     "title": "Explore Cars",
     "count": "{count} cars",
+    "countZero": "0 cars",
+    "countOne": "1 car",
+    "countTwo": "2 cars",
+    "countFew": "{count} cars",
+    "countMany": "{count} cars",
     "empty": "No cars match.",
     "level": "Content level {level}",
     "verified": "Verified",

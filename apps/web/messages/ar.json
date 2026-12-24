@@ -17,7 +17,12 @@
   },
   "cars": {
     "title": "استكشف السيارات",
-    "count": "⁦{count}⁩ سيارات",
+    "count": "⁦{count}⁩ سيارة",
+    "countZero": "لا سيارات",
+    "countOne": "سيارة واحدة",
+    "countTwo": "سيارتان",
+    "countFew": "⁦{count}⁩ سيارات",
+    "countMany": "⁦{count}⁩ سيارة",
     "empty": "لا توجد سيارات مطابقة.",
     "level": "مستوى المحتوى ⁦{level}⁩",
     "verified": "موثّق",

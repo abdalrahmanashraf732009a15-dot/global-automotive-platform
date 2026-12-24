@@ -24,13 +24,24 @@
 # the browser is bound, by route interception with service workers blocked.
 name: Visual check (car title)
 
+# One run per head. A second run for the same head on the same event replaces the
+# first instead of producing two sets of numbers for one commit.
+concurrency:
+  group: visual-${{ github.event_name }}-${{ github.event.pull_request.head.sha || inputs.head_sha }}
+  cancel-in-progress: true
+
 on:
+  # The manual path, unchanged: the person dispatching names the head they mean.
   workflow_dispatch:
     inputs:
       head_sha:
         description: 'Full 40-character commit SHA of the reviewed head to render'
         required: true
         type: string
+  # The catalogue path: a pull request into main, guarded at the job below to this
+  # branch and to this repository. Not `pull_request_target`, and not a push.
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -38,6 +49,15 @@ permissions:
 jobs:
   visual:
     name: Car page screenshots (ar + en)
+    # The manual path runs as it always did. The pull-request path runs only for a
+    # pull request into main whose head is this branch and whose head repository is
+    # this repository: a fork's pull request never reaches these steps.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.ref == 'feat/catalogue-server-search' &&
+      github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     # No `services:` block: the database is started inside the step that uses it, so that
@@ -50,13 +70,19 @@ jobs:
       WEB_BASE: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # Recorded in the catalogue manifest, so the receipt names the head that was
+      # checked out and the base it will merge into.
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
+      PR_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
     steps:
       # The input never reaches a shell through ${{ }} interpolation: it arrives as an
       # environment variable and is read quoted, so no part of it can become code.
       - name: Validate the inputs
         id: validate
         env:
-          HEAD_SHA: ${{ inputs.head_sha }}
+          # The pull request's own head commit, not the synthetic merge commit the
+          # event carries in GITHUB_SHA. The manual path keeps its input.
+          HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.head_sha }}
         run: |
           mkdir -p "/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           blocked="/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/blocked.txt"
@@ -422,6 +448,146 @@ jobs:
             exit 1
           fi
 
+          # The isolated run's own fixture: one BMW, so the exact-id tests have a row
+          # the seed does not carry. It is applied to this throwaway database only,
+          # and the repository's seed is not touched.
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            if ! docker exec -i "$container" psql -U gap -d gap_local -v ON_ERROR_STOP=1 -f - \
+              < .github/visual/catalogue-fixture.sql; then
+              printf '%s\n' "the catalogue fixture did not apply" > "$blocked"
+              printf '%s\n' "the catalogue fixture did not apply"
+              exit 1
+            fi
+
+            # The isolated run's synthetic catalogue rows: twenty configurations the
+            # seed does not carry, with no picture, so the list has more than one page
+            # and a page boundary can be compared with the API's own page. Nothing here
+            # is seeded, imported or copied from a dataset: the rows are written here,
+            # for this throwaway database only, and they claim no picture for a car that
+            # does not exist. The block fails loudly rather than passing on a short set,
+            # and it checks its own isolation: the visible catalogue has to grow by
+            # exactly the rows it added, while the bmw and the partial-body cases keep
+            # the counts they had before it ran.
+            if ! docker exec -i "$container" psql -U gap -d gap_local -v ON_ERROR_STOP=1 -f - <<'ROWS'
+          -- Counted through the catalogue's own joins (BASE_FROM in
+          -- apps/api/src/vehicles/vehicles.service.ts), so "visible" here means the
+          -- rows the list endpoint answers with, not just rows in a table.
+          CREATE TEMP VIEW catalogue_rows AS
+          SELECT vc.id, b.slug AS brand_slug, vm.body_style
+            FROM vehicle_configurations vc
+            JOIN trims t ON t.id = vc.trim_id
+            JOIN production_years py ON py.id = t.production_year_id
+            LEFT JOIN generations g ON g.id = py.generation_id
+            JOIN vehicle_models vm ON vm.id = COALESCE(g.model_id, py.model_id)
+            JOIN brands b ON b.id = vm.brand_id
+            JOIN markets mk ON mk.id = py.market_id;
+
+          CREATE TEMP TABLE catalogue_before AS
+          SELECT count(*) AS visible,
+                 count(*) FILTER (WHERE brand_slug = 'bmw') AS bmw,
+                 count(*) FILTER (WHERE lower(body_style) LIKE '%suv%') AS suv
+            FROM catalogue_rows;
+
+          SELECT 'before' AS phase, visible, bmw, suv FROM catalogue_before;
+
+          DO $$
+          DECLARE
+            rows_wanted constant int := 20;
+            manufacturer uuid;
+            market uuid;
+            engine_configuration uuid;
+            transmission uuid;
+            drivetrain uuid;
+            brand uuid;
+            model uuid;
+            generation uuid;
+            production_year uuid;
+            trim uuid;
+            i int;
+          BEGIN
+            IF current_database() <> 'gap_local' THEN
+              RAISE EXCEPTION 'the synthetic rows apply to the throwaway gap_local database only, not %', current_database();
+            END IF;
+            IF EXISTS (SELECT 1 FROM brands WHERE slug LIKE 'fixture-motors-%') THEN
+              RAISE EXCEPTION 'the synthetic rows are already present: this block must apply once';
+            END IF;
+            SELECT id INTO manufacturer FROM manufacturers ORDER BY id LIMIT 1;
+            IF manufacturer IS NULL THEN
+              RAISE EXCEPTION 'no manufacturer row to hang the synthetic brands on';
+            END IF;
+            SELECT id INTO market FROM markets ORDER BY code LIMIT 1;
+            IF market IS NULL THEN
+              RAISE EXCEPTION 'no market row to hang the synthetic production years on';
+            END IF;
+            SELECT id INTO engine_configuration FROM engine_configurations ORDER BY id LIMIT 1;
+            SELECT id INTO transmission FROM transmissions ORDER BY id LIMIT 1;
+            SELECT id INTO drivetrain FROM drivetrains ORDER BY id LIMIT 1;
+            FOR i IN 1..rows_wanted LOOP
+              INSERT INTO brands (manufacturer_id, name, slug)
+                VALUES (manufacturer, 'Fixture Motors ' || i, 'fixture-motors-' || i)
+                RETURNING id INTO brand;
+              INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment, status)
+                VALUES (brand, 'Fixture Model ' || i, 'fixture-model-' || i, 'sedan', 'family', 'published')
+                RETURNING id INTO model;
+              INSERT INTO generations (model_id, code, name, start_year, end_year)
+                VALUES (model, 'FX' || i, 'Fixture Generation ' || i, 2024, 2025)
+                RETURNING id INTO generation;
+              INSERT INTO production_years (generation_id, model_id, market_id, model_year)
+                VALUES (generation, model, market, 2024)
+                RETURNING id INTO production_year;
+              INSERT INTO trims (production_year_id, name, code, status)
+                VALUES (production_year, 'Fixture Trim ' || i, 'FX-T' || i, 'published')
+                RETURNING id INTO trim;
+              INSERT INTO vehicle_configurations
+                  (trim_id, engine_configuration_id, transmission_id, drivetrain_id, content_level)
+                VALUES (trim, engine_configuration, transmission, drivetrain, 1);
+            END LOOP;
+          END $$;
+
+          SELECT 'after' AS phase, count(*) AS visible,
+                 count(*) FILTER (WHERE brand_slug = 'bmw') AS bmw,
+                 count(*) FILTER (WHERE lower(body_style) LIKE '%suv%') AS suv
+            FROM catalogue_rows;
+
+          DO $$
+          DECLARE
+            rows_wanted constant int := 20;
+            before_visible int;
+            before_bmw int;
+            before_suv int;
+            now_visible int;
+            now_bmw int;
+            now_suv int;
+            synthetic int;
+          BEGIN
+            SELECT visible, bmw, suv INTO before_visible, before_bmw, before_suv FROM catalogue_before;
+            SELECT count(*), count(*) FILTER (WHERE brand_slug = 'bmw'),
+                   count(*) FILTER (WHERE lower(body_style) LIKE '%suv%')
+              INTO now_visible, now_bmw, now_suv FROM catalogue_rows;
+            SELECT count(*) INTO synthetic FROM catalogue_rows WHERE brand_slug LIKE 'fixture-motors-%';
+            IF synthetic <> rows_wanted THEN
+              RAISE EXCEPTION 'expected % synthetic catalogue rows, found %', rows_wanted, synthetic;
+            END IF;
+            IF now_visible - before_visible <> rows_wanted THEN
+              RAISE EXCEPTION 'the visible catalogue grew by %, not %', now_visible - before_visible, rows_wanted;
+            END IF;
+            IF now_bmw <> before_bmw THEN
+              RAISE EXCEPTION 'the synthetic rows moved the bmw case: % -> %', before_bmw, now_bmw;
+            END IF;
+            IF now_suv <> before_suv THEN
+              RAISE EXCEPTION 'the synthetic rows moved the partial-body case: % -> %', before_suv, now_suv;
+            END IF;
+            RAISE NOTICE 'synthetic rows: % | visible % -> % | bmw % -> % | suv % -> %',
+              synthetic, before_visible, now_visible, before_bmw, now_bmw, before_suv, now_suv;
+          END $$;
+          ROWS
+            then
+              printf '%s\n' "the synthetic catalogue rows did not apply" > "$blocked"
+              printf '%s\n' "the synthetic catalogue rows did not apply"
+              exit 1
+            fi
+          fi
+
           if ! pnpm --filter @gap/api build; then
             echo "the API build failed" > "$blocked"
             exit 1
@@ -466,9 +632,19 @@ jobs:
 
           # The browser is bound to this origin; the server processes are not. This proves
           # what a browser was shown, not what the servers could reach.
-          if ! ( cd apps/web && node .visual-capture.mjs ); then
-            [ -f "$blocked" ] || echo "the capture script stopped without writing a reason" > "$blocked"
-            exit 1
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            # The catalogue's evidence: requests per render, render time per locale,
+            # the size of the facets answer, the rendered ids against the API's, and
+            # the four states the specification names.
+            if ! ( cd apps/web && node scripts/catalogue-capture.mjs ); then
+              [ -f "$dir/catalogue-blocked.txt" ] || echo "the catalogue capture stopped without writing a reason" > "$blocked"
+              exit 1
+            fi
+          else
+            if ! ( cd apps/web && node .visual-capture.mjs ); then
+              [ -f "$blocked" ] || echo "the capture script stopped without writing a reason" > "$blocked"
+              exit 1
+            fi
           fi
         timeout-minutes: 30
       - name: Summarise the manifest
@@ -479,11 +655,15 @@ jobs:
             node -e "const m=require('$dir/manifest.json'); console.log(JSON.stringify({commit_sha:m.commit_sha, run_id:m.run_id, attempt:m.run_attempt, car_id:m.car_id, card_name:m.card_name, images:m.images.map(i=>i.name), blocked_external:m.external_requests_blocked}, null, 2))"
           fi
           if [ -f "$dir/blocked.txt" ]; then cat "$dir/blocked.txt"; fi
+          if [ -f "$dir/catalogue-manifest.json" ]; then
+            node -e "const m=require('$dir/catalogue-manifest.json'); console.log(JSON.stringify({commit_sha:m.commit_sha, event:m.event, pr_head:m.pr_head_sha, pr_base:m.pr_base_sha, chosen_base:m.chosen_base, measurements:m.measurements, server_html_ms:m.server_html_ms, plural_samples:m.plural_samples, fuel_legacy_link:m.fuel_legacy_link, facets_bytes:m.facets_bytes, page_cases:m.exact_id_tests.map(t=>({case:t.case, page_url:t.page_url, api_url:t.api_url, expected_page:t.expected_page, expected_skip:t.expected_skip, expected_pages:t.expected_pages, api_count:t.api_count, page_count:t.page_count, api_first5:t.api_first5, page_first5:t.page_first5, total:t.total, identical:t.identical})), recovery:m.recovery, privacy_checks:m.privacy_checks, images:m.images}, null, 2))"
+          fi
+          if [ -f "$dir/catalogue-blocked.txt" ]; then cat "$dir/catalogue-blocked.txt"; fi
         timeout-minutes: 2
 
       # One artifact per image, and only when the run captured all four.
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         with:
           name: car-title-ar-cars
           path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-cars.png
@@ -491,7 +671,7 @@ jobs:
           if-no-files-found: error
         timeout-minutes: 5
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         with:
           name: car-title-en-cars
           path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-cars.png
@@ -499,7 +679,7 @@ jobs:
           if-no-files-found: error
         timeout-minutes: 5
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         with:
           name: car-title-ar-detail
           path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-detail.png
@@ -507,7 +687,7 @@ jobs:
           if-no-files-found: error
         timeout-minutes: 5
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         with:
           name: car-title-en-detail
           path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-detail.png
@@ -516,10 +696,59 @@ jobs:
         timeout-minutes: 5
       # The manifest is the receipt: uploaded last, and only after all four images.
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         with:
           name: car-title-manifest
           path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/manifest.json
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-en-page2
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-page2.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-ar-page2
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-page2.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-en-noresults
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-noresults.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-ar-noresults
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-noresults.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-en-reset
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-reset.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-manifest
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/catalogue-manifest.json
           retention-days: 30
           if-no-files-found: error
         timeout-minutes: 5

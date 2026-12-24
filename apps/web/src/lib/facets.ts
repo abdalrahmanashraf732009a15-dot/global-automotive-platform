@@ -80,3 +80,40 @@ export function buildFacets(items: FacetSource[]): Facets {
     transmissions: [...transmissions].sort(),
   };
 }
+
+/** The API's answer, in the shape this module already types.
+ *
+ * The values are the stored text and stay that way: two spellings of one fuel are
+ * two options here, and the page sends back exactly the string it was given. The
+ * order the API returned is kept; the page sorts the brands for the reader's
+ * language, which is the one thing this layer cannot know.
+ */
+export function facetsFromApi(raw: {
+  makes: { slug: string; name: string }[];
+  models: { slug: string; name: string; makeSlug: string; makeName: string }[];
+  years: number[];
+  bodies: string[];
+  fuels: string[];
+  transmissions: string[];
+}): Facets {
+  const strings = (values: string[]): string[] =>
+    values.filter((value): value is string => typeof value === 'string' && value !== '');
+  const years = raw.years.filter((year): year is number => Number.isFinite(year));
+  return {
+    makes: raw.makes
+      .filter((make) => typeof make.slug === 'string' && make.slug !== '')
+      .map((make) => ({ slug: make.slug, name: make.name ?? make.slug })),
+    models: raw.models
+      .filter((model) => typeof model.slug === 'string' && model.slug !== '')
+      .map((model) => ({
+        slug: model.slug,
+        name: model.name ?? model.slug,
+        makeSlug: model.makeSlug ?? '',
+        makeName: model.makeName ?? model.makeSlug ?? '',
+      })),
+    years,
+    bodies: strings(raw.bodies),
+    fuels: strings(raw.fuels),
+    transmissions: strings(raw.transmissions),
+  };
+}

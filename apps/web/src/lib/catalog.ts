@@ -16,14 +16,22 @@
 import {
   getVehicle,
   listAllVehicles,
+  listCatalogueFacets,
   listVehicles,
+  type CatalogueFacetsResponse,
   type VehicleDetail,
   type VehicleFilters,
   type VehicleListResult,
   type VehicleSummary,
 } from './api';
 
-export type { VehicleDetail, VehicleFilters, VehicleListResult, VehicleSummary };
+export type {
+  CatalogueFacetsResponse,
+  VehicleDetail,
+  VehicleFilters,
+  VehicleListResult,
+  VehicleSummary,
+};
 /* The one error a page distinguishes: a request that ran out of time is a
    different fact from a refusal, and a page that says which one happened is
    reading the same module as the data. */
@@ -124,4 +132,9 @@ export function filterVehicles(
 
   const skip = filters.skip ?? 0;
   return filters.take != null ? sorted.slice(skip, skip + filters.take) : sorted.slice(skip);
+}
+
+/** The controls the catalogue page offers, from the catalogue itself. */
+export async function getCatalogueFacets(): Promise<CatalogueFacetsResponse> {
+  return listCatalogueFacets();
 }

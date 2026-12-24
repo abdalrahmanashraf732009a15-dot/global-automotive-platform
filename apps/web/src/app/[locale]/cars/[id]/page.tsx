@@ -11,7 +11,7 @@ import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import { carPhoto } from '@/lib/car-photos';
-import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
+import { ASSET_CARS, type DisplayState } from '@/lib/image-display';
 import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
 import { displayState } from '@/lib/image-display-db';
 import { carTitle } from '@/lib/car-title';
@@ -299,7 +299,11 @@ export default async function Car({ params }: P) {
     })
   ).items
     .filter((r) => r.id !== car.id)
-    .slice(0, 3);
+    .slice(0, 3)
+    /* The thumbnail's picture is resolved here, on the server, under the same
+       per-file gate the catalogue uses; the card is handed the finished photo and
+       the decision it already implies. */
+    .map((r) => ({ ...r, photo: vehiclePhoto(r, display) }));
 
   const ld = {
     '@context': 'https://schema.org',
@@ -388,7 +392,7 @@ export default async function Car({ params }: P) {
           <div className="car-gallery-main">
             <VehiclePhoto
               assetId={ASSET_CARS}
-              displayed={isDisplayed(display, ASSET_CARS)}
+              displayed={car.photo != null}
               photo={car.photo}
               alt={car.alt}
               make={car.make}
@@ -472,8 +476,8 @@ export default async function Car({ params }: P) {
                   <span className="car-sim-thumb">
                     <VehiclePhoto
                       assetId={ASSET_CARS}
-                      displayed={isDisplayed(display, ASSET_CARS)}
-                      photo={vehiclePhoto(x, display)}
+                      displayed={x.photo != null}
+                      photo={x.photo}
                       alt={`${x.make} ${x.model}`}
                       make={x.make}
                       model={x.model}

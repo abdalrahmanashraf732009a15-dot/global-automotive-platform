@@ -15,17 +15,7 @@ import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
  * catalogue row cannot drift into two different-looking cars. It renders the
  * list item itself, so the caller owns the <ul> and this owns the <li>.
  */
-export function VehicleCard({
-  locale,
-  item: v,
-  displayed,
-}: {
-  locale: string;
-  item: CatalogueItem;
-  /** Whether the record allows the catalogue's pictures (order 027): the page
-   *  hands the card its decision instead of the record it was decided from. */
-  displayed: boolean;
-}) {
+export function VehicleCard({ locale, item: v }: { locale: string; item: CatalogueItem }) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
   /* The card prints the site's word for the body style, not the record's own value
@@ -42,7 +32,10 @@ export function VehicleCard({
       <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
         <VehiclePhoto
           assetId={ASSET_CARS}
-          displayed={displayed}
+          /* The picture is the decision: `carPhoto` already answered with the
+             file's own record, so a folder-level gate above it could only take a
+             picture away that its own record allows. */
+          displayed={v.photo != null}
           photo={v.photo ?? null}
           alt={[v.year, v.make, v.model].filter(Boolean).join(' ')}
           make={v.make}

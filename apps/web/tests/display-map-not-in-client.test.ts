@@ -7,10 +7,10 @@
  * client components, which put every key and every field into the page's own
  * payload — including the records of pictures the site is not allowed to show.
  *
- * The four routes that draw pictures now decide the bit on the server and pass
- * the decision: `displayed` is a boolean, `rendersDisplayed` is a boolean, and the
- * components that receive them never see the record. This test states that
- * contract three ways, so a re-introduced pass fails here instead of shipping:
+ * The routes that draw pictures now decide the bit on the server and pass it with
+ * the picture itself, and the components that receive it never see the record.
+ * This test states that contract three ways, so a re-introduced pass fails here
+ * instead of shipping:
  *
  *   1. the fixture below is a real two-record state — one the rule shows, one it
  *      refuses — and the test fails if it is empty, so it can never pass by
@@ -79,25 +79,28 @@ function clientFiles(dir: string): string[] {
   return found;
 }
 
-/* The four routes that draw a picture, each with the prop it now sends. */
+/* The routes that draw a picture. None of them may send a folder-level gate: the
+   decision travels with the picture, which `carPhoto` and `vehiclePhoto` already
+   judged by its own record. */
 const ROUTES = [
-  { path: 'src/app/[locale]/page.tsx', prop: 'displayed', asset: 'ASSET_CARS' },
-  { path: 'src/app/[locale]/cars/page.tsx', prop: 'displayed', asset: 'ASSET_CARS' },
-  { path: 'src/app/[locale]/search/page.tsx', prop: 'displayed', asset: 'ASSET_CARS' },
-  {
-    path: 'src/app/[locale]/cars/compare/page.tsx',
-    prop: 'rendersDisplayed',
-    asset: 'ASSET_VEHICLE_RENDERS',
-  },
+  'src/app/[locale]/page.tsx',
+  'src/app/[locale]/cars/page.tsx',
+  'src/app/[locale]/search/page.tsx',
+  'src/app/[locale]/cars/compare/page.tsx',
+  'src/app/[locale]/cars/[id]/page.tsx',
+  'src/app/[locale]/markets/page.tsx',
 ];
 
-/* The client components that draw one, and the prop each now takes. */
-const CLIENTS = [
+/* The client components that draw a picture: each decides from the picture it was
+   handed, never from a folder. */
+const PICTURE_CLIENTS = [
   'src/components/FeaturedVehicles.tsx',
-  'src/components/CarsBrowser.tsx',
   'src/components/VehicleCard.tsx',
   'src/components/CompareBoard.tsx',
 ];
+
+/* The grid that only forwards cards: it decides nothing and takes no gate. */
+const FORWARDERS = ['src/components/CarsBrowser.tsx'];
 
 test('the fixture is not empty, and the rule answers both ways on it', () => {
   const keys = Object.keys(STATE);
@@ -130,37 +133,52 @@ test('what a page sends for the record is a boolean, and carries no field of it'
   }
 });
 
-test('no route hands a client component the display record', () => {
-  for (const route of ROUTES) {
-    const source = read(route.path);
-    assert.ok(
-      !/=\{\s*display\s*\}/.test(source),
-      `${route.path}: passes the display record as a prop`,
-    );
+test('no route hands a client component the display record, or a folder gate', () => {
+  for (const path of ROUTES) {
+    const source = read(path);
+    assert.ok(!/=\{\s*display\s*\}/.test(source), `${path}: passes the display record as a prop`);
     assert.ok(
       !/\sdisplay=\{/.test(source),
-      `${route.path}: has a prop named display; the record belongs on the server`,
+      `${path}: has a prop named display; the record belongs on the server`,
     );
     assert.ok(
-      new RegExp(`${route.prop}=\\{isDisplayed\\(`).test(source),
-      `${route.path}: ${route.prop} is not the boolean the server decided`,
+      !/isDisplayed\(display,\s*ASSET_CARS\)/.test(source),
+      `${path}: passes the folder-level catalogue gate`,
+    );
+    assert.ok(
+      !/isDisplayed\(display,\s*ASSET_VEHICLE_RENDERS\)/.test(source),
+      `${path}: passes the folder-level render gate`,
     );
     for (const field of RECORD_FIELDS) {
-      assert.ok(!source.includes(`=${field}`), `${route.path}: passes ${field} as a prop`);
+      assert.ok(!source.includes(`=${field}`), `${path}: passes ${field} as a prop`);
     }
   }
 });
 
-test('a client component cannot receive the record, and takes the decision instead', () => {
-  for (const path of CLIENTS) {
+test('a client component cannot receive the record', () => {
+  for (const path of [...PICTURE_CLIENTS, ...FORWARDERS]) {
     const source = read(path);
     assert.ok(!source.includes('DisplayState'), `${path}: the record's type reaches the client`);
     assert.ok(!/import[^;]*\bisDisplayed\b/.test(source), `${path}: imports the display rule`);
-    assert.ok(/displayed\??:\s*boolean/i.test(source), `${path}: does not take a boolean decision`);
     assert.ok(
       !/\bdisplay\??:\s*DisplayState/.test(source),
       `${path}: still takes the display record`,
     );
+  }
+});
+
+test('the decision travels with the picture, never with the folder', () => {
+  for (const path of PICTURE_CLIENTS) {
+    const source = read(path);
+    assert.ok(
+      /displayed=\{[^}]*\.photo\s*!=\s*null\s*\}/.test(source),
+      `${path}: the gate is not the picture's own record`,
+    );
+    assert.ok(!/displayed=\{isDisplayed\(/.test(source), `${path}: still applies a folder gate`);
+  }
+  for (const path of FORWARDERS) {
+    const source = read(path);
+    assert.ok(!/\bdisplayed\b/.test(source), `${path}: still carries a gate it cannot decide`);
   }
 });
 

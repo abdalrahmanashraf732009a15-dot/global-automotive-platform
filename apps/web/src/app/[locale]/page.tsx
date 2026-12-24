@@ -4,7 +4,7 @@ import { getAllVehicles, type VehicleSummary } from '@/lib/catalog';
 import workshops from '../../data/workshops.json';
 import { FeaturedVehicles, type FeaturedItem } from '@/components/FeaturedVehicles';
 import { carPhoto } from '@/lib/car-photos';
-import { ASSET_CARS, ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
+import { ASSET_HOME_HERO, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
 import { BrandLogo } from '@/components/BrandLogo';
 
@@ -428,7 +428,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <FeaturedVehicles
           locale={locale}
           items={featured}
-          displayed={isDisplayed(display, ASSET_CARS)}
           labels={{
             title: ui('featuredTitle'),
             viewAll: ui('featuredViewAll'),

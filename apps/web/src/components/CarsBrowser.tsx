@@ -52,9 +52,6 @@ type Props = {
   filters: CatalogueFilters;
   /** True when the URL named a brand this catalogue cannot name. */
   unresolvedMake: boolean;
-  /** Whether the record allows the catalogue's pictures (order 027). The page
-   *  decides it from the database and hands the grid the decision, never the record. */
-  displayed: boolean;
   completeness?: CompletenessMap;
 };
 
@@ -71,15 +68,7 @@ const CATEGORY_TABS = ['all', 'sports', 'suv', 'electric', 'luxury', 'sporty', '
  *  matched. What stays in this component is what changes only what the page looks
  *  like: the rail's open panel, the "show more" brand list and the box that narrows
  *  that list. */
-export function CarsBrowser({
-  locale,
-  items,
-  total,
-  facets,
-  filters,
-  unresolvedMake,
-  displayed,
-}: Props) {
+export function CarsBrowser({ locale, items, total, facets, filters, unresolvedMake }: Props) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
   const states = useTranslations('states');
@@ -420,7 +409,7 @@ export function CarsBrowser({
             <>
               <ul className="vehgrid cat-grid">
                 {items.map((item) => (
-                  <VehicleCard key={item.id} locale={locale} item={item} displayed={displayed} />
+                  <VehicleCard key={item.id} locale={locale} item={item} />
                 ))}
               </ul>
               {items.some((item) => item.photo) ? (

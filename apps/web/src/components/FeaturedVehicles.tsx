@@ -87,14 +87,10 @@ export function FeaturedVehicles({
   locale,
   items,
   labels,
-  displayed = false,
 }: {
   locale: string;
   items: FeaturedItem[];
   labels: Record<string, string>;
-  /** Whether the record allows the catalogue's pictures (order 027). The page
-   *  decides it from the database and hands the card the decision, never the record. */
-  displayed?: boolean;
 }) {
   const [tab, setTab] = useState<TabKey>('all');
   const shown = items.filter((i) => inTab(i, tab));
@@ -148,7 +144,9 @@ export function FeaturedVehicles({
                 <Link className="vehcard-media" href={`/${locale}/cars/${v.id}`}>
                   <VehiclePhoto
                     assetId={ASSET_CARS}
-                    displayed={displayed}
+                    /* The picture is the decision: `carPhoto` already answered with
+                       the file's own record. */
+                    displayed={v.photo != null}
                     photo={v.photo}
                     alt={v.photo?.alt || v.name}
                     make={v.name.split(' ')[0]}

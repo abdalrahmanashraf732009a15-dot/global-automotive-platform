@@ -1,0 +1,11 @@
+image: 334faf3f1312478f8aa35ffa666ce1e9
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'fa\n\nih\n\nVay\n\nSN\n\nee\n\nk\n\n\\\n\ny\n\n——\n\n———'
+attempt region=full scale=1.00 psm=6 -> '[ AN =\niC le ;\nWe rN ”\na fai oe\nye ee 7 :\nee =\nKay rs'
+attempt region=bottom-band scale=1.00 psm=11 -> '\\'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '; Lt oa\n\n< han\n: Ya\n\n. Geos'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'fa\n\nih\n\nVay\n\nSN\n\nee\n\nk\n\n\\\n\ny\n\n——\n\n——— [ AN =\niC le ;\nWe rN ”\na fai oe\nye ee 7 :\nee =\nKay rs \\ ; Lt oa\n\n< han\n: Ya\n\n. Geos'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

@@ -9,7 +9,21 @@ import {
   resolveCamera,
   type CameraPresetCode,
 } from '@/lib/camera-presets';
-import { findVehicle, loadAssetManifest, lodFor, type AssetBounds } from '@/lib/asset-manifest';
+import {
+  assetUrl,
+  findVehicle,
+  loadAssetManifest,
+  lodFor,
+  type AssetBounds,
+} from '@/lib/asset-manifest';
+import { creditFor, creditLine } from '@/lib/model-credit';
+import {
+  BODY_PAINTS,
+  EXPOSURE_DEFAULT,
+  clampExposure,
+  interiorColourAt,
+} from '@/lib/3d/studio-config';
+import { RENDER_SETTINGS } from '@/lib/3d/part-catalog';
 
 declare global {
   interface Window {
@@ -23,23 +37,10 @@ type ModelId = 'coupe' | 'suv' | 'test_sport_001' | 'test_suv_001';
 type Wheels = 'original' | 'aero' | 'spoke';
 type Env = 'studio' | 'outdoor';
 
-type Paint = {
-  key: string;
-  color: string;
-  metal: number;
-  rough: number;
-  cc: number;
-  ccRough: number;
-};
-// 6 paints: 4 gloss, 1 metallic, 1 matte. Applied to the body paint material only.
-const PAINTS: Paint[] = [
-  { key: 'red', color: '#B00020', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
-  { key: 'blue', color: '#144EA6', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
-  { key: 'yellow', color: '#E0A800', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
-  { key: 'green', color: '#0E5A34', metal: 0.1, rough: 0.35, cc: 1, ccRough: 0.08 },
-  { key: 'silver', color: '#C8C8CC', metal: 1.0, rough: 0.3, cc: 0.6, ccRough: 0.15 },
-  { key: 'matte', color: '#151517', metal: 0.0, rough: 0.85, cc: 0, ccRough: 0.5 },
-];
+// The body finishes, from lib/3d/studio-config: the configurator's swatches and the
+// paint applied here are the same table, so a swatch cannot promise a colour the
+// renderer does not have.
+const PAINTS = BODY_PAINTS;
 
 // Textures a material can hold; dispose() on a material does NOT free them.
 const MATERIAL_TEXTURE_KEYS = [
@@ -79,6 +80,13 @@ function disposeObjectDeep(root: import('three').Object3D) {
 }
 
 type Props = {
+  /**
+   * The viewer's own control strip: presets, the model/paint/wheels/lod selects and the
+   * drag hint. On the studio replica those are the only controls, so they stay. The
+   * build page drives the same state from its own panels, so it turns this off rather
+   * than showing two sets of controls for one renderer (WP46).
+   */
+  chrome?: boolean;
   labels: {
     model: string;
     lod: string;
@@ -146,9 +154,13 @@ type MeasureData = {
   seconds: number;
 };
 
-export default function StudioViewer({ labels }: Props) {
+export default function StudioViewer({ labels, chrome = true }: Props) {
   const mount = useRef<HTMLDivElement>(null);
   const [model, setModel] = useState<ModelId>('coupe');
+  /* The credit for the model on screen, from the licence register (order 068 §6): a model
+     whose licence asks for attribution shows it beside the model, and a model with no
+     register record shows nothing rather than an invented credit. */
+  const credit = creditFor(model);
   const [lodSel, setLodSel] = useState<'auto' | number>('auto');
   const [paint, setPaint] = useState(0);
   const [wheels, setWheels] = useState<Wheels>('original');
@@ -187,6 +199,12 @@ export default function StudioViewer({ labels }: Props) {
   // camera presets are only offered when it does, because a camera that moves into
   // a shell with nothing inside is a control that pretends to be a feature.
   const [hasInterior, setHasInterior] = useState(false);
+  /* WP46: the two controls the configurator adds to the renderer itself. Exposure is
+     tone-mapping exposure (the lighting panel's slider); the interior colour tints the
+     interior material the model ships with. Both are plain values the renderer reads,
+     so they cannot drift from what is on screen. */
+  const [exposure, setExposure] = useState(EXPOSURE_DEFAULT);
+  const [interiorColour, setInteriorColour] = useState<string | null>(null);
   const hydrated = useRef(false);
   /* The stats line ("coupe Low: 5,450 tris, load 933 ms, 1 fps") is developer telemetry:
      it names LOD levels, triangle counts and frame rates to a visitor. Behind ?debug=1
@@ -205,6 +223,8 @@ export default function StudioViewer({ labels }: Props) {
     /* The box the camera fits: measured from the loaded meshes, not the manifest. */
     fitBounds?: AssetBounds;
     paintMats: import('three').MeshPhysicalMaterial[];
+    /** Materials whose mesh or material name says interior: the interior tint recolours these. */
+    interiorMats: import('three').Material[];
     origWheelNodes: import('three').Object3D[];
     wheelClones?: import('three').Object3D;
     envTex?: import('three').Texture;
@@ -224,6 +244,7 @@ export default function StudioViewer({ labels }: Props) {
     gpu?: string;
   }>({
     paintMats: [],
+    interiorMats: [],
     origWheelNodes: [],
     tris: 0,
     loadMs: 0,
@@ -589,7 +610,19 @@ export default function StudioViewer({ labels }: Props) {
       if (window.__studio) window.__studio.inFlight = R.current.inFlight;
       const t0 = performance.now();
       const LOD_NAMES = ['high', 'medium', 'low'] as const;
-      const url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
+      /* The manifest owns where a model lives: an absolute url, or a file under its
+         baseUrl, or - when the manifest does not describe this model - the local
+         convention the committed models use. No host is assumed here. */
+      let url = `/models/${model}.${LOD_NAMES[effLod]}.glb`;
+      try {
+        const manifest = await loadAssetManifest();
+        const vehicle = findVehicle(manifest, model);
+        const level = effLod === 1 || effLod === 2 ? effLod : 0;
+        const entry = vehicle ? lodFor(vehicle, level) : undefined;
+        if (entry) url = assetUrl(entry, manifest);
+      } catch {
+        /* no manifest, or it does not describe this model: keep the local path */
+      }
       let loaded;
       try {
         setLoadError(null);
@@ -627,6 +660,7 @@ export default function StudioViewer({ labels }: Props) {
       car.position.set(-c.x, -b2.min.y, -c.z);
       let tris = 0;
       const paintMats: import('three').MeshPhysicalMaterial[] = [];
+      const interiorMats: import('three').Material[] = [];
       const wheelNodes: import('three').Object3D[] = [];
       car.traverse((o) => {
         const m = o as import('three').Mesh;
@@ -635,8 +669,12 @@ export default function StudioViewer({ labels }: Props) {
           (m.geometry.index ? m.geometry.index.count : m.geometry.attributes.position.count) / 3;
         m.castShadow = true;
         const mats = Array.isArray(m.material) ? m.material : [m.material];
+        const meshName = (m.name || '').toLowerCase();
         for (const mat of mats) {
           const n = (mat.name || '').toLowerCase();
+          /* The interior tint targets the interior material by name: the coupe ships
+             Interior_Azura_Black_0, the test vehicles a material called interior. */
+          if (/interior/.test(n) || /interior/.test(meshName)) interiorMats.push(mat);
           if (/shadow/.test(n)) {
             m.visible = false; // baked shadow quad replaced by real shadows
           } else if (/body/.test(n) && !/glass|optics/.test(n)) {
@@ -672,6 +710,7 @@ export default function StudioViewer({ labels }: Props) {
       R.current.tris = tris;
       R.current.paintMats = paintMats;
       R.current.origWheelNodes = wheelNodes;
+      R.current.interiorMats = interiorMats;
       R.current.car = car;
       /* The declared box in the manifest and the model on screen are not the same
          size: the viewer normalises every model to the same longest side. Meshes only,
@@ -747,6 +786,45 @@ export default function StudioViewer({ labels }: Props) {
       m.needsUpdate = true;
     }
   }, [paint, busy]);
+
+  // ---------- interior colour (WP46) ----------
+  /* The model ships one interior material. Tinting it is a real change to the render, and
+     it is the only interior customisation the project can show: there is no seat or trim
+     geometry to swap, which is why "seats and trim" is a blocked feature.
+
+     The effect also runs on every load, so it only touches a material whose colour is
+     actually different from the one asked for. `needsUpdate` makes three recompile the
+     shader, and writing it unconditionally cost two recompiles per model switch — most of
+     the time the 20-switch leak test spends, which timed out in CI at 180 s. */
+  useEffect(() => {
+    const colour = interiorColourAt(interiorColour);
+    const wantedKey = colour?.key ?? null;
+    for (const m of R.current.interiorMats) {
+      const mat = m as import('three').MeshStandardMaterial;
+      if (!mat.color) continue;
+      const ud = mat.userData as { studioBaseColor?: string; studioTint?: string | null };
+      const current = `#${mat.color.getHexString()}`.toLowerCase();
+      if (!ud.studioBaseColor) {
+        ud.studioBaseColor = current;
+        ud.studioTint = null;
+      }
+      const wanted = (colour ? colour.color : ud.studioBaseColor).toLowerCase();
+      if (current === wanted) {
+        ud.studioTint = wantedKey;
+        continue;
+      }
+      mat.color.set(wanted);
+      mat.needsUpdate = true;
+      ud.studioTint = wantedKey;
+    }
+  }, [interiorColour, busy]);
+
+  // ---------- exposure (WP46) ----------
+  useEffect(() => {
+    const { renderer } = R.current;
+    if (!renderer) return;
+    renderer.toneMappingExposure = clampExposure(exposure);
+  }, [exposure, rendererReady, glEpoch]);
 
   // ---------- wheels ----------
   useEffect(() => {
@@ -928,6 +1006,121 @@ export default function StudioViewer({ labels }: Props) {
     return () => window.removeEventListener('gap:preset', onPreset);
   }, []);
 
+  /* ---------- the configurator's control surface (WP46) ----------
+     The studio's build page is a separate client tree, so it drives this renderer the
+     same way the preset buttons do: one window event per intent. Nothing here replaces
+     the viewer's own controls; it opens a second door onto the same state. */
+  const applyPresetCode = useCallback(
+    (code: CameraPresetCode) => {
+      const preset = DEFAULT_CAMERA_PRESETS.find((p) => p.code === code);
+      if (!preset) return;
+      /* An interior camera in a model with no interior geometry is the control that
+         pretends to be a feature, so the code is ignored rather than applied. */
+      if (preset.kind === 'interior' && !hasInterior) return;
+      setPresetCode(code);
+      presetRef.current = code;
+      const b = boundsRef.current;
+      if (!b) return;
+      const cam = resolveCamera(preset, b);
+      window.dispatchEvent(
+        new CustomEvent('gap:preset', {
+          detail: { position: cam.position, target: cam.target, fov: cam.fov },
+        }),
+      );
+    },
+    [hasInterior],
+  );
+
+  useEffect(() => {
+    type DesignDetail = {
+      model?: ModelId;
+      paint?: number;
+      wheels?: Wheels;
+      env?: Env;
+      exposure?: number;
+      interiorColour?: string | null;
+      camera?: CameraPresetCode;
+    };
+    const onSetDesign = (e: Event) => {
+      const d = (e as CustomEvent<DesignDetail>).detail;
+      if (!d) return;
+      if (d.model) setModel(d.model);
+      if (
+        typeof d.paint === 'number' &&
+        Number.isInteger(d.paint) &&
+        d.paint >= 0 &&
+        d.paint < PAINTS.length
+      ) {
+        setPaint(d.paint);
+      }
+      if (d.wheels) setWheels(d.wheels);
+      if (d.env) setEnv(d.env);
+      if (typeof d.exposure === 'number') setExposure(clampExposure(d.exposure));
+      if (d.interiorColour !== undefined) setInteriorColour(d.interiorColour);
+      if (d.camera) applyPresetCode(d.camera);
+    };
+    /* The render export. One frame at the render settings' pixel ratio, read back
+       straight after the draw: the canvas has no preserveDrawingBuffer, so the pixels
+       are only there inside the same task as the render. */
+    const onSnapshot = () => {
+      const { renderer, scene, camera } = R.current;
+      if (!renderer || !scene || !camera) {
+        window.dispatchEvent(
+          new CustomEvent('gap:snapshot:result', { detail: { dataUrl: '', error: 'no-renderer' } }),
+        );
+        return;
+      }
+      const previous = renderer.getPixelRatio();
+      let dataUrl = '';
+      let error = '';
+      try {
+        renderer.setPixelRatio(RENDER_SETTINGS.pixelRatio);
+        renderer.render(scene, camera);
+        dataUrl = renderer.domElement.toDataURL('image/png');
+      } catch (e) {
+        error = e instanceof Error ? e.message : 'render-failed';
+      } finally {
+        renderer.setPixelRatio(previous);
+        renderer.render(scene, camera);
+      }
+      window.dispatchEvent(
+        new CustomEvent('gap:snapshot:result', {
+          detail: {
+            dataUrl,
+            error,
+            width: renderer.domElement.width,
+            height: renderer.domElement.height,
+          },
+        }),
+      );
+    };
+    window.addEventListener('gap:set-design', onSetDesign);
+    window.addEventListener('gap:snapshot', onSnapshot);
+    return () => {
+      window.removeEventListener('gap:set-design', onSetDesign);
+      window.removeEventListener('gap:snapshot', onSnapshot);
+    };
+  }, [applyPresetCode]);
+
+  /* Outward: a panel reads the design the renderer is actually showing, so a change
+     made with the viewer's own swatches appears in the build panel too. */
+  useEffect(() => {
+    if (!hydrated.current) return;
+    window.dispatchEvent(
+      new CustomEvent('gap:design-changed', {
+        detail: { model, paint, wheels, env, exposure, interiorColour },
+      }),
+    );
+  }, [model, paint, wheels, env, exposure, interiorColour]);
+
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent('gap:capabilities', {
+        detail: { model, hasInterior, ready: Boolean(bounds) && !loadError },
+      }),
+    );
+  }, [model, hasInterior, bounds, loadError]);
+
   /* The stage's own aspect ratio, read from the live canvas. */
   const stageAspect = useCallback(() => {
     const el = R.current.renderer?.domElement;
@@ -1043,7 +1236,7 @@ export default function StudioViewer({ labels }: Props) {
 
   return (
     <div className="studio-viewer">
-      {!labels.storedPresets && (
+      {chrome && !labels.storedPresets && (
         <ul className="preset-list" data-camera-presets="fallback">
           {DEFAULT_CAMERA_PRESETS.map((p) => {
             /* Interior views exist only for a model that has interior geometry, and no
@@ -1106,78 +1299,84 @@ export default function StudioViewer({ labels }: Props) {
           </span>
         </p>
       )}
-      <aside className="studio-panel" aria-label={labels.paint}>
-        <div className="studio-fields">
-          <label>
-            {labels.model}{' '}
-            <select style={sel} value={model} onChange={(e) => setModel(e.target.value as ModelId)}>
-              <option value="coupe">{labels.coupe}</option>
-              <option value="suv">{labels.suv}</option>
-              <option value="test_sport_001">{labels.testSport}</option>
-              <option value="test_suv_001">{labels.testSuv}</option>
-            </select>
-          </label>
-          <label>
-            {labels.paint}{' '}
-            <select style={sel} value={paint} onChange={(e) => setPaint(Number(e.target.value))}>
-              {PAINTS.map((p, i) => (
-                <option key={p.key} value={i}>
-                  {labels.paints[p.key] ?? p.key}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label>
-            {labels.wheels}{' '}
-            <select
-              style={sel}
-              value={wheels}
-              onChange={(e) => setWheels(e.target.value as Wheels)}
-            >
-              <option value="original">{labels.wheelOriginal}</option>
-              <option value="aero">{labels.wheelAero}</option>
-              <option value="spoke">{labels.wheelSpoke}</option>
-            </select>
-          </label>
-          <label>
-            {labels.env}{' '}
-            <select style={sel} value={env} onChange={(e) => setEnv(e.target.value as Env)}>
-              <option value="studio">{labels.envStudio}</option>
-              <option value="outdoor">{labels.envOutdoor}</option>
-            </select>
-          </label>
-          <label>
-            {labels.quality}{' '}
-            <select
-              style={sel}
-              value={quality}
-              onChange={(e) => setQuality(e.target.value as Quality)}
-            >
-              <option value="auto">{labels.qAuto}</option>
-              <option value="low">{labels.qLow}</option>
-              <option value="medium">{labels.qMedium}</option>
-              <option value="high">{labels.qHigh}</option>
-            </select>
-          </label>
-          <label>
-            {labels.lod}{' '}
-            <select
-              style={sel}
-              value={String(lodSel)}
-              onChange={(e) =>
-                setLodSel(e.target.value === 'auto' ? 'auto' : Number(e.target.value))
-              }
-            >
-              <option value="auto">{labels.lodAuto}</option>
-              {([0, 1, 2] as const).map((n) => (
-                <option key={n} value={n}>
-                  {[labels.qHigh, labels.qMedium, labels.qLow][n]}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-      </aside>
+      {chrome && (
+        <aside className="studio-panel" aria-label={labels.paint}>
+          <div className="studio-fields">
+            <label>
+              {labels.model}{' '}
+              <select
+                style={sel}
+                value={model}
+                onChange={(e) => setModel(e.target.value as ModelId)}
+              >
+                <option value="coupe">{labels.coupe}</option>
+                <option value="suv">{labels.suv}</option>
+                <option value="test_sport_001">{labels.testSport}</option>
+                <option value="test_suv_001">{labels.testSuv}</option>
+              </select>
+            </label>
+            <label>
+              {labels.paint}{' '}
+              <select style={sel} value={paint} onChange={(e) => setPaint(Number(e.target.value))}>
+                {PAINTS.map((p, i) => (
+                  <option key={p.key} value={i}>
+                    {labels.paints[p.key] ?? p.key}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label>
+              {labels.wheels}{' '}
+              <select
+                style={sel}
+                value={wheels}
+                onChange={(e) => setWheels(e.target.value as Wheels)}
+              >
+                <option value="original">{labels.wheelOriginal}</option>
+                <option value="aero">{labels.wheelAero}</option>
+                <option value="spoke">{labels.wheelSpoke}</option>
+              </select>
+            </label>
+            <label>
+              {labels.env}{' '}
+              <select style={sel} value={env} onChange={(e) => setEnv(e.target.value as Env)}>
+                <option value="studio">{labels.envStudio}</option>
+                <option value="outdoor">{labels.envOutdoor}</option>
+              </select>
+            </label>
+            <label>
+              {labels.quality}{' '}
+              <select
+                style={sel}
+                value={quality}
+                onChange={(e) => setQuality(e.target.value as Quality)}
+              >
+                <option value="auto">{labels.qAuto}</option>
+                <option value="low">{labels.qLow}</option>
+                <option value="medium">{labels.qMedium}</option>
+                <option value="high">{labels.qHigh}</option>
+              </select>
+            </label>
+            <label>
+              {labels.lod}{' '}
+              <select
+                style={sel}
+                value={String(lodSel)}
+                onChange={(e) =>
+                  setLodSel(e.target.value === 'auto' ? 'auto' : Number(e.target.value))
+                }
+              >
+                <option value="auto">{labels.lodAuto}</option>
+                {([0, 1, 2] as const).map((n) => (
+                  <option key={n} value={n}>
+                    {[labels.qHigh, labels.qMedium, labels.qLow][n]}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </aside>
+      )}
       {glState === null ? (
         <>
           <div
@@ -1188,7 +1387,9 @@ export default function StudioViewer({ labels }: Props) {
             tabIndex={0}
             onKeyDown={onCanvasKey}
           />
-          <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
+          {chrome && (
+            <p style={{ margin: '6px 0 0', fontSize: 14, opacity: 0.8 }}>{labels.canvasHint}</p>
+          )}
           {envError && (
             <p role="status" data-env-error="1">
               {labels.envFailed}
@@ -1217,6 +1418,18 @@ export default function StudioViewer({ labels }: Props) {
           />
           <p role="status">{glState === 'lost' ? labels.contextLost : labels.webglUnavailable}</p>
         </div>
+      )}
+      {credit && (
+        <p className="studio-model-credit" data-model-credit={credit.id} dir="ltr">
+          {creditLine(credit)} ·{' '}
+          {credit.licenceUrl ? (
+            <a href={credit.licenceUrl} rel="license noopener noreferrer" target="_blank">
+              {credit.licence}
+            </a>
+          ) : (
+            credit.licence
+          )}
+        </p>
       )}
       {measureOn && glState === null && (
         <section

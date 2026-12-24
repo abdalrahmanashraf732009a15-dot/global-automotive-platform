@@ -1,0 +1,11 @@
+image: f10f83f126204edca523a9afc3968e57
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> "————\n\n=\n\n'\n\n=\n\n|\n\n—\n\ni ais\n\na\n\na\n\na=!\n\n‘i\n\nel\n\nwile\n\n=\n\n4\n\nlee\n\na.\n\nE 4 y j\n\nSz\n\n>\n\nRS\n\nee\n\nPal\n\n— N"
+attempt region=full scale=1.00 psm=6 -> '—= a\n. SS ss\n= —— eens fa\n— 2 = = a = wo “ Ea a ils | — i\nif =| a cts é " Se. ; ~ al\nae | we Ss a he (\nx y Se =A fare i‘ iS - , —\nc 3 a. ote Soe\noe Ze i 4 Sd WJ > mess 5 tag rs\na a -_ A ie\ni. ag — N s ae\n$ eo, } i AN 7 =\ni= —_— -_—'
+attempt region=bottom-band scale=1.00 psm=11 -> '@\n\n>»\n\n2\n\n——\n\nae\n\n\\)\n\nas\n\nfa\n\nee'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'a gi cc — > “LA 4 “fh\nans ey we a MS At\nue Zz = | Le\n- a 2 Of. a i 4\na P  . oe a d\n——_ Fe t,t ay “4\nae PE if a\n/ yl oe a aul mee o an /\n\\ *. Dire a  ——_ s 4 ;\n‘i\ni o oe\na a i || p\n“4 oe - i F y\n4'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '————\n\n=\n\n\'\n\n=\n\n|\n\n—\n\ni ais\n\na\n\na\n\na=!\n\n‘i\n\nel\n\nwile\n\n=\n\n4\n\nlee\n\na.\n\nE 4 y j\n\nSz\n\n>\n\nRS\n\nee\n\nPal\n\n— N —= a\n. SS ss\n= —— eens fa\n— 2 = = a = wo “ Ea a ils | — i\nif =| a cts é " Se. ; ~ al\nae | we Ss a he (\nx y Se =A fare i‘ iS - , —\nc 3 a. ote Soe\noe Ze i 4 Sd WJ > mess 5 tag rs\na a -_ A ie\ni. ag — N s ae\n$ eo, } i AN 7 =\ni= —_— -_— @\n\n>»\n\n2\n\n——\n\nae\n\n\\)\n\nas\n\nfa\n\nee a gi cc — > “LA 4 “fh\nans ey we a MS At\nue Zz = | Le\n- a 2 Of. a i 4\na P  . oe a d\n——_ Fe t,t ay “4\nae PE if a\n/ yl oe a aul mee o an /\n\\ *. Dire a  ——_ s 4 ;\n‘i\ni o oe\na a i || p\n“4 oe - i F y\n4'
+plate rule: None
+verdict: valid:clean
+notes: no watermark detected; real image, mixed background

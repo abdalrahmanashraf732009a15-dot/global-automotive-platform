@@ -1,0 +1,11 @@
+image: e5e87f711d0a444fb8210e99933b3bf2
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'Nanas)'
+attempt region=full scale=1.00 psm=6 -> 'Kens'
+attempt region=bottom-band scale=1.00 psm=11 -> 'es y)'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '\\'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '\\'
+joined ocr text: 'Nanas) Kens es y) \\ \\'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 0.72)

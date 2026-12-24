@@ -1,0 +1,11 @@
+image: 1dd78851ba384230a8d21385be473f3b
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '—\n\n&\n\nSG\n\nbeeen\n\nih\n\nle\n\n0\n\n@\n\nwean\n\nSe hy o\n\ne.'
+attempt region=full scale=1.00 psm=6 -> '— —\n"9 guy a NY ‘\ni, f rE: A : i , .\n— ee — : ih\n\n; nes a 5 — E me — . a i\n\neames) 6m i\ni aeae) ayy S pet a é : eae |\nSimmer as\n\nae @ eo\nn= fy, —a# Ve!'
+attempt region=bottom-band scale=1.00 psm=11 -> 'VV'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '7 a ee) aes *: ts aie ——\na Ia dara) ean en te a int oh } aN\nb € i fe se He ae: > ae. }\n=a ae eae bic a. a: se ng ase oa\nParsee WG es 4 fl =) ‘~*~\niain ad Sac Bs srereni career ease ale {a |\nEee EE ef ae eee -\nSoe re ; f\nae 2 3 Z\nin , us\nY'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '—\n\n&\n\nSG\n\nbeeen\n\nih\n\nle\n\n0\n\n@\n\nwean\n\nSe hy o\n\ne. — —\n"9 guy a NY ‘\ni, f rE: A : i , .\n— ee — : ih\n\n; nes a 5 — E me — . a i\n\neames) 6m i\ni aeae) ayy S pet a é : eae |\nSimmer as\n\nae @ eo\nn= fy, —a# Ve! VV 7 a ee) aes *: ts aie ——\na Ia dara) ean en te a int oh } aN\nb € i fe se He ae: > ae. }\n=a ae eae bic a. a: se ng ase oa\nParsee WG es 4 fl =) ‘~*~\niain ad Sac Bs srereni career ease ale {a |\nEee EE ef ae eee -\nSoe re ; f\nae 2 3 Z\nin , us\nY'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 22.32 of 255

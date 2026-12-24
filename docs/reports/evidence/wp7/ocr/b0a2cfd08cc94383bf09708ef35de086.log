@@ -1,0 +1,11 @@
+image: b0a2cfd08cc94383bf09708ef35de086
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '{_~\\~\n\na\n\na\n\nZa\n\n— et\n\nNY\n\naa\n\nLom fil'
+attempt region=full scale=1.00 psm=6 -> "i a << Zi Z / 4 i\n¢ ye . P — + NN | f\n5 ad | As A ar 4 | fa '"
+attempt region=bottom-band scale=1.00 psm=11 -> 'ea\n\n~'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'he ay ay a.\n_ |\nv4\nEr'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '_ | )'
+joined ocr text: "{_~\\~\n\na\n\na\n\nZa\n\n— et\n\nNY\n\naa\n\nLom fil i a << Zi Z / 4 i\n¢ ye . P — + NN | f\n5 ad | As A ar 4 | fa ' ea\n\n~ he ay ay a.\n_ |\nv4\nEr _ | )"
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

@@ -2,14 +2,25 @@ import 'reflect-metadata';
 import { INestApplication } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import * as argon2 from 'argon2';
+import { resolve } from 'node:path';
 import { Writable } from 'node:stream';
 import { Pool } from 'pg';
 import { AppModule } from '../src/app.module';
 import { configureApp } from '../src/app.setup';
 import { AppConfig } from '../src/config/env';
 import { ARGON } from '../src/auth/auth.service';
+import * as webPush from 'web-push';
+import { servedPath } from '../src/config/api-version';
 
 export const TEST_SECRET = 'test-secret-test-secret-test-secret-0123456789';
+
+/**
+ * One VAPID key pair for the whole test run, generated in memory by web-push's own
+ * generator (WP28). Generated rather than committed: a committed key pair would be
+ * a real one, and this repository is public. No push is ever sent with it - the
+ * push suite injects a transport that records instead of sending.
+ */
+export const TEST_VAPID = webPush.generateVAPIDKeys();
 
 export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
   return {
@@ -23,14 +34,40 @@ export function testConfig(over: Partial<AppConfig> = {}): AppConfig {
     mediaDir: '/tmp/gap-test-media',
     mediaMaxBytes: 10_485_760,
     rateLimitPerMinute: 10_000,
+    securityRateLimitPerMinute: 10_000,
+    securityServerRateLimitPerMinute: 10_000,
     authRateLimitPerMinute: 10,
     redisUrl: null,
     rateLimitOnStoreError: null,
     trustProxyHops: 1,
     buildSha: 'test-sha',
     logLevel: 'info',
+    sentryDsn: null,
+    expectedMigrations: null,
+    migrationsDir: resolve(__dirname, '../../../packages/db/migrations'),
+    /* Off in tests: a spec that uploads media and then reads the same car back
+       must see its own write, not a body cached a moment earlier. The cache
+       layer is covered by its own spec, which turns it on deliberately. */
+    cacheTtlSeconds: 0,
+    /* Push is on by default here so the contract suite can exercise the routes that
+       need a key pair; a spec that wants the unconfigured deployment passes
+       `vapid: null` and gets the disabled behaviour. */
+    vapid: {
+      publicKey: TEST_VAPID.publicKey,
+      privateKey: TEST_VAPID.privateKey,
+      subject: 'mailto:push-tests@example.test',
+    },
     ...over,
   };
+}
+
+/**
+ * WP63: the version every client route is served under. `v1()` takes the path a test means
+ * and returns the path the app serves, so a suite states `/vehicles` once and the version
+ * lives in one place. The two operational routes are not versioned and pass through.
+ */
+export function v1(path: string): string {
+  return servedPath(path);
 }
 
 export class LogCapture extends Writable {

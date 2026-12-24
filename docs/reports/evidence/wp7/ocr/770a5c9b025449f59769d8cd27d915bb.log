@@ -1,0 +1,11 @@
+image: 770a5c9b025449f59769d8cd27d915bb
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '=\n\nee SSI\n\n»>\n\n~~\n\n=\n\nLS\n\n—\n\nD7\n\nPe\n\n[ES\n\n<a\n\nee\n\na,\n\nVl\n\ni\n\nJ\n\nys\n\nsi\n\nWY\n\nU-\n\nZA\n\na'
+attempt region=full scale=1.00 psm=6 -> '— waa & : n i : »+ . -\n» 7 ~~ a =f, A~ 3\nee . <5 4\naad a e\ners ys . /s Nt A Fr) -S\na) A — —— ~ ? a ~\n< Ny = ad Gar rd om ='
+attempt region=bottom-band scale=1.00 psm=11 -> '‘4 Ry\n\nJ\n\n—\n\nBN"s\n\nA\n\nWY.\n\nPq\n\nSs'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'ml.\na\nC \\e A.'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '=\n\nee SSI\n\n»>\n\n~~\n\n=\n\nLS\n\n—\n\nD7\n\nPe\n\n[ES\n\n<a\n\nee\n\na,\n\nVl\n\ni\n\nJ\n\nys\n\nsi\n\nWY\n\nU-\n\nZA\n\na — waa & : n i : »+ . -\n» 7 ~~ a =f, A~ 3\nee . <5 4\naad a e\ners ys . /s Nt A Fr) -S\na) A — —— ~ ? a ~\n< Ny = ad Gar rd om = ‘4 Ry\n\nJ\n\n—\n\nBN"s\n\nA\n\nWY.\n\nPq\n\nSs ml.\na\nC \\e A.'
+plate rule: None
+verdict: valid:clean
+notes: no watermark detected; real image, mixed background

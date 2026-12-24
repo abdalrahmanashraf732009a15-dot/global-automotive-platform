@@ -1,0 +1,11 @@
+image: 424132729dba4e49a98957cec04b64e1
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> ''
+attempt region=full scale=1.00 psm=6 -> 'Hy\n\na) fy\n\n|\n\ni |\n?'
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'Hy\n\na) fy\n\n|\n\ni |\n?'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 1.37)

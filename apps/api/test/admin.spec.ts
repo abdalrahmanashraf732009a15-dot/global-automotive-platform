@@ -1,6 +1,6 @@
 import { INestApplication } from '@nestjs/common';
 import request from 'supertest';
-import { createApp, createUser, pool } from './helpers';
+import { createApp, createUser, pool, v1 } from './helpers';
 
 const PW = 'test-password-fake-000';
 let ipCounter = 0;
@@ -8,7 +8,7 @@ const fwd = () => `10.9.${Math.floor(++ipCounter / 250)}.${ipCounter % 250}`;
 
 async function login(app: INestApplication, email: string): Promise<string> {
   const res = await request(app.getHttpServer())
-    .post('/auth/login')
+    .post(v1('/auth/login'))
     .set('X-Forwarded-For', fwd())
     .send({ email, password: PW })
     .expect(200);
@@ -59,7 +59,7 @@ describe('admin API (users + moderation)', () => {
   });
 
   const adminGet = (path: string, tok: string | null) => {
-    let r = request(app.getHttpServer()).get(path).set('X-Forwarded-For', fwd());
+    let r = request(app.getHttpServer()).get(v1(path)).set('X-Forwarded-For', fwd());
     if (tok) r = r.set('Authorization', `Bearer ${tok}`);
     return r;
   };
@@ -106,7 +106,7 @@ describe('admin API (users + moderation)', () => {
 
   it('PATCH roles replaces the role set and writes an audit row', async () => {
     const res = await request(app.getHttpServer())
-      .patch(`/admin/users/${targetId}/roles`)
+      .patch(v1(`/admin/users/${targetId}/roles`))
       .set('Authorization', `Bearer ${adminTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ roles: ['user', 'moderator'] })
@@ -123,7 +123,7 @@ describe('admin API (users + moderation)', () => {
 
   it('rejects unknown role codes, self role change and removing the last admin', async () => {
     await request(app.getHttpServer())
-      .patch(`/admin/users/${targetId}/roles`)
+      .patch(v1(`/admin/users/${targetId}/roles`))
       .set('Authorization', `Bearer ${adminTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ roles: ['superuser'] })
@@ -132,7 +132,7 @@ describe('admin API (users + moderation)', () => {
       await p.query<{ id: string }>(`SELECT id FROM users WHERE email = 'j5-admin@example.test'`)
     ).rows[0].id;
     const self = await request(app.getHttpServer())
-      .patch(`/admin/users/${adminId}/roles`)
+      .patch(v1(`/admin/users/${adminId}/roles`))
       .set('Authorization', `Bearer ${adminTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ roles: ['user'] });
@@ -143,13 +143,13 @@ describe('admin API (users + moderation)', () => {
       await p.query<{ id: string }>(`SELECT id FROM users WHERE email = 'j5-admin2@example.test'`)
     ).rows[0].id;
     await request(app.getHttpServer())
-      .patch(`/admin/users/${admin2Id}/roles`)
+      .patch(v1(`/admin/users/${admin2Id}/roles`))
       .set('Authorization', `Bearer ${adminTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ roles: ['user'] })
       .expect(200);
     const last = await request(app.getHttpServer())
-      .patch(`/admin/users/${admin2Id}/roles`)
+      .patch(v1(`/admin/users/${admin2Id}/roles`))
       .set('Authorization', `Bearer ${secondAdminTok}`) // secondAdmin is no longer admin -> 403 anyway
       .set('X-Forwarded-For', fwd())
       .send({ roles: ['user'] });
@@ -157,7 +157,7 @@ describe('admin API (users + moderation)', () => {
     // demote the first admin by the (reinstated) second? Instead: first admin tries to demote themselves is blocked by self rule.
     // Direct last-admin check: make target the only other admin, then try removing admin from first via target.
     await request(app.getHttpServer())
-      .patch(`/admin/users/${targetId}/roles`)
+      .patch(v1(`/admin/users/${targetId}/roles`))
       .set('Authorization', `Bearer ${adminTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ roles: ['admin'] })
@@ -165,7 +165,7 @@ describe('admin API (users + moderation)', () => {
     // now there are 2 admins (j5-admin + target). Demote j5-admin via target's token.
     const targetTok = await login(app, 'j5-target@example.test');
     await request(app.getHttpServer())
-      .patch(`/admin/users/${adminId}/roles`)
+      .patch(v1(`/admin/users/${adminId}/roles`))
       .set('Authorization', `Bearer ${targetTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ roles: ['user'] })
@@ -173,7 +173,7 @@ describe('admin API (users + moderation)', () => {
     // j5-admin is no longer admin; target is the last admin and cannot demote themselves (self rule),
     // and nobody else can reach the endpoint. The LAST_ADMIN guard is what protects the final one:
     const targetSelf = await request(app.getHttpServer())
-      .patch(`/admin/users/${targetId}/roles`)
+      .patch(v1(`/admin/users/${targetId}/roles`))
       .set('Authorization', `Bearer ${await login(app, 'j5-target@example.test')}`)
       .set('X-Forwarded-For', fwd())
       .send({ roles: ['user'] });
@@ -184,7 +184,7 @@ describe('admin API (users + moderation)', () => {
     // log the target in so there is a live session, then revoke
     const targetTok = await login(app, 'j5-target@example.test');
     const me = await request(app.getHttpServer())
-      .get('/users/me')
+      .get(v1('/users/me'))
       .set('Authorization', `Bearer ${targetTok}`)
       .set('X-Forwarded-For', fwd());
     expect([200, 403]).toContain(me.status); // role may vary; session validity is what matters
@@ -195,7 +195,7 @@ describe('admin API (users + moderation)', () => {
     );
     const freshAdminTok = await login(app, 'j5-admin@example.test');
     const res = await request(app.getHttpServer())
-      .post(`/admin/users/${targetId}/sessions/revoke`)
+      .post(v1(`/admin/users/${targetId}/sessions/revoke`))
       .set('Authorization', `Bearer ${freshAdminTok}`)
       .set('X-Forwarded-For', fwd())
       .expect(200);
@@ -222,21 +222,21 @@ describe('admin API (users + moderation)', () => {
   it('moderation transitions require a reason, respect the transition rules and audit', async () => {
     // no reason -> 400
     await request(app.getHttpServer())
-      .patch(`/admin/moderation/items/post/${postId}`)
+      .patch(v1(`/admin/moderation/items/post/${postId}`))
       .set('Authorization', `Bearer ${moderatorTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ status: 'hidden' })
       .expect(400);
     // invalid transition target -> 400
     await request(app.getHttpServer())
-      .patch(`/admin/moderation/items/post/${postId}`)
+      .patch(v1(`/admin/moderation/items/post/${postId}`))
       .set('Authorization', `Bearer ${moderatorTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ status: 'shadowbanned', reason: 'not a real status' })
       .expect(400);
     // published -> hidden
     const hidden = await request(app.getHttpServer())
-      .patch(`/admin/moderation/items/post/${postId}`)
+      .patch(v1(`/admin/moderation/items/post/${postId}`))
       .set('Authorization', `Bearer ${moderatorTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ status: 'hidden', reason: 'synthetic test hide' })
@@ -244,21 +244,21 @@ describe('admin API (users + moderation)', () => {
     expect(hidden.body.status).toBe('hidden');
     // hidden -> removed
     await request(app.getHttpServer())
-      .patch(`/admin/moderation/items/post/${postId}`)
+      .patch(v1(`/admin/moderation/items/post/${postId}`))
       .set('Authorization', `Bearer ${moderatorTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ status: 'removed', reason: 'synthetic test remove' })
       .expect(200);
     // removed is terminal
     await request(app.getHttpServer())
-      .patch(`/admin/moderation/items/post/${postId}`)
+      .patch(v1(`/admin/moderation/items/post/${postId}`))
       .set('Authorization', `Bearer ${moderatorTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ status: 'published', reason: 'try to resurrect' })
       .expect(400);
     // comment: published -> hidden works for moderators too
     await request(app.getHttpServer())
-      .patch(`/admin/moderation/items/comment/${commentId}`)
+      .patch(v1(`/admin/moderation/items/comment/${commentId}`))
       .set('Authorization', `Bearer ${moderatorTok}`)
       .set('X-Forwarded-For', fwd())
       .send({ status: 'hidden', reason: 'synthetic comment hide' })

@@ -1,23 +1,43 @@
 import pino, { DestinationStream, Logger } from 'pino';
 import pinoHttp from 'pino-http';
+import { currentTrace } from '../monitoring/trace-context';
 
 /** Anything that can carry a secret is removed before a log line is written. */
 export const REDACT_PATHS = [
   'req.headers.authorization',
   'req.headers.cookie',
+  'req.headers["x-api-key"]',
+  'req.headers["x-forwarded-for"]',
   'res.headers["set-cookie"]',
   'req.body',
   'req.query.token',
   'req.query.signature',
   'req.query.sig',
   '*.password',
+  '*.email',
+  '*.phone',
   '*.refreshToken',
   '*.accessToken',
   '*.token',
 ];
 
+/**
+ * Every line carries the request and trace identity of the work that wrote it,
+ * so one request can be followed across its log lines, its error report and
+ * the response header the client was given. Outside a request the store is
+ * empty and the line is written without ids, which is what a boot line is.
+ */
+export function traceMixin(): Record<string, string> {
+  const trace = currentTrace();
+  if (!trace) return {};
+  return { requestId: trace.requestId, traceId: trace.traceId, spanId: trace.spanId };
+}
+
 export function buildLogger(level: string, stream?: DestinationStream): Logger {
-  return pino({ level, redact: { paths: REDACT_PATHS, censor: '[redacted]' } }, stream);
+  return pino(
+    { level, redact: { paths: REDACT_PATHS, censor: '[redacted]' }, mixin: traceMixin },
+    stream,
+  );
 }
 
 /** Removes the query string, so a signed URL never reaches a log line. */

@@ -1,0 +1,11 @@
+image: 298b079768eb47948421a40a3311868b
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'eri'
+attempt region=full scale=1.00 psm=6 -> 'rea as —'
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'a in a Sopra ar | a 8\na. ape fe re ea di Ld\n5 ae ap ~ -\nms a J g:\na een Oe |,\na -” i\nJ _ ~ ca °'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'eri rea as — a in a Sopra ar | a 8\na. ape fe re ea di Ld\n5 ae ap ~ -\nms a J g:\na een Oe |,\na -” i\nJ _ ~ ca °'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

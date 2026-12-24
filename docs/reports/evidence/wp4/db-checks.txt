@@ -1,0 +1,42 @@
+# Database checks for WP4, PostgreSQL 16.16, 2026-12-13T13:10:26Z
+
+## pnpm db:rollback:test
+1. migrate up:   66 tables, fingerprint 044f5e078b3e7174
+2. migrate down: 0 tables left (expect 0)
+3. migrate up:   66 tables, fingerprint 044f5e078b3e7174
+4. reference data restored: content_levels=5 (expect 5), roles=3 (expect 3)
+ROLLBACK TEST PASSED: up, down, up gives an identical schema
+
+## pnpm test:db
+migrations applied: 0001_baseline_v1.3.1, 0002_auth_sessions_and_roles, 0003_spec_block_uniqueness, 0004_s04_enforcement, 0005_s04_fitment_consistency, 0006_vehicle_price_and_acceleration, 0007_model_year_nullable, 0008_car_row_uniqueness, 0009_api_read_indexes, 0010_schema_hardening, 0011_search_functions
+constraint tests: 87/87 passed (expected 87)
+
+## pnpm --filter @gap/db test:mutations
+  MISSING standard 4: a wheel with a negative diameter_in (-1) is refused
+  MISSING standard 4: a wheel with a negative width_in (-1) is refused
+MUTATION trg_compat_record_stays_offered disabled: 86/86 passed
+  MISSING standard 4: revoking the record behind an offered fitment is refused
+RESTORED (fresh clean database, all triggers enabled): 87/87 passed (expected 87)
+RESULT: every disabled guard was caught, baseline and restore are 100 percent
+
+## pnpm --filter @gap/db test:seed
+PASS  the CLI run left exactly 5 configurations (got 5)
+PASS  a second CLI run reports the skip
+PASS  exactly 5 vehicle configurations (got 5)
+PASS  every vehicle has an https source
+PASS  every vehicle is unverified until a check is recorded
+PASS  all content levels are 1 (no licensed media exists yet)
+PASS  no media, image or 3D rows exist
+PASS  v_content_level_violations is empty
+PASS  engine configurations and dimensions both cite an https source
+PASS  no trim has more than one default configuration
+PASS  re-running the seed adds nothing (5, 5)
+PASS  a deleted configuration is not restored by re-seeding, and the run says it skipped (got 4)
+
+## pnpm --filter @gap/db test:backup-restore
+server 16.16 (Ubuntu 16.16-1.pgdg22.04+1); pg_dump (PostgreSQL) 16.16 (Ubuntu 16.16-1.pgdg22.04+1)
+dump written: 268943 bytes
+tables: 65, rows in source: 86
+schema fingerprint identical after restore
+every table: same row count and same content hash after restore
+backup and restore test passed

@@ -1,0 +1,249 @@
+{
+  "brand": "hyundai",
+  "model": "tucson",
+  "scoredAt": "2026-12-14T12:16:00.440Z",
+  "rejected": [
+    {
+      "uid": "7674a3bd168a451daf73fc0a33d39589",
+      "title": "2015 Hyundai Tucson",
+      "author": "razor24",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 5.79)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/7674a3bd168a451daf73fc0a33d39589.jpg"
+    },
+    {
+      "uid": "98a84407998a4bc6b4dee912b289f15b",
+      "title": "Kia Sportage",
+      "author": "karaman.arman",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 43.85 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/98a84407998a4bc6b4dee912b289f15b.jpg"
+    },
+    {
+      "uid": "e239ad27c5854f4189fe467ffb1ec303",
+      "title": "Hyundai ix35 (Tucson)",
+      "author": "Savelliy 07",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 2.03)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/e239ad27c5854f4189fe467ffb1ec303.jpg"
+    },
+    {
+      "uid": "72b04d8695464c159564bf11d152a38a",
+      "title": "Hyundai ix35 Tucson 2011",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "15 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/72b04d8695464c159564bf11d152a38a.jpg"
+    },
+    {
+      "uid": "d475600c7ede4ff1ad2c2e7315c869b8",
+      "title": "2025 Hyundai Tucson Plug- In Hybrid",
+      "author": "007",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 1.92 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/d475600c7ede4ff1ad2c2e7315c869b8.jpg"
+    },
+    {
+      "uid": "63329f3c57204a1a804a5d6a9882f66c",
+      "title": "2015_hyundai_tucson",
+      "author": "olanalans12345",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "11 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/63329f3c57204a1a804a5d6a9882f66c.jpg"
+    },
+    {
+      "uid": "a50cd53f948f4e5da0db9df921181855",
+      "title": "Hyundai Ioniq 5",
+      "author": "dannzjs",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/a50cd53f948f4e5da0db9df921181855.jpg"
+    },
+    {
+      "uid": "574deec95f094e9192b0023d3d4ad607",
+      "title": "Hyundai Tucson 2022",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 0.42 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/574deec95f094e9192b0023d3d4ad607.jpg"
+    },
+    {
+      "uid": "944e9bde4701454aaec4a1b261af9f49",
+      "title": "2015_hyundai_tucson",
+      "author": "Jean Wally's™",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "11 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/944e9bde4701454aaec4a1b261af9f49.jpg"
+    },
+    {
+      "uid": "bf674c749d8548dbade14c113316f1e9",
+      "title": "Hyundai Tucson MK2 2009-2015/Hyundai ix35 MK1",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 12.45)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/bf674c749d8548dbade14c113316f1e9.jpg"
+    },
+    {
+      "uid": "fb43aac0ac9c415bbb31a098f90a6538",
+      "title": "2023 Hyundai Mufasa",
+      "author": "007",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "not a tucson: the title and tags never name it",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/fb43aac0ac9c415bbb31a098f90a6538.jpg"
+    },
+    {
+      "uid": "bbe9c80f1fa547ee96d14658ad5a826a",
+      "title": "2025 Hyundai Tucson L Turbo Hybrid",
+      "author": "007",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/bbe9c80f1fa547ee96d14658ad5a826a.jpg"
+    },
+    {
+      "uid": "c834a4d4a7384cf5b4e4a49ecc841feb",
+      "title": "Hyundai_ix35_Tucson_2011",
+      "author": "zapkolenko07",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 1.55 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/c834a4d4a7384cf5b4e4a49ecc841feb.jpg"
+    },
+    {
+      "uid": "19484159a9bd40d9a49368e1d4e08c0f",
+      "title": "2014 Hyundai Tucson",
+      "author": "teenlin3",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "12 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/19484159a9bd40d9a49368e1d4e08c0f.jpg"
+    },
+    {
+      "uid": "5291c15c2177413fb72b92843fa97edb",
+      "title": "Hyundai Tucson 2021 3D model",
+      "author": "zapkolenko07",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: strict clay rule: saturation 1.05 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/5291c15c2177413fb72b92843fa97edb.jpg"
+    }
+  ],
+  "below70": [
+    {
+      "uid": "bc6ece4e0c044c07bbb6c61f0c582e49",
+      "title": "2022 Hyundai Tucson L 270T",
+      "author": "007",
+      "license": "CC-BY",
+      "score": 67,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "+15 current generation"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/bc6ece4e0c044c07bbb6c61f0c582e49.jpg"
+    },
+    {
+      "uid": "b16f223aaa974c4d85ae2c89e082082b",
+      "title": "Hyundai Tucson And Toyota Hilux",
+      "author": "Osama",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/b16f223aaa974c4d85ae2c89e082082b.jpg"
+    },
+    {
+      "uid": "d6bad17ea8834e9986167ed190a729db",
+      "title": "Hyundai Tucson N-Line",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/d6bad17ea8834e9986167ed190a729db.jpg"
+    },
+    {
+      "uid": "6a494f9e85074273affd727220b3b539",
+      "title": "Audi Activsphere exterior tuning",
+      "author": "Sardor Nosirov",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/6a494f9e85074273affd727220b3b539.jpg"
+    },
+    {
+      "uid": "0f42c5bac0d841598faeb818e856771f",
+      "title": "Hyundai Tucson",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 52,
+      "reasons": [
+        "+20 high poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/0f42c5bac0d841598faeb818e856771f.jpg"
+    },
+    {
+      "uid": "311e13a02aaf40b68f9782d367d7c437",
+      "title": "tucson 2017",
+      "author": "HelpfulIron6015",
+      "license": "CC-BY",
+      "score": 40,
+      "reasons": [
+        "0 very low poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "+7.5 recent generation (9 years)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/311e13a02aaf40b68f9782d367d7c437.jpg"
+    },
+    {
+      "uid": "2a9d7bf2e96f4276acd02ea12ec8718d",
+      "title": "red Hyundai Tucson Hybrid car",
+      "author": "parakanastika",
+      "license": "CC-BY",
+      "score": 40,
+      "reasons": [
+        "+8.0 low poly",
+        "+12.0 CC-BY (attribution required)",
+        "+10 free",
+        "+10 studio render (from the preview image)",
+        "0 unknown generation (year not stated)"
+      ],
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/2a9d7bf2e96f4276acd02ea12ec8718d.jpg"
+    }
+  ]
+}

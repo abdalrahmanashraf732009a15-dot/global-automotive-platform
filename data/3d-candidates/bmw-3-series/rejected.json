@@ -1,0 +1,269 @@
+{
+  "brand": "bmw",
+  "model": "3-series",
+  "scoredAt": "2026-12-14T12:16:00.423Z",
+  "rejected": [
+    {
+      "uid": "ac3c7013434e403e8faff87948caf422",
+      "title": "[FREE] BMW M3 E30",
+      "author": "Martin Trafas",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "not a 3-series: the title and tags never name it",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/ac3c7013434e403e8faff87948caf422.jpg"
+    },
+    {
+      "uid": "9dea494b447e442fafbddfc7eccbf158",
+      "title": "Low Poly Car - BMW E30 1985 White",
+      "author": "ROH3D",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "not a 3-series: the title and tags never name it",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/9dea494b447e442fafbddfc7eccbf158.jpg"
+    },
+    {
+      "uid": "478330312c3d46fd94999c3133ce0366",
+      "title": "BMW 3 Series touring (E46) 2001",
+      "author": "Luquita",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "25 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/478330312c3d46fd94999c3133ce0366.jpg"
+    },
+    {
+      "uid": "e622086e10a947739c3de39c51abacb2",
+      "title": "BMW M3 Coupe (E30) [stance style]",
+      "author": "Myedsu",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "not a 3-series: the title and tags never name it",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/e622086e10a947739c3de39c51abacb2.jpg"
+    },
+    {
+      "uid": "13d0a12ecda04317b96ce1e618300412",
+      "title": "BMW 3-Series e36 [Street]",
+      "author": "Black Snow",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "mesh defects: the metadata shows the car snow-covered or damaged",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/13d0a12ecda04317b96ce1e618300412.jpg"
+    },
+    {
+      "uid": "6d67d12a2abe4e119842f65e46fa2f67",
+      "title": "BMW M3 E30",
+      "author": "Artem P",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 53.97 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/6d67d12a2abe4e119842f65e46fa2f67.jpg"
+    },
+    {
+      "uid": "fc6fb3a940b14615b87362edcdd5f221",
+      "title": "low-poly BMW E30",
+      "author": "D_U",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 8.16)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/fc6fb3a940b14615b87362edcdd5f221.jpg"
+    },
+    {
+      "uid": "28f0bc2f0083417a8e521150529034d6",
+      "title": "BMW 320i E90 Low Polly",
+      "author": "rifdanzz",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 43.63 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/28f0bc2f0083417a8e521150529034d6.jpg"
+    },
+    {
+      "uid": "71746440f98d48ca9ea41ceeaa3504c7",
+      "title": "2014 BMW 3 Series (F31)",
+      "author": "DisneyCars",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 30.78 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/71746440f98d48ca9ea41ceeaa3504c7.jpg"
+    },
+    {
+      "uid": "2294a0c71ffa4af89c304c6000fdff3e",
+      "title": "VEHICLE - BMW M3 E30 (First Generation)",
+      "author": "Thcyrax",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image too dark: mean brightness 50.22 of 255",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/2294a0c71ffa4af89c304c6000fdff3e.jpg"
+    },
+    {
+      "uid": "2cbf99f6020a431cafd840facd451dca",
+      "title": "BMW 335i E92",
+      "author": "fvrenbld",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "not a 3-series: the title and tags never name it",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/2cbf99f6020a431cafd840facd451dca.jpg"
+    },
+    {
+      "uid": "e0b76d9753fc4f458248c96c79021fdb",
+      "title": "2006 BMW 330i",
+      "author": "tonielpro520",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "not a 3-series: the title and tags never name it",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/e0b76d9753fc4f458248c96c79021fdb.jpg"
+    },
+    {
+      "uid": "388d4f257a81451a9ad5677fbfa5ee73",
+      "title": "BMW 3 Series E46 Coupe And Touring",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: strict clay rule: saturation 1.62 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/388d4f257a81451a9ad5677fbfa5ee73.jpg"
+    },
+    {
+      "uid": "d66ebd8f1a3e4b4f93ce7d6c210c8125",
+      "title": "BMW 3-series Sedan With HQ Interior",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: watermark 'HUM3D' detected",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/d66ebd8f1a3e4b4f93ce7d6c210c8125.jpg"
+    },
+    {
+      "uid": "e08d99be8bbc4465912c50e0f2b3d7bf",
+      "title": "BMW 3 Series E30 Coupe And Convertible",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: strict clay rule: saturation 1.68 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/e08d99be8bbc4465912c50e0f2b3d7bf.jpg"
+    },
+    {
+      "uid": "6ba5d67b2a244a23abfbeb2c5ff14e2e",
+      "title": "Bmw E30",
+      "author": "JakobOlbracht",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 13.77)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/6ba5d67b2a244a23abfbeb2c5ff14e2e.jpg"
+    },
+    {
+      "uid": "bd0925e21c934a9cbfdb30ccf5584e86",
+      "title": "BMW 3 Series E30 Sedan",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: strict clay rule: saturation 1.17 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/bd0925e21c934a9cbfdb30ccf5584e86.jpg"
+    },
+    {
+      "uid": "34cbf0494ce64181aebc8383ecce40c5",
+      "title": "BMW 3 Series E36 Touring",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 1.26 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/34cbf0494ce64181aebc8383ecce40c5.jpg"
+    },
+    {
+      "uid": "300efed740e54481b4ba9e2d140ef55c",
+      "title": "BMW 3 Series E46 Compact And Convertible",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: strict clay rule: saturation 1.52 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/300efed740e54481b4ba9e2d140ef55c.jpg"
+    },
+    {
+      "uid": "03f1b211cda24b53a6830a0f8360487f",
+      "title": "BMW 3 Series E36 Compact And Sedan",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: strict clay rule: saturation 1.65 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/03f1b211cda24b53a6830a0f8360487f.jpg"
+    },
+    {
+      "uid": "24a2b709937f4629b9fd2a7afa54e609",
+      "title": "2001 BMW 3-Series (E46)",
+      "author": "ImperialBlue3D",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "25 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/24a2b709937f4629b9fd2a7afa54e609.jpg"
+    },
+    {
+      "uid": "94db3abacf574ee183205b9df5af0c73",
+      "title": "BMW 3 Series MK7 (G20) 2018",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 1.93 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/94db3abacf574ee183205b9df5af0c73.jpg"
+    },
+    {
+      "uid": "92985bbdfaa648fd94ee98f785035fc7",
+      "title": "BMW 3 Series E90 Sedan And Touring",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image placeholder: strict clay rule: saturation 0.0 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/92985bbdfaa648fd94ee98f785035fc7.jpg"
+    },
+    {
+      "uid": "e14e0b434bfc4fa5ae28c10fe9379fb4",
+      "title": "BMW 3 Series (E90) 2004-2012",
+      "author": "Merc_TV",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "22 years old, past the 10-year limit: not a current generation",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/e14e0b434bfc4fa5ae28c10fe9379fb4.jpg"
+    },
+    {
+      "uid": "6deb3e56fab04f1badb7e2dbd614caaa",
+      "title": "BMW 3 Series E21",
+      "author": "Nieve5677",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image watermark: strict clay rule: saturation 1.05 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/6deb3e56fab04f1badb7e2dbd614caaa.jpg"
+    },
+    {
+      "uid": "a68f1ee34cfd481db41b591aff3a701a",
+      "title": "BMW Competition Interior Comparation",
+      "author": "Mikesmax_3",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: nearly greyscale (saturation 8.03)",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/a68f1ee34cfd481db41b591aff3a701a.jpg"
+    },
+    {
+      "uid": "29fda3f5f21044bd8805f2891a98d875",
+      "title": "2021 BMW M430i Coupe",
+      "author": "tonielpro520",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 0.89 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/29fda3f5f21044bd8805f2891a98d875.jpg"
+    },
+    {
+      "uid": "25410dafa274419695bac0391333c32e",
+      "title": "bmw 3-series convertible (2013)",
+      "author": "Arveles",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 0.51 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/25410dafa274419695bac0391333c32e.jpg"
+    },
+    {
+      "uid": "0725073f8c3d486fa34e62e0aa5023fd",
+      "title": "BMW 3-Series E36 Automatic Gear Selector / FREE",
+      "author": "ShevchenkoVisuals",
+      "license": "CC-BY",
+      "score": 0,
+      "reason": "image clay: strict clay rule: saturation 0.75 is under 2.0",
+      "thumbnail": "docs/reports/evidence/wp7/thumbs/0725073f8c3d486fa34e62e0aa5023fd.jpg"
+    }
+  ],
+  "below70": []
+}

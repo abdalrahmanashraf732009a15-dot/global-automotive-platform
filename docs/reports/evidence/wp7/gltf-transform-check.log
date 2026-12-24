@@ -1,0 +1,19 @@
+# Independent re-read of the optimized GLBs with the JS toolchain (not Blender)
+# date: 2026-12-13T13:10:29Z
+# node: v22.24.0
+# @gltf-transform/core: 4.5.1
+# @gltf-transform/extensions: 4.5.1
+# draco3dgltf: 1.5.9
+
+coupe.high-optimized.glb           meshes=17 tris=18085 textures=["image/webp","image/webp","image/webp","image/webp","image/webp","image/webp","image/webp"] ext=["EXT_texture_webp","KHR_draco_mesh_compression","KHR_materials_clearcoat","KHR_materials_specular"]
+coupe.low-optimized.glb            meshes=17 tris=2703 textures=["image/webp","image/webp","image/webp","image/webp","image/webp","image/webp","image/webp"] ext=["EXT_texture_webp","KHR_draco_mesh_compression","KHR_materials_clearcoat","KHR_materials_specular"]
+coupe.medium-optimized.glb         meshes=17 tris=6609 textures=["image/webp","image/webp","image/webp","image/webp","image/webp","image/webp","image/webp"] ext=["EXT_texture_webp","KHR_draco_mesh_compression","KHR_materials_clearcoat","KHR_materials_specular"]
+suv.high-optimized.glb             meshes=4 tris=3975 textures=["image/webp","image/webp","image/webp","image/webp","image/webp"] ext=["EXT_texture_webp","KHR_draco_mesh_compression"]
+suv.low-optimized.glb              meshes=4 tris=1038 textures=["image/webp","image/webp","image/webp","image/webp","image/webp"] ext=["EXT_texture_webp","KHR_draco_mesh_compression"]
+suv.medium-optimized.glb           meshes=4 tris=1460 textures=["image/webp","image/webp","image/webp","image/webp","image/webp"] ext=["EXT_texture_webp","KHR_draco_mesh_compression"]
+test_sport_001.high-optimized.glb  meshes=8 tris=970 textures=[] ext=["KHR_draco_mesh_compression"]
+test_sport_001.low-optimized.glb   meshes=8 tris=322 textures=[] ext=["KHR_draco_mesh_compression"]
+test_sport_001.medium-optimized.glb meshes=8 tris=570 textures=[] ext=["KHR_draco_mesh_compression"]
+test_suv_001.high-optimized.glb    meshes=8 tris=970 textures=[] ext=["KHR_draco_mesh_compression"]
+test_suv_001.low-optimized.glb     meshes=8 tris=322 textures=[] ext=["KHR_draco_mesh_compression"]
+test_suv_001.medium-optimized.glb  meshes=8 tris=570 textures=[] ext=["KHR_draco_mesh_compression"]

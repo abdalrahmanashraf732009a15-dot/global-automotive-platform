@@ -1,0 +1,1084 @@
+{
+  "note": "The ten best-selling nameplates in Egypt (2025) and the free-licensed model found for each. A model is filed under a nameplate only when its own title names that marque and model; the gate then decides, and a rejection is reported rather than worked around.",
+  "generated_at": "2026-12-16T13:26:15.388Z",
+  "nameplates": [
+    {
+      "nameplate": "Nissan Sunny",
+      "rank": 1,
+      "candidates_found": 1,
+      "chosen": null,
+      "attempts": [
+        {
+          "uid": "2b1c1ac6f00744f9884cd9a4d96901d3",
+          "title": "Nissan Sunny n13 motor",
+          "source_url": "https://sketchfab.com/3d-models/none-2b1c1ac6f00744f9884cd9a4d96901d3",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"Nissan Sunny n13 motor\" (https://sketchfab.com/3d-models/nissan-sunny-n13-motor-2b1c1ac6f00744f9884cd9a4d96901d3) by HR2our, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": null,
+          "score": 38,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 12,
+            "sourceTrust": 0,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "generation",
+              "detail": "the model does not state a model year"
+            },
+            {
+              "code": "score",
+              "detail": "score 38 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 9346336,
+            "sha256": "9d293928ee402da6aad3d7665dc0a230cbe9d780c264a115d550aa146c1c4c00",
+            "triangles": 267399,
+            "meshes": 3,
+            "materials": 1,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unverifiable",
+            "reason": "the model does not state a model year"
+          },
+          "reviewed": false
+        }
+      ],
+      "outcome": "rejected"
+    },
+    {
+      "nameplate": "Chevrolet T-Series",
+      "rank": 2,
+      "candidates_found": 12,
+      "chosen": null,
+      "attempts": [
+        {
+          "uid": "6e857352856f4b64b1ace3d6f115dbfb",
+          "title": "Modified Chevrolet pickup truck",
+          "source_url": "https://sketchfab.com/3d-models/none-6e857352856f4b64b1ace3d6f115dbfb",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"Modified Chevrolet pickup truck\" (https://sketchfab.com/3d-models/modified-chevrolet-pickup-truck-6e857352856f4b64b1ace3d6f115dbfb) by santandriano, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": null,
+          "score": 38,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 12,
+            "sourceTrust": 0,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "generation",
+              "detail": "the model does not state a model year"
+            },
+            {
+              "code": "score",
+              "detail": "score 38 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 13830364,
+            "sha256": "113135408dc1ae215c07c1f1fd5d05bc4a1365a12a64a6d731ae2bf052edaafb",
+            "triangles": 499626,
+            "meshes": 5,
+            "materials": 1,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unverifiable",
+            "reason": "the model does not state a model year"
+          },
+          "reviewed": false
+        },
+        {
+          "uid": "6e857352856f4b64b1ace3d6f115dbfb",
+          "title": "Modified Chevrolet pickup truck",
+          "source_url": "https://sketchfab.com/3d-models/none-6e857352856f4b64b1ace3d6f115dbfb",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"Modified Chevrolet pickup truck\" (https://sketchfab.com/3d-models/modified-chevrolet-pickup-truck-6e857352856f4b64b1ace3d6f115dbfb) by santandriano, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": null,
+          "score": 38,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 12,
+            "sourceTrust": 0,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "generation",
+              "detail": "the model does not state a model year"
+            },
+            {
+              "code": "score",
+              "detail": "score 38 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 13830364,
+            "sha256": "113135408dc1ae215c07c1f1fd5d05bc4a1365a12a64a6d731ae2bf052edaafb",
+            "triangles": 499626,
+            "meshes": 5,
+            "materials": 1,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unverifiable",
+            "reason": "the model does not state a model year"
+          },
+          "reviewed": false
+        },
+        {
+          "uid": "f29928031bbe4fe2bb5f09c31dff78f0",
+          "title": "Chevy S10 pickup 1990 (clean)",
+          "source_url": "https://sketchfab.com/3d-models/none-f29928031bbe4fe2bb5f09c31dff78f0",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"Chevy S10 pickup 1990 (clean)\" (https://sketchfab.com/3d-models/chevy-s10-pickup-1990-clean-f29928031bbe4fe2bb5f09c31dff78f0) by zhe_kan, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": 1990,
+          "score": 42,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 15,
+            "sourceTrust": 1,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "watermark",
+              "detail": "names suggesting a mark: Logo, Logo_1, Logo_wheel"
+            },
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "score",
+              "detail": "score 42 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 25839384,
+            "sha256": "9c8e7cff884dffbbfda04c523a435babf8ea51af322cd4c32b7e43b5aec14d5b",
+            "triangles": 432956,
+            "meshes": 40,
+            "materials": 24,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": ["Logo", "Logo_1", "Logo_wheel"]
+          },
+          "generation": {
+            "ok": false,
+            "status": "unlinked",
+            "reason": "model year 1990; no catalogue row to match it against yet"
+          },
+          "reviewed": false
+        }
+      ],
+      "outcome": "rejected"
+    },
+    {
+      "nameplate": "Hyundai Elantra",
+      "rank": 3,
+      "candidates_found": 28,
+      "chosen": null,
+      "attempts": [
+        {
+          "uid": "cd5741852515425aa3c058b7e081dd2c",
+          "title": "2022 Hyundai Elantra N",
+          "source_url": "https://sketchfab.com/3d-models/none-cd5741852515425aa3c058b7e081dd2c",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"2022 Hyundai Elantra N\" (https://sketchfab.com/3d-models/2022-hyundai-elantra-n-cd5741852515425aa3c058b7e081dd2c) by tonielpro520, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": 2022,
+          "score": 34,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 4,
+            "metadata": 15,
+            "sourceTrust": 1,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "mesh",
+              "detail": "500248 triangles is above the real-time ceiling"
+            },
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "score",
+              "detail": "score 34 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 51639684,
+            "sha256": "347015fdd4f1fd7f8b36c3b0574045f150c6b21fcf53751b2e552ba4bb43aed5",
+            "triangles": 500248,
+            "meshes": 169,
+            "materials": 25,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unlinked",
+            "reason": "model year 2022; no catalogue row to match it against yet"
+          },
+          "reviewed": false
+        },
+        {
+          "uid": "cd5741852515425aa3c058b7e081dd2c",
+          "title": "2022 Hyundai Elantra N",
+          "source_url": "https://sketchfab.com/3d-models/none-cd5741852515425aa3c058b7e081dd2c",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"2022 Hyundai Elantra N\" (https://sketchfab.com/3d-models/2022-hyundai-elantra-n-cd5741852515425aa3c058b7e081dd2c) by tonielpro520, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": 2022,
+          "score": 34,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 4,
+            "metadata": 15,
+            "sourceTrust": 1,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "mesh",
+              "detail": "500248 triangles is above the real-time ceiling"
+            },
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "score",
+              "detail": "score 34 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 51639684,
+            "sha256": "347015fdd4f1fd7f8b36c3b0574045f150c6b21fcf53751b2e552ba4bb43aed5",
+            "triangles": 500248,
+            "meshes": 169,
+            "materials": 25,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unlinked",
+            "reason": "model year 2022; no catalogue row to match it against yet"
+          },
+          "reviewed": false
+        },
+        {
+          "uid": "ccd406d552c0413da10973b55b377b53",
+          "title": "HYUNDAI+ELANTRA+MD+-+2015",
+          "source_url": "https://sketchfab.com/3d-models/none-ccd406d552c0413da10973b55b377b53",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"HYUNDAI+ELANTRA+MD+-+2015\" (https://sketchfab.com/3d-models/hyundaielantramd-2015-ccd406d552c0413da10973b55b377b53) by Sanjithkid46, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": 2015,
+          "score": 38,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 12,
+            "sourceTrust": 0,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "score",
+              "detail": "score 38 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 24117824,
+            "sha256": "b14b88078b989c836a6a2b5708b259b9a5d4d465f526ea77bab0413a29253aeb",
+            "triangles": 494170,
+            "meshes": 40,
+            "materials": 31,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unlinked",
+            "reason": "model year 2015; no catalogue row to match it against yet"
+          },
+          "reviewed": false
+        }
+      ],
+      "outcome": "rejected"
+    },
+    {
+      "nameplate": "Chevrolet Optra",
+      "rank": 4,
+      "candidates_found": 0,
+      "chosen": null,
+      "attempts": [],
+      "outcome": "rejected"
+    },
+    {
+      "nameplate": "MG ZS",
+      "rank": 5,
+      "candidates_found": 2,
+      "chosen": null,
+      "attempts": [
+        {
+          "uid": "6e58b43abe184759838d4ac6fd7df411",
+          "title": "MG ZS series 2 - 3 phase charger",
+          "source_url": "https://sketchfab.com/3d-models/none-6e58b43abe184759838d4ac6fd7df411",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"MG ZS series 2 - 3 phase charger\" (https://sketchfab.com/3d-models/mg-zs-series-2-3-phase-charger-6e58b43abe184759838d4ac6fd7df411) by solarute01, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": null,
+          "score": 35,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 9,
+            "sourceTrust": 0,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "generation",
+              "detail": "the model does not state a model year"
+            },
+            {
+              "code": "score",
+              "detail": "score 35 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 9533952,
+            "sha256": "280934c3c2aa573ba85875918d40976ff2fe0ef13458afbb8d574f576371746a",
+            "triangles": 283550,
+            "meshes": 3,
+            "materials": 1,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unverifiable",
+            "reason": "the model does not state a model year"
+          },
+          "reviewed": false
+        },
+        {
+          "uid": "312b4d32457c40e098304077c6a95ec8",
+          "title": "3D Scanned MG ZS (2017) [Free]",
+          "source_url": "https://sketchfab.com/3d-models/none-312b4d32457c40e098304077c6a95ec8",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"3D Scanned MG ZS (2017) [Free]\" (https://sketchfab.com/3d-models/3d-scanned-mg-zs-2017-free-312b4d32457c40e098304077c6a95ec8) by agent, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": 2017,
+          "score": 49,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 20,
+            "metadata": 15,
+            "sourceTrust": 0,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "score",
+              "detail": "score 49 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 4557428,
+            "sha256": "9f13dec0e551aa3a0c1420a075cf0a88eb8fb6fc61f1fbd6ca4d881150788be6",
+            "triangles": 129878,
+            "meshes": 2,
+            "materials": 1,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unlinked",
+            "reason": "model year 2017; no catalogue row to match it against yet"
+          },
+          "reviewed": false
+        }
+      ],
+      "outcome": "rejected"
+    },
+    {
+      "nameplate": "Chery Tiggo 4 Pro",
+      "rank": 6,
+      "candidates_found": 15,
+      "chosen": null,
+      "attempts": [
+        {
+          "uid": "56d2057fc0a442db9a972fb61ed7ca70",
+          "title": "Chery Tiggo 5X",
+          "source_url": "https://sketchfab.com/3d-models/none-56d2057fc0a442db9a972fb61ed7ca70",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"Chery Tiggo 5X\" (https://sketchfab.com/3d-models/chery-tiggo-5x-56d2057fc0a442db9a972fb61ed7ca70) by Nieve5677, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": null,
+          "score": 27,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 4,
+            "metadata": 9,
+            "sourceTrust": 0,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "mesh",
+              "detail": "519544 triangles is above the real-time ceiling"
+            },
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "generation",
+              "detail": "the model does not state a model year"
+            },
+            {
+              "code": "score",
+              "detail": "score 27 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 13942484,
+            "sha256": "27a1ef036ce5c992c58f86ed79df81555fbbf334d0b545dc519c3715ce1f306b",
+            "triangles": 519544,
+            "meshes": 45,
+            "materials": 24,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unverifiable",
+            "reason": "the model does not state a model year"
+          },
+          "reviewed": false
+        },
+        {
+          "uid": "5257c2750cc84f8b97beeaaf7d5d43ca",
+          "title": "CHERY TIGGO 7 PRO 2026",
+          "source_url": "https://sketchfab.com/3d-models/none-5257c2750cc84f8b97beeaaf7d5d43ca",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"CHERY TIGGO 7 PRO 2026\" (https://sketchfab.com/3d-models/chery-tiggo-7-pro-2026-5257c2750cc84f8b97beeaaf7d5d43ca) by GARAGISTA, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": 2026,
+          "score": 39,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 12,
+            "sourceTrust": 1,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "score",
+              "detail": "score 39 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 42502684,
+            "sha256": "a5aa37d9a8f8c821084f3d435b2a6e239aed93f9c24050c52e4f8bcf366da5ca",
+            "triangles": 407226,
+            "meshes": 119,
+            "materials": 16,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unlinked",
+            "reason": "model year 2026; no catalogue row to match it against yet"
+          },
+          "reviewed": false
+        },
+        {
+          "uid": "8d7c3a2c7af44196b5b1a360cda7f577",
+          "title": "Chery Tiggo 9",
+          "source_url": "https://sketchfab.com/3d-models/none-8d7c3a2c7af44196b5b1a360cda7f577",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"Chery Tiggo 9\" (https://sketchfab.com/3d-models/chery-tiggo-9-8d7c3a2c7af44196b5b1a360cda7f577) by Nieve5677, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": null,
+          "score": 35,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 9,
+            "sourceTrust": 0,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "generation",
+              "detail": "the model does not state a model year"
+            },
+            {
+              "code": "score",
+              "detail": "score 35 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 15377880,
+            "sha256": "3ffccf5bf8c9a6894dd960c2d7de36ef4dcd50771572713b4dbb1cfa7dd38dec",
+            "triangles": 402764,
+            "meshes": 41,
+            "materials": 11,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unverifiable",
+            "reason": "the model does not state a model year"
+          },
+          "reviewed": false
+        }
+      ],
+      "outcome": "rejected"
+    },
+    {
+      "nameplate": "Chery Arrizo 5",
+      "rank": 8,
+      "candidates_found": 1,
+      "chosen": null,
+      "attempts": [
+        {
+          "uid": "2057d2e2db3e4cd397c223904504df83",
+          "title": "CHERY ARRIZO 6 PRO 2020",
+          "source_url": "https://sketchfab.com/3d-models/none-2057d2e2db3e4cd397c223904504df83",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"CHERY ARRIZO 6 PRO 2020\" (https://sketchfab.com/3d-models/chery-arrizo-6-pro-2020-2057d2e2db3e4cd397c223904504df83) by GARAGISTA, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": 2020,
+          "score": 38,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 12,
+            "sourceTrust": 0,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "score",
+              "detail": "score 38 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 33053768,
+            "sha256": "fe6c33f186cb009a704b913841161d5cb1efec3029e6db83f45fc980289997e1",
+            "triangles": 349949,
+            "meshes": 109,
+            "materials": 18,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unlinked",
+            "reason": "model year 2020; no catalogue row to match it against yet"
+          },
+          "reviewed": false
+        }
+      ],
+      "outcome": "rejected"
+    },
+    {
+      "nameplate": "Chery Tiggo 7",
+      "rank": 9,
+      "candidates_found": 6,
+      "chosen": null,
+      "attempts": [
+        {
+          "uid": "5257c2750cc84f8b97beeaaf7d5d43ca",
+          "title": "CHERY TIGGO 7 PRO 2026",
+          "source_url": "https://sketchfab.com/3d-models/none-5257c2750cc84f8b97beeaaf7d5d43ca",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"CHERY TIGGO 7 PRO 2026\" (https://sketchfab.com/3d-models/chery-tiggo-7-pro-2026-5257c2750cc84f8b97beeaaf7d5d43ca) by GARAGISTA, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": 2026,
+          "score": 39,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 12,
+            "sourceTrust": 1,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "score",
+              "detail": "score 39 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 42502684,
+            "sha256": "a5aa37d9a8f8c821084f3d435b2a6e239aed93f9c24050c52e4f8bcf366da5ca",
+            "triangles": 407226,
+            "meshes": 119,
+            "materials": 16,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unlinked",
+            "reason": "model year 2026; no catalogue row to match it against yet"
+          },
+          "reviewed": false
+        },
+        {
+          "uid": "db7a4897c2f94d458a67200b45a15c18",
+          "title": "2023 Chery Tiggo 7 Pro 290T Cobalt Design",
+          "source_url": "https://sketchfab.com/3d-models/none-db7a4897c2f94d458a67200b45a15c18",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"2023 Chery Tiggo 7 Pro 290T Cobalt Design\" (https://sketchfab.com/3d-models/2023-chery-tiggo-7-pro-290t-cobalt-design-db7a4897c2f94d458a67200b45a15c18) by Cobalt Design, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": 2023,
+          "score": 61,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 20,
+            "geometry": 12,
+            "metadata": 15,
+            "sourceTrust": 0,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "watermark",
+              "detail": "names suggesting a mark: trunk_logo_red_metal_125, trunk_logo_red_metal_red_metal_0_126, trunk_logo_metal_1_127, trunk_logo_metal_1_Chrome_0_128, trunk_logo_metal_129, trunk_logo_metal_Chrome_0_130"
+            },
+            {
+              "code": "score",
+              "detail": "score 61 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 23665568,
+            "sha256": "f29b50f448a118a3d1a47f6450b7b44175ef9b51e1aacd640fadd6bac0d85cd0",
+            "triangles": 375628,
+            "meshes": 116,
+            "materials": 21,
+            "has_interior": true,
+            "interior_nodes": ["chair_map_c_Seat_Map_0_56"],
+            "watermark_hints": [
+              "trunk_logo_red_metal_125",
+              "trunk_logo_red_metal_red_metal_0_126",
+              "trunk_logo_metal_1_127",
+              "trunk_logo_metal_1_Chrome_0_128",
+              "trunk_logo_metal_129",
+              "trunk_logo_metal_Chrome_0_130"
+            ]
+          },
+          "generation": {
+            "ok": false,
+            "status": "unlinked",
+            "reason": "model year 2023; no catalogue row to match it against yet"
+          },
+          "reviewed": false
+        },
+        {
+          "uid": "a5df5f7ca8f24017a2e7dea56b6347f5",
+          "title": "CHERY TIGGO 7 2016",
+          "source_url": "https://sketchfab.com/3d-models/none-a5df5f7ca8f24017a2e7dea56b6347f5",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"CHERY TIGGO 7 2016\" (https://sketchfab.com/3d-models/chery-tiggo-7-2016-a5df5f7ca8f24017a2e7dea56b6347f5) by GARAGISTA, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": 2016,
+          "score": 38,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 12,
+            "sourceTrust": 0,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "score",
+              "detail": "score 38 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 36012756,
+            "sha256": "8e09a0b01e7e50873c9aec068999e5a00ec2ea345a0fdfc6534e2a9755eed756",
+            "triangles": 374132,
+            "meshes": 104,
+            "materials": 22,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unlinked",
+            "reason": "model year 2016; no catalogue row to match it against yet"
+          },
+          "reviewed": false
+        }
+      ],
+      "outcome": "rejected"
+    },
+    {
+      "nameplate": "MG 5",
+      "rank": 10,
+      "candidates_found": 0,
+      "chosen": null,
+      "attempts": [],
+      "outcome": "rejected"
+    },
+    {
+      "nameplate": "Toyota Corolla",
+      "rank": null,
+      "candidates_found": 26,
+      "chosen": null,
+      "attempts": [
+        {
+          "uid": "723da379600d4fb9a3e9687e99ca68d5",
+          "title": "Toyota Corolla",
+          "source_url": "https://sketchfab.com/3d-models/none-723da379600d4fb9a3e9687e99ca68d5",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"Toyota Corolla\" (https://sketchfab.com/3d-models/toyota-corolla-723da379600d4fb9a3e9687e99ca68d5) by Nieve5677, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": null,
+          "score": 36,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 9,
+            "sourceTrust": 1,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "generation",
+              "detail": "the model does not state a model year"
+            },
+            {
+              "code": "score",
+              "detail": "score 36 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 14659012,
+            "sha256": "711482f298d440242f9d66ffe137babb702f309416689fd9c0c3cd8e9847ef4e",
+            "triangles": 444554,
+            "meshes": 40,
+            "materials": 16,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unverifiable",
+            "reason": "the model does not state a model year"
+          },
+          "reviewed": false
+        },
+        {
+          "uid": "723da379600d4fb9a3e9687e99ca68d5",
+          "title": "Toyota Corolla",
+          "source_url": "https://sketchfab.com/3d-models/none-723da379600d4fb9a3e9687e99ca68d5",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"Toyota Corolla\" (https://sketchfab.com/3d-models/toyota-corolla-723da379600d4fb9a3e9687e99ca68d5) by Nieve5677, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": null,
+          "score": 36,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 9,
+            "sourceTrust": 1,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "generation",
+              "detail": "the model does not state a model year"
+            },
+            {
+              "code": "score",
+              "detail": "score 36 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 14659012,
+            "sha256": "711482f298d440242f9d66ffe137babb702f309416689fd9c0c3cd8e9847ef4e",
+            "triangles": 444554,
+            "meshes": 40,
+            "materials": 16,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unverifiable",
+            "reason": "the model does not state a model year"
+          },
+          "reviewed": false
+        },
+        {
+          "uid": "4703efa36e4b4aa9a342db3153ce3edd",
+          "title": "Toyota Corolla",
+          "source_url": "https://sketchfab.com/3d-models/none-4703efa36e4b4aa9a342db3153ce3edd",
+          "license_type": "CC-BY-4.0",
+          "license_url": "http://creativecommons.org/licenses/by/4.0/",
+          "attribution": "\"Toyota Corolla\" (https://sketchfab.com/3d-models/toyota-corolla-4703efa36e4b4aa9a342db3153ce3edd) by Ford mondeo, licensed CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+          "model_year": null,
+          "score": 38,
+          "score_breakdown": {
+            "licence": 14,
+            "interior": 0,
+            "geometry": 12,
+            "metadata": 9,
+            "sourceTrust": 3,
+            "brandRisk": 0
+          },
+          "status": "rejected",
+          "reasons": [
+            {
+              "code": "interior",
+              "detail": "no interior mesh found in the file"
+            },
+            {
+              "code": "generation",
+              "detail": "the model does not state a model year"
+            },
+            {
+              "code": "score",
+              "detail": "score 38 is below 70"
+            },
+            {
+              "code": "visual-review",
+              "detail": "no visual review recorded for this file"
+            }
+          ],
+          "file": {
+            "bytes": 13209204,
+            "sha256": "23401036bd4d7606dfdd8443c8282957518016f5ced3c73de02982204388d0ad",
+            "triangles": 444534,
+            "meshes": 88,
+            "materials": 16,
+            "has_interior": false,
+            "interior_nodes": [],
+            "watermark_hints": []
+          },
+          "generation": {
+            "ok": false,
+            "status": "unverifiable",
+            "reason": "the model does not state a model year"
+          },
+          "reviewed": false
+        }
+      ],
+      "outcome": "rejected"
+    }
+  ]
+}

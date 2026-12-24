@@ -1,0 +1,11 @@
+image: 2a9d7bf2e96f4276acd02ea12ec8718d
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'ea\n\na\n\na <ul'
+attempt region=full scale=1.00 psm=6 -> '= ——\na...\na'
+attempt region=bottom-band scale=1.00 psm=11 -> '——\n\na\n\nSR sci.'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'e :'
+joined ocr text: 'ea\n\na\n\na <ul = ——\na...\na ——\n\na\n\nSR sci. e :'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

@@ -1,0 +1,660 @@
+{
+  "generated_at": "2026-12-13T13:05:00+02:00",
+  "blender": "5.3.1",
+  "blender_build": "2026-12-08",
+  "registry_read": "apps/web/public/models/asset_manifest.json",
+  "command": "blender --background --python scripts/3d/optimize_glb.py -- <in.glb> <out-optimized.glb>",
+  "notes": [
+    "bytes_after is the optimizer output after the image passthrough step; every embedded image is byte-identical to the source.",
+    "texture_bytes and json_bytes describe the SOURCE file: they are the floor the optimizer cannot go under while images are off-limits.",
+    "ceiling_pct = 100 * (1 - texture_bytes / total): the most any geometry work could ever save on that file with the textures untouched."
+  ],
+  "default_run": {
+    "ratio": 0.5,
+    "draco_level": 6,
+    "results": [
+      {
+        "model": "coupe",
+        "lod": "high",
+        "file": "coupe.high.glb",
+        "bytes_before": 2053300,
+        "bytes_after": 1412004,
+        "saved_pct": 31.23,
+        "triangles_before": 36178,
+        "triangles_after": 18085,
+        "texture_bytes": 1193530,
+        "json_bytes": 32104,
+        "ceiling_pct": 41.87,
+        "images": {
+          "images_identical": 6,
+          "images_restored": 1,
+          "images_unmapped": 0,
+          "source_images": 6
+        },
+        "verification": {
+          "images": 7,
+          "materials": 11,
+          "mesh_objects": 17,
+          "triangles": 18085
+        }
+      },
+      {
+        "model": "coupe",
+        "lod": "medium",
+        "file": "coupe.medium.glb",
+        "bytes_before": 794132,
+        "bytes_after": 471784,
+        "saved_pct": 40.59,
+        "triangles_before": 13233,
+        "triangles_after": 6610,
+        "texture_bytes": 362528,
+        "json_bytes": 31948,
+        "ceiling_pct": 54.35,
+        "images": {
+          "images_identical": 6,
+          "images_restored": 1,
+          "images_unmapped": 0,
+          "source_images": 6
+        },
+        "verification": {
+          "images": 7,
+          "materials": 11,
+          "mesh_objects": 17,
+          "triangles": 6609
+        }
+      },
+      {
+        "model": "coupe",
+        "lod": "low",
+        "file": "coupe.low.glb",
+        "bytes_before": 360840,
+        "bytes_after": 179124,
+        "saved_pct": 50.36,
+        "triangles_before": 5438,
+        "triangles_after": 2716,
+        "texture_bytes": 111462,
+        "json_bytes": 31888,
+        "ceiling_pct": 69.11,
+        "images": {
+          "images_identical": 6,
+          "images_restored": 1,
+          "images_unmapped": 0,
+          "source_images": 6
+        },
+        "verification": {
+          "images": 7,
+          "materials": 11,
+          "mesh_objects": 17,
+          "triangles": 2703
+        }
+      },
+      {
+        "model": "suv",
+        "lod": "high",
+        "file": "suv.high.glb",
+        "bytes_before": 564408,
+        "bytes_after": 391940,
+        "saved_pct": 30.56,
+        "triangles_before": 7950,
+        "triangles_after": 3975,
+        "texture_bytes": 340788,
+        "json_bytes": 8396,
+        "ceiling_pct": 39.62,
+        "images": {
+          "images_identical": 5,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 5
+        },
+        "verification": {
+          "images": 5,
+          "materials": 4,
+          "mesh_objects": 4,
+          "triangles": 3975
+        }
+      },
+      {
+        "model": "suv",
+        "lod": "medium",
+        "file": "suv.medium.glb",
+        "bytes_before": 368960,
+        "bytes_after": 281204,
+        "saved_pct": 23.78,
+        "triangles_before": 2921,
+        "triangles_after": 1460,
+        "texture_bytes": 253694,
+        "json_bytes": 8376,
+        "ceiling_pct": 31.24,
+        "images": {
+          "images_identical": 5,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 5
+        },
+        "verification": {
+          "images": 5,
+          "materials": 4,
+          "mesh_objects": 4,
+          "triangles": 1460
+        }
+      },
+      {
+        "model": "suv",
+        "lod": "low",
+        "file": "suv.low.glb",
+        "bytes_before": 176004,
+        "bytes_after": 108076,
+        "saved_pct": 38.59,
+        "triangles_before": 2084,
+        "triangles_after": 1041,
+        "texture_bytes": 85582,
+        "json_bytes": 8336,
+        "ceiling_pct": 51.37,
+        "images": {
+          "images_identical": 5,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 5
+        },
+        "verification": {
+          "images": 5,
+          "materials": 4,
+          "mesh_objects": 4,
+          "triangles": 1038
+        }
+      },
+      {
+        "model": "test_sport_001",
+        "lod": "high",
+        "file": "test_sport_001.high.glb",
+        "bytes_before": 13944,
+        "bytes_after": 14932,
+        "saved_pct": -7.09,
+        "triangles_before": 1940,
+        "triangles_after": 970,
+        "texture_bytes": 0,
+        "json_bytes": 7812,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 970
+        }
+      },
+      {
+        "model": "test_sport_001",
+        "lod": "medium",
+        "file": "test_sport_001.medium.glb",
+        "bytes_before": 11668,
+        "bytes_after": 13152,
+        "saved_pct": -12.72,
+        "triangles_before": 1140,
+        "triangles_after": 570,
+        "texture_bytes": 0,
+        "json_bytes": 7796,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 570
+        }
+      },
+      {
+        "model": "test_sport_001",
+        "lod": "low",
+        "file": "test_sport_001.low.glb",
+        "bytes_before": 10360,
+        "bytes_after": 11900,
+        "saved_pct": -14.86,
+        "triangles_before": 644,
+        "triangles_after": 322,
+        "texture_bytes": 0,
+        "json_bytes": 7784,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 322
+        }
+      },
+      {
+        "model": "test_suv_001",
+        "lod": "high",
+        "file": "test_suv_001.high.glb",
+        "bytes_before": 13904,
+        "bytes_after": 14928,
+        "saved_pct": -7.36,
+        "triangles_before": 1940,
+        "triangles_after": 970,
+        "texture_bytes": 0,
+        "json_bytes": 7808,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 970
+        }
+      },
+      {
+        "model": "test_suv_001",
+        "lod": "medium",
+        "file": "test_suv_001.medium.glb",
+        "bytes_before": 11656,
+        "bytes_after": 13056,
+        "saved_pct": -12.01,
+        "triangles_before": 1140,
+        "triangles_after": 570,
+        "texture_bytes": 0,
+        "json_bytes": 7792,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 570
+        }
+      },
+      {
+        "model": "test_suv_001",
+        "lod": "low",
+        "file": "test_suv_001.low.glb",
+        "bytes_before": 10352,
+        "bytes_after": 11904,
+        "saved_pct": -14.99,
+        "triangles_before": 644,
+        "triangles_after": 322,
+        "texture_bytes": 0,
+        "json_bytes": 7776,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 322
+        }
+      }
+    ],
+    "summary": {
+      "at_or_above_50_pct": ["coupe.low"],
+      "below_50_pct": [
+        "coupe.high",
+        "coupe.medium",
+        "suv.high",
+        "suv.medium",
+        "suv.low",
+        "test_sport_001.high",
+        "test_sport_001.medium",
+        "test_sport_001.low",
+        "test_suv_001.high",
+        "test_suv_001.medium",
+        "test_suv_001.low"
+      ],
+      "images_restored_total": 3,
+      "images_unmapped_total": 0
+    }
+  },
+  "aggressive_run": {
+    "ratio": 0.25,
+    "draco_level": 7,
+    "results": [
+      {
+        "model": "coupe",
+        "lod": "high",
+        "file": "coupe.high.glb",
+        "bytes_before": 2053300,
+        "bytes_after": 1349860,
+        "saved_pct": 34.26,
+        "triangles_before": 36178,
+        "triangles_after": 9040,
+        "texture_bytes": 1193530,
+        "json_bytes": 32104,
+        "ceiling_pct": 41.87,
+        "images": {
+          "images_identical": 6,
+          "images_restored": 1,
+          "images_unmapped": 0,
+          "source_images": 6
+        },
+        "verification": {
+          "images": 7,
+          "materials": 11,
+          "mesh_objects": 17,
+          "triangles": 9040
+        }
+      },
+      {
+        "model": "coupe",
+        "lod": "medium",
+        "file": "coupe.medium.glb",
+        "bytes_before": 794132,
+        "bytes_after": 440612,
+        "saved_pct": 44.52,
+        "triangles_before": 13233,
+        "triangles_after": 3301,
+        "texture_bytes": 362528,
+        "json_bytes": 31948,
+        "ceiling_pct": 54.35,
+        "images": {
+          "images_identical": 6,
+          "images_restored": 1,
+          "images_unmapped": 0,
+          "source_images": 6
+        },
+        "verification": {
+          "images": 7,
+          "materials": 11,
+          "mesh_objects": 17,
+          "triangles": 3300
+        }
+      },
+      {
+        "model": "coupe",
+        "lod": "low",
+        "file": "coupe.low.glb",
+        "bytes_before": 360840,
+        "bytes_after": 161196,
+        "saved_pct": 55.33,
+        "triangles_before": 5438,
+        "triangles_after": 1357,
+        "texture_bytes": 111462,
+        "json_bytes": 31888,
+        "ceiling_pct": 69.11,
+        "images": {
+          "images_identical": 6,
+          "images_restored": 1,
+          "images_unmapped": 0,
+          "source_images": 6
+        },
+        "verification": {
+          "images": 7,
+          "materials": 11,
+          "mesh_objects": 17,
+          "triangles": 1344
+        }
+      },
+      {
+        "model": "suv",
+        "lod": "high",
+        "file": "suv.high.glb",
+        "bytes_before": 564408,
+        "bytes_after": 369348,
+        "saved_pct": 34.56,
+        "triangles_before": 7950,
+        "triangles_after": 1986,
+        "texture_bytes": 340788,
+        "json_bytes": 8396,
+        "ceiling_pct": 39.62,
+        "images": {
+          "images_identical": 5,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 5
+        },
+        "verification": {
+          "images": 5,
+          "materials": 4,
+          "mesh_objects": 4,
+          "triangles": 1986
+        }
+      },
+      {
+        "model": "suv",
+        "lod": "medium",
+        "file": "suv.medium.glb",
+        "bytes_before": 368960,
+        "bytes_after": 271408,
+        "saved_pct": 26.44,
+        "triangles_before": 2921,
+        "triangles_after": 730,
+        "texture_bytes": 253694,
+        "json_bytes": 8376,
+        "ceiling_pct": 31.24,
+        "images": {
+          "images_identical": 5,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 5
+        },
+        "verification": {
+          "images": 5,
+          "materials": 4,
+          "mesh_objects": 4,
+          "triangles": 730
+        }
+      },
+      {
+        "model": "suv",
+        "lod": "low",
+        "file": "suv.low.glb",
+        "bytes_before": 176004,
+        "bytes_after": 100480,
+        "saved_pct": 42.91,
+        "triangles_before": 2084,
+        "triangles_after": 520,
+        "texture_bytes": 85582,
+        "json_bytes": 8336,
+        "ceiling_pct": 51.37,
+        "images": {
+          "images_identical": 5,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 5
+        },
+        "verification": {
+          "images": 5,
+          "materials": 4,
+          "mesh_objects": 4,
+          "triangles": 517
+        }
+      },
+      {
+        "model": "test_sport_001",
+        "lod": "high",
+        "file": "test_sport_001.high.glb",
+        "bytes_before": 13944,
+        "bytes_after": 12768,
+        "saved_pct": 8.43,
+        "triangles_before": 1940,
+        "triangles_after": 484,
+        "texture_bytes": 0,
+        "json_bytes": 7812,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 480
+        }
+      },
+      {
+        "model": "test_sport_001",
+        "lod": "medium",
+        "file": "test_sport_001.medium.glb",
+        "bytes_before": 11668,
+        "bytes_after": 11896,
+        "saved_pct": -1.95,
+        "triangles_before": 1140,
+        "triangles_after": 284,
+        "texture_bytes": 0,
+        "json_bytes": 7796,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 280
+        }
+      },
+      {
+        "model": "test_sport_001",
+        "lod": "low",
+        "file": "test_sport_001.low.glb",
+        "bytes_before": 10360,
+        "bytes_after": 11140,
+        "saved_pct": -7.53,
+        "triangles_before": 644,
+        "triangles_after": 160,
+        "texture_bytes": 0,
+        "json_bytes": 7784,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 156
+        }
+      },
+      {
+        "model": "test_suv_001",
+        "lod": "high",
+        "file": "test_suv_001.high.glb",
+        "bytes_before": 13904,
+        "bytes_after": 12792,
+        "saved_pct": 8.0,
+        "triangles_before": 1940,
+        "triangles_after": 484,
+        "texture_bytes": 0,
+        "json_bytes": 7808,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 480
+        }
+      },
+      {
+        "model": "test_suv_001",
+        "lod": "medium",
+        "file": "test_suv_001.medium.glb",
+        "bytes_before": 11656,
+        "bytes_after": 11772,
+        "saved_pct": -1.0,
+        "triangles_before": 1140,
+        "triangles_after": 284,
+        "texture_bytes": 0,
+        "json_bytes": 7792,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 280
+        }
+      },
+      {
+        "model": "test_suv_001",
+        "lod": "low",
+        "file": "test_suv_001.low.glb",
+        "bytes_before": 10352,
+        "bytes_after": 11112,
+        "saved_pct": -7.34,
+        "triangles_before": 644,
+        "triangles_after": 160,
+        "texture_bytes": 0,
+        "json_bytes": 7776,
+        "ceiling_pct": 100.0,
+        "images": {
+          "images_identical": 0,
+          "images_restored": 0,
+          "images_unmapped": 0,
+          "source_images": 0
+        },
+        "verification": {
+          "images": 0,
+          "materials": 6,
+          "mesh_objects": 8,
+          "triangles": 156
+        }
+      }
+    ],
+    "summary": {
+      "at_or_above_50_pct": ["coupe.low"],
+      "below_50_pct": [
+        "coupe.high",
+        "coupe.medium",
+        "suv.high",
+        "suv.medium",
+        "suv.low",
+        "test_sport_001.high",
+        "test_sport_001.medium",
+        "test_sport_001.low",
+        "test_suv_001.high",
+        "test_suv_001.medium",
+        "test_suv_001.low"
+      ],
+      "images_restored_total": 3,
+      "images_unmapped_total": 0
+    }
+  }
+}

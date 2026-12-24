@@ -1,0 +1,75 @@
+{
+  "$comment": "Every literal string the i18n gate allows to stay in a component, one entry per string, each with the reason it is not a message. The check fails on an entry that matches nothing, so this list cannot rot into a blanket excuse. A file entry with \"rule\": \"*\" covers a file that never reaches a visitor.",
+  "exemptions": [
+    {
+      "file": "apps/web/src/components/BrandMark.tsx",
+      "rule": "jsx-text",
+      "text": "VISION",
+      "reason": "The wordmark. The product name stays VISION in both locales and is never translated (owner decision, 2026-12-10: the name is VISION everywhere in the UI)."
+    },
+    {
+      "file": "apps/web/src/app/[locale]/community/page.tsx",
+      "rule": "jsx-text",
+      "text": "VISION",
+      "reason": "The same product name inside a sentence on the community page: a brand word, not prose."
+    },
+    {
+      "file": "apps/web/src/components/SiteFooter.tsx",
+      "rule": "string-arabic",
+      "text": "العربية",
+      "reason": "The language switch names each language in its own language; a translated language name would leave a visitor unable to find their own."
+    },
+    {
+      "file": "apps/web/src/components/SiteFooter.tsx",
+      "rule": "jsx-expression",
+      "text": "العربية",
+      "reason": "The same language switch, rendered as the link's text."
+    },
+    {
+      "file": "apps/web/src/components/SiteFooter.tsx",
+      "rule": "jsx-expression",
+      "text": "English",
+      "reason": "The same language switch, in the other language."
+    },
+    {
+      "file": "apps/web/src/app/global-error.tsx",
+      "rule": "jsx-text",
+      "text": "حدث خطأ غير متوقع",
+      "reason": "This boundary catches a failure in the root layout, where the locale provider no longer exists, so it cannot read a message file. It carries both languages inline by design; a visitor always reads one of them."
+    },
+    {
+      "file": "apps/web/src/app/global-error.tsx",
+      "rule": "jsx-text",
+      "text": "لم تكتمل الصفحة. إعادة المحاولة آمنة ولا تفقد أي شيء.",
+      "reason": "Same boundary, Arabic half."
+    },
+    {
+      "file": "apps/web/src/app/global-error.tsx",
+      "rule": "jsx-text",
+      "text": "Something went wrong. Retrying is safe and loses nothing.",
+      "reason": "Same boundary, English half."
+    },
+    {
+      "file": "apps/web/src/app/global-error.tsx",
+      "rule": "jsx-text",
+      "text": "إعادة المحاولة / Try again",
+      "reason": "Same boundary: the one control, labelled in both languages."
+    },
+    {
+      "file": "apps/web/src/app/global-error.tsx",
+      "rule": "jsx-expression",
+      "text": "ref: ",
+      "reason": "The error digest prefix. It labels a machine identifier, not a sentence, and it sits on the same provider-less boundary."
+    },
+    {
+      "file": "packages/ui/src/components.stories.tsx",
+      "rule": "*",
+      "reason": "Storybook fixtures: the strings are the sample content a component is demonstrated with, and no story is part of the site a visitor loads."
+    },
+    {
+      "file": "packages/ui/src/palette.stories.tsx",
+      "rule": "*",
+      "reason": "Storybook documentation of the palette: the labels name design tokens and measured contrast ratios, and the file is not part of the site."
+    }
+  ]
+}

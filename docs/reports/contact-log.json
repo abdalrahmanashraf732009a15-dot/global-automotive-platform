@@ -1,0 +1,369 @@
+{
+  "note": "Every message that went out and the one that came back. `target_list.recipients` groups the eleven target messages under the ten companies, with the address of each message and its cc; `messages` keeps all 37 with their times. The reply's `body` is the governing sentence, `body_full` keeps the whole reply, and RIGHTS_EVIDENCE.md quotes it in full.",
+  "provenance": "The reviewer's messages on the i2i channel, 14 Dec 2026. Not independently verified by this branch: it has no mailbox, no send log and no message-id, so the times, the addresses, the id and the reply are as the reviewer states them.",
+  "sent_at": "2026-12-08",
+  "total_sent": 37,
+  "target_list": {
+    "count": 10,
+    "messages": 11,
+    "recipients": {
+      "BMW": {
+        "count": 1,
+        "emails": ["3d-administration@bmw.de", "mediapool@bmw.de"]
+      },
+      "Mercedes-Benz": {
+        "count": 1,
+        "emails": ["customersolutions@mercedes-benz.com"]
+      },
+      "Audi": {
+        "count": 1,
+        "emails": ["info@audi-mediacenter.com"]
+      },
+      "Toyota": {
+        "count": 2,
+        "emails": ["brand@toyota.com", "customer.care@toyotaegypt.com.eg"]
+      },
+      "Honda": {
+        "count": 1,
+        "emails": ["honda.licensing@honda-eu.com"]
+      },
+      "Nissan": {
+        "count": 1,
+        "emails": ["website-support@nissan-usa.com"]
+      },
+      "Hyundai": {
+        "count": 1,
+        "emails": ["media@hyundai.com"]
+      },
+      "Kia": {
+        "count": 1,
+        "emails": ["syc@kia.com"]
+      },
+      "Chevrolet/Cadillac": {
+        "count": 1,
+        "emails": ["gm-licensing@gm.com"]
+      },
+      "Lexus": {
+        "count": 1,
+        "emails": ["media@toyota.ca"]
+      }
+    }
+  },
+  "outside_target_list": {
+    "count": 26,
+    "messages": 26,
+    "companies": [
+      "OMODA & JAECOO",
+      "Haval",
+      "Volkswagen",
+      "SOUEAST",
+      "Geely",
+      "Changan",
+      "Mazda",
+      "Porsche",
+      "ZEEKR",
+      "Renault",
+      "BYD",
+      "Skoda",
+      "Volvo",
+      "Peugeot",
+      "MG",
+      "Lamborghini",
+      "Land Rover",
+      "GAC",
+      "Ferrari",
+      "JAC",
+      "Genesis",
+      "Tesla",
+      "Dongfeng",
+      "XPENG",
+      "Ford",
+      "Mitsubishi"
+    ]
+  },
+  "responses": [
+    {
+      "from": "niklas.fischer@mercedes-benz.com",
+      "name": "Niklas Fischer",
+      "role": "Contract Manager Licensing",
+      "company": "Mercedes-Benz Customer Solutions GmbH",
+      "date": "2026-12-09T06:26:25Z",
+      "date_cairo": "2026-12-09T08:26:25+02:00",
+      "date_local": "2026-12-09 08:26 (Africa/Cairo)",
+      "decision": "rejected",
+      "subject": "AW: Permission request: Mercedes-Benz 3D models, images and trademarks for a car catalogue website",
+      "gmail_id": "1a2597b67d01ff38",
+      "signature": "Mit freundlichen Grüßen",
+      "body": "Unfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.",
+      "body_full": "Dear Mr. Ashraf,\n\nThank you very much for reaching out to us and for your interest in Mercedes-Benz.\n\nWe truly appreciate your enthusiasm for our brand and the effort you are putting into your project.\n\nUnfortunately, your proposed project does not currently align with our licensing strategy and brand positioning. Therefore, we are unable to support your request at this time.\n\nHowever, we would be happy to keep your inquiry on file and may reach out to you should a suitable opportunity arise in the future.\n\nThank you once again for your interest and understanding. We wish you every success with your project.\n\nMit freundlichen Grüßen/Kind regards,\nNiklas Fischer\n\nMercedes-Benz Customer Solutions GmbH\nVertragsmanagement Lizenzen/ Contract Manager licensing",
+      "body_note": "`body` is the governing sentence only; the reply also carries a greeting, a courtesy paragraph keeping the inquiry on file, and a closing. None of it grants anything.",
+      "covers": ["3D models", "images", "trademarks"],
+      "does_not_establish": "Any permission to use the company's vehicle data, and any promise for the future. Keeping the inquiry on file is neither a permission nor an undertaking."
+    }
+  ],
+  "messages": [
+    {
+      "time_local": "2026-12-08 14:32:37 (Africa/Cairo)",
+      "time": "14:32:37",
+      "company": "BMW",
+      "address": "3d-administration@bmw.de",
+      "company_id": "bmw",
+      "cc": ["mediapool@bmw.de"]
+    },
+    {
+      "time_local": "2026-12-08 14:46:17 (Africa/Cairo)",
+      "time": "14:46:17",
+      "company": "Audi",
+      "address": "info@audi-mediacenter.com",
+      "company_id": "audi"
+    },
+    {
+      "time_local": "2026-12-08 14:46:21 (Africa/Cairo)",
+      "time": "14:46:21",
+      "company": "OMODA & JAECOO",
+      "address": "info@omodajaecooeg.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:46:29 (Africa/Cairo)",
+      "time": "14:46:29",
+      "company": "Haval",
+      "address": "weizhi.zhang@gwm-eu.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:46:30 (Africa/Cairo)",
+      "time": "14:46:30",
+      "company": "Toyota",
+      "address": "brand@toyota.com",
+      "company_id": "toyota"
+    },
+    {
+      "time_local": "2026-12-08 14:46:30 (Africa/Cairo)",
+      "time": "14:46:30",
+      "company": "Honda",
+      "address": "honda.licensing@honda-eu.com",
+      "company_id": "honda"
+    },
+    {
+      "time_local": "2026-12-08 14:47:03 (Africa/Cairo)",
+      "time": "14:47:03",
+      "company": "Volkswagen",
+      "address": "info@volkswagen-zubehoer.de",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:47:07 (Africa/Cairo)",
+      "time": "14:47:07",
+      "company": "SOUEAST",
+      "address": "17456@soueast-egypt.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:47:10 (Africa/Cairo)",
+      "time": "14:47:10",
+      "company": "Geely",
+      "address": "geely.global.pr@geely.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:47:15 (Africa/Cairo)",
+      "time": "14:47:15",
+      "company": "Changan",
+      "address": "global@changan.com.cn",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:47:16 (Africa/Cairo)",
+      "time": "14:47:16",
+      "company": "Lexus",
+      "address": "media@toyota.ca",
+      "company_id": "lexus"
+    },
+    {
+      "time_local": "2026-12-08 14:47:17 (Africa/Cairo)",
+      "time": "14:47:17",
+      "company": "Mazda",
+      "address": "mazda-press@mazdaeur.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:47:51 (Africa/Cairo)",
+      "time": "14:47:51",
+      "company": "Porsche",
+      "address": "presse@porsche.de",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:47:56 (Africa/Cairo)",
+      "time": "14:47:56",
+      "company": "ZEEKR",
+      "address": "zeekr.media@zeekrlife.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:48:02 (Africa/Cairo)",
+      "time": "14:48:02",
+      "company": "Renault",
+      "address": "mediatheque.renault@renault.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:48:03 (Africa/Cairo)",
+      "time": "14:48:03",
+      "company": "BYD",
+      "address": "presseu@byd.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:48:08 (Africa/Cairo)",
+      "time": "14:48:08",
+      "company": "Nissan",
+      "address": "website-support@nissan-usa.com",
+      "company_id": "nissan"
+    },
+    {
+      "time_local": "2026-12-08 14:48:37 (Africa/Cairo)",
+      "time": "14:48:37",
+      "company": "Skoda",
+      "address": "media@skoda-auto.cz",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:48:42 (Africa/Cairo)",
+      "time": "14:48:42",
+      "company": "Volvo",
+      "address": "media@volvocars.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:48:48 (Africa/Cairo)",
+      "time": "14:48:48",
+      "company": "Peugeot",
+      "address": "ellis.blase@peugeot.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:48:49 (Africa/Cairo)",
+      "time": "14:48:49",
+      "company": "MG",
+      "address": "pr@mgeuropepress.co.uk",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:48:53 (Africa/Cairo)",
+      "time": "14:48:53",
+      "company": "Hyundai",
+      "address": "media@hyundai.com",
+      "company_id": "hyundai"
+    },
+    {
+      "time_local": "2026-12-08 14:49:25 (Africa/Cairo)",
+      "time": "14:49:25",
+      "company": "Lamborghini",
+      "address": "tim.bravo@lamborghini.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:49:34 (Africa/Cairo)",
+      "time": "14:49:34",
+      "company": "Land Rover",
+      "address": "jlrmedia@jaguarlandrover.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:49:37 (Africa/Cairo)",
+      "time": "14:49:37",
+      "company": "GAC",
+      "address": "gaci_cmd_cds_of@gac-international.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:49:44 (Africa/Cairo)",
+      "time": "14:49:44",
+      "company": "Kia",
+      "address": "syc@kia.com",
+      "company_id": "kia"
+    },
+    {
+      "time_local": "2026-12-08 14:50:11 (Africa/Cairo)",
+      "time": "14:50:11",
+      "company": "Mercedes-Benz",
+      "address": "customersolutions@mercedes-benz.com",
+      "company_id": "mercedes-benz"
+    },
+    {
+      "time_local": "2026-12-08 14:50:20 (Africa/Cairo)",
+      "time": "14:50:20",
+      "company": "Ferrari",
+      "address": "media@ferrari.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:50:23 (Africa/Cairo)",
+      "time": "14:50:23",
+      "company": "JAC",
+      "address": "jacmotors@jac.com.cn",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:50:30 (Africa/Cairo)",
+      "time": "14:50:30",
+      "company": "Genesis",
+      "address": "pr@genesis.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:51:04 (Africa/Cairo)",
+      "time": "14:51:04",
+      "company": "Tesla",
+      "address": "press@tesla.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:51:11 (Africa/Cairo)",
+      "time": "14:51:11",
+      "company": "Dongfeng",
+      "address": "sitemanager@dongfeng-global.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:51:20 (Africa/Cairo)",
+      "time": "14:51:20",
+      "company": "Chevrolet/Cadillac",
+      "address": "gm-licensing@gm.com",
+      "company_id": "chevrolet"
+    },
+    {
+      "time_local": "2026-12-08 14:51:57 (Africa/Cairo)",
+      "time": "14:51:57",
+      "company": "XPENG",
+      "address": "pr@xiaopeng.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:52:06 (Africa/Cairo)",
+      "time": "14:52:06",
+      "company": "Ford",
+      "address": "emailus@ford.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 14:52:55 (Africa/Cairo)",
+      "time": "14:52:55",
+      "company": "Mitsubishi",
+      "address": "newsbureau@mmsa.com",
+      "company_id": null
+    },
+    {
+      "time_local": "2026-12-08 22:29:24 (Africa/Cairo)",
+      "time": "22:29:24",
+      "company": "Toyota",
+      "address": "customer.care@toyotaegypt.com.eg",
+      "company_id": "toyota"
+    }
+  ],
+  "pending": 9,
+  "rejected": 1,
+  "approved": 0
+}

@@ -1,0 +1,11 @@
+image: a22087b46ad446508a480b050001d4fa
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '——\n\n===\n\noe'
+attempt region=full scale=1.00 psm=6 -> '<== ; g\n10-847 ,'
+attempt region=bottom-band scale=1.00 psm=11 -> '-\n\n2\n\n?\n\npy'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'arm = eel |\n: =.'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '——\n\n===\n\noe <== ; g\n10-847 , -\n\n2\n\n?\n\npy arm = eel |\n: =.'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

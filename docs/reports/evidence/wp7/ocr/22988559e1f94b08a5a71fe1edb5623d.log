@@ -1,0 +1,11 @@
+image: 22988559e1f94b08a5a71fe1edb5623d
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '=\n\nMLN.\n\nes\n\nBe\n\nSa\n\naS\n\ne\n\ni\n\n_,\n\nSa\n\n—\n\nSBS\n\na\n\nPS\n\nSe\n\n4\n\nKy\n\nie =\n\ny'
+attempt region=full scale=1.00 psm=6 -> "os\nSa. ——\ni . ies \\, Sy :\nS . ' ~ 7 wy\nee 3\nSe \\ leat —S Z\n’ y aN he I\n=| Cc —_— XS % aca\nBI Wy o s\nme\nwa ———"
+attempt region=bottom-band scale=1.00 psm=11 -> 'wv\n\ny\n\neZ'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'a\n\\ ad\n. b\nS S\n, as\ny ae gee A'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '4 ‘ A e . . wt e oe i'
+joined ocr text: "=\n\nMLN.\n\nes\n\nBe\n\nSa\n\naS\n\ne\n\ni\n\n_,\n\nSa\n\n—\n\nSBS\n\na\n\nPS\n\nSe\n\n4\n\nKy\n\nie =\n\ny os\nSa. ——\ni . ies \\, Sy :\nS . ' ~ 7 wy\nee 3\nSe \\ leat —S Z\n’ y aN he I\n=| Cc —_— XS % aca\nBI Wy o s\nme\nwa ——— wv\n\ny\n\neZ a\n\\ ad\n. b\nS S\n, as\ny ae gee A 4 ‘ A e . . wt e oe i"
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 44.92 of 255

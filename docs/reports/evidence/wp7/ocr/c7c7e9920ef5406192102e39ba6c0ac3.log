@@ -1,0 +1,11 @@
+image: c7c7e9920ef5406192102e39ba6c0ac3
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'ad\n\n5\n\ni?\n\nAe'
+attempt region=full scale=1.00 psm=6 -> '. SA 7 / ay xn SN 8\noy). att\ny ed\n— ’ re , /'
+attempt region=bottom-band scale=1.00 psm=11 -> 'en'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ': W 3\neee ~ eS\n4 . -'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'ad\n\n5\n\ni?\n\nAe . SA 7 / ay xn SN 8\noy). att\ny ed\n— ’ re , / en : W 3\neee ~ eS\n4 . -'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 48.53 of 255

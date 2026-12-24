@@ -1,0 +1,11 @@
+image: c63ed07ceac642b8ab2f360fe6ff016f
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'ee\n\nA\n\n——_——\n\na\n\n)\n\nle ee\n\n—————_\n\ni\n\nin\n\nuy\n\nFE\n\nia\n\ni!\n\niy)'
+attempt region=full scale=1.00 psm=6 -> 'Ca | A'
+attempt region=bottom-band scale=1.00 psm=11 -> 'A!\n\n4\n\nat'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'Ee\n——\n: eee'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'ee\n\nA\n\n——_——\n\na\n\n)\n\nle ee\n\n—————_\n\ni\n\nin\n\nuy\n\nFE\n\nia\n\ni!\n\niy) Ca | A A!\n\n4\n\nat Ee\n——\n: eee'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 31.87 of 255

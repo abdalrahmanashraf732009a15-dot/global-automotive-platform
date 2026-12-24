@@ -1,0 +1,20 @@
+ocr engine: tesseract 4.1.1
+image: docs/reports/evidence/wp7/thumbs/d66ebd8f1a3e4b4f93ce7d6c210c8125.jpg (13410 bytes)
+candidate: BMW 3-series Sedan With HQ Interior by Nieve5677
+stored ocrText in the candidate file: 'y_ _/on\n\nGQ<_—\n\nA o =< fy “UM3D nUN3D -_'
+
+attempt region=full           scale=3.3333333333333335 psm= 6 -> 'Ae Po\nen a —4 7'
+attempt region=full           scale=3.3333333333333335 psm=11 -> 'Py _ _/on\n\nal\n\na)\n\nay\n\nA'
+attempt region=bottom-band    scale=3.3333333333333335 psm=11 -> 'ti'
+attempt region=plate-crop@2x  scale=3.3333333333333335 psm= 6 -> 'wi\n='
+attempt region=plate-crop@2x  scale=3.3333333333333335 psm= 7 -> 'P HUM3D ms'
+
+plate rule (a token within one edit of hum3d): 'hum3d'
+stored verdict: rejected:watermark
+stored notes  : watermark 'UM3D' detected via OCR (plate reads "um3d"; log: docs/reports/evidence/wp7/ocr-bmw-hum3d.log)
+
+Interpretation: the number plate on the car is the vendor's HUM3D plate. OCR reads it
+as 'hum3d' rather than HUM3D - the letterforms are small and stylised - so the
+checker's one-edit rule accepts it as the same watermark. The plate is legible to the
+eye as HUM3D, which is why the model is refused.
+Verdict: refused - watermark 'UM3D' detected via OCR (see docs/reports/evidence/wp7/ocr-bmw-hum3d.log).

@@ -10,10 +10,10 @@
  * - `body` in the URL is the hero's field, and it has always meant a *partial*
  *   body match. It is translated into the API's `bodyLike`, never into `body`,
  *   which is exact on the API and belongs to older callers.
- * - `make` in an old link is a lowercased display name, not a slug. It is resolved
- *   against the complete brand list: the brands whose slug equals the value, plus
- *   the brands whose name lowercased equals it, must leave exactly one brand.
- *   Anything else answers with no results rather than with a wider catalogue.
+ * - `make` is a slug, and an old link carries a lowercased display name instead.
+ *   A slug that matches literally wins on its own, whatever the brand names are;
+ *   with no slug match, exactly one brand may carry the lowercased name. Anything
+ *   else answers with no results rather than with a wider catalogue.
  */
 export const CATALOGUE_PAGE_SIZE = 6;
 
@@ -135,16 +135,24 @@ export interface MakeResolution {
   resolved: boolean;
 }
 
-/** `S` is the brands whose slug equals the value literally; `N` is the brands
- *  whose name lowercased equals it. Their union must leave exactly one brand,
- *  which is then used by its slug. Anything else is unresolved: the page answers
- *  with no results, sends no `make`, and leaves the URL alone. */
+/** The value names a brand: by its slug, or by the lowercased display name an old
+ *  link carries.
+ *
+ *  A slug that matches literally is the answer on its own. A value that names one
+ *  brand exactly is not ambiguous because another brand happens to share its name,
+ *  and refusing it would hide a catalogue the visitor asked for by name.
+ *
+ *  With no slug match, the value is read as an old display name: exactly one brand
+ *  may carry it lowercased. Zero matches, or several brands carrying it with no
+ *  slug among them, is unresolved: the page answers with no results, sends no
+ *  `make`, and leaves the URL alone. */
 export function resolveMake(value: string, brands: BrandOption[]): MakeResolution {
   if (!value) return { slug: '', asked: false, resolved: true };
-  const union = new Map<string, BrandOption>();
-  for (const brand of brands) if (brand.slug === value) union.set(brand.slug, brand);
-  for (const brand of brands) if (brand.name.toLowerCase() === value) union.set(brand.slug, brand);
-  if (union.size === 1) return { slug: [...union.keys()][0] ?? '', asked: true, resolved: true };
+  const slugMatch = brands.find((brand) => brand.slug === value);
+  if (slugMatch) return { slug: slugMatch.slug, asked: true, resolved: true };
+  const nameMatches = brands.filter((brand) => brand.name.toLowerCase() === value);
+  const only = nameMatches.length === 1 ? nameMatches[0] : undefined;
+  if (only) return { slug: only.slug, asked: true, resolved: true };
   return { slug: '', asked: true, resolved: false };
 }
 

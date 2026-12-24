@@ -28,17 +28,33 @@ const brands = [
 
 const parse = (raw: Record<string, string | string[]>) => parseCatalogueFilters(raw, brands);
 
-test('a brand is resolved from its slug, from its old lowercased name, or not at all', () => {
-  assert.deepEqual(resolveMake('toyota', brands), { slug: 'toyota', asked: true, resolved: true });
+test('a literal slug wins even when another brand carries the same name', () => {
+  /* "bmw" names one brand exactly, so it is answered, although a second brand in
+     this catalogue is also called "BMW". */
   assert.deepEqual(resolveMake('bmw', brands), { slug: 'bmw', asked: true, resolved: true });
-  /* The value is a slug on its own, and no name lowercases to it: one brand. */
   assert.deepEqual(resolveMake('bmw-alpina', brands), {
     slug: 'bmw-alpina',
     asked: true,
     resolved: true,
   });
+  assert.deepEqual(resolveMake('toyota', brands), { slug: 'toyota', asked: true, resolved: true });
+});
+
+test('an old display name with no slug match resolves when exactly one brand carries it', () => {
+  /* The value is not a slug; one brand's name lowercases to it, and only one. */
+  assert.deepEqual(resolveMake('alfa romeo', brands), {
+    slug: 'alfa-romeo',
+    asked: true,
+    resolved: true,
+  });
+});
+
+test('several brands carrying the same name, and no slug match, are refused', () => {
   /* Two brands share the lowercased name "bmw", and neither slug is the value. */
   assert.deepEqual(resolveMake('BMW', brands), { slug: '', asked: true, resolved: false });
+});
+
+test('a value that names no brand is refused, and an absent value asks nothing', () => {
   assert.deepEqual(resolveMake('tesla', brands), { slug: '', asked: true, resolved: false });
   assert.deepEqual(resolveMake('', brands), { slug: '', asked: false, resolved: true });
 });

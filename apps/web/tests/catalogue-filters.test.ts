@@ -1,0 +1,103 @@
+/**
+ * The catalogue page's state, read from the URL and nowhere else.
+ *
+ * Run: node --test --experimental-strip-types apps/web/tests/catalogue-filters.test.ts
+ */
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  apiQueryFor,
+  catalogueHref,
+  cataloguePageHref,
+  hasActiveFilters,
+  MAX_CATALOGUE_PAGE,
+  parseCatalogueFilters,
+  resolveMake,
+  toCatalogueParams,
+  withFilter,
+} from '../src/lib/catalogue-filters.ts';
+
+const brands = [
+  { slug: 'toyota', name: 'Toyota' },
+  { slug: 'bmw', name: 'BMW' },
+  { slug: 'alfa-romeo', name: 'Alfa Romeo' },
+  { slug: 'bmw-alpina', name: 'BMW' },
+];
+
+const parse = (raw: Record<string, string | string[]>) => parseCatalogueFilters(raw, brands);
+
+test('a brand is resolved from its slug, from its old lowercased name, or not at all', () => {
+  assert.deepEqual(resolveMake('toyota', brands), { slug: 'toyota', asked: true, resolved: true });
+  assert.deepEqual(resolveMake('bmw', brands), { slug: 'bmw', asked: true, resolved: true });
+  /* The value is a slug on its own, and no name lowercases to it: one brand. */
+  assert.deepEqual(resolveMake('bmw-alpina', brands), {
+    slug: 'bmw-alpina',
+    asked: true,
+    resolved: true,
+  });
+  /* Two brands share the lowercased name "bmw", and neither slug is the value. */
+  assert.deepEqual(resolveMake('BMW', brands), { slug: '', asked: true, resolved: false });
+  assert.deepEqual(resolveMake('tesla', brands), { slug: '', asked: true, resolved: false });
+  assert.deepEqual(resolveMake('', brands), { slug: '', asked: false, resolved: true });
+});
+
+test('the hero body field is partial, and it joins the chips without widening an old link', () => {
+  const single = parse({ body: 'suv' });
+  assert.deepEqual(single.filters.bodyLike, ['suv']);
+
+  /* A repeated `body` keeps its first value: an old link cannot widen by accident. */
+  const repeated = parse({ body: ['suv', 'sedan'] });
+  assert.deepEqual(repeated.filters.bodyLike, ['suv']);
+
+  const both = parse({ body: 'suv', bodyLike: ['sedan', 'SUV'] });
+  assert.deepEqual(both.filters.bodyLike, ['suv', 'sedan']);
+});
+
+test('every multi-value key is trimmed, deduplicated and capped at fifty', () => {
+  const many = Array.from({ length: 60 }, (_, index) => `v${index}`);
+  const parsed = parse({ fuelAny: [' petrol ', 'Petrol', ...many] });
+  assert.equal(parsed.filters.fuelAny.length, 50);
+  assert.equal(parsed.filters.fuelAny[0], 'petrol');
+  assert.equal(parsed.filters.fuelAny[1], 'v0');
+});
+
+test('the page is clamped, and a change of filter returns to the first one', () => {
+  assert.equal(parse({ page: '0' }).filters.page, 1);
+  assert.equal(parse({ page: 'abc' }).filters.page, 1);
+  assert.equal(parse({ page: '99999' }).filters.page, MAX_CATALOGUE_PAGE);
+
+  const filters = { ...parse({ page: '4' }).filters };
+  assert.equal(withFilter(filters, { q: 'corolla' }).page, 1);
+  assert.equal(withFilter(filters, { minPower: 200 }).page, 1);
+});
+
+test('an unusable sort, category or year is dropped rather than guessed', () => {
+  const parsed = parse({ sort: 'price', category: 'spaceship', yearFrom: '18', yearTo: '2021' });
+  assert.equal(parsed.filters.sort, 'make');
+  assert.equal(parsed.filters.category, '');
+  assert.equal(parsed.filters.yearFrom, '');
+  assert.equal(parsed.filters.yearTo, '2021');
+});
+
+test('the URL carries the filters, the order and the page, and omits the defaults', () => {
+  const filters = parse({ q: 'corolla', bodyLike: ['suv', 'sedan'], page: '2' }).filters;
+  const params = toCatalogueParams(filters);
+  assert.deepEqual(params.getAll('bodyLike'), ['suv', 'sedan']);
+  assert.equal(params.get('page'), '2');
+  assert.equal(cataloguePageHref('en', filters, 3).endsWith('page=3'), true);
+
+  const plain = parse({}).filters;
+  assert.equal(catalogueHref('ar', plain), '/ar/cars');
+  assert.equal(hasActiveFilters(plain), false);
+});
+
+test('the request asks for one page, with the stable order the catalogue page needs', () => {
+  const filters = parse({ bodyLike: ['suv'], page: '3' }).filters;
+  const query = apiQueryFor(filters);
+  assert.equal(query.take, 6);
+  assert.equal(query.skip, 12);
+  assert.equal(query.stableOrder, true);
+  assert.deepEqual(query.bodyLike, ['suv']);
+  assert.equal('q' in query, false);
+  assert.equal('make' in query, false);
+});

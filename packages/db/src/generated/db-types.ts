@@ -20,6 +20,8 @@ export type Generated<T> =
 
 export type HeadlightType = 'halogen' | 'laser' | 'led' | 'matrix_led' | 'xenon';
 
+export type ImageDisplayStatus = 'displayed' | 'not_displayed' | 'withheld';
+
 export type ImageView = 'detail' | 'exterior' | 'interior';
 
 export type Int8 = ColumnType<string, bigint | number | string, bigint | number | string>;
@@ -1326,6 +1328,16 @@ export interface VehicleImages {
   angle: string | null;
   color_name: string | null;
   created_at: Generated<Timestamp>;
+  /**
+   * Whether the catalogue shows this picture. Separate from status (is the row published) and from license_id (what the file may be used for).
+   */
+  display_status: Generated<ImageDisplayStatus>;
+  /**
+   * Why the display decision was made. Required when display_status = displayed.
+   */
+  display_status_reason: string | null;
+  display_status_updated_at: Generated<Timestamp>;
+  display_status_updated_by: string | null;
   id: Generated<string>;
   is_primary: Generated<boolean>;
   license_id: string | null;
@@ -1336,6 +1348,16 @@ export interface VehicleImages {
   trim_id: string | null;
   updated_at: Generated<Timestamp>;
   view_type: ImageView;
+}
+
+export interface VehicleImagesDisplayAudit {
+  actor: string;
+  at: Generated<Timestamp>;
+  id: Generated<string>;
+  new_status: ImageDisplayStatus;
+  old_status: ImageDisplayStatus | null;
+  reason: string | null;
+  vehicle_image_id: string;
 }
 
 export interface VehicleModels {
@@ -1483,6 +1505,7 @@ export interface DB {
   vehicle_configurations: VehicleConfigurations;
   vehicle_customization_slots: VehicleCustomizationSlots;
   vehicle_images: VehicleImages;
+  vehicle_images_display_audit: VehicleImagesDisplayAudit;
   vehicle_models: VehicleModels;
   vehicle_slot_options: VehicleSlotOptions;
   vehicle_specifications: VehicleSpecifications;

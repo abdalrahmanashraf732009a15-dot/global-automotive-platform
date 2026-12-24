@@ -1,8 +1,10 @@
 import { INestApplication } from '@nestjs/common';
+import { execFileSync } from 'node:child_process';
+import { resolve } from 'node:path';
 import { Pool } from 'pg';
 import request from 'supertest';
 import { applyBmwFixture, type BmwFixture } from './fixtures/bmw-catalogue';
-import { createApp, pool, v1 } from './helpers';
+import { createApp, v1 } from './helpers';
 
 /**
  * The catalogue's server-side filters, on a fixture that carries a BMW.
@@ -15,22 +17,44 @@ import { createApp, pool, v1 } from './helpers';
  *
  * What it does not prove: any latency, any plan, or the behaviour of a catalogue
  * larger than the one this run builds. It is not a production measurement.
+ *
+ * The fixture renames a brand, so it gets a database of its own: this suite
+ * creates its own scratch database, migrates and seeds it, and drops it when it
+ * ends. Nothing here can be seen by another suite, and no other suite's data can be
+ * seen here.
  */
 describe('Catalogue filters and order, on the BMW fixture', () => {
   let app: INestApplication;
   let db: Pool;
   let fixture: BmwFixture;
+  let scratch: { name: string; url: string };
+
+  const dbDir = resolve(__dirname, '../../../packages/db');
+  const scratchCommand = (command: 'create' | 'drop', name: string) =>
+    execFileSync('pnpm', ['exec', 'tsx', 'src/cli-scratch.ts', command, name], {
+      cwd: dbDir,
+      encoding: 'utf8',
+    });
 
   beforeAll(async () => {
-    app = await createApp();
-    db = pool();
+    const line = scratchCommand('create', 'gap_catalogue_search')
+      .trim()
+      .split('\n')
+      .filter((row) => row.startsWith('{'))
+      .pop();
+    if (!line) throw new Error('could not create the scratch database for this suite');
+    scratch = JSON.parse(line) as { name: string; url: string };
+    app = await createApp({ databaseUrl: scratch.url });
+    db = new Pool({ connectionString: scratch.url });
     fixture = await applyBmwFixture(db);
-  });
+  }, 120_000);
+
   afterAll(async () => {
     await fixture.restore();
     await db.end();
     await app.close();
-  });
+    scratchCommand('drop', scratch.name);
+  }, 60_000);
 
   const get = (query = '') => request(app.getHttpServer()).get(v1(`/vehicles${query}`));
   const ids = async (query: string): Promise<string[]> => {

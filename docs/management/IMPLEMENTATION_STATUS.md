@@ -1,4 +1,11 @@
-# Implementation status — classified at main `8e9e408`
+# Implementation status — classified at main `8e9e408`, re-measured at `feat/vision-phase-a` `406f9c8`
+
+> **Order 084 update (19 Dec 2026, 20:10 EET).** The classifications below were made on 15 December against
+> `main` at `8e9e408`. `main` has not moved since 12 December; the work has. This file is now stamped twice:
+> the original table keeps its `8e9e408` evidence, and the section **“Re-measured at 406f9c8”** at the end
+> records what changed, measured on `feat/vision-phase-a` at
+> `406f9c80cf2298983c5bd179941263fe89d3c0fd`. A row that is not named in that section has **not** been
+> re-verified by Order 084; its classification stands at its 15 December evidence and is marked so.
 
 **خلاصة بالعربية:** كل مكوّن في المشروع مصنَّف هنا بواحد من التصنيفات الستة التي طلبتها. التصنيف مبني على دليل: ملف يُقرأ، أو اختبار شُغّل، أو وظيفة CI خضراء على نفس هذا الـcommit. وأي مكوّن لم يوجد له دليل على أنه يعمل مكتوب عليه **UNVERIFIED**، وليس IMPLEMENTED. لا يوجد في هذا الملف أي رقم أو سلوك لم أقسه أو لم أقرأه في الملف المذكور بجانبه.
 
@@ -96,3 +103,26 @@ None of this was implemented, per the work order's instruction not to start Mark
 - `docs/management/PR_BACKLOG_REGISTER.md` — all 14 open PRs, field by field, from the API
 - `docs/management/IMPLEMENTATION_STATUS.md` — this file
 - `docs/management/TECHNICAL_RISKS.md` — risks with evidence and what would close each one
+
+## Re-measured at `406f9c8` (Order 084, 19 Dec 2026)
+
+Method: read the files at `406f9c80`, count what is countable, and run what can run on a 1-CPU box. Nothing here is carried over from a report; every number is a command output from this run.
+
+| #     | Component                        | Classification at `8e9e408`             | Classification at `406f9c8`                                        | Evidence for the change                                                                                                                    |
+| ----- | -------------------------------- | --------------------------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| 4     | Vehicle catalogue: list + detail | IMPLEMENTED                             | **IMPLEMENTED** (unchanged, larger)                                | 28 `page.tsx` routes under `apps/web/src/app`; catalogue reads the database through `/api/v1/vehicles`                                     |
+| 8     | Studio 3D viewer                 | PARTIALLY IMPLEMENTED                   | **PARTIALLY IMPLEMENTED**                                          | `components/StudioStage.tsx` + `StudioViewer.tsx`; a real GLB catalogue exists on the phase-01 branch (#260, 15 published), not on phase-a |
+| 14    | Licensing system                 | IMPLEMENTED                             | **IMPLEMENTED**                                                    | `pnpm check:licenses` gate still in CI; `0042_licence_scope.sql` adds the 2D/3D split                                                      |
+| 16    | Database schema and migrations   | IMPLEMENTED — "5 migrations, 64 tables" | **IMPLEMENTED — 27 migrations, 76 tables**                         | `ls packages/db/migrations/*.sql` → 27; `grep -c 'create table'` over all of them → 76. The 5/64 figures are stale                         |
+| 17–19 | Marketplace                      | NOT IMPLEMENTED / DATABASE ONLY         | **NOT IMPLEMENTED / DATABASE ONLY** (unchanged)                    | `apps/api/src/marketplace/marketplace.module.ts` still an empty module; no controller, no route in `openapi.json`                          |
+| 20    | Parts (module)                   | NOT IMPLEMENTED                         | **NOT IMPLEMENTED** (module) / **IN PROGRESS** (data, off phase-a) | `apps/api/src/parts/parts.module.ts` is 5 lines with no controller; the parts catalogue work lives on #243/#236 and is not merged          |
+| 21    | Community                        | PARTIALLY IMPLEMENTED                   | **PARTIALLY IMPLEMENTED** (unchanged)                              | `apps/api/src/community/community.module.ts` still empty; only admin moderation touches the tables                                         |
+| 23    | Real-device performance sheet    | UNVERIFIED                              | **UNVERIFIED**                                                     | not measured in this run either                                                                                                            |
+| —     | API surface                      | (not a row before)                      | **IMPLEMENTED — versioned**                                        | `api/v1` global prefix, legacy redirects, explicit versions refused; `pnpm test:phase` 12/12 (PR #251, merged at `406f9c8`)                |
+| —     | Service centres (WP45b)          | (not a row before)                      | **IN REVIEW — 100 rows on #261**                                   | `audit.ts` on `3962ffb2`: total 100, complete 62, incomplete 38, placeholders 0                                                            |
+
+Countable state at `406f9c8`, for the next reader: **1,749 tracked files / 108.7 MiB**, 565 source files (`.ts` 335, `.tsx` 85, `.mjs` 76, `.py` 37, `.js` 3, `.sql` 29), **112 files named `*.test.*`/`*.spec.*`**, 6 Playwright specs, 18 API controllers in 21 modules, 28 web routes, 27 migrations with 76 tables.
+
+What this update does **not** claim: that every component in the 15 December table is still exactly as classified. Only the rows above were re-checked. The others keep their `8e9e408` stamp and need their own pass.
+
+No contradiction with the `084-*.md` reports: the numbers above are the same numbers those reports use (27 migrations, 76 tables, 15 published 3D assets on #260, 100 service centres on #261, 106 open PRs, 275 branches).

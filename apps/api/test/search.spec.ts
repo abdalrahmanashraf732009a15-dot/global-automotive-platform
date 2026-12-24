@@ -127,6 +127,77 @@ describe('search', () => {
     }
   });
 
+  /* 0053 lets a production year stand without a generation, and 0054 makes the search
+     reach it. Before that, `search_catalog` joined `generations` with an inner join, so
+     a car the importer kept was invisible to the one surface people use to find a car.
+     This row exists only inside this test: it is created and removed here, so the
+     counts the other specs assert do not move. */
+  it('finds a car whose production year has no generation', async () => {
+    const id = (n: string) => ({ [`nogen${n}`]: randomUUID() });
+    const ids2 = {
+      manufacturer: randomUUID(),
+      brand: randomUUID(),
+      model: randomUUID(),
+      year: randomUUID(),
+      trim: randomUUID(),
+      engine: randomUUID(),
+      engineConfig: randomUUID(),
+      configuration: randomUUID(),
+    };
+    void id;
+    await db.query(
+      `INSERT INTO manufacturers (id, name, slug) VALUES ($1,'NoGen Motors','wp4-nogen-motors')`,
+      [ids2.manufacturer],
+    );
+    await db.query(
+      `INSERT INTO brands (id, manufacturer_id, name, slug) VALUES ($1,$2,'NoGen','wp4-nogen')`,
+      [ids2.brand, ids2.manufacturer],
+    );
+    await db.query(
+      `INSERT INTO vehicle_models (id, brand_id, name, slug, status) VALUES ($1,$2,'Ghostline','wp4-ghostline','published')`,
+      [ids2.model, ids2.brand],
+    );
+    await db.query(
+      /* 0053: a production year with no generation says so — `sourced` requires a
+         generation, and `missing` requires none. */
+      `INSERT INTO production_years (id, generation_id, generation_status, model_id, market_id, model_year)
+       SELECT $1, NULL, 'missing', $2, id, 2025 FROM markets LIMIT 1`,
+      [ids2.year, ids2.model],
+    );
+    await db.query(`INSERT INTO trims (id, production_year_id, name) VALUES ($1,$2,'Base')`, [
+      ids2.trim,
+      ids2.year,
+    ]);
+    await db.query(`INSERT INTO engines (id, engine_code) VALUES ($1,'WP4NG')`, [ids2.engine]);
+    await db.query(`INSERT INTO engine_configurations (id, engine_id) VALUES ($1,$2)`, [
+      ids2.engineConfig,
+      ids2.engine,
+    ]);
+    await db.query(
+      `INSERT INTO vehicle_configurations
+         (id, trim_id, engine_configuration_id, transmission_id, drivetrain_id, content_level, verification_status)
+       SELECT $1, $2, $3, vc.transmission_id, vc.drivetrain_id, vc.content_level, vc.verification_status
+         FROM vehicle_configurations vc LIMIT 1`,
+      [ids2.configuration, ids2.trim, ids2.engineConfig],
+    );
+    try {
+      const res = await search('ghostline').expect(200);
+      const vehicles = res.body.items.filter((i: { kind: string }) => i.kind === 'vehicle');
+      expect(vehicles.length).toBeGreaterThan(0);
+      expect(vehicles[0].title).toContain('Ghostline');
+    } finally {
+      const del = (sql: string, params: unknown[]) => db.query(sql, params);
+      await del(`DELETE FROM vehicle_configurations WHERE id = $1`, [ids2.configuration]);
+      await del(`DELETE FROM trims WHERE id = $1`, [ids2.trim]);
+      await del(`DELETE FROM production_years WHERE id = $1`, [ids2.year]);
+      await del(`DELETE FROM vehicle_models WHERE id = $1`, [ids2.model]);
+      await del(`DELETE FROM brands WHERE id = $1`, [ids2.brand]);
+      await del(`DELETE FROM manufacturers WHERE id = $1`, [ids2.manufacturer]);
+      await del(`DELETE FROM engine_configurations WHERE id = $1`, [ids2.engineConfig]);
+      await del(`DELETE FROM engines WHERE id = $1`, [ids2.engine]);
+    }
+  });
+
   it('answers the Arabic spelling with the same rows as the Latin one', async () => {
     const latin = await search('toyota').expect(200);
     const arabic = await search('تويوتا').expect(200);

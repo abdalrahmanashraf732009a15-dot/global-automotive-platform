@@ -110,6 +110,19 @@ export interface VehicleFilters {
   /** Page size, 1-100. */
   take?: number;
   skip?: number;
+  /** Body style, partial match, repeatable. The catalogue page's own filter. */
+  bodyLike?: string[];
+  /** Fuel type, exact, repeatable. */
+  fuelAny?: string[];
+  /** Transmission type, exact, repeatable. */
+  transmissionAny?: string[];
+  yearFrom?: number;
+  yearTo?: number;
+  minPower?: number;
+  category?: string;
+  /** Append a unique column to the catalogue order. The catalogue page always
+   *  sends it; nothing else does. */
+  stableOrder?: boolean;
 }
 export interface VehicleListResult {
   items: VehicleSummary[];
@@ -136,7 +149,16 @@ export async function listVehicles(filters: VehicleFilters = {}): Promise<Vehicl
   for (const [key, value] of Object.entries(filters)) {
     /* An unset filter is left out; a zero is a value the visitor asked for
        (priceMin=0, skip=0) and is sent. */
-    if (value === undefined || value === null || value === '') continue;
+    if (value === undefined || value === null || value === '' || value === false) continue;
+    /* A list becomes a repeated key, which is the only form the API reads for a
+       multi-value filter. A single value keeps the shape it always had. */
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        if (item === undefined || item === null || item === '') continue;
+        params.append(key, String(item));
+      }
+      continue;
+    }
     params.set(key, String(value));
   }
   const qs = params.toString();
@@ -144,6 +166,23 @@ export async function listVehicles(filters: VehicleFilters = {}): Promise<Vehicl
   if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
   return r.json();
 }
+/** The values the catalogue page's controls offer, as the API publishes them:
+ *  every list holds the stored text, unfolded and unmerged. */
+export interface CatalogueFacetsResponse {
+  makes: { slug: string; name: string }[];
+  models: { slug: string; name: string; makeSlug: string; makeName: string }[];
+  years: number[];
+  bodies: string[];
+  fuels: string[];
+  transmissions: string[];
+}
+
+export async function listCatalogueFacets(): Promise<CatalogueFacetsResponse> {
+  const r = await apiGet('/catalogue/facets', 60);
+  if (!r.ok) throw new Error(`API /catalogue/facets ${r.status}`);
+  return r.json();
+}
+
 export async function getVehicle(id: string): Promise<VehicleDetail | null> {
   const r = await apiGet(`/vehicles/${id}`, 60);
   if (r.status === 404 || r.status === 400) return null;
@@ -191,4 +230,80 @@ export interface BuildComparison {
   buildB: string;
   rows: BuildComparisonRow[];
   changedCount: number;
+}
+
+/* ---------------------------------------------------------------------------
+ * Parts (read-only). The API carries the publication gate; this layer only asks
+ * and never decides what is visible. A part the API does not return is a part
+ * this application does not know exists.
+ * ------------------------------------------------------------------------- */
+
+export interface PartSummary {
+  id: string;
+  sku: string;
+  name: string;
+  slug: string;
+  brandName: string;
+  brandSlug: string;
+  categoryName: string;
+  categoryCode: string;
+  verificationStatus: string;
+  sourceName: string | null;
+  hasImage: boolean;
+}
+
+export interface PartDetail extends PartSummary {
+  description: string | null;
+}
+
+export interface PartListResult {
+  items: PartSummary[];
+  total: number;
+  take: number;
+  skip: number;
+}
+
+export interface PartFilterOption {
+  slug: string;
+  name: string;
+  parts: number;
+}
+
+export interface PartCategoryOption {
+  code: string;
+  name: string;
+  parts: number;
+}
+
+export async function listParts(
+  filters: { brand?: string; category?: string; take?: number; skip?: number } = {},
+): Promise<PartListResult> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value === undefined || value === null || value === '') continue;
+    params.set(key, String(value));
+  }
+  const qs = params.toString();
+  const r = await apiGet(`/parts${qs ? `?${qs}` : ''}`, 60);
+  if (!r.ok) throw new Error(`API /parts ${r.status}`);
+  return r.json();
+}
+
+export async function getPart(slug: string): Promise<PartDetail | null> {
+  const r = await apiGet(`/parts/${encodeURIComponent(slug)}`, 60);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`API /parts/${slug} ${r.status}`);
+  return r.json();
+}
+
+export async function listPartBrands(): Promise<PartFilterOption[]> {
+  const r = await apiGet('/part-brands', 60);
+  if (!r.ok) throw new Error(`API /part-brands ${r.status}`);
+  return r.json();
+}
+
+export async function listPartCategories(): Promise<PartCategoryOption[]> {
+  const r = await apiGet('/part-categories', 60);
+  if (!r.ok) throw new Error(`API /part-categories ${r.status}`);
+  return r.json();
 }

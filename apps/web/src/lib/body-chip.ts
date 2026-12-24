@@ -22,3 +22,15 @@ export function bodyChipLabel(key: BodyChipKey, ui: (key: string) => string): Bo
   if (key === 'suv') return { text: 'SUV', ltr: true };
   return { text: ui(`body_${key}`), ltr: false };
 }
+
+/**
+ * The chip's text as it reaches the page: a Latin label is wrapped in the isolate
+ * characters, an Arabic one is printed as it is.
+ *
+ * The component used to compose this itself, which left the one thing that matters
+ * (the two characters around "SUV") reachable only through a rendered page. The
+ * composition lives here so a unit test can state the contract directly.
+ */
+export function bodyChipText(label: BodyChipLabel): string {
+  return label.ltr ? `\u2066${label.text}\u2069` : label.text;
+}

@@ -1,185 +1,195 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
-import type { DisplayState } from '@/lib/image-display';
 import type { CatalogueItem } from '@/lib/catalogue-item';
-import { BODY_CHIP_KEYS, bodyChipLabel, type BodyChipKey } from '@/lib/body-chip';
+import type { Facets } from '@/lib/facets';
+import { BODY_CHIP_KEYS, bodyChipLabel, bodyChipText } from '@/lib/body-chip';
+import {
+  catalogueHref,
+  cataloguePageHref,
+  CATALOGUE_PAGE_SIZE,
+  hasActiveFilters,
+  GEARBOX_VISIBLE,
+  LABEL_FOR_SORT,
+  SORT_FOR_LABEL,
+  toCatalogueParams,
+  visibleGearboxes,
+  withFilter,
+  type CatalogueFilters,
+  type CatalogueSortLabel,
+} from '@/lib/catalogue-filters';
+import { pageWindow } from '@/lib/search-filters';
 
 export type { CatalogueItem };
 
 export type CompletenessMap = Record<string, { filled: number; total: number }>;
 
-/* The search the home hero submits lands here as plain query parameters, so the
-   result page is a real URL a visitor can share or reload. There is no market and
-   no amount among them: the site publishes one market and nothing is priced
-   (order 060 WP55/WP56). */
-export type UrlFilters = { q: string; body: string };
+/** The count line's form per plural category. Each form is its own message key, so
+ *  the message files stay plain text; Intl.PluralRules picks the category for the
+ *  locale, which is why Arabic has zero, one and two and English does not. */
+const COUNT_FORM = {
+  zero: 'countZero',
+  one: 'countOne',
+  two: 'countTwo',
+  few: 'countFew',
+  many: 'countMany',
+  other: 'count',
+} as const;
 
 type Props = {
   locale: string;
   items: CatalogueItem[];
-  makes: string[];
-  activeMake: string | null;
-  urlFilters: UrlFilters;
-  /** The display state the page read from the database (order 027). */
-  display: DisplayState;
+  /** How many rows the whole filtered set holds, from the API. */
+  total: number;
+  /** The values the controls offer, from the catalogue itself. */
+  facets: Facets;
+  /** The state the URL asked for, already parsed and resolved. */
+  filters: CatalogueFilters;
+  /** True when the URL named a brand this catalogue cannot name. */
+  unresolvedMake: boolean;
+  /** Whether the record allows the catalogue's pictures (order 027). The page
+   *  decides it from the database and hands the grid the decision, never the record. */
+  displayed: boolean;
   completeness?: CompletenessMap;
 };
 
-const PAGE_SIZE = 6;
-
-/** The power slider's ceiling. The label under the rail reads the same number, so a
- *  slider that moves cannot disagree with the text beside it. */
+/** The power slider's ceiling. The label under the rail reads the same number, so
+ *  a slider that moves cannot disagree with the text beside it. */
 const MAX_POWER = 700;
 
-/* 1 2 3 4 … 12, the way the reference paginates a 12-page catalogue. */
-function pageWindow(current: number, pages: number): number[] {
-  if (pages <= 7) return Array.from({ length: pages }, (_, i) => i + 1);
-  const out = new Set<number>([1, pages, current, current - 1, current + 1]);
-  const list = [...out].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
-  const out2: number[] = [];
-  let prev = 0;
-  for (const n of list) {
-    if (prev && n - prev > 1) out2.push(0);
-    out2.push(n);
-    prev = n;
-  }
-  return out2;
-}
+const CATEGORY_TABS = ['all', 'sports', 'suv', 'electric', 'luxury', 'sporty', 'hybrid'] as const;
 
-function bodyOf(v: CatalogueItem): string {
-  return (v.bodyStyle ?? '').toLowerCase();
-}
-
-/** The catalogue: a filter rail on the reading side, category tabs, a sorted grid and
- *  pagination, laid out the way the owner's reference screens lay it out.
+/** The catalogue: a filter rail, category tabs, a sorted grid and pagination.
  *
- *  Every filter here works on the list the API returned. Nothing is invented: a car with
- *  no photograph shows its name instead of a picture, and a filter that matches nothing
- *  shows the empty state with a way back. */
-/** The chip's text, isolated when it is Latin: SUV is the one chip that is not Arabic. */
-const chipLabel = (key: BodyChipKey, ui: (key: string) => string): string => {
-  const label = bodyChipLabel(key, ui);
-  return label.ltr ? `\u2066${label.text}\u2069` : label.text;
-};
-
-export function CarsListView({ locale, items, makes, activeMake, urlFilters, display }: Props) {
+ *  Nothing here filters a list. The URL is the state: a filter is a link or a form
+ *  field, a change navigates, and the server answers with one page of the rows that
+ *  matched. What stays in this component is what changes only what the page looks
+ *  like: the rail's open panel, the "show more" brand list and the box that narrows
+ *  that list. */
+export function CarsBrowser({
+  locale,
+  items,
+  total,
+  facets,
+  filters,
+  unresolvedMake,
+  displayed,
+}: Props) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
   const states = useTranslations('states');
-  const [query, setQuery] = useState('');
-  const [bodies, setBodies] = useState<string[]>([]);
-  const [year, setYear] = useState('all');
-  const [sort, setSort] = useState('featured');
-  const [page, setPage] = useState(1);
-  /* On a phone the rail is a panel behind this switch, not a block the reader has
-     to scroll past before reaching the first car. It is open on desktop by CSS,
-     where the switch is hidden. */
+  const router = useRouter();
+
+  /* UI-only state: none of it changes which cars come back. */
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [makesOpen, setMakesOpen] = useState(false);
-  const [cat, setCat] = useState('all');
-  const [fuel, setFuel] = useState<string[]>([]);
-  const [gear, setGear] = useState<string[]>([]);
-  const [minPower, setMinPower] = useState(0);
   const [brandQ, setBrandQ] = useState('');
-  const [yearFrom, setYearFrom] = useState('');
-  const [yearTo, setYearTo] = useState('');
+  const [power, setPower] = useState(filters.minPower);
+  const [gearsOpen, setGearsOpen] = useState(false);
 
-  const years = useMemo(
-    () =>
-      [...new Set(items.map((v) => v.year).filter((y): y is number => y != null))].sort(
-        (a, b) => b - a,
-      ),
-    [items],
-  );
+  const pages = Math.max(1, Math.ceil(total / CATALOGUE_PAGE_SIZE));
+  const current = Math.min(filters.page, pages);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    let rows = activeMake ? items.filter((v) => v.make.toLowerCase() === activeMake) : items;
-    if (q) {
-      rows = rows.filter((v) => `${v.make} ${v.model} ${v.trim ?? ''}`.toLowerCase().includes(q));
-    }
-    if (bodies.length) rows = rows.filter((v) => bodies.some((b) => bodyOf(v).includes(b)));
-    if (cat === 'suv') rows = rows.filter((v) => bodyOf(v).includes('suv'));
-    if (cat === 'sports') rows = rows.filter((v) => (v.segment ?? '') === 'sports');
-    if (cat === 'luxury') rows = rows.filter((v) => (v.segment ?? '') === 'luxury');
-    if (cat === 'electric') rows = rows.filter((v) => /electric/i.test(v.fuelType ?? ''));
-    if (cat === 'sporty') rows = rows.filter((v) => /sport/i.test(v.segment ?? ''));
-    if (cat === 'hybrid') rows = rows.filter((v) => /hybrid/i.test(v.fuelType ?? ''));
-    if (fuel.length) rows = rows.filter((v) => fuel.includes(v.fuelType ?? ''));
-    if (gear.length) rows = rows.filter((v) => gear.includes(v.transmission ?? ''));
-    if (minPower > 0) rows = rows.filter((v) => (v.powerHp ?? 0) >= minPower);
-    /* A row that states no model year cannot answer a year filter: it is left
-       out of a bounded search rather than treated as year zero. */
-    if (yearFrom) rows = rows.filter((v) => v.year != null && v.year >= Number(yearFrom));
-    if (yearTo) rows = rows.filter((v) => v.year != null && v.year <= Number(yearTo));
-    if (year !== 'all') rows = rows.filter((v) => v.year != null && String(v.year) === year);
-    const sorted = [...rows];
-    /* The default order is the catalogue's own, by make. It used to surface the
-       rows that carried a published amount first; nothing is priced any more
-       (order 060 WP56). */
-    if (sort === 'power') {
-      sorted.sort((a, b) => (b.powerHp ?? 0) - (a.powerHp ?? 0));
-    } else if (sort === 'year') {
-      /* Newest first; a row with no stated year sorts last instead of being read
-         as the oldest car in the catalogue. */
-      sorted.sort((a, b) => (b.year ?? -Infinity) - (a.year ?? -Infinity));
-    }
-    return sorted;
-  }, [items, activeMake, query, bodies, year, sort, cat, fuel, gear, minPower, yearFrom, yearTo]);
-
-  const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const current = Math.min(page, pages);
-  const visible = filtered.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE);
-
-  /* The hero's search writes q and body into the URL. They land after mount, like
-     ?make=, so the prerendered HTML stays final; the ref stops a later keystroke in
-     the field from being overwritten by the same URL. */
-  const appliedUrl = useRef('');
-  useEffect(() => {
-    const key = `${urlFilters.q}|${urlFilters.body}`;
-    if (key === appliedUrl.current) return;
-    appliedUrl.current = key;
-    if (urlFilters.q) setQuery(urlFilters.q);
-    if (urlFilters.body) setBodies([urlFilters.body]);
-  }, [urlFilters]);
-
-  useEffect(
-    () => setPage(1),
-    [query, bodies, year, sort, activeMake, cat, fuel, gear, minPower, yearFrom, yearTo],
-  );
-
+  /* The badge counts every filter the URL carries, not a subset of them. */
   const activeFilters =
-    (activeMake ? 1 : 0) + (bodies.length ? 1 : 0) + (year !== 'all' ? 1 : 0) + (query ? 1 : 0);
+    [
+      filters.q,
+      filters.make,
+      ...filters.bodyLike,
+      ...filters.fuelAny,
+      ...filters.transmissionAny,
+    ].filter(Boolean).length +
+    (filters.category ? 1 : 0) +
+    (filters.yearFrom ? 1 : 0) +
+    (filters.yearTo ? 1 : 0) +
+    (filters.minPower > 0 ? 1 : 0);
+
+  const makes = useMemo(
+    () => [...facets.makes].sort((a, b) => a.name.localeCompare(b.name)),
+    [facets.makes],
+  );
+  const years = useMemo(() => [...facets.years].sort((a, b) => b - a), [facets.years]);
+  const gearboxes = visibleGearboxes(facets.transmissions, filters.transmissionAny, gearsOpen);
+  const shownMakes = (makesOpen ? makes : makes.slice(0, 6)).filter((make) =>
+    make.name.toLowerCase().includes(brandQ.trim().toLowerCase()),
+  );
+
+  /* The search keeps every filter it is not changing, and drops the page: the
+     result set it produced no longer exists. */
+  const searchParams = toCatalogueParams({ ...filters, q: '', page: 1 });
+  /* The count line, in the form this locale uses for this number: Arabic says
+     "لا سيارات", "سيارة واحدة" and "سيارتان" without a numeral, English always
+     shows it. Each form is a message of its own, so nothing here is text. */
+  const countForm = COUNT_FORM[new Intl.PluralRules(locale).select(total)];
+  const countLine =
+    countForm === 'countZero'
+      ? t('countZero')
+      : countForm === 'countOne'
+        ? t('countOne')
+        : countForm === 'countTwo'
+          ? t('countTwo')
+          : countForm === 'countFew'
+            ? t('countFew', { count: total })
+            : countForm === 'countMany'
+              ? t('countMany', { count: total })
+              : t('count', { count: total });
+
+  const go = (next: CatalogueFilters) => router.push(catalogueHref(locale, next));
+  /* A value in the URL is whatever the visitor wrote; the option the page offers is
+     the folded one (the facets answer is lowercase). The comparison folds case, so
+     an old link still shows its choice as chosen, and a click removes it instead of
+     adding a second spelling. The URL itself is never rewritten: only this
+     comparison folds. */
+  const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+  const chosen = (values: string[], value: string) => values.some((item) => same(item, value));
+  const toggle = (values: string[], value: string): string[] =>
+    chosen(values, value) ? values.filter((item) => !same(item, value)) : [...values, value];
+  const asked = hasActiveFilters(filters) || unresolvedMake;
 
   return (
     <>
-      {/* The frame's top row: the search field with its button on the reading side,
-          how many cars the catalogue actually holds, and the sort control. */}
       <div className="cat-top">
-        <div className="cat-searchbar">
+        <form
+          className="cat-search cat-searchbar"
+          action={`/${locale}/cars`}
+          method="get"
+          role="search"
+        >
+          {[...searchParams.entries()].map(([name, value], index) => (
+            <input key={`${name}-${index}`} type="hidden" name={name} value={value} />
+          ))}
           <label className="cat-searchbar-field">
             <span className="sr-only">{ui('searchLabel')}</span>
             <input
               type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              name="q"
+              defaultValue={filters.q}
               placeholder={ui('searchPlaceholder')}
             />
           </label>
-          <button type="button" className="btn primary cat-search-go" onClick={() => setPage(1)}>
+          <button type="submit" className="btn primary cat-search-go">
             {ui('search')}
           </button>
-        </div>
+        </form>
         <div className="cat-top-right">
-          <p className="cat-showing">{t('count', { count: filtered.length })}</p>
+          <p className="cat-showing">{countLine}</p>
           <label className="cat-sort">
             <span>{ui('sortLabel')}</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value)}>
+            <select
+              value={LABEL_FOR_SORT[filters.sort]}
+              onChange={(event) =>
+                go(
+                  withFilter(filters, {
+                    sort: SORT_FOR_LABEL[event.target.value as CatalogueSortLabel],
+                  }),
+                )
+              }
+            >
               <option value="featured">{ui('sortDefault')}</option>
               <option value="power">{ui('sortPower')}</option>
               <option value="year">{ui('sortYearNew')}</option>
@@ -187,13 +197,14 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
           </label>
         </div>
       </div>
+
       <div className={`cat${filtersOpen ? ' filters-open' : ''}`}>
         <button
           type="button"
           className="cat-filter-toggle"
           aria-expanded={filtersOpen}
           aria-controls="cat-filters"
-          onClick={() => setFiltersOpen((v) => !v)}
+          onClick={() => setFiltersOpen((open) => !open)}
         >
           <span>{ui('filtersTitle')}</span>
           {activeFilters > 0 ? <b className="cat-filter-count">{activeFilters}</b> : null}
@@ -201,15 +212,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
         <aside className="cat-rail" id="cat-filters" aria-label={t('title')}>
           <div className="cat-rail-head">
             <h2>{ui('filtersTitle')}</h2>
-            <Link
-              className="cat-reset"
-              href={`/${locale}/cars`}
-              onClick={() => {
-                setBodies([]);
-                setQuery('');
-                setYear('all');
-              }}
-            >
+            <Link className="cat-reset" href={`/${locale}/cars`}>
               {ui('clearFilters')}
             </Link>
           </div>
@@ -220,25 +223,23 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
               <input
                 type="search"
                 value={brandQ}
-                onChange={(e) => setBrandQ(e.target.value)}
+                onChange={(event) => setBrandQ(event.target.value)}
                 placeholder={t('brandSearch')}
                 aria-label={t('brandSearch')}
               />
             </label>
             <ul className="cat-check2">
-              {(makesOpen ? makes : makes.slice(0, 6))
-                .filter((m) => m.toLowerCase().includes(brandQ.trim().toLowerCase()))
-                .map((m) => (
-                  <li key={m}>
-                    <Link
-                      className={activeMake === m.toLowerCase() ? 'on' : ''}
-                      href={`/${locale}/cars?make=${encodeURIComponent(m.toLowerCase())}`}
-                    >
-                      <span className="cat-box" aria-hidden="true" />
-                      {m}
-                    </Link>
-                  </li>
-                ))}
+              {shownMakes.map((make) => (
+                <li key={make.slug}>
+                  <Link
+                    className={filters.make === make.slug ? 'on' : ''}
+                    href={catalogueHref(locale, withFilter(filters, { make: make.slug }))}
+                  >
+                    <span className="cat-box" aria-hidden="true" />
+                    {make.name}
+                  </Link>
+                </li>
+              ))}
             </ul>
             {makes.length > 6 ? (
               <button type="button" className="cat-more" onClick={() => setMakesOpen((v) => !v)}>
@@ -252,19 +253,16 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
             <ul className="cat-check2">
               {BODY_CHIP_KEYS.map((key) => (
                 <li key={key}>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={bodies.includes(key)}
-                      onChange={() =>
-                        setBodies((cur) =>
-                          cur.includes(key) ? cur.filter((x) => x !== key) : [...cur, key],
-                        )
-                      }
-                    />
+                  <Link
+                    className={chosen(filters.bodyLike, key) ? 'on' : ''}
+                    href={catalogueHref(
+                      locale,
+                      withFilter(filters, { bodyLike: toggle(filters.bodyLike, key) }),
+                    )}
+                  >
                     <span className="cat-box" aria-hidden="true" />
-                    <span>{chipLabel(key, ui)}</span>
-                  </label>
+                    <span>{bodyChipText(bodyChipLabel(key, ui))}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -274,50 +272,48 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
             <h3>{t('yearTitle')}</h3>
             <div className="cat-years">
               <select
-                value={yearFrom}
-                onChange={(e) => setYearFrom(e.target.value)}
+                value={filters.yearFrom}
+                onChange={(event) => go(withFilter(filters, { yearFrom: event.target.value }))}
                 aria-label={t('yearFrom')}
               >
                 <option value="">{t('yearFrom')}</option>
-                {years.map((y) => (
-                  <option key={y} value={y}>
-                    {y}
+                {years.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
                   </option>
                 ))}
               </select>
               <span>{t('yearTo')}</span>
               <select
-                value={yearTo}
-                onChange={(e) => setYearTo(e.target.value)}
+                value={filters.yearTo}
+                onChange={(event) => go(withFilter(filters, { yearTo: event.target.value }))}
                 aria-label={t('yearTo')}
               >
                 <option value="">{t('yearTo')}</option>
-                {years.map((y) => (
-                  <option key={y} value={y}>
-                    {y}
+                {years.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
                   </option>
                 ))}
               </select>
             </div>
           </div>
+
           <div className="cat-group">
             <h3>{t('fuelTitle')}</h3>
             <ul className="cat-check2">
-              {[...new Set(items.map((v) => v.fuelType).filter(Boolean) as string[])].map((f) => (
-                <li key={f}>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={fuel.includes(f)}
-                      onChange={() =>
-                        setFuel((cur) =>
-                          cur.includes(f) ? cur.filter((x) => x !== f) : [...cur, f],
-                        )
-                      }
-                    />
+              {facets.fuels.map((fuel) => (
+                <li key={fuel}>
+                  <Link
+                    className={chosen(filters.fuelAny, fuel) ? 'on' : ''}
+                    href={catalogueHref(
+                      locale,
+                      withFilter(filters, { fuelAny: toggle(filters.fuelAny, fuel) }),
+                    )}
+                  >
                     <span className="cat-box" aria-hidden="true" />
-                    <span>{f}</span>
-                  </label>
+                    <span>{fuel}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -326,26 +322,28 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
           <div className="cat-group">
             <h3>{t('transTitle')}</h3>
             <ul className="cat-check2">
-              {[...new Set(items.map((v) => v.transmission).filter(Boolean) as string[])]
-                .slice(0, 4)
-                .map((g) => (
-                  <li key={g}>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={gear.includes(g)}
-                        onChange={() =>
-                          setGear((cur) =>
-                            cur.includes(g) ? cur.filter((x) => x !== g) : [...cur, g],
-                          )
-                        }
-                      />
-                      <span className="cat-box" aria-hidden="true" />
-                      <span dir="ltr">{g}</span>
-                    </label>
-                  </li>
-                ))}
+              {gearboxes.map((gear) => (
+                <li key={gear}>
+                  <Link
+                    className={chosen(filters.transmissionAny, gear) ? 'on' : ''}
+                    href={catalogueHref(
+                      locale,
+                      withFilter(filters, {
+                        transmissionAny: toggle(filters.transmissionAny, gear),
+                      }),
+                    )}
+                  >
+                    <span className="cat-box" aria-hidden="true" />
+                    <span dir="ltr">{gear}</span>
+                  </Link>
+                </li>
+              ))}
             </ul>
+            {facets.transmissions.length > GEARBOX_VISIBLE ? (
+              <button type="button" className="cat-more" onClick={() => setGearsOpen((v) => !v)}>
+                {gearsOpen ? ui('showLess') : ui('showMore')}
+              </button>
+            ) : null}
           </div>
 
           <div className="cat-group">
@@ -356,12 +354,14 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
               min={0}
               max={MAX_POWER}
               step={10}
-              value={minPower}
-              onChange={(e) => setMinPower(Number(e.target.value))}
+              value={power}
+              onChange={(event) => setPower(Number(event.target.value))}
+              onPointerUp={() => go(withFilter(filters, { minPower: power }))}
+              onKeyUp={() => go(withFilter(filters, { minPower: power }))}
               aria-label={t('powerTitle')}
             />
             <p className="cat-range-ends" dir="ltr">
-              <span>{minPower === 0 ? `0 ${ui('unitHp')}` : `${minPower}+ ${ui('unitHp')}`}</span>
+              <span>{power === 0 ? `0 ${ui('unitHp')}` : `${power}+ ${ui('unitHp')}`}</span>
               <span>
                 {MAX_POWER} {ui('unitHp')}
               </span>
@@ -376,62 +376,54 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
             {t('apply')}
           </button>
 
-          <p className="cat-note">{ui('coverageNote', { count: items.length })}</p>
+          <p className="cat-note">{ui('coverageNote', { count: total })}</p>
         </aside>
 
         <div className="cat-main">
           <div className="tabs cat-tabs" role="tablist" aria-label={t('title')}>
-            {(['all', 'sports', 'suv', 'electric', 'luxury', 'sporty', 'hybrid'] as const).map(
-              (key) => (
-                <button
-                  key={key}
-                  type="button"
-                  role="tab"
-                  aria-selected={cat === key}
-                  className="tab"
-                  onClick={() => setCat(key)}
-                >
-                  {t(`cats.${key}` as 'cats.all')}
-                </button>
-              ),
-            )}
+            {CATEGORY_TABS.map((key) => (
+              <Link
+                key={key}
+                role="tab"
+                aria-selected={filters.category === key || (key === 'all' && !filters.category)}
+                className="tab"
+                href={catalogueHref(
+                  locale,
+                  withFilter(filters, { category: key === 'all' ? '' : key }),
+                )}
+              >
+                {t(`cats.${key}` as 'cats.all')}
+              </Link>
+            ))}
           </div>
 
-          {filtered.length === 0 ? (
-            items.length === 0 ? (
-              <StateBlock
-                kind="empty"
-                title={states('emptyCarsTitle')}
-                body={states('emptyCarsBody')}
-              />
-            ) : (
+          {items.length === 0 ? (
+            asked ? (
               <StateBlock
                 kind="search"
                 title={states('noResultsTitle')}
                 body={states('noResultsBody')}
                 actions={
-                  <Link
-                    className="btn ghost"
-                    href={`/${locale}/cars`}
-                    onClick={() => {
-                      setQuery('');
-                      setBodies([]);
-                      setYear('all');
-                    }}
-                  >
+                  <Link className="btn ghost" href={`/${locale}/cars`}>
                     {states('clearFilters')}
                   </Link>
                 }
+              />
+            ) : (
+              <StateBlock
+                kind="empty"
+                title={states('emptyCarsTitle')}
+                body={states('emptyCarsBody')}
               />
             )
           ) : (
             <>
               <ul className="vehgrid cat-grid">
-                {visible.map((v) => (
-                  <VehicleCard key={v.id} locale={locale} item={v} display={display} />
+                {items.map((item) => (
+                  <VehicleCard key={item.id} locale={locale} item={item} displayed={displayed} />
                 ))}
               </ul>
-              {visible.some((v) => v.photo) ? (
+              {items.some((item) => item.photo) ? (
                 <p className="grid-note">{ui('illustrative')}</p>
               ) : null}
             </>
@@ -439,39 +431,40 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
 
           {pages > 1 ? (
             <nav className="pager" aria-label={ui('pageLabel')}>
-              <button
-                type="button"
-                className="pager-step"
-                onClick={() => setPage(current - 1)}
-                disabled={current === 1}
-              >
-                {ui('prevPage')}
-              </button>
-              {pageWindow(current, pages).map((n, i) =>
-                n === 0 ? (
-                  <span key={`gap-${i}`} className="pager-gap" aria-hidden="true">
+              {current > 1 ? (
+                <Link className="pager-step" href={cataloguePageHref(locale, filters, current - 1)}>
+                  {ui('prevPage')}
+                </Link>
+              ) : (
+                <button type="button" className="pager-step" disabled>
+                  {ui('prevPage')}
+                </button>
+              )}
+              {pageWindow(current, pages).map((number, index) =>
+                number === 0 ? (
+                  <span key={`gap-${index}`} className="pager-gap" aria-hidden="true">
                     …
                   </span>
                 ) : (
-                  <button
-                    key={n}
-                    type="button"
+                  <Link
+                    key={number}
                     className="pager-num"
-                    aria-current={n === current ? 'page' : undefined}
-                    onClick={() => setPage(n)}
+                    aria-current={number === current ? 'page' : undefined}
+                    href={cataloguePageHref(locale, filters, number)}
                   >
-                    {n}
-                  </button>
+                    {number}
+                  </Link>
                 ),
               )}
-              <button
-                type="button"
-                className="pager-step"
-                onClick={() => setPage(current + 1)}
-                disabled={current === pages}
-              >
-                {ui('nextPage')}
-              </button>
+              {current < pages ? (
+                <Link className="pager-step" href={cataloguePageHref(locale, filters, current + 1)}>
+                  {ui('nextPage')}
+                </Link>
+              ) : (
+                <button type="button" className="pager-step" disabled>
+                  {ui('nextPage')}
+                </button>
+              )}
             </nav>
           ) : null}
         </div>
@@ -480,49 +473,4 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
   );
 }
 
-function readMake(): string | null {
-  if (typeof window === 'undefined') return null;
-  return new URLSearchParams(window.location.search).get('make');
-}
-
-function readUrlFilters(): UrlFilters {
-  if (typeof window === 'undefined') return { q: '', body: '' };
-  const p = new URLSearchParams(window.location.search);
-  return {
-    q: p.get('q') ?? '',
-    body: p.get('body') ?? '',
-  };
-}
-
-/** Applies the ?make= filter without useSearchParams. The hook suspends during prerender, which
- *  forces a Suspense boundary whose fallback is what ships in the HTML; React then replaces that
- *  whole subtree at hydration, and the replacement is charged to the largest-contentful paint of
- *  the first card heading. Reading the query after mount keeps the prerendered HTML final.
- *  The first client render is unfiltered, matching the HTML, so hydration never mismatches; the
- *  filter lands on the next paint. */
-export default function CarsBrowser(props: Omit<Props, 'activeMake' | 'urlFilters'>) {
-  const [make, setMake] = useState<string | null>(null);
-  const [urlFilters, setUrlFilters] = useState<UrlFilters>({ q: '', body: '' });
-
-  // Runs after every render (a soft navigation re-renders this component), so clicking a make link
-  // updates the filter. The comparison is what keeps it from looping: readUrlFilters builds a new
-  // object every call, so handing that object straight to setState changed state on every render,
-  // re-rendered, and ran this effect again - an endless loop that kept the page from ever going
-  // network-idle (and so kept the axe job on /ar/cars and /en/cars waiting until its 120 s timeout).
-  useEffect(() => {
-    setMake(readMake());
-    const next = readUrlFilters();
-    setUrlFilters((cur) => (cur.q === next.q && cur.body === next.body ? cur : next));
-  });
-
-  useEffect(() => {
-    const sync = () => {
-      setMake(readMake());
-      setUrlFilters(readUrlFilters());
-    };
-    window.addEventListener('popstate', sync);
-    return () => window.removeEventListener('popstate', sync);
-  }, []);
-
-  return <CarsListView {...props} activeMake={make} urlFilters={urlFilters} />;
-}
+export default CarsBrowser;

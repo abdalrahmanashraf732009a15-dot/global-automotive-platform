@@ -2091,6 +2091,27 @@
         ]
       }
     },
+    "/api/v1/catalogue/facets": {
+      "get": {
+        "operationId": "CatalogueController_facets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueFacets"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "catalogue"
+        ]
+      }
+    },
     "/api/v1/contact": {
       "post": {
         "operationId": "ContactController_create",
@@ -2617,6 +2638,165 @@
         ],
         "tags": [
           "media"
+        ]
+      }
+    },
+    "/api/v1/part-brands": {
+      "get": {
+        "operationId": "PartBrandsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartBrandOption"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/api/v1/part-categories": {
+      "get": {
+        "operationId": "PartCategoriesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartCategoryOption"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/api/v1/parts": {
+      "get": {
+        "operationId": "PartsController_list",
+        "parameters": [
+          {
+            "name": "brand",
+            "required": false,
+            "in": "query",
+            "description": "Brand slug, for example \"ate\"",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "Category code, for example \"brake-drum\"",
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "default": 24,
+              "type": "number"
+            }
+          },
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/api/v1/parts/{slug}": {
+      "get": {
+        "operationId": "PartsController_one",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
         ]
       }
     },
@@ -3374,6 +3554,105 @@
               "minimum": 0,
               "default": 0,
               "type": "number"
+            }
+          },
+          {
+            "name": "bodyLike",
+            "required": false,
+            "in": "query",
+            "description": "Body style, partial match, repeatable (max 50 values).",
+            "schema": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "fuelAny",
+            "required": false,
+            "in": "query",
+            "description": "Fuel type, exact, repeatable (max 50 values).",
+            "schema": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "transmissionAny",
+            "required": false,
+            "in": "query",
+            "description": "Transmission type, exact, repeatable (max 50 values).",
+            "schema": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "yearFrom",
+            "required": false,
+            "in": "query",
+            "description": "First model year, inclusive.",
+            "schema": {
+              "minimum": 1900,
+              "maximum": 2100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "yearTo",
+            "required": false,
+            "in": "query",
+            "description": "Last model year, inclusive.",
+            "schema": {
+              "minimum": 1900,
+              "maximum": 2100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "minPower",
+            "required": false,
+            "in": "query",
+            "description": "Minimum power in hp. A row that states no power counts as 0, which is what the catalogue page shows. 0 means no filter.",
+            "schema": {
+              "minimum": 0,
+              "maximum": 2000,
+              "type": "number"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "One of the catalogue page tabs. \"sporty\" matches any segment containing \"sport\", so it includes \"sports\" - the page has always behaved that way.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "suv",
+                "sports",
+                "luxury",
+                "electric",
+                "sporty",
+                "hybrid"
+              ]
+            }
+          },
+          {
+            "name": "stableOrder",
+            "required": false,
+            "in": "query",
+            "description": "Append a unique column to the catalogue order. Sent by the catalogue page only.",
+            "schema": {
+              "default": false,
+              "type": "boolean"
             }
           }
         ],
@@ -4162,6 +4441,55 @@
           "interiorCount"
         ]
       },
+      "CatalogueFacets": {
+        "type": "object",
+        "properties": {
+          "makes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacetMake"
+            }
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacetModel"
+            }
+          },
+          "years": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "bodies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fuels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transmissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "makes",
+          "models",
+          "years",
+          "bodies",
+          "fuels",
+          "transmissions"
+        ]
+      },
       "CompaniesList": {
         "type": "object",
         "properties": {
@@ -4785,6 +5113,44 @@
           "message",
           "requestId",
           "timestamp"
+        ]
+      },
+      "FacetMake": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name"
+        ]
+      },
+      "FacetModel": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "makeSlug": {
+            "type": "string"
+          },
+          "makeName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "makeSlug",
+          "makeName"
         ]
       },
       "HealthCheckDto": {
@@ -5632,6 +5998,194 @@
           "createdAt"
         ]
       },
+      "PartBrandOption": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "number",
+            "description": "How many published parts carry this brand."
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "parts"
+        ]
+      },
+      "PartCategoryOption": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "number",
+            "description": "How many published parts sit in this category."
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "parts"
+        ]
+      },
+      "PartDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string",
+            "example": "ATE-03.0137-0150.2"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "brandName": {
+            "type": "string"
+          },
+          "brandSlug": {
+            "type": "string"
+          },
+          "categoryName": {
+            "type": "string"
+          },
+          "categoryCode": {
+            "type": "string"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "example": "unverified",
+            "description": "The row's verification state. It is not the publication state: a published row can be unverified, and the page says so in its own words."
+          },
+          "sourceName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of the document the row was read from. Never its URL."
+          },
+          "hasImage": {
+            "type": "boolean",
+            "description": "Whether a published image exists. False means the page draws a placeholder."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sku",
+          "name",
+          "slug",
+          "brandName",
+          "brandSlug",
+          "categoryName",
+          "categoryCode",
+          "verificationStatus",
+          "hasImage"
+        ]
+      },
+      "PartList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartSummary"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "take": {
+            "type": "number"
+          },
+          "skip": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "take",
+          "skip"
+        ]
+      },
+      "PartSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string",
+            "example": "ATE-03.0137-0150.2"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "brandName": {
+            "type": "string"
+          },
+          "brandSlug": {
+            "type": "string"
+          },
+          "categoryName": {
+            "type": "string"
+          },
+          "categoryCode": {
+            "type": "string"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "example": "unverified",
+            "description": "The row's verification state. It is not the publication state: a published row can be unverified, and the page says so in its own words."
+          },
+          "sourceName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of the document the row was read from. Never its URL."
+          },
+          "hasImage": {
+            "type": "boolean",
+            "description": "Whether a published image exists. False means the page draws a placeholder."
+          }
+        },
+        "required": [
+          "id",
+          "sku",
+          "name",
+          "slug",
+          "brandName",
+          "brandSlug",
+          "categoryName",
+          "categoryCode",
+          "verificationStatus",
+          "hasImage"
+        ]
+      },
       "PushSubscriptionKeysDto": {
         "type": "object",
         "properties": {
@@ -6408,13 +6962,23 @@
             "type": "object"
           },
           "drivetrain": {
-            "type": "object"
+            "type": "object",
+            "example": {
+              "code": null,
+              "name": null
+            }
           },
           "transmission": {
             "type": [
               "object",
               "null"
-            ]
+            ],
+            "example": {
+              "code": null,
+              "type": null,
+              "gears": null,
+              "name": null
+            }
           },
           "dimensions": {
             "type": [

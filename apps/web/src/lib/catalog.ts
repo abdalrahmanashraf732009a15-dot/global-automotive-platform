@@ -16,14 +16,22 @@
 import {
   getVehicle,
   listAllVehicles,
+  listCatalogueFacets,
   listVehicles,
+  type CatalogueFacetsResponse,
   type VehicleDetail,
   type VehicleFilters,
   type VehicleListResult,
   type VehicleSummary,
 } from './api';
 
-export type { VehicleDetail, VehicleFilters, VehicleListResult, VehicleSummary };
+export type {
+  CatalogueFacetsResponse,
+  VehicleDetail,
+  VehicleFilters,
+  VehicleListResult,
+  VehicleSummary,
+};
 /* The one error a page distinguishes: a request that ran out of time is a
    different fact from a refusal, and a page that says which one happened is
    reading the same module as the data. */
@@ -96,6 +104,8 @@ export function filterVehicles(
 
   const kept = vehicles.filter((v) => {
     if (make && lower(v.makeSlug) !== make && lower(v.make) !== make) return false;
+    /* A model slug is per brand since 0046, so this matches every brand's model with
+       that slug; `make` is the filter that narrows it to one brand. */
     if (model && lower(v.modelSlug) !== model && lower(v.model) !== model) return false;
     if (body && lower(v.bodyStyle) !== body) return false;
     if (fuel && lower(v.fuelType) !== fuel) return false;
@@ -122,4 +132,9 @@ export function filterVehicles(
 
   const skip = filters.skip ?? 0;
   return filters.take != null ? sorted.slice(skip, skip + filters.take) : sorted.slice(skip);
+}
+
+/** The controls the catalogue page offers, from the catalogue itself. */
+export async function getCatalogueFacets(): Promise<CatalogueFacetsResponse> {
+  return listCatalogueFacets();
 }

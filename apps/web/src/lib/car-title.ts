@@ -2,15 +2,15 @@
  * One car, one title, for the places that carry it as plain text.
  *
  * The <title>, the JSON-LD `name` and the image `alt` each spelled the year, the
- * make and the model with their own filter-and-join, so the three could drift
- * apart. This module is now their one definition: one string, one space between
- * the parts, a part the record does not carry left out rather than printed as an
- * empty hole.
+ * make and the model on their own: two of them with a filter-and-join, and the
+ * JSON-LD name with a template literal that printed a missing part as the word
+ * "null". This module is now their one definition: one string, one space between
+ * the parts, a part the record does not carry left out rather than printed.
  *
  * The <h1> does not use it: the heading keeps the year in its own
- * <span class="car-year"> so the design's dimmed, semibold year stays exactly as
- * it was drawn, and the space between the name and that span is a real space
- * character in the markup (see the heading's regression test).
+ * <span className="car-year">, whose colour and weight stay as they are, and the
+ * space between the name and that span is a real space character in the markup
+ * (see the heading's own test).
  */
 export type CarTitleParts = {
   year?: number | string | null;

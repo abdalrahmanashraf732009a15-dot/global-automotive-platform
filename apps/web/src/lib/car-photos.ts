@@ -216,6 +216,7 @@ export function carPhoto(
   return {
     assetId: CAR_PHOTO_ASSET,
     src: `/cars/840/${file}`,
+    credit: null,
     srcSet: steps.join(', '),
     width: served?.width ?? 840,
     height: served?.height ?? 630,

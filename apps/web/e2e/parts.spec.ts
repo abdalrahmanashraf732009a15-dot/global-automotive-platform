@@ -37,6 +37,9 @@ const CATEGORY_NAME = 'E2E Synthetic Category';
 const SOURCE_NAME = 'test-only-parts-fixture (written by e2e/parts.spec.ts)';
 const SOURCE_NOTES =
   'Test-only row. It is not a real source, no data comes from it, and it is deleted by the test that writes it.';
+/* 0010 makes `data_sources.url` NOT NULL and unique. `.invalid` is reserved by
+   RFC 2606, so this URL can never name a real source. */
+const SOURCE_URL = 'https://test-only.invalid/parts-fixture';
 
 /** The connection, and a refusal to touch anything that is not a local database. */
 function connectionString(): string {
@@ -68,18 +71,16 @@ test.describe('parts: the pages read the catalogue, and only its published rows'
     await withClient(async (client) => {
       await client.query('BEGIN');
       try {
-        const held = await client.query<{ id: string }>(
-          'SELECT id FROM data_sources WHERE name = $1 LIMIT 1',
-          [SOURCE_NAME],
+        /* The upsert keeps the fixture idempotent: a row left behind by a run
+           that died before its cleanup is repaired instead of colliding on the
+           unique URL, and the name still deletes it in afterAll. */
+        const source = await client.query<{ id: string }>(
+          `INSERT INTO data_sources (name, url, notes) VALUES ($1, $2, $3)
+           ON CONFLICT (url) DO UPDATE SET notes = EXCLUDED.notes
+           RETURNING id`,
+          [SOURCE_NAME, SOURCE_URL, SOURCE_NOTES],
         );
-        let sourceId = held.rows[0]?.id;
-        if (!sourceId) {
-          const written = await client.query<{ id: string }>(
-            'INSERT INTO data_sources (name, notes) VALUES ($1, $2) RETURNING id',
-            [SOURCE_NAME, SOURCE_NOTES],
-          );
-          sourceId = written.rows[0]?.id;
-        }
+        const sourceId = source.rows[0]?.id;
         if (!sourceId) throw new Error('the parts fixture could not write its test-only source');
         await client.query(
           `INSERT INTO product_categories (code, name, source_id)

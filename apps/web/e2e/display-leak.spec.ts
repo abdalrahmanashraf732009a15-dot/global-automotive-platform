@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { Client } from 'pg';
 import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
 
 /**
  * The display record does not reach the page.
@@ -52,13 +52,10 @@ const RECORD_FIELDS = ['display_status', 'verified_by', 'verified_at', 'licence'
  */
 function displayedFiles(): string[] {
   const registry = JSON.parse(
-    readFileSync(fileURLToPath(new URL('../src/data/image-display.json', import.meta.url)), 'utf8'),
+    readFileSync(join(process.cwd(), 'src', 'data', 'image-display.json'), 'utf8'),
   ) as { assets?: { id: string; display_status?: string }[] };
   const map = JSON.parse(
-    readFileSync(
-      fileURLToPath(new URL('../src/data/car-image-assets.json', import.meta.url)),
-      'utf8',
-    ),
+    readFileSync(join(process.cwd(), 'src', 'data', 'car-image-assets.json'), 'utf8'),
   ) as { files?: Record<string, string> };
   const displayed = new Set(
     (registry.assets ?? [])

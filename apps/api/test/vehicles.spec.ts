@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, pool } from './helpers';
+import { createApp, pool, v1 } from './helpers';
 
 describe('vehicles', () => {
   let app: INestApplication;
@@ -15,7 +15,7 @@ describe('vehicles', () => {
     await db.end();
     await app.close();
   });
-  const get = (path: string) => request(app.getHttpServer()).get(path);
+  const get = (path: string) => request(app.getHttpServer()).get(v1(path));
 
   it('lists the 5 seeded vehicles with the effective content level', async () => {
     const res = await get('/vehicles').expect(200);
@@ -116,6 +116,10 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
       `SELECT vc.id vc, py.id py, t.id t, g.id g FROM vehicle_configurations vc JOIN trims t ON t.id=vc.trim_id
        JOIN production_years py ON py.id=t.production_year_id JOIN generations g ON g.id=py.generation_id
        JOIN vehicle_models m ON m.id=g.model_id WHERE m.slug='honda-civic-type-r'`,
+      /* This lookup is by slug alone, which 0046 made per-brand: it is safe here only
+         because the seeded catalogue has one Honda Civic Type R and no other brand's
+         model carries that slug. A fixture that adds one would make this pick a row at
+         random instead of failing. */
     );
     ({ vc: vcId, py: pyId, t: trimId, g: genId } = r.rows[0]);
     await db.query(`INSERT INTO users (id, email) VALUES ($1,'verifier@example.test')`, [
@@ -173,7 +177,11 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
   });
 
   const detail = async () =>
-    (await request(app.getHttpServer()).get(`/vehicles/${vcId}`).expect(200)).body;
+    (
+      await request(app.getHttpServer())
+        .get(v1(`/vehicles/${vcId}`))
+        .expect(200)
+    ).body;
 
   it('with an approved licensed image the level can be 2 and the image is served with its licence', async () => {
     await db.query('UPDATE vehicle_configurations SET content_level = 2 WHERE id = $1', [vcId]);
@@ -191,7 +199,7 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
     expect(d.imageAlt).toBe('Test photo');
     expect(d.imageIllustrative).toBe(false);
     expect(
-      (await request(app.getHttpServer()).get('/vehicles?minLevel=2').expect(200)).body.total,
+      (await request(app.getHttpServer()).get(v1('/vehicles?minLevel=2')).expect(200)).body.total,
     ).toBe(1);
   });
 
@@ -294,8 +302,10 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
       [ids.genB, row.model],
     );
     await db.query(
-      `INSERT INTO production_years (id, generation_id, market_id, model_year) VALUES ($1,$2,$3,2026)`,
-      [ids.pyB, ids.genB, row.market],
+      /* 0053: a production year states its own model, so a row can stand without a
+         generation. The fixture always has one; it states it too. */
+      `INSERT INTO production_years (id, generation_id, model_id, market_id, model_year) VALUES ($1,$2,$3,$4,2026)`,
+      [ids.pyB, ids.genB, row.model, row.market],
     );
     await db.query(
       `INSERT INTO trims (id, production_year_id, name, status) VALUES ($1,$2,'Test trim','published')`,
@@ -394,7 +404,11 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
   });
 
   const levelOf = async (id: string) =>
-    (await request(app.getHttpServer()).get(`/vehicles/${id}`).expect(200)).body;
+    (
+      await request(app.getHttpServer())
+        .get(v1(`/vehicles/${id}`))
+        .expect(200)
+    ).body;
 
   it('a model fitted to generation A raises generation A to its stored level', async () => {
     const a = await levelOf(vcA);

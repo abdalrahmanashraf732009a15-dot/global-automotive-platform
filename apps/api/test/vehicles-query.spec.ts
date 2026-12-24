@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, pool } from './helpers';
+import { createApp, pool, v1 } from './helpers';
 
 /**
  * The list contract itself: which query parameters narrow the catalogue, how paging
@@ -22,7 +22,7 @@ describe('GET /vehicles query contract', () => {
     await app.close();
   });
 
-  const get = (query = '') => request(app.getHttpServer()).get(`/vehicles${query}`);
+  const get = (query = '') => request(app.getHttpServer()).get(v1(`/vehicles${query}`));
 
   it('q matches the make, the model and the trim name, not just one of them', async () => {
     const byMake = (await get('?q=honda').expect(200)).body;
@@ -105,7 +105,9 @@ describe('GET /vehicles query contract', () => {
         ORDER BY vc.id LIMIT 1`,
     );
     expect(empty.rows).toHaveLength(1);
-    const res = await request(app.getHttpServer()).get(`/vehicles/${empty.rows[0].id}`).expect(200);
+    const res = await request(app.getHttpServer())
+      .get(v1(`/vehicles/${empty.rows[0].id}`))
+      .expect(200);
     expect(res.body.imageKey).toBeNull();
     expect(res.body.imageAlt).toBeNull();
     expect(res.body.imageIllustrative).toBe(false);
@@ -125,6 +127,104 @@ describe('GET /vehicles query contract', () => {
     // A name is not a slug: the route refuses it instead of guessing which car
     // "Civic" meant, the same way it refuses "Honda" for make.
     await get('?model=Civic').expect(400);
+  });
+
+  /* 0046: a model slug is unique inside its brand, so `?model=` alone can no longer
+     mean one car. The fixture is this test's own — two brands, one model name — and it
+     is deleted again, because the seeded catalogue is shared by every spec here. */
+  it('model alone returns both brands, and make narrows it to one', async () => {
+    const client = await db.connect();
+    const created = {
+      configs: [] as string[],
+      trims: [] as string[],
+      years: [] as string[],
+      generations: [] as string[],
+      models: [] as string[],
+      brands: [] as string[],
+      engines: [] as string[],
+      engineConfigs: [] as string[],
+    };
+    let manufacturerId = '';
+    try {
+      const one = async (sql: string, params: unknown[] = []) =>
+        (await client.query<{ id: string }>(sql, params)).rows[0].id;
+      manufacturerId = await one(
+        `INSERT INTO manufacturers (name, slug) VALUES ('Duster Fixture', 'duster-fixture') RETURNING id`,
+      );
+      const market = await one(`SELECT id FROM markets LIMIT 1`);
+      for (const brandName of ['Renault', 'Dacia']) {
+        const brandId = await one(
+          `INSERT INTO brands (manufacturer_id, name, slug) VALUES ($1, $2, $3) RETURNING id`,
+          [manufacturerId, brandName, `${brandName.toLowerCase()}-duster`],
+        );
+        created.brands.push(brandId);
+        const modelId = await one(
+          `INSERT INTO vehicle_models (brand_id, name, slug) VALUES ($1, 'Duster', 'duster') RETURNING id`,
+          [brandId],
+        );
+        created.models.push(modelId);
+        const genId = await one(
+          `INSERT INTO generations (model_id, code, start_year) VALUES ($1, 'D1', 2024) RETURNING id`,
+          [modelId],
+        );
+        created.generations.push(genId);
+        const yearId = await one(
+          /* 0053: a production year states its own model, so a row can stand without a
+             generation. The fixture always has one; it states it too. */
+          `INSERT INTO production_years (generation_id, model_id, market_id, model_year) VALUES ($1, $2, $3, 2024) RETURNING id`,
+          [genId, modelId, market],
+        );
+        created.years.push(yearId);
+        const trimId = await one(
+          `INSERT INTO trims (production_year_id, name) VALUES ($1, '1.0 TCe') RETURNING id`,
+          [yearId],
+        );
+        created.trims.push(trimId);
+        const engineId = await one(`INSERT INTO engines (engine_code) VALUES ($1) RETURNING id`, [
+          `DUSTER-${brandName.slice(0, 3).toUpperCase()}`,
+        ]);
+        created.engines.push(engineId);
+        const engineConfigId = await one(
+          `INSERT INTO engine_configurations (engine_id) VALUES ($1) RETURNING id`,
+          [engineId],
+        );
+        created.engineConfigs.push(engineConfigId);
+        /* The row borrows the transmission, drivetrain, content level and verification
+           status of an existing car, so it is as visible as the seeded catalogue. */
+        const configId = await one(
+          `INSERT INTO vehicle_configurations
+             (trim_id, engine_configuration_id, transmission_id, drivetrain_id, content_level, verification_status)
+           SELECT $1, $2, vc.transmission_id, vc.drivetrain_id, vc.content_level, vc.verification_status
+             FROM vehicle_configurations vc LIMIT 1
+           RETURNING id`,
+          [trimId, engineConfigId],
+        );
+        created.configs.push(configId);
+      }
+
+      const both = (await get('?model=duster&take=100').expect(200)).body;
+      expect(both.total).toBe(2);
+      expect(both.items.map((i: { make: string }) => i.make).sort()).toEqual(['Dacia', 'Renault']);
+
+      const narrowed = (await get('?make=dacia-duster&model=duster&take=100').expect(200)).body;
+      expect(narrowed.total).toBe(1);
+      expect(narrowed.items[0].make).toBe('Dacia');
+    } finally {
+      const del = async (sql: string, params: unknown[]) => client.query(sql, params);
+      for (const id of created.configs)
+        await del('DELETE FROM vehicle_configurations WHERE id = $1', [id]);
+      for (const id of created.trims) await del('DELETE FROM trims WHERE id = $1', [id]);
+      for (const id of created.years) await del('DELETE FROM production_years WHERE id = $1', [id]);
+      for (const id of created.generations)
+        await del('DELETE FROM generations WHERE id = $1', [id]);
+      for (const id of created.models) await del('DELETE FROM vehicle_models WHERE id = $1', [id]);
+      for (const id of created.brands) await del('DELETE FROM brands WHERE id = $1', [id]);
+      for (const id of created.engineConfigs)
+        await del('DELETE FROM engine_configurations WHERE id = $1', [id]);
+      for (const id of created.engines) await del('DELETE FROM engines WHERE id = $1', [id]);
+      if (manufacturerId) await del('DELETE FROM manufacturers WHERE id = $1', [manufacturerId]);
+      client.release();
+    }
   });
 
   it('fuel and transmission narrow on the value the record carries, in any case', async () => {
@@ -191,7 +291,9 @@ describe('GET /vehicles query contract', () => {
       expect(civicRow).not.toHaveProperty('priceCurrency');
       expect(civicRow).not.toHaveProperty('priceType');
 
-      const one = await request(app.getHttpServer()).get(`/vehicles/${id}`).expect(200);
+      const one = await request(app.getHttpServer())
+        .get(v1(`/vehicles/${id}`))
+        .expect(200);
       expect(one.body).not.toHaveProperty('priceAmount');
       expect(one.body).not.toHaveProperty('priceCurrency');
       expect(one.body).not.toHaveProperty('priceType');

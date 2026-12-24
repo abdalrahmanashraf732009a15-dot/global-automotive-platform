@@ -2,17 +2,26 @@ import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
 import CarsBrowser from '@/components/CarsBrowser';
-import { ApiTimeoutError, getAllVehicles } from '@/lib/catalog';
+import { ApiTimeoutError, getCatalogueFacets, queryVehicles } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { displayState } from '@/lib/image-display-db';
+import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import PageShell from '@/components/PageShell';
 import { StateBlock } from '@/components/StateBlock';
+import { facetsFromApi, type Facets } from '@/lib/facets';
+import {
+  apiQueryFor,
+  CATALOGUE_PAGE_SIZE,
+  EMPTY_CATALOGUE_FILTERS,
+  parseCatalogueFilters,
+  type CatalogueFilters,
+  type MakeResolution,
+} from '@/lib/catalogue-filters';
 
-export function generateStaticParams() {
-  return [{ locale: 'ar' }, { locale: 'en' }];
-}
-
-export const revalidate = 60;
+/* The page answers one page of a server-filtered list, so it reads the query
+   string on the server. That is what makes it a dynamic route: the URL is the
+   state, and a page number that only exists after hydration cannot be the state. */
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
   params,
@@ -31,42 +40,65 @@ export async function generateMetadata({
   };
 }
 
-// Static page (like the car detail page): async server pages get their
-// metadata streamed into <body>, which Lighthouse (and HTML-limited bots)
-// never see. The ?make= filter runs client-side in CarsBrowser, which also
-// makes it work on the static Netlify export where no server exists.
-//
-// No Suspense boundary here on purpose. useSearchParams suspends during
-// prerender, so wrapping the list in a boundary shipped the fallback as the
-// HTML and made React replace that whole subtree at hydration; the replacement
-// was charged to the largest-contentful paint of the first card heading
-// (observed 221 ms, simulated 3321 ms, docs/reports/PERFORMANCE-AUDIT.md).
-// CarsBrowser reads ?make= after mount instead, so the prerendered HTML is the
-// final DOM.
-export default async function Cars({ params }: { params: Promise<{ locale: string }> }) {
+const NO_FACETS: Facets = {
+  makes: [],
+  models: [],
+  years: [],
+  bodies: [],
+  fuels: [],
+  transmissions: [],
+};
+
+export default async function Cars({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations('cars');
   const states = await getTranslations('states');
   /* The API is the source of truth. When it cannot answer, the page says so; it
-     does not fall back to the shipped data file, because a page that quietly
-     reads a file while claiming to read the catalogue would hide an outage. */
-  /* The display state comes from the database, once per request: the cards ask
-     it whether a picture's record allows the picture on the page (order 027). */
+     does not fall back to a shipped file, and it does not filter a list here. */
   const display = await displayState();
   let items: ReturnType<typeof toCatalogueItem>[] = [];
+  let total = 0;
+  let facets: Facets = NO_FACETS;
+  let filters: CatalogueFilters = EMPTY_CATALOGUE_FILTERS;
+  let make: MakeResolution = { slug: '', asked: false, resolved: true };
   let unavailable = false;
-  /* A request that ran out of time is not the same as a catalogue with nothing
-     in it, and not the same as an API that refused: the page says which one
-     happened instead of one sentence for every failure. */
+  /* A request that ran out of time is not the same as a catalogue with nothing in
+     it, and not the same as an API that refused. */
   let timedOut = false;
   try {
-    items = (await getAllVehicles()).map((v) => toCatalogueItem(v, display));
+    facets = facetsFromApi(await getCatalogueFacets());
+    const parsed = parseCatalogueFilters(await searchParams, facets.makes);
+    filters = parsed.filters;
+    make = parsed.make;
+    /* A brand this catalogue cannot name is answered with no results. No request
+       is made without the filter, because that would widen the answer, and the
+       URL is left exactly as the visitor wrote it. */
+    if (!make.asked || make.resolved) {
+      const answer = await queryVehicles(apiQueryFor(filters));
+      items = answer.items.map((vehicle) => toCatalogueItem(vehicle, display));
+      total = answer.total;
+      /* A page past the end is recovered rather than reported as an empty
+         catalogue: the last page is rendered and the address bar keeps what the
+         visitor asked for. */
+      const pages = Math.max(1, Math.ceil(total / CATALOGUE_PAGE_SIZE));
+      if (!items.length && total > 0 && filters.page > pages) {
+        const last = await queryVehicles(apiQueryFor({ ...filters, page: pages }));
+        items = last.items.map((vehicle) => toCatalogueItem(vehicle, display));
+        total = last.total;
+        filters = { ...filters, page: pages };
+      }
+    }
   } catch (error) {
     unavailable = true;
     timedOut = error instanceof ApiTimeoutError;
   }
-  const makes = [...new Set(items.map((v) => v.make))].sort((a, b) => a.localeCompare(b));
   return (
     <PageShell>
       <nav className="crumb" aria-label={t('title')}>
@@ -89,7 +121,15 @@ export default async function Cars({ params }: { params: Promise<{ locale: strin
           }
         />
       ) : (
-        <CarsBrowser locale={locale} items={items} makes={makes} display={display} />
+        <CarsBrowser
+          locale={locale}
+          items={items}
+          total={total}
+          facets={facets}
+          filters={filters}
+          unresolvedMake={make.asked && !make.resolved}
+          displayed={isDisplayed(display, ASSET_CARS)}
+        />
       )}
     </PageShell>
   );

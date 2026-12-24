@@ -250,9 +250,27 @@ function routeTemplates(dir: string, prefix: string[] = []): string[][] {
   return routes;
 }
 
+/* The first published part, the way `resolveCarId` takes the first car. A base whose
+   API does not serve the parts routes yet answers 404 here, and the page is then
+   measured in the state a visitor meets instead of being dropped. */
+async function resolvePartSlug(api: string): Promise<string | null> {
+  try {
+    const response = await fetch(`${api}/api/v1/parts?take=1`);
+    if (!response.ok) return null;
+    const body = (await response.json()) as
+      { items?: { slug?: string }[] } | { slug?: string }[] | null;
+    if (!body) return null;
+    if (Array.isArray(body)) return body[0]?.slug ?? null;
+    return body.items?.[0]?.slug ?? null;
+  } catch {
+    return null;
+  }
+}
+
 async function resolveCarId(api: string): Promise<string | null> {
   try {
-    const response = await fetch(`${api}/vehicles?take=1`);
+    // WP63: the API's client routes live under /api/v1 (docs/api/versioning.md).
+    const response = await fetch(`${api}/api/v1/vehicles?take=1`);
     if (!response.ok) return null;
     const body = (await response.json()) as
       { items?: { id?: string }[] } | { id?: string }[] | null;
@@ -269,6 +287,8 @@ interface ResolvedPage {
   route: string;
   /** Why this page cannot be measured at all. Empty when it can. */
   reason: string;
+  /** How the page was reached when it is measured in a state worth naming. */
+  note?: string;
 }
 
 /* A dynamic segment needs a value from the running app. `cars/[id]` takes the first car
@@ -280,9 +300,11 @@ async function resolveRoute(
   locale: string,
   api: string,
   carId: string | null,
+  partSlug: string | null,
 ): Promise<ResolvedPage> {
   const route = segments.length ? segments.join('/') : '(home)';
   const resolved: string[] = [];
+  let note = '';
   for (let i = 0; i < segments.length; i += 1) {
     const segment = segments[i] as string;
     if (/^\[\[?\.\.\..+\]\]?$/.test(segment)) {
@@ -304,6 +326,18 @@ async function resolveRoute(
       resolved.push(carId);
       continue;
     }
+    if (segment === '[slug]' && segments[i - 1] === 'parts') {
+      /* The parts detail page. The first published part resolves it; when the API
+         publishes none — a base where the parts routes are not served yet — the page
+         is still measured, in the state a visitor actually meets, and the report says
+         which state that was. Dropping it would leave the page unaudited, and calling
+         it unresolved would report a page nobody looked at. */
+      resolved.push(partSlug ?? 'no-part-published');
+      if (!partSlug) {
+        note = `measured in its unavailable state: ${api} published no part to resolve ${segment} with`;
+      }
+      continue;
+    }
     return {
       path: `/${locale}/${segments.join('/')}`,
       route,
@@ -314,6 +348,7 @@ async function resolveRoute(
     path: `/${locale}${resolved.length ? `/${resolved.join('/')}` : ''}`,
     route,
     reason: '',
+    ...(note ? { note } : {}),
   };
 }
 
@@ -479,11 +514,15 @@ async function main(): Promise<void> {
   const locales = localeList(opts.only);
   const templates = routeTemplates(APP_DIR);
   const carId = await resolveCarId(opts.api);
+  const partSlug = await resolvePartSlug(opts.api);
 
   const planned: ResolvedPage[] = [];
   for (const locale of locales)
     for (const segments of templates)
-      planned.push(await resolveRoute(segments, locale, opts.api, carId));
+      planned.push(await resolveRoute(segments, locale, opts.api, carId, partSlug));
+
+  for (const target of planned)
+    if (target.note) process.stdout.write(`note: ${target.path} (${target.note})\n`);
 
   const report = emptyReport(opts, locales, templates.length);
   if (opts.resume && existsSync(opts.out)) {

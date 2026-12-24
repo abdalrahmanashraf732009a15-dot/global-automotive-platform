@@ -1,0 +1,156 @@
+/**
+ * The catalogue page's state, read from the URL and nowhere else.
+ *
+ * Run: node --test --experimental-strip-types apps/web/tests/catalogue-filters.test.ts
+ */
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import {
+  apiQueryFor,
+  catalogueHref,
+  cataloguePageHref,
+  hasActiveFilters,
+  MAX_CATALOGUE_PAGE,
+  GEARBOX_VISIBLE,
+  parseCatalogueFilters,
+  resolveMake,
+  visibleGearboxes,
+  toCatalogueParams,
+  withFilter,
+} from '../src/lib/catalogue-filters.ts';
+
+const brands = [
+  { slug: 'toyota', name: 'Toyota' },
+  { slug: 'bmw', name: 'BMW' },
+  { slug: 'alfa-romeo', name: 'Alfa Romeo' },
+  { slug: 'bmw-alpina', name: 'BMW' },
+];
+
+const parse = (raw: Record<string, string | string[]>) => parseCatalogueFilters(raw, brands);
+
+test('a literal slug wins even when another brand carries the same name', () => {
+  /* "bmw" names one brand exactly, so it is answered, although a second brand in
+     this catalogue is also called "BMW". */
+  assert.deepEqual(resolveMake('bmw', brands), { slug: 'bmw', asked: true, resolved: true });
+  assert.deepEqual(resolveMake('bmw-alpina', brands), {
+    slug: 'bmw-alpina',
+    asked: true,
+    resolved: true,
+  });
+  assert.deepEqual(resolveMake('toyota', brands), { slug: 'toyota', asked: true, resolved: true });
+});
+
+test('an old display name with no slug match resolves when exactly one brand carries it', () => {
+  /* The value is not a slug; one brand's name lowercases to it, and only one. */
+  assert.deepEqual(resolveMake('alfa romeo', brands), {
+    slug: 'alfa-romeo',
+    asked: true,
+    resolved: true,
+  });
+});
+
+test('several brands carrying the same name, and no slug match, are refused', () => {
+  /* Two brands are called "Alpha" and neither slug is the value, so the lowercased
+     name alone cannot say which one the visitor meant. */
+  const shared = [
+    { slug: 'alpha-one', name: 'Alpha' },
+    { slug: 'alpha-motors', name: 'Alpha' },
+  ];
+  assert.deepEqual(resolveMake('alpha', shared), { slug: '', asked: true, resolved: false });
+});
+
+test('a value that names no brand is refused, and an absent value asks nothing', () => {
+  assert.deepEqual(resolveMake('tesla', brands), { slug: '', asked: true, resolved: false });
+  assert.deepEqual(resolveMake('', brands), { slug: '', asked: false, resolved: true });
+});
+
+test('the hero body field is partial, and it joins the chips without widening an old link', () => {
+  const single = parse({ body: 'suv' });
+  assert.deepEqual(single.filters.bodyLike, ['suv']);
+
+  /* A repeated `body` keeps its first value: an old link cannot widen by accident. */
+  const repeated = parse({ body: ['suv', 'sedan'] });
+  assert.deepEqual(repeated.filters.bodyLike, ['suv']);
+
+  const both = parse({ body: 'suv', bodyLike: ['sedan', 'SUV'] });
+  assert.deepEqual(both.filters.bodyLike, ['suv', 'sedan']);
+});
+
+test('every multi-value key is trimmed, deduplicated and capped at fifty', () => {
+  const many = Array.from({ length: 60 }, (_, index) => `v${index}`);
+  const parsed = parse({ fuelAny: [' petrol ', 'Petrol', ...many] });
+  assert.equal(parsed.filters.fuelAny.length, 50);
+  assert.equal(parsed.filters.fuelAny[0], 'petrol');
+  assert.equal(parsed.filters.fuelAny[1], 'v0');
+});
+
+test('the page is clamped, and a change of filter returns to the first one', () => {
+  assert.equal(parse({ page: '0' }).filters.page, 1);
+  assert.equal(parse({ page: 'abc' }).filters.page, 1);
+  assert.equal(parse({ page: '99999' }).filters.page, MAX_CATALOGUE_PAGE);
+
+  const filters = { ...parse({ page: '4' }).filters };
+  assert.equal(withFilter(filters, { q: 'corolla' }).page, 1);
+  assert.equal(withFilter(filters, { minPower: 200 }).page, 1);
+});
+
+test('an unusable sort, category or year is dropped rather than guessed', () => {
+  const parsed = parse({ sort: 'price', category: 'spaceship', yearFrom: '18', yearTo: '2021' });
+  assert.equal(parsed.filters.sort, 'make');
+  assert.equal(parsed.filters.category, '');
+  assert.equal(parsed.filters.yearFrom, '');
+  assert.equal(parsed.filters.yearTo, '2021');
+});
+
+test('the URL carries the filters, the order and the page, and omits the defaults', () => {
+  const filters = parse({ q: 'corolla', bodyLike: ['suv', 'sedan'], page: '2' }).filters;
+  const params = toCatalogueParams(filters);
+  assert.deepEqual(params.getAll('bodyLike'), ['suv', 'sedan']);
+  assert.equal(params.get('page'), '2');
+  assert.equal(cataloguePageHref('en', filters, 3).endsWith('page=3'), true);
+
+  const plain = parse({}).filters;
+  assert.equal(catalogueHref('ar', plain), '/ar/cars');
+  assert.equal(hasActiveFilters(plain), false);
+});
+
+test('the request asks for one page, with the stable order the catalogue page needs', () => {
+  const filters = parse({ bodyLike: ['suv'], page: '3' }).filters;
+  const query = apiQueryFor(filters);
+  assert.equal(query.take, 6);
+  assert.equal(query.skip, 12);
+  assert.equal(query.stableOrder, true);
+  assert.deepEqual(query.bodyLike, ['suv']);
+  assert.equal('q' in query, false);
+  assert.equal('make' in query, false);
+});
+
+test('the gearbox rail shows four, keeps a chosen value visible, and never repeats one', () => {
+  const all = ['Automatic', 'CVT', 'Dual-clutch', 'Manual', 'Manual (6-speed)', 'Single-speed'];
+
+  assert.deepEqual(visibleGearboxes(all, [], false), all.slice(0, GEARBOX_VISIBLE));
+  /* A choice outside the first four stays on screen while the list is collapsed. */
+  assert.deepEqual(visibleGearboxes(all, ['Manual (6-speed)'], false), [
+    'Automatic',
+    'CVT',
+    'Dual-clutch',
+    'Manual',
+    'Manual (6-speed)',
+  ]);
+  /* A choice inside the first four is not repeated. */
+  assert.deepEqual(visibleGearboxes(all, ['CVT'], false), all.slice(0, GEARBOX_VISIBLE));
+  /* Expanding shows every value at once, in the facets' own order. */
+  assert.deepEqual(visibleGearboxes(all, ['CVT'], true), all);
+  /* A short list is shown whole, collapsed or not. */
+  assert.deepEqual(visibleGearboxes(all.slice(0, 2), [], false), all.slice(0, 2));
+});
+
+test('choosing a gearbox keeps every other filter and returns to the first page', () => {
+  const filters = parse({ bodyLike: ['suv'], fuelAny: ['petrol'], page: '3' }).filters;
+  const next = withFilter(filters, { transmissionAny: ['Manual'] });
+  const params = toCatalogueParams(next);
+  assert.deepEqual(params.getAll('bodyLike'), ['suv']);
+  assert.deepEqual(params.getAll('fuelAny'), ['petrol']);
+  assert.deepEqual(params.getAll('transmissionAny'), ['Manual']);
+  assert.equal(params.get('page'), null);
+});

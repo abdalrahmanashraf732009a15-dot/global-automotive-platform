@@ -1,5 +1,6 @@
 import type { VehicleSummary } from '@/lib/api';
 import { carPhoto, type CarPhotoInfo } from '@/lib/car-photos';
+import type { PhotoSlot } from '@/components/VehiclePhoto';
 import type { DisplayState } from '@/lib/image-display';
 
 /** A catalogue row as the cards print it: one shape for the catalogue grid, the
@@ -23,7 +24,7 @@ export type CatalogueItem = {
   fuelType?: string | null;
   transmission?: string | null;
   image?: string | null;
-  photo?: CarPhotoInfo | null;
+  photo?: PhotoSlot | null;
   powerHp: number | null;
   torqueNm: number | null;
   displacementCc: number | null;

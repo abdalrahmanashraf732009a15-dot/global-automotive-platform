@@ -32,7 +32,6 @@ export const MAX_CATALOGUE_PAGE = 10_000;
 export const MAX_VALUES_PER_KEY = 50;
 
 const MAX_QUERY = 64;
-const SLUG = /^[a-z0-9-]{1,64}$/;
 const YEAR = /^(19|20)\d{2}$/;
 
 export const CATALOGUE_CATEGORIES = [

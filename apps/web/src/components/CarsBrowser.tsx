@@ -15,10 +15,12 @@ import {
   cataloguePageHref,
   CATALOGUE_PAGE_SIZE,
   hasActiveFilters,
+  GEARBOX_VISIBLE,
   LABEL_FOR_SORT,
   pageWindow,
   SORT_FOR_LABEL,
   toCatalogueParams,
+  visibleGearboxes,
   withFilter,
   type CatalogueFilters,
   type CatalogueSortLabel,
@@ -76,6 +78,7 @@ export function CarsBrowser({
   const [makesOpen, setMakesOpen] = useState(false);
   const [brandQ, setBrandQ] = useState('');
   const [power, setPower] = useState(filters.minPower);
+  const [gearsOpen, setGearsOpen] = useState(false);
 
   const pages = Math.max(1, Math.ceil(total / CATALOGUE_PAGE_SIZE));
   const current = Math.min(filters.page, pages);
@@ -94,6 +97,7 @@ export function CarsBrowser({
     [facets.makes],
   );
   const years = useMemo(() => [...facets.years].sort((a, b) => b - a), [facets.years]);
+  const gearboxes = visibleGearboxes(facets.transmissions, filters.transmissionAny, gearsOpen);
   const shownMakes = (makesOpen ? makes : makes.slice(0, 6)).filter((make) =>
     make.name.toLowerCase().includes(brandQ.trim().toLowerCase()),
   );
@@ -272,7 +276,7 @@ export function CarsBrowser({
           <div className="cat-group">
             <h3>{t('transTitle')}</h3>
             <ul className="cat-check2">
-              {facets.transmissions.map((gear) => (
+              {gearboxes.map((gear) => (
                 <li key={gear}>
                   <Link
                     className={filters.transmissionAny.includes(gear) ? 'on' : ''}
@@ -289,6 +293,11 @@ export function CarsBrowser({
                 </li>
               ))}
             </ul>
+            {facets.transmissions.length > GEARBOX_VISIBLE ? (
+              <button type="button" className="cat-more" onClick={() => setGearsOpen((v) => !v)}>
+                {gearsOpen ? ui('showLess') : ui('showMore')}
+              </button>
+            ) : null}
           </div>
 
           <div className="cat-group">

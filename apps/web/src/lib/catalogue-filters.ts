@@ -35,7 +35,14 @@ const MAX_QUERY = 64;
 const SLUG = /^[a-z0-9-]{1,64}$/;
 const YEAR = /^(19|20)\d{2}$/;
 
-export const CATALOGUE_CATEGORIES = ['suv', 'sports', 'luxury', 'electric', 'sporty', 'hybrid'] as const;
+export const CATALOGUE_CATEGORIES = [
+  'suv',
+  'sports',
+  'luxury',
+  'electric',
+  'sporty',
+  'hybrid',
+] as const;
 export type CatalogueCategory = (typeof CATALOGUE_CATEGORIES)[number];
 
 export const CATALOGUE_SORTS = ['make', 'power-desc', 'year-desc', 'year-asc'] as const;
@@ -194,6 +201,24 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
     },
     make,
   };
+}
+
+/** How many gearbox values the rail shows before it is expanded. */
+export const GEARBOX_VISIBLE = 4;
+
+/** The gearbox values the rail shows.
+ *
+ * The facets answer is the whole list, in the order the records give it: it is
+ * never sorted, grouped or trimmed here. What this decides is what is *shown*:
+ * the first four, plus any value the visitor has already chosen, so a choice can
+ * never disappear behind a collapsed list. Expanding shows every value at once.
+ * No value appears twice, and the order is always the facets' own.
+ */
+export function visibleGearboxes(all: string[], selected: string[], open: boolean): string[] {
+  if (open || all.length <= GEARBOX_VISIBLE) return all;
+  const head = all.slice(0, GEARBOX_VISIBLE);
+  const chosen = all.filter((value) => selected.includes(value) && !head.includes(value));
+  return [...head, ...chosen];
 }
 
 /** The query string for these filters. Defaults are left out, so two links to the

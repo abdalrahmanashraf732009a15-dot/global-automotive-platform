@@ -11,8 +11,10 @@ import {
   cataloguePageHref,
   hasActiveFilters,
   MAX_CATALOGUE_PAGE,
+  GEARBOX_VISIBLE,
   parseCatalogueFilters,
   resolveMake,
+  visibleGearboxes,
   toCatalogueParams,
   withFilter,
 } from '../src/lib/catalogue-filters.ts';
@@ -100,4 +102,34 @@ test('the request asks for one page, with the stable order the catalogue page ne
   assert.deepEqual(query.bodyLike, ['suv']);
   assert.equal('q' in query, false);
   assert.equal('make' in query, false);
+});
+
+test('the gearbox rail shows four, keeps a chosen value visible, and never repeats one', () => {
+  const all = ['Automatic', 'CVT', 'Dual-clutch', 'Manual', 'Manual (6-speed)', 'Single-speed'];
+
+  assert.deepEqual(visibleGearboxes(all, [], false), all.slice(0, GEARBOX_VISIBLE));
+  /* A choice outside the first four stays on screen while the list is collapsed. */
+  assert.deepEqual(visibleGearboxes(all, ['Manual (6-speed)'], false), [
+    'Automatic',
+    'CVT',
+    'Dual-clutch',
+    'Manual',
+    'Manual (6-speed)',
+  ]);
+  /* A choice inside the first four is not repeated. */
+  assert.deepEqual(visibleGearboxes(all, ['CVT'], false), all.slice(0, GEARBOX_VISIBLE));
+  /* Expanding shows every value at once, in the facets' own order. */
+  assert.deepEqual(visibleGearboxes(all, ['CVT'], true), all);
+  /* A short list is shown whole, collapsed or not. */
+  assert.deepEqual(visibleGearboxes(all.slice(0, 2), [], false), all.slice(0, 2));
+});
+
+test('choosing a gearbox keeps every other filter and returns to the first page', () => {
+  const filters = parse({ bodyLike: ['suv'], fuelAny: ['petrol'], page: '3' }).filters;
+  const next = withFilter(filters, { transmissionAny: ['Manual'] });
+  const params = toCatalogueParams(next);
+  assert.deepEqual(params.getAll('bodyLike'), ['suv']);
+  assert.deepEqual(params.getAll('fuelAny'), ['petrol']);
+  assert.deepEqual(params.getAll('transmissionAny'), ['Manual']);
+  assert.equal(params.get('page'), null);
 });

@@ -41,11 +41,7 @@ export async function applyBmwFixture(db: Pool): Promise<BmwFixture> {
     modelSlug: model.rows[0].slug,
   };
 
-  await db.query('UPDATE brands SET name = $2, slug = $3 WHERE id = $1', [
-    brandId,
-    'BMW',
-    'bmw',
-  ]);
+  await db.query('UPDATE brands SET name = $2, slug = $3 WHERE id = $1', [brandId, 'BMW', 'bmw']);
   await db.query('UPDATE vehicle_models SET name = $2, slug = $3 WHERE brand_id = $1', [
     brandId,
     'BMW 3 Series',

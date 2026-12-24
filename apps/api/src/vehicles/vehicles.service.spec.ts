@@ -26,20 +26,34 @@ const listSql = async (dto: Partial<ListVehiclesDto>): Promise<Captured> => {
 };
 
 describe('VehiclesService — the catalogue parameters in SQL', () => {
-  it('keeps the shared catalogue order untouched when no stable order is asked for', async () => {
+  /* Regression lock, and nothing more: the shared order expression is what this route
+     already answers, and it stays exactly that unless a caller asks for the stable order.
+     This does not compare this build against main, does not prove the two run the same
+     statement, and makes no claim about how a tie is ordered. */
+  it('leaves the order expression untouched when stableOrder is absent', async () => {
     const { sql } = await listSql({ sort: 'make', take: 6, skip: 0 });
     expect(sql).toContain(
       'row_number() OVER (ORDER BY b.name, vm.name, py.model_year DESC, t.name) AS rn',
     );
-    expect(sql).not.toContain(', vc.id) AS rn');
+    expect(sql).toContain('ORDER BY b.name, vm.name, py.model_year DESC, t.name');
+    expect(sql).not.toContain(', vc.id');
   });
 
-  it('appends a unique column only when the caller asks for it', async () => {
+  it('answers the same statement when stableOrder is false', async () => {
+    const absent = await listSql({ sort: 'make', take: 6, skip: 0 });
+    const explicit = await listSql({ sort: 'make', take: 6, skip: 0, stableOrder: false });
+    expect(explicit.sql).toBe(absent.sql);
+    expect(explicit.params).toEqual(absent.params);
+    expect(explicit.sql).not.toContain(', vc.id');
+  });
+
+  it('adds vc.id once at the end of each order expression when stableOrder is true', async () => {
     const { sql } = await listSql({ sort: 'make', take: 6, skip: 0, stableOrder: true });
     expect(sql).toContain(
       'row_number() OVER (ORDER BY b.name, vm.name, py.model_year DESC, t.name, vc.id) AS rn',
     );
     expect(sql).toContain('ORDER BY b.name, vm.name, py.model_year DESC, t.name, vc.id');
+    expect((sql.match(/, vc\.id/g) ?? []).length).toBe(2);
   });
 
   it('matches a body style as a substring and escapes the wildcards in a value', async () => {
@@ -51,8 +65,13 @@ describe('VehiclesService — the catalogue parameters in SQL', () => {
   });
 
   it('drops empty values instead of matching everything', async () => {
-    const { sql } = await listSql({ bodyLike: ['', '   '] });
-    expect(sql).not.toContain('vm.body_style');
+    const { sql, params } = await listSql({ bodyLike: ['', '   '] });
+    /* The projection always carries vm.body_style, so the check is on the predicate the
+       filter builds and on the placeholders: an empty value adds no comparison at all. */
+    expect(sql).not.toContain('lower(vm.body_style) =');
+    expect(sql).not.toContain('lower(vm.body_style) LIKE');
+    expect(sql).toContain('LIMIT $1 OFFSET $2');
+    expect(params).toEqual([20, 0]);
   });
 
   it('matches several exact fuel and transmission values in one comparison', async () => {
@@ -88,6 +107,6 @@ describe('VehiclesService — the catalogue parameters in SQL', () => {
     expect(sql).toContain('lower(vm.body_style) = $1');
     expect(sql).toContain('lower(e.fuel_type) = $2');
     expect(sql).toContain('lower(tr.type) = $3');
-    expect(params).toEqual(['suv', 'petrol', 'manual']);
+    expect(params).toEqual(['suv', 'petrol', 'manual', 20, 0]);
   });
 });

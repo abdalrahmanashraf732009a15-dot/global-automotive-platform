@@ -9,7 +9,7 @@
  * Run: node apps/web/scripts/catalogue-capture.mjs (from apps/web, with the local
  * API and web running).
  */
-import { chromium } from 'playwright';
+import { chromium } from '@playwright/test';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 
@@ -72,7 +72,8 @@ async function render(locale) {
     const response = await page.goto(`${BASE}/${locale}/cars`, { waitUntil: 'networkidle' });
     durations.push(Date.now() - started);
     counts.push(apiRequests);
-    if (!response || response.status() !== 200) note(`${locale} cars answered ${response?.status()}`);
+    if (!response || response.status() !== 200)
+      note(`${locale} cars answered ${response?.status()}`);
   }
   return {
     samples: SAMPLES,
@@ -86,7 +87,9 @@ async function ids(query, locale = 'en') {
   await page.goto(`${BASE}/${locale}/cars?${query}`, { waitUntil: 'networkidle' });
   return page
     .locator('ul.vehgrid > li.vehcard h2 a')
-    .evaluateAll((links) => links.map((link) => (link.getAttribute('href') ?? '').split('/').pop()));
+    .evaluateAll((links) =>
+      links.map((link) => (link.getAttribute('href') ?? '').split('/').pop()),
+    );
 }
 
 async function shoot(name, pathname) {
@@ -111,8 +114,15 @@ const exact = [];
 for (const item of cases) {
   const fromApi = await apiIds(item.query);
   const onPage = await ids(item.query);
-  const same = fromApi.ids.length === onPage.length && fromApi.ids.every((id, i) => id === onPage[i]);
-  exact.push({ case: item.name, api: fromApi.ids, page: onPage, identical: same, total: fromApi.total });
+  const same =
+    fromApi.ids.length === onPage.length && fromApi.ids.every((id, i) => id === onPage[i]);
+  exact.push({
+    case: item.name,
+    api: fromApi.ids,
+    page: onPage,
+    identical: same,
+    total: fromApi.total,
+  });
   if (!same) note(`the rendered ids for "${item.name}" are not the ids the API returned`);
 }
 

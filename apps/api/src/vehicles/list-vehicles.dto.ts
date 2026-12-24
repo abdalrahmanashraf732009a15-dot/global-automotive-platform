@@ -309,8 +309,7 @@ export class ListVehiclesDto {
    *  deterministic. The catalogue page always sends it; /search and every older
    *  caller never do, and the shared order map is not touched. */
   @ApiPropertyOptional({
-    description:
-      'Append a unique column to the catalogue order. Sent by the catalogue page only.',
+    description: 'Append a unique column to the catalogue order. Sent by the catalogue page only.',
     default: false,
   })
   @IsOptional()

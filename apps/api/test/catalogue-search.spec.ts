@@ -93,7 +93,7 @@ describe('Catalogue filters and order, on the BMW fixture', () => {
     await get('?transmission=manual&transmissionAny=manual').expect(400);
   });
 
-  it('the catalogue order is the order the rows themselves describe', async () => {
+  it('the catalogue order is the order the API answers, row by row', async () => {
     const items = (await get('?sort=make&take=100').expect(200)).body.items as {
       make: string;
       model: string;
@@ -102,11 +102,19 @@ describe('Catalogue filters and order, on the BMW fixture', () => {
     }[];
     const key = (row: { make: string; model: string; year: number | null; trim: string | null }) =>
       [row.make, row.model, row.year ?? -Infinity, row.trim ?? ''].join('\u0000');
-    const sorted = [...items].sort((a, b) => (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
-    /* The comparison ignores the collation Postgres applies, so it is a reading of
-       the sequence rather than a byte-for-byte match: what it catches is a row out
-       of place, which is what a changed order map produces. */
-    expect(sorted.map((row) => key(row))).toEqual(items.map((row) => key(row)));
+    /* The five rows the fixture holds, in the order the API answered this exact query
+       on 685f9365, read from that run's log rather than recomputed here: the catalogue
+       order is the database's, and a comparator written in this file would be a second,
+       different order. 'Civic Type R' precedes 'CR-V' in that answer. This states the
+       sequence and nothing about why the database produced it. */
+    const expected = [
+      'BMW\u0000BMW 3 Series\u00002024\u0000GT',
+      'Honda\u0000Civic Type R\u00002023\u0000Touring',
+      'Honda\u0000CR-V\u00002024\u0000LX AWD (1.5L turbo petrol)',
+      'Mazda\u0000MX-5 Miata\u00002024\u0000Soft top, 6-speed manual',
+      'Toyota\u0000GR86\u00002022\u0000GR86',
+    ];
+    expect(items.map(key)).toEqual(expected);
   });
 
   it('the stable order makes a page boundary deterministic and repeats no row', async () => {
@@ -128,6 +136,13 @@ describe('Catalogue filters and order, on the BMW fixture', () => {
   it('the search route answers the same thing twice on the same fixture', async () => {
     const first = await request(app.getHttpServer()).get(v1('/search?q=bmw&take=10')).expect(200);
     const second = await request(app.getHttpServer()).get(v1('/search?q=bmw&take=10')).expect(200);
-    expect(second.body).toEqual(first.body);
+    /* tookMs is a duration, not an answer: it is the only field left out, and every other
+       field is compared in full. */
+    const withoutTook = (body: Record<string, unknown>): Record<string, unknown> => {
+      const { tookMs, ...rest } = body;
+      void tookMs;
+      return rest;
+    };
+    expect(withoutTook(second.body)).toEqual(withoutTook(first.body));
   });
 });

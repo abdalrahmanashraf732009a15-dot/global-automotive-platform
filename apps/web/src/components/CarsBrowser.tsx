@@ -85,8 +85,13 @@ export function CarsBrowser({
 
   /* The badge counts every filter the URL carries, not a subset of them. */
   const activeFilters =
-    [filters.q, filters.make, ...filters.bodyLike, ...filters.fuelAny, ...filters.transmissionAny]
-      .filter(Boolean).length +
+    [
+      filters.q,
+      filters.make,
+      ...filters.bodyLike,
+      ...filters.fuelAny,
+      ...filters.transmissionAny,
+    ].filter(Boolean).length +
     (filters.category ? 1 : 0) +
     (filters.yearFrom ? 1 : 0) +
     (filters.yearTo ? 1 : 0) +

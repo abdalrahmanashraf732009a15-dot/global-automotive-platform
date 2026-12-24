@@ -189,9 +189,7 @@ export function parseCatalogueFilters(raw: Raw, brands: BrandOption[]): ParsedCa
         ? (sortValue as CatalogueSort)
         : 'make',
       page:
-        Number.isFinite(pageValue) && pageValue >= 1
-          ? Math.min(pageValue, MAX_CATALOGUE_PAGE)
-          : 1,
+        Number.isFinite(pageValue) && pageValue >= 1 ? Math.min(pageValue, MAX_CATALOGUE_PAGE) : 1,
     },
     make,
   };
@@ -240,11 +238,7 @@ export function catalogueHref(locale: string, filters: CatalogueFilters): string
 }
 
 /** The same state on another page. */
-export function cataloguePageHref(
-  locale: string,
-  filters: CatalogueFilters,
-  page: number,
-): string {
+export function cataloguePageHref(locale: string, filters: CatalogueFilters, page: number): string {
   return catalogueHref(locale, { ...filters, page });
 }
 

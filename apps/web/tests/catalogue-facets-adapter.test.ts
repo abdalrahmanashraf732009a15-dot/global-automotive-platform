@@ -37,7 +37,12 @@ test('the years keep the order they arrived in and drop a value that is not a nu
 
 test('an empty slug is dropped and the rest of the brand is kept', () => {
   const facets = facetsFromApi(
-    answer({ makes: [{ slug: '', name: 'Nameless' }, { slug: 'bmw', name: 'BMW' }] }),
+    answer({
+      makes: [
+        { slug: '', name: 'Nameless' },
+        { slug: 'bmw', name: 'BMW' },
+      ],
+    }),
   );
   assert.deepEqual(facets.makes, [{ slug: 'bmw', name: 'BMW' }]);
 });

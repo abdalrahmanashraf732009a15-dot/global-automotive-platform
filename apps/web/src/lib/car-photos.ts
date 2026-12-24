@@ -40,6 +40,11 @@ export type CarPhotoInfo = {
   height: number;
   /** Empty on purpose: the caller passes the localised description as `alt`. */
   alt: string;
+  /** A catalogue photograph carries no credit line of its own: its licence and
+   *  its author live in the registry record, and the slot draws the credit only
+   *  for the licensed photographs that need one. Null keeps this type assignable
+   *  to the slot's `PhotoSlot`. */
+  credit: null;
 };
 
 /** The catalogue photographs are one asset record: `ASSET_CARS` (order 027). */

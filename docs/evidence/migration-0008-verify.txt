@@ -1,0 +1,6 @@
+applied 7 migrations (0001..0007)
+applied 0008_car_row_uniqueness.sql
+two different trims sharing a spec block: allowed (two trims share one spec block)
+the same car row twice: refused (duplicate key value violates unique constraint "uq_vehicle_config")
+down migration applied
+schema identical to the pre-0008 shape: YES

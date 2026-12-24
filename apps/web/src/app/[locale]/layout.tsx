@@ -1,59 +1,109 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getMessages, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
+import { pickClientMessages } from '@/i18n/client-messages';
 import { routing } from '@/i18n/routing';
+import { FEATURES } from '@/lib/features';
 import '@gap/ui/src/tokens.css';
 import '../globals.css';
+import { BrandMark } from '@/components/BrandMark';
 import { MobileMenu } from '@/components/MobileMenu';
 import { NavLinks } from '@/components/NavLinks';
+import { OfflineNotice } from '@/components/OfflineNotice';
+import { ServiceWorkerRegister } from '@/components/ServiceWorkerRegister';
+import { SiteFooter } from '@/components/SiteFooter';
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+/* The identity is VISION in every place a name is published: the browser tab,
+ * the metadata, the Open Graph card and the social preview. The old names
+ * (YOURCAR / WERKS) are gone from the title, the description, the site name and
+ * the template, so a shared link cannot carry the previous brand. */
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'brand' as never }).catch(() => null);
-  void t;
   const m = (await import(`../../../messages/${locale}.json`)).default as {
     brand: string;
     home: { lead: string };
+    meta: { description: string };
   };
+  const site = process.env.SITE_URL ?? 'http://localhost:3000';
   return {
-    metadataBase: new URL(process.env.SITE_URL ?? 'http://localhost:3000'),
+    metadataBase: new URL(site),
     title: { default: m.brand, template: `%s | ${m.brand}` },
-    description: m.home.lead,
-    alternates: { languages: { ar: '/ar', en: '/en' } },
+    description: m.meta.description,
+    applicationName: m.brand,
+    /* WP38: the installable app. The manifest is a static file in public/ so a
+     * reviewer reads exactly what the browser reads; the icons are the brand
+     * mark rasterised at the sizes the manifest claims. The apple-touch icon is
+     * separate because iOS ignores the manifest icons on the home screen. */
+    manifest: '/manifest.json',
+    icons: {
+      icon: [{ url: '/icon.svg', type: 'image/svg+xml' }],
+      shortcut: [{ url: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' }],
+      apple: [{ url: '/icons/apple-touch-icon-180.png', sizes: '180x180', type: 'image/png' }],
+    },
+    alternates: {
+      canonical: `/${locale}`,
+      languages: { ar: '/ar', en: '/en' },
+    },
+    openGraph: {
+      type: 'website',
+      siteName: m.brand,
+      title: m.brand,
+      description: m.meta.description,
+      locale: locale === 'ar' ? 'ar_EG' : 'en_US',
+      alternateLocale: locale === 'ar' ? 'en_US' : 'ar_EG',
+      url: `/${locale}`,
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: m.brand,
+      description: m.meta.description,
+    },
   };
 }
 
-type WerksMessages = {
+/* The address bar colour an installed app draws, and the same value the
+ * manifest carries: Lighthouse's "address bar matches brand colours" reads both
+ * and they must agree, so the pair is written once here and once in
+ * public/manifest.json (scripts/pwa.test.mjs checks they still match). */
+export const viewport: Viewport = {
+  themeColor: '#ffffff',
+};
+
+type Messages = {
   brand: string;
-  nav: { home: string; cars: string; studio: string; language: string };
-  footer: { note: string };
+  ui: { accountsClosed: string };
+  nav: { label: string; home: string; cars: string; studio: string; language: string };
   werks: {
-    brand: string;
-    brandName: string;
     skip: string;
     nav: {
       label: string;
       home: string;
-      catalog: string;
-      studio: string;
-      mods: string;
+      explore: string;
+      compare: string;
       garage: string;
+      customization: string;
+      workshops: string;
+      dealers: string;
+      community: string;
+      login: string;
+      signup: string;
+      search: string;
       menu: string;
     };
     langShort: string;
     langLabel: string;
-    footer: { truth: string; sources: string; real: string; credits: string; rights: string };
   };
+  states: { offline: string };
 };
 
 export default async function LocaleLayout({
@@ -67,22 +117,57 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as never)) notFound();
   setRequestLocale(locale);
   const messages = await getMessages();
-  const clientMessages = {
-    cars: (messages as Record<string, unknown>).cars,
-    admin: (messages as Record<string, unknown>).admin,
-  };
-  const m = messages as unknown as WerksMessages;
+  /* Only the namespaces a client component actually reads are handed to the
+     browser (see i18n/client-messages.ts for the list and for why it is a list a
+     test can read). The rest of `pages` stays on the server: those pages take their
+     strings from getTranslations. */
+  const clientMessages = pickClientMessages(messages as Record<string, unknown>);
+  const m = messages as unknown as Messages;
   const w = m.werks;
   const other = locale === 'ar' ? 'en' : 'ar';
   const otherDir = other === 'ar' ? 'rtl' : 'ltr';
+  /* Only the sections that are complete enough to open. The garage and compare
+     are deferred and the studio is experimental, so none of the three sits in
+     the bar; every item here leads to a route that exists and says something
+     true (owner decisions, 2026-12-10: garage and compare deferred, studio out
+     of the main navigation). The routes themselves stay reachable by URL.
+
+     The dealer directory is dropped here as well while FEATURES.DEALERS is off
+     (order 060 WP57): the page answers 404, so a bar link to it would be a dead
+     end. The route and its components stay in the build. */
+  const navItems = [
+    { href: `/${locale}`, label: w.nav.home, exact: true },
+    { href: `/${locale}/cars`, label: w.nav.explore },
+    { href: `/${locale}/workshops`, label: w.nav.workshops },
+    ...(FEATURES.DEALERS ? [{ href: `/${locale}/dealers`, label: w.nav.dealers }] : []),
+    { href: `/${locale}/community`, label: w.nav.community },
+  ];
   return (
     <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
       <body>
-        {/* Only the namespaces a client component actually reads are handed to the
-            browser. The pages themselves are server components: they take their
-            strings from getTranslations on the server, so shipping the whole
-            message file (13 kB of Arabic, including the long werks arrays) was
-            payload the client never used and had to parse before it could hydrate. */}
+        {/* The Arabic face, declared only on the pages that draw Arabic. It used to
+            sit in the global stylesheet, where an English page still fetched its
+            140 kB for one word in the language switcher. React moves this style
+            into the document head, so it is in place before the first paint. */}
+        {locale === 'ar' ? (
+          <style precedence="font-arabic">
+            {`@font-face{font-family:'Noto Kufi Arabic';src:url('/fonts/NotoKufiArabic.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:swap;}
+/* The face that stands in for Noto Kufi Arabic while the 140 kB file loads, with
+   the same box. Noto Kufi's own vertical metrics are ascent 1282, descent -615
+   and line gap 0 at unitsPerEm 1000, so one line of it is 1.897 em tall; the
+   system sans it used to fall back to is about 1.15 em, and the swap grew every
+   line box on the Arabic car page at once (Lighthouse: one shift of 0.191 on
+   div.car-body, 5 of 5 readings). The substitute is a real file, not a local()
+   name: Chrome on Linux does not resolve those names, so a local()-only face
+   never applied and the text was drawn in the browser's own sans-serif. Cairo is
+   already self-hosted and licensed here, and its average Arabic advance (0.6734
+   em) is within 2.3% of Noto Kufi's (0.6891 em), so size-adjust carries the
+   difference; the overrides make it occupy exactly the box the real face will
+   occupy. It is listed right after Noto Kufi in the Arabic stacks in tokens.css
+   and globals.css, and it is never shown once the real font has arrived. */}
+@font-face{font-family:'Noto Kufi Arabic Fallback';src:url('/fonts/Cairo.woff2') format('woff2');font-weight:400 700;font-style:normal;size-adjust:102.3%;ascent-override:128.2%;descent-override:61.5%;line-gap-override:0%;font-display:swap;}`}
+          </style>
+        ) : null}
         <NextIntlClientProvider messages={clientMessages}>
           <a className="skip" href="#content">
             {w.skip}
@@ -90,45 +175,62 @@ export default async function LocaleLayout({
           <header className="top">
             <div className="wrap inner">
               <Link prefetch={false} className="brand" href={`/${locale}`}>
-                {/* The identity mark: a car outline over the wordmark, drawn
-                    inline so it inherits currentColor and needs no image
-                    request. Decorative: the name is in the text beside it. */}
-                <svg viewBox="0 0 46 19" aria-hidden="true" focusable="false">
-                  <path
-                    d="M2.4 15.2c0-1.6 1.2-2.3 3.2-2.6l5-.7c2.8-3.7 6.4-5.6 10.4-5.6 4.2 0 7.6 1.8 10 4.8l7.4 1.3c3.2.5 5.2 1.2 5.2 3"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M13.2 11.6c2.4-3 5.2-4.2 8-4.2 3 0 5.6 1.2 7.8 3.8"
-                    fill="none"
-                    stroke="var(--yc-white)"
-                    strokeWidth="1.1"
-                    strokeLinecap="round"
-                    opacity="0.75"
-                  />
-                </svg>
-                <span className="brand-word">
-                  <span className="brand-word-1">YOUR</span>CAR
+                {/* Order 068 §15: the lockup is the VISION mark and nothing else. The
+                    tagline element is gone rather than restyled: with the base's own
+                    'VISION' text it printed the site name twice, and with the platform name
+                    it broke the order. The footer carries no tagline either. */}
+                <span className="brand-lock">
+                  <BrandMark />
                 </span>
-                <span className="sr-only"> — {w.brandName}</span>
+                <span className="sr-only"> — {m.brand}</span>
               </Link>
-              {/* The four section links plus the home link. NavLinks only adds the
-                  aria-current marker; the links themselves are server-rendered. */}
-              <NavLinks
-                brandLabel={w.nav.label}
-                items={[
-                  { href: `/${locale}`, label: w.nav.home, exact: true },
-                  { href: `/${locale}/cars`, label: w.nav.catalog },
-                  { href: `/${locale}/studio`, label: w.nav.studio },
-                  { href: `/${locale}#modifications`, label: w.nav.mods },
-                  { href: `/${locale}#garage`, label: w.nav.garage },
-                ]}
-              />
+              <NavLinks brandLabel={w.nav.label} items={navItems} />
               <div className="top-tools">
+                {/* Accounts are not open yet: the sign-in that exists is the admin
+                    console's, so sending a visitor there would be the wrong door.
+                    Both controls keep the reference's shape and stay inert until
+                    there is an account system behind them. */}
+                <span className="top-account">
+                  <Link
+                    prefetch={false}
+                    className="btn ghost top-btn"
+                    href={`/${locale}/sign-in`}
+                    title={m.ui.accountsClosed}
+                  >
+                    {w.nav.login}
+                  </Link>
+                  <Link
+                    prefetch={false}
+                    className="top-icon"
+                    href={`/${locale}/cars`}
+                    aria-label={w.nav.search}
+                  >
+                    <svg
+                      className="ico"
+                      viewBox="0 0 24 24"
+                      width={18}
+                      height={18}
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <circle
+                        cx="11"
+                        cy="11"
+                        r="7"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                      />
+                      <path
+                        d="m16.2 16.2 4.3 4.3"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                  </Link>
+                </span>
                 {/* The accessible name must contain the visible text, or WCAG 2.5.3
                     (label in name) fails and axe reports label-content-name-mismatch. */}
                 <Link
@@ -139,7 +241,14 @@ export default async function LocaleLayout({
                   lang={other}
                   dir={otherDir}
                 >
-                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <svg
+                    className="icon"
+                    viewBox="0 0 24 24"
+                    width={20}
+                    height={20}
+                    aria-hidden="true"
+                    focusable="false"
+                  >
                     <circle
                       cx="12"
                       cy="12"
@@ -155,37 +264,27 @@ export default async function LocaleLayout({
                       strokeWidth="1.4"
                     />
                   </svg>
-                  <span>{w.langShort}</span>
-                  <span className="sr-only"> — {w.langLabel}</span>
+                  {/* The reference's tool row carries the globe alone, so the
+                      short code stays in the accessible name and off the bar. */}
+                  <span className="sr-only">
+                    {w.langShort} — {w.langLabel}
+                  </span>
                 </Link>
-                <MobileMenu
-                  label={w.nav.menu}
-                  navLabel={w.nav.label}
-                  links={[
-                    { href: `/${locale}`, label: w.nav.home, exact: true },
-                    { href: `/${locale}/cars`, label: w.nav.catalog },
-                    { href: `/${locale}/studio`, label: w.nav.studio },
-                    { href: `/${locale}#modifications`, label: w.nav.mods },
-                    { href: `/${locale}#garage`, label: w.nav.garage },
-                  ]}
-                />
+                <span
+                  className="btn primary top-btn"
+                  aria-disabled="true"
+                  title={m.ui.accountsClosed}
+                >
+                  {w.nav.signup}
+                </span>
+                <MobileMenu label={w.nav.menu} navLabel={w.nav.label} links={navItems} />
               </div>
             </div>
           </header>
           <main id="content">{children}</main>
-          <footer>
-            <div className="wrap foot">
-              <p style={{ margin: 0, maxWidth: '46ch' }}>{w.footer.truth}</p>
-              <ul className="foot-links">
-                <li>{w.footer.sources}</li>
-                <li>{w.footer.real}</li>
-                <li>
-                  <Link href={`/${locale}/studio#credits`}>{w.footer.credits}</Link>
-                </li>
-                <li>© 2026</li>
-              </ul>
-            </div>
-          </footer>
+          <SiteFooter locale={locale} />
+          <OfflineNotice message={m.states.offline} />
+          <ServiceWorkerRegister />
         </NextIntlClientProvider>
       </body>
     </html>

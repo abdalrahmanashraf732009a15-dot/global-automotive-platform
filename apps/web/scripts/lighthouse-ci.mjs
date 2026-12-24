@@ -31,6 +31,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { join } from 'node:path';
+import { judgeIndexability, loadIndexabilityExceptions } from './indexability-exceptions.mjs';
 import { formatMetric, metricUnit } from './lighthouse-format.mjs';
 import { measureUrl } from './run-measure.mjs';
 import {
@@ -43,6 +44,13 @@ import {
 const configPath =
   process.argv[2] ?? new URL('../lighthouse.config.json', import.meta.url).pathname;
 const cfg = JSON.parse(readFileSync(configPath, 'utf8'));
+
+// Pages the owner keeps out of the index on purpose, with the reason and the
+// condition that ends the exception. Read here, never hardcoded: the file is the
+// record, and a page that is noindex without an entry still fails the gate.
+const indexabilityExceptions = loadIndexabilityExceptions(
+  new URL('../../../.gate-config/indexability-exceptions.yaml', import.meta.url),
+);
 const chromePath = process.env.CHROME_PATH ?? '/usr/bin/google-chrome';
 const runs = cfg.runs ?? RUNS_PER_URL;
 
@@ -82,7 +90,8 @@ function chromeVersion() {
 
 // Resolve ":first-vehicle" to the first seeded vehicle id from the running API,
 // so CI never hardcodes a UUID.
-const apiBase = (process.env.API_URL ?? 'http://localhost:4000').replace(/\/$/, '');
+// WP63: the API's client routes live under /api/v1 (docs/api/versioning.md).
+const apiBase = `${(process.env.API_URL ?? 'http://localhost:4000').replace(/\/$/, '')}/api/v1`;
 const vehicles = await (await fetch(`${apiBase}/vehicles`)).json();
 const firstId = vehicles.items?.[0]?.id;
 if (!firstId) throw new Error(`no vehicles returned by ${apiBase}/vehicles`);
@@ -185,6 +194,46 @@ try {
         runs,
       }),
     );
+    // Indexability is judged per path before the category verdicts are read, so an
+    // approved noindex is not scored as a defect and an unapproved one cannot hide
+    // behind the SEO category's other audits.
+    const crawlable = lhrs.map((l) => l.audits?.['is-crawlable']?.score ?? null);
+    const otherSeoFailures = [
+      ...new Set(
+        lhrs.flatMap((l) =>
+          (l.categories?.seo?.auditRefs ?? [])
+            .filter((ref) => ref.id !== 'is-crawlable')
+            .map((ref) => l.audits?.[ref.id])
+            .filter(
+              (a) => a && a.score !== null && a.scoreDisplayMode !== 'informative' && a.score < 1,
+            )
+            .map((a) => a.id),
+        ),
+      ),
+    ];
+    const indexability = judgeIndexability({
+      path,
+      crawlable,
+      otherSeoFailures,
+      exceptions: indexabilityExceptions,
+    });
+    console.log(`${path} indexability: ${indexability.message}`);
+    const approved = indexabilityExceptions.get(path);
+    if (indexability.excepted && approved) {
+      const seo = categories.find((c) => c.id === 'seo');
+      if (seo) {
+        seo.excepted = {
+          approved_by: approved.approved_by,
+          approved_at: approved.approved_at,
+          review_when: approved.review_when,
+          reason: approved.reason,
+        };
+        seo.pass = true;
+      }
+    } else if (!indexability.pass) {
+      gate.failed = true;
+    }
+
     for (const rec of [...metrics, ...categories]) {
       if (!rec.pass) gate.failed = true;
       const unit = rec.direction === 'atMost' ? metricUnit(rec.id) : '';

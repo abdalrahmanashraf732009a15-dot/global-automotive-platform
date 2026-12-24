@@ -1,0 +1,84 @@
+name: Accessibility audit (WCAG 2.2 AA)
+
+# The axe gate that already runs inside ci.yml answers "is the build red?". This
+# workflow answers the question order 042 (WP36) asks: which page, which rule, which
+# element, at what severity, and what is left afterwards. It runs the same axe-core
+# build with the same WCAG 2.2 AA tag set, over every page in every locale, and keeps
+# the report as an artifact. It is a separate workflow on purpose: ci.yml is not this
+# work package's file to change.
+
+on:
+  pull_request:
+  push:
+    branches: [main, feat/vision-phase-a]
+  workflow_dispatch:
+
+concurrency:
+  group: a11y-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: axe over every page, ar + en
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: gap, POSTGRES_PASSWORD: gap_ci_only, POSTGRES_DB: gap_dev }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U gap -d gap_dev" --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql://gap:gap_ci_only@localhost:5432/gap_dev
+      API_URL: http://localhost:4000
+      API_PORT: '4000'
+      JWT_ACCESS_SECRET: ci_only_not_a_real_secret_pad_to_48_chars_0123456789
+      WEB_ORIGIN: http://localhost:3000
+      COOKIE_SECURE: 'false'
+      TRUST_PROXY_HOPS: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm db:migrate:deploy
+      - run: pnpm db:seed
+      - run: pnpm --filter @gap/api build
+      - name: Start API and wait for health
+        run: |
+          (pnpm --filter @gap/api start > /tmp/api.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:4000/health && exit 0
+            sleep 2
+          done
+          echo "API did not become healthy"; cat /tmp/api.log; exit 1
+      - run: pnpm --filter @gap/web build
+      - name: Start web and wait
+        run: |
+          (pnpm --filter @gap/web start > /tmp/web.log 2>&1 &)
+          for i in $(seq 1 30); do
+            curl -sf -o /dev/null http://localhost:3000/ar && exit 0
+            sleep 2
+          done
+          echo "web did not start"; tail -50 /tmp/web.log; exit 1
+      - name: axe over every page (ar + en), report to docs/reports/a11y-audit.json
+        run: |
+          pnpm --filter @gap/web exec tsx ../../scripts/a11y/audit.ts \
+            --base http://localhost:3000 \
+            --api http://localhost:4000 \
+            --out docs/reports/a11y-audit.json \
+            --md /tmp/a11y-audit.md
+      - name: The report as the job summary
+        if: always()
+        run: cat /tmp/a11y-audit.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: a11y-audit
+          path: docs/reports/a11y-audit.json
+          retention-days: 30

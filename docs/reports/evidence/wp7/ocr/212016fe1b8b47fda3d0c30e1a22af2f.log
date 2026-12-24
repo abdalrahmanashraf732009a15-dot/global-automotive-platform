@@ -1,0 +1,11 @@
+image: 212016fe1b8b47fda3d0c30e1a22af2f
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '2\n\nSs\n\n»\n\n1E8\n\nIN\n\nee\n\nAe\n\n(‘ei\n\nSy\n\n>\n\nae\n\n2\n\na\n\nfae'
+attempt region=full scale=1.00 psm=6 -> 'Sr [i\na =e\n\n| 7 = SS\n\n_ = i, S| b> / _\n_ _\n— a\nCe ee\n\n— 8\net ee\nst  -'
+attempt region=bottom-band scale=1.00 psm=11 -> 'é\n\nSs\n\nLe\n\ni\n\n:\n\n7\n\na\n\n)\n\nc\n\noF\n\nD\n\nce\n\n/\n\na\n\na\n\n:\n\na\n\ny\n\noe\n\na\n\na\n\noD\n\n_\n\na\n\n2\n\na\n\naD\n\n7\n\na\n\n:\n\ni\n\ne\n\n-\n\na\n\nSo\n\na\n\n2\n\niB\n\na\n\n-\n\nis\n\n2\n\na\n\n-\n\na\n\na\n\nS\n\neS\n\n2\n\n-\n\n-\n\na\n\na\n\na\n\na\n\nS\n\na\n\noe\n\n2\n\n2.\n\n5\n\na\n\n-\n\na\n\na\n\na\n\nSo\n\ni\n\n.\n\nG\n\n-\n\noe\n\nee\n\nay\n\na\n\nes\n\nwe\n\noe'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '2\n\nSs\n\n»\n\n1E8\n\nIN\n\nee\n\nAe\n\n(‘ei\n\nSy\n\n>\n\nae\n\n2\n\na\n\nfae Sr [i\na =e\n\n| 7 = SS\n\n_ = i, S| b> / _\n_ _\n— a\nCe ee\n\n— 8\net ee\nst  - é\n\nSs\n\nLe\n\ni\n\n:\n\n7\n\na\n\n)\n\nc\n\noF\n\nD\n\nce\n\n/\n\na\n\na\n\n:\n\na\n\ny\n\noe\n\na\n\na\n\noD\n\n_\n\na\n\n2\n\na\n\naD\n\n7\n\na\n\n:\n\ni\n\ne\n\n-\n\na\n\nSo\n\na\n\n2\n\niB\n\na\n\n-\n\nis\n\n2\n\na\n\n-\n\na\n\na\n\nS\n\neS\n\n2\n\n-\n\n-\n\na\n\na\n\na\n\na\n\nS\n\na\n\noe\n\n2\n\n2.\n\n5\n\na\n\n-\n\na\n\na\n\na\n\nSo\n\ni\n\n.\n\nG\n\n-\n\noe\n\nee\n\nay\n\na\n\nes\n\nwe\n\noe'
+plate rule: None
+verdict: valid:clean
+notes: no watermark detected; real image, mixed background

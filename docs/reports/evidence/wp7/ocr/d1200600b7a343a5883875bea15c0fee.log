@@ -1,0 +1,11 @@
+image: d1200600b7a343a5883875bea15c0fee
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'fo\n\na\n\n4\n\nSy\n\nUy\n\n=\n\ndj'
+attempt region=full scale=1.00 psm=6 -> 'y —\nws\n_ A y/'
+attempt region=bottom-band scale=1.00 psm=11 -> 'ey\n\ni]'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '———'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '———'
+joined ocr text: 'fo\n\na\n\n4\n\nSy\n\nUy\n\n=\n\ndj y —\nws\n_ A y/ ey\n\ni] ——— ———'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 0.67)

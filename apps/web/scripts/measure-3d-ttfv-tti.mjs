@@ -87,6 +87,7 @@ for (const p of onlyProfiles) {
           // TTI (proxy): navigation until the controls are hydrated, detected by
           // React props appearing on the detail-level select element.
           let ttiMs = null;
+          let activationMs = null;
           for (let i = 0; i < 240 && ttiMs == null; i++) {
             await new Promise((r) => setTimeout(r, 250));
             const hydrated = await page.evaluate(() => {
@@ -95,6 +96,13 @@ for (const p of onlyProfiles) {
             });
             if (hydrated) ttiMs = Date.now() - t0;
           }
+          // The studio opens on a poster and mounts the viewer only when its launch
+          // control is pressed (the launch gate). Without this click there are no
+          // selects and no viewer, which is what this script used to assume.
+          const launch = await page.waitForSelector('section button', { timeout: 60000 });
+          const clickAt = Date.now();
+          await launch.click();
+          await page.waitForSelector('select', { timeout: 120000 });
           const sels = await page.$$('select');
           await sels[0].select(model);
           await sels[5].select(String(lod));
@@ -105,6 +113,7 @@ for (const p of onlyProfiles) {
             m = await page.evaluate(() => window.__studio ?? null);
             if (m && m.model === model && m.lod === lod && m.ttfMs > 0) {
               wallTtfvMs = Date.now() - t0;
+              activationMs = Date.now() - clickAt;
               break;
             }
           }
@@ -114,6 +123,7 @@ for (const p of onlyProfiles) {
             version: LOD_NAMES[lod],
             run,
             wallTtfvMs,
+            activationMs,
             appTtfMs: m?.ttfMs ?? null,
             loadMs: m?.loadMs ?? null,
             glbBytes: m ? undefined : undefined,
@@ -165,12 +175,17 @@ const summary = [...combos.entries()].map(([k, rs]) => {
     version,
     runs: rs.length,
     wallTtfvMs: { median: Math.round(med(w)), min: Math.min(...w), max: Math.max(...w) },
+    activationMs: {
+      median: Math.round(med(rs.map((r) => r.activationMs).filter((x) => x != null))),
+      min: Math.min(...rs.map((r) => r.activationMs).filter((x) => x != null)),
+      max: Math.max(...rs.map((r) => r.activationMs).filter((x) => x != null)),
+    },
     appTtfMs: { median: Math.round(med(a)), min: Math.min(...a), max: Math.max(...a) },
     ttiMs: { median: Math.round(med(t)), min: Math.min(...t), max: Math.max(...t) },
   };
 });
 const doc = {
-  note: 'EMULATED: headless Chrome, software WebGL (SwiftShader), network + CPU emulation. NOT real devices. No FPS reported (order P8c). Definitions: wallTtfvMs = navigation to first rendered frame (script wall clock); appTtfMs = component mount to first frame (app instrumentation); ttiMs = navigation until the controls are hydrated (React props present on the detail-level select; a proxy for interactive). 5 runs per combination; median with min-max spread.',
+  note: 'EMULATED: headless Chrome, software WebGL (SwiftShader), network + CPU emulation. NOT real devices. No FPS reported (order P8c). Definitions: wallTtfvMs = navigation to first rendered frame (script wall clock); activationMs = the click on the studio launch control to the first frame of the requested model+LOD (the studio mounts its viewer only after that click, so this is the cost the launch gate adds); appTtfMs = component mount to first frame (app instrumentation); ttiMs = navigation until the controls are hydrated (React props present on the detail-level select; a proxy for interactive). 5 runs per combination; median with min-max spread.',
   measuredAt: new Date().toISOString(),
   summary,
   runs,

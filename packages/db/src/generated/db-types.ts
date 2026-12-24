@@ -7,6 +7,8 @@ import type { ColumnType } from 'kysely';
 
 export type AccountStatus = 'active' | 'deleted' | 'pending' | 'suspended';
 
+export type AirConditioningType = 'automatic' | 'dual_zone' | 'manual';
+
 export type ArticleType = 'article' | 'guide' | 'news' | 'technical';
 
 export type AssetKind = 'body' | 'environment' | 'interior' | 'part' | 'texture_pack' | 'wheel';
@@ -15,6 +17,8 @@ export type Generated<T> =
   T extends ColumnType<infer S, infer I, infer U>
     ? ColumnType<S, I | undefined, U>
     : ColumnType<T, T | undefined, T>;
+
+export type HeadlightType = 'halogen' | 'laser' | 'led' | 'matrix_led' | 'xenon';
 
 export type ImageView = 'detail' | 'exterior' | 'interior';
 
@@ -66,6 +70,10 @@ export interface AssetLicenses {
   created_at: Generated<Timestamp>;
   evidence_media_asset_id: string | null;
   id: Generated<string>;
+  /**
+   * Order 068: which allow-list this licence is judged by. 2d refuses CC-BY-SA (order 018); 3d allows it, because the platform publishes the credit and the licence beside the model. Default 2d keeps every pre-068 row on the verdict it already had.
+   */
+  license_scope: Generated<string>;
   license_type: string;
   modification_allowed: boolean | null;
   notes: string | null;
@@ -204,6 +212,67 @@ export interface CommunityPosts {
   visibility: Generated<Visibility>;
 }
 
+export interface Companies {
+  country: string;
+  created_at: Generated<Timestamp>;
+  /**
+   * pending | allowed | approved | rejected | removed. allowed = descriptive facts, which carry no licence to grant; approved = the company granted it and RIGHTS_EVIDENCE cites the answer.
+   */
+  data_rights: Generated<string>;
+  /**
+   * The catalogue slug, e.g. mercedes-benz. Not a uuid: it is the key the registry, the report matrix and the catalogue data already use.
+   */
+  id: string;
+  /**
+   * The same five values, decided apart from the other two rights. Mercedes-Benz refused this one on 2026-12-09 and kept its data.
+   */
+  image_rights: Generated<string>;
+  /**
+   * The same five values, decided apart from the other two rights.
+   */
+  model_3d_rights: Generated<string>;
+  name_ar: string;
+  name_en: string;
+  /**
+   * The registry note for this company, verbatim: what happened, when, and who answered.
+   */
+  notes: string;
+  /**
+   * pending | contacted | rejected | approved | removed. Where the conversation stands, which is not the same question as what each right is.
+   */
+  outreach_status: Generated<string>;
+  updated_at: Generated<Timestamp>;
+  website: string;
+}
+
+export interface CompanyOutreach {
+  channel: string | null;
+  company_id: string;
+  /**
+   * The address, number or office the touch reached, as the record has it. NULL on a follow-up.
+   */
+  contact: string | null;
+  created_at: Generated<Timestamp>;
+  /**
+   * outbound: we sent it. inbound: the company sent it. NULL on a follow-up.
+   */
+  direction: string | null;
+  due_on: Timestamp | null;
+  id: Generated<string>;
+  /**
+   * touch: it happened, on occurred_on. follow_up: it is due on due_on, with a reason and nothing sent.
+   */
+  kind: string;
+  notes: string | null;
+  occurred_on: Timestamp | null;
+  /**
+   * Why the next word is due on that day. NULL on a touch.
+   */
+  reason: string | null;
+  recorded_by: string | null;
+  subject: string | null;
+}
+
 export interface CompatibilityRecords {
   constraints: Json | null;
   created_at: Generated<Timestamp>;
@@ -212,7 +281,15 @@ export interface CompatibilityRecords {
   id: Generated<string>;
   product_id: string;
   production_year_id: string | null;
+  /**
+   * The day the page was read. Not the day the row was written.
+   */
+  source_fetched_at: Timestamp | null;
   source_id: string | null;
+  /**
+   * The exact page the fitment was read from, with the page number when the source is a document. A reviewer opens it and sees the row.
+   */
+  source_url: string | null;
   trim_id: string | null;
   updated_at: Generated<Timestamp>;
   vehicle_configuration_id: string | null;
@@ -242,6 +319,27 @@ export interface Competitions {
   updated_at: Generated<Timestamp>;
 }
 
+export interface ContactMessages {
+  body: string;
+  created_at: Generated<Timestamp>;
+  /**
+   * Lower-case, as the sender typed it otherwise. The reply address; not a key, because one person may write twice.
+   */
+  email: string;
+  handled_at: Timestamp | null;
+  /**
+   * The staff account that closed or picked up the message. NULL while it is new.
+   */
+  handled_by: string | null;
+  id: Generated<string>;
+  name: string;
+  /**
+   * new: nobody has opened it. in_progress: someone is answering. closed: answered or dropped, and handled_at says when.
+   */
+  status: Generated<string>;
+  subject: string | null;
+}
+
 export interface ContentLevels {
   code: string;
   created_at: Generated<Timestamp>;
@@ -250,6 +348,17 @@ export interface ContentLevels {
   name: string;
   requires_approved_license: Generated<boolean>;
   updated_at: Generated<Timestamp>;
+}
+
+export interface Currencies {
+  code: string;
+  /**
+   * Digits after the decimal point for this currency, for formatting and for rounding a conversion.
+   */
+  decimal_places: Generated<number>;
+  name_ar: string;
+  name_en: string;
+  symbol: string;
 }
 
 export interface CustomizationCategories {
@@ -287,7 +396,7 @@ export interface DataSources {
   notes: string | null;
   retrieved_at: Timestamp | null;
   updated_at: Generated<Timestamp>;
-  url: string | null;
+  url: string;
 }
 
 export interface Dimensions {
@@ -306,6 +415,8 @@ export interface Dimensions {
   updated_at: Generated<Timestamp>;
   vehicle_configuration_id: string;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
   wheelbase_mm: number | null;
   width_mm: number | null;
 }
@@ -332,6 +443,8 @@ export interface EngineConfigurations {
   torque_nm: Numeric | null;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface Engines {
@@ -339,13 +452,35 @@ export interface Engines {
   created_at: Generated<Timestamp>;
   cylinders: number | null;
   displacement_cc: number | null;
-  engine_code: string;
+  /**
+   * The code the manufacturer publishes for this engine, verbatim. NULL when the record states none: never an empty string, never a generated value, never a placeholder (0051).
+   */
+  engine_code: string | null;
   fuel_type: string | null;
   id: Generated<string>;
+  /**
+   * The importing catalogue's own stable identity for this row (e.g. cars-pass:<slug>-<16 hex>), derived from the source system and the source record's make, model and engine name. Not an OEM code and never displayed. NULL on rows no importer wrote (0051).
+   */
+  import_key: string | null;
   layout: string | null;
   manufacturer_id: string | null;
   name: string | null;
   updated_at: Generated<Timestamp>;
+}
+
+export interface ExchangeRates {
+  base_code: string;
+  fetched_at: Generated<Timestamp>;
+  id: Generated<Int8>;
+  quote_code: string;
+  /**
+   * Units of quote_code per one unit of base_code, as the source published it. Never derived in SQL.
+   */
+  rate: Numeric;
+  /**
+   * Where the quote came from, e.g. open.er-api.com. manual means a person entered it.
+   */
+  source: Generated<string>;
 }
 
 export interface Favorites {
@@ -372,8 +507,23 @@ export interface Generations {
   id: Generated<string>;
   model_id: string;
   name: string | null;
+  /**
+   * The day the page in source_url was read. NULL means no source was recorded for this generation.
+   */
+  retrieved_at: Timestamp | null;
   sort_order: Generated<number | null>;
-  start_year: number;
+  /**
+   * The data_sources row behind source_url, when the source is registered there.
+   */
+  source_id: string | null;
+  /**
+   * Where the production years of this generation were read from.
+   */
+  source_url: string | null;
+  /**
+   * First model year of the generation, when the record states one. NULL means it does not.
+   */
+  start_year: number | null;
   updated_at: Generated<Timestamp>;
 }
 
@@ -419,7 +569,11 @@ export interface Manufacturers {
   logo_asset_id: string | null;
   name: string;
   slug: string;
+  source_id: string | null;
   updated_at: Generated<Timestamp>;
+  verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
   website: string | null;
 }
 
@@ -449,6 +603,11 @@ export interface MediaAssets {
   byte_size: Int8;
   checksum_sha256: string;
   created_at: Generated<Timestamp>;
+  display_note: string | null;
+  display_reason: string | null;
+  display_status: Generated<string>;
+  display_verified_at: Timestamp | null;
+  display_verified_by: string | null;
   height: number | null;
   id: Generated<string>;
   license_id: string | null;
@@ -458,6 +617,28 @@ export interface MediaAssets {
   updated_at: Generated<Timestamp>;
   uploaded_by: string | null;
   width: number | null;
+}
+
+export interface NotificationPreferences {
+  /**
+   * A saved build finished, failed, or was compared. Default on: it is part of the feature the user used.
+   */
+  build_updates: Generated<boolean>;
+  /**
+   * A comment, reply, like or follow on the user's own content. Default on.
+   */
+  community_activity: Generated<boolean>;
+  created_at: Generated<Timestamp>;
+  /**
+   * A parts listing the user follows changed. Default on.
+   */
+  marketplace_updates: Generated<boolean>;
+  /**
+   * Platform news and announcements. Default OFF: it is marketing, and an opt-in that is already on is not an opt-in.
+   */
+  product_news: Generated<boolean>;
+  updated_at: Generated<Timestamp>;
+  user_id: string;
 }
 
 export interface Notifications {
@@ -542,9 +723,18 @@ export interface ProductCategories {
   customization_category_id: string | null;
   id: Generated<string>;
   name: string;
+  name_ar: string | null;
   parent_id: string | null;
   sort_order: Generated<number | null>;
+  source_fetched_at: Timestamp | null;
+  source_id: string;
+  source_note: string | null;
+  source_url: string | null;
+  source_url_ar: string | null;
   updated_at: Generated<Timestamp>;
+  verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface ProductImages {
@@ -561,11 +751,22 @@ export interface ProductImages {
 
 export interface ProductionYears {
   created_at: Generated<Timestamp>;
-  generation_id: string;
+  generation_id: string | null;
+  /**
+   * sourced: the row points at a generation the source stated. missing: the source stated none and the row is imported without one.
+   */
+  generation_status: Generated<string>;
   id: Generated<string>;
   is_facelift: Generated<boolean>;
   market_id: string;
-  model_year: number;
+  /**
+   * The model this production year belongs to, stated by the row itself so a row with no generation still has one.
+   */
+  model_id: string;
+  /**
+   * The model year the record publishes. NULL means the record states none; the car is still catalogue-eligible.
+   */
+  model_year: number | null;
   notes: string | null;
   production_end: Timestamp | null;
   production_start: Timestamp | null;
@@ -595,8 +796,14 @@ export interface Products {
   product_brand_id: string;
   sku: string;
   slug: string;
+  source_fetched_at: Timestamp | null;
+  source_id: string;
+  source_url: string | null;
   status: Generated<PublishStatus>;
   updated_at: Generated<Timestamp>;
+  verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface ProductSpecifications {
@@ -607,6 +814,39 @@ export interface ProductSpecifications {
   updated_at: Generated<Timestamp>;
   value_number: Numeric | null;
   value_text: string | null;
+}
+
+export interface PushTokens {
+  /**
+   * The subscription auth secret from PushSubscription.getKey('auth'), base64url. Never returned by the API.
+   */
+  auth: string;
+  created_at: Generated<Timestamp>;
+  /**
+   * When the row stopped being used. NULL means it is live. A row is never deleted: a 410 from the push service is evidence, not noise.
+   */
+  disabled_at: Timestamp | null;
+  /**
+   * gone: the push service said 404/410. failed: 5 consecutive failures. user: the user turned it off.
+   */
+  disabled_reason: string | null;
+  endpoint: string;
+  /**
+   * Consecutive failed deliveries. Reset by a successful one; at 5 the row is disabled with reason failed.
+   */
+  failure_count: Generated<number>;
+  id: Generated<string>;
+  last_success_at: Timestamp | null;
+  /**
+   * The subscription public key from PushSubscription.getKey('p256dh'), base64url. Never returned by the API; needed to encrypt a payload.
+   */
+  p256dh: string;
+  updated_at: Generated<Timestamp>;
+  user_agent: string | null;
+  /**
+   * The account that owns the subscription right now. Re-registering an existing endpoint moves it, because the browser belongs to whoever is signed in on it.
+   */
+  user_id: string;
 }
 
 export interface Roles {
@@ -642,6 +882,41 @@ export interface Sellers {
   user_id: string;
 }
 
+export interface ServiceCenters {
+  address: string | null;
+  brand_id: string | null;
+  city: string | null;
+  /**
+   * The city as an Arabic-language page prints it (WP45b). NULL when the page a row was read from publishes the city in another language only: a translation is not a reading.
+   */
+  city_ar: string | null;
+  created_at: Generated<Timestamp>;
+  id: Generated<string>;
+  is_placeholder: Generated<boolean>;
+  latitude: Numeric | null;
+  longitude: Numeric | null;
+  market_code: string;
+  name: string;
+  name_ar: string | null;
+  phone: string | null;
+  source_fetched_at: Timestamp | null;
+  source_id: string;
+  source_note: string | null;
+  /**
+   * The exact page this row was read from. Required, because a centre nobody can check is not a centre.
+   */
+  source_url: string;
+  updated_at: Generated<Timestamp>;
+  /**
+   * verified means the cited page was read and states this centre; the note says what was read and when.
+   */
+  verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
+  verified_note: string | null;
+  website: string | null;
+}
+
 export interface SpecificationDefinitions {
   category: string | null;
   code: string;
@@ -653,6 +928,49 @@ export interface SpecificationDefinitions {
   sort_order: Generated<number | null>;
   unit: string | null;
   updated_at: Generated<Timestamp>;
+}
+
+export interface TranslationCache {
+  created_at: Generated<Timestamp>;
+  /**
+   * Stable identifier inside entity_type. For a vehicle configuration it is <make>/<model>#<position>:<variant name> from the committed dataset, not a database uuid, so re-importing the catalogue does not orphan the row. The position is there because the dataset publishes a few models with two spec blocks under one name.
+   */
+  entity_key: string;
+  entity_type: string;
+  field: string;
+  glossary_hits: Generated<number>;
+  glossary_version: string | null;
+  id: Generated<string>;
+  /**
+   * agent-generated = an AI agent wrote the Arabic into the translation memory (memory/en-ar.json), which is what every row of the 200-unit sample is; manual = a person wrote it, which nothing in this repository can claim yet; glossary = composed mechanically from glossary.json, often partial, and it reports the tokens it could not translate; google-translate = the paid Cloud Translation API, which the owner's no-paid-services rule keeps off unless a key is supplied and explicitly allowed.
+   */
+  provider: string;
+  /**
+   * The row whose translated_text this one copied because the source_hash matched. Kept so a reviewer can see that forty configurations share one sentence, and can correct all of them from one place.
+   */
+  reused_from: string | null;
+  /**
+   * sha256 of the trimmed, whitespace-collapsed source_text. Two units with the same sentence share one translation through this column; ix_translation_cache_source_hash serves the lookup.
+   */
+  source_hash: string;
+  source_id: string;
+  source_locale: Generated<string>;
+  source_retrieved_at: Timestamp | null;
+  source_text: string;
+  source_url: string | null;
+  target_locale: string;
+  translated_text: string;
+  /**
+   * Tokens the glossary could not translate and that were left in Latin script on purpose rather than invented. Empty means full coverage of the words the pipeline knows; it is not a quality claim about the Arabic.
+   */
+  untranslated_tokens: Generated<string[]>;
+  updated_at: Generated<Timestamp>;
+  /**
+   * unverified until a person reads the Arabic. verified is refused by ck_translation_cache_verified_needs_the_door: fn_approve_verified (0012) does not list this table, and this migration does not edit a shipped migration to add it.
+   */
+  verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface Translations {
@@ -680,11 +998,28 @@ export interface Trims {
   code: string | null;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
-  name: string;
+  /**
+   * The trim name the record publishes. NULL means the record names none; the car is still catalogue-eligible.
+   */
+  name: string | null;
   production_year_id: string;
   sort_order: Generated<number | null>;
   status: Generated<PublishStatus>;
   updated_at: Generated<Timestamp>;
+}
+
+export interface UserAccounts {
+  created_at: Generated<Timestamp>;
+  email: string | null;
+  id: Generated<string>;
+  /**
+   * E.164 with the leading plus, e.g. +201117968765. The identifier the launch markets sign up with.
+   */
+  phone: string | null;
+  /**
+   * The same account_status enum users.status uses, so the two cannot drift in meaning.
+   */
+  status: Generated<AccountStatus>;
 }
 
 export interface UserProfiles {
@@ -738,6 +1073,14 @@ export interface VContentLevelViolations {
   vehicle_configuration_id: string | null;
 }
 
+export interface VdvInternalApprovalContext {
+  actor_id: string;
+  backend_pid: number;
+  confidence: number;
+  record_id: string;
+  table_name: string;
+}
+
 export interface Vehicle3dModels {
   created_at: Generated<Timestamp>;
   generation_id: string;
@@ -754,17 +1097,217 @@ export interface Vehicle3dModels {
 }
 
 export interface VehicleConfigurations {
+  /**
+   * Anti-lock braking: true when the source states it is fitted, false when the source states it is not, NULL when the source does not state it (0050).
+   */
+  abs: boolean | null;
+  /**
+   * Seconds, 0-100 km/h, as the source record states it. NULL means the record states none.
+   */
+  acceleration_0_100_s: Numeric | null;
+  /**
+   * Adaptive cruise control, same true/false/NULL rule as abs (0050).
+   */
+  adaptive_cruise_control: boolean | null;
+  /**
+   * Air conditioning: dual_zone when the source says dual zone, including when it says automatic dual zone; automatic when the source says only automatic; manual when it says manual; NULL when the source says nothing. The precedence is part of the contract, not a guess (0050).
+   */
+  air_conditioning_type: AirConditioningType | null;
+  /**
+   * Number of airbags the source states. NULL when it states none; 0 only when a source states zero (0050).
+   */
+  airbag_count: number | null;
+  /**
+   * Airbag positions as a list of codes. NULL when the source states none. The vocabulary is not fixed yet, and an array cannot carry a source or a date per position; a source that names positions in prose leaves it NULL rather than guessing codes (0050).
+   */
+  airbag_positions: string[] | null;
+  /**
+   * Android Auto, same true/false/NULL rule as abs. Wired versus wireless is not recorded here (0050).
+   */
+  android_auto: boolean | null;
+  /**
+   * Apple CarPlay, same true/false/NULL rule as abs. Wired versus wireless is not recorded here (0050).
+   */
+  apple_carplay: boolean | null;
+  /**
+   * Battery capacity in kWh as the source states it. The source must say whether it is gross or usable before a value is written; the column does not distinguish them (0050).
+   */
+  battery_capacity_kwh: Numeric | null;
+  /**
+   * Blind spot monitoring, same true/false/NULL rule as abs (0050).
+   */
+  blind_spot_monitoring: boolean | null;
+  /**
+   * Surround-view camera. true only when the source states a 360 or surround view. A source that mentions only a reversing camera has said nothing about 360: that is NULL, not false. false only when the source explicitly states there is no 360 view (0050).
+   */
+  camera_360: boolean | null;
+  /**
+   * AC charge time in hours as the source states it, with the power and the state of charge it was measured from recorded in the source. NULL when the source states none (0050).
+   */
+  charge_time_ac_hours: Numeric | null;
+  /**
+   * DC charge time in minutes as the source states it, 10-80 percent or whatever the source names, recorded with it. NULL when the source states none (0050).
+   */
+  charge_time_dc_minutes: number | null;
+  /**
+   * Litres per 100 km, city cycle, as the source states it. NULL when the source states none or states a different cycle; never converted from another cycle (0050).
+   */
+  consumption_city_l_per_100km: Numeric | null;
+  /**
+   * Litres per 100 km, combined cycle, as the source states it. NULL when the source states none; a published range is not averaged into this column without a recorded rule (0050).
+   */
+  consumption_combined_l_per_100km: Numeric | null;
+  /**
+   * Litres per 100 km, highway or extra-urban cycle, as the source states it. NULL when the source states none (0050).
+   */
+  consumption_highway_l_per_100km: Numeric | null;
   content_level: Generated<number>;
   created_at: Generated<Timestamp>;
-  drivetrain_id: string;
-  engine_configuration_id: string;
+  /**
+   * Daytime running lights, same true/false/NULL rule as abs (0050).
+   */
+  daytime_running_lights: boolean | null;
+  /**
+   * Doors the record states. NULL means the record states none (0041).
+   */
+  doors: number | null;
+  /**
+   * NULL when the record states no drivetrain. Never a fabricated "unknown" row (0047).
+   */
+  drivetrain_id: string | null;
+  /**
+   * Electronic brake distribution, same true/false/NULL rule as abs (0050).
+   */
+  ebd: boolean | null;
+  /**
+   * Electric range in km as the source states it. The test cycle (WLTP, CLTC, EPA) belongs in the source record, not in this number (0050).
+   */
+  electric_range_km: number | null;
+  /**
+   * NULL when the record states no engine at all. Never a fabricated "unknown" row (0047).
+   */
+  engine_configuration_id: string | null;
+  /**
+   * Electronic stability programme / control, same true/false/NULL rule as abs (0050).
+   */
+  esp_esc: boolean | null;
+  /**
+   * Front brakes as the source words it. Free text until a brake set is agreed; the proposed disc/drum split loses "ventilated", which is why no enum is created here (0050).
+   */
+  front_brake_type: string | null;
+  /**
+   * Front suspension as the source words it. Free text: the vocabulary is not fixed and no enum is invented (0050).
+   */
+  front_suspension_type: string | null;
+  /**
+   * Headlight type from the reviewer's set, in this order: halogen, xenon, led, matrix_led, laser. The value comes from the source and the actual configuration; it is never inferred from the trim family (0050).
+   */
+  headlight_type: HeadlightType | null;
   id: Generated<string>;
+  /**
+   * Infotainment screen diagonal in inches. A single screen only; several screens or a range leave it NULL (0050).
+   */
+  infotainment_screen_inches: Numeric | null;
+  /**
+   * Driver instrument screen diagonal in inches. A single screen only; a source that lists a range leaves it NULL (0050).
+   */
+  instrument_screen_inches: Numeric | null;
   is_default: Generated<boolean>;
+  /**
+   * ISOFIX child-seat anchors, same true/false/NULL rule as abs (0050).
+   */
+  isofix: boolean | null;
+  /**
+   * Lane departure warning, same true/false/NULL rule as abs. A lane-keep assist that the source describes only as assist is not this field (0050).
+   */
+  lane_departure_warning: boolean | null;
+  /**
+   * Octane rating in RON: 91, 92, 95, 98 or 100, as the source states it. There is no assumed equivalence between scales: a RON figure is quoted, and an AKI figure is not treated as RON. One approximate table is defined, for exactly these three explicit AKI inputs and no others: 87 AKI -> 91 RON, 91 AKI -> 95 RON, 93 AKI -> 98 RON. It is a mapping chosen for this purpose, not a physical equivalence and not something the source said, and it is not extended: any other known AKI input may be converted only with an individually documented conversion. Everything else is NULL with the reason recorded, including any input whose conversion would fall outside the check; nothing is rounded to fit. The column holds the RON figure only; the raw number the source printed, its scale (RON or AKI) and whether the value was converted are per-value provenance and have nowhere to go yet (F1). Populated only for a documented petrol octane, which includes hybrid and plug-in hybrid when their petrol requirement is stated explicitly, and never for diesel or electric. NULL never means "assume 95" (0050).
+   */
+  octane_rating: number | null;
+  /**
+   * Parking sensors fitted, same true/false/NULL rule as abs. Which end they are on is not recorded here (0050).
+   */
+  parking_sensors: boolean | null;
+  /**
+   * Electrically adjustable seats, same true/false/NULL rule as abs. Which seats are powered is not recorded here (0050).
+   */
+  power_seats: boolean | null;
+  /**
+   * The figure the source record states, in price_currency. NULL means the record states none.
+   */
+  price_amount: Numeric | null;
+  price_currency: string | null;
+  /**
+   * starting_price | list_price | price_on_request. NULL means the record does not classify a price.
+   */
+  price_type: string | null;
+  /**
+   * Rear air-conditioning vents, same true/false/NULL rule as abs (0050).
+   */
+  rear_ac_vents: boolean | null;
+  /**
+   * Rear brakes as the source words it. Free text, same rule as the front (0050).
+   */
+  rear_brake_type: string | null;
+  /**
+   * Rear suspension as the source words it. Free text, same rule as the front (0050).
+   */
+  rear_suspension_type: string | null;
+  /**
+   * Seats the record states. NULL means the record states none, never "five by default" (0041).
+   */
+  seats: number | null;
   source_id: string | null;
-  transmission_id: string;
+  /**
+   * The record id inside that catalogue, unique per source_system. NULL when unknown; never invented (0045, import fix §7).
+   */
+  source_record_id: string | null;
+  /**
+   * Which catalogue wrote this row (e.g. cars-pass). NULL means no source record: hand-written or imported before 0045 (0045, import fix §7).
+   */
+  source_system: string | null;
+  /**
+   * Number of speakers the source states. NULL when it states none; the audio system's brand is not recorded here (0050).
+   */
+  speaker_count: number | null;
+  /**
+   * Traction control, same true/false/NULL rule as abs (0050).
+   */
+  tcs: boolean | null;
+  /**
+   * Top speed in km/h as the source states it. NULL means the record states none (0041).
+   */
+  top_speed_kmh: number | null;
+  /**
+   * NULL when the record states no transmission. Never a fabricated "unknown" row (0047).
+   */
+  transmission_id: string | null;
   trim_id: string;
+  /**
+   * Front tyre size as printed, e.g. 225/45 R17 91W. Free text: the format varies and a size range is not a size, so a source that lists several leaves this NULL (0050).
+   */
+  tyre_size_front: string | null;
+  /**
+   * Rear tyre size as printed. Free text, same rule as the front (0050).
+   */
+  tyre_size_rear: string | null;
   updated_at: Generated<Timestamp>;
+  /**
+   * Upholstery as the source words it. Free text: leather, leatherette and synthetic leather are not collapsed into one value (0050).
+   */
+  upholstery_material: string | null;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
+  /**
+   * Wheel material as the source words it, e.g. steel or alloy. Free text: forged and diamond-cut are marketing terms and no set is invented (0050).
+   */
+  wheel_material: string | null;
+  /**
+   * Wheel diameter in inches. A single stated size only; a source that offers a range or several sizes leaves this NULL (0050).
+   */
+  wheel_size_inches: Numeric | null;
 }
 
 export interface VehicleCustomizationSlots {
@@ -809,12 +1352,16 @@ export interface VehicleModels {
 
 export interface VehicleSlotOptions {
   created_at: Generated<Timestamp>;
+  id: Generated<string>;
   is_default: Generated<boolean>;
   option_id: string;
   slot_id: string;
   sort_order: Generated<number | null>;
+  source_id: string | null;
   updated_at: Generated<Timestamp>;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
 }
 
 export interface VehicleSpecifications {
@@ -827,6 +1374,38 @@ export interface VehicleSpecifications {
   value_text: string | null;
   vehicle_configuration_id: string;
   verification_status: Generated<VerificationStatus>;
+  verified_at: Timestamp | null;
+  verified_by: string | null;
+}
+
+export interface VerificationAudit {
+  at: Generated<Timestamp>;
+  confidence_level: number | null;
+  id: Generated<Int8>;
+  /**
+   * The level from this row onward. Newest row wins.
+   */
+  new_status: VerificationStatus;
+  /**
+   * The level this row replaces. NULL only on the first row for a record.
+   */
+  old_status: VerificationStatus | null;
+  /**
+   * Why the level changed, with the sources when the level is verified. A level change with no reason is a defect, not a shorthand.
+   */
+  reason: string | null;
+  /**
+   * Primary key of the record in table_name. The pair is the join key; a polymorphic FK cannot exist in PostgreSQL. vehicle_slot_options is identified by its surrogate id column, added in 0010.
+   */
+  record_id: string;
+  /**
+   * Who recorded the level: a person's name, or a reserved machine actor such as system:seed or system:migration-0010. NULL means the writer did not say who it was, which the report counts.
+   */
+  reviewer: string | null;
+  /**
+   * Physical table the record lives in (e.g. vehicle_configurations). No FK: the trail covers many tables.
+   */
+  table_name: string;
 }
 
 export interface DB {
@@ -843,10 +1422,14 @@ export interface DB {
   carts: Carts;
   comments: Comments;
   community_posts: CommunityPosts;
+  companies: Companies;
+  company_outreach: CompanyOutreach;
   compatibility_records: CompatibilityRecords;
   competition_entries: CompetitionEntries;
   competitions: Competitions;
+  contact_messages: ContactMessages;
   content_levels: ContentLevels;
+  currencies: Currencies;
   customization_categories: CustomizationCategories;
   customization_options: CustomizationOptions;
   data_sources: DataSources;
@@ -854,6 +1437,7 @@ export interface DB {
   drivetrains: Drivetrains;
   engine_configurations: EngineConfigurations;
   engines: Engines;
+  exchange_rates: ExchangeRates;
   favorites: Favorites;
   follows: Follows;
   generations: Generations;
@@ -864,6 +1448,7 @@ export interface DB {
   markets: Markets;
   materials: Materials;
   media_assets: MediaAssets;
+  notification_preferences: NotificationPreferences;
   notifications: Notifications;
   oauth_accounts: OauthAccounts;
   order_items: OrderItems;
@@ -877,18 +1462,23 @@ export interface DB {
   product_specifications: ProductSpecifications;
   production_years: ProductionYears;
   products: Products;
+  push_tokens: PushTokens;
   roles: Roles;
   saved_builds: SavedBuilds;
   sellers: Sellers;
+  service_centers: ServiceCenters;
   specification_definitions: SpecificationDefinitions;
+  translation_cache: TranslationCache;
   translations: Translations;
   transmissions: Transmissions;
   trims: Trims;
+  user_accounts: UserAccounts;
   user_profiles: UserProfiles;
   user_roles: UserRoles;
   user_vehicles: UserVehicles;
   users: Users;
   v_content_level_violations: VContentLevelViolations;
+  'vdv_internal.approval_context': VdvInternalApprovalContext;
   vehicle_3d_models: Vehicle3dModels;
   vehicle_configurations: VehicleConfigurations;
   vehicle_customization_slots: VehicleCustomizationSlots;
@@ -896,4 +1486,5 @@ export interface DB {
   vehicle_models: VehicleModels;
   vehicle_slot_options: VehicleSlotOptions;
   vehicle_specifications: VehicleSpecifications;
+  verification_audit: VerificationAudit;
 }

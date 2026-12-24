@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/ci/validate-all-data.ts",
+  "dataset": {
+    "files": 35,
+    "models": 35,
+    "variants": 82,
+    "values": 1318,
+    "fingerprint": "21376bedb72c166064ad6dfbc4d1891b69fbcc12a4c21cc89ab57c452c17c198"
+  },
+  "coverage": {
+    "byMake": {
+      "audi": 2,
+      "bmw": 2,
+      "chery": 1,
+      "chevrolet": 1,
+      "lexus": 3,
+      "mercedes-benz": 2,
+      "mg": 3,
+      "mitsubishi": 4,
+      "nissan": 5,
+      "toyota": 12
+    },
+    "byMarket": {
+      "Egypt": 9,
+      "Germany": 1,
+      "Middle East": 1,
+      "Middle East (Arabia)": 1,
+      "Saudi Arabia": 23
+    }
+  },
+  "checks": [
+    {
+      "id": "files-parse",
+      "status": "pass",
+      "measured": "35 file(s) read under data/vehicles",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "envelope",
+      "status": "pass",
+      "measured": "35 model file(s) checked against the required envelope",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "ids-unique",
+      "status": "pass",
+      "measured": "35 distinct id(s), 35 distinct make/model pair(s)",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "variants",
+      "status": "pass",
+      "measured": "82 variant(s) across 35 model file(s)",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "provenance-complete",
+      "status": "pass",
+      "measured": "1318 field value(s) checked",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "provenance-resolves",
+      "status": "pass",
+      "measured": "1318 citation(s) resolved against 35 sources list(s)",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "sources-attributed",
+      "status": "review",
+      "measured": "35 source record(s) checked; unused sources are reported, not failed",
+      "errors": 0,
+      "review": 29,
+      "samples": [
+        "data/vehicles/chery/tiggo-7-pro.json source https://www.chery-eg.com/en/car/tiggo-7-pro has no terms_of_use record",
+        "data/vehicles/chevrolet/tahoe.json source https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html has no terms_of_use record",
+        "data/vehicles/lexus/es.json source https://www.lexus.com.sa/en/vehicles/es-2026/full-specs has no terms_of_use record"
+      ]
+    },
+    {
+      "id": "field-vocabulary",
+      "status": "pass",
+      "measured": "34 distinct field(s) used, 34 declared in data/schema/fields.json",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "field-shape",
+      "status": "pass",
+      "measured": "1318 field value(s) checked against the field type",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "units",
+      "status": "pass",
+      "measured": "615 value(s) carry a unit, of 1318 field value(s)",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "ranges",
+      "status": "pass",
+      "measured": "808 measured value(s) compared with 23 bounds",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "dates",
+      "status": "pass",
+      "measured": "1353 retrieval date(s), spanning 2026-12-04..2026-12-05",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "formatting",
+      "status": "pass",
+      "measured": "35 model file(s) and their variant names checked",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    },
+    {
+      "id": "coverage",
+      "status": "review",
+      "measured": "10 make(s): audi, bmw, chery, chevrolet, lexus, mercedes-benz, mg, mitsubishi, nissan, toyota; 5 market string(s): Germany 1, Middle East 1, Saudi Arabia 23, Egypt 9, Middle East (Arabia) 1",
+      "errors": 0,
+      "review": 5,
+      "samples": [
+        "make \"chery\" carries 1 model; a brand page with one model is a thin page",
+        "make \"chevrolet\" carries 1 model; a brand page with one model is a thin page",
+        "market \"Germany\" (1 model(s)) is outside the launch vocabulary Egypt / United Arab Emirates / Saudi Arabia / Kuwait / Qatar"
+      ]
+    },
+    {
+      "id": "export-consistency",
+      "status": "pass",
+      "measured": "35 model(s) / 82 variant(s) / 1318 value(s) compared with data/export",
+      "errors": 0,
+      "review": 0,
+      "samples": []
+    }
+  ],
+  "totals": {
+    "checks": 15,
+    "failed": 0,
+    "errors": 0,
+    "review": 34
+  }
+}

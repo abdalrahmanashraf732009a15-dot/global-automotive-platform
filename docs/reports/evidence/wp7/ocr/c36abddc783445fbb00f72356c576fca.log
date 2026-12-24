@@ -1,0 +1,11 @@
+image: c36abddc783445fbb00f72356c576fca
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '1\n\naN\n\n[a\n\noes\n\na\n\ni\n\n~\n\nNY\n\nPy /\n\na'
+attempt region=full scale=1.00 psm=6 -> 'a le\nee — aes\n2s 2 &\nsah : = pee gm — ae\neee ee ee ie —\n, i fp rh (oie | 5\nee - >'
+attempt region=bottom-band scale=1.00 psm=11 -> 'SS\n\na\n\n—'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '/ ee\n~ 2'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '1\n\naN\n\n[a\n\noes\n\na\n\ni\n\n~\n\nNY\n\nPy /\n\na a le\nee — aes\n2s 2 &\nsah : = pee gm — ae\neee ee ee ie —\n, i fp rh (oie | 5\nee - > SS\n\na\n\n— / ee\n~ 2'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 45.83 of 255

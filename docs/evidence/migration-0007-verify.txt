@@ -1,0 +1,10 @@
+applied 6 migrations (0001..0006)
+schema snapshot before 0007: taken
+applied 0007_model_year_nullable.sql
+nullability after 0007: [{"table_name":"generations","column_name":"start_year","is_nullable":"YES"},{"table_name":"production_years","column_name":"model_year","is_nullable":"YES"},{"table_name":"trims","column_name":"name","is_nullable":"YES"}]
+unique key: CREATE UNIQUE INDEX uq_production_year ON public.production_years USING btree (generation_id, market_id, COALESCE((model_year)::integer, 0))
+a generation with no start_year and a production year with no model_year: inserted
+second year-unknown row for the same generation and market: refused (duplicate key value violates unique constraint "uq_production_year")
+an implausible model year 3200: refused (new row for relation "production_years" violates check constraint "production_years_model_year_check")
+down migration applied
+schema identical to the pre-0007 shape: YES

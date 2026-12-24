@@ -1,0 +1,11 @@
+image: e08d99be8bbc4465912c50e0f2b3d7bf
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'od\n\nCU\n\nI\n\n(CX)\n\naa\n\naa\n\nMUMSTERSD\n\nBHUMSTERSD | a'
+attempt region=full scale=1.00 psm=6 -> 'Nic.\n\n/ ° = |\n\nee (|) e8@ Wo (|) oF)\n\n. eT NS TER ees\nRTT'
+attempt region=bottom-band scale=1.00 psm=11 -> '_t waiu em 1 Com\n\nam\n\nBHUMSTERSD\n\nom\n\nBHUMSTER3D[ aa'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '/\n\ni ao\n\n\\ 1 2aUwk\n———= ='
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '3 zane'
+joined ocr text: 'od\n\nCU\n\nI\n\n(CX)\n\naa\n\naa\n\nMUMSTERSD\n\nBHUMSTERSD | a Nic.\n\n/ ° = |\n\nee (|) e8@ Wo (|) oF)\n\n. eT NS TER ees\nRTT _t waiu em 1 Com\n\nam\n\nBHUMSTERSD\n\nom\n\nBHUMSTER3D[ aa /\n\ni ao\n\n\\ 1 2aUwk\n———= = 3 zane'
+plate rule: 'HUMSTER'
+verdict: rejected:watermark
+notes: watermark 'HUMSTER3D' detected

@@ -1,0 +1,159 @@
+Tier per car (152 records): 101 complete (22/22), 8 catalogue (price + >=16 fields), 43 draft
+
+--- COMPLETE ---
+Alfa Romeo Tonale [eu-alfa-romeo-tonale-1-5-160] 22/22 | no price | year 2022 | unpublished: -
+Audi A1 [eu-audi-a1-30-tfsi-116] 22/22 | no price | year 2024 | unpublished: -
+Audi A3 Sedan [audi-a3-sedan-35-tfsi-2025-de] 22/22 | 32,650 EUR | year None | unpublished: -
+Audi A4 [eu-audi-a4-40-tfsi-204] 22/22 | no price | year 2020 | unpublished: -
+Audi A5 Sedan [audi-a5-sedan-2026-de] 22/22 | 47,800 EUR | year None | unpublished: -
+Audi A6 Sedan [audi-a6-sedan-2026-de] 22/22 | 56,300 EUR | year None | unpublished: -
+Audi Q2 [eu-audi-q2-35-tfsi-150] 22/22 | no price | year 2021 | unpublished: -
+Audi Q3 [audi-q3-35-tfsi-2025-de] 22/22 | 46,600 EUR | year None | unpublished: -
+Audi Q5 [audi-q5-2026-de] 22/22 | 55,250 EUR | year None | unpublished: -
+Audi Q7 [audi-q7-2026-de] 22/22 | 87,900 EUR | year None | unpublished: -
+Audi Q8 [audi-q8-2026-de] 22/22 | 91,200 EUR | year None | unpublished: -
+BMW 1 Series [eu-bmw-118i-136] 22/22 | no price | year 2020 | unpublished: -
+BMW 3 Series [bmw-3-series-320i-2025-eg] 22/22 | no price | year None | unpublished: -
+BMW 3 Series [bmw-3-series-330i-2025-eg] 22/22 | no price | year None | unpublished: -
+BMW 5 Series [eu-bmw-520i-208] 22/22 | no price | year 2024 | unpublished: -
+Citroen Berlingo [eu-citroen-berlingo-1-2-puretech-110] 22/22 | no price | year 2024 | unpublished: -
+Citroen C3 [eu-citroen-c3-1-2-puretech-100] 22/22 | no price | year 2024 | unpublished: -
+Citroen C4 [eu-citroen-c4-1-2-puretech-130] 22/22 | no price | year 2024 | unpublished: -
+Citroen C4 X [eu-citroen-c4-x-1-2-puretech-130] 22/22 | no price | year 2024 | unpublished: -
+Citroen C5 Aircross [eu-citroen-c5-aircross-1-2-puretech-131] 22/22 | no price | year 2022 | unpublished: -
+Citroen C5 X [eu-citroen-c5-x-1-2-130] 22/22 | no price | year 2021 | unpublished: -
+Cupra Formentor [eu-cupra-formentor-1-5-150] 22/22 | no price | year 2024 | unpublished: -
+Cupra Leon [eu-cupra-leon-1-5-tsi-150] 22/22 | no price | year 2024 | unpublished: -
+Dacia Duster [eu-dacia-duster-1-3-tce-130] 22/22 | no price | year 2022 | unpublished: -
+Fiat 600 [eu-fiat-600-1-2-100] 22/22 | no price | year 2026 | unpublished: -
+Honda CR-V [eu-honda-cr-v-2-0-hybrid-184] 22/22 | no price | year 2023 | unpublished: -
+Honda Civic [eu-honda-civic-2-0-e-hev] 22/22 | no price | year 2025 | unpublished: -
+Honda HR-V [eu-honda-hr-v-1-5-hybrid-131] 22/22 | no price | year 2024 | unpublished: -
+Honda Jazz [eu-honda-jazz-1-5-hybrid-122] 22/22 | no price | year 2023 | unpublished: -
+Hyundai Bayon [eu-hyundai-bayon-1-0-t-gdi-100] 22/22 | no price | year 2024 | unpublished: -
+Hyundai Tucson [eu-hyundai-tucson-1-6-t-gdi] 22/22 | no price | year 2025 | unpublished: -
+Hyundai i10 [eu-hyundai-i10-1-0-67] 22/22 | no price | year 2023 | unpublished: -
+Hyundai i20 [eu-hyundai-i20-1-0-t-gdi-100] 22/22 | no price | year 2023 | unpublished: -
+Jeep Avenger [eu-jeep-avenger-1-2-100] 22/22 | no price | year 2026 | unpublished: -
+Jeep Compass [eu-jeep-compass-1-5-130] 22/22 | no price | year 2022 | unpublished: -
+Jeep Renegade [eu-jeep-renegade-1-5-130] 22/22 | no price | year 2022 | unpublished: -
+Kia Ceed [eu-kia-ceed-1-5-t-gdi-140] 22/22 | no price | year 2024 | unpublished: -
+Kia Niro [eu-kia-niro-1-6-gdi-hybrid-141] 22/22 | no price | year 2026 | unpublished: -
+Kia Picanto [eu-kia-picanto-1-0-67] 22/22 | no price | year 2025 | unpublished: -
+Kia Sportage [eu-kia-sportage-1-6-t-gdi] 22/22 | no price | year 2025 | unpublished: -
+Kia Stonic [eu-kia-stonic-1-0-t-gdi-100] 22/22 | no price | year 2025 | unpublished: -
+Kia XCeed [eu-kia-xceed-1-5-t-gdi-160] 22/22 | no price | year 2022 | unpublished: -
+Lexus LBX [eu-lexus-lbx-1-5-hybrid-136] 22/22 | no price | year 2023 | unpublished: -
+Lexus NX [eu-lexus-nx-350h-244] 22/22 | no price | year 2021 | unpublished: -
+MG HS [mg-hs-eg] 22/22 | 1,675,000 EGP | year None | unpublished: -
+MG MG7 [mg-mg7-luxury-2025-eg] 22/22 | 1,775,000 EGP | year None | unpublished: -
+MG One [mg-one-eg] 22/22 | 1,425,000 EGP | year None | unpublished: -
+MG RX5 Plus [mg-rx5-plus-eg] 22/22 | 1,500,000 EGP | year None | unpublished: -
+Mazda 3 [eu-mazda-3-2-0-skyactiv-g-122] 22/22 | no price | year 2021 | unpublished: -
+Mazda CX-30 [eu-mazda-cx-30-2-0-122] 22/22 | no price | year 2019 | unpublished: -
+Mazda CX-5 [eu-mazda-cx-5-2-0-skyactiv-g] 22/22 | no price | year 2022 | unpublished: -
+Mazda CX-60 [eu-mazda-cx-60-2-5-phev-327] 22/22 | no price | year 2022 | unpublished: -
+Mercedes-Benz A-Class [eu-mercedes-a-200-163] 22/22 | no price | year 2022 | unpublished: -
+Mercedes-Benz B-Class [eu-mercedes-b-200-163] 22/22 | no price | year 2022 | unpublished: -
+Mercedes-Benz C-Class [mercedes-benz-c-class-c-180-2026-eg] 22/22 | no price | year 2026 | unpublished: -
+Mitsubishi Eclipse Cross [eu-mitsubishi-eclipse-cross-1-5-t-163] 22/22 | no price | year 2018 | unpublished: -
+Nissan Juke [eu-nissan-juke-1-0-dig-t-114] 22/22 | no price | year 2024 | unpublished: -
+Nissan Micra [eu-nissan-micra-1-0-71] 22/22 | no price | year 2018 | unpublished: -
+Nissan Qashqai [eu-nissan-qashqai-1-3-dig-t] 22/22 | no price | year 2024 | unpublished: -
+Nissan X-Trail [eu-nissan-x-trail-1-5-e-power-204] 22/22 | no price | year 2026 | unpublished: -
+Opel Corsa [eu-opel-corsa-1-2-100] 22/22 | no price | year 2023 | unpublished: -
+Opel Grandland [eu-opel-grandland-1-2-130] 22/22 | no price | year 2021 | unpublished: -
+Opel Mokka [eu-opel-mokka-1-2-130] 22/22 | no price | year 2024 | unpublished: -
+Peugeot 2008 [eu-peugeot-2008-1-2-puretech-130] 22/22 | no price | year 2023 | unpublished: -
+Peugeot 208 [eu-peugeot-208-1-2-puretech-100] 22/22 | no price | year 2023 | unpublished: -
+Peugeot 3008 [eu-peugeot-3008-1-2-puretech-130] 22/22 | no price | year 2020 | unpublished: -
+Peugeot 5008 [eu-peugeot-5008-1-2-puretech-130] 22/22 | no price | year 2020 | unpublished: -
+Peugeot Rifter [eu-peugeot-rifter-1-2-puretech-110] 22/22 | no price | year 2024 | unpublished: -
+Renault Arkana [eu-renault-arkana-1-3-tce-140] 22/22 | no price | year 2021 | unpublished: -
+Renault Captur [eu-renault-captur-1-3-tce-140] 22/22 | no price | year 2020 | unpublished: -
+Renault Clio [eu-renault-clio-1-0-tce] 22/22 | no price | year 2023 | unpublished: -
+Renault Espace [eu-renault-espace-1-2-200] 22/22 | no price | year 2025 | unpublished: -
+Renault Megane [eu-renault-megane-1-3-tce-140] 22/22 | no price | year 2021 | unpublished: -
+Seat Arona [eu-seat-arona-1-0-tsi-115] 22/22 | no price | year 2025 | unpublished: -
+Seat Ateca [eu-seat-ateca-1-5-tsi-150] 22/22 | no price | year 2020 | unpublished: -
+Seat Ibiza [eu-seat-ibiza-1-0-tsi-110] 22/22 | no price | year 2021 | unpublished: -
+Seat Leon [eu-seat-leon-1-5-tsi-150] 22/22 | no price | year 2020 | unpublished: -
+Skoda Elroq [eu-skoda-elroq-85-286] 22/22 | no price | year 2024 | unpublished: -
+Skoda Karoq [eu-skoda-karoq-1-5-tsi-150] 22/22 | no price | year 2021 | unpublished: -
+Skoda Kodiaq [eu-skoda-kodiaq-1-5-tsi-150] 22/22 | no price | year 2024 | unpublished: -
+Skoda Superb [eu-skoda-superb-1-5-tsi-150] 22/22 | no price | year 2019 | unpublished: -
+Toyota Aygo X [eu-toyota-aygo-x-1-0-72] 22/22 | no price | year 2021 | unpublished: -
+Toyota Corolla [eu-toyota-corolla-1-8-hybrid] 22/22 | no price | year 2023 | unpublished: -
+Toyota Corolla Cross [eu-toyota-corolla-cross-2-0-hybrid-197] 22/22 | no price | year 2021 | unpublished: -
+Toyota RAV4 [eu-toyota-rav4-2-5-hybrid-218] 22/22 | no price | year 2021 | unpublished: -
+Toyota Yaris [eu-toyota-yaris-1-5-hybrid] 22/22 | no price | year 2024 | unpublished: -
+Toyota Yaris Cross [eu-toyota-yaris-cross-1-5-hybrid-130] 22/22 | no price | year 2026 | unpublished: -
+Volkswagen Golf [eu-volkswagen-golf-1-5-etsi-150] 22/22 | no price | year 2024 | unpublished: -
+Volkswagen Passat [eu-volkswagen-passat-1-5-etsi-150] 22/22 | no price | year 2019 | unpublished: -
+Volkswagen Polo [eu-volkswagen-polo-1-0-tsi-95] 22/22 | no price | year 2021 | unpublished: -
+Volkswagen T-Cross [eu-volkswagen-t-cross-1-0-tsi-115] 22/22 | no price | year 2023 | unpublished: -
+Volkswagen T-Roc [eu-volkswagen-t-roc-1-5-tsi-150] 22/22 | no price | year 2025 | unpublished: -
+Volkswagen Taigo [eu-volkswagen-taigo-1-0-tsi-110] 22/22 | no price | year 2021 | unpublished: -
+Volkswagen Tiguan [eu-volkswagen-tiguan-1-5-etsi-150] 22/22 | no price | year 2023 | unpublished: -
+Volkswagen Touran [eu-volkswagen-touran-1-5-tsi-150] 22/22 | no price | year 2020 | unpublished: -
+Volvo S60 [eu-volvo-s60-b4-197] 22/22 | no price | year 2022 | unpublished: -
+Volvo V90 [eu-volvo-v90-cross-country-b6-299] 22/22 | no price | year 2020 | unpublished: -
+Volvo XC40 [eu-volvo-xc40-b4] 22/22 | no price | year 2026 | unpublished: -
+Volvo XC40 [eu-volvo-xc40-b3-163] 22/22 | no price | year 2026 | unpublished: -
+Volvo XC60 [eu-volvo-xc60-b5-250] 22/22 | no price | year 2021 | unpublished: -
+Volvo XC90 [eu-volvo-xc90-b5-250] 22/22 | no price | year 2024 | unpublished: -
+
+--- CATALOGUE ---
+EXEED VX [exeed-vx-comfort-eg] 20/22 | 2,000,000 EGP | year None | unpublished: year, acceleration_0_100_s
+EXEED VX [exeed-vx-luxury-eg] 19/22 | 3,190,000 EGP | year None | unpublished: year, acceleration_0_100_s, weight_kg
+Kia EV5 [kia-ev5-air-eg] 17/22 | 2,100,000 EGP | year None | unpublished: year, transmission, acceleration_0_100_s, top_speed_kmh, weight_kg
+MG Cyberster [mg-cyberster-eg] 20/22 | 2,850,000 EGP | year None | unpublished: trim, transmission
+MG GT [mg-gt-eg] 18/22 | 1,175,000 EGP | year None | unpublished: acceleration_0_100_s, top_speed_kmh, weight_kg, fuel_consumption_l_100km
+Mitsubishi Xpander [mitsubishi-xpander-hl-2026-sa] 16/22 | 88,456 SAR | year 2026 | unpublished: engine.layout, acceleration_0_100_s, top_speed_kmh, weight_kg, doors, fuel_consumption_l_100km
+Nissan Sunny [nissan-sunny-mid-2025-eg] 17/22 | 820,000 EGP | year 2025 | unpublished: acceleration_0_100_s, top_speed_kmh, seats, doors, fuel_consumption_l_100km
+Renault Megane [renault-megane-1-6-eg] 17/22 | 1,220,000 EGP | year None | unpublished: trim, drivetrain, top_speed_kmh, fuel_type, fuel_consumption_l_100km
+
+--- DRAFT ---
+Chery Tiggo 4 [chery-tiggo-4-urban-2027-au] 16/22 | no price | year 2027 | unpublished: engine.layout, engine.cylinders, acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Chery Tiggo 7 Pro [chery-tiggo-7-pro-special-edition-2025-au] 16/22 | no price | year 2025 | unpublished: engine.layout, engine.cylinders, acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Chery Tiggo 7 Pro Max [chery-tiggo-7-pro-max-2025-eg] 12/22 | 1,125,000 EGP | year None | unpublished: year, engine.layout, engine.cylinders, drivetrain, acceleration_0_100_s, top_speed_kmh, seats, doors, fuel_type, fuel_consumption_l_100km
+Chery Tiggo 8 Pro Max [chery-tiggo-8-pro-max-ultimate-awd-2024-au] 16/22 | no price | year 2024 | unpublished: engine.layout, engine.cylinders, acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Chery Tiggo 8 Pro Max [chery-tiggo-8-pro-max-luxury-2025-eg] 15/22 | 1,640,000 EGP | year None | unpublished: year, engine.layout, engine.cylinders, acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Ford Kuga [eu-ford-kuga-1-5-ecoboost-150] 21/22 | no price | year 2024 | unpublished: weight_kg
+Hyundai Kona [eu-hyundai-kona-1-0-t-gdi-120] 21/22 | no price | year 2023 | unpublished: fuel_consumption_l_100km
+Hyundai Santa Fe [eu-hyundai-santa-fe-1-6-t-gdi-hev-215] 21/22 | no price | year 2024 | unpublished: fuel_consumption_l_100km
+Hyundai Tucson [hyundai-tucson-1-6-t-gdi-awd-2025-au] 17/22 | no price | year 2025 | unpublished: acceleration_0_100_s, top_speed_kmh, seats, doors, fuel_consumption_l_100km
+Kia Carnival [kia-carnival-diesel-2027-au] 17/22 | no price | year 2027 | unpublished: drivetrain, acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Kia EV3 [eu-kia-ev3-long-range-204] 21/22 | no price | year 2024 | unpublished: weight_kg
+Kia K4 [kia-k4-1-6-turbo-2026-au] 17/22 | no price | year 2026 | unpublished: drivetrain, acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Kia Seltos [kia-seltos-hev-fwd-2027-au] 17/22 | no price | year 2027 | unpublished: engine.layout, engine.cylinders, acceleration_0_100_s, top_speed_kmh, fuel_consumption_l_100km
+Kia Sportage [kia-sportage-diesel-awd-2027-au] 19/22 | no price | year 2027 | unpublished: acceleration_0_100_s, top_speed_kmh, fuel_consumption_l_100km
+Lexus ES [lexus-es-250-awd-2025-ca] 20/22 | no price | year 2025 | unpublished: doors, fuel_consumption_l_100km
+MG G50 Plus [mg-g50-plus-eg] 12/22 | 1,325,000 EGP | year None | unpublished: engine.layout, engine.cylinders, drivetrain, acceleration_0_100_s, top_speed_kmh, weight_kg, seats, doors, fuel_type, fuel_consumption_l_100km
+MG RX9 [mg-rx9-eg] 11/22 | 1,989,990 EGP | year None | unpublished: engine.layout, engine.cylinders, torque_nm, transmission, drivetrain, acceleration_0_100_s, top_speed_kmh, weight_kg, doors, fuel_type, fuel_consumption_l_100km
+Mercedes-Benz E-Class [mercedes-benz-e-class-e-200-2027-eg] 21/22 | no price | year 2027 | unpublished: fuel_consumption_l_100km
+Mercedes-Benz GLA [mercedes-benz-gla-200-2026-eg] 21/22 | no price | year 2026 | unpublished: fuel_consumption_l_100km
+Mercedes-Benz GLC [mercedes-benz-glc-200-4matic-2027-eg] 21/22 | no price | year 2027 | unpublished: fuel_consumption_l_100km
+Nissan Qashqai [nissan-qashqai-2025-au] 18/22 | no price | year 2025 | unpublished: acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Nissan X-Trail [nissan-x-trail-2-5-fwd-2025-au] 18/22 | no price | year 2025 | unpublished: acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Renault Austral [renault-austral-eg] 10/22 | 1,550,000 EGP | year None | unpublished: trim, engine.displacement, engine.layout, engine.cylinders, drivetrain, acceleration_0_100_s, top_speed_kmh, weight_kg, seats, doors, fuel_type, fuel_consumption_l_100km
+Renault Boreal [renault-boreal-eg] 10/22 | 1,470,000 EGP | year None | unpublished: trim, engine.displacement, engine.layout, engine.cylinders, drivetrain, acceleration_0_100_s, top_speed_kmh, weight_kg, seats, doors, fuel_type, fuel_consumption_l_100km
+Renault Duster [renault-duster-eg] 15/22 | 1,195,000 EGP | year None | unpublished: trim, drivetrain, acceleration_0_100_s, top_speed_kmh, weight_kg, fuel_type, fuel_consumption_l_100km
+Renault Kardian [renault-kardian-eg] 9/22 | 875,000 EGP | year None | unpublished: trim, engine.displacement, engine.layout, engine.cylinders, torque_nm, drivetrain, acceleration_0_100_s, top_speed_kmh, weight_kg, seats, doors, fuel_type, fuel_consumption_l_100km
+Renault Taliant [renault-taliant-eg] 15/22 | 755,000 EGP | year None | unpublished: trim, drivetrain, acceleration_0_100_s, top_speed_kmh, weight_kg, fuel_type, fuel_consumption_l_100km
+Seat Tarraco [eu-seat-tarraco-1-5-tsi-150] 21/22 | no price | year 2020 | unpublished: fuel_consumption_l_100km
+Skoda Fabia [eu-skoda-fabia-1-0-tsi-110] 21/22 | no price | year 2021 | unpublished: weight_kg
+Skoda Kamiq [eu-skoda-kamiq-1-0-tsi-116] 21/22 | no price | year 2023 | unpublished: weight_kg
+Skoda Octavia [eu-skoda-octavia-1-5-tsi-150] 21/22 | no price | year 2024 | unpublished: weight_kg
+Skoda Scala [eu-skoda-scala-1-0-tsi-116] 21/22 | no price | year 2023 | unpublished: weight_kg
+Toyota 4Runner [toyota-4runner-sr5-2025-ca] 18/22 | no price | year 2025 | unpublished: acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Toyota C-HR [eu-toyota-c-hr-1-8-hybrid] 21/22 | no price | year 2023 | unpublished: weight_kg
+Toyota Camry [toyota-camry-se-2025-ca] 17/22 | no price | year 2025 | unpublished: torque_nm, acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Toyota Corolla [toyota-corolla-1-5-xli-2025-sa] 14/22 | no price | year 2025 | unpublished: engine.layout, drivetrain, acceleration_0_100_s, top_speed_kmh, weight_kg, seats, doors, fuel_consumption_l_100km
+Toyota Corolla [toyota-corolla-2-0-2025-ca] 18/22 | no price | year 2025 | unpublished: acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Toyota Corolla Cross [toyota-corolla-cross-le-2025-ca] 18/22 | no price | year 2025 | unpublished: acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Toyota Crown [toyota-crown-limited-2025-ca] 18/22 | no price | year 2025 | unpublished: acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Toyota RAV4 [toyota-rav4-le-awd-2025-ca] 18/22 | no price | year 2025 | unpublished: acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Toyota Sequoia [toyota-sequoia-limited-2025-ca] 18/22 | no price | year 2025 | unpublished: acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Toyota Sienna [toyota-sienna-le-2025-ca] 18/22 | no price | year 2025 | unpublished: acceleration_0_100_s, top_speed_kmh, doors, fuel_consumption_l_100km
+Volvo V60 [eu-volvo-v60-b4-197] 21/22 | no price | year 2020 | unpublished: weight_kg

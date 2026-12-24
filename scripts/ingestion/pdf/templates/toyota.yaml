@@ -1,0 +1,164 @@
+# Toyota catalogue template (WP20).
+#
+# Toyota's spec sheets print English labels in the launch markets this project starts in, so this
+# template carries English only. An Arabic-language catalogue needs its labels copied from that
+# document before it is registered as a source: a label guessed at is a miss waiting to happen, and
+# this file is not the place to guess.
+id: toyota
+brand: Toyota
+languages:
+  - en
+notes: Toyota spec sheets and brochures. Body figures are printed once per grade; engine figures once per engine, so a page listing several grades matches the first line that carries the label.
+fields:
+  - key: displacement_cc
+    target: engines.displacement_cc
+    type: integer
+    unit: cc
+    labels:
+      - Engine displacement
+      - Displacement
+      - Engine capacity
+    unit_aliases:
+      - cc
+      - cm3
+      - cm³
+    min: 600
+    max: 9000
+  - key: power_hp
+    target: engine_configurations.power_hp
+    type: decimal
+    unit: hp
+    labels:
+      - Max output
+      - Maximum output
+      - Max power
+      - Maximum power
+    unit_aliases:
+      - hp
+      - PS
+    unit_required: true
+    min: 30
+    max: 2000
+  - key: power_kw
+    target: engine_configurations.power_kw
+    type: decimal
+    unit: kW
+    labels:
+      - Max output
+      - Maximum output
+      - Max power
+      - Maximum power
+    unit_aliases:
+      - kW
+    unit_required: true
+    min: 20
+    max: 1500
+  - key: torque_nm
+    target: engine_configurations.torque_nm
+    type: decimal
+    unit: Nm
+    labels:
+      - Max torque
+      - Maximum torque
+      - Max. torque
+    unit_aliases:
+      - Nm
+      - N·m
+    unit_required: true
+    min: 50
+    max: 2000
+  - key: acceleration_0_100_s
+    target: vehicle_configurations.acceleration_0_100_s
+    type: decimal
+    unit: s
+    labels:
+      - Acceleration 0-100 km/h
+      - Acceleration 0–100 km/h
+      - 0-100 km/h
+    unit_aliases:
+      - s
+      - sec
+    min: 1.5
+    max: 30
+  - key: length_mm
+    target: dimensions.length_mm
+    type: integer
+    unit: mm
+    labels:
+      - Overall length
+      - Length
+    unit_aliases:
+      - mm
+    min: 2000
+    max: 7000
+  - key: width_mm
+    target: dimensions.width_mm
+    type: integer
+    unit: mm
+    labels:
+      - Overall width
+      - Width
+    unit_aliases:
+      - mm
+    min: 1000
+    max: 2500
+  - key: height_mm
+    target: dimensions.height_mm
+    type: integer
+    unit: mm
+    labels:
+      - Overall height
+      - Height
+    unit_aliases:
+      - mm
+    min: 800
+    max: 2500
+  - key: wheelbase_mm
+    target: dimensions.wheelbase_mm
+    type: integer
+    unit: mm
+    labels:
+      - Wheelbase
+    unit_aliases:
+      - mm
+    min: 1500
+    max: 4000
+  - key: curb_weight_kg
+    target: dimensions.curb_weight_kg
+    type: integer
+    unit: kg
+    labels:
+      - Curb weight
+      - Kerb weight
+      - Gross vehicle weight
+    unit_aliases:
+      - kg
+    min: 500
+    max: 3500
+  - key: cargo_volume_l
+    target: dimensions.cargo_volume_l
+    type: integer
+    unit: l
+    labels:
+      - Cargo capacity
+      - Luggage capacity
+      - Boot capacity
+    unit_aliases:
+      - l
+      - litres
+      - L
+    min: 50
+    max: 3000
+  - key: fuel_tank_l
+    target: dimensions.fuel_tank_l
+    type: decimal
+    unit: l
+    labels:
+      - Fuel tank capacity
+      - Fuel tank
+    unit_aliases:
+      - l
+      - litres
+      - L
+    min: 20
+    max: 200

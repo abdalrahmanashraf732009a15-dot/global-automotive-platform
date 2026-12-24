@@ -46,6 +46,9 @@ export default function StudioLaunch({
   const launchRef = useRef<HTMLButtonElement>(null);
   const viewerRef = useRef<HTMLDivElement>(null);
   const returnFocus = useRef(false);
+  /* Where the visitor was when they asked for the viewer: coming back has to put them
+     there, not at the top of the page. */
+  const scrollAtLaunch = useRef(0);
 
   /* Probed on the client: the server cannot know, and a wrong server answer would show a
      launch control that leads nowhere. */
@@ -60,20 +63,29 @@ export default function StudioLaunch({
       viewerRef.current?.focus();
     } else if (returnFocus.current) {
       returnFocus.current = false;
-      launchRef.current?.focus();
+      /* preventScroll: focusing a button near the top of the page scrolls it into view,
+         which undid the restore below (measured: 300 px -> 0). */
+      launchRef.current?.focus({ preventScroll: true });
+      window.scrollTo(0, scrollAtLaunch.current);
     }
   }, [activated]);
 
   if (!activated) {
     return (
       <section aria-label={labels.cta}>
-        <img
-          src="/models/poster-coupe.webp"
-          alt={labels.posterAlt}
-          width={1032}
-          height={421}
-          style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 12 }}
-        />
+        <div className="studio-stagewrap">
+          {/* The design puts the car on a glowing circular platform. It is drawn, not
+            photographed, and it carries no information, so it stays out of the
+            accessibility tree. */}
+          <span className="studio-platform" aria-hidden="true" />
+          <img
+            src="/models/poster-coupe.webp"
+            alt={labels.posterAlt}
+            width={1032}
+            height={421}
+            style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 12 }}
+          />
+        </div>
         {webgl === false ? (
           /* No WebGL: the still is the whole experience, and the page says so instead of
              offering a control that would fail. */
@@ -87,7 +99,10 @@ export default function StudioLaunch({
                 ref={launchRef}
                 type="button"
                 className="btn"
-                onClick={() => setActivated(true)}
+                onClick={() => {
+                  scrollAtLaunch.current = window.scrollY;
+                  setActivated(true);
+                }}
               >
                 {labels.cta}
               </button>

@@ -1,0 +1,857 @@
+import { getTranslations } from 'next-intl/server';
+import { apiWithAuth } from '@/lib/server-auth';
+import type { Tab } from './tabs';
+import {
+  bulkApproveAction,
+  companyStatusAction,
+  imageDisplayAction,
+  modelStatusAction,
+  reviewAction,
+} from './actions';
+
+/**
+ * The console's six sections, rendered on the server.
+ *
+ * Each one is a function of the query string: the filters are a GET form, every
+ * action is a form post to a server action, and the outcome comes back as `?ok=`
+ * or `?error=` in the same tab's URL. That is the whole reason the console ships
+ * no client JavaScript (order 045): a table of rows with a reason field is a form,
+ * and a form does not need a bundle.
+ */
+
+const PAGE_SIZE = 25;
+
+type Search = Record<string, string | string[] | undefined>;
+
+const one = (search: Search, key: string): string => {
+  const value = search[key];
+  return typeof value === 'string' ? value : '';
+};
+
+const pageOf = (search: Search): number => {
+  const n = Number(one(search, 'page'));
+  return Number.isInteger(n) && n > 0 ? n : 1;
+};
+
+/** A row's licence, as the API reports it. */
+interface Licence {
+  id: string;
+  type: string;
+  family: string | null;
+  approved: boolean;
+}
+
+interface ReviewRow {
+  id: string;
+  label: string | null;
+  status: string;
+  updated_at: string;
+  licence: Licence | null;
+}
+
+function LicenceCell({ licence }: { licence: Licence | null }) {
+  if (!licence) return <span className="admin-hint">—</span>;
+  return (
+    <>
+      <span dir="ltr">{licence.type}</span>{' '}
+      <span className="gap-badge" data-tone={licence.approved ? 'verified' : 'warning'}>
+        {licence.approved ? '✓' : '!'}
+      </span>
+    </>
+  );
+}
+
+function Pager({
+  page,
+  total,
+  tab,
+  label,
+}: {
+  page: number;
+  total: number;
+  tab: Tab;
+  label: string;
+}) {
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if (pages <= 1) return null;
+  return (
+    <nav className="admin-pager" aria-label={label}>
+      {page > 1 ? (
+        <a className="gap-link" href={`?tab=${tab}&page=${page - 1}`} rel="prev">
+          ‹
+        </a>
+      ) : null}
+      <span>
+        {page} / {pages}
+      </span>
+      {page < pages ? (
+        <a className="gap-link" href={`?tab=${tab}&page=${page + 1}`} rel="next">
+          ›
+        </a>
+      ) : null}
+    </nav>
+  );
+}
+
+// ---------------------------------------------------------------- review
+
+export async function ReviewSection({ locale, search }: { locale: string; search: Search }) {
+  const t = await getTranslations({ locale, namespace: 'admin' as never });
+  const summaryRes = await apiWithAuth('/admin/review/summary');
+  const summary = summaryRes.ok
+    ? ((await summaryRes.json()) as {
+        tables: {
+          table: string;
+          statuses: string[];
+          pending: number;
+          total: number;
+          kind: string;
+        }[];
+      })
+    : null;
+  const table = one(search, 'table') || summary?.tables[0]?.table || 'asset_licenses';
+  const spec = summary?.tables.find((entry) => entry.table === table) ?? null;
+  const status = one(search, 'status');
+  const q = one(search, 'q');
+  const page = pageOf(search);
+  const query = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
+  if (status) query.set('status', status);
+  if (q) query.set('q', q);
+  const res = await apiWithAuth(`/admin/review/${table}?${query}`);
+  const queue = res.ok ? ((await res.json()) as { total: number; items: ReviewRow[] }) : null;
+
+  if (!summary)
+    return (
+      <p className="gap-alert" data-tone="error">
+        {t('common.loadError' as never)}
+      </p>
+    );
+
+  return (
+    <>
+      <h1>{t('review.title' as never)}</h1>
+      <p className="admin-lede">{t('review.lede' as never)}</p>
+      <form method="get" className="admin-toolbar">
+        <input type="hidden" name="tab" value="review" />
+        <label>
+          {t('review.filterTable' as never)}{' '}
+          <select name="table" defaultValue={table}>
+            {summary.tables.map((entry) => (
+              <option key={entry.table} value={entry.table}>
+                {t(`review.tables.${entry.table}` as never)} ({entry.pending})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t('review.filterStatus' as never)}{' '}
+          <select name="status" defaultValue={status}>
+            <option value="">{t('common.allStatuses' as never)}</option>
+            {(spec?.statuses ?? []).map((value) => (
+              <option key={value} value={value}>
+                {t(`statuses.${value}` as never)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          {t('review.search' as never)}{' '}
+          <input className="gap-input" name="q" type="search" defaultValue={q} />
+        </label>
+        <button className="gap-btn" type="submit">
+          {t('common.apply' as never)}
+        </button>
+      </form>
+      {spec ? (
+        <p className="admin-lede">
+          {t(`review.kinds.${spec.kind}` as never)} · {t('review.pending' as never)} {spec.pending}{' '}
+          · {t('review.total' as never)} {spec.total}
+        </p>
+      ) : null}
+      {!queue ? (
+        <p className="gap-alert" data-tone="error">
+          {t('common.loadError' as never)}
+        </p>
+      ) : queue.items.length === 0 ? (
+        <p>{t('common.empty' as never)}</p>
+      ) : (
+        <table className="admin-table" tabIndex={0}>
+          <thead>
+            <tr>
+              <th scope="col">{t('review.colLabel' as never)}</th>
+              <th scope="col">{t('review.colStatus' as never)}</th>
+              <th scope="col">{t('review.colLicence' as never)}</th>
+              <th scope="col">{t('review.colUpdated' as never)}</th>
+              <th scope="col">{t('review.colActions' as never)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {queue.items.map((row) => (
+              <tr key={row.id}>
+                <td className="admin-cell-wrap">{row.label ?? row.id}</td>
+                <td>
+                  <span
+                    className="gap-badge"
+                    data-tone={row.status === 'verified' ? 'verified' : 'neutral'}
+                  >
+                    {t(`statuses.${row.status}` as never)}
+                  </span>
+                </td>
+                <td>
+                  <LicenceCell licence={row.licence} />
+                </td>
+                <td>{row.updated_at.slice(0, 10)}</td>
+                <td>
+                  <form action={reviewAction} className="admin-row-form">
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="table" value={table} />
+                    <input type="hidden" name="id" value={row.id} />
+                    <label className="sr-only" htmlFor={`reason-${row.id}`}>
+                      {t('review.reason' as never)}
+                    </label>
+                    <input
+                      className="gap-input"
+                      id={`reason-${row.id}`}
+                      name="reason"
+                      required
+                      minLength={3}
+                      maxLength={500}
+                      placeholder={t('review.reasonHint' as never)}
+                    />
+                    {spec?.kind === 'verification' ? (
+                      <>
+                        <label className="sr-only" htmlFor={`confidence-${row.id}`}>
+                          {t('review.confidence' as never)}
+                        </label>
+                        <input
+                          className="gap-input admin-input-narrow"
+                          id={`confidence-${row.id}`}
+                          name="confidence"
+                          type="number"
+                          min={90}
+                          max={100}
+                          defaultValue={100}
+                        />
+                      </>
+                    ) : null}
+                    <button className="gap-btn" name="action" value="approve" type="submit">
+                      {t('review.approve' as never)}
+                    </button>
+                    <button
+                      className="gap-btn"
+                      data-variant="secondary"
+                      name="action"
+                      value="reject"
+                      type="submit"
+                    >
+                      {t('review.reject' as never)}
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <Pager
+        label={t('common.pager' as never)}
+        page={page}
+        total={queue?.total ?? 0}
+        tab="review"
+      />
+    </>
+  );
+}
+
+// ------------------------------------------------------------------ bulk
+
+export async function BulkSection({ locale, search }: { locale: string; search: Search }) {
+  const t = await getTranslations({ locale, namespace: 'admin' as never });
+  const summaryRes = await apiWithAuth('/admin/review/summary');
+  const summary = summaryRes.ok
+    ? ((await summaryRes.json()) as { tables: { table: string; pending: number }[] })
+    : null;
+  const table = one(search, 'table') || summary?.tables[0]?.table || 'asset_licenses';
+  const approved = one(search, 'approved');
+  const requested = one(search, 'requested');
+  const refused = one(search, 'failed');
+  const codes = one(search, 'codes');
+
+  return (
+    <>
+      <h1>{t('bulk.title' as never)}</h1>
+      <p className="admin-lede">{t('bulk.lede' as never)}</p>
+      <p className="admin-lede">{t('bulk.limit' as never)}</p>
+      <form action={bulkApproveAction} className="admin-form">
+        <input type="hidden" name="locale" value={locale} />
+        <label>
+          {t('bulk.table' as never)}{' '}
+          <select name="table" defaultValue={table}>
+            {(summary?.tables ?? [{ table: 'asset_licenses', pending: 0 }]).map((entry) => (
+              <option key={entry.table} value={entry.table}>
+                {t(`review.tables.${entry.table}` as never)} ({entry.pending})
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="admin-block">
+          <span>{t('bulk.ids' as never)}</span>
+          <textarea
+            className="gap-input admin-textarea"
+            name="ids"
+            rows={8}
+            dir="ltr"
+            required
+            aria-describedby="bulk-ids-hint"
+          />
+        </label>
+        <p id="bulk-ids-hint" className="admin-hint">
+          {t('bulk.idsHint' as never)}
+        </p>
+        <label className="admin-block">
+          <span>{t('bulk.reason' as never)}</span>
+          <input className="gap-input" name="reason" required minLength={3} maxLength={500} />
+        </label>
+        <p className="admin-hint">{t('bulk.reasonHint' as never)}</p>
+        <button className="gap-btn" type="submit">
+          {t('bulk.submit' as never)}
+        </button>
+      </form>
+      {approved ? (
+        <p className="gap-alert" data-tone="info" role="status">
+          {t('bulk.approved' as never)}: {approved} / {requested}
+          {refused && refused !== '0' ? ` · ${t('bulk.failed' as never)}: ${refused}` : ''}
+          {codes ? ` · ${codes}` : ''}
+        </p>
+      ) : null}
+    </>
+  );
+}
+
+// ----------------------------------------------------------------- audit
+
+interface TrailRow {
+  id: string;
+  table_name: string;
+  record_id: string;
+  old_status: string | null;
+  new_status: string;
+  confidence_level: number | null;
+  reviewer: string | null;
+  reason: string | null;
+  at: string;
+}
+interface ActionRow {
+  id: string;
+  actor_user_id: string | null;
+  action: string;
+  entity_type: string;
+  entity_id: string | null;
+  created_at: string;
+}
+
+const TRAIL_TABLES = [
+  'asset_licenses',
+  'engine_configurations',
+  'vehicle_configurations',
+  'dimensions',
+  'vehicle_specifications',
+  'vehicle_slot_options',
+  'compatibility_records',
+];
+
+export async function AuditSection({ locale, search }: { locale: string; search: Search }) {
+  const t = await getTranslations({ locale, namespace: 'admin' as never });
+  const view = one(search, 'view') === 'actions' ? 'actions' : 'trail';
+  const table = one(search, 'table');
+  const reviewer = one(search, 'reviewer');
+  const page = pageOf(search);
+  const query = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
+  if (view === 'trail') {
+    if (table) query.set('table', table);
+    if (reviewer) query.set('reviewer', reviewer);
+  }
+  const res = await apiWithAuth(`/admin/audit${view === 'actions' ? '/actions' : ''}?${query}`);
+  const trail =
+    view === 'trail' && res.ok
+      ? ((await res.json()) as { total: number; items: TrailRow[] })
+      : null;
+  const actions =
+    view === 'actions' && res.ok
+      ? ((await res.json()) as { total: number; items: ActionRow[] })
+      : null;
+
+  return (
+    <>
+      <h1>{t('audit.title' as never)}</h1>
+      <p className="admin-lede">{t('audit.lede' as never)}</p>
+      <nav className="admin-toolbar" aria-label={t('audit.title' as never)}>
+        <a
+          className="gap-tab"
+          href={`/${locale}/admin?tab=audit`}
+          aria-current={view === 'trail' ? 'page' : undefined}
+        >
+          {t('audit.tabTrail' as never)}
+        </a>
+        <a
+          className="gap-tab"
+          href={`/${locale}/admin?tab=audit&view=actions`}
+          aria-current={view === 'actions' ? 'page' : undefined}
+        >
+          {t('audit.tabActions' as never)}
+        </a>
+      </nav>
+      {view === 'trail' ? (
+        <form method="get" className="admin-toolbar">
+          <input type="hidden" name="tab" value="audit" />
+          <label>
+            {t('audit.filterTable' as never)}{' '}
+            <select name="table" defaultValue={table}>
+              <option value="">{t('audit.allTables' as never)}</option>
+              {TRAIL_TABLES.map((value) => (
+                <option key={value} value={value}>
+                  {t(`review.tables.${value}` as never)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            {t('audit.filterReviewer' as never)}{' '}
+            <input className="gap-input" name="reviewer" defaultValue={reviewer} />
+          </label>
+          <button className="gap-btn" type="submit">
+            {t('common.apply' as never)}
+          </button>
+        </form>
+      ) : null}
+      {view === 'trail' ? (
+        !trail ? (
+          <p className="gap-alert" data-tone="error">
+            {t('common.loadError' as never)}
+          </p>
+        ) : trail.items.length === 0 ? (
+          <p>{t('audit.empty' as never)}</p>
+        ) : (
+          <table className="admin-table" tabIndex={0}>
+            <thead>
+              <tr>
+                <th scope="col">{t('audit.colTable' as never)}</th>
+                <th scope="col">{t('audit.colRecord' as never)}</th>
+                <th scope="col">{t('audit.colOld' as never)}</th>
+                <th scope="col">{t('audit.colNew' as never)}</th>
+                <th scope="col">{t('audit.colConfidence' as never)}</th>
+                <th scope="col">{t('audit.colReviewer' as never)}</th>
+                <th scope="col">{t('audit.colReason' as never)}</th>
+                <th scope="col">{t('audit.colAt' as never)}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {trail.items.map((row) => (
+                <tr key={row.id}>
+                  <td>{t(`review.tables.${row.table_name}` as never)}</td>
+                  <td dir="ltr" className="admin-cell-id">
+                    {row.record_id}
+                  </td>
+                  <td>{row.old_status ? t(`statuses.${row.old_status}` as never) : '—'}</td>
+                  <td>{t(`statuses.${row.new_status}` as never)}</td>
+                  <td>{row.confidence_level ?? '—'}</td>
+                  <td dir="ltr" className="admin-cell-id">
+                    {row.reviewer ?? '—'}
+                  </td>
+                  <td className="admin-cell-wrap">{row.reason ?? '—'}</td>
+                  <td>{row.at.slice(0, 10)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )
+      ) : !actions ? (
+        <p className="gap-alert" data-tone="error">
+          {t('common.loadError' as never)}
+        </p>
+      ) : actions.items.length === 0 ? (
+        <p>{t('audit.empty' as never)}</p>
+      ) : (
+        <table className="admin-table" tabIndex={0}>
+          <thead>
+            <tr>
+              <th scope="col">{t('audit.colAction' as never)}</th>
+              <th scope="col">{t('audit.colEntity' as never)}</th>
+              <th scope="col">{t('audit.colActor' as never)}</th>
+              <th scope="col">{t('audit.colAt' as never)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {actions.items.map((row) => (
+              <tr key={row.id}>
+                <td dir="ltr">{row.action}</td>
+                <td>
+                  <span dir="ltr">{row.entity_type}</span> ·{' '}
+                  <span dir="ltr">{row.entity_id ?? '—'}</span>
+                </td>
+                <td dir="ltr" className="admin-cell-id">
+                  {row.actor_user_id ?? '—'}
+                </td>
+                <td>{row.created_at.slice(0, 10)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <Pager
+        label={t('common.pager' as never)}
+        page={page}
+        total={trail?.total ?? actions?.total ?? 0}
+        tab="audit"
+      />
+    </>
+  );
+}
+
+// ---------------------------------------------------------- manufacturers
+
+interface Manufacturer {
+  id: string;
+  name: string;
+  country_code: string | null;
+  website: string | null;
+  is_active: boolean;
+  brands: number;
+  models: number;
+}
+
+export async function ManufacturersSection({ locale, search }: { locale: string; search: Search }) {
+  const t = await getTranslations({ locale, namespace: 'admin' as never });
+  const q = one(search, 'q');
+  const status = one(search, 'status');
+  const page = pageOf(search);
+  const query = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
+  if (q) query.set('search', q);
+  if (status) query.set('status', status);
+  const res = await apiWithAuth(`/admin/companies?${query}`);
+  const data = res.ok ? ((await res.json()) as { total: number; items: Manufacturer[] }) : null;
+
+  return (
+    <>
+      <h1>{t('manufacturers.title' as never)}</h1>
+      <p className="admin-lede">{t('manufacturers.lede' as never)}</p>
+      <form method="get" className="admin-toolbar">
+        <input type="hidden" name="tab" value="companies" />
+        <label>
+          {t('manufacturers.search' as never)}{' '}
+          <input className="gap-input" name="q" type="search" defaultValue={q} />
+        </label>
+        <label>
+          {t('common.filterStatus' as never)}{' '}
+          <select name="status" defaultValue={status}>
+            <option value="">{t('common.allStatuses' as never)}</option>
+            <option value="active">{t('manufacturers.active' as never)}</option>
+            <option value="inactive">{t('manufacturers.inactive' as never)}</option>
+          </select>
+        </label>
+        <button className="gap-btn" type="submit">
+          {t('common.apply' as never)}
+        </button>
+      </form>
+      {!data ? (
+        <p className="gap-alert" data-tone="error">
+          {t('common.loadError' as never)}
+        </p>
+      ) : data.items.length === 0 ? (
+        <p>{t('common.empty' as never)}</p>
+      ) : (
+        <table className="admin-table" tabIndex={0}>
+          <thead>
+            <tr>
+              <th scope="col">{t('manufacturers.colName' as never)}</th>
+              <th scope="col">{t('manufacturers.colCountry' as never)}</th>
+              <th scope="col">{t('manufacturers.colWebsite' as never)}</th>
+              <th scope="col">{t('manufacturers.colBrands' as never)}</th>
+              <th scope="col">{t('manufacturers.colModels' as never)}</th>
+              <th scope="col">{t('manufacturers.colStatus' as never)}</th>
+              <th scope="col">{t('common.actions' as never)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.items.map((row) => (
+              <tr key={row.id}>
+                <td>{row.name}</td>
+                <td dir="ltr">{row.country_code ?? '—'}</td>
+                <td dir="ltr" className="admin-cell-wrap">
+                  {row.website ?? '—'}
+                </td>
+                <td>{row.brands}</td>
+                <td>{row.models}</td>
+                <td>
+                  <span className="gap-badge" data-tone={row.is_active ? 'verified' : 'warning'}>
+                    {row.is_active
+                      ? t('manufacturers.active' as never)
+                      : t('manufacturers.inactive' as never)}
+                  </span>
+                </td>
+                <td>
+                  <form action={companyStatusAction} className="admin-row-form">
+                    <input type="hidden" name="locale" value={locale} />
+                    <input type="hidden" name="id" value={row.id} />
+                    <input
+                      type="hidden"
+                      name="is_active"
+                      value={row.is_active ? 'false' : 'true'}
+                    />
+                    <button className="gap-btn" data-variant="secondary" type="submit">
+                      {row.is_active
+                        ? t('manufacturers.deactivate' as never)
+                        : t('manufacturers.activate' as never)}
+                    </button>
+                  </form>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <Pager
+        label={t('common.pager' as never)}
+        page={page}
+        total={data?.total ?? 0}
+        tab="manufacturers"
+      />
+    </>
+  );
+}
+
+// ---------------------------------------------------------------- images
+
+interface ImageRow {
+  id: string;
+  storage_key: string;
+  mime_type: string;
+  byte_size: string;
+  width: number | null;
+  height: number | null;
+  alt_text: string | null;
+  display_status: string;
+  licence: Licence | null;
+}
+
+export async function ImagesSection({ locale, search }: { locale: string; search: Search }) {
+  const t = await getTranslations({ locale, namespace: 'admin' as never });
+  const display = one(search, 'display');
+  const q = one(search, 'q');
+  const page = pageOf(search);
+  const query = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
+  if (display) query.set('display', display);
+  if (q) query.set('search', q);
+  const res = await apiWithAuth(`/admin/images?${query}`);
+  const data = res.ok ? ((await res.json()) as { total: number; items: ImageRow[] }) : null;
+
+  return (
+    <>
+      <h1>{t('images.title' as never)}</h1>
+      <p className="admin-lede">{t('images.lede' as never)}</p>
+      <form method="get" className="admin-toolbar">
+        <input type="hidden" name="tab" value="images" />
+        <label>
+          {t('images.search' as never)}{' '}
+          <input className="gap-input" name="q" type="search" defaultValue={q} />
+        </label>
+        <label>
+          {t('images.filterDisplay' as never)}{' '}
+          <select name="display" defaultValue={display}>
+            <option value="">{t('images.allDisplay' as never)}</option>
+            <option value="displayed">{t('images.displayed' as never)}</option>
+            <option value="not_displayed">{t('images.notDisplayed' as never)}</option>
+          </select>
+        </label>
+        <button className="gap-btn" type="submit">
+          {t('common.apply' as never)}
+        </button>
+      </form>
+      {!data ? (
+        <p className="gap-alert" data-tone="error">
+          {t('common.loadError' as never)}
+        </p>
+      ) : data.items.length === 0 ? (
+        <p>{t('common.empty' as never)}</p>
+      ) : (
+        <table className="admin-table" tabIndex={0}>
+          <thead>
+            <tr>
+              <th scope="col">{t('images.colFile' as never)}</th>
+              <th scope="col">{t('images.colDimensions' as never)}</th>
+              <th scope="col">{t('images.colLicence' as never)}</th>
+              <th scope="col">{t('images.colDisplay' as never)}</th>
+              <th scope="col">{t('common.actions' as never)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.items.map((row) => {
+              const shown = row.display_status === 'displayed';
+              return (
+                <tr key={row.id}>
+                  <td dir="ltr" className="admin-cell-wrap">
+                    {row.alt_text ?? row.storage_key}
+                  </td>
+                  <td dir="ltr">{row.width && row.height ? `${row.width}×${row.height}` : '—'}</td>
+                  <td>
+                    <LicenceCell licence={row.licence} />
+                  </td>
+                  <td>
+                    <span className="gap-badge" data-tone={shown ? 'verified' : 'neutral'}>
+                      {shown ? t('images.displayed' as never) : t('images.notDisplayed' as never)}
+                    </span>
+                  </td>
+                  <td>
+                    <form action={imageDisplayAction} className="admin-row-form">
+                      <input type="hidden" name="locale" value={locale} />
+                      <input type="hidden" name="id" value={row.id} />
+                      <input
+                        type="hidden"
+                        name="display_status"
+                        value={shown ? 'not_displayed' : 'displayed'}
+                      />
+                      {shown ? null : (
+                        <>
+                          <label className="sr-only" htmlFor={`display-reason-${row.id}`}>
+                            {t('images.reason' as never)}
+                          </label>
+                          <input
+                            className="gap-input"
+                            id={`display-reason-${row.id}`}
+                            name="reason"
+                            required
+                            minLength={3}
+                            maxLength={500}
+                            placeholder={t('images.reasonHint' as never)}
+                          />
+                        </>
+                      )}
+                      <button className="gap-btn" data-variant="secondary" type="submit">
+                        {shown ? t('images.hide' as never) : t('images.show' as never)}
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+      <Pager label={t('common.pager' as never)} page={page} total={data?.total ?? 0} tab="images" />
+    </>
+  );
+}
+
+// -------------------------------------------------------------------- 3D
+
+interface Model3dRow {
+  id: string;
+  name: string;
+  version: number;
+  status: string;
+  poly_count: number | null;
+  vehicle: string | null;
+  licence: Licence | null;
+  assets: number;
+}
+
+export async function Models3dSection({ locale, search }: { locale: string; search: Search }) {
+  const t = await getTranslations({ locale, namespace: 'admin' as never });
+  const status = one(search, 'status');
+  const q = one(search, 'q');
+  const page = pageOf(search);
+  const query = new URLSearchParams({ page: String(page), pageSize: String(PAGE_SIZE) });
+  if (status) query.set('status', status);
+  if (q) query.set('search', q);
+  const res = await apiWithAuth(`/admin/3d?${query}`);
+  const data = res.ok ? ((await res.json()) as { total: number; items: Model3dRow[] }) : null;
+
+  return (
+    <>
+      <h1>{t('models3d.title' as never)}</h1>
+      <p className="admin-lede">{t('models3d.lede' as never)}</p>
+      <form method="get" className="admin-toolbar">
+        <input type="hidden" name="tab" value="3d" />
+        <label>
+          {t('models3d.search' as never)}{' '}
+          <input className="gap-input" name="q" type="search" defaultValue={q} />
+        </label>
+        <label>
+          {t('common.filterStatus' as never)}{' '}
+          <select name="status" defaultValue={status}>
+            <option value="">{t('common.allStatuses' as never)}</option>
+            {['draft', 'in_review', 'published', 'archived'].map((value) => (
+              <option key={value} value={value}>
+                {t(`statuses.${value}` as never)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button className="gap-btn" type="submit">
+          {t('common.apply' as never)}
+        </button>
+      </form>
+      {!data ? (
+        <p className="gap-alert" data-tone="error">
+          {t('common.loadError' as never)}
+        </p>
+      ) : data.items.length === 0 ? (
+        <p>{t('common.empty' as never)}</p>
+      ) : (
+        <table className="admin-table" tabIndex={0}>
+          <thead>
+            <tr>
+              <th scope="col">{t('models3d.colName' as never)}</th>
+              <th scope="col">{t('models3d.colVehicle' as never)}</th>
+              <th scope="col">{t('models3d.colVersion' as never)}</th>
+              <th scope="col">{t('models3d.colStatus' as never)}</th>
+              <th scope="col">{t('models3d.colPolygons' as never)}</th>
+              <th scope="col">{t('models3d.colLicence' as never)}</th>
+              <th scope="col">{t('models3d.colAssets' as never)}</th>
+              <th scope="col">{t('common.actions' as never)}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.items.map((row) => {
+              const published = row.status === 'published';
+              return (
+                <tr key={row.id}>
+                  <td>{row.name}</td>
+                  <td className="admin-cell-wrap">{row.vehicle ?? '—'}</td>
+                  <td dir="ltr">{row.version}</td>
+                  <td>
+                    <span className="gap-badge" data-tone={published ? 'verified' : 'neutral'}>
+                      {t(`statuses.${row.status}` as never)}
+                    </span>
+                  </td>
+                  <td dir="ltr">{row.poly_count ?? '—'}</td>
+                  <td>
+                    <LicenceCell licence={row.licence} />
+                  </td>
+                  <td>{row.assets}</td>
+                  <td>
+                    <form action={modelStatusAction} className="admin-row-form">
+                      <input type="hidden" name="locale" value={locale} />
+                      <input type="hidden" name="id" value={row.id} />
+                      <input
+                        type="hidden"
+                        name="status"
+                        value={published ? 'archived' : 'published'}
+                      />
+                      <button className="gap-btn" data-variant="secondary" type="submit">
+                        {published
+                          ? t('models3d.archive' as never)
+                          : t('models3d.publish' as never)}
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      )}
+      <Pager label={t('common.pager' as never)} page={page} total={data?.total ?? 0} tab="3d" />
+    </>
+  );
+}

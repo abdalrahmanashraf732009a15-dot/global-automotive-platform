@@ -1,5 +1,8 @@
 {
-  "brand": "YOUR CAR",
+  "brand": "VISION",
+  "country": {
+    "EG": "Egypt"
+  },
   "nav": {
     "home": "Home",
     "cars": "Cars",
@@ -13,15 +16,60 @@
     "stage": "Stage 03 preview in progress. Not approved."
   },
   "cars": {
-    "title": "Cars",
+    "title": "Explore Cars",
     "count": "{count} cars",
+    "countZero": "0 cars",
+    "countOne": "1 car",
+    "countTwo": "2 cars",
+    "countFew": "{count} cars",
+    "countMany": "{count} cars",
     "empty": "No cars match.",
     "level": "Content level {level}",
     "verified": "Verified",
     "year": "Year",
     "make": "Make",
     "all": "All",
-    "specsComplete": "specs complete"
+    "specsComplete": "specs complete",
+    "crumbHome": "Home",
+    "lead": "Browse, filter, and compare the cars in the catalogue, on the figures their makers publish.",
+    "byMaker": "By {make}",
+    "cats": {
+      "all": "All",
+      "sports": "Supercars",
+      "suv": "SUVs",
+      "electric": "Electric",
+      "luxury": "Luxury",
+      "sporty": "Sports",
+      "hybrid": "Hybrids"
+    },
+    "fuelTitle": "Fuel Type",
+    "transTitle": "Transmission",
+    "powerTitle": "Horsepower (HP)",
+    "apply": "Apply Filters",
+    "brandSearch": "Search brand",
+    "yearFrom": "From",
+    "yearTo": "to",
+    "yearTitle": "Year",
+    "bodyTitle": "Body Type / Category"
+  },
+  "search": {
+    "title": "Advanced search",
+    "lead": "Search the catalogue by word or by filter: make, model, year, body, fuel and transmission.",
+    "crumbHome": "Home",
+    "formLabel": "Search filters",
+    "queryLabel": "Search terms",
+    "modelLabel": "Model",
+    "anyModel": "Any model",
+    "anyYear": "Any year",
+    "fuelLabel": "Fuel type",
+    "anyFuel": "Any fuel",
+    "transmissionLabel": "Transmission",
+    "anyTransmission": "Any transmission",
+    "currencyLabel": "Price currency",
+    "anyCurrency": "Any currency",
+    "idleCount": "No search yet.",
+    "idleTitle": "Start with a word or a filter",
+    "idleBody": "Type a make or a model, or pick a filter, then press search. The link that comes back keeps the filters, the order and the page, so it can be shared."
   },
   "car": {
     "back": "All cars",
@@ -31,6 +79,7 @@
     "retrieved": "Retrieved",
     "noMedia": "No licensed photo or 3D model yet.",
     "unknown": "Not published by the manufacturer",
+    "notSpecified": "Not specified",
     "power": "Power (hp)",
     "torque": "Torque (Nm)",
     "displacement": "Displacement (cc)",
@@ -39,10 +88,54 @@
     "width": "Width (mm)",
     "height": "Height (mm)",
     "wheelbase": "Wheelbase (mm)",
-    "notFound": "Car not found"
+    "notFound": "Car not found",
+    "overview": "Overview",
+    "specs": "Specifications",
+    "galleryMissing": "No approved photograph for this car yet",
+    "addGarage": "Add to My Garage",
+    "compare": "Add to compare",
+    "customize": "Customize in 3D Studio",
+    "similar": "Similar vehicles",
+    "year": "Year",
+    "body": "Body style",
+    "trim": "Trim",
+    "illustrative": "Images are illustrative renders, not official manufacturer photography.",
+    "crumbLabel": "Breadcrumb",
+    "crumbHome": "Home",
+    "crumbCars": "Explore Cars",
+    "by": "by {make}",
+    "make": "Make",
+    "model": "Model",
+    "fuel": "Fuel",
+    "drivetrain": "Drivetrain",
+    "transmission": "Transmission",
+    "seats": "Seats",
+    "doors": "Doors",
+    "topSpeed": "Top speed",
+    "weight": "Weight",
+    "performance": "Performance & powertrain",
+    "railLabel": "Actions",
+    "garageNote": "My Garage opens in a later phase.",
+    "compareNote": "Adding to the compare board opens in a later phase.",
+    "dealersCta": "Find dealers and workshops",
+    "dataSources": "Data sources",
+    "noFacts": "This record holds no figures for this tab."
   },
   "footer": {
-    "note": "Cars shown are seed data from manufacturer documents. Images are not included until licensed."
+    "note": "VISION is a car platform: a catalogue and a visual modification studio, with our data sources shown.",
+    "explore": "Explore",
+    "exploreCars": "Cars",
+    "studio": "Studio",
+    "services": "Automotive Services",
+    "company": "Platform",
+    "about": "About VISION",
+    "contact": "Contact",
+    "legal": "Legal",
+    "privacy": "Privacy Policy",
+    "terms": "Terms",
+    "language": "Language",
+    "rights": "© 2026 VISION. All rights reserved.",
+    "demo": "Figures shown in this preview are presentation copy, and every car picture is an illustrative render, not a photograph."
   },
   "studio": {
     "title": "Studio (3D spike)",
@@ -75,6 +168,8 @@
     "copied": "Copied",
     "measuring": "Measuring for 20 seconds… keep the page open.",
     "canvasHint": "Drag to orbit. Keyboard: focus the viewer and use the arrow keys.",
+    "loadFailed": "The 3D model could not be loaded. Check your connection and try again.",
+    "envFailed": "The studio lighting could not be loaded, so the car is shown with basic lighting.",
     "paints": {
       "red": "Gloss red",
       "blue": "Gloss blue",
@@ -86,7 +181,7 @@
     "webglUnavailable": "The 3D preview is not available on this device or browser. A static image is shown instead.",
     "contextLost": "The 3D view paused (graphics context lost). The browser will try to restore it automatically.",
     "placeholder": "PLACEHOLDER",
-    "placeholderNote": "The current assets are generic licensed test models, not a catalogue vehicle, and they are not approved for production.",
+    "placeholderNote": "The stage image and the 3D assets are illustrative: a generated studio image and a generic licensed test model, not a catalogue vehicle.",
     "launch": {
       "cta": "Start 3D customisation",
       "hint": "Opens the interactive 3D viewer. You can come back to this image at any time.",
@@ -99,6 +194,7 @@
       "interior": "Interior",
       "exterior": "Exterior",
       "none": "No camera views are stored for this model.",
+      "noInterior": "This model has no interior, so the interior views are disabled.",
       "loading": "Loading the camera views for this model…",
       "codes": {
         "exterior_front_quarter": "Front quarter",
@@ -133,7 +229,66 @@
     },
     "description": "Preview generic 3D placeholder models, switch camera views and try customisation options. These are not real catalogue cars.",
     "testSport": "TEST SPORT 001",
-    "testSuv": "TEST SUV 001"
+    "testSuv": "TEST SUV 001",
+    "panel": {
+      "title": "Customization studio",
+      "unavailable": "Not available",
+      "note": "The options activate inside the 3D viewer. No part prices are published, so every row says not available instead of an invented number.",
+      "categories": [
+        "Paint and finish",
+        "Wheels and tyres",
+        "Ride height and suspension",
+        "Parts and modifications",
+        "Brakes and calipers"
+      ]
+    },
+    "build": {
+      "title": "Current build",
+      "rows": [
+        {
+          "label": "Name",
+          "value": "New build"
+        },
+        {
+          "label": "Base",
+          "value": "Illustrative model"
+        },
+        {
+          "label": "Paint",
+          "value": "Not available"
+        },
+        {
+          "label": "Wheels",
+          "value": "Not available"
+        }
+      ],
+      "save": "Save to My Garage",
+      "workshop": "Find a workshop and parts"
+    },
+    "appbar": {
+      "nav": "Studio navigation",
+      "home": "Home",
+      "explore": "Explore Cars",
+      "compare": "Compare",
+      "garage": "My Garage",
+      "customization": "Customization",
+      "workshops": "Workshops",
+      "dealers": "Dealers",
+      "search": "Search",
+      "lang": "EN",
+      "newProject": "New Project",
+      "example": "Example data",
+      "community": "Community"
+    },
+    "stage": {
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "pan": "Move the car",
+      "rotate": "Rotate the stage",
+      "viewBar": "Camera views",
+      "fullscreen": "Fullscreen",
+      "back": "Back to catalogue"
+    }
   },
   "admin": {
     "login": {
@@ -142,20 +297,43 @@
       "password": "Password",
       "signIn": "Sign in",
       "signingIn": "Signing in…",
-      "failed": "Sign-in failed. Check the email and password."
+      "failed": "Sign-in failed. Check the email and password.",
+      "heroLine1": "THE WORLD OF AUTOMOTIVE,",
+      "heroLine2": "REIMAGINED.",
+      "heroLede": "Explore markets, compare models, customise your car in the studio, and reach dealers and workshops.",
+      "statModels": "models in the catalogue",
+      "statMakes": "makes",
+      "lede": "Enter your credentials to open the admin dashboard.",
+      "show": "Show",
+      "hide": "Hide"
     },
     "nav": {
       "label": "Admin sections",
       "dashboard": "Dashboard",
       "parts": "Parts catalogue",
       "users": "Users",
-      "moderation": "Moderation"
+      "moderation": "Moderation",
+      "quality": "Data quality",
+      "review": "Review",
+      "bulk": "Bulk approve",
+      "audit": "Audit trail",
+      "images": "Pictures",
+      "models3d": "3D models",
+      "manufacturers": "Manufacturers"
     },
     "forbidden": "Your account does not have access to the admin area.",
     "dashboard": {
       "title": "Dashboard",
       "usersTotal": "Registered users",
-      "moderationTotal": "Moderation items"
+      "moderationTotal": "Moderation items",
+      "pendingTotal": "Rows waiting for review",
+      "auditTotal": "Recorded review decisions",
+      "reviewTitle": "Review by table",
+      "openReview": "Open review",
+      "openBulk": "Bulk approve",
+      "openAudit": "Audit trail",
+      "pendingLabel": "waiting",
+      "rowsLabel": "rows"
     },
     "parts": {
       "title": "Parts catalogue",
@@ -221,9 +399,272 @@
         "transition": "That status change is not allowed from the current state.",
         "forbidden": "Your account does not have access to moderation."
       }
+    },
+    "tabs": {
+      "label": "Admin tabs"
+    },
+    "quality": {
+      "title": "Data quality",
+      "lede": "Fifteen checks over the vehicle catalogue and the files exported from it. The numbers come from the report committed with this branch, not from a live database read.",
+      "checksTitle": "Checks",
+      "columns": {
+        "check": "Check",
+        "status": "Status",
+        "measured": "Measured",
+        "findings": "Errors / review"
+      },
+      "totals": {
+        "checks": "Checks",
+        "errors": "Errors",
+        "review": "Review items",
+        "models": "Models",
+        "variants": "Variants",
+        "values": "Values"
+      },
+      "coverage": {
+        "byMarket": "Coverage by market",
+        "byMake": "Coverage by make"
+      },
+      "status": {
+        "pass": "Pass",
+        "review": "Review",
+        "fail": "Fail"
+      },
+      "checks": {
+        "files-parse": "Every vehicle file parses as an object",
+        "envelope": "The required keys exist and agree with the path",
+        "ids-unique": "No two files claim one id or one make and model",
+        "variants": "Every model has at least one named variant",
+        "provenance-complete": "Every value carries a source, a date and its evidence",
+        "provenance-resolves": "Every cited source is declared in the same file",
+        "sources-attributed": "Every source has a URL, a publisher, a date and its terms",
+        "field-vocabulary": "Every field name is one the schema declares",
+        "field-shape": "A value has the type its field expects",
+        "units": "A unit is one the field allows",
+        "ranges": "Every measured value is inside a plausible bound",
+        "dates": "Every retrieval date is real and inside the project window",
+        "formatting": "Slugs are slugs and no invisible characters hide in text",
+        "coverage": "Makes and markets carry enough behind them",
+        "export-consistency": "The committed export still matches the source files"
+      },
+      "fingerprint": "Dataset fingerprint",
+      "regenerate": "To refresh the numbers, run the validation script on this branch and redeploy. The page reads the committed report and computes nothing itself."
+    },
+    "common": {
+      "loading": "Loading",
+      "loadError": "Could not load the data.",
+      "forbidden": "Your account may not open this section.",
+      "saveError": "Could not save the change.",
+      "prev": "Previous",
+      "next": "Next",
+      "status": "Status",
+      "actions": "Actions",
+      "empty": "No rows match these filters.",
+      "search": "Search",
+      "filterStatus": "Status",
+      "allStatuses": "All statuses",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "reason": "Reason",
+      "reasonHint": "A reason is required and is recorded in the audit trail.",
+      "saved": "Saved.",
+      "total": "Total",
+      "apply": "Apply",
+      "pager": "Pagination"
+    },
+    "review": {
+      "title": "Review",
+      "lede": "Every table has its own status and its own rule: an approval passes the database's gate, and a rejection is recorded with your name and your reason.",
+      "filterTable": "Table",
+      "filterStatus": "Status",
+      "allTables": "All tables",
+      "colLabel": "Row",
+      "colStatus": "Status",
+      "colLicence": "Licence",
+      "colUpdated": "Last change",
+      "colActions": "Actions",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approveTitle": "Approve row",
+      "rejectTitle": "Reject row",
+      "reason": "Reason",
+      "reasonHint": "Write a short reason naming what you checked.",
+      "confidence": "Confidence",
+      "confidenceHint": "90 to 100.",
+      "licenceType": "Licence type",
+      "licenceFamily": "Licence family",
+      "licenceApproved": "Approved licence",
+      "licenceNotApproved": "Licence not approved",
+      "noLicence": "No licence",
+      "approvedDone": "Row approved.",
+      "rejectedDone": "Row rejected.",
+      "pending": "Waiting",
+      "total": "Total",
+      "selectTable": "Pick a table to list its rows.",
+      "search": "Search rows",
+      "kinds": {
+        "verification": "Data verification",
+        "display": "Picture display",
+        "publish": "Publishing"
+      },
+      "tables": {
+        "asset_licenses": "Asset licences",
+        "engine_configurations": "Engine configurations",
+        "vehicle_configurations": "Vehicle configurations",
+        "dimensions": "Dimensions",
+        "vehicle_specifications": "Vehicle specifications",
+        "vehicle_slot_options": "Customisation slot options",
+        "compatibility_records": "Compatibility records",
+        "media_assets": "Picture files",
+        "vehicle_images": "Vehicle pictures",
+        "vehicle_3d_models": "3D models",
+        "assets_3d": "3D files"
+      }
+    },
+    "statuses": {
+      "unverified": "Unverified",
+      "in_review": "In review",
+      "verified": "Verified",
+      "rejected": "Rejected",
+      "deprecated": "Deprecated",
+      "displayed": "Displayed",
+      "not_displayed": "Not displayed",
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "bulk": {
+      "title": "Bulk approve",
+      "lede": "Approve several rows in one request, at most five hundred. Every row passes the same gate a single approval does.",
+      "table": "Table",
+      "ids": "Row ids",
+      "idsHint": "One id per line.",
+      "submit": "Approve these rows",
+      "result": "Result",
+      "approved": "Rows approved",
+      "failed": "Rows refused",
+      "colId": "Id",
+      "colCode": "Code",
+      "colMessage": "Message",
+      "limit": "The limit is five hundred rows per request.",
+      "empty": "Enter at least one id.",
+      "reason": "Reason",
+      "reasonHint": "One reason, recorded with every row in the batch."
+    },
+    "audit": {
+      "title": "Audit trail",
+      "lede": "The verification trail is append-only: a correction is a new row. The admin actions log sits beside it.",
+      "tabTrail": "Verification trail",
+      "tabActions": "Admin actions",
+      "filterTable": "Table",
+      "allTables": "All tables",
+      "filterReviewer": "Reviewer",
+      "reviewerHint": "The user id of the reviewer.",
+      "colTable": "Table",
+      "colRecord": "Row",
+      "colOld": "Before",
+      "colNew": "After",
+      "colConfidence": "Confidence",
+      "colReviewer": "Reviewer",
+      "colReason": "Reason",
+      "colAt": "When",
+      "colAction": "Action",
+      "colActor": "Actor",
+      "colEntity": "Entity",
+      "colChanges": "Changes",
+      "empty": "No records match these filters."
+    },
+    "images": {
+      "title": "Pictures",
+      "lede": "A picture is displayed only under one of the seven licence families, on an approved licence, by a named reviewer, with a reason that names the licence.",
+      "colFile": "File",
+      "colType": "Type",
+      "colSize": "Size",
+      "colDimensions": "Dimensions",
+      "colAlt": "Alt text",
+      "colLicence": "Licence",
+      "colDisplay": "Display",
+      "colReason": "Display reason",
+      "show": "Display",
+      "hide": "Withdraw",
+      "reason": "Reason",
+      "reasonHint": "Name the licence family in the reason.",
+      "mustNameLicence": "The reason must name the licence family.",
+      "noLicence": "This picture has no recorded licence, so it cannot be displayed.",
+      "licenceNotApproved": "This licence is not approved, so the picture cannot be displayed.",
+      "saved": "Display state updated.",
+      "confirmTitle": "Change display state",
+      "confirmBody": "Displaying puts the picture on the site; withdrawing removes it at once.",
+      "filterDisplay": "Display",
+      "allDisplay": "All",
+      "displayed": "Displayed",
+      "notDisplayed": "Not displayed",
+      "search": "Search files"
+    },
+    "models3d": {
+      "title": "3D models",
+      "lede": "The models the studio can load, and the licence each one stands on.",
+      "colName": "Model",
+      "colVehicle": "Vehicle",
+      "colVersion": "Version",
+      "colStatus": "Status",
+      "colPolygons": "Triangles",
+      "colLicence": "Licence",
+      "colAssets": "Files",
+      "publish": "Publish",
+      "archive": "Archive",
+      "toReview": "To review",
+      "saved": "Model status updated.",
+      "licenceRequired": "Publishing needs an approved licence.",
+      "confirmTitle": "Change model status",
+      "confirmBody": "Publishing makes the model available in the studio; archiving withdraws it.",
+      "search": "Search by name"
+    },
+    "errors": {
+      "save": "Could not save the change.",
+      "load": "Could not load the data.",
+      "forbidden": "Your account may not take this action.",
+      "notFound": "That row does not exist.",
+      "alreadyVerified": "This row is already verified.",
+      "evidenceRequired": "An asset licence is approved only with evidence attached.",
+      "licenceNotApproved": "The licence is not approved yet: verification, commercial use and evidence are required.",
+      "licenceNotDisplayable": "This licence type is not one of the seven a picture may be displayed under.",
+      "noLicence": "This file has no recorded licence.",
+      "reasonRequired": "A reason is required.",
+      "reasonMustNameLicence": "The reason must name the licence family.",
+      "invalidTransition": "That transition is not allowed from here.",
+      "validation": "The submitted values are not valid.",
+      "polyCountRequired": "The poly count must be recorded before publishing."
+    },
+    "notices": {
+      "3d": "Model status updated.",
+      "approve": "Row approved.",
+      "bulk": "Batch approved.",
+      "images": "Display state updated.",
+      "reject": "Row rejected.",
+      "manufacturers": "Manufacturer status updated."
+    },
+    "manufacturers": {
+      "title": "Manufacturers",
+      "lede": "The manufacturers the catalogue is built on, with the brands and models under each one. Companies (the outreach CRM) have their own tab.",
+      "colName": "Manufacturer",
+      "colCountry": "Country",
+      "colWebsite": "Website",
+      "colBrands": "Brands",
+      "colModels": "Models",
+      "colStatus": "Status",
+      "active": "Active",
+      "inactive": "Inactive",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "saved": "Manufacturer status updated.",
+      "confirmTitle": "Change manufacturer status",
+      "confirmBody": "The status does not delete brands or models, but it keeps them out of the catalogue.",
+      "search": "Search by manufacturer"
     }
   },
   "studioMeasure": {
+    "buildUnknown": "unknown",
     "title": "Measure performance on this device",
     "intro": "This page runs a scripted 30 second scene for each detail level and records the numbers locally. Nothing is sent anywhere; copy the result and share it yourself.",
     "running": "Measuring: {lod}… (30 seconds per level)",
@@ -261,25 +702,34 @@
   },
   "werks": {
     "brand": "CAR STUDIO",
-    "brandName": "YOUR CAR",
+    "brandName": "VISION",
     "skip": "Skip to content",
     "nav": {
       "catalog": "Catalog",
       "studio": "Studio",
       "mods": "Modifications",
-      "garage": "Garage",
+      "garage": "My Garage",
       "menu": "Menu",
       "label": "Main navigation",
-      "home": "Home"
+      "home": "Home",
+      "explore": "Explore Cars",
+      "compare": "Compare",
+      "customization": "Customization",
+      "workshops": "Workshops",
+      "dealers": "Dealers",
+      "login": "Log In",
+      "signup": "Sign Up",
+      "search": "Search",
+      "community": "Community"
     },
-    "langShort": "ع",
+    "langShort": "EN",
     "langLabel": "Switch to Arabic",
     "hero": {
       "eyebrow": "From the catalog to the studio",
       "title1": "Build it exactly",
       "title2": "as you would have it.",
       "lede": "Pick a real car from the catalog, open it in the studio, and change the paint, wheels, ride height and parts — one step at a time, each one before the next.",
-      "artAlt": "A dark grey sports car in a garage lit with red and white lights.",
+      "artAlt": "A drawn sports car in dark blue on a display platform, rendered in the identity palette rather than photographed.",
       "ctaCatalog": "Browse the catalog"
     },
     "features": [
@@ -328,10 +778,9 @@
     "catalog": {
       "num": "01",
       "label": "Catalog",
-      "h2": "Start with the marque, then the generation, then the trim.",
-      "p": "Every generation is its own record — the E30, the E36 and the G20 are not one row. Every trim carries its own specs, and every number carries its source.",
-      "wave": "Wave 1",
-      "brands": ["BMW", "Mercedes-Benz", "Audi"]
+      "h2": "Start with the marque, then the model, then the trim.",
+      "p": "Every model stands on its own record. Every trim carries its own specs, and every number carries its source.",
+      "wave": "Wave 1"
     },
     "studio": {
       "num": "02",
@@ -364,15 +813,15 @@
     "mods": {
       "num": "03",
       "label": "Modifications",
-      "h2": "Parts from companies that exist.",
-      "p": "BBS, KW, Brembo, Akrapovič, Brabus — each part with its price and its source. What we could not verify is labelled as unverified.",
-      "parts": ["BBS", "KW", "Brembo", "Akrapovič", "Brabus", "AC Schnitzer", "Mansory"]
+      "h2": "Every part with its source.",
+      "p": "Parts and modifications appear here only once their source is documented.",
+      "empty": "No parts are published yet."
     },
     "garage": {
       "num": "04",
       "label": "Garage",
-      "h2": "Save your build. Come back to it as you left it.",
-      "p": "No account needed: the configuration you built stays tied to it, and reopens in the same shot.",
+      "h2": "Try the change before you commit to it.",
+      "p": "The studio is a preview space: open the car, change the finish and the ride height, and see the result before you decide. Nothing is saved to an account, and accounts are not active in Phase 1.",
       "cta": "Open the studio"
     },
     "footer": {
@@ -394,5 +843,881 @@
     "body": "That link is not on the site. Go back home or browse the catalog.",
     "home": "Home",
     "catalog": "Catalog"
+  },
+  "meta": {
+    "description": "VISION — an automotive platform: a catalogue, a visual modification studio, and data with its sources shown."
+  },
+  "states": {
+    "offline": "No internet connection. Pages already loaded keep working; a new page needs a connection.",
+    "errorTitle": "Something went wrong",
+    "errorBody": "This page did not finish loading. Retrying is safe and loses nothing.",
+    "retry": "Try again",
+    "home": "Back to home",
+    "loading": "Loading…",
+    "loadingPage": "Loading the page…",
+    "emptyTitle": "Nothing here yet",
+    "emptyBody": "Nothing has been published in this section yet.",
+    "noResultsTitle": "No matching results",
+    "noResultsBody": "No car matches this filter. Try another make, or show every car.",
+    "clearFilters": "Show every car",
+    "unavailableTitle": "Data unavailable right now",
+    "unavailableBody": "The data source could not be reached, so no possibly stale numbers were shown. Try again in a moment.",
+    "timeoutTitle": "The catalogue did not answer in time",
+    "timeoutBody": "The request was abandoned after a few seconds rather than left hanging, so no possibly stale numbers were shown. Try again in a moment.",
+    "emptyCarsTitle": "No cars published yet",
+    "emptyCarsBody": "A car is published only after its specifications are documented from their source. None has met that bar yet.",
+    "errorHint": "If it keeps failing, reload the page or return to the home page.",
+    "unavailableHint": "Nothing saved has been lost. This page only reads from the server."
+  },
+  "pages": {
+    "about": {
+      "title": "About VISION",
+      "lead": "VISION is an automotive platform bringing together a catalogue and a visual modification studio, built to become the reference for car modification.",
+      "sections": [
+        {
+          "h": "What exists today",
+          "p": "The catalogue brings together cars from multiple sources: some cite a manufacturer or distributor document, others cite aggregator pages, and not every record is verified against manufacturer documents. The studio shows a clearly labelled placeholder 3D model until real models are licensed."
+        },
+        {
+          "h": "What does not exist yet",
+          "p": "There are no user accounts, no community, and no payment or checkout anywhere on the site. Those sections are excluded from Phase 1 by the project owner and will not appear as finished features before they are finished."
+        },
+        {
+          "h": "Data policy",
+          "p": "Every value on the site carries a source and a fetch date. Anything not measured or not published is shown as unavailable instead of a guess that looks certain."
+        }
+      ]
+    },
+    "services": {
+      "title": "Automotive Services",
+      "lead": "Maintenance and setup workshops.",
+      "categoriesTitle": "Approved categories",
+      "state": {
+        "title": "No workshop data yet",
+        "body": "Go to the workshops directory."
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "issues": "Report an issue on GitHub",
+      "lead": "The form below is the channel today: it records your message so it can be answered. No support mailbox is published yet, and an invented one will not be.",
+      "sections": [
+        {
+          "h": "Report a problem or a suggestion",
+          "p": "Send it from the form, or open an issue in the project tracker. Name the page, the language and what you expected to see."
+        },
+        {
+          "h": "Report a security vulnerability",
+          "p": "Do not open a public issue for a vulnerability. Report it privately to the repository owner so it can be fixed before it is public."
+        },
+        {
+          "h": "Correct a data point",
+          "p": "If a catalogue value disagrees with the manufacturer document, send the document link and the page. The number is corrected from its source, never guessed."
+        }
+      ],
+      "form": {
+        "h": "Write to us",
+        "lede": "Your name, an address we can reply to, and the message. Everything in this form is stored so the message can be answered.",
+        "name": "Your name",
+        "email": "Your email",
+        "subject": "Subject (optional)",
+        "message": "Message",
+        "send": "Send message",
+        "sending": "Sending…",
+        "sent": "Thank you. Your message is stored and will be answered at the address you gave.",
+        "failed": "The message was not sent. Please try again, or open an issue in the tracker.",
+        "limited": "Too many messages from this connection just now. Wait a minute and try again."
+      }
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "lead": "This page describes what the site actually collects today, not what it may collect later.",
+      "sections": [
+        {
+          "h": "What we collect",
+          "p": "There are no user accounts, no sign-up, no analytics, no trackers and no advertising. The one place a visitor is asked for anything is the contact form: it asks for a name, an email address and the message, and stores them so the message can be answered. Nothing else is collected."
+        },
+        {
+          "h": "Cookies",
+          "p": "One cookie is used, and only for the admin sign-in session. It is HttpOnly, path-scoped and never used to track visitors."
+        },
+        {
+          "h": "Third-party resources",
+          "p": "Fonts, images and icons are served from this site, so opening a page does not send your browser to a third party."
+        },
+        {
+          "h": "Changes",
+          "p": "If accounts or analytics are added later, this page is updated before they run, not after."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Terms of Use",
+      "lead": "By using the site you accept the terms below, which describe the service as it is today.",
+      "sections": [
+        {
+          "h": "What the service is",
+          "p": "The site is an information and visualisation platform: a car catalogue and a modification studio. It does not sell cars or parts and contains no payment or checkout."
+        },
+        {
+          "h": "Data and sources",
+          "p": "Specifications shown on this site are compiled from manufacturer and public sources. Company and brand names belong to their owners and are named for identification only."
+        },
+        {
+          "h": "3D models",
+          "p": "The models shown today are placeholders and are labelled as such; they are not licensed production models. They stay labelled until a licensed replacement is in place."
+        },
+        {
+          "h": "Limits of liability",
+          "p": "Information is provided as it is; for a final check, refer to the published manufacturer document."
+        }
+      ]
+    },
+    "markets": {
+      "title": "Explore Global Automotive Markets",
+      "lead": "Discover automotive trends, available inventory and local market data across global hubs.",
+      "crumbHome": "Home",
+      "crumb": "Markets",
+      "regionLabel": "Region",
+      "apply": "Show",
+      "count": "Documented markets:",
+      "mapTitle": "Documented markets",
+      "mapNote": "The reference design's map is an illustration whose pins sit on markets that do not exist here, so this page does not use it. This is the list of markets in the catalogue, and each market's figures are counted from its own records.",
+      "selectedTitle": "Selected Market",
+      "vehicles": "documented models",
+      "makes": "marques",
+      "dutyLabel": "Import duty",
+      "deliveryLabel": "Delivery time",
+      "unavailable": "Not available",
+      "browse": "Explore this market’s inventory",
+      "brandsTitle": "Leading brands in this market",
+      "inMarket": "In this market",
+      "vehiclesTitle": "Featured available vehicles in this market",
+      "allCars": "View all",
+      "missingPhoto": "No photograph yet",
+      "emptyBody": "No markets are published yet.",
+      "availableNow": "Markets available today",
+      "expansionNote": "Market coverage grows in steps: new markets are added once their data is prepared and verified.",
+      "countryLabel": "Country",
+      "zoneLabel": "Region",
+      "zone_europe": "Europe",
+      "zone_africa": "Africa",
+      "zone_asiaPacific": "Asia Pacific",
+      "zone_northAmerica": "North America",
+      "zone_middleEast": "Middle East",
+      "allZones": "All regions",
+      "currencyLabel": "Currency",
+      "categoryLabel": "Category",
+      "searchLabel": "Search",
+      "searchPlaceholder": "Make or model",
+      "allCurrencies": "All currencies",
+      "allCategories": "All categories",
+      "localOffer": "Local offer",
+      "noMatches": "No vehicle in this market matches these filters."
+    },
+    "workshops": {
+      "title": "Workshops and services",
+      "lead": "Maintenance and setup workshops.",
+      "crumbHome": "Home",
+      "crumb": "Workshops and services",
+      "state": {
+        "title": "No workshops are published yet",
+        "body": "Workshops appear once their data is verified and approved. We do not show unverified workshops, addresses or ratings."
+      },
+      "stateNote": "The structure is ready for them: name, address, services, and a source for every claim.",
+      "ctaCars": "Browse the catalogue",
+      "ctaStudio": "Open the studio",
+      "country": "Country",
+      "city": "City",
+      "radius": "Radius",
+      "anyCountry": "Any country",
+      "anyCity": "Any city",
+      "anyRadius": "Any radius",
+      "radiusKm": "{km} km",
+      "search": "Search",
+      "searchPlaceholder": "Search by workshop name, service, or keyword…",
+      "searchButton": "Search",
+      "countLabel": "workshops listed",
+      "viewOnMap": "View on map",
+      "mapNote": "The map appears once the first verified workshop is listed.",
+      "railTitle": "Filter services",
+      "reset": "Reset filters",
+      "groupServices": "Service categories",
+      "groupCertification": "Workshop certification",
+      "groupRatings": "Ratings",
+      "groupAvailability": "Availability",
+      "groupSpecialties": "Vehicle specialties",
+      "certAll": "All",
+      "bookableOnline": "Bookable online",
+      "mobileService": "Mobile service",
+      "kmAway": "{km} km away",
+      "nextSlot": "Next slot {slot}",
+      "viewProfile": "View profile",
+      "bookAppointment": "Book appointment",
+      "pagerLabel": "Result pages",
+      "previous": "Previous",
+      "next": "Next",
+      "service": {
+        "mechanical_maintenance": "Mechanical maintenance",
+        "electrical_diagnostic": "Auto electrical & diagnostic",
+        "performance_tuning": "Performance tuning",
+        "exterior_styling": "Exterior styling & body kits",
+        "tires_wheels_alignment": "Tires, wheels & alignment",
+        "protection_wraps_detailing": "Protection, wraps & detailing",
+        "ac_cooling": "AC & cooling systems"
+      },
+      "cert": {
+        "vision_certified_elite": "VISION Certified Elite",
+        "authorized_independent": "Authorized independent",
+        "dealer_affiliated": "Dealer-affiliated"
+      },
+      "specialty": {
+        "supercars": "Supercars",
+        "suvs": "SUVs",
+        "ev": "Electro/EV",
+        "classics": "Classics",
+        "all_makes": "All makes"
+      },
+      "brand": "Brand",
+      "anyBrand": "Any brand",
+      "hours": "Open {hours}",
+      "viewSource": "Official page",
+      "railNote": "Only the service functions a workshop's own page states are shown here."
+    },
+    "dealers": {
+      "title": "Dealers and showrooms",
+      "lead": "Verified dealers and showrooms, with no unconfirmed prices or offers.",
+      "crumbHome": "Home",
+      "crumb": "Dealers and showrooms",
+      "state": {
+        "title": "No dealers or showrooms are published yet",
+        "body": "Data is published after the name, address and source are verified. We do not invent a showroom, and we do not show an empty map."
+      },
+      "stateNote": "The structure is ready for them: name, address, marques, and after-sales services.",
+      "ctaCars": "Browse the catalogue",
+      "ctaStudio": "Open the studio",
+      "city": "City",
+      "anyCity": "Any city",
+      "kind": {
+        "dealer": "Dealer",
+        "service_centre": "Service centre",
+        "both": "Dealer & service centre"
+      },
+      "kindAll": "All types",
+      "brand": "Brand",
+      "anyBrand": "Any brand",
+      "search": "Search",
+      "searchPlaceholder": "Search by dealership name, brand, or location…",
+      "searchButton": "Search",
+      "countLabel": "dealerships listed",
+      "viewOnMap": "View on map",
+      "mapNote": "The map appears once a dealership with published coordinates is listed.",
+      "railTitle": "Filter dealerships",
+      "reset": "Reset filters",
+      "groupKind": "Dealership category",
+      "groupBrands": "Brands carried",
+      "railNote": "Every row comes from the brand's own official locator, and the source link on each card opens that page.",
+      "hours": "Open {hours}",
+      "viewSource": "Official page",
+      "pagerLabel": "Result pages",
+      "previous": "Previous",
+      "next": "Next",
+      "service": {
+        "new_cars": "New cars",
+        "used_cars": "Used cars",
+        "servicing": "Servicing",
+        "parts": "Spare parts",
+        "test_drive": "Test drive",
+        "finance": "Finance"
+      },
+      "kindLabel": "Dealership type",
+      "plan": {
+        "title": "The dealer side, planned",
+        "lead": "How a dealer will reach VISION, get an account and list what they sell. Drawn here so the flow can be judged before it is built; phase one does not transact with dealers.",
+        "badge": "Plan · phase two",
+        "note": "These four screens are a plan, not a working system. No dealer account exists, no form accepts input, and no listing, price or figure is shown.",
+        "steps": [
+          {
+            "title": "Dealer signs in",
+            "body": "A dealer arrives from the directory page or a direct link and signs in with the account VISION issued after checking the business.",
+            "fields": ["Dealer email", "Password"],
+            "foot": "No self-serve sign-up: accounts are issued after verification."
+          },
+          {
+            "title": "Dealer profile",
+            "body": "The dealer completes the record the public directory will show, so a visitor sees one row that matches what the dealer entered.",
+            "fields": ["Dealership name", "Brands carried", "Cities served", "Phone", "Address"],
+            "foot": "Edits appear in the directory after review."
+          },
+          {
+            "title": "List a product",
+            "body": "The dealer lists a car against the catalogue's own models, with the availability a buyer needs to act on.",
+            "fields": ["Model", "Trim and year", "Availability", "Photos"],
+            "foot": "A listing goes live once it is approved and the model matches."
+          },
+          {
+            "title": "What the dealer sees",
+            "body": "The dealer's own view: what is live, what is waiting for review, and the enquiries a buyer has sent.",
+            "fields": ["Live listings", "Waiting for review", "Enquiries"],
+            "foot": "Only the dealer's own listings and enquiries, nothing else."
+          }
+        ]
+      }
+    },
+    "garage": {
+      "title": "My Garage",
+      "lead": "Your saved cars, your builds, your maintenance history and your track days.",
+      "crumbHome": "Home",
+      "crumb": "My Garage",
+      "addVehicle": "Add a vehicle",
+      "stats": [
+        {
+          "label": "Saved vehicles",
+          "value": "0"
+        },
+        {
+          "label": "Custom builds",
+          "value": "0"
+        },
+        {
+          "label": "Maintenance status",
+          "value": "0"
+        },
+        {
+          "label": "Track days and events",
+          "value": "0"
+        }
+      ],
+      "tabs": [
+        "All vehicles",
+        "Saved cars",
+        "Custom 3D builds",
+        "Favorites",
+        "Maintenance",
+        "Service appointments"
+      ],
+      "state": {
+        "title": "Accounts are not enabled yet",
+        "body": "My Garage needs a saved account, and accounts are out of this phase. Nothing is saved here, and no numbers are invented to fill the space."
+      },
+      "activity": {
+        "title": "Recent activity and service history",
+        "empty": "No activity recorded yet."
+      }
+    },
+    "account": {
+      "title": "Account settings",
+      "lead": "Your details, preferences and notifications, managed here once accounts are active.",
+      "railTitle": "Account",
+      "railNote": "These are the settings sections the design shows. Nothing here is editable before accounts are active.",
+      "groups": [
+        {
+          "title": "Sections",
+          "items": ["Profile", "Security", "Preferences", "Notifications", "Privacy"]
+        }
+      ],
+      "state": {
+        "title": "Accounts are not active yet",
+        "body": "Sign-in works for the admin dashboard only, and no personal data is stored. Settings open when accounts do, and no field is shown that would suggest a feature that does not exist."
+      },
+      "crumbHome": "Home",
+      "cardTitle": "Profile information",
+      "cardSub": "Your profile will appear here when accounts are switched on. Nothing on this page is editable yet.",
+      "toCatalogue": "Browse the catalogue"
+    },
+    "community": {
+      "title": "Community",
+      "lead": "A place for owners, builders and workshops to share what they drive and what they build.",
+      "crumbHome": "Home",
+      "tabsLabel": "Feed",
+      "tabs": [
+        "All Posts",
+        "Custom Builds",
+        "Track & Performance",
+        "Reviews",
+        "Photography",
+        "Events"
+      ],
+      "toolbarLabel": "Filter posts",
+      "search": "Search posts",
+      "sort": "Newest first",
+      "filter": "Filter",
+      "feedTitle": "Posts",
+      "railTrending": "Trending builds",
+      "railCreators": "Top creators",
+      "railTags": "Popular tags",
+      "railEmpty": "Nothing to rank yet.",
+      "state": {
+        "title": "The community has not opened yet",
+        "body": "There are no member accounts yet, so there are no posts, builds or creators to show. The frame above is the design; it fills with real posts when accounts open, and shows nothing it cannot show until then."
+      },
+      "closedNote": "Tabs, search and filters stay inactive until there are posts to sort."
+    },
+    "signIn": {
+      "title": "Sign in",
+      "lead": "One account for the catalogue, your garage, the studio and the workshops you book.",
+      "crumbHome": "Home",
+      "panelLine1": "Your garage,",
+      "panelLine2": "in one account",
+      "panelLede": "Saved builds, booked workshop visits and the cars you are comparing, kept in one place once accounts open.",
+      "statWorkshops": "workshops listed",
+      "statDealers": "dealers listed",
+      "cardTitle": "Log in to VISION",
+      "cardSub": "Accounts are not open yet. The screen below is the design, and it stays inert until there is an account system behind it.",
+      "tabLogin": "Log In",
+      "tabSignup": "Sign Up",
+      "email": "Email address",
+      "password": "Password",
+      "remember": "Remember me",
+      "submit": "Log In to Your Account",
+      "signupTitle": "Sign-up opens with accounts",
+      "signupBody": "There is no sign-up form yet, because there is nothing to sign up to: no profile, no garage and no bookings are stored. It will open with the account system, not before.",
+      "note": "Sign-in is not active. No account can be created or used on this site today, and nothing you type here is sent anywhere.",
+      "back": "Back to the catalogue"
+    }
+  },
+  "ui": {
+    "heroTitle1": "Drive",
+    "heroTitle2": "the unforgettable.",
+    "heroLede": "Discover, Compare, Customize and Experience the Future of Automotive.",
+    "searchLabel": "Find a car",
+    "searchMake": "Make",
+    "searchBody": "Body type",
+    "searchSubmit": "Search",
+    "anyMake": "Any make",
+    "anyBody": "Any body",
+    "ctaExplore": "Explore Cars",
+    "ctaDiscover": "Discover VISION",
+    "statModels": "Documented models",
+    "statBrands": "Brands",
+    "statSources": "Documented sources",
+    "brandsTitle": "Explore by Brand",
+    "featuredTitle": "Featured Vehicles",
+    "featuredAll": "All",
+    "featuredSupercars": "Supercars",
+    "featuredSuv": "SUVs",
+    "featuredElectric": "Electric",
+    "featuredLuxury": "Luxury",
+    "featuredSports": "Sports",
+    "viewDetails": "View Details",
+    "noImage": "No photo of this car yet",
+    "filtersTitle": "Filters",
+    "filterYear": "Year",
+    "filterApply": "Apply",
+    "filterReset": "Reset",
+    "sortLabel": "Sort",
+    "sortDefault": "Default",
+    "sortYearNew": "Newest first",
+    "sortYearOld": "Oldest first",
+    "sortMake": "Make A–Z",
+    "searchPlaceholder": "Search by make, model or category...",
+    "resultsCount": "{count} results",
+    "pagePrev": "Previous",
+    "pageNext": "Next",
+    "pageOf": "Page {page} of {total}",
+    "coverageNote": "Current coverage: {count} catalogue records.",
+    "compareTitle": "Compare cars",
+    "comparePick": "Pick a car to compare",
+    "compareHighlight": "Highlight differences",
+    "compareDifferences": "differences",
+    "compareEmpty": "Pick two cars to see the comparison.",
+    "compareCta": "Compare",
+    "compareRemove": "Remove",
+    "carActionsCompare": "Compare",
+    "carActionsStudio": "Customize in 3D Studio",
+    "carGallery": "Gallery",
+    "carPerformance": "Performance",
+    "carSpecs": "Specifications",
+    "carSources": "Sources",
+    "carSimilar": "Similar vehicles",
+    "carNoImage": "No licensed photo of this car yet.",
+    "carImageNeeded": "Needed: a high-resolution photo of this car.",
+    "emptyTab": "No cars in this category yet",
+    "filterBody": "Category",
+    "body_coupe": "Coupé",
+    "body_suv": "SUV",
+    "body_sedan": "Sedan",
+    "body_hatchback": "Hatchback",
+    "body_mpv": "MPV",
+    "body_roadster": "Roadster",
+    "body_wagon": "Wagon",
+    "body_estate": "Estate",
+    "spec_body_hatchback": "hatchback",
+    "spec_body_sedan": "sedan",
+    "spec_body_mpv": "MPV",
+    "spec_body_wagon": "estate",
+    "spec_body_estate": "estate",
+    "spec_body_coupe": "coupé",
+    "spec_body_roadster": "roadster",
+    "spec_fuel_petrol": "petrol",
+    "spec_fuel_diesel": "diesel",
+    "spec_fuel_hybrid": "hybrid",
+    "spec_fuel_plug_in_hybrid": "plug-in hybrid",
+    "spec_fuel_electric": "electric",
+    "spec_drive_front": "front-wheel drive",
+    "spec_drive_rear": "rear-wheel drive",
+    "spec_drive_all_wheel": "all-wheel drive",
+    "spec_drive_four_wheel": "four-wheel drive",
+    "sortPower": "Most powerful",
+    "pageLabel": "Pagination",
+    "prevPage": "Previous",
+    "nextPage": "Next",
+    "clearFilters": "Reset",
+    "valueUnavailable": "Not available",
+    "illustrative": "Images are illustrative renders, not official manufacturer photography.",
+    "heroEyebrow": "The future of automotive ecosystem",
+    "heroTitle": "The world of automotive, reimagined.",
+    "searchCategory": "Category",
+    "anyCategory": "Any category",
+    "searchRegion": "Region",
+    "anyRegion": "Any region",
+    "brandsLead": "Global manufacturers and exclusive custom brands",
+    "featuredViewAll": "View All",
+    "notAvailable": "Not available",
+    "regionUS": "United States",
+    "regionEU": "Europe",
+    "unitHp": "HP",
+    "specZeroToHundred": "0-100",
+    "accountsClosed": "Accounts are not open yet",
+    "cardBy": "By",
+    "specRange": "Range",
+    "exampleTag": "Example",
+    "exampleRating": "4.9",
+    "exampleReviews": "124 reviews",
+    "exampleNote": "0-100 times, ranges and ratings on these cards are example data, not real figures.",
+    "ratingLabel": "Example rating",
+    "unitSeconds": "s",
+    "unitKm": "km",
+    "unitCc": "cc",
+    "zeroToHundred": "0-100",
+    "heroLine1": "The world of",
+    "heroLine2": "automotive,",
+    "heroLine3": "reimagined.",
+    "statVehiclesValue": "12K+",
+    "statVehicles": "Cars",
+    "statBrandsValue": "45+",
+    "statWorkshopsValue": "250+",
+    "statWorkshops": "Workshops",
+    "demoNote": "The figures in the band under the search are presentation copy for this preview, and the car images are illustrative renders, not photographs.",
+    "showMore": "+ Show More",
+    "showLess": "- Show Less",
+    "search": "Search"
+  },
+  "compare": {
+    "title": "Compare Vehicles",
+    "pick": "Pick the cars",
+    "selected": "{count} selected",
+    "highlight": "Highlight Differences",
+    "clear": "Clear",
+    "empty": "No car selected yet",
+    "identity": "Identity",
+    "engine": "Engine",
+    "dimensions": "Dimensions",
+    "selectedTemplate": "{count} selected",
+    "lede": "Compare specifications, performance and equipment side by side.",
+    "addVehicle": "Add Vehicle",
+    "addHint": "Search and add a fourth vehicle to compare",
+    "remove": "Remove",
+    "upTo": "Compare up to 4 vehicles",
+    "share": "Share Comparison",
+    "print": "Export Comparison (PDF)",
+    "copied": "Link copied",
+    "best": "Best",
+    "actions": "Actions",
+    "performanceEngine": "Performance & Engine",
+    "dimensionsWeight": "Dimensions & Weight",
+    "financed": "Compare Financed Offers",
+    "actionNote": "Available once accounts open",
+    "highlightHint": "Mark the rows where the selected vehicles differ",
+    "byMaker": "By {make},",
+    "crumbHome": "Home"
+  },
+  "studioDemo": {
+    "example": "Example data",
+    "exampleNote": "Parts and the performance figures on this screen are example data, not real figures.",
+    "newProject": "New Project",
+    "buildLabel": "Build",
+    "buildName": "My Aero-GT Custom",
+    "draft": "Draft Saved",
+    "perfTitle": "Performance Impact Dashboard",
+    "metrics": [
+      {
+        "label": "Power",
+        "value": "745 HP",
+        "note": "+23 HP from sport exhaust/tune",
+        "pct": 78
+      },
+      {
+        "label": "0-100 km/h",
+        "value": "2.5s",
+        "note": "-0.1s Improvement",
+        "pct": 62
+      },
+      {
+        "label": "Top Speed",
+        "value": "298 km/h",
+        "note": "",
+        "pct": 84
+      },
+      {
+        "label": "Weight",
+        "value": "2,125 kg",
+        "note": "-25 kg from Carbon Aero kit",
+        "pct": 54
+      },
+      {
+        "label": "Downforce",
+        "value": "+18% (Aero Pack V2)",
+        "note": "",
+        "pct": 70
+      }
+    ],
+    "modsTitle": "Applied Modifications",
+    "mods": [
+      "Paint: Midnight Electric Blue (Matte)",
+      "Rims: V-Spec 21\" Forged Carbon",
+      "Aero: Carbon Splitter & Active Wing",
+      "Lighting: Neon Cyan Ambient Package",
+      "Interior: Alcantara & Blue Contrast"
+    ],
+    "saveBuild": "Save Build to My Garage",
+    "findWorkshop": "Find Workshop & Order Parts",
+    "customTitle": "Customization Studio",
+    "tabs": ["Exterior", "Wheels", "Aero Kit", "Interior", "Performance"],
+    "paintTitle": "Exterior Paint & Finish",
+    "finishes": ["Matte", "Metallic", "Gloss", "Carbon Wrap"],
+    "colours": [
+      {
+        "name": "Electric Blue",
+        "tone": "blue"
+      },
+      {
+        "name": "Matte Obsidian",
+        "tone": "obsidian"
+      },
+      {
+        "name": "Pearl White",
+        "tone": "white"
+      },
+      {
+        "name": "Titanium Silver",
+        "tone": "silver"
+      },
+      {
+        "name": "Racing Red",
+        "tone": "red"
+      },
+      {
+        "name": "Deep Emerald",
+        "tone": "emerald"
+      }
+    ],
+    "wheelsTitle": "Wheels & Rims",
+    "wheels": [
+      {
+        "name": "V-Spec 21\"",
+        "material": "Forged Carbon",
+        "on": true,
+        "image": "wheel-vspec.webp"
+      },
+      {
+        "name": "Aero Blade 20\"",
+        "material": "Titanium",
+        "on": false,
+        "image": "wheel-aeroblade.webp"
+      },
+      {
+        "name": "Track-X 21\"",
+        "material": "Lightweight",
+        "on": false,
+        "image": "wheel-trackx.webp"
+      }
+    ],
+    "aeroTitle": "Aerodynamic Body Kits",
+    "aero": [
+      {
+        "name": "Carbon Fiber Front Splitter",
+        "on": true
+      },
+      {
+        "name": "Active Rear Wing (Carbon)",
+        "on": true
+      },
+      {
+        "name": "Side Skirts & Rear Diffuser",
+        "on": true
+      },
+      {
+        "name": "Ventilated Carbon Hood",
+        "on": false
+      }
+    ],
+    "caliperTitle": "Brake Calipers & Suspension",
+    "calipers": [
+      {
+        "name": "Electric Blue",
+        "tone": "blue"
+      },
+      {
+        "name": "Neon Yellow",
+        "tone": "yellow"
+      },
+      {
+        "name": "Red",
+        "tone": "red"
+      },
+      {
+        "name": "Black",
+        "tone": "obsidian"
+      }
+    ],
+    "configurator": "3D Real-time Configurator",
+    "stageNote": "360° Interactive View",
+    "views": ["Front", "3/4 View", "Side", "Rear", "Top", "Interior", "X-Ray"],
+    "modes": ["Studio", "Night", "Track"],
+    "modelName": "Aero-GT EV",
+    "panelsGroup": "Stage panels",
+    "panelBuild": "Build",
+    "panelCustomize": "Customize",
+    "panelClose": "Close panel"
+  },
+  "studioBuild": {
+    "title": "Build studio",
+    "intro": "Choose the body, the wheels, the lighting and the interior, then export a render or share the link. A feature marked blocked has no licensed asset behind it yet, and the panel says what it needs.",
+    "viewerLabel": "Build studio 3D viewer",
+    "groups": {
+      "model": "Model",
+      "body": "Body colour",
+      "wheels": "Wheels",
+      "lighting": "Lighting",
+      "interior": "Interior colour",
+      "camera": "Camera"
+    },
+    "interiorNames": {
+      "obsidian": "Obsidian",
+      "slate": "Slate grey",
+      "sand": "Sand",
+      "tan": "Saddle tan",
+      "crimson": "Crimson",
+      "cream": "Cream"
+    },
+    "interiorShipped": "As shipped",
+    "exposureLabel": "Exposure",
+    "exposureValue": "Tone-mapping exposure {value}",
+    "inside": "Inside",
+    "outside": "Outside",
+    "insideUnavailable": "This model ships without interior geometry, so the interior views and the interior colour are off.",
+    "featureState": {
+      "live": "Live",
+      "blocked": "Blocked"
+    },
+    "featuresTitle": "The 20 studio features",
+    "featuresSummary": "Live means the renderer behind this page draws it. Blocked means the project has no asset for it, and the note says what would make it live.",
+    "featureNames": {
+      "view3d": "3D view",
+      "orbit360": "360 orbit",
+      "angles": "Camera angles",
+      "insideOutside": "Inside and outside",
+      "modelSwitch": "Model switch",
+      "bodyColours": "Body colours",
+      "wheels": "Wheels",
+      "lighting": "Lighting",
+      "interiorView": "Interior view",
+      "interiorColours": "Interior colours",
+      "tyres": "Tyres",
+      "bumpers": "Bumpers",
+      "grille": "Grille",
+      "spoiler": "Spoiler",
+      "bodyKits": "Body kits",
+      "seatsTrim": "Seats and trim",
+      "realisticRender": "Realistic render",
+      "saveDesign": "Save design",
+      "shareDesign": "Share design",
+      "compareOriginal": "Compare with the original"
+    },
+    "featureNotes": {
+      "tyres": "No licensed tyre geometry",
+      "bumpers": "No licensed part geometry with fitment data",
+      "grille": "No licensed part geometry with fitment data",
+      "spoiler": "No licensed part geometry with fitment data",
+      "bodyKits": "No licensed part geometry with fitment data",
+      "seatsTrim": "No separate seat or trim geometry"
+    },
+    "fieldNames": {
+      "model": "Model",
+      "paint": "Body colour",
+      "wheels": "Wheels",
+      "env": "Lighting",
+      "exposure": "Exposure",
+      "interiorColour": "Interior colour",
+      "camera": "Camera"
+    },
+    "blockedTitle": "Named in the order, not built",
+    "blockedNote": "These categories have no asset in the project. Each row says what is missing instead of offering a control that would change nothing.",
+    "blockedNeeds": {
+      "tyres": "A licensed tyre mesh with a sidewall profile and a fitment row per wheel size",
+      "partGeometry": "A licensed part mesh plus a fitment row naming the models that accept it",
+      "seatGeometry": "Separate seat and trim meshes with their own materials"
+    },
+    "compare": {
+      "title": "Original against modified",
+      "original": "Original",
+      "modified": "Modified",
+      "change": "Change",
+      "none": "This is the factory car: nothing has changed yet.",
+      "toggleOn": "Show the original",
+      "toggleOff": "Back to my build"
+    },
+    "render": {
+      "title": "Realistic render",
+      "label": "Render a PNG",
+      "busy": "Rendering",
+      "download": "Download the PNG",
+      "error": "The render did not come back. Try again.",
+      "fileName": "vision-studio-design.png"
+    },
+    "share": {
+      "title": "Save and share",
+      "save": "Save this design",
+      "saved": "Nothing saved in this browser yet.",
+      "share": "Copy the link",
+      "copied": "Link copied",
+      "count": "{count} designs saved in this browser"
+    }
+  },
+  "studioReviews": {
+    "title": "Model reviews",
+    "intro": "Every visual review on file, with the two judgements order 068 made part of the record: whether the car is stock and whether it reads as real. A review that does not record them leaves its model pending, never accepted.",
+    "count": "{count} review(s) on file",
+    "empty": "No visual reviews are on file.",
+    "fieldModel": "Model",
+    "fieldStock": "Stock",
+    "fieldRealistic": "Realistic",
+    "fieldInterior": "Interior",
+    "fieldWatermark": "Watermark",
+    "fieldMesh": "Mesh",
+    "fieldReviewed": "Reviewed",
+    "fieldReviewer": "Reviewer",
+    "fieldNote": "Note",
+    "notRecorded": "not recorded"
+  },
+  "parts": {
+    "title": "Parts",
+    "lead": "Published parts in the catalogue, with the brand, the category and the source each row was read from.",
+    "filters": "Filters",
+    "brand": "Brand",
+    "category": "Category",
+    "allBrands": "All brands",
+    "allCategories": "All categories",
+    "emptyTitle": "Nothing to show",
+    "emptyFiltered": "No published part matches this filter.",
+    "emptyCatalogue": "No part has been published in the catalogue yet.",
+    "notVerified": "Not verified yet",
+    "image": "Part image",
+    "noImage": "No image for this part.",
+    "sku": "Part number",
+    "source": "Source",
+    "descriptionFromSource": "Text from the source (English)",
+    "sourceWithheld": "The source is not shown."
   }
 }

@@ -12,7 +12,7 @@ export default tseslint.config(
       '**/next-env.d.ts',
       '**/scripts/**/*.mjs',
       'tools/**/*.mjs',
-      '**/public/sw-*.js',
+      '**/public/sw*.js',
       // generated esbuild bundle of tools/real-device/app.js (the source is linted)
       'apps/web/public/real-device/app.js',
       '**/*.cjs',
@@ -41,6 +41,19 @@ export default tseslint.config(
         atob: 'readonly',
         Blob: 'readonly',
         Uint8Array: 'readonly',
+      },
+    },
+  },
+  {
+    /* The database test files run on Node and use its globals; the rest of the repository
+       is linted without them, so the allowance is scoped to these files. */
+    files: ['packages/db/tests/*.mjs'],
+    languageOptions: {
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
+        URL: 'readonly',
+        setTimeout: 'readonly',
       },
     },
   },

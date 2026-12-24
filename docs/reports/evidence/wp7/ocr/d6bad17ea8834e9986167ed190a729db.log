@@ -1,0 +1,11 @@
+image: d6bad17ea8834e9986167ed190a729db
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '—s\n\na\n\nPied\n\n&\n\nCV;\n\n4\n\nPets\n\nGAAZE\n\na\n\nLAAs\n\ntye\n\nLOE,\n\n—_\n\nA\n\n“4'
+attempt region=full scale=1.00 psm=6 -> '—al aii\nae\nPoe <a 7 :\n5554 .£eem\nsgt id\nOP4< PAP4A\nse "\nPe ae 1\noo\n» ee. Sf &\n/ he\n= re\nr |\n(is'
+attempt region=bottom-band scale=1.00 psm=11 -> '|\n\nSN\n\n‘<='
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'Ne'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'Ne'
+joined ocr text: '—s\n\na\n\nPied\n\n&\n\nCV;\n\n4\n\nPets\n\nGAAZE\n\na\n\nLAAs\n\ntye\n\nLOE,\n\n—_\n\nA\n\n“4 —al aii\nae\nPoe <a 7 :\n5554 .£eem\nsgt id\nOP4< PAP4A\nse "\nPe ae 1\noo\n» ee. Sf &\n/ he\n= re\nr |\n(is |\n\nSN\n\n‘<= Ne Ne'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

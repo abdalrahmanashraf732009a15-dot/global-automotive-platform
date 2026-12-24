@@ -1,0 +1,22 @@
+# Blender 4.2.10 LTS against the repository's own assets
+# date: 2026-12-13T14:29:46Z
+# blender: Blender 4.2.10 LTS
+# command: blender --background --python scripts/3d/optimize_glb.py -- apps/web/public/models/coupe.high.glb /tmp/out42/coupe.high-optimized.glb
+# the GLB uses EXT_meshopt_compression, which this version cannot read
+
+Traceback (most recent call last):
+  File "/tmp/repo/scripts/3d/optimize_glb.py", line 544, in <module>
+    main()
+  File "/tmp/repo/scripts/3d/optimize_glb.py", line 455, in main
+    bpy.ops.import_scene.gltf(filepath=src)
+  File "/tmp/blender/blender-4.2.10-linux-x64/4.2/scripts/modules/bpy/ops.py", line 109, in __call__
+    ret = _op_call(self.idname_py(), kw)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Error: Extension EXT_meshopt_compression is not available on this addon version
+
+Blender 4.2.10 LTS (hash 930497d46279 built 2025-05-20 01:33:25)
+Error: Extension EXT_meshopt_compression is not available on this addon version
+
+# the same command on Blender 5.3.1 (the version the workflow pins), same input:
+optimize_glb: coupe.high.glb 2053300 -> 1412004 bytes (31.23% smaller), tris 36178 -> 18085, Blender 5.3.1
+optimize_glb: images source=6 identical=6 restored=1 unmapped=0

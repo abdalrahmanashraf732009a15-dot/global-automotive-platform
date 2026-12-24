@@ -11,6 +11,8 @@ export function CarArt({ label }: { label: string }) {
     <svg
       className="carsvg"
       viewBox="0 0 1200 400"
+      width={1200}
+      height={400}
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-label={label}

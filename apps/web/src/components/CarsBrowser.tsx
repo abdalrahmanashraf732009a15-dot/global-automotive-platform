@@ -1,109 +1,476 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
-import { Badge, LevelBadge } from '@gap/ui';
-import { filterByMake } from '@/lib/car-filter';
-import type { VehicleSummary } from '@/lib/api';
+import { StateBlock } from '@/components/StateBlock';
+import { VehicleCard } from '@/components/VehicleCard';
+import type { CatalogueItem } from '@/lib/catalogue-item';
+import type { Facets } from '@/lib/facets';
+import { BODY_CHIP_KEYS, bodyChipLabel, bodyChipText } from '@/lib/body-chip';
+import {
+  catalogueHref,
+  cataloguePageHref,
+  CATALOGUE_PAGE_SIZE,
+  hasActiveFilters,
+  GEARBOX_VISIBLE,
+  LABEL_FOR_SORT,
+  SORT_FOR_LABEL,
+  toCatalogueParams,
+  visibleGearboxes,
+  withFilter,
+  type CatalogueFilters,
+  type CatalogueSortLabel,
+} from '@/lib/catalogue-filters';
+import { pageWindow } from '@/lib/search-filters';
+
+export type { CatalogueItem };
 
 export type CompletenessMap = Record<string, { filled: number; total: number }>;
 
+/** The count line's form per plural category. Each form is its own message key, so
+ *  the message files stay plain text; Intl.PluralRules picks the category for the
+ *  locale, which is why Arabic has zero, one and two and English does not. */
+const COUNT_FORM = {
+  zero: 'countZero',
+  one: 'countOne',
+  two: 'countTwo',
+  few: 'countFew',
+  many: 'countMany',
+  other: 'count',
+} as const;
+
 type Props = {
   locale: string;
-  items: VehicleSummary[];
-  makes: string[];
-  activeMake: string | null;
+  items: CatalogueItem[];
+  /** How many rows the whole filtered set holds, from the API. */
+  total: number;
+  /** The values the controls offer, from the catalogue itself. */
+  facets: Facets;
+  /** The state the URL asked for, already parsed and resolved. */
+  filters: CatalogueFilters;
+  /** True when the URL named a brand this catalogue cannot name. */
+  unresolvedMake: boolean;
+  /** Whether the record allows the catalogue's pictures (order 027). The page
+   *  decides it from the database and hands the grid the decision, never the record. */
+  displayed: boolean;
   completeness?: CompletenessMap;
 };
 
-/** Pure presentational list: rendered on the server for the full list, and again after the
- *  ?make= filter is read on the client. */
-export function CarsListView({ locale, items, makes, activeMake, completeness }: Props) {
+/** The power slider's ceiling. The label under the rail reads the same number, so
+ *  a slider that moves cannot disagree with the text beside it. */
+const MAX_POWER = 700;
+
+const CATEGORY_TABS = ['all', 'sports', 'suv', 'electric', 'luxury', 'sporty', 'hybrid'] as const;
+
+/** The catalogue: a filter rail, category tabs, a sorted grid and pagination.
+ *
+ *  Nothing here filters a list. The URL is the state: a filter is a link or a form
+ *  field, a change navigates, and the server answers with one page of the rows that
+ *  matched. What stays in this component is what changes only what the page looks
+ *  like: the rail's open panel, the "show more" brand list and the box that narrows
+ *  that list. */
+export function CarsBrowser({
+  locale,
+  items,
+  total,
+  facets,
+  filters,
+  unresolvedMake,
+  displayed,
+}: Props) {
   const t = useTranslations('cars');
-  const filtered = filterByMake(items, activeMake);
+  const ui = useTranslations('ui');
+  const states = useTranslations('states');
+  const router = useRouter();
+
+  /* UI-only state: none of it changes which cars come back. */
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const [makesOpen, setMakesOpen] = useState(false);
+  const [brandQ, setBrandQ] = useState('');
+  const [power, setPower] = useState(filters.minPower);
+  const [gearsOpen, setGearsOpen] = useState(false);
+
+  const pages = Math.max(1, Math.ceil(total / CATALOGUE_PAGE_SIZE));
+  const current = Math.min(filters.page, pages);
+
+  /* The badge counts every filter the URL carries, not a subset of them. */
+  const activeFilters =
+    [
+      filters.q,
+      filters.make,
+      ...filters.bodyLike,
+      ...filters.fuelAny,
+      ...filters.transmissionAny,
+    ].filter(Boolean).length +
+    (filters.category ? 1 : 0) +
+    (filters.yearFrom ? 1 : 0) +
+    (filters.yearTo ? 1 : 0) +
+    (filters.minPower > 0 ? 1 : 0);
+
+  const makes = useMemo(
+    () => [...facets.makes].sort((a, b) => a.name.localeCompare(b.name)),
+    [facets.makes],
+  );
+  const years = useMemo(() => [...facets.years].sort((a, b) => b - a), [facets.years]);
+  const gearboxes = visibleGearboxes(facets.transmissions, filters.transmissionAny, gearsOpen);
+  const shownMakes = (makesOpen ? makes : makes.slice(0, 6)).filter((make) =>
+    make.name.toLowerCase().includes(brandQ.trim().toLowerCase()),
+  );
+
+  /* The search keeps every filter it is not changing, and drops the page: the
+     result set it produced no longer exists. */
+  const searchParams = toCatalogueParams({ ...filters, q: '', page: 1 });
+  /* The count line, in the form this locale uses for this number: Arabic says
+     "لا سيارات", "سيارة واحدة" and "سيارتان" without a numeral, English always
+     shows it. Each form is a message of its own, so nothing here is text. */
+  const countForm = COUNT_FORM[new Intl.PluralRules(locale).select(total)];
+  const countLine =
+    countForm === 'countZero'
+      ? t('countZero')
+      : countForm === 'countOne'
+        ? t('countOne')
+        : countForm === 'countTwo'
+          ? t('countTwo')
+          : countForm === 'countFew'
+            ? t('countFew', { count: total })
+            : countForm === 'countMany'
+              ? t('countMany', { count: total })
+              : t('count', { count: total });
+
+  const go = (next: CatalogueFilters) => router.push(catalogueHref(locale, next));
+  /* A value in the URL is whatever the visitor wrote; the option the page offers is
+     the folded one (the facets answer is lowercase). The comparison folds case, so
+     an old link still shows its choice as chosen, and a click removes it instead of
+     adding a second spelling. The URL itself is never rewritten: only this
+     comparison folds. */
+  const same = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
+  const chosen = (values: string[], value: string) => values.some((item) => same(item, value));
+  const toggle = (values: string[], value: string): string[] =>
+    chosen(values, value) ? values.filter((item) => !same(item, value)) : [...values, value];
+  const asked = hasActiveFilters(filters) || unresolvedMake;
+
   return (
     <>
-      <p>{t('count', { count: filtered.length })}</p>
-      <nav aria-label={t('make')}>
-        <Link className="badge" href={`/${locale}/cars`}>
-          {t('all')}
-        </Link>
-        {makes.map((m) => (
-          <Link
-            key={m}
-            className="badge"
-            href={`/${locale}/cars?make=${encodeURIComponent(m.toLowerCase())}`}
-          >
-            {m}
-          </Link>
-        ))}
-      </nav>
-      {filtered.length === 0 ? (
-        <p>{t('empty')}</p>
-      ) : (
-        <ul className="grid">
-          {filtered.map((v) => (
-            <li key={v.id}>
-              <Link className="card" href={`/${locale}/cars/${v.id}`}>
-                <h2 style={{ margin: 0 }}>
-                  <bdi>
-                    {v.year} {v.make} {v.model}
-                  </bdi>
-                </h2>
-                <p style={{ margin: '4px 0' }}>
-                  <bdi>{v.trim}</bdi>
-                </p>
-                <LevelBadge level={v.contentLevel} label={t('level', { level: v.contentLevel })} />{' '}
-                <Badge tone="verified">{t('verified')}</Badge>
-                {(() => {
-                  const c = completeness?.[`${v.make.toLowerCase()}|${v.model.toLowerCase()}`];
-                  if (!c) return null;
-                  // Honest partial completeness: 11 of 34 fields, not a percentage that
-                  // hides how much is missing.
-                  return (
-                    <>
-                      {' '}
-                      <span className="spec-count" dir="ltr">
-                        {c.filled}/{c.total} {t('specsComplete')}
-                      </span>
-                    </>
-                  );
-                })()}
-              </Link>
-            </li>
+      <div className="cat-top">
+        <form
+          className="cat-search cat-searchbar"
+          action={`/${locale}/cars`}
+          method="get"
+          role="search"
+        >
+          {[...searchParams.entries()].map(([name, value], index) => (
+            <input key={`${name}-${index}`} type="hidden" name={name} value={value} />
           ))}
-        </ul>
-      )}
+          <label className="cat-searchbar-field">
+            <span className="sr-only">{ui('searchLabel')}</span>
+            <input
+              type="search"
+              name="q"
+              defaultValue={filters.q}
+              placeholder={ui('searchPlaceholder')}
+            />
+          </label>
+          <button type="submit" className="btn primary cat-search-go">
+            {ui('search')}
+          </button>
+        </form>
+        <div className="cat-top-right">
+          <p className="cat-showing">{countLine}</p>
+          <label className="cat-sort">
+            <span>{ui('sortLabel')}</span>
+            <select
+              value={LABEL_FOR_SORT[filters.sort]}
+              onChange={(event) =>
+                go(
+                  withFilter(filters, {
+                    sort: SORT_FOR_LABEL[event.target.value as CatalogueSortLabel],
+                  }),
+                )
+              }
+            >
+              <option value="featured">{ui('sortDefault')}</option>
+              <option value="power">{ui('sortPower')}</option>
+              <option value="year">{ui('sortYearNew')}</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div className={`cat${filtersOpen ? ' filters-open' : ''}`}>
+        <button
+          type="button"
+          className="cat-filter-toggle"
+          aria-expanded={filtersOpen}
+          aria-controls="cat-filters"
+          onClick={() => setFiltersOpen((open) => !open)}
+        >
+          <span>{ui('filtersTitle')}</span>
+          {activeFilters > 0 ? <b className="cat-filter-count">{activeFilters}</b> : null}
+        </button>
+        <aside className="cat-rail" id="cat-filters" aria-label={t('title')}>
+          <div className="cat-rail-head">
+            <h2>{ui('filtersTitle')}</h2>
+            <Link className="cat-reset" href={`/${locale}/cars`}>
+              {ui('clearFilters')}
+            </Link>
+          </div>
+
+          <nav className="cat-group" aria-label={t('make')}>
+            <h3>{t('make')}</h3>
+            <label className="cat-brandsearch">
+              <input
+                type="search"
+                value={brandQ}
+                onChange={(event) => setBrandQ(event.target.value)}
+                placeholder={t('brandSearch')}
+                aria-label={t('brandSearch')}
+              />
+            </label>
+            <ul className="cat-check2">
+              {shownMakes.map((make) => (
+                <li key={make.slug}>
+                  <Link
+                    className={filters.make === make.slug ? 'on' : ''}
+                    href={catalogueHref(locale, withFilter(filters, { make: make.slug }))}
+                  >
+                    <span className="cat-box" aria-hidden="true" />
+                    {make.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {makes.length > 6 ? (
+              <button type="button" className="cat-more" onClick={() => setMakesOpen((v) => !v)}>
+                {makesOpen ? ui('showLess') : ui('showMore')}
+              </button>
+            ) : null}
+          </nav>
+
+          <div className="cat-group">
+            <h3>{ui('searchBody')}</h3>
+            <ul className="cat-check2">
+              {BODY_CHIP_KEYS.map((key) => (
+                <li key={key}>
+                  <Link
+                    className={chosen(filters.bodyLike, key) ? 'on' : ''}
+                    href={catalogueHref(
+                      locale,
+                      withFilter(filters, { bodyLike: toggle(filters.bodyLike, key) }),
+                    )}
+                  >
+                    <span className="cat-box" aria-hidden="true" />
+                    <span>{bodyChipText(bodyChipLabel(key, ui))}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="cat-group">
+            <h3>{t('yearTitle')}</h3>
+            <div className="cat-years">
+              <select
+                value={filters.yearFrom}
+                onChange={(event) => go(withFilter(filters, { yearFrom: event.target.value }))}
+                aria-label={t('yearFrom')}
+              >
+                <option value="">{t('yearFrom')}</option>
+                {years.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </select>
+              <span>{t('yearTo')}</span>
+              <select
+                value={filters.yearTo}
+                onChange={(event) => go(withFilter(filters, { yearTo: event.target.value }))}
+                aria-label={t('yearTo')}
+              >
+                <option value="">{t('yearTo')}</option>
+                {years.map((year) => (
+                  <option key={year} value={year}>
+                    {year}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="cat-group">
+            <h3>{t('fuelTitle')}</h3>
+            <ul className="cat-check2">
+              {facets.fuels.map((fuel) => (
+                <li key={fuel}>
+                  <Link
+                    className={chosen(filters.fuelAny, fuel) ? 'on' : ''}
+                    href={catalogueHref(
+                      locale,
+                      withFilter(filters, { fuelAny: toggle(filters.fuelAny, fuel) }),
+                    )}
+                  >
+                    <span className="cat-box" aria-hidden="true" />
+                    <span>{fuel}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="cat-group">
+            <h3>{t('transTitle')}</h3>
+            <ul className="cat-check2">
+              {gearboxes.map((gear) => (
+                <li key={gear}>
+                  <Link
+                    className={chosen(filters.transmissionAny, gear) ? 'on' : ''}
+                    href={catalogueHref(
+                      locale,
+                      withFilter(filters, {
+                        transmissionAny: toggle(filters.transmissionAny, gear),
+                      }),
+                    )}
+                  >
+                    <span className="cat-box" aria-hidden="true" />
+                    <span dir="ltr">{gear}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            {facets.transmissions.length > GEARBOX_VISIBLE ? (
+              <button type="button" className="cat-more" onClick={() => setGearsOpen((v) => !v)}>
+                {gearsOpen ? ui('showLess') : ui('showMore')}
+              </button>
+            ) : null}
+          </div>
+
+          <div className="cat-group">
+            <h3>{t('powerTitle')}</h3>
+            <input
+              className="cat-range"
+              type="range"
+              min={0}
+              max={MAX_POWER}
+              step={10}
+              value={power}
+              onChange={(event) => setPower(Number(event.target.value))}
+              onPointerUp={() => go(withFilter(filters, { minPower: power }))}
+              onKeyUp={() => go(withFilter(filters, { minPower: power }))}
+              aria-label={t('powerTitle')}
+            />
+            <p className="cat-range-ends" dir="ltr">
+              <span>{power === 0 ? `0 ${ui('unitHp')}` : `${power}+ ${ui('unitHp')}`}</span>
+              <span>
+                {MAX_POWER} {ui('unitHp')}
+              </span>
+            </p>
+          </div>
+
+          <button
+            type="button"
+            className="btn primary cat-apply"
+            onClick={() => setFiltersOpen(false)}
+          >
+            {t('apply')}
+          </button>
+
+          <p className="cat-note">{ui('coverageNote', { count: total })}</p>
+        </aside>
+
+        <div className="cat-main">
+          <div className="tabs cat-tabs" role="tablist" aria-label={t('title')}>
+            {CATEGORY_TABS.map((key) => (
+              <Link
+                key={key}
+                role="tab"
+                aria-selected={filters.category === key || (key === 'all' && !filters.category)}
+                className="tab"
+                href={catalogueHref(
+                  locale,
+                  withFilter(filters, { category: key === 'all' ? '' : key }),
+                )}
+              >
+                {t(`cats.${key}` as 'cats.all')}
+              </Link>
+            ))}
+          </div>
+
+          {items.length === 0 ? (
+            asked ? (
+              <StateBlock
+                kind="search"
+                title={states('noResultsTitle')}
+                body={states('noResultsBody')}
+                actions={
+                  <Link className="btn ghost" href={`/${locale}/cars`}>
+                    {states('clearFilters')}
+                  </Link>
+                }
+              />
+            ) : (
+              <StateBlock
+                kind="empty"
+                title={states('emptyCarsTitle')}
+                body={states('emptyCarsBody')}
+              />
+            )
+          ) : (
+            <>
+              <ul className="vehgrid cat-grid">
+                {items.map((item) => (
+                  <VehicleCard key={item.id} locale={locale} item={item} displayed={displayed} />
+                ))}
+              </ul>
+              {items.some((item) => item.photo) ? (
+                <p className="grid-note">{ui('illustrative')}</p>
+              ) : null}
+            </>
+          )}
+
+          {pages > 1 ? (
+            <nav className="pager" aria-label={ui('pageLabel')}>
+              {current > 1 ? (
+                <Link className="pager-step" href={cataloguePageHref(locale, filters, current - 1)}>
+                  {ui('prevPage')}
+                </Link>
+              ) : (
+                <button type="button" className="pager-step" disabled>
+                  {ui('prevPage')}
+                </button>
+              )}
+              {pageWindow(current, pages).map((number, index) =>
+                number === 0 ? (
+                  <span key={`gap-${index}`} className="pager-gap" aria-hidden="true">
+                    …
+                  </span>
+                ) : (
+                  <Link
+                    key={number}
+                    className="pager-num"
+                    aria-current={number === current ? 'page' : undefined}
+                    href={cataloguePageHref(locale, filters, number)}
+                  >
+                    {number}
+                  </Link>
+                ),
+              )}
+              {current < pages ? (
+                <Link className="pager-step" href={cataloguePageHref(locale, filters, current + 1)}>
+                  {ui('nextPage')}
+                </Link>
+              ) : (
+                <button type="button" className="pager-step" disabled>
+                  {ui('nextPage')}
+                </button>
+              )}
+            </nav>
+          ) : null}
+        </div>
+      </div>
     </>
   );
 }
 
-function readMake(): string | null {
-  if (typeof window === 'undefined') return null;
-  return new URLSearchParams(window.location.search).get('make');
-}
-
-/** Applies the ?make= filter without useSearchParams. The hook suspends during prerender, which
- *  forces a Suspense boundary whose fallback is what ships in the HTML; React then replaces that
- *  whole subtree at hydration, and the replacement is charged to the largest-contentful paint of
- *  the first card heading. Reading the query after mount keeps the prerendered HTML final.
- *  The first client render is unfiltered, matching the HTML, so hydration never mismatches; the
- *  filter lands on the next paint. */
-export default function CarsBrowser(props: Omit<Props, 'activeMake'>) {
-  const [make, setMake] = useState<string | null>(null);
-
-  // Runs after every render (a soft navigation re-renders this component), and setState with an
-  // unchanged value is a no-op, so clicking a make link updates the filter without a loop.
-  useEffect(() => {
-    setMake(readMake());
-  });
-
-  useEffect(() => {
-    const sync = () => setMake(readMake());
-    window.addEventListener('popstate', sync);
-    return () => window.removeEventListener('popstate', sync);
-  }, []);
-
-  return <CarsListView {...props} activeMake={make} />;
-}
+export default CarsBrowser;

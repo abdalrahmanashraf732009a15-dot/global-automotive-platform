@@ -1,0 +1,11 @@
+image: 24186e5d0f7643e7a7998b9c14c46a67
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'Ma AMS\n\nUa\n\ni)'
+attempt region=full scale=1.00 psm=6 -> ''
+attempt region=bottom-band scale=1.00 psm=11 -> 'a\n\nme\n\nVe'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '—fL | |\n1984'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '“Sy/'
+joined ocr text: 'Ma AMS\n\nUa\n\ni) a\n\nme\n\nVe —fL | |\n1984 “Sy/'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

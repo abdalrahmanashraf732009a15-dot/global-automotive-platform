@@ -1,0 +1,11 @@
+image: 075fc091336646a4a5ac59c5ffd91883
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'Sa\n\nyp\n\nN\n\noy!'
+attempt region=full scale=1.00 psm=6 -> 'ig Ty\nsy -'
+attempt region=bottom-band scale=1.00 psm=11 -> 'oP\n\nN\n\nSa\n\noy!'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'om'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'oe = |'
+joined ocr text: 'Sa\n\nyp\n\nN\n\noy! ig Ty\nsy - oP\n\nN\n\nSa\n\noy! om oe = |'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

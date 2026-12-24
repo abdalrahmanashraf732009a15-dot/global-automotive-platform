@@ -1,0 +1,11 @@
+image: 14e0204f694441a7b1c6b0741e81b4db
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'i Saw\n\nad\n\naoe\n\n—\n\n——\n\nao\n\na\n\n_\n\nty\n\n” CST sl\n\nrN meee\n\nBo\n\nca\n\noN\n\nae\n\nve.\n\n7,\n\nSs\n\nKAA\n\noe\n\nWw\n\n=\n\n>>\n\nt~\n\n_—s\n\n—'
+attempt region=full scale=1.00 psm=6 -> 'ip — a ~\n‘ Vy i ‘ md sS ~\n4 Sime | \\N\n; A i =,\ney\na a + “i -\na ail \\ y\nPO ° Br pcm |\nial a Eee |\ny ¢ _ ee :\ncd ie i ‘a\ner — W a\niD ee ee "! iy) Ww :\nSc =\n: ios. ia — —\nSL ewes | , :\n2 . Sy wine — :\nae\na5 = a i = : ~S\nBn ee ae ; 2 SS'
+attempt region=bottom-band scale=1.00 psm=11 -> '=\n\nti\n\n‘er\n\na\n\noN\n\na\n\noY\n\n|\n\n:\n\n-¥§P\n\n~.'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'qt.\n——'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'i Saw\n\nad\n\naoe\n\n—\n\n——\n\nao\n\na\n\n_\n\nty\n\n” CST sl\n\nrN meee\n\nBo\n\nca\n\noN\n\nae\n\nve.\n\n7,\n\nSs\n\nKAA\n\noe\n\nWw\n\n=\n\n>>\n\nt~\n\n_—s\n\n— ip — a ~\n‘ Vy i ‘ md sS ~\n4 Sime | \\N\n; A i =,\ney\na a + “i -\na ail \\ y\nPO ° Br pcm |\nial a Eee |\ny ¢ _ ee :\ncd ie i ‘a\ner — W a\niD ee ee "! iy) Ww :\nSc =\n: ios. ia — —\nSL ewes | , :\n2 . Sy wine — :\nae\na5 = a i = : ~S\nBn ee ae ; 2 SS =\n\nti\n\n‘er\n\na\n\noN\n\na\n\noY\n\n|\n\n:\n\n-¥§P\n\n~. qt.\n——'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

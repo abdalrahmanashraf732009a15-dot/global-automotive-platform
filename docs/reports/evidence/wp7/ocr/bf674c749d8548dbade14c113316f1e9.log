@@ -1,0 +1,11 @@
+image: bf674c749d8548dbade14c113316f1e9
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'seared\n\n—\n\nel\n\neel'
+attempt region=full scale=1.00 psm=6 -> '; a\nee\n——\n———__— yf\n———— Za\n—<—<—<—— a'
+attempt region=bottom-band scale=1.00 psm=11 -> '— 4\n\n2\n\nSSA'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '.'
+joined ocr text: 'seared\n\n—\n\nel\n\neel ; a\nee\n——\n———__— yf\n———— Za\n—<—<—<—— a — 4\n\n2\n\nSSA .'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 12.45)

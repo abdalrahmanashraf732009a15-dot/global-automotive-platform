@@ -84,7 +84,7 @@ pnpm workspace monorepo. Top level at `8e9e408`:
 - `[locale]/studio/measure/page.tsx`
 - `[locale]/studio/page.tsx`
 
-12 component files under `src/components`: 9 at the top level (`BuildCompare.tsx`, `CarsBrowser.tsx`, `MeasureRunner.tsx`, `MobileMenu.tsx`, `PresetButtons.tsx`, `StudioLaunch.tsx`, `StudioPresets.tsx`, `StudioViewer.tsx`, `SwRegister.tsx`) and 3 in `src/components/werks/` (`CarArt.tsx`, `Mixed.tsx`, `OptionThumb.tsx`). The `werks` directory itself is not a component. A service worker (`public/sw-measure.js`) is registered on the measure page only.
+12 component files under `src/components`: 9 at the top level (`BuildCompare.tsx`, `CarsBrowser.tsx`, `MeasureRunner.tsx`, `MobileMenu.tsx`, `PresetButtons.tsx`, `StudioLaunch.tsx`, `StudioPresets.tsx`, `StudioViewer.tsx`, `ServiceWorkerRegister.tsx`) and 3 in `src/components/werks/` (`CarArt.tsx`, `Mixed.tsx`, `OptionThumb.tsx`). The `werks` directory itself is not a component. One service worker (`public/sw.js`, WP38) is registered for the whole origin from the root layout; the measure page's own worker was removed.
 
 **`apps/api`** — NestJS, modules under `src/`: `admin`, `auth`, `builds`, `common`, `community`, `config`, `db`, `health`, `licenses`, `marketplace`, `media`, `parts`, `studio`, `users`, `vehicles`. Endpoint surface, counted from the controllers (READ):
 

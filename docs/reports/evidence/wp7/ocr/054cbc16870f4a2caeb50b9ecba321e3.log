@@ -1,0 +1,11 @@
+image: 054cbc16870f4a2caeb50b9ecba321e3
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a ell\n\nta'
+attempt region=full scale=1.00 psm=6 -> '— " :'
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '_——'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '_——'
+joined ocr text: 'a ell\n\nta — " : _—— _——'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 1.66)

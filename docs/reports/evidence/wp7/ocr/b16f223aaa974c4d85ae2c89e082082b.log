@@ -1,0 +1,11 @@
+image: b16f223aaa974c4d85ae2c89e082082b
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'A)\n\nLD\n\nVf’\n\n_\n\nMiairia\n\n——\n\nme\n\n<a”\n\nNS\n\nM/)\n\nS_)\n\n=>\n\n—_—,\n\nal'
+attempt region=full scale=1.00 psm=6 -> 'AVR Te\nAWE Te, dia\n; a i 4 ye - 2 = — —_\n\n; a , = Pe \\ e —\n\nm= « #7. ed iS ~s\n; UP : F : :\n\n; SS . _~— p=\n\n= y a =—'
+attempt region=bottom-band scale=1.00 psm=11 -> '~\n\n=\n\noe\n\n“\n\n~~\n\n-\n\n=\n\n+\n\n#,\n\n—'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'ie >\nas im res ~<a\n, = 7 Z\n< > — ‘\n- = =. 5 ~ - 2 Pes wre\n= - = a Se Be oes\n‘Se, a ee. = = im\n= > 3 ES a % ay\na ee ae =.\nmi ae'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '< 3 os - <3 % = a eee'
+joined ocr text: 'A)\n\nLD\n\nVf’\n\n_\n\nMiairia\n\n——\n\nme\n\n<a”\n\nNS\n\nM/)\n\nS_)\n\n=>\n\n—_—,\n\nal AVR Te\nAWE Te, dia\n; a i 4 ye - 2 = — —_\n\n; a , = Pe \\ e —\n\nm= « #7. ed iS ~s\n; UP : F : :\n\n; SS . _~— p=\n\n= y a =— ~\n\n=\n\noe\n\n“\n\n~~\n\n-\n\n=\n\n+\n\n#,\n\n— ie >\nas im res ~<a\n, = 7 Z\n< > — ‘\n- = =. 5 ~ - 2 Pes wre\n= - = a Se Be oes\n‘Se, a ee. = = im\n= > 3 ES a % ay\na ee ae =.\nmi ae < 3 os - <3 % = a eee'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

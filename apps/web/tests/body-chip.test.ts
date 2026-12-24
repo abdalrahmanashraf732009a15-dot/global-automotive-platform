@@ -9,7 +9,7 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BODY_CHIP_KEYS, bodyChipLabel } from '../src/lib/body-chip.ts';
+import { BODY_CHIP_KEYS, bodyChipLabel, bodyChipText } from '../src/lib/body-chip.ts';
 
 /* The Arabic catalogue's own strings, read from the message file so the test fails if
    someone "fixes" body_suv there and leaves this module behind. */
@@ -40,4 +40,39 @@ test('the filter offers exactly the four bodies it did before', () => {
 
 test('ui.body_suv is left alone: the chip is where the exception lives', () => {
   assert.equal(ar.ui.body_suv, 'دفع رباعي');
+});
+
+/* The contract, written here as one complete literal: U+2066, then SUV in the order S U V,
+   then U+2069. The test does not build this string from bodyChipText, and it does not
+   re-run the module's own composition to decide what to expect. */
+const ISOLATED_SUV = '\u2066SUV\u2069';
+
+const en = JSON.parse(readFileSync(new URL('../messages/en.json', import.meta.url), 'utf8')) as {
+  ui: Record<string, string>;
+};
+
+test('the SUV chip reaches the page as one isolated Latin token in Arabic', () => {
+  assert.equal(bodyChipText(bodyChipLabel('suv', ui)), ISOLATED_SUV);
+});
+
+test('the SUV chip reaches the page as one isolated Latin token in English', () => {
+  const enUi = (key: string) => en.ui[key] ?? key;
+  assert.equal(bodyChipText(bodyChipLabel('suv', enUi)), ISOLATED_SUV);
+});
+
+test('the other three chips reach the page as the catalogue words, with no isolate', () => {
+  for (const [locale, catalogue] of [
+    ['ar', ar],
+    ['en', en],
+  ] as const) {
+    const lookup = (key: string) => catalogue.ui[key] ?? key;
+    for (const key of ['coupe', 'sedan', 'hatchback'] as const) {
+      const out = bodyChipText(bodyChipLabel(key, lookup));
+      assert.equal(out, catalogue.ui[`body_${key}`], `${locale} ${key} prints the catalogue word`);
+      assert.ok(
+        !out.includes('\u2066') && !out.includes('\u2069'),
+        `${locale} ${key} carries no isolate character`,
+      );
+    }
+  }
 });

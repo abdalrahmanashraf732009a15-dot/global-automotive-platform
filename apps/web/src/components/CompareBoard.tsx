@@ -82,14 +82,10 @@ export function CompareBoard({
   locale,
   items,
   labels,
-  rendersDisplayed = false,
 }: {
   locale: string;
   items: CatalogueItem[];
   labels: Labels;
-  /** Whether the record allows the studio renders (order 027). The page decides it
-   *  from the database and hands the board the decision, never the record. */
-  rendersDisplayed?: boolean;
 }) {
   /* Open on the first cars in the catalogue order. It used to open on the cars
      that carried a published amount, so three "unavailable" columns did not greet
@@ -187,7 +183,9 @@ export function CompareBoard({
             <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
               <VehiclePhoto
                 assetId={ASSET_VEHICLE_RENDERS}
-                displayed={rendersDisplayed}
+                /* The picture is the decision: `vehiclePhoto` already answered with
+                   the render's own record. */
+                displayed={c.photo != null}
                 photo={c.photo}
                 alt={`${c.year} ${c.make} ${c.model}`}
                 make={c.make}

@@ -5,7 +5,6 @@ import { getAllVehicles } from '@/lib/catalog';
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { CompareBoard } from '@/components/CompareBoard';
 import { displayState } from '@/lib/image-display-db';
-import { ASSET_VEHICLE_RENDERS, isDisplayed } from '@/lib/image-display';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import PageShell from '@/components/PageShell';
 
@@ -61,7 +60,6 @@ export default async function Compare({ params }: { params: Promise<{ locale: st
       <CompareBoard
         locale={locale}
         items={items}
-        rendersDisplayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
         labels={{
           selected: t.raw('selectedTemplate') as string,
           highlight: t('highlight'),

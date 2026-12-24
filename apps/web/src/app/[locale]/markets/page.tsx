@@ -350,7 +350,7 @@ export default async function Page({
                   <Link className="mrow-card" href={`/${locale}/cars/${v.id}`}>
                     <VehiclePhoto
                       assetId={ASSET_CARS}
-                      displayed={isDisplayed(display, ASSET_CARS)}
+                      displayed={v.photo != null}
                       photo={v.photo}
                       alt={`${v.year ?? ''} ${v.make} ${v.model}`.trim()}
                       make={v.make}

@@ -1,0 +1,4 @@
+{
+  "note": "A violation listed here is still a violation: it is a rule this work package could not clear, and the reason says why and what would clear it. scripts/a11y/audit.ts fails the run when a violation at the failing severities has no entry, and also when an entry no longer matches anything, so the list cannot go stale or be used to hide a regression. One entry covers only its rule on its path (and its target, when given).",
+  "exceptions": []
+}

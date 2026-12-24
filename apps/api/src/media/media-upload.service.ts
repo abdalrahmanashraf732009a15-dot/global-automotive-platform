@@ -13,16 +13,67 @@ import { Db } from '../db/db.module';
 import { processImage, sniffImageFormat } from './image-processing';
 import { StorageDriver, sha256Hex } from './storage';
 
-/** Licence types accepted at upload. PROPOSED list (the schema constrains only length):
- *  free licences with terms the platform can honour. Owner can widen it. */
+/** Licence types accepted at upload: the only licences whose terms this platform can honour.
+ *
+ *  Order 018 (2026-12-14) refuses CC-BY-SA everywhere. Any change to a CC-BY-SA work - a crop,
+ *  a resize, the WebP re-encode below, a LOD reduction - is a derivative, and ShareAlike forces
+ *  the same licence onto that derivative, which a commercial platform cannot accept. The
+ *  non-commercial and no-derivative classes are refused for the same reason. This list is one of
+ *  the four places the policy is enforced: `tools/licenses/check-licenses.mjs` (asset files),
+ *  `license_is_approved()` with `ck_license_type_refused` (migration 0018), and
+ *  `scripts/validate-licenses.ts` (every row in the database).
+ *
+ *  The list is the media scope of `tools/licenses/license-policy-2d.json`, and
+ *  `media-upload.service.spec.ts` fails if the two ever drift apart. Order 068 §4 split the
+ *  policy in two: `MODELS_3D_LICENSE_TYPES` below is the 3D half
+ *  (`tools/licenses/license-policy-3d.json`), which allows CC-BY-SA because the studio
+ *  publishes the credit and the licence beside the model. `isAllowedLicenseType` takes the
+ *  scope, so a 2D upload cannot be judged by the 3D list by accident. Widening either list is
+ *  the owner's call, and a wider list has to pass that half's refusal classes first. */
 export const ALLOWED_LICENSE_TYPES = [
   'CC0-1.0',
   'CC-BY-4.0',
-  'CC-BY-SA-4.0',
-  'OFL-1.1',
-  'MIT',
+  'Pexels',
+  'Unsplash',
+  'PROJECT-GENERATED',
+  'OWNER-GENERATED',
   'PUBLIC-DOMAIN',
 ] as const;
+
+/** The 3D half of the policy (order 068 §4): CC-BY-SA is allowed here, NC and ND are not. */
+export const MODELS_3D_LICENSE_TYPES = [
+  'CC0-1.0',
+  'CC-BY-4.0',
+  'CC-BY-SA-4.0',
+  'CC-BY-SA-3.0',
+  'CC-BY-SA-2.0',
+  'PROJECT-GENERATED',
+  'OWNER-GENERATED',
+  'PUBLIC-DOMAIN',
+] as const;
+
+/**
+ * The allow-list test, normalized the way migration 0018 normalizes the column:
+ * 'project_generated' and 'PROJECT-GENERATED' are one type, and so are 'CC-BY-4.0' and
+ * 'CC BY 4.0'. The database stores the spelling it is given; the comparison does not care.
+ *
+ * `scope` is the licence row's own scope ('2d' | '3d'), which migration 0042 added: a 2D row
+ * is judged by the 2D list and a 3D row by the 3D one, the same split the SQL function makes.
+ */
+export function isAllowedLicenseType(licenseType: string, scope: '2d' | '3d' = '2d'): boolean {
+  const key = normalizeLicenseType(licenseType);
+  const list = scope === '3d' ? MODELS_3D_LICENSE_TYPES : ALLOWED_LICENSE_TYPES;
+  return list.some((allowed) => normalizeLicenseType(allowed) === key);
+}
+
+function normalizeLicenseType(value: string): string {
+  return String(value ?? '')
+    .trim()
+    .replace(/_/g, '-')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .toUpperCase();
+}
 
 export interface UploadInput {
   image: Buffer;
@@ -79,7 +130,7 @@ export class MediaUploadService {
         code: 'UNSUPPORTED_EVIDENCE_TYPE',
         message: 'Licence evidence must be a PDF or an image',
       });
-    if (!(ALLOWED_LICENSE_TYPES as readonly string[]).includes(input.license.licenseType))
+    if (!isAllowedLicenseType(input.license.licenseType))
       throw new BadRequestException({
         code: 'UNKNOWN_LICENSE_TYPE',
         message: `license_type must be one of ${ALLOWED_LICENSE_TYPES.join(', ')}`,

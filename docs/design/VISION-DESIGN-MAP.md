@@ -37,5 +37,7 @@ layer. Page order confirmed by reading every page.
 
 `apps/web/public/images/vehicles/design-reference/` with `manifest.json`: the home hero car and
 the four featured cards from page 1, cropped from the PDF page image at its native resolution.
+**Deleted on 2026-12-14** (order 018): no page used them, so they were dead weight in the public
+directory. The licence record `img-design-reference-crops` keeps the history.
 Still to extract: page 2 grid thumbnails (12), page 3 comparison thumbnails (3), page 5 gallery
 (1 large + 4 small), page 8 garage (4).

@@ -54,9 +54,12 @@ export default async function LoginPage({ params }: { params: Promise<{ locale: 
         <span className="auth-mark">
           <BrandMark />
         </span>
+        {/* The panel's headline is two blocks; the space between them is the
+            separator the line break stands in for, so the heading's own text is
+            "THE WORLD OF AUTOMOTIVE, REIMAGINED." rather than the two halves run
+            together. It does not change the two-line layout. */}
         <h1 className="auth-headline">
-          <span>{t('heroLine1' as never)}</span>
-          <em>{t('heroLine2' as never)}</em>
+          <span>{t('heroLine1' as never)}</span> <em>{t('heroLine2' as never)}</em>
         </h1>
         <p className="auth-lede">{t('heroLede' as never)}</p>
         {models ? (

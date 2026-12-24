@@ -1,0 +1,11 @@
+image: b044e974d471493dbe6a20e59e83c304
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '(| SMB\n\n“>\n\nN42\n\nfle,\n\nQe\n\nBy\n\nyw\n\na\n\n~~'
+attempt region=full scale=1.00 psm=6 -> '. il i aa.\nSRL fya.\n» » fen j eS my x\n» fa |\nCy ——— Ge) -'
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '7 <—='
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '7 <—='
+joined ocr text: '(| SMB\n\n“>\n\nN42\n\nfle,\n\nQe\n\nBy\n\nyw\n\na\n\n~~ . il i aa.\nSRL fya.\n» » fen j eS my x\n» fa |\nCy ——— Ge) - 7 <—= 7 <—='
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 0.42)

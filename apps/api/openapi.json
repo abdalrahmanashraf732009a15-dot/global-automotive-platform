@@ -1,0 +1,7382 @@
+{
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/accounts": {
+      "post": {
+        "operationId": "AccountsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateAccountDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRecord"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/accounts/{id}": {
+      "get": {
+        "operationId": "AccountsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountRecord"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "accounts"
+        ]
+      }
+    },
+    "/api/v1/admin/3d": {
+      "get": {
+        "operationId": "AdminController_modelList",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Models3dList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/3d/{id}": {
+      "patch": {
+        "operationId": "AdminController_modelStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Model3dStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Model3dStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/audit": {
+      "get": {
+        "operationId": "AdminController_audit",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/audit/actions": {
+      "get": {
+        "operationId": "AdminController_auditActions",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditActions"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/companies": {
+      "get": {
+        "operationId": "CompaniesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/companies/outreach/queue": {
+      "get": {
+        "operationId": "CompaniesController_queue",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutreachQueue"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/companies/{id}": {
+      "get": {
+        "operationId": "CompaniesController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/companies/{id}/follow-up": {
+      "post": {
+        "operationId": "CompaniesController_scheduleFollowUp",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScheduleFollowUpDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutreachFollowUp"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/companies/{id}/touches": {
+      "post": {
+        "operationId": "CompaniesController_recordTouch",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordTouchDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutreachTouch"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/images": {
+      "get": {
+        "operationId": "AdminController_imageList",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImagesList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/images/{id}/display": {
+      "patch": {
+        "operationId": "AdminController_imageDisplay",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageDisplayDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageDisplayResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/manufacturers": {
+      "get": {
+        "operationId": "AdminController_companyList",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompaniesList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/manufacturers/{id}": {
+      "patch": {
+        "operationId": "AdminController_companyStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompanyStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/items": {
+      "get": {
+        "operationId": "AdminModerationController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModerationList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/moderation/items/{type}/{id}": {
+      "patch": {
+        "operationId": "AdminModerationController_setStatus",
+        "parameters": [
+          {
+            "name": "type",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModerationActionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModerationActionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/review/summary": {
+      "get": {
+        "operationId": "AdminController_reviewSummary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/review/{table}": {
+      "get": {
+        "operationId": "AdminController_queue",
+        "parameters": [
+          {
+            "name": "table",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewQueue"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/review/{table}/bulk-approve": {
+      "post": {
+        "operationId": "AdminController_bulkApprove",
+        "parameters": [
+          {
+            "name": "table",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkApproveDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkApproveResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/review/{table}/{id}/approve": {
+      "post": {
+        "operationId": "AdminController_approve",
+        "parameters": [
+          {
+            "name": "table",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewActionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/review/{table}/{id}/reject": {
+      "post": {
+        "operationId": "AdminController_reject",
+        "parameters": [
+          {
+            "name": "table",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RejectDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewActionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/summary": {
+      "get": {
+        "operationId": "AdminController_summary",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/users": {
+      "get": {
+        "operationId": "AdminUsersController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/users/{id}": {
+      "get": {
+        "operationId": "AdminUsersController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminUserDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/users/{id}/roles": {
+      "patch": {
+        "operationId": "AdminUsersController_setRoles",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetRolesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SetRolesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/admin/users/{id}/sessions/revoke": {
+      "post": {
+        "operationId": "AdminUsersController_revokeSessions",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevokeSessionsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "admin"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Sets the HttpOnly refresh cookie gap_rt",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "204": {
+            "description": "Refresh cookie cleared. No body."
+          }
+        },
+        "security": [
+          {
+            "gap_rt": []
+          }
+        ],
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/auth/refresh": {
+      "post": {
+        "operationId": "AuthController_refresh",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Rotates the refresh token and revokes the old one",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessTokenResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "gap_rt": []
+          }
+        ],
+        "tags": [
+          "auth"
+        ]
+      }
+    },
+    "/api/v1/builds/{id}/compare/{otherId}": {
+      "get": {
+        "operationId": "BuildsController_compare",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "otherId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BuildComparison"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "builds"
+        ]
+      }
+    },
+    "/api/v1/catalogue/facets": {
+      "get": {
+        "operationId": "CatalogueController_facets",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogueFacets"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "catalogue"
+        ]
+      }
+    },
+    "/api/v1/contact": {
+      "post": {
+        "operationId": "ContactController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateContactMessageDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactMessageCreated"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limited",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "contact"
+        ]
+      }
+    },
+    "/api/v1/contact/{id}": {
+      "get": {
+        "operationId": "ContactController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactMessageDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "contact"
+        ]
+      }
+    },
+    "/api/v1/contact/{id}/status": {
+      "patch": {
+        "operationId": "ContactController_setStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateContactStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ContactMessageDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "contact"
+        ]
+      }
+    },
+    "/api/v1/currencies": {
+      "get": {
+        "operationId": "CurrencyController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CurrencyList"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "currencies"
+        ]
+      }
+    },
+    "/api/v1/currencies/convert": {
+      "get": {
+        "operationId": "CurrencyController_convert",
+        "parameters": [
+          {
+            "name": "amount",
+            "required": true,
+            "in": "query",
+            "description": "Amount in the source currency",
+            "schema": {
+              "example": 100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "from",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "EGP",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "SAR",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConversionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "currencies"
+        ]
+      }
+    },
+    "/api/v1/media": {
+      "post": {
+        "operationId": "MediaController_upload",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "description": "image + evidence files plus licence fields",
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MediaUploadResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "media"
+        ]
+      }
+    },
+    "/api/v1/media/{id}/licence": {
+      "get": {
+        "operationId": "MediaController_licence",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LicenceRecord"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "media"
+        ]
+      }
+    },
+    "/api/v1/media/{id}/licence/revoke": {
+      "patch": {
+        "operationId": "MediaController_revoke",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevokeLicenceResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated but not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "media"
+        ]
+      }
+    },
+    "/api/v1/part-brands": {
+      "get": {
+        "operationId": "PartBrandsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartBrandOption"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/api/v1/part-categories": {
+      "get": {
+        "operationId": "PartCategoriesController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartCategoryOption"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/api/v1/parts": {
+      "get": {
+        "operationId": "PartsController_list",
+        "parameters": [
+          {
+            "name": "brand",
+            "required": false,
+            "in": "query",
+            "description": "Brand slug, for example \"ate\"",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "Category code, for example \"brake-drum\"",
+            "schema": {
+              "maxLength": 60,
+              "type": "string"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maximum": 100,
+              "default": 24,
+              "type": "number"
+            }
+          },
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/api/v1/parts/{slug}": {
+      "get": {
+        "operationId": "PartsController_one",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "parts"
+        ]
+      }
+    },
+    "/api/v1/push/preferences": {
+      "get": {
+        "operationId": "PushController_preferences",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPreferences"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "push"
+        ]
+      },
+      "post": {
+        "operationId": "PushController_updatePreferences",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateNotificationPreferencesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificationPreferences"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "push"
+        ]
+      }
+    },
+    "/api/v1/push/subscriptions": {
+      "get": {
+        "operationId": "PushController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushSubscriptionList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "push"
+        ]
+      },
+      "post": {
+        "operationId": "PushController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterPushSubscriptionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushSubscriptionRecord"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "push"
+        ]
+      }
+    },
+    "/api/v1/push/subscriptions/revoke": {
+      "post": {
+        "operationId": "PushController_revoke",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokePushSubscriptionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "The subscription is off. No body."
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "push"
+        ]
+      }
+    },
+    "/api/v1/push/vapid-public-key": {
+      "get": {
+        "operationId": "PushController_getVapidPublicKey",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VapidPublicKey"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "push"
+        ]
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "operationId": "SearchController_run",
+        "parameters": [
+          {
+            "name": "q",
+            "required": true,
+            "in": "query",
+            "description": "What the visitor typed, Arabic or Latin, in any dialect spelling the dictionary knows",
+            "schema": {
+              "maxLength": 120,
+              "example": "بي ام دبليو",
+              "type": "string"
+            }
+          },
+          {
+            "name": "scope",
+            "required": false,
+            "in": "query",
+            "description": "Narrow the answer to one kind of row. \"all\" searches every kind.",
+            "schema": {
+              "default": "all",
+              "type": "string",
+              "enum": [
+                "all",
+                "vehicles",
+                "models",
+                "brands"
+              ]
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 50,
+              "default": 20,
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "search"
+        ]
+      }
+    },
+    "/api/v1/studio/models/{modelId}/camera-presets": {
+      "get": {
+        "operationId": "CameraPresetsController_list",
+        "parameters": [
+          {
+            "name": "modelId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "enum": [
+                "exterior",
+                "interior"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CameraPresetList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "studio"
+        ]
+      }
+    },
+    "/api/v1/users/me": {
+      "get": {
+        "operationId": "UsersController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "users"
+        ]
+      }
+    },
+    "/api/v1/vdv/configurations/{id}": {
+      "get": {
+        "operationId": "VdvController_getStatus",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerificationStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "vdv"
+        ]
+      }
+    },
+    "/api/v1/vdv/configurations/{id}/audit": {
+      "get": {
+        "operationId": "VdvController_getAudit",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VerificationAuditEntry"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "tags": [
+          "vdv"
+        ]
+      }
+    },
+    "/api/v1/vehicles": {
+      "get": {
+        "operationId": "VehiclesController_list",
+        "parameters": [
+          {
+            "name": "make",
+            "required": false,
+            "in": "query",
+            "description": "Brand slug, for example \"honda\"",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "description": "Free text over the make, the model and the trim, for example \"civic\"",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "name": "model",
+            "required": false,
+            "in": "query",
+            "description": "Model slug, for example \"honda-civic-type-r\"",
+            "schema": {
+              "maxLength": 64,
+              "type": "string"
+            }
+          },
+          {
+            "name": "body",
+            "required": false,
+            "in": "query",
+            "description": "Body style, for example \"coupe\"",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "name": "market",
+            "required": false,
+            "in": "query",
+            "deprecated": true,
+            "description": "Ignored. The catalogue has one market (Egypt, order 060 WP55) and the service does not read this parameter.",
+            "schema": {
+              "maxLength": 2,
+              "type": "string"
+            }
+          },
+          {
+            "name": "price",
+            "required": false,
+            "in": "query",
+            "deprecated": true,
+            "description": "Ignored. No price is published (order 060 WP56).",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "under-50",
+                "50-100",
+                "over-100"
+              ]
+            }
+          },
+          {
+            "name": "year",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1900,
+              "maximum": 2100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "fuel",
+            "required": false,
+            "in": "query",
+            "description": "Fuel type as the record states it, for example \"petrol\" (case-insensitive)",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "name": "transmission",
+            "required": false,
+            "in": "query",
+            "description": "Transmission type as the record states it, for example \"manual\" (case-insensitive)",
+            "schema": {
+              "maxLength": 32,
+              "type": "string"
+            }
+          },
+          {
+            "name": "currency",
+            "required": false,
+            "in": "query",
+            "deprecated": true,
+            "description": "Ignored. No price is published (order 060 WP56).",
+            "schema": {
+              "maxLength": 3,
+              "type": "string"
+            }
+          },
+          {
+            "name": "priceMin",
+            "required": false,
+            "in": "query",
+            "deprecated": true,
+            "description": "Ignored. No price is published (order 060 WP56).",
+            "schema": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "priceMax",
+            "required": false,
+            "in": "query",
+            "deprecated": true,
+            "description": "Ignored. No price is published (order 060 WP56).",
+            "schema": {
+              "minimum": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "description": "Order of the page. \"make\" is the catalogue order this route has always used; every other order puts the rows that carry the figure first, so a null is never read as zero. The price orders are retired and answer in the catalogue order.",
+            "schema": {
+              "default": "make",
+              "type": "string",
+              "enum": [
+                "make",
+                "price-asc",
+                "price-desc",
+                "year-desc",
+                "year-asc",
+                "power-desc"
+              ]
+            }
+          },
+          {
+            "name": "minLevel",
+            "required": false,
+            "in": "query",
+            "description": "Minimum EFFECTIVE content level (see GET /vehicles/:id)",
+            "schema": {
+              "minimum": 1,
+              "maximum": 5,
+              "type": "number"
+            }
+          },
+          {
+            "name": "take",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100,
+              "default": 20,
+              "type": "number"
+            }
+          },
+          {
+            "name": "skip",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 0,
+              "default": 0,
+              "type": "number"
+            }
+          },
+          {
+            "name": "bodyLike",
+            "required": false,
+            "in": "query",
+            "description": "Body style, partial match, repeatable (max 50 values).",
+            "schema": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "fuelAny",
+            "required": false,
+            "in": "query",
+            "description": "Fuel type, exact, repeatable (max 50 values).",
+            "schema": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "transmissionAny",
+            "required": false,
+            "in": "query",
+            "description": "Transmission type, exact, repeatable (max 50 values).",
+            "schema": {
+              "maxItems": 50,
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "name": "yearFrom",
+            "required": false,
+            "in": "query",
+            "description": "First model year, inclusive.",
+            "schema": {
+              "minimum": 1900,
+              "maximum": 2100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "yearTo",
+            "required": false,
+            "in": "query",
+            "description": "Last model year, inclusive.",
+            "schema": {
+              "minimum": 1900,
+              "maximum": 2100,
+              "type": "number"
+            }
+          },
+          {
+            "name": "minPower",
+            "required": false,
+            "in": "query",
+            "description": "Minimum power in hp. A row that states no power counts as 0, which is what the catalogue page shows. 0 means no filter.",
+            "schema": {
+              "minimum": 0,
+              "maximum": 2000,
+              "type": "number"
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "description": "One of the catalogue page tabs. \"sporty\" matches any segment containing \"sport\", so it includes \"sports\" - the page has always behaved that way.",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "suv",
+                "sports",
+                "luxury",
+                "electric",
+                "sporty",
+                "hybrid"
+              ]
+            }
+          },
+          {
+            "name": "stableOrder",
+            "required": false,
+            "in": "query",
+            "description": "Append a unique column to the catalogue order. Sent by the catalogue page only.",
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "vehicles"
+        ]
+      }
+    },
+    "/api/v1/vehicles/{id}": {
+      "get": {
+        "operationId": "VehiclesController_one",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VehicleDetail"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request or validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "vehicles"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "HealthController_check",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Deep check: database, migrations, rate-limit store, media storage",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Database not reachable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/health/live": {
+      "get": {
+        "operationId": "HealthController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Liveness: the process answers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LivenessResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Global Automotive Platform API",
+    "description": "The routes this API serves today, generated from its controllers and DTOs. OpenAPI 3.1: a field that may be null is a type union with null, never a `nullable` flag.",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "type": "http"
+      },
+      "cookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "gap_rt"
+      }
+    },
+    "schemas": {
+      "AccessTokenResponse": {
+        "type": "object",
+        "properties": {
+          "access": {
+            "type": "string",
+            "description": "Short-lived JWT (15 minutes). Send as Authorization: Bearer."
+          },
+          "expiresIn": {
+            "type": "number",
+            "example": 900
+          }
+        },
+        "required": [
+          "access",
+          "expiresIn"
+        ]
+      },
+      "AccountRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "+201117968765"
+          },
+          "status": {
+            "type": "string",
+            "example": "pending"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "phone",
+          "status",
+          "createdAt"
+        ]
+      },
+      "AdminSummary": {
+        "type": "object",
+        "properties": {
+          "users": {
+            "type": "number",
+            "description": "Registered users"
+          },
+          "moderation": {
+            "$ref": "#/components/schemas/ModerationCounts"
+          },
+          "review": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewTableSummary"
+            }
+          },
+          "pending": {
+            "type": "number",
+            "description": "Rows still waiting for a reviewer, across all eleven tables"
+          },
+          "auditEvents": {
+            "type": "number",
+            "description": "Recorded verification decisions (verification_audit)"
+          }
+        },
+        "required": [
+          "users",
+          "moderation",
+          "review",
+          "pending",
+          "auditEvents"
+        ]
+      },
+      "AdminUser": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "example": "active"
+          },
+          "roles": {
+            "example": [
+              "user"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "last_login_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "status",
+          "roles",
+          "last_login_at",
+          "created_at"
+        ]
+      },
+      "AdminUserDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "example": "active"
+          },
+          "roles": {
+            "example": [
+              "user"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "last_login_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "active_sessions": {
+            "type": "number",
+            "description": "Sessions that are not revoked and not expired"
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "status",
+          "roles",
+          "last_login_at",
+          "created_at",
+          "active_sessions"
+        ]
+      },
+      "AdminUserList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminUser"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ]
+      },
+      "ApproveDto": {
+        "type": "object",
+        "properties": {
+          "confidence": {
+            "type": "number",
+            "minimum": 90,
+            "maximum": 100,
+            "default": 100,
+            "description": "Verification confidence. fn_approve_verified() accepts 90..100 only."
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "AuditActionRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "actor_user_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string",
+            "example": "admin.review.approve"
+          },
+          "entity_type": {
+            "type": "string",
+            "example": "asset_licenses"
+          },
+          "entity_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "changes": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "actor_user_id",
+          "action",
+          "entity_type",
+          "entity_id",
+          "changes",
+          "created_at"
+        ]
+      },
+      "AuditActions": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditActionRow"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ]
+      },
+      "AuditList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditRow"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ]
+      },
+      "AuditRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "41",
+            "description": "verification_audit id (bigserial, as text)"
+          },
+          "table_name": {
+            "type": "string",
+            "example": "asset_licenses"
+          },
+          "record_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "old_status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "new_status": {
+            "type": "string",
+            "example": "verified"
+          },
+          "confidence_level": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "reviewer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "table_name",
+          "record_id",
+          "old_status",
+          "new_status",
+          "confidence_level",
+          "reviewer",
+          "reason",
+          "at"
+        ]
+      },
+      "BuildComparison": {
+        "type": "object",
+        "properties": {
+          "buildA": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "buildB": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BuildComparisonRow"
+            }
+          },
+          "changedCount": {
+            "type": "number",
+            "description": "Slots whose stored values differ between the two builds"
+          }
+        },
+        "required": [
+          "buildA",
+          "buildB",
+          "rows",
+          "changedCount"
+        ]
+      },
+      "BuildComparisonRow": {
+        "type": "object",
+        "properties": {
+          "slotId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "optionA": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "optionB": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "materialA": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "materialB": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "same",
+              "changed",
+              "only_in_a",
+              "only_in_b"
+            ]
+          },
+          "slotName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Slot name for display. Null when the slot row is gone; the id is then the fallback."
+          },
+          "optionAName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Option A name, null when unset"
+          },
+          "optionBName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Option B name, null when unset"
+          }
+        },
+        "required": [
+          "slotId",
+          "optionA",
+          "optionB",
+          "materialA",
+          "materialB",
+          "state",
+          "slotName",
+          "optionAName",
+          "optionBName"
+        ]
+      },
+      "BulkApproveDto": {
+        "type": "object",
+        "properties": {
+          "ids": {
+            "minItems": 1,
+            "maxItems": 500,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 90,
+            "maximum": 100,
+            "default": 100
+          }
+        },
+        "required": [
+          "ids",
+          "reason",
+          "confidence"
+        ]
+      },
+      "BulkApproveResponse": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "example": "asset_licenses"
+          },
+          "approved": {
+            "type": "number"
+          },
+          "requested": {
+            "type": "number"
+          },
+          "failed": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BulkFailure"
+            }
+          }
+        },
+        "required": [
+          "table",
+          "approved",
+          "requested",
+          "failed"
+        ]
+      },
+      "BulkFailure": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string",
+            "example": "LICENCE_EVIDENCE_REQUIRED"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "message"
+        ]
+      },
+      "CameraPreset": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string",
+            "example": "interior_driver"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "exterior",
+              "interior"
+            ]
+          },
+          "position": {
+            "description": "[x, y, z] in metres",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "target": {
+            "description": "[x, y, z] in metres",
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "fov": {
+            "type": "number",
+            "example": 40
+          },
+          "sortOrder": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "code",
+          "kind",
+          "position",
+          "target",
+          "fov",
+          "sortOrder"
+        ]
+      },
+      "CameraPresetList": {
+        "type": "object",
+        "properties": {
+          "modelId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "interior",
+            "description": "The kind filter that was applied. Null when the list is not filtered."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CameraPreset"
+            }
+          },
+          "interiorCount": {
+            "type": "number",
+            "description": "Number of interior presets in this list"
+          }
+        },
+        "required": [
+          "modelId",
+          "kind",
+          "items",
+          "interiorCount"
+        ]
+      },
+      "CatalogueFacets": {
+        "type": "object",
+        "properties": {
+          "makes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacetMake"
+            }
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FacetModel"
+            }
+          },
+          "years": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "bodies": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fuels": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "transmissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "makes",
+          "models",
+          "years",
+          "bodies",
+          "fuels",
+          "transmissions"
+        ]
+      },
+      "CompaniesList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyRow"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ]
+      },
+      "CompanyDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          },
+          "dataRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "imageRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "model3dRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "outreachStatus": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "contacted",
+              "rejected",
+              "approved",
+              "removed"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "not_contacted",
+              "contacted",
+              "follow_up_due",
+              "follow_up_overdue"
+            ],
+            "description": "Computed from the outreach rows and the day asked about: not_contacted has no touch, followed by a follow-up date, due on that day, or overdue after it."
+          },
+          "touchCount": {
+            "type": "number"
+          },
+          "lastTouchOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "2026-12-08"
+          },
+          "nextFollowUpOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "2026-12-22"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "touches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutreachTouch"
+            }
+          },
+          "followUp": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OutreachFollowUp"
+              },
+              {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "enum": [
+                  null
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "nameEn",
+          "nameAr",
+          "country",
+          "website",
+          "dataRights",
+          "imageRights",
+          "model3dRights",
+          "outreachStatus",
+          "state",
+          "touchCount",
+          "lastTouchOn",
+          "nextFollowUpOn",
+          "notes",
+          "touches",
+          "followUp"
+        ]
+      },
+      "CompanyList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageSize": {
+            "type": "number"
+          },
+          "on": {
+            "type": "string",
+            "example": "2026-12-15",
+            "description": "The day the states were computed against."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanySummary"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "page",
+          "pageSize",
+          "on",
+          "items"
+        ]
+      },
+      "CompanyRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "country_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "website": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "brands": {
+            "type": "number",
+            "description": "Brands under this company"
+          },
+          "models": {
+            "type": "number",
+            "description": "Models under those brands"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "slug",
+          "country_code",
+          "website",
+          "is_active",
+          "brands",
+          "models",
+          "created_at"
+        ]
+      },
+      "CompanyStatusDto": {
+        "type": "object",
+        "properties": {
+          "is_active": {
+            "type": "boolean",
+            "description": "Whether the company stays in the catalogue"
+          }
+        },
+        "required": [
+          "is_active"
+        ]
+      },
+      "CompanyStatusResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "is_active": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "is_active"
+        ]
+      },
+      "CompanySummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nameAr": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "website": {
+            "type": "string"
+          },
+          "dataRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "imageRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "model3dRights": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "allowed",
+              "approved",
+              "rejected",
+              "removed"
+            ]
+          },
+          "outreachStatus": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "contacted",
+              "rejected",
+              "approved",
+              "removed"
+            ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "not_contacted",
+              "contacted",
+              "follow_up_due",
+              "follow_up_overdue"
+            ],
+            "description": "Computed from the outreach rows and the day asked about: not_contacted has no touch, followed by a follow-up date, due on that day, or overdue after it."
+          },
+          "touchCount": {
+            "type": "number"
+          },
+          "lastTouchOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "2026-12-08"
+          },
+          "nextFollowUpOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "2026-12-22"
+          }
+        },
+        "required": [
+          "id",
+          "nameEn",
+          "nameAr",
+          "country",
+          "website",
+          "dataRights",
+          "imageRights",
+          "model3dRights",
+          "outreachStatus",
+          "state",
+          "touchCount",
+          "lastTouchOn",
+          "nextFollowUpOn"
+        ]
+      },
+      "ContactMessageCreated": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "example": "new",
+            "description": "Always new: the row was just written."
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "createdAt"
+        ]
+      },
+      "ContactMessageDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "example": "new"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "handledAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "handledBy": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "email",
+          "subject",
+          "body",
+          "status",
+          "createdAt",
+          "handledAt",
+          "handledBy"
+        ]
+      },
+      "ConversionResult": {
+        "type": "object",
+        "properties": {
+          "amount": {
+            "type": "number",
+            "example": 6.93,
+            "description": "The converted amount, rounded to the target currency decimal places"
+          },
+          "originalAmount": {
+            "type": "number",
+            "example": 100,
+            "description": "The amount as it was given"
+          },
+          "from": {
+            "type": "string",
+            "example": "EGP"
+          },
+          "to": {
+            "type": "string",
+            "example": "SAR"
+          },
+          "rate": {
+            "type": "number",
+            "example": 0.069321,
+            "description": "Units of `to` per one unit of `from`"
+          },
+          "rateFetchedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "2026-12-14T00:02:31.000Z",
+            "description": "When the source published the rate. Null when from and to are the same."
+          },
+          "rateSource": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "open.er-api.com",
+            "description": "Where the rate came from. Null when from and to are the same."
+          }
+        },
+        "required": [
+          "amount",
+          "originalAmount",
+          "from",
+          "to",
+          "rate"
+        ]
+      },
+      "CreateAccountDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 320,
+            "example": "owner@example.com"
+          },
+          "phone": {
+            "type": "string",
+            "example": "+201117968765",
+            "description": "E.164, with the leading plus"
+          }
+        }
+      },
+      "CreateContactMessageDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 120,
+            "example": "Ahmed Ashraf"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 320,
+            "example": "ahmed@example.com"
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 160,
+            "example": "Price missing on a model page"
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 4000,
+            "description": "The message itself. Trimmed; a body of only spaces is refused."
+          }
+        },
+        "required": [
+          "name",
+          "email",
+          "body"
+        ]
+      },
+      "CurrencyItem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "EGP"
+          },
+          "nameEn": {
+            "type": "string",
+            "example": "Egyptian Pound"
+          },
+          "nameAr": {
+            "type": "string",
+            "example": "جنيه مصري"
+          },
+          "symbol": {
+            "type": "string",
+            "example": "ج.م"
+          },
+          "decimalPlaces": {
+            "type": "number",
+            "example": 2,
+            "description": "Digits after the decimal point"
+          }
+        },
+        "required": [
+          "code",
+          "nameEn",
+          "nameAr",
+          "symbol",
+          "decimalPlaces"
+        ]
+      },
+      "CurrencyList": {
+        "type": "object",
+        "properties": {
+          "currencies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CurrencyItem"
+            }
+          }
+        },
+        "required": [
+          "currencies"
+        ]
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "statusCode": {
+            "type": "number",
+            "example": 404
+          },
+          "code": {
+            "type": "string",
+            "example": "NOT_FOUND",
+            "description": "Stable machine code, e.g. USER_NOT_FOUND"
+          },
+          "message": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string",
+            "description": "Echoes the X-Request-Id of the request"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "details": {
+            "description": "Validation messages, present when code is VALIDATION_FAILED",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "statusCode",
+          "code",
+          "message",
+          "requestId",
+          "timestamp"
+        ]
+      },
+      "FacetMake": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name"
+        ]
+      },
+      "FacetModel": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "makeSlug": {
+            "type": "string"
+          },
+          "makeName": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "makeSlug",
+          "makeName"
+        ]
+      },
+      "HealthCheckDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "enum": [
+              "database",
+              "migrations",
+              "redis",
+              "media_storage"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down",
+              "skipped"
+            ]
+          },
+          "durationMs": {
+            "type": "number",
+            "description": "How long the probe itself took, in milliseconds"
+          },
+          "detail": {
+            "type": "string",
+            "description": "What was observed, scrubbed of anything personal"
+          }
+        },
+        "required": [
+          "name",
+          "status",
+          "durationMs"
+        ]
+      },
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded"
+            ],
+            "description": "degraded: a non-critical check failed"
+          },
+          "database": {
+            "type": "string",
+            "enum": [
+              "up",
+              "down"
+            ]
+          },
+          "build": {
+            "type": "string",
+            "description": "Git sha of the running build"
+          },
+          "uptimeSeconds": {
+            "type": "number"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "checks": {
+            "description": "One entry per dependency, timed",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HealthCheckDto"
+            }
+          }
+        },
+        "required": [
+          "status",
+          "database",
+          "build",
+          "uptimeSeconds",
+          "timestamp",
+          "checks"
+        ]
+      },
+      "ImageDisplayDto": {
+        "type": "object",
+        "properties": {
+          "display_status": {
+            "type": "string",
+            "enum": [
+              "displayed",
+              "not_displayed"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "display_status"
+        ]
+      },
+      "ImageDisplayResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "display_status": {
+            "type": "string",
+            "example": "displayed"
+          }
+        },
+        "required": [
+          "id",
+          "display_status"
+        ]
+      },
+      "ImageRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "storage_key": {
+            "type": "string"
+          },
+          "mime_type": {
+            "type": "string",
+            "example": "image/jpeg"
+          },
+          "byte_size": {
+            "type": "string",
+            "example": "184320",
+            "description": "File size in bytes, as text (bigint)"
+          },
+          "width": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "height": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "alt_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "example": "draft"
+          },
+          "display_status": {
+            "type": "string",
+            "example": "not_displayed"
+          },
+          "display_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "licence": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true,
+            "description": "Licence facts: id, type, family (one of the seven display families or null), approved. Null when the row has no licence."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "storage_key",
+          "mime_type",
+          "byte_size",
+          "width",
+          "height",
+          "alt_text",
+          "status",
+          "display_status",
+          "display_reason",
+          "licence",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ImagesList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImageRow"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ]
+      },
+      "LicenceRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "license_type": {
+            "type": "string",
+            "example": "CC-BY-4.0"
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "source_name": {
+            "type": "string"
+          },
+          "commercial_use_allowed": {
+            "type": "boolean"
+          },
+          "modification_allowed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "attribution_required": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "attribution_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "redistribution_allowed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "verification_status": {
+            "type": "string",
+            "example": "verified"
+          },
+          "verified_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "evidence_media_asset_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "license_type",
+          "source_url",
+          "source_name",
+          "commercial_use_allowed",
+          "modification_allowed",
+          "attribution_required",
+          "attribution_text",
+          "redistribution_allowed",
+          "verification_status",
+          "verified_by",
+          "verified_at",
+          "evidence_media_asset_id",
+          "created_at"
+        ]
+      },
+      "LivenessResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok"
+            ],
+            "description": "The process is up and serving requests"
+          },
+          "uptimeSeconds": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "status",
+          "uptimeSeconds"
+        ]
+      },
+      "LoginDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "user@example.com"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "MeResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "email": {
+            "type": "string"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "localeCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "email",
+          "roles",
+          "localeCode"
+        ]
+      },
+      "MediaUploadResponse": {
+        "type": "object",
+        "properties": {
+          "mediaAssetId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "licenseId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "mediaAssetId",
+          "licenseId"
+        ]
+      },
+      "Model3dRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "number"
+          },
+          "status": {
+            "type": "string",
+            "example": "draft"
+          },
+          "poly_count": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "source_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vehicle": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Brand, model and generation code"
+          },
+          "licence": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true,
+            "description": "Licence facts: id, type, family (one of the seven display families or null), approved. Null when the row has no licence."
+          },
+          "assets": {
+            "type": "number",
+            "description": "Files attached to this model"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "version",
+          "status",
+          "poly_count",
+          "source_note",
+          "vehicle",
+          "licence",
+          "assets",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "Model3dStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "in_review",
+              "published",
+              "archived"
+            ]
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "Model3dStatusResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "example": "published"
+          }
+        },
+        "required": [
+          "id",
+          "status"
+        ]
+      },
+      "Models3dList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Model3dRow"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ]
+      },
+      "ModerationActionDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "published",
+              "hidden",
+              "removed"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "status",
+          "reason"
+        ]
+      },
+      "ModerationActionResponse": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "post",
+              "comment"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "published",
+              "hidden",
+              "removed"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "status",
+          "reason"
+        ]
+      },
+      "ModerationCounts": {
+        "type": "object",
+        "properties": {
+          "published": {
+            "type": "number"
+          },
+          "hidden": {
+            "type": "number"
+          },
+          "removed": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "published",
+          "hidden",
+          "removed",
+          "total"
+        ]
+      },
+      "ModerationItemResponse": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "post",
+              "comment"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "author_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "example": "published"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "type",
+          "id",
+          "author_id",
+          "title",
+          "body",
+          "status",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "ModerationList": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ModerationItemResponse"
+            }
+          }
+        },
+        "required": [
+          "total",
+          "items"
+        ]
+      },
+      "NotificationPreferences": {
+        "type": "object",
+        "properties": {
+          "buildUpdates": {
+            "type": "boolean",
+            "description": "A saved build finished, failed or was compared."
+          },
+          "communityActivity": {
+            "type": "boolean",
+            "description": "A comment, reply, like or follow on the user’s own content."
+          },
+          "marketplaceUpdates": {
+            "type": "boolean",
+            "description": "A parts listing the user follows changed."
+          },
+          "productNews": {
+            "type": "boolean",
+            "description": "Platform news. Off unless the user turns it on."
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "buildUpdates",
+          "communityActivity",
+          "marketplaceUpdates",
+          "productNews",
+          "updatedAt"
+        ]
+      },
+      "OutreachFollowUp": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "dueOn": {
+            "type": "string",
+            "example": "2026-12-22"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "dueOn",
+          "reason",
+          "createdAt"
+        ]
+      },
+      "OutreachQueue": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "string",
+            "example": "2026-12-22"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OutreachQueueItem"
+            }
+          }
+        },
+        "required": [
+          "on",
+          "items"
+        ]
+      },
+      "OutreachQueueItem": {
+        "type": "object",
+        "properties": {
+          "companyId": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "dueOn": {
+            "type": "string",
+            "example": "2026-12-22"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "follow_up_due",
+              "follow_up_overdue"
+            ],
+            "description": "due today, or already past the day it was set for."
+          }
+        },
+        "required": [
+          "companyId",
+          "nameEn",
+          "dueOn",
+          "reason",
+          "state"
+        ]
+      },
+      "OutreachTouch": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "outbound",
+              "inbound"
+            ]
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "email",
+              "phone",
+              "contact-form",
+              "in-person",
+              "postal"
+            ]
+          },
+          "occurredOn": {
+            "type": "string",
+            "example": "2026-12-08"
+          },
+          "contact": {
+            "type": "string"
+          },
+          "subject": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recordedBy": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "direction",
+          "channel",
+          "occurredOn",
+          "contact",
+          "subject",
+          "notes",
+          "recordedBy",
+          "createdAt"
+        ]
+      },
+      "PartBrandOption": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "number",
+            "description": "How many published parts carry this brand."
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "parts"
+        ]
+      },
+      "PartCategoryOption": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "number",
+            "description": "How many published parts sit in this category."
+          }
+        },
+        "required": [
+          "code",
+          "name",
+          "parts"
+        ]
+      },
+      "PartDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string",
+            "example": "ATE-03.0137-0150.2"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "brandName": {
+            "type": "string"
+          },
+          "brandSlug": {
+            "type": "string"
+          },
+          "categoryName": {
+            "type": "string"
+          },
+          "categoryCode": {
+            "type": "string"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "example": "unverified",
+            "description": "The row's verification state. It is not the publication state: a published row can be unverified, and the page says so in its own words."
+          },
+          "sourceName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of the document the row was read from. Never its URL."
+          },
+          "hasImage": {
+            "type": "boolean",
+            "description": "Whether a published image exists. False means the page draws a placeholder."
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "sku",
+          "name",
+          "slug",
+          "brandName",
+          "brandSlug",
+          "categoryName",
+          "categoryCode",
+          "verificationStatus",
+          "hasImage"
+        ]
+      },
+      "PartList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartSummary"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "take": {
+            "type": "number"
+          },
+          "skip": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "take",
+          "skip"
+        ]
+      },
+      "PartSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string",
+            "example": "ATE-03.0137-0150.2"
+          },
+          "name": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "brandName": {
+            "type": "string"
+          },
+          "brandSlug": {
+            "type": "string"
+          },
+          "categoryName": {
+            "type": "string"
+          },
+          "categoryCode": {
+            "type": "string"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "example": "unverified",
+            "description": "The row's verification state. It is not the publication state: a published row can be unverified, and the page says so in its own words."
+          },
+          "sourceName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The name of the document the row was read from. Never its URL."
+          },
+          "hasImage": {
+            "type": "boolean",
+            "description": "Whether a published image exists. False means the page draws a placeholder."
+          }
+        },
+        "required": [
+          "id",
+          "sku",
+          "name",
+          "slug",
+          "brandName",
+          "brandSlug",
+          "categoryName",
+          "categoryCode",
+          "verificationStatus",
+          "hasImage"
+        ]
+      },
+      "PushSubscriptionKeysDto": {
+        "type": "object",
+        "properties": {
+          "p256dh": {
+            "type": "string",
+            "description": "PushSubscription.getKey(\"p256dh\"), base64url. Stored to encrypt the payload; never returned.",
+            "example": "BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM"
+          },
+          "auth": {
+            "type": "string",
+            "description": "PushSubscription.getKey(\"auth\"), base64url. Stored to encrypt the payload; never returned.",
+            "example": "tBHItJI5svbpez7KI4CCXg"
+          }
+        },
+        "required": [
+          "p256dh",
+          "auth"
+        ]
+      },
+      "PushSubscriptionList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PushSubscriptionRecord"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ]
+      },
+      "PushSubscriptionRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "endpoint": {
+            "type": "string",
+            "description": "The push service endpoint. Not a secret: it is this browser’s own."
+          },
+          "userAgent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastSuccessAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "failureCount": {
+            "type": "number",
+            "description": "Consecutive failed deliveries; reset by a successful one."
+          }
+        },
+        "required": [
+          "id",
+          "endpoint",
+          "userAgent",
+          "createdAt",
+          "lastSuccessAt",
+          "failureCount"
+        ]
+      },
+      "RecordTouchDto": {
+        "type": "object",
+        "properties": {
+          "direction": {
+            "type": "string",
+            "enum": [
+              "outbound",
+              "inbound"
+            ],
+            "example": "outbound"
+          },
+          "channel": {
+            "type": "string",
+            "enum": [
+              "email",
+              "phone",
+              "contact-form",
+              "in-person",
+              "postal"
+            ],
+            "example": "email"
+          },
+          "occurredOn": {
+            "type": "string",
+            "example": "2026-12-08",
+            "description": "The day it happened. A day after today is refused: a plan is not a message."
+          },
+          "contact": {
+            "type": "string",
+            "maxLength": 320,
+            "example": "3d-administration@bmw.de"
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "direction",
+          "channel",
+          "occurredOn",
+          "contact"
+        ]
+      },
+      "RegisterPushSubscriptionDto": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "description": "The push service endpoint from PushSubscription.endpoint. https only.",
+            "maxLength": 2048,
+            "example": "https://fcm.googleapis.com/fcm/send/dQw4w9WgXcQ:APA91bH..."
+          },
+          "keys": {
+            "$ref": "#/components/schemas/PushSubscriptionKeysDto"
+          },
+          "userAgent": {
+            "type": "string",
+            "description": "The browser string, shown back to the user so they can recognise the device.",
+            "maxLength": 300,
+            "example": "Mozilla/5.0 (Linux; Android 14) Chrome/121"
+          }
+        },
+        "required": [
+          "endpoint",
+          "keys"
+        ]
+      },
+      "RejectDto": {
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "reason"
+        ]
+      },
+      "ReviewActionResponse": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "example": "asset_licenses"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "example": "verified"
+          }
+        },
+        "required": [
+          "table",
+          "id",
+          "status"
+        ]
+      },
+      "ReviewQueue": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "example": "asset_licenses"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "verification",
+              "display",
+              "publish"
+            ]
+          },
+          "statusColumn": {
+            "type": "string",
+            "example": "verification_status"
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewRow"
+            }
+          }
+        },
+        "required": [
+          "table",
+          "kind",
+          "statusColumn",
+          "statuses",
+          "total",
+          "items"
+        ]
+      },
+      "ReviewRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "example": "unverified"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "licence": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true,
+            "description": "Licence facts: id, type, family (one of the seven display families or null), approved. Null when the row has no licence."
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "status",
+          "updated_at",
+          "licence"
+        ]
+      },
+      "ReviewSummary": {
+        "type": "object",
+        "properties": {
+          "tables": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewTableSummary"
+            }
+          },
+          "pending": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "tables",
+          "pending"
+        ]
+      },
+      "ReviewTableSummary": {
+        "type": "object",
+        "properties": {
+          "table": {
+            "type": "string",
+            "example": "asset_licenses"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "verification",
+              "display",
+              "publish"
+            ]
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "counts": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "example": {
+              "unverified": 4,
+              "verified": 2
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "pending": {
+            "type": "number",
+            "description": "Rows still waiting for a reviewer"
+          }
+        },
+        "required": [
+          "table",
+          "kind",
+          "statuses",
+          "counts",
+          "total",
+          "pending"
+        ]
+      },
+      "RevokeLicenceResponse": {
+        "type": "object",
+        "properties": {
+          "licenseId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revoked": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "licenseId",
+          "revoked"
+        ]
+      },
+      "RevokePushSubscriptionDto": {
+        "type": "object",
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "The endpoint to stop sending to."
+          }
+        },
+        "required": [
+          "endpoint"
+        ]
+      },
+      "RevokeSessionsResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sessionsRevoked": {
+            "type": "number",
+            "description": "Number of sessions revoked by this call"
+          }
+        },
+        "required": [
+          "id",
+          "sessionsRevoked"
+        ]
+      },
+      "ScheduleFollowUpDto": {
+        "type": "object",
+        "properties": {
+          "dueOn": {
+            "type": "string",
+            "example": "2026-12-22",
+            "description": "The day the next word is due. A day before today is refused."
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "example": "No reply to the request of 2026-12-08."
+          }
+        },
+        "required": [
+          "dueOn",
+          "reason"
+        ]
+      },
+      "SearchHit": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "brand",
+              "model",
+              "vehicle",
+              "part"
+            ],
+            "description": "Which catalogue table the row comes from"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The row id in that table"
+          },
+          "title": {
+            "type": "string",
+            "example": "Toyota",
+            "description": "What the result is called"
+          },
+          "subtitle": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The make for a model, the year and trim for a vehicle, the category for a part"
+          },
+          "slug": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "URL slug, when the row has one"
+          },
+          "score": {
+            "type": "number",
+            "example": 0.95,
+            "description": "Match strength from 0 to 1: 1 is an exact match, 0.95 a prefix, 0.9 a word prefix, 0.85 a substring, below that the trigram similarity that catches a misspelling"
+          }
+        },
+        "required": [
+          "kind",
+          "id",
+          "title",
+          "subtitle",
+          "slug",
+          "score"
+        ]
+      },
+      "SearchResult": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "example": "بي ام دبليو",
+            "description": "The query as it arrived"
+          },
+          "normalized": {
+            "type": "string",
+            "example": "بي ام دبليو",
+            "description": "The query after folding (see ArabicNormalizer)"
+          },
+          "terms": {
+            "example": [
+              "bmw",
+              "بي ام دبليو"
+            ],
+            "description": "The terms actually searched, after synonym expansion",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "concepts": {
+            "example": [],
+            "description": "Category words the query carried: \"vehicle\" for a bare \"سيارة\", \"part\" for \"قطع غيار\"",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "all",
+              "vehicles",
+              "models",
+              "brands"
+            ]
+          },
+          "total": {
+            "type": "number",
+            "example": 1,
+            "description": "How many rows match in total, not just on this page"
+          },
+          "tookMs": {
+            "type": "number",
+            "example": 4,
+            "description": "Milliseconds the database call took"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchHit"
+            }
+          }
+        },
+        "required": [
+          "query",
+          "normalized",
+          "terms",
+          "concepts",
+          "scope",
+          "total",
+          "tookMs",
+          "items"
+        ]
+      },
+      "SetRolesDto": {
+        "type": "object",
+        "properties": {
+          "roles": {
+            "minItems": 1,
+            "example": [
+              "user",
+              "moderator"
+            ],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "roles"
+        ]
+      },
+      "SetRolesResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "roles"
+        ]
+      },
+      "UpdateContactStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "new",
+              "in_progress",
+              "closed"
+            ],
+            "example": "in_progress"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "UpdateNotificationPreferencesDto": {
+        "type": "object",
+        "properties": {
+          "buildUpdates": {
+            "type": "boolean"
+          },
+          "communityActivity": {
+            "type": "boolean"
+          },
+          "marketplaceUpdates": {
+            "type": "boolean"
+          },
+          "productNews": {
+            "type": "boolean"
+          }
+        }
+      },
+      "VapidPublicKey": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "False when this deployment has no VAPID keys. The client then hides the opt-in instead of subscribing to nothing."
+          },
+          "publicKey": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The applicationServerKey for pushManager.subscribe(), base64url. Null when disabled."
+          }
+        },
+        "required": [
+          "enabled",
+          "publicKey"
+        ]
+      },
+      "VehicleDetail": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "make": {
+            "type": "string"
+          },
+          "makeSlug": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "modelSlug": {
+            "type": "string"
+          },
+          "year": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The model year the record publishes. Null when the record states none."
+          },
+          "trim": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The trim name the record publishes. Null when the record names none."
+          },
+          "bodyStyle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "segment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The model classification the record states (sedan, suv, luxury...). Null when it states none."
+          },
+          "storedContentLevel": {
+            "type": "number",
+            "description": "Level stored in the database (1 to 5)"
+          },
+          "contentLevel": {
+            "type": "number",
+            "description": "Level the API will show: the stored level, capped by the licensed evidence that exists right now"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "example": "verified"
+          },
+          "displacementCc": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "engineName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The engine name the record states. Null when it names none."
+          },
+          "fuelType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cylinders": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "powerHp": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "powerKw": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "torqueNm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "transmissionType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "transmissionGears": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "drivetrainName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "acceleration0To100": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Seconds, 0-100 km/h, as the source record states it"
+          },
+          "seats": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Seats the record states. Null when it states none."
+          },
+          "doors": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Doors the record states. Null when it states none."
+          },
+          "topSpeedKmh": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Top speed in km/h as the record states it. Null when it states none."
+          },
+          "imageKey": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Storage key of the primary licensed image, or null when there is none"
+          },
+          "imageAlt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "imageIllustrative": {
+            "type": "boolean",
+            "description": "True when the picture is an illustration made for this project rather than a photograph of the car"
+          },
+          "engine": {
+            "type": "object"
+          },
+          "drivetrain": {
+            "type": "object",
+            "example": {
+              "code": null,
+              "name": null
+            }
+          },
+          "transmission": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "example": {
+              "code": null,
+              "type": null,
+              "gears": null,
+              "name": null
+            }
+          },
+          "dimensions": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleSource"
+            }
+          },
+          "media": {
+            "description": "Only images with an approved licence. Empty when none exist.",
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "make",
+          "makeSlug",
+          "model",
+          "modelSlug",
+          "year",
+          "trim",
+          "storedContentLevel",
+          "contentLevel",
+          "verificationStatus",
+          "engine",
+          "drivetrain",
+          "sources",
+          "media"
+        ]
+      },
+      "VehicleList": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VehicleSummary"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "take": {
+            "type": "number"
+          },
+          "skip": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "take",
+          "skip"
+        ]
+      },
+      "VehicleSource": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retrievedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "url"
+        ]
+      },
+      "VehicleSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "make": {
+            "type": "string"
+          },
+          "makeSlug": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "modelSlug": {
+            "type": "string"
+          },
+          "year": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The model year the record publishes. Null when the record states none."
+          },
+          "trim": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The trim name the record publishes. Null when the record names none."
+          },
+          "bodyStyle": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "segment": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The model classification the record states (sedan, suv, luxury...). Null when it states none."
+          },
+          "storedContentLevel": {
+            "type": "number",
+            "description": "Level stored in the database (1 to 5)"
+          },
+          "contentLevel": {
+            "type": "number",
+            "description": "Level the API will show: the stored level, capped by the licensed evidence that exists right now"
+          },
+          "verificationStatus": {
+            "type": "string",
+            "example": "verified"
+          },
+          "displacementCc": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "engineName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The engine name the record states. Null when it names none."
+          },
+          "fuelType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cylinders": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "powerHp": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "powerKw": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "torqueNm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "transmissionType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "transmissionGears": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "drivetrainName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "acceleration0To100": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Seconds, 0-100 km/h, as the source record states it"
+          },
+          "seats": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Seats the record states. Null when it states none."
+          },
+          "doors": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Doors the record states. Null when it states none."
+          },
+          "topSpeedKmh": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Top speed in km/h as the record states it. Null when it states none."
+          },
+          "imageKey": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Storage key of the primary licensed image, or null when there is none"
+          },
+          "imageAlt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "imageIllustrative": {
+            "type": "boolean",
+            "description": "True when the picture is an illustration made for this project rather than a photograph of the car"
+          }
+        },
+        "required": [
+          "id",
+          "make",
+          "makeSlug",
+          "model",
+          "modelSlug",
+          "year",
+          "trim",
+          "storedContentLevel",
+          "contentLevel",
+          "verificationStatus"
+        ]
+      },
+      "VerificationAuditEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Audit sequence ID, serialized as text"
+          },
+          "table_name": {
+            "type": "string"
+          },
+          "record_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "old_status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "unverified",
+              "in_review",
+              "verified",
+              "rejected",
+              "deprecated",
+              null
+            ]
+          },
+          "new_status": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "in_review",
+              "verified",
+              "rejected",
+              "deprecated"
+            ]
+          },
+          "confidence_level": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 100
+          },
+          "reviewer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "table_name",
+          "record_id",
+          "old_status",
+          "new_status",
+          "confidence_level",
+          "reviewer",
+          "reason",
+          "at"
+        ]
+      },
+      "VerificationStatusResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "verification_status": {
+            "type": "string",
+            "enum": [
+              "unverified",
+              "in_review",
+              "verified",
+              "rejected",
+              "deprecated"
+            ]
+          },
+          "verified_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "latest_audit": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VerificationAuditEntry"
+              },
+              {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "enum": [
+                  null
+                ]
+              }
+            ],
+            "description": "Latest audit entry, if any"
+          }
+        },
+        "required": [
+          "id",
+          "verification_status",
+          "verified_by",
+          "verified_at",
+          "latest_audit"
+        ]
+      }
+    }
+  },
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema"
+}

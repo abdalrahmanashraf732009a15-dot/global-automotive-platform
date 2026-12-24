@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, pool } from './helpers';
+import { createApp, pool, v1 } from './helpers';
 
 /**
  * Stage 04 criterion 3: interior camera views were SQL only. This exercises the API
@@ -49,7 +49,7 @@ describe('studio camera presets', () => {
     await app.close();
   });
 
-  const get = (path: string) => request(app.getHttpServer()).get(path);
+  const get = (path: string) => request(app.getHttpServer()).get(v1(path));
 
   it('lists exterior and the three named interior views', async () => {
     const r = await get(`/studio/models/${modelId}/camera-presets`).expect(200);

@@ -1,0 +1,11 @@
+image: 1905b0a10836428ea58fdd19e44cf7f6
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a\n\na\n\nia\n\nmnt\n\nwammGe | Oca qr\n\nye\n\ni'
+attempt region=full scale=1.00 psm=6 -> 's Z — = ; = «a ee ss a\n= ss\na =\ne) f'
+attempt region=bottom-band scale=1.00 psm=11 -> 'CH'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '2\ns _—\na“'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ': | ='
+joined ocr text: 'a\n\na\n\nia\n\nmnt\n\nwammGe | Oca qr\n\nye\n\ni s Z — = ; = «a ee ss a\n= ss\na =\ne) f CH 2\ns _—\na“ : | ='
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

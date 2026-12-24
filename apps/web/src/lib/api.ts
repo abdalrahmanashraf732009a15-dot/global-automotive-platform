@@ -1,18 +1,27 @@
+import { apiBase } from './api-base';
 export interface VehicleSummary {
   id: string;
   make: string;
+  /** The brand's URL slug, as the API publishes it (e.g. "honda"). */
+  makeSlug: string;
   model: string;
-  year: number;
-  trim: string;
+  /** The model's URL slug, as the API publishes it (e.g. "honda-civic-type-r"). */
+  modelSlug: string;
+  /** The model year the record publishes. Null when the record states none. */
+  year: number | null;
+  /** The trim name the record publishes. Null when the record names none. */
+  trim: string | null;
   bodyStyle: string | null;
-  /** The market the specification is published for, e.g. "US" or "EU". */
-  market: string;
+  /** The model classification the record states (sedan, suv, luxury...), or null. */
+  segment?: string | null;
   contentLevel: number;
   verificationStatus: string;
   /* The figures the catalogue card prints. Nullable all the way down: the record
      either carries the figure or it does not, and the card draws nothing in its
      place rather than a zero. */
   displacementCc?: number | null;
+  /** The engine name the record states, or null when it names none. */
+  engineName?: string | null;
   fuelType?: string | null;
   cylinders?: number | null;
   powerHp?: number | null;
@@ -21,10 +30,11 @@ export interface VehicleSummary {
   transmissionType?: string | null;
   transmissionGears?: number | null;
   drivetrainName?: string | null;
-  priceAmount?: number | null;
-  priceCurrency?: string | null;
-  priceType?: string | null;
   acceleration0To100?: number | null;
+  /** Seats, doors and top speed as the record states them; null when it states none. */
+  seats?: number | null;
+  doors?: number | null;
+  topSpeedKmh?: number | null;
   /** The primary licensed image's storage key, or null when the car has none. */
   imageKey?: string | null;
   imageAlt?: string | null;
@@ -37,27 +47,86 @@ export interface VehicleDetail extends VehicleSummary {
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
   media: unknown[];
 }
-const base = () => process.env.API_URL ?? 'http://localhost:4000';
+const base = apiBase;
+
+/** How long one server-side request to the API may take before it is abandoned.
+ *  A request that never answers would otherwise hold the page open until the
+ *  platform kills it, which is what turned a slow API into a page with no cars
+ *  and no explanation. */
+export const API_TIMEOUT_MS = 5000;
+
+/** The API did not answer within the timeout. A page that catches this can say
+ *  the catalogue did not answer in time, which is a different fact from the
+ *  catalogue being empty, and a different fact from the API refusing. */
+export class ApiTimeoutError extends Error {
+  readonly path: string;
+  constructor(path: string) {
+    super(`API ${path} did not answer within ${API_TIMEOUT_MS} ms`);
+    this.name = 'ApiTimeoutError';
+    this.path = path;
+  }
+}
+
+/** `AbortSignal.timeout` rejects with a DOMException named TimeoutError; a fetch
+ *  layer can surface the same abort as AbortError, and some wrap it in a cause. */
+function isTimeout(error: unknown): boolean {
+  if (error instanceof ApiTimeoutError) return true;
+  if (!(error instanceof Error)) return false;
+  if (error.name === 'TimeoutError' || error.name === 'AbortError') return true;
+  const cause = (error as { cause?: unknown }).cause;
+  return cause instanceof Error && (cause.name === 'TimeoutError' || cause.name === 'AbortError');
+}
+
+/** One GET against the API, bounded by API_TIMEOUT_MS. The caller decides what a
+ *  status code means; this only guarantees the request cannot hang. */
+async function apiGet(path: string, revalidate: number): Promise<Response> {
+  try {
+    return await fetch(`${base()}${path}`, {
+      next: { revalidate },
+      signal: AbortSignal.timeout(API_TIMEOUT_MS),
+    });
+  } catch (error) {
+    if (isTimeout(error)) throw new ApiTimeoutError(path);
+    throw error;
+  }
+}
 
 export interface VehicleFilters {
   make?: string;
-  /** Free text over make, model and trim. */
+  /** Free text over make, model and trim; the API runs it through the catalogue search. */
   q?: string;
+  /** Model slug, e.g. "honda-civic-type-r". */
+  model?: string;
   /** Body style, lowercase: "coupe", "suv", "hatchback". */
   body?: string;
-  /** Two-letter market code, e.g. "US" or "EU". */
-  market?: string;
-  /** Price band. Amounts are per market in their own currency, so the API reports the band as ignored. */
-  price?: string;
+  /** Fuel type as the record states it, matched case-insensitively. */
+  fuel?: string;
+  /** Transmission type as the record states it, matched case-insensitively. */
+  transmission?: string;
+  /** Model year, exact. */
+  year?: number;
+  /** Page order: "make" (catalogue order) or one of the figure orders. */
+  sort?: string;
   /** Page size, 1-100. */
   take?: number;
   skip?: number;
+  /** Body style, partial match, repeatable. The catalogue page's own filter. */
+  bodyLike?: string[];
+  /** Fuel type, exact, repeatable. */
+  fuelAny?: string[];
+  /** Transmission type, exact, repeatable. */
+  transmissionAny?: string[];
+  yearFrom?: number;
+  yearTo?: number;
+  minPower?: number;
+  category?: string;
+  /** Append a unique column to the catalogue order. The catalogue page always
+   *  sends it; nothing else does. */
+  stableOrder?: boolean;
 }
 export interface VehicleListResult {
   items: VehicleSummary[];
   total: number;
-  /** True when a price band was asked for and could not be applied. */
-  priceFilterIgnored?: boolean;
 }
 /** Every vehicle the API lists, paged at the endpoint's own limit of 100. The
  *  catalogue page prints all of them, so it asks for all of them instead of
@@ -72,21 +141,50 @@ export async function listAllVehicles(): Promise<VehicleListResult> {
     items.push(...next.items);
     total = next.total;
   }
-  return { items, total, priceFilterIgnored: first.priceFilterIgnored };
+  return { items, total };
 }
 
 export async function listVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(filters)) {
-    if (value) params.set(key, String(value));
+    /* An unset filter is left out; a zero is a value the visitor asked for
+       (priceMin=0, skip=0) and is sent. */
+    if (value === undefined || value === null || value === '' || value === false) continue;
+    /* A list becomes a repeated key, which is the only form the API reads for a
+       multi-value filter. A single value keeps the shape it always had. */
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        if (item === undefined || item === null || item === '') continue;
+        params.append(key, String(item));
+      }
+      continue;
+    }
+    params.set(key, String(value));
   }
   const qs = params.toString();
-  const r = await fetch(`${base()}/vehicles${qs ? `?${qs}` : ''}`, { next: { revalidate: 60 } });
+  const r = await apiGet(`/vehicles${qs ? `?${qs}` : ''}`, 60);
   if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
   return r.json();
 }
+/** The values the catalogue page's controls offer, as the API publishes them:
+ *  every list holds the stored text, unfolded and unmerged. */
+export interface CatalogueFacetsResponse {
+  makes: { slug: string; name: string }[];
+  models: { slug: string; name: string; makeSlug: string; makeName: string }[];
+  years: number[];
+  bodies: string[];
+  fuels: string[];
+  transmissions: string[];
+}
+
+export async function listCatalogueFacets(): Promise<CatalogueFacetsResponse> {
+  const r = await apiGet('/catalogue/facets', 60);
+  if (!r.ok) throw new Error(`API /catalogue/facets ${r.status}`);
+  return r.json();
+}
+
 export async function getVehicle(id: string): Promise<VehicleDetail | null> {
-  const r = await fetch(`${base()}/vehicles/${id}`, { next: { revalidate: 60 } });
+  const r = await apiGet(`/vehicles/${id}`, 60);
   if (r.status === 404 || r.status === 400) return null;
   if (!r.ok) throw new Error(`API /vehicles/${id} ${r.status}`);
   return r.json();
@@ -110,9 +208,7 @@ export interface CameraPresetList {
 
 /** Standard 3: the named camera views stored for one 3D model, interior included. */
 export async function listCameraPresets(modelId: string): Promise<CameraPresetList | null> {
-  const r = await fetch(`${base()}/studio/models/${modelId}/camera-presets`, {
-    next: { revalidate: 30 },
-  });
+  const r = await apiGet(`/studio/models/${modelId}/camera-presets`, 30);
   if (r.status === 404 || r.status === 400) return null;
   if (!r.ok) throw new Error(`API /studio/models/${modelId}/camera-presets ${r.status}`);
   return r.json();
@@ -134,4 +230,80 @@ export interface BuildComparison {
   buildB: string;
   rows: BuildComparisonRow[];
   changedCount: number;
+}
+
+/* ---------------------------------------------------------------------------
+ * Parts (read-only). The API carries the publication gate; this layer only asks
+ * and never decides what is visible. A part the API does not return is a part
+ * this application does not know exists.
+ * ------------------------------------------------------------------------- */
+
+export interface PartSummary {
+  id: string;
+  sku: string;
+  name: string;
+  slug: string;
+  brandName: string;
+  brandSlug: string;
+  categoryName: string;
+  categoryCode: string;
+  verificationStatus: string;
+  sourceName: string | null;
+  hasImage: boolean;
+}
+
+export interface PartDetail extends PartSummary {
+  description: string | null;
+}
+
+export interface PartListResult {
+  items: PartSummary[];
+  total: number;
+  take: number;
+  skip: number;
+}
+
+export interface PartFilterOption {
+  slug: string;
+  name: string;
+  parts: number;
+}
+
+export interface PartCategoryOption {
+  code: string;
+  name: string;
+  parts: number;
+}
+
+export async function listParts(
+  filters: { brand?: string; category?: string; take?: number; skip?: number } = {},
+): Promise<PartListResult> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value === undefined || value === null || value === '') continue;
+    params.set(key, String(value));
+  }
+  const qs = params.toString();
+  const r = await apiGet(`/parts${qs ? `?${qs}` : ''}`, 60);
+  if (!r.ok) throw new Error(`API /parts ${r.status}`);
+  return r.json();
+}
+
+export async function getPart(slug: string): Promise<PartDetail | null> {
+  const r = await apiGet(`/parts/${encodeURIComponent(slug)}`, 60);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`API /parts/${slug} ${r.status}`);
+  return r.json();
+}
+
+export async function listPartBrands(): Promise<PartFilterOption[]> {
+  const r = await apiGet('/part-brands', 60);
+  if (!r.ok) throw new Error(`API /part-brands ${r.status}`);
+  return r.json();
+}
+
+export async function listPartCategories(): Promise<PartCategoryOption[]> {
+  const r = await apiGet('/part-categories', 60);
+  if (!r.ok) throw new Error(`API /part-categories ${r.status}`);
+  return r.json();
 }

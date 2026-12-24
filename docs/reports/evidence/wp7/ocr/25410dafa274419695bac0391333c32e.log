@@ -1,0 +1,11 @@
+image: 25410dafa274419695bac0391333c32e
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '—\n\n(\n\n—\n\n—\n\nfl gi lives\n\nclin\n\nQO\n\nO}'
+attempt region=full scale=1.00 psm=6 -> 'ee\nSs aa?"\n#i a) Se ia\n‘<i Zs\na\ni ig r\nrd\nrma Od 1h ee\nO 6\ni \\'
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> "'"
+joined ocr text: '—\n\n(\n\n—\n\n—\n\nfl gi lives\n\nclin\n\nQO\n\nO} ee\nSs aa?"\n#i a) Se ia\n‘<i Zs\na\ni ig r\nrd\nrma Od 1h ee\nO 6\ni \\ \''
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 0.51)

@@ -1,0 +1,11 @@
+image: 355b521097834003ba85e5a42ac28320
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '—\n\n(£\n\n—@\n\n(it 4\n\na\n\ngl\n\neA\n\n7s\n\nrn\n\nLZ\n\na ,'
+attempt region=full scale=1.00 psm=6 -> 'A £ é\n| y\n~<a |\ns 7 =\n(4 ‘Z é ¥\n| ela ae Mn\nRSA LZ\n| Oy'
+attempt region=bottom-band scale=1.00 psm=11 -> '7\n\n“ar\n\na)'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '\\ y\na\n> x'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '—\n\n(£\n\n—@\n\n(it 4\n\na\n\ngl\n\neA\n\n7s\n\nrn\n\nLZ\n\na , A £ é\n| y\n~<a |\ns 7 =\n(4 ‘Z é ¥\n| ela ae Mn\nRSA LZ\n| Oy 7\n\n“ar\n\na) \\ y\na\n> x'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

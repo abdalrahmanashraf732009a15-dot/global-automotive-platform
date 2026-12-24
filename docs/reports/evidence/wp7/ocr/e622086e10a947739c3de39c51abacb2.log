@@ -1,0 +1,11 @@
+image: e622086e10a947739c3de39c51abacb2
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'PB\n\n1\n\naD\n\nsi\n\nWeve\n\nSOx,\n\ni)\n\ngs\n\npe\n\n|\n\n—\n\nane\n\n—\n\ncri\n\nat\n\nJ\n\na\n\n——!\n\noo\n\nwe\n\nG\n\n7'
+attempt region=full scale=1.00 psm=6 -> 'oe <a ele EY ao ee\n— a oa ce: | _\na ee ss ee Z _\n. — IF setetisiecmnne\nDseeeenaiiiuueuual a\na =\na en ce\n; qe \\\nSe os\n4 “newer\n. on is ee - P / ee :\n5 aaeiial er a a ————\n_ ;\n5 * i j ce L as a\n‘ rn = ,\n— — \\ A a Gi\noo ten a 7 We Zs i ig MAY\noe - _—\n: ae a : <'
+attempt region=bottom-band scale=1.00 psm=11 -> '~ a on\n\nQi\n\n_—————\n\n4\n\n=m\n\nCl\n\n\\'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'ee, de\n= —— Pye\n| ee'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '. rom _— an 7'
+joined ocr text: 'PB\n\n1\n\naD\n\nsi\n\nWeve\n\nSOx,\n\ni)\n\ngs\n\npe\n\n|\n\n—\n\nane\n\n—\n\ncri\n\nat\n\nJ\n\na\n\n——!\n\noo\n\nwe\n\nG\n\n7 oe <a ele EY ao ee\n— a oa ce: | _\na ee ss ee Z _\n. — IF setetisiecmnne\nDseeeenaiiiuueuual a\na =\na en ce\n; qe \\\nSe os\n4 “newer\n. on is ee - P / ee :\n5 aaeiial er a a ————\n_ ;\n5 * i j ce L as a\n‘ rn = ,\n— — \\ A a Gi\noo ten a 7 We Zs i ig MAY\noe - _—\n: ae a : < ~ a on\n\nQi\n\n_—————\n\n4\n\n=m\n\nCl\n\n\\ ee, de\n= —— Pye\n| ee . rom _— an 7'
+plate rule: None
+verdict: valid:clean
+notes: no watermark detected; real image, mixed background

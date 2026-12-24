@@ -1,0 +1,21 @@
+{
+  "$comment": "The measurable performance budget for the served site, enforced by scripts/ci/performance-budget.ts. Every number is a ceiling over what was measured on feat/vision-phase-a at 22e8f110 (2026-12-15), not a guess. The catalogue directories are held to a per-file ceiling and an average per file, not to a total: the catalogue is meant to grow (35 models became 162 car photos on this branch), so a total would have to be raised every time a model is added, which teaches everyone to raise it. A total is kept only where the payload is fixed and small: fonts and the real-device bundle. A route's first-load JavaScript is not repeated here; apps/web/bundle-budget.json owns it and this gate runs that gate rather than keeping a second copy of the same numbers.",
+  "measuredAt": "2026-12-15",
+  "measuredOn": "22e8f110",
+  "directories": {
+    "models": { "perFileKb": 2200, "averageKb": 384 },
+    "images": { "perFileKb": 192, "averageKb": 96 },
+    "fonts": { "perFileKb": 192, "averageKb": 48, "totalKb": 512 },
+    "hdri": { "perFileKb": 7168, "averageKb": 4608 },
+    "cars": { "perFileKb": 384, "averageKb": 192 },
+    "real-device": { "perFileKb": 640, "averageKb": 320, "totalKb": 640 },
+    "studio": { "perFileKb": 64, "averageKb": 32 }
+  },
+  "lighthouse": {
+    "config": "apps/web/lighthouse.config.json"
+  },
+  "bundleBudget": {
+    "gate": "apps/web/scripts/check-bundle-budget.mjs",
+    "budget": "apps/web/bundle-budget.json"
+  }
+}

@@ -1,0 +1,11 @@
+image: 4f9673a399984da4ba00a9c47d91f32a
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '=——\n\nGB\n\nGQ\n\n—\n\na\n\n‘i>\n\n| SS\n\niw\n\nif Y'
+attempt region=full scale=1.00 psm=6 -> '——————— oe 4 a\nOw 4 7 mes\n“a J _'
+attempt region=bottom-band scale=1.00 psm=11 -> 'CUD)\n\n(tn\n\na\n\nMP 77)\n\n4)\n\ni IN'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '7M) | | ae 4\n= = g y ‘'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: '=——\n\nGB\n\nGQ\n\n—\n\na\n\n‘i>\n\n| SS\n\niw\n\nif Y ——————— oe 4 a\nOw 4 7 mes\n“a J _ CUD)\n\n(tn\n\na\n\nMP 77)\n\n4)\n\ni IN 7M) | | ae 4\n= = g y ‘'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

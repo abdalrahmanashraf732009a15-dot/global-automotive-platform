@@ -1,0 +1,11 @@
+image: 9be2b41043cf44d2a40483340ec82d35
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'sy\n\na\n\naah\n\n|\n\n—'
+attempt region=full scale=1.00 psm=6 -> 'y , 4 ;\nj : y \\ oe\n—waa | ~\n= =a f / Mi /}\n‘ ~~ 3 == Se Sf\n\n= "4\n— O\n>» = Zs «~'
+attempt region=bottom-band scale=1.00 psm=11 -> 'x ——\n\nPP\n\n—'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> "en L Waa =\n\\ ~ ,\n| =<\n\new) | ' y"
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'OR . = j J 2'
+joined ocr text: 'sy\n\na\n\naah\n\n|\n\n— y , 4 ;\nj : y \\ oe\n—waa | ~\n= =a f / Mi /}\n‘ ~~ 3 == Se Sf\n\n= "4\n— O\n>» = Zs «~ x ——\n\nPP\n\n— en L Waa =\n\\ ~ ,\n| =<\n\new) | \' y OR . = j J 2'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

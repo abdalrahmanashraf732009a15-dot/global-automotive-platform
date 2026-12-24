@@ -1,0 +1,11 @@
+image: f81da34570b145deb463fa091604d251
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'CIES\n\n-\\'
+attempt region=full scale=1.00 psm=6 -> 'Me'
+attempt region=bottom-band scale=1.00 psm=11 -> 'a — (ae'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'a ALi\nA . P a = a aa\n>. ,\n= a a\n— a ? ——\n—— _ = il'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'CIES\n\n-\\ Me a — (ae a ALi\nA . P a = a aa\n>. ,\n= a a\n— a ? ——\n—— _ = il'
+plate rule: None
+verdict: rejected:too dark
+notes: mean brightness 48.4 of 255

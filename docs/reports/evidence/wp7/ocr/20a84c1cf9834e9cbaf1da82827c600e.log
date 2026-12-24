@@ -1,0 +1,11 @@
+image: 20a84c1cf9834e9cbaf1da82827c600e
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '| mee \\\n\ng\n\ne\n\nee ee\n\na |\n\n=\n\n———\n\nFf'
+attempt region=full scale=1.00 psm=6 -> '/ |'
+attempt region=bottom-band scale=1.00 psm=11 -> 'I elas\n\n(ee\n\na. ae ~~]\n\nFf'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'Y'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'Y'
+joined ocr text: '| mee \\\n\ng\n\ne\n\nee ee\n\na |\n\n=\n\n———\n\nFf / | I elas\n\n(ee\n\na. ae ~~]\n\nFf Y Y'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 1.65)

@@ -1,0 +1,37 @@
+# Approved exceptions to the first-load JS budget in apps/web/bundle-budget.json.
+#
+# The gate (apps/web/scripts/check-bundle-budget.mjs) passes a route whose
+# first-load JS is at or below its baseline, and fails a route that has grown
+# past it. Some growth is a decision that has already been made: the page is
+# bigger on purpose and the size is accepted for now. That decision is recorded
+# here, with the number it accepts, why, and the condition that ends it.
+#
+# Rules the gate applies:
+#   - route at or below its baseline            -> pass
+#   - route over its baseline, no entry here    -> fail
+#   - route with an entry, over that entry's limit -> fail
+#   - route with an entry, at or below the limit   -> pass, and the entry's
+#     limit replaces the baseline + allowanceKb
+#
+# Only routes this gate measures can be checked, so list only those.
+#
+# Schema, one entry per "- route:", every field required:
+#   route        route pattern as the build table prints it
+#   limit        the first-load JS in kB this entry accepts
+#   reason       why the growth is accepted
+#   review_when  the condition that ends the exception
+#   approved_by  who approved it
+#   approved_at  date of the approval (YYYY-MM-DD)
+exceptions:
+  - route: /[locale]
+    limit: 122
+    reason: 'FeaturedVehicles added 16kB; actual size 122kB; old baseline 106kB outdated'
+    review_when: 'M2 WP12-WP23'
+    approved_by: Supervisor
+    approved_at: 2026-12-15
+  - route: /[locale]/contact
+    limit: 117
+    reason: 'contact form + PATCH + validation added 14kB'
+    review_when: 'M2 WP12-WP23'
+    approved_by: Supervisor
+    approved_at: 2026-12-15

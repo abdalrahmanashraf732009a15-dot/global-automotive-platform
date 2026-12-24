@@ -1,0 +1,11 @@
+image: c79e8d2fb2ba4796b5bbb07730413cdf
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'LA\n\n[isco\n\nimu\n\nSle\n\nPod\n\n/b'
+attempt region=full scale=1.00 psm=6 -> ''
+attempt region=bottom-band scale=1.00 psm=11 -> 'eb\n\nay\n\nate\n\nny\n\nc\n\nis\n\noo\n\neae\n\noo\n\no\n\nfh\n\no\n\nee\n\nEo\n\nof\n\ni\n\na\n\neats\n\nzk,\n\ni\n\neee\n\niret\n\na\n\nee\n\nik\n\n=i\n\nee\n\nee\n\nai,\n\na\n\nci:\n\na\n\niy\n\nie\n\ntas\n\nI\n\nyall\n\nere\n\n+\n\nie\n\nne\n\non\n\nBese\n\nae\n\nin\n\n=\n\na\n\ney\n\nva\n\nee\n\nit\n\nve\n\nae\n\nae\n\ni\n\nSe\n\nat\n\ncoe\n\nais\n\nii\n\na\n\nae:\n\n=\n\n©\n\nos\n\nsuk\n\n_\n\nane\n\nNes\n\niy\n\nee\n\nhe\n\nea\n\na\n\n<\n\na\n\nak\n\nce\n\noe\n\nr\n\n|\n\nna\n\nphe\n\na\n\naa\n\nae\n\nAe\n\nIh\n\nor\n\n=\n\nves\n\noe\n\n=\n\na\n\na\n\n=\n\nae\n\nPi\n\not\n\nat:\n\nee\n\non\n\nGu\n\nah\n\nie\n\na\n\noh\n\n—\n\nis\n\nc\n\nvet\n\ninet\n\n“ale'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> 'a . cane'
+joined ocr text: 'LA\n\n[isco\n\nimu\n\nSle\n\nPod\n\n/b eb\n\nay\n\nate\n\nny\n\nc\n\nis\n\noo\n\neae\n\noo\n\no\n\nfh\n\no\n\nee\n\nEo\n\nof\n\ni\n\na\n\neats\n\nzk,\n\ni\n\neee\n\niret\n\na\n\nee\n\nik\n\n=i\n\nee\n\nee\n\nai,\n\na\n\nci:\n\na\n\niy\n\nie\n\ntas\n\nI\n\nyall\n\nere\n\n+\n\nie\n\nne\n\non\n\nBese\n\nae\n\nin\n\n=\n\na\n\ney\n\nva\n\nee\n\nit\n\nve\n\nae\n\nae\n\ni\n\nSe\n\nat\n\ncoe\n\nais\n\nii\n\na\n\nae:\n\n=\n\n©\n\nos\n\nsuk\n\n_\n\nane\n\nNes\n\niy\n\nee\n\nhe\n\nea\n\na\n\n<\n\na\n\nak\n\nce\n\noe\n\nr\n\n|\n\nna\n\nphe\n\na\n\naa\n\nae\n\nAe\n\nIh\n\nor\n\n=\n\nves\n\noe\n\n=\n\na\n\na\n\n=\n\nae\n\nPi\n\not\n\nat:\n\nee\n\non\n\nGu\n\nah\n\nie\n\na\n\noh\n\n—\n\nis\n\nc\n\nvet\n\ninet\n\n“ale a . cane'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 1.05)

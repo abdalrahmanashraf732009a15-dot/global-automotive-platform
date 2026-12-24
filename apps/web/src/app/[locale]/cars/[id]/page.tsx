@@ -2,47 +2,24 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Link from 'next/link';
-import { getVehicle, listVehicles } from '@/lib/api';
+import { preload } from 'react-dom';
+import { getAllVehicles, getVehicleById, queryVehicles, type VehicleDetail } from '@/lib/catalog';
 import { SourceLink } from '@gap/ui';
 import PageShell from '@/components/PageShell';
+import { FEATURES } from '@/lib/features';
 import { CarTabs } from '@/components/CarTabs';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
-import { carPhoto } from '@/lib/car-photos';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
-import { CATALOGUE as catalogue } from '@/lib/catalogue';
+import { carPhoto } from '@/lib/car-photos';
+import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
+import { resolveSpecLabel, specLabel, type SpecKind } from '@/lib/spec-labels';
+import { displayState } from '@/lib/image-display-db';
+import { carTitle } from '@/lib/car-title';
 
-/* A car page can be reached from the catalogue band, whose rows carry their own
- * picture key, and from the API catalogue, whose cars carry a make/model/year.
- * Both go through one resolver: the catalogue key first, then the API entry, and
- * nothing at all when neither holds a file, which draws the placeholder tile. */
-const PASS_ROWS = (catalogue as unknown as { cars: PassRow[] }).cars;
-
-type PassRow = {
-  id: string;
-  make: string;
-  model: string;
-  year: number | null;
-  trim: string | null;
-  body_type: string | null;
-  body: string | null;
-  fuel_type: string | null;
-  drivetrain: string | null;
-  transmission: string | null;
-  seats: number | null;
-  doors: number | null;
-  power_hp: number | null;
-  torque_nm: number | null;
-  acceleration_0_100_s: number | null;
-  top_speed_kmh: number | null;
-  weight_kg: number | null;
-  dimensions_mm: Record<string, number | null> | null;
-  price: number | null;
-  price_currency: string | null;
-  price_type: string | null;
-  segment: string | null;
-  image: string | null;
-  sources: Record<string, string> | null;
-};
+/* One car page, one source: the API's record for this id. The page used to draw
+ * the static snapshot's row when that file held the id and the API's record
+ * otherwise, which is how one car could print one year, one trim and one price on
+ * the grid and another on its own page. */
 
 type P = { params: Promise<{ locale: string; id: string }> };
 
@@ -84,14 +61,32 @@ function FactIcon({ name }: { name: keyof typeof FACT_ICONS | string }) {
 // Lighthouse and crawlers do not count). CI builds the web app with the API
 // already running; unknown ids still render on demand (dynamicParams default).
 export const revalidate = 60;
+
+/**
+ * How many car pages the build prerenders, per locale.
+ *
+ * Every prerendered car page asks the API for its record and its similar row, and
+ * `next build` renders pages in parallel workers that do not share a fetch cache,
+ * so the same page costs its requests once per worker. Asking for the whole
+ * catalogue spent the API's own server bucket (WP51, 1000 requests a minute per
+ * source IP) and the build died at page 144 of 288 on a 429. The catalogue is
+ * heading for 300+ models, so prerendering all of it does not scale either way.
+ *
+ * The first page of the catalogue is prerendered and the rest are rendered on
+ * demand and cached for 60 s by `revalidate` above: the same HTML, built when
+ * someone asks for it instead of all at once. This is not a cache of the data:
+ * every request still goes to the API.
+ */
+const PRERENDERED_CARS = 12;
+
 export async function generateStaticParams() {
   let fromApi: string[] = [];
   try {
-    fromApi = (await listVehicles()).items.map((v) => v.id);
+    fromApi = (await getAllVehicles()).map((v) => v.id);
   } catch {
     fromApi = [];
   }
-  const ids = [...new Set([...PASS_ROWS.map((r) => r.id), ...fromApi])];
+  const ids = [...new Set(fromApi)].slice(0, PRERENDERED_CARS);
   return ids.flatMap((id) => [
     { locale: 'ar', id },
     { locale: 'en', id },
@@ -100,20 +95,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { locale, id } = await params;
-  const row = PASS_ROWS.find((r) => r.id === id);
-  if (row) {
-    return {
-      title: `${row.make} ${row.model}`,
-      alternates: {
-        canonical: `/${locale}/cars/${id}`,
-        languages: { ar: `/ar/cars/${id}`, en: `/en/cars/${id}` },
-      },
-    };
-  }
-  const v = await getVehicle(id);
+  const v = await getVehicleById(id);
   if (!v) return {};
   return {
-    title: `${v.year} ${v.make} ${v.model}`,
+    title: carTitle({ year: v.year, make: v.make, model: v.model }),
     // No page-level description: this generateMetadata awaits the API, so Next
     // streams it and the meta tag lands in <body>, where Lighthouse (and some
     // crawlers) do not count it. The layout's description stays in <head>.
@@ -124,16 +109,19 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   };
 }
 
-/* The page draws one shape from two sources. Explore Cars links the catalogue's
-   ids, so the catalogue is what a visitor arriving from the grid gets; an id the
-   API holds and the catalogue does not still answers, because the API page and its
-   links predate the catalogue. */
+/* The one shape this page draws, built from the API's record for the id. Every
+   figure is nullable because every figure is nullable in the record: a value the
+   catalogue does not carry stays null and the page says so, never a zero. */
 type View = {
   id: string;
   make: string;
   model: string;
   year: number | null;
   trim: string | null;
+  /* The API's `bodyStyle`: the record's own body classification, and the only field
+     this page reads for it. `bodyKey` used to carry the same value a second time, so
+     a `??` between them looked like a fallback and could only ever hide which field
+     the page actually draws. */
   body: string | null;
   fuel: string | null;
   drivetrain: string | null;
@@ -145,56 +133,58 @@ type View = {
   zeroTo100: number | null;
   topSpeed: number | null;
   weightKg: number | null;
-  dims: Record<string, number | null>;
-  price: number | null;
-  currency: string | null;
-  priceType: string | null;
-  photo: ReturnType<typeof carPhoto>;
+  dims: {
+    lengthMm: number | null;
+    widthMm: number | null;
+    heightMm: number | null;
+    wheelbaseMm: number | null;
+  };
+  photo: ReturnType<typeof vehiclePhoto>;
   alt: string;
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
-  bodyKey: string | null;
 };
 
-function hostOf(url: string) {
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return url;
-  }
-}
-
-function fromRow(row: PassRow): View {
+function fromDetail(v: VehicleDetail, display: DisplayState): View {
+  const engine = (v.engine ?? {}) as Record<string, unknown>;
+  const dims = (v.dimensions ?? {}) as Record<string, unknown>;
+  const num = (value: unknown) => (typeof value === 'number' ? value : null);
   return {
-    id: row.id,
-    make: row.make,
-    model: row.model,
-    year: row.year,
-    trim: row.trim,
-    body: row.body ?? row.body_type,
-    fuel: row.fuel_type,
-    drivetrain: row.drivetrain,
-    transmission: row.transmission,
-    seats: row.seats,
-    doors: row.doors,
-    powerHp: row.power_hp,
-    torqueNm: row.torque_nm,
-    zeroTo100: row.acceleration_0_100_s,
-    topSpeed: row.top_speed_kmh,
-    weightKg: row.weight_kg,
-    dims: row.dimensions_mm ?? {},
-    price: row.price,
-    currency: row.price_currency,
-    priceType: row.price_type,
-    photo: carPhoto(row.image),
-    alt: `${row.make} ${row.model}`.trim(),
-    /* The catalogue cites a page per field, so the same page repeats. Listing the
-       distinct pages by host keeps the list readable and the URL stays the link. */
-    sources: [...new Set(Object.values(row.sources ?? {}).filter(Boolean))].map((url) => ({
-      name: hostOf(url),
-      url,
-      retrievedAt: null,
-    })),
-    bodyKey: row.body_type,
+    id: v.id,
+    make: v.make,
+    model: v.model,
+    year: v.year ?? null,
+    trim: v.trim,
+    body: v.bodyStyle,
+    fuel: v.fuelType ?? null,
+    drivetrain: v.drivetrainName ?? null,
+    transmission: v.transmissionType ?? null,
+    /* Seats, doors and top speed are the record's own figures (0041): null when
+       the record states none, and the page says so per field rather than
+       dropping the row. */
+    seats: v.seats ?? null,
+    doors: v.doors ?? null,
+    powerHp: v.powerHp ?? num(engine.powerHp),
+    torqueNm: v.torqueNm ?? num(engine.torqueNm),
+    zeroTo100: v.acceleration0To100 ?? null,
+    topSpeed: v.topSpeedKmh ?? null,
+    weightKg: num(dims.curbWeightKg),
+    dims: {
+      lengthMm: num(dims.lengthMm),
+      widthMm: num(dims.widthMm),
+      heightMm: num(dims.heightMm),
+      wheelbaseMm: num(dims.wheelbaseMm),
+    },
+    /* The detail page used to draw only the five studio renders, so a car whose
+       record carries a catalogue picture showed the placeholder. The fallback is
+       the same resolver the cards use, under the same display gate: the render
+       first, then the row's own picture, then the placeholder. Both resolvers
+       answer with a file they can name exactly, so a car never borrows another
+       car's picture. */
+    photo: vehiclePhoto(v, display) ?? carPhoto(v.imageKey ?? null, display),
+    alt: carTitle({ year: v.year, make: v.make, model: v.model }),
+    /* The API cites each source with its own URL and retrieval date, so the list
+       is already distinct pages; nothing is derived from a field map any more. */
+    sources: v.sources,
   };
 }
 
@@ -204,51 +194,13 @@ export default async function Car({ params }: P) {
   const t = await getTranslations('car');
   const ui = await getTranslations('ui');
 
-  const row = PASS_ROWS.find((r) => r.id === id);
-  let view: View | null = row ? fromRow(row) : null;
-  if (!view) {
-    const v = await getVehicle(id);
-    if (!v) notFound();
-    const e = (v.engine ?? {}) as Record<string, number | string | null>;
-    const num = (x: unknown) => (typeof x === 'number' ? x : null);
-    view = {
-      id: v.id,
-      make: v.make,
-      model: v.model,
-      year: v.year ?? null,
-      trim: v.trim,
-      body: v.bodyStyle,
-      fuel: null,
-      drivetrain: null,
-      transmission: null,
-      seats: null,
-      doors: null,
-      powerHp: num(e.powerHp),
-      torqueNm: num(e.torqueNm),
-      zeroTo100: null,
-      topSpeed: null,
-      weightKg: null,
-      dims: (v.dimensions ?? {}) as Record<string, number | null>,
-      price: null,
-      currency: null,
-      priceType: null,
-      photo: vehiclePhoto(v),
-      alt: `${v.year} ${v.make} ${v.model}`,
-      sources: v.sources,
-      bodyKey: v.bodyStyle,
-    };
-  }
-  const car = view;
+  const display = await displayState();
+  const v = await getVehicleById(id);
+  if (!v) notFound();
+  const car = fromDetail(v, display);
 
-  /* A price prints with its own currency and is never converted; a record that
-     carries no price says what it is rather than showing a number nobody stands
-     behind. */
-  const priceText =
-    car.priceType === 'price_on_request'
-      ? ui('priceOnRequest')
-      : car.price != null && car.currency
-        ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(car.price)} ${car.currency}`
-        : ui('priceUnavailable');
+  /* No price is printed (order 060 WP56): the rail opens with the car's own
+     figures and the actions below it, and there is no amount anywhere on the page. */
 
   /* A figure the record does not hold is not drawn at all: an empty tile or a
      "Not available" row reads as a broken page, and the same rule already keeps
@@ -269,18 +221,45 @@ export default async function Car({ params }: P) {
     car.weightKg != null && { value: String(car.weightKg), unit: 'kg', label: t('weight') },
   ].filter(Boolean) as { value: string; unit: string; label: string }[];
 
-  const facts = (
-    [
-      ['body', t('body'), car.body],
-      ['seats', t('seats'), car.seats == null ? null : String(car.seats)],
-      ['doors', t('doors'), car.doors == null ? null : String(car.doors)],
-      ['fuel', t('fuel'), car.fuel],
-      ['drive', t('drivetrain'), car.drivetrain],
-      ['gearbox', t('transmission'), car.transmission],
-      ['year', t('year'), car.year == null ? null : String(car.year)],
-      ['trim', t('trim'), car.trim],
-    ] as [string, string, string | null][]
-  ).filter(([, , value]) => value);
+  /* Every category the page knows about is listed, and a category the record
+     does not hold says so in the manufacturer's own words — "Not published by
+     the manufacturer" (car.unknown, both locales) — instead of the row
+     disappearing. Dropping the row left a visitor unable to tell a car whose
+     fuel type the maker never published from a page that lost the field, and
+     the empty row is the reading the catalogue's own rule forbids: a missing
+     value is stated, never filled in and never hidden. */
+  const stated = (value: string | null | undefined) =>
+    value == null || value === '' ? t('unknown') : value;
+  /* The record's own value is not the site's word for it (import fix §4): one table
+     turns it into an approved label, and a Latin acronym (SUV) is isolated so an
+     Arabic paragraph cannot reorder it. */
+  const specLocale = locale === 'ar' ? 'ar' : 'en';
+  const spec = (kind: SpecKind, value: string | null | undefined): string | null => {
+    /* A label is a message key, or fixed text for SUV or for a value nobody approved; the
+       page resolves it with the `ui` translator it already has, so the label module imports
+       no catalogue. */
+    const resolved = resolveSpecLabel(specLabel(kind, value, specLocale), ui);
+    if (resolved == null) return null;
+    return resolved.ltr ? `\u2066${resolved.text}\u2069` : resolved.text;
+  };
+  /* The drivetrain's own missing state. `t('unknown')` says the manufacturer did
+     not publish the value, which this field cannot support: the absence is in our
+     dataset, not a statement about the maker. Every other field keeps `stated()`. */
+  const statedDrive = (value: string | null | undefined) =>
+    value == null || value === '' ? t('notSpecified') : value;
+  /* The year and the trim are two facts the page asks for, and a record that
+     states neither still answers: the row prints the site's dash in both
+     languages. Inventing a year is the one thing the catalogue forbids. */
+  const facts = [
+    ['body', t('body'), stated(spec('body', car.body))],
+    ['seats', t('seats'), car.seats == null ? t('unknown') : String(car.seats)],
+    ['doors', t('doors'), car.doors == null ? t('unknown') : String(car.doors)],
+    ['fuel', t('fuel'), stated(spec('fuel', car.fuel))],
+    ['drive', t('drivetrain'), statedDrive(spec('drive', car.drivetrain))],
+    ['gearbox', t('transmission'), stated(spec('transmission', car.transmission))],
+    ['year', t('year'), car.year == null ? '—' : String(car.year)],
+    ['trim', t('trim'), car.trim ?? '—'],
+  ] as [string, string, string][];
 
   const perf = (
     [
@@ -291,39 +270,47 @@ export default async function Car({ params }: P) {
         car.zeroTo100 == null ? null : `${car.zeroTo100} ${ui('unitSeconds')}`,
       ],
       [t('topSpeed'), car.topSpeed == null ? null : `${car.topSpeed} ${ui('unitKm')}`],
-      [t('fuel'), car.fuel],
-      [t('drivetrain'), car.drivetrain],
-      [t('transmission'), car.transmission],
+      [t('fuel'), spec('fuel', car.fuel)],
+      [t('drivetrain'), spec('drive', car.drivetrain)],
+      [t('transmission'), spec('transmission', car.transmission)],
     ] as [string, string | null][]
   ).filter(([, value]) => value) as [string, string][];
 
   const dims = (
     [
-      [t('length'), car.dims.length == null ? null : `${car.dims.length} mm`],
-      [t('width'), car.dims.width == null ? null : `${car.dims.width} mm`],
-      [t('height'), car.dims.height == null ? null : `${car.dims.height} mm`],
-      [t('wheelbase'), car.dims.wheelbase == null ? null : `${car.dims.wheelbase} mm`],
+      [t('length'), car.dims.lengthMm == null ? null : `${car.dims.lengthMm} mm`],
+      [t('width'), car.dims.widthMm == null ? null : `${car.dims.widthMm} mm`],
+      [t('height'), car.dims.heightMm == null ? null : `${car.dims.heightMm} mm`],
+      [t('wheelbase'), car.dims.wheelbaseMm == null ? null : `${car.dims.wheelbaseMm} mm`],
       [t('weight'), car.weightKg == null ? null : `${car.weightKg} kg`],
       [t('seats'), car.seats == null ? null : String(car.seats)],
     ] as [string, string | null][]
   ).filter(([, value]) => value) as [string, string][];
 
   /* Similar vehicles come from the catalogue the buyer just browsed: same body
-     style, never the car being read. */
-  const similar = PASS_ROWS.filter(
-    (r) => r.id !== car.id && (car.bodyKey ? r.body_type === car.bodyKey : true),
-  ).slice(0, 3);
+     style, never the car being read. Asked of the API as a filtered, four-row
+     query rather than by pulling the whole catalogue into every car page: the
+     build prerenders one page per car, and paging the catalogue from each of them
+     spent the API's rate limit on work the filter does in one call. */
+  const similar = (
+    await queryVehicles({
+      body: car.body ? car.body.toLowerCase() : undefined,
+      take: 4,
+    })
+  ).items
+    .filter((r) => r.id !== car.id)
+    .slice(0, 3);
 
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Car',
-    name: `${car.year ?? ''} ${car.make} ${car.model}`.trim(),
+    name: carTitle({ year: car.year, make: car.make, model: car.model }),
     brand: { '@type': 'Brand', name: car.make },
     model: car.model,
     ...(car.year ? { vehicleModelDate: String(car.year) } : {}),
   };
 
-  const bodyPill = car.bodyKey ? (ui(`body_${car.bodyKey}` as 'body_sedan') as string) : car.body;
+  const bodyPill = spec('body', car.body);
 
   const factGrid = (rows: [string, string][], withIcons: boolean) => (
     <dl className={`car-facts${withIcons ? ' car-facts-icons' : ''}`}>
@@ -338,6 +325,24 @@ export default async function Car({ params }: P) {
       ))}
     </dl>
   );
+
+  // This page is the one the layout shift was measured on: its heading and body
+  // copy are the largest text on it, so both faces have to be in hand before the
+  // first layout or the swap moves the whole body down. The preload lives here
+  // and not in the locale layout because a preload on every page made WebKit
+  // stop firing the load event on /ar/admin/moderation.
+  preload('/fonts/BarlowCondensed-700.woff2', {
+    as: 'font',
+    type: 'font/woff2',
+    crossOrigin: 'anonymous',
+  });
+  if (locale === 'ar') {
+    preload('/fonts/NotoKufiArabic.woff2', {
+      as: 'font',
+      type: 'font/woff2',
+      crossOrigin: 'anonymous',
+    });
+  }
 
   return (
     <PageShell>
@@ -362,26 +367,38 @@ export default async function Car({ params }: P) {
             {car.make} {car.model}
           </bdi>
           {car.year ? (
-            <span className="car-year" dir="ltr">
-              {car.year}
-            </span>
+            <>
+              {' '}
+              <span className="car-year" dir="ltr">
+                {car.year}
+              </span>
+            </>
           ) : null}
         </h1>
         {bodyPill ? <span className="car-pill">{bodyPill}</span> : null}
       </div>
       <p className="car-sub">
-        {[t('by', { make: car.make }), car.body, car.fuel].filter(Boolean).join(' · ')}
+        {[t('by', { make: car.make }), spec('body', car.body), spec('fuel', car.fuel)]
+          .filter(Boolean)
+          .join(' · ')}
       </p>
 
       <div className="car-body">
         <figure className="car-gallery">
           <div className="car-gallery-main">
             <VehiclePhoto
+              assetId={ASSET_CARS}
+              displayed={isDisplayed(display, ASSET_CARS)}
               photo={car.photo}
               alt={car.alt}
               make={car.make}
               model={car.model}
               missingLabel={t('galleryMissing')}
+              priority
+              /* The banner is 1fr of the page container beside a 401 px rail: about
+                 880 px at the widest layout, the full width on a phone. Stated so the
+                 browser picks the 840 or the 1680 file for the box it is drawn in. */
+              sizes="(min-width: 1200px) 880px, 100vw"
             />
           </div>
           {car.photo ? (
@@ -390,11 +407,6 @@ export default async function Car({ params }: P) {
         </figure>
 
         <aside className="car-rail" aria-label={t('railLabel')}>
-          <p className="car-price" dir="ltr">
-            {priceText}
-          </p>
-          <p className="car-price-note">{t('priceNote')}</p>
-
           <div className="car-actions">
             {/* Garage and compare are still deferred, so both controls are shown
                 and disabled with the reason, the way page 03 and the studio do
@@ -411,7 +423,7 @@ export default async function Car({ params }: P) {
           </div>
 
           <p className="car-rail-line">
-            <Link href={`/${locale}/dealers`}>{t('dealersCta')}</Link>
+            {FEATURES.DEALERS ? <Link href={`/${locale}/dealers`}>{t('dealersCta')}</Link> : null}
           </p>
         </aside>
       </div>
@@ -459,7 +471,9 @@ export default async function Car({ params }: P) {
                 <Link className="car-sim-row" href={`/${locale}/cars/${x.id}`}>
                   <span className="car-sim-thumb">
                     <VehiclePhoto
-                      photo={carPhoto(x.image)}
+                      assetId={ASSET_CARS}
+                      displayed={isDisplayed(display, ASSET_CARS)}
+                      photo={vehiclePhoto(x, display)}
                       alt={`${x.make} ${x.model}`}
                       make={x.make}
                       model={x.model}
@@ -474,11 +488,11 @@ export default async function Car({ params }: P) {
                     </b>
                     <span className="car-sim-meta">
                       {[
-                        x.price != null && x.price_currency
-                          ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(x.price)} ${x.price_currency}`
-                          : ui('priceUnavailable'),
-                        x.power_hp != null ? `${x.power_hp} ${ui('unitHp')}` : null,
-                        x.body_type ? (ui(`body_${x.body_type}` as 'body_sedan') as string) : null,
+                        x.powerHp != null ? `${x.powerHp} ${ui('unitHp')}` : null,
+                        /* The approved label, not the page's own body_* strings: those
+                           still say «دفع رباعي» for SUV, which is a drivetrain. spec()
+                           also isolates it the same way the facts row does. */
+                        spec('body', x.bodyStyle),
                       ]
                         .filter(Boolean)
                         .join(' · ')}

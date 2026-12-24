@@ -1,0 +1,11 @@
+image: cb00bb010ad24d948c73f8dc4b3d77e3
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'a ial\n\namen,\n\nan\n\n\\\\\n\nd\n\n~\n\nPF\n\nel\n\n— ——\n\na\n\na\n\n4 SLi\n\na\n\n——————'
+attempt region=full scale=1.00 psm=6 -> '“ a aN\nFo ss —— we _'
+attempt region=bottom-band scale=1.00 psm=11 -> 'as\n\n.\n\nOZ'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'Se:'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'a ial\n\namen,\n\nan\n\n\\\\\n\nd\n\n~\n\nPF\n\nel\n\n— ——\n\na\n\na\n\n4 SLi\n\na\n\n—————— “ a aN\nFo ss —— we _ as\n\n.\n\nOZ Se:'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

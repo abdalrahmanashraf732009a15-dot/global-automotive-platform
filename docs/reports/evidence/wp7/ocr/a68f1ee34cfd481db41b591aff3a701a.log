@@ -1,0 +1,11 @@
+image: a68f1ee34cfd481db41b591aff3a701a
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> "(Ab,\n\nMPR pg\n\na i\n\nao\n\nPs\n\na\n\nsme\n\na\n\nNy\n\n' #\n\naia rat a!\n\nca"
+attempt region=full scale=1.00 psm=6 -> 'a ae lg wi  ) :\nae mS (ea .\n“i a | ia. aw y\neal - : j = ir\n| oie —\nil is !\naa oe et) Se ee of 2'
+attempt region=bottom-band scale=1.00 psm=11 -> 'its\n\nata}\n\na \\- Flea ;\n\nmT\n\nm'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> "ae = » oe a a } ¥ 4 4\naah Sa ase Se: Te an x\n4 ae '\nzm ge"
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ', : : 1 a i j !'
+joined ocr text: "(Ab,\n\nMPR pg\n\na i\n\nao\n\nPs\n\na\n\nsme\n\na\n\nNy\n\n' #\n\naia rat a!\n\nca a ae lg wi  ) :\nae mS (ea .\n“i a | ia. aw y\neal - : j = ir\n| oie —\nil is !\naa oe et) Se ee of 2 its\n\nata}\n\na \\- Flea ;\n\nmT\n\nm ae = » oe a a } ¥ 4 4\naah Sa ase Se: Te an x\n4 ae '\nzm ge , : : 1 a i j !"
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 8.03)

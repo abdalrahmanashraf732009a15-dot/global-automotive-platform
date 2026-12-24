@@ -1,0 +1,11 @@
+image: 9f9f7fdf49d1431ca7a69a4128d5884c
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> '——s=\n\nlettered\n\nee\n\nSw tao\n\na\n\nSe\n\nw'
+attempt region=full scale=1.00 psm=6 -> '——\nVY), Cd\nA mC)\n= = » te Rete metee\n¥; = Joo Sg oan gpa iy\nfir = ee % = mane 4\nww w'
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '| ) ee'
+joined ocr text: '——s=\n\nlettered\n\nee\n\nSw tao\n\na\n\nSe\n\nw ——\nVY), Cd\nA mC)\n= = » te Rete metee\n¥; = Joo Sg oan gpa iy\nfir = ee % = mane 4\nww w | ) ee'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

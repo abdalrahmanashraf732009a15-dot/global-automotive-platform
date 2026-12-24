@@ -1,12 +1,12 @@
 name: CI
 on:
   push:
-    branches: [main, fix/stage-02-1]
+    branches: [main, fix/stage-02-1, feat/vision-phase-a]
   pull_request:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 permissions:
   contents: read
@@ -15,6 +15,7 @@ jobs:
   quality:
     name: Lint, format, types
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -29,11 +30,40 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm check:licenses
+      # Order 018/022: the image inventory. No database in this job, so the audit
+      # reads the repository side and reports the database as not read; a displayed
+      # picture outside the allowed licences, or a file with no record, fails.
+      - run: pnpm audit:licenses
       - name: The 3D asset manifest still matches the GLBs on disk
         run: |
           node apps/web/scripts/gen-asset-manifest.mjs
           pnpm exec prettier --write apps/web/public/models/asset_manifest.json
           git diff --exit-code apps/web/public/models/asset_manifest.json
+      - name: A demo-grade 3D model is never published (order 015 B.3)
+        run: bash scripts/lint-demo-grade.sh
+      - name: The same rule as a test, so a skipped shell lint still fails here
+        run: node --test --experimental-strip-types apps/web/tests/3d-publish.test.ts
+      # WP50: the catalogue has one client and no page reads the committed snapshot.
+      # Only the file-walking test runs here - the rest of that file asks a live API,
+      # which this job does not have, and runs in the web build job instead.
+      - name: No page under apps/web/src reads the committed catalogue snapshot
+        # TSX_TSCONFIG_PATH: the test also imports the card mapper, whose imports use
+        # the web app's "@/" alias, and tsx reads that alias from the app's tsconfig.
+        env:
+          TSX_TSCONFIG_PATH: ${{ github.workspace }}/apps/web/tsconfig.json
+        run: node --import tsx --test --test-name-pattern "committed snapshot" apps/web/tests/catalog.test.ts
+      # openpyxl comes from the wheels committed in tools/vendor/python, unpacked offline into
+      # .py-deps and put on PYTHONPATH. It used to be `python3 -m pip install openpyxl`: that
+      # reaches the network on every run, and a newer openpyxl rewrites the same workbook into a
+      # different zip, so the version that makes the committed workbook reproduce is pinned by
+      # the wheel's sha256 instead of by luck.
+      - name: The export is deterministic - same bytes twice, same content as the committed workbook (order 023 B.1)
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.py-deps
+        run: |
+          pnpm python:deps
+          python3 -c "import openpyxl; print('openpyxl', openpyxl.__version__, openpyxl.__file__)"
+          python3 tools/dataset/test_export_deterministic.py
       - run: pnpm check:bidi
       - run: pnpm check:phase
       - name: ICU placeholder names stay plain inside the bidi-isolated Arabic strings (its own test)
@@ -44,13 +74,69 @@ jobs:
         run: pnpm test:phase
       - name: The Arabic messages render, with the number isolated (its own test)
         run: pnpm test:i18n-render
-      - name: pnpm audit --prod (non-blocking)
+      # WP37: one message file in two languages, and no literal text in a component.
+      # The gate proves its own rules on fixtures first, then fails on a key that one
+      # language has and the other does not, on an ICU argument only one carries, on a
+      # duplicate key, and on any string a component renders from its own file.
+      - name: The message files carry the same keys in both languages and no component carries literal text
+        run: pnpm i18n:check
+      # `pnpm verify` runs this locally and CI did not: a contrast regression in the
+      # tokens passed every hosted job. Same command the local gate uses.
+      - name: The design tokens still clear their measured contrast pairs (25 pairings)
+        run: pnpm check:contrast
+      # The ingestion pipeline's own tests. `pnpm test` is not used here on purpose: the only
+      # workspace package with a `test` script is @gap/api, whose jest suite needs the postgres
+      # service and the native build that its own job sets up, so running it here would turn this
+      # job red for a reason that has nothing to do with the change under review.
+      - name: The ingestion pipeline's own tests (22, no database needed)
+        run: pnpm test:ingestion
+      # WP16: the image licence gate and the header parsers. No network, no database.
+      - name: The image pipeline's own tests (licence gate, image header parsers)
+        run: pnpm test:images
+      # Order 018: CC-BY-SA is refused everywhere. The policy's own tests cover the refused
+      # classes, the two scopes, the asset-file gate, and the agreement with the WP16 image
+      # validator, so a policy that drifts from either one fails here.
+      - name: The licence policy refuses what it must (its own tests)
+        run: pnpm test:licenses
+      - name: Every licence record names an allowed type (tables, no database needed)
+        run: pnpm validate:licenses
+      # The company registry refuses an approval with nothing behind it, and the outreach
+      # tracker refuses a touch that has not happened. Both are pure, no database needed.
+      - name: The company registry and outreach tracker's own tests
+        run: pnpm test:company
+      # WP21: the 100 part types and their articles, the import rules, the fitment claims, and
+      # the service-centre rules (10 sourced, 90 labelled placeholders). Pure, no database needed.
+      # WP46: the 3D model gate — licence classes, brand exclusion, the five-year
+      # generation window, mesh defects, the score and the review-hash binding.
+      - name: The 3D model gate refuses what it must (its own tests)
+        run: pnpm test:models
+      - name: Every committed 3D model row carries its licence, its source and its score
+        run: pnpm validate:models
+
+      - name: The parts pipeline's own tests
+        run: pnpm test:parts
+      - name: The service-centre rules
+        run: pnpm test:centers
+
+      # WP18: the legal drafts. A draft that loses its banner can be mistaken for published policy,
+      # so the banner and the en/ar pair are gated. No dependencies beyond Node's standard library.
+      - name: The legal drafts keep their DRAFT banner and exist in both languages
+        run: pnpm check:legal
+      - name: The legal gate refuses what it must (its own tests)
+        run: node tools/legal/check-legal.mjs --self-test
+      # Advisory on purpose: an advisory does not fail the build, and this step is the
+      # one place a dependency advisory is visible at all. It used to carry both
+      # `continue-on-error: true` and `|| true`, so the step was green even when the
+      # command crashed; the `|| true` is gone and the real exit code now shows on the
+      # step, while the job stays green by the advisory policy.
+      - name: pnpm audit --prod (advisory, reports the real exit code, does not fail the job)
         continue-on-error: true
-        run: pnpm audit --prod || true
+        run: pnpm audit --prod
 
   dataset:
     name: Dataset invariants (schema, coverage, row counts, dedupe provenance)
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       # the row-count and dedupe checks read the pre-D3 tree out of git history,
       # so this job needs the full history, not the default single commit
@@ -79,16 +165,31 @@ jobs:
       - name: Regenerating the dataset changes nothing
         run: |
           python3 tools/dataset/export.py
-          drift="$(git status --porcelain -- data ':!data/export/dataset.xlsx')"
+          drift="$(git status --porcelain -- data)"
           if [ -n "$drift" ]; then
             echo "the dataset tools do not reproduce the committed files:"
             echo "$drift"
             exit 1
           fi
+      # Order 048: the two gates this branch adds run here, in the job that already has the
+      # repository and Node. `validate:all-data:check` runs the fifteen data-quality checks and
+      # refuses a committed report that no longer describes the dataset. `check:performance-budget`
+      # measures the static payload on disk and refuses to pass on Lighthouse evidence older than
+      # three days: a stale report is reported as stale and the Core Web Vitals surface is then
+      # not measured at all, rather than passed on numbers from code that has since changed.
+      - name: Validate all data
+        run: pnpm validate:all-data:check
+      - name: Validate performance budget
+        run: pnpm check:performance-budget
+      # WP44: the parts feeds are data too. Every row must name the catalogue page it was read
+      # from, and a part number has to be the shape the catalogue prints.
+      - name: Parts feeds name their source page (WP44)
+        run: pnpm validate:parts
 
   database:
-    name: Database (migrations, 76 constraint tests, rollback, seed) in postgres:16 container
+    name: Database (migrations, 87 constraint tests, rollback, seed) in postgres:16 container
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:16
@@ -105,8 +206,42 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:db
+      # The mutation tests disable each trigger in turn and assert the row it should
+      # reject is rejected, then restore. Not wired before: the job ran the constraint
+      # tests and the rollback test only, so a trigger that stopped enforcing anything
+      # stayed green. It is red today (84 of 87, three 0008 triggers absent) and is
+      # expected to stay red until that decision lands; a gate that is red for a real
+      # reason is worth more than one that is not run.
+      - run: pnpm --filter @gap/db test:mutations
       - run: pnpm db:rollback:test
+      # The licence function and the constraint the 0018 down/up pair has to leave intact.
+      - run: pnpm --filter @gap/db test:license-approval
       - run: pnpm --filter @gap/db test:seed
+      # The ingestion invariants, against the database this job builds. Default mode on purpose:
+      # it reads the database, never the run manifests, which are git-ignored.
+      - run: pnpm db:migrate:deploy
+      - run: pnpm db:seed
+      # Order 054 decision 4: the provenance the 0024/0026 pair writes is checked in CI, not
+      # only by hand. validate-all.ts reads the columns and the provenance rows of the database
+      # this job just built; it needs no manifests. --min-vpic 0 because this database has not
+      # been through the ingestion: the volume floor belongs to a run that read vPIC, and every
+      # other check in that script still applies here.
+      - name: Validate ingestion provenance (schema-only, --min-vpic 0)
+        run: pnpm tsx scripts/ingestion/validate-all.ts --min-vpic 0
+      # Order 027: the database is the source of truth for a picture's display
+      # state and the registry is the configuration. The test builds its own
+      # scratch database (migrate + seed) and asserts the order's rule there:
+      # SELECT count(*) FROM media_assets = registry.assets.count, with every
+      # record's state equal to the registry's. The command checks the database
+      # this job just built.
+      - run: pnpm --filter @gap/db test:image-registry
+      - run: pnpm validate:image-registry
+      - name: Data ingestion invariants (database only, no manifests)
+        run: pnpm --filter @gap/db exec tsx ../../scripts/ingestion/validate-data.ts
+      # The fourth enforcement place for Order 018: every licence type in the database, how many
+      # rows are approved, and what published content sits on a licence the platform cannot honour.
+      - name: Licence sweep against the migrated database
+        run: pnpm validate:licenses --database
       # Review item 6: dump with pg_dump 16 (same major as the server), restore into an
       # empty database, compare schema and every table's content.
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-16
@@ -123,6 +258,7 @@ jobs:
   api:
     name: API tests with coverage gate (80%)
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     services:
       postgres:
         image: postgres:16
@@ -152,6 +288,7 @@ jobs:
   web-build:
     name: Web build + Storybook build (against the real API)
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:16
@@ -175,6 +312,11 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm db:migrate:deploy
       - run: pnpm db:seed
+      # The catalogue itself, from the snapshot the site used to read: without it
+      # the API holds only the five curated seed cars, so the pages, the markets
+      # categories and the catalogue tests have nothing to read (order 062).
+      - name: Import the catalogue snapshot into the database
+        run: pnpm db:import:catalogue
       - run: pnpm --filter @gap/api build
       - name: Start API and wait for health
         run: |
@@ -184,8 +326,19 @@ jobs:
             sleep 2
           done
           echo "API did not become healthy"; cat /tmp/api.log; exit 1
+      - name: The catalogue client reads the API, never a data file (its own tests)
+        env:
+          TSX_TSCONFIG_PATH: ${{ github.workspace }}/apps/web/tsconfig.json
+        run: node --import tsx --test apps/web/tests/catalog.test.ts
       - name: Web build (route sizes captured for the summary)
-        run: pnpm --filter @gap/web build 2>&1 | tee /tmp/web-build.log
+        # pipefail, so a build that dies still fails this step. Without it the step
+        # reported the exit status of `tee`: on 2026-12-17 the build stopped at page
+        # 144 of 288 on a 429 and this step went green, leaving the bundle-budget
+        # step below to report "could not read the route table". A green that is not
+        # measured is the failure order 066 forbids (WP50).
+        run: |
+          set -o pipefail
+          pnpm --filter @gap/web build 2>&1 | tee /tmp/web-build.log
       - name: Bundle budget (first-load JS per route)
         run: node apps/web/scripts/check-bundle-budget.mjs /tmp/web-build.log apps/web/bundle-budget.json
       - name: Bundle-size report (first-load JS per route)
@@ -201,6 +354,7 @@ jobs:
   a11y-lighthouse:
     name: axe WCAG 2.2 (app + Storybook) and Lighthouse CI (mobile, median of 3)
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     services:
       postgres:
         image: postgres:16
@@ -284,6 +438,7 @@ jobs:
   admin-e2e:
     name: Admin console e2e (Playwright) with axe and screenshots
     runs-on: ubuntu-24.04
+    timeout-minutes: 45
     services:
       postgres:
         image: postgres:16
@@ -329,11 +484,11 @@ jobs:
           done
           echo "web did not start"; tail -50 /tmp/web.log; exit 1
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
-      - name: e2e Chromium (admin console + studio fallback/leak/LOD policy, axe AR+EN)
+      - name: e2e Chromium (admin console, public pages, studio fallback/launch gate/leak, LOD policy, axe AR+EN)
         run: pnpm --filter @gap/web exec playwright test --project=chromium
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.
-      - name: e2e WebKit (same specs, Safari engine)
+      - name: e2e WebKit (the same specs, Safari engine)
         if: always()
         run: pnpm --filter @gap/web exec playwright test --project=webkit
       # The studio mounts its viewer only after its launch control is pressed, so the
@@ -378,6 +533,7 @@ jobs:
   compose:
     name: docker compose (postgres 16 + redis healthy, connection test, migrations)
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4

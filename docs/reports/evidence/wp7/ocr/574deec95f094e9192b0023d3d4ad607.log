@@ -1,0 +1,11 @@
+image: 574deec95f094e9192b0023d3d4ad607
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'epeieads\n\nee eee'
+attempt region=full scale=1.00 psm=6 -> 'a, <a (a~.,\n\n(Ve eS) 5\n1 &\\ = a J SS = \\ eS atégd\n\nOS Kes \\ ae'
+attempt region=bottom-band scale=1.00 psm=11 -> ''
+attempt region=plate-crop@2x scale=2.00 psm=6 -> '—-'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> '—-'
+joined ocr text: 'epeieads\n\nee eee a, <a (a~.,\n\n(Ve eS) 5\n1 &\\ = a J SS = \\ eS atégd\n\nOS Kes \\ ae —- —-'
+plate rule: None
+verdict: rejected:clay
+notes: nearly greyscale (saturation 0.42)

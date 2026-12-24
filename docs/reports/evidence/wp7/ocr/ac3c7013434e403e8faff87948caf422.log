@@ -1,0 +1,11 @@
+image: ac3c7013434e403e8faff87948caf422
+attempts: 5
+attempt region=full scale=1.00 psm=11 -> 'rm\n\nSS\n\na\n\n—\n\n7 \\\n\n‘A,\n\nPa\n\nFad)\n\nee\n\nA\n\n~\n\n‘\n\n==\n\nss\n\nNA\n\nan\n\n=,\n\not\n\nv'
+attempt region=full scale=1.00 psm=6 -> 'rr ee\ni \\ \\\na if fe —— \\\\ NY\n7 am Y Wh \\ :\nza sa or aes _ ee . = \\ ‘=\ni ns — ‘s - ——\n—— a e\nre ~ a Rl oa\nar = N => \\ iA\n* — a ~)) a oor UM\na OS a i\nMe a Se ay ., 4\nSa Wy’ IN bia\n4 SS ee B28; A \\ eX i\n1 LA 4ay |\n> a\nBe ase tS os US AIR'
+attempt region=bottom-band scale=1.00 psm=11 -> 'OE\n\n=f\n\nel\n\n—\n\nY\n\nNi\n\nANN\n\nong\n\nxs\n\n9\n\n—_—_”\n\nKS'
+attempt region=plate-crop@2x scale=2.00 psm=6 -> 'Re .\n== es z , &\n= \\ Si =———\n= — —\n_— a 7\n| ae |'
+attempt region=plate-crop@2x scale=2.00 psm=7 -> ''
+joined ocr text: 'rm\n\nSS\n\na\n\n—\n\n7 \\\n\n‘A,\n\nPa\n\nFad)\n\nee\n\nA\n\n~\n\n‘\n\n==\n\nss\n\nNA\n\nan\n\n=,\n\not\n\nv rr ee\ni \\ \\\na if fe —— \\\\ NY\n7 am Y Wh \\ :\nza sa or aes _ ee . = \\ ‘=\ni ns — ‘s - ——\n—— a e\nre ~ a Rl oa\nar = N => \\ iA\n* — a ~)) a oor UM\na OS a i\nMe a Se ay ., 4\nSa Wy’ IN bia\n4 SS ee B28; A \\ eX i\n1 LA 4ay |\n> a\nBe ase tS os US AIR OE\n\n=f\n\nel\n\n—\n\nY\n\nNi\n\nANN\n\nong\n\nxs\n\n9\n\n—_—_”\n\nKS Re .\n== es z , &\n= \\ Si =———\n= — —\n_— a 7\n| ae |'
+plate rule: None
+verdict: valid:studio
+notes: no watermark detected; uniform background, textured subject

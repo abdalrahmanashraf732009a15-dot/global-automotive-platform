@@ -24,13 +24,24 @@
 # the browser is bound, by route interception with service workers blocked.
 name: Visual check (car title)
 
+# One run per head. A second run for the same head on the same event replaces the
+# first instead of producing two sets of numbers for one commit.
+concurrency:
+  group: visual-${{ github.event_name }}-${{ github.event.pull_request.head.sha || inputs.head_sha }}
+  cancel-in-progress: true
+
 on:
+  # The manual path, unchanged: the person dispatching names the head they mean.
   workflow_dispatch:
     inputs:
       head_sha:
         description: 'Full 40-character commit SHA of the reviewed head to render'
         required: true
         type: string
+  # The catalogue path: a pull request into main, guarded at the job below to this
+  # branch and to this repository. Not `pull_request_target`, and not a push.
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -38,6 +49,15 @@ permissions:
 jobs:
   visual:
     name: Car page screenshots (ar + en)
+    # The manual path runs as it always did. The pull-request path runs only for a
+    # pull request into main whose head is this branch and whose head repository is
+    # this repository: a fork's pull request never reaches these steps.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' &&
+      github.event.pull_request.base.ref == 'main' &&
+      github.event.pull_request.head.ref == 'feat/catalogue-server-search' &&
+      github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     # No `services:` block: the database is started inside the step that uses it, so that
@@ -50,13 +70,19 @@ jobs:
       WEB_BASE: http://localhost:3000
       COOKIE_SECURE: 'false'
       TRUST_PROXY_HOPS: '0'
+      # Recorded in the catalogue manifest, so the receipt names the head that was
+      # checked out and the base it will merge into.
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || '' }}
+      PR_BASE_SHA: ${{ github.event.pull_request.base.sha || '' }}
     steps:
       # The input never reaches a shell through ${{ }} interpolation: it arrives as an
       # environment variable and is read quoted, so no part of it can become code.
       - name: Validate the inputs
         id: validate
         env:
-          HEAD_SHA: ${{ inputs.head_sha }}
+          # The pull request's own head commit, not the synthetic merge commit the
+          # event carries in GITHUB_SHA. The manual path keeps its input.
+          HEAD_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || inputs.head_sha }}
         run: |
           mkdir -p "/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
           blocked="/tmp/visual/${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}/blocked.txt"
@@ -422,6 +448,18 @@ jobs:
             exit 1
           fi
 
+          # The isolated run's own fixture: one BMW, so the exact-id tests have a row
+          # the seed does not carry. It is applied to this throwaway database only,
+          # and the repository's seed is not touched.
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            if ! docker exec -i "$container" psql -U gap -d gap_local -v ON_ERROR_STOP=1 -f - \
+              < .github/visual/catalogue-fixture.sql; then
+              printf '%s\n' "the catalogue fixture did not apply" > "$blocked"
+              printf '%s\n' "the catalogue fixture did not apply"
+              exit 1
+            fi
+          fi
+
           if ! pnpm --filter @gap/api build; then
             echo "the API build failed" > "$blocked"
             exit 1
@@ -466,9 +504,19 @@ jobs:
 
           # The browser is bound to this origin; the server processes are not. This proves
           # what a browser was shown, not what the servers could reach.
-          if ! ( cd apps/web && node .visual-capture.mjs ); then
-            [ -f "$blocked" ] || echo "the capture script stopped without writing a reason" > "$blocked"
-            exit 1
+          if [ "${GITHUB_EVENT_NAME}" = "pull_request" ]; then
+            # The catalogue's evidence: requests per render, render time per locale,
+            # the size of the facets answer, the rendered ids against the API's, and
+            # the four states the specification names.
+            if ! ( cd apps/web && node scripts/catalogue-capture.mjs ); then
+              [ -f "$dir/catalogue-blocked.txt" ] || echo "the catalogue capture stopped without writing a reason" > "$blocked"
+              exit 1
+            fi
+          else
+            if ! ( cd apps/web && node .visual-capture.mjs ); then
+              [ -f "$blocked" ] || echo "the capture script stopped without writing a reason" > "$blocked"
+              exit 1
+            fi
           fi
         timeout-minutes: 30
       - name: Summarise the manifest
@@ -479,11 +527,15 @@ jobs:
             node -e "const m=require('$dir/manifest.json'); console.log(JSON.stringify({commit_sha:m.commit_sha, run_id:m.run_id, attempt:m.run_attempt, car_id:m.car_id, card_name:m.card_name, images:m.images.map(i=>i.name), blocked_external:m.external_requests_blocked}, null, 2))"
           fi
           if [ -f "$dir/blocked.txt" ]; then cat "$dir/blocked.txt"; fi
+          if [ -f "$dir/catalogue-manifest.json" ]; then
+            node -e "const m=require('$dir/catalogue-manifest.json'); console.log(JSON.stringify({commit_sha:m.commit_sha, event:m.event, pr_head:m.pr_head_sha, pr_base:m.pr_base_sha, measurements:m.measurements, facets_bytes:m.facets_bytes, exact_id_tests:m.exact_id_tests.map(t=>({case:t.case, identical:t.identical, total:t.total})), images:m.images}, null, 2))"
+          fi
+          if [ -f "$dir/catalogue-blocked.txt" ]; then cat "$dir/catalogue-blocked.txt"; fi
         timeout-minutes: 2
 
       # One artifact per image, and only when the run captured all four.
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         with:
           name: car-title-ar-cars
           path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-cars.png
@@ -491,7 +543,7 @@ jobs:
           if-no-files-found: error
         timeout-minutes: 5
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         with:
           name: car-title-en-cars
           path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-cars.png
@@ -499,7 +551,7 @@ jobs:
           if-no-files-found: error
         timeout-minutes: 5
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         with:
           name: car-title-ar-detail
           path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-detail.png
@@ -507,7 +559,7 @@ jobs:
           if-no-files-found: error
         timeout-minutes: 5
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         with:
           name: car-title-en-detail
           path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-detail.png
@@ -516,10 +568,59 @@ jobs:
         timeout-minutes: 5
       # The manifest is the receipt: uploaded last, and only after all four images.
       - uses: actions/upload-artifact@v4
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch'
         with:
           name: car-title-manifest
           path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/manifest.json
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-en-page2
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-page2.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-ar-page2
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-page2.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-en-noresults
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-noresults.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-ar-noresults
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/ar-noresults.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-en-reset
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/en-reset.png
+          retention-days: 30
+          if-no-files-found: error
+        timeout-minutes: 5
+      - uses: actions/upload-artifact@v4
+        if: success() && github.event_name == 'pull_request'
+        with:
+          name: catalogue-manifest
+          path: /tmp/visual/${{ github.run_id }}-${{ github.run_attempt }}/catalogue-manifest.json
           retention-days: 30
           if-no-files-found: error
         timeout-minutes: 5

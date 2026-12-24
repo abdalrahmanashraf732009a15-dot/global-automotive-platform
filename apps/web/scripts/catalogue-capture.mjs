@@ -156,7 +156,9 @@ async function rendered(url) {
   await page.goto(url, { waitUntil: 'networkidle' });
   const ids = await page
     .locator('ul.vehgrid > li.vehcard h2 a')
-    .evaluateAll((links) => links.map((link) => (link.getAttribute('href') ?? '').split('/').pop()));
+    .evaluateAll((links) =>
+      links.map((link) => (link.getAttribute('href') ?? '').split('/').pop()),
+    );
   return { ids, landed: page.url() };
 }
 
@@ -198,7 +200,8 @@ for (const item of cases) {
     const fromApi = await apiIds(query);
     const onPage = await rendered(pageUrl);
     const identical =
-      fromApi.ids.length === onPage.ids.length && fromApi.ids.every((id, i) => id === onPage.ids[i]);
+      fromApi.ids.length === onPage.ids.length &&
+      fromApi.ids.every((id, i) => id === onPage.ids[i]);
     const entry = {
       case: item.name,
       page_url: pageUrl,
@@ -255,7 +258,8 @@ try {
     identical,
   });
   record(recovery);
-  if (asked !== landed) note(`the recovered page changed the address it was asked for: ${recovered.landed}`);
+  if (asked !== landed)
+    note(`the recovered page changed the address it was asked for: ${recovered.landed}`);
   if (!lastApi.ids.length) note('the API returned no ids for the last page');
   if (!recovered.ids.length) note(`the page rendered no ids for page ${RECOVERY_PAGE}`);
   if (!identical) note(`the ids on page ${RECOVERY_PAGE} are not the ids of the API's last page`);

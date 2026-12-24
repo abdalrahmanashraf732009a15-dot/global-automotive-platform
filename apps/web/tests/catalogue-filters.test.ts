@@ -50,8 +50,13 @@ test('an old display name with no slug match resolves when exactly one brand car
 });
 
 test('several brands carrying the same name, and no slug match, are refused', () => {
-  /* Two brands share the lowercased name "bmw", and neither slug is the value. */
-  assert.deepEqual(resolveMake('BMW', brands), { slug: '', asked: true, resolved: false });
+  /* Two brands are called "Alpha" and neither slug is the value, so the lowercased
+     name alone cannot say which one the visitor meant. */
+  const shared = [
+    { slug: 'alpha-one', name: 'Alpha' },
+    { slug: 'alpha-motors', name: 'Alpha' },
+  ];
+  assert.deepEqual(resolveMake('alpha', shared), { slug: '', asked: true, resolved: false });
 });
 
 test('a value that names no brand is refused, and an absent value asks nothing', () => {

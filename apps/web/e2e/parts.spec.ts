@@ -104,12 +104,14 @@ test.describe('parts: the pages read the catalogue, and only its published rows'
   });
 
   test('the list shows the published row', async ({ page }) => {
-    await page.goto('/en/parts');
+    const response = await page.goto('/en/parts');
+    expect(response?.status()).toBe(200);
     await expect(page.getByRole('link', { name: PUBLISHED_NAME })).toBeVisible();
   });
 
   test('the list never shows a draft row', async ({ page }) => {
-    await page.goto('/en/parts');
+    const response = await page.goto('/en/parts');
+    expect(response?.status()).toBe(200);
     await expect(page.getByText(DRAFT_NAME)).toHaveCount(0);
     await expect(page.getByRole('link', { name: DRAFT_NAME })).toHaveCount(0);
   });

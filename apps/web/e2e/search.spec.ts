@@ -15,7 +15,8 @@ const TOYOTA = 1;
 
 test.describe('search: the filter narrows the seeded catalogue', () => {
   test('one make returns exactly its own cars', async ({ page }) => {
-    await page.goto('/en/search?make=honda');
+    const response = await page.goto('/en/search?make=honda');
+    expect(response?.status()).toBe(200);
     const cards = page.locator('ul.cat-grid > li');
     await expect(cards).toHaveCount(HONDA);
     for (const make of ['Honda']) {
@@ -24,19 +25,22 @@ test.describe('search: the filter narrows the seeded catalogue', () => {
   });
 
   test('a second make returns its own count, not the first one', async ({ page }) => {
-    await page.goto('/en/search?make=toyota');
+    const response = await page.goto('/en/search?make=toyota');
+    expect(response?.status()).toBe(200);
     await expect(page.locator('ul.cat-grid > li')).toHaveCount(TOYOTA);
   });
 
   test('a filter that matches nothing draws the empty state, not a stale list', async ({
     page,
   }) => {
-    await page.goto('/en/search?make=toyota&body=suv');
+    const response = await page.goto('/en/search?make=toyota&body=suv');
+    expect(response?.status()).toBe(200);
     await expect(page.locator('ul.cat-grid > li')).toHaveCount(0);
   });
 
   test('the Arabic page carries the same rows as the English one', async ({ page }) => {
-    await page.goto('/ar/search?make=honda');
+    const response = await page.goto('/ar/search?make=honda');
+    expect(response?.status()).toBe(200);
     await expect(page.locator('ul.cat-grid > li')).toHaveCount(HONDA);
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   });

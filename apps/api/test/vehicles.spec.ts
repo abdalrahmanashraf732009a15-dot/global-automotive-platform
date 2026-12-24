@@ -2,7 +2,7 @@ import { INestApplication } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, pool } from './helpers';
+import { createApp, pool, v1 } from './helpers';
 
 describe('vehicles', () => {
   let app: INestApplication;
@@ -15,7 +15,7 @@ describe('vehicles', () => {
     await db.end();
     await app.close();
   });
-  const get = (path: string) => request(app.getHttpServer()).get(path);
+  const get = (path: string) => request(app.getHttpServer()).get(v1(path));
 
   it('lists the 5 seeded vehicles with the effective content level', async () => {
     const res = await get('/vehicles').expect(200);
@@ -57,13 +57,17 @@ describe('vehicles', () => {
   it('GET /vehicles/:id returns detail, sources and empty media', async () => {
     const list = (await get('/vehicles?make=ford').expect(200)).body;
     const res = await get(`/vehicles/${list.items[0].id}`).expect(200);
+    /* The response no longer carries a market (order 060 WP55: the catalogue has
+       one) nor a price (WP56). The record's own market is still in the database;
+       it is not something the API answers with. */
     expect(res.body).toMatchObject({
       make: 'Ford',
       model: 'Mustang',
       year: 2024,
-      market: 'EU',
       contentLevel: 1,
     });
+    expect(res.body).not.toHaveProperty('market');
+    expect(res.body).not.toHaveProperty('priceAmount');
     expect(res.body.engine).toMatchObject({ displacementCc: 5038, torqueNm: 540, cylinders: 8 });
     expect(res.body.dimensions).toMatchObject({
       wheelbaseMm: 2719,
@@ -100,6 +104,7 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
     evidence: randomUUID(),
     image: randomUUID(),
     license: randomUUID(),
+    license3d: randomUUID(),
     model: randomUUID(),
     adminUser: randomUUID(),
   };
@@ -111,6 +116,10 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
       `SELECT vc.id vc, py.id py, t.id t, g.id g FROM vehicle_configurations vc JOIN trims t ON t.id=vc.trim_id
        JOIN production_years py ON py.id=t.production_year_id JOIN generations g ON g.id=py.generation_id
        JOIN vehicle_models m ON m.id=g.model_id WHERE m.slug='honda-civic-type-r'`,
+      /* This lookup is by slug alone, which 0046 made per-brand: it is safe here only
+         because the seeded catalogue has one Honda Civic Type R and no other brand's
+         model carries that slug. A fixture that adds one would make this pick a row at
+         random instead of failing. */
     );
     ({ vc: vcId, py: pyId, t: trimId, g: genId } = r.rows[0]);
     await db.query(`INSERT INTO users (id, email) VALUES ($1,'verifier@example.test')`, [
@@ -125,6 +134,16 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
        VALUES ($1,'CC-BY-4.0','https://example.test/license','Test author',true,true,'Photo by Test author, CC BY 4.0',$2)`,
       [ids.license, ids.evidence],
     );
+    // Order 068 §4: the 3D model needs a licence scoped for 3D; the media above stays on the 2d one.
+    await db.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, attribution_required, attribution_text, evidence_media_asset_id, license_scope)
+       VALUES ($1,'CC-BY-4.0','https://example.test/license3d','Test author',true,true,'Photo by Test author, CC BY 4.0',$2,'3d')`,
+      [ids.license3d, ids.evidence],
+    );
+    await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
+      ids.license3d,
+      ids.adminUser,
+    ]);
     await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
       ids.license,
       ids.adminUser,
@@ -147,7 +166,9 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
     await db.query('DELETE FROM vehicle_3d_models WHERE id = $1', [ids.model]);
     await db.query('DELETE FROM vehicle_images WHERE media_asset_id = $1', [ids.image]);
     await db.query('DELETE FROM media_assets WHERE id = $1', [ids.image]);
-    await db.query('DELETE FROM asset_licenses WHERE id = $1', [ids.license]);
+    await db.query('DELETE FROM asset_licenses WHERE id = ANY($1::uuid[])', [
+      [ids.license, ids.license3d],
+    ]);
     await db.query('ALTER TABLE asset_licenses ENABLE TRIGGER trg_license_revocation_guard');
     await db.query('DELETE FROM media_assets WHERE id = $1', [ids.evidence]);
     await db.query('DELETE FROM users WHERE id = $1', [ids.adminUser]);
@@ -156,7 +177,11 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
   });
 
   const detail = async () =>
-    (await request(app.getHttpServer()).get(`/vehicles/${vcId}`).expect(200)).body;
+    (
+      await request(app.getHttpServer())
+        .get(v1(`/vehicles/${vcId}`))
+        .expect(200)
+    ).body;
 
   it('with an approved licensed image the level can be 2 and the image is served with its licence', async () => {
     await db.query('UPDATE vehicle_configurations SET content_level = 2 WHERE id = $1', [vcId]);
@@ -174,7 +199,7 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
     expect(d.imageAlt).toBe('Test photo');
     expect(d.imageIllustrative).toBe(false);
     expect(
-      (await request(app.getHttpServer()).get('/vehicles?minLevel=2').expect(200)).body.total,
+      (await request(app.getHttpServer()).get(v1('/vehicles?minLevel=2')).expect(200)).body.total,
     ).toBe(1);
   });
 
@@ -190,21 +215,26 @@ describe('licence and content-level rules enforced by the API (C6)', () => {
   it('with an approved licensed 3D model the stored level 4 is shown', async () => {
     await db.query(
       `INSERT INTO vehicle_3d_models (id, generation_id, name, status, license_id, poly_count) VALUES ($1,$2,'Test model','published',$3,250000)`,
-      [ids.model, genId, ids.license],
+      [ids.model, genId, ids.license3d],
     );
     expect((await detail()).contentLevel).toBe(4);
   });
 
   it('when the licence loses approval the API drops the media and the level, even if rows still say published', async () => {
     await db.query('ALTER TABLE asset_licenses DISABLE TRIGGER trg_license_revocation_guard');
-    await db.query(`UPDATE asset_licenses SET verification_status = 'in_review' WHERE id = $1`, [
-      ids.license,
-    ]);
+    await db.query(
+      `UPDATE asset_licenses SET verification_status = 'in_review' WHERE id = ANY($1::uuid[])`,
+      [[ids.license, ids.license3d]],
+    );
     const d = await detail();
     expect(d.media).toEqual([]);
     expect(d.contentLevel).toBe(1);
     await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
       ids.license,
+      ids.adminUser,
+    ]);
+    await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
+      ids.license3d,
       ids.adminUser,
     ]);
     await db.query('ALTER TABLE asset_licenses ENABLE TRIGGER trg_license_revocation_guard');
@@ -226,6 +256,7 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
   const ids = {
     evidence: randomUUID(),
     license: randomUUID(),
+    license3d: randomUUID(),
     imageA: randomUUID(),
     imageB: randomUUID(),
     model: randomUUID(),
@@ -271,8 +302,10 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
       [ids.genB, row.model],
     );
     await db.query(
-      `INSERT INTO production_years (id, generation_id, market_id, model_year) VALUES ($1,$2,$3,2026)`,
-      [ids.pyB, ids.genB, row.market],
+      /* 0053: a production year states its own model, so a row can stand without a
+         generation. The fixture always has one; it states it too. */
+      `INSERT INTO production_years (id, generation_id, model_id, market_id, model_year) VALUES ($1,$2,$3,$4,2026)`,
+      [ids.pyB, ids.genB, row.model, row.market],
     );
     await db.query(
       `INSERT INTO trims (id, production_year_id, name, status) VALUES ($1,$2,'Test trim','published')`,
@@ -291,6 +324,16 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
     );
     await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
       ids.license,
+      ids.user,
+    ]);
+    // Order 068 §4: the fitted 3D model needs a licence scoped for 3D.
+    await db.query(
+      `INSERT INTO asset_licenses (id, license_type, source_url, source_name, commercial_use_allowed, attribution_required, attribution_text, evidence_media_asset_id, license_scope)
+       VALUES ($1,'CC-BY-4.0','https://example.test/fitment-license-3d','Test author',true,true,'Photo by Test author, CC BY 4.0',$2,'3d')`,
+      [ids.license3d, ids.evidence],
+    );
+    await db.query(`SELECT fn_approve_verified('asset_licenses', $1, 90, $2, 'API test fixture')`, [
+      ids.license3d,
       ids.user,
     ]);
     for (const [asset, py, trim, letter] of [
@@ -323,7 +366,7 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
     // One licensed model, fitted to generation A with no trim restriction.
     await db.query(
       `INSERT INTO vehicle_3d_models (id, generation_id, name, status, license_id, poly_count) VALUES ($1,$2,'Generation A model','published',$3,250000)`,
-      [ids.model, genA, ids.license],
+      [ids.model, genA, ids.license3d],
     );
 
     // Both records store 5. That is the only way this test can catch the regression it exists
@@ -347,7 +390,9 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
     ]);
     await db.query('DELETE FROM vehicle_configurations WHERE id = $1', [ids.vcB]);
     await db.query('DELETE FROM media_assets WHERE id = ANY($1)', [[ids.imageA, ids.imageB]]);
-    await db.query('DELETE FROM asset_licenses WHERE id = $1', [ids.license]);
+    await db.query('DELETE FROM asset_licenses WHERE id = ANY($1::uuid[])', [
+      [ids.license, ids.license3d],
+    ]);
     await db.query('ALTER TABLE asset_licenses ENABLE TRIGGER trg_license_revocation_guard');
     await db.query('DELETE FROM media_assets WHERE id = $1', [ids.evidence]);
     await db.query('DELETE FROM trims WHERE id = $1', [ids.trimB]);
@@ -359,7 +404,11 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
   });
 
   const levelOf = async (id: string) =>
-    (await request(app.getHttpServer()).get(`/vehicles/${id}`).expect(200)).body;
+    (
+      await request(app.getHttpServer())
+        .get(v1(`/vehicles/${id}`))
+        .expect(200)
+    ).body;
 
   it('a model fitted to generation A raises generation A to its stored level', async () => {
     const a = await levelOf(vcA);

@@ -2,11 +2,11 @@ import { randomUUID } from 'node:crypto';
 import { BadRequestException, type INestApplication } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import request from 'supertest';
-import { createApp, pool } from '../../test/helpers';
+import { createApp, pool, v1 } from '../../test/helpers';
 import { Db } from '../db/db.module';
 import { VdvService } from './vdv.service';
 
-const vehicle = '/vdv/configurations';
+const vehicle = v1('/vdv/configurations');
 
 describe('VDV API and PostgreSQL approval guard', () => {
   let app: INestApplication;

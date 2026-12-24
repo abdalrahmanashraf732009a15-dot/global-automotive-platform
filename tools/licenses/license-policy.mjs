@@ -1,20 +1,47 @@
 // The licence policy in code: one place that decides whether a licence type may be
-// recorded. The data (the two allow-lists and the refused classes) lives in
-// license-policy.json next to this file; this module only normalizes and judges.
+// recorded. The data lives in two files next to this one, and this module only
+// normalizes and judges:
 //
-// Order 018 (2026-12-14): CC-BY-SA is refused everywhere. Any change to a CC-BY-SA work
-// is a derivative, and ShareAlike forces the same licence onto the derivative, which a
-// commercial platform cannot accept. The non-commercial and no-derivative classes are
-// refused for the same reason: the platform cannot honour their conditions.
+//   license-policy-2d.json   images, video and fonts. Order 018 (2026-12-14): CC-BY-SA is
+//                            refused, because any change to a CC-BY-SA image is a
+//                            derivative that would have to carry the same licence.
+//   license-policy-3d.json   model files. Order 068 §4 (2026-12-18): CC-BY-SA is allowed,
+//                            because the studio publishes the author, the licence and the
+//                            licence URL beside the model, which meets ShareAlike instead
+//                            of dodging it. NC and ND stay refused in both halves.
 //
-// Used by tools/licenses/check-licenses.mjs (the asset-file gate) and
-// scripts/validate-licenses.ts (the sweep over the database and the tables).
+// A scope belongs to exactly one file, so a caller cannot ask for the 3D rule by
+// accident: `scopeOfFiles` decides from the record's own files, and an unknown scope is
+// an error rather than a default. Used by tools/licenses/check-licenses.mjs (the
+// asset-file gate), scripts/validate-licenses.ts (the sweep over the database and the
+// tables) and scripts/models/licence.mjs (the 3D pipeline).
 import { readFileSync } from 'node:fs';
 import { extname } from 'node:path';
 
-export const POLICY = JSON.parse(
-  readFileSync(new URL('./license-policy.json', import.meta.url), 'utf8'),
-);
+const read = (file) => JSON.parse(readFileSync(new URL(file, import.meta.url), 'utf8'));
+
+export const POLICY_2D = read('./license-policy-2d.json');
+export const POLICY_3D = read('./license-policy-3d.json');
+
+const FILES = [POLICY_2D, POLICY_3D];
+
+/**
+ * The two files as one view, for callers that report the policy rather than judge a
+ * single type (the validator's summary, the docs). Judging goes through policyFor().
+ */
+export const POLICY = {
+  note: 'Two files: license-policy-2d.json (no CC-BY-SA) and license-policy-3d.json (CC-BY-SA allowed).',
+  scopes: Object.assign({}, ...FILES.map((f) => f.scopes)),
+  refused: [...new Set(FILES.flatMap((f) => f.refused ?? []))],
+  refusedClasses: Object.assign({}, ...FILES.map((f) => f.refusedClasses ?? {})),
+};
+
+/** The policy file that owns a scope. An unknown scope is an error, never a default. */
+export function policyFor(scope) {
+  const file = FILES.find((f) => Object.prototype.hasOwnProperty.call(f.scopes, scope));
+  if (!file) throw new Error(`unknown licence scope: ${scope}`);
+  return file;
+}
 
 /** 'CC-BY-SA-4.0' -> 'CC-BY-SA-4-0'; 'project_generated' -> 'PROJECT-GENERATED'. */
 export function normalizeLicenseType(value) {
@@ -39,9 +66,7 @@ export function refusalClasses(value) {
 }
 
 export function allowedFor(scope) {
-  const list = POLICY.scopes[scope];
-  if (!list) throw new Error(`unknown licence scope: ${scope}`);
-  return list;
+  return policyFor(scope).scopes[scope];
 }
 
 /**
@@ -53,12 +78,14 @@ export function checkLicenseType(value, scope = 'media') {
   if (typeof value !== 'string' || value.trim() === '') {
     return { ok: false, reason: 'no licenseType recorded' };
   }
-  const classes = refusalClasses(value);
+  const file = policyFor(scope);
+  const refusedHere = Object.keys(file.refusedClasses ?? {});
+  const classes = refusalClasses(value).filter((c) => refusedHere.includes(c));
   if (classes.length) {
     return {
       ok: false,
       reason: `refused (${classes.join(' + ')}): ${classes
-        .map((c) => POLICY.refusedClasses[c])
+        .map((c) => file.refusedClasses[c])
         .join('; ')}`,
     };
   }
@@ -74,8 +101,10 @@ export function checkLicenseType(value, scope = 'media') {
 }
 
 const FONT_EXT = new Set(['.woff', '.woff2', '.ttf', '.otf']);
-// Everything else the tables may list beside an asset: the licence text, a README, a
-// thumbnail of the asset itself. They do not decide the record's scope.
+/* A model record is the 3D half of the policy: the file the studio serves and the bin
+   beside a glTF. An HDRI or a texture is not a model - those are still images under the
+   2D rule, whatever pipeline they feed. */
+const MODEL_EXT = new Set(['.glb', '.gltf', '.bin']);
 const OTHER_ASSET_EXT = new Set([
   '.glb',
   '.gltf',
@@ -93,10 +122,15 @@ const OTHER_ASSET_EXT = new Set([
   '.webm',
 ]);
 
-/** A record is a font record when it lists a font file and no other kind of asset. */
+/**
+ * The scope a record belongs to, decided from the files it lists:
+ * a font record -> fonts, a record that lists a model file -> models3d, anything else -> media.
+ */
 export function scopeOfFiles(files) {
   const list = (Array.isArray(files) ? files : []).map((f) => extname(String(f)).toLowerCase());
   const hasFont = list.some((e) => FONT_EXT.has(e));
   const hasOtherAsset = list.some((e) => OTHER_ASSET_EXT.has(e));
-  return hasFont && !hasOtherAsset ? 'fonts' : 'media';
+  if (hasFont && !hasOtherAsset) return 'fonts';
+  if (list.some((e) => MODEL_EXT.has(e))) return 'models3d';
+  return 'media';
 }

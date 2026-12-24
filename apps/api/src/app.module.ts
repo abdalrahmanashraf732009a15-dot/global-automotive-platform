@@ -8,6 +8,7 @@ import {
   OnApplicationShutdown,
   OnModuleInit,
   RequestMethod,
+  Type,
 } from '@nestjs/common';
 import { APP_GUARD, APP_INTERCEPTOR } from '@nestjs/core';
 import { ThrottlerModule } from '@nestjs/throttler';
@@ -44,6 +45,7 @@ import { CommunityModule } from './community/community.module';
 import { ContactModule } from './contact/contact.module';
 import { APP_CONFIG, AppConfig } from './config/env';
 import { DbModule } from './db/db.module';
+import { features } from './common/features';
 import { MonitoringModule } from './monitoring/monitoring.module';
 import { LicensesModule } from './licenses/licenses.module';
 import { MarketplaceModule } from './marketplace/marketplace.module';
@@ -54,6 +56,7 @@ import { SearchModule } from './search/search.module';
 import { SecurityModule } from './security/security.module';
 import { UsersModule } from './users/users.module';
 import { VdvModule } from './vdv/vdv.module';
+import { CatalogueModule } from './catalogue/catalogue.module';
 import { VehiclesModule } from './vehicles/vehicles.module';
 
 @Module({})
@@ -74,6 +77,21 @@ export class AppModule implements NestModule {
 
   static register(cfg: AppConfig): DynamicModule {
     const rateLimitRedis = cfg.redisUrl ? createRateLimitRedis(cfg.redisUrl) : null;
+    /* The hidden surfaces (order 060 WP57). The store and the dealer directory are
+       kept in this build and mounted only when their flag is on, so the default
+       boot has no cart, no checkout, no orders, no payments and no dealer route at
+       all, and a request to one of them is answered 410 by the middleware in
+       app.setup.ts. */
+    const flags = features();
+    const featureModules: (Type<unknown> | DynamicModule)[] = [
+      /* The store shell: the cart, the checkout, the orders and the payments live
+         here in the phase that builds them. Mounted only with FEATURE_STORE=true. */
+      ...(flags.store ? [MarketplaceModule] : []),
+      /* FEATURE_DEALERS has no module to mount in this build: the dealer directory
+         is a web page over the collected records, and the API has no dealer route.
+         The flag still decides the answer to /dealers, which the middleware in
+         app.setup.ts refuses with 410 while it is off. */
+    ];
     return {
       module: AppModule,
       global: true,
@@ -97,6 +115,7 @@ export class AppModule implements NestModule {
         AdminModule,
         UsersModule,
         VehiclesModule,
+        CatalogueModule,
         VdvModule,
         MediaModule,
         LicensesModule,
@@ -112,6 +131,7 @@ export class AppModule implements NestModule {
         AccountsModule,
         PushModule,
         SecurityModule.register(cfg),
+        ...featureModules,
       ],
     };
   }

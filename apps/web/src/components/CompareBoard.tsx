@@ -4,13 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { CatalogueItem } from '@/components/CarsBrowser';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
-import { vehiclePhoto } from '@/lib/vehicle-photos';
-import {
-  ASSET_VEHICLE_RENDERS,
-  isDisplayed,
-  NO_DISPLAY_STATE,
-  type DisplayState,
-} from '@/lib/image-display';
+import { ASSET_VEHICLE_RENDERS } from '@/lib/image-display';
 
 export type CompareKey =
   | 'year'
@@ -62,14 +56,11 @@ type Labels = {
   print: string;
   copied: string;
   best: string;
-  price: string;
-  priceUnavailable: string;
   garage: string;
   financed: string;
   actionNote: string;
   highlightHint: string;
   byMaker: string;
-  priceOnRequest: string;
   actions: string;
   sections: { identity: string; engine: string; dimensions: string };
   /* Field definitions travel as data, not as functions: this component runs in the
@@ -91,22 +82,20 @@ export function CompareBoard({
   locale,
   items,
   labels,
-  display = NO_DISPLAY_STATE,
+  rendersDisplayed = false,
 }: {
   locale: string;
   items: CatalogueItem[];
   labels: Labels;
-  /** The display state the page read from the database (order 027). */
-  display?: DisplayState;
+  /** Whether the record allows the studio renders (order 027). The page decides it
+   *  from the database and hands the board the decision, never the record. */
+  rendersDisplayed?: boolean;
 }) {
-  /* Open on the cars that carry a published price: the catalogue's own order
-     starts with rows that have none, and three "price unavailable" columns make
-     the page look empty before a visitor has done anything. */
-  const [picked, setPicked] = useState<string[]>(() => {
-    const priced = items.filter((i) => i.price && !i.price.muted);
-    const pool = priced.length >= 3 ? priced : items;
-    return pool.slice(0, 3).map((i) => i.id);
-  });
+  /* Open on the first cars in the catalogue order. It used to open on the cars
+     that carried a published amount, so three "unavailable" columns did not greet
+     the visitor; nothing is priced any more (order 060 WP56), and the catalogue
+     order is the order the rest of the site prints. */
+  const [picked, setPicked] = useState<string[]>(() => items.slice(0, 3).map((i) => i.id));
   const [onlyDiff, setOnlyDiff] = useState(false);
   const [copied, setCopied] = useState(false);
 
@@ -198,8 +187,8 @@ export function CompareBoard({
             <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
               <VehiclePhoto
                 assetId={ASSET_VEHICLE_RENDERS}
-                displayed={isDisplayed(display, ASSET_VEHICLE_RENDERS)}
-                photo={c.photo ?? vehiclePhoto(c, display)}
+                displayed={rendersDisplayed}
+                photo={c.photo}
                 alt={`${c.year} ${c.make} ${c.model}`}
                 make={c.make}
                 model={c.model}
@@ -242,15 +231,6 @@ export function CompareBoard({
                     ? `${labels.byMaker.replace('{make}', c.make)} ${c.year}`
                     : labels.byMaker.replace('{make}', c.make).replace(/,\s*$/, '')}
                 </bdi>
-              </p>
-              <p className="cmp-card-price">
-                <b>
-                  {c.price == null
-                    ? labels.priceUnavailable
-                    : c.price.muted
-                      ? labels.priceOnRequest
-                      : c.price.text}
-                </b>
               </p>
               <Link className="btn primary cmp-card-cta" href={`/${locale}/cars/${c.id}`}>
                 {labels.view}

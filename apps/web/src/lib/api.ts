@@ -1,3 +1,4 @@
+import { apiBase } from './api-base';
 export interface VehicleSummary {
   id: string;
   make: string;
@@ -11,14 +12,16 @@ export interface VehicleSummary {
   /** The trim name the record publishes. Null when the record names none. */
   trim: string | null;
   bodyStyle: string | null;
-  /** The market the specification is published for, e.g. "US" or "EU". */
-  market: string;
+  /** The model classification the record states (sedan, suv, luxury...), or null. */
+  segment?: string | null;
   contentLevel: number;
   verificationStatus: string;
   /* The figures the catalogue card prints. Nullable all the way down: the record
      either carries the figure or it does not, and the card draws nothing in its
      place rather than a zero. */
   displacementCc?: number | null;
+  /** The engine name the record states, or null when it names none. */
+  engineName?: string | null;
   fuelType?: string | null;
   cylinders?: number | null;
   powerHp?: number | null;
@@ -27,10 +30,11 @@ export interface VehicleSummary {
   transmissionType?: string | null;
   transmissionGears?: number | null;
   drivetrainName?: string | null;
-  priceAmount?: number | null;
-  priceCurrency?: string | null;
-  priceType?: string | null;
   acceleration0To100?: number | null;
+  /** Seats, doors and top speed as the record states them; null when it states none. */
+  seats?: number | null;
+  doors?: number | null;
+  topSpeedKmh?: number | null;
   /** The primary licensed image's storage key, or null when the car has none. */
   imageKey?: string | null;
   imageAlt?: string | null;
@@ -43,7 +47,7 @@ export interface VehicleDetail extends VehicleSummary {
   sources: { name: string; url: string | null; retrievedAt: string | null }[];
   media: unknown[];
 }
-const base = () => process.env.API_URL ?? 'http://localhost:4000';
+const base = apiBase;
 
 /** How long one server-side request to the API may take before it is abandoned.
  *  A request that never answers would otherwise hold the page open until the
@@ -101,25 +105,28 @@ export interface VehicleFilters {
   transmission?: string;
   /** Model year, exact. */
   year?: number;
-  /** Two-letter market code, e.g. "US" or "EU". */
-  market?: string;
-  /** Price band. Amounts are per market in their own currency, so the API reports the band as ignored. */
-  price?: string;
-  /** Currency the amount band is expressed in, so the band compares like with like. */
-  currency?: string;
-  priceMin?: number;
-  priceMax?: number;
   /** Page order: "make" (catalogue order) or one of the figure orders. */
   sort?: string;
   /** Page size, 1-100. */
   take?: number;
   skip?: number;
+  /** Body style, partial match, repeatable. The catalogue page's own filter. */
+  bodyLike?: string[];
+  /** Fuel type, exact, repeatable. */
+  fuelAny?: string[];
+  /** Transmission type, exact, repeatable. */
+  transmissionAny?: string[];
+  yearFrom?: number;
+  yearTo?: number;
+  minPower?: number;
+  category?: string;
+  /** Append a unique column to the catalogue order. The catalogue page always
+   *  sends it; nothing else does. */
+  stableOrder?: boolean;
 }
 export interface VehicleListResult {
   items: VehicleSummary[];
   total: number;
-  /** True when a price band was asked for and could not be applied. */
-  priceFilterIgnored?: boolean;
 }
 /** Every vehicle the API lists, paged at the endpoint's own limit of 100. The
  *  catalogue page prints all of them, so it asks for all of them instead of
@@ -134,7 +141,7 @@ export async function listAllVehicles(): Promise<VehicleListResult> {
     items.push(...next.items);
     total = next.total;
   }
-  return { items, total, priceFilterIgnored: first.priceFilterIgnored };
+  return { items, total };
 }
 
 export async function listVehicles(filters: VehicleFilters = {}): Promise<VehicleListResult> {
@@ -142,7 +149,16 @@ export async function listVehicles(filters: VehicleFilters = {}): Promise<Vehicl
   for (const [key, value] of Object.entries(filters)) {
     /* An unset filter is left out; a zero is a value the visitor asked for
        (priceMin=0, skip=0) and is sent. */
-    if (value === undefined || value === null || value === '') continue;
+    if (value === undefined || value === null || value === '' || value === false) continue;
+    /* A list becomes a repeated key, which is the only form the API reads for a
+       multi-value filter. A single value keeps the shape it always had. */
+    if (Array.isArray(value)) {
+      for (const item of value) {
+        if (item === undefined || item === null || item === '') continue;
+        params.append(key, String(item));
+      }
+      continue;
+    }
     params.set(key, String(value));
   }
   const qs = params.toString();
@@ -150,6 +166,23 @@ export async function listVehicles(filters: VehicleFilters = {}): Promise<Vehicl
   if (!r.ok) throw new Error(`API /vehicles ${r.status}`);
   return r.json();
 }
+/** The values the catalogue page's controls offer, as the API publishes them:
+ *  every list holds the stored text, unfolded and unmerged. */
+export interface CatalogueFacetsResponse {
+  makes: { slug: string; name: string }[];
+  models: { slug: string; name: string; makeSlug: string; makeName: string }[];
+  years: number[];
+  bodies: string[];
+  fuels: string[];
+  transmissions: string[];
+}
+
+export async function listCatalogueFacets(): Promise<CatalogueFacetsResponse> {
+  const r = await apiGet('/catalogue/facets', 60);
+  if (!r.ok) throw new Error(`API /catalogue/facets ${r.status}`);
+  return r.json();
+}
+
 export async function getVehicle(id: string): Promise<VehicleDetail | null> {
   const r = await apiGet(`/vehicles/${id}`, 60);
   if (r.status === 404 || r.status === 400) return null;
@@ -197,4 +230,80 @@ export interface BuildComparison {
   buildB: string;
   rows: BuildComparisonRow[];
   changedCount: number;
+}
+
+/* ---------------------------------------------------------------------------
+ * Parts (read-only). The API carries the publication gate; this layer only asks
+ * and never decides what is visible. A part the API does not return is a part
+ * this application does not know exists.
+ * ------------------------------------------------------------------------- */
+
+export interface PartSummary {
+  id: string;
+  sku: string;
+  name: string;
+  slug: string;
+  brandName: string;
+  brandSlug: string;
+  categoryName: string;
+  categoryCode: string;
+  verificationStatus: string;
+  sourceName: string | null;
+  hasImage: boolean;
+}
+
+export interface PartDetail extends PartSummary {
+  description: string | null;
+}
+
+export interface PartListResult {
+  items: PartSummary[];
+  total: number;
+  take: number;
+  skip: number;
+}
+
+export interface PartFilterOption {
+  slug: string;
+  name: string;
+  parts: number;
+}
+
+export interface PartCategoryOption {
+  code: string;
+  name: string;
+  parts: number;
+}
+
+export async function listParts(
+  filters: { brand?: string; category?: string; take?: number; skip?: number } = {},
+): Promise<PartListResult> {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(filters)) {
+    if (value === undefined || value === null || value === '') continue;
+    params.set(key, String(value));
+  }
+  const qs = params.toString();
+  const r = await apiGet(`/parts${qs ? `?${qs}` : ''}`, 60);
+  if (!r.ok) throw new Error(`API /parts ${r.status}`);
+  return r.json();
+}
+
+export async function getPart(slug: string): Promise<PartDetail | null> {
+  const r = await apiGet(`/parts/${encodeURIComponent(slug)}`, 60);
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`API /parts/${slug} ${r.status}`);
+  return r.json();
+}
+
+export async function listPartBrands(): Promise<PartFilterOption[]> {
+  const r = await apiGet('/part-brands', 60);
+  if (!r.ok) throw new Error(`API /part-brands ${r.status}`);
+  return r.json();
+}
+
+export async function listPartCategories(): Promise<PartCategoryOption[]> {
+  const r = await apiGet('/part-categories', 60);
+  if (!r.ok) throw new Error(`API /part-categories ${r.status}`);
+  return r.json();
 }

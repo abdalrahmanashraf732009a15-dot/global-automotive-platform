@@ -489,8 +489,11 @@ export async function seed(
       );
       const pyId = (
         await one(
-          `INSERT INTO production_years (generation_id, market_id, model_year, notes) VALUES ($1,$2,$3,$4) RETURNING id`,
-          [genId, marketId, v.modelYear, `Generation code note: ${v.generation.codeNote}`],
+          /* model_id is stated by the row itself since 0053: a production year may stand
+             without a generation, and the catalogue reads the model from this column when
+             there is none. The seed always has one, so it states it. */
+          `INSERT INTO production_years (generation_id, model_id, market_id, model_year, notes) VALUES ($1,$2,$3,$4,$5) RETURNING id`,
+          [genId, modelId, marketId, v.modelYear, `Generation code note: ${v.generation.codeNote}`],
         )
       ).id;
       const trimId = (

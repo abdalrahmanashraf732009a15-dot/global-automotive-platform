@@ -7,6 +7,8 @@ import type { ColumnType } from 'kysely';
 
 export type AccountStatus = 'active' | 'deleted' | 'pending' | 'suspended';
 
+export type AirConditioningType = 'automatic' | 'dual_zone' | 'manual';
+
 export type ArticleType = 'article' | 'guide' | 'news' | 'technical';
 
 export type AssetKind = 'body' | 'environment' | 'interior' | 'part' | 'texture_pack' | 'wheel';
@@ -15,6 +17,8 @@ export type Generated<T> =
   T extends ColumnType<infer S, infer I, infer U>
     ? ColumnType<S, I | undefined, U>
     : ColumnType<T, T | undefined, T>;
+
+export type HeadlightType = 'halogen' | 'laser' | 'led' | 'matrix_led' | 'xenon';
 
 export type ImageView = 'detail' | 'exterior' | 'interior';
 
@@ -66,6 +70,10 @@ export interface AssetLicenses {
   created_at: Generated<Timestamp>;
   evidence_media_asset_id: string | null;
   id: Generated<string>;
+  /**
+   * Order 068: which allow-list this licence is judged by. 2d refuses CC-BY-SA (order 018); 3d allows it, because the platform publishes the credit and the licence beside the model. Default 2d keeps every pre-068 row on the verdict it already had.
+   */
+  license_scope: Generated<string>;
   license_type: string;
   modification_allowed: boolean | null;
   notes: string | null;
@@ -444,9 +452,16 @@ export interface Engines {
   created_at: Generated<Timestamp>;
   cylinders: number | null;
   displacement_cc: number | null;
-  engine_code: string;
+  /**
+   * The code the manufacturer publishes for this engine, verbatim. NULL when the record states none: never an empty string, never a generated value, never a placeholder (0051).
+   */
+  engine_code: string | null;
   fuel_type: string | null;
   id: Generated<string>;
+  /**
+   * The importing catalogue's own stable identity for this row (e.g. cars-pass:<slug>-<16 hex>), derived from the source system and the source record's make, model and engine name. Not an OEM code and never displayed. NULL on rows no importer wrote (0051).
+   */
+  import_key: string | null;
   layout: string | null;
   manufacturer_id: string | null;
   name: string | null;
@@ -492,7 +507,19 @@ export interface Generations {
   id: Generated<string>;
   model_id: string;
   name: string | null;
+  /**
+   * The day the page in source_url was read. NULL means no source was recorded for this generation.
+   */
+  retrieved_at: Timestamp | null;
   sort_order: Generated<number | null>;
+  /**
+   * The data_sources row behind source_url, when the source is registered there.
+   */
+  source_id: string | null;
+  /**
+   * Where the production years of this generation were read from.
+   */
+  source_url: string | null;
   /**
    * First model year of the generation, when the record states one. NULL means it does not.
    */
@@ -724,10 +751,18 @@ export interface ProductImages {
 
 export interface ProductionYears {
   created_at: Generated<Timestamp>;
-  generation_id: string;
+  generation_id: string | null;
+  /**
+   * sourced: the row points at a generation the source stated. missing: the source stated none and the row is imported without one.
+   */
+  generation_status: Generated<string>;
   id: Generated<string>;
   is_facelift: Generated<boolean>;
   market_id: string;
+  /**
+   * The model this production year belongs to, stated by the row itself so a row with no generation still has one.
+   */
+  model_id: string;
   /**
    * The model year the record publishes. NULL means the record states none; the car is still catalogue-eligible.
    */
@@ -851,6 +886,10 @@ export interface ServiceCenters {
   address: string | null;
   brand_id: string | null;
   city: string | null;
+  /**
+   * The city as an Arabic-language page prints it (WP45b). NULL when the page a row was read from publishes the city in another language only: a translation is not a reading.
+   */
+  city_ar: string | null;
   created_at: Generated<Timestamp>;
   id: Generated<string>;
   is_placeholder: Generated<boolean>;
@@ -1059,15 +1098,141 @@ export interface Vehicle3dModels {
 
 export interface VehicleConfigurations {
   /**
+   * Anti-lock braking: true when the source states it is fitted, false when the source states it is not, NULL when the source does not state it (0050).
+   */
+  abs: boolean | null;
+  /**
    * Seconds, 0-100 km/h, as the source record states it. NULL means the record states none.
    */
   acceleration_0_100_s: Numeric | null;
+  /**
+   * Adaptive cruise control, same true/false/NULL rule as abs (0050).
+   */
+  adaptive_cruise_control: boolean | null;
+  /**
+   * Air conditioning: dual_zone when the source says dual zone, including when it says automatic dual zone; automatic when the source says only automatic; manual when it says manual; NULL when the source says nothing. The precedence is part of the contract, not a guess (0050).
+   */
+  air_conditioning_type: AirConditioningType | null;
+  /**
+   * Number of airbags the source states. NULL when it states none; 0 only when a source states zero (0050).
+   */
+  airbag_count: number | null;
+  /**
+   * Airbag positions as a list of codes. NULL when the source states none. The vocabulary is not fixed yet, and an array cannot carry a source or a date per position; a source that names positions in prose leaves it NULL rather than guessing codes (0050).
+   */
+  airbag_positions: string[] | null;
+  /**
+   * Android Auto, same true/false/NULL rule as abs. Wired versus wireless is not recorded here (0050).
+   */
+  android_auto: boolean | null;
+  /**
+   * Apple CarPlay, same true/false/NULL rule as abs. Wired versus wireless is not recorded here (0050).
+   */
+  apple_carplay: boolean | null;
+  /**
+   * Battery capacity in kWh as the source states it. The source must say whether it is gross or usable before a value is written; the column does not distinguish them (0050).
+   */
+  battery_capacity_kwh: Numeric | null;
+  /**
+   * Blind spot monitoring, same true/false/NULL rule as abs (0050).
+   */
+  blind_spot_monitoring: boolean | null;
+  /**
+   * Surround-view camera. true only when the source states a 360 or surround view. A source that mentions only a reversing camera has said nothing about 360: that is NULL, not false. false only when the source explicitly states there is no 360 view (0050).
+   */
+  camera_360: boolean | null;
+  /**
+   * AC charge time in hours as the source states it, with the power and the state of charge it was measured from recorded in the source. NULL when the source states none (0050).
+   */
+  charge_time_ac_hours: Numeric | null;
+  /**
+   * DC charge time in minutes as the source states it, 10-80 percent or whatever the source names, recorded with it. NULL when the source states none (0050).
+   */
+  charge_time_dc_minutes: number | null;
+  /**
+   * Litres per 100 km, city cycle, as the source states it. NULL when the source states none or states a different cycle; never converted from another cycle (0050).
+   */
+  consumption_city_l_per_100km: Numeric | null;
+  /**
+   * Litres per 100 km, combined cycle, as the source states it. NULL when the source states none; a published range is not averaged into this column without a recorded rule (0050).
+   */
+  consumption_combined_l_per_100km: Numeric | null;
+  /**
+   * Litres per 100 km, highway or extra-urban cycle, as the source states it. NULL when the source states none (0050).
+   */
+  consumption_highway_l_per_100km: Numeric | null;
   content_level: Generated<number>;
   created_at: Generated<Timestamp>;
-  drivetrain_id: string;
-  engine_configuration_id: string;
+  /**
+   * Daytime running lights, same true/false/NULL rule as abs (0050).
+   */
+  daytime_running_lights: boolean | null;
+  /**
+   * Doors the record states. NULL means the record states none (0041).
+   */
+  doors: number | null;
+  /**
+   * NULL when the record states no drivetrain. Never a fabricated "unknown" row (0047).
+   */
+  drivetrain_id: string | null;
+  /**
+   * Electronic brake distribution, same true/false/NULL rule as abs (0050).
+   */
+  ebd: boolean | null;
+  /**
+   * Electric range in km as the source states it. The test cycle (WLTP, CLTC, EPA) belongs in the source record, not in this number (0050).
+   */
+  electric_range_km: number | null;
+  /**
+   * NULL when the record states no engine at all. Never a fabricated "unknown" row (0047).
+   */
+  engine_configuration_id: string | null;
+  /**
+   * Electronic stability programme / control, same true/false/NULL rule as abs (0050).
+   */
+  esp_esc: boolean | null;
+  /**
+   * Front brakes as the source words it. Free text until a brake set is agreed; the proposed disc/drum split loses "ventilated", which is why no enum is created here (0050).
+   */
+  front_brake_type: string | null;
+  /**
+   * Front suspension as the source words it. Free text: the vocabulary is not fixed and no enum is invented (0050).
+   */
+  front_suspension_type: string | null;
+  /**
+   * Headlight type from the reviewer's set, in this order: halogen, xenon, led, matrix_led, laser. The value comes from the source and the actual configuration; it is never inferred from the trim family (0050).
+   */
+  headlight_type: HeadlightType | null;
   id: Generated<string>;
+  /**
+   * Infotainment screen diagonal in inches. A single screen only; several screens or a range leave it NULL (0050).
+   */
+  infotainment_screen_inches: Numeric | null;
+  /**
+   * Driver instrument screen diagonal in inches. A single screen only; a source that lists a range leaves it NULL (0050).
+   */
+  instrument_screen_inches: Numeric | null;
   is_default: Generated<boolean>;
+  /**
+   * ISOFIX child-seat anchors, same true/false/NULL rule as abs (0050).
+   */
+  isofix: boolean | null;
+  /**
+   * Lane departure warning, same true/false/NULL rule as abs. A lane-keep assist that the source describes only as assist is not this field (0050).
+   */
+  lane_departure_warning: boolean | null;
+  /**
+   * Octane rating in RON: 91, 92, 95, 98 or 100, as the source states it. There is no assumed equivalence between scales: a RON figure is quoted, and an AKI figure is not treated as RON. One approximate table is defined, for exactly these three explicit AKI inputs and no others: 87 AKI -> 91 RON, 91 AKI -> 95 RON, 93 AKI -> 98 RON. It is a mapping chosen for this purpose, not a physical equivalence and not something the source said, and it is not extended: any other known AKI input may be converted only with an individually documented conversion. Everything else is NULL with the reason recorded, including any input whose conversion would fall outside the check; nothing is rounded to fit. The column holds the RON figure only; the raw number the source printed, its scale (RON or AKI) and whether the value was converted are per-value provenance and have nowhere to go yet (F1). Populated only for a documented petrol octane, which includes hybrid and plug-in hybrid when their petrol requirement is stated explicitly, and never for diesel or electric. NULL never means "assume 95" (0050).
+   */
+  octane_rating: number | null;
+  /**
+   * Parking sensors fitted, same true/false/NULL rule as abs. Which end they are on is not recorded here (0050).
+   */
+  parking_sensors: boolean | null;
+  /**
+   * Electrically adjustable seats, same true/false/NULL rule as abs. Which seats are powered is not recorded here (0050).
+   */
+  power_seats: boolean | null;
   /**
    * The figure the source record states, in price_currency. NULL means the record states none.
    */
@@ -1077,13 +1242,72 @@ export interface VehicleConfigurations {
    * starting_price | list_price | price_on_request. NULL means the record does not classify a price.
    */
   price_type: string | null;
+  /**
+   * Rear air-conditioning vents, same true/false/NULL rule as abs (0050).
+   */
+  rear_ac_vents: boolean | null;
+  /**
+   * Rear brakes as the source words it. Free text, same rule as the front (0050).
+   */
+  rear_brake_type: string | null;
+  /**
+   * Rear suspension as the source words it. Free text, same rule as the front (0050).
+   */
+  rear_suspension_type: string | null;
+  /**
+   * Seats the record states. NULL means the record states none, never "five by default" (0041).
+   */
+  seats: number | null;
   source_id: string | null;
-  transmission_id: string;
+  /**
+   * The record id inside that catalogue, unique per source_system. NULL when unknown; never invented (0045, import fix §7).
+   */
+  source_record_id: string | null;
+  /**
+   * Which catalogue wrote this row (e.g. cars-pass). NULL means no source record: hand-written or imported before 0045 (0045, import fix §7).
+   */
+  source_system: string | null;
+  /**
+   * Number of speakers the source states. NULL when it states none; the audio system's brand is not recorded here (0050).
+   */
+  speaker_count: number | null;
+  /**
+   * Traction control, same true/false/NULL rule as abs (0050).
+   */
+  tcs: boolean | null;
+  /**
+   * Top speed in km/h as the source states it. NULL means the record states none (0041).
+   */
+  top_speed_kmh: number | null;
+  /**
+   * NULL when the record states no transmission. Never a fabricated "unknown" row (0047).
+   */
+  transmission_id: string | null;
   trim_id: string;
+  /**
+   * Front tyre size as printed, e.g. 225/45 R17 91W. Free text: the format varies and a size range is not a size, so a source that lists several leaves this NULL (0050).
+   */
+  tyre_size_front: string | null;
+  /**
+   * Rear tyre size as printed. Free text, same rule as the front (0050).
+   */
+  tyre_size_rear: string | null;
   updated_at: Generated<Timestamp>;
+  /**
+   * Upholstery as the source words it. Free text: leather, leatherette and synthetic leather are not collapsed into one value (0050).
+   */
+  upholstery_material: string | null;
   verification_status: Generated<VerificationStatus>;
   verified_at: Timestamp | null;
   verified_by: string | null;
+  /**
+   * Wheel material as the source words it, e.g. steel or alloy. Free text: forged and diamond-cut are marketing terms and no set is invented (0050).
+   */
+  wheel_material: string | null;
+  /**
+   * Wheel diameter in inches. A single stated size only; a source that offers a range or several sizes leaves this NULL (0050).
+   */
+  wheel_size_inches: Numeric | null;
 }
 
 export interface VehicleCustomizationSlots {

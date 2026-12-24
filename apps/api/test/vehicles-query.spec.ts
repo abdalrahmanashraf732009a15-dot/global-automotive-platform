@@ -1,7 +1,7 @@
 import { INestApplication } from '@nestjs/common';
 import { Pool } from 'pg';
 import request from 'supertest';
-import { createApp, pool } from './helpers';
+import { createApp, pool, v1 } from './helpers';
 
 /**
  * The list contract itself: which query parameters narrow the catalogue, how paging
@@ -22,7 +22,7 @@ describe('GET /vehicles query contract', () => {
     await app.close();
   });
 
-  const get = (query = '') => request(app.getHttpServer()).get(`/vehicles${query}`);
+  const get = (query = '') => request(app.getHttpServer()).get(v1(`/vehicles${query}`));
 
   it('q matches the make, the model and the trim name, not just one of them', async () => {
     const byMake = (await get('?q=honda').expect(200)).body;
@@ -39,26 +39,40 @@ describe('GET /vehicles query contract', () => {
     expect(byTrim.items[0].model).toBe('Civic Type R');
   });
 
-  it('body narrows by body style and market takes the uppercase ISO code only', async () => {
+  it('body narrows by body style, and a market in the query is answered rather than applied', async () => {
     const coupe = (await get('?body=coupe').expect(200)).body;
     expect(coupe.total).toBe(2);
     expect(coupe.items.map((i: { model: string }) => i.model).sort()).toEqual(['GR86', 'Mustang']);
 
-    const eu = (await get('?market=EU').expect(200)).body;
-    expect(eu.total).toBe(1);
-    expect(eu.items[0].make).toBe('Ford');
+    /* Order 060 WP55: the catalogue has one market, so this route has no market
+       dimension. A link that still names one is answered with the same catalogue
+       whatever it says, and the parameter's shape is still checked so a malformed
+       one is refused instead of silently ignored. */
+    const all = (await get('?take=100').expect(200)).body;
+    for (const market of ['EG', 'SA', 'AE', 'US', 'EU']) {
+      const same = (await get(`?market=${market}&take=100`).expect(200)).body;
+      expect(same.total).toBe(all.total);
+      expect(same.items.map((i: { id: string }) => i.id)).toEqual(
+        all.items.map((i: { id: string }) => i.id),
+      );
+    }
 
     const lowercase = await get('?market=eu').expect(400);
     expect(lowercase.body.code).toBe('VALIDATION_FAILED');
   });
 
-  it('a price band is accepted and says it was not applied instead of returning nothing', async () => {
-    const banded = (await get('?price=under-50').expect(200)).body;
-    expect(banded.total).toBe(5);
-    expect(banded.priceFilterIgnored).toBe(true);
-
-    const plain = (await get().expect(200)).body;
-    expect(plain.priceFilterIgnored).toBe(false);
+  it('a price band is accepted and ignored, and no response carries an amount', async () => {
+    const all = (await get('?take=100').expect(200)).body;
+    const banded = (await get('?price=under-50&take=100').expect(200)).body;
+    expect(banded.total).toBe(all.total);
+    /* The field that used to report an unapplied band is gone with the band
+       itself (order 060 WP56). */
+    expect(banded).not.toHaveProperty('priceFilterIgnored');
+    for (const item of banded.items) {
+      expect(item).not.toHaveProperty('priceAmount');
+      expect(item).not.toHaveProperty('priceCurrency');
+      expect(item).not.toHaveProperty('priceType');
+    }
   });
 
   it('take/skip page the one ordering with no gap and no repeat, and an empty page keeps the total', async () => {
@@ -91,7 +105,9 @@ describe('GET /vehicles query contract', () => {
         ORDER BY vc.id LIMIT 1`,
     );
     expect(empty.rows).toHaveLength(1);
-    const res = await request(app.getHttpServer()).get(`/vehicles/${empty.rows[0].id}`).expect(200);
+    const res = await request(app.getHttpServer())
+      .get(v1(`/vehicles/${empty.rows[0].id}`))
+      .expect(200);
     expect(res.body.imageKey).toBeNull();
     expect(res.body.imageAlt).toBeNull();
     expect(res.body.imageIllustrative).toBe(false);
@@ -111,6 +127,104 @@ describe('GET /vehicles query contract', () => {
     // A name is not a slug: the route refuses it instead of guessing which car
     // "Civic" meant, the same way it refuses "Honda" for make.
     await get('?model=Civic').expect(400);
+  });
+
+  /* 0046: a model slug is unique inside its brand, so `?model=` alone can no longer
+     mean one car. The fixture is this test's own — two brands, one model name — and it
+     is deleted again, because the seeded catalogue is shared by every spec here. */
+  it('model alone returns both brands, and make narrows it to one', async () => {
+    const client = await db.connect();
+    const created = {
+      configs: [] as string[],
+      trims: [] as string[],
+      years: [] as string[],
+      generations: [] as string[],
+      models: [] as string[],
+      brands: [] as string[],
+      engines: [] as string[],
+      engineConfigs: [] as string[],
+    };
+    let manufacturerId = '';
+    try {
+      const one = async (sql: string, params: unknown[] = []) =>
+        (await client.query<{ id: string }>(sql, params)).rows[0].id;
+      manufacturerId = await one(
+        `INSERT INTO manufacturers (name, slug) VALUES ('Duster Fixture', 'duster-fixture') RETURNING id`,
+      );
+      const market = await one(`SELECT id FROM markets LIMIT 1`);
+      for (const brandName of ['Renault', 'Dacia']) {
+        const brandId = await one(
+          `INSERT INTO brands (manufacturer_id, name, slug) VALUES ($1, $2, $3) RETURNING id`,
+          [manufacturerId, brandName, `${brandName.toLowerCase()}-duster`],
+        );
+        created.brands.push(brandId);
+        const modelId = await one(
+          `INSERT INTO vehicle_models (brand_id, name, slug) VALUES ($1, 'Duster', 'duster') RETURNING id`,
+          [brandId],
+        );
+        created.models.push(modelId);
+        const genId = await one(
+          `INSERT INTO generations (model_id, code, start_year) VALUES ($1, 'D1', 2024) RETURNING id`,
+          [modelId],
+        );
+        created.generations.push(genId);
+        const yearId = await one(
+          /* 0053: a production year states its own model, so a row can stand without a
+             generation. The fixture always has one; it states it too. */
+          `INSERT INTO production_years (generation_id, model_id, market_id, model_year) VALUES ($1, $2, $3, 2024) RETURNING id`,
+          [genId, modelId, market],
+        );
+        created.years.push(yearId);
+        const trimId = await one(
+          `INSERT INTO trims (production_year_id, name) VALUES ($1, '1.0 TCe') RETURNING id`,
+          [yearId],
+        );
+        created.trims.push(trimId);
+        const engineId = await one(`INSERT INTO engines (engine_code) VALUES ($1) RETURNING id`, [
+          `DUSTER-${brandName.slice(0, 3).toUpperCase()}`,
+        ]);
+        created.engines.push(engineId);
+        const engineConfigId = await one(
+          `INSERT INTO engine_configurations (engine_id) VALUES ($1) RETURNING id`,
+          [engineId],
+        );
+        created.engineConfigs.push(engineConfigId);
+        /* The row borrows the transmission, drivetrain, content level and verification
+           status of an existing car, so it is as visible as the seeded catalogue. */
+        const configId = await one(
+          `INSERT INTO vehicle_configurations
+             (trim_id, engine_configuration_id, transmission_id, drivetrain_id, content_level, verification_status)
+           SELECT $1, $2, vc.transmission_id, vc.drivetrain_id, vc.content_level, vc.verification_status
+             FROM vehicle_configurations vc LIMIT 1
+           RETURNING id`,
+          [trimId, engineConfigId],
+        );
+        created.configs.push(configId);
+      }
+
+      const both = (await get('?model=duster&take=100').expect(200)).body;
+      expect(both.total).toBe(2);
+      expect(both.items.map((i: { make: string }) => i.make).sort()).toEqual(['Dacia', 'Renault']);
+
+      const narrowed = (await get('?make=dacia-duster&model=duster&take=100').expect(200)).body;
+      expect(narrowed.total).toBe(1);
+      expect(narrowed.items[0].make).toBe('Dacia');
+    } finally {
+      const del = async (sql: string, params: unknown[]) => client.query(sql, params);
+      for (const id of created.configs)
+        await del('DELETE FROM vehicle_configurations WHERE id = $1', [id]);
+      for (const id of created.trims) await del('DELETE FROM trims WHERE id = $1', [id]);
+      for (const id of created.years) await del('DELETE FROM production_years WHERE id = $1', [id]);
+      for (const id of created.generations)
+        await del('DELETE FROM generations WHERE id = $1', [id]);
+      for (const id of created.models) await del('DELETE FROM vehicle_models WHERE id = $1', [id]);
+      for (const id of created.brands) await del('DELETE FROM brands WHERE id = $1', [id]);
+      for (const id of created.engineConfigs)
+        await del('DELETE FROM engine_configurations WHERE id = $1', [id]);
+      for (const id of created.engines) await del('DELETE FROM engines WHERE id = $1', [id]);
+      if (manufacturerId) await del('DELETE FROM manufacturers WHERE id = $1', [manufacturerId]);
+      client.release();
+    }
   });
 
   it('fuel and transmission narrow on the value the record carries, in any case', async () => {
@@ -137,18 +251,21 @@ describe('GET /vehicles query contract', () => {
     expect(none.items).toEqual([]);
   });
 
-  it('a price band narrows inside one currency, and a record that states no price answers neither end', async () => {
-    // A band without a currency is refused, not guessed: 40,000 EGP and 40,000 EUR
-    // are not the same number, so the route will not compare them.
-    const noCurrency = await get('?priceMin=1').expect(400);
-    expect(noCurrency.body.code).toBe('VALIDATION_FAILED');
-    await get('?priceMax=100000000').expect(400);
+  it('a price band and a currency are accepted and ignored, even on a record that states a price', async () => {
+    const all = (await get('?take=100').expect(200)).body;
+    /* Order 060 WP56: nothing is priced, so a band narrows nothing. The parameters
+       stay accepted so an old link answers instead of failing, and their shapes are
+       still checked. */
+    expect((await get('?priceMin=1&currency=EGP&take=100').expect(200)).body.total).toBe(all.total);
+    expect((await get('?priceMax=100000000&currency=EGP&take=100').expect(200)).body.total).toBe(
+      all.total,
+    );
+    expect((await get('?priceMin=400000&take=100').expect(200)).body.total).toBe(all.total);
+    expect((await get('?currency=egp').expect(400)).body.code).toBe('VALIDATION_FAILED');
 
-    // With its currency, a floor matches nothing in this seed: it carries no price
-    // at all, and an unstated price is not a free car.
-    expect((await get('?priceMin=1&currency=EGP').expect(200)).body.total).toBe(0);
-    expect((await get('?priceMax=100000000&currency=EGP').expect(200)).body.total).toBe(0);
-
+    /* A row that does carry an amount in the database is still not published: the
+       amount stays for the later commercial phase (order 060 WP56.4), and this route
+       neither narrows by it nor answers with it. */
     const civic = await db.query<{ id: string }>(
       `SELECT vc.id FROM vehicle_configurations vc
          JOIN trims t ON t.id = vc.trim_id
@@ -166,16 +283,20 @@ describe('GET /vehicles query contract', () => {
       [id],
     );
     try {
-      expect((await get('?priceMin=400000&currency=EGP').expect(200)).body.total).toBe(1);
-      expect((await get('?priceMax=900000&currency=EGP').expect(200)).body.total).toBe(1);
-      expect((await get('?priceMax=400000&currency=EGP').expect(200)).body.total).toBe(0);
-      // The band is a band inside the currency it names: the same figures in another
-      // money match nothing here.
-      expect((await get('?priceMin=400000').expect(400)).body.code).toBe('VALIDATION_FAILED');
-      // The same band in another currency is not the same money, so it matches
-      // nothing rather than comparing 500,000 EGP to a SAR figure.
-      expect((await get('?priceMin=400000&currency=SAR').expect(200)).body.total).toBe(0);
-      expect((await get('?currency=egp').expect(400)).body.code).toBe('VALIDATION_FAILED');
+      const priced = (await get('?priceMin=400000&currency=EGP&take=100').expect(200)).body;
+      expect(priced.total).toBe(all.total);
+      const civicRow = priced.items.find((i: { id: string }) => i.id === id);
+      expect(civicRow).toBeDefined();
+      expect(civicRow).not.toHaveProperty('priceAmount');
+      expect(civicRow).not.toHaveProperty('priceCurrency');
+      expect(civicRow).not.toHaveProperty('priceType');
+
+      const one = await request(app.getHttpServer())
+        .get(v1(`/vehicles/${id}`))
+        .expect(200);
+      expect(one.body).not.toHaveProperty('priceAmount');
+      expect(one.body).not.toHaveProperty('priceCurrency');
+      expect(one.body).not.toHaveProperty('priceType');
     } finally {
       await db.query(
         `UPDATE vehicle_configurations

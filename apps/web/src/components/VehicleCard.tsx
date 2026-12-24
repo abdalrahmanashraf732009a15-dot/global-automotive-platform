@@ -3,8 +3,9 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
-import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
+import { ASSET_CARS } from '@/lib/image-display';
 import type { CatalogueItem } from '@/lib/catalogue-item';
+import { resolveSpecLabel, specLabel } from '@/lib/spec-labels';
 
 /**
  * One car in a grid, as the catalogue draws it.
@@ -17,22 +18,31 @@ import type { CatalogueItem } from '@/lib/catalogue-item';
 export function VehicleCard({
   locale,
   item: v,
-  display,
+  displayed,
 }: {
   locale: string;
   item: CatalogueItem;
-  /** The display state the page read from the database (order 027): the card
-   *  hands the slot its decision instead of showing whatever file it was given. */
-  display: DisplayState;
+  /** Whether the record allows the catalogue's pictures (order 027): the page
+   *  hands the card its decision instead of the record it was decided from. */
+  displayed: boolean;
 }) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
+  /* The card prints the site's word for the body style, not the record's own value
+     (import fix §4); a Latin acronym is isolated so an Arabic paragraph keeps it
+     left-to-right. */
+  /* The label is a message key (or fixed text for SUV or for a value nobody approved); the
+     card resolves it with the `ui` translator it already holds, so the label module imports
+     no catalogue. */
+  const body = resolveSpecLabel(specLabel('body', v.bodyStyle, locale === 'ar' ? 'ar' : 'en'), ui);
+  const bodyText = body?.text ?? null;
+  const bodyLtr = body?.ltr === true;
   return (
     <li className="vehcard">
       <Link className="card vehcard-media" href={`/${locale}/cars/${v.id}`}>
         <VehiclePhoto
           assetId={ASSET_CARS}
-          displayed={isDisplayed(display, ASSET_CARS)}
+          displayed={displayed}
           photo={v.photo ?? null}
           alt={[v.year, v.make, v.model].filter(Boolean).join(' ')}
           make={v.make}
@@ -41,7 +51,7 @@ export function VehicleCard({
         />
       </Link>
       {v.illustrative ? <p className="vc-illustrative">{ui('illustrative')}</p> : null}
-      {v.bodyStyle ? (
+      {bodyText ? (
         <p className="vc-strip">
           <svg
             className="vc-strip-icon"
@@ -60,7 +70,7 @@ export function VehicleCard({
               strokeLinejoin="round"
             />
           </svg>
-          <span>{v.bodyStyle}</span>
+          <span>{bodyLtr ? `\u2066${bodyText}\u2069` : bodyText}</span>
         </p>
       ) : null}
       <div className="vehcard-body">
@@ -98,17 +108,6 @@ export function VehicleCard({
           </li>
         </ul>
         <div className="vc-buy">
-          <p className={v.price?.muted ? 'vc-price is-muted' : 'vc-price'}>
-            {v.price == null ? (
-              ui('priceUnavailable')
-            ) : v.price.muted ? (
-              ui('priceOnRequest')
-            ) : (
-              /* An amount with its own currency code: one LTR run, so Arabic does
-                 not print "EUR 32,650". */
-              <bdi dir="ltr">{v.price.text}</bdi>
-            )}
-          </p>
           <Link className="btn primary vc-cta" href={`/${locale}/cars/${v.id}`}>
             {ui('viewDetails')}
           </Link>

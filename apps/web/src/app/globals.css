@@ -2694,6 +2694,19 @@ svg {
   color: var(--gap-fg-dim);
   max-width: 68ch;
 }
+/* The services page's one direction to the workshop directory. The global anchor
+   reset strips colour and underline, so this link states both itself: accent ink
+   with an underline that stays on hover while the ink deepens. Focus is the global
+   :focus-visible outline, so its Tab ring matches every other control on the page. */
+.services-workshops-link {
+  color: var(--gap-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.services-workshops-link:hover {
+  color: var(--gap-accent);
+  text-decoration-thickness: 2px;
+}
 .prose section {
   padding-top: var(--gap-space-5);
   border-top: 1px solid var(--gap-line);
@@ -6850,7 +6863,6 @@ body:has(.marketgrid) .sec {
   font-size: clamp(26px, 2.4vw, 34px);
 }
 .car-year {
-  margin-inline-start: 8px;
   color: var(--gap-fg-dim);
   font-weight: 600;
 }
@@ -8550,4 +8562,78 @@ body:has(.car-provenance) .site-foot {
 .studio-build-stage .studio-viewer .studio-stage {
   inline-size: 100%;
   block-size: clamp(320px, 52vh, 560px);
+}
+
+/* The credit beside the model (order 068 §6, 18 Dec 2026).
+   This is a licence obligation, not a caption: it sits directly under the model, at body
+   size rather than fine print, at a contrast that passes WCAG AA on the page background,
+   and the licence itself is a link to its text. A collapsed credits list at the foot of
+   the page is not enough on its own, so this line is not optional chrome. */
+.studio-model-credit {
+  margin: 8px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  /* Inherited on purpose: the studio's dark theme sets the container's colour to its inverse
+     foreground, so a fixed token here would be dark ink on the dark surface. Inheriting keeps
+     the credit at the same contrast as the page's own body text in both themes. */
+  color: inherit;
+  text-align: start;
+}
+
+.studio-model-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.studio-model-credit a:hover {
+  color: var(--gap-accent);
+}
+
+/* ---- Parts catalogue: the verification badge ----
+   Publication and verification are two different things, and the page says so in
+   its own words. The badge is neutral on purpose: an unverified row is not an
+   error and not a warning, it is a state, so it carries no red and no amber.
+   `dir="auto"` on the description keeps an English sentence from being flipped
+   inside an Arabic page, which put the full stop at the wrong end of the line. */
+.parts-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 4px 12px;
+  border: 1px solid var(--gap-line-strong);
+  border-radius: var(--gap-radius-pill);
+  background: var(--gap-surface);
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-sm);
+  font-weight: 600;
+}
+.parts-status::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gap-line-strong);
+}
+.parts-description[dir='ltr'],
+.parts-source[dir='ltr'] {
+  text-align: left;
+}
+
+/* The source's own English sentence, shown as a quotation with its heading above
+   it, so a reader can tell the catalogue's words from this page's words. */
+.parts-quote {
+  margin: 24px 0 0;
+  padding-inline-start: 16px;
+  border-inline-start: 2px solid var(--gap-line-strong);
+}
+
+.parts-quote figcaption {
+  font-size: 0.875rem;
+  margin-bottom: 6px;
+}
+
+.parts-quote blockquote {
+  margin: 0;
 }

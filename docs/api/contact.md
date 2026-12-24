@@ -10,15 +10,18 @@ pull request that carries it, as order 016 requires.
 
 ## Endpoints
 
-| Method | Path                | Roles | Purpose                                         |
-| ------ | ------------------- | ----- | ----------------------------------------------- |
-| POST   | /contact            | —     | Submit a message from the public form           |
-| GET    | /contact/:id        | admin | Read one message back                           |
-| PATCH  | /contact/:id/status | admin | Pick a message up, close it, or reopen it       |
-| POST   | /accounts           | admin | Create an account identity (email and/or phone) |
-| GET    | /accounts/:id       | admin | Read one account back                           |
+| Method | Path                       | Roles | Purpose                                         |
+| ------ | -------------------------- | ----- | ----------------------------------------------- |
+| POST   | /api/v1/contact            | —     | Submit a message from the public form           |
+| GET    | /api/v1/contact/:id        | admin | Read one message back                           |
+| PATCH  | /api/v1/contact/:id/status | admin | Pick a message up, close it, or reopen it       |
+| POST   | /api/v1/accounts           | admin | Create an account identity (email and/or phone) |
+| GET    | /api/v1/accounts/:id       | admin | Read one account back                           |
 
-`POST /contact` is the only public write route in the API, and it is rate limited:
+The paths above are the versioned ones (see [versioning.md](versioning.md)); the
+pre-versioning `/contact` and `/accounts` paths answer a 308 to them.
+
+`POST /api/v1/contact` is the only public write route in the API, and it is rate limited:
 `CONTACT_RATE_LIMIT_PER_MINUTE`, default **5** per minute per client (the signed-in user
 when a bearer token verifies, otherwise the client address — the same tracker every
 route uses). Exceeding it answers `429 RATE_LIMIT_EXCEEDED`.
@@ -31,7 +34,7 @@ guard on `AccountsController` plus its own rate limit.
 ## POST /contact
 
 ```bash
-curl -X POST http://localhost:4000/contact \
+curl -X POST http://localhost:4000/api/v1/contact \
   -H "Content-Type: application/json" \
   -d '{
     "name": "Ahmed Ashraf",
@@ -70,7 +73,7 @@ carries the new row's id and status only.
 `admin` only — the message carries the sender's address and words.
 
 ```bash
-curl -H "Authorization: Bearer $TOKEN" http://localhost:4000/contact/<uuid>
+curl -H "Authorization: Bearer $TOKEN" http://localhost:4000/api/v1/contact/<uuid>
 ```
 
 Response `200`:
@@ -99,7 +102,7 @@ cannot be written without a handler, which the table enforces rather than the AP
 ## PATCH /contact/:id/status
 
 ```bash
-curl -X PATCH http://localhost:4000/contact/<uuid>/status \
+curl -X PATCH http://localhost:4000/api/v1/contact/<uuid>/status \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{ "status": "in_progress" }'
@@ -138,7 +141,7 @@ server's address and all visitors share one bucket. The startup warning for
 ## POST /accounts
 
 ```bash
-curl -X POST http://localhost:4000/accounts \
+curl -X POST http://localhost:4000/api/v1/accounts \
   -H "Authorization: Bearer $TOKEN" \
   -H "Content-Type: application/json" \
   -d '{ "email": "owner@example.com", "phone": "+201117968765" }'

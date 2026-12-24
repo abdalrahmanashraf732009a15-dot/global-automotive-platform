@@ -10,8 +10,9 @@
  *
  * WP15 (0014) added 23 calls to the 99 the file already had, WP17 (0015) added 19
  * to those, WP28 (0025) added 11 to those, order 048 (0026) added two calls and one
- * direct row, WP44 (0028) added two calls for the fitment provenance rule, and WP61
- * (0030) added three for the Egyptian-model scope, so the file declares 159 and
- * produces 161 rows.
+ * direct row, WP44 (0028) added two calls for the fitment provenance rule, WP50
+ * (0041) added four for the seat, door and top-speed ranges, and WP61 (0030) added
+ * three for the Egyptian-model scope, so the file declares 163 and produces 165
+ * rows.
  */
-export const CONSTRAINT_TESTS_EXPECTED = 161;
+export const CONSTRAINT_TESTS_EXPECTED = 165;

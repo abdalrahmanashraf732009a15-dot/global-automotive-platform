@@ -164,6 +164,17 @@ export const SOURCES: readonly SourceDefinition[] = [
     },
   },
   {
+    key: 'chery-eg-find-us',
+    name: 'Chery Egypt (GB Auto) - Find us',
+    url: 'https://www.chery-eg.com/en/find_us',
+    notes:
+      'The distributor GB Auto publishes its Chery service centres and authorised service centres on one page: ' +
+      'each entry carries a name, a street address, a phone number and opening hours. The centre name, its ' +
+      'address and its phone are recorded; nothing else from the page is copied. The page marks the entries ' +
+      'this file takes with "SC" or "Authorized Service Center", and the ones it does not are not taken.',
+    licence: REFERENCE_ONLY,
+  },
+  {
     key: 'mitsubishi-eg-dealer-locator',
     name: 'Mitsubishi Egypt (Diamond Motors) - dealer locator',
     url: 'https://www.mitsubishimotors-eg.com/en/buy/dealer-locator',

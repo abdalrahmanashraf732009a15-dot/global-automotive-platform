@@ -1,0 +1,58 @@
+number	isDraft	mergeable	status	updatedAt	author	head	base	title
+31	false	CONFLICTING	DIRTY	2026-12-07T13:28:18Z	abdalrahmanashraf732009a15-dot	data/s04-holdback	main	data(s04): enforce the second-source hold-back, format the dataset
+44	true	MERGEABLE	CLEAN	2026-12-05T15:36:49Z	abdalrahmanashraf732009a15-dot	docs/s04-night-pack	main	docs: night-shift reviewer pack
+46	true	MERGEABLE	CLEAN	2026-12-05T14:16:01Z	abdalrahmanashraf732009a15-dot	docs/3d-free-sourcing-audit	main	docs(s04): free 3D asset and fitment sourcing audit
+62	true	CONFLICTING	DIRTY	2026-12-05T22:12:36Z	abdalrahmanashraf732009a15-dot	feat/design-system-pass1	main	Design pass 1: cinematic stage, two-tone display type, pill chrome
+73	false	MERGEABLE	CLEAN	2026-12-07T07:30:07Z	abdalrahmanashraf732009a15-dot	sprint/rec-42	main	SPRINT RECOVERY - do not merge: #42 (ci cost) on main with the two dataset steps restored
+74	false	MERGEABLE	CLEAN	2026-12-07T07:19:37Z	abdalrahmanashraf732009a15-dot	sprint/rec-55	main	SPRINT RECOVERY - do not merge: #55 (seed entry guard by path) plus a test that catches the bug
+75	false	MERGEABLE	CLEAN	2026-12-07T11:16:58Z	abdalrahmanashraf732009a15-dot	sprint/verify-in-ci-2	main	ci(dataset): run verify.py on the committed dataset
+80	false	MERGEABLE	CLEAN	2026-12-07T22:34:50Z	abdalrahmanashraf732009a15-dot	feat/home-reference-design	main	feat(web): home page in the owner's reference design
+81	false	MERGEABLE	UNSTABLE	2026-12-08T14:05:16Z	abdalrahmanashraf732009a15-dot	feat/catalog-reference-design	feat/home-reference-design	feat(web): catalogue reference design + favourites list
+82	false	CONFLICTING	DIRTY	2026-12-07T13:23:33Z	abdalrahmanashraf732009a15-dot	fix/lighthouse-script-paths	main	fix(lighthouse): resolve script paths as file paths, not URL pathnames
+85	false	MERGEABLE	CLEAN	2026-12-08T08:31:04Z	abdalrahmanashraf732009a15-dot	fix/admin-enum-labels-clean	main	fix(admin): label every user role and account status, and test for it
+86	false	MERGEABLE	CLEAN	2026-12-08T06:34:28Z	abdalrahmanashraf732009a15-dot	feat/vehicle-data-search	main	feat(vehicle-data): read the catalogue from postgres (phase 2 of 8)
+91	false	MERGEABLE	UNSTABLE	2026-12-08T02:32:15Z	abdalrahmanashraf732009a15-dot	docs/perf-correction-and-abandoned-record	main	docs(perf): withdraw the studio TBT attribution, and record sprint/verify-in-ci as abandoned
+93	false	MERGEABLE	CLEAN	2026-12-08T02:55:34Z	abdalrahmanashraf732009a15-dot	ci/gate-summary-reads-policy	main	ci: the gate summary prints the real reading count
+94	false	MERGEABLE	CLEAN	2026-12-08T06:54:39Z	abdalrahmanashraf732009a15-dot	docs/phase-l-handbook	main	docs(handbook): 14-section product and delivery handbook, verified at 5499487
+95	false	MERGEABLE	CLEAN	2026-12-08T06:54:21Z	abdalrahmanashraf732009a15-dot	docs/fix-doc-drift	main	chore(docs): make the stated numbers match the code (env example, CI labels, openapi drift, 35-model reports)
+96	false	MERGEABLE	UNSTABLE	2026-12-08T21:27:13Z	abdalrahmanashraf732009a15-dot	fix/catalog-pagination	main	fix(web): the pager links carry the page number the parser reads
+97	false	MERGEABLE	CLEAN	2026-12-08T06:53:43Z	abdalrahmanashraf732009a15-dot	fix/verified-badge-tied-to-status	main	fix(web): the verified badge reads verification_status, not a constant
+98	false	MERGEABLE	CLEAN	2026-12-08T06:58:03Z	abdalrahmanashraf732009a15-dot	fix/db-resilience	main	fix(api): the pool survives a database restart, and a slow query no longer stalls the API
+99	false	MERGEABLE	CLEAN	2026-12-08T07:06:33Z	abdalrahmanashraf732009a15-dot	feat/phase-k-analytics	feat/vehicle-data-search	feat(analytics): measure the ten core events without storing personal data (Phase K)
+100	false	MERGEABLE	CLEAN	2026-12-08T06:56:29Z	abdalrahmanashraf732009a15-dot	fix/media-write-before-commit	main	fix(api): write the uploaded files before the commit, not after
+101	false	MERGEABLE	CLEAN	2026-12-08T06:57:12Z	abdalrahmanashraf732009a15-dot	fix/client-error-mapping	main	fix(api): answer a client's 4xx with its own status, and keep it out of the error log
+102	false	MERGEABLE	CLEAN	2026-12-08T07:41:20Z	abdalrahmanashraf732009a15-dot	fix/catalogue-card-fields	main	feat(web): the catalogue card carries its market, and the count is a correct plural
+103	false	MERGEABLE	CLEAN	2026-12-08T07:41:21Z	abdalrahmanashraf732009a15-dot	fix/car-page-specs	main	feat(web): the car page shows every spec with its state and source
+104	false	MERGEABLE	CLEAN	2026-12-08T07:00:23Z	abdalrahmanashraf732009a15-dot	fix/auth-audit-trail	main	feat(api): record sign-in, failed sign-in and refresh reuse in the audit log
+105	false	MERGEABLE	UNSTABLE	2026-12-08T07:14:11Z	abdalrahmanashraf732009a15-dot	fix/studio-activation-and-failure-states	main	feat(studio): presets follow the model that loaded, and a failure says which failure it was
+106	false	MERGEABLE	UNSTABLE	2026-12-08T07:02:16Z	abdalrahmanashraf732009a15-dot	fix/search-every-word	main	fix(api): a search matches every word the shopper typed, not any of them
+107	false	MERGEABLE	CLEAN	2026-12-08T07:05:29Z	abdalrahmanashraf732009a15-dot	fix/empty-market-state	main	feat(web): a market with no cars says so, instead of a filter that matches nothing
+108	false	MERGEABLE	CLEAN	2026-12-09T12:34:20Z	abdalrahmanashraf732009a15-dot	fix/import-dataset-batch-message	main	feat(db): the dataset import names the batches instead of failing on them
+109	false	MERGEABLE	UNSTABLE	2026-12-08T07:07:39Z	abdalrahmanashraf732009a15-dot	fix/body-style-facets	main	fix(web): the body style facet groups the cars the way the data does
+110	false	MERGEABLE	CLEAN	2026-12-08T07:07:41Z	abdalrahmanashraf732009a15-dot	fix/market-names-i18n	main	fix(web): the market filter speaks Arabic in Arabic
+111	false	MERGEABLE	CLEAN	2026-12-08T07:09:48Z	abdalrahmanashraf732009a15-dot	fix/home-batch-label	main	fix(web): the home page says the catalogue is available now, not Wave 1
+112	false	MERGEABLE	UNSTABLE	2026-12-08T07:09:50Z	abdalrahmanashraf732009a15-dot	fix/studio-credits	main	docs(studio): the licence record keeps every attribution and drops the build paths
+113	false	MERGEABLE	CLEAN	2026-12-08T07:33:32Z	abdalrahmanashraf732009a15-dot	feat/sitemap-robots	main	feat(web): a sitemap and a robots file, on the production path
+114	false	MERGEABLE	CLEAN	2026-12-08T07:11:10Z	abdalrahmanashraf732009a15-dot	fix/tap-targets	main	fix(web): the pager and filter controls meet a 44px touch target
+115	false	MERGEABLE	UNSTABLE	2026-12-08T07:41:20Z	abdalrahmanashraf732009a15-dot	fix/catalogue-card-fields-cleanup	main	fix(web): the card shows the spec count it can back, and a 44px pager
+116	false	MERGEABLE	UNSTABLE	2026-12-08T07:12:38Z	abdalrahmanashraf732009a15-dot	fix/dataset-trim-and-drivetrain-label	main	fix(dataset): the Tahoe trim, the drivetrain label, and an import that refuses to duplicate
+117	false	MERGEABLE	UNSTABLE	2026-12-08T07:14:10Z	abdalrahmanashraf732009a15-dot	fix/studio-copy	main	fix(studio): the studio copy says what the controls do
+118	true	MERGEABLE	UNSTABLE	2026-12-08T07:45:52Z	abdalrahmanashraf732009a15-dot	diag/lighthouse-traces	fix/catalog-pagination	DIAGNOSTIC, DO NOT MERGE: keep the raw Chrome trace of every Lighthouse pass
+119	false	MERGEABLE	CLEAN	2026-12-08T07:39:23Z	abdalrahmanashraf732009a15-dot	fix/arabic-search-locale-guard	feat/vehicle-data-search	fix(db): 0016 says which locale makes Arabic fuzzy search work, and CI proves it
+120	true	MERGEABLE	UNSTABLE	2026-12-08T07:45:51Z	abdalrahmanashraf732009a15-dot	diag/lighthouse-traces-tbt	fix/studio-activation-and-failure-states	DIAGNOSTIC, DO NOT MERGE: keep the raw Chrome trace of every Lighthouse pass (TBT investigation, #105)
+121	true	MERGEABLE	CLEAN	2026-12-08T08:26:11Z	abdalrahmanashraf732009a15-dot	perf/lighthouse-english-paths	main	perf(lighthouse): add /en/cars, /en/cars/:first-vehicle, /en/studio/measure to the measured set
+122	false	MERGEABLE	CLEAN	2026-12-08T08:31:20Z	abdalrahmanashraf732009a15-dot	ci/verify-provenance-in-ci	main	ci(dataset): run verify.py in CI (carried over from #40)
+123	false	MERGEABLE	CLEAN	2026-12-08T08:43:06Z	abdalrahmanashraf732009a15-dot	feat/vision-identity-scope	main	feat(web): VISION name, standard Arabic, honest first-launch scope, placeholders (owner decisions 1-5)
+124	true	MERGEABLE	CLEAN	2026-12-08T08:46:01Z	abdalrahmanashraf732009a15-dot	feat/phase1-markets-ops-limits	feat/vehicle-data-search	feat: phase 1 markets, session revocation, upload limit, sort, ops
+125	false	MERGEABLE	UNSTABLE	2026-12-08T11:03:25Z	abdalrahmanashraf732009a15-dot	perf/lighthouse-fresh-browser-per-reading	main	perf(lighthouse): a fresh Chrome and a fresh profile for every reading
+126	true	MERGEABLE	CLEAN	2026-12-09T04:16:58Z	abdalrahmanashraf732009a15-dot	feat/password-reset	main	feat(api): password reset with single-use links and a swappable email transport
+127	false	MERGEABLE	CLEAN	2026-12-08T11:28:22Z	abdalrahmanashraf732009a15-dot	fix/studio-webgl-probe-on-click	main	perf(web): the studio checks for WebGL without creating a context on first load
+128	false	MERGEABLE	CLEAN	2026-12-08T12:31:12Z	abdalrahmanashraf732009a15-dot	fix/studio-wheels-paint-quality	main	fix(studio): wheels land on the car, quality changes resolution, SUV paint disabled
+129	false	MERGEABLE	UNSTABLE	2026-12-09T04:17:15Z	abdalrahmanashraf732009a15-dot	fix/catalog-filters-sort-locale-deadend	fix/catalog-pagination	fix(cars): one body style, one language, one sort list, and no page past the end
+130	false	MERGEABLE	CLEAN	2026-12-08T21:40:29Z	abdalrahmanashraf732009a15-dot	fix/catalogue-sort-one-order	feat/phase1-markets-ops-limits	fix(web): the sort control offers the one order this phase decided
+131	false	MERGEABLE	CLEAN	2026-12-08T21:41:23Z	abdalrahmanashraf732009a15-dot	fix/catalogue-read-limit	main	fix(api,web): a reader is not a rate-limit abuser, and a 429 says what it is
+132	false	MERGEABLE	CLEAN	2026-12-09T04:16:59Z	abdalrahmanashraf732009a15-dot	fix/phase1-ops-evidence	feat/phase1-markets-ops-limits	fix(ops): the restore check covers every table, and the monitoring guides match the free plans
+133	false	MERGEABLE	CLEAN	2026-12-08T22:43:30Z	abdalrahmanashraf732009a15-dot	fix/studio-perf-activation	fix/studio-activation-and-failure-states	perf(studio): one WebGL context on the press, downloads started with it, and a 512 environment for slow links
+135	true	MERGEABLE	CLEAN	2026-12-09T04:44:14Z	abdalrahmanashraf732009a15-dot	perf/lighthouse-font-subset	main	perf(web): drop the legacy presentation forms from the Arabic font (draft, do not merge)
+136	true	MERGEABLE	CLEAN	2026-12-09T05:57:23Z	abdalrahmanashraf732009a15-dot	fix/catalogue-pager-roundtrip	feat/vehicle-data-search	fix(catalogue): the pager link comes back as the page it names (draft, do not merge)
+137	true	MERGEABLE	CLEAN	2026-12-09T05:57:26Z	abdalrahmanashraf732009a15-dot	test/e2e-imported-catalogue	fix/catalogue-pager-roundtrip	test(e2e): run the browser suite on the imported catalogue (draft, do not merge)

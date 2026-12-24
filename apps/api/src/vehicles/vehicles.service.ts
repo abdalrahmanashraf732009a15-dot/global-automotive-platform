@@ -179,18 +179,9 @@ const ORDER_BY: Record<string, string> = {
    by the same function the content-level rule uses. The join is LATERAL and
    LIMIT 1, so a car with several pictures yields one row and a car with no
    approved licence yields a null pair: the card draws its placeholder and no
-<<<<<<< HEAD
-   unlicensed picture is ever served.
-   It is its own constant because the list and the detail both select the picture
-   columns and both have to join the same source: a detail query that selected
-   img.* without this join failed with "missing FROM-clause entry for table img"
-   (found by the phase-5 DOM work, 2026-12-11). */
-const PICTURE_JOIN = `
-=======
    unlicensed picture is ever served. Shared by the list and the detail read, so
    both answer the picture question the same way. */
 const IMAGE_JOIN = `
->>>>>>> origin/feat/vision-phase-a
 LEFT JOIN LATERAL (
   SELECT m.storage_key, m.alt_text, l.license_type
   FROM vehicle_images i
@@ -202,16 +193,6 @@ LEFT JOIN LATERAL (
   ORDER BY i.is_primary DESC, i.sort_order, i.created_at
   LIMIT 1
 ) img ON true`;
-
-/* The joins the summary columns read. They hang off vehicle_configurations, whose
-   three references are NOT NULL, so they narrow nothing: a configuration always
-   has its engine, transmission and drivetrain row. */
-const SUMMARY_JOINS = `
-JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
-JOIN engines e ON e.id = ec.engine_id
-JOIN transmissions tr ON tr.id = vc.transmission_id
-JOIN drivetrains dt ON dt.id = vc.drivetrain_id
-${PICTURE_JOIN}`;
 
 /**
  * Join projection over the catalogue tables; every column type comes from the
@@ -491,15 +472,7 @@ export class VehiclesService {
               d.length_mm, d.width_mm, d.height_mm, d.wheelbase_mm, d.curb_weight_kg, d.cargo_volume_l, d.fuel_tank_l,
               ds.name AS source_name, ds.url AS source_url, ds.retrieved_at AS source_retrieved
        ${BASE_FROM}
-<<<<<<< HEAD
-       JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
-       JOIN engines e ON e.id = ec.engine_id
-       JOIN transmissions tr ON tr.id = vc.transmission_id
-       JOIN drivetrains dt ON dt.id = vc.drivetrain_id
-       ${PICTURE_JOIN}
-=======
        ${SUMMARY_JOINS}
->>>>>>> origin/feat/vision-phase-a
        LEFT JOIN dimensions d ON d.vehicle_configuration_id = vc.id
        LEFT JOIN data_sources ds ON ds.id = vc.source_id
        ${IMAGE_JOIN}

@@ -68,8 +68,11 @@ const CONFIGURATION_LABEL = `(SELECT b.name || ' ' || m.name || ' (' || py.model
    FROM vehicle_configurations vc
    JOIN trims tr ON tr.id = vc.trim_id
    JOIN production_years py ON py.id = tr.production_year_id
-   JOIN generations g ON g.id = py.generation_id
-   JOIN vehicle_models m ON m.id = g.model_id
+   /* 0054: a production year may stand without a generation (0053), so the label is
+      built from the generation when there is one and from the row's own model
+      otherwise — an inner join here left the label empty, not the row missing. */
+   LEFT JOIN generations g ON g.id = py.generation_id
+   JOIN vehicle_models m ON m.id = COALESCE(g.model_id, py.model_id)
    JOIN brands b ON b.id = m.brand_id
   WHERE vc.id = t.vehicle_configuration_id)`;
 
@@ -131,8 +134,8 @@ export const REVIEW_TABLE_SPECS: readonly ReviewTableSpec[] = [
     'vehicle_images',
     `(SELECT b.name || ' ' || m.name
         FROM production_years py
-        JOIN generations g ON g.id = py.generation_id
-        JOIN vehicle_models m ON m.id = g.model_id
+        LEFT JOIN generations g ON g.id = py.generation_id
+        JOIN vehicle_models m ON m.id = COALESCE(g.model_id, py.model_id)
         JOIN brands b ON b.id = m.brand_id
        WHERE py.id = t.production_year_id) || ' · ' || t.view_type::text`,
   ),

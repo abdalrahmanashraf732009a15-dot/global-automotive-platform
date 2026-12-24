@@ -17,6 +17,12 @@ import { createScratchDb } from './scratch-db.js';
  */
 const EXPECTED = CONSTRAINT_TESTS_EXPECTED;
 const db = await createScratchDb('gap_constraints');
+/* Held outside the try so the teardown can close it. `db.drop()` runs
+   `DROP DATABASE … WITH (FORCE)`, which terminates any connection still open — so a
+   failure inside the SQL used to be replaced by "terminating connection due to
+   administrator command", and the real error never reached the log. The client is
+   closed before the drop, whatever happened. */
+let client: pg.Client | null = null;
 let failed = true;
 try {
   const applied = await migrate(db.url, 'up');
@@ -25,7 +31,7 @@ try {
     fileURLToPath(new URL('../tests/constraint_tests.sql', import.meta.url)),
     'utf8',
   );
-  const client = new pg.Client({ connectionString: db.url });
+  client = new pg.Client({ connectionString: db.url });
   await client.connect();
   await client.query(sql);
   const { rows } = await client.query<{
@@ -35,6 +41,7 @@ try {
     reason: string;
   }>('SELECT name, expected, passed, reason FROM test_results ORDER BY name');
   await client.end();
+  client = null;
   const bad = rows.filter((r) => !r.passed);
   for (const r of bad) console.error(`FAIL ${r.name}: ${r.reason}`);
   // A guard that is removed makes its statement succeed, and expect_reject_msg then records
@@ -52,6 +59,7 @@ try {
   );
   failed = bad.length > 0 || rows.length !== EXPECTED;
 } finally {
+  if (client) await client.end().catch(() => {});
   await db.drop();
 }
 process.exit(failed ? 1 : 0);

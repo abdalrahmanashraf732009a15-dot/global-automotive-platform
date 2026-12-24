@@ -29,83 +29,83 @@
 
 **التحقق عبر الماركات:** 51 ماركة في §4، 1,734 تعريفًا، و**51 من 51 بنفس الـ34 ونفس الترتيب بالحرف**؛ صفر ماركة مختلفة، صفر سطر غير محلَّل. القائمة أدناه مستخرجة من `DEF-Toyota` لأنها الأولى في النص، وهي مطابقة لبقية الخمسين.
 
-| # | اسم الحقل | سطر DEF-Toyota |
-|---|---|---|
-| 1 | `model_year_official` | 2457 |
-| 2 | `generation_code` | 2458 |
-| 3 | `generation_start_year` | 2459 |
-| 4 | `generation_end_year` | 2460 |
-| 5 | `body_type_canonical` | 2461 |
-| 6 | `segment` | 2462 |
-| 7 | `seats` | 2463 |
-| 8 | `doors` | 2464 |
-| 9 | `engine_code` | 2465 |
-| 10 | `engine_capacity_cc` | 2466 |
-| 11 | `cylinders` | 2467 |
-| 12 | `power_hp` | 2468 |
-| 13 | `power_rpm` | 2469 |
-| 14 | `torque_nm` | 2470 |
-| 15 | `torque_rpm` | 2471 |
-| 16 | `fuel_type_canonical` | 2472 |
-| 17 | `hybrid_type` | 2473 |
-| 18 | `transmission_canonical` | 2474 |
-| 19 | `transmission_speeds` | 2475 |
-| 20 | `drivetrain_canonical` | 2476 |
-| 21 | `acceleration_0_100_s` | 2477 |
-| 22 | `top_speed_kmh` | 2478 |
-| 23 | `fuel_consumption_l_100km` | 2479 |
-| 24 | `co2_g_km` | 2480 |
-| 25 | `length_mm` | 2481 |
-| 26 | `width_mm` | 2482 |
-| 27 | `height_mm` | 2483 |
-| 28 | `wheelbase_mm` | 2484 |
-| 29 | `ground_clearance_mm` | 2485 |
-| 30 | `curb_weight_kg` | 2486 |
-| 31 | `trunk_capacity_l` | 2487 |
-| 32 | `fuel_tank_l` | 2488 |
-| 33 | `price_egp_official` | 2489 |
-| 34 | `warranty_years_km` | 2490 |
+| #   | اسم الحقل                  | سطر DEF-Toyota |
+| --- | -------------------------- | -------------- |
+| 1   | `model_year_official`      | 2457           |
+| 2   | `generation_code`          | 2458           |
+| 3   | `generation_start_year`    | 2459           |
+| 4   | `generation_end_year`      | 2460           |
+| 5   | `body_type_canonical`      | 2461           |
+| 6   | `segment`                  | 2462           |
+| 7   | `seats`                    | 2463           |
+| 8   | `doors`                    | 2464           |
+| 9   | `engine_code`              | 2465           |
+| 10  | `engine_capacity_cc`       | 2466           |
+| 11  | `cylinders`                | 2467           |
+| 12  | `power_hp`                 | 2468           |
+| 13  | `power_rpm`                | 2469           |
+| 14  | `torque_nm`                | 2470           |
+| 15  | `torque_rpm`               | 2471           |
+| 16  | `fuel_type_canonical`      | 2472           |
+| 17  | `hybrid_type`              | 2473           |
+| 18  | `transmission_canonical`   | 2474           |
+| 19  | `transmission_speeds`      | 2475           |
+| 20  | `drivetrain_canonical`     | 2476           |
+| 21  | `acceleration_0_100_s`     | 2477           |
+| 22  | `top_speed_kmh`            | 2478           |
+| 23  | `fuel_consumption_l_100km` | 2479           |
+| 24  | `co2_g_km`                 | 2480           |
+| 25  | `length_mm`                | 2481           |
+| 26  | `width_mm`                 | 2482           |
+| 27  | `height_mm`                | 2483           |
+| 28  | `wheelbase_mm`             | 2484           |
+| 29  | `ground_clearance_mm`      | 2485           |
+| 30  | `curb_weight_kg`           | 2486           |
+| 31  | `trunk_capacity_l`         | 2487           |
+| 32  | `fuel_tank_l`              | 2488           |
+| 33  | `price_egp_official`       | 2489           |
+| 34  | `warranty_years_km`        | 2490           |
 
 ## 3. مقارنة الأسماء مع `data/schema/fields.json`
 
 على `main` = `54b6bc4d6847df6513a288934f97aa923129db80`. **الجدول لا يعيد تسمية ولا يقرّر تكافؤًا ولا ربطًا.** كل صف يحمل تصنيفه؛ والمرشح **اسم للمقارنة**، ودرجة الثقة والسبب مذكوران.
 
-| # | اسم المصدر | التصنيف | المرشح في fields.json | درجة الثقة | السبب |
-|---|---|---|---|---|---|
-| 1 | `model_year_official` | عليه إشارة مقارنة | `model_year` | متوسطة | اسم قريب؛ ينقصه قيد official |
-| 2 | `generation_code` | بلا مقابل | — | — | لا اسم مقابل في الملف |
-| 3 | `generation_start_year` | بلا مقابل | — | — | لا اسم مقابل في الملف |
-| 4 | `generation_end_year` | بلا مقابل | — | — | لا اسم مقابل في الملف |
-| 5 | `body_type_canonical` | عليه إشارة مقارنة | `body_style` | متوسطة | اسم قريب للمعنى نفسه |
-| 6 | `segment` | بلا مقابل | — | — | لا اسم مقابل في الملف |
-| 7 | `seats` | مطابق تام | `seats` | تامة | اسم مطابق بالحرف |
-| 8 | `doors` | بلا مقابل | — | — | لا اسم مقابل في الملف |
-| 9 | `engine_code` | عليه إشارة مقارنة | `engine_description` | ضعيفة | وصف محرك، لا كود محرك |
-| 10 | `engine_capacity_cc` | عليه إشارة مقارنة | `displacement_cc` | متوسطة | اسم قريب للوحدة نفسها |
-| 11 | `cylinders` | مطابق تام | `cylinders` | تامة | اسم مطابق بالحرف |
-| 12 | `power_hp` | مطابق تام | `power_hp` | تامة | اسم مطابق بالحرف |
-| 13 | `power_rpm` | بلا مقابل | — | — | لا اسم مقابل في الملف |
-| 14 | `torque_nm` | مطابق تام | `torque_nm` | تامة | اسم مطابق بالحرف |
-| 15 | `torque_rpm` | بلا مقابل | — | — | لا اسم مقابل في الملف |
-| 16 | `fuel_type_canonical` | عليه إشارة مقارنة | `fuel_type` | متوسطة | اسم قريب؛ ينقصه قيد canonical |
-| 17 | `hybrid_type` | عليه إشارة مقارنة | `electrification` | ضعيفة | مفهوم أوسع من نوع الهجين |
-| 18 | `transmission_canonical` | عليه إشارة مقارنة | `transmission` | متوسطة | اسم قريب؛ ينقصه قيد canonical |
-| 19 | `transmission_speeds` | بلا مقابل | — | — | لا اسم مقابل في الملف |
-| 20 | `drivetrain_canonical` | عليه إشارة مقارنة | `drivetrain` | متوسطة | اسم قريب؛ ينقصه قيد canonical |
-| 21 | `acceleration_0_100_s` | عليه إشارة مقارنة | `acceleration_0_100_kph_s` | متوسطة | اسم الحقل يختلف؛ kph وkm/h تسميتان لنفس الوحدة، فالفارق في التسمية لا في الوحدة |
-| 22 | `top_speed_kmh` | عليه إشارة مقارنة | `top_speed_kph` | متوسطة | اسم الحقل يختلف؛ kph وkm/h تسميتان لنفس الوحدة، فالفارق في التسمية لا في الوحدة |
-| 23 | `fuel_consumption_l_100km` | عليه إشارة مقارنة | `fuel_consumption_km_per_l` | غامض — وحدة معكوسة | قياس معاكس: km لكل لتر مقابل لتر لكل 100 كم |
-| 24 | `co2_g_km` | بلا مقابل | — | — | لا اسم مقابل في الملف |
-| 25 | `length_mm` | مطابق تام | `length_mm` | تامة | اسم مطابق بالحرف |
-| 26 | `width_mm` | عليه إشارة مقارنة | `width_body_mm / width_with_mirrors_mm` | غامض — مرشحان | أكثر من مرشح، ولم يُحسم |
-| 27 | `height_mm` | مطابق تام | `height_mm` | تامة | اسم مطابق بالحرف |
-| 28 | `wheelbase_mm` | مطابق تام | `wheelbase_mm` | تامة | اسم مطابق بالحرف |
-| 29 | `ground_clearance_mm` | بلا مقابل | — | — | لا اسم مقابل في الملف |
-| 30 | `curb_weight_kg` | عليه إشارة مقارنة | `kerb_weight_kg` | متوسطة | فرق هجاء curb/kerb فقط |
-| 31 | `trunk_capacity_l` | عليه إشارة مقارنة | `boot_capacity_l` | متوسطة | اسم قريب للمعنى نفسه |
-| 32 | `fuel_tank_l` | مطابق تام | `fuel_tank_l` | تامة | اسم مطابق بالحرف |
-| 33 | `price_egp_official` | عليه إشارة مقارنة | `price_min / price_max / price_currency` | غامض — ثلاثة حقول | لا حقل سعر رسمي واحد؛ الثلاثة موجودة ولا أي منها بديل |
-| 34 | `warranty_years_km` | بلا مقابل | — | — | لا اسم مقابل في الملف |
+| #   | اسم المصدر                 | التصنيف           | المرشح في fields.json                    | درجة الثقة         | السبب                                                                           |
+| --- | -------------------------- | ----------------- | ---------------------------------------- | ------------------ | ------------------------------------------------------------------------------- |
+| 1   | `model_year_official`      | عليه إشارة مقارنة | `model_year`                             | متوسطة             | اسم قريب؛ ينقصه قيد official                                                    |
+| 2   | `generation_code`          | بلا مقابل         | —                                        | —                  | لا اسم مقابل في الملف                                                           |
+| 3   | `generation_start_year`    | بلا مقابل         | —                                        | —                  | لا اسم مقابل في الملف                                                           |
+| 4   | `generation_end_year`      | بلا مقابل         | —                                        | —                  | لا اسم مقابل في الملف                                                           |
+| 5   | `body_type_canonical`      | عليه إشارة مقارنة | `body_style`                             | متوسطة             | اسم قريب للمعنى نفسه                                                            |
+| 6   | `segment`                  | بلا مقابل         | —                                        | —                  | لا اسم مقابل في الملف                                                           |
+| 7   | `seats`                    | مطابق تام         | `seats`                                  | تامة               | اسم مطابق بالحرف                                                                |
+| 8   | `doors`                    | بلا مقابل         | —                                        | —                  | لا اسم مقابل في الملف                                                           |
+| 9   | `engine_code`              | عليه إشارة مقارنة | `engine_description`                     | ضعيفة              | وصف محرك، لا كود محرك                                                           |
+| 10  | `engine_capacity_cc`       | عليه إشارة مقارنة | `displacement_cc`                        | متوسطة             | اسم قريب للوحدة نفسها                                                           |
+| 11  | `cylinders`                | مطابق تام         | `cylinders`                              | تامة               | اسم مطابق بالحرف                                                                |
+| 12  | `power_hp`                 | مطابق تام         | `power_hp`                               | تامة               | اسم مطابق بالحرف                                                                |
+| 13  | `power_rpm`                | بلا مقابل         | —                                        | —                  | لا اسم مقابل في الملف                                                           |
+| 14  | `torque_nm`                | مطابق تام         | `torque_nm`                              | تامة               | اسم مطابق بالحرف                                                                |
+| 15  | `torque_rpm`               | بلا مقابل         | —                                        | —                  | لا اسم مقابل في الملف                                                           |
+| 16  | `fuel_type_canonical`      | عليه إشارة مقارنة | `fuel_type`                              | متوسطة             | اسم قريب؛ ينقصه قيد canonical                                                   |
+| 17  | `hybrid_type`              | عليه إشارة مقارنة | `electrification`                        | ضعيفة              | مفهوم أوسع من نوع الهجين                                                        |
+| 18  | `transmission_canonical`   | عليه إشارة مقارنة | `transmission`                           | متوسطة             | اسم قريب؛ ينقصه قيد canonical                                                   |
+| 19  | `transmission_speeds`      | بلا مقابل         | —                                        | —                  | لا اسم مقابل في الملف                                                           |
+| 20  | `drivetrain_canonical`     | عليه إشارة مقارنة | `drivetrain`                             | متوسطة             | اسم قريب؛ ينقصه قيد canonical                                                   |
+| 21  | `acceleration_0_100_s`     | عليه إشارة مقارنة | `acceleration_0_100_kph_s`               | متوسطة             | اسم الحقل يختلف؛ kph وkm/h تسميتان لنفس الوحدة، فالفارق في التسمية لا في الوحدة |
+| 22  | `top_speed_kmh`            | عليه إشارة مقارنة | `top_speed_kph`                          | متوسطة             | اسم الحقل يختلف؛ kph وkm/h تسميتان لنفس الوحدة، فالفارق في التسمية لا في الوحدة |
+| 23  | `fuel_consumption_l_100km` | عليه إشارة مقارنة | `fuel_consumption_km_per_l`              | غامض — وحدة معكوسة | قياس معاكس: km لكل لتر مقابل لتر لكل 100 كم                                     |
+| 24  | `co2_g_km`                 | بلا مقابل         | —                                        | —                  | لا اسم مقابل في الملف                                                           |
+| 25  | `length_mm`                | مطابق تام         | `length_mm`                              | تامة               | اسم مطابق بالحرف                                                                |
+| 26  | `width_mm`                 | عليه إشارة مقارنة | `width_body_mm / width_with_mirrors_mm`  | غامض — مرشحان      | أكثر من مرشح، ولم يُحسم                                                          |
+| 27  | `height_mm`                | مطابق تام         | `height_mm`                              | تامة               | اسم مطابق بالحرف                                                                |
+| 28  | `wheelbase_mm`             | مطابق تام         | `wheelbase_mm`                           | تامة               | اسم مطابق بالحرف                                                                |
+| 29  | `ground_clearance_mm`      | بلا مقابل         | —                                        | —                  | لا اسم مقابل في الملف                                                           |
+| 30  | `curb_weight_kg`           | عليه إشارة مقارنة | `kerb_weight_kg`                         | متوسطة             | فرق هجاء curb/kerb فقط                                                          |
+| 31  | `trunk_capacity_l`         | عليه إشارة مقارنة | `boot_capacity_l`                        | متوسطة             | اسم قريب للمعنى نفسه                                                            |
+| 32  | `fuel_tank_l`              | مطابق تام         | `fuel_tank_l`                            | تامة               | اسم مطابق بالحرف                                                                |
+| 33  | `price_egp_official`       | عليه إشارة مقارنة | `price_min / price_max / price_currency` | غامض — ثلاثة حقول  | لا حقل سعر رسمي واحد؛ الثلاثة موجودة ولا أي منها بديل                           |
+| 34  | `warranty_years_km`        | بلا مقابل         | —                                        | —                  | لا اسم مقابل في الملف                                                           |
 
 **ملاحظتان على الملف:** `fields.json` يحمل **26 اسمًا ليس من الـ34**، وترتيبه مختلف، وهو قائمة نصوص بلا أنواع معلنة.
 
@@ -176,4 +176,3 @@
 ## 5. نطاق هذا الملف
 
 **توثيق تعريفات فقط.** لا إثبات امتثال، ولا حساب نسبة، ولا توليد تعريفات `DEF`، ولا تعديل مخطط، ولا JSON ولا كود ولا بيانات ولا workflows.
-

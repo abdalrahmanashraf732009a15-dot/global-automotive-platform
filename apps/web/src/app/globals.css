@@ -6850,7 +6850,6 @@ body:has(.marketgrid) .sec {
   font-size: clamp(26px, 2.4vw, 34px);
 }
 .car-year {
-  margin-inline-start: 8px;
   color: var(--gap-fg-dim);
   font-weight: 600;
 }

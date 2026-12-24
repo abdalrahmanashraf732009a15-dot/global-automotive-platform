@@ -12,6 +12,7 @@ import { VehiclePhoto } from '@/components/VehiclePhoto';
 import { vehiclePhoto } from '@/lib/vehicle-photos';
 import { ASSET_CARS, isDisplayed, type DisplayState } from '@/lib/image-display';
 import { displayState } from '@/lib/image-display-db';
+import { carTitle } from '@/lib/car-title';
 
 /* One car page, one source: the API's record for this id. The page used to draw
  * the static snapshot's row when that file held the id and the API's record
@@ -95,7 +96,7 @@ export async function generateMetadata({ params }: P): Promise<Metadata> {
   const v = await getVehicleById(id);
   if (!v) return {};
   return {
-    title: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
+    title: carTitle({ year: v.year, make: v.make, model: v.model }),
     // No page-level description: this generateMetadata awaits the API, so Next
     // streams it and the meta tag lands in <body>, where Lighthouse (and some
     // crawlers) do not count it. The layout's description stays in <head>.
@@ -169,7 +170,7 @@ function fromDetail(v: VehicleDetail, display: DisplayState): View {
       wheelbaseMm: num(dims.wheelbaseMm),
     },
     photo: vehiclePhoto(v, display),
-    alt: [v.year, v.make, v.model].filter((part) => part != null && part !== '').join(' '),
+    alt: carTitle({ year: v.year, make: v.make, model: v.model }),
     /* The API cites each source with its own URL and retrieval date, so the list
        is already distinct pages; nothing is derived from a field map any more. */
     sources: v.sources,
@@ -281,7 +282,7 @@ export default async function Car({ params }: P) {
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Car',
-    name: `${car.year ?? ''} ${car.make} ${car.model}`.trim(),
+    name: carTitle({ year: car.year, make: car.make, model: car.model }),
     brand: { '@type': 'Brand', name: car.make },
     model: car.model,
     ...(car.year ? { vehicleModelDate: String(car.year) } : {}),
@@ -344,9 +345,12 @@ export default async function Car({ params }: P) {
             {car.make} {car.model}
           </bdi>
           {car.year ? (
-            <span className="car-year" dir="ltr">
-              {car.year}
-            </span>
+            <>
+              {' '}
+              <span className="car-year" dir="ltr">
+                {car.year}
+              </span>
+            </>
           ) : null}
         </h1>
         {bodyPill ? <span className="car-pill">{bodyPill}</span> : null}

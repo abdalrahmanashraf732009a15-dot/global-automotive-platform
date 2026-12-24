@@ -1,5 +1,5 @@
 import { readdirSync, readFileSync } from 'node:fs';
-import { isDisplayed, type DisplayState } from './image-display';
+import { ASSET_CARS, isDisplayed, type DisplayState } from './image-display';
 import { basename, extname, join } from 'node:path';
 
 /**
@@ -30,6 +30,9 @@ import { basename, extname, join } from 'node:path';
  */
 
 export type CarPhotoInfo = {
+  /** The asset record this picture belongs to, so a slot can ask the display
+   *  state about the picture it was handed rather than about a constant. */
+  assetId: typeof CAR_PHOTO_ASSET;
   src: string;
   /** The same picture at 840 and 1680 px, for the browser to choose from. */
   srcSet: string;
@@ -38,6 +41,9 @@ export type CarPhotoInfo = {
   /** Empty on purpose: the caller passes the localised description as `alt`. */
   alt: string;
 };
+
+/** The catalogue photographs are one asset record: `ASSET_CARS` (order 027). */
+export const CAR_PHOTO_ASSET = ASSET_CARS;
 
 const DIR = join(process.cwd(), 'public', 'cars');
 let assetMap: Record<string, string> | null = null;
@@ -203,6 +209,7 @@ export function carPhoto(
     steps.push(`/cars/1680/${file} ${wider.width}w`);
   }
   return {
+    assetId: CAR_PHOTO_ASSET,
     src: `/cars/840/${file}`,
     srcSet: steps.join(', '),
     width: served?.width ?? 840,

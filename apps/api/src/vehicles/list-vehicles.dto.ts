@@ -1,6 +1,44 @@
 import { ApiPropertyOptional } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
-import { IsIn, IsInt, IsOptional, IsString, Matches, Max, MaxLength, Min } from 'class-validator';
+import { Transform, Type } from 'class-transformer';
+import {
+  ArrayMaxSize,
+  IsArray,
+  IsBoolean,
+  IsIn,
+  IsInt,
+  IsOptional,
+  IsString,
+  Matches,
+  Max,
+  MaxLength,
+  Min,
+  Validate,
+  ValidationArguments,
+  ValidatorConstraint,
+  ValidatorConstraintInterface,
+} from 'class-validator';
+
+/** A repeated query key arrives as a list; a single one arrives as a string. Both
+ *  are one shape here, so the service only ever sees a list. */
+const toArray = ({ value }: { value: unknown }): string[] | undefined => {
+  if (value === undefined || value === null) return undefined;
+  if (Array.isArray(value)) return value as string[];
+  return [String(value)];
+};
+
+/** One filter, one key. A request that carries both the exact key and its
+ *  multi-value sibling is refused: either reading would be a silent choice between
+ *  two meanings. */
+@ValidatorConstraint({ name: 'noMixedPair', async: false })
+class NoMixedPair implements ValidatorConstraintInterface {
+  validate(_value: unknown, args: ValidationArguments): boolean {
+    const other = args.constraints[0] as string;
+    return (args.object as Record<string, unknown>)[other] === undefined;
+  }
+  defaultMessage(args: ValidationArguments): string {
+    return `${args.property} and ${args.constraints[0]} cannot be combined`;
+  }
+}
 
 export class ListVehiclesDto {
   @ApiPropertyOptional({ description: 'Brand slug, for example "honda"', maxLength: 64 })
@@ -34,6 +72,7 @@ export class ListVehiclesDto {
   @IsString()
   @MaxLength(32)
   @Matches(/^[a-z0-9-]+$/, { message: 'body must be a lowercase slug' })
+  @Validate(NoMixedPair, ['bodyLike'])
   body?: string;
 
   /* Egypt only (order 060 WP55). The catalogue has one market and no market
@@ -84,6 +123,7 @@ export class ListVehiclesDto {
   @IsOptional()
   @IsString()
   @MaxLength(32)
+  @Validate(NoMixedPair, ['fuelAny'])
   fuel?: string;
 
   @ApiPropertyOptional({
@@ -94,6 +134,7 @@ export class ListVehiclesDto {
   @IsOptional()
   @IsString()
   @MaxLength(32)
+  @Validate(NoMixedPair, ['transmissionAny'])
   transmission?: string;
 
   @ApiPropertyOptional({
@@ -169,4 +210,111 @@ export class ListVehiclesDto {
   @IsInt()
   @Min(0)
   skip: number = 0;
+
+  /* ---- Catalogue server search (decisions D1-D15) ------------------------- */
+
+  /** Body style, partial, repeatable. Values are trimmed and lowercased before
+   *  the match, and `%`, `_` and `\` are read as characters, not wildcards. */
+  @ApiPropertyOptional({
+    description: 'Body style, partial match, repeatable (max 50 values).',
+    maxItems: 50,
+    type: [String],
+  })
+  @IsOptional()
+  @Transform(toArray)
+  @IsArray()
+  @ArrayMaxSize(50)
+  @IsString({ each: true })
+  @MaxLength(32, { each: true })
+  bodyLike?: string[];
+
+  /** Fuel type, exact, repeatable: the same comparison `fuel` makes, over
+   *  several values at once. */
+  @ApiPropertyOptional({
+    description: 'Fuel type, exact, repeatable (max 50 values).',
+    maxItems: 50,
+    type: [String],
+  })
+  @IsOptional()
+  @Transform(toArray)
+  @IsArray()
+  @ArrayMaxSize(50)
+  @IsString({ each: true })
+  @MaxLength(32, { each: true })
+  fuelAny?: string[];
+
+  /** Transmission type, exact, repeatable. Free text in the records, kept as
+   *  written: "petrol" and "petrol (gasoline)" are two different values. */
+  @ApiPropertyOptional({
+    description: 'Transmission type, exact, repeatable (max 50 values).',
+    maxItems: 50,
+    type: [String],
+  })
+  @IsOptional()
+  @Transform(toArray)
+  @IsArray()
+  @ArrayMaxSize(50)
+  @IsString({ each: true })
+  @MaxLength(32, { each: true })
+  transmissionAny?: string[];
+
+  @ApiPropertyOptional({
+    minimum: 1900,
+    maximum: 2100,
+    description: 'First model year, inclusive.',
+  })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1900)
+  @Max(2100)
+  yearFrom?: number;
+
+  @ApiPropertyOptional({
+    minimum: 1900,
+    maximum: 2100,
+    description: 'Last model year, inclusive.',
+  })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1900)
+  @Max(2100)
+  yearTo?: number;
+
+  @ApiPropertyOptional({
+    minimum: 0,
+    maximum: 2000,
+    description:
+      'Minimum power in hp. A row that states no power counts as 0, which is what the catalogue page shows. 0 means no filter.',
+  })
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  @Max(2000)
+  minPower?: number;
+
+  @ApiPropertyOptional({
+    description:
+      'One of the catalogue page tabs. "sporty" matches any segment containing "sport", so it includes "sports" - the page has always behaved that way.',
+    enum: ['suv', 'sports', 'luxury', 'electric', 'sporty', 'hybrid'],
+  })
+  @IsOptional()
+  @IsString()
+  @IsIn(['suv', 'sports', 'luxury', 'electric', 'sporty', 'hybrid'])
+  category?: string;
+
+  /** Adds a unique column to the catalogue order, so a page boundary is
+   *  deterministic. The catalogue page always sends it; /search and every older
+   *  caller never do, and the shared order map is not touched. */
+  @ApiPropertyOptional({
+    description:
+      'Append a unique column to the catalogue order. Sent by the catalogue page only.',
+    default: false,
+  })
+  @IsOptional()
+  @Transform(({ value }) => value === true || value === 'true' || value === '1')
+  @IsBoolean()
+  stableOrder?: boolean;
 }

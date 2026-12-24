@@ -1,0 +1,99 @@
+import { Injectable } from '@nestjs/common';
+import { Db } from '../db/db.module';
+import { CatalogueFacets } from './catalogue.types';
+
+/** One row of the union the query returns. */
+interface FacetRow {
+  kind: string;
+  a: string | null;
+  b: string | null;
+  c: string | null;
+  d: string | null;
+}
+
+/** The values the catalogue page's controls offer, read from the catalogue itself.
+ *
+ *  The joins are the list endpoint's own (`BASE_FROM` in vehicles.service), so a
+ *  brand or a body style that no configuration carries never appears here: the
+ *  answer is the set the catalogue can actually answer with. `DISTINCT` is on the
+ *  stored text, never on a folded copy of it. */
+@Injectable()
+export class CatalogueService {
+  constructor(private readonly db: Db) {}
+
+  async facets(): Promise<CatalogueFacets> {
+    const rows = await this.db.query<FacetRow>(`
+      WITH catalogue AS (
+        SELECT b.slug AS brand_slug, b.name AS brand_name,
+               vm.slug AS model_slug, vm.name AS model_name,
+               vm.body_style, e.fuel_type, tr.type AS trans_type, py.model_year
+        FROM vehicle_configurations vc
+        JOIN trims t ON t.id = vc.trim_id
+        JOIN production_years py ON py.id = t.production_year_id
+        LEFT JOIN generations g ON g.id = py.generation_id
+        JOIN vehicle_models vm ON vm.id = COALESCE(g.model_id, py.model_id)
+        JOIN brands b ON b.id = vm.brand_id
+        LEFT JOIN engine_configurations ec ON ec.id = vc.engine_configuration_id
+        LEFT JOIN engines e ON e.id = ec.engine_id
+        LEFT JOIN transmissions tr ON tr.id = vc.transmission_id
+      )
+      SELECT 'make' AS kind, brand_slug AS a, brand_name AS b, NULL::text AS c, NULL::text AS d
+      FROM catalogue GROUP BY brand_slug, brand_name
+      UNION ALL
+      SELECT 'model', model_slug, model_name, brand_slug, brand_name
+      FROM catalogue GROUP BY model_slug, model_name, brand_slug, brand_name
+      UNION ALL
+      SELECT 'year', model_year::text, NULL, NULL, NULL
+      FROM catalogue WHERE model_year IS NOT NULL GROUP BY model_year
+      UNION ALL
+      SELECT 'body', body_style, NULL, NULL, NULL
+      FROM catalogue WHERE body_style IS NOT NULL GROUP BY body_style
+      UNION ALL
+      SELECT 'fuel', fuel_type, NULL, NULL, NULL
+      FROM catalogue WHERE fuel_type IS NOT NULL GROUP BY fuel_type
+      UNION ALL
+      SELECT 'transmission', trans_type, NULL, NULL, NULL
+      FROM catalogue WHERE trans_type IS NOT NULL GROUP BY trans_type
+      ORDER BY 1, 2`);
+
+    const answer: CatalogueFacets = {
+      makes: [],
+      models: [],
+      years: [],
+      bodies: [],
+      fuels: [],
+      transmissions: [],
+    };
+    for (const row of rows) {
+      if (row.a === null) continue;
+      switch (row.kind) {
+        case 'make':
+          answer.makes.push({ slug: row.a, name: row.b ?? row.a });
+          break;
+        case 'model':
+          answer.models.push({
+            slug: row.a,
+            name: row.b ?? row.a,
+            makeSlug: row.c ?? '',
+            makeName: row.d ?? row.c ?? '',
+          });
+          break;
+        case 'year':
+          answer.years.push(Number(row.a));
+          break;
+        case 'body':
+          answer.bodies.push(row.a);
+          break;
+        case 'fuel':
+          answer.fuels.push(row.a);
+          break;
+        case 'transmission':
+          answer.transmissions.push(row.a);
+          break;
+        default:
+          break;
+      }
+    }
+    return answer;
+  }
+}

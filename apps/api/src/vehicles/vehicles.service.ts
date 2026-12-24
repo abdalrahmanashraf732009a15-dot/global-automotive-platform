@@ -69,12 +69,17 @@ LEAST(vc.content_level,
     ELSE 5
   END)`;
 
+/* `generations` is LEFT because a row may be imported without one: 0053 lets a
+   production year carry its own model and a `generation_status` of 'missing'. An
+   inner join here would drop every such car from the catalogue, which is exactly
+   the car the importer kept. The model therefore comes from the generation when
+   there is one and from the production year otherwise. */
 const BASE_FROM = `
 FROM vehicle_configurations vc
 JOIN trims t ON t.id = vc.trim_id
 JOIN production_years py ON py.id = t.production_year_id
-JOIN generations g ON g.id = py.generation_id
-JOIN vehicle_models vm ON vm.id = g.model_id
+LEFT JOIN generations g ON g.id = py.generation_id
+JOIN vehicle_models vm ON vm.id = COALESCE(g.model_id, py.model_id)
 JOIN brands b ON b.id = vm.brand_id
 JOIN markets mk ON mk.id = py.market_id`;
 

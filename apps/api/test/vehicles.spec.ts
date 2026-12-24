@@ -302,8 +302,10 @@ describe('fitment is scoped to the generation, not the model (generation_id)', (
       [ids.genB, row.model],
     );
     await db.query(
-      `INSERT INTO production_years (id, generation_id, market_id, model_year) VALUES ($1,$2,$3,2026)`,
-      [ids.pyB, ids.genB, row.market],
+      /* 0053: a production year states its own model, so a row can stand without a
+         generation. The fixture always has one; it states it too. */
+      `INSERT INTO production_years (id, generation_id, model_id, market_id, model_year) VALUES ($1,$2,$3,$4,2026)`,
+      [ids.pyB, ids.genB, row.model, row.market],
     );
     await db.query(
       `INSERT INTO trims (id, production_year_id, name, status) VALUES ($1,$2,'Test trim','published')`,

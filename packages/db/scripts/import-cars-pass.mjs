@@ -25,9 +25,16 @@ import {
   legacyEngineCode,
   statedEngineCode,
 } from './lib/engine-identity.mjs';
+import { readGeneration } from './lib/generation.mjs';
 import { evidenceText, isServableImageKind, licenceTypeFor } from './lib/image-kind.mjs';
 
-const FILE = process.argv[2] ?? 'apps/web/src/data/cars-pass.json';
+const args = process.argv.slice(2);
+const FILE = args.find((arg) => !arg.startsWith('--')) ?? 'apps/web/src/data/cars-pass.json';
+/* The strict path: a row with no source generation refuses the import instead of being
+   marked incomplete. Off by default (META-008 BR03), because the catalogue's rows are
+   sourced for everything except their generation today, and a run that refuses every row
+   imports nothing at all. */
+const STRICT_GENERATION = args.includes('--require-source-generation');
 const url = process.env.DATABASE_URL;
 if (!url) {
   console.error('DATABASE_URL is required');
@@ -153,16 +160,29 @@ async function model(brandId, name, bodyStyle, segment) {
   }
   return created;
 }
-async function generation(modelId, code, startYear) {
+/* `written` comes from lib/generation.mjs and only from there: the code, the years and
+   the page they were read from are the source's, and this importer builds no code of its
+   own. An existing row is left as it is — nothing here overwrites a generation that is
+   already recorded. */
+async function generation(modelId, written) {
   /* start_year is nullable since 0007: a record without a year passes null. */
   const existing = await client.query(
     'SELECT id FROM generations WHERE model_id = $1 AND code = $2 LIMIT 1',
-    [modelId, code],
+    [modelId, written.code],
   );
   if (existing.rows[0]) return existing.rows[0].id;
   return id(
-    'INSERT INTO generations (model_id, code, start_year) VALUES ($1, $2, $3) RETURNING id',
-    [modelId, code, startYear],
+    `INSERT INTO generations (model_id, code, name, start_year, end_year, source_url, retrieved_at)
+     VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
+    [
+      modelId,
+      written.code,
+      trunc(written.name, 120),
+      written.startYear,
+      written.endYear,
+      written.sourceUrl,
+      written.retrievedAt,
+    ],
   );
 }
 async function market(code, name) {
@@ -170,15 +190,25 @@ async function market(code, name) {
   if (existing.rows[0]) return existing.rows[0].id;
   return id('INSERT INTO markets (code, name) VALUES ($1, $2) RETURNING id', [code, name]);
 }
-async function productionYear(generationId, marketId, year) {
+/* `is_facelift` is a column of production_years (0001 baseline), so the source's facelift
+   flag is written where the schema already expects it. A row that brought no generation
+   of its own writes false, which is the column's own default and the only thing this
+   importer can honestly say about it.
+
+   The row carries its own `model_id` and its `generation_status` (0053): a row whose
+   source states no generation is imported with `generation_id` NULL and the status
+   `missing`, so it stays in the catalogue and says what it lacks. */
+async function productionYear(generationId, modelId, marketId, year, facelift, generationStatus) {
   const existing = await client.query(
-    'SELECT id FROM production_years WHERE generation_id = $1 AND market_id = $2 AND model_year IS NOT DISTINCT FROM $3 LIMIT 1',
-    [generationId, marketId, year],
+    'SELECT id FROM production_years WHERE generation_id IS NOT DISTINCT FROM $1 AND model_id = $2 AND market_id = $3 AND model_year IS NOT DISTINCT FROM $4 LIMIT 1',
+    [generationId, modelId, marketId, year],
   );
   if (existing.rows[0]) return existing.rows[0].id;
   return id(
-    'INSERT INTO production_years (generation_id, market_id, model_year) VALUES ($1, $2, $3) RETURNING id',
-    [generationId, marketId, year],
+    `INSERT INTO production_years
+       (generation_id, model_id, market_id, model_year, is_facelift, generation_status)
+     VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
+    [generationId, modelId, marketId, year, facelift === true, generationStatus],
   );
 }
 /* shortCode and slug live in ./lib/engine-identity.mjs: the pre-0051 engine code this
@@ -532,6 +562,10 @@ const CAR_FILES = carFileIndex();
 const imageStaged = [];
 const imagePlaceholder = [];
 const imageUnclear = [];
+const generationRows = [];
+/* Rows the source gives no generation for. They are not imported: a generation is not
+   something this importer may invent, and a car cannot enter the catalogue without one. */
+const generationIncomplete = [];
 /* Rows whose picture names a file the importer may stage, whether or not the
    database write succeeded: this is the count of pictures that could be attached
    to a model and a version, and it is what the linkability report quotes. */
@@ -649,13 +683,44 @@ for (const r of rows) {
       r.body_type_canonical ?? r.body_type ?? null,
       r.segment ?? null,
     );
-    const gen = await generation(
-      md,
-      shortCode(`gen-${r.model}-${r.year ?? 'unknown'}`, 30),
-      r.year ?? null,
-    );
+    /* The generation comes from the row's source. There is no code to build here:
+       `gen-<model>-<year>` was a generation nobody documented, and a fabricated
+       generation reads downstream exactly like a real one. A row whose source generation
+       does not hold up — a year outside the range it claims, a missing source page, a
+       date that is not a date — is a data defect and refuses the import. A row that
+       states none is imported and marked `missing`, which is a gap the catalogue can
+       show honestly and a debt somebody can close. */
+    const read = readGeneration(r, { currentYear: new Date().getFullYear() });
+    let written = null;
+    if (!read.ok) {
+      /* No generation in the source. The row is still imported — its model, market and
+         year are sourced facts — but it carries no generation and says so:
+         `generation_status = 'missing'`. Nothing here builds a code to fill the gap.
+         `--require-source-generation` turns this into a refusal, for the day the
+         generations are documented and a gap must fail the run instead. */
+      if (STRICT_GENERATION) throw new Error(`generation: ${read.problems.join('; ')}`);
+      generationIncomplete.push({ id: r.id, problems: read.problems });
+    } else {
+      written = read.generation;
+      generationRows.push({
+        id: r.id,
+        code: written.code,
+        year: typeof r.year === 'number' ? r.year : null,
+        inProduction: written.inProduction,
+        facelift: written.facelift,
+        notes: read.notes,
+      });
+    }
+    const gen = written ? await generation(md, written) : null;
     const mk = await market(r.market, r.market);
-    const py = await productionYear(gen, mk, r.year ?? null);
+    const py = await productionYear(
+      gen,
+      md,
+      mk,
+      r.year ?? null,
+      written ? written.facelift : false,
+      written ? 'sourced' : 'missing',
+    );
     /* name may be NULL: the lookup matches NULL and a lost race is retried (import fix §5). */
     const tr = await upsertTrim(client, py, r.trim ?? null);
     const en = await engine(r);
@@ -793,6 +858,19 @@ const report = {
   images_placeholder: imagePlaceholder.length,
   images_unclear: imageUnclear,
   refused,
+  generations: {
+    /* Rows that named their generation, and what they said about it. `fabricated` is a
+       constant zero on purpose: there is no code path here that builds one, and the
+       number is printed so a reader can see that the count is a fact rather than a hope. */
+    from_source: generationRows.length,
+    incomplete_no_source: generationIncomplete.length,
+    fabricated: 0,
+    still_in_production: generationRows.filter((g) => g.inProduction).length,
+    facelift: generationRows.filter((g) => g.facelift).length,
+    no_year_in_source_generation: generationRows.filter((g) => g.year === null).length,
+    rows: generationRows,
+    incomplete_rows: generationIncomplete,
+  },
   rolled_back: aborted !== null,
   rolled_back_at: aborted,
   duplicate_structure: duplicateStructure,

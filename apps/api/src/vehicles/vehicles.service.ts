@@ -121,6 +121,37 @@ LEFT JOIN transmissions tr ON tr.id = vc.transmission_id`;
  * 0011); the catalogue's target is 2,000 trims, so this is the whole match set
  * with room to spare, and the list's own filters decide what survives it.
  */
+/** The escape LIKE understands. A value's own `%`, `_` or `\\` is a character,
+ *  never a wildcard: the visitor typed a body style, not a pattern. */
+const LIKE_SPECIALS = /[%_\\]/g;
+
+function escapeLike(value: string): string {
+  return value.replace(LIKE_SPECIALS, (character) => `\\${character}`);
+}
+
+/** One shape for a repeated parameter: trimmed, lowercased, no empty value, no
+ *  duplicate. Order is kept, because it is the order the caller wrote. */
+function normaliseValues(values: string[]): string[] {
+  const seen = new Set<string>();
+  for (const raw of values) {
+    const value = raw.trim().toLowerCase();
+    if (value) seen.add(value);
+  }
+  return [...seen];
+}
+
+/** The catalogue page's six tabs, as the page itself computes them. "sporty"
+ *  reads `/sport/` over the segment, so it includes "sports": the page has always
+ *  behaved that way and this reproduces it rather than correcting it. */
+const CATEGORY_SQL: Record<string, string> = {
+  suv: "lower(vm.body_style) LIKE '%suv%'",
+  sports: "lower(vm.segment) = 'sports'",
+  luxury: "lower(vm.segment) = 'luxury'",
+  electric: "lower(e.fuel_type) LIKE '%electric%'",
+  sporty: "lower(vm.segment) LIKE '%sport%'",
+  hybrid: "lower(e.fuel_type) LIKE '%hybrid%'",
+};
+
 const SEARCH_ID_CAP = 5000;
 
 /**
@@ -316,6 +347,49 @@ export class VehiclesService {
       params.push(q.transmission.trim().toLowerCase());
       where.push(`lower(tr.type) = $${params.length}`);
     }
+    /* The catalogue page's filters. Each one keeps the meaning it has in the
+       browser today; none of them narrows a single page, because there is no page
+       in the browser any more. */
+    if (q.bodyLike !== undefined) {
+      const values = normaliseValues(q.bodyLike);
+      if (values.length) {
+        const parts: string[] = [];
+        for (const value of values) {
+          params.push(`%${escapeLike(value)}%`);
+          parts.push(`lower(vm.body_style) LIKE $${params.length}`);
+        }
+        where.push(`(${parts.join(' OR ')})`);
+      }
+    }
+    if (q.fuelAny !== undefined) {
+      const values = normaliseValues(q.fuelAny);
+      if (values.length) {
+        params.push(values);
+        where.push(`lower(e.fuel_type) = ANY($${params.length}::text[])`);
+      }
+    }
+    if (q.transmissionAny !== undefined) {
+      const values = normaliseValues(q.transmissionAny);
+      if (values.length) {
+        params.push(values);
+        where.push(`lower(tr.type) = ANY($${params.length}::text[])`);
+      }
+    }
+    if (q.yearFrom !== undefined) {
+      params.push(q.yearFrom);
+      where.push(`py.model_year >= $${params.length}`);
+    }
+    if (q.yearTo !== undefined) {
+      params.push(q.yearTo);
+      where.push(`py.model_year <= $${params.length}`);
+    }
+    if (q.minPower !== undefined && q.minPower > 0) {
+      params.push(q.minPower);
+      where.push(`coalesce(ec.power_hp, 0) >= $${params.length}`);
+    }
+    if (q.category && CATEGORY_SQL[q.category]) {
+      where.push(`(${CATEGORY_SQL[q.category]})`);
+    }
     /* Egypt only (order 060 WP55): the catalogue has one market, so this route has
        no market dimension at all. The parameter is not read here, so ?market=SA and
        ?market=AE answer with the same catalogue as ?market=EG, and the DTO keeps the
@@ -342,11 +416,16 @@ export class VehiclesService {
        again. A page past the end returns no rows at all, and then the total is
        read on its own rather than reported as zero. */
     const order = ORDER_BY[q.sort] ?? ORDER_BY.make;
+    /* A unique column last, only when the caller asks for it: without it two rows
+       tied on every ordered column can trade places between two requests, and a
+       page boundary then repeats one and loses another. The shared order map is
+       untouched, so no other caller's sequence changes. */
+    const pageOrder = q.stableOrder ? `${order}, vc.id` : order;
     const rows = await this.db.query<SummaryRow & { total_count: string }>(
       `WITH page AS MATERIALIZED (
-         SELECT vc.id, row_number() OVER (ORDER BY ${order}) AS rn, count(*) OVER () AS total_count
+         SELECT vc.id, row_number() OVER (ORDER BY ${pageOrder}) AS rn, count(*) OVER () AS total_count
          ${BASE_FROM} ${FILTER_JOINS} ${clause}
-         ORDER BY ${order}
+         ORDER BY ${pageOrder}
          LIMIT $${params.length + 1} OFFSET $${params.length + 2}
        )
        SELECT ${SUMMARY_COLUMNS}, page.total_count

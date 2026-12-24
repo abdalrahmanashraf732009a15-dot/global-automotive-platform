@@ -154,11 +154,16 @@ export function CarsBrowser({
   return (
     <>
       <div className="cat-top">
-        <form className="cat-search" action={`/${locale}/cars`} method="get" role="search">
+        <form
+          className="cat-search cat-searchbar"
+          action={`/${locale}/cars`}
+          method="get"
+          role="search"
+        >
           {[...searchParams.entries()].map(([name, value], index) => (
             <input key={`${name}-${index}`} type="hidden" name={name} value={value} />
           ))}
-          <label>
+          <label className="cat-searchbar-field">
             <span className="sr-only">{ui('searchLabel')}</span>
             <input
               type="search"
@@ -431,9 +436,9 @@ export function CarsBrowser({
                   {ui('prevPage')}
                 </Link>
               ) : (
-                <span className="pager-step" aria-hidden="true">
+                <button type="button" className="pager-step" disabled>
                   {ui('prevPage')}
-                </span>
+                </button>
               )}
               {pageWindow(current, pages).map((number, index) =>
                 number === 0 ? (
@@ -456,9 +461,9 @@ export function CarsBrowser({
                   {ui('nextPage')}
                 </Link>
               ) : (
-                <span className="pager-step" aria-hidden="true">
+                <button type="button" className="pager-step" disabled>
                   {ui('nextPage')}
-                </span>
+                </button>
               )}
             </nav>
           ) : null}

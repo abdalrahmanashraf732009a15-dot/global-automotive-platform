@@ -20,9 +20,15 @@ import { expect, test } from '@playwright/test';
  *      the first catches the payload, the second catches the hydrated page.
  *
  * A field is looked for as a JSON key (`"display_status":` and its escaped form
- * `\"display_status\":`), never as a bare word: `reason` and `licence` are
- * ordinary English words, and a page that merely says "reason" has leaked
- * nothing.
+ * `\"display_status\":`), never as a bare word.
+ *
+ * `reason` and `licence` are excluded on purpose. Both are ordinary English words
+ * that also appear as message-catalogue keys (`messages/en.json`,
+ * `messages/ar.json`, five times each), and next-intl serialises that catalogue
+ * into every page, so `"reason":` is in the payload of a page that leaked nothing.
+ * The first version of this guard checked it and failed on all four routes for
+ * exactly that reason. A leaked display row always carries `display_status`, which
+ * is the field this guard keys on.
  *
  * COVERAGE GAP, what this guard does not prove: that a displayed picture was
  * drawn. `packages/db/seed/vehicles.json` holds five cars and no image key, so
@@ -50,8 +56,12 @@ const ROUTES: Route[] = [
   { name: 'cars-ar', path: '/ar/cars', card: 'ul.cat-grid > li.vehcard .vehcard-media' },
 ];
 
-/** The record's own field names. None of them belongs in a browser. */
-const RECORD_FIELDS = ['display_status', 'licence', 'reason', 'verified_by', 'verified_at'];
+/**
+ * The record's field names that cannot mean anything else on a page: the status
+ * that decides a picture, who verified it, and when. `reason` and `licence` are
+ * left out for the reason stated above.
+ */
+const RECORD_FIELDS = ['display_status', 'verified_by', 'verified_at'];
 
 /**
  * Whether the text carries the field as a JSON key. The quote is escaped or not,

@@ -28,13 +28,17 @@ const note = (text) => {
   console.error(`BLOCKED: ${text}`);
 };
 
-/** The API answers under a version prefix; find it instead of assuming one. */
+/** The API answers under a version prefix; find it instead of assuming one.
+ *
+ *  Only prefixed candidates are tried. The root is not one of them: an answer at
+ *  `/vehicles` proves the legacy rewrite, not the versioned surface, and every
+ *  route this script reads has to be the one the web app itself calls. */
 async function apiBase() {
-  for (const candidate of [`${API}/v1`, API]) {
+  for (const candidate of [`${API}/api/v1`, `${API}/v1`]) {
     const res = await fetch(`${candidate}/vehicles?take=1`);
     if (res.ok) return candidate;
   }
-  throw new Error('the API did not answer under /v1 or /');
+  throw new Error('the API did not answer under /api/v1 or /v1');
 }
 
 const base = await apiBase();

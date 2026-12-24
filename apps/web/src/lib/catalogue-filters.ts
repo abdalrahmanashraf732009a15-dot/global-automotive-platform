@@ -15,10 +15,6 @@
  *   the brands whose name lowercased equals it, must leave exactly one brand.
  *   Anything else answers with no results rather than with a wider catalogue.
  */
-import { pageWindow } from './search-filters';
-
-export { pageWindow };
-
 export const CATALOGUE_PAGE_SIZE = 6;
 
 /** The highest page the page will ask for. `skip` is `(page - 1) * 6`, so the

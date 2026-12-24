@@ -17,7 +17,6 @@ import {
   hasActiveFilters,
   GEARBOX_VISIBLE,
   LABEL_FOR_SORT,
-  pageWindow,
   SORT_FOR_LABEL,
   toCatalogueParams,
   visibleGearboxes,
@@ -25,6 +24,7 @@ import {
   type CatalogueFilters,
   type CatalogueSortLabel,
 } from '@/lib/catalogue-filters';
+import { pageWindow } from '@/lib/search-filters';
 
 export type { CatalogueItem };
 

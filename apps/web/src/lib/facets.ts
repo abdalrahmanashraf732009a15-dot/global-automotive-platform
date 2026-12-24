@@ -34,6 +34,15 @@ export type FacetSource = {
 
 const SLUG = /^[a-z0-9-]{1,64}$/;
 
+/** The body value a control may offer for one stored body style, or null when the
+ *  API could not answer it: it narrows body by a lowercase slug, so a value that
+ *  is not one would send the page to a 400. Shared with the search page, which
+ *  reads its facets from the API and has to keep the same rule. */
+export function bodyFacetValue(bodyStyle: string | null | undefined): string | null {
+  const body = (bodyStyle ?? '').toLowerCase();
+  return SLUG.test(body) ? body : null;
+}
+
 /** The map key for one model: the brand and the slug, because the slug is per brand. */
 export function modelKey(makeSlug: string, modelSlug: string): string {
   return `${makeSlug}:${modelSlug}`;
@@ -62,8 +71,8 @@ export function buildFacets(items: FacetSource[]): Facets {
     if (v.year != null) years.add(v.year);
     /* The API narrows body by a lowercase slug and fuel and transmission by their
        own text, so a value it could not answer is not offered here. */
-    const body = (v.bodyStyle ?? '').toLowerCase();
-    if (SLUG.test(body)) bodies.add(body);
+    const body = bodyFacetValue(v.bodyStyle);
+    if (body !== null) bodies.add(body);
     const fuel = (v.fuelType ?? '').toLowerCase();
     if (fuel && fuel.length <= 32) fuels.add(fuel);
     const gear = (v.transmissionType ?? '').toLowerCase();

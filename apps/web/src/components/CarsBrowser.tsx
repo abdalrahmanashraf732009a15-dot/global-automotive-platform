@@ -7,6 +7,7 @@ import { StateBlock } from '@/components/StateBlock';
 import { VehicleCard } from '@/components/VehicleCard';
 import type { DisplayState } from '@/lib/image-display';
 import type { CatalogueItem } from '@/lib/catalogue-item';
+import { BODY_CHIP_KEYS, bodyChipLabel, type BodyChipKey } from '@/lib/body-chip';
 
 export type { CatalogueItem };
 
@@ -60,6 +61,12 @@ function bodyOf(v: CatalogueItem): string {
  *  Every filter here works on the list the API returned. Nothing is invented: a car with
  *  no photograph shows its name instead of a picture, and a filter that matches nothing
  *  shows the empty state with a way back. */
+/** The chip's text, isolated when it is Latin: SUV is the one chip that is not Arabic. */
+const chipLabel = (key: BodyChipKey, ui: (key: string) => string): string => {
+  const label = bodyChipLabel(key, ui);
+  return label.ltr ? `\u2066${label.text}\u2069` : label.text;
+};
+
 export function CarsListView({ locale, items, makes, activeMake, urlFilters, display }: Props) {
   const t = useTranslations('cars');
   const ui = useTranslations('ui');
@@ -243,7 +250,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
           <div className="cat-group">
             <h3>{ui('searchBody')}</h3>
             <ul className="cat-check2">
-              {(['coupe', 'suv', 'sedan', 'hatchback'] as const).map((key) => (
+              {BODY_CHIP_KEYS.map((key) => (
                 <li key={key}>
                   <label>
                     <input
@@ -256,7 +263,7 @@ export function CarsListView({ locale, items, makes, activeMake, urlFilters, dis
                       }
                     />
                     <span className="cat-box" aria-hidden="true" />
-                    <span>{ui(`body_${key}` as 'body_coupe')}</span>
+                    <span>{chipLabel(key, ui)}</span>
                   </label>
                 </li>
               ))}

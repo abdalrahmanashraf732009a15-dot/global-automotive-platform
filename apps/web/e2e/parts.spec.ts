@@ -30,6 +30,13 @@ const BRAND_SLUG = 'e2e-synthetic-brand';
 const BRAND_NAME = 'E2E Synthetic Brand';
 const CATEGORY_CODE = 'e2e-synthetic-category';
 const CATEGORY_NAME = 'E2E Synthetic Category';
+/* 0023 makes source_id NOT NULL on both products and product_categories. The
+   fixture writes one source of its own rather than borrowing a real one: its own
+   name and its own notes say it is test-only, only these two rows point at it,
+   and it is deleted with them. */
+const SOURCE_NAME = 'test-only-parts-fixture (written by e2e/parts.spec.ts)';
+const SOURCE_NOTES =
+  'Test-only row. It is not a real source, no data comes from it, and it is deleted by the test that writes it.';
 
 /** The connection, and a refusal to touch anything that is not a local database. */
 function connectionString(): string {
@@ -61,11 +68,24 @@ test.describe('parts: the pages read the catalogue, and only its published rows'
     await withClient(async (client) => {
       await client.query('BEGIN');
       try {
+        const held = await client.query<{ id: string }>(
+          'SELECT id FROM data_sources WHERE name = $1 LIMIT 1',
+          [SOURCE_NAME],
+        );
+        let sourceId = held.rows[0]?.id;
+        if (!sourceId) {
+          const written = await client.query<{ id: string }>(
+            'INSERT INTO data_sources (name, notes) VALUES ($1, $2) RETURNING id',
+            [SOURCE_NAME, SOURCE_NOTES],
+          );
+          sourceId = written.rows[0]?.id;
+        }
+        if (!sourceId) throw new Error('the parts fixture could not write its test-only source');
         await client.query(
-          `INSERT INTO product_categories (code, name)
-           VALUES ($1, $2)
+          `INSERT INTO product_categories (code, name, source_id)
+           VALUES ($1, $2, $3)
            ON CONFLICT (code) DO NOTHING`,
-          [CATEGORY_CODE, CATEGORY_NAME],
+          [CATEGORY_CODE, CATEGORY_NAME, sourceId],
         );
         await client.query(
           `INSERT INTO product_brands (name, slug)
@@ -78,13 +98,13 @@ test.describe('parts: the pages read the catalogue, and only its published rows'
           { sku: DRAFT_SKU, slug: DRAFT_SLUG, name: DRAFT_NAME, status: 'draft' },
         ]) {
           await client.query(
-            `INSERT INTO products (product_brand_id, category_id, sku, name, slug, status)
-             SELECT b.id, c.id, $1, $2, $3, $4
+            `INSERT INTO products (product_brand_id, category_id, source_id, sku, name, slug, status)
+             SELECT b.id, c.id, $7, $1, $2, $3, $4
                FROM product_brands b, product_categories c
               WHERE b.slug = $5 AND c.code = $6
              ON CONFLICT (sku) DO UPDATE
                 SET name = EXCLUDED.name, slug = EXCLUDED.slug, status = EXCLUDED.status`,
-            [row.sku, row.name, row.slug, row.status, BRAND_SLUG, CATEGORY_CODE],
+            [row.sku, row.name, row.slug, row.status, BRAND_SLUG, CATEGORY_CODE, sourceId],
           );
         }
         await client.query('COMMIT');
@@ -97,9 +117,13 @@ test.describe('parts: the pages read the catalogue, and only its published rows'
 
   test.afterAll(async () => {
     await withClient(async (client) => {
+      /* Products first: they hold the foreign keys into the category and into the
+         source. The source goes last and by name, so a row left behind by a run
+         that died before its cleanup is removed by the next one. */
       await client.query('DELETE FROM products WHERE sku = ANY($1)', [[PUBLISHED_SKU, DRAFT_SKU]]);
-      await client.query('DELETE FROM product_brands WHERE slug = $1', [BRAND_SLUG]);
       await client.query('DELETE FROM product_categories WHERE code = $1', [CATEGORY_CODE]);
+      await client.query('DELETE FROM product_brands WHERE slug = $1', [BRAND_SLUG]);
+      await client.query('DELETE FROM data_sources WHERE name = $1', [SOURCE_NAME]);
     });
   });
 

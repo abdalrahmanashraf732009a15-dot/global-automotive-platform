@@ -1,5 +1,5 @@
 import type { VehicleSummary } from '@/lib/api';
-import { carPhoto, type CarPhotoInfo } from '@/lib/car-photos';
+import { carPhoto } from '@/lib/car-photos';
 import type { PhotoSlot } from '@/components/VehiclePhoto';
 import type { DisplayState } from '@/lib/image-display';
 

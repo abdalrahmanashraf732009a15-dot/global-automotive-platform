@@ -39,6 +39,57 @@
       "note": "Rendered in the review harness (scripts/models/review.html) from the exact file whose sha256 is the key: exterior three-quarter, side and interior views inspected at 1200x800. No overlay, stamp or provider mark on the body, glass or textures; no inverted faces, holes or floating geometry visible; the interior is modelled (seats, dashboard, wheel, door cards), not a dark shell. Trademark note: the model carries the marque badge and, on the Renault 5, a period plate reading the model name. That is a trademark question a licence does not settle and the supervisor has to rule on it. Recorded before order 068 (18 Dec 2026) added the stock and realistic judgements, so this review does not record them: the gate treats it as incomplete, not as a pass.",
       "stock": "not-recorded",
       "realistic": "not-recorded"
+    },
+    "2b9c0ae1f0cc86756f98db735f3062afcb3b99132cf8da4d3dee9c52501f63df": {
+      "watermark": "clear",
+      "mesh": "clean",
+      "interior": "present",
+      "stock": "stock",
+      "realistic": "realistic",
+      "reviewedAt": "2026-12-19T08:50:00.000Z",
+      "reviewer": "phase-01 render review (scripts/models/render-review.mjs, Chrome WebGL screenshots)",
+      "sha256": "2b9c0ae1f0cc86756f98db735f3062afcb3b99132cf8da4d3dee9c52501f63df",
+      "evidence": [
+        "docs/evidence/phase-01/renders/peugeot-inception-2023-front-three-quarter.png",
+        "docs/evidence/phase-01/renders/peugeot-inception-2023-rear-three-quarter.png",
+        "docs/evidence/phase-01/renders/peugeot-inception-2023-side.png",
+        "docs/evidence/phase-01/renders/peugeot-inception-2023-top.png"
+      ],
+      "notes": "Peugeot Inception concept study. No overlay watermark or author mark in the mesh or textures. Interior is modelled: four seats, dashboard, round steering wheel and centre console are visible through the glass in the top view. No livery, body kit or aftermarket parts. Reads as a production-quality concept, not a toy or a print mesh. Carries the PEUGEOT wordmark on the rear and the marque shield on the nose and wheels: trademark question recorded in the report, licence (CC-BY-4.0) does not settle it."
+    },
+    "4e95d02702e130f32f19a02b8251d219e3e42695673a5a8a39400a15811ef5c6": {
+      "watermark": "clear",
+      "mesh": "clean",
+      "interior": "present",
+      "stock": "stock",
+      "realistic": "realistic",
+      "reviewedAt": "2026-12-19T08:50:00.000Z",
+      "reviewer": "phase-01 render review (scripts/models/render-review.mjs, Chrome WebGL screenshots)",
+      "sha256": "4e95d02702e130f32f19a02b8251d219e3e42695673a5a8a39400a15811ef5c6",
+      "evidence": [
+        "docs/evidence/phase-01/renders/ferrari-roma-2020-front-three-quarter.png",
+        "docs/evidence/phase-01/renders/ferrari-roma-2020-rear-three-quarter.png",
+        "docs/evidence/phase-01/renders/ferrari-roma-2020-side.png",
+        "docs/evidence/phase-01/renders/ferrari-roma-2020-top.png"
+      ],
+      "notes": "Ferrari Roma 2020. No overlay watermark, author mark or stamp in the mesh or textures. Interior modelled and visible: two seats, dashboard, steering wheel and door cards. No livery, no body kit, factory wheels and badges. Reads as a production car, not a toy or a print mesh. Carries Ferrari badges: trademark question recorded in the report."
+    },
+    "280b90686e7f416aa3f90d63b26167a5664c80b4a1353a424f078357788ec08c": {
+      "watermark": "clear",
+      "mesh": "clean",
+      "interior": "present",
+      "stock": "stock",
+      "realistic": "realistic",
+      "reviewedAt": "2026-12-19T08:50:00.000Z",
+      "reviewer": "phase-01 render review (scripts/models/render-review.mjs, Chrome WebGL screenshots)",
+      "sha256": "280b90686e7f416aa3f90d63b26167a5664c80b4a1353a424f078357788ec08c",
+      "evidence": [
+        "docs/evidence/phase-01/renders/iveco-daily-2014-front-three-quarter.png",
+        "docs/evidence/phase-01/renders/iveco-daily-2014-rear-three-quarter.png",
+        "docs/evidence/phase-01/renders/iveco-daily-2014-side.png",
+        "docs/evidence/phase-01/renders/iveco-daily-2014-top.png"
+      ],
+      "notes": "Iveco Daily van 2014. No overlay watermark. Cab interior modelled: two seats, dashboard, steering wheel, door panels. Plain white panel van with no livery, no body kit, factory steel wheels. Reads as a production van. IVECO wordmark on the nose: trademark question recorded in the report."
     }
   }
 }

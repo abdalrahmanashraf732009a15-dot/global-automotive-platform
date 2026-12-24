@@ -224,11 +224,19 @@ export function meshDefects(inspection) {
  * @param {object} [input.inspection] the GLB facts, when the file was downloaded
  * @param {object} [input.review]     a recorded visual review {watermark, mesh, interior, stock, realistic, reviewedAt, reviewer}
  * @param {number|null} [input.targetYear] the catalogue row's year, when one exists
+ * @param {'catalogue'|'studio'} [input.grade] which surface the model is being judged for
  * @returns {{status: 'accepted'|'pending-review'|'rejected', reasons: {code: string, detail: string}[],
  *   score: number, breakdown: object, licence: object, attribution: string|null,
  *   generation: object, defects: string[]}}
  */
-export function evaluate({ metadata, licence, inspection, review, targetYear = null }) {
+export function evaluate({
+  metadata,
+  licence,
+  inspection,
+  review,
+  targetYear = null,
+  grade = 'catalogue',
+}) {
   const reasons = [];
 
   const licenceResult = licenceVerdict(licence);
@@ -257,7 +265,14 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     });
   }
 
-  if (inspection && !inspection.hasInterior) {
+  /* Interior: a studio requirement, not a catalogue one (order 092, 18 Dec 2026).
+     The full studio exists to open the cabin and modify it, so a model without one cannot
+     carry it. A catalogue row shows the car from outside, and the order asks for the fact
+     to be recorded ("وجود interior من عدمه") rather than for every catalogue model to have
+     a cabin. So the absence is a recorded fact on a catalogue row and a rejection only on
+     the studio path. The score still weighs an interior at 20 of 94, so a cabin-less model
+     has to earn the threshold on its licence, geometry, metadata and source trust. */
+  if (inspection && !inspection.hasInterior && grade === 'studio') {
     reasons.push({ code: 'interior', detail: 'no interior mesh found in the file' });
   }
 
@@ -295,7 +310,7 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
     if (review.mesh !== 'clean') {
       reasons.push({ code: 'mesh', detail: `visual review: mesh ${review.mesh}` });
     }
-    if (review.interior !== 'present') {
+    if (review.interior !== 'present' && grade === 'studio') {
       reasons.push({ code: 'interior', detail: `visual review: interior ${review.interior}` });
     }
     /* Order 068 §1 (18 Dec 2026): the owner's two gates are execution, not description. The
@@ -336,5 +351,7 @@ export function evaluate({ metadata, licence, inspection, review, targetYear = n
       : null,
     generation,
     defects,
+    grade,
+    interior: inspection ? (inspection.hasInterior ? 'present' : 'absent') : 'unknown',
   };
 }

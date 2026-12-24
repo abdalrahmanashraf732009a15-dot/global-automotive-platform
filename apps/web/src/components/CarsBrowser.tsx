@@ -376,7 +376,7 @@ export function CarsBrowser({
             {t('apply')}
           </button>
 
-          <p className="cat-note">{ui('coverageNote', { models: total })}</p>
+          <p className="cat-note">{ui('coverageNote', { count: total })}</p>
         </aside>
 
         <div className="cat-main">

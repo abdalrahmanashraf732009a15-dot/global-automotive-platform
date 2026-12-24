@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { Client } from 'pg';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 /**
  * The display record does not reach the page.
@@ -41,8 +43,34 @@ const ROUTES: Route[] = [
 /** The record's own field names. None of them belongs in a page. */
 const RECORD_FIELDS = ['display_status', 'verified_by', 'verified_at', 'licence', 'reason'];
 
-/** Where the seed's displayed catalogue picture is served from. */
-const SHOWN_PICTURE = /\/cars\/840\/[^"']+\.(jpe?g|png|webp|avif)/i;
+/**
+ * The exact files the record shows, from the two data files the seed is written
+ * from: the display registry says which asset is displayed, and the generated
+ * asset map says which picture file belongs to it. A pattern would only prove
+ * that some catalogue picture was drawn; these names prove it was one of the
+ * pictures the record allows.
+ */
+function displayedFiles(): string[] {
+  const registry = JSON.parse(
+    readFileSync(fileURLToPath(new URL('../src/data/image-display.json', import.meta.url)), 'utf8'),
+  ) as { assets?: { id: string; display_status?: string }[] };
+  const map = JSON.parse(
+    readFileSync(
+      fileURLToPath(new URL('../src/data/car-image-assets.json', import.meta.url)),
+      'utf8',
+    ),
+  ) as { files?: Record<string, string> };
+  const displayed = new Set(
+    (registry.assets ?? [])
+      .filter((asset) => asset.display_status === 'displayed')
+      .map((asset) => asset.id),
+  );
+  const files = Object.entries(map.files ?? {})
+    .filter(([, assetId]) => displayed.has(assetId))
+    .map(([file]) => file);
+  if (files.length < 1) fail('no displayed picture file could be named from the registry');
+  return files;
+}
 
 function fail(message: string): never {
   throw new Error(message);
@@ -95,8 +123,9 @@ for (const route of ROUTES) {
 
     const picture = card.locator('img').first();
     const src = (await picture.count()) === 0 ? '' : ((await picture.getAttribute('src')) ?? '');
-    if (!SHOWN_PICTURE.test(src)) {
-      fail(`${route.name}: the card drew no picture the display gate allowed`);
+    const named = displayedFiles().filter((file) => src.includes(file));
+    if (named.length === 0) {
+      fail(`${route.name}: the card drew no picture the display record names as displayed`);
     }
 
     /* From here on the page's own HTML, including the payload the client

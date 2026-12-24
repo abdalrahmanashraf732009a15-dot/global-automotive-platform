@@ -301,7 +301,6 @@ export default async function Car({ params }: P) {
     .filter((r) => r.id !== car.id)
     .slice(0, 3);
 
-
   const ld = {
     '@context': 'https://schema.org',
     '@type': 'Car',

@@ -8,6 +8,7 @@ import { ApiTimeoutError, getCatalogueFacets, queryVehicles } from '@/lib/catalo
 import { toCatalogueItem } from '@/lib/catalogue-item';
 import { bodyFacetValue, facetsFromApi, modelKey, type Facets } from '@/lib/facets';
 import { displayState } from '@/lib/image-display-db';
+import { ASSET_CARS, isDisplayed } from '@/lib/image-display';
 import {
   PAGE_SIZE,
   apiQuery,
@@ -319,7 +320,12 @@ export default async function Search({
         <>
           <ul className="vehgrid cat-grid">
             {items.map((item) => (
-              <VehicleCard key={item.id} locale={locale} item={item} display={display} />
+              <VehicleCard
+                key={item.id}
+                locale={locale}
+                item={item}
+                displayed={isDisplayed(display, ASSET_CARS)}
+              />
             ))}
           </ul>
           {pages > 1 ? (

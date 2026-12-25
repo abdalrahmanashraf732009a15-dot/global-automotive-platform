@@ -9,16 +9,16 @@
  * the snapshot prints. No specification, price, image, generation, market or verification
  * state. Nothing in the application reads this fixture.
  *
- * Where it may write: one declared database, as one declared role, over loopback. The
- * caller states the target with CATALOGUE_FIXTURE_TARGET (database name) and
- * CATALOGUE_FIXTURE_ROLE (role), and this refuses to write when either is missing, when
- * the connection is on a different database or role, or when the server address is not
- * loopback. That check runs before BEGIN and before any write: fail closed, never "close
- * enough".
+ * Where it may write: one place, fixed here rather than declared by the caller - the
+ * web-build job (checked against the runner's own GITHUB_ACTIONS and GITHUB_JOB), the
+ * database gap_dev, the role gap, over loopback. The caller supplies DATABASE_URL and
+ * nothing else: this refuses to write when the run is not that job, when the connection
+ * is on a different database or role, or when the server address is not loopback. The
+ * check runs before BEGIN and before any write: fail closed, never "close enough". The
+ * fixture file is fixed too; a path argument is refused.
  *
  * Usage:
- *   CATALOGUE_FIXTURE_TARGET=gap_dev CATALOGUE_FIXTURE_ROLE=gap \
- *   DATABASE_URL=postgresql://... node tools/ci/seed-catalogue-models.mjs [fixture]
+ *   DATABASE_URL=postgresql://... node tools/ci/seed-catalogue-models.mjs
  */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';

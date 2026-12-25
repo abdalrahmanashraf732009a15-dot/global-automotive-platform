@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { apiBase } from '@/lib/api-base';
 import { clientAddress } from '@/lib/client-ip';
 import { csrfOk } from '@/lib/server-auth';
+import { trustedSourceHeaders } from '@/lib/api-trusted-source';
 
 const base = apiBase;
 
@@ -30,7 +31,7 @@ export async function POST(req: Request) {
   try {
     res = await fetch(`${base()}/contact`, {
       method: 'POST',
-      headers,
+      headers: { ...headers, ...(await trustedSourceHeaders(`${base()}/contact`)) },
       body,
       cache: 'no-store',
     });

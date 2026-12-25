@@ -50,7 +50,10 @@ jobs:
         # TSX_TSCONFIG_PATH: the test also imports the card mapper, whose imports use
         # the web app's "@/" alias, and tsx reads that alias from the app's tsconfig.
         env:
-          TSX_TSCONFIG_PATH: ${{ github.workspace }}/apps/web/tsconfig.json
+          # tsconfig.test.json extends it with one alias: the server-only marker resolves to an
+          # empty stub, because the Node runner has no client/server split. The app keeps the
+          # real marker, so a client bundle that imports a server module still fails.
+          TSX_TSCONFIG_PATH: ${{ github.workspace }}/apps/web/tsconfig.test.json
         run: node --import tsx --test --test-name-pattern "committed snapshot" apps/web/tests/catalog.test.ts
       # openpyxl comes from the wheels committed in tools/vendor/python, unpacked offline into
       # .py-deps and put on PYTHONPATH. It used to be `python3 -m pip install openpyxl`: that
@@ -328,7 +331,7 @@ jobs:
           echo "API did not become healthy"; cat /tmp/api.log; exit 1
       - name: The catalogue client reads the API, never a data file (its own tests)
         env:
-          TSX_TSCONFIG_PATH: ${{ github.workspace }}/apps/web/tsconfig.json
+          TSX_TSCONFIG_PATH: ${{ github.workspace }}/apps/web/tsconfig.test.json
         run: node --import tsx --test apps/web/tests/catalog.test.ts
       - name: Web build (route sizes captured for the summary)
         # pipefail, so a build that dies still fails this step. Without it the step

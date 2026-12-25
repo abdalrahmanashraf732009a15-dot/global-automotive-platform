@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { apiBase } from '@/lib/api-base';
 import { clearSessionCookies, csrfOk } from '@/lib/server-auth';
+import { trustedSourceHeaders } from '@/lib/api-trusted-source';
 import { cookies } from 'next/headers';
 
 const base = apiBase;
@@ -12,7 +13,10 @@ export async function POST(req: Request) {
   if (rt)
     await fetch(`${base()}/auth/logout`, {
       method: 'POST',
-      headers: { Cookie: `gap_rt=${encodeURIComponent(rt)}` },
+      headers: {
+        Cookie: `gap_rt=${encodeURIComponent(rt)}`,
+        ...(await trustedSourceHeaders(`${base()}/auth/logout`)),
+      },
       cache: 'no-store',
     }).catch(() => {});
   await clearSessionCookies();

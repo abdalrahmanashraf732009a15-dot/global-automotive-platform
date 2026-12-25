@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { apiBase } from './api-base';
+import { apiRequestPolicy, trustedSourceHeaders } from './api-trusted-source';
 
 /**
  * Web-side session handling (Stage 03, J5).
@@ -63,9 +64,14 @@ export async function refreshSession(): Promise<boolean> {
   const jar = await cookies();
   const rt = jar.get(REFRESH_COOKIE_WEB)?.value;
   if (!rt) return false;
-  const res = await fetch(`${base()}/auth/refresh`, {
+  const refreshUrl = `${base()}/auth/refresh`;
+  const res = await fetch(refreshUrl, {
     method: 'POST',
-    headers: { Cookie: `gap_rt=${encodeURIComponent(rt)}` },
+    headers: {
+      Cookie: `gap_rt=${encodeURIComponent(rt)}`,
+      ...(await trustedSourceHeaders(refreshUrl)),
+    },
+    ...apiRequestPolicy(process.env),
     cache: 'no-store',
   });
   if (!res.ok) return false;
@@ -92,7 +98,10 @@ export async function apiWithAuth(path: string, init: RequestInit = {}): Promise
     const headers = new Headers(init.headers);
     if (token) headers.set('Authorization', `Bearer ${token}`);
     if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
-    return fetch(`${base()}${path}`, { ...init, headers, cache: 'no-store' });
+    const url = `${base()}${path}`;
+    for (const [name, value] of Object.entries(await trustedSourceHeaders(url)))
+      headers.set(name, value);
+    return fetch(url, { ...init, headers, ...apiRequestPolicy(process.env), cache: 'no-store' });
   };
   let res = await call();
   if (res.status === 401 && (await refreshSession())) res = await call();

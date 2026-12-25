@@ -1,5 +1,6 @@
 import { config as loadDotenv } from 'dotenv';
 import { resolve } from 'node:path';
+import { previewLeakedVariables, type Phase } from './phase';
 
 loadDotenv({ path: resolve(__dirname, '../../../../.env') });
 
@@ -28,6 +29,16 @@ export interface VapidConfig {
 
 export interface AppConfig {
   port: number;
+  /**
+   * The phase this process was configured for, as GAP_PHASE states it. The gate in
+   * assertPhaseAllowed is what refuses a phase; this field is what the process reports.
+   */
+  phase: Phase;
+  /**
+   * Whether public registration is switched on (META-011 preview mode). Closed unless
+   * PUBLIC_REGISTRATION=open, and a preview deployment refuses to boot with it open.
+   */
+  publicRegistrationOpen: boolean;
   databaseUrl: string;
   webOrigins: string[];
   jwtAccessSecret: string;
@@ -89,6 +100,20 @@ export interface AppConfig {
   /** Directory holding this build's migration files, counted when MIGRATIONS_EXPECTED is unset. */
   migrationsDir: string;
   /**
+   * Bearer token a scraper must present to read `/metrics` (META-011 item 8).
+   *
+   * Null is a supported state, not a misconfiguration: it keeps the documented open scrape
+   * path in ops/monitoring/prometheus.yml working. Setting it turns the gate on for the API
+   * and requires the scraper to be configured with the same value.
+   */
+  metricsScrapeToken: string | null;
+  /**
+   * Whether `/api/docs` and `/api/docs-json` are served by a production build (META-011
+   * item 8). Outside production they are always mounted; `public` is the opt-in that keeps
+   * a deployed environment publishing its contract.
+   */
+  openApiDocs: 'off' | 'public';
+  /**
    * Seconds an in-process cache may answer a cacheable public read from memory.
    * 0 turns the in-process layer off and leaves only the Cache-Control header.
    * Never larger than the route's own max-age; the smaller of the two wins.
@@ -97,19 +122,43 @@ export interface AppConfig {
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
-  const secret = env.JWT_ACCESS_SECRET ?? '';
+  const phase = ((env.GAP_PHASE ?? '').trim() || 'private') as Phase;
+  const preview = phase === 'preview';
+  /* META-011: a preview deployment reads its own database and its own session secret, and
+     refuses to boot when the production names are present at all. That is structural rather
+     than a promise: the preview cannot fall back to the production values, because it is
+     never given them. The gate in assertPhaseAllowed then checks the rest of the mode. */
+  if (preview) {
+    const leaked = previewLeakedVariables(env);
+    if (leaked.length > 0) {
+      throw new Error(
+        `preview mode: ${leaked.join(' and ')} must not be set in a preview environment. ` +
+          'Set PREVIEW_DATABASE_URL and PREVIEW_JWT_ACCESS_SECRET instead, so a preview can never ' +
+          'read the production database or sign a session with the production secret.',
+      );
+    }
+  }
+  const secret = (preview ? env.PREVIEW_JWT_ACCESS_SECRET : env.JWT_ACCESS_SECRET) ?? '';
   if (secret.length < 32 || secret.startsWith('change-me')) {
-    throw new Error('JWT_ACCESS_SECRET must be set to a random value of at least 32 characters');
+    throw new Error(
+      `${preview ? 'PREVIEW_JWT_ACCESS_SECRET' : 'JWT_ACCESS_SECRET'} must be set to a random value of at least 32 characters`,
+    );
   }
   /* The local fallback below is a development convenience. In production it is a silent
      misconfiguration: the API would start against a database that does not exist, and the
      first request would fail instead of the process refusing to boot. */
-  const databaseUrl = env.DATABASE_URL?.trim();
+  const databaseUrl = (preview ? env.PREVIEW_DATABASE_URL : env.DATABASE_URL)?.trim();
   if (env.NODE_ENV === 'production' && !databaseUrl) {
-    throw new Error('DATABASE_URL must be set explicitly in production');
+    throw new Error(
+      preview
+        ? 'PREVIEW_DATABASE_URL must be set explicitly in a preview deployment'
+        : 'DATABASE_URL must be set explicitly in production',
+    );
   }
   return {
     port: Number(env.API_PORT ?? 4000),
+    phase,
+    publicRegistrationOpen: (env.PUBLIC_REGISTRATION ?? '').trim().toLowerCase() === 'open',
     databaseUrl: databaseUrl || 'postgresql://gap:localdev_throwaway_7b3e91@localhost:5432/gap_dev',
     webOrigins: (env.WEB_ORIGIN ?? 'http://localhost:3000')
       .split(',')
@@ -157,6 +206,8 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
       : null,
     migrationsDir:
       env.MIGRATIONS_DIR?.trim() || resolve(__dirname, '../../../../packages/db/migrations'),
+    metricsScrapeToken: scrapeToken(env.METRICS_SCRAPE_TOKEN),
+    openApiDocs: openApiDocsMode(env.OPENAPI_DOCS),
     cacheTtlSeconds: intRange('API_CACHE_TTL_SECONDS', env.API_CACHE_TTL_SECONDS, 10, 0, 3600),
   };
 }
@@ -224,6 +275,28 @@ function vapidFromEnv(env: NodeJS.ProcessEnv): VapidConfig | null {
   if (!/^(mailto:[^@\s]+@[^@\s]+|https:\/\/[^\s]+)$/.test(subject))
     throw new Error(`VAPID_SUBJECT must be a mailto: address or an https: URL (got "${subject}").`);
   return { publicKey, privateKey, subject };
+}
+
+/**
+ * The metrics scrape token, or null for the documented open path.
+ *
+ * A short value is refused at boot: a one-character token is not a secret, and a deployment
+ * that set one would believe the scrape was protected when it is not.
+ */
+function scrapeToken(raw: string | undefined): string | null {
+  const value = raw?.trim();
+  if (!value) return null;
+  if (value.length < 24) {
+    throw new Error('METRICS_SCRAPE_TOKEN must be at least 24 characters, or unset');
+  }
+  return value;
+}
+
+function openApiDocsMode(raw: string | undefined): 'off' | 'public' {
+  const value = raw?.trim().toLowerCase();
+  if (!value) return 'off';
+  if (value === 'off' || value === 'public') return value;
+  throw new Error(`OPENAPI_DOCS must be "off" or "public" (got "${raw}")`);
 }
 
 function storeErrorMode(raw: string | undefined): 'open' | 'closed' | null {

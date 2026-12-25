@@ -1,6 +1,7 @@
 import pg from 'pg';
 import { cache } from 'react';
 import type { DisplayState } from './image-display';
+import { resolveDisplayDbUrl } from './image-display-db-url';
 
 /**
  * The display state of every picture, read from the database (order 027).
@@ -14,17 +15,20 @@ import type { DisplayState } from './image-display';
  * `cache()` keeps it to one query per request, so the eight places that ask
  * about a picture share one read.
  *
- * It fails closed. With no `DATABASE_URL`, or a database that cannot be reached,
- * the state is empty and every page draws its placeholder: a page that cannot
- * read the record does not show the picture anyway. The reason is logged once so
- * a build that lost its database says so instead of quietly showing nothing.
+ * It fails closed. With no database URL this process may use, or a database that
+ * cannot be reached, the state is empty and every page draws its placeholder: a
+ * page that cannot read the record does not show the picture anyway. Which name it
+ * reads is decided in image-display-db-url.ts, so a preview reads its own database
+ * and a process carrying both names reads neither. The reason is logged once so a
+ * build that lost its database says so instead of quietly showing nothing.
  */
 export const displayState = cache(async (): Promise<DisplayState> => {
-  const url = process.env.DATABASE_URL;
-  if (!url) {
-    console.warn('image display: DATABASE_URL is not set, so no picture is displayed');
+  const decision = resolveDisplayDbUrl(process.env);
+  if (!decision.ok) {
+    console.warn(`image display: ${decision.reason}, so no picture is displayed`);
     return {};
   }
+  const url = decision.url;
   const client = new pg.Client({ connectionString: url });
   try {
     await client.connect();

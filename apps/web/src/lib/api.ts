@@ -1,4 +1,5 @@
 import { apiBase } from './api-base';
+import { apiRequestPolicy, trustedSourceHeaders } from './api-trusted-source';
 export interface VehicleSummary {
   id: string;
   make: string;
@@ -81,8 +82,11 @@ function isTimeout(error: unknown): boolean {
  *  status code means; this only guarantees the request cannot hang. */
 async function apiGet(path: string, revalidate: number): Promise<Response> {
   try {
-    return await fetch(`${base()}${path}`, {
+    const url = `${base()}${path}`;
+    return await fetch(url, {
       next: { revalidate },
+      headers: await trustedSourceHeaders(url),
+      ...apiRequestPolicy(process.env),
       signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });
   } catch (error) {

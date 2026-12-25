@@ -1,4 +1,5 @@
 import { apiBase } from './api-base';
+import { trustedSourceHeaders } from './api-trusted-source';
 export interface VehicleSummary {
   id: string;
   make: string;
@@ -83,6 +84,7 @@ async function apiGet(path: string, revalidate: number): Promise<Response> {
   try {
     return await fetch(`${base()}${path}`, {
       next: { revalidate },
+      headers: await trustedSourceHeaders(),
       signal: AbortSignal.timeout(API_TIMEOUT_MS),
     });
   } catch (error) {

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { apiBase } from '@/lib/api-base';
 import { csrfOk, parseRefreshFromSetCookie, setSessionCookies } from '@/lib/server-auth';
+import { trustedSourceHeaders } from '@/lib/api-trusted-source';
 
 const base = apiBase;
 
@@ -9,7 +10,7 @@ export async function POST(req: Request) {
   const body = await req.text();
   const res = await fetch(`${base()}/auth/login`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', ...(await trustedSourceHeaders()) },
     body,
     cache: 'no-store',
   });

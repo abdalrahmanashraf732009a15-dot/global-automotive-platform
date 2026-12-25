@@ -1,5 +1,6 @@
 import { cookies } from 'next/headers';
 import { apiBase } from './api-base';
+import { trustedSourceHeaders } from './api-trusted-source';
 
 /**
  * Web-side session handling (Stage 03, J5).
@@ -65,7 +66,7 @@ export async function refreshSession(): Promise<boolean> {
   if (!rt) return false;
   const res = await fetch(`${base()}/auth/refresh`, {
     method: 'POST',
-    headers: { Cookie: `gap_rt=${encodeURIComponent(rt)}` },
+    headers: { Cookie: `gap_rt=${encodeURIComponent(rt)}`, ...(await trustedSourceHeaders()) },
     cache: 'no-store',
   });
   if (!res.ok) return false;
@@ -92,6 +93,8 @@ export async function apiWithAuth(path: string, init: RequestInit = {}): Promise
     const headers = new Headers(init.headers);
     if (token) headers.set('Authorization', `Bearer ${token}`);
     if (init.body && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
+    for (const [name, value] of Object.entries(await trustedSourceHeaders()))
+      headers.set(name, value);
     return fetch(`${base()}${path}`, { ...init, headers, cache: 'no-store' });
   };
   let res = await call();

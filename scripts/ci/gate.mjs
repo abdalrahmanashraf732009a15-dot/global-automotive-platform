@@ -113,11 +113,16 @@ export const EXTRA_STEPS = [
     local: { command: 'node', args: ['--test', 'apps/web/scripts/preview-mode.test.mjs'] },
   },
   {
-    id: 'display-db',
+    id: 'web-server-units',
     ci: null,
     local: {
       command: 'node',
-      args: ['--test', '--experimental-strip-types', 'apps/web/tests/image-display-db-url.test.ts'],
+      args: [
+        '--test',
+        '--experimental-strip-types',
+        'apps/web/tests/image-display-db-url.test.ts',
+        'apps/web/tests/api-trusted-source.test.ts',
+      ],
     },
   },
   {

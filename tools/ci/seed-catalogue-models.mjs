@@ -185,7 +185,7 @@ async function main() {
     }
     process.stdout.write(
       `seed-catalogue-models: target ${observed.database} as ${observed.role} on ${observed.address ?? 'unix socket'}` +
-        ` (${observed.address && container.ok ? `service network ${container.network}` : 'loopback'}), job ${observed.job}\n`,
+        ` (${observed.address && container.ok ? `service network ${container.networkId}` : 'loopback'}), job ${observed.job}\n`,
     );
 
     await client.query('BEGIN');

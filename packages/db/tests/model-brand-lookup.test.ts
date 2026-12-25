@@ -57,13 +57,8 @@ import { fileURLToPath } from 'node:url';
 
 const databaseUrl = process.env.DATABASE_URL;
 
-/** The address the connection actually reached, or null for a unix socket. */
-async function serverAddress(client: pg.Client): Promise<string | null> {
-  const { rows } = await client.query<{ addr: string | null }>(
-    'SELECT host(inet_server_addr()) AS addr',
-  );
-  return rows[0]?.addr ?? null;
-}
+/** The one job this database test may run in, as the runner names it in the workflow. */
+const JOB = 'database';
 
 if (!databaseUrl) {
   if (process.env.CI) {
@@ -77,10 +72,20 @@ if (!databaseUrl) {
   let db: pg.Client;
 
   test.before(async () => {
-    /* Isolation first: the connection is opened and checked before any database is
-       created, any migration is applied, or any row is written. The job's own declaration of its database service, then the container that
-       declaration selects. In CI, missing metadata is a refusal; locally there is no
-       service container and a loopback connection is the whole story. */
+    /* Isolation first: nothing is created, migrated or written until every identity check
+       below has passed. */
+
+    /* The job itself. In CI this test may only run in the Database job, and the runner
+       says which job it is - not the step, not a variable the workflow sets. */
+    const job = process.env.GITHUB_JOB ?? '';
+    const actions = process.env.GITHUB_ACTIONS ?? '';
+    if (process.env.CI && (actions !== 'true' || job !== JOB)) {
+      annotate('model-brand-lookup', 'wrong_job');
+      throw new Error(
+        `model-brand-lookup: the runner reports job "${job}" (actions "${actions}"), not "${JOB}": refusing to run`,
+      );
+    }
+
     const meta = declaredService();
     const metaProblem = serviceMetadataRefusal(meta);
     if (process.env.CI && metaProblem !== null) {
@@ -135,9 +140,35 @@ if (!databaseUrl) {
       annotate('model-brand-lookup', 'scratch_address_refused');
       throw new Error(`model-brand-lookup: the scratch connection: ${scratchAddress}`);
     }
+    /* And on the same URL: same host, port and role as the parent, only the database name
+       differs. The scratch is not a second server that happens to look similar. */
+    const parentUrl = new URL(databaseUrl);
+    const scratchUrl = new URL(scratch.url);
+    if (scratchUrl.host !== parentUrl.host || scratchUrl.username !== parentUrl.username) {
+      annotate('model-brand-lookup', 'scratch_url_changed');
+      throw new Error(
+        `model-brand-lookup: the scratch URL is ${scratchUrl.host} as ${scratchUrl.username}, while the parent URL is ${parentUrl.host} as ${parentUrl.username}: refusing to run`,
+      );
+    }
+    /* The scratch is the same target as the parent: the same address, not merely an
+       address each of them happens to be allowed on. */
+    if (scratchIdentity?.addr !== parent?.addr) {
+      annotate('model-brand-lookup', 'scratch_target_changed');
+      throw new Error(
+        `model-brand-lookup: the scratch connection is on ${scratchIdentity?.addr ?? 'no address'} while the parent is on ${parent?.addr ?? 'no address'}: refusing to run`,
+      );
+    }
+
+    /* The engine, before anything is migrated. */
+    const engine = (await db.query<{ version: string }>('SELECT version() AS version')).rows[0]
+      ?.version;
+    if (!engine || !engine.startsWith('PostgreSQL ')) {
+      annotate('model-brand-lookup', 'engine_not_postgresql');
+      throw new Error('model-brand-lookup: the scratch target does not report PostgreSQL');
+    }
     const identity = scratchIdentity;
     process.stdout.write(
-      `model-brand-lookup: pre-migrate target ${identity?.db} as ${identity?.role} on ${identity?.addr ?? 'unix socket'} (${container.ok ? `service network ${container.network}` : 'loopback'})\n`,
+      `model-brand-lookup: pre-migrate target ${identity?.db} as ${identity?.role} on ${identity?.addr ?? 'unix socket'} (${container.ok ? `service network ${container.networkId}` : 'loopback'}) - ${engine.split(' on ')[0]}\n`,
     );
     await migrate(scratch.url, 'up');
     /* And after: the migrations left this same database, on the same address. */

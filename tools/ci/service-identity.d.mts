@@ -10,7 +10,8 @@ export interface ServiceIdentity {
 export interface ServiceContainer {
   ok: boolean;
   address?: string;
-  network?: string;
+  /** The network's own identity, matched from .NetworkID - never its name. */
+  networkId?: string;
   reason?: string;
   detail?: string;
 }
@@ -25,7 +26,10 @@ export declare function serviceMetadataRefusal(meta: ServiceIdentity): string | 
 
 export declare function declaredService(env?: NodeJS.ProcessEnv): ServiceIdentity;
 
-export declare function readServiceContainerAddress(meta?: ServiceIdentity): ServiceContainer;
+export declare function readServiceContainerAddress(
+  meta?: ServiceIdentity,
+  run?: (command: string, args: string[], options?: unknown) => string,
+): ServiceContainer;
 
 export declare function addressRefusal(
   observed: string | null,

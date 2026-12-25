@@ -1,6 +1,6 @@
 {
-  "what": "The models the committed catalogue snapshot names, one entry per (brand, model).",
-  "why": "The importer refuses a model the catalogue does not hold (#288). This fixture seeds exactly those models, by name, in the isolated CI database the snapshot import runs against; it is not read by the application and it is not a source of catalogue data.",
+  "what": "The models the eligible rows of the committed catalogue snapshot name, one entry per (brand, model).",
+  "why": "The importer refuses a model the catalogue does not hold (#288). This fixture seeds exactly the models the eligible snapshot rows look up, by name, in the isolated CI database the snapshot import runs against; it is not read by the application and it is not a source of catalogue data.",
   "generated_from": "apps/web/src/data/cars-pass.json",
   "rows": [
     {
@@ -74,26 +74,6 @@
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
-      "brand": "Chery",
-      "model": "Tiggo 4",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Chery",
-      "model": "Tiggo 7 Pro",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Chery",
-      "model": "Tiggo 7 Pro Max",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Chery",
-      "model": "Tiggo 8 Pro Max",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
       "brand": "Citroen",
       "model": "Berlingo",
       "source": "apps/web/src/data/cars-pass.json"
@@ -149,11 +129,6 @@
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
-      "brand": "Ford",
-      "model": "Kuga",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
       "brand": "Honda",
       "model": "Civic",
       "source": "apps/web/src/data/cars-pass.json"
@@ -190,16 +165,6 @@
     },
     {
       "brand": "Hyundai",
-      "model": "Kona",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Hyundai",
-      "model": "Santa Fe",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Hyundai",
       "model": "Tucson",
       "source": "apps/web/src/data/cars-pass.json"
     },
@@ -220,27 +185,12 @@
     },
     {
       "brand": "Kia",
-      "model": "Carnival",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Kia",
       "model": "Ceed",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
       "brand": "Kia",
-      "model": "EV3",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Kia",
       "model": "EV5",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Kia",
-      "model": "K4",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
@@ -251,11 +201,6 @@
     {
       "brand": "Kia",
       "model": "Picanto",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Kia",
-      "model": "Seltos",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
@@ -271,11 +216,6 @@
     {
       "brand": "Kia",
       "model": "XCeed",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Lexus",
-      "model": "ES",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
@@ -324,28 +264,8 @@
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
-      "brand": "Mercedes-Benz",
-      "model": "E-Class",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Mercedes-Benz",
-      "model": "GLA",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Mercedes-Benz",
-      "model": "GLC",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
       "brand": "MG",
       "model": "Cyberster",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "MG",
-      "model": "G50 Plus",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
@@ -371,11 +291,6 @@
     {
       "brand": "MG",
       "model": "RX5 Plus",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "MG",
-      "model": "RX9",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
@@ -460,16 +375,6 @@
     },
     {
       "brand": "Renault",
-      "model": "Austral",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Renault",
-      "model": "Boreal",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Renault",
       "model": "Captur",
       "source": "apps/web/src/data/cars-pass.json"
     },
@@ -486,11 +391,6 @@
     {
       "brand": "Renault",
       "model": "Espace",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Renault",
-      "model": "Kardian",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
@@ -524,23 +424,8 @@
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
-      "brand": "Seat",
-      "model": "Tarraco",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
       "brand": "Skoda",
       "model": "Elroq",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Skoda",
-      "model": "Fabia",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Skoda",
-      "model": "Kamiq",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
@@ -555,37 +440,12 @@
     },
     {
       "brand": "Skoda",
-      "model": "Octavia",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Skoda",
-      "model": "Scala",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Skoda",
       "model": "Superb",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
       "brand": "Toyota",
-      "model": "4Runner",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Toyota",
       "model": "Aygo X",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Toyota",
-      "model": "C-HR",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Toyota",
-      "model": "Camry",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
@@ -600,22 +460,7 @@
     },
     {
       "brand": "Toyota",
-      "model": "Crown",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Toyota",
       "model": "RAV4",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Toyota",
-      "model": "Sequoia",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Toyota",
-      "model": "Sienna",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {
@@ -671,11 +516,6 @@
     {
       "brand": "Volvo",
       "model": "S60",
-      "source": "apps/web/src/data/cars-pass.json"
-    },
-    {
-      "brand": "Volvo",
-      "model": "V60",
       "source": "apps/web/src/data/cars-pass.json"
     },
     {

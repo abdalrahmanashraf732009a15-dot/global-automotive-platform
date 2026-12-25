@@ -31,14 +31,29 @@ const FIXTURE = fileURLToPath(
 const LOOPBACK = ['127.0.0.1', '::1'];
 
 /**
+ * The one place this fixture may write to, and the one job it may run in. Fixed here, not
+ * taken from the caller: a caller can set DATABASE_URL, and that is the only thing it
+ * controls. The job name is read from GITHUB_JOB, which the runner sets, not from an
+ * environment variable the workflow step could also set.
+ */
+export const EXPECTED_FIXTURE = Object.freeze({
+  job: 'web-build',
+  database: 'gap_dev',
+  role: 'gap',
+});
+
+/**
  * Why this connection may not be written to, or null when it may.
  *
  * Every refusal names the reason. A missing declaration is a refusal, not a default: an
  * unset target means the caller did not say where this is allowed to write.
  */
-export function fixtureIdentityRefusal(observed, expected) {
-  if (!expected.database || !expected.role) {
-    return 'no fixture identity was declared (CATALOGUE_FIXTURE_TARGET / CATALOGUE_FIXTURE_ROLE)';
+export function fixtureIdentityRefusal(observed, expected = EXPECTED_FIXTURE) {
+  if (observed.actions !== 'true') {
+    return 'this is not a GitHub Actions run, so the web-build job cannot be confirmed';
+  }
+  if (observed.job !== expected.job) {
+    return `this fixture only runs in the ${expected.job} job, and the runner reports job "${observed.job ?? ''}"`;
   }
   if (observed.address !== null && !LOOPBACK.includes(observed.address)) {
     return `the connection reports server ${observed.address}, which is not loopback`;
@@ -66,11 +81,15 @@ async function main() {
     console.error('seed-catalogue-models: DATABASE_URL is required');
     process.exit(1);
   }
-  const expected = {
-    database: process.env.CATALOGUE_FIXTURE_TARGET ?? '',
-    role: process.env.CATALOGUE_FIXTURE_ROLE ?? '',
-  };
-  const fixture = JSON.parse(readFileSync(process.argv[2] ?? FIXTURE, 'utf8'));
+  /* No alternative fixture path: the file is fixed, so a run cannot be pointed at a
+     different set of rows. */
+  if (process.argv[2] !== undefined) {
+    console.error(
+      'seed-catalogue-models: this seeder reads data/fixtures/catalogue-models.json and takes no path',
+    );
+    process.exit(1);
+  }
+  const fixture = JSON.parse(readFileSync(FIXTURE, 'utf8'));
   const rows = fixture.rows;
   if (!Array.isArray(rows) || rows.length === 0) {
     console.error('seed-catalogue-models: the fixture carries no rows');
@@ -83,13 +102,17 @@ async function main() {
     const { rows: where } = await client.query(
       'SELECT current_database() AS database, current_user AS role, host(inet_server_addr()) AS address',
     );
-    const observed = where[0] ?? {};
-    const refusal = fixtureIdentityRefusal(observed, expected);
+    const observed = {
+      ...(where[0] ?? {}),
+      job: process.env.GITHUB_JOB ?? '',
+      actions: process.env.GITHUB_ACTIONS ?? '',
+    };
+    const refusal = fixtureIdentityRefusal(observed);
     if (refusal !== null) {
       throw new Error(`${refusal}: refusing to write`);
     }
     process.stdout.write(
-      `seed-catalogue-models: target ${observed.database} as ${observed.role} on ${observed.address ?? 'unix socket'} (declared fixture target)\n`,
+      `seed-catalogue-models: target ${observed.database} as ${observed.role} on ${observed.address ?? 'unix socket'}, job ${observed.job}\n`,
     );
 
     await client.query('BEGIN');

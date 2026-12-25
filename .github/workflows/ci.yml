@@ -324,6 +324,16 @@ jobs:
       # The catalogue itself, from the snapshot the site used to read: without it
       # the API holds only the five curated seed cars, so the pages, the markets
       # categories and the catalogue tests have nothing to read (order 062).
+      # #288: the importer answers or refuses a model lookup and never creates a model, so
+      # the snapshot import needs the models it names to exist already. This fixture seeds
+      # exactly the (brand, model) pairs the snapshot names, by name, into this job's
+      # isolated postgres - nothing else, no specs, no images, no verification state. The
+      # seeder refuses a connection that is not loopback before it writes anything, and its
+      # own test proves that rule. It is not product data: no application reads it.
+      - name: Seed the models the catalogue snapshot names (fixture, isolated CI database only)
+        run: |
+          node --test tools/ci/seed-catalogue-models.test.mjs
+          node tools/ci/seed-catalogue-models.mjs
       - name: Import the catalogue snapshot into the database
         run: pnpm db:import:catalogue
       - run: pnpm --filter @gap/api build

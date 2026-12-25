@@ -92,9 +92,8 @@ if (!databaseUrl) {
         `model-brand-lookup: the scratch connection reports server ${scratchAddr}: refusing to run`,
       );
     }
-    await migrate(scratch.url, 'up');
-    /* The migrations ran against the same isolated target this file then writes to: same
-       database name, same loopback address, same server. */
+    /* Before a single migration runs: the engine, the database name and the address this
+       connection is on. */
     const identity = await db.query<{ db: string; addr: string | null; version: string }>(
       'SELECT current_database() AS db, host(inet_server_addr()) AS addr, version() AS version',
     );
@@ -104,12 +103,26 @@ if (!databaseUrl) {
         !['127.0.0.1', '::1'].includes(identity.rows[0]?.addr as string))
     ) {
       throw new Error(
-        `model-brand-lookup: the migrated target (${identity.rows[0]?.db} on ${identity.rows[0]?.addr}) is not the scratch database ${scratch.name}: refusing to run`,
+        `model-brand-lookup: the scratch target (${identity.rows[0]?.db} on ${identity.rows[0]?.addr}) is not ${scratch.name} on loopback: refusing to run`,
       );
     }
-    process.stdout.write(`model-brand-lookup: ${identity.rows[0]?.version.split(' on ')[0]}\n`);
     process.stdout.write(
-      `model-brand-lookup: migrated scratch database ${scratch.name} on ${scratchAddr ?? 'unix socket'}\n`,
+      `model-brand-lookup: pre-migrate target ${identity.rows[0]?.db} on ${identity.rows[0]?.addr ?? 'unix socket'} - ${identity.rows[0]?.version.split(' on ')[0]}\n`,
+    );
+    await migrate(scratch.url, 'up');
+    /* And after: the migrations left this same database, on the same address. */
+    const afterMigrate = await db.query<{ db: string; addr: string | null }>(
+      'SELECT current_database() AS db, host(inet_server_addr()) AS addr',
+    );
+    if (
+      afterMigrate.rows[0]?.db !== scratch.name ||
+      (afterMigrate.rows[0]?.addr !== null &&
+        !['127.0.0.1', '::1'].includes(afterMigrate.rows[0]?.addr as string))
+    ) {
+      throw new Error('model-brand-lookup: the migrations did not land on the scratch database');
+    }
+    process.stdout.write(
+      `model-brand-lookup: migrated scratch database ${scratch.name} on ${afterMigrate.rows[0]?.addr ?? 'unix socket'}\n`,
     );
   });
 
@@ -477,5 +490,32 @@ if (!databaseUrl) {
       brandsBefore.rows[0].n,
       'the import rolled back, so nothing it wrote survives',
     );
+  });
+
+  test('the cars-pass importer refuses an ambiguous model name, and rolls back', async () => {
+    await db.query('TRUNCATE vehicle_models, brands, manufacturers RESTART IDENTITY CASCADE');
+    await db.query(`
+      INSERT INTO manufacturers (name, slug) VALUES ('Audi AG', 'audi-ag');
+      INSERT INTO brands (manufacturer_id, name, slug)
+        SELECT id, 'Audi', 'audi' FROM manufacturers WHERE slug = 'audi-ag';
+      INSERT INTO vehicle_models (brand_id, name, slug)
+        SELECT id, 'A3 Sedan', 'a3-sedan' FROM brands WHERE slug = 'audi';
+      INSERT INTO vehicle_models (brand_id, name, slug)
+        SELECT id, 'A3 Sedan.', 'a3-sedan-two' FROM brands WHERE slug = 'audi';
+    `);
+    const modelsBefore = await modelCount();
+    const brandsBefore = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM brands');
+    const snapshot = await db.query('SELECT id, name, slug FROM vehicle_models ORDER BY id');
+
+    const run = runImport(oneRowFixture('A3 Sedan'));
+
+    assert.notEqual(run.status, 0, 'a refused record fails the import');
+    assert.match(run.stderr ?? '', /is ambiguous under brand .*: refused, nothing linked/);
+    assert.match(run.stderr ?? '', /import rolled back at record/);
+    assert.equal(await modelCount(), modelsBefore, 'no model was created or linked');
+    const brandsAfter = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM brands');
+    assert.equal(brandsAfter.rows[0].n, brandsBefore.rows[0].n, 'the import rolled back');
+    const after = await db.query('SELECT id, name, slug FROM vehicle_models ORDER BY id');
+    assert.deepEqual(after.rows, snapshot.rows, 'no row changed');
   });
 }

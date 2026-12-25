@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   TRUSTED_OIDC_HEADER,
   apiRequestPolicy,
+  authorizedApiFetch,
   isConfiguredApiDestination,
   trustedSourceHeaders,
 } from '../src/lib/api-trusted-source.ts';
@@ -100,4 +101,99 @@ test('a preview request does not follow redirects; everywhere else keeps the old
 
 test('the header name is the one Deployment Protection reads', () => {
   assert.equal(TRUSTED_OIDC_HEADER, 'x-vercel-trusted-oidc-idp-token');
+});
+
+/** A fetch stand-in that records exactly what went out, and answers with what it is told. */
+function recorder(response: Response = new Response('ok', { status: 200 })) {
+  const calls: { url: string; init: RequestInit }[] = [];
+  const impl = (async (url: string | URL | Request, init: RequestInit = {}) => {
+    calls.push({ url: String(url), init });
+    return response;
+  }) as unknown as typeof fetch;
+  return { calls, impl };
+}
+
+test('a preview call with no token goes out with no credential and no second request', async () => {
+  const { calls, impl } = recorder();
+  let tokenCalls = 0;
+  await authorizedApiFetch(
+    API_URL,
+    {},
+    {
+      env: PREVIEW_ENV,
+      getToken: async () => {
+        tokenCalls += 1;
+        return null;
+      },
+      fetchImpl: impl,
+    },
+  );
+  assert.equal(calls.length, 1, 'exactly one request, no fallback');
+  assert.equal(tokenCalls, 1);
+  assert.equal(calls[0].url, API_URL);
+  const sent = (calls[0].init.headers ?? {}) as Record<string, string>;
+  assert.equal(TRUSTED_OIDC_HEADER in sent, false, 'no credential was attached');
+  assert.equal(calls[0].init.redirect, 'manual');
+});
+
+test('a preview call with a token sends it, once, to the configured origin', async () => {
+  const { calls, impl } = recorder();
+  await authorizedApiFetch(
+    API_URL,
+    {},
+    { env: PREVIEW_ENV, getToken: async () => 'tok', fetchImpl: impl },
+  );
+  assert.equal(calls.length, 1);
+  assert.equal((calls[0].init.headers as Record<string, string>)[TRUSTED_OIDC_HEADER], 'tok');
+});
+
+test('a preview call to a foreign origin sends no credential', async () => {
+  const { calls, impl } = recorder();
+  await authorizedApiFetch(
+    'https://elsewhere.example/x',
+    {},
+    {
+      env: PREVIEW_ENV,
+      getToken: async () => 'tok',
+      fetchImpl: impl,
+    },
+  );
+  assert.equal(
+    TRUSTED_OIDC_HEADER in ((calls[0].init.headers ?? {}) as Record<string, string>),
+    false,
+  );
+});
+
+test('a redirect answer is returned, not followed, so the credential cannot travel', async () => {
+  const redirect = new Response(null, {
+    status: 302,
+    headers: { location: 'https://elsewhere.example/' },
+  });
+  const { calls, impl } = recorder(redirect);
+  const res = await authorizedApiFetch(
+    API_URL,
+    {},
+    { env: PREVIEW_ENV, getToken: async () => 'tok', fetchImpl: impl },
+  );
+  assert.equal(res.status, 302);
+  assert.equal(calls.length, 1, 'the redirect was not followed');
+  assert.equal(calls[0].init.redirect, 'manual');
+});
+
+test('production keeps the old call shape: no credential, no redirect option', async () => {
+  const { calls, impl } = recorder();
+  await authorizedApiFetch(
+    'https://api.example/api/v1/vehicles',
+    {},
+    {
+      env: PRODUCTION_ENV,
+      getToken: async () => 'tok',
+      fetchImpl: impl,
+    },
+  );
+  assert.equal(
+    TRUSTED_OIDC_HEADER in ((calls[0].init.headers ?? {}) as Record<string, string>),
+    false,
+  );
+  assert.equal(calls[0].init.redirect, undefined);
 });

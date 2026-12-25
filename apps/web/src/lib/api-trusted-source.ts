@@ -79,3 +79,30 @@ export async function trustedSourceHeaders(
 export function apiRequestPolicy(env: Record<string, string | undefined>): { redirect?: 'manual' } {
   return isPreviewDeploymentEnv(env) ? { redirect: 'manual' } : {};
 }
+
+/**
+ * One server-side call to the API, with the proof attached only where it belongs.
+ *
+ * Wrapping the fetch keeps the three rules in one place: the token is decided per
+ * destination, a preview request is sent with `redirect: 'manual'`, and nothing else about
+ * the call changes. The dependency seam exists so a test can prove what actually goes out on
+ * the wire instead of trusting the helper's return value.
+ */
+export async function authorizedApiFetch(
+  targetUrl: string,
+  init: RequestInit = {},
+  deps: {
+    env?: Record<string, string | undefined>;
+    getToken?: TokenGetter;
+    fetchImpl?: typeof fetch;
+  } = {},
+): Promise<Response> {
+  const env = deps.env ?? process.env;
+  const getToken = deps.getToken ?? getVercelOidcToken;
+  const fetchImpl = deps.fetchImpl ?? fetch;
+  const headers = {
+    ...((init.headers as Record<string, string> | undefined) ?? {}),
+    ...(await trustedSourceHeaders(targetUrl, env, getToken)),
+  };
+  return fetchImpl(targetUrl, { ...init, headers, ...apiRequestPolicy(env) });
+}

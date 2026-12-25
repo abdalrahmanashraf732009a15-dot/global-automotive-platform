@@ -27,6 +27,7 @@ export const REGISTERED_SOURCE_NAMES: readonly string[] = [
   'NGK Spark Plug & Glow Plug Catalogue 2026-2027 (Niterra)',
   'Chery Egypt (GB Auto) - Find us',
   'Mitsubishi Egypt (Diamond Motors) - dealer locator',
+  'ATE drum brakes catalogue 2026 (AUMOVIO Aftermarket / Continental)',
 ];
 
 /** A name that says, in its own words, that it is not a real source. */

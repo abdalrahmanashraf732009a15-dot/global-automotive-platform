@@ -82,6 +82,14 @@ export interface FeedClaim {
   sourceKey: string;
   sourceUrl: string;
   fetchedAt: string;
+  /**
+   * The row's own year starts before the model series does. The catalogue prints both,
+   * so the row is kept as printed and flagged rather than corrected: a reviewer sees the
+   * conflict instead of a number somebody quietly moved.
+   */
+  year_conflict?: true;
+  /** Why the row is flagged, in the row's own numbers and the page they are printed on. */
+  year_conflict_reason?: string;
 }
 
 /** `pdftotext` prints a backspace where the document kerns two runs together. */

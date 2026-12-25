@@ -1,139 +1,160 @@
 #!/usr/bin/env node
-// Wave zero: the guard a preview migration run passes before it touches a database.
+// The gate a preview migration run passes before it connects to a database.
 //
-// A preview database is not production, but it is a real database, so the run has to prove
-// three things before it connects: that GitHub issued this run's OIDC token for this
-// repository and this workflow, that the run was started by hand on an allowed ref, and that
-// the connection string it was handed is a preview database rather than the production one.
-//
-// Nothing here holds a credential. The token comes from GitHub's OIDC endpoint for the
-// current run; the database URL comes from the workflow's environment. Both are supplied at
-// run time, and this module only decides whether they may be used.
+// Three things are decided together, because passing any one of them alone proves nothing:
+// the OIDC token is a real token from GitHub for this repository (signature checked against
+// GitHub's published keys, then the claims), the run was started by hand on an allowed ref,
+// and the connection string points at a host that is on the preview allowlist. A missing
+// allowlist is a refusal, never a pass.
+import { createPublicKey, verify as cryptoVerify } from 'node:crypto';
 
 export const OIDC_ISSUER = 'https://token.actions.githubusercontent.com';
 export const OIDC_AUDIENCE = 'gap-preview-migrate';
-/** Only a hand-started run may migrate. A push cannot reach a database. */
+export const OIDC_JWKS_URL = 'https://token.actions.githubusercontent.com/.well-known/jwks';
+/** Only a hand-started run may migrate. */
 export const ALLOWED_EVENTS = ['workflow_dispatch'];
-/** Refs a preview migration may run on: the integration branch and wave-zero branches. */
+/** Refs a preview migration may run on. */
 export const ALLOWED_REF_PREFIXES = ['refs/heads/feat/vision-phase-a', 'refs/heads/wave-zero/'];
-/** Hosts that are never a preview database, whatever the URL says. */
 const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '0.0.0.0', 'host.docker.internal']);
 
-/** Decode a JWT payload without verifying it. Verification is the issuer's job, below. */
-export function decodeTokenPayload(token) {
+function b64urlToBuffer(value) {
+  return Buffer.from(String(value), 'base64url');
+}
+
+/** Split a JWT into its parts. Null when it is not a three-part token. */
+export function decodeJwt(token) {
   const parts = String(token ?? '').trim().split('.');
-  if (parts.length !== 3) return null;
+  if (parts.length !== 3 || parts.some((p) => p.length === 0)) return null;
+  let header;
+  let payload;
   try {
-    const json = Buffer.from(parts[1], 'base64url').toString('utf8');
-    const claims = JSON.parse(json);
-    return claims && typeof claims === 'object' ? claims : null;
+    header = JSON.parse(b64urlToBuffer(parts[0]).toString('utf8'));
+    payload = JSON.parse(b64urlToBuffer(parts[1]).toString('utf8'));
   } catch {
     return null;
   }
+  if (!header || typeof header !== 'object' || !payload || typeof payload !== 'object') return null;
+  return { header, payload, signingInput: `${parts[0]}.${parts[1]}`, signature: b64urlToBuffer(parts[2]) };
 }
 
 /**
- * Check the claims of a token GitHub issued to this run.
- *
- * The signature is not checked here: the token is fetched over TLS from GitHub's own
- * per-run token endpoint using the run's bearer credential, so the transport already binds
- * it to this run. What this function refuses is a token that is well-formed but was issued
- * for a different repository, audience, event or ref, or one that has expired.
+ * Check the token's signature against a JWKS, as an OIDC verifier does: RS256 only, the key
+ * named by `kid`, and the signature over the exact signing input.
+ */
+export function verifySignature(jwt, jwks) {
+  if (!jwt) return { ok: false, reasons: ['no token: it is not a three-part JWT'] };
+  if (jwt.header.alg !== 'RS256') {
+    return { ok: false, reasons: [`token alg is "${jwt.header.alg}", expected "RS256"`] };
+  }
+  const keys = Array.isArray(jwks?.keys) ? jwks.keys : [];
+  if (keys.length === 0) return { ok: false, reasons: ['no JWKS keys: cannot verify the signature'] };
+  const key = keys.find((k) => k.kid && k.kid === jwt.header.kid);
+  if (!key) return { ok: false, reasons: ['no JWKS key matches the token kid'] };
+  let publicKey;
+  try {
+    publicKey = createPublicKey({ key, format: 'jwk' });
+  } catch {
+    return { ok: false, reasons: ['the JWKS key could not be read as a public key'] };
+  }
+  let valid = false;
+  try {
+    valid = cryptoVerify('RSA-SHA256', Buffer.from(jwt.signingInput), publicKey, jwt.signature);
+  } catch {
+    valid = false;
+  }
+  return valid ? { ok: true, reasons: [] } : { ok: false, reasons: ['the token signature does not verify'] };
+}
+
+/**
+ * Check the claims of a verified token. Claim names follow GitHub's OIDC documentation:
+ * `iss`, `aud`, `sub`, `repository`, `repository_id`, `event_name`, `ref`, `sha`,
+ * `environment`, `workflow`, `exp`, `nbf`, `iat`.
  */
 export function verifyOidcClaims(claims, expected) {
   const reasons = [];
-  if (!claims || typeof claims !== 'object') {
-    return { ok: false, reasons: ['no claims: the token payload could not be decoded'] };
-  }
+  if (!claims || typeof claims !== 'object') return { ok: false, reasons: ['no claims'] };
   const nowSeconds = Math.floor((expected.now ?? Date.now()) / 1000);
   const skew = expected.clockSkewSeconds ?? 60;
+  const audience = expected.audience ?? OIDC_AUDIENCE;
 
-  if (claims.iss !== OIDC_ISSUER) reasons.push(`issuer is "${claims.iss ?? ''}", expected "${OIDC_ISSUER}"`);
-
+  if (claims.iss !== OIDC_ISSUER) reasons.push(`iss is not ${OIDC_ISSUER}`);
   const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
-  if (!audiences.includes(expected.audience ?? OIDC_AUDIENCE)) {
-    reasons.push(`audience is "${audiences.filter(Boolean).join(', ')}", expected "${expected.audience ?? OIDC_AUDIENCE}"`);
+  if (!audiences.includes(audience)) reasons.push(`aud does not include ${audience}`);
+  if (claims.repository !== expected.repository) reasons.push('repository does not match');
+  if (!expected.repositoryId) reasons.push('no expected repository_id: refusing an unpinned repository');
+  else if (String(claims.repository_id ?? '') !== String(expected.repositoryId)) {
+    reasons.push('repository_id does not match');
   }
-  if (claims.repository !== expected.repository) {
-    reasons.push(`repository is "${claims.repository ?? ''}", expected "${expected.repository}"`);
+  if (expected.sub) {
+    if (claims.sub !== expected.sub) reasons.push('sub does not match the expected workflow identity');
+  } else if (!String(claims.sub ?? '').startsWith('repo:')) {
+    reasons.push('sub is not a repository identity');
   }
-  if (claims.repository_id && expected.repositoryId && String(claims.repository_id) !== String(expected.repositoryId)) {
-    reasons.push(`repository_id is "${claims.repository_id}", expected "${expected.repositoryId}"`);
+  if (expected.environment && claims.environment !== expected.environment) {
+    reasons.push('environment does not match');
   }
-  if (!ALLOWED_EVENTS.includes(claims.event)) {
-    reasons.push(`event is "${claims.event ?? ''}", expected one of ${ALLOWED_EVENTS.join(', ')}`);
+  if (!ALLOWED_EVENTS.includes(claims.event_name)) {
+    reasons.push(`event_name is not one of ${ALLOWED_EVENTS.join(', ')}`);
   }
   const ref = String(claims.ref ?? '');
   if (!ALLOWED_REF_PREFIXES.some((prefix) => ref === prefix || ref.startsWith(prefix))) {
-    reasons.push(`ref is "${ref}", expected one of ${ALLOWED_REF_PREFIXES.join(', ')}`);
+    reasons.push('ref is not on the allowed list');
   }
-  if (typeof claims.exp !== 'number') {
-    reasons.push('no exp claim: a token without an expiry is not accepted');
-  } else if (claims.exp + skew < nowSeconds) {
-    reasons.push(`token expired at ${new Date(claims.exp * 1000).toISOString()}`);
-  }
-  if (typeof claims.nbf === 'number' && claims.nbf - skew > nowSeconds) {
-    reasons.push(`token is not valid before ${new Date(claims.nbf * 1000).toISOString()}`);
-  }
-  if (expected.workflow && claims.workflow !== expected.workflow) {
-    reasons.push(`workflow is "${claims.workflow ?? ''}", expected "${expected.workflow}"`);
-  }
+  if (expected.sha && claims.sha !== expected.sha) reasons.push('sha does not match the expected commit');
+  if (typeof claims.exp !== 'number') reasons.push('no exp claim');
+  else if (claims.exp + skew < nowSeconds) reasons.push('token expired');
+  if (typeof claims.nbf === 'number' && claims.nbf - skew > nowSeconds) reasons.push('token not valid yet');
+  if (expected.workflow && claims.workflow !== expected.workflow) reasons.push('workflow does not match');
   return { ok: reasons.length === 0, reasons };
 }
 
+/** Signature first, then claims: a claim check on an unsigned token proves nothing. */
+export function verifyOidcToken(token, jwks, expected) {
+  const jwt = decodeJwt(token);
+  const signature = verifySignature(jwt, jwks);
+  if (!signature.ok) return { ok: false, reasons: signature.reasons };
+  const claims = verifyOidcClaims(jwt.payload, expected);
+  return { ok: claims.ok, reasons: claims.reasons, payload: jwt.payload };
+}
+
 /**
- * What a connection string points at: a preview database, the production one, a local one,
- * or something this guard will not classify.
+ * Whether a connection string points at the preview database.
+ *
+ * The allowlist is the identity: a host that is not on it is refused, and so is an empty
+ * allowlist. Local hosts are refused by name before the list is consulted. The refusal never
+ * repeats the host back, so a log line cannot carry it.
  */
 export function classifyDatabaseUrl(rawUrl, options = {}) {
-  const productionHosts = (options.productionHosts ?? []).map((h) => h.toLowerCase()).filter(Boolean);
+  const allowed = (options.allowedHosts ?? []).map((h) => String(h).trim().toLowerCase()).filter(Boolean);
+  if (allowed.length === 0) {
+    return { ok: false, reason: 'no preview host allowlist is configured, so no host is accepted' };
+  }
   let url;
   try {
     url = new URL(String(rawUrl ?? ''));
   } catch {
-    return { kind: 'unparseable', host: null, reason: 'the value is not a URL' };
+    return { ok: false, reason: 'the connection string is not a URL' };
+  }
+  if (!/^postgres(ql)?:$/.test(url.protocol)) {
+    return { ok: false, reason: 'the connection string is not a postgres URL' };
   }
   const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, '');
-  if (!/^postgres(ql)?:$/.test(url.protocol)) {
-    return { kind: 'unparseable', host, reason: `scheme is "${url.protocol}", expected postgres:// or postgresql://` };
-  }
-  if (LOCAL_HOSTS.has(host)) return { kind: 'local', host, reason: 'a local host is not a preview database' };
-  if (productionHosts.some((p) => host === p || host.endsWith(`.${p}`))) {
-    return { kind: 'production', host, reason: 'the host matches a production database host' };
-  }
-  return { kind: 'preview', host, reason: 'not local and not a known production host' };
+  if (LOCAL_HOSTS.has(host)) return { ok: false, reason: 'a local host is never the preview database' };
+  if (!allowed.includes(host)) return { ok: false, reason: 'the host is not on the preview allowlist' };
+  return { ok: true, reason: 'the host is on the preview allowlist' };
 }
 
-/** Throws unless the URL is a preview database. Returns the host when it is. */
-export function assertPreviewDatabase(rawUrl, options = {}) {
-  const verdict = classifyDatabaseUrl(rawUrl, options);
-  if (verdict.kind !== 'preview') {
-    throw new Error(`preview database refused: ${verdict.reason} (host: ${verdict.host ?? 'none'})`);
-  }
-  return verdict.host;
-}
-
-/** The whole guard, as one decision, so a caller cannot run only part of it. */
+/** The whole gate, as one decision. */
 export function guardPreviewMigration(input) {
   const reasons = [];
-  const claimsResult = verifyOidcClaims(input.claims, {
-    repository: input.repository,
-    repositoryId: input.repositoryId,
-    workflow: input.workflow,
-    audience: input.audience,
-    now: input.now,
-  });
-  if (!claimsResult.ok) reasons.push(...claimsResult.reasons);
-  const dbVerdict = classifyDatabaseUrl(input.databaseUrl, { productionHosts: input.productionHosts });
-  if (dbVerdict.kind !== 'preview') reasons.push(`database: ${dbVerdict.reason}`);
-  if (input.confirm !== 'migrate-preview') reasons.push('confirmation: the run was not confirmed with "migrate-preview"');
-  return { ok: reasons.length === 0, reasons, databaseHost: dbVerdict.host, databaseKind: dbVerdict.kind };
+  const tokenResult = verifyOidcToken(input.token, input.jwks, input.expected ?? {});
+  if (!tokenResult.ok) reasons.push(...tokenResult.reasons);
+  const dbResult = classifyDatabaseUrl(input.databaseUrl, { allowedHosts: input.allowedHosts });
+  if (!dbResult.ok) reasons.push(`database: ${dbResult.reason}`);
+  if (input.confirm !== 'migrate-preview') reasons.push('the run was not confirmed with "migrate-preview"');
+  return { ok: reasons.length === 0, reasons };
 }
 
-/**
- * CLI entry for the workflow. Reads the token file the job wrote, the connection string the
- * environment supplies, and the confirmation the operator typed, then prints one verdict.
- */
 async function main() {
   const { readFileSync } = await import('node:fs');
   const argv = process.argv.slice(2);
@@ -141,33 +162,47 @@ async function main() {
     const hit = argv.find((a) => a.startsWith(`--${name}=`));
     return hit ? hit.slice(name.length + 3) : fallback;
   };
+  const readJson = (path, label) => {
+    try {
+      return JSON.parse(readFileSync(path, 'utf8'));
+    } catch {
+      console.error(`preview guard: cannot read the ${label} at ${path}. Refusing to run.`);
+      return null;
+    }
+  };
   const tokenPath = arg('token-file', '/tmp/oidc.jwt');
   let token = '';
   try {
     token = readFileSync(tokenPath, 'utf8').trim();
   } catch {
-    console.error(`preview guard: no OIDC token at ${tokenPath}. Refusing to run.`);
+    console.error('preview guard: no OIDC token for this run. Refusing to run.');
     return 2;
   }
-  const productionHosts = (process.env.PRODUCTION_DB_HOSTS ?? '')
-    .split(',')
-    .map((h) => h.trim())
-    .filter(Boolean);
-  const verdict = guardPreviewMigration({
-    claims: decodeTokenPayload(token),
-    repository: process.env.GITHUB_REPOSITORY ?? '',
-    repositoryId: process.env.GITHUB_REPOSITORY_ID ?? '',
-    workflow: arg('workflow', ''),
+  const jwks = readJson(arg('jwks-file', '/tmp/oidc-jwks.json'), 'JWKS');
+  if (!jwks) return 2;
+  const result = guardPreviewMigration({
+    token,
+    jwks,
+    expected: {
+      repository: process.env.GITHUB_REPOSITORY ?? '',
+      repositoryId: process.env.GITHUB_REPOSITORY_ID ?? '',
+      environment: arg('environment', 'preview'),
+      sha: arg('sha', ''),
+      workflow: arg('workflow', ''),
+    },
     databaseUrl: process.env.PREVIEW_DATABASE_URL ?? '',
-    productionHosts,
+    allowedHosts: (process.env.PREVIEW_DB_ALLOWED_HOSTS ?? '')
+      .split(',')
+      .map((h) => h.trim())
+      .filter(Boolean),
     confirm: arg('confirm', ''),
   });
-  if (!verdict.ok) {
+  if (!result.ok) {
     console.error('preview guard: refused.');
-    for (const reason of verdict.reasons) console.error(`  - ${reason}`);
+    for (const reason of result.reasons) console.error(`  - ${reason}`);
     return 1;
   }
-  console.log(`preview guard: accepted. database host: ${verdict.databaseHost}`);
+  console.log('preview guard: accepted.');
   return 0;
 }
 

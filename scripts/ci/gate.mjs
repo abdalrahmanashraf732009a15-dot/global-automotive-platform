@@ -119,6 +119,7 @@ export const EXTRA_STEPS = [
       command: 'node',
       args: [
         '--test',
+        '--conditions=react-server',
         '--experimental-strip-types',
         'apps/web/tests/image-display-db-url.test.ts',
         'apps/web/tests/api-trusted-source.test.ts',

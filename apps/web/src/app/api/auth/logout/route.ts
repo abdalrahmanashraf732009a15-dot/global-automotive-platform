@@ -13,7 +13,10 @@ export async function POST(req: Request) {
   if (rt)
     await fetch(`${base()}/auth/logout`, {
       method: 'POST',
-      headers: { Cookie: `gap_rt=${encodeURIComponent(rt)}`, ...(await trustedSourceHeaders()) },
+      headers: {
+        Cookie: `gap_rt=${encodeURIComponent(rt)}`,
+        ...(await trustedSourceHeaders(`${base()}/auth/logout`)),
+      },
       cache: 'no-store',
     }).catch(() => {});
   await clearSessionCookies();

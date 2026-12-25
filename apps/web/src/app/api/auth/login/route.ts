@@ -10,7 +10,10 @@ export async function POST(req: Request) {
   const body = await req.text();
   const res = await fetch(`${base()}/auth/login`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', ...(await trustedSourceHeaders()) },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(await trustedSourceHeaders(`${base()}/auth/login`)),
+    },
     body,
     cache: 'no-store',
   });

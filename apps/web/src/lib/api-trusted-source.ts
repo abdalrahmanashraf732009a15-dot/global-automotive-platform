@@ -1,41 +1,66 @@
-import { isPreviewDeployment } from '../../scripts/preview-mode.mjs';
+import 'server-only';
+import { getVercelOidcToken } from '@vercel/oidc';
 
 /**
- * The header a preview's web server sends when it calls the preview API.
+ * The proof a preview's web server attaches when it calls the preview API.
  *
  * A preview API sits behind Deployment Protection, so a request without proof is refused.
- * The proof is a Vercel OIDC token issued to this deployment, which the web server fetches
- * per request and attaches to the API call. It exists only on the server: the token is never
- * handed to the browser, never written to a log, and never sent anywhere but the API origin
- * this app is configured with.
+ * The proof is a Vercel OIDC token issued to this deployment, attached in
+ * `x-vercel-trusted-oidc-idp-token`. Three rules keep it from becoming a leak:
  *
- * Outside a preview deployment the function returns no header at all, so production keeps
- * calling the API exactly as it did.
+ *  - it is only ever attached in a preview deployment (VERCEL_ENV=preview);
+ *  - it is only ever attached to the API origin this app is configured with, so a URL that
+ *    is not that origin gets no token at all;
+ *  - a preview request does not follow redirects, so a redirect cannot carry the token to
+ *    another host.
+ *
+ * `server-only` makes importing this module from a client component a build error, so the
+ * token cannot reach the browser bundle.
  */
 export const TRUSTED_OIDC_HEADER = 'x-vercel-trusted-oidc-idp-token';
 
 export type TokenGetter = () => Promise<string | null | undefined>;
 
-async function vercelOidcToken(): Promise<string | null> {
-  // Imported by name so the package is optional at type-check time and never bundled into a
-  // client build: only a server call in a preview deployment reaches this line.
-  const moduleName = '@vercel/oidc';
-  const mod = (await import(moduleName)) as { getVercelOidcToken: () => Promise<string | null> };
-  return (await mod.getVercelOidcToken()) ?? null;
+/** True only on a Vercel preview deployment, whatever phase the code is configured for. */
+export function isPreviewDeploymentEnv(env: Record<string, string | undefined>): boolean {
+  return (env.VERCEL_ENV ?? '').trim() === 'preview';
+}
+
+/** The API origin this app is configured with, with no trailing slash. */
+export function configuredApiOrigin(env: Record<string, string | undefined>): string {
+  return (env.API_URL ?? 'http://localhost:4000').replace(/\/+$/, '');
+}
+
+/** Whether a request URL goes to the configured API origin, and to nothing else. */
+export function isConfiguredApiDestination(
+  targetUrl: string,
+  env: Record<string, string | undefined>,
+): boolean {
+  let target: URL;
+  let allowed: URL;
+  try {
+    target = new URL(String(targetUrl));
+    allowed = new URL(configuredApiOrigin(env));
+  } catch {
+    return false;
+  }
+  return target.origin === allowed.origin;
 }
 
 /**
- * The headers to merge into a server-side API call.
+ * The headers to merge into a server-side API call, for a given destination.
  *
- * A failure to obtain a token is not thrown: the call goes out without the header and the
- * preview API answers as it would for any unproven request. What must never happen is the
- * token appearing in an error message, so the failure carries no detail.
+ * Nothing is thrown: when the token cannot be obtained, or the destination is not the
+ * configured API origin, the call goes out without the header and the API answers as it
+ * would for any unproven request.
  */
 export async function trustedSourceHeaders(
+  targetUrl: string,
   env: Record<string, string | undefined> = process.env,
-  getToken: TokenGetter = vercelOidcToken,
+  getToken: TokenGetter = getVercelOidcToken,
 ): Promise<Record<string, string>> {
-  if (!isPreviewDeployment(env as NodeJS.ProcessEnv)) return {};
+  if (!isPreviewDeploymentEnv(env)) return {};
+  if (!isConfiguredApiDestination(targetUrl, env)) return {};
   try {
     const token = await getToken();
     if (!token) return {};
@@ -43,4 +68,14 @@ export async function trustedSourceHeaders(
   } catch {
     return {};
   }
+}
+
+/**
+ * Redirect policy for a server-side API call.
+ *
+ * In a preview the request must not follow a redirect, because a followed redirect would
+ * resend the token to wherever it points. Everywhere else the previous behaviour stands.
+ */
+export function apiRequestPolicy(env: Record<string, string | undefined>): { redirect?: 'manual' } {
+  return isPreviewDeploymentEnv(env) ? { redirect: 'manual' } : {};
 }

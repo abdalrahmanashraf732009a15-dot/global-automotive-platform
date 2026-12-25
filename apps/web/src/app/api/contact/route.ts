@@ -31,7 +31,7 @@ export async function POST(req: Request) {
   try {
     res = await fetch(`${base()}/contact`, {
       method: 'POST',
-      headers: { ...headers, ...(await trustedSourceHeaders()) },
+      headers: { ...headers, ...(await trustedSourceHeaders(`${base()}/contact`)) },
       body,
       cache: 'no-store',
     });

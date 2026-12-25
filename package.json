@@ -6,9 +6,6 @@
   "pnpm": {
     "overrides": {
       "next>postcss": "8.5.23"
-    },
-    "patchedDependencies": {
-      "server-only@0.0.1": "patches/server-only@0.0.1.patch"
     }
   },
   "engines": {

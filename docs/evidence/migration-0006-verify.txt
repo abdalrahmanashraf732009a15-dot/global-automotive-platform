@@ -3,7 +3,7 @@ applied 0002_auth_sessions_and_roles.sql
 applied 0003_spec_block_uniqueness.sql
 applied 0004_s04_enforcement.sql
 applied 0005_s04_fitment_consistency.sql
-applied 0006_vehicle_price_and_acceleration.sql
+applied 2026121101_vehicle_price_and_acceleration.sql
 
 columns 0006 added: vehicle_configurations.acceleration_0_100_s numeric null=YES, vehicle_configurations.price_amount numeric null=YES, vehicle_configurations.price_currency character null=YES, vehicle_configurations.price_type text null=YES
 columns 0006 removed: 0

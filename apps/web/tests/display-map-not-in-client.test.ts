@@ -29,7 +29,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { ASSET_CARS, ASSET_VEHICLE_RENDERS, isDisplayed } from '../src/lib/image-display.ts';
+import { ASSET_CARS, isDisplayed } from '../src/lib/image-display.ts';
 import type { DisplayState } from '../src/lib/image-display.ts';
 
 /* Two records, and only two: the first is displayed under a displayable family
@@ -87,7 +87,7 @@ const ROUTES = [
   {
     path: 'src/app/[locale]/cars/compare/page.tsx',
     prop: 'rendersDisplayed',
-    asset: 'ASSET_VEHICLE_RENDERS',
+    asset: 'ASSET_CARS',
   },
 ];
 
@@ -117,7 +117,7 @@ test('the fixture is not empty, and the rule answers both ways on it', () => {
 });
 
 test('what a page sends for the record is a boolean, and carries no field of it', () => {
-  for (const asset of [ASSET_CARS, ASSET_VEHICLE_RENDERS]) {
+  for (const asset of [ASSET_CARS]) {
     const decided = isDisplayed(STATE, asset);
     assert.equal(typeof decided, 'boolean', `${asset}: the decision is a boolean`);
     const payload = JSON.stringify({ displayed: decided });

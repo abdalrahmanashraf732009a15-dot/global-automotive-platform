@@ -220,7 +220,7 @@ jobs:
           # the container it registered and the network it attached it to. Nothing here is a
           # value we chose.
           CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
-          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.container.network }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
         run: pnpm --filter @gap/db test:model-lookup
       # The mutation tests disable each trigger in turn and assert the row it should
       # reject is rejected, then restore. Not wired before: the job ran the constraint
@@ -349,7 +349,7 @@ jobs:
           # the container it registered and the network it attached it to. Nothing here is a
           # value we chose.
           CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
-          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.container.network }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
         run: node --test tools/ci/seed-catalogue-models.test.mjs
       - name: Seed the models the catalogue snapshot names
         # Same declaration as the check above; this is the execution, kept as its own step
@@ -359,7 +359,7 @@ jobs:
           # the container it registered and the network it attached it to. Nothing here is a
           # value we chose.
           CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
-          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.container.network }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.network }}
         run: node tools/ci/seed-catalogue-models.mjs
       - name: Import the catalogue snapshot into the database
         run: pnpm db:import:catalogue

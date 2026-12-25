@@ -50,9 +50,9 @@ jobs:
         # TSX_TSCONFIG_PATH: the test also imports the card mapper, whose imports use
         # the web app's "@/" alias, and tsx reads that alias from the app's tsconfig.
         env:
-        # tsconfig.test.json extends it with one alias: the server-only marker resolves to an
-        # empty stub, because the Node runner has no client/server split. The app keeps the
-        # real marker, so a client bundle that imports a server module still fails.
+          # tsconfig.test.json extends it with one alias: the server-only marker resolves to an
+          # empty stub, because the Node runner has no client/server split. The app keeps the
+          # real marker, so a client bundle that imports a server module still fails.
           TSX_TSCONFIG_PATH: ${{ github.workspace }}/apps/web/tsconfig.test.json
         run: node --import tsx --test --test-name-pattern "committed snapshot" apps/web/tests/catalog.test.ts
       # openpyxl comes from the wheels committed in tools/vendor/python, unpacked offline into

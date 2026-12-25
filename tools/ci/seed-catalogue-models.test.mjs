@@ -1,10 +1,16 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { EXPECTED_FIXTURE, fixtureIdentityRefusal } from './seed-catalogue-models.mjs';
+import {
+  EXPECTED_FIXTURE,
+  REASONS,
+  fixtureIdentityRefusal,
+  refusalCode,
+} from './seed-catalogue-models.mjs';
+import { addressRefusal, serviceMetadataRefusal } from './service-identity.mjs';
 
-/* The fixture may only write to one database, as one role, over loopback, in one job.
-   Each refusal below names its own reason, so a run that stops says which condition
-   failed rather than "not allowed". */
+/* The fixture may only write to one database, as one role, over loopback or through the
+   one container the job context named. Each refusal below names its own reason, so a run
+   that stops says which condition failed rather than "not allowed". */
 
 const expected = EXPECTED_FIXTURE;
 const ok = {
@@ -63,21 +69,28 @@ test("an address that is not this job's service is refused", () => {
 });
 
 test('an alternative fixture path is refused before anything is read', () => {
-  // The seeder takes no path argument; this is the rule its main() enforces.
   const takesNoPath = (argv) => argv[2] === undefined;
   assert.equal(takesNoPath(['node', 'seed-catalogue-models.mjs']), true);
   assert.equal(takesNoPath(['node', 'seed-catalogue-models.mjs', '/tmp/other.json']), false);
 });
 
-test('each refusal maps to one fixed reason code, and none of them carries a value', async () => {
-  const { REASONS, refusalCode } = await import('./seed-catalogue-models.mjs');
-  const ok = {
-    actions: 'true',
-    job: 'web-build',
-    database: 'gap_dev',
-    role: 'gap',
-    address: '127.0.0.1',
-  };
+test('the service identity comes from the job context, and a missing half is a refusal', () => {
+  assert.equal(
+    serviceMetadataRefusal({ containerId: 'abc123', network: 'github_network_1' }),
+    null,
+  );
+  assert.match(
+    serviceMetadataRefusal({ containerId: '', network: 'n' }),
+    /container id was not passed/,
+  );
+  assert.match(
+    serviceMetadataRefusal({ containerId: 'abc', network: '' }),
+    /network was not passed/,
+  );
+  assert.match(serviceMetadataRefusal({}), /service identity was not passed|was not passed/);
+});
+
+test('each refusal maps to one fixed reason code, and none of them carries a value', () => {
   assert.equal(refusalCode(ok), null);
   assert.equal(refusalCode({ ...ok, actions: '' }), REASONS.NOT_ACTIONS);
   assert.equal(refusalCode({ ...ok, job: 'database' }), REASONS.WRONG_JOB);
@@ -99,9 +112,8 @@ test('each refusal maps to one fixed reason code, and none of them carries a val
   }
 });
 
-test("the address rule: loopback, or this job's own service container", async () => {
-  const { addressRefusal } = await import('./service-identity.mjs');
-  const container = { ok: true, address: '172.18.0.2' };
+test("the address rule: loopback, or this job's own service container", () => {
+  const container = { ok: true, address: '172.18.0.2', network: 'github_network_1' };
 
   assert.equal(addressRefusal('127.0.0.1', container), null);
   assert.equal(
@@ -115,11 +127,8 @@ test("the address rule: loopback, or this job's own service container", async ()
     /neither loopback nor the address of this job's declared service container/,
   );
   assert.match(
-    addressRefusal('172.18.0.2', { ok: false, reason: 'service_container_not_unique' }),
-    /the declared service container could not be identified \(service_container_not_unique\)/,
+    addressRefusal('172.18.0.2', { ok: false, reason: 'service_network_not_attached' }),
+    /could not be identified \(service_network_not_attached\)/,
   );
-  assert.match(
-    addressRefusal(null, { ok: false, reason: 'y' }),
-    /the declared service container could not be identified/,
-  );
+  assert.match(addressRefusal(null, { ok: false, reason: 'y' }), /could not be identified/);
 });

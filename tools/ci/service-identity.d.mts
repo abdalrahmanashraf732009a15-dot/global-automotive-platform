@@ -1,9 +1,10 @@
 /** Types for `service-identity.mjs`. */
 
-export interface ServiceDeclaration {
-  name: string;
-  image: string;
-  port: string;
+export interface ServiceIdentity {
+  /** The service container's id, from the job context. */
+  containerId: string;
+  /** The network that container is attached to, from the job context. */
+  network: string;
 }
 
 export interface ServiceContainer {
@@ -16,17 +17,15 @@ export interface ServiceContainer {
 
 export declare const SERVICE: Readonly<{
   name: 'postgres';
-  image: 'postgres:16';
-  port: '5432';
   database: 'gap_dev';
   role: 'gap';
 }>;
 
-export declare function serviceMetadataRefusal(meta: ServiceDeclaration): string | null;
+export declare function serviceMetadataRefusal(meta: ServiceIdentity): string | null;
 
-export declare function declaredService(env?: NodeJS.ProcessEnv): ServiceDeclaration;
+export declare function declaredService(env?: NodeJS.ProcessEnv): ServiceIdentity;
 
-export declare function readServiceContainerAddress(meta?: ServiceDeclaration): ServiceContainer;
+export declare function readServiceContainerAddress(meta?: ServiceIdentity): ServiceContainer;
 
 export declare function addressRefusal(
   observed: string | null,

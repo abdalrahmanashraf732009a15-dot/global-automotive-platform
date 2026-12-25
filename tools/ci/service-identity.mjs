@@ -20,34 +20,23 @@ const LOOPBACK = ['127.0.0.1', '::1'];
 /** What the workflow declares for this job's database service. */
 export const SERVICE = Object.freeze({
   name: 'postgres',
-  image: 'postgres:16',
-  port: '5432',
   database: 'gap_dev',
   role: 'gap',
 });
 
 /** Why the declared service metadata cannot be used, or null when it can. */
 export function serviceMetadataRefusal(meta) {
-  if (!meta || typeof meta !== 'object')
-    return 'the service declaration was not passed to this step';
-  if (!meta.name) return 'the service name was not passed to this step';
-  if (!meta.image) return 'the service image was not passed to this step';
-  if (!meta.port) return 'the service port was not passed to this step';
-  if (meta.name !== SERVICE.name)
-    return `the step declares service "${meta.name}", not "${SERVICE.name}"`;
-  if (meta.image !== SERVICE.image)
-    return `the step declares image "${meta.image}", not "${SERVICE.image}"`;
-  if (meta.port !== SERVICE.port)
-    return `the step declares port "${meta.port}", not "${SERVICE.port}"`;
+  if (!meta || typeof meta !== 'object') return 'the service identity was not passed to this step';
+  if (!meta.containerId) return 'the service container id was not passed to this step';
+  if (!meta.network) return 'the service network was not passed to this step';
   return null;
 }
 
 /** The workflow's declaration, as the step received it. */
 export function declaredService(env = process.env) {
   return {
-    name: env.CATALOGUE_SERVICE_NAME ?? '',
-    image: env.CATALOGUE_SERVICE_IMAGE ?? '',
-    port: env.CATALOGUE_SERVICE_PORT ?? '',
+    containerId: env.CATALOGUE_SERVICE_CONTAINER_ID ?? '',
+    network: env.CATALOGUE_SERVICE_NETWORK ?? '',
   };
 }
 

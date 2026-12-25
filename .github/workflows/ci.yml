@@ -216,9 +216,11 @@ jobs:
       # loopback. No production data, no ingest.
       - name: The model lookup is brand-scoped, and the database it runs against is this job's own service
         env:
-          CATALOGUE_SERVICE_NAME: postgres
-          CATALOGUE_SERVICE_IMAGE: postgres:16
-          CATALOGUE_SERVICE_PORT: '5432'
+          # The runner's own identity for this job's database service, from the job context:
+          # the container it registered and the network it attached it to. Nothing here is a
+          # value we chose.
+          CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.container.network }}
         run: pnpm --filter @gap/db test:model-lookup
       # The mutation tests disable each trigger in turn and assert the row it should
       # reject is rejected, then restore. Not wired before: the job ran the constraint
@@ -343,17 +345,21 @@ jobs:
         # address or loopback. Missing metadata is a refusal, and an alternative fixture path
         # is refused.
         env:
-          CATALOGUE_SERVICE_NAME: postgres
-          CATALOGUE_SERVICE_IMAGE: postgres:16
-          CATALOGUE_SERVICE_PORT: '5432'
+          # The runner's own identity for this job's database service, from the job context:
+          # the container it registered and the network it attached it to. Nothing here is a
+          # value we chose.
+          CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.container.network }}
         run: node --test tools/ci/seed-catalogue-models.test.mjs
       - name: Seed the models the catalogue snapshot names
         # Same declaration as the check above; this is the execution, kept as its own step
         # so a failing rule and a failing write are never reported as one thing.
         env:
-          CATALOGUE_SERVICE_NAME: postgres
-          CATALOGUE_SERVICE_IMAGE: postgres:16
-          CATALOGUE_SERVICE_PORT: '5432'
+          # The runner's own identity for this job's database service, from the job context:
+          # the container it registered and the network it attached it to. Nothing here is a
+          # value we chose.
+          CATALOGUE_SERVICE_CONTAINER_ID: ${{ job.services.postgres.id }}
+          CATALOGUE_SERVICE_NETWORK: ${{ job.services.postgres.container.network }}
         run: node tools/ci/seed-catalogue-models.mjs
       - name: Import the catalogue snapshot into the database
         run: pnpm db:import:catalogue

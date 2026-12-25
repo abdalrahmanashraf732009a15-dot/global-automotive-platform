@@ -1,7 +1,20 @@
 'use client';
 
 import { useState } from 'react';
-import type { VehiclePhotoInfo } from '@/lib/vehicle-photos';
+/** The fields the slot needs. Both photo kinds satisfy it — the catalogue
+ *  pictures (`CarPhotoInfo`) and the licensed photographs (`VehiclePhotoInfo`) —
+ *  and only the latter carries a credit. */
+export type PhotoSlot = {
+  assetId: string;
+  src: string;
+  srcSet: string;
+  alt: string;
+  width: number;
+  height: number;
+  objectPosition?: string;
+  /** The credit the licence requires, with its source URL, or null. */
+  credit?: string | null;
+};
 import { BrandMark } from './BrandMark';
 
 /**
@@ -32,8 +45,10 @@ import { BrandMark } from './BrandMark';
  * If the file 404s or decodes badly the same branded panel takes its place
  * instead of a blank navy block.
  *
- * The photograph is an illustrative render, so its alt text says so and the
- * pages that show it carry a visible line saying the same.
+ * Every picture is a real photograph with its licence on record (order 058
+ * WP59). A CC-BY photograph obliges the page to credit its author, so the credit
+ * the record carries is drawn under the picture with a link to the source page;
+ * a CC0 or Pexels picture carries no such obligation and no credit line.
  */
 export function VehiclePhoto({
   photo,
@@ -46,7 +61,7 @@ export function VehiclePhoto({
   priority = false,
   sizes = '(min-width: 1000px) 320px, 45vw',
 }: {
-  photo?: VehiclePhotoInfo | null;
+  photo?: PhotoSlot | null;
   /** Whether the picture's record allows it on the page: the caller reads the
    *  database's display state and passes the answer (order 027). Default false,
    *  so a slot rendered without a decision shows nothing. */
@@ -72,26 +87,32 @@ export function VehiclePhoto({
 
   if (shown && !failed) {
     return (
-      /* The 1680 px step is offered only where the picture is actually drawn wide.
-         A phone at 2.6x density would otherwise choose it for a 420 px slot and pay
-         for it in LCP - measured: the car gallery went from 2.86 s to 3.53 s when
-         both steps were offered unconditionally - while a wide screen keeps the
-         detail it has the pixels for. */
-      <picture className="vphoto-picture">
-        <source media="(min-width: 1000px)" srcSet={shown.srcSet} sizes={sizes} />
-        <img
-          className={`vphoto-img ${className}`.trim()}
-          src={shown.src}
-          alt={shown.alt || alt}
-          width={shown.width}
-          height={shown.height}
-          style={shown.objectPosition ? { objectPosition: shown.objectPosition } : undefined}
-          loading={priority ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : 'auto'}
-          decoding="async"
-          onError={() => setFailed(true)}
-        />
-      </picture>
+      <>
+        {/* The 1680 px step is offered only where the picture is actually drawn
+            wide. A phone at 2.6x density would otherwise choose it for a 420 px
+            slot and pay for it in LCP - measured: the car gallery went from
+            2.86 s to 3.53 s when both steps were offered unconditionally - while
+            a wide screen keeps the detail it has the pixels for. */}
+        <picture className="vphoto-picture">
+          <source media="(min-width: 1000px)" srcSet={shown.srcSet} sizes={sizes} />
+          <img
+            className={`vphoto-img ${className}`.trim()}
+            src={shown.src}
+            alt={shown.alt || alt}
+            width={shown.width}
+            height={shown.height}
+            style={shown.objectPosition ? { objectPosition: shown.objectPosition } : undefined}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : 'auto'}
+            decoding="async"
+            onError={() => setFailed(true)}
+          />
+        </picture>
+        {/* The credit a CC-BY picture obliges the page to show: one text node,
+            author, licence and the source URL, so no link is nested inside the
+            card's own link and the slot costs the bundle a few bytes. */}
+        {shown.credit ? <span className="vphoto-credit">{shown.credit}</span> : null}
+      </>
     );
   }
   return (

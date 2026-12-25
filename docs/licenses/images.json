@@ -209,7 +209,6 @@
     {
       "id": "img-vehicle-ai-renders",
       "title": "Illustrative studio renders standing in for the five catalogue cars",
-      "author": "Machine-generated in this project with the image tool; prompt per file recorded in apps/web/public/images/vehicles/ai/manifest.json",
       "sourceUrl": null,
       "license": "UNKNOWN: generated output, no licence text exists",
       "licenseType": "PROJECT-GENERATED",
@@ -218,17 +217,13 @@
       "retrievedAt": "2026-12-09",
       "changes": "Generated at 16:9 and delivered at 1400x788 JPEG (quality 82). Labelled as illustrative on every page that shows them, because they are not manufacturer photography and the project holds none.",
       "logoCheck": "NOT CHECKED: the renders leave the badge area smooth so no emblem is invented, but no legal review has taken place.",
-      "approvalStatus": "AI-GENERATED, NOT DISPLAYED (order 022, 2026-12-14)",
+      "approvalStatus": "AI-GENERATED - FORBIDDEN AND REMOVED (owner decision 2026-12-16, order 058 WP59)",
       "type": "image",
-      "files": [
-        "apps/web/public/images/vehicles/ai/ford-mustang-gt-2024-173c0245.jpg",
-        "apps/web/public/images/vehicles/ai/honda-civic-type-r-2023-15292564.jpg",
-        "apps/web/public/images/vehicles/ai/honda-crv-2024-764c1267.jpg",
-        "apps/web/public/images/vehicles/ai/mazda-mx5-2024-7d606552.jpg",
-        "apps/web/public/images/vehicles/ai/toyota-gr86-2022-060ed78d.jpg"
-      ],
+      "files": [],
+      "deletedAt": "2026-12-16",
+      "deletionNote": "The five renders and their 840 and 1680 derivatives were deleted on 2026-12-16 under order 058 WP59: the owner decided pictures are real photographs from a named source or there is no picture, and a generated picture of a real car may not stand in for it. The record stays so the decision is auditable, and so a database that already imported them has a row for migration 0029 to quarantine.",
       "source": "Owner decision 2026-12-09: generate one consistent studio render per catalogue car instead of borrowing photographs.",
-      "displayDecision": "AI-generated, pending owner decision (8 decisions)"
+      "displayDecision": "AI-generated: forbidden by the owner on 2026-12-16; the files are deleted and the record is quarantined by migration 0029"
     },
     {
       "id": "studio-stage-hero",
@@ -699,7 +694,7 @@
       "status": "current",
       "title": "840 px and 1680 px derivatives of the catalogue photographs and the studio stage",
       "source": "Generated in this project from files already recorded in this table, by tools/images/make-derivatives.py, on 2026-12-14",
-      "licence": "Inherits each source file's record. No new third-party material: every derivative is a pixel-resampled copy of a file already listed here (the machine-generated renders in img-vehicle-ai-renders, the catalogue photographs, and the studio stage).",
+      "licence": "Inherits each source file's record. No new third-party material: every derivative is a pixel-resampled copy of a file already listed here (the catalogue photographs, the studio stage, and the licensed photographs the real-image pipeline writes). The AI renders' derivatives were deleted with the renders on 2026-12-16 (order 058 WP59).",
       "note": "Resized to 840 and 1680 px wide and re-encoded in the source's own format - JPEG for the photographs, WebP for the stage, which was WebP already - so the owner's rule against converting pictures to AVIF/WebP is kept. No crop, no colour change, no re-composition, and every source file stays in the repository untouched. The 199 owner pictures delivered on 2026-12-22 are covered the same way: 199 sources and their 398 derivatives were added on 2026-12-22.",
       "producedAt": "2026-12-14",
       "files": [
@@ -1209,16 +1204,6 @@
         "apps/web/public/cars/840/image-fe2b3969.jpg",
         "apps/web/public/cars/840/image-fec5a346.jpg",
         "apps/web/public/cars/840/image-ff61eed6.jpg",
-        "apps/web/public/images/vehicles/ai/1680/ford-mustang-gt-2024-173c0245.jpg",
-        "apps/web/public/images/vehicles/ai/1680/honda-civic-type-r-2023-15292564.jpg",
-        "apps/web/public/images/vehicles/ai/1680/honda-crv-2024-764c1267.jpg",
-        "apps/web/public/images/vehicles/ai/1680/mazda-mx5-2024-7d606552.jpg",
-        "apps/web/public/images/vehicles/ai/1680/toyota-gr86-2022-060ed78d.jpg",
-        "apps/web/public/images/vehicles/ai/840/ford-mustang-gt-2024-173c0245.jpg",
-        "apps/web/public/images/vehicles/ai/840/honda-civic-type-r-2023-15292564.jpg",
-        "apps/web/public/images/vehicles/ai/840/honda-crv-2024-764c1267.jpg",
-        "apps/web/public/images/vehicles/ai/840/mazda-mx5-2024-7d606552.jpg",
-        "apps/web/public/images/vehicles/ai/840/toyota-gr86-2022-060ed78d.jpg",
         "apps/web/public/models/stage-hero-840.webp"
       ],
       "licenseType": "OWNER-GENERATED"
@@ -1245,6 +1230,28 @@
         "apps/web/public/icons/icon-512.png",
         "apps/web/public/icons/maskable-512.png",
         "apps/web/public/icons/apple-touch-icon-180.png"
+      ]
+    },
+    {
+      "id": "img-real-ford-mustang",
+      "title": "Ford Mustang 2024 - photograph from wikimedia",
+      "author": "OWS Photography",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ford_Mustang_GT_(S650)_Washington_DC_Metro_Area,_USA.jpg",
+      "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)",
+      "licenseType": "CC-BY-4.0",
+      "commercialUseAllowed": true,
+      "attributionRequired": true,
+      "attributionText": "OWS Photography / https://commons.wikimedia.org/wiki/File:Ford_Mustang_GT_(S650)_Washington_DC_Metro_Area,_USA.jpg / CC BY 4.0",
+      "retrievedAt": "2026-12-16",
+      "match": "generation",
+      "changes": "The stored file is the Commons 1280 px rendering of the original 2170x1736 photograph, re-encoded once at quality 72 (mozjpeg) to bring it under the site's 192 kB per-file budget: 130,964 bytes, 1280x1024. The 840x672 derivative beside it is a pixel-resampled copy written by the pipeline. No crop, no colour change.",
+      "logoCheck": "NOT REVIEWED: the photograph shows the car as Ford built it, including the marque and the GT badge. Display waits on the owner.",
+      "approvalStatus": "LICENCE RECORDED, NOT DISPLAYED (order 058 WP59, 2026-12-16)",
+      "type": "image",
+      "kind": "photograph",
+      "files": [
+        "apps/web/public/images/vehicles/real/ford-mustang-ed49b8ba.jpg",
+        "apps/web/public/images/vehicles/real/840/ford-mustang-ed49b8ba.jpg"
       ]
     }
   ]

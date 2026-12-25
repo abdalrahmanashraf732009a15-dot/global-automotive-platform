@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import type { CatalogueItem } from '@/components/CarsBrowser';
 import { VehiclePhoto } from '@/components/VehiclePhoto';
-import { ASSET_VEHICLE_RENDERS } from '@/lib/image-display';
+import { ASSET_CARS } from '@/lib/image-display';
 
 export type CompareKey =
   | 'year'
@@ -186,7 +186,7 @@ export function CompareBoard({
           <li className="cmp-card" key={c.id}>
             <Link className="cmp-card-media" href={`/${locale}/cars/${c.id}`}>
               <VehiclePhoto
-                assetId={ASSET_VEHICLE_RENDERS}
+                assetId={ASSET_CARS}
                 displayed={rendersDisplayed}
                 photo={c.photo}
                 alt={`${c.year} ${c.make} ${c.model}`}

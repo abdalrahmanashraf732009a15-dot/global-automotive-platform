@@ -38,7 +38,6 @@ export type DisplayableLicence = (typeof DISPLAYABLE_LICENCES)[number];
 
 /** The picture groups the pages ask about, by the id their record carries. */
 export const ASSET_CARS = 'cars-pass-images';
-export const ASSET_VEHICLE_RENDERS = 'img-vehicle-ai-renders';
 export const ASSET_HOME_HERO = 'img-home-hero-render-v7';
 export const ASSET_STUDIO_STAGE = 'studio-stage-hero';
 export const ASSET_STUDIO_WHEELS = 'studio-wheel-images';

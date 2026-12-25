@@ -55,3 +55,19 @@ names the licence (migration 0019, `apps/web/src/data/image-display.json`, and
   design-reference record are `archived` in the database.
 - `docs/reports/image-inventory.json` is the machine-readable inventory: every media asset, its
   licence, its display status, and the orphans in both directions.
+
+## Order 058 WP59 — the AI renders removed (2026-12-16)
+
+The owner decided on 2026-12-16 that pictures are real photographs from a named source or there is
+no picture. The five AI renders of the catalogue cars and their 840 and 1680 derivatives were
+deleted from `apps/web/public/images/vehicles/ai/`, together with the manifest that recorded their
+prompts. The record `img-vehicle-ai-renders` stays in `docs/licenses/images.json` with `files: []`,
+the date and the reason, so the decision is auditable; migration `0029` quarantines the matching
+database row and the display guard now refuses an AI storage key outright.
+
+The first real photograph is recorded the same day: `img-real-ford-mustang`, a 2024 Ford Mustang
+(S650) photographed by OWS Photography on Wikimedia Commons under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0). Files:
+`apps/web/public/images/vehicles/real/ford-mustang-efecbdea.jpg` and its `840/` derivative. It is
+recorded `not_displayed`: the licence is on record, the marque and the picture are the owner's
+decision, and the CC-BY credit is rendered wherever it is shown.

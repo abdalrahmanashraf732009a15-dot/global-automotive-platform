@@ -6954,10 +6954,6 @@
               "null"
             ]
           },
-          "imageIllustrative": {
-            "type": "boolean",
-            "description": "True when the picture is an illustration made for this project rather than a photograph of the car"
-          },
           "engine": {
             "type": "object"
           },
@@ -7225,10 +7221,6 @@
               "string",
               "null"
             ]
-          },
-          "imageIllustrative": {
-            "type": "boolean",
-            "description": "True when the picture is an illustration made for this project rather than a photograph of the car"
           }
         },
         "required": [

@@ -1,0 +1,694 @@
+{
+  "generatedAt": "2026-12-16T21:27:52.407Z",
+  "order": "058 WP59 — real image sources only",
+  "rule": "No AI-generated picture; sources are dealer (with permission), Wikimedia Commons CC0/CC-BY/public domain, Pexels and Unsplash exact match; every stored picture has a licence URL and, for CC-BY, an author credit.",
+  "catalogue": {
+    "cars": 5,
+    "searched": 5,
+    "withPhoto": 4,
+    "withoutPhoto": 1
+  },
+  "cars": [
+    {
+      "car": {
+        "make": "Ford",
+        "model": "Mustang",
+        "slug": "ford-mustang",
+        "generationCode": "S650",
+        "startYear": 2024,
+        "endYear": null,
+        "modelYear": 2024
+      },
+      "chosen": {
+        "title": "File:Australian spec Ford Mustang S650.jpg",
+        "source": "wikimedia",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "Edncars",
+        "match": "generation",
+        "statedYear": null,
+        "width": 4000,
+        "height": 6000,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Australian_spec_Ford_Mustang_S650.jpg"
+      },
+      "accepted": [
+        {
+          "title": "File:Australian spec Ford Mustang S650.jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Ford Mustang Convertible (S650) Washington DC Metro Area, USA.jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Ford Mustang GT (S650) Washington DC Metro Area, USA (1).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Ford Mustang GT (S650) Washington DC Metro Area, USA.jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        }
+      ],
+      "refused": [
+        {
+          "title": "File:Ford Mustang 2.3L EcoBoost Premium S650 Oxford White (3).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang 2.3L EcoBoost Premium S650 Oxford White (1).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang 2.3L EcoBoost Premium S650 Oxford White (2).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang 2.3L EcoBoost Premium S650 Oxford White (4).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang 2.3L EcoBoost Premium S650 Oxford White (5).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang 2.3L EcoBoost Premium S650 Oxford White (7).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang Convertible 2.3L EcoBoost Premium S650 Race Red (5).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang Convertible 2.3L EcoBoost Premium S650 Race Red (12).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang Convertible 2.3L EcoBoost Premium S650 Race Red (14).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang S650 5.0 GT interior.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang S650 5.0 GT Race Red 01.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang S650 5.0 GT Race Red 02.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang S650 5.0 GT Shadow Black 01.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang S650 5.0 GT Shadow Black 02.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang S650 2.3 EcoBoost Oxford White 01.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Ford Mustang S650 2.3 EcoBoost Oxford White 02.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        }
+      ],
+      "skipped": [
+        {
+          "source": "pexels",
+          "reason": "PEXELS_API_KEY is not set: the source was not searched"
+        },
+        {
+          "source": "unsplash",
+          "reason": "UNSPLASH_ACCESS_KEY is not set: the source was not searched"
+        }
+      ]
+    },
+    {
+      "car": {
+        "make": "Honda",
+        "model": "CR-V",
+        "slug": "honda-cr-v",
+        "generationCode": "RS",
+        "startYear": 2023,
+        "endYear": null,
+        "modelYear": 2024
+      },
+      "chosen": {
+        "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (1).jpg",
+        "source": "wikimedia",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "OWS Photography",
+        "match": "generation",
+        "statedYear": null,
+        "width": 2700,
+        "height": 2160,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_CR-V_(RS)_Washington_DC_Metro_Area,_USA_(1).jpg"
+      },
+      "accepted": [
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (1).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (16).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA.jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (5).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (6).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (7).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (14).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (15).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (4).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (9).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (13).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (11).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (12).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (8).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (10).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (2).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda CR-V (RS) Washington DC Metro Area, USA (3).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        }
+      ],
+      "refused": [
+        {
+          "title": "File:2023 Honda CR-V e-HEV RS 4WD.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Honda CR-V RS 01 China 2023-04-15.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Honda CR-V RS 02 China 2023-04-15.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        }
+      ],
+      "skipped": [
+        {
+          "source": "pexels",
+          "reason": "PEXELS_API_KEY is not set: the source was not searched"
+        },
+        {
+          "source": "unsplash",
+          "reason": "UNSPLASH_ACCESS_KEY is not set: the source was not searched"
+        }
+      ]
+    },
+    {
+      "car": {
+        "make": "Honda",
+        "model": "Civic Type R",
+        "slug": "honda-civic-type-r",
+        "generationCode": "FL5",
+        "startYear": 2022,
+        "endYear": null,
+        "modelYear": 2023
+      },
+      "chosen": {
+        "title": "File:Honda Civic Type R (FL5) Washington DC Metro Area, USA (2).jpg",
+        "source": "wikimedia",
+        "licence": "CC BY 4.0",
+        "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+        "attribution": "OWS Photography",
+        "match": "generation",
+        "statedYear": null,
+        "width": 3240,
+        "height": 2160,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Honda_Civic_Type_R_(FL5)_Washington_DC_Metro_Area,_USA_(2).jpg"
+      },
+      "accepted": [
+        {
+          "title": "File:Honda Civic Type R (FL5) Washington DC Metro Area, USA (2).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Honda Civic Type R (FL5) Washington DC Metro Area, USA.jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        }
+      ],
+      "refused": [
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (2).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (3).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:2024 Honda Civic Type R FL5 in Championship White, front left, 06-30-2024.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:2024 Honda Civic Type R FL5 in Championship White, rear left, 06-30-2024.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (4).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (5).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (6).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Honda Civic Type R FL5 Racing Blue.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (8).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (7).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (9).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (10).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (12).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (11).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 China (13).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:HONDA CIVIC TYPE R FL5 CHINA SPECIFICATION INTERIOR.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Honda Civic Type R 2023 FL5.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        }
+      ],
+      "skipped": [
+        {
+          "source": "pexels",
+          "reason": "PEXELS_API_KEY is not set: the source was not searched"
+        },
+        {
+          "source": "unsplash",
+          "reason": "UNSPLASH_ACCESS_KEY is not set: the source was not searched"
+        }
+      ]
+    },
+    {
+      "car": {
+        "make": "Mazda",
+        "model": "MX-5 Miata",
+        "slug": "mazda-mx-5-miata",
+        "generationCode": "ND",
+        "startYear": 2015,
+        "endYear": null,
+        "modelYear": 2024
+      },
+      "chosen": null,
+      "accepted": [],
+      "refused": [
+        {
+          "title": "File:20 Mazda MX-5 Miata Club.jpg",
+          "reason": "not an exact match for Mazda MX-5 Miata 2024"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata (ND, roadster).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (1).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (3).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (4).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (5).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (6).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (7).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (9).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (10).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (11).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (13).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (12).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (15).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (16).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (17).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 Miata SkyactivG ND Soul Red Crystal Metallic (18).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Mazda MX-5 ND convertible Miata Cup 23rd Anniversary Edition no. 5.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:2016 Mazda MX-5 Miata Grand Touring, front left, 06-13-2026.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:2016 Mazda MX-5 Miata Grand Touring, rear left, 06-13-2026.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        }
+      ],
+      "skipped": [
+        {
+          "source": "pexels",
+          "reason": "PEXELS_API_KEY is not set: the source was not searched"
+        },
+        {
+          "source": "unsplash",
+          "reason": "UNSPLASH_ACCESS_KEY is not set: the source was not searched"
+        }
+      ]
+    },
+    {
+      "car": {
+        "make": "Toyota",
+        "model": "GR86",
+        "slug": "toyota-gr86",
+        "generationCode": "ZN8",
+        "startYear": 2021,
+        "endYear": null,
+        "modelYear": 2022
+      },
+      "chosen": {
+        "title": "File:2025 Toyota GR86 RZ.jpg",
+        "source": "wikimedia",
+        "licence": "CC0",
+        "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "attribution": "TTTNIS",
+        "match": "generation",
+        "statedYear": 2025,
+        "width": 5545,
+        "height": 2459,
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:2025_Toyota_GR86_RZ.jpg"
+      },
+      "accepted": [
+        {
+          "title": "File:2025 Toyota GR86 RZ.jpg",
+          "match": "generation",
+          "licence": "CC0"
+        },
+        {
+          "title": "File:Toyota 3BA-ZN8 GR86 (23112608193).jpg",
+          "match": "generation",
+          "licence": "CC0"
+        },
+        {
+          "title": "File:Toyota 3BA-ZN8 GR86 (23102209083).jpg",
+          "match": "generation",
+          "licence": "CC0"
+        },
+        {
+          "title": "File:Toyota GR86 (ZN8) Washington DC Metro Area, USA (1).jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        },
+        {
+          "title": "File:Toyota GR86 (ZN8) Washington DC Metro Area, USA.jpg",
+          "match": "generation",
+          "licence": "CC BY 4.0"
+        }
+      ],
+      "refused": [
+        {
+          "title": "File:Toyota GR86 (53051734736).jpg",
+          "reason": "not an exact match for Toyota GR86 2022"
+        },
+        {
+          "title": "File:Toyota GR86 093005.jpg",
+          "reason": "not an exact match for Toyota GR86 2022"
+        },
+        {
+          "title": "File:Toyota GR86 092949.jpg",
+          "reason": "not an exact match for Toyota GR86 2022"
+        },
+        {
+          "title": "File:Toyota GR86 SZ.jpg",
+          "reason": "not an exact match for Toyota GR86 2022"
+        },
+        {
+          "title": "File:Toyota GR86 SZ rear.jpg",
+          "reason": "not an exact match for Toyota GR86 2022"
+        },
+        {
+          "title": "File:Toyota GR86.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Subaru BRZ S (3BA-ZD8) front.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:2022 Toyota GR86 ZN8 Track Bred.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:2022 Toyota GR86 Premium in Halo, Front Right, 04-10-2022.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 RZ\"10th Anniversary Limited\" (3BA-ZN8) and Subaru BRZ S\"10th Anniversary Limited\" (3BA-ZD8) rear.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 RZ\"10th Anniversary Limited\" (3BA-ZN8) and Subaru BRZ S\"10th Anniversary Limited\" (3BA-ZD8) front.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:2022 Toyota GR86 Premium in Halo, Front Right, 09-27-2022.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Subaru BRZ , Toronto.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 IMG 7863.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 Auto Zuerich 2023 1X7A1230.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 Auto Zuerich 2023 1X7A1406.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 Sonoma 2024.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:2024 Toyota GR86 - white.jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:2022 Toyota GR86 (47597).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (2).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (3).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (6).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (7).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (11).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (14).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (12).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (15).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (17).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (19).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (21).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (22).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 2.4 6MT Premium ZN8 Crystal Black Silica (24).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 Premium ZN8 Black (8).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 Premium ZN8 Black (9).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        },
+        {
+          "title": "File:Toyota GR86 Premium ZN8 Black (10).jpg",
+          "reason": "license 'CC BY-SA 4.0' not allowed for images (must be CC0/CC-BY/Pexels/Unsplash/public domain)"
+        }
+      ],
+      "skipped": [
+        {
+          "source": "pexels",
+          "reason": "PEXELS_API_KEY is not set: the source was not searched"
+        },
+        {
+          "source": "unsplash",
+          "reason": "UNSPLASH_ACCESS_KEY is not set: the source was not searched"
+        }
+      ]
+    }
+  ]
+}

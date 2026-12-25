@@ -110,7 +110,6 @@ describe('GET /vehicles query contract', () => {
       .expect(200);
     expect(res.body.imageKey).toBeNull();
     expect(res.body.imageAlt).toBeNull();
-    expect(res.body.imageIllustrative).toBe(false);
     expect(res.body.media).toEqual([]);
   });
 

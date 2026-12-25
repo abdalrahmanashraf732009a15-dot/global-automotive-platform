@@ -401,9 +401,6 @@ export default async function Car({ params }: P) {
               sizes="(min-width: 1200px) 880px, 100vw"
             />
           </div>
-          {car.photo ? (
-            <figcaption className="car-gallery-note">{t('illustrative')}</figcaption>
-          ) : null}
         </figure>
 
         <aside className="car-rail" aria-label={t('railLabel')}>

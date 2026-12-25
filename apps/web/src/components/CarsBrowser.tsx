@@ -423,9 +423,6 @@ export function CarsBrowser({
                   <VehicleCard key={item.id} locale={locale} item={item} displayed={displayed} />
                 ))}
               </ul>
-              {items.some((item) => item.photo) ? (
-                <p className="grid-note">{ui('illustrative')}</p>
-              ) : null}
             </>
           )}
 

@@ -1,18 +1,23 @@
-/* Seeds the models the committed catalogue snapshot names, and nothing else.
+/* Seeds the model keys the committed catalogue snapshot names, and nothing else.
  *
- * Why this exists: the importer refuses a model the catalogue does not hold (#288 - a
- * lookup answers or refuses, it never creates). The snapshot import in the web-build job
- * therefore needs the models it will look up to exist already, and they have to come from
- * somewhere explicit rather than from the importer creating them on the way past.
+ * Why this exists: the importer answers or refuses a model lookup and never creates a
+ * model (#288). The snapshot import in the web-build job therefore needs the models it
+ * looks up to exist already, and they have to come from somewhere explicit rather than
+ * from the importer creating them on the way past.
  *
- * What it is not: not a source of catalogue data, not read by the application, not run
- * anywhere but an isolated CI database. It writes manufacturer, brand and model rows with
- * the name the snapshot prints and no specification, price, image or verification state.
+ * What it writes: manufacturers, brands and vehicle_models — the keys only, with the name
+ * the snapshot prints. No specification, price, image, generation, market or verification
+ * state. Nothing in the application reads this fixture.
  *
- * Isolation is checked on the connection before the first write: a server address that is
- * not loopback is refused, so this cannot be pointed at a deployed database.
+ * Where it may write: one declared database, as one declared role, over loopback. The
+ * caller states the target with CATALOGUE_FIXTURE_TARGET (database name) and
+ * CATALOGUE_FIXTURE_ROLE (role), and this refuses to write when either is missing, when
+ * the connection is on a different database or role, or when the server address is not
+ * loopback. That check runs before BEGIN and before any write: fail closed, never "close
+ * enough".
  *
  * Usage:
+ *   CATALOGUE_FIXTURE_TARGET=gap_dev CATALOGUE_FIXTURE_ROLE=gap \
  *   DATABASE_URL=postgresql://... node tools/ci/seed-catalogue-models.mjs [fixture]
  */
 import { readFileSync } from 'node:fs';
@@ -23,17 +28,28 @@ const FIXTURE = fileURLToPath(
   new URL('../../data/fixtures/catalogue-models.json', import.meta.url),
 );
 
+const LOOPBACK = ['127.0.0.1', '::1'];
+
 /**
- * The address the connection actually reached must be loopback, or this refuses to write.
- * Exported so the rule itself has a test, and called before the first statement that
- * writes anything.
+ * Why this connection may not be written to, or null when it may.
+ *
+ * Every refusal names the reason. A missing declaration is a refusal, not a default: an
+ * unset target means the caller did not say where this is allowed to write.
  */
-export function assertLoopback(addr) {
-  if (addr !== null && !['127.0.0.1', '::1'].includes(addr)) {
-    throw new Error(
-      `seed-catalogue-models: the connection reports server ${addr}, which is not loopback: refusing to write`,
-    );
+export function fixtureIdentityRefusal(observed, expected) {
+  if (!expected.database || !expected.role) {
+    return 'no fixture identity was declared (CATALOGUE_FIXTURE_TARGET / CATALOGUE_FIXTURE_ROLE)';
   }
+  if (observed.address !== null && !LOOPBACK.includes(observed.address)) {
+    return `the connection reports server ${observed.address}, which is not loopback`;
+  }
+  if (observed.database !== expected.database) {
+    return `the connection is on database "${observed.database}", not the fixture database "${expected.database}"`;
+  }
+  if (observed.role !== expected.role) {
+    return `the connection runs as role "${observed.role}", not the fixture role "${expected.role}"`;
+  }
+  return null;
 }
 
 /** The same slug rule the importer uses, so a seeded model is the row the lookup finds. */
@@ -50,6 +66,10 @@ async function main() {
     console.error('seed-catalogue-models: DATABASE_URL is required');
     process.exit(1);
   }
+  const expected = {
+    database: process.env.CATALOGUE_FIXTURE_TARGET ?? '',
+    role: process.env.CATALOGUE_FIXTURE_ROLE ?? '',
+  };
   const fixture = JSON.parse(readFileSync(process.argv[2] ?? FIXTURE, 'utf8'));
   const rows = fixture.rows;
   if (!Array.isArray(rows) || rows.length === 0) {
@@ -61,12 +81,15 @@ async function main() {
   await client.connect();
   try {
     const { rows: where } = await client.query(
-      'SELECT current_database() AS db, host(inet_server_addr()) AS addr',
+      'SELECT current_database() AS database, current_user AS role, host(inet_server_addr()) AS address',
     );
-    const addr = where[0]?.addr ?? null;
-    assertLoopback(addr);
+    const observed = where[0] ?? {};
+    const refusal = fixtureIdentityRefusal(observed, expected);
+    if (refusal !== null) {
+      throw new Error(`${refusal}: refusing to write`);
+    }
     process.stdout.write(
-      `seed-catalogue-models: target ${where[0].db} on ${addr ?? 'unix socket'} (loopback only)\n`,
+      `seed-catalogue-models: target ${observed.database} as ${observed.role} on ${observed.address ?? 'unix socket'} (declared fixture target)\n`,
     );
 
     await client.query('BEGIN');

@@ -331,6 +331,12 @@ jobs:
       # seeder refuses a connection that is not loopback before it writes anything, and its
       # own test proves that rule. It is not product data: no application reads it.
       - name: Seed the models the catalogue snapshot names (fixture, isolated CI database only)
+        # The fixture states where it may write: this job's database, as this job's role,
+        # over loopback. Anything else - an undeclared target, a different database or role,
+        # a non-loopback address - is refused before the first write.
+        env:
+          CATALOGUE_FIXTURE_TARGET: gap_dev
+          CATALOGUE_FIXTURE_ROLE: gap
         run: |
           node --test tools/ci/seed-catalogue-models.test.mjs
           node tools/ci/seed-catalogue-models.mjs

@@ -23,7 +23,9 @@ function b64urlToBuffer(value) {
 
 /** Split a JWT into its parts. Null when it is not a three-part token. */
 export function decodeJwt(token) {
-  const parts = String(token ?? '').trim().split('.');
+  const parts = String(token ?? '')
+    .trim()
+    .split('.');
   if (parts.length !== 3 || parts.some((p) => p.length === 0)) return null;
   let header;
   let payload;
@@ -34,7 +36,12 @@ export function decodeJwt(token) {
     return null;
   }
   if (!header || typeof header !== 'object' || !payload || typeof payload !== 'object') return null;
-  return { header, payload, signingInput: `${parts[0]}.${parts[1]}`, signature: b64urlToBuffer(parts[2]) };
+  return {
+    header,
+    payload,
+    signingInput: `${parts[0]}.${parts[1]}`,
+    signature: b64urlToBuffer(parts[2]),
+  };
 }
 
 /**
@@ -47,7 +54,8 @@ export function verifySignature(jwt, jwks) {
     return { ok: false, reasons: [`token alg is "${jwt.header.alg}", expected "RS256"`] };
   }
   const keys = Array.isArray(jwks?.keys) ? jwks.keys : [];
-  if (keys.length === 0) return { ok: false, reasons: ['no JWKS keys: cannot verify the signature'] };
+  if (keys.length === 0)
+    return { ok: false, reasons: ['no JWKS keys: cannot verify the signature'] };
   const key = keys.find((k) => k.kid && k.kid === jwt.header.kid);
   if (!key) return { ok: false, reasons: ['no JWKS key matches the token kid'] };
   let publicKey;
@@ -62,7 +70,9 @@ export function verifySignature(jwt, jwks) {
   } catch {
     valid = false;
   }
-  return valid ? { ok: true, reasons: [] } : { ok: false, reasons: ['the token signature does not verify'] };
+  return valid
+    ? { ok: true, reasons: [] }
+    : { ok: false, reasons: ['the token signature does not verify'] };
 }
 
 /**
@@ -81,12 +91,14 @@ export function verifyOidcClaims(claims, expected) {
   const audiences = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
   if (!audiences.includes(audience)) reasons.push(`aud does not include ${audience}`);
   if (claims.repository !== expected.repository) reasons.push('repository does not match');
-  if (!expected.repositoryId) reasons.push('no expected repository_id: refusing an unpinned repository');
+  if (!expected.repositoryId)
+    reasons.push('no expected repository_id: refusing an unpinned repository');
   else if (String(claims.repository_id ?? '') !== String(expected.repositoryId)) {
     reasons.push('repository_id does not match');
   }
   if (expected.sub) {
-    if (claims.sub !== expected.sub) reasons.push('sub does not match the expected workflow identity');
+    if (claims.sub !== expected.sub)
+      reasons.push('sub does not match the expected workflow identity');
   } else if (!String(claims.sub ?? '').startsWith('repo:')) {
     reasons.push('sub is not a repository identity');
   }
@@ -100,11 +112,14 @@ export function verifyOidcClaims(claims, expected) {
   if (!ALLOWED_REF_PREFIXES.some((prefix) => ref === prefix || ref.startsWith(prefix))) {
     reasons.push('ref is not on the allowed list');
   }
-  if (expected.sha && claims.sha !== expected.sha) reasons.push('sha does not match the expected commit');
+  if (expected.sha && claims.sha !== expected.sha)
+    reasons.push('sha does not match the expected commit');
   if (typeof claims.exp !== 'number') reasons.push('no exp claim');
   else if (claims.exp + skew < nowSeconds) reasons.push('token expired');
-  if (typeof claims.nbf === 'number' && claims.nbf - skew > nowSeconds) reasons.push('token not valid yet');
-  if (expected.workflow && claims.workflow !== expected.workflow) reasons.push('workflow does not match');
+  if (typeof claims.nbf === 'number' && claims.nbf - skew > nowSeconds)
+    reasons.push('token not valid yet');
+  if (expected.workflow && claims.workflow !== expected.workflow)
+    reasons.push('workflow does not match');
   return { ok: reasons.length === 0, reasons };
 }
 
@@ -125,7 +140,9 @@ export function verifyOidcToken(token, jwks, expected) {
  * repeats the host back, so a log line cannot carry it.
  */
 export function classifyDatabaseUrl(rawUrl, options = {}) {
-  const allowed = (options.allowedHosts ?? []).map((h) => String(h).trim().toLowerCase()).filter(Boolean);
+  const allowed = (options.allowedHosts ?? [])
+    .map((h) => String(h).trim().toLowerCase())
+    .filter(Boolean);
   if (allowed.length === 0) {
     return { ok: false, reason: 'no preview host allowlist is configured, so no host is accepted' };
   }
@@ -139,8 +156,10 @@ export function classifyDatabaseUrl(rawUrl, options = {}) {
     return { ok: false, reason: 'the connection string is not a postgres URL' };
   }
   const host = url.hostname.toLowerCase().replace(/^\[|\]$/g, '');
-  if (LOCAL_HOSTS.has(host)) return { ok: false, reason: 'a local host is never the preview database' };
-  if (!allowed.includes(host)) return { ok: false, reason: 'the host is not on the preview allowlist' };
+  if (LOCAL_HOSTS.has(host))
+    return { ok: false, reason: 'a local host is never the preview database' };
+  if (!allowed.includes(host))
+    return { ok: false, reason: 'the host is not on the preview allowlist' };
   return { ok: true, reason: 'the host is on the preview allowlist' };
 }
 
@@ -151,7 +170,8 @@ export function guardPreviewMigration(input) {
   if (!tokenResult.ok) reasons.push(...tokenResult.reasons);
   const dbResult = classifyDatabaseUrl(input.databaseUrl, { allowedHosts: input.allowedHosts });
   if (!dbResult.ok) reasons.push(`database: ${dbResult.reason}`);
-  if (input.confirm !== 'migrate-preview') reasons.push('the run was not confirmed with "migrate-preview"');
+  if (input.confirm !== 'migrate-preview')
+    reasons.push('the run was not confirmed with "migrate-preview"');
   return { ok: reasons.length === 0, reasons };
 }
 

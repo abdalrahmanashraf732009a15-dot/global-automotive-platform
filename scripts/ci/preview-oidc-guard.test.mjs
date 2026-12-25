@@ -41,7 +41,9 @@ function makeToken(overrides = {}, headerOverrides = {}, signingKey = privateKey
   const h = Buffer.from(JSON.stringify(header)).toString('base64url');
   const p = Buffer.from(JSON.stringify(payload)).toString('base64url');
   const signingInput = `${h}.${p}`;
-  const signature = cryptoSign('RSA-SHA256', Buffer.from(signingInput), signingKey).toString('base64url');
+  const signature = cryptoSign('RSA-SHA256', Buffer.from(signingInput), signingKey).toString(
+    'base64url',
+  );
   return `${signingInput}.${signature}`;
 }
 
@@ -64,8 +66,12 @@ test('a token signed by the JWKS key with matching claims passes', () => {
 test('the signature is actually checked: a changed payload fails', () => {
   const token = makeToken();
   const [h, , s] = token.split('.');
-  const tampered = Buffer.from(JSON.stringify({ ...JSON.parse(Buffer.from(h, 'base64url').toString()), alg: 'RS256' })).toString('base64url');
-  const forgedPayload = Buffer.from(JSON.stringify({ iss: OIDC_ISSUER, aud: OIDC_AUDIENCE, repository: REPO })).toString('base64url');
+  const tampered = Buffer.from(
+    JSON.stringify({ ...JSON.parse(Buffer.from(h, 'base64url').toString()), alg: 'RS256' }),
+  ).toString('base64url');
+  const forgedPayload = Buffer.from(
+    JSON.stringify({ iss: OIDC_ISSUER, aud: OIDC_AUDIENCE, repository: REPO }),
+  ).toString('base64url');
   const result = verifyOidcToken(`${tampered}.${forgedPayload}.${s}`, jwks, expected);
   assert.equal(result.ok, false);
   assert.match(result.reasons.join(' '), /signature does not verify/);
@@ -117,7 +123,11 @@ test('an unpinned repository_id is refused', () => {
 });
 
 test('a sub for another environment is refused', () => {
-  const result = verifyOidcToken(makeToken({ sub: `repo:${REPO}:ref:refs/heads/main` }), jwks, expected);
+  const result = verifyOidcToken(
+    makeToken({ sub: `repo:${REPO}:ref:refs/heads/main` }),
+    jwks,
+    expected,
+  );
   assert.equal(result.ok, false);
   assert.match(result.reasons.join(' '), /sub does not match/);
 });
@@ -148,26 +158,45 @@ test('a token without exp is refused', () => {
 
 test('the database allowlist accepts only its own hosts', () => {
   const allowedHosts = [PREVIEW_HOST];
-  assert.equal(classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db`, { allowedHosts }).ok, true);
-  assert.equal(classifyDatabaseUrl(`postgresql://u:p@${PROD_HOST}:5432/db`, { allowedHosts }).ok, false);
-  assert.equal(classifyDatabaseUrl('postgresql://u:p@something-else:5432/db', { allowedHosts }).ok, false);
+  assert.equal(
+    classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db`, { allowedHosts }).ok,
+    true,
+  );
+  assert.equal(
+    classifyDatabaseUrl(`postgresql://u:p@${PROD_HOST}:5432/db`, { allowedHosts }).ok,
+    false,
+  );
+  assert.equal(
+    classifyDatabaseUrl('postgresql://u:p@something-else:5432/db', { allowedHosts }).ok,
+    false,
+  );
 });
 
 test('an empty allowlist refuses every host, including a plausible preview host', () => {
-  const verdict = classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db`, { allowedHosts: [] });
+  const verdict = classifyDatabaseUrl(`postgresql://u:p@${PREVIEW_HOST}:5432/db`, {
+    allowedHosts: [],
+  });
   assert.equal(verdict.ok, false);
   assert.match(verdict.reason, /no preview host allowlist/);
 });
 
 test('a local host and a non-postgres scheme are refused', () => {
   const allowedHosts = [PREVIEW_HOST];
-  assert.equal(classifyDatabaseUrl('postgresql://u:p@127.0.0.1:59999/db', { allowedHosts }).ok, false);
-  assert.equal(classifyDatabaseUrl('mysql://u:p@preview-db.internal/db', { allowedHosts }).ok, false);
+  assert.equal(
+    classifyDatabaseUrl('postgresql://u:p@127.0.0.1:59999/db', { allowedHosts }).ok,
+    false,
+  );
+  assert.equal(
+    classifyDatabaseUrl('mysql://u:p@preview-db.internal/db', { allowedHosts }).ok,
+    false,
+  );
   assert.equal(classifyDatabaseUrl('', { allowedHosts }).ok, false);
 });
 
 test('a refusal never repeats the host back', () => {
-  const verdict = classifyDatabaseUrl(`postgresql://u:p@${PROD_HOST}:5432/db`, { allowedHosts: [PREVIEW_HOST] });
+  const verdict = classifyDatabaseUrl(`postgresql://u:p@${PROD_HOST}:5432/db`, {
+    allowedHosts: [PREVIEW_HOST],
+  });
   assert.equal(verdict.ok, false);
   assert.equal(verdict.reason.includes(PROD_HOST), false);
   assert.equal(verdict.reason.includes('prod-db'), false);

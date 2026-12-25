@@ -138,7 +138,10 @@ test('preview: a Vercel preview deployment with its own origin passes', () => {
     WEB_ORIGIN: PREVIEW_ORIGIN,
   });
   assert.equal(r.code, 0);
-  assert.match(r.stdout, /GAP_PHASE=preview, origin https:\/\/gap-web-git-feat-preview-team\.vercel\.app, noindex on/);
+  assert.match(
+    r.stdout,
+    /GAP_PHASE=preview, origin https:\/\/gap-web-git-feat-preview-team\.vercel\.app, noindex on/,
+  );
 });
 
 test('preview: the branch alias host is accepted too', () => {

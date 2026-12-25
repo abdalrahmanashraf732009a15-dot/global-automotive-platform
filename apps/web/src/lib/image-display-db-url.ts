@@ -11,8 +11,7 @@
  * image-display-db.ts only asks it which URL to use.
  */
 export type DisplayDbUrlDecision =
-  | { ok: true; url: string; source: 'preview' | 'production' }
-  | { ok: false; reason: string };
+  { ok: true; url: string; source: 'preview' | 'production' } | { ok: false; reason: string };
 
 function present(value: string | undefined): boolean {
   return (value ?? '').trim().length > 0;
@@ -28,7 +27,8 @@ export function resolveDisplayDbUrl(env: Record<string, string | undefined>): Di
     if (present(productionUrl)) {
       return {
         ok: false,
-        reason: 'preview mode with DATABASE_URL set, so the reader cannot tell which database it is',
+        reason:
+          'preview mode with DATABASE_URL set, so the reader cannot tell which database it is',
       };
     }
     if (!present(previewUrl)) {

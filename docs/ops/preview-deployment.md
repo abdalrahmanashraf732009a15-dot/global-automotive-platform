@@ -7,12 +7,12 @@ preview could not boot, and `public` is the commercial mode with the licensed-as
 
 ## What the mode requires
 
-| Requirement | Why | Refused when |
-| --- | --- | --- |
-| `VERCEL_ENV=preview` | the mode exists for one environment only | anything else, including `production` and a laptop with no `VERCEL_ENV` |
-| exactly one `WEB_ORIGIN`, `https`, equal to `https://$VERCEL_URL` or `https://$VERCEL_BRANCH_URL` | the API's CORS allowlist is the origin a preview actually serves | a list, a plain-http origin, a path, or any other host |
-| `PUBLIC_REGISTRATION` not `open` | a preview must not create real accounts | `PUBLIC_REGISTRATION=open` |
-| `PREVIEW_DATABASE_URL` and `PREVIEW_JWT_ACCESS_SECRET`, with `DATABASE_URL` and `JWT_ACCESS_SECRET` absent | the preview's database and session secret are its own, and it cannot fall back to the production values because it never receives them | either production name set, or either preview name missing |
+| Requirement                                                                                                | Why                                                                                                                                    | Refused when                                                            |
+| ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `VERCEL_ENV=preview`                                                                                       | the mode exists for one environment only                                                                                               | anything else, including `production` and a laptop with no `VERCEL_ENV` |
+| exactly one `WEB_ORIGIN`, `https`, equal to `https://$VERCEL_URL` or `https://$VERCEL_BRANCH_URL`          | the API's CORS allowlist is the origin a preview actually serves                                                                       | a list, a plain-http origin, a path, or any other host                  |
+| `PUBLIC_REGISTRATION` not `open`                                                                           | a preview must not create real accounts                                                                                                | `PUBLIC_REGISTRATION=open`                                              |
+| `PREVIEW_DATABASE_URL` and `PREVIEW_JWT_ACCESS_SECRET`, with `DATABASE_URL` and `JWT_ACCESS_SECRET` absent | the preview's database and session secret are its own, and it cannot fall back to the production values because it never receives them | either production name set, or either preview name missing              |
 
 `GAP_PHASE=public` is refused on a preview deployment, and `GAP_PHASE=preview` is refused
 everywhere else. Both refusals happen before the process listens, so a wrong value is a
@@ -30,11 +30,11 @@ failed boot, not a wrong site.
 
 ## Where the rules live
 
-| Side | File | Test |
-| --- | --- | --- |
-| API | `apps/api/src/config/phase.ts`, `apps/api/src/config/env.ts` | `apps/api/test/phase.spec.ts` |
-| Web build and start | `apps/web/scripts/check-phase.mjs` | `apps/web/scripts/check-phase.test.mjs` |
-| Web runtime (robots, header) | `apps/web/scripts/preview-mode.mjs` | `apps/web/scripts/preview-mode.test.mjs` |
+| Side                         | File                                                         | Test                                     |
+| ---------------------------- | ------------------------------------------------------------ | ---------------------------------------- |
+| API                          | `apps/api/src/config/phase.ts`, `apps/api/src/config/env.ts` | `apps/api/test/phase.spec.ts`            |
+| Web build and start          | `apps/web/scripts/check-phase.mjs`                           | `apps/web/scripts/check-phase.test.mjs`  |
+| Web runtime (robots, header) | `apps/web/scripts/preview-mode.mjs`                          | `apps/web/scripts/preview-mode.test.mjs` |
 
 The API and the web mirror each other on purpose: they deploy independently, and a rule that
 exists on one side only is a rule a deploy can walk around.

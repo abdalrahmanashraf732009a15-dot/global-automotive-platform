@@ -29,9 +29,17 @@ const CI_JOBS = [
 
 test('every CI job has exactly one gate entry that names it', () => {
   const mapped = GATE_STEPS.map((s) => `${s.ci.workflow}::${s.ci.job}`);
-  assert.equal(mapped.length, CI_JOBS.length, `expected ${CI_JOBS.length} gates, got ${mapped.length}`);
+  assert.equal(
+    mapped.length,
+    CI_JOBS.length,
+    `expected ${CI_JOBS.length} gates, got ${mapped.length}`,
+  );
   for (const [workflow, job] of CI_JOBS) {
-    assert.equal(mapped.filter((m) => m === `${workflow}::${job}`).length, 1, `missing or duplicated: ${job}`);
+    assert.equal(
+      mapped.filter((m) => m === `${workflow}::${job}`).length,
+      1,
+      `missing or duplicated: ${job}`,
+    );
   }
 });
 
@@ -54,7 +62,10 @@ test('selectSteps keeps the declared order and refuses unknown ids', () => {
     { id: 'a', ci: null, local: { command: 'x', args: [] } },
     { id: 'b', ci: null, local: { command: 'x', args: [] } },
   ];
-  assert.deepEqual(selectSteps(steps, ['b', 'a']).map((s) => s.id), ['a', 'b']);
+  assert.deepEqual(
+    selectSteps(steps, ['b', 'a']).map((s) => s.id),
+    ['a', 'b'],
+  );
   assert.throws(() => selectSteps(steps, ['nope']), /unknown gate step\(s\): nope/);
 });
 
@@ -67,7 +78,10 @@ test('runGate records an unmapped gate without failing the run', async () => {
   const result = await runGate({ steps, exec: async () => 0 });
   assert.equal(result.ok, true);
   assert.equal(result.unmapped.length, 1);
-  assert.deepEqual(result.results.map((r) => r.status), ['pass', 'unmapped', 'pass']);
+  assert.deepEqual(
+    result.results.map((r) => r.status),
+    ['pass', 'unmapped', 'pass'],
+  );
 });
 
 test('runGate stops at the first failure and reports the exit code', async () => {
@@ -84,7 +98,10 @@ test('runGate stops at the first failure and reports the exit code', async () =>
 });
 
 test('a runner that cannot start counts as a failure', async () => {
-  const result = await runGate({ steps: [{ id: 'x', ci: null, local: { command: 'nope', args: [] } }], exec: async () => 127 });
+  const result = await runGate({
+    steps: [{ id: 'x', ci: null, local: { command: 'nope', args: [] } }],
+    exec: async () => 127,
+  });
   assert.equal(result.ok, false);
   assert.equal(result.results[0].exitCode, 127);
 });
@@ -92,8 +109,21 @@ test('a runner that cannot start counts as a failure', async () => {
 test('formatSummary names each gate and its CI job', () => {
   const text = formatSummary(
     [
-      { id: 'quality', ci: { workflow: 'ci.yml', job: 'Lint, format, types' }, status: 'pass', exitCode: 0, ms: 1000 },
-      { id: 'compose', ci: { workflow: 'ci.yml', job: 'docker compose' }, status: 'unmapped', exitCode: null, ms: 0, note: 'no docker' },
+      {
+        id: 'quality',
+        ci: { workflow: 'ci.yml', job: 'Lint, format, types' },
+        status: 'pass',
+        exitCode: 0,
+        ms: 1000,
+      },
+      {
+        id: 'compose',
+        ci: { workflow: 'ci.yml', job: 'docker compose' },
+        status: 'unmapped',
+        exitCode: null,
+        ms: 0,
+        note: 'no docker',
+      },
     ],
     true,
   );
@@ -105,18 +135,40 @@ test('formatSummary names each gate and its CI job', () => {
 test('the certificate records the head and refuses to claim equivalence', () => {
   const text = formatCertificate(
     [
-      { id: 'quality', ci: { workflow: 'ci.yml', job: 'Lint, format, types' }, status: 'pass', exitCode: 0, ms: 1000 },
-      { id: '3d-target', ci: { workflow: '3d-ci.yml', job: 'Achievable-savings target (per model)' }, status: 'unmapped', exitCode: null, ms: 0, note: 'no local command yet' },
+      {
+        id: 'quality',
+        ci: { workflow: 'ci.yml', job: 'Lint, format, types' },
+        status: 'pass',
+        exitCode: 0,
+        ms: 1000,
+      },
+      {
+        id: '3d-target',
+        ci: { workflow: '3d-ci.yml', job: 'Achievable-savings target (per model)' },
+        status: 'unmapped',
+        exitCode: null,
+        ms: 0,
+        note: 'no local command yet',
+      },
     ],
-    { headSha: 'abc123', startedAt: '2026-12-25T21:00:00Z', ok: true },
+    { headSha: 'abc123', startedAt: '2026-12-25T21:00:00Z', ok: true, unmappedTotal: 4 },
   );
   assert.match(text, /head: `abc123`/);
   assert.match(text, /not claimed/);
-  assert.match(text, /3d-target \| 3d-ci\.yml \/ Achievable-savings target \(per model\) \| not run/);
+  assert.match(text, /gates without a local command: 4/);
+  assert.match(
+    text,
+    /3d-target \| 3d-ci\.yml \/ Achievable-savings target \(per model\) \| not run/,
+  );
 });
 
 test('parseArgs reads only, list, dry-run and certify', () => {
-  assert.deepEqual(parseArgs(['--only=lint, types']), { only: ['lint', 'types'], list: false, dryRun: false, certify: null });
+  assert.deepEqual(parseArgs(['--only=lint, types']), {
+    only: ['lint', 'types'],
+    list: false,
+    dryRun: false,
+    certify: null,
+  });
   assert.equal(parseArgs(['--list']).list, true);
   assert.equal(parseArgs(['--dry-run']).dryRun, true);
   assert.equal(parseArgs(['--certify=/tmp/x.md']).certify, '/tmp/x.md');

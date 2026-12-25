@@ -19,7 +19,10 @@ export const GATE_STEPS = [
   },
   {
     id: 'dataset',
-    ci: { workflow: 'ci.yml', job: 'Dataset invariants (schema, coverage, row counts, dedupe provenance)' },
+    ci: {
+      workflow: 'ci.yml',
+      job: 'Dataset invariants (schema, coverage, row counts, dedupe provenance)',
+    },
     local: { command: 'pnpm', args: ['validate:all-data:check'] },
   },
   {
@@ -33,7 +36,10 @@ export const GATE_STEPS = [
   },
   {
     id: 'compose',
-    ci: { workflow: 'ci.yml', job: 'docker compose (postgres 16 + redis healthy, connection test, migrations)' },
+    ci: {
+      workflow: 'ci.yml',
+      job: 'docker compose (postgres 16 + redis healthy, connection test, migrations)',
+    },
     local: null,
     note: 'no local equivalent: it starts docker compose, which this machine does not run',
   },
@@ -93,7 +99,13 @@ export const EXTRA_STEPS = [
   {
     id: 'phase',
     ci: null,
-    local: { command: 'sh', args: ['-c', 'node --test apps/web/scripts/check-phase.test.mjs && node apps/web/scripts/check-phase.mjs'] },
+    local: {
+      command: 'sh',
+      args: [
+        '-c',
+        'node --test apps/web/scripts/check-phase.test.mjs && node apps/web/scripts/check-phase.mjs',
+      ],
+    },
   },
   {
     id: 'preview',
@@ -127,7 +139,9 @@ export function selectSteps(steps, only) {
   const known = new Set(steps.map((step) => step.id));
   const unknown = only.filter((id) => !known.has(id));
   if (unknown.length > 0) {
-    throw new Error(`unknown gate step(s): ${unknown.join(', ')}. Known steps: ${[...known].join(', ')}`);
+    throw new Error(
+      `unknown gate step(s): ${unknown.join(', ')}. Known steps: ${[...known].join(', ')}`,
+    );
   }
   const wanted = new Set(only);
   return steps.filter((step) => wanted.has(step.id));
@@ -139,7 +153,11 @@ export function parseArgs(argv) {
     if (arg === '--list') options.list = true;
     else if (arg === '--dry-run') options.dryRun = true;
     else if (arg.startsWith('--only=')) {
-      options.only = arg.slice('--only='.length).split(',').map((s) => s.trim()).filter(Boolean);
+      options.only = arg
+        .slice('--only='.length)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
     } else if (arg.startsWith('--certify=')) options.certify = arg.slice('--certify='.length);
     else if (arg.startsWith('--')) throw new Error(`unknown flag: ${arg}`);
   }
@@ -155,13 +173,27 @@ export async function runGate({ steps, exec }) {
   const results = [];
   for (const step of steps) {
     if (!step.local) {
-      results.push({ id: step.id, ci: step.ci, status: 'unmapped', exitCode: null, ms: 0, note: step.note ?? '' });
+      results.push({
+        id: step.id,
+        ci: step.ci,
+        status: 'unmapped',
+        exitCode: null,
+        ms: 0,
+        note: step.note ?? '',
+      });
       continue;
     }
     const startedAt = Date.now();
     const code = await exec(step.local.command, step.local.args);
     const status = code === 0 ? 'pass' : 'fail';
-    results.push({ id: step.id, ci: step.ci, status, exitCode: code, ms: Date.now() - startedAt, note: step.note ?? '' });
+    results.push({
+      id: step.id,
+      ci: step.ci,
+      status,
+      exitCode: code,
+      ms: Date.now() - startedAt,
+      note: step.note ?? '',
+    });
     if (code !== 0) break;
   }
   const failed = results.find((r) => r.status === 'fail') ?? null;
@@ -187,13 +219,14 @@ export function formatSummary(results, ok) {
 }
 
 /** The record of a run: what ran, against which CI job, on which head. */
-export function formatCertificate(results, { headSha, startedAt, ok }) {
+export function formatCertificate(results, { headSha, startedAt, ok, unmappedTotal }) {
   const rows = results.map((r) => {
     const ci = r.ci ? `${r.ci.workflow} / ${r.ci.job}` : 'wave zero (no CI job)';
-    const verdict = r.status === 'pass' ? 'pass' : r.status === 'fail' ? `fail (exit ${r.exitCode})` : 'not run';
+    const verdict =
+      r.status === 'pass' ? 'pass' : r.status === 'fail' ? `fail (exit ${r.exitCode})` : 'not run';
     return `| ${r.id} | ${ci} | ${verdict} | ${(r.ms / 1000).toFixed(1)}s |${r.note ? ` ${r.note} |` : ' |'}`;
   });
-  const unmapped = results.filter((r) => r.status === 'unmapped').length;
+  const unmapped = unmappedTotal ?? results.filter((r) => r.status === 'unmapped').length;
   return [
     '# Local gate certificate',
     '',
@@ -224,7 +257,9 @@ async function main() {
   if (options.list) {
     for (const step of steps) {
       const ci = step.ci ? `${step.ci.workflow} / ${step.ci.job}` : 'wave zero';
-      const local = step.local ? `${step.local.command} ${step.local.args.join(' ')}` : `no local command (${step.note})`;
+      const local = step.local
+        ? `${step.local.command} ${step.local.args.join(' ')}`
+        : `no local command (${step.note})`;
       console.log(`${step.id}\t${ci}\t${local}`);
     }
     return 0;
@@ -251,7 +286,11 @@ async function main() {
   console.log(`\n${formatSummary(results, ok)}`);
   if (options.certify) {
     const { writeFileSync } = await import('node:fs');
-    writeFileSync(options.certify, formatCertificate(results, { headSha: headSha(), startedAt, ok }));
+    const unmappedTotal = steps.filter((step) => !step.local).length;
+    writeFileSync(
+      options.certify,
+      formatCertificate(results, { headSha: headSha(), startedAt, ok, unmappedTotal }),
+    );
     console.log(`certificate: ${options.certify}`);
   }
   return ok ? 0 : 1;

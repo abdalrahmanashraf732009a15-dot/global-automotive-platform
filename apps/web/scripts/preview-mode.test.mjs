@@ -50,7 +50,10 @@ test('the accepted origins come from Vercel, with a scheme added when missing', 
 });
 
 test('an origin is https, no path, no trailing slash, or nothing', () => {
-  assert.equal(normaliseOrigin('https://gap-web-abc.vercel.app/'), 'https://gap-web-abc.vercel.app');
+  assert.equal(
+    normaliseOrigin('https://gap-web-abc.vercel.app/'),
+    'https://gap-web-abc.vercel.app',
+  );
   assert.equal(normaliseOrigin('https://gap-web-abc.vercel.app'), 'https://gap-web-abc.vercel.app');
   assert.equal(normaliseOrigin('http://gap-web-abc.vercel.app'), null);
   assert.equal(normaliseOrigin('https://gap.example/ar/cars'), null);

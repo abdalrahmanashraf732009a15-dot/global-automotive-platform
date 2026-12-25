@@ -60,9 +60,7 @@ export const PREVIEW_MODE_REQUIREMENTS = [
 export const PREVIEW_FORBIDDEN_VARIABLES = ['DATABASE_URL', 'JWT_ACCESS_SECRET'] as const;
 
 /** Which of those names a preview environment still carries. Empty means it is clean. */
-export function previewLeakedVariables(
-  env: Record<string, string | undefined>,
-): readonly string[] {
+export function previewLeakedVariables(env: Record<string, string | undefined>): readonly string[] {
   return PREVIEW_FORBIDDEN_VARIABLES.filter((name) => (env[name] ?? '').trim().length > 0);
 }
 

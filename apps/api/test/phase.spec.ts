@@ -114,9 +114,9 @@ describe('assertPhaseAllowed: preview (the restricted third mode)', () => {
   });
 
   it('refuses a plain-http origin', () => {
-    expect(() =>
-      assertPhaseAllowed(preview({ webOrigins: [`http://${PREVIEW_HOST}`] })),
-    ).toThrow(/must be this deployment's own https preview origin/);
+    expect(() => assertPhaseAllowed(preview({ webOrigins: [`http://${PREVIEW_HOST}`] }))).toThrow(
+      /must be this deployment's own https preview origin/,
+    );
   });
 
   it('refuses an origin with a path', () => {
@@ -211,7 +211,9 @@ describe('previewLeakedVariables (the preview cannot read production values)', (
   });
 
   it('is empty for a clean preview environment', () => {
-    expect(previewLeakedVariables({ PREVIEW_DATABASE_URL: 'x', PREVIEW_JWT_ACCESS_SECRET: 'y' })).toEqual([]);
+    expect(
+      previewLeakedVariables({ PREVIEW_DATABASE_URL: 'x', PREVIEW_JWT_ACCESS_SECRET: 'y' }),
+    ).toEqual([]);
     expect(previewLeakedVariables({ DATABASE_URL: '', JWT_ACCESS_SECRET: '   ' })).toEqual([]);
   });
 

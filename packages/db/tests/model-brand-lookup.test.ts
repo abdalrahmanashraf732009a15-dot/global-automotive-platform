@@ -40,9 +40,12 @@ import {
   type TargetBrand,
 } from '../../../scripts/ingestion/ingest-nhtsa.js';
 import { resolveModel } from '../scripts/lib/model-resolve.mjs';
-import { mkdtemp } from 'node:fs/promises';
+import { mkdtemp, writeFile } from 'node:fs/promises';
+import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const databaseUrl = process.env.DATABASE_URL;
 
@@ -79,7 +82,8 @@ if (!databaseUrl) {
     }
 
     scratch = await createScratchDb('model_lookup_test');
-    await migrate(scratch.url, 'up');
+    /* The scratch target is checked on its own connection before a single migration runs
+       against it. */
     db = new pg.Client({ connectionString: scratch.url });
     await db.connect();
     const scratchAddr = await serverAddress(db);
@@ -88,6 +92,22 @@ if (!databaseUrl) {
         `model-brand-lookup: the scratch connection reports server ${scratchAddr}: refusing to run`,
       );
     }
+    await migrate(scratch.url, 'up');
+    /* The migrations ran against the same isolated target this file then writes to: same
+       database name, same loopback address, same server. */
+    const identity = await db.query<{ db: string; addr: string | null; version: string }>(
+      'SELECT current_database() AS db, host(inet_server_addr()) AS addr, version() AS version',
+    );
+    if (
+      identity.rows[0]?.db !== scratch.name ||
+      (identity.rows[0]?.addr !== null &&
+        !['127.0.0.1', '::1'].includes(identity.rows[0]?.addr as string))
+    ) {
+      throw new Error(
+        `model-brand-lookup: the migrated target (${identity.rows[0]?.db} on ${identity.rows[0]?.addr}) is not the scratch database ${scratch.name}: refusing to run`,
+      );
+    }
+    process.stdout.write(`model-brand-lookup: ${identity.rows[0]?.version.split(' on ')[0]}\n`);
     process.stdout.write(
       `model-brand-lookup: migrated scratch database ${scratch.name} on ${scratchAddr ?? 'unix socket'}\n`,
     );
@@ -297,6 +317,10 @@ if (!databaseUrl) {
     };
 
     const before = await modelCount();
+    const brandsBefore = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM brands');
+    const manufacturersBefore = await db.query<{ n: number }>(
+      'SELECT count(*)::int AS n FROM manufacturers',
+    );
     const manifest = await ingest(db as never, [2024], false, manifestsDir, stub as never);
 
     const quarantined = manifest.quarantined.filter((entry) => entry.reason === MAKE_MISMATCH);
@@ -325,6 +349,19 @@ if (!databaseUrl) {
       assert.match(refusal.error, /refused, nothing created/);
     }
     assert.equal(await modelCount(), before, 'the run created no model at all');
+    /* What the run did write is the manufacturer and brand rows it is supposed to write:
+       those are created before the model loop, and the run's transaction is the caller's
+       (main() wraps it in BEGIN/COMMIT), so they persist. Stated as a count rather than
+       claimed as "no writes at all". */
+    const brandsAfter = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM brands');
+    const manufacturersAfter = await db.query<{ n: number }>(
+      'SELECT count(*)::int AS n FROM manufacturers',
+    );
+    assert.ok(
+      brandsAfter.rows[0].n > brandsBefore.rows[0].n,
+      'the run created the brands it imports for; only models were refused',
+    );
+    assert.ok(manufacturersAfter.rows[0].n > manufacturersBefore.rows[0].n);
     assert.ok(renault, 'the fixture brands are still there');
   });
 
@@ -361,5 +398,84 @@ if (!databaseUrl) {
     const lookup = await lookupModelInBrand(db as never, renault, 'Nothing Here');
     assert.equal(lookup.kind, 'miss');
     assert.equal(await modelCount(), before, 'the lookup wrote nothing');
+  });
+
+  /*
+   * The cars-pass loop itself, not a helper: the script is spawned with a one-row fixture
+   * and the scratch database, so what runs is the code that ships — its per-row try, its
+   * model lookup, and its BEGIN/ROLLBACK around a refused record.
+   */
+  function oneRowFixture(model: string): string {
+    const data = JSON.parse(
+      readFileSync(
+        fileURLToPath(new URL('../../../apps/web/src/data/cars-pass.json', import.meta.url)),
+        'utf8',
+      ),
+    ) as {
+      cars: Record<string, unknown>[];
+    };
+    const row = { ...data.cars[0] };
+    delete row.generation;
+    row.id = 'fixture-cars-pass-row';
+    row.make = 'Audi';
+    row.model = model;
+    const dir = mkdtempSync(join(tmpdir(), 'cars-pass-fixture-'));
+    const file = join(dir, 'cars.json');
+    writeFileSync(file, JSON.stringify({ cars: [row] }));
+    return file;
+  }
+
+  function runImport(file: string) {
+    return spawnSync(process.execPath, ['packages/db/scripts/import-cars-pass.mjs', file], {
+      cwd: fileURLToPath(new URL('../../../', import.meta.url)),
+      env: { ...process.env, DATABASE_URL: scratch!.url },
+      encoding: 'utf8',
+      timeout: 120_000,
+    });
+  }
+
+  test('the cars-pass importer imports a row whose model its brand holds', async () => {
+    await db.query('TRUNCATE vehicle_models, brands, manufacturers RESTART IDENTITY CASCADE');
+    await db.query(`
+      INSERT INTO manufacturers (name, slug) VALUES ('Audi AG', 'audi-ag');
+      INSERT INTO brands (manufacturer_id, name, slug)
+        SELECT id, 'Audi', 'audi' FROM manufacturers WHERE slug = 'audi-ag';
+      INSERT INTO vehicle_models (brand_id, name, slug)
+        SELECT id, 'A3 Sedan', 'a3-sedan' FROM brands WHERE slug = 'audi';
+    `);
+    const before = await modelCount();
+
+    const run = runImport(oneRowFixture('A3 Sedan'));
+
+    assert.equal(run.status, 0, `import failed: ${run.stderr?.slice(-600)}`);
+    assert.equal(await modelCount(), before, 'the importer reused the model; it created none');
+    const trims = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM trims');
+    assert.ok(trims.rows[0].n > 0, 'the row itself was imported');
+  });
+
+  test('the cars-pass importer refuses a row whose model its brand does not hold, and rolls back', async () => {
+    await db.query('TRUNCATE vehicle_models, brands, manufacturers RESTART IDENTITY CASCADE');
+    await db.query(`
+      INSERT INTO manufacturers (name, slug) VALUES ('Audi AG', 'audi-ag');
+      INSERT INTO brands (manufacturer_id, name, slug)
+        SELECT id, 'Audi', 'audi' FROM manufacturers WHERE slug = 'audi-ag';
+    `);
+    const modelsBefore = await modelCount();
+    const brandsBefore = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM brands');
+
+    const run = runImport(oneRowFixture('A3 Sedan'));
+
+    assert.notEqual(run.status, 0, 'a refused record fails the import');
+    assert.match(
+      run.stderr ?? '',
+      /no row named "a3 sedan" under brand .*: refused, nothing created/,
+    );
+    assert.equal(await modelCount(), modelsBefore, 'no model was created for the refused row');
+    const brandsAfter = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM brands');
+    assert.equal(
+      brandsAfter.rows[0].n,
+      brandsBefore.rows[0].n,
+      'the import rolled back, so nothing it wrote survives',
+    );
   });
 }

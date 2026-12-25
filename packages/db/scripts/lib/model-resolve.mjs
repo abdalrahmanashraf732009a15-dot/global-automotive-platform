@@ -13,6 +13,8 @@ import {
   lookupModel as lookupModelInBrand,
 } from '../../../../scripts/ingestion/model-lookup.js';
 
+export { describeLookupRefusal };
+
 /**
  * Find this record's model inside its brand. Read-only.
  *

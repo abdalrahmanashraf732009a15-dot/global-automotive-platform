@@ -21,14 +21,64 @@
  *   DATABASE_URL=postgresql://... node tools/ci/seed-catalogue-models.mjs
  */
 import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import pg from 'pg';
+
+/* `pg` belongs to @gap/db, not to this directory: resolving it from that package keeps the
+   dependency where it is declared instead of adding a second one to the root. */
+const requireFromDb = createRequire(new URL('../../packages/db/package.json', import.meta.url));
+const pg = requireFromDb('pg');
+
+import { addressRefusal, readServiceContainerAddress } from './service-identity.mjs';
 
 const FIXTURE = fileURLToPath(
   new URL('../../data/fixtures/catalogue-models.json', import.meta.url),
 );
 
 const LOOPBACK = ['127.0.0.1', '::1'];
+
+/**
+ * A fixed list of reasons. The run reports one of these codes and nothing else: no
+ * connection string, no credentials, no raw driver error that could carry either. The
+ * GitHub annotation is what makes a failure readable without the job log.
+ */
+export const REASONS = Object.freeze({
+  NOT_ACTIONS: 'not_github_actions',
+  WRONG_JOB: 'wrong_job',
+  NOT_LOOPBACK: 'address_not_this_service',
+  SERVICE_UNRESOLVED: 'service_container_unresolved',
+  WRONG_DATABASE: 'database_mismatch',
+  WRONG_ROLE: 'role_mismatch',
+  PATH_ARGUMENT: 'fixture_path_refused',
+  NO_ROWS: 'fixture_has_no_rows',
+  NO_DATABASE_URL: 'database_url_missing',
+  DATABASE_ERROR: 'database_error',
+});
+
+/** The reason code for a refusal, or null when the identity is fine. */
+export function refusalCode(
+  observed,
+  expected = EXPECTED_FIXTURE,
+  container = { ok: false, reason: 'not checked' },
+) {
+  const message = fixtureIdentityRefusal(observed, expected, container);
+  if (message === null) return null;
+  if (message.startsWith('this is not a GitHub Actions run')) return REASONS.NOT_ACTIONS;
+  if (message.startsWith('this fixture only runs in the')) return REASONS.WRONG_JOB;
+  if (message.startsWith('the service container could not be identified')) {
+    return REASONS.SERVICE_UNRESOLVED;
+  }
+  if (message.includes('neither loopback nor this job')) return REASONS.NOT_LOOPBACK;
+  if (message.includes('not the fixture database')) return REASONS.WRONG_DATABASE;
+  if (message.includes('not the fixture role')) return REASONS.WRONG_ROLE;
+  return REASONS.DATABASE_ERROR;
+}
+
+/** One annotation line, and one summary line: no DSN, no credentials, no raw error. */
+function reportFailure(code, detail) {
+  console.error(`::error title=seed-catalogue-models::${code}${detail ? ` (${detail})` : ''}`);
+  console.error(`seed-catalogue-models FAILED code=${code}`);
+}
 
 /**
  * The one place this fixture may write to, and the one job it may run in. Fixed here, not
@@ -48,15 +98,20 @@ export const EXPECTED_FIXTURE = Object.freeze({
  * Every refusal names the reason. A missing declaration is a refusal, not a default: an
  * unset target means the caller did not say where this is allowed to write.
  */
-export function fixtureIdentityRefusal(observed, expected = EXPECTED_FIXTURE) {
+export function fixtureIdentityRefusal(
+  observed,
+  expected = EXPECTED_FIXTURE,
+  container = { ok: false, reason: 'not checked' },
+) {
   if (observed.actions !== 'true') {
     return 'this is not a GitHub Actions run, so the web-build job cannot be confirmed';
   }
   if (observed.job !== expected.job) {
     return `this fixture only runs in the ${expected.job} job, and the runner reports job "${observed.job ?? ''}"`;
   }
-  if (observed.address !== null && !LOOPBACK.includes(observed.address)) {
-    return `the connection reports server ${observed.address}, which is not loopback`;
+  const addressProblem = addressRefusal(observed.address ?? null, container);
+  if (addressProblem !== null) {
+    return addressProblem;
   }
   if (observed.database !== expected.database) {
     return `the connection is on database "${observed.database}", not the fixture database "${expected.database}"`;
@@ -78,7 +133,7 @@ function slug(value) {
 async function main() {
   const url = process.env.DATABASE_URL;
   if (!url) {
-    console.error('seed-catalogue-models: DATABASE_URL is required');
+    reportFailure(REASONS.NO_DATABASE_URL);
     process.exit(1);
   }
   /* No alternative fixture path: the file is fixed, so a run cannot be pointed at a
@@ -92,7 +147,7 @@ async function main() {
   const fixture = JSON.parse(readFileSync(FIXTURE, 'utf8'));
   const rows = fixture.rows;
   if (!Array.isArray(rows) || rows.length === 0) {
-    console.error('seed-catalogue-models: the fixture carries no rows');
+    reportFailure(REASONS.NO_ROWS);
     process.exit(1);
   }
 
@@ -107,9 +162,10 @@ async function main() {
       job: process.env.GITHUB_JOB ?? '',
       actions: process.env.GITHUB_ACTIONS ?? '',
     };
-    const refusal = fixtureIdentityRefusal(observed);
-    if (refusal !== null) {
-      throw new Error(`${refusal}: refusing to write`);
+    const code = refusalCode(observed, EXPECTED_FIXTURE, readServiceContainerAddress());
+    if (code !== null) {
+      reportFailure(code);
+      process.exit(1);
     }
     process.stdout.write(
       `seed-catalogue-models: target ${observed.database} as ${observed.role} on ${observed.address ?? 'unix socket'}, job ${observed.job}\n`,
@@ -153,8 +209,9 @@ async function main() {
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
-  main().catch((error) => {
-    console.error('seed-catalogue-models FAILED', error?.message ?? error);
+  main().catch(() => {
+    /* Deliberately not the error: a driver error can carry the connection string. */
+    reportFailure(REASONS.DATABASE_ERROR);
     process.exit(1);
   });
 }

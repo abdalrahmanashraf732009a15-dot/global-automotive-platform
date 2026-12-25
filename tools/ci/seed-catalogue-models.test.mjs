@@ -15,10 +15,13 @@ const ok = {
   address: '127.0.0.1',
 };
 
-test('the declared target on loopback, or a unix socket, passes', () => {
+test('the declared target on loopback passes, with or without a resolvable container', () => {
   assert.equal(fixtureIdentityRefusal(ok), null);
   assert.equal(fixtureIdentityRefusal({ ...ok, address: '::1' }), null);
-  assert.equal(fixtureIdentityRefusal({ ...ok, address: null }), null);
+  assert.equal(
+    fixtureIdentityRefusal(ok, EXPECTED_FIXTURE, { ok: true, address: '172.18.0.2' }),
+    null,
+  );
 });
 
 test('a run outside GitHub Actions is refused', () => {
@@ -48,13 +51,15 @@ test('a different role is refused and names both', () => {
   );
 });
 
-test('a non-loopback address is refused and names it', () => {
+test("an address that is not this job's service is refused", () => {
+  const container = { ok: true, address: '172.18.0.2' };
   for (const address of ['10.0.0.5', '172.20.97.219', '203.0.113.9']) {
     assert.match(
-      fixtureIdentityRefusal({ ...ok, address }, expected),
-      new RegExp(`server ${address.replace(/\./g, '\\.')}, which is not loopback`),
+      fixtureIdentityRefusal({ ...ok, address }, expected, container),
+      /neither loopback nor this job's service container/,
     );
   }
+  assert.equal(fixtureIdentityRefusal({ ...ok, address: '172.18.0.2' }, expected, container), null);
 });
 
 test('an alternative fixture path is refused before anything is read', () => {
@@ -62,4 +67,56 @@ test('an alternative fixture path is refused before anything is read', () => {
   const takesNoPath = (argv) => argv[2] === undefined;
   assert.equal(takesNoPath(['node', 'seed-catalogue-models.mjs']), true);
   assert.equal(takesNoPath(['node', 'seed-catalogue-models.mjs', '/tmp/other.json']), false);
+});
+
+test('each refusal maps to one fixed reason code, and none of them carries a value', async () => {
+  const { REASONS, refusalCode } = await import('./seed-catalogue-models.mjs');
+  const ok = {
+    actions: 'true',
+    job: 'web-build',
+    database: 'gap_dev',
+    role: 'gap',
+    address: '127.0.0.1',
+  };
+  assert.equal(refusalCode(ok), null);
+  assert.equal(refusalCode({ ...ok, actions: '' }), REASONS.NOT_ACTIONS);
+  assert.equal(refusalCode({ ...ok, job: 'database' }), REASONS.WRONG_JOB);
+  assert.equal(
+    refusalCode({ ...ok, address: '172.18.0.9' }, EXPECTED_FIXTURE, {
+      ok: true,
+      address: '172.18.0.2',
+    }),
+    REASONS.NOT_LOOPBACK,
+  );
+  assert.equal(
+    refusalCode({ ...ok, address: '172.18.0.2' }, EXPECTED_FIXTURE, { ok: false, reason: 'x' }),
+    REASONS.SERVICE_UNRESOLVED,
+  );
+  assert.equal(refusalCode({ ...ok, database: 'production' }), REASONS.WRONG_DATABASE);
+  assert.equal(refusalCode({ ...ok, role: 'postgres' }), REASONS.WRONG_ROLE);
+  for (const code of Object.values(REASONS)) {
+    assert.match(code, /^[a-z_]+$/, 'a code is a fixed token, never a message with values in it');
+  }
+});
+
+test("the address rule: loopback, or this job's own service container", async () => {
+  const { addressRefusal } = await import('./service-identity.mjs');
+  const container = { ok: true, address: '172.18.0.2' };
+
+  assert.equal(addressRefusal('127.0.0.1', container), null);
+  assert.equal(
+    addressRefusal('::1', { ok: false, reason: 'x' }),
+    null,
+    'loopback needs no container',
+  );
+  assert.equal(addressRefusal('172.18.0.2', container), null, "the job's own container address");
+  assert.match(
+    addressRefusal('172.18.0.9', container),
+    /neither loopback nor this job's service container/,
+  );
+  assert.match(
+    addressRefusal('172.18.0.2', { ok: false, reason: 'service_container_not_unique' }),
+    /could not be identified \(service_container_not_unique\)/,
+  );
+  assert.match(addressRefusal(null, { ok: false, reason: 'y' }), /could not be identified/);
 });

@@ -40,6 +40,10 @@ import {
   type TargetBrand,
 } from '../../../scripts/ingestion/ingest-nhtsa.js';
 import { resolveModel } from '../scripts/lib/model-resolve.mjs';
+import {
+  addressRefusal,
+  readServiceContainerAddress,
+} from '../../../tools/ci/service-identity.mjs';
 import { mkdtemp } from 'node:fs/promises';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -71,14 +75,18 @@ if (!databaseUrl) {
   test.before(async () => {
     /* Isolation first: the connection is opened and checked before any database is
        created, any migration is applied, or any row is written. */
+    /* The parent connection is proved before the scratch database exists: loopback, or the
+       address of this job's own postgres:16 service container. */
+    const container = readServiceContainerAddress();
     const probe = new pg.Client({ connectionString: databaseUrl });
     await probe.connect();
     const addr = await serverAddress(probe);
+    const parentRole = (await probe.query<{ role: string }>('SELECT current_user AS role')).rows[0]
+      ?.role;
     await probe.end();
-    if (addr !== null && !['127.0.0.1', '::1'].includes(addr)) {
-      throw new Error(
-        `model-brand-lookup: the connection reports server ${addr}, which is not loopback: refusing to run`,
-      );
+    const parentProblem = addressRefusal(addr, container);
+    if (parentProblem !== null) {
+      throw new Error(`model-brand-lookup: ${parentProblem}: refusing to run`);
     }
 
     scratch = await createScratchDb('model_lookup_test');
@@ -87,23 +95,30 @@ if (!databaseUrl) {
     db = new pg.Client({ connectionString: scratch.url });
     await db.connect();
     const scratchAddr = await serverAddress(db);
-    if (scratchAddr !== null && !['127.0.0.1', '::1'].includes(scratchAddr)) {
+    const scratchProblem = addressRefusal(scratchAddr, container);
+    if (scratchProblem !== null) {
       throw new Error(
-        `model-brand-lookup: the scratch connection reports server ${scratchAddr}: refusing to run`,
+        `model-brand-lookup: the scratch connection: ${scratchProblem}: refusing to run`,
       );
     }
     /* Before a single migration runs: the engine, the database name and the address this
        connection is on. */
-    const identity = await db.query<{ db: string; addr: string | null; version: string }>(
-      'SELECT current_database() AS db, host(inet_server_addr()) AS addr, version() AS version',
+    const identity = await db.query<{
+      db: string;
+      addr: string | null;
+      role: string;
+      version: string;
+    }>(
+      'SELECT current_database() AS db, host(inet_server_addr()) AS addr, current_user AS role, version() AS version',
     );
+    const identityProblem = addressRefusal(identity.rows[0]?.addr ?? null, container);
     if (
       identity.rows[0]?.db !== scratch.name ||
-      (identity.rows[0]?.addr !== null &&
-        !['127.0.0.1', '::1'].includes(identity.rows[0]?.addr as string))
+      identity.rows[0]?.role !== parentRole ||
+      identityProblem !== null
     ) {
       throw new Error(
-        `model-brand-lookup: the scratch target (${identity.rows[0]?.db} on ${identity.rows[0]?.addr}) is not ${scratch.name} on loopback: refusing to run`,
+        `model-brand-lookup: the scratch target (${identity.rows[0]?.db} as ${identity.rows[0]?.role} on ${identity.rows[0]?.addr}) is not the job's service with the generated scratch name: refusing to run`,
       );
     }
     process.stdout.write(
@@ -116,8 +131,7 @@ if (!databaseUrl) {
     );
     if (
       afterMigrate.rows[0]?.db !== scratch.name ||
-      (afterMigrate.rows[0]?.addr !== null &&
-        !['127.0.0.1', '::1'].includes(afterMigrate.rows[0]?.addr as string))
+      addressRefusal(afterMigrate.rows[0]?.addr ?? null, container) !== null
     ) {
       throw new Error('model-brand-lookup: the migrations did not land on the scratch database');
     }

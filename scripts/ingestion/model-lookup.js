@@ -1,5 +1,5 @@
 /**
- * Brand-scoped model resolution, shared by the import paths.
+ * Brand-scoped model resolution, shared by both import paths.
  *
  * A model slug is unique inside its brand (0046), so a lookup that does not carry the
  * record's own brand hands the record another brand's row: Renault and Dacia both sell
@@ -7,19 +7,19 @@
  * refuses rather than guesses when the answer is not exactly one row.
  *
  * Normalization is for comparison only. The row keeps the name the source printed.
+ *
+ * Plain ESM on purpose: `packages/db/scripts/import-cars-pass.mjs` runs under node with
+ * no TypeScript step, and it must make the same decision as the TypeScript ingestion
+ * path rather than carry a second copy of it. Types live in `model-lookup.d.ts`.
  */
 
-export type ModelLookup =
-  | { kind: 'found'; modelId: string }
-  | { kind: 'miss'; brandId: string; normalizedName: string }
-  | {
-      kind: 'ambiguous';
-      brandId: string;
-      normalizedName: string;
-      candidateIds: string[];
-    };
+export const MAKE_MISMATCH = 'make_mismatch';
 
-export function normalizeModelName(value: string): string {
+/**
+ * @param {string} value
+ * @returns {string}
+ */
+export function normalizeModelName(value) {
   return value
     .normalize('NFKC')
     .trim()
@@ -29,13 +29,6 @@ export function normalizeModelName(value: string): string {
     .replace(/\s+/g, ' ');
 }
 
-export interface ModelRow {
-  id: string;
-  name: string;
-  /** Names the catalogue accepts for this row. They are read inside the same brand. */
-  aliases?: readonly string[] | null;
-}
-
 /**
  * What the brand-scoped rows say about `name`.
  *
@@ -43,13 +36,16 @@ export interface ModelRow {
  * search across brands, and it does not fall back to a slug or to a LIKE match. One
  * matching row is `found`; none is `miss`; more than one is `ambiguous`, and both of the
  * last two are a refusal at the call site, never an automatic insert or link.
+ *
+ * @param {string} brandId
+ * @param {string} name
+ * @param {readonly string[]} aliases
+ * @param {readonly { id: string, name: string, aliases?: readonly string[] | null }[]} rows
+ * @returns {{ kind: 'found', modelId: string }
+ *   | { kind: 'miss', brandId: string, normalizedName: string }
+ *   | { kind: 'ambiguous', brandId: string, normalizedName: string, candidateIds: string[] }}
  */
-export function resolveModelLookup(
-  brandId: string,
-  name: string,
-  aliases: readonly string[],
-  rows: readonly ModelRow[],
-): ModelLookup {
+export function resolveModelLookup(brandId, name, aliases, rows) {
   const wanted = new Set(
     [name, ...aliases].map(normalizeModelName).filter((value) => value.length > 0),
   );
@@ -74,8 +70,33 @@ export function resolveModelLookup(
   return { kind: 'ambiguous', brandId, normalizedName, candidateIds };
 }
 
-/** The sentence a refused lookup throws. One place, so both import paths say the same thing. */
-export function describeLookupRefusal(lookup: ModelLookup): string {
+/**
+ * The same decision, read from the database: this function never writes.
+ *
+ * Both import paths call it before anything else, so a miss or an ambiguity is known
+ * before any insert is considered. Creating a row is a separate, explicit step that the
+ * caller takes on purpose; it is never the result of a lookup.
+ *
+ * @param {{ query: (sql: string, params?: unknown[]) => Promise<{ rows: any[] }> }} client
+ * @param {string} brandId
+ * @param {string} name
+ * @param {readonly string[]} aliases
+ * @returns {Promise<import('./model-lookup.js').ModelLookup>}
+ */
+export async function lookupModel(client, brandId, name, aliases = []) {
+  const { rows } = await client.query('SELECT id, name FROM vehicle_models WHERE brand_id = $1', [
+    brandId,
+  ]);
+  return resolveModelLookup(brandId, name, aliases, rows);
+}
+
+/**
+ * The sentence a refused lookup throws. One place, so both import paths say the same thing.
+ *
+ * @param {import('./model-lookup.js').ModelLookup} lookup
+ * @returns {string}
+ */
+export function describeLookupRefusal(lookup) {
   if (lookup.kind === 'found') {
     throw new Error('describeLookupRefusal: the lookup found a row, there is nothing to refuse');
   }
@@ -84,6 +105,3 @@ export function describeLookupRefusal(lookup: ModelLookup): string {
   }
   return `vehicle_models: "${lookup.normalizedName}" is ambiguous under brand ${lookup.brandId} (${lookup.candidateIds.join(', ')}): refused, nothing linked`;
 }
-
-/** The reason recorded when a source row carries a make the brand does not own. */
-export const MAKE_MISMATCH = 'make_mismatch';

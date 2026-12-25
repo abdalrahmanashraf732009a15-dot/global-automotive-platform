@@ -1,19 +1,22 @@
 /**
- * The model lookup is brand-scoped, and a miss or an ambiguity is a refusal.
+ * The model lookup is brand-scoped, it creates nothing, and a miss or an ambiguity is a
+ * refusal.
  *
- * This runs the real ingestion entry point (`upsertModel`, `isApprovedMake`) against a
- * real PostgreSQL: the repository's own migrations are applied to a throwaway database
- * on the server DATABASE_URL points at, so the unique keys that decide the answer are
- * the ones the catalogue actually carries — 0046 made (brand_id, slug) unique and
- * `uq_model_name` already made (brand_id, name) unique. No production data, no
+ * This runs the real code both importers use — `upsertModel` / `lookupModelInBrand` for
+ * the NHTSA path, `resolveModel` for the cars-pass path, and the whole `ingest` run —
+ * against a real PostgreSQL: the repository's own migrations are applied to a throwaway
+ * database on the server DATABASE_URL points at, so the unique keys that decide the answer
+ * are the ones the catalogue actually carries (0046 made (brand_id, slug) unique;
+ * `uq_model_name` already made (brand_id, name) unique). No production data, no
  * production ingest, no shared database.
  *
- * The connection is checked before anything runs: a non-loopback host is refused, so
- * this file cannot be pointed at a deployed database by accident.
+ * Isolation is settled before anything is created or migrated: the connection is opened
+ * first and the server address PostgreSQL reports must be loopback. A unix socket
+ * reports no address and is as local as loopback.
  *
  * Locally with no DATABASE_URL the file skips and says so. In CI a missing DATABASE_URL,
- * a non-loopback host, or any skip is a failure: the gate is worth nothing if the run it
- * gates did not happen.
+ * a non-loopback connection, or any skip is a failure: the gate is worth nothing if the
+ * run it gates did not happen.
  *
  * Run: pnpm --filter @gap/db test:model-lookup
  */
@@ -29,21 +32,26 @@ import {
   resolveModelLookup,
 } from '../../../scripts/ingestion/model-lookup.js';
 import {
+  ingest,
   isApprovedMake,
+  lookupModelInBrand,
+  TARGET_BRANDS,
   upsertModel,
   type TargetBrand,
 } from '../../../scripts/ingestion/ingest-nhtsa.js';
+import { resolveModel } from '../scripts/lib/model-resolve.mjs';
+import { mkdtemp } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
-const LOOPBACK = new Set(['localhost', '127.0.0.1', '::1', '']);
 const databaseUrl = process.env.DATABASE_URL;
 
-function refuseUnlessIsolated(url: string): void {
-  const host = new URL(url).hostname;
-  if (!LOOPBACK.has(host)) {
-    throw new Error(
-      `model-brand-lookup: refusing to run against host "${host}": this test only runs on a loopback test database`,
-    );
-  }
+/** The address the connection actually reached, or null for a unix socket. */
+async function serverAddress(client: pg.Client): Promise<string | null> {
+  const { rows } = await client.query<{ addr: string | null }>(
+    'SELECT host(inet_server_addr()) AS addr',
+  );
+  return rows[0]?.addr ?? null;
 }
 
 if (!databaseUrl) {
@@ -54,19 +62,34 @@ if (!databaseUrl) {
   }
   test('model-brand-lookup', { skip: 'no DATABASE_URL: behavioural database test not run' });
 } else {
-  refuseUnlessIsolated(databaseUrl);
-
-  /** One migrated scratch database per test file, dropped when the file ends. */
-  let scratch: Awaited<ReturnType<typeof createScratchDb>>;
+  let scratch: Awaited<ReturnType<typeof createScratchDb>> | undefined;
   let db: pg.Client;
 
   test.before(async () => {
+    /* Isolation first: the connection is opened and checked before any database is
+       created, any migration is applied, or any row is written. */
+    const probe = new pg.Client({ connectionString: databaseUrl });
+    await probe.connect();
+    const addr = await serverAddress(probe);
+    await probe.end();
+    if (addr !== null && !['127.0.0.1', '::1'].includes(addr)) {
+      throw new Error(
+        `model-brand-lookup: the connection reports server ${addr}, which is not loopback: refusing to run`,
+      );
+    }
+
     scratch = await createScratchDb('model_lookup_test');
     await migrate(scratch.url, 'up');
     db = new pg.Client({ connectionString: scratch.url });
     await db.connect();
+    const scratchAddr = await serverAddress(db);
+    if (scratchAddr !== null && !['127.0.0.1', '::1'].includes(scratchAddr)) {
+      throw new Error(
+        `model-brand-lookup: the scratch connection reports server ${scratchAddr}: refusing to run`,
+      );
+    }
     process.stdout.write(
-      `model-brand-lookup: migrated scratch database ${scratch.name} on ${new URL(scratch.url).hostname}\n`,
+      `model-brand-lookup: migrated scratch database ${scratch.name} on ${scratchAddr ?? 'unix socket'}\n`,
     );
   });
 
@@ -75,7 +98,7 @@ if (!databaseUrl) {
     await scratch?.drop();
   });
 
-  /** Two real brands that both sell a Duster, and the rows that make the case. */
+  /** Two real brands that both sell a Duster, and nothing else. */
   async function seedBrands(): Promise<{ renault: string; dacia: string }> {
     await db.query('TRUNCATE vehicle_models, brands, manufacturers RESTART IDENTITY CASCADE');
     await db.query(`
@@ -91,6 +114,11 @@ if (!databaseUrl) {
     return { renault: byName.get('Renault') as string, dacia: byName.get('Dacia') as string };
   }
 
+  async function modelCount(): Promise<number> {
+    const { rows } = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM vehicle_models');
+    return rows[0].n;
+  }
+
   test('the same slug under two brands returns each brand its own row', async () => {
     const { renault, dacia } = await seedBrands();
     await db.query(`
@@ -104,8 +132,8 @@ if (!databaseUrl) {
     );
     assert.equal(rows.length, 2, 'the fixture holds one Duster under each brand');
 
-    const [daciaId, daciaCreated] = await upsertModel(db as never, dacia, 'Duster', 'duster');
-    const [renaultId, renaultCreated] = await upsertModel(db as never, renault, 'Duster', 'duster');
+    const [daciaId, daciaCreated] = await upsertModel(db as never, dacia, 'Duster');
+    const [renaultId, renaultCreated] = await upsertModel(db as never, renault, 'Duster');
 
     assert.equal(daciaCreated, false);
     assert.equal(renaultCreated, false);
@@ -114,52 +142,60 @@ if (!databaseUrl) {
     assert.notEqual(daciaId, renaultId, 'each brand got its own row, not the other brand’s');
   });
 
-  test('a miss is refused, and no row is created or linked', async () => {
+  test('a plain miss refuses, and writes nothing, with no constraint involved', async () => {
     const { renault } = await seedBrands();
     await db.query(`
       INSERT INTO vehicle_models (brand_id, name, slug)
         SELECT id, 'Clio', 'clio' FROM brands WHERE name = 'Renault';
     `);
-    const before = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM vehicle_models');
+    const before = await modelCount();
+    const snapshot = await db.query('SELECT id, name, slug FROM vehicle_models ORDER BY id');
 
+    // No slug collision and no name collision: the row simply does not exist.
     await assert.rejects(
-      () => upsertModel(db as never, renault, 'Sandero', 'clio'),
+      () => upsertModel(db as never, renault, 'Sandero'),
       /no row named "sandero" under brand .*: refused, nothing created/,
     );
 
-    const after = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM vehicle_models');
-    assert.equal(after.rows[0].n, before.rows[0].n, 'a refused row creates nothing');
+    assert.equal(await modelCount(), before, 'a refused miss creates nothing');
+    const after = await db.query('SELECT id, name, slug FROM vehicle_models ORDER BY id');
+    assert.deepEqual(after.rows, snapshot.rows, 'no row changed');
   });
 
-  test('an ambiguous name is refused with its candidates and links nothing', async () => {
+  test('an ambiguity refuses on a slug nothing conflicts with, and leaves every row alone', async () => {
     const { renault } = await seedBrands();
     await db.query(`
       INSERT INTO vehicle_models (brand_id, name, slug)
         SELECT id, 'Duster', 'duster' FROM brands WHERE name = 'Renault';
       INSERT INTO vehicle_models (brand_id, name, slug)
-        SELECT id, 'Duster.', 'duster-2' FROM brands WHERE name = 'Renault';
+        SELECT id, 'Duster.', 'duster-two' FROM brands WHERE name = 'Renault';
     `);
-    const before = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM vehicle_models');
+    const before = await modelCount();
+    const snapshot = await db.query('SELECT id, name, slug FROM vehicle_models ORDER BY id');
 
     await assert.rejects(
-      () => upsertModel(db as never, renault, 'Duster', 'duster-3'),
-      (error: Error) => {
-        assert.match(error.message, /is ambiguous under brand/);
-        assert.match(error.message, /refused, nothing linked/);
-        return true;
-      },
+      () => upsertModel(db as never, renault, 'Duster'),
+      /is ambiguous under brand .*: refused, nothing linked/,
     );
-    const after = await db.query<{ n: number }>('SELECT count(*)::int AS n FROM vehicle_models');
-    assert.equal(after.rows[0].n, before.rows[0].n, 'an ambiguous row links nothing and creates nothing');
+
+    assert.equal(await modelCount(), before, 'an ambiguous lookup writes nothing');
+    const after = await db.query('SELECT id, name, slug FROM vehicle_models ORDER BY id');
+    assert.deepEqual(after.rows, snapshot.rows, 'no row changed');
   });
 
-  test('an alias matches inside the brand, and a name outside it does not', () => {
-    const rows = [{ id: 'row-1', name: 'Duster', aliases: ['Duster Oroch'] }];
-    assert.deepEqual(resolveModelLookup('brand-1', 'duster-oroch', [], rows), {
+  test('an alias is matched inside the brand by the shared decision, and only there', () => {
+    // No approved alias source exists in the catalogue today (there is no alias column or
+    // table, and no reviewed alias file), so neither import path passes aliases: this
+    // asserts the decision itself, not a wiring that does not exist.
+    const rows = [{ id: 'row-1', name: 'Duster Oroch', aliases: ['Duster'] }];
+    assert.deepEqual(resolveModelLookup('brand-1', 'Duster Oroch', [], rows), {
       kind: 'found',
       modelId: 'row-1',
     });
-    assert.equal(resolveModelLookup('brand-1', 'Duster Oroch', [], rows).kind, 'found');
+    assert.deepEqual(resolveModelLookup('brand-1', 'Duster', ['Duster Oroch'], rows), {
+      kind: 'found',
+      modelId: 'row-1',
+    });
     assert.equal(resolveModelLookup('brand-1', 'Logan', [], rows).kind, 'miss');
   });
 
@@ -172,6 +208,124 @@ if (!databaseUrl) {
       kind: 'found',
       modelId: 'row-1',
     });
+  });
+
+  /*
+   * The cars-pass importer resolves models through this function; the script itself is a
+   * top-level program that reads a dataset file and opens its own connection, so the
+   * shared decision is tested here through the same function it calls, against the same
+   * migrated database.
+   */
+  test('the cars-pass path refuses a miss and an ambiguity, and writes nothing', async () => {
+    const { renault, dacia } = await seedBrands();
+    await db.query(`
+      INSERT INTO vehicle_models (brand_id, name, slug)
+        SELECT id, 'Duster', 'duster' FROM brands WHERE name = 'Renault';
+      INSERT INTO vehicle_models (brand_id, name, slug)
+        SELECT id, 'Duster', 'duster' FROM brands WHERE name = 'Dacia';
+    `);
+    const { rows } = await db.query<{ id: string; brand_id: string }>(
+      "SELECT id, brand_id FROM vehicle_models WHERE slug = 'duster'",
+    );
+    const renaultId = await resolveModel(db as never, { brandId: renault, name: 'Duster' });
+    const daciaId = await resolveModel(db as never, { brandId: dacia, name: 'Duster' });
+    assert.equal(renaultId, rows.find((row) => row.brand_id === renault)?.id);
+    assert.equal(daciaId, rows.find((row) => row.brand_id === dacia)?.id);
+    assert.notEqual(renaultId, daciaId);
+
+    // A plain miss: refused, nothing written.
+    const before = await modelCount();
+    await assert.rejects(
+      () => resolveModel(db as never, { brandId: renault, name: 'Kangoo' }),
+      /no row named "kangoo" under brand .*: refused, nothing created/,
+    );
+    assert.equal(await modelCount(), before, 'the cars-pass path writes nothing on a miss');
+
+    // An ambiguity on a slug nothing conflicts with: refused, rows unchanged.
+    await db.query(`
+      INSERT INTO vehicle_models (brand_id, name, slug)
+        SELECT id, 'Clio.', 'clio-two' FROM brands WHERE name = 'Renault';
+      INSERT INTO vehicle_models (brand_id, name, slug)
+        SELECT id, 'Clio', 'clio' FROM brands WHERE name = 'Renault';
+    `);
+    const count = await modelCount();
+    const snapshot = await db.query('SELECT id, name, slug FROM vehicle_models ORDER BY id');
+    await assert.rejects(
+      () => resolveModel(db as never, { brandId: renault, name: 'CLIO' }),
+      /is ambiguous under brand .*: refused, nothing linked/,
+    );
+    assert.equal(await modelCount(), count, 'an ambiguous row writes nothing');
+    const after = await db.query('SELECT id, name, slug FROM vehicle_models ORDER BY id');
+    assert.deepEqual(after.rows, snapshot.rows, 'no row changed');
+  });
+
+  /*
+   * The whole ingestion run, driven by a stub vPIC. One brand answers with a make that is
+   * not its own; another model is already in the catalogue and must be reused. The run
+   * creates no model: every model it does not hold is a refused row with its reason, and
+   * the rows that are fine still land.
+   */
+  test('a run refuses what it does not hold, quarantines a wrong make, and keeps the good rows', async () => {
+    const { renault } = await seedBrands();
+    await db.query(`
+      INSERT INTO manufacturers (name, slug) VALUES ('Bayerische Motoren Werke', 'bmw-ag');
+      INSERT INTO brands (manufacturer_id, name, slug)
+        SELECT id, 'BMW', 'bmw' FROM manufacturers WHERE slug = 'bmw-ag';
+      INSERT INTO vehicle_models (brand_id, name, slug)
+        SELECT id, 'Model One', 'bmw-model-one' FROM brands WHERE slug = 'bmw';
+    `);
+    const seeded = await db.query<{ id: string }>(
+      "SELECT id FROM vehicle_models WHERE slug = 'bmw-model-one'",
+    );
+    const manifestsDir = await mkdtemp(join(tmpdir(), 'ingest-manifests-'));
+    const stub = {
+      // ingest() reports the client's call counters at the end of a run.
+      stats: { network: 0, cached: 0 },
+      async makesForVehicleType() {
+        return TARGET_BRANDS.map((brand, index) => ({
+          makeId: 1000 + index,
+          makeName: brand.vpicMake,
+        }));
+      },
+      async modelsForMakeYear(make: string, year: number) {
+        // Kia answers with a make that is not its own: the row must be quarantined.
+        if (make === 'KIA') {
+          return [{ makeId: 1, makeName: 'HYUNDAI', modelName: 'Duster', modelYear: year }];
+        }
+        return [{ makeId: 2, makeName: make, modelName: 'Model One', modelYear: year }];
+      },
+    };
+
+    const before = await modelCount();
+    const manifest = await ingest(db as never, [2024], false, manifestsDir, stub as never);
+
+    const quarantined = manifest.quarantined.filter((entry) => entry.reason === MAKE_MISMATCH);
+    assert.equal(quarantined.length, 1, 'exactly one make_mismatch is recorded');
+    assert.equal(quarantined[0].key, 'kia/kia-duster');
+    assert.equal(quarantined[0].detail.vpic_make_name, 'HYUNDAI');
+
+    const duster = await db.query<{ n: number }>(
+      "SELECT count(*)::int AS n FROM vehicle_models WHERE name = 'Duster'",
+    );
+    assert.equal(duster.rows[0].n, 0, 'the quarantined row created no model under any brand');
+
+    // The seeded BMW row is the run's answer for BMW: reused, not created.
+    assert.ok(
+      manifest.skipped.models.includes(seeded.rows[0].id),
+      'the model that was already there is reused',
+    );
+
+    // Every other brand's model is absent from the catalogue, so its row is refused with
+    // a reason and the run carries on. Nothing is created.
+    const refusals = manifest.failed.filter((entry) => entry.entity === 'vehicle_models');
+    // Ten target brands: BMW's model is reused and Kia's row was quarantined before the
+    // lookup, so the remaining eight are refused rows.
+    assert.equal(refusals.length, TARGET_BRANDS.length - 2, 'one refused row per remaining brand');
+    for (const refusal of refusals) {
+      assert.match(refusal.error, /refused, nothing created/);
+    }
+    assert.equal(await modelCount(), before, 'the run created no model at all');
+    assert.ok(renault, 'the fixture brands are still there');
   });
 
   test('a make the brand does not own is a make_mismatch, before the lookup', () => {
@@ -188,7 +342,7 @@ if (!databaseUrl) {
     assert.equal(MAKE_MISMATCH, 'make_mismatch');
   });
 
-  test('the refusal sentence names what was refused', () => {
+  test('the refusal sentence names what was refused, and the lookup reads without writing', async () => {
     assert.match(
       describeLookupRefusal({ kind: 'miss', brandId: 'b1', normalizedName: 'duster' }),
       /no row named "duster" under brand b1/,
@@ -202,5 +356,10 @@ if (!databaseUrl) {
       }),
       /ambiguous under brand b1 \(a, b\)/,
     );
+    const { renault } = await seedBrands();
+    const before = await modelCount();
+    const lookup = await lookupModelInBrand(db as never, renault, 'Nothing Here');
+    assert.equal(lookup.kind, 'miss');
+    assert.equal(await modelCount(), before, 'the lookup wrote nothing');
   });
 }

@@ -27,6 +27,7 @@ import {
 } from './lib/engine-identity.mjs';
 import { readGeneration } from './lib/generation.mjs';
 import { evidenceText, isServableImageKind, licenceTypeFor } from './lib/image-kind.mjs';
+import { describeLookupRefusal, lookupModel } from './lib/model-resolve.mjs';
 
 const args = process.argv.slice(2);
 const FILE = args.find((arg) => !arg.startsWith('--')) ?? 'apps/web/src/data/cars-pass.json';
@@ -127,40 +128,27 @@ async function brand(name, manufacturerId) {
     [manufacturerId, name, s],
   );
 }
-async function model(brandId, name, bodyStyle, segment) {
-  const s = slug(name);
+async function model(brandId, name, segment) {
   /* A model slug is unique inside its brand, not across the catalogue (0046): Renault
-     and Dacia both sell a Duster, Seat and Cupra both a Leon. Looking the slug up on its
-     own returned the first brand's row and filed the second brand's car under it, which
-     is how a Dacia Duster became a Renault. The brand is part of the lookup now. */
-  const found = await client.query(
-    'SELECT id FROM vehicle_models WHERE brand_id = $1 AND (slug = $2 OR name = $3) LIMIT 1',
-    [brandId, s, name],
-  );
-  const created =
-    found.rows[0]?.id ??
-    (await modelInsertOrThrow(
-      `WITH ins AS (
-         INSERT INTO vehicle_models (brand_id, name, slug, body_style, segment) VALUES ($1, $2, $3, $4, $5)
-         ON CONFLICT DO NOTHING RETURNING id)
-       SELECT id FROM ins UNION ALL
-       SELECT id FROM vehicle_models WHERE brand_id = $1 AND slug = $3 LIMIT 1`,
-      [brandId, name, s, bodyStyle, segment],
-      s,
-      brandId,
-    ));
+     and Dacia both sell a Duster, Seat and Cupra both a Leon. The decision comes from the
+     same module the NHTSA ingestion path uses, so the two cannot drift: found only inside
+     this brand, and a miss or an ambiguity is a refusal. The lookup writes nothing; this
+     importer creates no model on the way to finding out that it does not hold one. */
+  const lookup = await lookupModel(client, brandId, name);
+  if (lookup.kind !== 'found') {
+    throw new Error(describeLookupRefusal(lookup));
+  }
   /* A model that was already there keeps the segment it has; one that never had
      one takes the record's own classification, which is the only place the
      catalogue ever carried it (0041). */
   if (segment) {
     await client.query('UPDATE vehicle_models SET segment = $2 WHERE id = $1 AND segment IS NULL', [
-      created,
+      lookup.modelId,
       trunc(segment, 40),
     ]);
   }
-  return created;
-}
-/* `written` comes from lib/generation.mjs and only from there: the code, the years and
+  return lookup.modelId;
+} /* `written` comes from lib/generation.mjs and only from there: the code, the years and
    the page they were read from are the source's, and this importer builds no code of its
    own. An existing row is left as it is — nothing here overwrites a generation that is
    already recorded. */
@@ -491,19 +479,10 @@ async function configuration(tr, ec, tx, dt, r) {
   return { id: row.rows[0].id, created: true, matched: 'inserted' };
 }
 
-/* The CTE can come back empty: the insert conflicts on a constraint the re-read does
-   not cover — `uq_model_name` (brand_id, name) with a different slug is the realistic
-   one, and it can also happen if another writer lands between the two. Returning
-   undefined from here would crash on `.id`; throwing says which model failed. */
-async function modelInsertOrThrow(sql, params, slugValue, brandId) {
-  const { rows } = await client.query(sql, params);
-  if (!rows[0]) {
-    throw new Error(
-      `vehicle_models: no row for slug ${slugValue} under brand ${brandId} after insert`,
-    );
-  }
-  return rows[0].id;
-}
+/* The model insert and its refusal moved to lib/model-resolve.mjs when the lookup became
+   shared with the ingestion path: one decision, in scripts/ingestion/model-lookup.js, and
+   one refusal sentence, so a miss or an ambiguity reads the same whichever importer hit
+   it. */
 
 /* ------------------------------------------------------------------------- */
 /* Pictures and their licences                                                */
@@ -677,12 +656,7 @@ for (const r of rows) {
   try {
     const mf = await manufacturer(r.make);
     const br = await brand(r.make, mf);
-    const md = await model(
-      br,
-      r.model,
-      r.body_type_canonical ?? r.body_type ?? null,
-      r.segment ?? null,
-    );
+    const md = await model(br, r.model, r.segment ?? null);
     /* The generation comes from the row's source. There is no code to build here:
        `gen-<model>-<year>` was a generation nobody documented, and a fabricated
        generation reads downstream exactly like a real one. A row whose source generation

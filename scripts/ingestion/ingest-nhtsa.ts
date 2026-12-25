@@ -24,7 +24,12 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NhtsaClient } from './nhtsa-client.js';
-import { describeLookupRefusal, MAKE_MISMATCH, resolveModelLookup } from './model-lookup.js';
+import {
+  describeLookupRefusal,
+  lookupModel,
+  MAKE_MISMATCH,
+  type ModelLookup,
+} from './model-lookup.js';
 import { buildProbePdf, parsePdf } from './pdf-parser.js';
 import { ensureSourceRow, getSource, openDb, type DbClient } from './source-registry.js';
 import { WikimediaClient } from './wikimedia-client.js';
@@ -180,36 +185,35 @@ async function upsertBrand(
   return [existing.rows[0].id as string, false];
 }
 
+/**
+ * Find this record's model inside its own brand. Read-only: a miss or an ambiguity is
+ * refused here, and nothing is written on the way to finding that out.
+ */
+export async function lookupModelInBrand(
+  db: DbClient,
+  brandId: string,
+  name: string,
+  aliases: readonly string[] = [],
+): Promise<ModelLookup> {
+  return lookupModel(db, brandId, name, aliases);
+}
+
+/**
+ * The id of the model this record belongs to, or a refusal.
+ *
+ * The lookup runs first and is the whole decision: found is the only outcome that answers
+ * with an id. A miss and an ambiguity both throw, and nothing is written on the way to
+ * finding that out — this function creates no model. A model slug is unique inside its
+ * brand (0046), so a lookup that is not scoped by the brand would answer with another
+ * brand's row.
+ */
 export async function upsertModel(
   db: DbClient,
   brandId: string,
   name: string,
-  slug: string,
   aliases: readonly string[] = [],
-): Promise<[string, boolean]> {
-  /* A model slug is unique inside its brand, not across the catalogue (0046), so the
-     conflict target is the pair and the lookup is scoped by the brand. With the old
-     `ON CONFLICT (slug)` PostgreSQL answers 42P10 (no unique constraint matching the
-     target) as soon as 0046 is applied, and the fallback would have returned whichever
-     brand happened to hold the slug first. */
-  // status is left at its default ('draft'): an ingested model is never published on its own.
-  const inserted = await db.query(
-    `INSERT INTO vehicle_models (brand_id, name, slug) VALUES ($1, $2, $3)
-     ON CONFLICT DO NOTHING RETURNING id`,
-    [brandId, name, slug],
-  );
-  if (inserted.rows[0]) {
-    return [inserted.rows[0].id as string, true];
-  }
-  /* The insert conflicted. The rows the answer may come from are this brand's and only
-     this brand's; `resolveModelLookup` decides between found, miss and ambiguous, and a
-     miss or an ambiguity is a refusal rather than a link to whichever row came back
-     first. There is no slug-only fallback and no LIKE match that picks a row. */
-  const existing = await db.query<{ id: string; name: string }>(
-    'SELECT id, name FROM vehicle_models WHERE brand_id = $1',
-    [brandId],
-  );
-  const lookup = resolveModelLookup(brandId, name, aliases, existing.rows);
+): Promise<[string, false]> {
+  const lookup = await lookupModelInBrand(db, brandId, name, aliases);
   if (lookup.kind === 'found') {
     return [lookup.modelId, false];
   }
@@ -258,13 +262,20 @@ interface FoundModel {
   years: number[];
 }
 
-async function ingest(
+/**
+ * What the run needs from vPIC. Narrow on purpose: a test drives the real `ingest` with a
+ * stub that answers these two calls, so the quarantine and the lookup are exercised
+ * through the code that ships, not through a copy of it.
+ */
+export type VpicSource = Pick<NhtsaClient, 'makesForVehicleType' | 'modelsForMakeYear' | 'stats'>;
+
+export async function ingest(
   db: DbClient,
   years: number[],
   dryRun: boolean,
   manifestsDir: string,
+  client: VpicSource = new NhtsaClient(),
 ): Promise<RunManifest> {
-  const client = new NhtsaClient();
   const source = getSource('nhtsa-vpic');
   const manifest: RunManifest = {
     run_id: randomUUID(),
@@ -308,6 +319,24 @@ async function ingest(
     for (const year of years) {
       for (const model of await client.modelsForMakeYear(make.makeName, year)) {
         const slug = `${brand.slug}-${slugify(model.modelName)}`;
+        /* The make is checked on the row as it arrived, before rows are folded together
+           by slug: two rows of one slug that disagree about their make must not collapse
+           into one entry whose make is whichever arrived first. */
+        if (!isApprovedMake(model.makeName, brand)) {
+          manifest.quarantined.push({
+            entity: 'vehicle_models',
+            key: `${brand.slug}/${slug}`,
+            reason: MAKE_MISMATCH,
+            detail: {
+              vpic_make_name: model.makeName,
+              vpic_model_name: model.modelName,
+              model_year: model.modelYear,
+              brand: brand.name,
+              approved_makes: [brand.vpicMake, ...(brand.aliases ?? [])],
+            },
+          });
+          continue;
+        }
         const found = modelsBySlug.get(slug);
         if (found) {
           if (!found.years.includes(model.modelYear)) {
@@ -359,37 +388,25 @@ async function ingest(
     }
 
     for (const [slug, model] of modelsBySlug) {
-      /* The make the source printed for this model row is checked before the lookup: a row
-         that names another maker is quarantined with its reason and written nowhere. */
-      if (!isApprovedMake(model.makeName, brand)) {
-        manifest.quarantined.push({
+      /* The lookup answers, or refuses. A refused row is recorded with its reason and the
+         run carries on: one model the catalogue does not hold must not take the batch down
+         with it, and it must not be created here either. */
+      let looked: [string, false];
+      try {
+        looked = await upsertModel(db, brandId, model.modelName);
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        manifest.failed.push({
           entity: 'vehicle_models',
           key: `${brand.slug}/${slug}`,
-          reason: MAKE_MISMATCH,
-          detail: {
-            vpic_make_name: model.makeName,
-            brand: brand.name,
-            approved_makes: [brand.vpicMake, ...(brand.aliases ?? [])],
-          },
+          error: reason,
         });
+        bump(manifest.counts, 'vehicle_models', 'failed');
         continue;
       }
-      const [modelId, created] = await upsertModel(db, brandId, model.modelName, slug);
-      if (created) {
-        bump(manifest.counts, 'vehicle_models', 'created');
-        manifest.created.models.push(modelId);
-        await recordProvenance(db, 'vehicle_models', modelId, runId, sourceId, sourceUrl, {
-          vpic_make_id: make.makeId,
-          vpic_make_name: model.makeName,
-          vpic_model_name: model.modelName,
-          model_years_returned: model.years,
-          years_requested: years,
-          endpoint: 'GetModelsForMakeYear',
-        });
-      } else {
-        bump(manifest.counts, 'vehicle_models', 'skipped');
-        manifest.skipped.models.push(modelId);
-      }
+      const [modelId] = looked;
+      bump(manifest.counts, 'vehicle_models', 'skipped');
+      manifest.skipped.models.push(modelId);
     }
     process.stdout.write(
       `${brand.name}: ${modelsBySlug.size} model(s) at vPIC make id ${make.makeId}\n`,

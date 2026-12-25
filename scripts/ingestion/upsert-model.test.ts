@@ -17,28 +17,22 @@ import { describeLookupRefusal } from './model-lookup.js';
  */
 
 test('a miss throws and names the model and the brand', () => {
-  assert.throws(
-    () => {
-      throw new Error(
-        describeLookupRefusal({ kind: 'miss', brandId: 'brand-1', normalizedName: 'duster' }),
-      );
-    },
-    /no row named "duster" under brand brand-1: refused, nothing created/,
-  );
+  assert.throws(() => {
+    throw new Error(
+      describeLookupRefusal({ kind: 'miss', brandId: 'brand-1', normalizedName: 'duster' }),
+    );
+  }, /no row named "duster" under brand brand-1: refused, nothing created/);
 });
 
 test('an ambiguity throws and names every candidate', () => {
-  assert.throws(
-    () => {
-      throw new Error(
-        describeLookupRefusal({
-          kind: 'ambiguous',
-          brandId: 'brand-1',
-          normalizedName: 'duster',
-          candidateIds: ['row-1', 'row-2'],
-        }),
-      );
-    },
-    /ambiguous under brand brand-1 \(row-1, row-2\): refused, nothing linked/,
-  );
+  assert.throws(() => {
+    throw new Error(
+      describeLookupRefusal({
+        kind: 'ambiguous',
+        brandId: 'brand-1',
+        normalizedName: 'duster',
+        candidateIds: ['row-1', 'row-2'],
+      }),
+    );
+  }, /ambiguous under brand brand-1 \(row-1, row-2\): refused, nothing linked/);
 });

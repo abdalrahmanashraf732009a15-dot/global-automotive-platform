@@ -1,0 +1,134 @@
+{
+  "id": "glc-electric",
+  "make": "mercedes-benz",
+  "model": "GLC Electric",
+  "market": "Egypt",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "النسخة GLC 400 4M EQ موديل 2027. العرض 1,913 مم بدون المرايا (1,938 مطوية و2,089 بالمرايا لم تُستخدم). الشحن السريع 330 كيلوواط: 10% إلى 80% في 22 دقيقة، ويضيف 240 إلى 305 كم في 10 دقائق؛ الشحن المتردد 11 كيلوواط. نصف قطر الدوران 12.1 م، الحمولة 505 كجم، 5 أبواب. الصفحة لا تذكر الإطارات ولا الخلوص الأرضي.",
+  "variants": [
+    {
+      "name": "GLC 400 4M EQ",
+      "fields": {
+        "power_hp": {
+          "value": 489,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "360 kW (489 HP)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "360 kW (489 HP)"
+        },
+        "torque_nm": {
+          "value": 800,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "800 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "800 Nm"
+        },
+        "length_mm": {
+          "value": 4845,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,845 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1913,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,913 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1644,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,644 mm",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2535,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2,535 kg",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 520,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Boot capacity: 520 l",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 4.3,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration (0-62 mph): 4.3 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 210,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "210 km/h",
+          "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 94.0,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "94 kWh",
+          "unit": "kWh"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
+      ]
+    }
+  ]
+}

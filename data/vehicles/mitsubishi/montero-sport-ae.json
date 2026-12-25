@@ -1,0 +1,531 @@
+{
+  "id": "montero-sport-ae",
+  "make": "mitsubishi",
+  "model": "Montero Sport",
+  "market": "United Arab Emirates",
+  "body_style_note": "SUV",
+  "sources": [
+    {
+      "url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": null,
+  "variants": [
+    {
+      "name": "2WD · 5 مقاعد",
+      "fields": {
+        "engine_description": {
+          "value": "2,998 سم³",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement (cc) 2,998"
+        },
+        "power_ps": {
+          "value": 160,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. output (EEC net) (kW/rpm) 160/6,000",
+          "unit": "kW"
+        },
+        "torque_nm": {
+          "value": 285,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Clutch Torque converter: 1st 4.845"
+        },
+        "drivetrain": {
+          "value": "ثنائي",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Feature Category 2WD GLX Med Line 4WD GLS S/R 4WD GLS S/R 4WD GLS Premium"
+        },
+        "length_mm": {
+          "value": 4825,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall length (mm) 4,825",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1815,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall width (mm) 1,815",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1835,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall height (mm) 1,835",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2800,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2,800",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1840,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight (5 seater / 7 seater) (kg) 1,840 / 1,890 1,935 / 1,985",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 70,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel System Fuel tank capacity (liters) 70",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating capacity (persons) 7 (OPT : 5)"
+        },
+        "ground_clearance_mm": {
+          "value": 218,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. ground clearance (mm) 218",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "power_hp",
+        "power_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "2WD · 7 مقاعد",
+      "fields": {
+        "engine_description": {
+          "value": "2,998 سم³",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement (cc) 2,998"
+        },
+        "power_ps": {
+          "value": 160,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. output (EEC net) (kW/rpm) 160/6,000",
+          "unit": "kW"
+        },
+        "torque_nm": {
+          "value": 285,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Clutch Torque converter: 1st 4.845"
+        },
+        "drivetrain": {
+          "value": "ثنائي",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Feature Category 2WD GLX Med Line 4WD GLS S/R 4WD GLS S/R 4WD GLS Premium"
+        },
+        "length_mm": {
+          "value": 4825,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall length (mm) 4,825",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1815,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall width (mm) 1,815",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1835,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall height (mm) 1,835",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2800,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2,800",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1890,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight (5 seater / 7 seater) (kg) 1,840 / 1,890 1,935 / 1,985",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 70,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel System Fuel tank capacity (liters) 70",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating capacity (persons) 7 (OPT : 5)"
+        },
+        "ground_clearance_mm": {
+          "value": 218,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. ground clearance (mm) 218",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "power_hp",
+        "power_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "4WD · 5 مقاعد",
+      "fields": {
+        "engine_description": {
+          "value": "2,998 سم³",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement (cc) 2,998"
+        },
+        "power_ps": {
+          "value": 160,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. output (EEC net) (kW/rpm) 160/6,000",
+          "unit": "kW"
+        },
+        "torque_nm": {
+          "value": 285,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Clutch Torque converter: 1st 4.845"
+        },
+        "drivetrain": {
+          "value": "رباعي",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Feature Category 2WD GLX Med Line 4WD GLS S/R 4WD GLS S/R 4WD GLS Premium"
+        },
+        "length_mm": {
+          "value": 4825,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall length (mm) 4,825",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1815,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall width (mm) 1,815",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1835,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall height (mm) 1,835",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2800,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2,800",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1935,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight (5 seater / 7 seater) (kg) 1,840 / 1,890 1,935 / 1,985",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 70,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel System Fuel tank capacity (liters) 70",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 5,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating capacity (persons) 7 (OPT : 5)"
+        },
+        "ground_clearance_mm": {
+          "value": 218,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. ground clearance (mm) 218",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "power_hp",
+        "power_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    },
+    {
+      "name": "4WD · 7 مقاعد",
+      "fields": {
+        "engine_description": {
+          "value": "2,998 سم³",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement (cc) 2,998"
+        },
+        "power_ps": {
+          "value": 160,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. output (EEC net) (kW/rpm) 160/6,000",
+          "unit": "kW"
+        },
+        "torque_nm": {
+          "value": 285,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Max. torque (EEC net) (N·m/rpm) 285/4,000"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Clutch Torque converter: 1st 4.845"
+        },
+        "drivetrain": {
+          "value": "رباعي",
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Feature Category 2WD GLX Med Line 4WD GLS S/R 4WD GLS S/R 4WD GLS Premium"
+        },
+        "length_mm": {
+          "value": 4825,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall length (mm) 4,825",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1815,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall width (mm) 1,815",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1835,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Overall height (mm) 1,835",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2800,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase (mm) 2,800",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1985,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight (5 seater / 7 seater) (kg) 1,840 / 1,890 1,935 / 1,985",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 70,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Fuel System Fuel tank capacity (liters) 70",
+          "unit": "L"
+        },
+        "seats": {
+          "value": 7,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Seating capacity (persons) 7 (OPT : 5)"
+        },
+        "ground_clearance_mm": {
+          "value": 218,
+          "source_url": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Min. ground clearance (mm) 218",
+          "unit": "mm"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "power_hp",
+        "power_basis",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "fuel_consumption_km_per_l",
+        "boot_capacity_l",
+        "acceleration_0_100_kph_s",
+        "top_speed_kph",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/mitsubishi/montero-sport-ae.json",
+      "superseded_sources": [
+        "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 4,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

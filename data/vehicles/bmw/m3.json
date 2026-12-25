@@ -1,0 +1,163 @@
+{
+  "id": "m3",
+  "make": "bmw",
+  "model": "M3",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "الصفحة لا تذكر الإطارات ولا الخلوص الأرضي ولا عدد المقاعد.",
+  "variants": [
+    {
+      "name": "M3 Competition Sedan M xDrive",
+      "fields": {
+        "engine_description": {
+          "value": "2,993 سم³، 6 أسطوانات، بنزين تيربو",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Displacement in cm3: 2,993"
+        },
+        "power_hp": {
+          "value": 530,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 390 (530)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Power in kW (hp): 390 (530)"
+        },
+        "torque_nm": {
+          "value": 650,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 650",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Torque in Nm: 650"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي، 8 سرعات",
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "8-speed, automatic"
+        },
+        "length_mm": {
+          "value": 4801,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,801 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1903,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,903 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1438,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,438 mm",
+          "unit": "mm"
+        },
+        "wheelbase_mm": {
+          "value": 2857,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Wheelbase in mm: 2,857",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1855,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Curb weight in kg 3: 1,855",
+          "unit": "kg"
+        },
+        "fuel_tank_l": {
+          "value": 59,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "BMW M340i xDrive Sedan: Fuel consumption, combined WLTP in l/100 km: 7.5–7; CO2 emissions, combined WLTP in g/km: 172–159",
+          "unit": "L"
+        },
+        "boot_capacity_l": {
+          "value": 480,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Luggage capacity in l: 480",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 3.5,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration 0–100 km/h in s: 3.5",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 250,
+          "source_url": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Maximum speed in km/h: 250",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ],
+  "history": [
+    {
+      "superseded_record": "data/vehicles/bmw/m3.json",
+      "superseded_sources": [
+        "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html"
+      ],
+      "superseded_retrieved_at": [
+        "2026-12-10"
+      ],
+      "superseded_variants": 1,
+      "reason": "same make+model+market; replaced by the 2026-12-10/11 re-read of the manufacturer page"
+    }
+  ]
+}

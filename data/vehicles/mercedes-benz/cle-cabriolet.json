@@ -1,0 +1,144 @@
+{
+  "id": "cle-cabriolet",
+  "make": "mercedes-benz",
+  "model": "CLE Cabriolet",
+  "market": "Egypt",
+  "body_style_note": "كوبيه مكشوفة",
+  "sources": [
+    {
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "النسخة CLE 200 موديل 2026 (Premium). العرض 1,861 مم بدون المرايا (1,883 مطوية و2,042 بالمرايا لم تُستخدم). نصف قطر الدوران 11.2 م، الحمولة 430 كجم، الوزن الإجمالي 2,360 كجم. الصفحة لا تذكر سعة الخزان ولا الإطارات ولا الخلوص الأرضي.",
+  "variants": [
+    {
+      "name": "CLE 200",
+      "fields": {
+        "engine_description": {
+          "value": "1,999 سم³، 4 أسطوانات، بنزين",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,999 cc"
+        },
+        "displacement_cc": {
+          "value": 1999,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Engine size: 1,999 cc",
+          "unit": "cc"
+        },
+        "power_hp": {
+          "value": 204,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "150 kW + 17 kW (204 hp + 23 HP)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "combined",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "150 kW + 17 kW (204 hp + 23 HP)"
+        },
+        "torque_nm": {
+          "value": 320,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "320 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "320 Nm"
+        },
+        "transmission": {
+          "value": "أوتوماتيكي 9G-TRONIC، 9 سرعات",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Transmission: 9G-TRONIC"
+        },
+        "length_mm": {
+          "value": 4850,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,850 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1861,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,861 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1424,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,424 mm",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 1930,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,930 kg",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 295,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Boot capacity: 295 l",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 7.9,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration (0-62 mph): 7.9 s",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 236,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "236 km/h",
+          "unit": "km/h"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "cylinders",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm",
+        "battery_kwh"
+      ]
+    }
+  ]
+}

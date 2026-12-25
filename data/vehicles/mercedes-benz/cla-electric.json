@@ -1,0 +1,134 @@
+{
+  "id": "cla-electric",
+  "make": "mercedes-benz",
+  "model": "CLA Electric",
+  "market": "Egypt",
+  "body_style_note": "سيدان",
+  "sources": [
+    {
+      "url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+      "retrieved_at": "2026-12-10",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "publisher_type": "official regional brand site or importer/dealer site (not distinguished)"
+    }
+  ],
+  "catalog_note": "النسخة CLA 250+ موديل 2027. العرض 1,855 مم بدون المرايا (1,885 مطوية و2,021 بالمرايا لم تُستخدم). الشحن السريع 320 كيلوواط: 10% إلى 80% في 22 دقيقة، ويضيف 285 إلى 325 كم في 10 دقائق؛ الشحن المتردد 11 كيلوواط. نصف قطر الدوران 11.2 م، الحمولة 455 كجم. الصفحة لا تذكر الإطارات ولا الخلوص الأرضي.",
+  "variants": [
+    {
+      "name": "CLA 250+",
+      "fields": {
+        "power_hp": {
+          "value": 272,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "200 kW (272 HP)",
+          "unit": "hp"
+        },
+        "power_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "200 kW (272 HP)"
+        },
+        "torque_nm": {
+          "value": 335,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "335 Nm",
+          "unit": "Nm"
+        },
+        "torque_basis": {
+          "value": "engine",
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "335 Nm"
+        },
+        "length_mm": {
+          "value": 4723,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "4,723 mm",
+          "unit": "mm"
+        },
+        "width_body_mm": {
+          "value": 1855,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,855 mm",
+          "unit": "mm"
+        },
+        "height_mm": {
+          "value": 1468,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "1,468 mm",
+          "unit": "mm"
+        },
+        "kerb_weight_kg": {
+          "value": 2055,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "2,055 kg",
+          "unit": "kg"
+        },
+        "boot_capacity_l": {
+          "value": 405,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Boot capacity: 405 l",
+          "unit": "L"
+        },
+        "acceleration_0_100_kph_s": {
+          "value": 6.7,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "Acceleration (0-62 mph)",
+          "unit": "s"
+        },
+        "top_speed_kph": {
+          "value": 210,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "210 km/h",
+          "unit": "km/h"
+        },
+        "battery_kwh": {
+          "value": 85.0,
+          "source_url": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+          "retrieved_at": "2026-12-10",
+          "evidence": "85 kWh",
+          "unit": "kWh"
+        }
+      },
+      "unavailable": [],
+      "not_recorded": [
+        "body_style",
+        "fuel_type",
+        "electrification",
+        "displacement_l",
+        "displacement_cc",
+        "cylinders",
+        "engine_description",
+        "power_ps",
+        "torque_front_nm",
+        "torque_rear_nm",
+        "transmission",
+        "transmission_code",
+        "drivetrain",
+        "drivetrain_code",
+        "width_with_mirrors_mm",
+        "wheelbase_mm",
+        "fuel_tank_l",
+        "seats",
+        "fuel_consumption_km_per_l",
+        "model_year",
+        "price_min",
+        "price_max",
+        "price_currency",
+        "tyre_size",
+        "wheel_size_in",
+        "ground_clearance_mm"
+      ]
+    }
+  ]
+}

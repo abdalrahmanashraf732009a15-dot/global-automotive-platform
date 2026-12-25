@@ -1,0 +1,3170 @@
+{
+  "generated_at": "2026-12-11T20:21:33.448Z",
+  "generated_by": "scripts/reconcile-data.ts",
+  "branch": "chore/data-gap",
+  "base_branch": "data/vision-catalog-63",
+  "target_branch": "feat/vision-phase-a",
+  "inputs": {
+    "raw": {
+      "path": "data/vehicles/**/*.json",
+      "files": 133
+    },
+    "frozen": {
+      "path": "apps/web/src/data/cars-pass.json",
+      "present": true,
+      "origin": "git:origin/feat/vision-phase-a",
+      "sha256": "398e31d3b744eb91f857dc90534327b0e8319a575e125035ddc2ab2dc6acf4ed",
+      "declared_count": 152,
+      "declared_eligible": 111,
+      "generated_from": "cars-batch-1..12.json"
+    },
+    "published": {
+      "path": "data/published.json",
+      "present": false,
+      "fallback_used": true,
+      "resolved_path": "apps/web/src/data/cars-pass.json",
+      "origin": "git:origin/feat/vision-phase-a",
+      "sha256": "398e31d3b744eb91f857dc90534327b0e8319a575e125035ddc2ab2dc6acf4ed"
+    }
+  },
+  "counts": {
+    "raw_files": 133,
+    "raw_models": 125,
+    "raw_makes": 10,
+    "raw_variants": 304,
+    "frozen_rows": 152,
+    "frozen_models": 139,
+    "frozen_makes": 28,
+    "frozen_eligible": 111,
+    "frozen_with_year": 124,
+    "published_rows": 152,
+    "published_models": 139,
+    "published_makes": 28,
+    "published_with_year": 124,
+    "models_in_both": 36,
+    "raw_files_missing_from_published": 93,
+    "raw_models_missing_from_published": 89,
+    "raw_files_missing_from_frozen": 93,
+    "published_models_missing_from_raw": 103,
+    "loose_name_matches_that_exact_matching_misses": 5
+  },
+  "raw_missing_from_published": [
+    {
+      "id": "a5",
+      "file": "data/vehicles/audi/a5.json",
+      "make": "audi",
+      "model": "A5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "q3-sportback",
+      "file": "data/vehicles/audi/q3-sportback.json",
+      "make": "audi",
+      "model": "Q3 Sportback",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "2-series-gran-coupe",
+      "file": "data/vehicles/bmw/2-series-gran-coupe.json",
+      "make": "bmw",
+      "model": "2 Series Gran Coupe",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/2-series/2-series-gran-coupe/bmw-2-series-gran-coupe-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "3-series-sedan",
+      "file": "data/vehicles/bmw/3-series-sedan.json",
+      "make": "bmw",
+      "model": "3 Series Sedan",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "4-series-convertible",
+      "file": "data/vehicles/bmw/4-series-convertible.json",
+      "make": "bmw",
+      "model": "4 Series Convertible",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "7-series",
+      "file": "data/vehicles/bmw/7-series.json",
+      "make": "bmw",
+      "model": "7 Series",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "i4",
+      "file": "data/vehicles/bmw/i4.json",
+      "make": "bmw",
+      "model": "i4",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/i4/bmw-i4-gran-coupe-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "i5",
+      "file": "data/vehicles/bmw/i5.json",
+      "make": "bmw",
+      "model": "i5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "ix1",
+      "file": "data/vehicles/bmw/ix1.json",
+      "make": "bmw",
+      "model": "iX1",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "ix2",
+      "file": "data/vehicles/bmw/ix2.json",
+      "make": "bmw",
+      "model": "iX2",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "ix3",
+      "file": "data/vehicles/bmw/ix3.json",
+      "make": "bmw",
+      "model": "iX3",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "m135",
+      "file": "data/vehicles/bmw/m135.json",
+      "make": "bmw",
+      "model": "M135",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-m-135/bmw-1-series-m-automobile-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "m235-xdrive-gran-coupe",
+      "file": "data/vehicles/bmw/m235-xdrive-gran-coupe.json",
+      "make": "bmw",
+      "model": "M235 xDrive Gran Coupe",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/m235-xdrive-gran-coupe/bmw-m235-xdrive-gran-coupe-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "m3",
+      "file": "data/vehicles/bmw/m3.json",
+      "make": "bmw",
+      "model": "M3",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "m4",
+      "file": "data/vehicles/bmw/m4.json",
+      "make": "bmw",
+      "model": "M4",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-4-series-m-models/bmw-m4-coupe-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x1",
+      "file": "data/vehicles/bmw/x1.json",
+      "make": "bmw",
+      "model": "X1 (U11)",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x2",
+      "file": "data/vehicles/bmw/x2.json",
+      "make": "bmw",
+      "model": "X2",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x3",
+      "file": "data/vehicles/bmw/x3.json",
+      "make": "bmw",
+      "model": "X3 (G45)",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/x3/bmw-x3.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x5-m60i",
+      "file": "data/vehicles/bmw/x5-m60i.json",
+      "make": "bmw",
+      "model": "X5 M60i",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-x5-m/bmw-x5m-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x5",
+      "file": "data/vehicles/bmw/x5.json",
+      "make": "bmw",
+      "model": "X5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x6-eg",
+      "file": "data/vehicles/bmw/x6-eg.json",
+      "make": "bmw",
+      "model": "X6",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x6",
+      "file": "data/vehicles/bmw/x6.json",
+      "make": "bmw",
+      "model": "X6",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+      "publisher": "BMW Saudi Arabia (bmw-saudiarabia.com)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "x7-m60i-xdrive",
+      "file": "data/vehicles/bmw/x7-m60i-xdrive.json",
+      "make": "bmw",
+      "model": "X7 M60i xDrive",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "arrizo-5",
+      "file": "data/vehicles/chery/arrizo-5.json",
+      "make": "chery",
+      "model": "Arrizo 5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chery-eg.com/en/car/arrizo-5",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "arrizo-6-gt",
+      "file": "data/vehicles/chery/arrizo-6-gt.json",
+      "make": "chery",
+      "model": "Arrizo 6 GT",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://chery-eg.com/en/car/arrizo-6-gt",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "arrizo-8",
+      "file": "data/vehicles/chery/arrizo-8.json",
+      "make": "chery",
+      "model": "Arrizo 8",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chery-eg.com/en/car/arrizo-8",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "tiggo-4-pro",
+      "file": "data/vehicles/chery/tiggo-4-pro.json",
+      "make": "chery",
+      "model": "Tiggo 4 Pro",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chery-eg.com/en/car/tiggo-4-pro",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "tiggo-8",
+      "file": "data/vehicles/chery/tiggo-8.json",
+      "make": "chery",
+      "model": "Tiggo 8",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chery-eg.com/en/car/tiggo-8",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "tiggo-9",
+      "file": "data/vehicles/chery/tiggo-9.json",
+      "make": "chery",
+      "model": "Tiggo 9",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chery-eg.com/en/car/tiggo-9",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "captiva",
+      "file": "data/vehicles/chevrolet/captiva.json",
+      "make": "chevrolet",
+      "model": "Captiva",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "groove",
+      "file": "data/vehicles/chevrolet/groove.json",
+      "make": "chevrolet",
+      "model": "Groove",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "optra",
+      "file": "data/vehicles/chevrolet/optra.json",
+      "make": "chevrolet",
+      "model": "Optra",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "tahoe",
+      "file": "data/vehicles/chevrolet/tahoe.json",
+      "make": "chevrolet",
+      "model": "Tahoe",
+      "year": null,
+      "market": "Middle East (Arabia)",
+      "source": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+      "publisher": "Chevrolet Arabia (chevroletarabia.com)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "is",
+      "file": "data/vehicles/lexus/is.json",
+      "make": "lexus",
+      "model": "IS",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "ls",
+      "file": "data/vehicles/lexus/ls.json",
+      "make": "lexus",
+      "model": "LS",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "lx",
+      "file": "data/vehicles/lexus/lx.json",
+      "make": "lexus",
+      "model": "LX",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "rx",
+      "file": "data/vehicles/lexus/rx.json",
+      "make": "lexus",
+      "model": "RX",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "ux",
+      "file": "data/vehicles/lexus/ux.json",
+      "make": "lexus",
+      "model": "UX",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "c-class-saloon",
+      "file": "data/vehicles/mercedes-benz/c-class-saloon.json",
+      "make": "mercedes-benz",
+      "model": "C-Class Saloon",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "cla-electric",
+      "file": "data/vehicles/mercedes-benz/cla-electric.json",
+      "make": "mercedes-benz",
+      "model": "CLA Electric",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "cla",
+      "file": "data/vehicles/mercedes-benz/cla.json",
+      "make": "mercedes-benz",
+      "model": "CLA",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "cle-cabriolet",
+      "file": "data/vehicles/mercedes-benz/cle-cabriolet.json",
+      "make": "mercedes-benz",
+      "model": "CLE Cabriolet",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "cle-coupe",
+      "file": "data/vehicles/mercedes-benz/cle-coupe.json",
+      "make": "mercedes-benz",
+      "model": "CLE Coupe",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "e-class-saloon",
+      "file": "data/vehicles/mercedes-benz/e-class-saloon.json",
+      "make": "mercedes-benz",
+      "model": "E-Class Saloon",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/e-class/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "g-class-electric",
+      "file": "data/vehicles/mercedes-benz/g-class-electric.json",
+      "make": "mercedes-benz",
+      "model": "G-Class Electric",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "g-class",
+      "file": "data/vehicles/mercedes-benz/g-class.json",
+      "make": "mercedes-benz",
+      "model": "G-Class",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "glb-electric",
+      "file": "data/vehicles/mercedes-benz/glb-electric.json",
+      "make": "mercedes-benz",
+      "model": "GLB Electric",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "glb",
+      "file": "data/vehicles/mercedes-benz/glb.json",
+      "make": "mercedes-benz",
+      "model": "GLB",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "glc-coupe",
+      "file": "data/vehicles/mercedes-benz/glc-coupe.json",
+      "make": "mercedes-benz",
+      "model": "GLC Coupe",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-coupe/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "glc-electric",
+      "file": "data/vehicles/mercedes-benz/glc-electric.json",
+      "make": "mercedes-benz",
+      "model": "GLC Electric",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "gle",
+      "file": "data/vehicles/mercedes-benz/gle.json",
+      "make": "mercedes-benz",
+      "model": "GLE",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "gls",
+      "file": "data/vehicles/mercedes-benz/gls.json",
+      "make": "mercedes-benz",
+      "model": "GLS",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gls/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "s-class",
+      "file": "data/vehicles/mercedes-benz/s-class.json",
+      "make": "mercedes-benz",
+      "model": "S-Class",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "sl",
+      "file": "data/vehicles/mercedes-benz/sl.json",
+      "make": "mercedes-benz",
+      "model": "SL",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "v-class",
+      "file": "data/vehicles/mercedes-benz/v-class.json",
+      "make": "mercedes-benz",
+      "model": "V-Class",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/van/v-class/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "4",
+      "file": "data/vehicles/mg/4.json",
+      "make": "mg",
+      "model": "4",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "5",
+      "file": "data/vehicles/mg/5.json",
+      "make": "mg",
+      "model": "5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "7-eg",
+      "file": "data/vehicles/mg/7-eg.json",
+      "make": "mg",
+      "model": "7",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "7",
+      "file": "data/vehicles/mg/7.json",
+      "make": "mg",
+      "model": "7",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "hs-new",
+      "file": "data/vehicles/mg/hs-new.json",
+      "make": "mg",
+      "model": "HS (New)",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/model/new-hs/",
+      "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "mg5-new",
+      "file": "data/vehicles/mg/mg5-new.json",
+      "make": "mg",
+      "model": "MG5 (New)",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/model/new-mg5/",
+      "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "mg5",
+      "file": "data/vehicles/mg/mg5.json",
+      "make": "mg",
+      "model": "MG5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/model/mg5/",
+      "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "zs-all-new",
+      "file": "data/vehicles/mg/zs-all-new.json",
+      "make": "mg",
+      "model": "ZS (All-New)",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "zs",
+      "file": "data/vehicles/mg/zs.json",
+      "make": "mg",
+      "model": "ZS",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "asx",
+      "file": "data/vehicles/mitsubishi/asx.json",
+      "make": "mitsubishi",
+      "model": "ASX",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa, Al-Esayi Motors)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "attrage",
+      "file": "data/vehicles/mitsubishi/attrage.json",
+      "make": "mitsubishi",
+      "model": "Attrage",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "destinator",
+      "file": "data/vehicles/mitsubishi/destinator.json",
+      "make": "mitsubishi",
+      "model": "Destinator",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "l200",
+      "file": "data/vehicles/mitsubishi/l200.json",
+      "make": "mitsubishi",
+      "model": "L200",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "montero-sport-ae",
+      "file": "data/vehicles/mitsubishi/montero-sport-ae.json",
+      "make": "mitsubishi",
+      "model": "Montero Sport",
+      "year": null,
+      "market": "United Arab Emirates",
+      "source": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "montero-sport",
+      "file": "data/vehicles/mitsubishi/montero-sport.json",
+      "make": "mitsubishi",
+      "model": "Montero Sport",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "outlander",
+      "file": "data/vehicles/mitsubishi/outlander.json",
+      "make": "mitsubishi",
+      "model": "Outlander",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "altima",
+      "file": "data/vehicles/nissan/altima.json",
+      "make": "nissan",
+      "model": "Altima",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "kicks",
+      "file": "data/vehicles/nissan/kicks.json",
+      "make": "nissan",
+      "model": "Kicks",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "navara-double-cab-eg",
+      "file": "data/vehicles/nissan/navara-double-cab-eg.json",
+      "make": "nissan",
+      "model": "Navara Double Cab",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "navara-single-cab-eg",
+      "file": "data/vehicles/nissan/navara-single-cab-eg.json",
+      "make": "nissan",
+      "model": "Navara Single Cab",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "pathfinder",
+      "file": "data/vehicles/nissan/pathfinder.json",
+      "make": "nissan",
+      "model": "Pathfinder",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "patrol-eg",
+      "file": "data/vehicles/nissan/patrol-eg.json",
+      "make": "nissan",
+      "model": "Patrol",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "patrol",
+      "file": "data/vehicles/nissan/patrol.json",
+      "make": "nissan",
+      "model": "Patrol",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "sentra",
+      "file": "data/vehicles/nissan/sentra.json",
+      "make": "nissan",
+      "model": "Sentra",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x-trail-e-power",
+      "file": "data/vehicles/nissan/x-trail-e-power.json",
+      "make": "nissan",
+      "model": "X-Trail e-POWER",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "belta",
+      "file": "data/vehicles/toyota/belta.json",
+      "make": "toyota",
+      "model": "Belta",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "fortuner",
+      "file": "data/vehicles/toyota/fortuner.json",
+      "make": "toyota",
+      "model": "Fortuner",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/fortuner",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "gr86",
+      "file": "data/vehicles/toyota/gr86.json",
+      "make": "toyota",
+      "model": "GR86",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "highlander",
+      "file": "data/vehicles/toyota/highlander.json",
+      "make": "toyota",
+      "model": "Highlander",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/highlander/highlander-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "hilux-dc",
+      "file": "data/vehicles/toyota/hilux-dc.json",
+      "make": "toyota",
+      "model": "Hilux Double Cab",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "hilux-sc",
+      "file": "data/vehicles/toyota/hilux-sc.json",
+      "make": "toyota",
+      "model": "Hilux SC",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "hilux",
+      "file": "data/vehicles/toyota/hilux.json",
+      "make": "toyota",
+      "model": "Hilux",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "innova",
+      "file": "data/vehicles/toyota/innova.json",
+      "make": "toyota",
+      "model": "Innova",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "land-cruiser-300",
+      "file": "data/vehicles/toyota/land-cruiser-300.json",
+      "make": "toyota",
+      "model": "Land Cruiser 300",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "land-cruiser-70-pickup",
+      "file": "data/vehicles/toyota/land-cruiser-70-pickup.json",
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "land-cruiser-prado",
+      "file": "data/vehicles/toyota/land-cruiser-prado.json",
+      "make": "toyota",
+      "model": "Land Cruiser Prado",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "raize",
+      "file": "data/vehicles/toyota/raize.json",
+      "make": "toyota",
+      "model": "Raize",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "veloz",
+      "file": "data/vehicles/toyota/veloz.json",
+      "make": "toyota",
+      "model": "Veloz",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/veloz/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    }
+  ],
+  "raw_missing_from_frozen": [
+    {
+      "id": "a5",
+      "file": "data/vehicles/audi/a5.json",
+      "make": "audi",
+      "model": "A5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.contactcars.com/en/new-cars/audi-a5/f70312b105b3",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "q3-sportback",
+      "file": "data/vehicles/audi/q3-sportback.json",
+      "make": "audi",
+      "model": "Q3 Sportback",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://oneaudi-falcon-asset-urls.prod.renderer.one.audi/api/assets/p123727-e1214567/publish?path=/content/dam/country/eg/assets/brochures/Q3SB.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "2-series-gran-coupe",
+      "file": "data/vehicles/bmw/2-series-gran-coupe.json",
+      "make": "bmw",
+      "model": "2 Series Gran Coupe",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/2-series/2-series-gran-coupe/bmw-2-series-gran-coupe-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "3-series-sedan",
+      "file": "data/vehicles/bmw/3-series-sedan.json",
+      "make": "bmw",
+      "model": "3 Series Sedan",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/3-series/bmw-3-series-sedan/bmw-3-series-sedan-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "4-series-convertible",
+      "file": "data/vehicles/bmw/4-series-convertible.json",
+      "make": "bmw",
+      "model": "4 Series Convertible",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/4-series/4-series-cabrio/bmw-4-series-convertible-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "7-series",
+      "file": "data/vehicles/bmw/7-series.json",
+      "make": "bmw",
+      "model": "7 Series",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/7-series/sedan/bmw-7-series-sedan-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "i4",
+      "file": "data/vehicles/bmw/i4.json",
+      "make": "bmw",
+      "model": "i4",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/i4/bmw-i4-gran-coupe-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "i5",
+      "file": "data/vehicles/bmw/i5.json",
+      "make": "bmw",
+      "model": "i5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/bmw-i/i5/bmw-i5-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "ix1",
+      "file": "data/vehicles/bmw/ix1.json",
+      "make": "bmw",
+      "model": "iX1",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix1/bmw-ix1-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "ix2",
+      "file": "data/vehicles/bmw/ix2.json",
+      "make": "bmw",
+      "model": "iX2",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/bmw-i-series/ix2/bmw-ix2-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "ix3",
+      "file": "data/vehicles/bmw/ix3.json",
+      "make": "bmw",
+      "model": "iX3",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/ix3/bmw-ix3-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "m135",
+      "file": "data/vehicles/bmw/m135.json",
+      "make": "bmw",
+      "model": "M135",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-m-135/bmw-1-series-m-automobile-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "m235-xdrive-gran-coupe",
+      "file": "data/vehicles/bmw/m235-xdrive-gran-coupe.json",
+      "make": "bmw",
+      "model": "M235 xDrive Gran Coupe",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/m235-xdrive-gran-coupe/bmw-m235-xdrive-gran-coupe-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "m3",
+      "file": "data/vehicles/bmw/m3.json",
+      "make": "bmw",
+      "model": "M3",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-3-series-m-models/bmw-m3-sedan-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "m4",
+      "file": "data/vehicles/bmw/m4.json",
+      "make": "bmw",
+      "model": "M4",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-4-series-m-models/bmw-m4-coupe-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x1",
+      "file": "data/vehicles/bmw/x1.json",
+      "make": "bmw",
+      "model": "X1 (U11)",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/x1/bmw-x1-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x2",
+      "file": "data/vehicles/bmw/x2.json",
+      "make": "bmw",
+      "model": "X2",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/x2/bmw-x2-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x3",
+      "file": "data/vehicles/bmw/x3.json",
+      "make": "bmw",
+      "model": "X3 (G45)",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/x3/bmw-x3.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x5-m60i",
+      "file": "data/vehicles/bmw/x5-m60i.json",
+      "make": "bmw",
+      "model": "X5 M60i",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/bmw-x5-m/bmw-x5m-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x5",
+      "file": "data/vehicles/bmw/x5.json",
+      "make": "bmw",
+      "model": "X5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/x5/bmw-x5-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x6-eg",
+      "file": "data/vehicles/bmw/x6-eg.json",
+      "make": "bmw",
+      "model": "X6",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/x-series/x6/bmw-x6-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x6",
+      "file": "data/vehicles/bmw/x6.json",
+      "make": "bmw",
+      "model": "X6",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.bmw-saudiarabia.com/static/pdf/THE-X6.pdf",
+      "publisher": "BMW Saudi Arabia (bmw-saudiarabia.com)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "x7-m60i-xdrive",
+      "file": "data/vehicles/bmw/x7-m60i-xdrive.json",
+      "make": "bmw",
+      "model": "X7 M60i xDrive",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.bmw-egypt.com/en/all-models/m-series/x7-m60i/bmw-x7-m60i-technical-data.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "arrizo-5",
+      "file": "data/vehicles/chery/arrizo-5.json",
+      "make": "chery",
+      "model": "Arrizo 5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chery-eg.com/en/car/arrizo-5",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "arrizo-6-gt",
+      "file": "data/vehicles/chery/arrizo-6-gt.json",
+      "make": "chery",
+      "model": "Arrizo 6 GT",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://chery-eg.com/en/car/arrizo-6-gt",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "arrizo-8",
+      "file": "data/vehicles/chery/arrizo-8.json",
+      "make": "chery",
+      "model": "Arrizo 8",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chery-eg.com/en/car/arrizo-8",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "tiggo-4-pro",
+      "file": "data/vehicles/chery/tiggo-4-pro.json",
+      "make": "chery",
+      "model": "Tiggo 4 Pro",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chery-eg.com/en/car/tiggo-4-pro",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "tiggo-8",
+      "file": "data/vehicles/chery/tiggo-8.json",
+      "make": "chery",
+      "model": "Tiggo 8",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chery-eg.com/en/car/tiggo-8",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "tiggo-9",
+      "file": "data/vehicles/chery/tiggo-9.json",
+      "make": "chery",
+      "model": "Tiggo 9",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chery-eg.com/en/car/tiggo-9",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "captiva",
+      "file": "data/vehicles/chevrolet/captiva.json",
+      "make": "chevrolet",
+      "model": "Captiva",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2025-captiva/2025-Captiva-Brochure.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "groove",
+      "file": "data/vehicles/chevrolet/groove.json",
+      "make": "chevrolet",
+      "model": "Groove",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.chevroletarabia.com/sa-en/crossovers-and-suvs/groove",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "optra",
+      "file": "data/vehicles/chevrolet/optra.json",
+      "make": "chevrolet",
+      "model": "Optra",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.chevroletarabia.com/content/dam/chevrolet/middle-east/egypt/english/index/cars/2026-optra/the-all-new-optra-2026-brochure.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "tahoe",
+      "file": "data/vehicles/chevrolet/tahoe.json",
+      "make": "chevrolet",
+      "model": "Tahoe",
+      "year": null,
+      "market": "Middle East (Arabia)",
+      "source": "https://www.chevroletarabia.com/content/chevrolet/middleeast/master/en/index/crossovers-and-suvs/tahoe.html",
+      "publisher": "Chevrolet Arabia (chevroletarabia.com)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "is",
+      "file": "data/vehicles/lexus/is.json",
+      "make": "lexus",
+      "model": "IS",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.lexus.com.sa/en/vehicles/is/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "ls",
+      "file": "data/vehicles/lexus/ls.json",
+      "make": "lexus",
+      "model": "LS",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.lexus.com.sa/en/vehicles/ls/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "lx",
+      "file": "data/vehicles/lexus/lx.json",
+      "make": "lexus",
+      "model": "LX",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.lexus.com.sa/en/vehicles/lx/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "rx",
+      "file": "data/vehicles/lexus/rx.json",
+      "make": "lexus",
+      "model": "RX",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.lexus.com.sa/en/vehicles/rx/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "ux",
+      "file": "data/vehicles/lexus/ux.json",
+      "make": "lexus",
+      "model": "UX",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.lexus.com.sa/en/vehicles/ux/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "c-class-saloon",
+      "file": "data/vehicles/mercedes-benz/c-class-saloon.json",
+      "make": "mercedes-benz",
+      "model": "C-Class Saloon",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/c-class/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "cla-electric",
+      "file": "data/vehicles/mercedes-benz/cla-electric.json",
+      "make": "mercedes-benz",
+      "model": "CLA Electric",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla-electric/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "cla",
+      "file": "data/vehicles/mercedes-benz/cla.json",
+      "make": "mercedes-benz",
+      "model": "CLA",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/cla/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "cle-cabriolet",
+      "file": "data/vehicles/mercedes-benz/cle-cabriolet.json",
+      "make": "mercedes-benz",
+      "model": "CLE Cabriolet",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/cle/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "cle-coupe",
+      "file": "data/vehicles/mercedes-benz/cle-coupe.json",
+      "make": "mercedes-benz",
+      "model": "CLE Coupe",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/coupe/cle/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "e-class-saloon",
+      "file": "data/vehicles/mercedes-benz/e-class-saloon.json",
+      "make": "mercedes-benz",
+      "model": "E-Class Saloon",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/e-class/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "g-class-electric",
+      "file": "data/vehicles/mercedes-benz/g-class-electric.json",
+      "make": "mercedes-benz",
+      "model": "G-Class Electric",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class-electric/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "g-class",
+      "file": "data/vehicles/mercedes-benz/g-class.json",
+      "make": "mercedes-benz",
+      "model": "G-Class",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/g-class/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "glb-electric",
+      "file": "data/vehicles/mercedes-benz/glb-electric.json",
+      "make": "mercedes-benz",
+      "model": "GLB Electric",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb-electric/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "glb",
+      "file": "data/vehicles/mercedes-benz/glb.json",
+      "make": "mercedes-benz",
+      "model": "GLB",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glb/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "glc-coupe",
+      "file": "data/vehicles/mercedes-benz/glc-coupe.json",
+      "make": "mercedes-benz",
+      "model": "GLC Coupe",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-coupe/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "glc-electric",
+      "file": "data/vehicles/mercedes-benz/glc-electric.json",
+      "make": "mercedes-benz",
+      "model": "GLC Electric",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/glc-electric/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "gle",
+      "file": "data/vehicles/mercedes-benz/gle.json",
+      "make": "mercedes-benz",
+      "model": "GLE",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gle/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "gls",
+      "file": "data/vehicles/mercedes-benz/gls.json",
+      "make": "mercedes-benz",
+      "model": "GLS",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/suv/gls/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "s-class",
+      "file": "data/vehicles/mercedes-benz/s-class.json",
+      "make": "mercedes-benz",
+      "model": "S-Class",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon-long/s-class/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "sl",
+      "file": "data/vehicles/mercedes-benz/sl.json",
+      "make": "mercedes-benz",
+      "model": "SL",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/cabriolet-roadster/sl/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "v-class",
+      "file": "data/vehicles/mercedes-benz/v-class.json",
+      "make": "mercedes-benz",
+      "model": "V-Class",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/van/v-class/overview.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "4",
+      "file": "data/vehicles/mg/4.json",
+      "make": "mg",
+      "model": "4",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.contactcars.com/en/new-cars/mg-4/756e6bcf59a1",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "5",
+      "file": "data/vehicles/mg/5.json",
+      "make": "mg",
+      "model": "5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/wp-content/uploads/2025/10/V2-MG5-Amended-Brochure-FINAL.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "7-eg",
+      "file": "data/vehicles/mg/7-eg.json",
+      "make": "mg",
+      "model": "7",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.contactcars.com/en/new-cars/mg-7/85d8ad4fad90",
+      "publisher": "Contactcars (مرجع سوق مستقل)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "7",
+      "file": "data/vehicles/mg/7.json",
+      "make": "mg",
+      "model": "7",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://media-hub-prod.mgmotor.me/brochures/en/mg_7_brochure_english_v1.7.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "hs-new",
+      "file": "data/vehicles/mg/hs-new.json",
+      "make": "mg",
+      "model": "HS (New)",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/model/new-hs/",
+      "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "mg5-new",
+      "file": "data/vehicles/mg/mg5-new.json",
+      "make": "mg",
+      "model": "MG5 (New)",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/model/new-mg5/",
+      "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "mg5",
+      "file": "data/vehicles/mg/mg5.json",
+      "make": "mg",
+      "model": "MG5",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/model/mg5/",
+      "publisher": "MG Motor Egypt (mgmotor.com.eg)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "zs-all-new",
+      "file": "data/vehicles/mg/zs-all-new.json",
+      "make": "mg",
+      "model": "ZS (All-New)",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/wp-content/uploads/2026/11/All-New-MG-ZS-Brochure.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "zs",
+      "file": "data/vehicles/mg/zs.json",
+      "make": "mg",
+      "model": "ZS",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mgmotor.com.eg/wp-content/uploads/2026/10/ZS-Brochure_compressed.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "asx",
+      "file": "data/vehicles/mitsubishi/asx.json",
+      "make": "mitsubishi",
+      "model": "ASX",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://mitsubishi-motors.com.sa/en/cars/asx/",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa, Al-Esayi Motors)",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "attrage",
+      "file": "data/vehicles/mitsubishi/attrage.json",
+      "make": "mitsubishi",
+      "model": "Attrage",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/images/brochures/23MY%20Attrage%20Brochure.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "destinator",
+      "file": "data/vehicles/mitsubishi/destinator.json",
+      "make": "mitsubishi",
+      "model": "Destinator",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www.mitsubishimotors-eg.com/content/dam/mitsubishi-motors-eg/en/brochure/27MY_DST_LHD_Brochure_En%20Ar_converted.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "l200",
+      "file": "data/vehicles/mitsubishi/l200.json",
+      "make": "mitsubishi",
+      "model": "L200",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://mitsubishi-motors.com.sa/en/cars/l200/",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "montero-sport-ae",
+      "file": "data/vehicles/mitsubishi/montero-sport-ae.json",
+      "make": "mitsubishi",
+      "model": "Montero Sport",
+      "year": null,
+      "market": "United Arab Emirates",
+      "source": "https://habtoormotors.com/mitsubishi/wp-content/uploads/2026/01/Montero-Sport-Technical-Specs.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "montero-sport",
+      "file": "data/vehicles/mitsubishi/montero-sport.json",
+      "make": "mitsubishi",
+      "model": "Montero Sport",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://mitsubishi-motors.com.sa/en/cars/montero-sport/",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "outlander",
+      "file": "data/vehicles/mitsubishi/outlander.json",
+      "make": "mitsubishi",
+      "model": "Outlander",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://mitsubishi-motors.com.sa/en/cars/outlander/",
+      "publisher": "Mitsubishi Motors Saudi Arabia (mitsubishi-motors.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "altima",
+      "file": "data/vehicles/nissan/altima.json",
+      "make": "nissan",
+      "model": "Altima",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://en.nissan-saudiarabia.com/vehicles/new/altima/specifications.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "kicks",
+      "file": "data/vehicles/nissan/kicks.json",
+      "make": "nissan",
+      "model": "Kicks",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewkicks/specifications.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "navara-double-cab-eg",
+      "file": "data/vehicles/nissan/navara-double-cab-eg.json",
+      "make": "nissan",
+      "model": "Navara Double Cab",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://en.nissan.com.eg/vehicles/new/navara-double-cab.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "navara-single-cab-eg",
+      "file": "data/vehicles/nissan/navara-single-cab-eg.json",
+      "make": "nissan",
+      "model": "Navara Single Cab",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://en.nissan.com.eg/vehicles/new/navara-single-cab.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "pathfinder",
+      "file": "data/vehicles/nissan/pathfinder.json",
+      "make": "nissan",
+      "model": "Pathfinder",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://en.nissan-saudiarabia.com/vehicles/new/pathfinder/specifications.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "patrol-eg",
+      "file": "data/vehicles/nissan/patrol-eg.json",
+      "make": "nissan",
+      "model": "Patrol",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-PATROL-EGP.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "patrol",
+      "file": "data/vehicles/nissan/patrol.json",
+      "make": "nissan",
+      "model": "Patrol",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://en.nissan-saudiarabia.com/vehicles/new/allnewpatrol/specifications.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "sentra",
+      "file": "data/vehicles/nissan/sentra.json",
+      "make": "nissan",
+      "model": "Sentra",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://en.nissan.com.eg/vehicles/new/sentra/versions-and-specs.html",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "x-trail-e-power",
+      "file": "data/vehicles/nissan/x-trail-e-power.json",
+      "make": "nissan",
+      "model": "X-Trail e-POWER",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://www-europe.nissan-cdn.net/content/dam/Nissan/eg/brochures/ALL-NEW-NISSAN-X-TRAIL-EGP.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-11"
+    },
+    {
+      "id": "belta",
+      "file": "data/vehicles/toyota/belta.json",
+      "make": "toyota",
+      "model": "Belta",
+      "year": null,
+      "market": "Egypt",
+      "source": "https://toyota.com.eg/storage/8065/Belta-brochure.pdf",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "fortuner",
+      "file": "data/vehicles/toyota/fortuner.json",
+      "make": "toyota",
+      "model": "Fortuner",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/fortuner",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "gr86",
+      "file": "data/vehicles/toyota/gr86.json",
+      "make": "toyota",
+      "model": "GR86",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/gr86/gr86-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "highlander",
+      "file": "data/vehicles/toyota/highlander.json",
+      "make": "toyota",
+      "model": "Highlander",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/highlander/highlander-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "hilux-dc",
+      "file": "data/vehicles/toyota/hilux-dc.json",
+      "make": "toyota",
+      "model": "Hilux Double Cab",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "hilux-sc",
+      "file": "data/vehicles/toyota/hilux-sc.json",
+      "make": "toyota",
+      "model": "Hilux SC",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/kiosk/hiluxsc/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "hilux",
+      "file": "data/vehicles/toyota/hilux.json",
+      "make": "toyota",
+      "model": "Hilux",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/hilux-2027/hilux-specs",
+      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "innova",
+      "file": "data/vehicles/toyota/innova.json",
+      "make": "toyota",
+      "model": "Innova",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/innova/innova-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "land-cruiser-300",
+      "file": "data/vehicles/toyota/land-cruiser-300.json",
+      "make": "toyota",
+      "model": "Land Cruiser 300",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/lc300/lc300-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "land-cruiser-70-pickup",
+      "file": "data/vehicles/toyota/land-cruiser-70-pickup.json",
+      "make": "toyota",
+      "model": "Land Cruiser 70 Pickup",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/lc70pickup/full-specs",
+      "publisher": "Toyota Saudi Arabia (toyota.com.sa)",
+      "retrieved_at": "2026-12-04"
+    },
+    {
+      "id": "land-cruiser-prado",
+      "file": "data/vehicles/toyota/land-cruiser-prado.json",
+      "make": "toyota",
+      "model": "Land Cruiser Prado",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/prado/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "raize",
+      "file": "data/vehicles/toyota/raize.json",
+      "make": "toyota",
+      "model": "Raize",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/raize/raize-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    },
+    {
+      "id": "veloz",
+      "file": "data/vehicles/toyota/veloz.json",
+      "make": "toyota",
+      "model": "Veloz",
+      "year": null,
+      "market": "Saudi Arabia",
+      "source": "https://www.toyota.com.sa/en/vehicles/veloz/full-specs",
+      "publisher": "المصنّع / الوكيل الرسمي",
+      "retrieved_at": "2026-12-10"
+    }
+  ],
+  "published_missing_from_raw": [
+    {
+      "ids": ["eu-alfa-romeo-tonale-1-5-160"],
+      "make": "Alfa Romeo",
+      "model": "Tonale",
+      "years": ["2022"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/alfa-romeo-tonale-1.5-vgt-160hp-48v-hybrid-tct-45795"
+    },
+    {
+      "ids": ["eu-audi-a1-30-tfsi-116"],
+      "make": "Audi",
+      "model": "A1",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/audi-a1-allstreet-gb-30-tfsi-116hp-s-tronic-52200"
+    },
+    {
+      "ids": ["eu-audi-a4-40-tfsi-204"],
+      "make": "Audi",
+      "model": "A4",
+      "years": ["2020"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/audi-a4-b9-8w-facelift-2019-40-tfsi-204hp-mild-hybrid-s-tronic-42806"
+    },
+    {
+      "ids": ["audi-a5-sedan-2026-de"],
+      "make": "Audi",
+      "model": "A5 Sedan",
+      "years": [],
+      "markets": ["DE"],
+      "source": "https://uploads.audi.com/system/production/car_motorizations/1405/file_en/948f5a9c619c0d53f4eb49277d150599407259a2/eTD-Audi-A5-Sedan-TFSI-150kW-S-tronic_260709.pdf"
+    },
+    {
+      "ids": ["eu-audi-q2-35-tfsi-150"],
+      "make": "Audi",
+      "model": "Q2",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/audi-q2l-facelift-2021-35-tfsi-150hp-s-tronic-55120"
+    },
+    {
+      "ids": ["chery-tiggo-4-urban-2027-au"],
+      "make": "Chery",
+      "model": "Tiggo 4",
+      "years": ["2027"],
+      "markets": ["AU"],
+      "source": "https://cherymotor.com.au/sites/default/files/2026-12/207_25_Tiggo_4_AU_Spec_Sheet_MY2027_v100.pdf"
+    },
+    {
+      "ids": ["eu-citroen-berlingo-1-2-puretech-110"],
+      "make": "Citroen",
+      "model": "Berlingo",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/citroen-berlingo-iii-m-phase-ii-facelift-2024-1.2-puretech-110hp-53047"
+    },
+    {
+      "ids": ["eu-citroen-c3-1-2-puretech-100"],
+      "make": "Citroen",
+      "model": "C3",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/citroen-c3-iv-phase-i-2024-1.2-puretech-101hp-51586"
+    },
+    {
+      "ids": ["eu-citroen-c4-1-2-puretech-130"],
+      "make": "Citroen",
+      "model": "C4",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/citroen-c4-iii-phase-ii-2024-1.2-puretech-130hp-eat8-53000"
+    },
+    {
+      "ids": ["eu-citroen-c4-x-1-2-puretech-130"],
+      "make": "Citroen",
+      "model": "C4 X",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/citroen-c4-x-phase-ii-2024-1.2-puretech-131hp-eat8-54309"
+    },
+    {
+      "ids": ["eu-citroen-c5-aircross-1-2-puretech-131"],
+      "make": "Citroen",
+      "model": "C5 Aircross",
+      "years": ["2022"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/citroen-c5-aircross-i-phase-ii-2022-1.2-puretech-131hp-automatic-45450"
+    },
+    {
+      "ids": ["eu-citroen-c5-x-1-2-130"],
+      "make": "Citroen",
+      "model": "C5 X",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/citroen-c5-x-1.2-puretech-131hp-automatic-44586"
+    },
+    {
+      "ids": ["eu-cupra-formentor-1-5-150"],
+      "make": "Cupra",
+      "model": "Formentor",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/cupra-formentor-facelift-2024-1.5-tsi-150hp-53212"
+    },
+    {
+      "ids": ["eu-cupra-leon-1-5-tsi-150"],
+      "make": "Cupra",
+      "model": "Leon",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/cupra-leon-sportstourer-facelift-2024-1.5-tsi-150hp-53238"
+    },
+    {
+      "ids": ["eu-dacia-duster-1-3-tce-130"],
+      "make": "Dacia",
+      "model": "Duster",
+      "years": ["2022"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/dacia-duster-ii-facelift-2022-1.3-tce-130hp-46760"
+    },
+    {
+      "ids": ["exeed-vx-comfort-eg", "exeed-vx-luxury-eg"],
+      "make": "EXEED",
+      "model": "VX",
+      "years": [],
+      "markets": ["EG"],
+      "source": "https://www.exeedinternational.com/global/vx/"
+    },
+    {
+      "ids": ["eu-fiat-600-1-2-100"],
+      "make": "Fiat",
+      "model": "600",
+      "years": ["2026"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/fiat-600-2023-1.2-t3-100hp-56734"
+    },
+    {
+      "ids": ["eu-ford-kuga-1-5-ecoboost-150"],
+      "make": "Ford",
+      "model": "Kuga",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/ford-kuga-iii-facelift-2024-st-line-1.5-ecoboost-150hp-51000"
+    },
+    {
+      "ids": ["eu-honda-civic-2-0-e-hev"],
+      "make": "Honda",
+      "model": "Civic",
+      "years": ["2025"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/honda-civic-xi-facelift-2024-2.0-i-mmd-184hp-ehev-e-cvt-56732"
+    },
+    {
+      "ids": ["eu-honda-cr-v-2-0-hybrid-184"],
+      "make": "Honda",
+      "model": "CR-V",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/honda-cr-v-vi-2.0-i-mmd-184hp-ehev-e-cvt-50279"
+    },
+    {
+      "ids": ["eu-honda-hr-v-1-5-hybrid-131"],
+      "make": "Honda",
+      "model": "HR-V",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/honda-hr-v-iii-facelift-2024-1.5-i-mmd-131hp-ehev-e-cvt-52609"
+    },
+    {
+      "ids": ["eu-honda-jazz-1-5-hybrid-122"],
+      "make": "Honda",
+      "model": "Jazz",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/honda-jazz-iv-facelift-2023-1.5-i-mmd-122hp-ehev-e-cvt-48480"
+    },
+    {
+      "ids": ["eu-hyundai-bayon-1-0-t-gdi-100"],
+      "make": "Hyundai",
+      "model": "Bayon",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/hyundai-bayon-i-facelift-2024-1.0-t-gdi-100hp-51987"
+    },
+    {
+      "ids": ["eu-hyundai-i10-1-0-67"],
+      "make": "Hyundai",
+      "model": "i10",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/hyundai-i10-iii-facelift-2023-1.0-67hp-automatic-48601"
+    },
+    {
+      "ids": ["eu-hyundai-i20-1-0-t-gdi-100"],
+      "make": "Hyundai",
+      "model": "i20",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/hyundai-i20-iii-facelift-2023-1.0-t-gdi-100hp-mild-hybrid-dct-53330"
+    },
+    {
+      "ids": ["eu-hyundai-kona-1-0-t-gdi-120"],
+      "make": "Hyundai",
+      "model": "Kona",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/hyundai-kona-ii-1.0t-120hp-dct-48421"
+    },
+    {
+      "ids": ["eu-hyundai-santa-fe-1-6-t-gdi-hev-215"],
+      "make": "Hyundai",
+      "model": "Santa Fe",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/hyundai-santa-fe-v-mx5-1.6t-215hp-full-hybrid-4wd-automatic-51604"
+    },
+    {
+      "ids": ["hyundai-tucson-1-6-t-gdi-awd-2025-au", "eu-hyundai-tucson-1-6-t-gdi"],
+      "make": "Hyundai",
+      "model": "Tucson",
+      "years": ["2025"],
+      "markets": ["AU", "EU"],
+      "source": "https://www.hyundai.com/content/dam/hyundai/au/en/models/tucson-2024/petrol/docs/MY25-TUCSON-Brochure.pdf"
+    },
+    {
+      "ids": ["eu-jeep-avenger-1-2-100"],
+      "make": "Jeep",
+      "model": "Avenger",
+      "years": ["2026"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/jeep-avenger-facelift-2026-1.2-gse-t3-100hp-57060"
+    },
+    {
+      "ids": ["eu-jeep-compass-1-5-130"],
+      "make": "Jeep",
+      "model": "Compass",
+      "years": ["2022"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/jeep-compass-ii-mp-facelift-2021-1.5-gse-130hp-e-hybrid-dct-46374"
+    },
+    {
+      "ids": ["eu-jeep-renegade-1-5-130"],
+      "make": "Jeep",
+      "model": "Renegade",
+      "years": ["2022"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/jeep-renegade-facelift-2018-1.5-gse-t4-130hp-e-hybrid-dct-46356"
+    },
+    {
+      "ids": ["kia-carnival-diesel-2027-au"],
+      "make": "Kia",
+      "model": "Carnival",
+      "years": ["2027"],
+      "markets": ["AU"],
+      "source": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/carnival/kia-carnival-brochure.pdf"
+    },
+    {
+      "ids": ["eu-kia-ceed-1-5-t-gdi-140"],
+      "make": "Kia",
+      "model": "Ceed",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/kia-xceed-facelift-2022-1.5-t-gdi-140hp-dct-54237"
+    },
+    {
+      "ids": ["eu-kia-ev3-long-range-204"],
+      "make": "Kia",
+      "model": "EV3",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/kia-ev3-81.4-kwh-204hp-long-range-51837"
+    },
+    {
+      "ids": ["kia-ev5-air-eg"],
+      "make": "Kia",
+      "model": "EV5",
+      "years": [],
+      "markets": ["EG"],
+      "source": "https://www.kia.com/uk/new-cars/ev5/specification/"
+    },
+    {
+      "ids": ["kia-k4-1-6-turbo-2026-au"],
+      "make": "Kia",
+      "model": "K4",
+      "years": ["2026"],
+      "markets": ["AU"],
+      "source": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/k4/kia-k4-brochure.pdf"
+    },
+    {
+      "ids": ["eu-kia-niro-1-6-gdi-hybrid-141"],
+      "make": "Kia",
+      "model": "Niro",
+      "years": ["2026"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/kia-niro-ii-facelift-2026-1.6-gdi-139hp-hybrid-dct-57439"
+    },
+    {
+      "ids": ["eu-kia-picanto-1-0-67"],
+      "make": "Kia",
+      "model": "Picanto",
+      "years": ["2025"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/kia-picanto-iii-facelift-2023-1.0-68hp-automatic-4-seat-55239"
+    },
+    {
+      "ids": ["kia-seltos-hev-fwd-2027-au"],
+      "make": "Kia",
+      "model": "Seltos",
+      "years": ["2027"],
+      "markets": ["AU"],
+      "source": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/seltos/kia-seltos-hybrid-brochure.pdf"
+    },
+    {
+      "ids": ["kia-sportage-diesel-awd-2027-au", "eu-kia-sportage-1-6-t-gdi"],
+      "make": "Kia",
+      "model": "Sportage",
+      "years": ["2025", "2027"],
+      "markets": ["AU", "EU"],
+      "source": "https://www.kia.com/content/dam/kwcms/au/en/images/pdf/sportage/kia-sportage-brochure.pdf"
+    },
+    {
+      "ids": ["eu-kia-stonic-1-0-t-gdi-100"],
+      "make": "Kia",
+      "model": "Stonic",
+      "years": ["2025"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/kia-stonic-facelift-2025-1.0-t-gdi-100hp-55501"
+    },
+    {
+      "ids": ["eu-kia-xceed-1-5-t-gdi-160"],
+      "make": "Kia",
+      "model": "XCeed",
+      "years": ["2022"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/kia-xceed-facelift-2022-1.5-t-gdi-160hp-46270"
+    },
+    {
+      "ids": ["eu-lexus-lbx-1-5-hybrid-136"],
+      "make": "Lexus",
+      "model": "LBX",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/lexus-lbx-1.5-136hp-hybrid-e-cvt-50169"
+    },
+    {
+      "ids": ["eu-mazda-3-2-0-skyactiv-g-122"],
+      "make": "Mazda",
+      "model": "3",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/mazda-3-iv-hatchback-2.0-e-skyactiv-g-122hp-skyactiv-drive-48894"
+    },
+    {
+      "ids": ["eu-mazda-cx-30-2-0-122"],
+      "make": "Mazda",
+      "model": "CX-30",
+      "years": ["2019"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/mazda-cx-30-2.0-skyactiv-g-122hp-37795"
+    },
+    {
+      "ids": ["eu-mazda-cx-5-2-0-skyactiv-g"],
+      "make": "Mazda",
+      "model": "CX-5",
+      "years": ["2022"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/mazda-cx-5-ii-facelift-2021-2.0-e-skyactiv-g-165hp-mild-hybrid-automatic-49406"
+    },
+    {
+      "ids": ["eu-mazda-cx-60-2-5-phev-327"],
+      "make": "Mazda",
+      "model": "CX-60",
+      "years": ["2022"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/mazda-cx-60-2.5-e-skyactiv-328hp-plug-in-hybrid-awd-automatic-45483"
+    },
+    {
+      "ids": ["eu-mercedes-a-200-163"],
+      "make": "Mercedes-Benz",
+      "model": "A-Class",
+      "years": ["2022"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/mercedes-benz-a-class-sedan-v177-facelift-2022-a-200-163hp-mild-hybrid-7g-dct-46627"
+    },
+    {
+      "ids": ["eu-mercedes-b-200-163"],
+      "make": "Mercedes-Benz",
+      "model": "B-Class",
+      "years": ["2022"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/mercedes-benz-b-class-w247-facelift-2022-b-200-163hp-mild-hybrid-7g-dct-46620"
+    },
+    {
+      "ids": ["mercedes-benz-e-class-e-200-2027-eg"],
+      "make": "Mercedes-Benz",
+      "model": "E-Class",
+      "years": ["2027"],
+      "markets": ["EG"],
+      "source": "https://www.mercedes-benz.com.eg/en/passengercars/models/saloon/e-class/overview.html"
+    },
+    {
+      "ids": ["mg-mg7-luxury-2025-eg"],
+      "make": "MG",
+      "model": "MG7",
+      "years": [],
+      "markets": ["EG"],
+      "source": "https://www.mgmotor.com.eg/wp-content/uploads/2025/08/MG7-Brochure-Jul-25-Amended.pdf"
+    },
+    {
+      "ids": ["eu-nissan-micra-1-0-71"],
+      "make": "Nissan",
+      "model": "Micra",
+      "years": ["2018"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/nissan-micra-k14-1.0-ig-71hp-35670"
+    },
+    {
+      "ids": ["eu-opel-corsa-1-2-100"],
+      "make": "Opel",
+      "model": "Corsa",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/opel-corsa-f-facelift-2023-1.2-turbo-100hp-automatic-49038"
+    },
+    {
+      "ids": ["eu-opel-grandland-1-2-130"],
+      "make": "Opel",
+      "model": "Grandland",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/opel-grandland-facelift-2021-1.2i-turbo-130hp-automatic-44169"
+    },
+    {
+      "ids": ["eu-opel-mokka-1-2-130"],
+      "make": "Opel",
+      "model": "Mokka",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/opel-mokka-b-facelift-2024-1.2-turbo-130hp-automatic-53125"
+    },
+    {
+      "ids": ["eu-peugeot-2008-1-2-puretech-130"],
+      "make": "Peugeot",
+      "model": "2008",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/peugeot-2008-ii-facelift-2023-1.2-puretech-130hp-automatic-48804"
+    },
+    {
+      "ids": ["eu-peugeot-208-1-2-puretech-100"],
+      "make": "Peugeot",
+      "model": "208",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/peugeot-208-ii-phase-ii-2023-1.2-puretech-100hp-50473"
+    },
+    {
+      "ids": ["eu-peugeot-3008-1-2-puretech-130"],
+      "make": "Peugeot",
+      "model": "3008",
+      "years": ["2020"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/peugeot-3008-ii-phase-ii-2020-1.2-puretech-131hp-automatic-41852"
+    },
+    {
+      "ids": ["eu-peugeot-5008-1-2-puretech-130"],
+      "make": "Peugeot",
+      "model": "5008",
+      "years": ["2020"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/peugeot-5008-ii-phase-ii-2020-1.2-puretech-130hp-automatic-41740"
+    },
+    {
+      "ids": ["eu-peugeot-rifter-1-2-puretech-110"],
+      "make": "Peugeot",
+      "model": "Rifter",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/peugeot-rifter-l1-facelift-2024-1.2-puretech-110hp-52882"
+    },
+    {
+      "ids": ["eu-renault-arkana-1-3-tce-140"],
+      "make": "Renault",
+      "model": "Arkana",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/renault-arkana-1.3-tce-140hp-edc-42467"
+    },
+    {
+      "ids": ["renault-austral-eg"],
+      "make": "Renault",
+      "model": "Austral",
+      "years": [],
+      "markets": ["EG"],
+      "source": "https://www.renault.com.eg/cars/austral-xhn-order-opening-en/overview.html"
+    },
+    {
+      "ids": ["renault-boreal-eg"],
+      "make": "Renault",
+      "model": "Boreal",
+      "years": [],
+      "markets": ["EG"],
+      "source": "https://www.renault.com.eg/cars/boreal/overview.html"
+    },
+    {
+      "ids": ["eu-renault-captur-1-3-tce-140"],
+      "make": "Renault",
+      "model": "Captur",
+      "years": ["2020"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/renault-captur-ii-1.3-tce-140hp-edc-41888"
+    },
+    {
+      "ids": ["eu-renault-clio-1-0-tce"],
+      "make": "Renault",
+      "model": "Clio",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/renault-clio-v-phase-ii-2023-1.0-tce-91hp-49072"
+    },
+    {
+      "ids": ["renault-duster-eg"],
+      "make": "Renault",
+      "model": "Duster",
+      "years": [],
+      "markets": ["EG"],
+      "source": "https://www.renault.com.eg/cars/duster-p1311-ph1-en/overview.html"
+    },
+    {
+      "ids": ["eu-renault-espace-1-2-200"],
+      "make": "Renault",
+      "model": "Espace",
+      "years": ["2025"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/renault-espace-vi-phase-ii-2025-1.2-e-tech-200hp-full-hybrid-multi-mode-53941"
+    },
+    {
+      "ids": ["renault-kardian-eg"],
+      "make": "Renault",
+      "model": "Kardian",
+      "years": [],
+      "markets": ["EG"],
+      "source": "https://www.renault.com.eg/cars/hjf-ph1-somaca-en/overview.html"
+    },
+    {
+      "ids": ["renault-megane-1-6-eg", "eu-renault-megane-1-3-tce-140"],
+      "make": "Renault",
+      "model": "Megane",
+      "years": ["2021"],
+      "markets": ["EG", "EU"],
+      "source": "https://www.renault.com.eg/CountriesData/Egypt/images/brochure2026/Megane-Brochure.pdf"
+    },
+    {
+      "ids": ["renault-taliant-eg"],
+      "make": "Renault",
+      "model": "Taliant",
+      "years": [],
+      "markets": ["EG"],
+      "source": "https://www.renault.com.eg/CountriesData/Egypt/images/brochure2026/Taliant-Brochure.pdf"
+    },
+    {
+      "ids": ["eu-seat-arona-1-0-tsi-115"],
+      "make": "Seat",
+      "model": "Arona",
+      "years": ["2025"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/seat-arona-facelift-2025-1.0-tsi-115hp-55693"
+    },
+    {
+      "ids": ["eu-seat-ateca-1-5-tsi-150"],
+      "make": "Seat",
+      "model": "Ateca",
+      "years": ["2020"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/seat-ateca-i-facelift-2020-1.5-ecotsi-150hp-dsg-41103"
+    },
+    {
+      "ids": ["eu-seat-ibiza-1-0-tsi-110"],
+      "make": "Seat",
+      "model": "Ibiza",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/seat-ibiza-v-facelift-2021-1.0-tsi-110hp-43772"
+    },
+    {
+      "ids": ["eu-seat-leon-1-5-tsi-150"],
+      "make": "Seat",
+      "model": "Leon",
+      "years": ["2020"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/seat-leon-iv-1.5-etsi-150hp-mild-hybrid-dsg-39369"
+    },
+    {
+      "ids": ["eu-seat-tarraco-1-5-tsi-150"],
+      "make": "Seat",
+      "model": "Tarraco",
+      "years": ["2020"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/seat-tarraco-1.5-ecotsi-evo-150hp-act-dsg-7-seat-42066"
+    },
+    {
+      "ids": ["eu-skoda-elroq-85-286"],
+      "make": "Skoda",
+      "model": "Elroq",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/skoda-elroq-85-82-kwh-286hp-electric-52847"
+    },
+    {
+      "ids": ["eu-skoda-fabia-1-0-tsi-110"],
+      "make": "Skoda",
+      "model": "Fabia",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/skoda-fabia-iv-1.0-tsi-110hp-43755"
+    },
+    {
+      "ids": ["eu-skoda-kamiq-1-0-tsi-116"],
+      "make": "Skoda",
+      "model": "Kamiq",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/skoda-kamiq-facelift-2023-1.0-tsi-115hp-50911"
+    },
+    {
+      "ids": ["eu-skoda-karoq-1-5-tsi-150"],
+      "make": "Skoda",
+      "model": "Karoq",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/skoda-karoq-facelift-2021-1.5-tsi-150hp-dsg-45204"
+    },
+    {
+      "ids": ["eu-skoda-kodiaq-1-5-tsi-150"],
+      "make": "Skoda",
+      "model": "Kodiaq",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/skoda-kodiaq-ii-1.5-tsi-150hp-mild-hybrid-dsg-7-seat-51562"
+    },
+    {
+      "ids": ["eu-skoda-octavia-1-5-tsi-150"],
+      "make": "Skoda",
+      "model": "Octavia",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/skoda-octavia-iv-facelift-2024-1.5-tsi-150hp-mild-hybrid-dsg-51308"
+    },
+    {
+      "ids": ["eu-skoda-scala-1-0-tsi-116"],
+      "make": "Skoda",
+      "model": "Scala",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/skoda-scala-facelift-2023-1.0-tsi-115hp-50906"
+    },
+    {
+      "ids": ["eu-skoda-superb-1-5-tsi-150"],
+      "make": "Skoda",
+      "model": "Superb",
+      "years": ["2019"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/skoda-superb-iii-facelift-2019-1.5-tsi-150hp-dsg-37482"
+    },
+    {
+      "ids": ["toyota-4runner-sr5-2025-ca"],
+      "make": "Toyota",
+      "model": "4Runner",
+      "years": ["2025"],
+      "markets": ["CA"],
+      "source": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%204Runner%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off"
+    },
+    {
+      "ids": ["eu-toyota-aygo-x-1-0-72"],
+      "make": "Toyota",
+      "model": "Aygo X",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/toyota-aygo-x-1.0-vvt-i-72hp-cvt-44979"
+    },
+    {
+      "ids": ["eu-toyota-c-hr-1-8-hybrid"],
+      "make": "Toyota",
+      "model": "C-HR",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/toyota-c-hr-ii-1.8-140hp-hybrid-e-cvt-49024"
+    },
+    {
+      "ids": ["toyota-sequoia-limited-2025-ca"],
+      "make": "Toyota",
+      "model": "Sequoia",
+      "years": ["2025"],
+      "markets": ["CA"],
+      "source": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Sequoia%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off"
+    },
+    {
+      "ids": ["toyota-sienna-le-2025-ca"],
+      "make": "Toyota",
+      "model": "Sienna",
+      "years": ["2025"],
+      "markets": ["CA"],
+      "source": "https://toyotacanada.scene7.com/is/content/toyotacanada/2025%20Sienna%20Product%20Informationpdf?%24%3Fcdh=attachment&bfc=off"
+    },
+    {
+      "ids": ["eu-toyota-yaris-cross-1-5-hybrid-130"],
+      "make": "Toyota",
+      "model": "Yaris Cross",
+      "years": ["2026"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/toyota-yaris-cross-xp210-facelift-2026-1.5-130hp-hybrid-e-cvt-57775"
+    },
+    {
+      "ids": ["eu-volkswagen-golf-1-5-etsi-150"],
+      "make": "Volkswagen",
+      "model": "Golf",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volkswagen-golf-viii-facelift-2024-1.5-etsi-150hp-mild-hybrid-dsg-51252"
+    },
+    {
+      "ids": ["eu-volkswagen-passat-1-5-etsi-150"],
+      "make": "Volkswagen",
+      "model": "Passat",
+      "years": ["2019"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volkswagen-passat-b8-facelift-2019-1.5-tsi-150hp-act-39221"
+    },
+    {
+      "ids": ["eu-volkswagen-polo-1-0-tsi-95"],
+      "make": "Volkswagen",
+      "model": "Polo",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volkswagen-polo-vi-facelift-2021-1.0-tsi-95hp-dsg-43432"
+    },
+    {
+      "ids": ["eu-volkswagen-t-cross-1-0-tsi-115"],
+      "make": "Volkswagen",
+      "model": "T-Cross",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volkswagen-t-cross-facelift-2023-1.0-tsi-115hp-50253"
+    },
+    {
+      "ids": ["eu-volkswagen-t-roc-1-5-tsi-150"],
+      "make": "Volkswagen",
+      "model": "T-Roc",
+      "years": ["2025"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volkswagen-t-roc-ii-1.5-etsi-150hp-mild-hybrid-dsg-55221"
+    },
+    {
+      "ids": ["eu-volkswagen-taigo-1-0-tsi-110"],
+      "make": "Volkswagen",
+      "model": "Taigo",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volkswagen-taigo-1.0-tsi-110hp-dsg-44421"
+    },
+    {
+      "ids": ["eu-volkswagen-tiguan-1-5-etsi-150"],
+      "make": "Volkswagen",
+      "model": "Tiguan",
+      "years": ["2023"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volkswagen-tiguan-iii-1.5-etsi-150hp-mild-hybrid-opf-dsg-50426"
+    },
+    {
+      "ids": ["eu-volkswagen-touran-1-5-tsi-150"],
+      "make": "Volkswagen",
+      "model": "Touran",
+      "years": ["2020"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volkswagen-touran-ii-1.5-tsi-act-150hp-opf-dsg-41684"
+    },
+    {
+      "ids": ["eu-volvo-s60-b4-197"],
+      "make": "Volvo",
+      "model": "S60",
+      "years": ["2022"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volvo-s60-iii-2.0-b4-197hp-mild-hybrid-dct-evo-46515"
+    },
+    {
+      "ids": ["eu-volvo-v60-b4-197"],
+      "make": "Volvo",
+      "model": "V60",
+      "years": ["2020"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volvo-v60-ii-2.0-b4-197hp-mild-hybrid-geartronic-46506"
+    },
+    {
+      "ids": ["eu-volvo-v90-cross-country-b6-299"],
+      "make": "Volvo",
+      "model": "V90",
+      "years": ["2020"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volvo-v90-cross-country-facelift-2020-2.0-b6-299hp-mild-hybrid-awd-automatic-40858"
+    },
+    {
+      "ids": ["eu-volvo-xc40-b4", "eu-volvo-xc40-b3-163"],
+      "make": "Volvo",
+      "model": "XC40",
+      "years": ["2026"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volvo-xc40-facelift-2026-2.0-b4-197hp-mild-hybrid-automatic-57826"
+    },
+    {
+      "ids": ["eu-volvo-xc60-b5-250"],
+      "make": "Volvo",
+      "model": "XC60",
+      "years": ["2021"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volvo-xc60-ii-facelift-2021-2.0-b5-250hp-mild-hybrid-geartronic-43143"
+    },
+    {
+      "ids": ["eu-volvo-xc90-b5-250"],
+      "make": "Volvo",
+      "model": "XC90",
+      "years": ["2024"],
+      "markets": ["EU"],
+      "source": "https://www.auto-data.net/en/volvo-xc90-ii-facelift-2024-2.0-b5-250hp-mild-hybrid-awd-automatic-52705"
+    }
+  ],
+  "models_in_both": [
+    {
+      "make": "audi",
+      "model": "A3 Sedan",
+      "raw_ids": ["a3-sedan"],
+      "published_ids": ["audi-a3-sedan-35-tfsi-2025-de"]
+    },
+    {
+      "make": "audi",
+      "model": "A6 Sedan",
+      "raw_ids": ["a6"],
+      "published_ids": ["audi-a6-sedan-2026-de"]
+    },
+    {
+      "make": "audi",
+      "model": "Q3",
+      "raw_ids": ["q3"],
+      "published_ids": ["audi-q3-35-tfsi-2025-de"]
+    },
+    {
+      "make": "audi",
+      "model": "Q5",
+      "raw_ids": ["q5"],
+      "published_ids": ["audi-q5-2026-de"]
+    },
+    {
+      "make": "audi",
+      "model": "Q7",
+      "raw_ids": ["q7"],
+      "published_ids": ["audi-q7-2026-de"]
+    },
+    {
+      "make": "audi",
+      "model": "Q8",
+      "raw_ids": ["q8"],
+      "published_ids": ["audi-q8-2026-de"]
+    },
+    {
+      "make": "bmw",
+      "model": "1 Series",
+      "raw_ids": ["1-series"],
+      "published_ids": ["eu-bmw-118i-136"]
+    },
+    {
+      "make": "bmw",
+      "model": "3 Series",
+      "raw_ids": ["3-series"],
+      "published_ids": ["bmw-3-series-320i-2025-eg", "bmw-3-series-330i-2025-eg"]
+    },
+    {
+      "make": "bmw",
+      "model": "5 Series",
+      "raw_ids": ["5-series"],
+      "published_ids": ["eu-bmw-520i-208"]
+    },
+    {
+      "make": "chery",
+      "model": "Tiggo 7 Pro",
+      "raw_ids": ["tiggo-7-pro"],
+      "published_ids": ["chery-tiggo-7-pro-special-edition-2025-au"]
+    },
+    {
+      "make": "chery",
+      "model": "Tiggo 7 Pro Max",
+      "raw_ids": ["tiggo-7-pro-max"],
+      "published_ids": ["chery-tiggo-7-pro-max-2025-eg"]
+    },
+    {
+      "make": "chery",
+      "model": "Tiggo 8 Pro Max",
+      "raw_ids": ["tiggo-8-pro-max"],
+      "published_ids": [
+        "chery-tiggo-8-pro-max-ultimate-awd-2024-au",
+        "chery-tiggo-8-pro-max-luxury-2025-eg"
+      ]
+    },
+    {
+      "make": "lexus",
+      "model": "ES",
+      "raw_ids": ["es"],
+      "published_ids": ["lexus-es-250-awd-2025-ca"]
+    },
+    {
+      "make": "lexus",
+      "model": "NX",
+      "raw_ids": ["nx"],
+      "published_ids": ["eu-lexus-nx-350h-244"]
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "C-Class",
+      "raw_ids": ["c-class"],
+      "published_ids": ["mercedes-benz-c-class-c-180-2026-eg"]
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "GLA",
+      "raw_ids": ["gla"],
+      "published_ids": ["mercedes-benz-gla-200-2026-eg"]
+    },
+    {
+      "make": "mercedes-benz",
+      "model": "GLC",
+      "raw_ids": ["glc"],
+      "published_ids": ["mercedes-benz-glc-200-4matic-2027-eg"]
+    },
+    {
+      "make": "mg",
+      "model": "Cyberster",
+      "raw_ids": ["cyberster"],
+      "published_ids": ["mg-cyberster-eg"]
+    },
+    {
+      "make": "mg",
+      "model": "G50 Plus",
+      "raw_ids": ["g50-plus"],
+      "published_ids": ["mg-g50-plus-eg"]
+    },
+    {
+      "make": "mg",
+      "model": "GT",
+      "raw_ids": ["gt"],
+      "published_ids": ["mg-gt-eg"]
+    },
+    {
+      "make": "mg",
+      "model": "HS",
+      "raw_ids": ["hs"],
+      "published_ids": ["mg-hs-eg"]
+    },
+    {
+      "make": "mg",
+      "model": "One",
+      "raw_ids": ["one"],
+      "published_ids": ["mg-one-eg"]
+    },
+    {
+      "make": "mg",
+      "model": "RX5 Plus",
+      "raw_ids": ["rx5-plus"],
+      "published_ids": ["mg-rx5-plus-eg"]
+    },
+    {
+      "make": "mg",
+      "model": "RX9",
+      "raw_ids": ["rx9"],
+      "published_ids": ["mg-rx9-eg"]
+    },
+    {
+      "make": "mitsubishi",
+      "model": "Eclipse Cross",
+      "raw_ids": ["eclipse-cross"],
+      "published_ids": ["eu-mitsubishi-eclipse-cross-1-5-t-163"]
+    },
+    {
+      "make": "mitsubishi",
+      "model": "Xpander",
+      "raw_ids": ["xpander-ae", "xpander-eg", "xpander"],
+      "published_ids": ["mitsubishi-xpander-hl-2026-sa"]
+    },
+    {
+      "make": "nissan",
+      "model": "Juke",
+      "raw_ids": ["juke"],
+      "published_ids": ["eu-nissan-juke-1-0-dig-t-114"]
+    },
+    {
+      "make": "nissan",
+      "model": "Qashqai",
+      "raw_ids": ["qashqai"],
+      "published_ids": ["nissan-qashqai-2025-au", "eu-nissan-qashqai-1-3-dig-t"]
+    },
+    {
+      "make": "nissan",
+      "model": "Sunny",
+      "raw_ids": ["sunny"],
+      "published_ids": ["nissan-sunny-mid-2025-eg"]
+    },
+    {
+      "make": "nissan",
+      "model": "X-Trail",
+      "raw_ids": ["x-trail"],
+      "published_ids": ["nissan-x-trail-2-5-fwd-2025-au", "eu-nissan-x-trail-1-5-e-power-204"]
+    },
+    {
+      "make": "toyota",
+      "model": "Camry",
+      "raw_ids": ["camry-om", "camry"],
+      "published_ids": ["toyota-camry-se-2025-ca"]
+    },
+    {
+      "make": "toyota",
+      "model": "Corolla",
+      "raw_ids": ["corolla-om", "corolla"],
+      "published_ids": [
+        "toyota-corolla-1-5-xli-2025-sa",
+        "toyota-corolla-2-0-2025-ca",
+        "eu-toyota-corolla-1-8-hybrid"
+      ]
+    },
+    {
+      "make": "toyota",
+      "model": "Corolla Cross",
+      "raw_ids": ["corolla-cross"],
+      "published_ids": ["toyota-corolla-cross-le-2025-ca", "eu-toyota-corolla-cross-2-0-hybrid-197"]
+    },
+    {
+      "make": "toyota",
+      "model": "Crown",
+      "raw_ids": ["crown"],
+      "published_ids": ["toyota-crown-limited-2025-ca"]
+    },
+    {
+      "make": "toyota",
+      "model": "RAV4",
+      "raw_ids": ["rav4"],
+      "published_ids": ["toyota-rav4-le-awd-2025-ca", "eu-toyota-rav4-2-5-hybrid-218"]
+    },
+    {
+      "make": "toyota",
+      "model": "Yaris",
+      "raw_ids": ["yaris"],
+      "published_ids": ["eu-toyota-yaris-1-5-hybrid"]
+    }
+  ],
+  "documented_reference_numbers": [
+    {
+      "value": 110,
+      "label": "صفًا دخلت قاعدة معزولة (PGlite) بعد الترحيلين 0007 و0008",
+      "source": "docs/reports/VISION-REVIEW.md، القسم ب، على فرع feat/vision-phase-a"
+    },
+    {
+      "value": 36,
+      "label": "صفحة موديل ثابتة في بناء gh-pages المنشور (ar/cars/*/index.html)",
+      "source": "origin/gh-pages عند 95592a320acef11d2e78d052e38d0e5e705486dc"
+    }
+  ],
+  "notes": [
+    "No data/published.json exists on this branch or on feat/vision-phase-a, so the published column is the frozen snapshot read as a fallback. The report says so wherever the published numbers appear.",
+    "The frozen snapshot lives on feat/vision-phase-a and is read from there with git show; it is not copied onto this branch.",
+    "A raw file carries no numeric model year: model_year is listed among the fields the source does not record, so every raw row reports year: null instead of an inferred year.",
+    "Matching is on normalized make + model. Body-style words are dropped only in the loose comparison, which is reported as a sensitivity check, not used for the lists."
+  ]
+}

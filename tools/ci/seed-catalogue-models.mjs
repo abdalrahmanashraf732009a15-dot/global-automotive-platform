@@ -29,7 +29,12 @@ import { fileURLToPath } from 'node:url';
 const requireFromDb = createRequire(new URL('../../packages/db/package.json', import.meta.url));
 const pg = requireFromDb('pg');
 
-import { addressRefusal, readServiceContainerAddress } from './service-identity.mjs';
+import {
+  addressRefusal,
+  declaredService,
+  readServiceContainerAddress,
+  serviceMetadataRefusal,
+} from './service-identity.mjs';
 
 const FIXTURE = fileURLToPath(
   new URL('../../data/fixtures/catalogue-models.json', import.meta.url),
@@ -47,6 +52,7 @@ export const REASONS = Object.freeze({
   WRONG_JOB: 'wrong_job',
   NOT_LOOPBACK: 'address_not_this_service',
   SERVICE_UNRESOLVED: 'service_container_unresolved',
+  SERVICE_METADATA_INVALID: 'service_metadata_invalid',
   WRONG_DATABASE: 'database_mismatch',
   WRONG_ROLE: 'role_mismatch',
   PATH_ARGUMENT: 'fixture_path_refused',
@@ -65,10 +71,13 @@ export function refusalCode(
   if (message === null) return null;
   if (message.startsWith('this is not a GitHub Actions run')) return REASONS.NOT_ACTIONS;
   if (message.startsWith('this fixture only runs in the')) return REASONS.WRONG_JOB;
-  if (message.startsWith('the service container could not be identified')) {
+  if (message.startsWith('the service ') || message.startsWith('the step declares')) {
+    return REASONS.SERVICE_METADATA_INVALID;
+  }
+  if (message.startsWith('the declared service container could not be identified')) {
     return REASONS.SERVICE_UNRESOLVED;
   }
-  if (message.includes('neither loopback nor this job')) return REASONS.NOT_LOOPBACK;
+  if (message.includes('neither loopback nor the address of this job')) return REASONS.NOT_LOOPBACK;
   if (message.includes('not the fixture database')) return REASONS.WRONG_DATABASE;
   if (message.includes('not the fixture role')) return REASONS.WRONG_ROLE;
   return REASONS.DATABASE_ERROR;
@@ -162,13 +171,21 @@ async function main() {
       job: process.env.GITHUB_JOB ?? '',
       actions: process.env.GITHUB_ACTIONS ?? '',
     };
-    const code = refusalCode(observed, EXPECTED_FIXTURE, readServiceContainerAddress());
+    const declared = declaredService();
+    const metadataProblem = serviceMetadataRefusal(declared);
+    if (metadataProblem !== null) {
+      reportFailure(REASONS.SERVICE_METADATA_INVALID);
+      process.exit(1);
+    }
+    const container = readServiceContainerAddress(declared);
+    const code = refusalCode(observed, EXPECTED_FIXTURE, container);
     if (code !== null) {
       reportFailure(code);
       process.exit(1);
     }
     process.stdout.write(
-      `seed-catalogue-models: target ${observed.database} as ${observed.role} on ${observed.address ?? 'unix socket'}, job ${observed.job}\n`,
+      `seed-catalogue-models: target ${observed.database} as ${observed.role} on ${observed.address ?? 'unix socket'}` +
+        ` (${observed.address && container.ok ? `service network ${container.network}` : 'loopback'}), job ${observed.job}\n`,
     );
 
     await client.query('BEGIN');

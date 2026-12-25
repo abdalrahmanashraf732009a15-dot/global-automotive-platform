@@ -214,7 +214,12 @@ jobs:
       # runs the real ingestion entry point against the postgres service above, on a
       # throwaway migrated database, and fails the job if it skips or points anywhere but
       # loopback. No production data, no ingest.
-      - run: pnpm --filter @gap/db test:model-lookup
+      - name: The model lookup is brand-scoped, and the database it runs against is this job's own service
+        env:
+          CATALOGUE_SERVICE_NAME: postgres
+          CATALOGUE_SERVICE_IMAGE: postgres:16
+          CATALOGUE_SERVICE_PORT: '5432'
+        run: pnpm --filter @gap/db test:model-lookup
       # The mutation tests disable each trigger in turn and assert the row it should
       # reject is rejected, then restore. Not wired before: the job ran the constraint
       # tests and the rollback test only, so a trigger that stopped enforcing anything
@@ -330,14 +335,26 @@ jobs:
       # isolated postgres - nothing else, no specs, no images, no verification state. The
       # seeder refuses a connection that is not loopback before it writes anything, and its
       # own test proves that rule. It is not product data: no application reads it.
-      - name: Seed the models the catalogue snapshot names (fixture, isolated CI database only)
-        # The seeder carries its own expectation - the web-build job, gap_dev, role gap, over
-        # loopback - and checks the runner's own GITHUB_JOB and the live connection against
-        # it before the first write. A caller sets only DATABASE_URL; it cannot declare a
-        # different target, and an alternative fixture path is refused.
-        run: |
-          node --test tools/ci/seed-catalogue-models.test.mjs
-          node tools/ci/seed-catalogue-models.mjs
+      - name: The fixture's identity rule refuses what it must (its own test, no database)
+        # The seeder carries its own expectation - the web-build job, gap_dev, role gap - and
+        # checks the runner's own GITHUB_JOB against it. The service declaration below is the
+        # workflow's own: the seeder reads the one container that image and port select, on
+        # the one network it is attached to, and requires the live connection to be that
+        # address or loopback. Missing metadata is a refusal, and an alternative fixture path
+        # is refused.
+        env:
+          CATALOGUE_SERVICE_NAME: postgres
+          CATALOGUE_SERVICE_IMAGE: postgres:16
+          CATALOGUE_SERVICE_PORT: '5432'
+        run: node --test tools/ci/seed-catalogue-models.test.mjs
+      - name: Seed the models the catalogue snapshot names
+        # Same declaration as the check above; this is the execution, kept as its own step
+        # so a failing rule and a failing write are never reported as one thing.
+        env:
+          CATALOGUE_SERVICE_NAME: postgres
+          CATALOGUE_SERVICE_IMAGE: postgres:16
+          CATALOGUE_SERVICE_PORT: '5432'
+        run: node tools/ci/seed-catalogue-models.mjs
       - name: Import the catalogue snapshot into the database
         run: pnpm db:import:catalogue
       - run: pnpm --filter @gap/api build

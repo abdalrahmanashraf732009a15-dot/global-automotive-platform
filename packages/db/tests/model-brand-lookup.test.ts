@@ -42,7 +42,11 @@ import {
 import { resolveModel } from '../scripts/lib/model-resolve.mjs';
 import {
   addressRefusal,
+  annotate,
+  declaredService,
   readServiceContainerAddress,
+  SERVICE,
+  serviceMetadataRefusal,
 } from '../../../tools/ci/service-identity.mjs';
 import { mkdtemp } from 'node:fs/promises';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
@@ -74,55 +78,66 @@ if (!databaseUrl) {
 
   test.before(async () => {
     /* Isolation first: the connection is opened and checked before any database is
-       created, any migration is applied, or any row is written. */
-    /* The parent connection is proved before the scratch database exists: loopback, or the
-       address of this job's own postgres:16 service container. */
-    const container = readServiceContainerAddress();
+       created, any migration is applied, or any row is written. The job's own declaration of its database service, then the container that
+       declaration selects. In CI, missing metadata is a refusal; locally there is no
+       service container and a loopback connection is the whole story. */
+    const meta = declaredService();
+    const metaProblem = serviceMetadataRefusal(meta);
+    if (process.env.CI && metaProblem !== null) {
+      annotate('model-brand-lookup', 'service_metadata_invalid');
+      throw new Error(`model-brand-lookup: ${metaProblem}: refusing to run`);
+    }
+    const container =
+      metaProblem === null ? readServiceContainerAddress(meta) : { ok: false, reason: metaProblem };
+
+    /* The parent connection is proved before the scratch database exists: this job's own
+       database, this job's own role, and an address that is loopback or that container. */
     const probe = new pg.Client({ connectionString: databaseUrl });
     await probe.connect();
-    const addr = await serverAddress(probe);
-    const parentRole = (await probe.query<{ role: string }>('SELECT current_user AS role')).rows[0]
-      ?.role;
+    const parent = (
+      await probe.query<{ db: string; role: string; addr: string | null }>(
+        'SELECT current_database() AS db, current_user AS role, host(inet_server_addr()) AS addr',
+      )
+    ).rows[0];
     await probe.end();
-    const parentProblem = addressRefusal(addr, container);
+    if (parent?.db !== SERVICE.database || parent?.role !== SERVICE.role) {
+      annotate('model-brand-lookup', 'parent_target_mismatch');
+      throw new Error(
+        `model-brand-lookup: the parent connection is ${parent?.db} as ${parent?.role}, not ${SERVICE.database} as ${SERVICE.role}: refusing to run`,
+      );
+    }
+    const parentProblem = addressRefusal(parent.addr, container);
     if (parentProblem !== null) {
+      annotate('model-brand-lookup', 'parent_address_refused');
       throw new Error(`model-brand-lookup: ${parentProblem}: refusing to run`);
     }
 
     scratch = await createScratchDb('model_lookup_test');
     /* The scratch target is checked on its own connection before a single migration runs
-       against it. */
+       against it: same service, same role, the name this test just generated. */
     db = new pg.Client({ connectionString: scratch.url });
     await db.connect();
-    const scratchAddr = await serverAddress(db);
-    const scratchProblem = addressRefusal(scratchAddr, container);
-    if (scratchProblem !== null) {
-      throw new Error(
-        `model-brand-lookup: the scratch connection: ${scratchProblem}: refusing to run`,
-      );
+    const scratchIdentity = (
+      await db.query<{ db: string; role: string; addr: string | null }>(
+        'SELECT current_database() AS db, current_user AS role, host(inet_server_addr()) AS addr',
+      )
+    ).rows[0];
+    const scratchAddress = addressRefusal(scratchIdentity?.addr ?? null, container);
+    if (scratchIdentity?.db !== scratch.name) {
+      annotate('model-brand-lookup', 'scratch_name_mismatch');
+      throw new Error('model-brand-lookup: the scratch connection is not the database it created');
     }
-    /* Before a single migration runs: the engine, the database name and the address this
-       connection is on. */
-    const identity = await db.query<{
-      db: string;
-      addr: string | null;
-      role: string;
-      version: string;
-    }>(
-      'SELECT current_database() AS db, host(inet_server_addr()) AS addr, current_user AS role, version() AS version',
-    );
-    const identityProblem = addressRefusal(identity.rows[0]?.addr ?? null, container);
-    if (
-      identity.rows[0]?.db !== scratch.name ||
-      identity.rows[0]?.role !== parentRole ||
-      identityProblem !== null
-    ) {
-      throw new Error(
-        `model-brand-lookup: the scratch target (${identity.rows[0]?.db} as ${identity.rows[0]?.role} on ${identity.rows[0]?.addr}) is not the job's service with the generated scratch name: refusing to run`,
-      );
+    if (scratchIdentity?.role !== SERVICE.role) {
+      annotate('model-brand-lookup', 'scratch_role_mismatch');
+      throw new Error('model-brand-lookup: the scratch connection is not the job role');
     }
+    if (scratchAddress !== null) {
+      annotate('model-brand-lookup', 'scratch_address_refused');
+      throw new Error(`model-brand-lookup: the scratch connection: ${scratchAddress}`);
+    }
+    const identity = scratchIdentity;
     process.stdout.write(
-      `model-brand-lookup: pre-migrate target ${identity.rows[0]?.db} on ${identity.rows[0]?.addr ?? 'unix socket'} - ${identity.rows[0]?.version.split(' on ')[0]}\n`,
+      `model-brand-lookup: pre-migrate target ${identity?.db} as ${identity?.role} on ${identity?.addr ?? 'unix socket'} (${container.ok ? `service network ${container.network}` : 'loopback'})\n`,
     );
     await migrate(scratch.url, 'up');
     /* And after: the migrations left this same database, on the same address. */

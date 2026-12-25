@@ -56,7 +56,7 @@ test("an address that is not this job's service is refused", () => {
   for (const address of ['10.0.0.5', '172.20.97.219', '203.0.113.9']) {
     assert.match(
       fixtureIdentityRefusal({ ...ok, address }, expected, container),
-      /neither loopback nor this job's service container/,
+      /neither loopback nor the address of this job's declared service container/,
     );
   }
   assert.equal(fixtureIdentityRefusal({ ...ok, address: '172.18.0.2' }, expected, container), null);
@@ -112,11 +112,14 @@ test("the address rule: loopback, or this job's own service container", async ()
   assert.equal(addressRefusal('172.18.0.2', container), null, "the job's own container address");
   assert.match(
     addressRefusal('172.18.0.9', container),
-    /neither loopback nor this job's service container/,
+    /neither loopback nor the address of this job's declared service container/,
   );
   assert.match(
     addressRefusal('172.18.0.2', { ok: false, reason: 'service_container_not_unique' }),
-    /could not be identified \(service_container_not_unique\)/,
+    /the declared service container could not be identified \(service_container_not_unique\)/,
   );
-  assert.match(addressRefusal(null, { ok: false, reason: 'y' }), /could not be identified/);
+  assert.match(
+    addressRefusal(null, { ok: false, reason: 'y' }),
+    /the declared service container could not be identified/,
+  );
 });

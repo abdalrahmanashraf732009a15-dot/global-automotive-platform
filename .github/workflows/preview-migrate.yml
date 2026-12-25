@@ -1,0 +1,54 @@
+name: Preview migrate
+# A preview database gets the schema the branch expects, and nothing else can reach it.
+# Started by hand only: there is no push or pull_request trigger, so a branch update cannot
+# migrate a database by accident. The `preview` environment carries its own approval rules,
+# and scripts/ci/preview-oidc-guard.mjs decides whether the run may connect at all.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type migrate-preview to run'
+        required: true
+        default: ''
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: preview-migrate
+  cancel-in-progress: false
+jobs:
+  migrate:
+    name: Migrate the preview database
+    runs-on: ubuntu-latest
+    environment: preview
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - name: Fetch this run's OIDC token
+        run: |
+          set -euo pipefail
+          curl -sS -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+            "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=gap-preview-migrate" \
+            | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const v=JSON.parse(s).value;if(!v){process.exit(1)}process.stdout.write(v)})' \
+            > /tmp/oidc.jwt
+          test -s /tmp/oidc.jwt
+      - name: Guard - claims and a preview-only database
+        env:
+          PREVIEW_DATABASE_URL: ${{ secrets.PREVIEW_DATABASE_URL }}
+          PRODUCTION_DB_HOSTS: ${{ vars.PRODUCTION_DB_HOSTS }}
+          GITHUB_REPOSITORY_ID: ${{ github.repository_id }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: node scripts/ci/preview-oidc-guard.mjs --token-file=/tmp/oidc.jwt --workflow="Preview migrate" --confirm="$CONFIRM"
+      - run: pnpm install --frozen-lockfile
+      - name: Apply migrations
+        env:
+          PREVIEW_DATABASE_URL: ${{ secrets.PREVIEW_DATABASE_URL }}
+        run: |
+          set -euo pipefail
+          # The API reads PREVIEW_DATABASE_URL in preview mode; the migrate CLI reads
+          # DATABASE_URL. This step is the one place the two names meet, and it lives only
+          # for the length of this command.
+          DATABASE_URL="${PREVIEW_DATABASE_URL}" pnpm db:migrate:deploy

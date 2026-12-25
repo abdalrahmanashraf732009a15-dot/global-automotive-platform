@@ -7,7 +7,9 @@
  * private. Runs before `next build` and before `next start`, so a public deploy cannot
  * happen by forgetting a flag.
  */
-const PHASES = ['private', 'public'];
+import { normaliseOrigin, previewDeploymentOrigins } from './preview-mode.mjs';
+
+const PHASES = ['private', 'preview', 'public'];
 
 const PUBLIC_MODE_REQUIREMENTS = [
   'GAP_LICENSED_ASSETS_CONFIRMED=true — an explicit assertion that licensed 3D assets, images and interior assets have replaced every placeholder',
@@ -48,7 +50,9 @@ if (process.env.NODE_ENV === 'production' && rawPhase === '') {
 }
 
 if (!PHASES.includes(phase)) {
-  console.error(`phase gate: GAP_PHASE must be one of ${PHASES.join(' or ')} (got "${phase}")`);
+  console.error(
+    `phase gate: GAP_PHASE must be one of ${PHASES.slice(0, -1).join(', ')} or ${PHASES[PHASES.length - 1]} (got "${phase}")`,
+  );
   process.exit(1);
 }
 
@@ -57,7 +61,54 @@ const nonLocal = origins.filter((o) => {
   return host === null || !isLocal(host);
 });
 
-if (phase === 'public') {
+if (phase === 'preview') {
+  const fail = (message) => {
+    console.error(message);
+    process.exit(1);
+  };
+  const vercelEnv = (process.env.VERCEL_ENV ?? '').trim();
+  if (vercelEnv !== 'preview') {
+    fail(
+      'phase gate: GAP_PHASE=preview is refused here. This mode exists for a Vercel preview ' +
+        `deployment and requires VERCEL_ENV=preview (got ${vercelEnv === '' ? 'nothing' : `"${vercelEnv}"`}).`,
+    );
+  }
+  const accepted = previewDeploymentOrigins(process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL);
+  if (accepted.length === 0) {
+    fail(
+      'phase gate: GAP_PHASE=preview needs VERCEL_URL or VERCEL_BRANCH_URL so WEB_ORIGIN can be ' +
+        'checked against this deployment. Refusing to accept an origin it cannot verify.',
+    );
+  }
+  if (origins.length !== 1) {
+    fail(
+      `phase gate: GAP_PHASE=preview requires exactly one WEB_ORIGIN (got ${origins.length}). ` +
+        'A preview serves one origin; a list is a deploy mistake.',
+    );
+  }
+  const given = normaliseOrigin(origins[0]);
+  if (given === null || !accepted.includes(given)) {
+    fail(
+      "phase gate: WEB_ORIGIN must be this deployment's own https preview origin. " +
+        `Accepted: ${accepted.join(' or ')} (got "${origins[0]}").`,
+    );
+  }
+  if ((process.env.PUBLIC_REGISTRATION ?? '').trim().toLowerCase() === 'open') {
+    fail(
+      'phase gate: GAP_PHASE=preview refuses public registration. ' +
+        'PUBLIC_REGISTRATION=open would let a preview create real accounts; set it closed there.',
+    );
+  }
+  console.log(`phase gate: ok (GAP_PHASE=preview, origin ${given}, noindex on)`);
+  process.exit(0);
+} else if (phase === 'public') {
+  if ((process.env.VERCEL_ENV ?? '').trim() === 'preview') {
+    console.error(
+      'phase gate: GAP_PHASE=public is refused on a Vercel preview deployment (VERCEL_ENV=preview). ' +
+        'A preview is not the public site; use GAP_PHASE=preview there.',
+    );
+    process.exit(1);
+  }
   const missing = [];
   if (confirmed !== 'true') missing.push(...PUBLIC_MODE_REQUIREMENTS);
   if (nonLocal.length === 0) {

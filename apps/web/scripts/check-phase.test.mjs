@@ -26,7 +26,7 @@ function run(env) {
 test('refusal 1: an unknown GAP_PHASE is refused', () => {
   const r = run({ GAP_PHASE: 'staging' });
   assert.equal(r.code, 1);
-  assert.match(r.stderr, /GAP_PHASE must be one of private or public \(got "staging"\)/);
+  assert.match(r.stderr, /GAP_PHASE must be one of private, preview or public \(got "staging"\)/);
 });
 
 test('refusal 2: public mode without the licensed-assets assertion is refused', () => {
@@ -122,4 +122,124 @@ test('public mode passes only with the assertion, an https origin and no localho
   });
   assert.equal(r.code, 0);
   assert.match(r.stdout, /phase gate: ok \(GAP_PHASE=public/);
+});
+
+// META-011: the preview mode. Every cell of the matrix, accepted or refused, with the
+// reason it prints. VERCEL_URL and VERCEL_BRANCH_URL are Vercel's own deployment hosts.
+
+const PREVIEW_HOST = 'gap-web-git-feat-preview-team.vercel.app';
+const PREVIEW_ORIGIN = `https://${PREVIEW_HOST}`;
+
+test('preview: a Vercel preview deployment with its own origin passes', () => {
+  const r = run({
+    GAP_PHASE: 'preview',
+    VERCEL_ENV: 'preview',
+    VERCEL_URL: PREVIEW_HOST,
+    WEB_ORIGIN: PREVIEW_ORIGIN,
+  });
+  assert.equal(r.code, 0);
+  assert.match(r.stdout, /GAP_PHASE=preview, origin https:\/\/gap-web-git-feat-preview-team\.vercel\.app, noindex on/);
+});
+
+test('preview: the branch alias host is accepted too', () => {
+  const r = run({
+    GAP_PHASE: 'preview',
+    VERCEL_ENV: 'preview',
+    VERCEL_URL: 'gap-web-abc123-team.vercel.app',
+    VERCEL_BRANCH_URL: PREVIEW_HOST,
+    WEB_ORIGIN: PREVIEW_ORIGIN,
+  });
+  assert.equal(r.code, 0);
+});
+
+test('preview: refused on a production deployment', () => {
+  const r = run({
+    GAP_PHASE: 'preview',
+    VERCEL_ENV: 'production',
+    VERCEL_URL: 'gap.example',
+    WEB_ORIGIN: 'https://gap.example',
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /GAP_PHASE=preview is refused here/);
+  assert.match(r.stderr, /VERCEL_ENV=preview \(got "production"\)/);
+});
+
+test('preview: refused with no VERCEL_ENV at all (a laptop, or a misconfigured deploy)', () => {
+  const r = run({ GAP_PHASE: 'preview', VERCEL_URL: PREVIEW_HOST, WEB_ORIGIN: PREVIEW_ORIGIN });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /VERCEL_ENV=preview \(got nothing\)/);
+});
+
+test('preview: refused when WEB_ORIGIN is not this deployment host', () => {
+  const r = run({
+    GAP_PHASE: 'preview',
+    VERCEL_ENV: 'preview',
+    VERCEL_URL: PREVIEW_HOST,
+    WEB_ORIGIN: 'https://gap.example',
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /must be this deployment's own https preview origin/);
+});
+
+test('preview: refused when WEB_ORIGIN is a plain-http origin', () => {
+  const r = run({
+    GAP_PHASE: 'preview',
+    VERCEL_ENV: 'preview',
+    VERCEL_URL: PREVIEW_HOST,
+    WEB_ORIGIN: `http://${PREVIEW_HOST}`,
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /must be this deployment's own https preview origin/);
+});
+
+test('preview: refused when WEB_ORIGIN is a list', () => {
+  const r = run({
+    GAP_PHASE: 'preview',
+    VERCEL_ENV: 'preview',
+    VERCEL_URL: PREVIEW_HOST,
+    WEB_ORIGIN: `${PREVIEW_ORIGIN},https://gap.example`,
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /requires exactly one WEB_ORIGIN \(got 2\)/);
+});
+
+test('preview: refused when Vercel gives it no host to check against', () => {
+  const r = run({ GAP_PHASE: 'preview', VERCEL_ENV: 'preview', WEB_ORIGIN: PREVIEW_ORIGIN });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /needs VERCEL_URL or VERCEL_BRANCH_URL/);
+});
+
+test('preview: refused with public registration open', () => {
+  const r = run({
+    GAP_PHASE: 'preview',
+    VERCEL_ENV: 'preview',
+    VERCEL_URL: PREVIEW_HOST,
+    WEB_ORIGIN: PREVIEW_ORIGIN,
+    PUBLIC_REGISTRATION: 'open',
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /refuses public registration/);
+});
+
+test('public mode is refused on a preview deployment', () => {
+  const r = run({
+    GAP_PHASE: 'public',
+    GAP_LICENSED_ASSETS_CONFIRMED: 'true',
+    VERCEL_ENV: 'preview',
+    VERCEL_URL: PREVIEW_HOST,
+    WEB_ORIGIN: PREVIEW_ORIGIN,
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /GAP_PHASE=public is refused on a Vercel preview deployment/);
+});
+
+test('private mode still refuses a production origin, preview or not', () => {
+  const r = run({
+    GAP_PHASE: 'private',
+    VERCEL_ENV: 'preview',
+    VERCEL_URL: PREVIEW_HOST,
+    WEB_ORIGIN: PREVIEW_ORIGIN,
+  });
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /refuses a production origin/);
 });

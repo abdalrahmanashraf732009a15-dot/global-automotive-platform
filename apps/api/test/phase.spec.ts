@@ -1,18 +1,39 @@
-import { assertPhaseAllowed, PHASES } from '../src/config/phase';
+import {
+  PHASES,
+  PREVIEW_FORBIDDEN_VARIABLES,
+  assertPhaseAllowed,
+  previewLeakedVariables,
+} from '../src/config/phase';
 
 const LOCAL = 'http://localhost:3000';
+const PREVIEW_HOST = 'gap-web-git-feat-preview-team.vercel.app';
+const PREVIEW_ORIGIN = `https://${PREVIEW_HOST}`;
 
-describe('assertPhaseAllowed', () => {
-  it('defaults to the private phase when GAP_PHASE is unset or blank', () => {
-    expect(PHASES).toEqual(['private', 'public']);
-    expect(assertPhaseAllowed({ webOrigins: [LOCAL] })).toBe('private');
-    expect(assertPhaseAllowed({ phase: '   ', webOrigins: [LOCAL] })).toBe('private');
+/** One preview deployment, as Vercel describes it. */
+const preview = (over: Record<string, unknown> = {}) => ({
+  phase: 'preview',
+  vercelEnv: 'preview',
+  vercelUrl: PREVIEW_HOST,
+  webOrigins: [PREVIEW_ORIGIN],
+  ...over,
+});
+
+describe('assertPhaseAllowed: the three phases', () => {
+  it('knows exactly three phases', () => {
+    expect(PHASES).toEqual(['private', 'preview', 'public']);
   });
 
-  it('refuses a phase it does not know', () => {
+  it('refuses a phase it does not know, and names all three', () => {
     expect(() => assertPhaseAllowed({ phase: 'staging', webOrigins: [LOCAL] })).toThrow(
-      /GAP_PHASE must be one of private or public \(got "staging"\)/,
+      /GAP_PHASE must be one of private, preview or public \(got "staging"\)/,
     );
+  });
+});
+
+describe('assertPhaseAllowed: private (the internal demo, unchanged)', () => {
+  it('defaults to private when GAP_PHASE is unset or blank', () => {
+    expect(assertPhaseAllowed({ webOrigins: [LOCAL] })).toBe('private');
+    expect(assertPhaseAllowed({ phase: '   ', webOrigins: [LOCAL] })).toBe('private');
   });
 
   it('treats every localhost spelling as local', () => {
@@ -30,13 +51,16 @@ describe('assertPhaseAllowed', () => {
     expect(assertPhaseAllowed({ webOrigins: ['', '   ', LOCAL] })).toBe('private');
   });
 
-  it('refuses a production origin in the private phase', () => {
+  it('refuses a production origin, preview deployment or not', () => {
     expect(() => assertPhaseAllowed({ webOrigins: ['https://example.com'] })).toThrow(
       /refuses a production origin/,
     );
+    expect(() =>
+      assertPhaseAllowed({ webOrigins: [PREVIEW_ORIGIN], vercelEnv: 'preview' }),
+    ).toThrow(/refuses a production origin/);
   });
 
-  it('refuses an origin it cannot parse in the private phase', () => {
+  it('refuses an origin it cannot parse', () => {
     expect(() => assertPhaseAllowed({ webOrigins: ['not a url'] })).toThrow(
       /refuses a production origin/,
     );
@@ -53,7 +77,75 @@ describe('assertPhaseAllowed', () => {
       assertPhaseAllowed({ nodeEnv: 'production', phase: 'private', webOrigins: [LOCAL] }),
     ).toBe('private');
   });
+});
 
+describe('assertPhaseAllowed: preview (the restricted third mode)', () => {
+  it('accepts a Vercel preview deployment on its own origin', () => {
+    expect(assertPhaseAllowed(preview())).toBe('preview');
+  });
+
+  it('accepts the branch alias host as well as the deployment host', () => {
+    expect(
+      assertPhaseAllowed(
+        preview({
+          vercelUrl: 'gap-web-abc123-team.vercel.app',
+          vercelBranchUrl: PREVIEW_HOST,
+        }),
+      ),
+    ).toBe('preview');
+  });
+
+  it('refuses preview on a production deployment', () => {
+    expect(() => assertPhaseAllowed(preview({ vercelEnv: 'production' }))).toThrow(
+      /GAP_PHASE=preview is refused here/,
+    );
+  });
+
+  it('refuses preview with no VERCEL_ENV at all', () => {
+    expect(() => assertPhaseAllowed(preview({ vercelEnv: undefined }))).toThrow(
+      /VERCEL_ENV=preview \(got nothing\)/,
+    );
+  });
+
+  it('refuses a WEB_ORIGIN that is not this deployment host', () => {
+    expect(() => assertPhaseAllowed(preview({ webOrigins: ['https://gap.example'] }))).toThrow(
+      /must be this deployment's own https preview origin/,
+    );
+  });
+
+  it('refuses a plain-http origin', () => {
+    expect(() =>
+      assertPhaseAllowed(preview({ webOrigins: [`http://${PREVIEW_HOST}`] })),
+    ).toThrow(/must be this deployment's own https preview origin/);
+  });
+
+  it('refuses an origin with a path', () => {
+    expect(() =>
+      assertPhaseAllowed(preview({ webOrigins: [`${PREVIEW_ORIGIN}/ar/cars`] })),
+    ).toThrow(/must be this deployment's own https preview origin/);
+  });
+
+  it('refuses a list of origins', () => {
+    expect(() =>
+      assertPhaseAllowed(preview({ webOrigins: [PREVIEW_ORIGIN, 'https://gap.example'] })),
+    ).toThrow(/requires exactly one WEB_ORIGIN \(got 2\)/);
+  });
+
+  it('refuses when Vercel gives it no host to check against', () => {
+    expect(() =>
+      assertPhaseAllowed(preview({ vercelUrl: undefined, vercelBranchUrl: undefined })),
+    ).toThrow(/needs VERCEL_URL or VERCEL_BRANCH_URL/);
+  });
+
+  it('refuses public registration', () => {
+    expect(() => assertPhaseAllowed(preview({ publicRegistrationOpen: true }))).toThrow(
+      /refuses public registration/,
+    );
+    expect(assertPhaseAllowed(preview({ publicRegistrationOpen: false }))).toBe('preview');
+  });
+});
+
+describe('assertPhaseAllowed: public (unchanged rules, plus the preview refusal)', () => {
   it('accepts public mode once the flag is set and every origin is https', () => {
     expect(
       assertPhaseAllowed({
@@ -62,6 +154,17 @@ describe('assertPhaseAllowed', () => {
         webOrigins: ['https://gap.example'],
       }),
     ).toBe('public');
+  });
+
+  it('refuses public mode on a preview deployment', () => {
+    expect(() =>
+      assertPhaseAllowed({
+        phase: 'public',
+        licensedAssetsConfirmed: 'true',
+        vercelEnv: 'preview',
+        webOrigins: [PREVIEW_ORIGIN],
+      }),
+    ).toThrow(/GAP_PHASE=public is refused on a Vercel preview deployment/);
   });
 
   it('refuses public mode without the licensed-assets flag', () => {
@@ -99,5 +202,25 @@ describe('assertPhaseAllowed', () => {
         webOrigins: ['https://gap.example', 'not a url'],
       }),
     ).toThrow(/could not be parsed: not a url/);
+  });
+});
+
+describe('previewLeakedVariables (the preview cannot read production values)', () => {
+  it('names the two production variables', () => {
+    expect([...PREVIEW_FORBIDDEN_VARIABLES]).toEqual(['DATABASE_URL', 'JWT_ACCESS_SECRET']);
+  });
+
+  it('is empty for a clean preview environment', () => {
+    expect(previewLeakedVariables({ PREVIEW_DATABASE_URL: 'x', PREVIEW_JWT_ACCESS_SECRET: 'y' })).toEqual([]);
+    expect(previewLeakedVariables({ DATABASE_URL: '', JWT_ACCESS_SECRET: '   ' })).toEqual([]);
+  });
+
+  it('reports whichever production names are present', () => {
+    expect(previewLeakedVariables({ DATABASE_URL: 'postgres://x' })).toEqual(['DATABASE_URL']);
+    expect(previewLeakedVariables({ JWT_ACCESS_SECRET: 'x' })).toEqual(['JWT_ACCESS_SECRET']);
+    expect(previewLeakedVariables({ DATABASE_URL: 'x', JWT_ACCESS_SECRET: 'y' })).toEqual([
+      'DATABASE_URL',
+      'JWT_ACCESS_SECRET',
+    ]);
   });
 });

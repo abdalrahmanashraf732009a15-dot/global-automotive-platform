@@ -209,6 +209,12 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:db
+      # The model lookup is brand-scoped: the same slug under two brands must answer each
+      # brand its own row, and a miss or an ambiguity must refuse rather than link. This
+      # runs the real ingestion entry point against the postgres service above, on a
+      # throwaway migrated database, and fails the job if it skips or points anywhere but
+      # loopback. No production data, no ingest.
+      - run: pnpm --filter @gap/db test:model-lookup
       # The mutation tests disable each trigger in turn and assert the row it should
       # reject is rejected, then restore. Not wired before: the job ran the constraint
       # tests and the rollback test only, so a trigger that stopped enforcing anything

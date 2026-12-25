@@ -8,6 +8,7 @@
     "migrate:down": "node-pg-migrate down -m migrations --migration-file-language sql --count 999",
     "seed": "tsx src/seed.ts",
     "test:constraints": "tsx src/test-constraints.ts && node --test scripts/lib/generation.test.mjs",
+    "test:model-lookup": "node --import tsx --test tests/model-brand-lookup.test.ts",
     "test": "tsx --test tests/*.test.ts",
     "test:mutations": "tsx src/test-mutations.ts",
     "test:rollback": "tsx src/test-rollback.ts && pnpm test:translation",

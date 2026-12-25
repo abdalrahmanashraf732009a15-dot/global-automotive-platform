@@ -28,7 +28,7 @@ export declare function resolveModelLookup(
 
 /** Read-only: the same decision, taken from the brand's rows. Never writes. */
 export declare function lookupModel(
-  client: { query: (sql: string, params?: unknown[]) => Promise<{ rows: any[] }> },
+  client: { query: (sql: string, params?: unknown[]) => Promise<{ rows: ModelRow[] }> },
   brandId: string,
   name: string,
   aliases?: readonly string[],

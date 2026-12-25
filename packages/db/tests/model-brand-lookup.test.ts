@@ -40,7 +40,7 @@ import {
   type TargetBrand,
 } from '../../../scripts/ingestion/ingest-nhtsa.js';
 import { resolveModel } from '../scripts/lib/model-resolve.mjs';
-import { mkdtemp, writeFile } from 'node:fs/promises';
+import { mkdtemp } from 'node:fs/promises';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';

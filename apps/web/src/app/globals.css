@@ -6874,6 +6874,15 @@ body:has(.marketgrid) .sec {
   font-size: var(--gap-text-xs);
   font-weight: 600;
 }
+
+/* The car page's source badge: one recorded document and a live record. Text only,
+   no pill, no background and no border, so it cannot be read as the body chip
+   beside it or as a status pill. */
+.source-badge {
+  color: var(--gap-fg-dim);
+  font-size: var(--gap-text-xs);
+  font-weight: 600;
+}
 .car-sub {
   margin: 4px 0 16px;
   color: var(--gap-fg-dim);

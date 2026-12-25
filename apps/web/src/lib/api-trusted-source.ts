@@ -14,8 +14,10 @@ import { getVercelOidcToken } from '@vercel/oidc';
  *  - a preview request does not follow redirects, so a redirect cannot carry the token to
  *    another host.
  *
- * `server-only` makes importing this module from a client component a build error, so the
- * token cannot reach the browser bundle.
+ * `server-only` makes importing this module from a client bundle a build error, so the token
+ * cannot reach the browser. The test runner gets an empty stub of that marker through the
+ * patched package below, which is what lets a plain `node --test` import this file without
+ * weakening the barrier in the app.
  */
 export const TRUSTED_OIDC_HEADER = 'x-vercel-trusted-oidc-idp-token';
 

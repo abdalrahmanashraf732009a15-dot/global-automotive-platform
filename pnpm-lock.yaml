@@ -7,6 +7,11 @@ settings:
 overrides:
   next>postcss: 8.5.23
 
+patchedDependencies:
+  server-only@0.0.1:
+    hash: 46499865ef01cd1fce4eb475de66e2581264f87d5984ea01ceabb329ff2794c9
+    path: patches/server-only@0.0.1.patch
+
 importers:
 
   .:
@@ -217,8 +222,8 @@ importers:
         specifier: ^19.0.0
         version: 19.3.1(react@19.3.1)
       server-only:
-        specifier: ^0.0.1
-        version: 0.0.1
+        specifier: 0.0.1
+        version: 0.0.1(patch_hash=46499865ef01cd1fce4eb475de66e2581264f87d5984ea01ceabb329ff2794c9)
       three:
         specifier: ^0.170.0
         version: 0.170.0
@@ -9586,7 +9591,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  server-only@0.0.1: {}
+  server-only@0.0.1(patch_hash=46499865ef01cd1fce4eb475de66e2581264f87d5984ea01ceabb329ff2794c9): {}
 
   set-function-length@1.2.2:
     dependencies:

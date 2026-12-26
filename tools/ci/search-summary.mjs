@@ -16,9 +16,13 @@
  * Every check fails closed: an unknown field, a wrong type, a value outside its enum, an
  * answered request with no count, an unsettled request with one, a missing record, or a
  * disagreement with the test's own file - all mean "publish nothing" and a non-zero exit.
+ *
+ * The report is the proof that this visit is the one worth describing: Playwright's own JSON
+ * must show that the pinned test ran in the Chromium project and failed. A link file on its
+ * own proves nothing - any catch block can write one.
  */
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync, writeFileSync, mkdirSync, renameSync, rmSync } from 'node:fs';
+import { join, basename } from 'node:path';
 
 const PREFIX = '[search-trace]';
 const V = 1;
@@ -33,6 +37,12 @@ const KEYS = {
   page: ['v', 'rid', 'name', 'state', 'reason', 'total', 'items'],
 };
 const LINK_KEYS = ['rid', 'state', 'reason'];
+/** The one test this summary may describe. Pinned here, never read out of the report. */
+const TEST_FILE = 'search.spec.ts';
+const TEST_PROJECT = 'chromium';
+const TEST_TITLE = 'a second make returns its own count, not the first one';
+/** Playwright marks a failing test `unexpected`; its last result carries one of these. */
+const FAILED_RESULTS = ['failed', 'timedOut', 'interrupted'];
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
@@ -75,11 +85,45 @@ function check(record) {
   return null;
 }
 
+const reportPath = arg('playwright-json', '/tmp/playwright-chromium.json');
 const webLog = arg('web-log', '/tmp/web.log');
 const linkPath = arg('test-output', '/tmp/search-trace-link.json');
 const outDir = arg('out-dir', '/tmp/ci-search-summary');
+const OUT_NAME = 'search-summary.json';
 
-/* 1. What the failing visit itself reported. */
+/** Every spec in the report, at any suite depth, with the file it came from. */
+function collect(suites, file, out = []) {
+  for (const suite of suites ?? []) {
+    const here = typeof suite.file === 'string' ? suite.file : file;
+    for (const spec of suite.specs ?? []) out.push({ spec, file: spec.file ?? here });
+    collect(suite.suites, here, out);
+  }
+  return out;
+}
+
+/* 1. Playwright's own report: the pinned test, in Chromium, failed. */
+let report;
+try {
+  report = JSON.parse(readFileSync(reportPath, 'utf8'));
+} catch {
+  fail(7, 'the playwright report is missing or unreadable');
+}
+const found = collect(report.suites, null).filter(
+  ({ spec, file }) =>
+    typeof file === 'string' && basename(file) === TEST_FILE && spec.title === TEST_TITLE,
+);
+if (found.length !== 1) fail(7, `expected one ${TEST_TITLE} in the report, found ${found.length}`);
+const runs = (found[0].spec.tests ?? []).filter((test) => test.projectName === TEST_PROJECT);
+if (runs.length !== 1)
+  fail(7, `expected one ${TEST_PROJECT} run of that test, found ${runs.length}`);
+const [run] = runs;
+if (run.status !== 'unexpected')
+  fail(7, `that ${TEST_PROJECT} run is ${run.status}, not a failure`);
+const lastResult = (run.results ?? []).at(-1);
+if (!lastResult || !FAILED_RESULTS.includes(lastResult.status))
+  fail(7, 'that run carries no failed result');
+
+/* 2. What the failing visit itself reported. */
 let link;
 try {
   link = JSON.parse(readFileSync(linkPath, 'utf8'));
@@ -98,7 +142,7 @@ if (!STATE.includes(link.state)) fail(3, 'the link has no valid state');
 if (!(link.reason === null || REASON.includes(link.reason)))
   fail(3, 'the link reason is not allowed');
 
-/* 2. The page's own lines, each checked before it is kept. */
+/* 3. The page's own lines, each checked before it is kept. */
 let lines;
 try {
   lines = readFileSync(webLog, 'utf8').split('\n');
@@ -120,12 +164,14 @@ for (const line of lines) {
   records.push(record);
 }
 
-/* 3. This visit's records, sealed by its page line. */
+/* 4. This visit's records, sealed by exactly one page line. A second page line for the
+ * same id is a disagreement, not something to resolve by taking the first. */
 const mine = records.filter((r) => r.rid === link.rid);
-const pageAt = mine.findIndex((r) => r.name === 'page');
-if (pageAt === -1) fail(4, 'no page line for that visit');
-const sealed = mine.slice(0, pageAt);
-const page = mine[pageAt];
+const pages = mine.filter((r) => r.name === 'page');
+if (pages.length === 0) fail(4, 'no page line for that visit');
+if (pages.length > 1) fail(4, `expected one page line for that visit, found ${pages.length}`);
+const page = pages[0];
+const sealed = mine.slice(0, mine.indexOf(page));
 if (page.state !== link.state) fail(4, 'the page line disagrees with the test');
 if (link.reason !== null && page.reason !== link.reason)
   fail(4, 'the page reason disagrees with the test');
@@ -135,8 +181,13 @@ if (facets.length !== 1)
   fail(4, `expected one facets line before the page line, found ${facets.length}`);
 if (vehicles.length !== 1)
   fail(4, `expected one vehicles line before the page line, found ${vehicles.length}`);
+/* A snapshot is only honest when the page was cut off by its own budget. Any other page
+ * state means the request was still open for some other reason, and that is a refusal. */
+const snapshots = sealed.filter((r) => r.outcome === 'pending');
+if (snapshots.length && !(page.state === 'unavailable' && page.reason === 'timeout'))
+  fail(4, 'an unsettled request was snapshotted by a page that was not cut off by the budget');
 
-/* 4. No request id in the published file: the link stays on the runner. */
+/* 5. No request id in the published file: the link stays on the runner. */
 const summary = {
   v: V,
   requests: [...facets, ...vehicles].map(({ name, ms, outcome, items }) => ({
@@ -147,6 +198,20 @@ const summary = {
   })),
   page: { state: page.state, reason: page.reason, total: page.total, items: page.items },
 };
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, 'search-summary.json'), `${JSON.stringify(summary, null, 2)}\n`);
+/* 6. One final file, written whole: a partial write can never be left behind for the
+ * upload to pick up, and a failure clears its own temporary file. */
+const target = join(outDir, OUT_NAME);
+const temp = `${target}.tmp`;
+try {
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(temp, `${JSON.stringify(summary, null, 2)}\n`, { flag: 'w' });
+  renameSync(temp, target);
+} catch {
+  try {
+    rmSync(temp, { force: true });
+  } catch {
+    /* nothing was written, or the directory itself is gone */
+  }
+  fail(8, 'the summary could not be written');
+}
 process.stderr.write('search summary written\n');

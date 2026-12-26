@@ -1,5 +1,5 @@
 import { writeFileSync } from 'node:fs';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 /**
  * The search page against the real API and the seeded catalogue.
@@ -27,15 +27,22 @@ interface SearchState {
   state: string | null;
 }
 
-/** The state the page reached, and the id that ties it to the page's own log line. */
-async function readSearchState(page: Page): Promise<SearchState> {
-  const wrapper = page.locator('[data-search-request]');
-  await expect(wrapper, 'the page drew no search result container').toHaveCount(1, {
+/**
+ * The result container the page drew, the state it reached, and the id that ties it to the
+ * page's own log line. Rows are counted inside this container, never across the page: a card
+ * that the container did not draw is not this visit's answer.
+ */
+async function readSearchState(page: Page): Promise<{ region: Locator; seen: SearchState }> {
+  const region = page.locator('[data-search-request]');
+  await expect(region, 'the page drew no search result container').toHaveCount(1, {
     timeout: TERMINAL_TIMEOUT_MS,
   });
   return {
-    rid: await wrapper.getAttribute('data-search-request'),
-    state: await wrapper.getAttribute('data-search-state'),
+    region,
+    seen: {
+      rid: await region.getAttribute('data-search-request'),
+      state: await region.getAttribute('data-search-state'),
+    },
   };
 }
 
@@ -65,10 +72,10 @@ test.describe('search: the filter narrows the seeded catalogue', () => {
   test('a second make returns its own count, not the first one', async ({ page }) => {
     const response = await page.goto('/en/search?make=toyota');
     expect(response?.status()).toBe(200);
-    const seen = await readSearchState(page);
+    const { region, seen } = await readSearchState(page);
     try {
       expect(seen.state, `state=${seen.state} rid=${seen.rid}`).toBe('ready');
-      await expect(page.locator('ul.cat-grid > li')).toHaveCount(TOYOTA, {
+      await expect(region.locator('ul.cat-grid > li')).toHaveCount(TOYOTA, {
         timeout: COUNT_TIMEOUT_MS,
       });
     } catch (error) {
@@ -82,9 +89,9 @@ test.describe('search: the filter narrows the seeded catalogue', () => {
   }) => {
     const response = await page.goto('/en/search?make=toyota&body=suv');
     expect(response?.status()).toBe(200);
-    const seen = await readSearchState(page);
+    const { region, seen } = await readSearchState(page);
     expect(seen.state, `state=${seen.state} rid=${seen.rid}`).toBe('empty');
-    await expect(page.locator('ul.cat-grid > li')).toHaveCount(0);
+    await expect(region.locator('ul.cat-grid > li')).toHaveCount(0);
   });
 
   test('the Arabic page carries the same rows as the English one', async ({ page }) => {

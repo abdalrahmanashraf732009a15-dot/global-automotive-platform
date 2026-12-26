@@ -30,7 +30,6 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { databaseUrl } from './env.js';
 import {
-  addressRefusal,
   annotate,
   declaredService,
   readServiceContainerAddress,
@@ -87,6 +86,36 @@ const metaProblem = serviceMetadataRefusal(meta);
 if (metaProblem !== null) refuse('service_metadata_invalid', metaProblem);
 const container = readServiceContainerAddress(meta);
 
+/* 1. The container, before a socket is opened. addressRefusal accepts loopback first, which is
+     right for a database test that may legitimately run on a developer's machine; these two jobs
+     are not that, so the container has to be proven here or nothing else is asked. */
+if (!container.ok) {
+  refuse(
+    'service_container_unproven',
+    `the job's service container could not be identified (${container.reason ?? 'unknown'})`,
+  );
+}
+
+/* 2. The connection string, as a URL, before a socket is opened: the job's own service, database
+     and role. The value is never printed - only which part disagreed. */
+const target = new URL(databaseUrl);
+const urlDatabase = target.pathname.replace(/^\//, '');
+const urlUser = decodeURIComponent(target.username);
+const urlPort = target.port === '' ? '5432' : target.port;
+const loopbackHost = ['localhost', '127.0.0.1', '[::1]', '::1'].includes(target.hostname);
+if (
+  !loopbackHost ||
+  urlPort !== '5432' ||
+  urlDatabase !== SERVICE.database ||
+  urlUser !== SERVICE.role
+) {
+  refuse(
+    'target_url_mismatch',
+    `the connection string does not name ${SERVICE.database} as ${SERVICE.role} on port 5432 of this machine ` +
+      `(host ${loopbackHost ? 'loopback' : 'not loopback'}, port ${urlPort}, database ${urlDatabase === SERVICE.database ? 'expected' : 'unexpected'}, user ${urlUser === SERVICE.role ? 'expected' : 'unexpected'})`,
+  );
+}
+
 const client = new pg.Client({ connectionString: databaseUrl });
 await client.connect();
 try {
@@ -101,8 +130,15 @@ try {
       `the connection is ${identity?.db ?? 'no database'} as ${identity?.role ?? 'no role'}, not ${SERVICE.database} as ${SERVICE.role}`,
     );
   }
-  const addressProblem = addressRefusal(identity.addr, container);
-  if (addressProblem !== null) refuse('target_address_refused', addressProblem);
+  /* 3. The address the server reports. The container is proven by now, so the only accepted
+     answers are its own address on the job's network, or the loopback this machine's port mapping
+     publishes it on - and nothing else, with no fallback to "probably fine". */
+  if (identity.addr !== container.address && !['127.0.0.1', '::1'].includes(identity.addr ?? '')) {
+    refuse(
+      'target_address_refused',
+      `the connection reports ${identity.addr ?? 'no address'}, which is neither the service container's address nor this machine's loopback`,
+    );
+  }
   process.stdout.write(
     `seed-search-hyphen: job ${job}, ${identity.db} as ${identity.role} on ${identity.addr ?? 'unix socket'}\n`,
   );

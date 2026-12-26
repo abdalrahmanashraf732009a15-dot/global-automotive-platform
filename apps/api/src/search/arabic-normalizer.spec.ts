@@ -26,9 +26,18 @@ describe('ArabicNormalizer.normalize', () => {
   });
 
   it('lowercases and folds Latin diacritics', () => {
-    expect(ArabicNormalizer.normalize('Mercedes-Benz')).toBe('mercedes-benz');
+    expect(ArabicNormalizer.normalize('Mercedes-Benz')).toBe('mercedes benz');
     expect(ArabicNormalizer.normalize('Café')).toBe('cafe');
     expect(ArabicNormalizer.normalize('Citroën')).toBe('citroen');
+  });
+
+  it('splits a dash the way the database folds it, and only the forms the order names', () => {
+    expect(ArabicNormalizer.normalize('بي-ام-دبليو')).toBe('بي ام دبليو');
+    expect(ArabicNormalizer.normalize('C_Class')).toBe('c class');
+    // NFKC folds the compatibility forms into the class; U+2015 and U+2212 stay.
+    expect(ArabicNormalizer.normalize('C\uFF0DClass')).toBe('c class');
+    expect(ArabicNormalizer.normalize('C\u2015Class')).toBe('c\u2015class');
+    expect(ArabicNormalizer.normalize('C\u2212Class')).toBe('c\u2212class');
   });
 
   it('collapses whitespace and trims the ends', () => {
@@ -73,9 +82,9 @@ describe('ArabicNormalizer.expandSynonyms', () => {
   it('expands each brand the order names, Arabic and Latin', () => {
     expect(terms('بي ام دبليو')).toEqual(['bmw', 'بي ام دبليو']);
     expect(terms('BMW')).toEqual(['bmw']);
-    expect(terms('مرسيدس')).toEqual(expect.arrayContaining(['mercedes', 'mercedes-benz', 'benz']));
+    expect(terms('مرسيدس')).toEqual(expect.arrayContaining(['mercedes', 'mercedes benz', 'benz']));
     expect(terms('Mercedes-Benz')).toEqual(
-      expect.arrayContaining(['mercedes', 'mercedes-benz', 'benz']),
+      expect.arrayContaining(['mercedes', 'mercedes benz', 'benz']),
     );
     expect(terms('تويوتا')).toEqual(['toyota', 'تويوتا']);
     expect(terms('Toyota')).toEqual(['toyota']);

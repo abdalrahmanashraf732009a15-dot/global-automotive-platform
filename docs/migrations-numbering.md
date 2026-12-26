@@ -52,6 +52,7 @@ recorded the WP21 numbers and the state of `0017`-`0021`.
 | 0050   | A–E           | the reviewer's specification fields on the configuration        | in use (`0050_vehicle_specification_fields.sql`)                                    |
 | 0051   | engine code   | an engine's factory code may be unknown; identity is internal   | in use (`0051_engine_identity_nullable_code.sql`, owner order 22 Dec 2026)          |
 | 0052   | —             | a generation records where its production years came from       | in use (`0052_generation_provenance.sql`, reviewer order 22 Dec 2026)               |
+| 0055   | #119          | the search folds a dash on both operands                        | approved by owner, 2026-12-26, explicit rule 2 exception; production application pending (`0055_search_dash_normalize.sql`)            |
 
 In one line, as the orders state it:
 
@@ -108,6 +109,12 @@ in any source reviewed for them and under `NOT NULL` not one of them could be st
 were read from lived only in `audit_logs`. It adds no flag and backfills nothing: `end_year` NULL
 still means either "still in production" or "end unknown", and the two states stay as they are
 until a source can tell them apart.
+
+`0055` is #119's: the owner's order of 26 December 2026 (part 3) applies one comparison rule to the
+query and to the stored text, and the stored side is folded by `search_normalize()`, so the rule
+goes into that function and its five trigram indexes are rebuilt. `0053` and `0054` reached the
+branch without a row here and are not renumbered by this change; `0055` is the next free number
+above them. It is reserved here in the same change that creates the file, as rule 1 asks. It is **approved by the owner on 26 December 2026** as an explicit exception to rule 2 for a number outside the approved range; no database has applied it yet, and production application is pending.
 
 ## The rules that go with the register
 

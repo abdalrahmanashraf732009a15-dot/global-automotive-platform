@@ -22,6 +22,12 @@ describe('search', () => {
     bmwManufacturer: randomUUID(),
     bmwBrand: randomUUID(),
     bmwModel: randomUUID(),
+    /* The two asymmetric fixtures, one brand each: one Arabic name stored with a dash and
+       one stored with spaces, so each direction is proved on its own row. */
+    dashManufacturer: randomUUID(),
+    dashBrand: randomUUID(),
+    spaceManufacturer: randomUUID(),
+    spaceBrand: randomUUID(),
     cheryManufacturer: randomUUID(),
     cheryBrand: randomUUID(),
     productBrand: randomUUID(),
@@ -64,6 +70,49 @@ describe('search', () => {
        VALUES ('brand',$1,'name','ar','شيري')`,
       [ids.cheryBrand],
     );
+    /* BMW's Arabic name, and the alias this suite exists for: the catalogue stores it
+       with spaces and a reader types it with hyphens. The locale row is inserted above
+       every translation on purpose - translations.locale_code is a foreign key to
+       locales, and the seed inserts no locale row at all. */
+    await db.query(
+      `INSERT INTO translations (entity_type, entity_id, field, locale_code, value)
+       VALUES ('brand',$1,'name','ar','بي ام دبليو')`,
+      [ids.bmwBrand],
+    );
+    /* The stored side, both ways round. A row keeps the name its source printed, so the
+       comparison has to normalize both operands: (a) stored with a dash, typed with a
+       space; (b) stored with spaces, typed with a dash. Neither direction stands in for
+       the other, and neither is reachable by normalizing the query alone. */
+    await db.query(
+      `INSERT INTO manufacturers (id, name, slug)
+       VALUES ($1,'WP4 Dash Motors','wp4-dash-motors')`,
+      [ids.dashManufacturer],
+    );
+    await db.query(
+      `INSERT INTO brands (id, manufacturer_id, name, slug)
+       VALUES ($1,$2,'DashStore','wp4-dash-store')`,
+      [ids.dashBrand, ids.dashManufacturer],
+    );
+    await db.query(
+      `INSERT INTO translations (entity_type, entity_id, field, locale_code, value)
+       VALUES ('brand',$1,'name','ar','داش-ستور')`,
+      [ids.dashBrand],
+    );
+    await db.query(
+      `INSERT INTO manufacturers (id, name, slug)
+       VALUES ($1,'WP4 Space Motors','wp4-space-motors')`,
+      [ids.spaceManufacturer],
+    );
+    await db.query(
+      `INSERT INTO brands (id, manufacturer_id, name, slug)
+       VALUES ($1,$2,'SpaceStore','wp4-space-store')`,
+      [ids.spaceBrand, ids.spaceManufacturer],
+    );
+    await db.query(
+      `INSERT INTO translations (entity_type, entity_id, field, locale_code, value)
+       VALUES ('brand',$1,'name','ar','سبيس ستور')`,
+      [ids.spaceBrand],
+    );
     await db.query(
       `INSERT INTO data_sources (id, name, url)
        VALUES ('40000000-0000-0000-0000-0000000000aa','WP4 fixture source','https://example.test/wp4-fixture')`,
@@ -91,17 +140,17 @@ describe('search', () => {
 
   afterAll(async () => {
     await db.query(`DELETE FROM translations WHERE entity_id = ANY($1::uuid[])`, [
-      [ids.bmwBrand, ids.cheryBrand, ids.product],
+      [ids.bmwBrand, ids.cheryBrand, ids.dashBrand, ids.spaceBrand, ids.product],
     ]);
     await db.query(`DELETE FROM products WHERE id = $1`, [ids.product]);
     await db.query(`DELETE FROM product_categories WHERE id = $1`, [ids.productCategory]);
     await db.query(`DELETE FROM product_brands WHERE id = $1`, [ids.productBrand]);
     await db.query(`DELETE FROM vehicle_models WHERE id = $1`, [ids.bmwModel]);
     await db.query(`DELETE FROM brands WHERE id = ANY($1::uuid[])`, [
-      [ids.bmwBrand, ids.cheryBrand],
+      [ids.bmwBrand, ids.cheryBrand, ids.dashBrand, ids.spaceBrand],
     ]);
     await db.query(`DELETE FROM manufacturers WHERE id = ANY($1::uuid[])`, [
-      [ids.bmwManufacturer, ids.cheryManufacturer],
+      [ids.bmwManufacturer, ids.cheryManufacturer, ids.dashManufacturer, ids.spaceManufacturer],
     ]);
     await db.query(`DELETE FROM locales WHERE code = 'ar'`);
     await db.end();
@@ -219,6 +268,52 @@ describe('search', () => {
     ).toContain('M3');
   });
 
+  /* The defect this pins: the stored Arabic name and the same name typed with hyphens
+     were two different strings to the comparison, so the hyphenated spelling answered
+     nothing. The fixture is the stored alias, not an invented one, and the three
+     spellings have to answer the same non-empty set of ids. */
+  it('answers the Arabic name typed with hyphens like the spaced and Latin ones', async () => {
+    const hyphenated = await search('بي-ام-دبليو').expect(200);
+    const spaced = await search('بي ام دبليو').expect(200);
+    const latin = await search('BMW').expect(200);
+
+    // The rule itself: a hyphen is a space, so the hyphenated query is the spaced one.
+    expect(hyphenated.body.normalized).toBe('بي ام دبليو');
+    expect(hyphenated.body.terms).toEqual(spaced.body.terms);
+    expect(hyphenated.body.terms).toEqual(expect.arrayContaining(['bmw', 'بي ام دبليو']));
+
+    const answerIds = (body: { items: { id: string }[] }): string[] =>
+      body.items.map((i) => i.id).sort();
+    expect(answerIds(hyphenated.body).length).toBeGreaterThan(0);
+    expect(answerIds(hyphenated.body)).toContain(ids.bmwBrand);
+    expect(answerIds(hyphenated.body)).toEqual(answerIds(spaced.body));
+    expect(answerIds(hyphenated.body)).toEqual(answerIds(latin.body));
+  });
+
+  /* Direction (a) of the stored side: the Arabic name is stored with a dash and the
+     reader types a space. Normalizing the query alone cannot answer this, because the
+     operand that carries the dash is the stored one. */
+  it('finds a name stored with a dash when the query types a space', async () => {
+    const spaced = await search('داش ستور').expect(200);
+    const dashed = await search('داش-ستور').expect(200);
+    const answerIds = (body: { items: { id: string }[] }): string[] =>
+      body.items.map((i) => i.id).sort();
+    expect(answerIds(spaced.body).length).toBeGreaterThan(0);
+    expect(answerIds(spaced.body)).toContain(ids.dashBrand);
+    expect(answerIds(spaced.body)).toEqual(answerIds(dashed.body));
+  });
+
+  /* Direction (b): the name is stored with spaces and the reader types a dash. */
+  it('finds a name stored with a space when the query types a dash', async () => {
+    const dashed = await search('سبيس-ستور').expect(200);
+    const spaced = await search('سبيس ستور').expect(200);
+    const answerIds = (body: { items: { id: string }[] }): string[] =>
+      body.items.map((i) => i.id).sort();
+    expect(answerIds(dashed.body).length).toBeGreaterThan(0);
+    expect(answerIds(dashed.body)).toContain(ids.spaceBrand);
+    expect(answerIds(dashed.body)).toEqual(answerIds(spaced.body));
+  });
+
   it('finds a brand whose only Arabic name is a translation row', async () => {
     const res = await search('شيري').expect(200);
     expect(res.body.items.map((i: { title: string }) => i.title)).toContain('Chery');
@@ -259,8 +354,12 @@ describe('search', () => {
     expect(empty.body).toMatchObject({ normalized: '', terms: [], total: 0, items: [] });
   });
 
+  /* A wildcard-only query must answer nothing on both entry points. The dash rule turns an
+     underscore into a space, so "%_%" folds to "% %" and then loses its "%": without the
+     collapse and trim that follow the removal, that leaves one space, and a term of one
+     space matches almost the whole catalogue through LIKE '% %'. */
   it('treats LIKE metacharacters as text, not as a pattern', async () => {
-    for (const q of ['%', '_', '%%']) {
+    for (const q of ['%', '_', '%%', '%_%', '%_', '_%', '\\%_', '%%_%%', '_ _', '% - %']) {
       const res = await search(q).expect(200);
       expect(res.body.total).toBe(0);
     }
@@ -280,6 +379,29 @@ describe('search', () => {
       'Citroën',
       '  بي   ام\t دبليو ',
       'TOYOTA',
+      /* The dash rule, on both sides of the same table: the class the order names, the
+         two marks it does not name, and the compatibility forms NFKC folds into the
+         class. If the TS rule and the SQL rule ever read these differently, this loop
+         is where it shows. */
+      'بي-ام-دبليو',
+      'C\u2010Class',
+      'C\u2011Class',
+      'C\u2012Class',
+      'C\u2013Class',
+      'C\u2014Class',
+      'C_Class',
+      'C\u2015Class',
+      'C\u2212Class',
+      'C\uFF0DClass',
+      'C\uFE63Class',
+      'C\uFE58Class',
+      /* A dash at either end: the fold trims what the rule leaves behind, the way
+         search_normalize()'s btrim does, so the two sides still agree there. */
+      '-C',
+      'C-',
+      '--C--',
+      ' C- ',
+      'بي-ام-دبليو-',
       'قطع غيار',
       'شيفروليه',
     ];

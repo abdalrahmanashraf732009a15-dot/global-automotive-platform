@@ -2,12 +2,16 @@
  * Arabic-aware folding for the catalogue search, plus the hand-built synonym
  * dictionary. Everything here is pure: no database, no I/O.
  *
- * The folding rules are the ones migration 0011 encodes in SQL
- * (`search_normalize`), applied in the same order, because the query is folded
- * here and the catalogue text is folded there. apps/api/test/search.spec.ts
+ * The folding rules are the ones the migrations encode in SQL (`search_normalize`:
+ * 0011's folding, 0055's dash rule), applied in the same order, because the query is
+ * folded here and the catalogue text is folded there. apps/api/test/search.spec.ts
  * calls the SQL function and this class on the same inputs and fails if the two
  * disagree, so a change on one side cannot drift silently.
  *
+ *   0. The owner's comparison rule (normalizeSearchText): NFKC, trim, lowercase,
+ *      every dash form to a space, runs of whitespace collapsed. Both operands go
+ *      through it - the query here, the stored text inside search_normalize() since
+ *      migration 0055 - so "بي-ام-دبليو" and "بي ام دبليو" are one string.
  *   1. Arabic diacritics (tashkeel), the hamza marks and tatweel are removed.
  *   2. alef with hamza (أ إ آ ٱ) folds to bare alef; ta marbuta (ة) folds to
  *      heh (ه); alef maqsura (ى) folds to yeh (ي).
@@ -15,6 +19,8 @@
  *      unaccent() does on the database side.
  *   4. Case is folded, runs of whitespace collapse to one space, ends trimmed.
  */
+
+import { normalizeSearchText } from './search-text';
 
 /** Tashkeel, the three hamza marks and tatweel (U+0640). */
 const ARABIC_MARKS = /[\u064B-\u0652\u0653-\u0655\u0670\u0640]/g;
@@ -145,9 +151,14 @@ export class ArabicNormalizer {
   /**
    * Folds one string into the form both sides compare. Idempotent: normalizing
    * a normalized string changes nothing.
+   *
+   * The owner's comparison rule comes first (normalizeSearchText): a dash or an
+   * underscore is a space, and the database applies the same step inside
+   * search_normalize() (migration 0055), so a name stored with spaces and the same
+   * name typed with a dash reach the same form.
    */
   static normalize(input: string): string {
-    return input
+    return normalizeSearchText(input)
       .replace(ARABIC_MARKS, '')
       .replace(ALEF_FORMS, '\u0627')
       .replace(TA_MARBUTA, '\u0647')

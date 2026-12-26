@@ -531,7 +531,19 @@ jobs:
           echo "web did not start"; tail -50 /tmp/web.log; exit 1
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
       - name: e2e Chromium (admin console, public pages, studio fallback/launch gate/leak, LOD policy, axe AR+EN)
-        run: pnpm --filter @gap/web exec playwright test --project=chromium
+        run: pnpm --filter @gap/web exec playwright test --project=chromium --project=chromium-search-trace
+      # Chromium's failure page and trace must leave the runner before the WebKit run
+      # starts: a second Playwright invocation clears apps/web/test-results, which is why
+      # the search.spec.ts:27 failure on 3d422824 reached the log with no screenshot and
+      # no trace. Uploaded on every outcome, not only on failure, so a flake that the
+      # second engine masks still leaves its evidence behind.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-chromium-results
+          path: apps/web/test-results
+          if-no-files-found: ignore
+          retention-days: 14
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.
       - name: e2e WebKit (the same specs, Safari engine)

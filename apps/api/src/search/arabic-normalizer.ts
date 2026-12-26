@@ -24,6 +24,33 @@ const ALEF_MAQSURA = /\u0649/g;
 /** What NFD leaves behind for a Latin letter that carried a diacritic. */
 const LATIN_MARKS = /[\u0300-\u036f]/g;
 
+/**
+ * A hyphen a shopper types between two Arabic letters, and the same name written with spaces.
+ *
+ * Arabic names are stored with spaces ("بي ام دبليو", the way the Egyptian pages print BMW),
+ * and a shopper typing the same name on a keyboard that has no Arabic hyphen habit writes it
+ * with one: "بي-ام-دبليو". The folding below does not touch the hyphen - it must not, because
+ * "X-Trail" and "CR-V" are Latin names whose hyphen carries meaning - so the hyphenated form
+ * arrives at the search as one token that is a substring of nothing and, on a database whose
+ * ctype gives pg_trgm no Arabic trigrams, matches nothing at all.
+ *
+ * The fix is additive and stays in the query: a token whose hyphens sit between Arabic letters
+ * is searched both as typed and with those hyphens read as spaces. Nothing is rewritten, so a
+ * stored Arabic name that really does carry a hyphen still matches the form the shopper typed,
+ * and a Latin hyphen is left alone on both sides.
+ */
+const ARABIC_LETTER = '\u0621-\u064A';
+const ARABIC_HYPHEN_BETWEEN_LETTERS = new RegExp(
+  `([${ARABIC_LETTER}])[\\s\u00A0]*[-\u2010-\u2015\u2212][\\s\u00A0]*(?=[${ARABIC_LETTER}])`,
+  'g',
+);
+
+/** The same term with its Arabic hyphens read as spaces, or null when it has none. */
+export function spaceFoldArabicHyphens(term: string): string | null {
+  const spaced = term.replace(ARABIC_HYPHEN_BETWEEN_LETTERS, '$1 ');
+  return spaced === term ? null : spaced.replace(/\s+/g, ' ').trim();
+}
+
 /** A category word that names no entity of its own: "any car", "any part". */
 export type SearchConcept = 'vehicle' | 'part';
 
@@ -171,7 +198,25 @@ export class ArabicNormalizer {
     const concepts: SearchConcept[] = [];
     const pushTerm = (term: string): void => {
       const folded = ArabicNormalizer.normalize(term);
-      if (folded && !terms.includes(folded)) terms.push(folded);
+      if (!folded) return;
+      if (!terms.includes(folded)) terms.push(folded);
+      /* "بي-ام-دبليو" also searches "بي ام دبليو": the same name, the hyphens read as
+         spaces. Both are kept, so a name stored either way is still found - and the spaced
+         form goes through the dictionary like any other phrase, because that is where the
+         Latin spelling ("bmw") comes from: without it the hyphenated query would match only
+         the rows that carry the Arabic name, not the rows the spaced query reaches. */
+      const spaced = spaceFoldArabicHyphens(folded);
+      if (spaced !== null) {
+        if (!terms.includes(spaced)) terms.push(spaced);
+        const entry = PHRASES.get(spaced);
+        if (entry) {
+          for (const term of entry.terms) {
+            const dictionaryTerm = ArabicNormalizer.normalize(term);
+            if (dictionaryTerm && !terms.includes(dictionaryTerm)) terms.push(dictionaryTerm);
+          }
+          if (entry.concept && !concepts.includes(entry.concept)) concepts.push(entry.concept);
+        }
+      }
     };
 
     const words = normalized ? normalized.split(' ') : [];

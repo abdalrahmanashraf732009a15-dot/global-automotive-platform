@@ -1,67 +1,75 @@
-# Search and locale: two different things, measured separately
+# Search, hyphens and locale: three different things, kept apart
 
-Arabic search can fail for two unrelated reasons, and a report that mixes them sends the fix to
-the wrong layer. This note keeps them apart, records what was measured, and says where each
-one is checked.
+An Arabic search can come back empty for three unrelated reasons, and a report that mixes them
+sends the fix to the wrong layer. This note separates them, says what has been measured and
+where, and records what is still unproven.
 
-## 1. The database's ctype (a property of the database, not of the request)
+## 1. The Arabic hyphen (the one this branch fixes)
+
+Arabic names are stored the way the pages print them, with spaces: BMW is `بي ام دبليو`. A
+shopper typing the same name on a keyboard that puts a hyphen between the words writes
+`بي-ام-دبليو`. The folding in `apps/api/src/search/arabic-normalizer.ts` did not touch the
+hyphen, so that arrived at the search as one token, a substring of nothing, and the list
+answered nothing while the spaced form answered the whole list.
+
+Observed on the baseline (`52f04d47`) by the reviewer against the deployed app:
+
+- `بي-ام-دبليو` - zero results.
+- `بي ام دبليو` - the same 39 ids in the API and on the web pages, across four pages
+  (12+12+12+3), every response 200.
+
+The fix is in the query folding and needs no migration: a token whose hyphens sit between
+Arabic letters is searched twice, once as typed and once with those hyphens read as spaces.
+Nothing is rewritten, so an Arabic name stored with a hyphen still matches the form that
+carries one, and a Latin hyphen is left alone on both sides - `Mercedes-Benz`, `X-Trail` and
+`CR-V` keep theirs, and `x trail` still does not find `X-Trail`.
+
+`apps/api/test/search-hyphen.spec.ts` asserts this through `GET /vehicles`, the endpoint both
+the list and the search page call: the hyphenated and spaced forms must return the same
+non-empty ids and the same total, page by page, and the Latin cases must not widen.
+
+## 2. The database's ctype (a property of the database, not of the request)
 
 `pg_trgm` asks the database's ctype which characters are alphanumeric. On a database created
 with `C` or `POSIX` it extracts no trigrams from Arabic, so `%` is false for every Arabic pair
-and the fuzzy path is dead; nothing errors, and the search falls back to the substring path.
-On a database created with a UTF-8 locale (`C.utf8`, `en_US.utf8`) it extracts them and the
-fuzzy path works.
+and the fuzzy path is dead; nothing errors and the search falls back to substring matching. On
+a UTF-8 locale (`C.utf8`, `en_US.utf8`) it extracts them.
 
-Measured on this tree (PostgreSQL 16.16, one vehicle configuration and one Arabic name for its
-model inserted identically in both databases, same ids, `search_catalog(..., 'vehicles', 500)`):
+Measured on this tree, on two databases created for it, holding the same rows with the same
+ids, through `search_catalog(..., 'vehicles', 500)`:
 
-| database ctype | `show_trgm('اكس-تريل')` | `اكس-تريل` | `اكس ترييل` | `اكسترييل` | `X-Trail` |
-| -------------- | ----------------------- | ---------- | ----------- | ---------- | --------- |
-| `C`            | 0                       | 1 row      | 1 row       | **0 rows** | 1 row     |
-| `C.utf8`       | 9                       | 1 row      | 1 row       | **1 row**  | 1 row     |
+| ctype    | `show_trgm('اكس-تريل')` | printed name | two-word misspelling | single-word misspelling | `X-Trail` |
+| -------- | ----------------------- | ------------ | -------------------- | ----------------------- | --------- |
+| `C`      | 0                       | 1 row        | 1 row                | 0 rows                  | 1 row     |
+| `C.utf8` | 9                       | 1 row        | 1 row                | 1 row                   | 1 row     |
 
-The rows returned for the printed name, the two-word misspelling and the English name are the
-same ids on both databases: the substring path answers those. The difference is exactly the
-single-word misspelling, which only the trigram path can answer. That is why a database created
-with the wrong ctype is a silent quality loss and not an error, and why it is a separate check
-from anything about the request.
+The printed name, the two-word misspelling and the English name return the same ids on both
+databases; the single-word misspelling is the one case the ctype decides. This is why a
+database created with the wrong ctype is a silent quality loss and not an error, and why it is
+a separate question from anything about the request.
 
-## 2. The locale a client asks in (a property of the request)
+## 3. The locale a client asks in
 
-The catalogue list endpoint reads no locale at all:
+- The web app does not send a locale to the API. `apps/web/src/lib/api.ts` sends only the
+  trusted-source header (and only in a preview deployment); nothing sends `Accept-Language`.
+- The API does not read one. `ListVehiclesDto` has no locale field, the validation pipe runs
+  with `whitelist` and `forbidNonWhitelisted` (so `?locale=ar-EG` is refused with 400, not
+  ignored), and the Arabic names come from `translations` with `locale_code = 'ar'` whatever
+  the request says.
+- The locales this tree declares: the `locales` table holds `ar` and `en`
+  (`packages/db/migrations/0016_translations.sql`), and `apps/web/src/i18n/routing.ts` declares
+  `['en', 'ar']` with `defaultLocale: 'en'`. `apps/web/src/i18n/request.ts` answers any other
+  requested locale with the default. So `ar-EG` and `fr` are request forms the web layer maps
+  to a declared locale; neither is a locale the catalogue stores anything under, and neither
+  reaches the API.
 
-- `GET /vehicles` takes `q` and the filter parameters; the `ListVehiclesDto` has no locale
-  field, and the validation pipe runs with `whitelist` and `forbidNonWhitelisted`, so
-  `?locale=ar-EG` is refused with 400 instead of being silently ignored.
-- No handler reads `Accept-Language`; nothing in `apps/api/src` does.
-- The Arabic names the search matches come from `translations` with `locale_code = 'ar'`
-  whatever the request says (`packages/db/migrations/0011_search_functions.sql`).
+## 4. What is proven, and what is not
 
-So the same Arabic query returns the same cars in every request locale, and that is the
-property `apps/api/test/search-locale.spec.ts` pins through the real endpoint: `en`, `ar`,
-`ar-EG` and `fr` in `Accept-Language`, one Arabic query and one English query, the same
-non-empty id set and the same total in each, plus the 400 on `?locale=`.
+Proven here: the ctype table in section 2, run on two databases created for it.
 
-## 3. The locales this tree declares
-
-- Database: `locales` holds `ar` and `en` (`packages/db/migrations/0016_translations.sql`), and
-  `translations.locale_code` references it, so `ar-EG` cannot be stored as a translation
-  locale without adding a row.
-- Web: `apps/web/src/i18n/routing.ts` declares `['en', 'ar']` with `defaultLocale: 'en'`, and
-  `apps/web/src/i18n/request.ts` answers an unknown request locale with the default. A visitor
-  asking for `ar-EG` therefore gets the default locale's messages: a message-selection
-  question in the web layer, not a search question, and not a database locale.
-
-## 4. What is checked where
-
-- `apps/api/test/search-locale.spec.ts` - the request-locale property, through `GET /vehicles`.
-- The database-ctype table above is a measurement, not a gate: the database a job runs against
-  is created by its service definition, and changing it is an infrastructure change, not a
-  code one.
-
-## 5. Not measured here
-
-The API test suite could not be executed in the environment this note was written in: the Nest
-runtime is incomplete there (`rxjs` is present without its `dist` tree, and the `jest` bin is a
-broken link), so the spec in section 4 has been written but not run. The measurement in
-section 1 was run, on two databases created for it.
+Not proven here: the two API specs. The API test suite cannot run in the environment this
+branch was written in - the pnpm store has `rxjs` without its `dist` tree, so the Nest app does
+not load, and the `jest` bin is a broken link. Both specs are written to run in the `api` job
+in CI; nothing in this branch claims they passed. The 39 ids in section 1 are the reviewer's
+observation on the baseline, not a measurement of this branch, and no test here asserts a count
+of 39: the assertion is that the two forms agree.

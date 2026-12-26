@@ -1,0 +1,955 @@
+{
+  "schema_version": "catalogue-report/2",
+  "generated_by": "scripts/reports/catalogue-report.mjs",
+  "read_at": "2026-12-26T01:43:00Z",
+  "deterministic": true,
+  "access": {
+    "reads": "git objects at the pinned commits below, through git show / git ls-tree / git rev-parse",
+    "working_tree_reads": "none",
+    "data_writes": "none",
+    "network": "none",
+    "database": "none",
+    "requires_local_commits": {
+      "chore/data-gap": "0c5eba649121c8be36de339719d1e28b94107459",
+      "data/vision-catalog-63": "98926adc04e7183024a4e1a4325ab5b3484f09cf",
+      "feat/vision-phase-a": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "main": "1a711f9a4e3fb3b770d6b284b5463dd38f81d9f7"
+    }
+  },
+  "refs": [
+    {
+      "id": "dataGap",
+      "label": "chore/data-gap",
+      "commit": "0c5eba649121c8be36de339719d1e28b94107459",
+      "data_tree": "d8c1ffb669f029bd9c75cfac254d5c53318be2f9",
+      "data_dir_listed": true,
+      "data_dir_entries": 194,
+      "published_json_present": false,
+      "published_check": "git ls-tree -r --name-only <commit> -- data/published.json, after a non-empty listing of data/",
+      "vehicle_json_files": 133
+    },
+    {
+      "id": "catalog63",
+      "label": "data/vision-catalog-63",
+      "commit": "98926adc04e7183024a4e1a4325ab5b3484f09cf",
+      "data_tree": "68eb452229cc3ee0d2f65958840aa62ecd887c71",
+      "data_dir_listed": true,
+      "data_dir_entries": 168,
+      "published_json_present": false,
+      "published_check": "git ls-tree -r --name-only <commit> -- data/published.json, after a non-empty listing of data/",
+      "vehicle_json_files": 143
+    },
+    {
+      "id": "phaseA",
+      "label": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "data_tree": "08fada25dbe5043be87ad74aa35f34c61916c45b",
+      "data_dir_listed": true,
+      "data_dir_entries": 94,
+      "published_json_present": false,
+      "published_check": "git ls-tree -r --name-only <commit> -- data/published.json, after a non-empty listing of data/",
+      "vehicle_json_files": 35
+    },
+    {
+      "id": "main",
+      "label": "main",
+      "commit": "1a711f9a4e3fb3b770d6b284b5463dd38f81d9f7",
+      "data_tree": "e853d57256152190595a7c611accc9d3ebb72ee7",
+      "data_dir_listed": true,
+      "data_dir_entries": 86,
+      "published_json_present": false,
+      "published_check": "git ls-tree -r --name-only <commit> -- data/published.json, after a non-empty listing of data/",
+      "vehicle_json_files": 35
+    }
+  ],
+  "published": {
+    "path": "data/published.json",
+    "present_anywhere": false,
+    "checked": [
+      {
+        "ref": "chore/data-gap",
+        "commit": "0c5eba649121c8be36de339719d1e28b94107459",
+        "data_dir_listed": true,
+        "present": false
+      },
+      {
+        "ref": "data/vision-catalog-63",
+        "commit": "98926adc04e7183024a4e1a4325ab5b3484f09cf",
+        "data_dir_listed": true,
+        "present": false
+      },
+      {
+        "ref": "feat/vision-phase-a",
+        "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+        "data_dir_listed": true,
+        "present": false
+      },
+      {
+        "ref": "main",
+        "commit": "1a711f9a4e3fb3b770d6b284b5463dd38f81d9f7",
+        "data_dir_listed": true,
+        "present": false
+      }
+    ],
+    "method": "git ls-tree -r --name-only <commit> -- data/published.json, after a non-empty listing of data/",
+    "fallback": "none",
+    "note": "Absent at every commit read, from a confirmed listing of each commit. \"Published\" is therefore not established, and cars-pass.json is not substituted for it."
+  },
+  "raw": {
+    "ref": "chore/data-gap",
+    "commit": "0c5eba649121c8be36de339719d1e28b94107459",
+    "read_at": "2026-12-26T01:43:00Z",
+    "files": 133,
+    "bytes_total": 2013512,
+    "unreadable": [],
+    "distinct_makes": 10,
+    "make_list": [
+      "audi",
+      "bmw",
+      "chery",
+      "chevrolet",
+      "lexus",
+      "mercedes benz",
+      "mg",
+      "mitsubishi",
+      "nissan",
+      "toyota"
+    ],
+    "distinct_models": 125,
+    "distinct_make_model_market": 133,
+    "market_uniqueness": "every (make, model, market) triple is unique across the files read",
+    "tree_digest": "79d17fd0713356a7e52fabb2779e6aaf4c8d26c3242609ef0871c9364f3b00e1",
+    "tree_digest_method": "sha256 over the concatenation of \"<path relative to data/vehicles>\\0<sha256 of file bytes>\\n\" for every file, ascending path order",
+    "file_sha256": {
+      "audi/a3-sedan.json": "a3bcb4f8220083e225e9d279f66a9b2f8c60e8e3b8e03d1eeb94d5ba31671db2",
+      "audi/a5.json": "24fde1c14369b14afe9245fdf8ad1ed4e7d59ca782b4d022610f2e00e8ae823a",
+      "audi/a6.json": "99e958476efd0cd6c84c503cd24fa74e8ddf9b23d651595de337aad17bf5e761",
+      "audi/q3-sportback.json": "22c3bf4cb79897c92eb39caa17ed08aff131331df1ccd72ac01255ba4d51e9b6",
+      "audi/q3.json": "9fb4154e0f0950a885c0c3b300c7d72efc53adc52536ab40a606bb66725dbb0e",
+      "audi/q5.json": "fbe268ae07dbc31cf0738a2c78d20ef28958ff9313df673debae8eba56e9148c",
+      "audi/q7.json": "a2ff900dd2ccfaa90e83c54116a6bb1b53fb89be9ff3b4d2fc3744242f3a05d1",
+      "audi/q8.json": "7a338190585e6648cf2c63b932a910768aadbc3830fbd661afd6dce49e88242a",
+      "bmw/1-series.json": "141703fe77d5807de70d59dcb760f5ea4354de2e9bac2f2d945619d2d31841a9",
+      "bmw/2-series-gran-coupe.json": "ca5f3e98ab58e66c19b1b7d4d9556bea2f7523d75228cfa1883dfa39e399716f",
+      "bmw/3-series-sedan.json": "2f8ac9b4bfb52c88e5b9d9a488f3e8d59d249824873b85047642cbde6cfa1812",
+      "bmw/3-series.json": "4d3af6578dca1717d12e92f59460808e59d1c11c4f06887d23b45afb775742fd",
+      "bmw/4-series-convertible.json": "32f98d4e2e472b61bab7689178b45569e3700734eb882967aede40908ae58158",
+      "bmw/5-series.json": "cf1f2df10afea3de839d8928401d0521a93d4f72980e111afee14c62b96e1223",
+      "bmw/7-series.json": "36effe6e07dd0da3386acd96944391ba678d63e25753a9f5cf39043a1af2bc84",
+      "bmw/i4.json": "95a97d40693bad711f28bd2251b415998f1b7e44a5683aa7cae94f419861bc01",
+      "bmw/i5.json": "5dca8e408165c81fe53d36efbe6f5265b6af9ff378c9cb4487930eed93cc50f3",
+      "bmw/ix1.json": "20d380424cddf5c9422150fcd788ee2080719423344f914d24a9141e712eec8a",
+      "bmw/ix2.json": "f6c4fe1ec057ae5942a51b286365082a19662f08fc8c10ac36fcd6482ad1eeb1",
+      "bmw/ix3.json": "0b14af75da71a6905e7d1627926ab4a5247454b2818326e8b7d2e6f5d53f6bc3",
+      "bmw/m135.json": "50bc2fb113f664af55ce9809496a6acdc2a367ed4610253de04d927abf5bf3c8",
+      "bmw/m235-xdrive-gran-coupe.json": "97fa7c30cb41bf2847a4f1754e5cbae432ce0ab5d98402ab028afbe6e9770422",
+      "bmw/m3.json": "c450c808be87c58219287fcd03d47122e52b3dd55c7c0907cce0a77d7ea143c9",
+      "bmw/m4.json": "ac17703155ea27dff014626f0ee439f46d9c7d1404b8731cee4f7bab92936324",
+      "bmw/x1.json": "c73da487f758449d394751a67a1fcea167097626acb813011f85f2974f0aaa90",
+      "bmw/x2.json": "40371fed4efe220a964eec7b2a22685ddbf3168fad1d84378d8c9b292e868555",
+      "bmw/x3.json": "2e7c71bbfa0abb9eb017b127000b85a0f44409106921ec8ee0669e8baf90a389",
+      "bmw/x5-m60i.json": "fb36ce63d5aef0e0d3e07d78ec5f2f2c7c64a2bcb6d62fa8b0bc7ccf82931f0a",
+      "bmw/x5.json": "d5c71b720368b5dfde751e953a65c1be93e374c907fa8c5b653e7da8fcfcf4db",
+      "bmw/x6-eg.json": "361d2921fd46b6ecc829b951ffdc8e9511117ba4a2e56579634a4d2271cb649d",
+      "bmw/x6.json": "10fe64a2cef9dbf832c54d4eed8e4904b6e9cf12f231aa4dc95f80751dea1c19",
+      "bmw/x7-m60i-xdrive.json": "15e19baec2884d8cfb2f35fc4dd53b3efe24a4dd34c130a41ccdb217ef1275b1",
+      "chery/arrizo-5.json": "f616d2a418f8d37ae3a5683fb8cec0dd4974fcbf2bbf66c7e148710c5d3e2c2f",
+      "chery/arrizo-6-gt.json": "6e10f2aa844a185ba10ac88d2c158463b9ac18fae3537fbabf30bb4de0225a67",
+      "chery/arrizo-8.json": "e7f19eb57a518e4df0cd3dd22481933aa08978dd89ab162f49a59b2a62bf1cff",
+      "chery/tiggo-4-pro.json": "21c5f4d126b3bcd6d975992b575ee9fe6b76c4a492bf9edabfc000591c4d4966",
+      "chery/tiggo-7-pro-max.json": "0279645f8ee8e888687cbc26a4e46bad795f73c6bb8dc78e87c75640de467477",
+      "chery/tiggo-7-pro.json": "6f864bb516fd431f514cfbb08f5b98796ccff586d90a3a38e6b44f11d8feb1ad",
+      "chery/tiggo-8-pro-max.json": "e28a10d7a8f511fa01451f0487e48db284e24ecab368804e2fe2e001ab521fd6",
+      "chery/tiggo-8.json": "81c67808c86d6bd31c849963f9cd5eaacceeded66b08b3d4b04d7ff2df7fdc8d",
+      "chery/tiggo-9.json": "65c542016d709aee7462c728e29e87933c58d33d8cfd0c6b3306fd15f2178b89",
+      "chevrolet/captiva.json": "de2b08f14e7c80fb491a554c916cff8c260b8dbdb8ca9d7790fdc74e9f0b7ba2",
+      "chevrolet/groove.json": "06485cf67eb1dcc14fc1abcf85a4e3681fe4781b05c5de301856a5410f16ec97",
+      "chevrolet/optra.json": "e50f2d2c607dd9090fdc3f007fcaa483bb9bd993a6dbbd9273411b1c771a8d54",
+      "chevrolet/tahoe.json": "79e20941aa9fa9cb654bdaf89cd95dd5a915d970dc2c93f7e298966577128d61",
+      "lexus/es.json": "7a55a0e6ea70296a882b21f4018d09105edeffea16edadbf2091c13f8b823d2d",
+      "lexus/is.json": "fb7a8259160df3a807dce727c45b419819ca6318a0b85d639c5ba6eafea0624e",
+      "lexus/ls.json": "fd8ce05a15aac76757a1e593496fc29bb3f925b6574d6ed550cae4506c4841cb",
+      "lexus/lx.json": "c901d7232643bb8428d6a8397dac436f653c64b728f1b204c8a61a6746953e65",
+      "lexus/nx.json": "0c7331758abcf9d9a65cd2fe6a4922b5bb9c5fef077be45fffbb5c2c9f719b42",
+      "lexus/rx.json": "caf7401ee5603a21df5c598c9db40a1b53dbd41785e443298de1c99aaed6a9f5",
+      "lexus/ux.json": "36e8cd9b5127f8f51796b58a920760f74168826cbce3e77ea5f86b9f2da57068",
+      "mercedes-benz/c-class-saloon.json": "1f5e161ce2c93e7109c1c82fd3e05135d99d446fe8d986b6a6b3d54965d26633",
+      "mercedes-benz/c-class.json": "9ad46fc2d0943aa97557905c2a6780bf0deca4a6d71a42b17f263d77aaa78977",
+      "mercedes-benz/cla-electric.json": "be8883425501a8330d7e4ac36e71e4c857e761bfaf96fc29b65bb78d55332ddc",
+      "mercedes-benz/cla.json": "088a5ac1ff4ae6ba5273413d5bdaf98b68006c56b2fc1d210990c5185ff055d4",
+      "mercedes-benz/cle-cabriolet.json": "86422d1ae8bf7f59878a5acade188c4e31ae92af369a20387de7b21ce02a5002",
+      "mercedes-benz/cle-coupe.json": "cef09c2748bc2b3853014e8b0f59c2bf938b37cb62b1d0533a3af4f7f528ccf9",
+      "mercedes-benz/e-class-saloon.json": "36c5fbb0b5bd97daf3ef6a2fb3db1ff077cb855df7a583b5324e375e69af2f53",
+      "mercedes-benz/g-class-electric.json": "c99c100678ac3b4839cf74fd9be241be4934ee362eda2d29996f17f8e777abba",
+      "mercedes-benz/g-class.json": "62572487b46df8776290394d8edac4ffd08a174c8bc17408d5b248ad1180f038",
+      "mercedes-benz/gla.json": "72c96481cfccfd6ecfe471bd4c05dde35bab0f2281aee21629580b296a0a97fa",
+      "mercedes-benz/glb-electric.json": "4413dd40272b4a5d66c18e73fb0fb76f3a3483fb0f5f207944ab360efd8fae17",
+      "mercedes-benz/glb.json": "a297c5cc99ce5493dce2e30c94f460ba0aade5363e8d55e4ce4c377bcbc8158b",
+      "mercedes-benz/glc-coupe.json": "ba769e8ec72ef6ac0df6d182f81991ff8a3ec413c52ad507df92286be8624847",
+      "mercedes-benz/glc-electric.json": "3e4064abe76e3c6724c96ac0cb09be15464774a77782ae5e9796db87981e96eb",
+      "mercedes-benz/glc.json": "c278d392089604d2bb80a41f0efb71364fa099744b4733b34f5b385e44b3c558",
+      "mercedes-benz/gle.json": "3c64755e4f90aee30a29b6c0977abe880ce46605b95cd88563115836be9e58e8",
+      "mercedes-benz/gls.json": "83ddf0acadc078e7ceeddbec03393ee80dfc368ea17fbabbf9993ad9c25ac398",
+      "mercedes-benz/s-class.json": "a42eeaba47aadfd438c826c172f23c49761045dd38a11f8f7d4e13161c12e1ba",
+      "mercedes-benz/sl.json": "94b92edb6cd45ac941da439e937972cea24914c6564b482f1e06109837687eb7",
+      "mercedes-benz/v-class.json": "77291e402f3a914a535170b4a34e087759dc82dc17478c7f4ac19134cbef423d",
+      "mg/4.json": "2d87978404152eb1867d23ba8e2d717f70647aaff7c2e740052b6f801a1d5457",
+      "mg/5.json": "fde22974f5d66bc13e5afe0054a28904cd7e4f4faffee2a90010a9556e18797f",
+      "mg/7-eg.json": "bd6cfe620efab43fa55345808582a9f1bfcfdd63a139fa9198bf3a866d07b9a9",
+      "mg/7.json": "71eeb5be2fc17298727667eacf31aa49a36a7898ae311f7499b06c8a9e483885",
+      "mg/cyberster.json": "63ec3cead91ba650fc3e2a0089d1aadfe335528c146f03d0ba4471103a09319b",
+      "mg/g50-plus.json": "8c6acbcd71dba2cdc4d8eab356c4e4041ce40b217ce1ec55ef96a319076d8dd6",
+      "mg/gt.json": "63e56988809a10117c4ec4d6bfb969323a7e0556eb2326038ad2eaeeef22266f",
+      "mg/hs-new.json": "1f1984c82b83a2198281074355e41de30b7bf49afe44d999d1da153231e71359",
+      "mg/hs.json": "6057ddb88926f24522653cac4c86a566cb88c530aa0e14200e1a7c900247fe21",
+      "mg/mg5-new.json": "dab24d22ce3b6a9db82261dea35a1b29c83b0c1c5ff1128ceea64b174cd7e29e",
+      "mg/mg5.json": "c0533d0ed881fe3ed1162a9d2133798619a45e6edcda10a1d2a268b671429654",
+      "mg/one.json": "aae977a506af7394c934c5fa723fc94f3fbf7cde5113f4d7bb52fae1eb623d13",
+      "mg/rx5-plus.json": "3b22bbbc6a50a27717d41164889bd79a5b9084483af7aa32f77a7344cdcf18c7",
+      "mg/rx9.json": "e8a1bea82f9c699a0e1f299d4b96bbecfd0cce1c7b9728acf53c1af3fb7fed36",
+      "mg/zs-all-new.json": "9574688b089d58fe5c51a8f511b0c1fde8315f0b2c81e00dfb5d27de8743abd5",
+      "mg/zs.json": "e7cc50e83d73fd3a5364348901f827131c06c79db9ef1dc877eb7afe224486db",
+      "mitsubishi/asx.json": "1803268f6f854b197a875505b03b7d3e77a4095f0f8d70fff20e5acbc938f671",
+      "mitsubishi/attrage.json": "325b060d15b1c6b9704b4c6c5f2e48cdb3c7e5ceb9c5272aba325ba288686463",
+      "mitsubishi/destinator.json": "8f78140af6fe3399ea16750cee81368289190af900e01bcd9ea70ab79f09ab18",
+      "mitsubishi/eclipse-cross.json": "a53cde27969e9ab2fad9d0c995a3697381a95ab7408114262cb6197b0b14fd97",
+      "mitsubishi/l200.json": "a33969f63f223bf7b64b0662622d12f49615156ac1b478bec824d75375db1374",
+      "mitsubishi/montero-sport-ae.json": "5b012ea656389f02ad871ba8f3d1a98f00693b05fbcc218a27a159199309569d",
+      "mitsubishi/montero-sport.json": "16b7b2f14f537e3d0cf4e0549a9b97324362db05f57d8788eefd6ef68219ebac",
+      "mitsubishi/outlander.json": "85fb33b97fa6b1e5dab417a6a33dfd9318138ef974f542b97b065dd2bc017ac4",
+      "mitsubishi/xpander-ae.json": "64712069bde1c237926cfb91d4e8cd89761f005f8074ecf113b9866a73182c72",
+      "mitsubishi/xpander-eg.json": "43aada69393567da2ba185b8e9a73c4795893d3d7070666d89ccc5cecfda0156",
+      "mitsubishi/xpander.json": "1446c7f7f4a05d96184ea33992176808466469bc6e983e276d4e95d423c895d3",
+      "nissan/altima.json": "846cf61eb3d4b19c283dbfb365da6189126c73985821fd51a2b7e879367ee491",
+      "nissan/juke.json": "682fb54a32fb3f84bfc9070599987d08a53194b18516991cd4e5afc647427942",
+      "nissan/kicks.json": "7bb6ae1df5df179503089925cedd0e14f16f32582584d98c1e6e621e4345ccf5",
+      "nissan/navara-double-cab-eg.json": "c41659ec037397b53ddc7cc06ddda9bd7d80bc93f404982d862b5f1bfb656e0d",
+      "nissan/navara-single-cab-eg.json": "743454ac66aecfd664f73e3efe66b8a13e2be112926022d0c127dcc36b605fa5",
+      "nissan/pathfinder.json": "3e99280ed94900db1b225ed0a5b9b462e91764f4c917b7bd0596b836bc3f473a",
+      "nissan/patrol-eg.json": "cf4d3310471673c0758f049755e15c3fca667dfbaa0a46701e3308fec389836b",
+      "nissan/patrol.json": "ece80f85d8e7c2e77d0606d4fad100c78650932dd18901f313ef7324ba600183",
+      "nissan/qashqai.json": "8f8f887a2b38ddedafea5ed2e35cbdd0df9ebe3a2b42d7635f115672f2b6312b",
+      "nissan/sentra.json": "eea582fe704f9e14900373024f1df225c02c1735babf9dcf633929e6e1ab917f",
+      "nissan/sunny.json": "b805a6b893251b79515799c30f55a1ce4ea4eebd4010a8df1b3b48bad9fa4f53",
+      "nissan/x-trail-e-power.json": "d65245ca0a97c12c582ac7bf6deaa84fd2d4c2e63c4e9f8083c9f59a22e81dd5",
+      "nissan/x-trail.json": "9de9193d79fdff39e18d34f7270ae9b39b0399aa867ea47eb2b2cf5b8de2ae89",
+      "toyota/belta.json": "79b5a79babdd704855bdc7cfbef760696cae875fc5053d74e922bb4ede62d958",
+      "toyota/camry-om.json": "c0ff1bed7a47d2a69b67c1f21e1fa56ba79ba37dc540e090168191895efd433e",
+      "toyota/camry.json": "15997cc90547cf97fbb0c17f10d1c028652f38ff2ee9238f9387a672bf32aff2",
+      "toyota/corolla-cross.json": "bc78b94a73eadb2b6880473901a8ee01cd598c8780d1d4d4c708dc54e66316ff",
+      "toyota/corolla-om.json": "aaaf51c55cd76688c023dd5fc2b0427981b67a568c21879cc6a998057e1026f6",
+      "toyota/corolla.json": "51b2932169a19acf8af2d3feab7f466cdd2175a95409b4ed91ffc95239239689",
+      "toyota/crown.json": "670662727b89c3ad3d463924cbb66b8540f17d34615a97712866f806be542fa1",
+      "toyota/fortuner.json": "ef857c05f09e391dc65b79045b1577dcca02735d256b58d632a4d3a86e5dd4fe",
+      "toyota/gr86.json": "764a6c15418fc19dc86cb3b68f266028941f89e88ca4b14663ba12a20df0e312",
+      "toyota/highlander.json": "c297bd0360ac4be1948cb37b6a118729c60e6d0cffffd99e7ad12bd3013a4eb6",
+      "toyota/hilux-dc.json": "5d0415894caa2e54d6127edb2ec74992ded8113c63371750d33e5bddd4129119",
+      "toyota/hilux-sc.json": "646e0374159d59e31808cfe433b371a135242240c3d5cc40b96b5ca4075d2578",
+      "toyota/hilux.json": "ebbeefd7b696022a899244d7aa1889880db8cec9a25124b9863937f9ab05c632",
+      "toyota/innova.json": "c540a59b97b198d4f68c38bd9202da25746278cffa940be6e1d46ac0b9107568",
+      "toyota/land-cruiser-300.json": "f63ce47aeb94ce5b26e1ca7b99c6db9667091b3783dacf2ff710a7939fe42976",
+      "toyota/land-cruiser-70-pickup.json": "61b7499faf1f87d7c8a81f9e0ff952dc13cc41f7cf166b7a91c82509e827db0c",
+      "toyota/land-cruiser-prado.json": "e23ddfb581d82d9762bdd67de09234045fd062edf230c60b4a551c8ab8731585",
+      "toyota/raize.json": "189c103339ab5982f79edd49130abdf7c5bfac5c8b228006d488b78d8ed07273",
+      "toyota/rav4.json": "b3dad2c4a18d0edf4b8ece45f54d210ce0d79d5c01777f91d2a5dd1c6c4556d3",
+      "toyota/veloz.json": "7bebd140a7331b911dc1979ae27127daf9b62c2ef9b65b495774cd7dd00a5f6b",
+      "toyota/yaris.json": "8696551ddaafb20146046b91b2f44fc1251d0ea3f81da3638d9f2700acb92270"
+    },
+    "generations": {
+      "status": "not countable from this schema or these commits",
+      "reason": "no generation or version identifier exists in data/schema/fields.json or in the model files read; variants[] are trims, not generations",
+      "substituted_with_variants": false
+    },
+    "versions": {
+      "definition": "one variant object inside a model file, as the data stores it (variants[]); a trim, not a generation",
+      "variants_total": 304,
+      "counted_over": "model-market files (the unit the loop walks), not distinct models",
+      "model_market_files_with_one_variant": 72,
+      "model_market_files_with_more_than_one_variant": 61,
+      "variants_per_model_market_file_histogram": {
+        "1": 72,
+        "2": 24,
+        "3": 15,
+        "4": 7,
+        "5": 4,
+        "6": 2,
+        "7": 1,
+        "8": 2,
+        "9": 5,
+        "11": 1
+      }
+    },
+    "field_coverage": {
+      "denominator": "variants (see versions.variants_total)",
+      "fields": {
+        "body_style": {
+          "variants_with_value": 11,
+          "variants_total": 304,
+          "ratio": 0.0362,
+          "measurable": "measured"
+        },
+        "fuel_type": {
+          "variants_with_value": 82,
+          "variants_total": 304,
+          "ratio": 0.2697,
+          "measurable": "measured"
+        },
+        "transmission": {
+          "variants_with_value": 252,
+          "variants_total": 304,
+          "ratio": 0.8289,
+          "measurable": "measured"
+        },
+        "engine_description": {
+          "variants_with_value": 164,
+          "variants_total": 304,
+          "ratio": 0.5395,
+          "measurable": "measured"
+        }
+      },
+      "by_make": {
+        "audi": {
+          "files": 8,
+          "models": 8,
+          "variants": 8,
+          "model_files_with_sources": 8,
+          "model_files_total": 8,
+          "variants_fully_sourced": 8,
+          "variants_total": 8,
+          "fields": {
+            "body_style": {
+              "variants_with_value": 2,
+              "variants_total": 8,
+              "ratio": 0.25
+            },
+            "fuel_type": {
+              "variants_with_value": 3,
+              "variants_total": 8,
+              "ratio": 0.375
+            },
+            "transmission": {
+              "variants_with_value": 8,
+              "variants_total": 8,
+              "ratio": 1
+            },
+            "engine_description": {
+              "variants_with_value": 6,
+              "variants_total": 8,
+              "ratio": 0.75
+            }
+          }
+        },
+        "bmw": {
+          "files": 24,
+          "models": 23,
+          "variants": 29,
+          "model_files_with_sources": 24,
+          "model_files_total": 24,
+          "variants_fully_sourced": 29,
+          "variants_total": 29,
+          "fields": {
+            "body_style": {
+              "variants_with_value": 1,
+              "variants_total": 29,
+              "ratio": 0.0345
+            },
+            "fuel_type": {
+              "variants_with_value": 1,
+              "variants_total": 29,
+              "ratio": 0.0345
+            },
+            "transmission": {
+              "variants_with_value": 21,
+              "variants_total": 29,
+              "ratio": 0.7241
+            },
+            "engine_description": {
+              "variants_with_value": 22,
+              "variants_total": 29,
+              "ratio": 0.7586
+            }
+          }
+        },
+        "chery": {
+          "files": 9,
+          "models": 9,
+          "variants": 10,
+          "model_files_with_sources": 9,
+          "model_files_total": 9,
+          "variants_fully_sourced": 10,
+          "variants_total": 10,
+          "fields": {
+            "body_style": {
+              "variants_with_value": 0,
+              "variants_total": 10,
+              "ratio": 0
+            },
+            "fuel_type": {
+              "variants_with_value": 0,
+              "variants_total": 10,
+              "ratio": 0
+            },
+            "transmission": {
+              "variants_with_value": 9,
+              "variants_total": 10,
+              "ratio": 0.9
+            },
+            "engine_description": {
+              "variants_with_value": 2,
+              "variants_total": 10,
+              "ratio": 0.2
+            }
+          }
+        },
+        "chevrolet": {
+          "files": 4,
+          "models": 4,
+          "variants": 7,
+          "model_files_with_sources": 4,
+          "model_files_total": 4,
+          "variants_fully_sourced": 7,
+          "variants_total": 7,
+          "fields": {
+            "body_style": {
+              "variants_with_value": 0,
+              "variants_total": 7,
+              "ratio": 0
+            },
+            "fuel_type": {
+              "variants_with_value": 0,
+              "variants_total": 7,
+              "ratio": 0
+            },
+            "transmission": {
+              "variants_with_value": 7,
+              "variants_total": 7,
+              "ratio": 1
+            },
+            "engine_description": {
+              "variants_with_value": 5,
+              "variants_total": 7,
+              "ratio": 0.7143
+            }
+          }
+        },
+        "lexus": {
+          "files": 7,
+          "models": 7,
+          "variants": 23,
+          "model_files_with_sources": 7,
+          "model_files_total": 7,
+          "variants_fully_sourced": 23,
+          "variants_total": 23,
+          "fields": {
+            "body_style": {
+              "variants_with_value": 0,
+              "variants_total": 23,
+              "ratio": 0
+            },
+            "fuel_type": {
+              "variants_with_value": 0,
+              "variants_total": 23,
+              "ratio": 0
+            },
+            "transmission": {
+              "variants_with_value": 12,
+              "variants_total": 23,
+              "ratio": 0.5217
+            },
+            "engine_description": {
+              "variants_with_value": 0,
+              "variants_total": 23,
+              "ratio": 0
+            }
+          }
+        },
+        "mercedes benz": {
+          "files": 20,
+          "models": 20,
+          "variants": 21,
+          "model_files_with_sources": 20,
+          "model_files_total": 20,
+          "variants_fully_sourced": 21,
+          "variants_total": 21,
+          "fields": {
+            "body_style": {
+              "variants_with_value": 0,
+              "variants_total": 21,
+              "ratio": 0
+            },
+            "fuel_type": {
+              "variants_with_value": 1,
+              "variants_total": 21,
+              "ratio": 0.0476
+            },
+            "transmission": {
+              "variants_with_value": 17,
+              "variants_total": 21,
+              "ratio": 0.8095
+            },
+            "engine_description": {
+              "variants_with_value": 16,
+              "variants_total": 21,
+              "ratio": 0.7619
+            }
+          }
+        },
+        "mg": {
+          "files": 16,
+          "models": 15,
+          "variants": 27,
+          "model_files_with_sources": 16,
+          "model_files_total": 16,
+          "variants_fully_sourced": 27,
+          "variants_total": 27,
+          "fields": {
+            "body_style": {
+              "variants_with_value": 8,
+              "variants_total": 27,
+              "ratio": 0.2963
+            },
+            "fuel_type": {
+              "variants_with_value": 8,
+              "variants_total": 27,
+              "ratio": 0.2963
+            },
+            "transmission": {
+              "variants_with_value": 25,
+              "variants_total": 27,
+              "ratio": 0.9259
+            },
+            "engine_description": {
+              "variants_with_value": 8,
+              "variants_total": 27,
+              "ratio": 0.2963
+            }
+          }
+        },
+        "mitsubishi": {
+          "files": 11,
+          "models": 8,
+          "variants": 33,
+          "model_files_with_sources": 11,
+          "model_files_total": 11,
+          "variants_fully_sourced": 33,
+          "variants_total": 33,
+          "fields": {
+            "body_style": {
+              "variants_with_value": 0,
+              "variants_total": 33,
+              "ratio": 0
+            },
+            "fuel_type": {
+              "variants_with_value": 18,
+              "variants_total": 33,
+              "ratio": 0.5455
+            },
+            "transmission": {
+              "variants_with_value": 29,
+              "variants_total": 33,
+              "ratio": 0.8788
+            },
+            "engine_description": {
+              "variants_with_value": 25,
+              "variants_total": 33,
+              "ratio": 0.7576
+            }
+          }
+        },
+        "nissan": {
+          "files": 13,
+          "models": 12,
+          "variants": 39,
+          "model_files_with_sources": 13,
+          "model_files_total": 13,
+          "variants_fully_sourced": 39,
+          "variants_total": 39,
+          "fields": {
+            "body_style": {
+              "variants_with_value": 0,
+              "variants_total": 39,
+              "ratio": 0
+            },
+            "fuel_type": {
+              "variants_with_value": 1,
+              "variants_total": 39,
+              "ratio": 0.0256
+            },
+            "transmission": {
+              "variants_with_value": 18,
+              "variants_total": 39,
+              "ratio": 0.4615
+            },
+            "engine_description": {
+              "variants_with_value": 18,
+              "variants_total": 39,
+              "ratio": 0.4615
+            }
+          }
+        },
+        "toyota": {
+          "files": 21,
+          "models": 19,
+          "variants": 107,
+          "model_files_with_sources": 21,
+          "model_files_total": 21,
+          "variants_fully_sourced": 107,
+          "variants_total": 107,
+          "fields": {
+            "body_style": {
+              "variants_with_value": 0,
+              "variants_total": 107,
+              "ratio": 0
+            },
+            "fuel_type": {
+              "variants_with_value": 50,
+              "variants_total": 107,
+              "ratio": 0.4673
+            },
+            "transmission": {
+              "variants_with_value": 106,
+              "variants_total": 107,
+              "ratio": 0.9907
+            },
+            "engine_description": {
+              "variants_with_value": 62,
+              "variants_total": 107,
+              "ratio": 0.5794
+            }
+          }
+        }
+      },
+      "model_level": {
+        "body_style_note_present": {
+          "models": 103,
+          "models_total": 133
+        },
+        "sources_array_present": {
+          "models": 133,
+          "models_total": 133
+        }
+      },
+      "variant_level": {
+        "variants_with_any_field": 304,
+        "variants_where_every_field_has_source_url": 304,
+        "source_wording": "presence of a source_url is not evidence that the source supports the value; this report measures presence only",
+        "variants_total": 304
+      }
+    },
+    "explicitly_marked": {
+      "not_recorded_top": [
+        {
+          "field": "electrification",
+          "count": 298
+        },
+        {
+          "field": "battery_kwh",
+          "count": 288
+        },
+        {
+          "field": "price_currency",
+          "count": 275
+        },
+        {
+          "field": "price_max",
+          "count": 275
+        },
+        {
+          "field": "price_min",
+          "count": 275
+        },
+        {
+          "field": "width_with_mirrors_mm",
+          "count": 275
+        },
+        {
+          "field": "torque_front_nm",
+          "count": 270
+        },
+        {
+          "field": "torque_rear_nm",
+          "count": 270
+        },
+        {
+          "field": "body_style",
+          "count": 266
+        },
+        {
+          "field": "power_ps",
+          "count": 263
+        }
+      ],
+      "unavailable_top": [
+        {
+          "field": "body_style",
+          "count": 27
+        },
+        {
+          "field": "price_currency",
+          "count": 27
+        },
+        {
+          "field": "price_max",
+          "count": 27
+        },
+        {
+          "field": "price_min",
+          "count": 27
+        },
+        {
+          "field": "torque_front_nm",
+          "count": 27
+        },
+        {
+          "field": "torque_rear_nm",
+          "count": 27
+        },
+        {
+          "field": "power_ps",
+          "count": 25
+        },
+        {
+          "field": "wheelbase_mm",
+          "count": 25
+        },
+        {
+          "field": "displacement_cc",
+          "count": 24
+        },
+        {
+          "field": "width_with_mirrors_mm",
+          "count": 24
+        }
+      ],
+      "note": "These are the variant-level not_recorded / unavailable lists the data itself carries. A field absent from both lists and from fields is not claimed to be either."
+    }
+  },
+  "cars_pass": {
+    "ref": "feat/vision-phase-a",
+    "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+    "read_at": "2026-12-26T01:43:00Z",
+    "path": "apps/web/src/data/cars-pass.json",
+    "bytes": 1013003,
+    "sha256": "398e31d3b744eb91f857dc90534327b0e8319a575e125035ddc2ab2dc6acf4ed",
+    "rows": 152,
+    "distinct_models": 139,
+    "distinct_makes": 28,
+    "counts": {
+      "count": 152,
+      "complete_count": 101,
+      "catalogue_count": 111,
+      "draft_count": 41,
+      "priced_count": 28
+    },
+    "generated_from": "cars-batch-1..12.json",
+    "gate": "owner card gate (final, 2026-12-10 02:28): model year written inside an official manufacturer document + manufacturer source + a power figure (any unit) + engine identity. seats/drivetrain/transmission/weight/dimensions/doors/0-100/top speed may be null and render as '-'. kW power stored as power_kw/power_unit, hp mirrored in power_hp_display (pipeline/power.py). Prices: price/price_currency/price_market/price_type/price_source_date + sources.price, no currency conversion.",
+    "role": "web data file. Not a published snapshot; it is not substituted for data/published.json."
+  },
+  "schema": {
+    "ref": "chore/data-gap",
+    "commit": "0c5eba649121c8be36de339719d1e28b94107459",
+    "path": "data/schema/fields.json",
+    "bytes": 811,
+    "sha256": "ff95737087c250e3ed811976845a3dce1021a0d2a35d2fb793e62912c33350a9",
+    "field_count": 38,
+    "coverage_fields_in_schema": ["body_style", "fuel_type", "transmission", "engine_description"],
+    "coverage_fields_absent_from_schema": []
+  },
+  "catalogue": [
+    {
+      "ref": "chore/data-gap",
+      "commit": "0c5eba649121c8be36de339719d1e28b94107459",
+      "present": true,
+      "bytes": 570,
+      "sha256": "0f9232b5ef6a6147e6141201ea46999db44d5861a36152e238a9990cc9257dcf",
+      "generated_at": "2026-12-16T21:23:55.648Z",
+      "threshold": 70,
+      "models_length": 0
+    },
+    {
+      "ref": "data/vision-catalog-63",
+      "commit": "98926adc04e7183024a4e1a4325ab5b3484f09cf",
+      "present": false
+    },
+    {
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "present": true,
+      "bytes": 570,
+      "sha256": "0f9232b5ef6a6147e6141201ea46999db44d5861a36152e238a9990cc9257dcf",
+      "generated_at": "2026-12-16T21:23:55.648Z",
+      "threshold": 70,
+      "models_length": 0
+    },
+    {
+      "ref": "main",
+      "commit": "1a711f9a4e3fb3b770d6b284b5463dd38f81d9f7",
+      "present": true,
+      "bytes": 570,
+      "sha256": "0f9232b5ef6a6147e6141201ea46999db44d5861a36152e238a9990cc9257dcf",
+      "generated_at": "2026-12-16T21:23:55.648Z",
+      "threshold": 70,
+      "models_length": 0
+    }
+  ],
+  "gap": {
+    "key": "asciiKey(make) + asciiKey(model), compared for counting only — not an id binding",
+    "shared_models": 36,
+    "raw_only_models": 89,
+    "cars_pass_only_models": 103,
+    "raw_only_sample": [
+      ["audi", "a5"],
+      ["audi", "q3 sportback"],
+      ["bmw", "2 series gran coupe"],
+      ["bmw", "3 series sedan"],
+      ["bmw", "4 series convertible"],
+      ["bmw", "7 series"],
+      ["bmw", "i4"],
+      ["bmw", "i5"],
+      ["bmw", "ix1"],
+      ["bmw", "ix2"]
+    ],
+    "cars_pass_only_sample": [
+      ["audi", "a5 sedan"],
+      ["chery", "tiggo 4"],
+      ["hyundai", "tucson"],
+      ["kia", "carnival"],
+      ["kia", "k4"],
+      ["kia", "seltos"],
+      ["kia", "sportage"],
+      ["mg", "mg7"],
+      ["mercedes benz", "e class"],
+      ["toyota", "4runner"]
+    ]
+  },
+  "number_120": {
+    "status": "Unbound",
+    "note": "The number 120 is not bound to any source read for this report, and no candidate is asserted. The measures that do exist are listed above; none of them is offered as an explanation for 120."
+  },
+  "independent_reference": [
+    {
+      "path": "data/VALIDATION-BASELINE.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 674,
+      "sha256": "0978ef3fbd077f1975c031048cd02b3abb73bee4874bbe551c1ff0d7b49a99d8",
+      "internal_date": null
+    },
+    {
+      "path": "data/ROW-COUNT-STAGES.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 8164,
+      "sha256": "d2ba92dc54dea653546b8baf0f686e168dac7c628cc5abe0b3caddffc1027366",
+      "internal_date": null
+    },
+    {
+      "path": "data/PUBLISHER-OPERATOR.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 1133,
+      "sha256": "27b3ecb416673612cfe06555368dddff45c70bbc7980dd146b8658d724211461",
+      "internal_date": "2026-12-04"
+    },
+    {
+      "path": "data/MODEL-YEAR-SOURCES.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 6580,
+      "sha256": "18c8b7dfe75f39b4420ec70f250bb4e616247c04200622960d4ca609e1800c94",
+      "internal_date": "2026-12-04"
+    },
+    {
+      "path": "data/SECOND-SOURCES.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 10318,
+      "sha256": "e3133c9f4e7308f39ce398f9dd4db1f639dedfa0ff5721ccfe508ee297e8e94b",
+      "internal_date": "2026-12-04"
+    },
+    {
+      "path": "data/models/egypt-dealer-catalogue-names-2026-12-17.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 18952,
+      "sha256": "9e9fbeebf9177c2022a4ed5040fb58346b0ff325d4a49d903bba3f5494d8af9a",
+      "internal_date": null
+    },
+    {
+      "path": "data/models/egypt-demand-500.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 110667,
+      "sha256": "20a5927c1fb32c3c96f97c24947fa6122867dafbd047f7e6888e3c56fedefdcb",
+      "internal_date": "2026-12-17"
+    },
+    {
+      "path": "data/models/egypt-ten.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 38373,
+      "sha256": "80840b373c2baa73b84b7a583bb5944de26c6f24c3da5ccb10a2badb800b386b",
+      "internal_date": "2026-12-16T13:26:15.388Z"
+    },
+    {
+      "path": "data/models/rejections.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 56702,
+      "sha256": "bfbf8e30b26748fb423507879d117ce7803e31bc9c507a31697784e71884aaa0",
+      "internal_date": "2026-12-16T21:23:55.648Z"
+    },
+    {
+      "path": "data/models/reviews.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 4780,
+      "sha256": "9fb6b44a8fc3d5778878aa2e4de253528c3fd1831bf9654aef5ac413c1670c37",
+      "internal_date": null
+    }
+  ],
+  "exports": {
+    "dataset": {
+      "path": "data/export/dataset.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 611181,
+      "sha256": "96db6418e2089c7306e6175cf7c40a2b0f051097862d72da312c870420c57ec1",
+      "retrieved_at": "2026-12-04",
+      "generated_from": "data/vehicles/*/*.json"
+    },
+    "coverage": {
+      "path": "data/export/coverage.json",
+      "ref": "feat/vision-phase-a",
+      "commit": "3d422824f938cb8c784623f5d1a462e351e12630",
+      "read_at": "2026-12-26T01:43:00Z",
+      "present": true,
+      "bytes": 23992,
+      "sha256": "2a9032bbd8aab7ae0c3ef8cb2abf6f276d26724c2064602998846985384b9404",
+      "retrieved_at": "2026-12-04",
+      "generated_from": null
+    }
+  }
+}

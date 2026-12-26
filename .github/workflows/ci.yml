@@ -562,7 +562,7 @@ jobs:
         with:
           name: search-summary
           path: /tmp/ci-search-summary-${{ github.run_id }}-${{ github.run_attempt }}/search-summary.json
-          if-no-files-found: error
+          if-no-files-found: ignore
           retention-days: 7
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.

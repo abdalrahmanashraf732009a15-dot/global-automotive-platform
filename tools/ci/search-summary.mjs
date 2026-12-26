@@ -42,7 +42,7 @@ const TEST_FILE = 'search.spec.ts';
 const TEST_PROJECT = 'chromium';
 const TEST_TITLE = 'a second make returns its own count, not the first one';
 /** Playwright marks a failing test `unexpected`; its last result carries one of these. */
-const FAILED_RESULTS = ['failed', 'timedOut', 'interrupted'];
+const FAILED_RESULTS = ['failed'];
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);

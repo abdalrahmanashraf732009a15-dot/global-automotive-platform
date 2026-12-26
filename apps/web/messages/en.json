@@ -1,4 +1,24 @@
 {
+
+    "reset": {
+      "forgotTitle": "Reset your password",
+      "forgotLede": "Enter the address on your account. If it has one, a link will arrive by email.",
+      "email": "Email",
+      "send": "Send the link",
+      "sending": "Sending…",
+      "accepted": "If that address has an account, a link is on its way. It works once and expires in 30 minutes.",
+      "newTitle": "Choose a new password",
+      "newLede": "The link works once. Setting the password signs out every other session on the account.",
+      "password": "New password",
+      "confirm": "Set the new password",
+      "saving": "Saving…",
+      "done": "Your password was changed, and every other session was signed out.",
+      "invalid": "This link is not valid or has expired. Ask for a new one.",
+      "malformed": "That does not look like an email address.",
+      "missingToken": "This page needs the link from the email.",
+      "failed": "Something went wrong. Try again.",
+      "back": "Back to sign in"
+    },
   "brand": "VISION",
   "country": {
     "EG": "Egypt"
@@ -306,7 +326,8 @@
       "statMakes": "makes",
       "lede": "Enter your credentials to open the admin dashboard.",
       "show": "Show",
-      "hide": "Hide"
+      "hide": "Hide",
+      "forgot": "Forgot your password?"
     },
     "nav": {
       "label": "Admin sections",

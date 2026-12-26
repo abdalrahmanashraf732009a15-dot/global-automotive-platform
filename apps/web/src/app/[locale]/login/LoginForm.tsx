@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Alert, Button, TextField } from '@gap/ui';
@@ -69,6 +70,11 @@ export function LoginForm({ locale }: { locale: string }) {
       <Button type="submit" disabled={busy || !hydrated}>
         {busy ? t('signingIn' as never) : t('signIn' as never)}
       </Button>
+      {/* The reset flow exists for the accounts this build has; it is reached from here,
+          and the page itself is noindex. */}
+      <p className="auth-alt">
+        <Link href={`/${locale}/forgot-password`}>{t('forgot' as never)}</Link>
+      </p>
     </form>
   );
 }

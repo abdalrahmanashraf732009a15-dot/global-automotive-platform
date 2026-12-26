@@ -1,24 +1,20 @@
-import { Global, Inject, Logger, Module } from '@nestjs/common';
+import { Global, Module } from '@nestjs/common';
 import { APP_CONFIG, AppConfig } from '../../config/env';
-import { EMAIL_TRANSPORT, EmailTransport, OutgoingEmail } from './email.types';
+import { EMAIL_TRANSPORT, EmailTransport } from './email.types';
+import { HttpEmailTransport } from './http.transport';
+import { OutboxEmailTransport } from './outbox.transport';
 
 /**
- * The transport a build without one gets: it opens no socket, writes nothing, and logs the
- * recipient and the subject only. The link is never logged — a link in a log is a leaked
- * link — so a deployment that forgot to configure a transport sends nothing and says so,
- * rather than pretending or dumping the token somewhere it will be read.
+ * Which transport a build gets is a configuration fact, decided in one place:
  *
- * The concrete transports (the outbox used in development and the HTTP one used in
- * production) live beside this file and replace this binding in the same package that
- * ships them.
+ *   * `outbox` (the default outside production) writes each message to a file under
+ *     EMAIL_OUTBOX_DIR, outside the repository, and opens no socket;
+ *   * `http` posts to the provider named by EMAIL_PROVIDER_URL with EMAIL_PROVIDER_API_KEY,
+ *     and a production boot refuses to start without all three (config/email-guard.ts).
+ *
+ * Nothing above this file knows which one is in use: the reset flow injects EMAIL_TRANSPORT
+ * and calls send().
  */
-class UnconfiguredTransport implements EmailTransport {
-  readonly kind = 'outbox' as const;
-  private readonly log = new Logger('EmailUnconfigured');
-  async send(email: OutgoingEmail): Promise<void> {
-    this.log.warn(`no email transport configured: "${email.subject}" to ${email.to} was not sent`);
-  }
-}
 
 @Global()
 @Module({
@@ -26,7 +22,19 @@ class UnconfiguredTransport implements EmailTransport {
     {
       provide: EMAIL_TRANSPORT,
       inject: [APP_CONFIG],
-      useFactory: (_cfg: AppConfig): EmailTransport => new UnconfiguredTransport(),
+      useFactory: (cfg: AppConfig): EmailTransport => {
+        if (cfg.email.transport === 'http') {
+          /* config/email-guard.ts has already refused a production boot without these, so
+             reaching here with a missing one is a programming error, not a deployment one. */
+          return new HttpEmailTransport({
+            url: cfg.email.providerUrl ?? '',
+            apiKey: cfg.email.providerApiKey ?? '',
+            from: cfg.email.from ?? '',
+            timeoutMs: cfg.email.timeoutMs,
+          });
+        }
+        return new OutboxEmailTransport(cfg.email.outboxDir);
+      },
     },
   ],
   exports: [EMAIL_TRANSPORT],

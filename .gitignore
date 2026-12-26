@@ -29,3 +29,8 @@ apps/web/test-results/
 # a repository artifact. The validator reads them only with --offline.
 data/ingestion-manifests/
 
+
+# The email outbox is a local development artifact: it holds real reset links, so it is
+# never a repository file.
+apps/api/.email-outbox/
+.email-outbox/

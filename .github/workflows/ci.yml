@@ -531,19 +531,34 @@ jobs:
           echo "web did not start"; tail -50 /tmp/web.log; exit 1
       - run: pnpm --filter @gap/web exec playwright install --with-deps chromium webkit
       - name: e2e Chromium (admin console, public pages, studio fallback/launch gate/leak, LOD policy, axe AR+EN)
-        run: pnpm --filter @gap/web exec playwright test --project=chromium --project=chromium-search-trace
-      # Chromium's failure page and trace must leave the runner before the WebKit run
-      # starts: a second Playwright invocation clears apps/web/test-results, which is why
-      # the search.spec.ts:27 failure on 3d422824 reached the log with no screenshot and
-      # no trace. Uploaded on every outcome, not only on failure, so a flake that the
-      # second engine masks still leaves its evidence behind.
+        id: chromium
+        env:
+          # Playwright's own report and the failing test's three-field file stay in /tmp:
+          # neither is uploaded. Only the summary below may leave the runner.
+          PLAYWRIGHT_JSON_OUTPUT_NAME: /tmp/playwright-chromium.json
+          SEARCH_TRACE_LINK: /tmp/search-trace-link.json
+        run: pnpm --filter @gap/web exec playwright test --project=chromium --reporter=list,json
+      # The only thing this job may publish about a Chromium failure: a small summary built
+      # from allowlisted fields. No test-results, no trace, no screenshot and no
+      # error-context - the repository is public, and a trace of the admin or login spec
+      # carries a session cookie. The script fails closed: anything unexpected means it
+      # writes no file, and the upload below then publishes nothing.
+      - name: Build the redacted search summary (only when Chromium failed)
+        if: steps.chromium.outcome == 'failure'
+        continue-on-error: true
+        run: |
+          node tools/ci/search-summary.mjs \
+            --playwright-json /tmp/playwright-chromium.json \
+            --test-output /tmp/search-trace-link.json \
+            --web-log /tmp/web.log \
+            --out-dir /tmp/ci-search-summary
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: steps.chromium.outcome == 'failure'
         with:
-          name: playwright-chromium-results
-          path: apps/web/test-results
+          name: search-summary
+          path: /tmp/ci-search-summary
           if-no-files-found: ignore
-          retention-days: 14
+          retention-days: 7
       # Runs even when the Chromium step failed, so one engine's flake never hides the other
       # engine's result. The job still fails if either step fails.
       - name: e2e WebKit (the same specs, Safari engine)
@@ -572,14 +587,6 @@ jobs:
         with:
           name: 3d-activation-timing
           path: /tmp/3d-activation.json
-          retention-days: 14
-      # The failure page and Playwright's own report only exist on the runner. Uploading
-      # them is what makes the next WebKit failure diagnosable instead of a guess.
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: playwright-test-results
-          path: apps/web/test-results
           retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
